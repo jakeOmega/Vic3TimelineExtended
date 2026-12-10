@@ -65,7 +65,7 @@ class NonComplianceTest(unittest.TestCase):
                                                mods["te_rb_fiscal_compact"]).group(1)), w("fc_tax"))
 
     def test_the_stamps_are_moved_at_the_rules_return(self):
-        self.assertEqual(cfg.CA_MONTH_STAMPS, STAMPS)
+        self.assertEqual(cfg.CA_MONTH_STAMPS[:len(STAMPS)], STAMPS)
         triggers = top_level(TRIGGERS)
         for name, stamp in (("te_rb_mr_on", "te_pa_rb_mr_m"), ("te_rb_fc_on", "te_pa_rb_fc_m"),
                             ("te_rb_audited", "te_pa_rb_audit_m")):
@@ -92,7 +92,8 @@ class ActionTest(unittest.TestCase):
     def test_each_is_a_row_scoped_player_button(self):
         names = [f"te_rb_sa_{a}_sgui" for a in self.ACTIONS] + [
             f"te_rb_posture_{p}_sgui" for p in ("favored", "tolerated", "restrained")]
-        self.assertEqual(sorted(self.sguis), sorted(names))
+        # slice c3a's grant buttons share the file (test_rb_grants.py)
+        self.assertEqual(sorted(s for s in self.sguis if not s.startswith("te_rb_pv_")), sorted(names))
         for name in names:
             with self.subTest(sgui=name):
                 body = bare(self.sguis[name])

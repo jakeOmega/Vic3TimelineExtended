@@ -244,3 +244,72 @@ te_rb_can_enforce = {
 		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_mr_on = yes } }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Slice c3a: the bloc's privileges (PV_GRANTS kind "bloc")
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc: it holds the privilege that answers the aim it holds (Fiscal Autonomy Fiscal Share,
+# Block Grants Regional Development, the Regional Veto Jurisdictional Autonomy, a Regulatory Carve-Out Policy
+# Alignment), so that aim adds no Leverage (te_rb_lev_aim_value).
+te_rb_aim_granted = {
+	OR = {
+		AND = { var:te_rb_aim ?= 1 has_variable = te_pa_pv_fis }
+		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_blk }
+		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_veto }
+		AND = { var:te_rb_aim ?= 4 has_variable = te_pa_pv_rco }
+	}
+}
+
+# Country scope (scope:te_pa_row a bloc's row): a privilege's buttons. Each condition a line of its own. A unitary
+# country's provincial lobby may hold only the Regional Veto (the owner, 2026-12-10).
+te_rb_pv_not_lobby = {
+	custom_tooltip = {
+		text = te_rb_pv_not_lobby_tt
+		te_rb_unitary_lobby = no
+	}
+}
+te_rb_pv_can_fis_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_fis TT = te_rb_pv_no_fis_tt }
+}
+te_rb_pv_can_blk_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_blk TT = te_rb_pv_no_blk_tt }
+}
+te_rb_pv_can_rco_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rco TT = te_rb_pv_no_rco_tt }
+}
+te_rb_pv_can_veto_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_pv_no_veto_tt }
+}
+te_rb_pv_can_lpc_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_pv_no_lpc_tt }
+}
+te_rb_pv_can_unfis_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_fis TT = te_rb_pv_has_fis_tt }
+}
+te_rb_pv_can_unblk_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_blk TT = te_rb_pv_has_blk_tt }
+}
+te_rb_pv_can_unrco_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rco TT = te_rb_pv_has_rco_tt }
+}
+te_rb_pv_can_unveto_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_veto TT = te_rb_pv_has_veto_tt }
+}
+te_rb_pv_can_unlpc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_lpc TT = te_rb_pv_has_lpc_tt }
+}

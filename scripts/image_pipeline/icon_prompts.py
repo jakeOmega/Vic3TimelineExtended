@@ -3527,6 +3527,22 @@ ICONS: dict[str, dict[str, dict]] = {
         "pv_rsv": {"subject": "a single dark wooden parliamentary bench seat with a green leather cushion and a small "
                               "brass plate on its back", "seed": None,
                    "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        # A Regional Bloc's privileges (Phase 2, slice c3a), unpainted the same way.
+        "pv_fis": {"subject": "a small dark iron treasury strongbox with its lid open and a provincial seal on its "
+                              "front, a stack of tax ledgers beside it", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/hold_post.dds"},
+        "pv_blk": {"subject": "a canvas money sack stamped with a gold crest being handed across a plain map of a "
+                              "region", "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/cur_funds.dds"},
+        "pv_rco": {"subject": "a thick bound law book with one chapter cut out by scissors lying beside it",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/goal_law.dds"},
+        "pv_veto": {"subject": "a red wax VETO stamp pressed onto a rolled parliamentary bill tied with ribbon",
+                    "seed": None,
+                    "now": "gfx/interface/icons/private_actors_icons/petition.dds"},
+        "pv_lpc": {"subject": "a dark blue provincial police helmet with a silver star badge resting on a truncheon",
+                   "seed": None,
+                   "now": "gfx/interface/icons/private_actors_icons/ohold_arm.dds"},
         # The organization liabilities of 2026-12-09 (PR 5), unpainted the same way.
         "pv_pob": {"subject": "a dark wooden office door with a brass nameplate, a strip of red tape sealed across it",
                    "seed": None,

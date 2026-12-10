@@ -8934,6 +8934,11 @@ te_rb_fiscal_compact = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	state_tax_capacity_mult = -0.1
 }
+# A member state of a Regional Bloc holding Fiscal Autonomy (slice c3a; te_rb_state_pulse). Figure: te_rb_pv_fis_tax.
+te_rb_pv_fis_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.1
+}
 # The country audited a Regional Bloc's accounts (slice c2; te_rb_sa_audit, six months). Figure: te_rb_audit_auth.
 te_rb_audit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds

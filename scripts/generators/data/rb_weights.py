@@ -109,6 +109,19 @@ WEIGHTS = {
     "enf_auth": (100, "the authority Federal Enforcement costs for a year, raised by the bloc's State Guard"),
     "enf_griev": (2, "Grievance Federal Enforcement adds"),
     "ai_fc_lev": (60, "an AI government offers a fiscal compact to a bloc of this Leverage"),
+    # --- slice c3a: the bloc's privileges (PV_GRANTS kind "bloc") ---
+    "lev_entr": (4, "Leverage for each point of its privileges' Entrenchment"),
+    "pv_fis_tax": (-0.1, "tax capacity in a member state of a bloc with Fiscal Autonomy (te_rb_pv_fis_states)"),
+    "pv_fis_ceil": (15, "Regional Administration's ceiling under Fiscal Autonomy"),
+    "pv_blk_share": (0.01, "Block Grants' yearly cost as a share of the bloc's member states' GDP"),
+    "pv_blk_ceil": (20, "Development Board's ceiling under Block Grants"),
+    "pv_rco_ceil": (10, "Regional Administration's ceiling under a Regulatory Carve-Out"),
+    "pv_veto_ceil": (20, "Regional Caucus's ceiling under the Regional Veto"),
+    "pv_veto_lev": (10, "Leverage the Regional Veto adds"),
+    "pv_lpc_ceil": (20, "State Guard's ceiling under Local Police Control"),
+    "pv_lpc_calm": (0.5, "a cooperative State Guard's calm is this share stronger under Local Police Control"),
+    "ai_pv_lev": (40, "an AI government grants a bloc of this Leverage the privilege that answers its aim"),
+    "ai_pv_years": (10, "years between an AI government's grants to one bloc"),
     # --- the actor ---
     "income_share": (0.0002, "a bloc's income a year as a share of its member states' GDP (under the Funds cap)"),
 }

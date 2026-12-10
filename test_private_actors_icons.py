@@ -203,7 +203,7 @@ class PrivateActorsIconsTest(unittest.TestCase):
 # Private Actors icon of its theme at its own path, and its prompt has no seed yet. A grant leaves the set when its
 # painted pick is committed.
 AWAITING_PAINT = {"rsg", "ext", "tax", "llc", "scr", "util", "lcd", "pol", "excl", "fund", "dep", "adm", "rsv",
-                  "pob", "asm", "frz", "inj", "neu"}
+                  "pob", "asm", "frz", "inj", "neu", "fis", "blk", "rco", "veto", "lpc"}
 
 
 class GrantPickerIconsTest(unittest.TestCase):

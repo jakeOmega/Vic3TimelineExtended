@@ -73,7 +73,8 @@ class HoldingTest(unittest.TestCase):
         for h in HOLDINGS:
             with self.subTest(holding=h):
                 terms = re.findall(r"T = (\w+)", self.effects[f"te_pa_ct_terms_{h}"])
-                self.assertEqual(terms, ["base", "law"])
+                # slice c3a: its privileges' term
+                self.assertEqual(terms, ["base", "law", "pv"])
                 body = bare(self.values[f"te_pa_{h}_ceiling_value"])
                 for t in terms:
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", body)
@@ -156,7 +157,7 @@ class StateModifierTest(unittest.TestCase):
 
 
 class LeverageTest(unittest.TestCase):
-    TERMS = ("griev", "drag", "aim", "cau", "law", "cmp", "held")
+    TERMS = ("griev", "drag", "aim", "cau", "law", "cmp", "pv", "held")
 
     def test_the_terms_are_written_then_summed(self):
         body = bare(top_level(EFFECTS)["te_rb_lev_write"])

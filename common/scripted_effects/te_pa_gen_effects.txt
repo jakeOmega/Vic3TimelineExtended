@@ -131910,6 +131910,83 @@ te_pa_gen_ca_stamps_shift = {
 		}
 		change_variable = { name = te_pa_rb_audit_m add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
+	if = {
+		limit = {
+			has_variable = te_pa_rb_pvai_m
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_rb_pvai_m add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_fis
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_fis add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_fis_fv_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_fis_fv_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_blk
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_blk add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_blk_fv_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_blk_fv_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_rco
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_rco add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_rco_fv_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_rco_fv_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_veto
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_veto add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_veto_fv_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_veto_fv_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_lpc
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_lpc add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_lpc_fv_month
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_pv_lpc_fv_month add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
 }
 
 # Scope: a political movement, an organization, at its founding (te_pa_org_found). Its name's part, drawn once
@@ -132665,6 +132742,71 @@ te_pa_gen_pv_row_copy = {
 			save_scope_value_as = { name = te_pa_r_pv_ban_now value = 0 }
 			save_scope_value_as = { name = te_pa_r_pv_ban_y_now value = 0 }
 		}
+		if = {
+			limit = { te_rb_is_bloc = yes }
+			save_scope_value_as = { name = te_pa_r_pv_fis_now value = te_pa_gen_pv_has_fis }
+			save_scope_value_as = { name = te_pa_r_pv_fis_y_now value = te_pa_gen_pv_years_fis }
+			save_scope_value_as = { name = te_pa_r_pv_fis_up_auth_now value = te_pa_gen_pv_upk_fis_auth }
+			save_scope_value_as = { name = te_pa_r_pv_fis_rg_now value = te_pa_gen_pv_rvg_fis }
+			save_scope_value_as = { name = te_pa_r_pv_fis_rf_now value = te_pa_gen_pv_rvf_fis }
+			save_scope_value_as = { name = te_pa_r_pv_fis_ra_now value = te_pa_gen_pv_rva_fis }
+			save_scope_value_as = { name = te_pa_r_pv_blk_now value = te_pa_gen_pv_has_blk }
+			save_scope_value_as = { name = te_pa_r_pv_blk_y_now value = te_pa_gen_pv_years_blk }
+			save_scope_value_as = { name = te_pa_r_pv_blk_up_exp_now value = te_pa_gen_pv_upk_blk_exp }
+			save_scope_value_as = { name = te_pa_r_pv_blk_rg_now value = te_pa_gen_pv_rvg_blk }
+			save_scope_value_as = { name = te_pa_r_pv_blk_rf_now value = te_pa_gen_pv_rvf_blk }
+			save_scope_value_as = { name = te_pa_r_pv_blk_ra_now value = te_pa_gen_pv_rva_blk }
+			save_scope_value_as = { name = te_pa_r_pv_rco_now value = te_pa_gen_pv_has_rco }
+			save_scope_value_as = { name = te_pa_r_pv_rco_y_now value = te_pa_gen_pv_years_rco }
+			save_scope_value_as = { name = te_pa_r_pv_rco_up_auth_now value = te_pa_gen_pv_upk_rco_auth }
+			save_scope_value_as = { name = te_pa_r_pv_rco_rg_now value = te_pa_gen_pv_rvg_rco }
+			save_scope_value_as = { name = te_pa_r_pv_rco_rf_now value = te_pa_gen_pv_rvf_rco }
+			save_scope_value_as = { name = te_pa_r_pv_rco_ra_now value = te_pa_gen_pv_rva_rco }
+			save_scope_value_as = { name = te_pa_r_pv_veto_now value = te_pa_gen_pv_has_veto }
+			save_scope_value_as = { name = te_pa_r_pv_veto_y_now value = te_pa_gen_pv_years_veto }
+			save_scope_value_as = { name = te_pa_r_pv_veto_up_auth_now value = te_pa_gen_pv_upk_veto_auth }
+			save_scope_value_as = { name = te_pa_r_pv_veto_rg_now value = te_pa_gen_pv_rvg_veto }
+			save_scope_value_as = { name = te_pa_r_pv_veto_rf_now value = te_pa_gen_pv_rvf_veto }
+			save_scope_value_as = { name = te_pa_r_pv_veto_ra_now value = te_pa_gen_pv_rva_veto }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_now value = te_pa_gen_pv_has_lpc }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_y_now value = te_pa_gen_pv_years_lpc }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_up_auth_now value = te_pa_gen_pv_upk_lpc_auth }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_rg_now value = te_pa_gen_pv_rvg_lpc }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_rf_now value = te_pa_gen_pv_rvf_lpc }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_ra_now value = te_pa_gen_pv_rva_lpc }
+		}
+		else = {
+			save_scope_value_as = { name = te_pa_r_pv_fis_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_fis_y_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_fis_up_auth_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_fis_rg_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_fis_rf_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_fis_ra_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_blk_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_blk_y_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_blk_up_exp_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_blk_rg_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_blk_rf_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_blk_ra_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_rco_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_rco_y_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_rco_up_auth_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_rco_rg_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_rco_rf_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_rco_ra_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_veto_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_veto_y_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_veto_up_auth_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_veto_rg_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_veto_rf_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_veto_ra_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_y_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_up_auth_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_rg_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_rf_now value = 0 }
+			save_scope_value_as = { name = te_pa_r_pv_lpc_ra_now value = 0 }
+		}
 	}
 	set_variable = { name = te_pa_r_pv_e value = scope:te_pa_r_pv_e_now }
 	set_variable = { name = te_pa_r_pv_b value = scope:te_pa_r_pv_b_now }
@@ -132833,4 +132975,34 @@ te_pa_gen_pv_row_copy = {
 	set_variable = { name = te_pa_r_pv_neu_neg value = scope:te_pa_r_pv_neu_neg_now }
 	set_variable = { name = te_pa_r_pv_ban value = scope:te_pa_r_pv_ban_now }
 	set_variable = { name = te_pa_r_pv_ban_y value = scope:te_pa_r_pv_ban_y_now }
+	set_variable = { name = te_pa_r_pv_fis value = scope:te_pa_r_pv_fis_now }
+	set_variable = { name = te_pa_r_pv_fis_y value = scope:te_pa_r_pv_fis_y_now }
+	set_variable = { name = te_pa_r_pv_fis_up_auth value = scope:te_pa_r_pv_fis_up_auth_now }
+	set_variable = { name = te_pa_r_pv_fis_rg value = scope:te_pa_r_pv_fis_rg_now }
+	set_variable = { name = te_pa_r_pv_fis_rf value = scope:te_pa_r_pv_fis_rf_now }
+	set_variable = { name = te_pa_r_pv_fis_ra value = scope:te_pa_r_pv_fis_ra_now }
+	set_variable = { name = te_pa_r_pv_blk value = scope:te_pa_r_pv_blk_now }
+	set_variable = { name = te_pa_r_pv_blk_y value = scope:te_pa_r_pv_blk_y_now }
+	set_variable = { name = te_pa_r_pv_blk_up_exp value = scope:te_pa_r_pv_blk_up_exp_now }
+	set_variable = { name = te_pa_r_pv_blk_rg value = scope:te_pa_r_pv_blk_rg_now }
+	set_variable = { name = te_pa_r_pv_blk_rf value = scope:te_pa_r_pv_blk_rf_now }
+	set_variable = { name = te_pa_r_pv_blk_ra value = scope:te_pa_r_pv_blk_ra_now }
+	set_variable = { name = te_pa_r_pv_rco value = scope:te_pa_r_pv_rco_now }
+	set_variable = { name = te_pa_r_pv_rco_y value = scope:te_pa_r_pv_rco_y_now }
+	set_variable = { name = te_pa_r_pv_rco_up_auth value = scope:te_pa_r_pv_rco_up_auth_now }
+	set_variable = { name = te_pa_r_pv_rco_rg value = scope:te_pa_r_pv_rco_rg_now }
+	set_variable = { name = te_pa_r_pv_rco_rf value = scope:te_pa_r_pv_rco_rf_now }
+	set_variable = { name = te_pa_r_pv_rco_ra value = scope:te_pa_r_pv_rco_ra_now }
+	set_variable = { name = te_pa_r_pv_veto value = scope:te_pa_r_pv_veto_now }
+	set_variable = { name = te_pa_r_pv_veto_y value = scope:te_pa_r_pv_veto_y_now }
+	set_variable = { name = te_pa_r_pv_veto_up_auth value = scope:te_pa_r_pv_veto_up_auth_now }
+	set_variable = { name = te_pa_r_pv_veto_rg value = scope:te_pa_r_pv_veto_rg_now }
+	set_variable = { name = te_pa_r_pv_veto_rf value = scope:te_pa_r_pv_veto_rf_now }
+	set_variable = { name = te_pa_r_pv_veto_ra value = scope:te_pa_r_pv_veto_ra_now }
+	set_variable = { name = te_pa_r_pv_lpc value = scope:te_pa_r_pv_lpc_now }
+	set_variable = { name = te_pa_r_pv_lpc_y value = scope:te_pa_r_pv_lpc_y_now }
+	set_variable = { name = te_pa_r_pv_lpc_up_auth value = scope:te_pa_r_pv_lpc_up_auth_now }
+	set_variable = { name = te_pa_r_pv_lpc_rg value = scope:te_pa_r_pv_lpc_rg_now }
+	set_variable = { name = te_pa_r_pv_lpc_rf value = scope:te_pa_r_pv_lpc_rf_now }
+	set_variable = { name = te_pa_r_pv_lpc_ra value = scope:te_pa_r_pv_lpc_ra_now }
 }

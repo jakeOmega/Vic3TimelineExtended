@@ -506,7 +506,9 @@ MA_MONTH_STAMPS: tuple = (
 # one place they move. Every stamp of a container grant (PvGrant kind "ca") belongs here, as an organization's belong to
 # MA_MONTH_STAMPS. Phase 2's and Phase 3's types add theirs. Phase 2's Regional Blocs (slice c2, te_rb_triggers.txt):
 # a bloc's Non-Compliance, fiscal compact and last audit.
-CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m")
+CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
+                          # a bloc's grants (PV_GRANTS kind "bloc"): each its month and its Favor's month
+                          *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc") for s in ("", "_fv_month")))
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -2475,8 +2477,9 @@ RESOURCE_GROUPS = ("bg_agriculture", "bg_extraction", "bg_plantations", "bg_ranc
 @dataclass(frozen=True)
 class PvGrant:
     id: str             # the short token: te_pa_pv_<id> for a new grant's variable, its loc and its values
-    kind: str           # "firm" (a company's variable), "org" (an organization's, on its movement) or "ca" (a
-    #                     container actor's, on its script container: the container host's Phase 2 and 3 types)
+    kind: str           # "firm" (a company's variable), "org" (an organization's, on its movement), "ca" (a
+    #                     container actor's of any type, on its script container) or "bloc" (a Regional Bloc's, a
+    #                     container actor of type 2: Phase 2)
     side: str           # "privilege" or "liability"
     var: str            # the variable that holds it, the month it began
     weight: int         # its size, read by Entrenchment (a privilege) or Burden (a coerced liability): 1 or 2
@@ -2708,6 +2711,34 @@ PV_GRANTS: tuple = (
     PvGrant("ban", "org", "liability", "te_pa_org_banned", 2, modes=("coerced",),
             names=("te_pa_pv_name_ban",) * 3,
             why="Ban It (§ 4.4): Lift the Ban keeps its Favor once in ten years"),
+    # Phase 2's Regional Blocs (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md, slice c3a): a bloc's
+    # privileges, on its script container (te_rb_effects.txt § Grants). Each answers one of its aims (te_rb_aim 1-4), so
+    # while it holds that aim adds no Leverage, and raises a holding's ceiling. A bloc has no interest group of its own,
+    # so revoking one costs no approval. A unitary country's provincial lobby may hold only the Regional Veto (the
+    # Caucus's grant: the owner, 2026-12-10).
+    PvGrant("fis", "bloc", "privilege", "te_pa_pv_fis", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            names=("te_pa_pv_name_fis_1", "te_pa_pv_name_fis_2", "te_pa_pv_name_fis_3"),
+            why="Fiscal Autonomy: its states keep more of what they raise. Their tax capacity -10%, its Fiscal Share aim "
+                "met, its Regional Administration's ceiling +15"),
+    PvGrant("blk", "bloc", "privilege", "te_pa_pv_blk", 1, upkeep=(("exp", "te_pa_pv_blk_week_value"),),
+            revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_blk_1", "te_pa_pv_name_blk_2", "te_pa_pv_name_blk_3"),
+            why="Block Grants: the treasury pays the region a share of its own output each year (a hundredth of its "
+                "states' GDP), its Regional Development aim met, its Development Board's ceiling +20"),
+    PvGrant("rco", "bloc", "privilege", "te_pa_pv_rco", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_rco_1", "te_pa_pv_name_rco_2", "te_pa_pv_name_rco_3"),
+            why="Regulatory Carve-Out: the region opts out of the national law it most dislikes. Its Policy Alignment "
+                "aim met, its Regional Administration's ceiling +10"),
+    PvGrant("veto", "bloc", "privilege", "te_pa_pv_veto", 2, upkeep=(("auth", 75),), revoke=(3, -30, 0),
+            pays_favor=True,
+            names=("te_pa_pv_name_veto_1", "te_pa_pv_name_veto_2", "te_pa_pv_name_veto_3"),
+            why="Upper-House / Regional Veto: the region's seats can stop a national law. Its Jurisdictional Autonomy "
+                "aim met, its Regional Caucus's ceiling +20, Leverage +10; the one grant a unitary country's lobby "
+                "may hold"),
+    PvGrant("lpc", "bloc", "privilege", "te_pa_pv_lpc", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_lpc_1", "te_pa_pv_name_lpc_2", "te_pa_pv_name_lpc_3"),
+            why="Local Police Control: the region's own police keep order in its states. Its State Guard's ceiling "
+                "+20 and its calm half again as strong; Phase 3's criminal networks read it"),
 )
 # The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
 # page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
@@ -2877,6 +2908,27 @@ PV_PICKER: tuple = (
            (("imp", "te_pa_osa_ban_sgui", "te_pa_osa_ban_btn", "te_pa_osa_ban_btn_tt"),
             ("lift", "te_pa_osa_lift_sgui", "te_pa_osa_lift_btn", "te_pa_osa_lift_btn_tt")),
            now_rows=(("now", True),), year_rows=(("under", True), ("mil", False), ("dues", False)), imp_appr=False),
+    # a bloc's (slice c3a)
+    PvPick("fis", _ICONS + "private_actors_icons/pv_fis.dds",
+           (("grant", "te_rb_pv_fis_grant_sgui", "te_rb_pv_fis_grant_btn", "te_rb_pv_fis_grant_btn_tt"),
+            ("revoke", "te_rb_pv_fis_revoke_sgui", "te_rb_pv_fis_revoke_btn", "te_rb_pv_fis_revoke_btn_tt")),
+           year_rows=(("tax", True), ("aim", False), ("ceil", False))),
+    PvPick("blk", _ICONS + "private_actors_icons/pv_blk.dds",
+           (("grant", "te_rb_pv_blk_grant_sgui", "te_rb_pv_blk_grant_btn", "te_rb_pv_blk_grant_btn_tt"),
+            ("revoke", "te_rb_pv_blk_revoke_sgui", "te_rb_pv_blk_revoke_btn", "te_rb_pv_blk_revoke_btn_tt")),
+           year_rows=(("aim", False), ("ceil", False))),
+    PvPick("rco", _ICONS + "private_actors_icons/pv_rco.dds",
+           (("grant", "te_rb_pv_rco_grant_sgui", "te_rb_pv_rco_grant_btn", "te_rb_pv_rco_grant_btn_tt"),
+            ("revoke", "te_rb_pv_rco_revoke_sgui", "te_rb_pv_rco_revoke_btn", "te_rb_pv_rco_revoke_btn_tt")),
+           year_rows=(("aim", False), ("ceil", False))),
+    PvPick("veto", _ICONS + "private_actors_icons/pv_veto.dds",
+           (("grant", "te_rb_pv_veto_grant_sgui", "te_rb_pv_veto_grant_btn", "te_rb_pv_veto_grant_btn_tt"),
+            ("revoke", "te_rb_pv_veto_revoke_sgui", "te_rb_pv_veto_revoke_btn", "te_rb_pv_veto_revoke_btn_tt")),
+           year_rows=(("aim", False), ("ceil", False), ("lev", True))),
+    PvPick("lpc", _ICONS + "private_actors_icons/pv_lpc.dds",
+           (("grant", "te_rb_pv_lpc_grant_sgui", "te_rb_pv_lpc_grant_btn", "te_rb_pv_lpc_grant_btn_tt"),
+            ("revoke", "te_rb_pv_lpc_revoke_sgui", "te_rb_pv_lpc_revoke_btn", "te_rb_pv_lpc_revoke_btn_tt")),
+           year_rows=(("ceil", False), ("calm", True))),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.

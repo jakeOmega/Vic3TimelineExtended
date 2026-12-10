@@ -5958,3 +5958,18 @@ soak.
 1080. **The AI.** In an observer run, AI governments enforce against Non-Compliance when they have the authority and
       offer compacts to blocs of Leverage 60; no AI country's authority goes negative over a century.
 
+### Phase 2 (c3a): a bloc's privileges (items 1081 to 1085; 2026-12-10)
+
+Slice (c3a) (`private_actors.md` § Regional Blocs, "Privileges"). Sizes are first guesses until the soak.
+
+1081. **The picker.** On one of the player's own blocs, the page's Privileges section lists none; the grant picker's
+      bloc popup offers all five under a federal law, and only the Regional Veto under a unitary one, the others
+      grayed with the reason on hover.
+1082. **Granting.** Granting Fiscal Autonomy costs authority as the tooltip says, the ledger records it, its states
+      list "Regional Fiscal Autonomy" within a month, and its Regional Administration's ceiling rises by 15.
+1083. **The aim.** A bloc pressing for a fiscal share loses its aim's Leverage line once granted Fiscal Autonomy.
+1084. **Revoking and lapsing.** Revoking costs Grievance and Favor as shown. Switching to a unitary law makes every
+      privilege but the Veto lapse at the bloc's next turn, each with a ledger line.
+1085. **The AI.** In an observer run, AI governments grant blocs of Leverage 40 the privilege their aim names, no more
+      than once in ten years a bloc, and never past the Entitled line.
+

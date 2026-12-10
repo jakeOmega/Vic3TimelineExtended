@@ -106,7 +106,7 @@ class TableTest(unittest.TestCase):
         self.assertEqual(list(grants), ["charter", "champ", "seat", "proc", "rsg", "ext", "tax", "llc", "ovs", "gold",
                                         "ip", "levy", "scr", "util", "lcd", "pol", "recog", "pat", "media", "excl",
                                         "fund", "dep", "adm", "rsv", "ovo", "thr", "pob", "asm", "frz", "inj", "neu",
-                                        "ban"])
+                                        "ban", "fis", "blk", "rco", "veto", "lpc"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
@@ -140,6 +140,12 @@ class TableTest(unittest.TestCase):
             "inj": ("org", "liability", "te_pa_pv_inj"),
             "neu": ("org", "liability", "te_pa_pv_neu"),
             "ban": ("org", "liability", "te_pa_org_banned"),
+            # a Regional Bloc's (Phase 2, slice c3a)
+            "fis": ("bloc", "privilege", "te_pa_pv_fis"),
+            "blk": ("bloc", "privilege", "te_pa_pv_blk"),
+            "rco": ("bloc", "privilege", "te_pa_pv_rco"),
+            "veto": ("bloc", "privilege", "te_pa_pv_veto"),
+            "lpc": ("bloc", "privilege", "te_pa_pv_lpc"),
         })
         pv_values = values(PV_VALUES)
         for g in cfg.PV_GRANTS:
@@ -262,11 +268,13 @@ class GeneratedTest(unittest.TestCase):
                 else:
                     self.assertIn(f"has_variable = {g.var} }} add = {g.weight}", burden)
                     self.assertNotIn(g.var, priv)
-        # each kind's grants in its own branch: a firm's under te_pa_is_ma = no, an organization's under yes
-        firm, org = entr.split("else_if")
+        # each kind's grants in its own branch: a firm's under te_pa_is_ma = no, an organization's under yes, a
+        # Regional Bloc's under te_rb_is_bloc (Phase 2), in PV_KINDS' order
+        branches = dict(zip(("firm", "org", "bloc"), entr.split("else_if")))
+        self.assertIn("te_rb_is_bloc = yes", branches["bloc"])
         for g in cfg.PV_GRANTS:
             if g.side == "privilege":
-                self.assertIn(f"te_pa_gen_pv_part_{g.id}", firm if g.kind == "firm" else org)
+                self.assertIn(f"te_pa_gen_pv_part_{g.id}", branches[g.kind])
 
     def test_the_rows_copy_every_grant(self):
         copy = flat(block(GEN_EFFECTS, "te_pa_gen_pv_row_copy"))
@@ -292,7 +300,7 @@ class GeneratedTest(unittest.TestCase):
         def grants(fields):
             return {grant_of[re.match(rf"te_pa_r_pv_({ids})(?:_|$)", f).group(1)].id for f in fields}
 
-        gates = {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes"}
+        gates = {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes", "bloc": "te_rb_is_bloc = yes"}
         rest = copy
         for kind, gate in gates.items():
             with self.subTest(kind=kind):
@@ -312,13 +320,17 @@ class StorageTest(unittest.TestCase):
     def test_each_grant_is_stamped_with_its_month(self):
         stamped = set()
         for path in [*(ROOT / "common/scripted_effects").glob("te_pa_*.txt"),
-                     *(ROOT / "common/scripted_guis").glob("te_pa_*.txt")]:
+                     *(ROOT / "common/scripted_guis").glob("te_pa_*.txt"),
+                     *(ROOT / "common/scripted_effects").glob("te_rb_*.txt"),
+                     *(ROOT / "common/scripted_guis").glob("te_rb_*.txt")]:
             src = no_comments(path.read_text(encoding="utf-8-sig"))
             stamped |= set(re.findall(r"name = (\w+) value = te_history_month_index", src))
             # package 2's grants are stamped by the shared te_pa_pv_grant_set = { VAR VERB }
             stamped |= set(re.findall(r"te_pa_pv_grant_set = \{ VAR = (\w+) ", src))
             # package 3's liabilities by te_pa_pv_impose_neg or _coerced = { ID VAR VERB } (te_pa_pv_liab_set)
             stamped |= set(re.findall(r"te_pa_pv_impose_(?:neg|coerced) = \{ ID = \w+ VAR = (\w+) ", src))
+            # a Regional Bloc's (Phase 2) by te_rb_pv_cmd_grant or te_rb_pv_grant_set = { ID VAR VERB }
+            stamped |= set(re.findall(r"te_rb_pv_(?:cmd_grant|grant_set) = \{ ID = \w+ VAR = (\w+) ", src))
         self.assertIn("set_variable = { name = $VAR$ value = te_history_month_index }",
                       flat(block(PV_EFFECTS, "te_pa_pv_grant_set")))
         for g in cfg.PV_GRANTS:
@@ -704,6 +716,8 @@ class SurfacesTest(unittest.TestCase):
         "asm": ("te_pa_pv_asm_imp_set_tt",), "frz": ("te_pa_pv_frz_imp_set_tt",),
         "inj": ("te_pa_pv_inj_neg_set_tt", "te_pa_pv_inj_imp_set_tt"),
         "neu": ("te_pa_pv_neu_neg_set_tt", "te_pa_pv_neu_imp_set_tt"), "ban": ("te_pa_osa_ban_does_tt",),
+        # a Regional Bloc's (Phase 2, slice c3a)
+        **{g: (f"te_rb_pv_{g}_set_tt", f"te_rb_pv_{g}_grant_does_tt") for g in ("fis", "blk", "rco", "veto", "lpc")},
     }
 
     def test_every_grant_button_says_what_it_grants(self):
@@ -731,7 +745,12 @@ class SurfacesTest(unittest.TestCase):
                 self.assertRegex(loc, rf"(?m)^ {concept}:0 \"[A-Z]")
                 desc = re.search(rf"(?m)^ {concept}_desc:0 \"(.*)\"", loc)
                 self.assertIsNotNone(desc)
-                self.assertIn(f"[concept_te_pa_pv_{g.side}] of weight {g.weight}", desc.group(1))
+                if g.kind == "bloc":
+                    # a bloc's states the side unlinked: the frame's concept of a privilege names firms, which a
+                    # container actor's text may not reach (test_pa_actor_reach.py, TextTest)
+                    self.assertIn(f"A {g.side} of weight {g.weight}", desc.group(1))
+                else:
+                    self.assertIn(f"[concept_te_pa_pv_{g.side}] of weight {g.weight}", desc.group(1))
                 for key in self.GRANT_LINES[g.id]:
                     line = re.search(rf"(?m)^ {key}:0 \"(.*)\"", loc)
                     self.assertIsNotNone(line, key)
@@ -1841,7 +1860,8 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
 
     # a contract weighs 1 since the owner's ruling of 2026-12-08 (2 until then), so it pays 10
     PAYS = {"champ": 20, "seat": 10, "proc": 10, "rsg": 10, "ext": 20, "tax": 10, "llc": 10, "pat": 10, "media": 10,
-            "excl": 20, "fund": 10, "dep": 20, "adm": 20, "rsv": 20}
+            "excl": 20, "fund": 10, "dep": 20, "adm": 20, "rsv": 20,
+            "fis": 20, "blk": 10, "rco": 10, "veto": 20, "lpc": 10}
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_the_paying_privileges_pay_weight_times_ten(self):
@@ -1910,7 +1930,9 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         loc = text(self.MISC_LOC)
         for gid in self.PAYS:
             with self.subTest(grant=gid):
-                line = re.search(rf"(?m)^ te_pa_pv_{gid}_grant_does_tt:0 \"(.*)\"$", loc).group(1)
+                # a Regional Bloc's buttons are te_rb_pv_<id>_* (Phase 2)
+                pre = "te_rb_pv" if gid in ("fis", "blk", "rco", "veto", "lpc") else "te_pa_pv"
+                line = re.search(rf"(?m)^ {pre}_{gid}_grant_does_tt:0 \"(.*)\"$", loc).group(1)
                 self.assertIn(f"ScriptValue('te_pa_gen_pv_gfv_{gid}')", line)
                 self.assertIn("ScriptValue('te_pa_favor_again_years')", line)
                 if gid in ("pat", "media"):
@@ -2000,7 +2022,8 @@ class PickerTableTest(unittest.TestCase):
                     self.assertEqual(roles, ["imp", "lift"])
 
     def test_each_pick_names_existing_sguis_and_keys(self):
-        sguis = set(re.findall(r"(?m)^(te_pa_\w+_sgui) = \{", text(SGUIS) + text("common/scripted_guis/te_pa_osa_sguis.txt")))
+        sguis = set(re.findall(r"(?m)^(te_(?:pa|rb)_\w+_sgui) = \{", text(SGUIS) + text("common/scripted_guis/te_pa_osa_sguis.txt")
+                               + text("common/scripted_guis/te_rb_sguis.txt")))
         loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
         for pick in cfg.PV_PICKER:
             for role, sgui, label, tip in pick.actions:

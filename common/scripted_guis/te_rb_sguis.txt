@@ -96,3 +96,129 @@ te_rb_sa_enforce_sgui = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Slice c3a: a bloc's privileges, on the grant picker's popup (gui/te_pa_grants_generated.gui, te_pa_pv_popup_bloc):
+# grant (830 + i) and revoke (835 + i), i by fis, blk, rco, veto, lpc. The effect's does line comes first, then what
+# te_rb_pv_cmd_grant or te_rb_pv_cmd_revoke writes (the grant's set line, or the revocation's cost).
+# ---------------------------------------------------------------------------
+
+te_rb_pv_fis_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_fis_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_fis_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = fis VAR = te_pa_pv_fis VERB = 830 }
+	}
+}
+
+te_rb_pv_fis_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unfis_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_fis_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = fis VAR = te_pa_pv_fis VERB = 835 }
+	}
+}
+
+te_rb_pv_blk_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_blk_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_blk_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = blk VAR = te_pa_pv_blk VERB = 831 }
+	}
+}
+
+te_rb_pv_blk_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unblk_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_blk_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = blk VAR = te_pa_pv_blk VERB = 836 }
+	}
+}
+
+te_rb_pv_rco_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_rco_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_rco_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = rco VAR = te_pa_pv_rco VERB = 832 }
+	}
+}
+
+te_rb_pv_rco_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unrco_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_rco_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = rco VAR = te_pa_pv_rco VERB = 837 }
+	}
+}
+
+te_rb_pv_veto_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_veto_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_veto_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = veto VAR = te_pa_pv_veto VERB = 833 }
+	}
+}
+
+te_rb_pv_veto_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unveto_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_veto_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = veto VAR = te_pa_pv_veto VERB = 838 }
+	}
+}
+
+te_rb_pv_lpc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_lpc_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_lpc_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = lpc VAR = te_pa_pv_lpc VERB = 834 }
+	}
+}
+
+te_rb_pv_lpc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unlpc_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_lpc_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = lpc VAR = te_pa_pv_lpc VERB = 839 }
+	}
+}

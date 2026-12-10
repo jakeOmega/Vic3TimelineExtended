@@ -1912,6 +1912,26 @@ page you can set its posture and act:
 - **Enforce Federal Law** ends a Non-Compliance at once, at 100 authority for a
   year (up to 175 against a strong State Guard) and 2 Grievance.
 
+**A bloc's privileges.** You can grant your own blocs privileges from the grant
+picker, as you would a firm, at an authority cost each month (Block Grants is
+paid in money instead):
+
+- **Fiscal Autonomy** (weight 2): its states collect 10% less tax, and its
+  Regional Administration can grow larger.
+- **Block Grants** (weight 1): the treasury pays it 1% of its states' GDP a
+  year, and its Development Board can grow larger.
+- **Regulatory Carve-Out** (weight 1): its Regional Administration can grow
+  larger.
+- **Regional Veto** (weight 2): its Caucus can grow larger, and its Leverage
+  rises by 10.
+- **Local Police Control** (weight 1): its State Guard can grow larger and
+  calms its states more.
+
+A privilege that answers the bloc's aim stops that aim from adding Leverage, but
+every point of Entrenchment adds 4. Under a unitary law a provincial lobby can
+hold only the Regional Veto, and its other privileges lapse. Revoking one costs
+Grievance and Favor.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

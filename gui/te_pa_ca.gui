@@ -398,7 +398,41 @@ types te_pa_ca_types
 			margin_top = 54
 			minimumsize = { 480 -1 }
 
+			te_pa_ca_page_rb_grants = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 			te_pa_ca_page_recent = {}
+		}
+	}
+
+	### A Regional Bloc's privileges (Phase 2, slice c3a; the privileges spec
+	### § 11): its Entrenchment and Burden, the Entitled line once its
+	### privileges reach te_pa_pv_line (te_pa_r_rb_ent), then its grants as a
+	### grid (te_pa_pv_grid_bloc, generated), each tile opening the picker's
+	### popup on it (te_pa_pv_popup_bloc, te_pa_grants.gui).
+	type te_pa_ca_page_rb_grants = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_pv_card_sub"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_rb_pv_card_eb_tt"
+			text = "te_rb_pv_card_eb"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_ent'), '(CFixedPoint)0' )]"
+			tooltip = "te_rb_pv_card_om_tt"
+			text = "te_pa_pv_card_om"
+		}
+		te_pa_pv_grid_bloc = {}
+		te_pa_note = {
+			using = te_own_country_only
+			text = "te_pa_pvg_card_hint"
 		}
 	}
 

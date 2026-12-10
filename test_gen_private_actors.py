@@ -1704,7 +1704,10 @@ class AuditsTest(unittest.TestCase):
               "common/script_values/te_pa_actions_values.txt",
               # Phase 2's Regional Blocs (slice c2): where a bloc's own month stamps are set, which the generated
               # te_pa_gen_ca_stamps_shift moves (private_actors_config.CA_MONTH_STAMPS)
-              "common/scripted_effects/te_rb_effects.txt")
+              "common/scripted_effects/te_rb_effects.txt",
+              # (slice c3a) a bloc's grant kind's gate (te_rb_is_bloc) and the buttons that set its grants' months
+              "common/scripted_triggers/te_rb_triggers.txt",
+              "common/scripted_guis/te_rb_sguis.txt")
 
     @classmethod
     def setUpClass(cls):

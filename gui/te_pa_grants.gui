@@ -478,6 +478,23 @@ types te_pa_grant_types
 						}
 					}
 				}
+				### a Regional Bloc's (Phase 2, slice c3a): its row on te_pa_ca_rows, focused by its name as its page is
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') ) )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_pv_popup_bloc = {}
+						}
+					}
+				}
 			}
 		}
 		blockoverride "popup_footer" {
