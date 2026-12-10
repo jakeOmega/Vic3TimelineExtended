@@ -183,6 +183,9 @@ class Tab:
                   Introduce, Discard and Review: te_systems_window_tax_footer).
                   National Info's mount for the player's own country draws
                   them below the body; the mount for another country never.
+    name_min      the smallest size vanilla's tab text may shrink the name to,
+                  where not its own 12: a long one-word name on a six-slot
+                  strip (Demographics, owner 2026-12-10)
     ni_open       the scripted GUI National Info opens the tab on for another
                   country, where the tab's own gate would tell what the world
                   can't see (Nuclear: before the world's first warhead only a
@@ -207,6 +210,7 @@ class Tab:
     readout: Readout | None = None
     footer: tuple[str, ...] = ()
     ni_open: str | None = None
+    name_min: int | None = None
 
 
 def _system(key: str, body: str, layout: str, row: int = 1, **kw) -> Tab:
@@ -325,6 +329,9 @@ TABS: list[Tab] = [
             "te_pops_demog_tab_sgui", "te_pops_demog_tab_unlock_sgui", locked="te_pops_tab_demog_locked_tt",
             open_=and_(shown("te_pops_demog_tab_sgui"), valid("te_pops_demog_tab_unlock_sgui")),
             wide="te_demog_browser_sections",
+            # one word too long for a six-slot tab at vanilla's smallest, 12, since National
+            # Politics made the strip six (owner, 2026-12-10): it may shrink to 10
+            name_min=10,
             public=True),
     _mirror("cultural_hegemony", 3, "te_society_tab_ch_tt", "te_ch_tab_body", "te_ch_tab_layout",
             "te_society_ch_tab_sgui", "te_society_ch_tab_unlock_sgui", wide="te_ch_wide_sections",
@@ -336,6 +343,13 @@ TABS: list[Tab] = [
             public=True, ni_open="te_ni_nuclear_tab_sgui"),
     _mirror("covert_warfare", 3, "te_military_tab_covert_tt", "te_covert_tab_body", "te_covert_tab_layout",
             "te_military_covert_tab_sgui", "te_military_covert_tab_unlock_sgui", wide="te_covert_wide_sections"),
+    # The Politics panel's tab (gui/politics_panel.gui; spec 2026-12-09-pa-subnational-criminal-corruption
+    # § 2.4), the third strip's sixth (owner, 2026-12-10, over a fourth strip of its own): the country's
+    # national political systems, a card each. No journal entry and no game rule behind it, so always open
+    # and on the strip, as Nation and Budget Breakdown.
+    Tab("national_politics", 3, label="te_window_tab_national_politics", tooltip="te_window_tab_national_politics_tt",
+        body="te_national_politics_tab_body", layout="te_np_tab_layout", wide="te_np_wide_sections",
+        public=True),
 ]
 
 # The Space Race's eight entries, in je_space_race.txt's order. Each has its
@@ -425,9 +439,10 @@ def _tooltip(tab: Tab, root: str = PLAYER_ROOT) -> str:
 TAB_NAME_SIZE = 14
 
 
-def _name(label: str) -> tuple[str, str]:
+def _name(label: str, name_min: int | None = None) -> tuple[str, ...]:
     """A slot's name, the lines of both its "button" and its "button_selected" block."""
-    return f'text = "{label}"', f"fontsize = {TAB_NAME_SIZE}"
+    lines = (f'text = "{label}"', f"fontsize = {TAB_NAME_SIZE}")
+    return lines + ((f"fontsize_min = {name_min}",) if name_min else ())
 
 
 def _slot(slot: str, tab: Tab, root: str = PLAYER_ROOT, stored_key: str = STORED,
@@ -439,12 +454,12 @@ def _slot(slot: str, tab: Tab, root: str = PLAYER_ROOT, stored_key: str = STORED
         return [f'blockoverride "{slot}_{name}" {{'] + [f"\t{ln}" for ln in lines] + ["}"]
     click = [] if tab.open_ is None else [f'enabled = "[{enabled or rooted(tab.open_, root)}]"']
     click.append(f"onclick = \"[GetVariableSystem.Set('{stored_key}', '{tab.key}')]\"")
-    return (override("button", *_name(tab.label))
+    return (override("button", *_name(tab.label, tab.name_min))
             + override("button_tooltip", tooltip or _tooltip(tab, root))
             + override("button_click", *click)
             + override("button_visibility", f"using = {prefix}_{tab.key}_selected")
             + override("button_visibility_checked", f"using = {prefix}_{tab.key}_unselected")
-            + override("button_selected", *_name(tab.label)))
+            + override("button_selected", *_name(tab.label, tab.name_min)))
 
 
 # The wide frame's strips keep the narrow slot width: 540, the Census
@@ -970,7 +985,7 @@ NI_FALLBACK = "pops"
 NI_PREFIX = "te_ni"
 # The window's tabs in their order (spec § 6.2): Pops, then the systems, five
 # a strip. A public tab not listed here fails _validate_ni.
-NI_ORDER = ["pops", "demographics", "nation", "banking", "tax_code",
+NI_ORDER = ["pops", "demographics", "nation", "national_politics", "banking", "tax_code",
             "grand_monuments", "colonial_empire", "seabed", "cultural_hegemony", "space_race",
             "nuclear_weapons", "power_grids", "private_actors"]
 NI_PER_STRIP = len(SLOTS)

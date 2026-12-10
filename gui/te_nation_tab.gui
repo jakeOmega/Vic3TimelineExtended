@@ -398,9 +398,9 @@ types te_nation_widget_types
 	}
 
 	### ----------------------------------------------------------------------
-	### GOVERNANCE: Legislative Override Capacity, Judicial Independence, the
-	### Algorithmic Mandate, and the type rows (authority and bureaucracy,
-	### legitimacy and laws, interest groups).
+	### GOVERNANCE: Legislative Override Capacity, the Algorithmic Mandate,
+	### and the type rows (authority and bureaucracy, legitimacy and laws,
+	### interest groups).
 	### ----------------------------------------------------------------------
 	type te_nation_section_governance = flowcontainer {
 		direction = vertical
@@ -479,46 +479,10 @@ types te_nation_widget_types
 				text = "te_nation_override_short"
 			}
 
-			### Judicial Independence (the Judiciary, spec § 2.2 / § 7 phase 3),
-			### once the score is seeded (the first monthly pulse): the score heading
-			### for its ceiling, the ceiling's sources (the court law's line, and the
-			### paper court's under a government that can ignore its courts), and
-			### the courts' own modifiers under it.
-			flowcontainer = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_judiciary_on'), '(CFixedPoint)0' )]"
-				direction = vertical
-				ignoreinvisible = yes
-				margin_top = 6
-				spacing = 4
-
-				### No hover of its own: the label's concept says how the score
-				### moves, and the ceiling's line sits under the bar (2026-10-27
-				### audit, NAT-4).
-				te_nation_row = {
-					text = "te_nation_jud_row"
-				}
-				te_nation_target_bar = {
-					blockoverride "high" {
-						value = "[FixedPointToFloat( Max_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_display'), Country.MakeScope.ScriptValue('te_jud_ceiling') ) )]"
-					}
-					blockoverride "low" {
-						value = "[FixedPointToFloat( Min_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_display'), Country.MakeScope.ScriptValue('te_jud_ceiling') ) )]"
-					}
-				}
-				te_nation_row = {
-					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_jud_paper'), '(CFixedPoint)0' ) )]"
-					text = "te_nation_jud_ceiling_row"
-				}
-				te_nation_row = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_jud_paper'), '(CFixedPoint)0' )]"
-					text = "te_nation_jud_ceiling_paper_row"
-				}
-				te_nation_list = {
-					blockoverride "filter" {
-						using = te_nation_row_judicial_independence
-					}
-				}
-			}
+			### Judicial Independence moved to the National Politics tab
+			### (gui/te_national_politics_tab.gui; spec 2026-12-09-pa-subnational-
+			### criminal-corruption § 2.4): the overview keeps its box, whose
+			### hover points there.
 
 			### The Algorithmic Mandate, under Algorithmic Governance only.
 			flowcontainer = {
@@ -1045,14 +1009,6 @@ types te_nation_widget_types
 		}
 		te_nation_note = {
 			text = "te_nation_how_override"
-		}
-		te_nation_subheader = {
-			blockoverride "subheader_text" {
-				text = "te_nation_how_sub_jud"
-			}
-		}
-		te_nation_note = {
-			text = "te_nation_how_jud"
 		}
 		te_nation_subheader = {
 			blockoverride "subheader_text" {
