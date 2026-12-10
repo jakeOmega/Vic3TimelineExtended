@@ -337,12 +337,15 @@ class LedgerTest(unittest.TestCase):
         host = {n: f for n, f in used.items() if n < 720}
         self.assertEqual(host, {700: {"te_pa_ca_effects.txt"}, 701: {"te_pa_ca_effects.txt"}},
                          "700-719 the host's, written only in te_pa_ca_effects.txt; 720-999 kept for Phase 2 and 3")
-        # Phase 2's Regional Blocs: slice a's 720-739, slice b's 740-759, slice c1's 760-799 and slice c2's 800-829,
-        # only in te_rb_effects.txt; 830-859 kept for slice c3, 860-999 for Phase 3
+        # Phase 2's Regional Blocs: slice a's 720-739, slice b's 740-759, slice c1's 760-799, slice c2's 800-829 and
+        # slice c3's 830-859, in te_rb_effects.txt (c3a's grant buttons pass theirs from te_rb_sguis.txt); 860-999 kept
+        # for Phase 3
         for n, files in used.items():
             if n >= 720:
-                self.assertLess(n, 830, n)
-                self.assertEqual(files, {"te_rb_effects.txt"}, n)
+                self.assertLess(n, 860, n)
+                self.assertLessEqual(files, {"te_rb_effects.txt", "te_rb_sguis.txt"}, n)
+                if n < 830:
+                    self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
         add = blocks(read(LEDGER_EFFECTS))["te_pa_ledger_add"]
@@ -403,12 +406,18 @@ class GrantKindTest(unittest.TestCase):
         saved = (cfg.PV_GRANTS, cfg.CA_MONTH_STAMPS)
         self.addCleanup(lambda: (setattr(cfg, "PV_GRANTS", saved[0]), setattr(cfg, "CA_MONTH_STAMPS", saved[1])))
         cfg.PV_GRANTS = saved[0] + (self.fake,)
-        cfg.CA_MONTH_STAMPS = (self.fake.var,) if stamps is None else stamps
+        # the fake's month beside the stamps on main (a bloc's grants' among them, which the check needs)
+        cfg.CA_MONTH_STAMPS = (self.fake.var, *saved[1]) if stamps is None else stamps
 
     def test_none_on_main(self):
         self.assertFalse([g.id for g in self.cfg.PV_GRANTS if g.kind == "ca"])
-        # Phase 2's Regional Blocs (slice c2): a bloc's own stamps, no grant's
-        self.assertEqual(self.cfg.CA_MONTH_STAMPS, ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m"))
+        # Phase 2's Regional Blocs: a bloc's own stamps (slice c2's, the AI's grant), then its grants' months and their
+        # Favor's months (slice c3a, kind "bloc")
+        bloc = [g.id for g in self.cfg.PV_GRANTS if g.kind == "bloc"]
+        self.assertEqual(bloc, ["fis", "blk", "rco", "veto", "lpc"])
+        self.assertEqual(self.cfg.CA_MONTH_STAMPS,
+                         ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
+                          *(f"te_pa_pv_{g}{s}" for g in bloc for s in ("", "_fv_month"))))
 
     def test_a_container_grant_is_read_on_a_container_alone_and_its_country_through_parent(self):
         self.with_fake()

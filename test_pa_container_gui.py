@@ -33,7 +33,7 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
-         "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions"}
+         "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') )"
@@ -189,10 +189,12 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertEqual(read - written, set())
         self.assertFalse([f for f in read if f.startswith("te_pa_r_pv_")])
         self.assertIn("te_pa_r_fv_rest", read)
-        # no grants card, the firm's, the movement's or one of its own, and no grant tile (the open button's clearing
-        # of the picker's flag, te_pa_pv_pick, as the firm's and the movement's do, draws nothing)
+        # no grants card, the firm's or the movement's, and no grant tile (the open button's clearing of the picker's
+        # flag, te_pa_pv_pick, as the firm's and the movement's do, draws nothing), but a Regional Bloc's card and its
+        # kind's grid (slice c3a)
         drawn = set(re.findall(r"\b(te_pa_\w+) = \{", self.ca_bare))
-        self.assertFalse({d for d in drawn if "grant" in d or d.startswith("te_pa_pv_")})
+        self.assertEqual({d for d in drawn if "grant" in d or d.startswith("te_pa_pv_")},
+                         {"te_pa_ca_page_rb_grants", "te_pa_pv_grid_bloc"})
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_fv_rest')", gui_type("te_pa_ca_page_currencies"))
         self.assertNotIn("te_pa_favor_rest", gui_type("te_pa_ca_page_currencies"))
 
@@ -207,9 +209,12 @@ class ContainerGuiTest(unittest.TestCase):
                                     text[m.start():m.start() + 120])
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.Set( 'te_pa_actor_focus', {FOCUS} )"), 2)
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"), 2)
-        # a firm's and a movement's key are their vanilla names: no other kind's key carries the prefix
+        # a firm's and a movement's key are their vanilla names: no other kind's key carries the prefix, but the grant
+        # picker's mount of a bloc's popup (slice c3a), which reads it in the one form
         rest = _no_comments(pa_gui()).replace(self.ca_bare, "").replace(mount, "")
-        self.assertNotIn("'te_pa_ca:'", rest)
+        popup = f"visible = \"[GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )]\""
+        self.assertEqual(rest.count(popup), 1)
+        self.assertNotIn("'te_pa_ca:'", rest.replace(popup, ""))
 
     def test_the_page_is_read_only(self):
         """Read-only but for a Regional Bloc's posture and actions (slice c2, te_pa_ca_page_rb_actions), each a

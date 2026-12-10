@@ -39,10 +39,21 @@ te_pa_ct_rbc_law_value = { value = te_rb_h_base_rbc multiply = { value = te_rb_h
 te_pa_ct_rbg_base_value = { value = te_rb_h_base_rbg }
 te_pa_ct_rbg_law_value = { value = te_rb_h_base_rbg multiply = { value = te_rb_h_law_adm subtract = 1 } }
 
-te_pa_rba_ceiling_value = { value = te_pa_ct_rba_base_value add = te_pa_ct_rba_law_value min = 0 max = 100 }
-te_pa_rbd_ceiling_value = { value = te_pa_ct_rbd_base_value add = te_pa_ct_rbd_law_value min = 0 max = 100 }
-te_pa_rbc_ceiling_value = { value = te_pa_ct_rbc_base_value add = te_pa_ct_rbc_law_value min = 0 max = 100 }
-te_pa_rbg_ceiling_value = { value = te_pa_ct_rbg_base_value add = te_pa_ct_rbg_law_value min = 0 max = 100 }
+# Slice c3a: what its privileges add (Fiscal Autonomy and a Regulatory Carve-Out to its Regional Administration, Block
+# Grants to its Development Board, the Regional Veto to its Caucus, Local Police Control to its State Guard).
+te_pa_ct_rba_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_fis } add = te_rb_pv_fis_ceil }
+	if = { limit = { has_variable = te_pa_pv_rco } add = te_rb_pv_rco_ceil }
+}
+te_pa_ct_rbd_pv_value = { value = 0 if = { limit = { has_variable = te_pa_pv_blk } add = te_rb_pv_blk_ceil } }
+te_pa_ct_rbc_pv_value = { value = 0 if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_ceil } }
+te_pa_ct_rbg_pv_value = { value = 0 if = { limit = { has_variable = te_pa_pv_lpc } add = te_rb_pv_lpc_ceil } }
+
+te_pa_rba_ceiling_value = { value = te_pa_ct_rba_base_value add = te_pa_ct_rba_law_value add = te_pa_ct_rba_pv_value min = 0 max = 100 }
+te_pa_rbd_ceiling_value = { value = te_pa_ct_rbd_base_value add = te_pa_ct_rbd_law_value add = te_pa_ct_rbd_pv_value min = 0 max = 100 }
+te_pa_rbc_ceiling_value = { value = te_pa_ct_rbc_base_value add = te_pa_ct_rbc_law_value add = te_pa_ct_rbc_pv_value min = 0 max = 100 }
+te_pa_rbg_ceiling_value = { value = te_pa_ct_rbg_base_value add = te_pa_ct_rbg_law_value add = te_pa_ct_rbg_pv_value min = 0 max = 100 }
 
 te_pa_rba_base_price = { value = te_pa_strength_base_price }
 te_pa_rbd_base_price = { value = te_pa_strength_base_price }
@@ -188,9 +199,17 @@ te_rb_lev_aim_value = {
 	multiply = te_rb_lev_aim
 	divide = 100
 	if = { limit = { te_rb_fc_on = yes } value = 0 }
+	# slice c3a: the privilege that answers the aim it holds
+	if = { limit = { te_rb_aim_granted = yes } value = 0 }
 }
 te_rb_lev_cau_value = { value = te_pa_v_rbc multiply = te_rb_lev_cau }
-# Entrenchment's term is slice c3's (its grants); 0 until then.
+# Slice c3a: its privileges' Entrenchment (te_pa_gen_pv_entr_value) at te_rb_lev_entr a point, and the Regional
+# Veto's own.
+te_rb_lev_pv_value = {
+	value = te_pa_gen_pv_entr_value
+	multiply = te_rb_lev_entr
+	if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_lev }
+}
 te_rb_lev_law_value = {
 	value = 0
 	if = { limit = { parent ?= { has_law = law_type:law_devolution } } value = te_rb_lev_devolution }
@@ -205,6 +224,7 @@ te_rb_lev_raw = {
 	if = { limit = { has_variable = te_rb_lev_aim } add = var:te_rb_lev_aim }
 	if = { limit = { has_variable = te_rb_lev_cau } add = var:te_rb_lev_cau }
 	if = { limit = { has_variable = te_rb_lev_cmp } add = var:te_rb_lev_cmp }
+	if = { limit = { has_variable = te_rb_lev_pv } add = var:te_rb_lev_pv }
 	if = { limit = { has_variable = te_rb_lev_law } add = var:te_rb_lev_law }
 }
 te_rb_lev_cap = {
@@ -249,3 +269,11 @@ te_rb_stand_after_fc = {
 	add = te_rb_fc_stand
 	max = 100
 }
+
+# ---------------------------------------------------------------------------
+# Slice c3a: the bloc's privileges
+# ---------------------------------------------------------------------------
+
+# Months since an AI government last granted the bloc a privilege (0 while unset).
+te_rb_pvai_age = { value = 0 if = { limit = { has_variable = te_pa_rb_pvai_m } value = te_history_month_index subtract = var:te_pa_rb_pvai_m } }
+te_rb_ai_pv_months = { value = te_rb_ai_pv_years multiply = 12 }

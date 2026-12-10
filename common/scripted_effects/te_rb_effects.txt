@@ -1268,6 +1268,8 @@ te_rb_state_pulse = {
 	te_pa_drop = { VAR = te_rb_grd_m }
 	te_pa_drop = { VAR = te_rb_mr }
 	te_pa_drop = { VAR = te_rb_fc }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_pv_fis_states }
+	te_pa_drop = { VAR = te_rb_fis }
 	if = {
 		limit = { te_pa_on = yes }
 		te_pa_drop = { VAR = te_rb_out_m }
@@ -1326,6 +1328,11 @@ te_rb_state_pulse = {
 			limit = { var:te_rb_fc ?= 1 }
 			add_modifier = { name = te_rb_fiscal_compact }
 		}
+		# slice c3a: Fiscal Autonomy
+		if = {
+			limit = { var:te_rb_fis ?= 1 }
+			add_modifier = { name = te_rb_pv_fis_states }
+		}
 	}
 }
 # State scope, te_rb_state_pulse (slice c1): the multipliers of its bloc's Development Board (its strength over 100)
@@ -1348,6 +1355,11 @@ te_rb_hold_slot = {
 			}
 		}
 		set_variable = { name = te_rb_grd_m value = { value = owner.var:te_rb_b$N$.var:te_pa_rbg divide = 100 } }
+		# slice c3a: Local Police Control's stronger calm
+		if = {
+			limit = { owner.var:te_rb_b$N$ ?= { has_variable = te_pa_pv_lpc } }
+			change_variable = { name = te_rb_grd_m multiply = { value = te_rb_pv_lpc_calm add = 1 } }
+		}
 	}
 	if = {
 		limit = {
@@ -1362,6 +1374,14 @@ te_rb_hold_slot = {
 			owner.var:te_rb_b$N$ ?= { te_rb_fc_on = yes }
 		}
 		set_variable = { name = te_rb_fc value = 1 }
+	}
+	# slice c3a: its bloc's Fiscal Autonomy
+	if = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			owner.var:te_rb_b$N$ ?= { has_variable = te_pa_pv_fis }
+		}
+		set_variable = { name = te_rb_fis value = 1 }
 	}
 }
 te_rb_rel_slot = {
@@ -1686,6 +1706,13 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_cau TO = te_pa_r_rb_lev_cau }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_law TO = te_pa_r_rb_lev_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_cmp TO = te_pa_r_rb_lev_cmp }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_pv TO = te_pa_r_rb_lev_pv }
+	# slice c3a: whether its privileges' Entrenchment has reached the Entitled line (te_pa_pv_line)
+	set_variable = { name = te_pa_r_rb_ent value = 0 }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_gen_pv_entr_value >= te_pa_pv_line } }
+		set_variable = { name = te_pa_r_rb_ent value = 1 }
+	}
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_held TO = te_pa_r_rb_lev_held }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim TO = te_pa_r_rb_aim }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_aim_law TO = te_pa_r_rb_aim_law }
@@ -1705,24 +1732,28 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba_st TO = te_pa_r_rba_st }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_base TO = te_pa_r_ct_rba_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_law TO = te_pa_r_ct_rba_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rba_pv TO = te_pa_r_ct_rba_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd TO = te_pa_r_rbd }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_ceil TO = te_pa_r_rbd_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_dy TO = te_pa_r_rbd_dy }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbd_st TO = te_pa_r_rbd_st }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_base TO = te_pa_r_ct_rbd_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_law TO = te_pa_r_ct_rbd_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbd_pv TO = te_pa_r_ct_rbd_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc TO = te_pa_r_rbc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_ceil TO = te_pa_r_rbc_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_dy TO = te_pa_r_rbc_dy }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbc_st TO = te_pa_r_rbc_st }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_base TO = te_pa_r_ct_rbc_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_law TO = te_pa_r_ct_rbc_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbc_pv TO = te_pa_r_ct_rbc_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg TO = te_pa_r_rbg }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_ceil TO = te_pa_r_rbg_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_dy TO = te_pa_r_rbg_dy }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rbg_st TO = te_pa_r_rbg_st }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_base TO = te_pa_r_ct_rbg_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_law TO = te_pa_r_ct_rbg_law }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_rbg_pv TO = te_pa_r_ct_rbg_pv }
 	if = {
 		limit = { has_variable_list = te_pa_r_rb_swings }
 		clear_variable_list = te_pa_r_rb_swings
@@ -1762,6 +1793,8 @@ te_rb_ca_row_copy = {
 # Container actor scope, a bloc, te_pa_ca_turn's mark (scope:te_pa_home its country), once a year: its aim.
 te_rb_turn = {
 	te_rb_aim_pick = yes
+	# slice c3a: a privilege a unitary country's lobby may not hold lapses
+	te_rb_pv_lapse_all = yes
 	# slice c2: its stamps run out, then whether it begins Non-Compliance
 	te_rb_verb = yes
 }
@@ -1945,6 +1978,7 @@ te_rb_lev_write = {
 	set_variable = { name = te_rb_lev_cau value = te_rb_lev_cau_value }
 	set_variable = { name = te_rb_lev_law value = te_rb_lev_law_value }
 	set_variable = { name = te_rb_lev_cmp value = te_rb_lev_cmp_value }
+	set_variable = { name = te_rb_lev_pv value = te_rb_lev_pv_value }
 	set_variable = { name = te_rb_lev_held value = te_rb_lev_held_value }
 	set_variable = { name = te_rb_lev value = te_rb_lev_value }
 }
@@ -1953,18 +1987,22 @@ te_rb_lev_write = {
 te_pa_ct_terms_rba = {
 	te_pa_ct_do_$DO$ = { H = rba T = base }
 	te_pa_ct_do_$DO$ = { H = rba T = law }
+	te_pa_ct_do_$DO$ = { H = rba T = pv }
 }
 te_pa_ct_terms_rbd = {
 	te_pa_ct_do_$DO$ = { H = rbd T = base }
 	te_pa_ct_do_$DO$ = { H = rbd T = law }
+	te_pa_ct_do_$DO$ = { H = rbd T = pv }
 }
 te_pa_ct_terms_rbc = {
 	te_pa_ct_do_$DO$ = { H = rbc T = base }
 	te_pa_ct_do_$DO$ = { H = rbc T = law }
+	te_pa_ct_do_$DO$ = { H = rbc T = pv }
 }
 te_pa_ct_terms_rbg = {
 	te_pa_ct_do_$DO$ = { H = rbg T = base }
 	te_pa_ct_do_$DO$ = { H = rbg T = law }
+	te_pa_ct_do_$DO$ = { H = rbg T = pv }
 }
 
 # ---------------------------------------------------------------------------
@@ -2163,6 +2201,151 @@ te_rb_ai_quarter = {
 				var:te_rb_lev >= te_rb_ai_fc_lev
 			}
 			te_rb_sa_compact = yes
+		}
+		# slice c3a: a privilege that answers its aim, before it defies
+		else_if = {
+			limit = { te_rb_mr_on = no }
+			te_rb_pv_ai = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Slice c3a: the bloc's privileges (private_actors_config.PV_GRANTS kind "bloc")
+# ---------------------------------------------------------------------------
+# A grant held is its variable on the bloc, the month it began (te_pa_pv_<id>, in CA_MONTH_STAMPS); the chassis's
+# generated dispatch (te_pa_gen_pv_*) reads its Entrenchment, upkeep and revocation cost, and the country's refresh
+# (te_pa_pv_refresh) charges the upkeep. What each does is read where it acts: a holding's ceiling
+# (te_pa_ct_<h>_pv_value), its aim's Leverage (te_rb_aim_granted), Leverage (te_rb_lev_pv_value), its states
+# (te_rb_hold_slot). Ledger: 830 + i granted, 835 + i revoked, 840 + i lapsed, i by fis, blk, rco, veto, lpc.
+
+# Country scope (scope:te_pa_row a bloc's row; a scripted GUI's click): grant privilege ID (its variable VAR, its line
+# VERB).
+te_rb_pv_cmd_grant = {
+	te_rb_act_save = yes
+	scope:te_rb_act = {
+		custom_tooltip = {
+			text = te_rb_pv_$ID$_set_tt
+			te_rb_pv_grant_set = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Container actor scope, a bloc (scope:te_pa_home its country): a privilege made. Its stamp this month, the Favor it
+# pays once in ten years (te_pa_pv_grant_pay), its line, its Leverage and its row.
+te_rb_pv_grant_set = {
+	set_variable = { name = $VAR$ value = te_history_month_index }
+	te_pa_pv_grant_pay = { VAR = $VAR$ ID = $ID$ }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_rb_lev_write = yes
+	te_pa_row_sync = yes
+}
+
+# Country scope (scope:te_pa_row a bloc's row): revoke privilege ID, at its revocation cost read while it still stands
+# (§ 5.5: Grievance and Favor, each its base x te_pa_gen_pv_rv_mult_<ID>; a bloc has no group of its own to lose the
+# approval of), then its end with a line of its own.
+te_rb_pv_cmd_revoke = {
+	te_rb_act_save = yes
+	scope:te_rb_act = {
+		custom_tooltip = {
+			text = te_rb_pv_revoke_cost_tt
+			te_pa_pv_griev_add = { BY = te_pa_gen_pv_rvg_$ID$ }
+			te_pa_favor_set = { BY = te_pa_gen_pv_rvf_$ID$ WHY = lost }
+		}
+		hidden_effect = { te_rb_pv_end = { VAR = $VAR$ VERB = $VERB$ } }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Container actor scope, a bloc: a privilege ends at no further cost. Its stamp, its line, its Leverage, its row.
+te_rb_pv_end = {
+	te_pa_drop = { VAR = $VAR$ }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_rb_lev_write = yes
+	te_pa_row_sync = yes
+}
+
+# Container actor scope, a bloc, at its turn: in a unitary country a lobby holds only the Regional Veto, so any other
+# privilege lapses at no cost (840 to 844), as one granted under a federal law does when the law changes. Its upkeep
+# goes at the country's monthly refresh (te_pa_pv_month), the turn running inside the pulse.
+te_rb_pv_lapse_all = {
+	if = {
+		limit = {
+			scope:te_pa_home = { te_rb_unitary_lobby = yes }
+			OR = {
+				has_variable = te_pa_pv_fis
+				has_variable = te_pa_pv_blk
+				has_variable = te_pa_pv_rco
+				has_variable = te_pa_pv_lpc
+			}
+		}
+		te_rb_pv_lapse = { VAR = te_pa_pv_fis VERB = 840 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_blk VERB = 841 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_rco VERB = 842 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_lpc VERB = 844 }
+	}
+}
+te_rb_pv_lapse = {
+	if = {
+		limit = { has_variable = $VAR$ }
+		te_rb_pv_end = { VAR = $VAR$ VERB = $VERB$ }
+	}
+}
+
+# Container actor scope, a bloc, an AI government's quarter (te_rb_ai_quarter): a bloc of te_rb_ai_pv_lev Leverage or
+# more, short of Non-Compliance's, is granted the privilege that answers its aim, if it may hold it and the country
+# has granted a bloc nothing in te_rb_ai_pv_years (te_pa_rb_pvai_m on the bloc), and its privileges leave room
+# (te_pa_pv_ai_room: never to the Entitled line). Its upkeep comes at the country's monthly refresh.
+te_rb_pv_ai = {
+	if = {
+		limit = {
+			has_variable = te_rb_lev
+			var:te_rb_lev >= te_rb_ai_pv_lev
+			te_rb_aim_granted = no
+			trigger_if = {
+				limit = { has_variable = te_pa_rb_pvai_m }
+				te_rb_pvai_age >= te_rb_ai_pv_months
+			}
+		}
+		if = {
+			limit = {
+				var:te_rb_aim ?= 3
+				NOT = { has_variable = te_pa_pv_veto }
+				te_pa_pv_ai_room = { W = 2 }
+			}
+			te_rb_pv_grant_set = { ID = veto VAR = te_pa_pv_veto VERB = 833 }
+			set_variable = { name = te_pa_rb_pvai_m value = te_history_month_index }
+		}
+		else_if = {
+			limit = { scope:te_pa_home = { te_rb_unitary_lobby = no } }
+			if = {
+				limit = {
+					var:te_rb_aim ?= 1
+					NOT = { has_variable = te_pa_pv_fis }
+					te_pa_pv_ai_room = { W = 2 }
+				}
+				te_rb_pv_grant_set = { ID = fis VAR = te_pa_pv_fis VERB = 830 }
+				set_variable = { name = te_pa_rb_pvai_m value = te_history_month_index }
+			}
+			else_if = {
+				limit = {
+					var:te_rb_aim ?= 2
+					NOT = { has_variable = te_pa_pv_blk }
+					te_pa_pv_ai_room = { W = 1 }
+				}
+				te_rb_pv_grant_set = { ID = blk VAR = te_pa_pv_blk VERB = 831 }
+				set_variable = { name = te_pa_rb_pvai_m value = te_history_month_index }
+			}
+			else_if = {
+				limit = {
+					var:te_rb_aim ?= 4
+					NOT = { has_variable = te_pa_pv_rco }
+					te_pa_pv_ai_room = { W = 1 }
+				}
+				te_rb_pv_grant_set = { ID = rco VAR = te_pa_pv_rco VERB = 832 }
+				set_variable = { name = te_pa_rb_pvai_m value = te_history_month_index }
+			}
 		}
 	}
 }

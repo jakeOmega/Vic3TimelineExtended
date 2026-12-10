@@ -4995,6 +4995,62 @@
   "806": [
    "outcome",
    "its fiscal compact lapses"
+  ],
+  "830": [
+   "state",
+   "is granted Fiscal Autonomy by its government"
+  ],
+  "831": [
+   "state",
+   "is granted Block Grants by its government"
+  ],
+  "832": [
+   "state",
+   "is granted a Regulatory Carve-Out by its government"
+  ],
+  "833": [
+   "state",
+   "is granted the Regional Veto by its government"
+  ],
+  "834": [
+   "state",
+   "is granted Local Police Control by its government"
+  ],
+  "835": [
+   "state",
+   "loses Fiscal Autonomy: its government revoked it"
+  ],
+  "836": [
+   "state",
+   "loses Block Grants: its government revoked it"
+  ],
+  "837": [
+   "state",
+   "loses a Regulatory Carve-Out: its government revoked it"
+  ],
+  "838": [
+   "state",
+   "loses the Regional Veto: its government revoked it"
+  ],
+  "839": [
+   "state",
+   "loses Local Police Control: its government revoked it"
+  ],
+  "840": [
+   "outcome",
+   "loses Fiscal Autonomy under a unitary state"
+  ],
+  "841": [
+   "outcome",
+   "loses Block Grants under a unitary state"
+  ],
+  "842": [
+   "outcome",
+   "loses a Regulatory Carve-Out under a unitary state"
+  ],
+  "844": [
+   "outcome",
+   "loses Local Police Control under a unitary state"
   ]
  }
 }

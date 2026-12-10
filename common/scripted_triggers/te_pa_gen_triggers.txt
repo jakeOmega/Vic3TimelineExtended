@@ -13125,5 +13125,10 @@ te_pa_gen_pv_holds_any = {
 		has_variable = te_pa_pv_inj
 		has_variable = te_pa_pv_neu
 		has_variable = te_pa_org_banned
+		has_variable = te_pa_pv_fis
+		has_variable = te_pa_pv_blk
+		has_variable = te_pa_pv_rco
+		has_variable = te_pa_pv_veto
+		has_variable = te_pa_pv_lpc
 	}
 }

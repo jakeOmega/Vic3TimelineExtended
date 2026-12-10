@@ -3014,7 +3014,7 @@ def _ma_check_lists() -> None:
     for g in cfg.PV_GRANTS:
         if g.kind not in PV_KINDS:
             raise ValueError(f"grant {g.id}: kind {g.kind!r} is none of {PV_KINDS}")
-        if g.kind == "ca" and g.var not in cfg.CA_MONTH_STAMPS:
+        if g.kind in PV_CONTAINER_KINDS and g.var not in cfg.CA_MONTH_STAMPS:
             raise ValueError(f"grant {g.id}: a container grant's month ({g.var}) moves at the rule's return only "
                              "from CA_MONTH_STAMPS")
 
@@ -6317,19 +6317,24 @@ PV_PREAMBLE = """\
 
 # The grants' kinds (PvGrant.kind), in the order their branches are written: a firm's, an organization's (on its
 # movement actor) and a container actor's (the container host, Phase 2's and 3's types).
-PV_KINDS = ("firm", "org", "ca")
+PV_KINDS = ("firm", "org", "bloc", "ca")
+# The kinds held on a container actor (its country its parent, walked from the country's list te_pa_cas): a Regional
+# Bloc's ("bloc", Phase 2) and any type's ("ca"), each with its own grid and popup. A bloc's branch comes first, since a
+# bloc is a container actor too and the dispatch takes the first branch whose gate holds.
+PV_CONTAINER_KINDS = ("ca", "bloc")
 
 
 def _pv_kind_test(kind: str) -> str:
     """A branch's kind gate: a firm's names the container actor too (te_pa_is_ca = no), which would otherwise take
     it as a firm (the reach analysis's container side, test_pa_actor_reach.py)."""
-    return {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes", "ca": "te_pa_is_ca = yes"}[kind]
+    return {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes", "ca": "te_pa_is_ca = yes",
+            "bloc": "te_rb_is_bloc = yes"}[kind]
 
 
 def _pv_home(g) -> str:
     """The link from a grant's actor to its country: a container actor has no owner, only its parent (the container
     host), so a container grant's values read parent where a firm's and an organization's read owner."""
-    return "parent" if g.kind == "ca" else "owner"
+    return "parent" if g.kind in PV_CONTAINER_KINDS else "owner"
 
 
 def _pv_kinds_held() -> list:
@@ -6340,7 +6345,7 @@ def _pv_kinds_held() -> list:
 def _pv_walk(kind: str) -> tuple:
     """A country's walk over its actors of one kind, and what its limit starts with: a container actor's is the
     country's list te_pa_cas, every walk of which filters by the tag (the container host)."""
-    if kind == "ca":
+    if kind in PV_CONTAINER_KINDS:
         return ["\tevery_in_list = {", "\t\tvariable = te_pa_cas"], "has_tag = te_pa_ca "
     return [f"\t{'every_company' if kind == 'firm' else 'every_political_movement'} = {{"], ""
 
@@ -6722,6 +6727,12 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
     return out
 
 
+# The hover on a privilege's "past the line" row, by kind: what an actor past te_pa_pv_line does (a firm's and an
+# organization's overmighty turn, a bloc's Entitled).
+PV_OVER_TT = {"firm": "te_pa_pv_card_om_tt", "org": "te_pa_pv_card_om_org_tt", "ca": "te_pa_pv_card_om_org_tt",
+              "bloc": "te_rb_pv_card_om_tt"}
+
+
 def _pv_section(g, pick) -> list:
     i3 = "\t\t\t"
     held = _pv_held(g)
@@ -6760,7 +6771,7 @@ def _pv_section(g, pick) -> list:
         off += _pv_row("te_pa_pvg_l_entr", f"te_pa_pvgen_w{g.weight}_entr_v", f"te_pa_pvgen_{g.id}_entr_tt", indent=j)
         if firm:
             off += _pv_row("te_pa_pvg_l_bold", f"te_pa_pvgen_w{g.weight}_bold_v", "te_pa_pvg_bold_tt", indent=j)
-        off += _pv_row("te_pa_pvg_l_over", "te_pa_pvg_over_v", "te_pa_pv_card_om_tt" if firm else "te_pa_pv_card_om_org_tt",
+        off += _pv_row("te_pa_pvg_l_over", "te_pa_pvg_over_v", PV_OVER_TT[g.kind],
                        visible="GreaterThanOrEqualTo_CFixedPoint( "
                                f"{_sv(f'te_pa_gen_pvr_e_p{g.weight}')}, '(CFixedPoint)3' )", indent=j)
         off += _pv_row("te_pa_pvg_l_rv_later", f"te_pa_pvgen_{g.id}_rv_v", f"te_pa_pvgen_{g.id}_rv_tt", indent=j)
@@ -6942,8 +6953,14 @@ def render_pv_picker_gui() -> str:
                 f"\ttype te_pa_pv_grid_{kind} = flowcontainer {{", "\t\tdirection = vertical", "\t\tignoreinvisible = yes",
                 "\t\tspacing = 4", ""]
         for side, word in (("privilege", "priv"), ("liability", "liab")):
-            out.append(f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "te_pa_pvg_row_{word}" }} }}')
             mine = [g for g in grants if g.side == side]
+            if not mine:
+                # a kind with grants of one side only (a bloc's before slice c3b) draws no empty label
+                continue
+            # a bloc's label is its own (te_rb_pvg_row_*): the frame's links the firms' concept of a privilege, which a
+            # container actor's page may not reach (test_pa_actor_reach.py, TextTest)
+            label = f"te_rb_pvg_row_{word}" if kind == "bloc" else f"te_pa_pvg_row_{word}"
+            out.append(f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "{label}" }} }}')
             for at in range(0, len(mine), PV_TILES_A_ROW):
                 out += ["\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "\t\t\tspacing = 8", ""]
                 for g in mine[at:at + PV_TILES_A_ROW]:
@@ -7084,15 +7101,19 @@ def pv_picker_loc_entries() -> dict:
             w = g.weight
             put(f"te_pa_pvgen_{i}_entr_tt", f"$te_pa_pvg_entr_tt_a$ #v {w}#! $te_pa_pvg_entr_tt_b$ "
                                           f"#v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! $te_pa_pvg_entr_tt_c$")
-            rv = lambda s: (f"#R +[{_sv(f'te_pa_gen_pvr_rvg{s}_{i}')}|1]#! $te_pa_pvg_w_griev$, "  # noqa: E731
-                            f"#R [{_sv(f'te_pa_gen_pvr_rvf{s}_{i}')}|0]#! $te_pa_pvg_w_favor$, "
-                            f"#R [{_sv(f'te_pa_gen_pvr_rva{s}_{i}')}|0]#! $te_pa_pvg_w_appr$")
+            # a container actor has no interest group of its own, so its revocation names no approval (a bloc's)
+            no_ig = g.kind in PV_CONTAINER_KINDS
+            rv = lambda s: (f"#R +[{_sv(f'te_pa_gen_pvr_rvg{s}_{i}')}|1]#! $te_pa_pvg_w_griev$"  # noqa: E731
+                            + (" $te_pa_pvg_w_and$ " if no_ig else ", ")
+                            + f"#R [{_sv(f'te_pa_gen_pvr_rvf{s}_{i}')}|0]#! $te_pa_pvg_w_favor$"
+                            + ("" if no_ig else f", #R [{_sv(f'te_pa_gen_pvr_rva{s}_{i}')}|0]#! $te_pa_pvg_w_appr$"))
             put(f"te_pa_pvgen_{i}_rv_v", rv(""))
             put(f"te_pa_pvgen_{i}_rv15_v", rv("15"))
             put(f"te_pa_pvgen_{i}_rv_tt", f"$te_pa_pvg_rv_tt$\\n$te_pa_pvg_rv_15_label$ {rv('15')}")
-            put(f"te_pa_pvgen_{i}_rv_held_v", f"#R +[{_rv(f'te_pa_r_pv_{i}_rg')}|1]#! $te_pa_pvg_w_griev$, "
-                                            f"#R [{_rv(f'te_pa_r_pv_{i}_rf')}|0]#! $te_pa_pvg_w_favor$, "
-                                            f"#R [{_rv(f'te_pa_r_pv_{i}_ra')}|0]#! $te_pa_pvg_w_appr$")
+            put(f"te_pa_pvgen_{i}_rv_held_v", f"#R +[{_rv(f'te_pa_r_pv_{i}_rg')}|1]#! $te_pa_pvg_w_griev$"
+                                            + (" $te_pa_pvg_w_and$ " if no_ig else ", ")
+                                            + f"#R [{_rv(f'te_pa_r_pv_{i}_rf')}|0]#! $te_pa_pvg_w_favor$"
+                                            + ("" if no_ig else f", #R [{_rv(f'te_pa_r_pv_{i}_ra')}|0]#! $te_pa_pvg_w_appr$"))
             put(f"te_pa_pvgen_{i}_part_v", f"#v [{_sv(f'te_pa_gen_pvr_part_{i}')}|2]#! → #v [{_sv(f'te_pa_gen_pvr_part15_{i}')}|2]#! "
                                          "$te_pa_pvg_at_15$")
         else:
@@ -7155,7 +7176,7 @@ def render_pv_effects(plan: Plan) -> str:
     for g in cfg.PV_GRANTS:
         if not g.resented_by:
             continue
-        if g.kind == "ca" and g.resented_by == "demand_hostile":
+        if g.kind in PV_CONTAINER_KINDS and g.resented_by == "demand_hostile":
             raise ValueError(f"{g.id}: demand_hostile reads an organization's Demand, which a container actor has none of")
         walk, tag = _pv_walk(g.kind)
         # a two-mode liability resented only while coerced (resent_coerced): not while it holds by agreement
@@ -7165,7 +7186,7 @@ def render_pv_effects(plan: Plan) -> str:
             one.append("\t\tsave_scope_as = te_pa_osa_dmv")
         one += ["\t\troot = {", "\t\t\tevery_interest_group = {", f"\t\t\t\tlimit = {{ {_pv_resent_test(g)} }}",
                 f"\t\t\t\tchange_variable = {{ name = te_pa_pv_res_ig add = {g.weight} }}", "\t\t\t}", "\t\t}", "\t}"]
-        if g.kind == "ca":
+        if g.kind in PV_CONTAINER_KINDS:
             # the country's list of its container actors, walked only where it holds one
             one = ["\tif = {", "\t\tlimit = { has_variable_list = te_pa_cas }", *("\t" + x for x in one), "\t}"]
         lines += one

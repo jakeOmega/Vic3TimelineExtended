@@ -388,7 +388,7 @@ NOT_ON_COUNTRY = {
     # slice c1: a bloc's Development Board and its cooperative State Guard on its member states
     "te_rb_dev_board": "states", "te_rb_state_guard": "states",
     # slice c2: a bloc's Non-Compliance and its fiscal compact on its member states
-    "te_rb_noncompliance": "states", "te_rb_fiscal_compact": "states",
+    "te_rb_noncompliance": "states", "te_rb_fiscal_compact": "states", "te_rb_pv_fis_states": "states",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",

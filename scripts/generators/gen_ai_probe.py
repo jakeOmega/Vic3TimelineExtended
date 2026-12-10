@@ -919,6 +919,16 @@ PA_LEDGER = {
     802: ("opportunistic", "joins an Interstate Compact"), 803: ("answer", "accepts a fiscal compact"),
     804: ("state", "Federal Enforcement ends its Non-Compliance"), 805: ("state", "audited"),
     806: ("outcome", "its fiscal compact lapses"),
+    # slice c3a: a bloc's privileges granted (830-834), revoked (835-839), lapsed under a unitary state (840-844)
+    830: ("state", "is granted Fiscal Autonomy by its government"), 835: ("state", "loses Fiscal Autonomy: its government revoked it"),
+    831: ("state", "is granted Block Grants by its government"), 836: ("state", "loses Block Grants: its government revoked it"),
+    832: ("state", "is granted a Regulatory Carve-Out by its government"), 837: ("state", "loses a Regulatory Carve-Out: its government revoked it"),
+    833: ("state", "is granted the Regional Veto by its government"), 838: ("state", "loses the Regional Veto: its government revoked it"),
+    834: ("state", "is granted Local Police Control by its government"), 839: ("state", "loses Local Police Control: its government revoked it"),
+    840: ("outcome", "loses Fiscal Autonomy under a unitary state"),
+    841: ("outcome", "loses Block Grants under a unitary state"),
+    842: ("outcome", "loses a Regulatory Carve-Out under a unitary state"),
+    844: ("outcome", "loses Local Police Control under a unitary state"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

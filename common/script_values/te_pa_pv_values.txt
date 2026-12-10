@@ -985,6 +985,18 @@ te_pa_pv_fund_year_value = {
 }
 # Political movement scope. The funding a week, pounds: its upkeep on the treasury axis (te_pa_gen_pv_fund_up_exp), the
 # procurement contract's way.
+# Container actor scope, a Regional Bloc (Phase 2, slice c3a): Block Grants' weekly sum, te_rb_pv_blk_share of its
+# member states' GDP a year (te_rb_gdp_sum, written at its country's refresh); 0 outside a bloc.
+te_pa_pv_blk_week_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_gdp_sum }
+		value = var:te_rb_gdp_sum
+		multiply = te_rb_pv_blk_share
+		divide = te_pa_weeks_a_year
+	}
+	min = 0
+}
 te_pa_pv_fund_week_value = {
 	value = te_pa_pv_fund_year_value
 	divide = te_pa_weeks_a_year
