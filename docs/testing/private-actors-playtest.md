@@ -5843,3 +5843,17 @@ parent's death; a dead loser's lists still read at `on_civil_war_won`) were read
       ran, and its row is back at the winner's next pulse. No line names `te_pa_ca` or `set_parent`.
 1050. **Switched off.** Put `main` back (`te_pa_ca_debug_on` 0) and load the soak's last save: at each country's next
       pulse its Test Actor ends with "is dissolved", the line still names it, and the section hides.
+
+### The grants row copy by kind, and two public-tab texts (items 1051 and 1052; 2026-12-10)
+
+#2499: every firm's row sync read every grant's values on the company, Public Funding's upkeep among them, which reads
+a movement's support and `is_being_suppressed`. The row copy now reads a grant only on an actor of its kind. #2500: two
+texts the public tab shows said "our" and "we".
+
+1051. **The grants card, and the log.** With the rule on, a firm's and an organization's grants cards read as before
+      (a held grant's years, upkeep and revocation cost; Entrenchment, Burden and Favor's resting level). After a few
+      months, no line in `error.log` or `debug.log` names `is_being_suppressed` or `political_movement_support`.
+1052. **The public tab's texts.** On one's own ledger and another country's, a sole-suspect line reads "Author
+      unknown: a movement …. The government's intelligence officers suspect the <name>." with the name drawn and no
+      `Country` line in `error.log`; the roster chip's hover gives "Unlocated: it has a secret network or armed wing
+      that its government knows of but has not located."
