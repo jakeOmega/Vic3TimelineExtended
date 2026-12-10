@@ -400,6 +400,10 @@ class Country:
     def assign_pass(self):
         """One synchronous pass: every state's affinity read against last pass's membership, then all move at once.
         An anchor stays with its bloc."""
+        if not self.blocs:
+            # every bloc ended this refresh (its floor or the cap): no state holds a slot
+            self.slot = {}
+            return False
         rings = {b.n: self.rings(self.core(b)) for b in self.blocs.values()}
         new = {}
         self.why = {}

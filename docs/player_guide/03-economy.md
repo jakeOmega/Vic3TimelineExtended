@@ -1833,6 +1833,26 @@ For a foreign concession in your states, Inquire in the Abroad section, or on
 the state's card, opens a
 year's inquiry into its firm's money.
 
+### Regional blocs
+
+A country with at least 14 incorporated states divides them into **regional
+blocs**, one for every 7 incorporated states and at most five. Each year the
+states settle again: a state joins the bloc it is most like among those near
+it, by the land they share, the work its people do (farming, industry, towns
+and, where slavery is legal, slaves) and the people it holds in common with the
+bloc's largest state, its **anchor**, after which the bloc is named. A state
+tends to stay where it was. An unincorporated state joins a bloc at half its
+weight and never anchors one. A bloc that stays below 6% of the country's weight
+for two years dissolves, and a new one forms where a region has drifted away from every
+bloc. The 1836 United States, for one, settles into a northern, a southern and a
+western bloc.
+
+Your blocs are listed among the Private Actors tab's Other Actors. A bloc's page
+lists its states, its anchor marked and an unincorporated state starred, and its
+map button opens the Map Room's Regional Blocs map, which colors every state by
+its bloc and stripes each anchor. For now blocs only form and show; they have no
+effects yet.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods
