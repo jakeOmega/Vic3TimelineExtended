@@ -182,8 +182,9 @@ class ContainerRulesTest(unittest.TestCase):
             self.assertEqual(len(ends_in_temp), body.count("te_pa_ca_end = yes"), name)
 
     def test_the_row_leaves_out_the_grants_card(self):
-        """te_pa_gen_pv_row_copy reads every grant's upkeep whatever the actor holds, and those values read owner and a
-        movement's support (the independent review): the container's row copy leaves it out until a type can hold one."""
+        """te_pa_gen_pv_row_copy reads a grant's values only on an actor of its kind (#2499), and those values read owner
+        and a movement's support (the independent review): the container's row copy leaves it out until a type can hold
+        one."""
         self.assertNotIn("te_pa_gen_pv_row_copy", blocks(read(CA_EFFECTS))["te_pa_ca_row_copy"])
 
     def test_the_end_takes_its_country_from_its_parent(self):

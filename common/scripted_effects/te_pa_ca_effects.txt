@@ -247,9 +247,9 @@ te_pa_ca_quarter_one = {
 # and the home cycle; its Funds and their fill, its own income and other income over its last turn-year and what it
 # spent on points and upkeep; Connections and Standing with their year's tallies and Standing's anchor; Grievance, the
 # posture, the turns taken and the months to the next; the seat; Favor and its year. Not the grants card's fields
-# (te_pa_gen_pv_row_copy): it reads every grant's upkeep whether the actor holds the grant or not, and those values read
-# owner and a movement's support, which a container does not have. A type that can hold a grant gives those values a
-# container branch first.
+# (te_pa_gen_pv_row_copy): it reads a grant's values only on an actor of the grant's kind, a firm or a movement actor
+# (#2499), so a container would read none, and its page has no grants card. A type that can hold a grant gives the
+# grants' values a container branch, and the row copy a container kind, first.
 te_pa_ca_row_copy = {
 	var:te_pa_row ?= {
 		set_variable = { name = te_pa_r_ca_type value = scope:te_pa_sync_firm.var:te_pa_ca_type }

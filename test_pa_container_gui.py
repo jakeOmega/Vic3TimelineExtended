@@ -150,7 +150,7 @@ class ContainerGuiTest(unittest.TestCase):
 
     def test_it_reads_only_the_fields_its_row_copy_writes(self):
         """The coordinator, 2026-12-09: the container's row carries no grant's field (te_pa_gen_pv_row_copy is not run
-        on it, as every grant's upkeep value reads owner, which a container lacks), so its page has no grants card and
+        on it, and since #2499 it reads a grant only on an actor of the grant's kind), so its page has no grants card and
         reads Favor's resting level from the chassis's te_pa_favor_rest. Every row field the container's types, text,
         custom loc and values read is one te_pa_ca_row_copy writes itself (or te_pa_r_firm, te_pa_row_make's)."""
         effects = (ROOT / "common" / "scripted_effects" / "te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")

@@ -55,8 +55,8 @@ types te_pa_ca_types
 	### brings them (the marks in each type's comment).
 	###
 	### NO GRANTS. The row carries no te_pa_r_pv_* field: te_pa_gen_pv_row_copy
-	### is not run on a container's row (every grant's upkeep value it reads
-	### reads owner, which a container lacks), so the page has no grants card
+	### is not run on a container's row (it reads a grant only on an actor of
+	### the grant's kind, #2499, so a container holds none), so the page has no grants card
 	### and Favor's resting level is the chassis's own, te_pa_favor_rest (with
 	### no privilege there is no Entrenchment to raise it, te_pa_fv_rest_value).
 	### A type that brings grants brings their row copy, te_pa_r_fv_rest with
