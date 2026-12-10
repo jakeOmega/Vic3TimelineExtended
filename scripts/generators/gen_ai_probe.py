@@ -910,6 +910,7 @@ PA_LEDGER = {
     720: ("chassis", "forms"), 721: ("routine", "gains member states"), 722: ("routine", "loses member states"),
     723: ("threshold", "moves its seat"), 724: ("chassis", "dissolves, and its states join their neighbors"),
     725: ("chassis", "is displaced by a larger region"),
+    741: ("posture", "starts giving bureaucracy back"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

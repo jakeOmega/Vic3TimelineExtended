@@ -5898,3 +5898,24 @@ Slice (a2) (`private_actors.md` § Regional Blocs, "The politics view"): read-on
 1062. **Swing states.** The swing list names the members nearest to leaving (in the model's 1836 US run: Maryland in
       the north, none in the south or west); on the Regional Blocs map their hover ends with the swing line.
 
+### Phase 2 (b): Regional Diversity, the drag and the relief (items 1063 to 1068; 2026-12-10)
+
+Slice (b) (`private_actors.md` § Regional Blocs, "Regional Diversity, the drag and the relief"): the first slice with
+effects. The plan's soak (an 1836 observer run to 1936, the owner's go-ahead first) is still to run; the sizes are
+first guesses until then.
+
+1063. **The card.** On the Private Actors tab, under Other Actors, the Regional Diversity card: a score of 0 to 100,
+      the law's share, the drag and the three states most unlike the rest. In 1836 the USA should read high (its
+      slave states), Japan and China low, Austria and the Ottomans middling on their cultures.
+1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%, 100% for
+      Traditional Vassalage) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
+1065. **The drag.** The country's modifiers list "Regional Diversity" with bureaucracy and radicalism at the card's
+      drag; an outlying state lists "Outlier Region" on its modifiers.
+1066. **The relief.** Under Federal System with blocs at Tolerated, Standing 50 or more and Grievance under 2, the card
+      shows the relief, the drag falls, member states list "Cooperative Regional Bloc", the ledger says the bloc
+      "cooperates with the government", and the bureaucracy panel's privilege line nets the give-back.
+1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag rises to the full score and the
+      relief and give-back go.
+1068. **The rule off.** Private Actors switched off: the three modifiers go within a month, and come back a month
+      after it is switched on.
+

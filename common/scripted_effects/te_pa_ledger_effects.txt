@@ -70,6 +70,7 @@
 #   720  forms (te_rb_make_in)                721  gains <size> states (te_rb_store)
 #   722  loses <size> states (te_rb_store)    723  moves its seat to <target> (te_rb_anchor_move)
 #   724  dissolves into its neighbors         725  is displaced by a larger region (te_rb_end)
+#   741  starts giving bureaucracy back (slice b, te_rb_coop_one)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),

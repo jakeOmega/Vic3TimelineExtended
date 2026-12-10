@@ -98,3 +98,18 @@ te_rb_slot_live = {
 		}
 	}
 }
+
+# Country scope (slice b): it reads its Regional Diversity: the rule on and te_rb_div_min_states incorporated states.
+te_rb_div_runs = {
+	te_pa_on = yes
+	te_rb_n_inc >= te_rb_div_min_states
+}
+
+# Country scope (slice b): its state-power law lets cooperative blocs relieve the drag and give bureaucracy back.
+te_rb_relief_law = {
+	OR = {
+		has_law = law_type:law_federal_system
+		has_law = law_type:law_devolution
+	}
+}
+

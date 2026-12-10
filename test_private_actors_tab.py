@@ -218,7 +218,8 @@ class StructureTest(unittest.TestCase):
         # the chassis S3's movement actors at the foot of column 1 and Phase 1's container actors under them; none
         # but theirs hides while the tab is open (each shows only while an actor of its kind exists)
         self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
-                                    "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel"],
+                                    "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
+                                    "te_rb_div_card"],
                                    ["te_pa_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))

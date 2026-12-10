@@ -196,3 +196,84 @@ te_rb_ig_pt = {
 		value = var:te_rb_pt
 	}
 }
+
+# --- Slice b: Regional Diversity, the drag and the relief ---
+
+# State scope, after the profile: its four shares' summed gap from the nation's means (te_rb_nm_<d> on its owner) over
+# te_rb_div_prof_full, at most 1: the profile part of its divergence before its weight te_rb_div_prof_w.
+te_rb_dv_prof = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_p_agr
+			owner ?= { has_variable = te_rb_nm_agr }
+		}
+		add = { value = var:te_rb_p_agr subtract = owner.var:te_rb_nm_agr if = { limit = { var:te_rb_p_agr < owner.var:te_rb_nm_agr } multiply = -1 } }
+		add = { value = var:te_rb_p_ind subtract = owner.var:te_rb_nm_ind if = { limit = { var:te_rb_p_ind < owner.var:te_rb_nm_ind } multiply = -1 } }
+		add = { value = var:te_rb_p_urb subtract = owner.var:te_rb_nm_urb if = { limit = { var:te_rb_p_urb < owner.var:te_rb_nm_urb } multiply = -1 } }
+		add = { value = var:te_rb_p_slv subtract = owner.var:te_rb_nm_slv if = { limit = { var:te_rb_p_slv < owner.var:te_rb_nm_slv } multiply = -1 } }
+		divide = te_rb_div_prof_full
+	}
+	max = 1
+	min = 0
+}
+
+# Country scope: the state-power law's factor on the drag (owner, 2026-12-10: Feudal Contracts bears it in full, as
+# Unitary State does, and has no relief: a law to reform away from).
+te_rb_law_factor = {
+	value = te_rb_law_unitary
+	if = {
+		limit = { has_law = law_type:law_federal_system }
+		value = te_rb_law_federal
+	}
+	else_if = {
+		limit = { has_law = law_type:law_devolution }
+		value = te_rb_law_devolution
+	}
+	else_if = {
+		limit = { has_law = law_type:law_feudal_contracts }
+		value = te_rb_law_feudal
+	}
+}
+
+# Container actor scope, a bloc: its cooperation, 0 to 1 (slice b; slice c1 adds its Regional Administration).
+te_rb_coop_now = {
+	value = 0
+	if = {
+		limit = { NOT = { var:te_pa_posture ?= -1 } }
+		add = te_rb_coop_post
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_stand
+			var:te_pa_stand >= 50
+		}
+		add = te_rb_coop_stand
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_griev }
+				var:te_pa_griev < 2
+			}
+		}
+		add = te_rb_coop_griev
+	}
+	max = 1
+}
+
+# Country scope: one institution level's bureaucracy, as the grants read it (te_pa_pv_bur_unit_value: the level the
+# grants' monthly refresh cached, or the least before the first).
+te_rb_bur_unit = {
+	value = te_pa_pv_bur_unit_value
+}
+
+# State scope: its stored divergence, 0 without one (te_rb_div_top's order).
+te_rb_dv_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_dv }
+		value = var:te_rb_dv
+	}
+}
+

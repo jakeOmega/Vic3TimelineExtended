@@ -96,7 +96,9 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertLess(body.index("te_pa_ca_roster_panel = {}"), body.index("te_pa_roster_panel = {}"))
         wide = gui_type("te_pa_wide_sections")
         column = _block_from(wide, wide.index("{", wide.index('blockoverride "column_1"')))
-        self.assertTrue(column.rstrip("}").rstrip().endswith("te_pa_ca_roster_panel = {}"))
+        # Regional Blocs slice b: the Regional Diversity card right after it
+        self.assertTrue(column.rstrip("}").rstrip().endswith("te_pa_ca_roster_panel = {}\n\t\t\tte_rb_div_card = {}")
+                        or re.search(r"te_pa_ca_roster_panel = \{\}\s*te_rb_div_card = \{\}\s*$", column.rstrip("}")))
 
     def test_the_ledger_draws_a_container_s_line_by_its_kind(self):
         panel = gui_type("te_pa_ledger_panel")

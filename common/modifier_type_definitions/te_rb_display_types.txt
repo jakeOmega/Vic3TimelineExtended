@@ -1,0 +1,22 @@
+﻿# te_rb_display_types.txt
+#
+# Display only (Regional Blocs slice b, private_actors.md § Regional Blocs): what each state-power law does to the
+# Regional Diversity drag, carried on the four laws (extra_laws.txt) so their tooltips print it. The engine consumes
+# neither; the script reads the same figures from rb_weights.py (te_rb_law_factor, te_rb_relief_max), and
+# test_rb_diversity.py holds the laws' lines to the table.
+
+# The share of the country's Regional Diversity it bears as a drag.
+country_te_rb_diversity_weight_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
+
+# The most of that drag its cooperative regional blocs can relieve.
+country_te_rb_bloc_relief_max_mult = {
+	color = good
+	percent = yes
+	decimals = 0
+	script_only = yes
+}

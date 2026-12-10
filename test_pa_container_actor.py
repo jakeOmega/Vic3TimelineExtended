@@ -337,11 +337,11 @@ class LedgerTest(unittest.TestCase):
         host = {n: f for n, f in used.items() if n < 720}
         self.assertEqual(host, {700: {"te_pa_ca_effects.txt"}, 701: {"te_pa_ca_effects.txt"}},
                          "700-719 the host's, written only in te_pa_ca_effects.txt; 720-999 kept for Phase 2 and 3")
-        # Phase 2's Regional Blocs: slice a's 720-739, only in te_rb_effects.txt; the rest of 740-859 kept for its
-        # later slices, 860-999 for Phase 3
+        # Phase 2's Regional Blocs: slice a's 720-739 and slice b's 740-759, only in te_rb_effects.txt; the rest of
+        # 760-859 kept for its later slices, 860-999 for Phase 3
         for n, files in used.items():
             if n >= 720:
-                self.assertLess(n, 740, n)
+                self.assertLess(n, 760, n)
                 self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
