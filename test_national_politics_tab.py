@@ -169,8 +169,9 @@ class FrictionFiguresTest(unittest.TestCase):
 
     def test_the_values_use_the_systems_constants(self):
         values = read(VALUES)
-        for const in ("te_fric_rate_weight", "te_fric_rate_scale", "te_fric_surprise_weight",
-                      "te_fric_surprise_scale", "te_fric_stock_weight", "te_fric_stock_scale",
+        self.assertNotRegex(values, r"te_fr_(?!xe\b)\w+", "outside its own files, script reads only te_fr_xe")
+        self.assertIn("te_fric_show_surprise = {", read(ROOT / "common" / "script_values" / "te_fric_values.txt"))
+        for const in ("te_fric_rate_weight", "te_fric_rate_scale", "te_fric_stock_weight", "te_fric_stock_scale",
                       "te_fric_cm_friction_unit", "te_fric_cm_mood_unit", "te_fric_cm_hard_unit",
                       "te_fric_mood_min", "te_fric_mood_max", "te_fric_hard_min", "te_fric_hard_max",
                       "te_fric_show_min", "te_pa_ml_friction_pts", "te_pa_ml_friction_max"):

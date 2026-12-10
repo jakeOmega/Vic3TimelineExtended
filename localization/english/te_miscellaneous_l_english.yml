@@ -11186,7 +11186,7 @@
  te_np_fric_t_stock_fig:0 "[Country.MakeScope.ScriptValue('te_np_fric_part_stock')|=-2]"
  te_np_fric_t_stock_tt:0 "Unsettled Newcomers: #v [Country.MakeScope.ScriptValue('te_fric_show_s')|0]#! per 1,000 people\nNewcomer Acceptance: #v [Country.MakeScope.ScriptValue('te_fric_show_acc')|0]#!\nHigher [concept_acceptance] settles newcomers faster. Each 100 per 1,000 adds 0.3."
  te_np_fric_t_surprise:0 "Above Usual"
- te_np_fric_t_surprise_fig:0 "[Country.MakeScope.ScriptValue('te_np_fric_part_surprise')|=-2]"
+ te_np_fric_t_surprise_fig:0 "[Country.MakeScope.ScriptValue('te_fric_show_surprise')|=-2]"
  te_np_fric_t_surprise_tt:0 "Usual Arrivals: #v [Country.MakeScope.ScriptValue('te_fric_show_b')|1]#! per 1,000 a year\nThe usual level follows arrivals with a ten-year half-life. Each 5 per 1,000 above it adds 0.3."
  te_np_fric_unset:0 "The first figure comes at the yearly update after a full year of arrivals has been counted."
  te_np_fric_word_calm:0 "Calm"

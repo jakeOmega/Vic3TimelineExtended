@@ -1574,7 +1574,6 @@ class LocTest(unittest.TestCase):
         fontsize_min (the medium budget), no name runs to a third line, and
         none is longer, or has a longer word, than vanilla's longest."""
         loc = _all_loc()
-        per_char = TAB_UNITS_PER_CHAR * 1.1 * TAB_FONT_MIN / TAB_FONT
         vanilla_word = max(len(w) for w in VANILLA_FIVE_SLOT_NAME.split())
         self.assertEqual(set(FULL_NAMES), {t.key for t in gen.TABS})
         for tab, full in FULL_NAMES.items():

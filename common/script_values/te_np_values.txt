@@ -72,22 +72,13 @@ te_np_fric_state = {
 }
 
 # X's three parts, as te_fric_x_value adds them (before its cap of 3): the
-# arrivals, the arrivals above the usual level, the unsettled newcomers.
+# arrivals, the arrivals above the usual level (te_fric_show_surprise, in the
+# system's own file: it asks whether B is set, and outside its files script
+# reads only te_fr_xe), the unsettled newcomers.
 te_np_fric_part_rate = {
 	value = te_fric_show_f
 	multiply = te_fric_rate_weight
 	divide = te_fric_rate_scale
-}
-te_np_fric_part_surprise = {
-	value = 0
-	if = {
-		limit = { has_variable = te_fr_b }
-		value = te_fric_show_f
-		subtract = te_fric_show_b
-		min = 0
-		multiply = te_fric_surprise_weight
-		divide = te_fric_surprise_scale
-	}
 }
 te_np_fric_part_stock = {
 	value = te_fric_show_s

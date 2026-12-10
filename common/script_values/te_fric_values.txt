@@ -208,3 +208,16 @@ te_fric_show_xe = {
 		value = var:te_fr_xe
 	}
 }
+# X's second part, the arrivals above the usual level, as te_fric_x_value adds it: 0 before B is set (the National
+# Politics tab's Cultural Friction card, te_np_values.txt).
+te_fric_show_surprise = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fr_b }
+		value = te_fric_show_f
+		subtract = te_fric_show_b
+		min = 0
+		multiply = te_fric_surprise_weight
+		divide = te_fric_surprise_scale
+	}
+}

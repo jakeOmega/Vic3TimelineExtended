@@ -276,7 +276,7 @@ types te_national_politics_widget_types
 						text = "te_np_fric_t_surprise"
 					}
 					blockoverride "bar" {
-						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_fric_part_surprise') )]"
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_fric_show_surprise') )]"
 					}
 					blockoverride "value" {
 						text = "te_np_fric_t_surprise_fig"
