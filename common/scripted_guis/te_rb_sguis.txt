@@ -1,0 +1,98 @@
+﻿# ============================================================================
+# Regional Blocs (Private Actors Phase 2, slice c2): the buttons on a bloc's page in the Private Actors window
+# (gui/te_pa_ca.gui, te_pa_ca_page_rb_actions; docs/systems/mod_systems/private_actors.md § Regional Blocs). One
+# handler an action, each with the row as its one saved scope (te_pa_row), rooted on the player, as the firms'
+# posture and actions are (te_pa_sguis.txt):
+#   is_valid  te_rb_can_<x> (te_rb_triggers.txt): the row's actor is a bloc of this country (te_rb_act_ours), then
+#             one custom_tooltip a condition, so a grayed button says which fails
+#   effect    the bloc saved as scope:te_rb_act and the country as scope:te_pa_home (te_rb_act_save), then what it does
+#             in a custom_tooltip (te_rb_<x>_does_tt), since set_variable renders nothing
+# The buttons sit under te_own_country_only. None is ever the AI's (an AI government acts from te_rb_ai_quarter).
+# ============================================================================
+
+te_rb_posture_favored_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_posture = { POSTURE = 1 NAME = favored } }
+	effect = {
+		custom_tooltip = {
+			text = te_rb_posture_favored_does_tt
+			te_rb_cmd_posture = { POSTURE = 1 VERB = 14 }
+		}
+	}
+}
+
+te_rb_posture_tolerated_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_posture = { POSTURE = 0 NAME = tolerated } }
+	effect = {
+		custom_tooltip = {
+			text = te_rb_posture_tolerated_does_tt
+			te_rb_cmd_posture = { POSTURE = 0 VERB = 15 }
+		}
+	}
+}
+
+te_rb_posture_restrained_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_posture = { POSTURE = -1 NAME = restrained } }
+	effect = {
+		custom_tooltip = {
+			text = te_rb_posture_restrained_does_tt
+			te_rb_cmd_posture = { POSTURE = -1 VERB = 16 }
+		}
+	}
+}
+
+te_rb_sa_audit_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_audit = yes }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_audit_does_tt
+			scope:te_rb_act = { te_rb_sa_audit = yes }
+		}
+	}
+}
+
+te_rb_sa_compact_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_compact = yes }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_compact_does_tt
+			scope:te_rb_act = { te_rb_sa_compact = yes }
+		}
+	}
+}
+
+te_rb_sa_enforce_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_enforce = yes }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_enforce_does_tt
+			scope:te_rb_act = { te_rb_sa_enforce = yes }
+		}
+	}
+}

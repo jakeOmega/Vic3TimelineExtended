@@ -915,6 +915,10 @@ PA_LEDGER = {
     761: ("goal", "now presses for regional development"),
     762: ("goal", "now presses for jurisdictional autonomy"),
     763: ("goal", "now presses for a national law its region wants"),
+    800: ("declared", "begins Non-Compliance"), 801: ("outcome", "its Non-Compliance runs out"),
+    802: ("opportunistic", "joins an Interstate Compact"), 803: ("answer", "accepts a fiscal compact"),
+    804: ("state", "Federal Enforcement ends its Non-Compliance"), 805: ("state", "audited"),
+    806: ("outcome", "its fiscal compact lapses"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

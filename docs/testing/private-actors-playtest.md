@@ -5939,3 +5939,22 @@ soak.
       when it changes.
 1074. **Money.** A bloc's Funds section shows points bought and upkeep each year, and its Funds do not run to 0.
 
+### Phase 2 (c2): verbs and the state's actions (items 1075 to 1080; 2026-12-10)
+
+Slice (c2) (`private_actors.md` § Regional Blocs, "Verbs and the state's actions"). Sizes are first guesses until the
+soak.
+
+1075. **The buttons.** On one of the player's own blocs, the page's "Defiance and the Capital" section shows Favor,
+      Tolerate and Restrain and three actions; each grayed one says why on hover; another country's bloc shows none.
+1076. **Non-Compliance.** A restrained bloc of Leverage 50 or more pressing an aim (raise its Grievance by console)
+      begins Non-Compliance at its next turn: the ledger says it refuses national law, its states list "Regional
+      Non-Compliance", and the page counts down 24 months.
+1077. **Federal Enforcement.** Enforce Federal Law ends it at once: the states' modifier goes within a month, the
+      country lists "Federal Enforcement" for a year (larger against a strong State Guard), the bloc's Grievance rises.
+1078. **A fiscal compact.** On a bloc pressing for a fiscal share with Leverage 30 or more, Fiscal Compact sets a
+      60-month compact: its Leverage loses its aim's line, its states list "Regional Fiscal Compact".
+1079. **The audit.** Audit Accounts lowers Administration and the Board by 10, costs authority for six months and grays
+      for 24 months.
+1080. **The AI.** In an observer run, AI governments enforce against Non-Compliance when they have the authority and
+      offer compacts to blocs of Leverage 60; no AI country's authority goes negative over a century.
+

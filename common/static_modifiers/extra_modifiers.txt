@@ -8922,4 +8922,27 @@ te_rb_state_guard = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	state_turmoil_effects_mult = -0.3
 }
+# A member of a Regional Bloc in Non-Compliance (slice c2; te_rb_state_pulse): its officials drag their feet and
+# taxes go uncollected. Figure: te_rb_mr_tax.
+te_rb_noncompliance = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tax_capacity_mult = -0.15
+}
+# A member of a Regional Bloc under a fiscal compact (slice c2; te_rb_state_pulse): the region keeps part of its
+# taxes. Figure: te_rb_fc_tax.
+te_rb_fiscal_compact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.1
+}
+# The country audited a Regional Bloc's accounts (slice c2; te_rb_sa_audit, six months). Figure: te_rb_audit_auth.
+te_rb_audit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+# The country enforced federal law on a Regional Bloc in Non-Compliance (slice c2; te_rb_sa_enforce, a year, x 1 + its
+# State Guard's strength over 100). Figure: te_rb_enf_auth.
+te_rb_enforcement = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 100
+}
 

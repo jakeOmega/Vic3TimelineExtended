@@ -337,11 +337,11 @@ class LedgerTest(unittest.TestCase):
         host = {n: f for n, f in used.items() if n < 720}
         self.assertEqual(host, {700: {"te_pa_ca_effects.txt"}, 701: {"te_pa_ca_effects.txt"}},
                          "700-719 the host's, written only in te_pa_ca_effects.txt; 720-999 kept for Phase 2 and 3")
-        # Phase 2's Regional Blocs: slice a's 720-739, slice b's 740-759 and slice c1's 760-799, only in
-        # te_rb_effects.txt; 800-859 kept for its later slices, 860-999 for Phase 3
+        # Phase 2's Regional Blocs: slice a's 720-739, slice b's 740-759, slice c1's 760-799 and slice c2's 800-829,
+        # only in te_rb_effects.txt; 830-859 kept for slice c3, 860-999 for Phase 3
         for n, files in used.items():
             if n >= 720:
-                self.assertLess(n, 800, n)
+                self.assertLess(n, 830, n)
                 self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
@@ -407,7 +407,8 @@ class GrantKindTest(unittest.TestCase):
 
     def test_none_on_main(self):
         self.assertFalse([g.id for g in self.cfg.PV_GRANTS if g.kind == "ca"])
-        self.assertEqual(self.cfg.CA_MONTH_STAMPS, ())
+        # Phase 2's Regional Blocs (slice c2): a bloc's own stamps, no grant's
+        self.assertEqual(self.cfg.CA_MONTH_STAMPS, ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m"))
 
     def test_a_container_grant_is_read_on_a_container_alone_and_its_country_through_parent(self):
         self.with_fake()

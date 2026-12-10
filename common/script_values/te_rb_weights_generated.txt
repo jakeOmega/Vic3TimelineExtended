@@ -214,5 +214,50 @@ te_rb_aim_auto_unitary = 1.5
 # Policy Alignment's pressure while the law its first trait asks for is not in force
 te_rb_aim_policy = 50
 
+# a bloc of this Leverage that does not cooperate and presses an aim begins Non-Compliance at its turn
+te_rb_mr_lev = 50
+
+# Non-Compliance lasts this many months, unless Federal Enforcement ends it
+te_rb_mr_months = 24
+
+# tax capacity in a state under Non-Compliance (te_rb_noncompliance)
+te_rb_mr_tax = -0.15
+
+# Leverage of a bloc whose Policy Alignment another of its country's blocs shares (an Interstate Compact)
+te_rb_cmp_lev = 10
+
+# months before a bloc may be audited again
+te_rb_audit_months = 24
+
+# points an audit takes off its Regional Administration and Development Board
+te_rb_audit_hold = 10
+
+# the authority an audit costs, for six months
+te_rb_audit_auth = 25
+
+# a fiscal compact's months: its aim's pressure adds no Leverage, and its states keep more tax
+te_rb_fc_months = 60
+
+# a bloc needs this Leverage to be offered a fiscal compact (below it, it has nothing to trade)
+te_rb_fc_lev_min = 30
+
+# Grievance a fiscal compact settles
+te_rb_fc_griev = 2
+
+# Standing a fiscal compact adds
+te_rb_fc_stand = 10
+
+# tax capacity a member state of a compact keeps for itself (te_rb_fiscal_compact)
+te_rb_fc_tax = -0.1
+
+# the authority Federal Enforcement costs for a year, raised by the bloc's State Guard
+te_rb_enf_auth = 100
+
+# Grievance Federal Enforcement adds
+te_rb_enf_griev = 2
+
+# an AI government offers a fiscal compact to a bloc of this Leverage
+te_rb_ai_fc_lev = 60
+
 # a bloc's income a year as a share of its member states' GDP (under the Funds cap)
 te_rb_income_share = 0.0002

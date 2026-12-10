@@ -343,6 +343,10 @@ REF_KINDS = {
     ("scope", "te_pa_ca_gone"): "container",
     ("scope", "te_pa_ca_one"): "container",
     ("scope", "te_pa_ca_moved"): "container",
+    # Phase 2's Regional Blocs (slice c2): the bloc a state action acts on, and the bloc an Interstate Compact compares
+    # with its country's others (te_rb_effects.txt)
+    ("scope", "te_rb_act"): "container",
+    ("scope", "te_rb_cmp_me"): "container",
     ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
     ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)

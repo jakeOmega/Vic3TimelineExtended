@@ -153,3 +153,94 @@ te_pa_st_hidden_rba = { always = no }
 te_pa_st_hidden_rbd = { always = no }
 te_pa_st_hidden_rbc = { always = no }
 te_pa_st_hidden_rbg = { always = no }
+
+# ---------------------------------------------------------------------------
+# Slice c2: the verbs' and the actions' states (container actor scope, a bloc). Each runs from a month stamp
+# (te_pa_rb_<x>_m, private_actors_config.CA_MONTH_STAMPS: a container's timed variable never expires, and the rule's
+# resume moves the stamps).
+# ---------------------------------------------------------------------------
+
+# Its Non-Compliance runs: begun under te_rb_mr_months ago.
+te_rb_mr_on = {
+	has_variable = te_pa_rb_mr_m
+	te_rb_mr_age < te_rb_mr_months
+}
+# A fiscal compact holds: agreed under te_rb_fc_months ago.
+te_rb_fc_on = {
+	has_variable = te_pa_rb_fc_m
+	te_rb_fc_age < te_rb_fc_months
+}
+# Audited under te_rb_audit_months ago.
+te_rb_audited = {
+	has_variable = te_pa_rb_audit_m
+	te_rb_audit_age < te_rb_audit_months
+}
+
+# Country scope, a scripted GUI's (scope:te_pa_row the row): the row's actor is a bloc of this country, saved as
+# scope:te_rb_act by te_rb_act_save first.
+te_rb_act_ours = {
+	custom_tooltip = {
+		text = te_rb_act_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				te_rb_is_bloc = yes
+				parent = root
+			}
+		}
+	}
+}
+
+te_rb_can_posture = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_pa_posture_not_held_$NAME$_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= { NOT = { var:te_pa_posture ?= $POSTURE$ } }
+		}
+	}
+}
+
+te_rb_can_audit = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_audit_not_again_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_audited = no } }
+	}
+}
+
+te_rb_can_compact = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_fc_aim_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				OR = {
+					var:te_rb_aim ?= 1
+					var:te_rb_aim ?= 2
+				}
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_rb_fc_lev_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				has_variable = te_rb_lev
+				var:te_rb_lev >= te_rb_fc_lev_min
+			}
+		}
+	}
+	custom_tooltip = {
+		text = te_rb_fc_held_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_fc_on = no } }
+	}
+}
+
+te_rb_can_enforce = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_enf_mr_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_mr_on = yes } }
+	}
+}

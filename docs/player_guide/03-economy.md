@@ -1896,6 +1896,22 @@ rests 5 higher under Devolved Administration and 15 under Traditional
 Vassalage. A unitary lobby's Leverage stays under 33. The bloc's page shows
 Leverage with its parts, its aim and its holdings.
 
+**Defiance and the capital.** A bloc with Leverage of 50 or more that does not
+cooperate and presses an aim may begin **Non-Compliance**: for two years its
+states collect 15% less tax. Two blocs pressing for the same national law form
+an Interstate Compact, which adds 10 to each one's Leverage. On your own bloc's
+page you can set its posture and act:
+
+- **Audit Accounts** takes 10 from its Regional Administration and Development
+  Board and raises its Grievance, at some authority for six months. A bloc can
+  be audited once in two years.
+- **Fiscal Compact**, for a bloc pressing for a fiscal share or development with
+  Leverage of 30 or more, settles its claims for five years: its aim adds no
+  Leverage, its Grievance falls by 2, its Standing rises by 10 and any
+  Non-Compliance ends, while its states keep 10% of their tax capacity.
+- **Enforce Federal Law** ends a Non-Compliance at once, at 100 authority for a
+  year (up to 175 against a strong State Guard) and 2 Grievance.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

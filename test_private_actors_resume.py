@@ -162,8 +162,10 @@ def walk(node):
 
 
 def load(folder: str) -> dict:
+    # te_rb_: Phase 2's Regional Blocs, a container type whose stamps (private_actors_config.CA_MONTH_STAMPS) its own
+    # files write
     out = {}
-    for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
+    for path in sorted([*(ROOT / folder).glob("te_pa_*.txt"), *(ROOT / folder).glob("te_rb_*.txt")]):
         for key, (_op, value) in parse_path(path).items():
             out[key] = value
     return out

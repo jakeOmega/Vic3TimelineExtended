@@ -131889,7 +131889,27 @@ te_pa_gen_ma_stamps_shift = {
 # of its own (private_actors_config.CA_MONTH_STAMPS: its grants' and its own module's) moves on by them, as
 # the shared ones do; nothing while the actor holds none, or the country no gap.
 te_pa_gen_ca_stamps_shift = {
-	# none yet: no container type keeps a stamp of its own
+	if = {
+		limit = {
+			has_variable = te_pa_rb_mr_m
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_rb_mr_m add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_rb_fc_m
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_rb_fc_m add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_rb_audit_m
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_rb_audit_m add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
 }
 
 # Scope: a political movement, an organization, at its founding (te_pa_org_found). Its name's part, drawn once
