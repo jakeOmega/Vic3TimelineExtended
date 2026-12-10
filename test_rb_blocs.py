@@ -32,7 +32,8 @@ TRIGGERS = ROOT / "common/scripted_triggers/te_rb_triggers.txt"
 VALUES = ROOT / "common/script_values/te_rb_values.txt"
 RB_FILES = (EFFECTS, TRIGGERS, VALUES,
             ROOT / "common/script_values/te_rb_slots_generated.txt",
-            ROOT / "common/script_values/te_rb_weights_generated.txt")
+            ROOT / "common/script_values/te_rb_weights_generated.txt",
+            ROOT / "common/scripted_effects/te_rb_historic_generated.txt")
 
 
 def text(path):
