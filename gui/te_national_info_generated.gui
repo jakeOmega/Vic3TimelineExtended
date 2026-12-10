@@ -170,6 +170,7 @@ types te_national_info_generated_types
 			blockoverride "second_button" {
 				text = "te_window_tab_demographics"
 				fontsize = 14
+				fontsize_min = 10
 			}
 			blockoverride "second_button_tooltip" {
 				tooltip = "[SelectLocalization( And( Not( Country.IsLocalPlayer ), And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) ) ), 'te_ni_tab_other_tt', SelectLocalization( Not( Country.IsLocalPlayer ), 'te_ni_tab_not_running_tt', SelectLocalization( And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ) ), 'te_pops_tab_demog_tt', SelectLocalization( GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_pops_tab_demog_locked_tt' ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) ) ) ) )]"
@@ -187,6 +188,7 @@ types te_national_info_generated_types
 			blockoverride "second_button_selected" {
 				text = "te_window_tab_demographics"
 				fontsize = 14
+				fontsize_min = 10
 			}
 
 			### nation

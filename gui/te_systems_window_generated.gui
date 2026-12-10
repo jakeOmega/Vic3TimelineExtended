@@ -627,11 +627,12 @@ types te_systems_window_generated_types
 			}
 		}
 
-		tab_buttons = {
+		te_tab_buttons_six = {
 			### demographics
 			blockoverride "first_button" {
 				text = "te_window_tab_demographics"
 				fontsize = 14
+				fontsize_min = 10
 			}
 			blockoverride "first_button_tooltip" {
 				tooltip = "[SelectLocalization( And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), 'te_pops_tab_demog_tt', SelectLocalization( GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_pops_tab_demog_locked_tt' ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
@@ -649,6 +650,7 @@ types te_systems_window_generated_types
 			blockoverride "first_button_selected" {
 				text = "te_window_tab_demographics"
 				fontsize = 14
+				fontsize_min = 10
 			}
 
 			### cultural_hegemony
@@ -742,40 +744,28 @@ types te_systems_window_generated_types
 				text = "te_window_tab_covert_warfare"
 				fontsize = 14
 			}
-		}
 
-		hbox = {
-			layoutpolicy_horizontal = expanding
-			layoutpolicy_vertical = fixed
-
-			expand = {}
-			tab_buttons = {
-				minimumsize = { 121 -1 }
-				maximumsize = { 121 -1 }
-
-				### national_politics
-				blockoverride "first_button" {
-					text = "te_window_tab_national_politics"
-					fontsize = 14
-				}
-				blockoverride "first_button_tooltip" {
-					tooltip = "te_window_tab_national_politics_tt"
-				}
-				blockoverride "first_button_click" {
-					onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'national_politics')]"
-				}
-				blockoverride "first_button_visibility" {
-					using = te_systems_window_national_politics_selected
-				}
-				blockoverride "first_button_visibility_checked" {
-					using = te_systems_window_national_politics_unselected
-				}
-				blockoverride "first_button_selected" {
-					text = "te_window_tab_national_politics"
-					fontsize = 14
-				}
+			### national_politics
+			blockoverride "sixth_button" {
+				text = "te_window_tab_national_politics"
+				fontsize = 14
 			}
-			expand = {}
+			blockoverride "sixth_button_tooltip" {
+				tooltip = "te_window_tab_national_politics_tt"
+			}
+			blockoverride "sixth_button_click" {
+				onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'national_politics')]"
+			}
+			blockoverride "sixth_button_visibility" {
+				using = te_systems_window_national_politics_selected
+			}
+			blockoverride "sixth_button_visibility_checked" {
+				using = te_systems_window_national_politics_unselected
+			}
+			blockoverride "sixth_button_selected" {
+				text = "te_window_tab_national_politics"
+				fontsize = 14
+			}
 		}
 
 		# TEMPORARY: a strip of its own for the developer tax-probes tab, so arming
@@ -1354,7 +1344,7 @@ types te_systems_window_generated_types
 					fontsize = 14
 				}
 			}
-			tab_buttons = {
+			te_tab_buttons_six = {
 				minimumsize = { 540 -1 }
 				maximumsize = { 540 -1 }
 
@@ -1362,6 +1352,7 @@ types te_systems_window_generated_types
 				blockoverride "first_button" {
 					text = "te_window_tab_demographics"
 					fontsize = 14
+					fontsize_min = 10
 				}
 				blockoverride "first_button_tooltip" {
 					tooltip = "[SelectLocalization( And( GetScriptedGui('te_pops_demog_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ), 'te_pops_tab_demog_tt', SelectLocalization( GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'te_system_tab_met_tt', Concatenate( Localize( 'te_pops_tab_demog_locked_tt' ), GetScriptedGui('te_pops_demog_tab_unlock_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) ) ) )]"
@@ -1379,6 +1370,7 @@ types te_systems_window_generated_types
 				blockoverride "first_button_selected" {
 					text = "te_window_tab_demographics"
 					fontsize = 14
+					fontsize_min = 10
 				}
 
 				### cultural_hegemony
@@ -1472,29 +1464,25 @@ types te_systems_window_generated_types
 					text = "te_window_tab_covert_warfare"
 					fontsize = 14
 				}
-			}
-			tab_buttons = {
-				minimumsize = { 121 -1 }
-				maximumsize = { 121 -1 }
 
 				### national_politics
-				blockoverride "first_button" {
+				blockoverride "sixth_button" {
 					text = "te_window_tab_national_politics"
 					fontsize = 14
 				}
-				blockoverride "first_button_tooltip" {
+				blockoverride "sixth_button_tooltip" {
 					tooltip = "te_window_tab_national_politics_tt"
 				}
-				blockoverride "first_button_click" {
+				blockoverride "sixth_button_click" {
 					onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'national_politics')]"
 				}
-				blockoverride "first_button_visibility" {
+				blockoverride "sixth_button_visibility" {
 					using = te_systems_window_national_politics_selected
 				}
-				blockoverride "first_button_visibility_checked" {
+				blockoverride "sixth_button_visibility_checked" {
 					using = te_systems_window_national_politics_unselected
 				}
-				blockoverride "first_button_selected" {
+				blockoverride "sixth_button_selected" {
 					text = "te_window_tab_national_politics"
 					fontsize = 14
 				}
