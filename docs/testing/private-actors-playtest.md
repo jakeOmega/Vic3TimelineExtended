@@ -5800,3 +5800,41 @@ the console (its militancy), with a second organization of the same holding kind
       fall by the secret money: the page does not explain that drop, by design. Campaigns, between Upkeep and Acts,
       shows the open part of its campaign money: a Moderate organization's Back This Law shows its price there after its
       next turn.
+
+### Phase 1: the container host (items 1043 to 1050; 2026-12-09)
+
+Phase 1 of `docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md` (`private_actors.md`
+§ The Container Host): actors whose record lives on a script container, kind 3. On `main` none exists (the debug type
+is the only one hosted, `te_pa_ca_debug_on` 0), so item 1043 is the only reading on `main`; the rest need **the debug
+host's build**, made and put back as pa6 S4's (items 445 to 453) with `te_pa_ca_debug_on` in
+`common/script_values/te_pa_ca_values.txt` in place of `te_pa_ma_debug_on`, deployed for the session and never
+committed. There is no self-check: the engine facts the host rests on (`set_parent` keeps a container alive past its
+parent's death; a dead loser's lists still read at `on_civil_war_won`) were read in game on 2026-11-12.
+
+1043. **Nothing on `main`.** With the rule on, a game on `main` shows no container section in the Private Actors tab or
+      window, and no ledger line reads "is established" or "is dissolved" for anything but a firm. `error.log` and
+      `debug.log` hold no line naming `te_pa_ca`.
+1044. **The soak.** With the debug host's build, the 1836 fixture to 1846 with the rule on: from the second month each
+      country holds one Test Actor (a country the system had already run in gets the ledger's "is established"; a
+      game's first month writes none). No line in `error.log` or `debug.log` names `te_pa_ca`, a container's `owner`,
+      or "Left side and right side during comparison were of different types" with `container` on either side.
+      `timing` against a host-less run of the same span: within the band of chance (each actor is one turn a year
+      and one quarter step).
+1045. **The tab.** The container section shows the country's Test Actor with its Funds, Connections, Standing, Favor
+      and Grievance; the firms' and the movements' sections are as before. The ledger draws the actor's lines with
+      its own row and its name, and neither the firm's row nor the movement's draws them.
+1046. **The window.** The Test Actor is in the window's list; clicking it opens its page (the focus key is
+      `te_pa_ca:` and the actor's name, through a custom loc on a container: the one reading here no test can make).
+      The page is read-only: header, currencies and Recent, no posture or action buttons. Clicking a firm and a
+      movement after it opens theirs.
+1047. **The money.** After four quarters the actor's Funds have risen by about the country's GDP × 0.00025 (the row's
+      own income over its last year), and its turn count is 1 or 2; nothing it does spends.
+1048. **The rule off and on.** Switch the rule off mid-game: the container section and its rows go; the actor's record
+      stays (`te_pa_cas` still lists it in the console's variable view). Switch it on six months later: the rows come
+      back at the next pulse, its Favor's last-touch month has moved on by the months off, and no "is established"
+      line is written again.
+1049. **A revolution.** With the debug host's build, start a revolution (the console) and let the revolutionaries win:
+      the winner holds the nation's Test Actor with the Funds and turns it had, the uprising held none while its war
+      ran, and its row is back at the winner's next pulse. No line names `te_pa_ca` or `set_parent`.
+1050. **Switched off.** Put `main` back (`te_pa_ca_debug_on` 0) and load the soak's last save: at each country's next
+      pulse its Test Actor ends with "is dissolved", the line still names it, and the section hides.
