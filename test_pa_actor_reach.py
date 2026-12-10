@@ -162,8 +162,8 @@ CA_ROOTS = {
     # the country's steps' walks over its container actors (CA_LISTS; ContainerReachTest holds every such walk to this
     # table): the month's hosted test, the ending of an actor no longer hosted and the turn's countdown; the quarter's;
     # the rows' rebuild; the teardown's walk of the actors (its first two walk the rows); the resume's stamps; a
-    # revolution's winner ending its own (two walks) and taking the loser's; the prune's test and its two rebuilding
-    # walks; and the trigger whether a type is held
+    # revolution's winner taking the loser's (te_pa_ca_cw_take: each re-seated on the winner); the prune's test and its
+    # two rebuilding walks; and the trigger whether a type is held
     "te_pa_ca_monthly@every_in_list#1": CA,
     "te_pa_ca_monthly@every_in_list#2": CA,
     "te_pa_ca_monthly@every_in_list#3": CA,
@@ -172,18 +172,23 @@ CA_ROOTS = {
     "te_pa_ca_teardown@every_in_list#3": CA,
     "te_pa_ca_resume@every_in_list#1": CA,
     "te_pa_ca_cw_take@every_in_list#1": CA,
-    "te_pa_ca_cw_take@every_in_list#2": CA,
-    "te_pa_ca_cw_take@every_in_list#3": CA,
     "te_pa_ca_prune@any_in_list#1": CA,
     "te_pa_ca_prune@every_in_list#1": CA,
     "te_pa_ca_prune@every_in_list#2": CA,
     "te_pa_ca_holds_type@any_in_list#1": CA,
 }
 
-# The GUI types that draw a container actor (gui/te_pa_ca.gui, Task 2: its tab section's rows, the window's list, its
-# page and its ledger line), for the text check on the container side as MA_GUI_ROOTS is for the movement's. Empty until
-# that file lands: adding its types is an entry here each.
-CA_GUI_ROOTS: tuple = ()
+# The GUI types that draw a container actor (gui/te_pa_ca.gui, Task 2): the tab's section and its rows, the window's
+# list and its switch rows, the page and its ledger line, for the text check on the container side as MA_GUI_ROOTS is
+# for the movement's. Each type a later phase adds that draws one is an entry here.
+CA_GUI_ROOTS = (
+    "te_pa_ca_roster_panel",
+    "te_pa_ca_row",
+    "te_pa_ca_actor_list",
+    "te_pa_ca_switch_row",
+    "te_pa_ca_page",
+    "te_pa_ca_ledger_row",
+)
 
 # (kind, definition, what) -> why it may stand.
 ALLOW = {
@@ -284,9 +289,13 @@ CA_ALLOW = {
         "ceiling (te_pa_stand_ceiling, its quarter's anchor) is the container's neutral (te_pa_ca_stand_neutral).",
 }
 
-# ("text", "text set", loc key) -> why its wording may stand where a container actor's is read. Empty: the keys its
-# path writes (700, 701, the posture's 14 to 16 and their labels) say nothing of firms.
-CA_TEXT_ALLOW: dict = {}
+# ("text", "text set", loc key) -> why its wording may stand where a container actor's is read. The keys its path writes
+# (700, 701, the posture's 14 to 16 and their labels) say nothing of firms.
+CA_TEXT_ALLOW: dict = {
+    ("text", "text set", "te_pa_ca_count_tt"):
+        "the Other Actors header's hover (te_pa_ca_roster_panel, te_pa_ca_actor_list) says what they are by what they "
+        "are not: private actors that are neither firms nor political movements",
+}
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can
 # hold. "company": a firm alone; "movement": a movement actor alone; "container": a container actor alone (Phase 1's
