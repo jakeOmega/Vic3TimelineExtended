@@ -108,6 +108,8 @@ te_rb_refresh = {
 	}
 	te_rb_each = { DO = te_rb_anchor_check }
 	te_rb_each = { DO = te_rb_color }
+	te_rb_politics_nat = yes
+	te_rb_each = { DO = te_rb_politics }
 	te_rb_each = { DO = te_rb_store }
 	te_rb_self_checks = yes
 }
@@ -191,6 +193,8 @@ te_rb_slot_free = {
 		te_pa_drop = { VAR = te_rb_is_anchor }
 		te_pa_drop = { VAR = te_rb_col }
 		te_pa_drop = { VAR = te_rb_anchor_st }
+		te_pa_drop = { VAR = te_rb_swing }
+		te_pa_drop = { VAR = te_rb_alt_anchor }
 	}
 	every_scope_state = {
 		te_pa_drop = { VAR = te_rb_ring_$N$ }
@@ -1092,6 +1096,263 @@ te_rb_store = {
 	}
 }
 
+# ---------------------------------------------------------------------------
+# The politics view (slice a2: read-only, writes no effect and no ledger line)
+# ---------------------------------------------------------------------------
+
+# Country scope, the refresh after the color: each interest group's national baseline, te_rb_s0, its share of the
+# states' political strength weighted by the states' weight (te_rb_w), the same weighting as a bloc's (te_rb_politics),
+# so a bloc's over-representation compares like with like. The share is the engine's ig_state_pol_strength_share in
+# its value form (vanilla's ip5_communism_events.txt orders states by it); the self-check rb_ig_share reads it.
+te_rb_politics_nat = {
+	every_interest_group = {
+		save_scope_as = te_rb_ig
+		set_local_variable = { name = te_rb_g value = 0 }
+		scope:te_rb_home = {
+			every_scope_state = {
+				limit = { has_variable = te_rb_w }
+				change_local_variable = { name = te_rb_g add = { value = "ig_state_pol_strength_share(scope:te_rb_ig)" multiply = var:te_rb_w } }
+			}
+		}
+		set_variable = { name = te_rb_s0 value = 0 }
+		if = {
+			limit = { scope:te_rb_home.var:te_rb_w_tot > 0 }
+			set_variable = { name = te_rb_s0 value = { value = local_var:te_rb_g divide = scope:te_rb_home.var:te_rb_w_tot } }
+		}
+	}
+}
+
+# Country scope: bloc N's politics, stored on the bloc for its row and page (te_rb_ca_row_copy):
+#   the groups it backs   each group's share in the bloc (te_rb_sb on the group, this bloc's only while the refresh
+#                         runs), and the three most over-represented against te_rb_s0: te_rb_top1..3 (the group),
+#                         _d (bloc share less national), _s (bloc share)
+#   the party it backs    each party's strength as the sum of its member groups' shares in the bloc: the strongest
+#                         as one of its groups (te_rb_party_ig: a party is read through its group) and te_rb_party_s
+#   what holds it         its members' mean affinity by term for it (te_rb_c_geo, _prof, _cult, _stick), Cohesion
+#                         (te_rb_coh, 0-100: the mean margin over the next-best bloc, at te_rb_cohesion_full 100),
+#                         the swing states (te_rb_swing on the state, the bloc's list te_rb_swings, te_rb_swing_n) and
+#                         its two defining traits (te_rb_tr1, te_rb_tr2: 1-4 a share above the nation's, agriculture,
+#                         industry, towns, slaves; 5-8 the same below; 0 none)
+# Anchors are left out of the means and never swing: an anchor stays with its bloc whatever it scores. Identity bar:
+# the culture term is a number (te_rb_c_cult), never a culture.
+te_rb_politics = {
+	var:te_rb_b$N$ = { save_scope_as = te_rb_pb }
+	set_local_variable = { name = te_rb_pw value = scope:te_rb_pb.var:te_rb_w_sum }
+	every_interest_group = {
+		save_scope_as = te_rb_ig
+		set_local_variable = { name = te_rb_g value = 0 }
+		scope:te_rb_home = {
+			every_scope_state = {
+				limit = { var:te_rb_slot ?= $N$ }
+				change_local_variable = { name = te_rb_g add = { value = "ig_state_pol_strength_share(scope:te_rb_ig)" multiply = var:te_rb_w } }
+			}
+		}
+		set_variable = { name = te_rb_sb value = 0 }
+		if = {
+			limit = { local_var:te_rb_pw > 0 }
+			set_variable = { name = te_rb_sb value = { value = local_var:te_rb_g divide = local_var:te_rb_pw } }
+		}
+		set_variable = { name = te_rb_over value = var:te_rb_sb }
+		if = {
+			limit = { has_variable = te_rb_s0 }
+			change_variable = { name = te_rb_over subtract = var:te_rb_s0 }
+		}
+		set_variable = { name = te_rb_pt value = 0 }
+	}
+	te_rb_pol_top = { K = 1 POS = 0 }
+	te_rb_pol_top = { K = 2 POS = 1 }
+	te_rb_pol_top = { K = 3 POS = 2 }
+	every_interest_group = {
+		save_scope_as = te_rb_i
+		party ?= {
+			save_scope_as = te_rb_pty
+			scope:te_rb_home = {
+				every_interest_group = {
+					limit = { is_member_of_party = scope:te_rb_pty }
+					set_local_variable = { name = te_rb_x value = var:te_rb_sb }
+					scope:te_rb_i = { change_variable = { name = te_rb_pt add = local_var:te_rb_x } }
+				}
+			}
+		}
+	}
+	scope:te_rb_pb = {
+		te_pa_drop = { VAR = te_rb_party_ig }
+		set_variable = { name = te_rb_party_s value = 0 }
+	}
+	ordered_interest_group = {
+		limit = { var:te_rb_pt > 0 }
+		order_by = te_rb_ig_pt
+		position = 0
+		check_range_bounds = no
+		save_scope_as = te_rb_tk
+		set_local_variable = { name = te_rb_x value = var:te_rb_pt }
+		scope:te_rb_pb = {
+			set_variable = { name = te_rb_party_ig value = scope:te_rb_tk }
+			set_variable = { name = te_rb_party_s value = local_var:te_rb_x }
+		}
+	}
+	te_rb_pol_hold = { N = $N$ }
+	te_rb_pol_traits = { N = $N$ }
+}
+
+# Country scope, te_rb_politics: the group at place POS (from 0) among bloc N's over-represented groups, stored as
+# te_rb_top<K> with its gap (_d) and share (_s), or dropped where there is none.
+te_rb_pol_top = {
+	scope:te_rb_pb = {
+		te_pa_drop = { VAR = te_rb_top$K$ }
+		set_variable = { name = te_rb_top$K$_d value = 0 }
+		set_variable = { name = te_rb_top$K$_s value = 0 }
+	}
+	ordered_interest_group = {
+		limit = { var:te_rb_over > 0 }
+		order_by = te_rb_ig_over
+		position = $POS$
+		check_range_bounds = no
+		save_scope_as = te_rb_tk
+		set_local_variable = { name = te_rb_x value = var:te_rb_over }
+		set_local_variable = { name = te_rb_y value = var:te_rb_sb }
+		scope:te_rb_pb = {
+			set_variable = { name = te_rb_top$K$ value = scope:te_rb_tk }
+			set_variable = { name = te_rb_top$K$_d value = local_var:te_rb_x }
+			set_variable = { name = te_rb_top$K$_s value = local_var:te_rb_y }
+		}
+	}
+}
+
+# Country scope, te_rb_politics: what holds bloc N together, from its members' affinity by term as the last
+# assignment pass stored it (te_rb_c1_* for the bloc a state chose, te_rb_margin over its next best, te_rb_alt).
+te_rb_pol_hold = {
+	set_local_variable = { name = te_rb_q_w value = 0 }
+	set_local_variable = { name = te_rb_q_m value = 0 }
+	set_local_variable = { name = te_rb_q_geo value = 0 }
+	set_local_variable = { name = te_rb_q_prof value = 0 }
+	set_local_variable = { name = te_rb_q_cult value = 0 }
+	set_local_variable = { name = te_rb_q_stick value = 0 }
+	set_local_variable = { name = te_rb_q_sw value = 0 }
+	scope:te_rb_pb = {
+		if = {
+			limit = { has_variable_list = te_rb_swings }
+			clear_variable_list = te_rb_swings
+		}
+	}
+	every_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		te_pa_drop = { VAR = te_rb_swing }
+		te_pa_drop = { VAR = te_rb_alt_anchor }
+		te_rb_pol_alt = { K = 1 }
+		te_rb_pol_alt = { K = 2 }
+		te_rb_pol_alt = { K = 3 }
+		te_rb_pol_alt = { K = 4 }
+		te_rb_pol_alt = { K = 5 }
+		if = {
+			limit = {
+				NOT = { has_variable = te_rb_is_anchor }
+				has_variable = te_rb_c1_geo
+			}
+			change_local_variable = { name = te_rb_q_w add = var:te_rb_w }
+			change_local_variable = { name = te_rb_q_geo add = { value = var:te_rb_c1_geo multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_prof add = { value = var:te_rb_c1_prof multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_cult add = { value = var:te_rb_c1_cult multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_stick add = { value = var:te_rb_c1_stick multiply = var:te_rb_w } }
+			if = {
+				limit = { var:te_rb_alt ?= 0 }
+				change_local_variable = { name = te_rb_q_m add = { value = te_rb_cohesion_full multiply = var:te_rb_w } }
+			}
+			else = {
+				change_local_variable = { name = te_rb_q_m add = { value = var:te_rb_margin multiply = var:te_rb_w } }
+				if = {
+					limit = { var:te_rb_margin < te_rb_swing_margin }
+					set_variable = { name = te_rb_swing value = 1 }
+					change_local_variable = { name = te_rb_q_sw add = 1 }
+					save_scope_as = te_rb_sws
+					scope:te_rb_pb = { add_to_variable_list = { name = te_rb_swings target = scope:te_rb_sws } }
+				}
+			}
+		}
+	}
+	scope:te_rb_pb = {
+		set_variable = { name = te_rb_swing_n value = local_var:te_rb_q_sw }
+		set_variable = { name = te_rb_coh value = 100 }
+		set_variable = { name = te_rb_c_geo value = 0 }
+		set_variable = { name = te_rb_c_prof value = 0 }
+		set_variable = { name = te_rb_c_cult value = 0 }
+		set_variable = { name = te_rb_c_stick value = 0 }
+		if = {
+			limit = { local_var:te_rb_q_w > 0 }
+			set_variable = { name = te_rb_coh value = { value = local_var:te_rb_q_m divide = local_var:te_rb_q_w multiply = 100 divide = te_rb_cohesion_full min = 0 max = 100 } }
+			set_variable = { name = te_rb_c_geo value = { value = local_var:te_rb_q_geo divide = local_var:te_rb_q_w } }
+			set_variable = { name = te_rb_c_prof value = { value = local_var:te_rb_q_prof divide = local_var:te_rb_q_w } }
+			set_variable = { name = te_rb_c_cult value = { value = local_var:te_rb_q_cult divide = local_var:te_rb_q_w } }
+			set_variable = { name = te_rb_c_stick value = { value = local_var:te_rb_q_stick divide = local_var:te_rb_q_w } }
+		}
+	}
+}
+
+# State scope, te_rb_pol_hold: the anchor of its next-best bloc, where that is slot K, for its line's hover.
+te_rb_pol_alt = {
+	if = {
+		limit = {
+			var:te_rb_alt ?= $K$
+			owner.var:te_rb_b$K$ ?= { has_variable = te_rb_anchor }
+		}
+		set_variable = { name = te_rb_alt_anchor value = owner.var:te_rb_b$K$.var:te_rb_anchor }
+	}
+}
+
+# Country scope, te_rb_politics: bloc N's two defining traits, the profile shares where its mean departs most from
+# the nation's in spreads (te_rb_trait_min at least). Generic words only (te_pa_ca_rb_trait_<code>).
+te_rb_pol_traits = {
+	set_local_variable = { name = te_rb_t1v value = 0 }
+	set_local_variable = { name = te_rb_t1c value = 0 }
+	set_local_variable = { name = te_rb_t2v value = 0 }
+	set_local_variable = { name = te_rb_t2c value = 0 }
+	te_rb_pol_trait = { N = $N$ D = agr CODE = 1 }
+	te_rb_pol_trait = { N = $N$ D = ind CODE = 2 }
+	te_rb_pol_trait = { N = $N$ D = urb CODE = 3 }
+	te_rb_pol_trait = { N = $N$ D = slv CODE = 4 }
+	scope:te_rb_pb = {
+		set_variable = { name = te_rb_tr1 value = local_var:te_rb_t1c }
+		set_variable = { name = te_rb_tr2 value = local_var:te_rb_t2c }
+	}
+}
+te_rb_pol_trait = {
+	if = {
+		limit = {
+			has_variable = te_rb_m$N$_$D$
+			has_variable = te_rb_nm_$D$
+			has_variable = te_rb_sp_$D$
+			var:te_rb_sp_$D$ > 0
+		}
+		set_local_variable = { name = te_rb_z value = var:te_rb_m$N$_$D$ }
+		change_local_variable = { name = te_rb_z subtract = var:te_rb_nm_$D$ }
+		change_local_variable = { name = te_rb_z divide = var:te_rb_sp_$D$ }
+		set_local_variable = { name = te_rb_zc value = $CODE$ }
+		if = {
+			limit = { local_var:te_rb_z < 0 }
+			change_local_variable = { name = te_rb_z multiply = -1 }
+			change_local_variable = { name = te_rb_zc add = 4 }
+		}
+		if = {
+			limit = {
+				local_var:te_rb_z >= te_rb_trait_min
+				local_var:te_rb_z > local_var:te_rb_t1v
+			}
+			set_local_variable = { name = te_rb_t2v value = local_var:te_rb_t1v }
+			set_local_variable = { name = te_rb_t2c value = local_var:te_rb_t1c }
+			set_local_variable = { name = te_rb_t1v value = local_var:te_rb_z }
+			set_local_variable = { name = te_rb_t1c value = local_var:te_rb_zc }
+		}
+		else_if = {
+			limit = {
+				local_var:te_rb_z >= te_rb_trait_min
+				local_var:te_rb_z > local_var:te_rb_t2v
+			}
+			set_local_variable = { name = te_rb_t2v value = local_var:te_rb_z }
+			set_local_variable = { name = te_rb_t2c value = local_var:te_rb_zc }
+		}
+	}
+}
+
 # Row scope, te_pa_ca_row_copy's bloc branch (scope:te_pa_sync_firm the bloc). What the tab's row, the page and the
 # name read: the anchor (te_pa_r_rb_anchor, the name's), the color, the states, incorporated states and share of the
 # country's weight, and the states heaviest first (te_pa_r_rb_states, the page's States).
@@ -1109,6 +1370,41 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_inc_n TO = te_pa_r_rb_inc_n }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_share TO = te_pa_r_rb_share }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_since TO = te_pa_r_rb_since }
+	# the politics view (te_rb_politics)
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_coh TO = te_pa_r_rb_coh }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_tr1 TO = te_pa_r_rb_tr1 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_tr2 TO = te_pa_r_rb_tr2 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_geo TO = te_pa_r_rb_c_geo }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_prof TO = te_pa_r_rb_c_prof }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_cult TO = te_pa_r_rb_c_cult }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_stick TO = te_pa_r_rb_c_stick }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_swing_n TO = te_pa_r_rb_swing_n }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_top1 TO = te_pa_r_rb_top1 }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_top2 TO = te_pa_r_rb_top2 }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_top3 TO = te_pa_r_rb_top3 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top1_d TO = te_pa_r_rb_top1_d }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top2_d TO = te_pa_r_rb_top2_d }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top3_d TO = te_pa_r_rb_top3_d }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top1_s TO = te_pa_r_rb_top1_s }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top2_s TO = te_pa_r_rb_top2_s }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top3_s TO = te_pa_r_rb_top3_s }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_party_ig TO = te_pa_r_rb_party_ig }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_s TO = te_pa_r_rb_party_s }
+	if = {
+		limit = { has_variable_list = te_pa_r_rb_swings }
+		clear_variable_list = te_pa_r_rb_swings
+	}
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable_list = te_rb_swings } }
+		save_scope_as = te_rb_row_here
+		scope:te_pa_sync_firm = {
+			every_in_list = {
+				variable = te_rb_swings
+				save_scope_as = te_rb_row_state
+				scope:te_rb_row_here = { add_to_variable_list = { name = te_pa_r_rb_swings target = scope:te_rb_row_state } }
+			}
+		}
+	}
 	if = {
 		limit = { has_variable_list = te_pa_r_rb_states }
 		clear_variable_list = te_pa_r_rb_states
@@ -1142,6 +1438,8 @@ te_rb_state_clear = {
 	te_pa_drop = { VAR = te_rb_anchor_st }
 	te_pa_drop = { VAR = te_rb_alt }
 	te_pa_drop = { VAR = te_rb_margin }
+	te_pa_drop = { VAR = te_rb_swing }
+	te_pa_drop = { VAR = te_rb_alt_anchor }
 	te_pa_drop = { VAR = te_rb_seed_no }
 	te_pa_drop = { VAR = te_rb_ring_1 }
 	te_pa_drop = { VAR = te_rb_ring_2 }
@@ -1166,6 +1464,8 @@ te_rb_state_clear = {
 #   rb_no_orphans  every state with a slot names a live bloc of its owner, and every bloc holds a state (spec § 3.5
 #                  item 6); read at the first refresh after 1840, so conquests and splits have had time
 #   rb_culture_key a bloc's stored culture is a culture with people in its anchor (the plurality stand-in reads)
+#   rb_ig_share    the groups' national shares (te_rb_s0, the politics view) sum to at least 0.5: the value form of
+#                  ig_state_pol_strength_share reads
 te_rb_self_checks = {
 	if = {
 		limit = {
@@ -1245,6 +1545,27 @@ te_rb_self_checks = {
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN rb_culture_key country=[THIS.GetCountry.GetTagName] (bloc 1's stored culture reads no people in its anchor: culture_percent_state's form inside a culture walk is not as built; fallback: drop the culture term, te_rb_cult_major and _minor 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_ig_done }
+			has_variable = te_rb_b1
+			var:te_rb_w_tot > 0
+		}
+		set_global_variable = te_rb_sc_ig_done
+		set_local_variable = { name = te_rb_sc_sum value = 0 }
+		every_interest_group = {
+			limit = { has_variable = te_rb_s0 }
+			set_local_variable = { name = te_rb_sc_x value = var:te_rb_s0 }
+			change_local_variable = { name = te_rb_sc_sum add = local_var:te_rb_sc_x }
+		}
+		if = {
+			limit = { local_var:te_rb_sc_sum >= 0.5 }
+			debug_log = "TE_SELF_CHECK OK rb_ig_share country=[THIS.GetCountry.GetTagName] (the groups' national shares sum to 0.5 or more) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_ig_share country=[THIS.GetCountry.GetTagName] (the groups' national shares sum to under 0.5: the value form of ig_state_pol_strength_share reads nothing; fallback: a ladder of the trigger at 0.1 to 0.5) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

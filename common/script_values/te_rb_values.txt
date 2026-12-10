@@ -179,3 +179,20 @@ te_rb_share_pct = {
 		multiply = 100
 	}
 }
+
+# Interest group scope, the politics view's orderings (te_rb_pol_top, te_rb_politics): the group's share in the bloc
+# being read less its national share, and its party's summed share there (both stored by te_rb_politics).
+te_rb_ig_over = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_over }
+		value = var:te_rb_over
+	}
+}
+te_rb_ig_pt = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_pt }
+		value = var:te_rb_pt
+	}
+}

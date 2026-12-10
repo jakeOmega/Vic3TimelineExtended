@@ -91,7 +91,8 @@ class EntryTest(unittest.TestCase):
         self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_repin", "te_rb_means", "te_rb_floor",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
                                  "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
-                                 "te_rb_color", "te_rb_store", "te_rb_self_checks"])
+                                 "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_store",
+                                 "te_rb_self_checks"])
 
 
 class SlotTest(unittest.TestCase):

@@ -6191,3 +6191,84 @@ te_pa_ca_posture_does = {
 		localization_key = te_pa_ca_posture_tolerated_does_tt
 	}
 }
+
+# A Regional Bloc's defining traits (te_rb_pol_traits), on its row: te_pa_r_rb_tr1 and _tr2, 1 to 4 a share above
+# the nation's (farming, industry, towns, slaves), 5 to 8 the same below. Generic words, never a culture's name.
+te_rb_trait1 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 1 }
+		localization_key = te_pa_ca_rb_trait_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 2 }
+		localization_key = te_pa_ca_rb_trait_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 3 }
+		localization_key = te_pa_ca_rb_trait_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 4 }
+		localization_key = te_pa_ca_rb_trait_4
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 5 }
+		localization_key = te_pa_ca_rb_trait_5
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 6 }
+		localization_key = te_pa_ca_rb_trait_6
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 7 }
+		localization_key = te_pa_ca_rb_trait_7
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr1 ?= 8 }
+		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+te_rb_trait2 = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 1 }
+		localization_key = te_pa_ca_rb_trait_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 2 }
+		localization_key = te_pa_ca_rb_trait_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 3 }
+		localization_key = te_pa_ca_rb_trait_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 4 }
+		localization_key = te_pa_ca_rb_trait_4
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 5 }
+		localization_key = te_pa_ca_rb_trait_5
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 6 }
+		localization_key = te_pa_ca_rb_trait_6
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 7 }
+		localization_key = te_pa_ca_rb_trait_7
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_tr2 ?= 8 }
+		localization_key = te_pa_ca_rb_trait_8
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
