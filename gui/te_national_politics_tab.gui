@@ -1,0 +1,446 @@
+﻿### The National Politics tab (spec docs/superpowers/specs/2026-12-09-pa-subnational-
+### criminal-corruption-design.md § 2.4): the country's national political systems,
+### one card each, with its score, where it is heading, what drives it and what it
+### does now. The fifth tab of vanilla's Politics window (gui/politics_panel.gui,
+### full screen), mirrored in the Timeline Extended window (strip 3) and public in
+### National Info (scripts/generators/gen_te_systems_window.py's TABS). The Nation
+### tab keeps the overview's Judiciary box and points here for the rest.
+###
+### CARDS. Built now: Judiciary (Judicial Independence) and Cultural Friction.
+### Room is left for three more as their systems land (spec §§ 3, 4, 5): Regional
+### Diversity (the Unitary Cost, and the Regional Blocs it draws), Systemic
+### Corruption (and the Criminal Network that feeds it). Each is a type,
+### te_np_card_<system>, placed in te_np_tab_sections (narrow, in the cards'
+### order) and te_np_wide_sections (full screen: the overview and Judiciary,
+### then Cultural Friction; a third column for Regional Diversity and
+### Corruption when they come), with an overview box in
+### te_np_overview_panel and its explanation on the Help page.
+###
+### DATA. No journal entry and no gate: every card reads the shown country,
+### Country, which each mount supplies (the window's and the Politics window's,
+### the player's; National Info's, any country's), never GetPlayer, and has no
+### control (test_te_system_tab_bodies.py's BindingTest). The score rows read the
+### systems' own display values and common/script_values/te_np_values.txt. The
+### shared pieces (the panel, rows, notes, the target bar, the modifier list,
+### the overview box) are the Nation tab's (gui/te_nation_tab.gui).
+###
+### WIDTHS. A 520 column, panels with 480 inside, as the Nation tab's. Rows 17,
+### headings 20, the overview 16.
+
+types te_national_politics_widget_types
+{
+	### A term's row (style rule 5, the parts of a total are bars): its label,
+	### 250; a bar over the term's range, 150; its value at the right, 70.
+	### 480 x 24. block "label", "bar" (the bar's value) and "value"; the hover
+	### on the row.
+	type te_np_term_row = widget {
+		size = { 480 24 }
+
+		textbox = {
+			position = { 0 0 }
+			size = { 250 24 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 14
+			elide = right
+			block "label" {}
+		}
+		widget = {
+			size = { 150 10 }
+			position = { 256 0 }
+			parentanchor = left|vcenter
+
+			default_progressbar_horizontal = {
+				size = { 100% 100% }
+				blockoverride "values" {
+					block "bar" {
+						value = 0
+					}
+					min = 0
+					max = 1
+				}
+			}
+		}
+		textbox = {
+			position = { 0 0 }
+			parentanchor = right
+			size = { 70 24 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			block "value" {}
+		}
+	}
+
+	### A card's subheading inside its panel: "Drivers", "Effects".
+	type te_np_card_subheader = textbox {
+		autoresize = yes
+		minimumsize = { 480 -1 }
+		maximumsize = { 480 -1 }
+		margin_top = 6
+		align = left|nobaseline
+		using = te_nation_fontsize_row
+		default_format = "#title"
+	}
+
+	### ----------------------------------------------------------------------
+	### The overview (style rule 4): one box a system, two to a row, always
+	### shown. Regional Diversity and Corruption take the second row.
+	### ----------------------------------------------------------------------
+	type te_np_overview_panel = te_nation_panel {
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+
+			te_nation_ov_cell = {
+				tooltip = "te_nation_ov_jud_tt"
+				blockoverride "icon" {
+					texture = "gfx/interface/icons/law_icons/guaranteed_liberties.dds"
+				}
+				blockoverride "caption" {
+					text = "te_nation_ov_jud_cap"
+				}
+				blockoverride "word" {
+					text = "te_nation_ov_jud_word"
+				}
+				blockoverride "fig" {
+					text = "te_nation_ov_jud_fig"
+				}
+			}
+			te_nation_ov_cell = {
+				tooltip = "te_np_ov_fric_tt"
+				blockoverride "icon" {
+					texture = "gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds"
+				}
+				blockoverride "caption" {
+					text = "te_np_ov_fric_cap"
+				}
+				blockoverride "word" {
+					text = "te_np_ov_fric_word"
+				}
+				blockoverride "fig" {
+					text = "te_np_ov_fric_fig"
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### JUDICIARY: Judicial Independence heading for its ceiling (the score
+	### rises 4 a year below it and falls 10 above), the ceiling's sources,
+	### whether the courts can strike down a forced law and a challenge before
+	### them, then the courts' modifiers at the score's current scale.
+	### ----------------------------------------------------------------------
+	type te_np_card_judiciary = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_np_sec_judiciary"
+			}
+		}
+		te_nation_panel = {
+			### Before the first monthly update seeds the score.
+			te_nation_note = {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_judiciary_on'), '(CFixedPoint)0' ) )]"
+				text = "te_np_jud_unset"
+			}
+
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_judiciary_on'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_nation_row = {
+					text = "te_np_jud_row"
+					tooltip = "te_np_jud_row_tt"
+				}
+				te_nation_target_bar = {
+					blockoverride "high" {
+						value = "[FixedPointToFloat( Max_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_display'), Country.MakeScope.ScriptValue('te_jud_ceiling') ) )]"
+					}
+					blockoverride "low" {
+						value = "[FixedPointToFloat( Min_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_display'), Country.MakeScope.ScriptValue('te_jud_ceiling') ) )]"
+					}
+				}
+				te_nation_row = {
+					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_jud_paper'), '(CFixedPoint)0' ) )]"
+					text = "te_nation_jud_ceiling_row"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_nation_jud_paper'), '(CFixedPoint)0' )]"
+					text = "te_nation_jud_ceiling_paper_row"
+				}
+				te_nation_row = {
+					text = "te_np_jud_review_row"
+					tooltip = "te_np_jud_review_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_jud_challenge'), '(CFixedPoint)0' )]"
+					text = "te_np_jud_challenge_row"
+					tooltip = "te_np_jud_challenge_tt"
+				}
+
+				te_np_card_subheader = {
+					text = "te_np_sub_effects"
+				}
+				te_nation_list = {
+					blockoverride "filter" {
+						using = te_nation_row_judicial_independence
+					}
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### CULTURAL FRICTION: the yearly figure X_eff (0 to 3), its three parts and
+	### the standard of living's factor, then what it gives: each incorporated
+	### state's support for the cultural majority and fascist movements (its
+	### four state modifiers at the country's figures now), those movements'
+	### organizations' militancy term, and the nativist event's second path.
+	### Its game rule off, one line; on with no figure yet, one line.
+	### ----------------------------------------------------------------------
+	type te_np_card_friction = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_np_sec_friction"
+			}
+		}
+		te_nation_panel = {
+			te_nation_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_fric_state'), '(CFixedPoint)0' )]"
+				text = "te_np_fric_off"
+			}
+			te_nation_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_fric_state'), '(CFixedPoint)1' )]"
+				text = "te_np_fric_unset"
+			}
+
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_fric_state'), '(CFixedPoint)2' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_nation_row = {
+					text = "te_np_fric_row"
+					tooltip = "te_np_fric_row_tt"
+				}
+				### 0 to the cap of 3; the line at 1 is the nativist event's.
+				widget = {
+					size = { 480 14 }
+					parentanchor = hcenter
+
+					default_progressbar_horizontal = {
+						size = { 100% 100% }
+						blockoverride "values" {
+							value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_fric_show_xe') )]"
+							min = 0
+							max = 3
+						}
+					}
+					icon = {
+						size = { 2 18 }
+						position = { 160 -2 }
+						texture = "gfx/interface/backgrounds/white.dds"
+						color = { 0.96 0.90 0.72 0.9 }
+						tooltip = "te_np_fric_line_1_tt"
+					}
+				}
+
+				te_np_card_subheader = {
+					text = "te_np_sub_drivers"
+				}
+				te_np_term_row = {
+					tooltip = "te_np_fric_t_rate_tt"
+					blockoverride "label" {
+						text = "te_np_fric_t_rate"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_fric_part_rate') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_fric_t_rate_fig"
+					}
+				}
+				te_np_term_row = {
+					tooltip = "te_np_fric_t_surprise_tt"
+					blockoverride "label" {
+						text = "te_np_fric_t_surprise"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_fric_show_surprise') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_fric_t_surprise_fig"
+					}
+				}
+				te_np_term_row = {
+					tooltip = "te_np_fric_t_stock_tt"
+					blockoverride "label" {
+						text = "te_np_fric_t_stock"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_fric_part_stock') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_fric_t_stock_fig"
+					}
+				}
+				te_nation_row = {
+					text = "te_np_fric_sol_row"
+					tooltip = "te_np_fric_sol_tt"
+				}
+
+				te_np_card_subheader = {
+					text = "te_np_sub_effects"
+				}
+				te_nation_row = {
+					text = "te_np_fric_cm_row"
+					tooltip = "te_np_fric_cm_tt"
+				}
+				te_nation_row = {
+					text = "te_np_fric_fa_row"
+					tooltip = "te_np_fric_fa_tt"
+				}
+				### The organizations' term, under Private Actors only.
+				te_nation_row = {
+					visible = "[GetScriptedGui('te_window_private_actors_tab_unlock_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					text = "te_np_fric_mil_row"
+					tooltip = "te_np_fric_mil_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_fric_high'), '(CFixedPoint)0' )]"
+					text = "te_np_fric_high_row"
+					tooltip = "te_np_fric_high_tt"
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
+	### The Help page, in te_popups (gui/te_popups.gui): how each card's system
+	### works, one subheading a system. Reads no country, so it opens from any
+	### host (test_te_help_pages.py).
+	### ----------------------------------------------------------------------
+	type te_national_politics_help_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_np_how_sub_tab"
+			}
+		}
+		te_nation_note = {
+			text = "te_np_how_tab"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_nation_how_sub_jud"
+			}
+		}
+		te_nation_note = {
+			text = "te_nation_how_jud"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_np_how_sub_fric"
+			}
+		}
+		te_nation_note = {
+			text = "te_np_how_fric"
+		}
+	}
+
+	type te_national_politics_help_popup = te_ui_help_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'help_national_politics')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_np_how_header"
+		}
+		blockoverride "popup_list" {
+			te_national_politics_help_body = {}
+		}
+	}
+
+	### The tab narrow: the overview, then the cards in order. Regional
+	### Diversity and Corruption go after Cultural Friction.
+	type te_np_tab_sections = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+		spacing = 10
+
+		te_np_overview_panel = {}
+		te_np_card_judiciary = {}
+		te_np_card_friction = {}
+	}
+
+	### The tab full screen (the window's full-screen mount, National Info, and
+	### the Politics window, which is full screen only): two 520 columns, the
+	### overview and Judiciary, then Cultural Friction. Regional Diversity and
+	### Corruption make it te_ui_columns_three, the third column theirs.
+	type te_np_wide_sections = te_ui_columns_two {
+		blockoverride "column_1" {
+			te_np_overview_panel = {}
+			te_np_card_judiciary = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
+		}
+
+		blockoverride "column_2" {
+			te_np_card_friction = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
+		}
+	}
+
+	### The tab's body: te_system_tab_frame, for its header (the tab's name and
+	### the "?" to the Help page, hidden for an observer). No gate and no entry,
+	### so no Open Journal Entry. Mounted narrow in the window's side panel and,
+	### with te_np_tab_layout overridden by te_np_wide_sections, full screen,
+	### in the Politics window and in National Info for the player's own
+	### country; National Info's mount for another country draws its own header
+	### over te_np_wide_sections.
+	type te_national_politics_tab_body = te_system_tab_frame {
+		blockoverride "tab_header" {
+			default_header = {
+				using = default_list_position
+				blockoverride "text" {
+					text = "te_window_tab_national_politics"
+				}
+				blockoverride "size" {
+					block "te_tab_header_size" {
+						size = { 554 44 }
+					}
+				}
+				te_help_button = {
+					visible = "[Not( GetMetaPlayer.IsObserver )]"
+					onclick = "[GetVariableSystem.Set('te_popup', 'help_national_politics')]"
+				}
+			}
+		}
+
+		blockoverride "tab_content" {
+			block "te_np_tab_layout" {
+				te_np_tab_sections = {}
+			}
+		}
+
+		blockoverride "tab_open_journal" {}
+	}
+}

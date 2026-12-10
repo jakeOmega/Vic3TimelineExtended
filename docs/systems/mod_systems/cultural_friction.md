@@ -17,7 +17,10 @@ figure, `owner.var:te_fr_xe` (the identity bar of the design's § 8.1; `test_cul
 file to it), so `pa_identity_audit.py` has nothing of it to scan.
 
 **Built in one PR, all four packages of the design's § 9:** the measure, the support modifiers, the organizations'
-term and the nativist event's second path. The map and a panel line (decision 13) are not built. The sizes are the
+term and the nativist event's second path. The map (decision 13) is not built. The panel is the National Politics
+tab's Cultural Friction card (2026-12-10, `te_np_card_friction`; [State Panel and Nation Tab](state_and_nation_panels.md)
+§ National Politics Tab): the figure, its three parts, the standard of living's factor and the support, militancy
+and nativist path it gives. The sizes are the
 design's starting values; the yearly `TE_FRICTION` line is there to calibrate them from observer runs.
 
 ## The Measure
@@ -149,7 +152,8 @@ U3 (`TE_INFO friction_guard`) is a log line, not a check: each one is a flow tha
 - **The sizes are the design's starting values.** Read `TE_FRICTION` from an observer run before changing any: the
   design's three cases (§ 4.5) put a British trickle at X 0.31, the 1850s United States at 0.71 and the owner's
   doubled population at the cap.
-- **Not built:** a map of friction by state and a line on the state panel (decision 13).
+- **Not built:** a map of friction by state and a line on the state panel (decision 13). The national figures are on
+  the National Politics tab.
 - **A blind spot:** the walk counts a state's people of no primary culture, so a newcomer people the country makes
   primary (a law, a formation) leaves the count at once, as a departure; U3 keeps a large change from reading as
   emigration.

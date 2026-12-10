@@ -135,6 +135,7 @@ widget = {
 	te_seabed_help_popup = {}
 	te_covert_warfare_help_popup = {}
 	te_nation_help_popup = {}
+	te_national_politics_help_popup = {}
 	te_budget_breakdown_help_popup = {}
 	te_united_nations_help_popup = {}
 	te_demographics_help_popup = {}

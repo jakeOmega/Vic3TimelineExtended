@@ -93,6 +93,7 @@ PAGES = [
          ("je_covert_warfare",)),
     # no journal entry; the tab's frame was added for its header and "?"
     Page("nation", "te_nation_how_header", ("te_nation_how_open",), ("te_nation_tab_body",)),
+    Page("national_politics", "te_np_how_header", (), ("te_national_politics_tab_body",)),
     Page("budget_breakdown", "te_budget_chart_how", ("te_budget_chart_how_open",),
          ("te_budget_breakdown_tab_body",)),
     Page("united_nations", "je_un_how_header", ("un_how_open",), ("te_un_tab_body",),
@@ -154,7 +155,7 @@ VANILLA_MOUNTS = {
     ("panel_military.gui", "te_nuclear_tab_body"), ("panel_military.gui", "te_covert_tab_body"),
     ("market_panel.gui", "te_st_res_tab_body"), ("market_panel.gui", "te_gw_tab_body"),
     ("diplomatic_overview.gui", "te_un_tab_body"), ("pops_overview.gui", "te_demog_window_body"),
-    ("states_panel.gui", "te_state_demog_content"),
+    ("states_panel.gui", "te_state_demog_content"), ("politics_panel.gui", "te_national_politics_tab_body"),
 }
 
 NOT_OBSERVER = 'visible = "[Not( GetMetaPlayer.IsObserver )]"'
@@ -209,7 +210,7 @@ TOPICS = {
     ],
     "nation": [
         "te_nation_how_sub_tab", "te_nation_how_tab", "te_nation_how_sub_rows", "te_nation_how_rows",
-        "te_nation_how_sub_override", "te_nation_how_override", "te_nation_how_sub_jud", "te_nation_how_jud",
+        "te_nation_how_sub_override", "te_nation_how_override",
         "te_nation_how_sub_mandate", "te_nation_how_mandate", "te_nation_how_sub_wc", "te_nation_how_wc",
         "te_nation_how_sub_construction", "te_nation_how_construction", "te_nation_how_sub_gdp",
         "te_nation_how_gdp", "te_nation_how_sub_tech", "te_nation_how_tech", "te_nation_how_sub_lists",

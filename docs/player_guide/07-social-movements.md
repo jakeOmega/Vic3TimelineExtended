@@ -277,7 +277,9 @@ at once, radicalizes Devout pops, and leaves the moderate modifiers in place.
 
 Each year your country measures how strongly your primary cultures resent the
 newcomers arriving among them: its **Cultural Friction**, from 0 to 3. The
-Cultural Friction concept's tooltip explains it and shows your figures. It grows
+Cultural Friction concept's tooltip explains it, and the [National Politics
+tab](01-introduction.md#the-national-politics-tab) of the Politics panel shows
+your figures, their parts and what they do. It grows
 with three things:
 
 - The year's arrivals in your incorporated states, for each thousand of your

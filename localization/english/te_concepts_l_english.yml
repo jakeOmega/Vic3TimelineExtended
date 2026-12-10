@@ -3369,6 +3369,7 @@
  te_judicial_independence_desc:0 "The courts' standing with the public and with lenders, in proportion to our [concept_judicial_independence] (now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!)."
  te_legitimacy_boost:0 "Popular Mandate Reinforced"
  te_legitimacy_drain:0 "Public Confidence Shaken"
+ te_np_empty:0 ""
  te_officer_academies_standing_desc:0 "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$."
  te_orbital_debris:0 "Orbital Debris"
  te_orbital_debris_desc:0 "Debris in Earth orbit makes every launch riskier, every mission slower and every orbital building less productive. It scales with the [concept_orbital_debris] index and clears as the debris does."
