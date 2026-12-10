@@ -3755,7 +3755,8 @@ je_te_map_room = {
 			custom_tooltip_no_bullet = te_jmap_tt_fp_none
 		}
 		# 94. Regional Blocs: the state, its bloc (named after its anchor, te_rb_anchor_st), whether it anchors it, and
-		# whether it is unincorporated (half weight, never an anchor); a state in no bloc says so.
+		# whether it is a swing state (slice a2's politics view) or unincorporated (half weight, never an anchor); a state in
+		# no bloc says so.
 		else_if = {
 			limit = {
 				te_jmap_selector = 94
@@ -3763,6 +3764,15 @@ je_te_map_room = {
 				has_variable = te_rb_is_anchor
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_rb_anchor
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				has_variable = te_rb_col
+				has_variable = te_rb_anchor_st
+				has_variable = te_rb_swing
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rb_swing
 		}
 		else_if = {
 			limit = {
