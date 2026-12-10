@@ -1,0 +1,241 @@
+"""Private Actors Phase 1, the container host's GUI (plan docs/superpowers/plans/2026-12-09-pa-container-host.md,
+Task 2): a container actor's own section, list, read-only page and ledger line, in gui/te_pa_ca.gui. What is pinned:
+
+- the types are the container library's own (te_pa_ca_*, gui/te_pa_ca.gui), and each section shows only while the
+  country's te_pa_ca_rows holds a row, which nothing makes on main (te_pa_ca_debug_on is 0), so main draws nothing new;
+- the mounts: the tab's section after the movement actors', the window's list between the movements and the firms,
+  the page from te_pa_ca_rows under the focus test, the ledger's third row (te_pa_l_is_ma_value below 0) after the
+  movement's, and Recent the same test;
+- no container type, and no text of the container's own, reads a company, a political movement, an owner, the player,
+  or a culture or religion (the spec's identity bar): the actor has no vanilla object, and a container has no owner;
+- the window's focus key is one form everywhere, its name by type after the prefix 'te_pa_ca:', so it never matches a
+  firm's or a movement's (both vanilla names, which hold no colon);
+- the page is read only in Phase 1: every click sets a client-side flag, none runs script;
+- the name is the custom loc te_pa_ca_name, read off a row, a ledger entry or the actor, and the cells fit their text.
+
+Run: .venv/bin/python -m pytest test_pa_container_gui.py -q
+"""
+
+import re
+import unittest
+from pathlib import Path
+
+from gui_test_helpers import load_loc, pa_gui
+from test_banking_layout import _block_from, _read
+from test_private_actors_tab import _Budget, _no_comments
+
+ROOT = Path(__file__).resolve().parent
+CA_GUI = "gui/te_pa_ca.gui"
+CUSTOM_LOC = ROOT / "common" / "customizable_localization" / "te_pa_custom_loc.txt"
+WINDOW_VALUES = ROOT / "common" / "script_values" / "te_pa_window_values.txt"
+
+TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa_ca_switch_row",
+         "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
+         "te_pa_ca_page_recent", "te_pa_ca_ledger_row"}
+CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
+IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
+FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.GetCustom('te_pa_ca_name') )"
+# What no container type and no container text may read: a company or a political movement (the actor has neither),
+# an owner (a container has none: its country is its parent), the player (the page shows the shown country), and a
+# culture or religion (the spec's identity bar, § 2.3).
+FORBIDDEN = re.compile(r"Company|PoliticalMovement|GetOwner|\bowner\b|GetPlayer|Culture|Religion|culture|religion")
+# The container's money switches (te_pa_fig_r_<field>, the owner's money rule of 2026-12-08), its own text.
+FIGS = ("inc_ca", "inc_other", "out_points", "out_upkeep")
+
+
+def gui_type(name, text=None):
+    """The body of `type name = ...` in the Private Actors GUI library, comments stripped."""
+    source = _no_comments(pa_gui() if text is None else text)
+    m = re.search(rf"(?m)^\ttype {re.escape(name)} = \w+ \{{", source)
+    assert m, f"no type {name}"
+    return _block_from(source, m.end() - 1)
+
+
+def txt_block(text, name):
+    m = re.search(rf"(?m)^{re.escape(name)} = \{{", text)
+    assert m, f"no {name}"
+    return _block_from(text, m.end() - 1)
+
+
+class ContainerGuiTest(unittest.TestCase):
+
+    @classmethod
+    def setUpClass(cls):
+        cls.ca = _read(str(ROOT / CA_GUI))
+        cls.ca_bare = _no_comments(cls.ca)
+        cls.loc = load_loc()
+
+    def test_the_types_are_the_container_library_s(self):
+        here = set(re.findall(r"(?m)^\ttype (te_pa_ca_\w+) = ", self.ca))
+        self.assertEqual(here, TYPES)
+        # and no other file of the library defines one
+        rest = _no_comments(pa_gui()).replace(self.ca_bare, "")
+        self.assertFalse(re.findall(r"(?m)^\ttype (te_pa_ca_\w+) = ", rest))
+
+    def test_each_section_shows_only_while_a_container_actor_exists(self):
+        for name in ("te_pa_ca_roster_panel", "te_pa_ca_actor_list"):
+            with self.subTest(section=name):
+                self.assertIn(f'visible = "[{CA_EMPTY}]"', gui_type(name))
+        roster = gui_type("te_pa_ca_roster_panel")
+        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]\"",
+                      roster)
+        self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]\"",
+                      roster)
+        self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( "
+                      "GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) )]\"", roster)
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"",
+                      gui_type("te_pa_ca_actor_list"))
+        # every list a container type draws from is the container rows' or the ledger's
+        lists = set(re.findall(r"GetList\('(\w+)'\)", self.ca_bare))
+        self.assertEqual(lists, {"te_pa_ca_rows", "te_pa_ledger_view"})
+
+    def test_the_tab_mounts_it_after_the_movement_actors(self):
+        body = gui_type("te_pa_tab_body")
+        self.assertLess(body.index("te_pa_ma_roster_panel = {}"), body.index("te_pa_ca_roster_panel = {}"))
+        self.assertLess(body.index("te_pa_ca_roster_panel = {}"), body.index("te_pa_roster_panel = {}"))
+        wide = gui_type("te_pa_wide_sections")
+        column = _block_from(wide, wide.index("{", wide.index('blockoverride "column_1"')))
+        self.assertTrue(column.rstrip("}").rstrip().endswith("te_pa_ca_roster_panel = {}"))
+
+    def test_the_ledger_draws_a_container_s_line_by_its_kind(self):
+        panel = gui_type("te_pa_ledger_panel")
+        movement = f"GreaterThan_CFixedPoint( {IS_MA}, '(CFixedPoint)0' )"
+        container = f"LessThan_CFixedPoint( {IS_MA}, '(CFixedPoint)0' )"
+        self.assertLess(panel.index(movement), panel.index("te_pa_ma_ledger_row = {}"))
+        self.assertLess(panel.index("te_pa_ma_ledger_row = {}"), panel.index(container))
+        self.assertLess(panel.index(container), panel.index("te_pa_ca_ledger_row = {}"))
+        self.assertEqual(panel.count("te_pa_ca_ledger_row = {}"), 1)
+        recent = gui_type("te_pa_ca_page_recent")
+        self.assertIn(container, recent)
+        # the kind's test wraps the name's, so the container's custom loc names no firm's or movement's line
+        outer = recent.index(container)
+        self.assertLess(outer, recent.index(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"))
+        self.assertLess(outer, recent.index("te_pa_ca_ledger_row = {}"))
+
+    def test_the_window_mounts_its_list_and_page(self):
+        popup = gui_type("te_pa_actor_popup_body")
+        self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index("te_pa_ca_actor_list = {}"))
+        self.assertLess(popup.index("te_pa_ca_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
+        pages = popup[popup.index("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\""):]
+        mount = _block_from(pages, pages.index("{", pages.index("item = {")))
+        self.assertIn(f'visible = "[GetVariableSystem.HasValue( \'te_pa_actor_focus\', {FOCUS} )]"', mount)
+        self.assertIn("te_pa_ca_page = {}", mount)
+        # our own country's alone: the foreign view (another country's firm) never shows one
+        head = popup[:popup.index("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"")]
+        self.assertTrue(head.rstrip().endswith("visible = \"[Not( GetVariableSystem.Exists('te_pa_actor_foreign') )]\""))
+        # the pick note names the container actors while one exists, the movements' note while a movement does
+        self.assertIn("'te_pa_ca_aw_pick'", popup)
+
+    def test_no_container_type_reads_a_company_a_movement_an_owner_or_an_identity(self):
+        for name in sorted(TYPES):
+            with self.subTest(type=name):
+                self.assertIsNone(FORBIDDEN.search(gui_type(name)))
+        keys = sorted(k for k in self.loc if k.startswith("te_pa_ca_")
+                      or any(k.startswith(f"te_pa_fig_r_{f}") for f in FIGS))
+        self.assertGreater(len(keys), 50)
+        for key in keys:
+            with self.subTest(key=key):
+                self.assertIsNone(FORBIDDEN.search(self.loc[key]), self.loc[key])
+        custom = CUSTOM_LOC.read_text(encoding="utf-8-sig")
+        values = WINDOW_VALUES.read_text(encoding="utf-8-sig")
+        for text, name in ((custom, "te_pa_ca_name"), (custom, "te_pa_ca_posture_does"),
+                           (values, "te_pa_page_ca_funds_read"), (values, "te_pa_page_ca_recent_n")):
+            with self.subTest(block=name):
+                self.assertIsNone(FORBIDDEN.search(_no_comments(txt_block(text, name))))
+        # its country is its actor's parent, and only a container actor's own lines are compared with it
+        recent = _no_comments(txt_block(values, "te_pa_page_ca_recent_n"))
+        self.assertIn("parent", recent)
+        self.assertIn("var:te_pa_l_akind ?= 3", recent)
+        self.assertLess(recent.index("var:te_pa_l_akind ?= 3"), recent.index("root.var:te_pa_r_firm"))
+
+    def test_the_focus_key_is_one_form(self):
+        window = _no_comments(_read(str(ROOT / "gui" / "te_pa_window.gui")))
+        at = window.index("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"")
+        mount = _block_from(window, window.index("item = {", at))
+        for where, text in (("te_pa_ca.gui", self.ca_bare), ("the window's mount", mount)):
+            for m in re.finditer(r"'te_pa_actor_focus'", text):
+                with self.subTest(where=where, at=m.start()):
+                    self.assertTrue(text.startswith(f"'te_pa_actor_focus', {FOCUS} )", m.start()),
+                                    text[m.start():m.start() + 120])
+        self.assertEqual(self.ca_bare.count(f"GetVariableSystem.Set( 'te_pa_actor_focus', {FOCUS} )"), 2)
+        self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"), 2)
+        # a firm's and a movement's key are their vanilla names: no other kind's key carries the prefix
+        rest = _no_comments(pa_gui()).replace(self.ca_bare, "").replace(mount, "")
+        self.assertNotIn("'te_pa_ca:'", rest)
+
+    def test_the_page_is_read_only(self):
+        clicks = re.findall(r'onclick = "\[(.*?)\]"', self.ca_bare)
+        self.assertTrue(clicks)
+        for click in clicks:
+            with self.subTest(click=click):
+                self.assertRegex(click, r"^GetVariableSystem\.(Set|Clear|Toggle)\(")
+        for needle in ("GetScriptedGui", "Execute", "PostCommand", "OpenPanel", "InformationPanelBar"):
+            self.assertNotIn(needle, self.ca_bare)
+        # the arrow to the window, the player's, under the own-country guard
+        row = gui_type("te_pa_ca_row")
+        arrow = row[row.rindex("widget = {"):]
+        self.assertIn("using = te_own_country_only", arrow)
+        self.assertIn("te_pa_ca_open_button = {}", arrow)
+
+    def test_the_name_is_its_type_s(self):
+        custom = _no_comments(txt_block(CUSTOM_LOC.read_text(encoding="utf-8-sig"), "te_pa_ca_name"))
+        self.assertIn("type = container", custom)
+        for field in ("te_pa_r_ca_type", "te_pa_l_ca_type", "te_pa_ca_type"):
+            self.assertIn(f"var:{field} ?= 1", custom)
+        for key in re.findall(r"localization_key = (\w+)", custom):
+            with self.subTest(key=key):
+                self.assertIn(key, self.loc)
+                # plain text: it is picked through GetCustom on a datamodel item, which sees no data context
+                self.assertNotIn("[", self.loc[key])
+        for name in ("te_pa_ca_row", "te_pa_ca_switch_row", "te_pa_ca_page_header"):
+            with self.subTest(type=name):
+                self.assertIn("ScriptContainer.GetCustom('te_pa_ca_name')", gui_type(name))
+        self.assertIn("ScriptContainer.GetCustom('te_pa_ca_name')", self.loc["te_pa_ca_ledger_row_named"])
+        self.assertNotIn("te_pa_ca_name", self.loc["te_pa_ca_ledger_row_unknown"])
+
+
+class ContainerWidthTest(_Budget, unittest.TestCase):
+    """Each fixed cell fits its longest text (style guide rule 3), with the tab's budget: 8.5 units a character at 17,
+    10 at 20, and a tenth's margin."""
+
+    def test_the_row(self):
+        row = gui_type("te_pa_ca_row")
+        # name 150, 4, income 162, 4, bars 40, the slot a firm's holdings take with their gaps 96, arrow 24
+        self.assertEqual(150 + 4 + 162 + 4 + 40 + 96 + 24, 480)
+        for at in ("position = { 0 0 }", "position = { 154 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+            self.assertIn(at, row)
+        self.assertIn("maximumsize = { 150 44 }", row)
+        self.assertIn("max_width = 162", row)
+        self.assertEqual(row.count("te_pa_row_bar = {"), 4)
+        self.fits("te_pa_ca_row_inc", 162, "row", "999.9K")
+        for key in ("te_pa_ca_name_1", "te_pa_ca_name_unknown"):
+            self.fits(key, 150, "row")
+
+    def test_the_list_and_the_heading(self):
+        lst = gui_type("te_pa_ca_actor_list")
+        self.assertIn("max_width = 150", lst)
+        self.assertIn("max_width = 54", lst)
+        self.fits("te_pa_ca_roster_header", 150, "heading")
+        self.fits("te_pa_ca_roster_count", 54, "row")
+        switch = gui_type("te_pa_ca_switch_row")
+        self.assertIn("minimumsize = { 212 44 }", switch)
+        self.assertIn("maximumsize = { 204 -1 }", switch)
+        self.assertEqual(4 + 204 + 4, 212)
+
+    def test_the_page_s_cells(self):
+        # a meter's text 168 (te_pa_page_meter), Funds at the window's widest figure
+        self.fits("te_pa_ca_page_funds", 168, "row", "9,999,999")
+        for key in ("te_pa_ca_page_conn", "te_pa_ca_page_stand", "te_pa_ca_page_fv"):
+            self.fits(key, 168, "row", "100")
+        # a key-value's label 136 and its value 100 (te_pa_page_kv); a pound figure at its widest, under 1,000 whole
+        # and |K above
+        for key in ("te_pa_ca_l_income", "te_pa_ca_l_upkeep"):
+            self.fits(key, 136, "row")
+        for f in FIGS:
+            self.fits(f"te_pa_ca_v_{f}", 100, "row", "999.9K")
+        self.fits("te_pa_ca_page_posture", 480, "row")
+        self.fits("te_pa_ca_page_griev", 480, "row", "99.9")
+
+
+if __name__ == "__main__":
+    unittest.main()
