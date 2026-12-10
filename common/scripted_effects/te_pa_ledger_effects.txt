@@ -65,6 +65,11 @@
 # 720-859 kept for Phase 2's Regional Blocs, 860-999 for Phase 3's Criminal Network. The host's, written after the
 # actor's name (te_pa_ca_name, read off the entry's te_pa_l_ca_type):
 #   700  is established (te_pa_ca_make)       701  is dissolved (te_pa_ca_end)
+# Phase 2's Regional Blocs (te_rb_effects.txt), slice a's 720-739, named after the anchor the line carries
+# (te_pa_l_rb_anchor):
+#   720  forms (te_rb_make_in)                721  gains <size> states (te_rb_store)
+#   722  loses <size> states (te_rb_store)    723  moves its seat to <target> (te_rb_anchor_move)
+#   724  dissolves into its neighbors         725  is displaced by a larger region (te_rb_end)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),
@@ -118,6 +123,11 @@ te_pa_ledger_add = {
 					limit = { scope:te_pa_l_actor ?= { te_pa_is_ca = yes } }
 					set_variable = { name = te_pa_l_akind value = 3 }
 					set_variable = { name = te_pa_l_ca_type value = scope:te_pa_l_actor.var:te_pa_ca_type }
+					# Phase 2's Regional Blocs: the anchor the bloc's name reads (te_pa_ca_name), as it stood.
+					if = {
+						limit = { scope:te_pa_l_actor = { has_variable = te_rb_anchor } }
+						set_variable = { name = te_pa_l_rb_anchor value = scope:te_pa_l_actor.var:te_rb_anchor }
+					}
 				}
 				# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its
 				# movement is gone (te_pa_org_ledger_fields).

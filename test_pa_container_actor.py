@@ -33,6 +33,7 @@ ROOT = Path(__file__).resolve().parent
 CA_EFFECTS = "common/scripted_effects/te_pa_ca_effects.txt"
 CA_VALUES = "common/script_values/te_pa_ca_values.txt"
 CA_TRIGGERS = "common/scripted_triggers/te_pa_ca_triggers.txt"
+RB_TRIGGERS = "common/scripted_triggers/te_rb_triggers.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 CORE_TRIGGERS = "common/scripted_triggers/te_pa_core_triggers.txt"
 LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
@@ -112,8 +113,10 @@ class NothingOnMainTest(unittest.TestCase):
         self.assertRegex(code(read(CA_VALUES)), r"(?m)^te_pa_ca_debug_on = 0\s*$")
 
     def test_only_the_debug_type_is_hosted_and_only_under_the_switch(self):
+        """The debug actor (1) under its switch; Phase 2's Regional Blocs (2, te_rb_effects.txt) always, since their
+        country's refresh makes and ends them (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md)."""
         hosted = blocks(read(CA_TRIGGERS))["te_pa_ca_hosted"]
-        self.assertEqual(re.findall(r"var:te_pa_ca_type \?= (\d+)", hosted), ["1"])
+        self.assertEqual(re.findall(r"var:te_pa_ca_type \?= (\d+)", hosted), ["1", "2"])
         self.assertIn("te_pa_ca_debug_on > 0", hosted)
 
     def test_an_actor_is_made_only_where_one_may_be(self):
@@ -122,15 +125,21 @@ class NothingOnMainTest(unittest.TestCase):
         calls = 0
         for path in script_files():
             text = code(path.read_text(encoding="utf-8-sig", errors="replace"))
-            for m in re.finditer(r"\bte_pa_ca_make = \{ TYPE = (\d+) \}", text):
+            for m in re.finditer(r"\bte_pa_ca_make = \{ TYPE = (\d+) LEDGER = (yes|no) \}", text):
                 calls += 1
+                if m.group(1) == "2":
+                    # a Regional Bloc: made only by its country's refresh, which runs only where te_rb_runs holds
+                    # (te_pa_ca_may_make among its conditions), and writes its own 720
+                    self.assertEqual((path.name, m.group(2)), ("te_rb_effects.txt", "no"))
+                    self.assertIn("te_pa_ca_may_make = yes", blocks(read(RB_TRIGGERS))["te_rb_runs"])
+                    continue
                 before = text[:m.start()]
                 limit_at = before.rfind("limit = {")
                 limit = inner(text, limit_at)
                 self.assertIn("te_pa_ca_may_make = yes", limit, path.name)
                 if m.group(1) == "1":
                     self.assertIn("te_pa_ca_debug_on > 0", limit)
-        self.assertEqual(calls, 1, "Phase 1 makes only the debug actor, from te_pa_ca_monthly")
+        self.assertEqual(calls, 2, "the debug actor from te_pa_ca_monthly, a Regional Bloc from te_rb_make_in")
         self.assertIn("NOT = { has_variable = te_cw_origin }", blocks(read(CA_TRIGGERS))["te_pa_ca_may_make"])
 
     def test_every_walk_of_the_list_is_behind_the_list(self):
@@ -325,8 +334,15 @@ class LedgerTest(unittest.TestCase):
                 n = int(m.group(1))
                 if n >= 700:
                     used.setdefault(n, set()).add(path.name)
-        self.assertEqual(used, {700: {"te_pa_ca_effects.txt"}, 701: {"te_pa_ca_effects.txt"}},
+        host = {n: f for n, f in used.items() if n < 720}
+        self.assertEqual(host, {700: {"te_pa_ca_effects.txt"}, 701: {"te_pa_ca_effects.txt"}},
                          "700-719 the host's, written only in te_pa_ca_effects.txt; 720-999 kept for Phase 2 and 3")
+        # Phase 2's Regional Blocs: slice a's 720-739, only in te_rb_effects.txt; the rest of 740-859 kept for its
+        # later slices, 860-999 for Phase 3
+        for n, files in used.items():
+            if n >= 720:
+                self.assertLess(n, 740, n)
+                self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
         add = blocks(read(LEDGER_EFFECTS))["te_pa_ledger_add"]

@@ -1,0 +1,181 @@
+﻿# Private Actors Phase 2, Regional Blocs (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md; spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 3; docs/systems/mod_systems/
+# private_actors.md § Regional Blocs). The refresh's readings; the weights are te_rb_weights_generated.txt and the
+# per-slot readings te_rb_slots_generated.txt (both from scripts/generators/data/rb_weights.py).
+
+# ---------------------------------------------------------------------------
+# The country
+# ---------------------------------------------------------------------------
+
+# Country scope: its incorporated states (the count that decides whether it forms blocs and how many).
+te_rb_n_inc = {
+	value = 0
+	every_scope_state = {
+		limit = { is_incorporated = yes }
+		add = 1
+	}
+}
+
+# Country scope: how many blocs it holds room for. None below te_rb_min_states incorporated states; then one for
+# each te_rb_per_bloc, at most te_rb_cap_max (USA 1836, 26: 3; RUS 38: 5; TUR and CHI 30: 4; FRA 19, BRZ 14: 2).
+te_rb_cap_value = {
+	value = 0
+	if = {
+		limit = { te_rb_n_inc >= te_rb_min_states }
+		value = te_rb_n_inc
+		divide = te_rb_per_bloc
+		floor = yes
+		max = te_rb_cap_max
+	}
+}
+
+# Country scope: the factor on every geographic term, te_rb_geo_ease at each of Radio and Mass Communication, so a
+# country of national media groups its states by politics and economy a little more and by distance a little less.
+te_rb_ease_now = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = radio }
+		multiply = te_rb_geo_ease
+	}
+	if = {
+		limit = { has_technology_researched = mass_communication }
+		multiply = te_rb_geo_ease
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A state's profile (te_rb_profile_all stores each)
+# ---------------------------------------------------------------------------
+
+# State scope: its people at the yearly walk (te_dg_walk_pop, te_demog_effects.txt, whatever the Demographics rule;
+# every state is walked at game start), 0 before its first.
+te_rb_people = {
+	value = 0
+	if = {
+		limit = { has_variable = te_dg_walk_pop }
+		value = var:te_dg_walk_pop
+	}
+	min = 0
+}
+
+# State scope: the four shares of its people, from the walk's class counts (te_dg_cls_<pop>, the Map Room's, stored
+# together): agrarian (peasants and farmers), industrial (machinists and engineers), urban (shopkeepers, clerks,
+# capitalists, academics and bureaucrats) and slave-holding (slaves). Laborers are left out: they work fields and
+# mills alike. 0 before the first walk.
+te_rb_share_agr = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_peasants
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_peasants
+		add = var:te_dg_cls_farmers
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+te_rb_share_ind = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_machinists
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_machinists
+		add = var:te_dg_cls_engineers
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+te_rb_share_urb = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_shopkeepers
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_shopkeepers
+		add = var:te_dg_cls_clerks
+		add = var:te_dg_cls_capitalists
+		add = var:te_dg_cls_academics
+		add = var:te_dg_cls_bureaucrats
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+te_rb_share_slv = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_dg_cls_slaves
+			te_rb_people > 0
+		}
+		value = var:te_dg_cls_slaves
+		divide = te_rb_people
+	}
+	min = 0
+	max = 1
+}
+
+# State scope, its owner's refresh (the owner's te_rb_pop_tot and te_rb_gdp_tot just summed): its weight, half its
+# share of the country's people and half its share of the country's GDP, halved again if it is unincorporated.
+te_rb_weight_now = {
+	value = 0
+	if = {
+		limit = {
+			owner ?= {
+				has_variable = te_rb_pop_tot
+				var:te_rb_pop_tot > 0
+			}
+		}
+		add = {
+			value = te_rb_people
+			divide = owner.var:te_rb_pop_tot
+			multiply = 0.5
+		}
+		if = {
+			limit = { owner.var:te_rb_gdp_tot > 0 }
+			add = {
+				value = gdp
+				divide = owner.var:te_rb_gdp_tot
+				multiply = 0.5
+			}
+		}
+		if = {
+			limit = { is_incorporated = no }
+			multiply = te_rb_unincorporated_weight
+		}
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The bloc (a container actor of type 2)
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc: its income a year, te_rb_income_share of its member states' GDP at the last refresh
+# (te_rb_gdp_sum). New money, debited from no one, under the Funds cap (te_pa_ca_income_quarter); never the
+# investment pool. Slice a gives it nothing to spend on.
+te_rb_income_year = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_gdp_sum }
+		value = var:te_rb_gdp_sum
+		multiply = te_rb_income_share
+	}
+	min = 0
+}
+
+# Container actor scope, a bloc: its share of its country's weight, in percent, for the row and the page.
+te_rb_share_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_share }
+		value = var:te_rb_share
+		multiply = 100
+	}
+}

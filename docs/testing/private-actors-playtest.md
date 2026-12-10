@@ -153,6 +153,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `friction_support_read` (Cultural Friction's U2) | the first state refresh with a country's friction (`te_fr_xe`) at 0.2 or more whose four modifiers' cultural-majority part moved by 0.05 or more since the last (a `START` line gives the figure wanted); the verdict a week later, through the owner (`te_fric.1`) | the state's `state_pop_support_movement_cultural_majority_mult` is the one before, less the last refresh's part, plus this one's, to 0.01: the engine sums the four modifiers' lines at their multipliers | the sum is off, or another line moved in the week (the line names both figures: read the state's modifiers) | a ladder of static modifiers at tenths, the census's pattern |
 | `pv_movement_sum` (the privileges spec's U2) | the first organization's quarter at which its movement holds State Media Access's modifier and Rally's and none of the system's others that move its attraction, with a sibling movement of its country holding none (`te_pa_debug_pv_movement_sum`, from `te_pa_osa_quarter`, before the quarter refreshes either) | the movement's `political_movement_pop_attraction_mult` less the sibling's (`own`) is the sum of the two, 0.1 × (`media` + `rally`), within 0.005: two of the frame's modifiers on one movement add up | `own` is 0.1 × the larger rung alone: the engine keeps one copy of the key; `BROKEN ... unread` after five quarters that matched neither: the reading does not see a movement's own modifiers, so read a movement's growth in game instead (item 874) | hold each movement to one of the frame's modifiers at a time, the larger counting |
 | `org_pan_religious_forms` (E, § 7.5) | the first pan-religious movement in a game, at its creation (`te_prm_selfcheck_forms`, from its `on_created`) | its faith is 10% or more of its country's pops (`home=1`) and of two other countries' or more (`abroad`, their count): the selection's walk over every country (`any_country = { count >= 2 … }` with the religion as `root`) reads as written | a movement formed for a faith below 10% of its country or of fewer than two other countries (`home=0` or `abroad` 0 or 1): the walk does not read the religion as `root` | tighten the creation trigger to the state religion's neighbors (the design's § 18 E) |
+| `rb_ring_fill` (Phase 2 a) | the first refresh whose capital anchors bloc 1 (`te_rb_self_checks`) | the capital reads ring 0 and each land neighbour of the same owner ring 0 or 1: `any_neighbouring_state` gives the rings | BROKEN: a neighbour reads no ring, or a higher one | build the rings from the generated adjacency (`scripts/analysis/demographics_state_adjacency.json`) as a literal table |
+| `rb_no_orphans` (Phase 2 a) | the first refresh after 1840 that holds a bloc | every state with a slot names a live bloc of its owner, and every bloc holds a state | BROKEN: a state names a dead or empty slot (the prune or a conquest left it) | clear every state's slot at the start of each refresh (`te_rb_state_clear` on all), so the assignment starts clean |
+| `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -5857,3 +5860,26 @@ texts the public tab shows said "our" and "we".
       unknown: a movement …. The government's intelligence officers suspect the <name>." with the name drawn and no
       `Country` line in `error.log`; the roster chip's hover gives "Unlocated: it has a secret network or armed wing
       that its government knows of but has not located."
+
+### Phase 2 (a): Regional Blocs form (items 1053 to 1058; 2026-12-10)
+
+Plan `docs/superpowers/plans/2026-12-10-pa-regional-blocs.md` slice (a) (`private_actors.md` § Regional Blocs). With the
+rule on, every country with 14 incorporated states or more makes blocs; they have no effects yet.
+
+1053. **The 1836 United States.** As USA, observer or played, a year in: three blocs on the Private Actors tab's Other
+      Actors, named for their anchors, reading as the offline model (`scripts/analysis/rb_bloc_model.py USA
+      --refreshes 12`): a northern bloc on New York, a southern one on South Carolina or Virginia, and a western one
+      on Ohio. Florida in the southern; Michigan, Wisconsin and Iowa in the western.
+1054. **The names and the focus key.** Each bloc's row and ledger line names it "The <anchor> Bloc", and clicking its
+      row opens its own page (the window's focus key is the computed name: if two blocs open the same page, or none,
+      the name is not reaching `GetCustom` and the key needs the anchor's id instead).
+1055. **The page.** The head shows the map button and "States: N, P% of the country's weight"; the middle column lists
+      the bloc's states, the anchor marked and unincorporated states starred.
+1056. **The map.** The button opens the Map Room on Regional Blocs: each state in its bloc's color, no two bordering
+      blocs alike, each anchor striped white, and a hover naming the bloc (and "Unincorporated" where it is).
+1057. **A conquest.** A state taken by another country leaves its bloc at once (it hovers "In no regional bloc" until
+      its new owner's next refresh, then joins one there). An anchor taken: the bloc takes its heaviest remaining state
+      as anchor and its name follows.
+1058. **The self-checks.** `rb_ring_fill`, `rb_no_orphans` and `rb_culture_key` read OK (Self-checks above), and
+      `error.log` names no `te_rb_` line.
+

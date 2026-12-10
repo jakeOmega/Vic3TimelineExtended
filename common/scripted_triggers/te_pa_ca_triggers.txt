@@ -11,6 +11,8 @@ te_pa_ca_hosted = {
 			var:te_pa_ca_type ?= 1
 			te_pa_ca_debug_on > 0
 		}
+		# Phase 2's Regional Blocs (te_rb_effects.txt): always hosted; the refresh makes and ends them.
+		var:te_pa_ca_type ?= 2
 	}
 }
 

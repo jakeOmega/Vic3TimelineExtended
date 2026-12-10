@@ -906,6 +906,10 @@ PA_LEDGER = {
     617: ("outcome", "is freed of its neutrality covenant: it is banned"),
     # Phase 1's container host (te_pa_ca_effects.txt): a container actor established and dissolved
     700: ("chassis", "is established"), 701: ("chassis", "is dissolved"),
+    # Phase 2's Regional Blocs (te_rb_effects.txt): a bloc forms, gains or loses states, moves its seat, ends
+    720: ("chassis", "forms"), 721: ("routine", "gains member states"), 722: ("routine", "loses member states"),
+    723: ("threshold", "moves its seat"), 724: ("chassis", "dissolves, and its states join their neighbors"),
+    725: ("chassis", "is displaced by a larger region"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

@@ -279,7 +279,9 @@ class CauseColorsTest(unittest.TestCase):
                                   "te_jmap_selector = 90 te_jmap_in_area = yes te_jmap_reach_bombers = yes "
                                   "te_jmap_reach_subs = yes"] +
                          [f"te_jmap_selector = 93 te_jmap_in_area = yes var:te_jmap_fp_second ?= {n}"
-                          for n in range(2, 7)])
+                          for n in range(2, 7)] +
+                         ["te_jmap_selector = 94 te_jmap_in_area = yes has_variable = te_rb_is_anchor "
+                          "has_variable = te_rb_col"])
 
     def test_the_census_stores_the_runner_up(self):
         # te_dg_dc_second is the largest slice but the leader's, in te_dg_dc_lead's codes, for every slice
@@ -317,8 +319,8 @@ class MapRoomTest(unittest.TestCase):
         # 48-73 the class maps (#1975); 2 literacy again and 74-82 the first tier's (#1976); 83-87 the second tier's
         # (#1977); 88-89 the class maps' Spacers, the mod's own pop type (space forces personnel, 2026-11-24); 90
         # Nuclear Reach (2026-11-26); 91 Grid Flows (2026-11-27); 92 Concessions (Private Actors, 2026-11-28); 93 One
-        # Firm (Private Actors, 2026-12-07)
-        self.assertEqual(sorted(picks.values()), list(range(1, 94)), "one pick per selector")
+        # Firm (Private Actors, 2026-12-07); 94 Regional Blocs (Private Actors, 2026-12-10)
+        self.assertEqual(sorted(picks.values()), list(range(1, 95)), "one pick per selector")
         # the "no data" branch names the figure maps in an OR; a pick needs a branch of its own
         color = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_color"))
         tooltip = re.sub(r"\bOR\s*=\s*\{[^{}]*\}", "", block(self.room, "map_tooltip"))
@@ -1451,7 +1453,7 @@ class CategoriesTest(unittest.TestCase):
                         "company_hqs", "investment", "trade_capacity", "infrastructure", "market_access",
                         "concessions", "firm_holdings", "power_grids", "grid_flows"),
             "politics": ("turmoil", "radicals_loyalists", "discrimination", "political_models", "united_nations",
-                         "colonies"),
+                         "colonies", "regional_blocs"),
             "military": ("armed_forces", "fighting_age_men", "war_dead", "devastation", "nuclear", "nuclear_reach",
                          "networks"),
             "land": ("base_comfort", "current_comfort", "tourism_appeal", "pollution", "emissions", "ocean_basins",
@@ -1559,8 +1561,8 @@ class OptionsTest(unittest.TestCase):
 
     def test_no_stripes_and_no_second_line_outside_the_area(self):
         stripes = branches_of(block(self.room, "map_color_second"))
-        self.assertEqual(len(stripes), 16)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
-        # Nuclear Reach's submarines over the bombers and One Firm's five second kinds
+        self.assertEqual(len(stripes), 17)  # Greyscale's, the grids' hubs, the regional HQs, the seven causes,
+        # Nuclear Reach's submarines over the bombers, One Firm's five second kinds and a bloc's anchor
         self.assertEqual(stripes[0][0], ColorTest.GREY_STRIPES)
         for limit, _body in stripes:
             self.assertIn(" te_jmap_in_area = yes ", limit)

@@ -445,6 +445,10 @@ class RowsTest(unittest.TestCase):
         ca_text = (ROOT / "common/scripted_effects/te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + ca_text + "}"))[0]["te_pa_ca_row_copy"][1])
+        # Phase 2's Regional Blocs: the container branch calls te_rb_ca_row_copy, a bloc's own fields
+        rb_text = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + rb_text + "}"))[0]["te_rb_ca_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
                 if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag"):

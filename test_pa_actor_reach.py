@@ -159,6 +159,13 @@ CA_ROOTS = {
     "te_pa_ca_turn": CA,
     "te_pa_ca_quarter_one": CA,
     "te_pa_ca_row_copy": CA,
+    # Phase 2's Regional Blocs (te_rb_effects.txt, plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md,
+    # Review Focus 3): what a bloc runs as THIS: its making (te_rb_make_in's body in the new container), its end, its
+    # anchor's move, its culture's store and its row's branch
+    "te_rb_make_in@scope:te_pa_ca_new#1": CA,
+    "te_rb_end": CA,
+    "te_rb_anchor_move": CA,
+    "te_rb_profile_culture": CA,
     # the country's steps' walks over its container actors (CA_LISTS; ContainerReachTest holds every such walk to this
     # table): the month's hosted test, the ending of an actor no longer hosted and the turn's countdown; the quarter's;
     # the rows' rebuild; the teardown's walk of the actors (its first two walk the rows); the resume's stamps; a

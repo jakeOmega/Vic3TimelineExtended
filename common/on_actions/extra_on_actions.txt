@@ -824,6 +824,9 @@ te_on_state_owner_change = {
 			}
 			remove_building = building_space_program
 		}
+		# Private Actors' Regional Blocs: the state names no bloc of its old owner (te_rb_effects.txt; plan
+		# docs/superpowers/plans/2026-12-10-pa-regional-blocs.md, Review Focus 2)
+		te_rb_state_clear = yes
 		# the late-marriage plan's owner-change probe (te_debug_demog.1 option q): console only, off in play
 		if = {
 			limit = { has_global_variable = te_probe_owner_on }

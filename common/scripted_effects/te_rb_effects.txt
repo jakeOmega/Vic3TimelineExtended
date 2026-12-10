@@ -1,0 +1,1256 @@
+﻿# Private Actors Phase 2, slice a: Regional Blocs forming, taking states and showing on the map, with no effect on
+# the country (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md, Task a2; spec docs/superpowers/specs/
+# 2026-12-09-pa-subnational-criminal-corruption-design.md § 3.1, § 2.5; docs/systems/mod_systems/private_actors.md
+# § Regional Blocs). The offline model, scripts/analysis/rb_bloc_model.py, runs these same rules over a start, with
+# the same weights (scripts/generators/data/rb_weights.py, generated into te_rb_weights_generated.txt).
+#
+# A bloc is a container actor of type 2 (te_pa_ca_effects.txt; te_rb_is_bloc) held in one of its country's five
+# slots: the country variable te_rb_b<n> names the container, the container's te_rb_n its slot. The geography is the
+# country's yearly refresh (te_rb_refresh, from te_pa_monthly through te_rb_country_month): read each state's
+# profile, end the blocs under the floor or past the cap, displace the weakest by a larger distant region, seed up
+# to the cap, assign every state (synchronously: each reads last pass's membership, then all move), move anchors,
+# color, store. Everything the map or a page reads is stored here ("stored reads only", spec § 2.5).
+#
+# Country variables: te_rb_b1 to te_rb_b5 (the slots), te_rb_count (blocs held), te_rb_in (months to the next
+# refresh), te_rb_yr (refreshes run), te_rb_disp_n (refreshes a challenger has led), te_rb_ease (the geographic
+# factor), te_rb_pop_tot, te_rb_gdp_tot, te_rb_w_tot (the sums), te_rb_nm_<share> and te_rb_sp_<share> (each share's
+# national mean and spread), and each slot's copies the states read: te_rb_m<n>_<share> (its means) and te_rb_cu<n>
+# (its anchor's culture).
+# State variables: te_rb_w (weight), te_rb_p_agr, _ind, _urb, _slv (the shares), te_rb_slot (0 none), te_rb_col
+# (1 to 12), te_rb_is_anchor, te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_ring_<n> and te_rb_ar_<n>
+# (this refresh's rings from bloc n's core and from its anchor), te_rb_seed_no (the refresh count before which it may
+# not seed again), and the assignment's record: te_rb_alt (its second-best slot, 0 none), te_rb_margin (its best
+# affinity less its second-best), te_rb_c1_<term> and te_rb_c2_<term> (the two blocs' affinities by term: geo, prof,
+# cult, stick).
+# Bloc variables: te_rb_n, te_rb_anchor (a state), te_rb_culture (the anchor's plurality culture, stored only by
+# te_rb_profile_culture), te_rb_col, te_rb_w_sum, te_rb_share (of the country's weight), te_rb_states_n,
+# te_rb_inc_n, te_rb_gdp_sum, te_rb_since (refreshes stood), te_rb_floor_n, te_rb_anchor_chal_n, te_rb_joins,
+# te_rb_leaves, and the list te_rb_states (its states, heaviest first).
+#
+# Identity bar (spec § 2.3): culture is read only by te_rb_profile_culture (the anchor's plurality culture, from the
+# state's own cultures) and te_rb_aff_culture (a state's share of that culture): a generic match, never a named
+# culture. test_rb_blocs.py fails on any other culture or religion read in te_rb_*.
+#
+# Ledger codes 720-739 (te_pa_ledger_effects.txt's header): 720 forms, 721 gains states, 722 loses states, 723 its
+# seat moves, 724 dissolves into its neighbors, 725 is displaced by a larger region.
+
+# ---------------------------------------------------------------------------
+# The country's month and the refresh
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_monthly (scope:te_pa_home the country), before the container actors' month. The refresh, the
+# first time at once (so a game's first month shows its blocs) and then once a year, in a month of the country's own
+# (te_rb_in, drawn after its first refresh). Nothing in a country that does not run it (te_rb_runs).
+te_rb_country_month = {
+	if = {
+		limit = { te_rb_runs = yes }
+		if = {
+			limit = { NOT = { has_variable = te_rb_in } }
+			set_variable = { name = te_rb_in value = 1 }
+			set_variable = { name = te_rb_in_first value = 1 }
+		}
+		change_variable = { name = te_rb_in add = -1 }
+		if = {
+			limit = { var:te_rb_in <= 0 }
+			set_variable = { name = te_rb_in value = 12 }
+			te_rb_refresh = yes
+			if = {
+				limit = { has_variable = te_rb_in_first }
+				remove_variable = te_rb_in_first
+				random_list = {
+					1 = { set_variable = { name = te_rb_in value = 1 } }
+					1 = { set_variable = { name = te_rb_in value = 2 } }
+					1 = { set_variable = { name = te_rb_in value = 3 } }
+					1 = { set_variable = { name = te_rb_in value = 4 } }
+					1 = { set_variable = { name = te_rb_in value = 5 } }
+					1 = { set_variable = { name = te_rb_in value = 6 } }
+					1 = { set_variable = { name = te_rb_in value = 7 } }
+					1 = { set_variable = { name = te_rb_in value = 8 } }
+					1 = { set_variable = { name = te_rb_in value = 9 } }
+					1 = { set_variable = { name = te_rb_in value = 10 } }
+					1 = { set_variable = { name = te_rb_in value = 11 } }
+					1 = { set_variable = { name = te_rb_in value = 12 } }
+				}
+			}
+		}
+	}
+}
+
+# Country scope: the refresh, its steps in order. A step that ends or makes a bloc sets the local te_rb_changed, so
+# the assignment runs te_rb_form_passes passes and the new blocs grow out to their edges; else one.
+te_rb_refresh = {
+	save_scope_as = te_rb_home
+	save_scope_as = te_pa_home
+	if = {
+		limit = { NOT = { has_variable = te_rb_yr } }
+		set_variable = { name = te_rb_yr value = 0 }
+	}
+	change_variable = { name = te_rb_yr add = 1 }
+	set_local_variable = { name = te_rb_changed value = 0 }
+	set_variable = { name = te_rb_ease value = te_rb_ease_now }
+	te_rb_prune = yes
+	te_rb_profile_all = yes
+	te_rb_each = { DO = te_rb_repin }
+	te_rb_each = { DO = te_rb_means }
+	te_rb_each = { DO = te_rb_floor }
+	te_rb_cap_trim = yes
+	te_rb_each = { DO = te_rb_means }
+	te_rb_each = { DO = te_rb_anchor_rings }
+	te_rb_displace_check = yes
+	te_rb_seed_all = yes
+	te_rb_each = { DO = te_rb_means }
+	te_rb_assign_pass = yes
+	if = {
+		limit = { local_var:te_rb_changed > 0 }
+		te_rb_assign_pass = yes
+		te_rb_assign_pass = yes
+		te_rb_assign_pass = yes
+	}
+	te_rb_each = { DO = te_rb_anchor_check }
+	te_rb_each = { DO = te_rb_color }
+	te_rb_each = { DO = te_rb_store }
+	te_rb_self_checks = yes
+}
+
+# Country scope: DO = { N = n } for each slot n that holds a bloc.
+te_rb_each = {
+	if = {
+		limit = { has_variable = te_rb_b1 }
+		$DO$ = { N = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b2 }
+		$DO$ = { N = 2 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b3 }
+		$DO$ = { N = 3 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b4 }
+		$DO$ = { N = 4 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b5 }
+		$DO$ = { N = 5 }
+	}
+}
+
+# Country scope: a slot whose container is gone (the engine culled it, or the actor ended without its slot let go)
+# is let go, and te_rb_count counts the slots held.
+te_rb_prune = {
+	te_rb_prune_one = { N = 1 }
+	te_rb_prune_one = { N = 2 }
+	te_rb_prune_one = { N = 3 }
+	te_rb_prune_one = { N = 4 }
+	te_rb_prune_one = { N = 5 }
+	set_variable = { name = te_rb_count value = 0 }
+	if = {
+		limit = { has_variable = te_rb_b1 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b2 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b3 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b4 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b5 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+}
+te_rb_prune_one = {
+	if = {
+		limit = {
+			has_variable = te_rb_b$N$
+			NOT = { var:te_rb_b$N$ ?= { has_tag = te_pa_ca } }
+		}
+		te_rb_slot_free = { N = $N$ }
+	}
+}
+
+# Country scope: slot N let go: its variable and its copies, and its states' membership. The only writer of
+# te_rb_b<n> but te_rb_slot_take.
+te_rb_slot_free = {
+	te_pa_drop = { VAR = te_rb_b$N$ }
+	te_pa_drop = { VAR = te_rb_cu$N$ }
+	te_pa_drop = { VAR = te_rb_m$N$_agr }
+	te_pa_drop = { VAR = te_rb_m$N$_ind }
+	te_pa_drop = { VAR = te_rb_m$N$_urb }
+	te_pa_drop = { VAR = te_rb_m$N$_slv }
+	every_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		set_variable = { name = te_rb_slot value = 0 }
+		te_pa_drop = { VAR = te_rb_is_anchor }
+		te_pa_drop = { VAR = te_rb_col }
+		te_pa_drop = { VAR = te_rb_anchor_st }
+	}
+	every_scope_state = {
+		te_pa_drop = { VAR = te_rb_ring_$N$ }
+		te_pa_drop = { VAR = te_rb_ar_$N$ }
+	}
+}
+
+# Country scope: slot N takes scope:te_pa_ca_new. The only writer of te_rb_b<n> but te_rb_slot_free.
+te_rb_slot_take = {
+	set_variable = { name = te_rb_b$N$ value = scope:te_pa_ca_new }
+	change_variable = { name = te_rb_count add = 1 }
+}
+
+# ---------------------------------------------------------------------------
+# The profile
+# ---------------------------------------------------------------------------
+
+# Country scope: every state's weight and shares, and each share's national mean and spread (the weighted mean of
+# its states' gaps from the mean, at least te_rb_prof_spread_floor). Every state of the country, incorporated or not:
+# an unincorporated state joins a bloc at half weight and never seeds or anchors. No walk of pops: the shares are the
+# yearly walk's class counts.
+te_rb_profile_all = {
+	set_variable = { name = te_rb_pop_tot value = 0 }
+	set_variable = { name = te_rb_gdp_tot value = 0 }
+	every_scope_state = {
+		set_local_variable = { name = te_rb_pp value = te_rb_people }
+		set_local_variable = { name = te_rb_pg value = gdp }
+		scope:te_rb_home = {
+			change_variable = { name = te_rb_pop_tot add = local_var:te_rb_pp }
+			change_variable = { name = te_rb_gdp_tot add = local_var:te_rb_pg }
+		}
+	}
+	set_variable = { name = te_rb_w_tot value = 0 }
+	set_local_variable = { name = te_rb_s_agr value = 0 }
+	set_local_variable = { name = te_rb_s_ind value = 0 }
+	set_local_variable = { name = te_rb_s_urb value = 0 }
+	set_local_variable = { name = te_rb_s_slv value = 0 }
+	every_scope_state = {
+		set_variable = { name = te_rb_w value = te_rb_weight_now }
+		set_variable = { name = te_rb_p_agr value = te_rb_share_agr }
+		set_variable = { name = te_rb_p_ind value = te_rb_share_ind }
+		set_variable = { name = te_rb_p_urb value = te_rb_share_urb }
+		set_variable = { name = te_rb_p_slv value = te_rb_share_slv }
+		if = {
+			limit = { NOT = { has_variable = te_rb_slot } }
+			set_variable = { name = te_rb_slot value = 0 }
+		}
+		set_local_variable = { name = te_rb_pp value = var:te_rb_w }
+		scope:te_rb_home = { change_variable = { name = te_rb_w_tot add = local_var:te_rb_pp } }
+		change_local_variable = { name = te_rb_s_agr add = { value = var:te_rb_w multiply = var:te_rb_p_agr } }
+		change_local_variable = { name = te_rb_s_ind add = { value = var:te_rb_w multiply = var:te_rb_p_ind } }
+		change_local_variable = { name = te_rb_s_urb add = { value = var:te_rb_w multiply = var:te_rb_p_urb } }
+		change_local_variable = { name = te_rb_s_slv add = { value = var:te_rb_w multiply = var:te_rb_p_slv } }
+	}
+	if = {
+		limit = { var:te_rb_w_tot > 0 }
+		set_variable = { name = te_rb_nm_agr value = { value = local_var:te_rb_s_agr divide = var:te_rb_w_tot } }
+		set_variable = { name = te_rb_nm_ind value = { value = local_var:te_rb_s_ind divide = var:te_rb_w_tot } }
+		set_variable = { name = te_rb_nm_urb value = { value = local_var:te_rb_s_urb divide = var:te_rb_w_tot } }
+		set_variable = { name = te_rb_nm_slv value = { value = local_var:te_rb_s_slv divide = var:te_rb_w_tot } }
+	}
+	else = {
+		set_variable = { name = te_rb_nm_agr value = 0 }
+		set_variable = { name = te_rb_nm_ind value = 0 }
+		set_variable = { name = te_rb_nm_urb value = 0 }
+		set_variable = { name = te_rb_nm_slv value = 0 }
+	}
+	te_rb_spread = { D = agr }
+	te_rb_spread = { D = ind }
+	te_rb_spread = { D = urb }
+	te_rb_spread = { D = slv }
+}
+
+# Country scope: share D's spread, the weighted mean of its states' gaps from the national mean.
+te_rb_spread = {
+	set_local_variable = { name = te_rb_sp value = 0 }
+	every_scope_state = {
+		set_local_variable = { name = te_rb_gap value = var:te_rb_p_$D$ }
+		change_local_variable = { name = te_rb_gap subtract = scope:te_rb_home.var:te_rb_nm_$D$ }
+		if = {
+			limit = { local_var:te_rb_gap < 0 }
+			change_local_variable = { name = te_rb_gap multiply = -1 }
+		}
+		change_local_variable = { name = te_rb_sp add = { value = local_var:te_rb_gap multiply = var:te_rb_w } }
+	}
+	if = {
+		limit = { var:te_rb_w_tot > 0 }
+		change_local_variable = { name = te_rb_sp divide = var:te_rb_w_tot }
+	}
+	if = {
+		limit = { local_var:te_rb_sp < te_rb_prof_spread_floor }
+		set_local_variable = { name = te_rb_sp value = te_rb_prof_spread_floor }
+	}
+	set_variable = { name = te_rb_sp_$D$ value = local_var:te_rb_sp }
+}
+
+# ---------------------------------------------------------------------------
+# A bloc's means, its anchor kept, its floor and the cap
+# ---------------------------------------------------------------------------
+
+# Country scope: bloc N's anchor, where it still belongs to the country, is pinned to it (a revolution's winner takes
+# the states afresh, and the owner change cleared their slots: te_rb_state_clear); where it is gone, the bloc's
+# heaviest incorporated member takes its place at once (te_rb_anchor_move), and a bloc with none is left to its floor.
+te_rb_repin = {
+	var:te_rb_b$N$ = {
+		save_scope_as = te_rb_bl
+		if = {
+			limit = {
+				var:te_rb_anchor ?= {
+					owner ?= scope:te_rb_home
+					is_incorporated = yes
+				}
+			}
+			var:te_rb_anchor = {
+				set_variable = { name = te_rb_slot value = $N$ }
+				set_variable = { name = te_rb_is_anchor value = 1 }
+			}
+		}
+		else = {
+			clear_saved_scope = te_rb_top
+			scope:te_rb_home = {
+				ordered_scope_state = {
+					limit = {
+						var:te_rb_slot ?= $N$
+						is_incorporated = yes
+					}
+					order_by = var:te_rb_w
+					save_scope_as = te_rb_top
+				}
+			}
+			if = {
+				limit = { exists = scope:te_rb_top }
+				te_rb_anchor_move = { N = $N$ }
+			}
+		}
+	}
+}
+
+# Country scope: bloc N's sums over its members (weight, people's shares, states, incorporated states, GDP), its
+# means copied to the country for the states' readings (te_rb_m<N>_<share>), and its share of the country's weight.
+te_rb_means = {
+	set_local_variable = { name = te_rb_a_w value = 0 }
+	set_local_variable = { name = te_rb_a_agr value = 0 }
+	set_local_variable = { name = te_rb_a_ind value = 0 }
+	set_local_variable = { name = te_rb_a_urb value = 0 }
+	set_local_variable = { name = te_rb_a_slv value = 0 }
+	set_local_variable = { name = te_rb_a_n value = 0 }
+	set_local_variable = { name = te_rb_a_inc value = 0 }
+	set_local_variable = { name = te_rb_a_gdp value = 0 }
+	every_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		change_local_variable = { name = te_rb_a_w add = var:te_rb_w }
+		change_local_variable = { name = te_rb_a_agr add = { value = var:te_rb_w multiply = var:te_rb_p_agr } }
+		change_local_variable = { name = te_rb_a_ind add = { value = var:te_rb_w multiply = var:te_rb_p_ind } }
+		change_local_variable = { name = te_rb_a_urb add = { value = var:te_rb_w multiply = var:te_rb_p_urb } }
+		change_local_variable = { name = te_rb_a_slv add = { value = var:te_rb_w multiply = var:te_rb_p_slv } }
+		change_local_variable = { name = te_rb_a_n add = 1 }
+		change_local_variable = { name = te_rb_a_gdp add = gdp }
+		if = {
+			limit = { is_incorporated = yes }
+			change_local_variable = { name = te_rb_a_inc add = 1 }
+		}
+	}
+	if = {
+		limit = { local_var:te_rb_a_w > 0 }
+		set_variable = { name = te_rb_m$N$_agr value = { value = local_var:te_rb_a_agr divide = local_var:te_rb_a_w } }
+		set_variable = { name = te_rb_m$N$_ind value = { value = local_var:te_rb_a_ind divide = local_var:te_rb_a_w } }
+		set_variable = { name = te_rb_m$N$_urb value = { value = local_var:te_rb_a_urb divide = local_var:te_rb_a_w } }
+		set_variable = { name = te_rb_m$N$_slv value = { value = local_var:te_rb_a_slv divide = local_var:te_rb_a_w } }
+	}
+	var:te_rb_b$N$ = {
+		set_variable = { name = te_rb_w_sum value = local_var:te_rb_a_w }
+		set_variable = { name = te_rb_states_n value = local_var:te_rb_a_n }
+		set_variable = { name = te_rb_inc_n value = local_var:te_rb_a_inc }
+		set_variable = { name = te_rb_gdp_sum value = local_var:te_rb_a_gdp }
+		set_variable = { name = te_rb_share value = 0 }
+		if = {
+			limit = { scope:te_rb_home.var:te_rb_w_tot > 0 }
+			set_variable = { name = te_rb_share value = { value = local_var:te_rb_a_w divide = scope:te_rb_home.var:te_rb_w_tot } }
+		}
+	}
+}
+
+# Country scope: bloc N under the floor (te_rb_floor of the country's weight, or one state) counts the refresh; at
+# te_rb_floor_checks running it dissolves into its neighbors (724), unless it is the country's last.
+te_rb_floor = {
+	var:te_rb_b$N$ = {
+		if = {
+			limit = {
+				OR = {
+					var:te_rb_share < te_rb_floor
+					var:te_rb_states_n <= 1
+				}
+			}
+			change_variable = { name = te_rb_floor_n add = 1 }
+		}
+		else = {
+			set_variable = { name = te_rb_floor_n value = 0 }
+		}
+	}
+	if = {
+		limit = {
+			var:te_rb_count > 1
+			var:te_rb_b$N$.var:te_rb_floor_n >= te_rb_floor_checks
+		}
+		var:te_rb_b$N$ = { te_rb_end = { VERB = 724 } }
+		set_local_variable = { name = te_rb_changed value = 1 }
+	}
+}
+
+# Country scope: past the cap (the country lost states, or fell below te_rb_min_states), the weakest bloc dissolves,
+# until it is within it.
+te_rb_cap_trim = {
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+}
+te_rb_cap_trim_one = {
+	if = {
+		limit = { var:te_rb_count > te_rb_cap_value }
+		te_rb_weakest = yes
+		scope:te_rb_weak ?= { te_rb_end = { VERB = 724 } }
+		set_local_variable = { name = te_rb_changed value = 1 }
+	}
+}
+
+# Country scope: the bloc of least weight, as scope:te_rb_weak (the first such slot on a tie).
+te_rb_weakest = {
+	clear_saved_scope = te_rb_weak
+	te_rb_each = { DO = te_rb_weak_one }
+}
+te_rb_weak_one = {
+	var:te_rb_b$N$ = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = scope:te_rb_weak }
+					var:te_rb_w_sum < local_var:te_rb_wmin
+				}
+			}
+			set_local_variable = { name = te_rb_wmin value = var:te_rb_w_sum }
+			save_scope_as = te_rb_weak
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Making, ending, moving the anchor
+# ---------------------------------------------------------------------------
+
+# Country scope, scope:te_rb_seed the state: a new bloc on the first free slot, anchored there.
+te_rb_make = {
+	if = {
+		limit = { NOT = { has_variable = te_rb_b1 } }
+		te_rb_make_in = { N = 1 }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_rb_b2 } }
+		te_rb_make_in = { N = 2 }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_rb_b3 } }
+		te_rb_make_in = { N = 3 }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_rb_b4 } }
+		te_rb_make_in = { N = 4 }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = te_rb_b5 } }
+		te_rb_make_in = { N = 5 }
+	}
+}
+
+# Country scope: the bloc on slot N. A container actor of type 2 (te_pa_ca_make, with no line of its own: the bloc
+# writes 720 once its anchor and name are set), its anchor scope:te_rb_seed, its means the anchor's shares, its
+# culture the anchor's (te_rb_profile_culture), its seat the anchor; 720 in a country the system has already run in.
+te_rb_make_in = {
+	te_pa_ca_make = { TYPE = 2 LEDGER = no }
+	if = {
+		limit = { exists = scope:te_pa_ca_new }
+		te_rb_slot_take = { N = $N$ }
+		scope:te_rb_seed = {
+			set_variable = { name = te_rb_slot value = $N$ }
+			set_variable = { name = te_rb_is_anchor value = 1 }
+		}
+		set_variable = { name = te_rb_m$N$_agr value = scope:te_rb_seed.var:te_rb_p_agr }
+		set_variable = { name = te_rb_m$N$_ind value = scope:te_rb_seed.var:te_rb_p_ind }
+		set_variable = { name = te_rb_m$N$_urb value = scope:te_rb_seed.var:te_rb_p_urb }
+		set_variable = { name = te_rb_m$N$_slv value = scope:te_rb_seed.var:te_rb_p_slv }
+		scope:te_pa_ca_new = {
+			set_variable = { name = te_rb_n value = $N$ }
+			set_variable = { name = te_rb_anchor value = scope:te_rb_seed }
+			set_variable = { name = te_rb_since value = 0 }
+			set_variable = { name = te_rb_floor_n value = 0 }
+			set_variable = { name = te_rb_anchor_chal_n value = 0 }
+			set_variable = { name = te_rb_col value = 0 }
+			set_variable = { name = te_rb_joins value = 0 }
+			set_variable = { name = te_rb_leaves value = 0 }
+			set_variable = { name = te_rb_new value = 1 }
+			te_rb_profile_culture = yes
+			te_pa_ca_seat = yes
+			if = {
+				limit = { scope:te_rb_home = { has_variable = te_pa_q_in } }
+				te_pa_ledger_firm = { VERB = 720 }
+			}
+		}
+		te_rb_cu_copy = { N = $N$ }
+	}
+}
+
+# Country scope: bloc N's culture copied for the states' culture term (te_rb_aff_culture), or let go.
+te_rb_cu_copy = {
+	te_pa_drop = { VAR = te_rb_cu$N$ }
+	if = {
+		limit = { var:te_rb_b$N$ ?= { has_variable = te_rb_culture } }
+		set_variable = { name = te_rb_cu$N$ value = var:te_rb_b$N$.var:te_rb_culture }
+	}
+}
+
+# Container actor scope, a bloc (identity bar: one of the two definitions allowed to read culture, spec § 2.3). Its
+# culture, the anchor state's plurality culture, stored from the state's own cultures: the first culture at half its
+# people or more, else at 40, 30, 20 or 10 percent (a stand-in for the plurality, which no trigger gives). Never named:
+# the states read only their own share of it (te_rb_aff_culture).
+te_rb_profile_culture = {
+	te_pa_drop = { VAR = te_rb_culture }
+	clear_saved_scope = te_rb_cu_pick
+	var:te_rb_anchor ?= {
+		te_rb_culture_at = { SHARE = 0.5 }
+		te_rb_culture_at = { SHARE = 0.4 }
+		te_rb_culture_at = { SHARE = 0.3 }
+		te_rb_culture_at = { SHARE = 0.2 }
+		te_rb_culture_at = { SHARE = 0.1 }
+	}
+	if = {
+		limit = { exists = scope:te_rb_cu_pick }
+		set_variable = { name = te_rb_culture value = scope:te_rb_cu_pick }
+	}
+}
+te_rb_culture_at = {
+	if = {
+		limit = {
+			NOT = { exists = scope:te_rb_cu_pick }
+			any_scope_culture = {
+				prev = {
+					culture_percent_state = {
+						target = prev
+						value >= $SHARE$
+					}
+				}
+			}
+		}
+		random_scope_culture = {
+			limit = {
+				prev = {
+					culture_percent_state = {
+						target = prev
+						value >= $SHARE$
+					}
+				}
+			}
+			save_scope_as = te_rb_cu_pick
+		}
+	}
+}
+
+# Container actor scope, a bloc: it ends with ledger VERB (724 dissolves into its neighbors, 725 displaced). Its
+# anchor may not seed for te_rb_seed_wait refreshes; its slot and its states are let go (they join their next best at
+# this refresh's assignment); then the container host ends the actor (te_pa_ca_end, which writes no 701 for a bloc).
+te_rb_end = {
+	parent ?= {
+		save_scope_as = te_pa_home
+		save_scope_as = te_rb_end_home
+	}
+	if = {
+		limit = { scope:te_rb_end_home ?= { has_variable = te_pa_q_in } }
+		te_pa_ledger_firm = { VERB = $VERB$ }
+	}
+	var:te_rb_anchor ?= {
+		set_variable = { name = te_rb_seed_no value = scope:te_rb_end_home.var:te_rb_yr }
+		change_variable = { name = te_rb_seed_no add = te_rb_seed_wait }
+	}
+	scope:te_rb_end_home ?= {
+		if = {
+			limit = { prev.var:te_rb_n ?= 1 }
+			te_rb_slot_free = { N = 1 }
+		}
+		else_if = {
+			limit = { prev.var:te_rb_n ?= 2 }
+			te_rb_slot_free = { N = 2 }
+		}
+		else_if = {
+			limit = { prev.var:te_rb_n ?= 3 }
+			te_rb_slot_free = { N = 3 }
+		}
+		else_if = {
+			limit = { prev.var:te_rb_n ?= 4 }
+			te_rb_slot_free = { N = 4 }
+		}
+		else_if = {
+			limit = { prev.var:te_rb_n ?= 5 }
+			te_rb_slot_free = { N = 5 }
+		}
+		change_variable = { name = te_rb_count add = -1 }
+	}
+	te_pa_ca_end = yes
+}
+
+# Container actor scope, bloc N (scope:te_rb_home its country): its anchor moves to scope:te_rb_top (723, written
+# before the move, so the line names the bloc as it was and its target the new seat). The bloc keeps everything; its
+# name, culture and seat follow the anchor.
+te_rb_anchor_move = {
+	if = {
+		limit = { scope:te_rb_home = { has_variable = te_pa_q_in } }
+		scope:te_rb_top = { save_scope_as = te_pa_l_target }
+		te_pa_ledger_firm = { VERB = 723 }
+	}
+	var:te_rb_anchor ?= {
+		if = {
+			limit = { owner ?= scope:te_rb_home }
+			te_pa_drop = { VAR = te_rb_is_anchor }
+		}
+	}
+	set_variable = { name = te_rb_anchor value = scope:te_rb_top }
+	set_variable = { name = te_rb_anchor_chal_n value = 0 }
+	scope:te_rb_top = {
+		set_variable = { name = te_rb_slot value = $N$ }
+		set_variable = { name = te_rb_is_anchor value = 1 }
+	}
+	te_rb_profile_culture = yes
+	te_pa_ca_seat = yes
+	scope:te_rb_home = { te_rb_cu_copy = { N = $N$ } }
+}
+
+# Country scope: bloc N's anchor check. Its heaviest incorporated member challenges an anchor it outweighs by
+# te_rb_anchor_ratio; at te_rb_anchor_checks refreshes running it takes the seat (723).
+te_rb_anchor_check = {
+	clear_saved_scope = te_rb_top
+	ordered_scope_state = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			is_incorporated = yes
+		}
+		order_by = var:te_rb_w
+		save_scope_as = te_rb_top
+	}
+	var:te_rb_b$N$ = {
+		if = {
+			limit = { exists = scope:te_rb_top }
+			if = {
+				limit = { te_rb_anchor_ok = no }
+				te_rb_anchor_move = { N = $N$ }
+			}
+			else_if = {
+				limit = { scope:te_rb_top = { NOT = { has_variable = te_rb_is_anchor } } }
+				set_local_variable = { name = te_rb_need value = var:te_rb_anchor.var:te_rb_w }
+				change_local_variable = { name = te_rb_need multiply = te_rb_anchor_ratio }
+				if = {
+					limit = { scope:te_rb_top.var:te_rb_w >= local_var:te_rb_need }
+					change_variable = { name = te_rb_anchor_chal_n add = 1 }
+					if = {
+						limit = { var:te_rb_anchor_chal_n >= te_rb_anchor_checks }
+						te_rb_anchor_move = { N = $N$ }
+					}
+				}
+				else = {
+					set_variable = { name = te_rb_anchor_chal_n value = 0 }
+				}
+			}
+			else = {
+				set_variable = { name = te_rb_anchor_chal_n value = 0 }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Seeding and displacement
+# ---------------------------------------------------------------------------
+
+# Country scope: bloc N's anchor rings (te_rb_ar_<N>), its anchor 0 and out through the country's states, counted to
+# te_rb_seed_ring_cap (4), unset beyond: what a seed's distance reads.
+te_rb_anchor_rings = {
+	every_scope_state = { te_pa_drop = { VAR = te_rb_ar_$N$ } }
+	var:te_rb_b$N$.var:te_rb_anchor ?= {
+		if = {
+			limit = { owner ?= scope:te_rb_home }
+			set_variable = { name = te_rb_ar_$N$ value = 0 }
+		}
+	}
+	te_rb_ring_pass = { V = te_rb_ar_$N$ K = 1 P = 0 }
+	te_rb_ring_pass = { V = te_rb_ar_$N$ K = 2 P = 1 }
+	te_rb_ring_pass = { V = te_rb_ar_$N$ K = 3 P = 2 }
+	te_rb_ring_pass = { V = te_rb_ar_$N$ K = 4 P = 3 }
+}
+
+# Country scope: one pass of a ring fill. Each of the country's states with no V that touches one of the country's
+# states at P takes K. A state set at K in this pass is not read as P, so the pass is synchronous.
+te_rb_ring_pass = {
+	every_scope_state = {
+		limit = {
+			NOT = { has_variable = $V$ }
+			any_neighbouring_state = {
+				owner ?= scope:te_rb_home
+				var:$V$ ?= $P$
+			}
+		}
+		set_variable = { name = $V$ value = $K$ }
+	}
+}
+
+# Country scope: seed up to the cap, one bloc at a time, each where te_rb_seed_score is highest among the states that
+# may seed (te_rb_seed_ok); the anchor rings filled again after each, so the next keeps its distance.
+te_rb_seed_all = {
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+}
+te_rb_seed_one = {
+	if = {
+		limit = {
+			var:te_rb_count < te_rb_cap_value
+			any_scope_state = { te_rb_seed_ok = yes }
+		}
+		clear_saved_scope = te_rb_seed
+		ordered_scope_state = {
+			limit = { te_rb_seed_ok = yes }
+			order_by = te_rb_seed_score
+			save_scope_as = te_rb_seed
+		}
+		if = {
+			limit = { exists = scope:te_rb_seed }
+			te_rb_make = yes
+			te_rb_each = { DO = te_rb_means }
+			te_rb_each = { DO = te_rb_anchor_rings }
+			set_local_variable = { name = te_rb_changed value = 1 }
+		}
+	}
+}
+
+# Country scope: at the cap, a distant region larger than the weakest bloc's center displaces it (the identity
+# slots' rule, private_actors.md § Organizations): the state that would seed, at te_rb_disp_ratio times the weakest
+# bloc's anchor's weight and 0.01 more, at te_rb_disp_checks refreshes running, once the weakest has stood
+# te_rb_disp_tenure refreshes. The weakest ends (725) and the challenger seeds in its slot.
+te_rb_displace_check = {
+	clear_saved_scope = te_rb_chal
+	if = {
+		limit = {
+			var:te_rb_count > 0
+			var:te_rb_count >= te_rb_cap_value
+			any_scope_state = { te_rb_seed_ok = yes }
+		}
+		te_rb_weakest = yes
+		ordered_scope_state = {
+			limit = { te_rb_seed_ok = yes }
+			order_by = te_rb_seed_score
+			save_scope_as = te_rb_chal
+		}
+	}
+	set_local_variable = { name = te_rb_lead value = 0 }
+	if = {
+		limit = {
+			exists = scope:te_rb_chal
+			exists = scope:te_rb_weak
+			scope:te_rb_weak.var:te_rb_since >= te_rb_disp_tenure
+		}
+		set_local_variable = { name = te_rb_need value = scope:te_rb_weak.var:te_rb_anchor.var:te_rb_w }
+		change_local_variable = { name = te_rb_need multiply = te_rb_disp_ratio }
+		change_local_variable = { name = te_rb_need add = 0.01 }
+		if = {
+			limit = { scope:te_rb_chal.var:te_rb_w >= local_var:te_rb_need }
+			set_local_variable = { name = te_rb_lead value = 1 }
+		}
+	}
+	if = {
+		limit = { NOT = { has_variable = te_rb_disp_n } }
+		set_variable = { name = te_rb_disp_n value = 0 }
+	}
+	if = {
+		limit = { local_var:te_rb_lead > 0 }
+		change_variable = { name = te_rb_disp_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_rb_disp_n value = 0 }
+	}
+	if = {
+		limit = { var:te_rb_disp_n >= te_rb_disp_checks }
+		set_variable = { name = te_rb_disp_n value = 0 }
+		scope:te_rb_weak = { te_rb_end = { VERB = 725 } }
+		scope:te_rb_chal = { save_scope_as = te_rb_seed }
+		te_rb_make = yes
+		te_rb_each = { DO = te_rb_means }
+		te_rb_each = { DO = te_rb_anchor_rings }
+		set_local_variable = { name = te_rb_changed value = 1 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Assignment
+# ---------------------------------------------------------------------------
+
+# Country scope: one synchronous pass. Each bloc's core and rings filled from last pass's membership; each state's
+# affinity read for every bloc (te_rb_score) and its best taken (an anchor stays with its bloc); then all move at once
+# (te_rb_commit), and the means are read again.
+te_rb_assign_pass = {
+	te_rb_each = { DO = te_rb_rings }
+	every_scope_state = {
+		limit = { has_variable = te_rb_w }
+		set_local_variable = { name = te_rb_best value = -1000 }
+		set_local_variable = { name = te_rb_best_n value = 0 }
+		set_local_variable = { name = te_rb_sec value = -1000 }
+		set_local_variable = { name = te_rb_sec_n value = 0 }
+		te_rb_score = { N = 1 }
+		te_rb_score = { N = 2 }
+		te_rb_score = { N = 3 }
+		te_rb_score = { N = 4 }
+		te_rb_score = { N = 5 }
+		set_variable = { name = te_rb_slot_new value = local_var:te_rb_best_n }
+		if = {
+			limit = { has_variable = te_rb_is_anchor }
+			set_variable = { name = te_rb_slot_new value = var:te_rb_slot }
+		}
+		set_variable = { name = te_rb_alt value = local_var:te_rb_sec_n }
+		set_variable = { name = te_rb_margin value = 0 }
+		if = {
+			limit = { local_var:te_rb_sec_n > 0 }
+			set_variable = { name = te_rb_margin value = local_var:te_rb_best }
+			change_variable = { name = te_rb_margin subtract = local_var:te_rb_sec }
+			set_variable = { name = te_rb_c2_geo value = local_var:te_rb_s_geo }
+			set_variable = { name = te_rb_c2_prof value = local_var:te_rb_s_prof }
+			set_variable = { name = te_rb_c2_cult value = local_var:te_rb_s_cult }
+			set_variable = { name = te_rb_c2_stick value = local_var:te_rb_s_stick }
+		}
+		if = {
+			limit = { local_var:te_rb_best_n > 0 }
+			set_variable = { name = te_rb_c1_geo value = local_var:te_rb_b_geo }
+			set_variable = { name = te_rb_c1_prof value = local_var:te_rb_b_prof }
+			set_variable = { name = te_rb_c1_cult value = local_var:te_rb_b_cult }
+			set_variable = { name = te_rb_c1_stick value = local_var:te_rb_b_stick }
+		}
+	}
+	every_scope_state = {
+		limit = { has_variable = te_rb_slot_new }
+		te_rb_commit = yes
+	}
+	te_rb_each = { DO = te_rb_means }
+}
+
+# Country scope: bloc N's core (te_rb_ring_<N> 0: its anchor and the members joined to it through members, out to
+# te_rb_core_max passes) and its rings out from the core to te_rb_ring_max (4). A member outside the core is an
+# exclave and reads its geography as any other state does.
+te_rb_rings = {
+	every_scope_state = { te_pa_drop = { VAR = te_rb_ring_$N$ } }
+	var:te_rb_b$N$.var:te_rb_anchor ?= {
+		if = {
+			limit = { owner ?= scope:te_rb_home }
+			set_variable = { name = te_rb_ring_$N$ value = 0 }
+		}
+	}
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_core_pass = { N = $N$ }
+	te_rb_ring_pass = { V = te_rb_ring_$N$ K = 1 P = 0 }
+	te_rb_ring_pass = { V = te_rb_ring_$N$ K = 2 P = 1 }
+	te_rb_ring_pass = { V = te_rb_ring_$N$ K = 3 P = 2 }
+	te_rb_ring_pass = { V = te_rb_ring_$N$ K = 4 P = 3 }
+}
+te_rb_core_pass = {
+	every_scope_state = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			NOT = { has_variable = te_rb_ring_$N$ }
+			any_neighbouring_state = {
+				owner ?= scope:te_rb_home
+				var:te_rb_ring_$N$ ?= 0
+			}
+		}
+		set_variable = { name = te_rb_ring_$N$ value = 0 }
+	}
+}
+
+# State scope, te_rb_assign_pass: its affinity for bloc N by term (geography, profile, culture, stickiness), kept as
+# the best or second best so far (locals te_rb_best, _sec, their slots and their terms).
+te_rb_score = {
+	if = {
+		limit = { owner = { has_variable = te_rb_b$N$ } }
+		set_local_variable = { name = te_rb_x_geo value = te_rb_geo_$N$ }
+		set_local_variable = { name = te_rb_x_prof value = te_rb_pd_$N$ }
+		change_local_variable = { name = te_rb_x_prof multiply = te_rb_prof }
+		change_local_variable = { name = te_rb_x_prof multiply = -1 }
+		te_rb_aff_culture = { N = $N$ }
+		set_local_variable = { name = te_rb_x_stick value = 0 }
+		if = {
+			limit = { var:te_rb_slot ?= $N$ }
+			set_local_variable = { name = te_rb_x_stick value = te_rb_stick }
+		}
+		set_local_variable = { name = te_rb_x value = local_var:te_rb_x_geo }
+		change_local_variable = { name = te_rb_x add = local_var:te_rb_x_prof }
+		change_local_variable = { name = te_rb_x add = local_var:te_rb_x_cult }
+		change_local_variable = { name = te_rb_x add = local_var:te_rb_x_stick }
+		if = {
+			limit = { local_var:te_rb_x > local_var:te_rb_best }
+			set_local_variable = { name = te_rb_sec value = local_var:te_rb_best }
+			set_local_variable = { name = te_rb_sec_n value = local_var:te_rb_best_n }
+			if = {
+				limit = { local_var:te_rb_best_n > 0 }
+				set_local_variable = { name = te_rb_s_geo value = local_var:te_rb_b_geo }
+				set_local_variable = { name = te_rb_s_prof value = local_var:te_rb_b_prof }
+				set_local_variable = { name = te_rb_s_cult value = local_var:te_rb_b_cult }
+				set_local_variable = { name = te_rb_s_stick value = local_var:te_rb_b_stick }
+			}
+			set_local_variable = { name = te_rb_best value = local_var:te_rb_x }
+			set_local_variable = { name = te_rb_best_n value = $N$ }
+			set_local_variable = { name = te_rb_b_geo value = local_var:te_rb_x_geo }
+			set_local_variable = { name = te_rb_b_prof value = local_var:te_rb_x_prof }
+			set_local_variable = { name = te_rb_b_cult value = local_var:te_rb_x_cult }
+			set_local_variable = { name = te_rb_b_stick value = local_var:te_rb_x_stick }
+		}
+		else_if = {
+			limit = { local_var:te_rb_x > local_var:te_rb_sec }
+			set_local_variable = { name = te_rb_sec value = local_var:te_rb_x }
+			set_local_variable = { name = te_rb_sec_n value = $N$ }
+			set_local_variable = { name = te_rb_s_geo value = local_var:te_rb_x_geo }
+			set_local_variable = { name = te_rb_s_prof value = local_var:te_rb_x_prof }
+			set_local_variable = { name = te_rb_s_cult value = local_var:te_rb_x_cult }
+			set_local_variable = { name = te_rb_s_stick value = local_var:te_rb_x_stick }
+		}
+	}
+}
+
+# State scope, te_rb_score (identity bar: one of the two definitions allowed to read culture, spec § 2.3). The local
+# te_rb_x_cult: te_rb_cult_major where the state's share of bloc N's culture (te_rb_cu<N>, its anchor's plurality,
+# stored by te_rb_profile_culture) reaches te_rb_cult_major_share, te_rb_cult_minor at te_rb_cult_minor_share, else 0.
+# A share of a stored culture: never a named one.
+te_rb_aff_culture = {
+	set_local_variable = { name = te_rb_x_cult value = 0 }
+	clear_saved_scope = te_rb_cult
+	owner = {
+		if = {
+			limit = { has_variable = te_rb_cu$N$ }
+			var:te_rb_cu$N$ = { save_scope_as = te_rb_cult }
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:te_rb_cult
+			culture_percent_state = {
+				target = scope:te_rb_cult
+				value >= te_rb_cult_major_share
+			}
+		}
+		set_local_variable = { name = te_rb_x_cult value = te_rb_cult_major }
+	}
+	else_if = {
+		limit = {
+			exists = scope:te_rb_cult
+			culture_percent_state = {
+				target = scope:te_rb_cult
+				value >= te_rb_cult_minor_share
+			}
+		}
+		set_local_variable = { name = te_rb_x_cult value = te_rb_cult_minor }
+	}
+}
+
+# State scope: the pass's move. Joins and leaves are counted on the blocs (te_rb_joins, te_rb_leaves) for the
+# store's ledger lines.
+te_rb_commit = {
+	if = {
+		limit = { NOT = { var:te_rb_slot_new = var:te_rb_slot } }
+		te_rb_tally = { V = te_rb_leaves S = var:te_rb_slot }
+		te_rb_tally = { V = te_rb_joins S = var:te_rb_slot_new }
+		set_variable = { name = te_rb_slot value = var:te_rb_slot_new }
+	}
+	remove_variable = te_rb_slot_new
+}
+te_rb_tally = {
+	if = {
+		limit = { $S$ = 1 }
+		owner.var:te_rb_b1 ?= { change_variable = { name = $V$ add = 1 } }
+	}
+	else_if = {
+		limit = { $S$ = 2 }
+		owner.var:te_rb_b2 ?= { change_variable = { name = $V$ add = 1 } }
+	}
+	else_if = {
+		limit = { $S$ = 3 }
+		owner.var:te_rb_b3 ?= { change_variable = { name = $V$ add = 1 } }
+	}
+	else_if = {
+		limit = { $S$ = 4 }
+		owner.var:te_rb_b4 ?= { change_variable = { name = $V$ add = 1 } }
+	}
+	else_if = {
+		limit = { $S$ = 5 }
+		owner.var:te_rb_b5 ?= { change_variable = { name = $V$ add = 1 } }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Color and store
+# ---------------------------------------------------------------------------
+
+# Country scope: bloc N's color on the Regional Blocs map, 1 to 12 (te_jmap_rb_<n>): its last color unless a state of
+# another bloc it touches holds it, here or across a border (te_rb_col_taken), else the first of the twelve none does
+# (the Power Grids' greedy coloring, te_grid_map_color_effect). Only around a bloc with twelve differently colored
+# neighbors do the colors run out, and it keeps its own, or 1. Each member state takes the color, and its anchor.
+te_rb_color = {
+	set_local_variable = { name = te_rb_c value = var:te_rb_b$N$.var:te_rb_col }
+	if = {
+		limit = {
+			OR = {
+				local_var:te_rb_c < 1
+				te_rb_col_taken = { N = $N$ }
+			}
+		}
+		set_local_variable = { name = te_rb_c_kept value = local_var:te_rb_c }
+		set_local_variable = { name = te_rb_c value = 1 }
+		while = {
+			limit = {
+				local_var:te_rb_c <= 12
+				te_rb_col_taken = { N = $N$ }
+			}
+			change_local_variable = { name = te_rb_c add = 1 }
+		}
+		if = {
+			limit = { local_var:te_rb_c > 12 }
+			set_local_variable = { name = te_rb_c value = local_var:te_rb_c_kept }
+			if = {
+				limit = { local_var:te_rb_c < 1 }
+				set_local_variable = { name = te_rb_c value = 1 }
+			}
+		}
+	}
+	var:te_rb_b$N$ = {
+		set_variable = { name = te_rb_col value = local_var:te_rb_c }
+		save_scope_as = te_rb_bl
+	}
+	every_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		set_variable = { name = te_rb_col value = local_var:te_rb_c }
+		set_variable = { name = te_rb_anchor_st value = scope:te_rb_bl.var:te_rb_anchor }
+	}
+}
+
+# Country scope: bloc N's store. Its states listed heaviest first (te_rb_states, the page's States), a refresh more
+# stood, its seat at its anchor, its ledger lines (721 gains states, 722 loses states: at most one of each a refresh,
+# naming the count; none at its forming), and its row.
+te_rb_store = {
+	var:te_rb_b$N$ = {
+		save_scope_as = te_rb_bl
+		save_scope_as = te_pa_firm
+		if = {
+			limit = { has_variable_list = te_rb_states }
+			clear_variable_list = te_rb_states
+		}
+	}
+	ordered_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		order_by = var:te_rb_w
+		max = 99
+		check_range_bounds = no
+		scope:te_rb_bl = { add_to_variable_list = { name = te_rb_states target = prev } }
+	}
+	scope:te_rb_bl = {
+		change_variable = { name = te_rb_since add = 1 }
+		te_pa_ca_seat = yes
+		if = {
+			limit = {
+				NOT = { has_variable = te_rb_new }
+				scope:te_rb_home = { has_variable = te_pa_q_in }
+			}
+			if = {
+				limit = { var:te_rb_joins > 0 }
+				save_scope_value_as = { name = te_pa_l_size value = var:te_rb_joins }
+				te_pa_ledger_firm = { VERB = 721 }
+			}
+			if = {
+				limit = { var:te_rb_leaves > 0 }
+				save_scope_value_as = { name = te_pa_l_size value = var:te_rb_leaves }
+				te_pa_ledger_firm = { VERB = 722 }
+			}
+		}
+		te_pa_drop = { VAR = te_rb_new }
+		set_variable = { name = te_rb_joins value = 0 }
+		set_variable = { name = te_rb_leaves value = 0 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Row scope, te_pa_ca_row_copy's bloc branch (scope:te_pa_sync_firm the bloc). What the tab's row, the page and the
+# name read: the anchor (te_pa_r_rb_anchor, the name's), the color, the states, incorporated states and share of the
+# country's weight, and the states heaviest first (te_pa_r_rb_states, the page's States).
+te_rb_ca_row_copy = {
+	te_pa_drop = { VAR = te_pa_r_rb_anchor }
+	scope:te_pa_sync_firm.var:te_rb_anchor ?= {
+		save_scope_as = te_rb_row_anchor
+	}
+	if = {
+		limit = { exists = scope:te_rb_row_anchor }
+		set_variable = { name = te_pa_r_rb_anchor value = scope:te_rb_row_anchor }
+	}
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_col TO = te_pa_r_rb_col }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_states_n TO = te_pa_r_rb_states_n }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_inc_n TO = te_pa_r_rb_inc_n }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_share TO = te_pa_r_rb_share }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_since TO = te_pa_r_rb_since }
+	if = {
+		limit = { has_variable_list = te_pa_r_rb_states }
+		clear_variable_list = te_pa_r_rb_states
+	}
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable_list = te_rb_states } }
+		save_scope_as = te_rb_row_here
+		scope:te_pa_sync_firm = {
+			every_in_list = {
+				variable = te_rb_states
+				save_scope_as = te_rb_row_state
+				scope:te_rb_row_here = { add_to_variable_list = { name = te_pa_r_rb_states target = scope:te_rb_row_state } }
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A state that changes hands
+# ---------------------------------------------------------------------------
+
+# State scope, on_state_owner_change (te_on_state_owner_change, extra_on_actions.txt): its bloc fields cleared, so it
+# names no slot of its old owner. Its new owner assigns it at its next refresh; a bloc whose anchor it was takes its
+# heaviest member as anchor then (te_rb_repin), and one left with none dissolves at its floor. The map paints it
+# "none" until then.
+te_rb_state_clear = {
+	te_pa_drop = { VAR = te_rb_slot }
+	te_pa_drop = { VAR = te_rb_slot_new }
+	te_pa_drop = { VAR = te_rb_col }
+	te_pa_drop = { VAR = te_rb_is_anchor }
+	te_pa_drop = { VAR = te_rb_anchor_st }
+	te_pa_drop = { VAR = te_rb_alt }
+	te_pa_drop = { VAR = te_rb_margin }
+	te_pa_drop = { VAR = te_rb_seed_no }
+	te_pa_drop = { VAR = te_rb_ring_1 }
+	te_pa_drop = { VAR = te_rb_ring_2 }
+	te_pa_drop = { VAR = te_rb_ring_3 }
+	te_pa_drop = { VAR = te_rb_ring_4 }
+	te_pa_drop = { VAR = te_rb_ring_5 }
+	te_pa_drop = { VAR = te_rb_ar_1 }
+	te_pa_drop = { VAR = te_rb_ar_2 }
+	te_pa_drop = { VAR = te_rb_ar_3 }
+	te_pa_drop = { VAR = te_rb_ar_4 }
+	te_pa_drop = { VAR = te_rb_ar_5 }
+}
+
+# ---------------------------------------------------------------------------
+# Self-checks (once a game; te_pa_debug_effects.txt's list)
+# ---------------------------------------------------------------------------
+
+# Country scope, the end of a refresh that holds a bloc. Once a game each:
+#   rb_ring_fill   the capital, where it is a bloc's anchor, reads ring 0 for its bloc and every land neighbour of the
+#                  same owner reads 1 or 0 (any_neighbouring_state crosses no strait: the lesson "No Trigger Says
+#                  Whether a State Is Joined to the Capital by Land")
+#   rb_no_orphans  every state with a slot names a live bloc of its owner, and every bloc holds a state (spec § 3.5
+#                  item 6); read at the first refresh after 1840, so conquests and splits have had time
+#   rb_culture_key a bloc's stored culture is a culture with people in its anchor (the plurality stand-in reads)
+te_rb_self_checks = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_ring_done }
+			capital ?= {
+				has_variable = te_rb_is_anchor
+				var:te_rb_slot ?= 1
+			}
+		}
+		set_global_variable = te_rb_sc_ring_done
+		if = {
+			limit = {
+				capital = {
+					var:te_rb_ring_1 ?= 0
+					NOT = {
+						any_neighbouring_state = {
+							owner ?= scope:te_rb_home
+							OR = {
+								NOT = { has_variable = te_rb_ring_1 }
+								var:te_rb_ring_1 > 1
+							}
+						}
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK rb_ring_fill country=[THIS.GetCountry.GetTagName] (the capital anchors bloc 1 at ring 0 and its land neighbours read ring 1 or less) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_ring_fill country=[THIS.GetCountry.GetTagName] (the capital anchors bloc 1 but it or a land neighbour reads a ring past 1: any_neighbouring_state or the ring pass does not read as built; fallback: the rings from the bloc's members alone) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_orphan_done }
+			game_date >= 1840.1.1
+			has_variable = te_rb_count
+			var:te_rb_count > 0
+		}
+		set_global_variable = te_rb_sc_orphan_done
+		set_local_variable = { name = te_rb_orph value = 0 }
+		every_scope_state = {
+			limit = {
+				has_variable = te_rb_slot
+				var:te_rb_slot > 0
+				NOT = { te_rb_slot_live = yes }
+			}
+			change_local_variable = { name = te_rb_orph add = 1 }
+		}
+		te_rb_each = { DO = te_rb_sc_empty }
+		set_variable = { name = te_rb_sc_orph value = local_var:te_rb_orph }
+		if = {
+			limit = { local_var:te_rb_orph = 0 }
+			debug_log = "TE_SELF_CHECK OK rb_no_orphans country=[THIS.GetCountry.GetTagName] blocs=[THIS.GetCountry.MakeScope.Var('te_rb_count').GetValue|0] (every state with a slot names a live bloc, every bloc holds a state) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_no_orphans country=[THIS.GetCountry.GetTagName] orphans=[THIS.GetCountry.MakeScope.Var('te_rb_sc_orph').GetValue|0] (a state names a slot with no bloc, or a bloc holds no state; fallback: te_rb_prune clears every slot each refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_culture_done }
+			var:te_rb_b1 ?= { has_variable = te_rb_culture }
+		}
+		set_global_variable = te_rb_sc_culture_done
+		clear_saved_scope = te_rb_cult
+		var:te_rb_b1.var:te_rb_culture = { save_scope_as = te_rb_cult }
+		if = {
+			limit = {
+				var:te_rb_b1.var:te_rb_anchor ?= {
+					culture_percent_state = {
+						target = scope:te_rb_cult
+						value >= 0.1
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK rb_culture_key country=[THIS.GetCountry.GetTagName] (bloc 1's stored culture has people in its anchor) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_culture_key country=[THIS.GetCountry.GetTagName] (bloc 1's stored culture reads no people in its anchor: culture_percent_state's form inside a culture walk is not as built; fallback: drop the culture term, te_rb_cult_major and _minor 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+te_rb_sc_empty = {
+	if = {
+		limit = { var:te_rb_b$N$ ?= { var:te_rb_states_n ?= 0 } }
+		change_local_variable = { name = te_rb_orph add = 1 }
+	}
+}

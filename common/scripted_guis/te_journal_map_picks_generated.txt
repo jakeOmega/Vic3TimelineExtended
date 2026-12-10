@@ -908,7 +908,8 @@ te_jmap_pick_grid_flows_sgui = {
 }
 
 # Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; then the political
-# models the world follows, the United Nations and the colonial empires, each while its system's rule is on.
+# models the world follows, the United Nations and the colonial empires, each while its system's rule is on; and each
+# country's Regional Blocs, while Private Actors runs.
 
 te_jmap_pick_turmoil_sgui = {
 	scope = country
@@ -976,6 +977,19 @@ te_jmap_pick_colonies_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 25 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 25 }
+	}
+}
+
+te_jmap_pick_regional_blocs_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 94 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 94 }
 	}
 }
 

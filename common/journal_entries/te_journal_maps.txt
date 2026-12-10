@@ -1619,6 +1619,100 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 94. Regional Blocs (Private Actors Phase 2, slice a; te_rb_effects.txt): each state in its bloc's color, 1 to
+		# 12 (te_rb_col, the refresh's greedy coloring: bordering blocs differ, here or across a border); the anchor
+		# stripes white (map_color_second). Every other state, and every country without blocs, te_jmap_none. Reads
+		# only the state's stored fields (plan Review Focus 5).
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 1
+			}
+			value = "te_jmap_rb_1"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 2
+			}
+			value = "te_jmap_rb_2"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 3
+			}
+			value = "te_jmap_rb_3"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 4
+			}
+			value = "te_jmap_rb_4"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 5
+			}
+			value = "te_jmap_rb_5"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 6
+			}
+			value = "te_jmap_rb_6"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 7
+			}
+			value = "te_jmap_rb_7"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 8
+			}
+			value = "te_jmap_rb_8"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 9
+			}
+			value = "te_jmap_rb_9"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 10
+			}
+			value = "te_jmap_rb_10"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 11
+			}
+			value = "te_jmap_rb_11"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				var:te_rb_col ?= 12
+			}
+			value = "te_jmap_rb_12"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -2636,6 +2730,16 @@ je_te_map_room = {
 			}
 			value = "te_jmap_fp_rhq"
 		}
+		# 94. Regional Blocs: a bloc's anchor stripes white.
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				te_jmap_in_area = yes
+				has_variable = te_rb_is_anchor
+				has_variable = te_rb_col
+			}
+			value = "te_jmap_rb_anchor"
+		}
 		else_if = {
 			limit = {
 				te_jmap_selector = 11
@@ -3649,6 +3753,39 @@ je_te_map_room = {
 				te_jmap_selector = 93
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_fp_none
+		}
+		# 94. Regional Blocs: the state, its bloc (named after its anchor, te_rb_anchor_st), whether it anchors it, and
+		# whether it is unincorporated (half weight, never an anchor); a state in no bloc says so.
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				has_variable = te_rb_col
+				has_variable = te_rb_is_anchor
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rb_anchor
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				has_variable = te_rb_col
+				has_variable = te_rb_anchor_st
+				is_incorporated = no
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rb_uninc
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+				has_variable = te_rb_col
+				has_variable = te_rb_anchor_st
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rb
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 94
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rb_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {
