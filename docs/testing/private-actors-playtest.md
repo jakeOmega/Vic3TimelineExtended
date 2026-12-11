@@ -5914,15 +5914,15 @@ first guesses until then.
 1063. **The card.** On the Private Actors tab, under Other Actors, the Regional Diversity card: a score of 0 to 100,
       the law's share, the drag and the three states most unlike the rest. In 1836 the USA should read high (its
       slave states), Japan and China low, Austria and the Ottomans middling on their cultures.
-1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%, 100% for
-      Traditional Vassalage) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
+1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%; none on
+      Traditional Vassalage since 2026-12-11) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
 1065. **The drag.** The country's modifiers list "Regional Diversity" with bureaucracy and radicalism at the card's
       drag; an outlying state lists "Outlier Region" on its modifiers.
 1066. **The relief.** Under Federal System with blocs at Tolerated, Standing 50 or more and Grievance under 2, the card
       shows the relief, the drag falls, member states list "Cooperative Regional Bloc", the ledger says the bloc
       "cooperates with the government", and the bureaucracy panel's privilege line nets the give-back.
-1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag rises to the full score and the
-      relief and give-back go.
+1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag or cohesion goes to none, every
+      Outlier Region goes within a month, and the relief and give-back go (owner, 2026-12-11).
 1068. **The rule off.** Private Actors switched off: the three modifiers go within a month, and come back a month
       after it is switched on.
 
@@ -6202,24 +6202,48 @@ country's first count, a few months in.
       none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
       the National Politics tab's diversity rows say "cooperative regional blocs".
 
-### Phase 3 step 1: Criminal Networks form and show (items 1132 to 1137; 2026-12-11)
+### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1132 to 1137; 2026-12-11)
+
+`private_actors.md` § Regional Blocs, "Regional Diversity, the drag and the relief": 50 now costs nothing, below it
+Regional Cohesion, above it the drag, uncapped at 100. Sizes rest on the offline model's 1836 figures (the PR's table),
+which reads class shares from building levels; the census may read the states differently.
+
+1132. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves, Other cultures and Other
+      faiths, each a figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
+      show most of its figure under Slaves.
+1133. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
+      shows the sum ((figure − 50) / 50 × the law's share), and the country's modifiers list "Regional Cohesion" with
+      bureaucracy up and radicalism down by the card's figure. No "Regional Diversity" modifier at the same time.
+1134. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
+      very unlike states (a large slave share in some states only, or incorporated states of other cultures) can read
+      over 100 and a drag over 100%.
+1135. **The outlying states.** The card lists up to three states, each with its score and its largest difference
+      ("more slaves", "less farming", "other cultures", "other faiths"); each hover sets its four shares against the nation's and adds
+      the culture and faith lines where they apply. The Ottoman Empire's Balkan states should show a faith term. Only states scoring over 50 list "Outlier Region".
+1136. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
+      size, the figure signed (negative for cohesion). The modifier list at the bottom shows whichever of the two
+      modifiers the country carries.
+1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
+      half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
+
+### Phase 3 step 1: Criminal Networks form and show (items 1138 to 1143; 2026-12-11)
 
 Plan `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md` step 1 (`private_actors.md` § Criminal Networks): a
 network forms from Opportunity against Enforcement and shows, with no effects yet. Sizes are first guesses until an
 observer run.
 
-1132. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
+1138. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
       policing and real cities (the Canton System, Sakoku, Mercantilism) form one, most as Smuggling Rings; countries
       under Free Trade with Dedicated Police do not; most of the world holds none. Report the countries that hold one
       in 1840 with their kind, and the `crim_terms` line.
-1133. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
+1139. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
       `debug.log`; no `te_crim_` line in `error.log`.
-1134. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
+1140. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
       operates in; Why It Exists gives Opportunity, Enforcement and the net, each term on hover, and the net's hover
       the forming and dissolving rule with real numbers (not 0); Where It Operates lists its states, the seat first.
-1135. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
+1141. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
       bloc's row opens the bloc's page and the network's row the network's, never the same page for both.
-1136. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
+1142. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
       863) by name; after it dissolves (861) its old lines still name it.
-1137. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
+1143. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
       Enforcement leads and the network dissolves (861).
