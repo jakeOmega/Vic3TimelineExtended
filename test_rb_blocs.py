@@ -145,7 +145,8 @@ class SlotTest(unittest.TestCase):
 
 class IdentityTest(unittest.TestCase):
     ALLOWED = {"te_rb_profile_culture", "te_rb_culture_at", "te_rb_aff_culture", "te_rb_self_checks",
-               "te_rb_div_culture",  # slice b: the primary cultures' share, a generic match
+               "te_rb_div_culture",  # slice b: the primary cultures' share, a generic match, and the state religion's
+               "te_rb_dv_rel_share",  # (owner, 2026-12-11: a faith term at half the culture term's size)
                # the page's label of what a bloc's people share (owner, 2026-12-11: a label derived from the data is
                # player transparency, not a mechanic); test_rb_politics.HeritageTest holds it to the page
                "te_rb_pol_heritage", "te_rb_hr_cu_people", "te_rb_hr_rel_people",

@@ -1487,17 +1487,30 @@ te_rb_div_only = {
 	te_rb_div_store = yes
 }
 
-# Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0-1) and the
-# country's Regional Diversity te_rb_div (0-100, their weighted mean x 100). A state's divergence: its four shares'
-# summed gap from the nation's means over te_rb_div_prof_full (at most 1) x te_rb_div_prof_w, and
-# te_rb_div_cult_w where the country's primary cultures are under half its people (identity bar, spec § 2.3:
-# primary_cultures_percent_state against its owner, a generic match, never a named culture). An unincorporated state
-# reads 0 and does not count: diversity reads incorporated states only (owner, 2026-12-10).
+# Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0 to 1.5) and
+# the country's Regional Diversity te_rb_div (their weighted mean x 100: 0 to 150, te_rb_div_neutral the point where
+# it costs and gives nothing). A state's divergence: its four shares' summed gap from the nation's means over
+# te_rb_div_prof_full (at most te_rb_div_prof_cap) x te_rb_div_prof_w, and te_rb_div_cult_w where the country's
+# primary cultures are under half its people, and te_rb_div_rel_w where its state religion is (identity bar, spec § 2.3: primary_cultures_percent_state against its
+# owner, a generic match, never a named culture). An unincorporated state reads 0 and does not count: diversity reads
+# incorporated states only (owner, 2026-12-10).
+# The card's breakdown (owner, 2026-12-11: show what the figure is made of): te_rb_dc_<agr|ind|urb|slv|cul|rel>, each
+# term's weighted mean x 100, which add up to te_rb_div; each state's largest term te_rb_dv_ax (te_rb_dv_axis); and
+# the three most divergent states with their figure, largest term and shares (te_rb_div_top).
 te_rb_div_store = {
 	set_local_variable = { name = te_rb_dw value = 0 }
 	set_local_variable = { name = te_rb_dd value = 0 }
+	set_local_variable = { name = te_rb_da value = 0 }
+	set_local_variable = { name = te_rb_di value = 0 }
+	set_local_variable = { name = te_rb_du value = 0 }
+	set_local_variable = { name = te_rb_ds value = 0 }
+	set_local_variable = { name = te_rb_dc value = 0 }
+	set_local_variable = { name = te_rb_dr value = 0 }
 	every_scope_state = {
 		te_pa_drop = { VAR = te_rb_dv }
+		te_pa_drop = { VAR = te_rb_dv_cu }
+		te_pa_drop = { VAR = te_rb_dv_re }
+		te_pa_drop = { VAR = te_rb_dv_ax }
 		if = {
 			limit = {
 				is_incorporated = yes
@@ -1506,36 +1519,90 @@ te_rb_div_store = {
 			set_variable = { name = te_rb_dv value = te_rb_dv_prof }
 			change_variable = { name = te_rb_dv multiply = te_rb_div_prof_w }
 			te_rb_div_culture = yes
+			te_rb_dv_axis = yes
 			change_local_variable = { name = te_rb_dw add = var:te_rb_w }
 			change_local_variable = { name = te_rb_dd add = { value = var:te_rb_dv multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_da add = { value = te_rb_dv_part_agr multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_di add = { value = te_rb_dv_part_ind multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_du add = { value = te_rb_dv_part_urb multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_ds add = { value = te_rb_dv_part_slv multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_dc add = { value = var:te_rb_dv_cu multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_dr add = { value = var:te_rb_dv_re multiply = var:te_rb_w } }
 		}
 	}
 	set_variable = { name = te_rb_div value = 0 }
+	set_variable = { name = te_rb_dc_agr value = 0 }
+	set_variable = { name = te_rb_dc_ind value = 0 }
+	set_variable = { name = te_rb_dc_urb value = 0 }
+	set_variable = { name = te_rb_dc_slv value = 0 }
+	set_variable = { name = te_rb_dc_cul value = 0 }
+	set_variable = { name = te_rb_dc_rel value = 0 }
 	if = {
 		limit = { local_var:te_rb_dw > 0 }
-		set_variable = { name = te_rb_div value = { value = local_var:te_rb_dd divide = local_var:te_rb_dw multiply = 100 min = 0 max = 100 } }
+		set_variable = { name = te_rb_div value = { value = local_var:te_rb_dd divide = local_var:te_rb_dw multiply = 100 min = 0 } }
+		set_variable = { name = te_rb_dc_agr value = { value = local_var:te_rb_da divide = local_var:te_rb_dw multiply = 100 } }
+		set_variable = { name = te_rb_dc_ind value = { value = local_var:te_rb_di divide = local_var:te_rb_dw multiply = 100 } }
+		set_variable = { name = te_rb_dc_urb value = { value = local_var:te_rb_du divide = local_var:te_rb_dw multiply = 100 } }
+		set_variable = { name = te_rb_dc_slv value = { value = local_var:te_rb_ds divide = local_var:te_rb_dw multiply = 100 } }
+		set_variable = { name = te_rb_dc_cul value = { value = local_var:te_rb_dc divide = local_var:te_rb_dw multiply = 100 } }
+		set_variable = { name = te_rb_dc_rel value = { value = local_var:te_rb_dr divide = local_var:te_rb_dw multiply = 100 } }
 	}
 	# the card's three most divergent states
 	te_rb_div_top = { K = 1 POS = 0 }
 	te_rb_div_top = { K = 2 POS = 1 }
 	te_rb_div_top = { K = 3 POS = 2 }
 }
+# Country scope, te_rb_div_store: the Kth most divergent state (te_rb_dtop<K>) and, for the card's line and its
+# tooltip, its figure x 100 (te_rb_dt<K>_v), its largest term (te_rb_dt<K>_ax, te_rb_dv_axis's code), its culture
+# and faith terms (te_rb_dt<K>_cu, _re) and its four shares (te_rb_dt<K>_<share>), which the card sets against the nation's means (te_rb_nm_<share>). Copied to the
+# country so the card reads no state out of a variable but its name (gui_modding_guide.md, "A Movement Read Out of a
+# Variable Is Const").
 te_rb_div_top = {
 	te_pa_drop = { VAR = te_rb_dtop$K$ }
+	te_pa_drop = { VAR = te_rb_dt$K$_v }
+	te_pa_drop = { VAR = te_rb_dt$K$_ax }
+	te_pa_drop = { VAR = te_rb_dt$K$_agr }
+	te_pa_drop = { VAR = te_rb_dt$K$_ind }
+	te_pa_drop = { VAR = te_rb_dt$K$_urb }
+	te_pa_drop = { VAR = te_rb_dt$K$_slv }
+	te_pa_drop = { VAR = te_rb_dt$K$_cu }
+	te_pa_drop = { VAR = te_rb_dt$K$_re }
 	ordered_scope_state = {
 		limit = { has_variable = te_rb_dv }
 		order_by = te_rb_dv_value
 		position = $POS$
 		check_range_bounds = no
 		save_scope_as = te_rb_dts
-		scope:te_rb_home = { set_variable = { name = te_rb_dtop$K$ value = scope:te_rb_dts } }
+		scope:te_rb_home = {
+			set_variable = { name = te_rb_dtop$K$ value = scope:te_rb_dts }
+			set_variable = { name = te_rb_dt$K$_v value = { value = scope:te_rb_dts.var:te_rb_dv multiply = 100 } }
+			set_variable = { name = te_rb_dt$K$_ax value = scope:te_rb_dts.var:te_rb_dv_ax }
+			set_variable = { name = te_rb_dt$K$_agr value = scope:te_rb_dts.var:te_rb_p_agr }
+			set_variable = { name = te_rb_dt$K$_ind value = scope:te_rb_dts.var:te_rb_p_ind }
+			set_variable = { name = te_rb_dt$K$_urb value = scope:te_rb_dts.var:te_rb_p_urb }
+			set_variable = { name = te_rb_dt$K$_slv value = scope:te_rb_dts.var:te_rb_p_slv }
+			set_variable = { name = te_rb_dt$K$_cu value = scope:te_rb_dts.var:te_rb_dv_cu }
+			set_variable = { name = te_rb_dt$K$_re value = scope:te_rb_dts.var:te_rb_dv_re }
+		}
 	}
 }
 
-# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture, spec § 2.3). The
-# culture part of its divergence, where its owner's primary cultures are under half its people.
+# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture and faith, spec
+# § 2.3). The culture part of its divergence te_rb_dv_cu, where its owner's primary cultures are under half its people,
+# and the faith part te_rb_dv_re (owner, 2026-12-11: half the culture term), where its people of its owner's state
+# religion are under half (te_rb_dv_rel_share): generic matches, never a named culture or faith.
 te_rb_div_culture = {
-	owner = { save_scope_as = te_rb_dv_own }
+	owner = {
+		save_scope_as = te_rb_dv_own
+		religion = { save_scope_as = te_rb_dv_rel }
+	}
+	set_variable = { name = te_rb_dv_cu value = 0 }
+	set_variable = { name = te_rb_dv_re value = 0 }
+	if = {
+		limit = { te_rb_dv_rel_share < 0.5 }
+		set_variable = { name = te_rb_dv_re value = te_rb_div_rel_w }
+		change_variable = { name = te_rb_dv add = te_rb_div_rel_w }
+	}
 	if = {
 		limit = {
 			NOT = {
@@ -1545,23 +1612,74 @@ te_rb_div_culture = {
 				}
 			}
 		}
+		set_variable = { name = te_rb_dv_cu value = te_rb_div_cult_w }
 		change_variable = { name = te_rb_dv add = te_rb_div_cult_w }
-	}
-	if = {
-		limit = { var:te_rb_dv > 1 }
-		set_variable = { name = te_rb_dv value = 1 }
 	}
 }
 
-# Country scope, monthly (te_rb_country_month): the drag (te_rb_drag, 0-1) from the stored figure, the state-power
-# law's factor and the relief; each bloc's cooperation and give-back; the country modifier te_rb_unitary_drag, its
-# one refresh site, removed and added again. The give-back joins the grants' bureaucracy sum (te_pa_pv_sum_bur reads
+# State scope, te_rb_div_store, after te_rb_div_culture: its largest term, te_rb_dv_ax, for the card's "how it
+# differs": 1 farming, 2 industry, 3 towns, 4 slaves, negative where the state has less of it than the nation, 5 its
+# people mostly not of the primary cultures, 6 mostly not of the state religion; 0 where it reads 0. Ties go to the first.
+te_rb_dv_axis = {
+	set_local_variable = { name = te_rb_ax_m value = 0 }
+	set_variable = { name = te_rb_dv_ax value = 0 }
+	if = {
+		limit = { te_rb_dv_part_agr > local_var:te_rb_ax_m }
+		set_local_variable = { name = te_rb_ax_m value = te_rb_dv_part_agr }
+		set_variable = { name = te_rb_dv_ax value = 1 }
+	}
+	if = {
+		limit = { te_rb_dv_part_ind > local_var:te_rb_ax_m }
+		set_local_variable = { name = te_rb_ax_m value = te_rb_dv_part_ind }
+		set_variable = { name = te_rb_dv_ax value = 2 }
+	}
+	if = {
+		limit = { te_rb_dv_part_urb > local_var:te_rb_ax_m }
+		set_local_variable = { name = te_rb_ax_m value = te_rb_dv_part_urb }
+		set_variable = { name = te_rb_dv_ax value = 3 }
+	}
+	if = {
+		limit = { te_rb_dv_part_slv > local_var:te_rb_ax_m }
+		set_local_variable = { name = te_rb_ax_m value = te_rb_dv_part_slv }
+		set_variable = { name = te_rb_dv_ax value = 4 }
+	}
+	if = {
+		limit = { var:te_rb_dv_cu > local_var:te_rb_ax_m }
+		set_local_variable = { name = te_rb_ax_m value = var:te_rb_dv_cu }
+		set_variable = { name = te_rb_dv_ax value = 5 }
+	}
+	if = {
+		limit = { var:te_rb_dv_re > local_var:te_rb_ax_m }
+		set_variable = { name = te_rb_dv_ax value = 6 }
+	}
+	if = {
+		limit = {
+			OR = {
+				AND = { var:te_rb_dv_ax = 1 te_rb_gap_agr < 0 }
+				AND = { var:te_rb_dv_ax = 2 te_rb_gap_ind < 0 }
+				AND = { var:te_rb_dv_ax = 3 te_rb_gap_urb < 0 }
+				AND = { var:te_rb_dv_ax = 4 te_rb_gap_slv < 0 }
+			}
+		}
+		change_variable = { name = te_rb_dv_ax multiply = -1 }
+	}
+}
+
+# Country scope, monthly (te_rb_country_month): the drag (te_rb_drag) from the stored figure, the state-power law's
+# factor and the relief; each bloc's cooperation and give-back; the country modifiers te_rb_unitary_drag and
+# te_rb_cohesion, each with this one refresh site, removed and added again. The drag is signed (owner, 2026-12-11:
+# te_rb_div_neutral costs nothing): (te_rb_div - te_rb_div_neutral) / te_rb_div_neutral x the law's factor, and
+# above 0 x (1 - relief) as well, so 0 at the neutral point, -1 x the law's factor at 0 (te_rb_cohesion, a bonus) and
+# past 1 above twice the neutral point. te_rb_bear (the law's factor x (1 - relief)) is what an outlying state's
+# modifier is scaled by (te_rb_state_pulse). The give-back joins the grants' bureaucracy sum (te_pa_pv_sum_bur reads
 # var:te_rb_giveback), so te_pa_pv_bur and te_pa_pv_bur_back keep their one refresh site.
 te_rb_drag_refresh = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_unitary_drag }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_cohesion }
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_entitled_caucus }
 	te_pa_drop = { VAR = te_rb_ent_cau }
 	te_pa_drop = { VAR = te_rb_drag }
+	te_pa_drop = { VAR = te_rb_bear }
 	te_pa_drop = { VAR = te_rb_relief }
 	te_pa_drop = { VAR = te_rb_giveback }
 	if = {
@@ -1600,10 +1718,20 @@ te_rb_drag_refresh = {
 			limit = { te_rb_unitary_lobby = yes }
 			set_variable = { name = te_rb_relief value = { value = local_var:te_rb_rl_hr multiply = te_rb_relief_max max = te_rb_relief_max } }
 		}
-		set_variable = { name = te_rb_drag value = { value = var:te_rb_div divide = 100 multiply = te_rb_law_factor multiply = { value = 1 subtract = var:te_rb_relief } min = 0 max = 1 } }
+		set_variable = { name = te_rb_bear value = { value = 1 subtract = var:te_rb_relief multiply = te_rb_law_factor } }
+		set_variable = { name = te_rb_drag value = { value = var:te_rb_div subtract = te_rb_div_neutral divide = te_rb_div_neutral multiply = te_rb_law_factor } }
+		if = {
+			limit = { var:te_rb_drag > 0 }
+			change_variable = { name = te_rb_drag multiply = { value = 1 subtract = var:te_rb_relief } }
+		}
 		if = {
 			limit = { var:te_rb_drag > 0.005 }
 			add_modifier = { name = te_rb_unitary_drag multiplier = var:te_rb_drag }
+		}
+		else_if = {
+			limit = { var:te_rb_drag < -0.005 }
+			set_local_variable = { name = te_rb_coh value = { value = var:te_rb_drag multiply = -1 } }
+			add_modifier = { name = te_rb_cohesion multiplier = local_var:te_rb_coh }
 		}
 	}
 	# slice c3c: an Entitled bloc blocks reforms through its Caucus (te_rb_entitled_caucus, x the sum of its Entitled
@@ -1673,7 +1801,8 @@ te_rb_coop_one = {
 }
 
 # State scope, te_pa_state_monthly (ROOT the state, so a multiplier resolves here): the two state modifiers' one
-# refresh site. te_rb_outlier on a state of te_rb_outlier_min divergence or more, x its divergence x its owner's drag;
+# refresh site. te_rb_outlier on a state of more than te_rb_outlier_min divergence, x how far past it it is
+# (te_rb_out_now: (divergence - te_rb_outlier_min) / te_rb_outlier_min x its owner's law factor and relief);
 # te_rb_member_relief on a member of a bloc that gives back, x the bloc's cooperation. Both off with the rule.
 te_rb_state_pulse = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_outlier }
@@ -1699,10 +1828,10 @@ te_rb_state_pulse = {
 		if = {
 			limit = {
 				has_variable = te_rb_dv
-				var:te_rb_dv >= te_rb_outlier_min
-				owner ?= { has_variable = te_rb_drag }
+				var:te_rb_dv > te_rb_outlier_min
+				owner ?= { has_variable = te_rb_bear }
 			}
-			set_variable = { name = te_rb_out_m value = { value = var:te_rb_dv multiply = owner.var:te_rb_drag } }
+			set_variable = { name = te_rb_out_m value = te_rb_out_now }
 			if = {
 				limit = { var:te_rb_out_m > 0.005 }
 				add_modifier = { name = te_rb_outlier multiplier = var:te_rb_out_m }
@@ -1851,6 +1980,8 @@ te_rb_rel_slot = {
 te_rb_teardown = {
 	te_pa_drop = { VAR = te_rb_ent_ask }
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_unitary_drag }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_cohesion }
+	te_pa_drop = { VAR = te_rb_bear }
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_entitled_caucus }
 	te_pa_drop = { VAR = te_rb_ent_cau }
 	te_pa_drop = { VAR = te_rb_drag }

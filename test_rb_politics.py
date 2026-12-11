@@ -115,7 +115,9 @@ class HeritageTest(unittest.TestCase):
         from test_rb_blocs import RB_FILES
         allowed = {"te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people",
                    "te_rb_aff_culture", "te_rb_hr_rel_people", "te_rb_self_checks", "te_rb_rel_list",
-                   "te_rb_kin_faith", "te_rb_kr_share"}
+                   "te_rb_kin_faith", "te_rb_kr_share",
+                   # Regional Diversity's faith term (owner, 2026-12-11): the state religion's share, a generic match
+                   "te_rb_div_culture", "te_rb_dv_rel_share"}
         for path in RB_FILES:
             for name, body in top_level(path).items():
                 if name in allowed:
