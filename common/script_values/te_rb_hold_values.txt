@@ -173,8 +173,9 @@ te_rb_gdp_short = {
 # pressure, 0-100; the aim held keeps te_rb_aim_held while its pressure is above 0 (te_rb_aim_pick).
 # ---------------------------------------------------------------------------
 
-te_rb_p_aim1 = { value = te_rb_drag_borne multiply = te_rb_aim_fiscal min = 0 max = 100 }
-te_rb_p_aim2 = { value = te_rb_gdp_short multiply = te_rb_aim_dev min = 0 max = 100 }
+# Public money (step 2): a net contributor presses Fiscal Share too; recent building answers Regional Development.
+te_rb_p_aim1 = { value = te_rb_drag_borne multiply = te_rb_aim_fiscal add = te_rb_pm_aim1_value min = 0 max = 100 }
+te_rb_p_aim2 = { value = te_rb_gdp_short multiply = te_rb_aim_dev multiply = te_rb_pm_aim2_factor min = 0 max = 100 }
 te_rb_p_aim3 = {
 	value = te_rb_v_dvm
 	multiply = te_rb_aim_auto
@@ -259,6 +260,7 @@ te_rb_lev_raw = {
 	if = { limit = { has_variable = te_rb_lev_aim } add = var:te_rb_lev_aim }
 	if = { limit = { has_variable = te_rb_lev_cau } add = var:te_rb_lev_cau }
 	if = { limit = { has_variable = te_rb_lev_cmp } add = var:te_rb_lev_cmp }
+	if = { limit = { has_variable = te_rb_lev_fis } add = var:te_rb_lev_fis }
 	if = { limit = { has_variable = te_rb_lev_pv } add = var:te_rb_lev_pv }
 	if = { limit = { has_variable = te_rb_lev_law } add = var:te_rb_lev_law }
 }
@@ -477,4 +479,112 @@ te_rb_pm_r_value = {
 	}
 	min = 0
 	max = 10
+}
+
+# Step 2 (what public money does). Country scope: the nation's recent building against what stands now.
+te_rb_pm_n5_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_pm_now_tot
+			var:te_rb_pm_now_tot > 0
+		}
+		value = var:te_rb_pm_rec_tot
+		divide = var:te_rb_pm_now_tot
+	}
+}
+# Bloc scope: its own.
+te_rb_pm_b5_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_pm_now_sum
+			var:te_rb_pm_now_sum > 0
+		}
+		value = var:te_rb_pm_rec_sum
+		divide = var:te_rb_pm_now_sum
+	}
+}
+# Bloc scope: this year's growth over what it began the year with (0 where it began with nothing).
+te_rb_pm_g_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_pm_now_sum
+			has_variable = te_rb_pm_grow_sum
+			var:te_rb_pm_now_sum > var:te_rb_pm_grow_sum
+		}
+		value = var:te_rb_pm_grow_sum
+		divide = {
+			value = var:te_rb_pm_now_sum
+			subtract = var:te_rb_pm_grow_sum
+		}
+	}
+}
+te_rb_pm_g_pct = { value = te_rb_pm_g_value multiply = 100 }
+te_rb_pm_cut_neg = { value = te_rb_pm_cut_line multiply = -1 }
+te_rb_pm_favor_value = { value = te_rb_pm_g_value multiply = te_rb_pm_favor_per min = 0 max = te_rb_pm_favor_max }
+te_rb_pm_cut_value = { value = te_rb_pm_g_value multiply = te_rb_pm_cut_griev_per multiply = -1 min = 0 max = te_rb_pm_cut_griev_max }
+# Bloc scope: the Fiscal Balance term of Regional Leverage: + te_rb_pm_lev_contrib a unit its ratio is under 1, -
+# te_rb_pm_lev_dep a unit over, held to te_rb_pm_lev_max either way; 0 for a bloc too small to count.
+te_rb_pm_lev_min = { value = te_rb_pm_lev_max multiply = -1 }
+te_rb_lev_fis_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_pm_r
+			NOT = { var:te_rb_pm_small ?= 1 }
+		}
+		if = {
+			limit = { var:te_rb_pm_r < 1 }
+			value = 1
+			subtract = var:te_rb_pm_r
+			multiply = te_rb_pm_lev_contrib
+		}
+		else = {
+			value = var:te_rb_pm_r
+			subtract = 1
+			multiply = te_rb_pm_lev_dep
+			multiply = -1
+		}
+	}
+	min = te_rb_pm_lev_min
+	max = te_rb_pm_lev_max
+}
+# Bloc scope: a net contributor presses for its Fiscal Share (te_rb_p_aim1's term).
+te_rb_pm_aim1_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_pm_r
+			NOT = { var:te_rb_pm_small ?= 1 }
+			var:te_rb_pm_r < 1
+		}
+		value = 1
+		subtract = var:te_rb_pm_r
+		multiply = te_rb_pm_aim_fiscal
+	}
+}
+# Bloc scope: what is left of Regional Development's pressure after its recent building (te_rb_p_aim2's factor).
+te_rb_pm_aim2_factor = {
+	value = 1
+	if = {
+		limit = { has_variable = te_rb_pm_b5 }
+		subtract = {
+			value = var:te_rb_pm_b5
+			divide = te_rb_pm_aim_dev_full
+			max = 1
+		}
+	}
+	min = 0
+	max = 1
+}
+# Bloc scope: the recent building rate under which it is passed over (te_rb_pm_neglect_share of the nation's).
+te_rb_pm_neglect_line = {
+	value = 0
+	if = {
+		limit = { parent ?= { has_variable = te_rb_pm_n5 } }
+		value = parent.var:te_rb_pm_n5
+		multiply = te_rb_pm_neglect_share
+	}
 }

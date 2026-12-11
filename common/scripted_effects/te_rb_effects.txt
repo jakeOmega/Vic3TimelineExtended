@@ -1419,6 +1419,7 @@ te_rb_store = {
 te_rb_pm_states = {
 	set_variable = { name = te_rb_pm_pub_tot value = 0 }
 	set_variable = { name = te_rb_pm_rec_tot value = 0 }
+	set_variable = { name = te_rb_pm_now_tot value = 0 }
 	every_scope_state = {
 		set_local_variable = { name = te_rb_pm_p value = te_rb_pm_pub_value }
 		set_local_variable = { name = te_rb_pm_now value = { value = local_var:te_rb_pm_p add = te_rb_pm_own_value } }
@@ -1443,24 +1444,35 @@ te_rb_pm_states = {
 		scope:te_rb_home = {
 			change_variable = { name = te_rb_pm_pub_tot add = local_var:te_rb_pm_p }
 			change_variable = { name = te_rb_pm_rec_tot add = local_var:te_rb_pm_r }
+			change_variable = { name = te_rb_pm_now_tot add = local_var:te_rb_pm_now }
 		}
 	}
 }
 
-# Country scope: bloc N's sums of its members' stock and recent construction, then what it pays in (te_rb_pm_c),
-# what comes back (te_rb_pm_s, from its stock share te_rb_pm_ss and recent share te_rb_pm_rs) and their ratio
-# (te_rb_pm_r), and whether it is too small to count (te_rb_pm_small).
+# Country scope: bloc N's sums of its members' stock, recent construction, stock and owned levels now (te_rb_pm_now_sum)
+# and this year's growth (te_rb_pm_grow_sum), then what it pays in (te_rb_pm_c), what comes back (te_rb_pm_s, from its
+# stock share te_rb_pm_ss and recent share te_rb_pm_rs) and their ratio (te_rb_pm_r), whether it is too small to count
+# (te_rb_pm_small), its and the nation's recent building against what stands (te_rb_pm_b5, the country's te_rb_pm_n5),
+# and (step 2) what the year's building did to it (te_rb_pm_react).
 te_rb_pm_bloc = {
 	set_local_variable = { name = te_rb_pm_a_p value = 0 }
 	set_local_variable = { name = te_rb_pm_a_r value = 0 }
+	set_local_variable = { name = te_rb_pm_a_n value = 0 }
+	set_local_variable = { name = te_rb_pm_a_g value = 0 }
 	every_scope_state = {
 		limit = { var:te_rb_slot ?= $N$ }
 		change_local_variable = { name = te_rb_pm_a_p add = var:te_rb_pm_pub }
 		change_local_variable = { name = te_rb_pm_a_r add = var:te_rb_pm_rec }
+		change_local_variable = { name = te_rb_pm_a_n add = var:te_rb_pm_last }
+		change_local_variable = { name = te_rb_pm_a_g add = var:te_rb_pm_grow }
 	}
+	set_variable = { name = te_rb_pm_n5 value = te_rb_pm_n5_value }
 	var:te_rb_b$N$ = {
 		set_variable = { name = te_rb_pm_pub_sum value = local_var:te_rb_pm_a_p }
 		set_variable = { name = te_rb_pm_rec_sum value = local_var:te_rb_pm_a_r }
+		set_variable = { name = te_rb_pm_now_sum value = local_var:te_rb_pm_a_n }
+		set_variable = { name = te_rb_pm_grow_sum value = local_var:te_rb_pm_a_g }
+		set_variable = { name = te_rb_pm_b5 value = te_rb_pm_b5_value }
 		set_variable = { name = te_rb_pm_c value = te_rb_pm_c_value }
 		set_variable = { name = te_rb_pm_ss value = te_rb_pm_stock_share }
 		set_variable = { name = te_rb_pm_rs value = te_rb_pm_rec_share }
@@ -1470,6 +1482,54 @@ te_rb_pm_bloc = {
 		if = {
 			limit = { te_rb_pm_c_value < te_rb_pm_min_share }
 			set_variable = { name = te_rb_pm_small value = 1 }
+		}
+		set_variable = { name = te_rb_pm_fv_y value = 0 }
+		set_variable = { name = te_rb_pm_gr_y value = 0 }
+		set_variable = { name = te_rb_pm_neglect value = 0 }
+		if = {
+			limit = { scope:te_rb_home = { has_variable = te_pa_q_in } }
+			te_rb_pm_react = yes
+		}
+	}
+}
+
+# Bloc scope (scope:te_rb_home its country), its refresh, step 2: blocs like public money spent in their states.
+# Growth this year (te_rb_pm_g_value: its growth over the stock and owned levels it began the year with) earns Favor,
+# te_rb_pm_favor_per a unit, at most te_rb_pm_favor_max (726); a loss of te_rb_pm_cut_line or more costs Grievance,
+# te_rb_pm_cut_griev_per a unit, at most te_rb_pm_cut_griev_max (727); and while the nation's recent building is
+# te_rb_pm_neglect_nat of what stands or more, a bloc with under te_rb_pm_neglect_share of the nation's rate feels
+# passed over, te_rb_pm_neglect_griev Grievance (728). Each year's figures for the page: te_rb_pm_fv_y, te_rb_pm_gr_y.
+te_rb_pm_react = {
+	save_scope_as = te_pa_firm
+	save_scope_as = te_pa_l_actor
+	if = {
+		limit = { te_rb_pm_g_value >= te_rb_pm_favor_min_g }
+		set_variable = { name = te_rb_pm_fv_y value = te_rb_pm_favor_value }
+		te_pa_favor_set = { BY = te_rb_pm_favor_value WHY = earned }
+		if = {
+			limit = { NOT = { has_variable = te_rb_new } }
+			save_scope_value_as = { name = te_pa_l_size value = te_rb_pm_g_pct }
+			te_pa_ledger_firm = { VERB = 726 }
+		}
+	}
+	else_if = {
+		limit = { te_rb_pm_g_value <= te_rb_pm_cut_neg }
+		set_variable = { name = te_rb_pm_gr_y value = te_rb_pm_cut_value }
+		te_pa_pv_griev_add = { BY = te_rb_pm_cut_value }
+		if = {
+			limit = { NOT = { has_variable = te_rb_new } }
+			save_scope_value_as = { name = te_pa_l_size value = te_rb_pm_g_pct }
+			te_pa_ledger_firm = { VERB = 727 }
+		}
+	}
+	if = {
+		limit = { te_rb_pm_neglected = yes }
+		set_variable = { name = te_rb_pm_neglect value = 1 }
+		change_variable = { name = te_rb_pm_gr_y add = te_rb_pm_neglect_griev }
+		te_pa_pv_griev_add = { BY = te_rb_pm_neglect_griev }
+		if = {
+			limit = { NOT = { has_variable = te_rb_new } }
+			te_pa_ledger_firm = { VERB = 728 }
 		}
 	}
 }
@@ -2531,6 +2591,7 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_cau TO = te_pa_r_rb_lev_cau }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_law TO = te_pa_r_rb_lev_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_cmp TO = te_pa_r_rb_lev_cmp }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_fis TO = te_pa_r_rb_lev_fis }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_pv TO = te_pa_r_rb_lev_pv }
 	# slice c3a: whether its privileges' Entrenchment has reached the Entitled line (te_pa_pv_line)
 	set_variable = { name = te_pa_r_rb_ent value = 0 }
@@ -2562,6 +2623,21 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_small TO = te_pa_r_rb_pm_small }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_pub_sum TO = te_pa_r_rb_pm_pub }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_rec_sum TO = te_pa_r_rb_pm_rec }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_b5 TO = te_pa_r_rb_pm_b5 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_fv_y TO = te_pa_r_rb_pm_fv_y }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_gr_y TO = te_pa_r_rb_pm_gr_y }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_neglect TO = te_pa_r_rb_pm_neglect }
+	set_variable = { name = te_pa_r_rb_pm_n5 value = 0 }
+	scope:te_pa_sync_firm.parent ?= {
+		if = {
+			limit = { has_variable = te_rb_pm_n5 }
+			save_scope_value_as = { name = te_rb_row_n5 value = var:te_rb_pm_n5 }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_rb_row_n5 }
+		set_variable = { name = te_pa_r_rb_pm_n5 value = scope:te_rb_row_n5 }
+	}
 	# 2026-12-11: what it does to its country (te_rb_fx_read), the "What It Does to Us" card
 	scope:te_pa_sync_firm = { te_rb_fx_read = yes }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_tax TO = te_pa_r_rb_fx_tax }
@@ -2835,6 +2911,7 @@ te_rb_lev_write = {
 	set_variable = { name = te_rb_lev_cau value = te_rb_lev_cau_value }
 	set_variable = { name = te_rb_lev_law value = te_rb_lev_law_value }
 	set_variable = { name = te_rb_lev_cmp value = te_rb_lev_cmp_value }
+	set_variable = { name = te_rb_lev_fis value = te_rb_lev_fis_value }
 	set_variable = { name = te_rb_lev_pv value = te_rb_lev_pv_value }
 	set_variable = { name = te_rb_lev_held value = te_rb_lev_held_value }
 	set_variable = { name = te_rb_lev value = te_rb_lev_value }

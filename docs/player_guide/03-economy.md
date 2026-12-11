@@ -1972,7 +1972,15 @@ with what your spending puts back (their share of your staffed government-funded
 buildings and of your government building there over the last five years or
 so). Above 1, the bloc depends on national spending; below 1, it pays in more
 than it gets back. Each state's actual taxes and government spending are on its
-hover under States. For now the figure only informs; it changes nothing.
+hover under States. A bloc that pays in more than it gets back gains up to 15
+Regional Leverage and presses for its Fiscal Share; one that depends on national
+spending loses up to 15. A bloc too small to matter (under 5% of your GDP) is
+left out. Building there also wins it over: each year, government-funded
+building and state-owned industry that add 1% or more to what stands in its
+states earn Favor (1 a percent, at most 15), cuts of 5% or more cost Grievance,
+and while you build 10% or more nationally, a bloc left at under half your rate
+feels passed over and gains Grievance. Recent building answers its Regional
+Development aim.
 
 **Defiance and the capital.** A bloc with Leverage of 50 or more that does not
 cooperate and presses an aim may begin **Non-Compliance**: for two years its
@@ -2067,9 +2075,24 @@ A network operates in up to five of your states, those with the most people,
 towns and unemployment, and is named after its seat and what it lives off: a
 Smuggling Ring where tariffs and coasts lead, a Syndicate where cities and
 unemployment do, a Cartel where bans do. Its page shows why it exists,
-each term on hover, and where it operates. For now a network only forms and
-shows; it does nothing to your country yet. The lasting cures are structural:
+each term on hover, and where it operates. The lasting cures are structural:
 lift a ban, lower high tariffs, or invest in policing and the courts.
+
+A network spends its income on four holdings, each up to a ceiling that
+Opportunity raises and Enforcement lowers. Rackets cut tax capacity in the
+states it works by up to 10%. A Smuggling Pipeline lowers the import tariff in
+its coastal states by up to 15 points. Enforcers appear only once it is armed.
+Bought Officials stay hidden: you see them only as Unexplained Leakage, up to 5%
+less bureaucracy, and they grow faster under Local Police or Private Policing.
+The State Card lists its rackets in each state as Unlocated.
+
+Its **Heat**, from 0 to 100, is how much violence it uses. Heat rises with
+Enforcers, Militarized Police, punishing criminal justice and turf wars when its
+Standing is low, and it makes turmoil hit harder in its states. A network starts
+as a Loose Ring, grows Organized as its holdings and Standing grow, and arms
+itself only when it is strong and its Heat is high. Each year it picks an aim:
+expanding its market, capturing enforcement, extortion, or lying low when Heat
+runs high.
 
 ## Tariffs for all goods at once
 

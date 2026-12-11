@@ -51,7 +51,7 @@ PLAYTEST = os.path.join(REPO, "docs", "testing", "private-actors-playtest.md")
 # The kinds of a line (te_pa_k_kind), the plan's seven, the headquarters and an organization's local (holding requests
 # step 5, te_pa_k_lc_mv).
 KINDS = {1: "works", 2: "foundation", 3: "town_mild", 4: "town_harsh", 5: "lab", 6: "concession", 7: "post", 8: "hq",
-         9: "local"}
+         9: "local", 10: "rackets"}
 
 # Each holding's figures: the named values its line's V1 and V2 come to, the multiplier the modifier is applied at and
 # its unit yield (the generated values the modifiers are written from, and the chips' hovers read).
@@ -263,6 +263,9 @@ class KindsTest(unittest.TestCase):
         self.assertEqual((made[7]["V1"], made[7]["V2"]), ("te_pa_k_post_v1", "0"))
         self.assertEqual((made[9]["STR"], made[9]["V1"], made[9]["V2"], made[9]["TROUBLE"]),
                          ("var:te_pa_st_lc_$MV$_str", "te_pa_k_lc_v1", "te_pa_k_lc_v2", "0"))
+        # Criminal Networks step 2: a network's rackets, their figures on the line's own fields, not V1 and V2
+        self.assertEqual((made[10]["STR"], made[10]["V1"], made[10]["V2"], made[10]["TROUBLE"]),
+                         ("te_crim_st_rk_pts", "0", "0", "0"))
         for kind in (1, 8):
             self.assertEqual((made[kind]["STR"], made[kind]["V1"], made[kind]["V2"]), ("0", "te_pa_k_lift_v1", "0"))
         for kind in (2, 3, 4, 5, 7):
@@ -358,11 +361,11 @@ class KindsTest(unittest.TestCase):
                 opts = custom_options(name)
                 for _, key in opts:
                     self.assertIn(key, self.loc, f"{name} -> {key}")
-        named = {int(m) for t, _ in custom_options("te_pa_k_name") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
-        self.assertEqual(named, {2, 3, 4, 5, 6, 7, 9})
-        v1 = {int(m) for t, _ in custom_options("te_pa_k_v1_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        named = {int(m) for t, _ in custom_options("te_pa_k_name") for m in re.findall(r"te_pa_k_kind \?= (\d+)", t)}
+        self.assertEqual(named, {2, 3, 4, 5, 6, 7, 9, 10})
+        v1 = {int(m) for t, _ in custom_options("te_pa_k_v1_label") for m in re.findall(r"te_pa_k_kind \?= (\d+)", t)}
         self.assertEqual(v1, set(KINDS))
-        v2 = {int(m) for t, _ in custom_options("te_pa_k_v2_label") for m in re.findall(r"te_pa_k_kind \?= (\d)", t)}
+        v2 = {int(m) for t, _ in custom_options("te_pa_k_v2_label") for m in re.findall(r"te_pa_k_kind \?= (\d+)", t)}
         self.assertEqual(v2, {2, 3, 5, 9})
         shows = _txt_block(self.sv, "te_pa_k_shows_v2")
         self.assertEqual({int(m) for m in re.findall(r"te_pa_k_kind \?= (\d)", shows)}, {2, 3, 5, 9})

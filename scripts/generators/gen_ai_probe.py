@@ -910,6 +910,9 @@ PA_LEDGER = {
     720: ("chassis", "forms"), 721: ("routine", "gains member states"), 722: ("routine", "loses member states"),
     723: ("threshold", "moves its seat"), 724: ("chassis", "dissolves, and its states join their neighbors"),
     725: ("chassis", "is displaced by a larger region"),
+    # public money (te_rb_pm_react): the year's public building pleases or sours a bloc
+    726: ("routine", "welcomes new public building in its states"), 727: ("routine", "resents cuts to public building"),
+    728: ("threshold", "feels passed over by national building"),
     741: ("posture", "starts giving bureaucracy back"),
     760: ("goal", "now presses for a larger fiscal share"),
     761: ("goal", "now presses for regional development"),
@@ -961,6 +964,14 @@ PA_LEDGER = {
     861: ("chassis", "dissolves"),
     862: ("threshold", "changes what it lives off"),
     863: ("threshold", "moves its seat"),
+    864: ("threshold", "grows organized"),
+    865: ("threshold", "arms itself"),
+    866: ("threshold", "falls back to a loose ring"),
+    867: ("threshold", "lays down its guns"),
+    868: ("goal", "turns to expanding its market"),
+    869: ("goal", "turns to buying officials"),
+    870: ("goal", "turns to extortion"),
+    871: ("goal", "lies low"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

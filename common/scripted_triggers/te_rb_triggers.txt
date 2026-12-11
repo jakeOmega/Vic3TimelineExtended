@@ -540,3 +540,13 @@ te_rb_nm_taken = {
 		}
 	}
 }
+
+# Bloc scope (public money, step 2): passed over by national building. The nation's recent building is
+# te_rb_pm_neglect_nat of what stands or more, and the bloc's own rate is under te_rb_pm_neglect_share of it.
+te_rb_pm_neglected = {
+	parent ?= {
+		has_variable = te_rb_pm_n5
+		var:te_rb_pm_n5 >= te_rb_pm_neglect_nat
+	}
+	te_rb_pm_b5_value < te_rb_pm_neglect_line
+}

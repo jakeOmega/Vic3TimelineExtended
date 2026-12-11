@@ -395,7 +395,14 @@ types te_pa_ca_types
 			}
 			te_pa_ca_page_rb_actions = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}			te_pa_ca_page_crim_why = {
+			}
+			te_pa_ca_page_crim_why = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			}
+			te_pa_ca_page_crim_ring = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			}
+			te_pa_ca_page_crim_holdings = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 			}
 		}
@@ -680,6 +687,73 @@ types te_pa_ca_types
 		}
 	}
 
+	### A Criminal Network's capacity, Heat and aim (its row the datacontext; step 2): its stage
+	### on the ladder (Loose Ring, Organized, Armed) with capacity's terms and the marks on hover,
+	### Heat with its target's terms, and the aim with the four scores.
+	type te_pa_ca_page_crim_ring = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_ring_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_stage_tt"
+			text = "te_pa_ca_crim_stage"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_heat_tt"
+			text = "te_pa_ca_crim_heat"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_aim_tt"
+			text = "te_pa_ca_crim_aim"
+		}
+	}
+
+	### A Criminal Network's holdings (its row the datacontext; step 2): each held one's strength
+	### over its ceiling and trend, its ceiling's terms on hover; Bought Officials as hidden until
+	### exposed (the row carries their figures only once te_crim_cbo_known).
+	type te_pa_ca_page_crim_holdings = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_hold_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_crk'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_crk_tt"
+			text = "te_pa_ca_crim_h_crk"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cpl'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_cpl_tt"
+			text = "te_pa_ca_crim_h_cpl"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cen'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_cen_tt"
+			text = "te_pa_ca_crim_h_cen"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cbo'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_cbo_tt"
+			text = "te_pa_ca_crim_h_cbo"
+		}
+		te_pa_note = {
+			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_cbo') )]"
+			tooltip = "te_pa_ca_crim_h_cbo_hidden_tt"
+			text = "te_pa_ca_crim_h_cbo_hidden"
+		}
+	}
+
 	### A Criminal Network's states (its row the datacontext), the one offering most first, as
 	### its last refresh stored them (te_pa_r_crim_states, te_crim_ca_row_copy); the seat's line
 	### marked.
@@ -834,6 +908,10 @@ types te_pa_ca_types
 		te_pa_line = {
 			tooltip = "te_pa_ca_rb_pm_r_tt"
 			text = "te_pa_ca_rb_pm_r"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_pm_b_tt"
+			text = "te_pa_ca_rb_pm_b"
 		}
 		te_pa_note = {
 			text = "te_pa_ca_rb_pm_note"
