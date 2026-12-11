@@ -449,9 +449,13 @@ class RowsTest(unittest.TestCase):
         rb_text = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + rb_text + "}"))[0]["te_rb_ca_row_copy"][1])
+        # Phase 3's Criminal Networks: te_crim_ca_row_copy, a network's own fields (te_crim_row_term's TO among them)
+        crim_text = (ROOT / "common/scripted_effects/te_crim_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + crim_text + "}"))[0]["te_crim_ca_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
-                if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag"):
+                if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag", "te_crim_row_term"):
                     cls.written.add(dict(items(value))["TO"])
                 elif key == "set_variable":
                     cls.written.add(dict(items(value))["name"])

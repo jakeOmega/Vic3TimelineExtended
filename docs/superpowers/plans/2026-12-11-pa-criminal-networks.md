@@ -1,0 +1,33 @@
+# Private Actors Phase 3: Criminal Networks — Implementation Plan
+
+**Goal:** a country's one Criminal Network as a container actor of type 3 (spec § 4), as agreed in the spec's Appendix B.
+
+**Spec:** `docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md` § 4, § 2.3, Appendix B. Built on Phase 1 (the container host) and Phase 2 (Regional Blocs, for `te_rb_mr`).
+
+## Global constraints
+
+- **Identity bar (§ 2.3).** No culture, faith or homeland read in any `te_crim_` file (`test_crim_network.py`).
+- **Rule parity.** Under `te_private_actors_rule` off nothing runs; the chassis's teardown and resume cover the record.
+- **One network.** The country's `te_crim_net_actor` names it; only `te_crim_make` and `te_crim_end` write it.
+- **Dynamic modifiers** (from step 2): one refresh site each, a state modifier from the state pulse.
+- **Standing policy over events** (owner): frequent reactions come from Posture and the laws; events are rare.
+
+## Decisions
+
+| Item | Decision |
+|---|---|
+| Type | `te_pa_ca_type` 3; trigger `te_crim_is_net` |
+| Prefix | `te_crim_` (`te_pa_cn_` is the concessions') |
+| Ledger | 860 forms, 861 dissolves, 862 kind changes, 863 seat moves; 864 to 999 kept |
+| Focus key | per-type prefix (`te_pa_crim:`) and the seat's name, so a network seated in a bloc's anchor gets its own page |
+| Banned goods | `te_crim_banned_n`, generated from every good (`gen_crim_goods.py`) |
+
+## Steps (one pull request each)
+
+- [x] **1. Forms and shows.** Opportunity and Enforcement read yearly; forming and dissolving with hysteresis; states, seat and kind; income; the page's Why It Exists and Where It Operates; ledger 860 to 863; self-checks `crim_ban_read`, `crim_terms`.
+- [ ] **2. Holdings and Heat.** Rackets, Pipeline, Enforcers, Bought Officials on the strength module; Heat; the stage ladder; the State Card and the Map Room view.
+- [ ] **3. Actions and verbs.** Task Force, Prosecute, Raid, the network's verbs; Criminal Justice, Privacy, Intelligence and Right to Information as terms.
+- [ ] **4. Grants and petitions.** The eight privileges and eight liabilities on the grants chassis; petitions for its own privileges from Organized, once in about ten years; stall against reforms.
+- [ ] **5. The bloc links** (§ 4.4): wet states, local machine capture, allied crackdowns.
+
+Tuning rests on the `crim_terms` self-check and an observer run: the 1836 laws come partly through scripted effects, so no offline model reproduces them yet.

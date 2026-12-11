@@ -1,0 +1,291 @@
+﻿# Private Actors Phase 3, step 1: the Criminal Network's readings (te_crim_effects.txt; docs/systems/mod_systems/
+# private_actors.md § Criminal Networks; plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md). A country
+# holds at most one network (spec § 4.1). It forms where Opportunity outweighs Enforcement and ends where it no longer
+# does, each read once a year by the refresh (te_crim_refresh) and stored, so every page and hover reads stored
+# figures. Identity bar (spec § 2.3, § 4.5 item 5): no culture or religion is read here. Every weight is a first guess
+# for the observer run to tune (the play-test list's Criminal Networks items).
+
+# ---------------------------------------------------------------------------
+# Weights
+# ---------------------------------------------------------------------------
+
+# Forming and ending: Opportunity less Enforcement (the net) at te_crim_form_at or more for te_crim_form_checks
+# refreshes running forms a network; under te_crim_end_at for te_crim_end_checks refreshes running ends it. The gap
+# between the two lines is the hysteresis: a network neither flickers in and out nor outlives its causes for long.
+te_crim_form_at = 12
+te_crim_form_checks = 2
+te_crim_end_at = 0
+te_crim_end_checks = 3
+
+# The urban share (shopkeepers, clerks, capitalists, academics and bureaucrats, te_rb_share_urb) that reads as fully
+# urban: the cities a network lives off.
+te_crim_urb_full = 0.25
+# Opportunity's terms at their full.
+te_crim_w_urb = 30
+te_crim_w_unemp = 15
+te_crim_unemp_full = 0.2
+te_crim_w_coast = 8
+te_crim_w_mr = 15
+# A banned good, and the most bans can add.
+te_crim_w_ban_each = 20
+te_crim_w_ban_max = 40
+# A member of the UN's narcotics convention (un_narcotics_control_modifier_on).
+te_crim_w_un = 10
+# The illicit-trade terms (tariff wedge, bans, the convention) are scaled by the reach of a market to sell in:
+# te_crim_reach_floor with no cities, 1 at te_crim_urb_full.
+te_crim_reach_floor = 0.3
+
+# The network works at most this many states, those reading at least te_crim_state_cut of its best state's.
+te_crim_max_states = 5
+te_crim_state_cut = 0.25
+
+# Its income a year as a share of its states' GDP, at Opportunity 100 (a first guess, beside a bloc's 0.0002 of its
+# states' GDP; § Currencies' cap holds it). New money, never the investment pool (spec § 4.2).
+te_crim_income_share = 0.0004
+
+# ---------------------------------------------------------------------------
+# Opportunity's terms (country scope; the refresh stores each as te_crim_o_<term>)
+# ---------------------------------------------------------------------------
+
+# The tariff wedge: the trade policy law's distance from free trade.
+te_crim_o_trade_now = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_isolationism
+				has_law = law_type:law_sakoku
+			}
+		}
+		value = 20
+	}
+	else_if = {
+		limit = { has_law = law_type:law_canton_system }
+		value = 15
+	}
+	else_if = {
+		limit = { has_law = law_type:law_mercantilism }
+		value = 12
+	}
+	else_if = {
+		limit = { has_law = law_type:law_protectionism }
+		value = 8
+	}
+}
+
+# Banned goods: each one a black market (te_crim_banned_n, generated: the engine's list, whatever banned it).
+te_crim_o_ban_now = {
+	value = te_crim_banned_n
+	multiply = te_crim_w_ban_each
+	max = te_crim_w_ban_max
+	min = 0
+}
+
+# The UN's narcotics convention: a member's controls make a contraband trade.
+te_crim_o_un_now = {
+	value = 0
+	if = {
+		limit = { has_variable = un_narcotics_control_modifier_on }
+		value = te_crim_w_un
+	}
+}
+
+# The reach of a market to sell contraband in, from the stored urban share (te_crim_urb).
+te_crim_reach_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_urb }
+		value = var:te_crim_urb
+		divide = te_crim_urb_full
+	}
+	max = 1
+	min = 0
+	multiply = { value = 1 subtract = te_crim_reach_floor }
+	add = te_crim_reach_floor
+}
+
+# The cities: the people-weighted urban share (te_crim_urb), full at te_crim_urb_full.
+te_crim_o_urb_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_urb }
+		value = var:te_crim_urb
+		divide = te_crim_urb_full
+	}
+	max = 1
+	min = 0
+	multiply = te_crim_w_urb
+}
+
+# Idle hands: the people-weighted unemployment (te_crim_unemp), full at te_crim_unemp_full.
+te_crim_o_unemp_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_unemp }
+		value = var:te_crim_unemp
+		divide = te_crim_unemp_full
+	}
+	max = 1
+	min = 0
+	multiply = te_crim_w_unemp
+}
+
+# The coast: the share of the people in coastal states (te_crim_coast), the smugglers' landings.
+te_crim_o_coast_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_coast }
+		value = var:te_crim_coast
+	}
+	max = 1
+	min = 0
+	multiply = te_crim_w_coast
+}
+
+# Non-Compliance (spec § 4.4): the share of the people in states a Regional Bloc holds out of national enforcement
+# (te_rb_mr, te_rb_effects.txt), stored as te_crim_mr.
+te_crim_o_mr_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_mr }
+		value = var:te_crim_mr
+	}
+	max = 1
+	min = 0
+	multiply = te_crim_w_mr
+}
+
+# ---------------------------------------------------------------------------
+# Enforcement's terms (country scope; the refresh stores each as te_crim_e_<term>)
+# ---------------------------------------------------------------------------
+
+# Policing: the law the police work under.
+te_crim_e_police_now = {
+	value = 0
+	if = {
+		limit = { has_law = law_type:law_militarized_police }
+		value = 30
+	}
+	else_if = {
+		limit = { has_law = law_type:law_dedicated_police }
+		value = 25
+	}
+	else_if = {
+		limit = { has_law = law_type:law_local_police }
+		value = 10
+	}
+	else_if = {
+		limit = { has_law = law_type:law_private_policing }
+		value = 8
+	}
+}
+
+# Internal Security: a secret police or a commission watches everyone; a national guard puts force behind a raid;
+# guaranteed liberties keep a little order with a light hand.
+te_crim_e_security_now = {
+	value = 0
+	if = {
+		limit = { te_crim_secret_police = yes }
+		value = 12
+	}
+	else_if = {
+		limit = { has_law = law_type:law_national_guard }
+		value = 8
+	}
+	else_if = {
+		limit = { has_law = law_type:law_guaranteed_liberties }
+		value = 4
+	}
+}
+
+# The courts: Judicial Independence (0 to 100, te_jud_display), at most 15.
+te_crim_e_courts_now = {
+	value = te_jud_display
+	multiply = 0.15
+	max = 15
+	min = 0
+}
+
+# The police institution's investment level, 3 a level.
+te_crim_e_institution_now = {
+	value = "institution_investment_level(institution_police)"
+	multiply = 3
+	max = 15
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The stored totals (country scope)
+# ---------------------------------------------------------------------------
+
+te_crim_opportunity = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_opp }
+		value = var:te_crim_opp
+	}
+}
+
+te_crim_enforcement = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_enf }
+		value = var:te_crim_enf
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A state (state scope, its owner's refresh; scope:te_crim_home its country)
+# ---------------------------------------------------------------------------
+
+# How much the state offers a network: its people, more in its cities (× 0.5 to 2.5 by the urban share against
+# te_crim_urb_full), more with idle hands (× 1 + unemployment), on the coast (× 1.3) and held out of national
+# enforcement by a Regional Bloc (× 1.5). 0 with no people read.
+te_crim_state_opp = {
+	value = te_rb_people
+	multiply = {
+		value = te_rb_share_urb
+		divide = te_crim_urb_full
+		max = 2
+		add = 0.5
+	}
+	multiply = {
+		value = 1
+		add = te_demog_unemployment
+	}
+	if = {
+		limit = { is_coastal = yes }
+		multiply = 1.3
+	}
+	if = {
+		limit = { has_variable = te_rb_mr }
+		multiply = 1.5
+	}
+	min = 0
+}
+
+# ---------------------------------------------------------------------------
+# The network (container actor scope)
+# ---------------------------------------------------------------------------
+
+# Its income a year (te_pa_ca_income_year's type-3 branch): te_crim_income_share of its states' GDP (te_crim_gdp)
+# at its country's Opportunity (te_crim_opp_n), both stored on it by the refresh, so a network fed by bans and cities
+# earns more than one hanging on.
+te_crim_income_year = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_crim_gdp
+			has_variable = te_crim_opp_n
+		}
+		value = var:te_crim_gdp
+		multiply = te_crim_income_share
+		multiply = {
+			value = var:te_crim_opp_n
+			divide = 100
+			min = 0.1
+			max = 1
+		}
+	}
+	min = 0
+}

@@ -34,6 +34,7 @@ CA_EFFECTS = "common/scripted_effects/te_pa_ca_effects.txt"
 CA_VALUES = "common/script_values/te_pa_ca_values.txt"
 CA_TRIGGERS = "common/scripted_triggers/te_pa_ca_triggers.txt"
 RB_TRIGGERS = "common/scripted_triggers/te_rb_triggers.txt"
+CRIM_TRIGGERS = "common/scripted_triggers/te_crim_triggers.txt"
 CORE_EFFECTS = "common/scripted_effects/te_pa_core_effects.txt"
 CORE_TRIGGERS = "common/scripted_triggers/te_pa_core_triggers.txt"
 LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"
@@ -113,10 +114,11 @@ class NothingOnMainTest(unittest.TestCase):
         self.assertRegex(code(read(CA_VALUES)), r"(?m)^te_pa_ca_debug_on = 0\s*$")
 
     def test_only_the_debug_type_is_hosted_and_only_under_the_switch(self):
-        """The debug actor (1) under its switch; Phase 2's Regional Blocs (2, te_rb_effects.txt) always, since their
-        country's refresh makes and ends them (plan docs/superpowers/plans/2026-12-10-pa-regional-blocs.md)."""
+        """The debug actor (1) under its switch; Phase 2's Regional Blocs (2, te_rb_effects.txt) and Phase 3's Criminal
+        Networks (3, te_crim_effects.txt) always, since their country's refresh makes and ends them (plans
+        docs/superpowers/plans/2026-12-10-pa-regional-blocs.md, 2026-12-11-pa-criminal-networks.md)."""
         hosted = blocks(read(CA_TRIGGERS))["te_pa_ca_hosted"]
-        self.assertEqual(re.findall(r"var:te_pa_ca_type \?= (\d+)", hosted), ["1", "2"])
+        self.assertEqual(re.findall(r"var:te_pa_ca_type \?= (\d+)", hosted), ["1", "2", "3"])
         self.assertIn("te_pa_ca_debug_on > 0", hosted)
 
     def test_an_actor_is_made_only_where_one_may_be(self):
@@ -133,13 +135,23 @@ class NothingOnMainTest(unittest.TestCase):
                     self.assertEqual((path.name, m.group(2)), ("te_rb_effects.txt", "no"))
                     self.assertIn("te_pa_ca_may_make = yes", blocks(read(RB_TRIGGERS))["te_rb_runs"])
                     continue
+                if m.group(1) == "3":
+                    # a Criminal Network: made only by te_crim_make, which its country's refresh calls only where
+                    # te_crim_runs holds (te_pa_ca_may_make among its conditions), and writes its own 860
+                    self.assertEqual((path.name, m.group(2)), ("te_crim_effects.txt", "no"))
+                    self.assertIn("te_pa_ca_may_make = yes", blocks(read(CRIM_TRIGGERS))["te_crim_runs"])
+                    calls_at = [c.start() for c in re.finditer(r"\bte_crim_make = yes", text)]
+                    self.assertEqual(len(calls_at), 1)
+                    self.assertIn("te_crim_runs = yes", inner(text, text[:calls_at[0]].rfind("limit = {")))
+                    continue
                 before = text[:m.start()]
                 limit_at = before.rfind("limit = {")
                 limit = inner(text, limit_at)
                 self.assertIn("te_pa_ca_may_make = yes", limit, path.name)
                 if m.group(1) == "1":
                     self.assertIn("te_pa_ca_debug_on > 0", limit)
-        self.assertEqual(calls, 2, "the debug actor from te_pa_ca_monthly, a Regional Bloc from te_rb_make_in")
+        self.assertEqual(calls, 3, "the debug actor from te_pa_ca_monthly, a Regional Bloc from te_rb_make_in, a "
+                                   "Criminal Network from te_crim_make")
         self.assertIn("NOT = { has_variable = te_cw_origin }", blocks(read(CA_TRIGGERS))["te_pa_ca_may_make"])
 
     def test_every_walk_of_the_list_is_behind_the_list(self):
@@ -341,8 +353,11 @@ class LedgerTest(unittest.TestCase):
         # slice c3's 830-859, in te_rb_effects.txt (c3a's grant buttons pass theirs from te_rb_sguis.txt); 860-999 kept
         # for Phase 3
         for n, files in used.items():
-            if n >= 720:
-                self.assertLess(n, 860, n)
+            if n >= 860:
+                # Phase 3's Criminal Networks: step 1's 860-863, in te_crim_effects.txt; 864-999 kept
+                self.assertLess(n, 864, n)
+                self.assertEqual(files, {"te_crim_effects.txt"}, n)
+            elif n >= 720:
                 self.assertLessEqual(files, {"te_rb_effects.txt", "te_rb_sguis.txt"}, n)
                 if n < 830:
                     self.assertEqual(files, {"te_rb_effects.txt"}, n)

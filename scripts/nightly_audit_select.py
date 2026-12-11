@@ -79,6 +79,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/script_values/te_rb_weights_generated.txt",
     "common/script_values/te_rb_slots_generated.txt",
     "common/scripted_effects/te_rb_historic_generated.txt",
+    "common/script_values/te_crim_goods_generated.txt",
     "common/scripted_triggers/sr_launch_windows_generated.txt",
     "common/script_values/tourism_heritage_generated.txt",
     "common/script_values/local_climate_generated.txt",
