@@ -249,6 +249,9 @@ te_pa_monthly = {
 		te_pa_move_settle = yes
 		# Task 5a: an election a month past its end is settled; the tab's campaign flag (te_pa_politics_effects.txt).
 		te_pa_politics_monthly = yes
+		# The law pledges' journal entries (te_pa_pledge_je_effects.txt): after the firms' pledges' month here and the
+		# organizations' (te_pa_org_monthly, above), each slot's copy refreshed and a pledge no entry tracks given one.
+		te_pa_pje_month = yes
 		# The Concessions track's C5: a petition for investment rights told to those it concerns, and the pledges of
 		# rights kept, broken or lapsed (te_pa_rights_effects.txt).
 		te_pa_rights_monthly = yes

@@ -253,7 +253,7 @@ class PledgeTest(unittest.TestCase):
 
     def test_the_pledge_terms(self):
         values = parse(POLITICS_VALUES)
-        self.assertEqual(float(values["te_pa_pl_law_months"][1]), 24)
+        self.assertEqual(float(values["te_pa_pl_law_months"][1]), 60)
         self.assertEqual(float(values["te_pa_pl_tariff_months"][1]), 60)
         # the refusal's Connections are every kind's since 2026-11-29 (test_private_actors_moves.py's RefusalTest)
         self.assertEqual(text(POLITICS_VALUES).count("te_pa_pt_refuse_conn = { value = te_pa_move_refuse_conn }"), 1)
@@ -274,9 +274,10 @@ class PledgeTest(unittest.TestCase):
         self.assertNotIn("is_ai", take)
         law = block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly")
         self.assertNotIn("is_ai = yes", law)
-        # begun when the law is being enacted (whoever started it), kept when in force, broken at the deadline
-        self.assertLess(law.index("te_pa_pl_law_enacting = yes"), law.index("te_pa_pledge_break = { VERB = 54 }"))
-        self.assertIn("te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law }", law)
+        # begun when the law is being enacted (whoever started it), kept when in force, broken at the deadline (every
+        # actor's rule since 2026-12-11: test_private_actors_pledge_je.py's RuleTest)
+        self.assertLess(law.index("te_pa_pl_firm_law_enacting = yes"), law.index("te_pa_pledge_break = { VERB = 54 }"))
+        self.assertIn("IN_FORCE = te_pa_pl_firm_law_in_force", law)
 
     def test_the_free_speed_keeps_its_own_count(self):
         speed = block(POLITICS_EFFECTS, "te_pa_pledge_speed")

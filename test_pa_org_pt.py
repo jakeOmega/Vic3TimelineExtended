@@ -738,8 +738,11 @@ class AiAnswerTest(unittest.TestCase):
 
 class PledgeTest(unittest.TestCase):
     def test_the_figures(self):
-        self.assertEqual((fig("te_pa_org_pl_months"), fig("te_pa_org_pl_kept_fv"), fig("te_pa_org_pl_broke_fv"),
-                          fig("te_pa_org_pl_broke_griev"), fig("te_pa_org_pl_kept_recent")), (24, 30, 30, 1, 3))
+        self.assertEqual((fig("te_pa_org_pl_kept_fv"), fig("te_pa_org_pl_broke_fv"),
+                          fig("te_pa_org_pl_broke_griev"), fig("te_pa_org_pl_kept_recent")), (30, 30, 1, 3))
+        # every actor's law pledge runs the firms' months (the owner, 2026-12-11: one rule)
+        self.assertIn("value = te_pa_pl_law_months", one_line("common/script_values/te_pa_org_pt_values.txt",
+                                                              "te_pa_org_pl_months"))
 
     def test_kept_counts_as_not_shut_out_for_three_months(self):
         self.assertIn("te_pa_org_pl_kept_lately = yes", one_line("common/scripted_triggers/te_pa_org_triggers.txt",

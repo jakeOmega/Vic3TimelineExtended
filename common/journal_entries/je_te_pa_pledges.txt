@@ -1,0 +1,255 @@
+﻿# Private Actors: the law pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same
+# mechanism as vanilla law enactment promises (a journal entry)"). One entry a law pledge the government made to a firm
+# or an organization, in a player's country; vanilla keeps two copies of its promise entry
+# (je_government_petition_negotiation_version and _b) so two can run at once, and this file keeps
+# private_actors_config.PLEDGE_JE_SLOTS (3), identical but for the slot's number (test_private_actors_pledge_je.py holds
+# them so). The logic is te_pa_pledge_je_effects.txt's: te_pa_pje_month adds an entry (it has no activation triggers,
+# so the add is the only way in), the pledge's own month marks its end (te_pa_pje_end), and the entry is only a view.
+# It writes nothing at activation, so a revolution's winner's copy re-running an immediate has nothing to repair; the
+# winner keeps the slot's variables, and an entry whose pledge did not pass with them ends invalid.
+
+je_te_pa_pledge_1 = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_pa_pje_extend_1
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_firm_begun
+				trigger = {
+					var:te_pa_pje_kind_1 ?= 1
+					var:te_pa_pje_begun_1 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_firm
+				trigger = { var:te_pa_pje_kind_1 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_org_begun
+				trigger = {
+					var:te_pa_pje_kind_1 ?= 2
+					var:te_pa_pje_begun_1 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_org
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Kept: the pledge's month wrote the end (te_pa_pje_end, 1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_1 ?= 1
+		}
+		effect = {
+			te_pa_pje_close = { N = 1 }
+		}
+	}
+
+	# Broken (2): the deadline passed, which counts as a refusal (te_pa_pledge_break, te_pa_org_pl_month).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_1 ?= 2
+		}
+		effect = {
+			te_pa_pje_close = { N = 1 }
+		}
+	}
+
+	# Nothing left to track: the rule off, the firm or the organization gone, or its pledge gone some other way.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_pa_pledge_invalid_conclusion_desc
+		trigger = {
+			te_pa_pje_lost = { N = 1 }
+		}
+		effect = {
+			te_pa_pje_close = { N = 1 }
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_pa_pledge_2 = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_pa_pje_extend_2
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_firm_begun
+				trigger = {
+					var:te_pa_pje_kind_2 ?= 1
+					var:te_pa_pje_begun_2 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_firm
+				trigger = { var:te_pa_pje_kind_2 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_org_begun
+				trigger = {
+					var:te_pa_pje_kind_2 ?= 2
+					var:te_pa_pje_begun_2 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_org
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Kept: the pledge's month wrote the end (te_pa_pje_end, 1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_2 ?= 1
+		}
+		effect = {
+			te_pa_pje_close = { N = 2 }
+		}
+	}
+
+	# Broken (2): the deadline passed, which counts as a refusal (te_pa_pledge_break, te_pa_org_pl_month).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_2 ?= 2
+		}
+		effect = {
+			te_pa_pje_close = { N = 2 }
+		}
+	}
+
+	# Nothing left to track: the rule off, the firm or the organization gone, or its pledge gone some other way.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_pa_pledge_invalid_conclusion_desc
+		trigger = {
+			te_pa_pje_lost = { N = 2 }
+		}
+		effect = {
+			te_pa_pje_close = { N = 2 }
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_pa_pledge_3 = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_pa_pje_extend_3
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_firm_begun
+				trigger = {
+					var:te_pa_pje_kind_3 ?= 1
+					var:te_pa_pje_begun_3 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_firm
+				trigger = { var:te_pa_pje_kind_3 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_org_begun
+				trigger = {
+					var:te_pa_pje_kind_3 ?= 2
+					var:te_pa_pje_begun_3 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_org
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Kept: the pledge's month wrote the end (te_pa_pje_end, 1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_3 ?= 1
+		}
+		effect = {
+			te_pa_pje_close = { N = 3 }
+		}
+	}
+
+	# Broken (2): the deadline passed, which counts as a refusal (te_pa_pledge_break, te_pa_org_pl_month).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_3 ?= 2
+		}
+		effect = {
+			te_pa_pje_close = { N = 3 }
+		}
+	}
+
+	# Nothing left to track: the rule off, the firm or the organization gone, or its pledge gone some other way.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_pa_pledge_invalid_conclusion_desc
+		trigger = {
+			te_pa_pje_lost = { N = 3 }
+		}
+		effect = {
+			te_pa_pje_close = { N = 3 }
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

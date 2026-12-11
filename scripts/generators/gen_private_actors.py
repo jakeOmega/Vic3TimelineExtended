@@ -3652,6 +3652,10 @@ def org_loc_entries(plan: Plan) -> dict:
         # (GetPlayer.GetCustom), as ORG_WHO_COUNTRY_READS
         entries[f"{ORG_WHO_PREFIX}pt"] = \
             "0 \"[ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization\""
+        # the law pledges' journal entries, read as ROOT too (the entry's country): the organization a slot tracks
+        for n in range(1, cfg.PLEDGE_JE_SLOTS + 1):
+            entries[f"{ORG_WHO_PREFIX}pje{n}"] = \
+                f"0 \"[ROOT.Var('te_pa_pje_{n}').GetPoliticalMovement.GetNameNoFormatting]'s organization\""
     for flat in org_flat_parts(plan):
         if flat.text is not None:
             entries[flat.key] = f'0 "{flat.text}"'
@@ -3685,23 +3689,31 @@ def render_org_custom_loc(plan: Plan) -> str:
     # Slice C: a National part by its flat key too: a cause's word spliced, or its people's name read off the country's
     # staged copy (te_pa_l_who, staged with the name), which only the notice's entry reads; the petition's names a
     # culture's or a faith's organization by its movement (te_pa_oname_who_pt).
-    for name, cond, typed, what, staged in (
+    # The law pledges' journal entries (te_pa_pledge_je_effects.txt) name the organization a slot tracks the way the
+    # petition's alerts do, through the variable that holds it (te_pa_pje_<N>), one key a slot.
+    def _held(var: str):
+        return (f"var:{var} ?= {{{{ var:te_pa_org_name ?= {{n}} }}}}",
+                lambda n, pairs: f"var:{var} ?= {{ var:te_pa_org_name ?= {n} "
+                                 + _org_or([f"is_political_movement_type = {m}" for m, _i in pairs]) + " }")
+    held = [("te_pa_org_pt_name_cn", "te_pa_move_org", "pt",
+             "the organization whose petition the country holds (te_pa_move_org)")]
+    held += [(f"te_pa_pje_oname_{n}", f"te_pa_pje_{n}", f"pje{n}",
+              f"the organization the law pledge's journal entry in slot {n} tracks (te_pa_pje_{n})")
+             for n in range(1, cfg.PLEDGE_JE_SLOTS + 1)]
+    for name, cond, typed, what, staged, var, who in (
             ("te_pa_org_name_cn", "var:te_pa_org_name_stage ?= {n}",
              lambda n, pairs: f"var:te_pa_org_name_stage ?= {n} "
                               + _org_or([f"var:te_pa_org_mvn_stage ?= {i}" for _m, i in pairs]),
-             "staged on the country for a notice or an event (te_pa_org_name_stage)", True),
-            ("te_pa_org_pt_name_cn", "var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} }}",
-             lambda n, pairs: f"var:te_pa_move_org ?= {{ var:te_pa_org_name ?= {n} "
-                              + _org_or([f"is_political_movement_type = {m}" for m, _i in pairs]) + " }",
-             "the organization whose petition the country holds (te_pa_move_org)", False)):
+             "staged on the country for a notice or an event (te_pa_org_name_stage)", True, None, None),
+            *((key, *_held(var), what, False, var, who) for key, var, who, what in held)):
         lines = [f"# An organization's name, {what}.", f"{name} = {{", "\ttype = country", "\trandom_valid = no"]
         if not staged:
             people = org_who_types(plan, "culture") + org_who_types(plan, "religion")
             if people:
                 lines += ["\ttext = {",
-                          f"\t\ttrigger = {{ var:te_pa_move_org ?= {{ "
+                          f"\t\ttrigger = {{ var:{var} ?= {{ "
                           f"{_org_or([f'is_political_movement_type = {m}' for m in sorted(people)])} }} }}",
-                          f"\t\tlocalization_key = {ORG_WHO_PREFIX}pt", "\t}"]
+                          f"\t\tlocalization_key = {ORG_WHO_PREFIX}{who}", "\t}"]
         for flat in org_flat_parts(plan):
             if flat.staged and not staged:
                 continue
@@ -3996,6 +4008,10 @@ def render_org_demand(plan: Plan) -> tuple[str, str, str]:
          "an organization's row, its Demand's at its last turn (te_pa_r_odemand)"),
         ("te_pa_od_law_cn", "country", ("var:te_pa_od_stage",),
          "the country's, staged for an event's or a notice's text (te_pa_od_stage)"),
+        # the law pledges' journal entries: an organization's pledged Demand, copied onto the country for its slot
+        *((f"te_pa_pje_olaw_{n}", "country", (f"var:te_pa_pje_olaw_{n}",),
+           f"the country's, for the law pledge's journal entry in slot {n} (te_pa_pje_olaw_{n})")
+          for n in range(1, cfg.PLEDGE_JE_SLOTS + 1)),
     ):
         lines = [f"# A Demand's law by its number in ORG_DEMAND_LAWS on {what} (the organizations design § 21.5).",
                  f"{name} = {{", f"\ttype = {kind}", "\trandom_valid = no"]

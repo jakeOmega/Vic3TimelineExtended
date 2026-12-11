@@ -351,6 +351,9 @@ REF_KINDS = {
     ("scope", "te_rb_ent_bloc"): "container",
     ("var", "te_rb_ent_ask"): "container",
     ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
+    # the law pledges' journal entries (te_pa_pledge_je_effects.txt): the firm or the organization a slot tracks,
+    # compared with the slot's holder only after its kind (te_pa_pje_holds)
+    ("scope", "te_pa_pje_who"): "movement",
     ("scope", "te_pa_mam_actor"): "movement",   # te_pa_gen_ma_mirror_write
     ("scope", "te_pa_note_mv"): "movement",     # organizations A1a: a stage notice's movement (te_pa_org_stage_set)
     ("scope", "te_pa_org_ledger_mv"): "movement",  # te_pa_org_stage_set's line code read off the movement
@@ -591,6 +594,8 @@ WALKS = {
     "te_pa_pol_refresh": {"every_company": ["S5"]},
     "te_pa_politics_ai_quarter": {"any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_politics_monthly": {"every_company": ["S5", "S5"]},
+    # the law pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it
+    "te_pa_pje_month": {"every_company": ["S5"]},
     # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
     "te_pa_politics_quarter": {"every_company": ["S5"]},
     "te_pa_politics_resume": {"every_company": ["S5"]},
