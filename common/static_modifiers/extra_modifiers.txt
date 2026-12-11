@@ -8912,6 +8912,27 @@ te_crim_leakage = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_bureaucracy_mult = -0.05
 }
+# Step 3a: what the state's actions against a Criminal Network cost it (te_crim_sa_*, each timed). A Task Force's
+# authority for as long as it runs (36 months, 48 under Intrusive Surveillance; x te_crim_tf_price by the privacy law)
+te_crim_task_force = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 15
+}
+# A prosecution's, for a year
+te_crim_prosecution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+# A raid's, for six months
+te_crim_raid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 50
+}
+# An Anti-Corruption Purge on each governing interest group, for a year
+te_crim_purge_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -2
+}
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
 # its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to

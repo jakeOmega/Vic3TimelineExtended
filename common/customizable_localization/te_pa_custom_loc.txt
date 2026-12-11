@@ -2003,6 +2003,30 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_871
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 872 }
+		localization_key = te_pa_ledger_verb_872
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 873 }
+		localization_key = te_pa_ledger_verb_873
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 874 }
+		localization_key = te_pa_ledger_verb_874
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 875 }
+		localization_key = te_pa_ledger_verb_875
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 876 }
+		localization_key = te_pa_ledger_verb_876
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 877 }
+		localization_key = te_pa_ledger_verb_877
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -4957,6 +4981,13 @@ te_pa_k_name = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_lc_word
+	}
+	text = {
+		trigger = {
+			var:te_pa_k_kind ?= 10
+			var:te_pa_l_crim_loc ?= 1
+		}
+		localization_key = te_pa_k_name_crim_loc
 	}
 	text = {
 		trigger = { var:te_pa_k_kind ?= 10 }

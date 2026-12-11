@@ -54,3 +54,73 @@ te_pa_st_hidden_crk = { always = no }
 te_pa_st_hidden_cpl = { always = no }
 te_pa_st_hidden_cen = { always = no }
 te_pa_st_hidden_cbo = { NOT = { var:te_crim_cbo_known ?= 1 } }
+
+# ---------------------------------------------------------------------------
+# Step 3a: the state against the network (te_crim_act_values.txt; te_crim_sguis.txt's buttons)
+# ---------------------------------------------------------------------------
+
+# Network scope: a Task Force has its holdings Located (te_crim_tf_m, for te_crim_tf_len months).
+te_crim_located = {
+	has_variable = te_crim_tf_m
+	te_crim_tf_left > 0
+}
+
+# Country scope, a scripted GUI's (scope:te_pa_row): the row's actor is this country's network.
+te_crim_act_ours = {
+	custom_tooltip = {
+		text = te_crim_act_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				te_crim_is_net = yes
+				parent = root
+			}
+		}
+	}
+}
+
+te_crim_can_posture = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_pa_posture_not_held_$NAME$_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= { NOT = { var:te_pa_posture ?= $POSTURE$ } }
+		}
+	}
+}
+
+te_crim_can_tf = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_tf_open_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_located = no } }
+	}
+}
+
+te_crim_can_pros = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_pros_located_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_located = yes } }
+	}
+	custom_tooltip = {
+		text = te_crim_pros_wait_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_pros_left <= 0 } }
+	}
+}
+
+te_crim_can_raid = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_raid_wait_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_raid_left <= 0 } }
+	}
+}
+
+te_crim_can_purge = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_purge_wait_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_purge_left <= 0 } }
+	}
+}

@@ -2115,6 +2115,22 @@ itself only when it is strong and its Heat is high. Each year it picks an aim:
 expanding its market, capturing enforcement, extortion, or lying low when Heat
 runs high.
 
+The network's page has a section, The State Against It, with your posture
+toward it and four actions. **Open a Task Force** locates its holdings for
+three years (four under Intrusive Surveillance), at an authority cost that
+rises with privacy rights. Prosecute works only on located holdings and
+cuts each by up to 40%. It hits harder under punishing criminal justice and
+independent courts, and the network's Bought Officials and Connections shield
+it. A Raid cuts located holdings by half but unlocated ones by only 15%, and
+a raid on a located Organized or Armed network breaks it down a stage.
+Militarized Police hit harder but raise its Heat. An Anti-Corruption Purge
+cuts its Bought Officials, deeply once they are known, at a cost in approval
+with your governing interest groups. Each year its Exposure adds to the search
+for its Bought Officials. Exposure rises with a Ministry of Intelligence, weak
+privacy rights, a secret police, an open task force and its Heat. Open
+government speeds the search. Punishing criminal justice also raises
+Opportunity a little, since prisons recruit, while rehabilitation lowers it.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods
