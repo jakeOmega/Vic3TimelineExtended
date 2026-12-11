@@ -25,6 +25,8 @@ concept_banking_mandate = {}
 concept_banking_bank_gold = {}
 concept_banking_gold_flow = {}
 concept_banking_borrowed_gold = {}
+# Foreign gold drawn in by a high rate, which leaves first (added by #2459).
+concept_banking_hot_money = {}
 concept_banking_peg_confidence = {}
 concept_banking_exchange_rate = {}
 concept_banking_monetary_anchor = {}
