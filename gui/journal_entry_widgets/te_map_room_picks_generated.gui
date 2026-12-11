@@ -954,9 +954,11 @@ types te_map_room_picks_generated
 			}
 		}
 
-		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; then the
-		# political models the world follows, the United Nations and the colonial empires, each while its system's
-		# rule is on; and each country's Regional Blocs, while Private Actors runs.
+		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the
+		# newcomers' cultural distance and the organizations' locals; then the political models the world follows, the
+		# United Nations and the colonial empires, each while its system's rule is on; and each country's Regional
+		# Blocs, what they put on their states and how far each state stands from its country, while Private Actors
+		# runs.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_politics"
@@ -1015,6 +1017,31 @@ types te_map_room_picks_generated
 				spacing = 4
 
 				te_jmap_pick_button = {
+					text = "te_jmap_pick_cultural_distance"
+					tooltip = "te_jmap_pick_cultural_distance_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_cultural_distance_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_cultural_distance_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_cultural_distance_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_org_locals"
+					tooltip = "te_jmap_pick_org_locals_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_org_locals_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_org_locals_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_org_locals_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+
+			flowcontainer = {
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
 					text = "te_jmap_pick_political_models"
 					tooltip = "te_jmap_pick_political_models_desc"
 					visible = "[GetScriptedGui('te_jmap_pick_political_models_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
@@ -1055,6 +1082,24 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_regional_blocs_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_regional_blocs_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_regional_blocs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_bloc_status"
+					tooltip = "te_jmap_pick_bloc_status_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_bloc_status_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_bloc_status_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_bloc_status_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_regional_diversity"
+					tooltip = "te_jmap_pick_regional_diversity_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_regional_diversity_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_regional_diversity_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_regional_diversity_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}
@@ -1166,25 +1211,25 @@ types te_map_room_picks_generated
 			}
 		}
 
-		# Land and Environment: the climate's comfort before and after technology's relief, and tourism's base appeal;
-		# then the regions' pollution beside the emissions, and the ocean basins and the monuments' grandeur, each
-		# system's map while its rule is on.
+		# Climate: Local Climate's comfort before and after technology's relief and its change since 1836; what the
+		# climate costs building and farming, and the farms' change since 1836; extreme heat and the emissions, while
+		# warming runs (2026-12-11).
 		te_jmap_category_header = {
 			blockoverride "left_text" {
-				text = "te_jmap_cat_land"
+				text = "te_jmap_cat_climate"
 			}
 			blockoverride "onclick" {
-				onclick = "[GetVariableSystem.Toggle('te_jmap_cat_land_open')]"
+				onclick = "[GetVariableSystem.Toggle('te_jmap_cat_climate_open')]"
 			}
 			blockoverride "onclick_showmore" {
-				visible = "[Not(GetVariableSystem.Exists('te_jmap_cat_land_open'))]"
+				visible = "[Not(GetVariableSystem.Exists('te_jmap_cat_climate_open'))]"
 			}
 			blockoverride "onclick_showless" {
-				visible = "[GetVariableSystem.Exists('te_jmap_cat_land_open')]"
+				visible = "[GetVariableSystem.Exists('te_jmap_cat_climate_open')]"
 			}
 		}
 		te_jmap_category = {
-			visible = "[GetVariableSystem.Exists('te_jmap_cat_land_open')]"
+			visible = "[GetVariableSystem.Exists('te_jmap_cat_climate_open')]"
 
 			flowcontainer = {
 				direction = horizontal
@@ -1211,11 +1256,11 @@ types te_map_room_picks_generated
 				}
 
 				te_jmap_pick_button = {
-					text = "te_jmap_pick_tourism_appeal"
-					tooltip = "te_jmap_pick_tourism_appeal_desc"
-					visible = "[GetScriptedGui('te_jmap_pick_tourism_appeal_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					down = "[Not( GetScriptedGui('te_jmap_pick_tourism_appeal_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
-					onclick = "[GetScriptedGui('te_jmap_pick_tourism_appeal_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					text = "te_jmap_pick_comfort_change"
+					tooltip = "te_jmap_pick_comfort_change_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_comfort_change_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_comfort_change_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_comfort_change_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}
@@ -1227,11 +1272,46 @@ types te_map_room_picks_generated
 				spacing = 4
 
 				te_jmap_pick_button = {
-					text = "te_jmap_pick_pollution"
-					tooltip = "te_jmap_pick_pollution_desc"
-					visible = "[GetScriptedGui('te_jmap_pick_pollution_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-					down = "[Not( GetScriptedGui('te_jmap_pick_pollution_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
-					onclick = "[GetScriptedGui('te_jmap_pick_pollution_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					text = "te_jmap_pick_building_harshness"
+					tooltip = "te_jmap_pick_building_harshness_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_building_harshness_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_building_harshness_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_building_harshness_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_farming_harshness"
+					tooltip = "te_jmap_pick_farming_harshness_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_farming_harshness_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_farming_harshness_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_farming_harshness_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_farming_change"
+					tooltip = "te_jmap_pick_farming_change_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_farming_change_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_farming_change_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_farming_change_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_jmap_pick_extreme_heat_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_extreme_heat"
+					tooltip = "te_jmap_pick_extreme_heat_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_extreme_heat_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_extreme_heat_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_extreme_heat_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 
@@ -1241,6 +1321,51 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_emissions_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_emissions_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_emissions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+		}
+
+		# Land and Environment: tourism's base appeal and the regions' pollution; then the ocean basins and the
+		# monuments' grandeur, each system's map while its rule is on.
+		te_jmap_category_header = {
+			blockoverride "left_text" {
+				text = "te_jmap_cat_land"
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_jmap_cat_land_open')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[Not(GetVariableSystem.Exists('te_jmap_cat_land_open'))]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists('te_jmap_cat_land_open')]"
+			}
+		}
+		te_jmap_category = {
+			visible = "[GetVariableSystem.Exists('te_jmap_cat_land_open')]"
+
+			flowcontainer = {
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_tourism_appeal"
+					tooltip = "te_jmap_pick_tourism_appeal_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_tourism_appeal_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_tourism_appeal_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_tourism_appeal_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_pollution"
+					tooltip = "te_jmap_pick_pollution_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_pollution_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_pollution_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_pollution_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

@@ -689,6 +689,7 @@ class Modifier(unittest.TestCase):
                          f"effect = {{ {EFFECT} = yes }}")
         self.assertEqual(squash(top_block(text, "local_climate_first_on_action") or ""),
                          "trigger = { OR = { NOT = { has_variable = te_climate_warming_applied } "
+                         "NOT = { has_variable = te_climate_farm_change } "
                          "te_climate_warming_drift >= te_climate_refresh_step } } "
                          f"effect = {{ {EFFECT} = yes }}")
         # One refresh site plus the first application, and nothing else calls the effect.
@@ -868,6 +869,55 @@ class Tile(unittest.TestCase):
         self.assertEqual(len(rows), 15)
         for gate, _ in rows:
             self.assertIn(HAS_RECORD, gate)
+
+
+GENERATED = ROOT / "common" / "script_values" / "local_climate_generated.txt"
+
+
+class ChangeSince1836(unittest.TestCase):
+    """The Map Room's Farming Change and Comfort Change (2026-12-11, journal_map_modes.md): 1836's comfort before relief
+    is generated per region, and 1836's frost cost to farms is worked in script, each at a felt anomaly of 0."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.sv = ScriptValues()
+        cls.sums = carrier_sums(13)
+        text = GENERATED.read_text(encoding="utf-8-sig")
+        chain = re.search(r"^te_climate_comfort_raw_1836 = \{(.*?)^\}", text, re.S | re.M).group(1)
+        cls.chain = {region: float(v) for region, v in
+                     re.findall(r"state_region = s:(\w+) \} value = (-?[\d.]+) \}", chain)}
+
+    def test_the_1836_chain_is_the_raw_penalty_at_no_warming(self):
+        rows = gen.load_rows()
+        self.assertEqual(set(self.chain), {row.state for row in rows})
+        worst = (0.0, None)
+        for row in rows:
+            env = {**record_env(row), **self.sums, "temperature_anomaly_display": 0.0}
+            diff = abs(self.sv.read("te_climate_penalty_raw", env) - self.chain[row.state])
+            if diff > worst[0]:
+                worst = (diff, row.state)
+        self.assertLess(worst[0], 0.001, worst[1])
+
+    def test_1836_s_frost_cost_is_today_s_at_no_warming(self):
+        # whatever the world's warming now, te_climate_farm_cold_1836 reads what te_climate_farm_cold read at 0
+        for row in gen.load_rows():
+            then = self.sv.read("te_climate_farm_cold", {**record_env(row), "temperature_anomaly_display": 0.0})
+            for warming in (0.0, 1.5, 4.0):
+                env = {**record_env(row), "temperature_anomaly_display": warming}
+                self.assertAlmostEqual(self.sv.read("te_climate_farm_cold_1836", env), then, places=6,
+                                       msg=(row.state, warming))
+
+    def test_the_refresh_stores_both_changes(self):
+        body = squash(top_block(EFFECTS.read_text(encoding="utf-8-sig"), EFFECT) or "")
+        self.assertIn("if = { limit = { NOT = { has_variable = te_climate_comfort_1836 } } set_variable = "
+                      "{ name = te_climate_comfort_1836 value = te_climate_comfort_raw_1836 } }", body)
+        self.assertIn("set_variable = { name = te_climate_comfort_change value = { value = var:te_climate_base_penalty "
+                      "subtract = var:te_climate_comfort_1836 } }", body)
+        self.assertIn("add = te_climate_farm_cold subtract = te_climate_farm_cold_1836 add = { value = "
+                      "var:te_climate_stress_applied multiply = te_climate_stress_farm_per_point }", body)
+        # after Base Comfort and the heat stress they read are stored
+        for before in ("name = te_climate_base_penalty", "name = te_climate_stress_applied"):
+            self.assertLess(body.index(before), body.index("name = te_climate_comfort_change"), before)
 
 
 if __name__ == "__main__":

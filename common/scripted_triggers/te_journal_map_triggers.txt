@@ -627,3 +627,10 @@ te_jmap_fp_owner_is_home = {
 	global_var:te_jmap_fp_home ?= { save_temporary_scope_as = te_jmap_fp_home_scope }
 	owner ?= { this = scope:te_jmap_fp_home_scope }
 }
+
+# Organizations' Locals (102, 2026-12-11): the state holds a local of key MV (a movement type, te_pa_lc_triggers.txt)
+# that stands in its holder's own state, as the local's modifier asks (te_pa_lc_at_home). State scope.
+te_jmap_lc_here = {
+	has_variable = te_pa_st_lc_$MV$_str
+	te_pa_lc_at_home = { MV = $MV$ }
+}

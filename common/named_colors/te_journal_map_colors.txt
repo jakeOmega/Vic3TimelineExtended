@@ -407,4 +407,55 @@ colors = {
 	te_jmap_fp_found_pale = hsv360 { 282 14 94 }
 	te_jmap_fp_rhq = hsv360 { 45 90 96 }
 	te_jmap_fp_country = hsv360 { 110 16 80 }
+
+	# je_te_map_room, the climate maps (2026-12-11). Building Harshness (pale stone to deep umber) and Farming Harshness
+	# (pale wheat to deep rust), each a state under the refresh's 0.5% gate te_jmap_none; Extreme Heat (pale peach to
+	# deep crimson, on a fixed curve from 0.35 points), a state under it te_jmap_none. Farming Change and Comfort Change
+	# take Comfort's green, cream and red (te_jmap_comfort_*), a gain green and a cost red, so the climate's maps read
+	# alike.
+	te_jmap_works_low = hsv360 { 35 12 90 }
+	te_jmap_works_high = hsv360 { 25 70 38 }
+	te_jmap_farm_low = hsv360 { 48 22 96 }
+	te_jmap_farm_high = hsv360 { 16 80 58 }
+	te_jmap_heat_low = hsv360 { 22 22 98 }
+	te_jmap_heat_high = hsv360 { 350 88 52 }
+
+	# je_te_map_room: Regional Diversity (2026-12-11), each state in its largest term's color, faded to a pale end of
+	# its hue by its divergence (te_jmap_div_factor): farming green, industry steel blue, towns orange, slaves
+	# oxblood, culture violet, faith gold. A state with no figure (a country under four incorporated states, or the
+	# rule off) te_jmap_none.
+	te_jmap_div_agr = hsv360 { 105 62 52 }
+	te_jmap_div_agr_pale = hsv360 { 105 14 94 }
+	te_jmap_div_ind = hsv360 { 212 62 62 }
+	te_jmap_div_ind_pale = hsv360 { 212 14 96 }
+	te_jmap_div_urb = hsv360 { 28 84 90 }
+	te_jmap_div_urb_pale = hsv360 { 28 18 98 }
+	te_jmap_div_slv = hsv360 { 354 78 46 }
+	te_jmap_div_slv_pale = hsv360 { 354 16 94 }
+	te_jmap_div_cul = hsv360 { 276 56 66 }
+	te_jmap_div_cul_pale = hsv360 { 276 14 96 }
+	te_jmap_div_rel = hsv360 { 46 88 86 }
+	te_jmap_div_rel_pale = hsv360 { 46 20 98 }
+
+	# je_te_map_room: Cultural Distance (2026-12-11), pale lilac to deep plum; a state with nobody of another culture
+	# te_jmap_none.
+	te_jmap_fric_low = hsv360 { 290 10 96 }
+	te_jmap_fric_high = hsv360 { 300 70 42 }
+
+	# je_te_map_room: Organizations' Locals (2026-12-11), the leading kind's color faded by its strongest local's
+	# strength (te_jmap_lc_factor): the Union red, the Reform leagues teal; a state holding both stripes the other kind.
+	te_jmap_lc_union = hsv360 { 2 78 76 }
+	te_jmap_lc_union_pale = hsv360 { 2 18 98 }
+	te_jmap_lc_reform = hsv360 { 178 72 58 }
+	te_jmap_lc_reform_pale = hsv360 { 178 16 94 }
+
+	# je_te_map_room: Bloc Status (2026-12-11), what a state's regional bloc puts on it: Non-Compliance crimson, a
+	# Revenue Clawback violet, a fiscal compact amber, Fiscal Autonomy gold, a Special Economic Zone teal, a member with
+	# none of these pale blue; the second stripes in its color (map_color_second). A state in no bloc te_jmap_none.
+	te_jmap_rbs_mr = hsv360 { 352 82 72 }
+	te_jmap_rbs_rcl = hsv360 { 274 52 62 }
+	te_jmap_rbs_fc = hsv360 { 30 86 90 }
+	te_jmap_rbs_fis = hsv360 { 50 90 92 }
+	te_jmap_rbs_sez = hsv360 { 176 72 62 }
+	te_jmap_rbs_member = hsv360 { 210 22 88 }
 }
