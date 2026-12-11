@@ -133253,3 +133253,42 @@ te_pa_gen_pv_row_copy = {
 	set_variable = { name = te_pa_r_pv_ufm_up_auth value = scope:te_pa_r_pv_ufm_up_auth_now }
 	set_variable = { name = te_pa_r_pv_ufm_up_bur value = scope:te_pa_r_pv_ufm_up_bur_now }
 }
+
+# The policy-stance table (POLICY_STANCES). A row's scope, scope:te_pa_sync_firm its actor: the Policies
+# line's fields, read on the actor as saved values and set on the row.
+te_pa_gen_ps_row_copy = {
+	scope:te_pa_sync_firm = {
+		save_scope_value_as = { name = te_pa_r_ps_n_now value = te_pa_gen_ps_n }
+		save_scope_value_as = { name = te_pa_r_ps_for_now value = te_pa_gen_ps_for }
+		save_scope_value_as = { name = te_pa_r_ps_against_now value = te_pa_gen_ps_against }
+		save_scope_value_as = { name = te_pa_r_ps_fv_now value = te_pa_gen_ps_fv_value }
+		save_scope_value_as = { name = te_pa_r_ps_griev_now value = te_pa_gen_ps_griev_value }
+		save_scope_value_as = { name = te_pa_r_ps_carbon_tax_now value = te_pa_gen_ps_carbon_tax }
+		save_scope_value_as = { name = te_pa_r_ps_renewable_investment_now value = te_pa_gen_ps_renewable_investment }
+		save_scope_value_as = { name = te_pa_r_ps_emission_standards_now value = te_pa_gen_ps_emission_standards }
+		save_scope_value_as = { name = te_pa_r_ps_climate_adaptation_now value = te_pa_gen_ps_climate_adaptation }
+		save_scope_value_as = { name = te_pa_r_ps_reforestation_now value = te_pa_gen_ps_reforestation }
+		save_scope_value_as = { name = te_pa_r_ps_public_transit_now value = te_pa_gen_ps_public_transit }
+		save_scope_value_as = { name = te_pa_r_ps_fossil_fuel_divestment_now value = te_pa_gen_ps_fossil_fuel_divestment }
+		save_scope_value_as = { name = te_pa_r_ps_green_building_codes_now value = te_pa_gen_ps_green_building_codes }
+		save_scope_value_as = { name = te_pa_r_ps_carbon_removal_now value = te_pa_gen_ps_carbon_removal }
+		save_scope_value_as = { name = te_pa_r_ps_fossil_fuel_tariffs_now value = te_pa_gen_ps_fossil_fuel_tariffs }
+		save_scope_value_as = { name = te_pa_r_ps_aerosol_injection_now value = te_pa_gen_ps_aerosol_injection }
+	}
+	set_variable = { name = te_pa_r_ps_n value = scope:te_pa_r_ps_n_now }
+	set_variable = { name = te_pa_r_ps_for value = scope:te_pa_r_ps_for_now }
+	set_variable = { name = te_pa_r_ps_against value = scope:te_pa_r_ps_against_now }
+	set_variable = { name = te_pa_r_ps_fv value = scope:te_pa_r_ps_fv_now }
+	set_variable = { name = te_pa_r_ps_griev value = scope:te_pa_r_ps_griev_now }
+	set_variable = { name = te_pa_r_ps_carbon_tax value = scope:te_pa_r_ps_carbon_tax_now }
+	set_variable = { name = te_pa_r_ps_renewable_investment value = scope:te_pa_r_ps_renewable_investment_now }
+	set_variable = { name = te_pa_r_ps_emission_standards value = scope:te_pa_r_ps_emission_standards_now }
+	set_variable = { name = te_pa_r_ps_climate_adaptation value = scope:te_pa_r_ps_climate_adaptation_now }
+	set_variable = { name = te_pa_r_ps_reforestation value = scope:te_pa_r_ps_reforestation_now }
+	set_variable = { name = te_pa_r_ps_public_transit value = scope:te_pa_r_ps_public_transit_now }
+	set_variable = { name = te_pa_r_ps_fossil_fuel_divestment value = scope:te_pa_r_ps_fossil_fuel_divestment_now }
+	set_variable = { name = te_pa_r_ps_green_building_codes value = scope:te_pa_r_ps_green_building_codes_now }
+	set_variable = { name = te_pa_r_ps_carbon_removal value = scope:te_pa_r_ps_carbon_removal_now }
+	set_variable = { name = te_pa_r_ps_fossil_fuel_tariffs value = scope:te_pa_r_ps_fossil_fuel_tariffs_now }
+	set_variable = { name = te_pa_r_ps_aerosol_injection value = scope:te_pa_r_ps_aerosol_injection_now }
+}
