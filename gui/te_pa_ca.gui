@@ -591,6 +591,10 @@ types te_pa_ca_types
 			text = "te_pa_ca_rb_pull"
 		}
 		te_pa_line = {
+			tooltip = "te_pa_ca_rb_hold_most_tt"
+			text = "te_pa_ca_rb_hold_most"
+		}
+		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_hr_cu_on')]"
 			tooltip = "te_pa_ca_rb_hr_cu_tt"
 			text = "te_pa_ca_rb_hr_cu"

@@ -329,3 +329,18 @@ te_rb_kc_share = {
 te_rb_kr_share = {
 	value = "religion_percent_state(scope:te_rb_kr)"
 }
+
+# Container scope, a bloc: the order its country names its blocs in (te_rb_name_all), the heaviest first.
+te_rb_nm_order = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_w_sum }
+		value = var:te_rb_w_sum
+	}
+}
+
+# The square of te_rb_nm_central, the distance in degrees within which a bloc's centre is named Central.
+te_rb_nm_central_sq = {
+	value = te_rb_nm_central
+	multiply = te_rb_nm_central
+}

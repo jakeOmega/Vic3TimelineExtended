@@ -361,5 +361,11 @@ te_rb_ai_pv_lev = 40
 # years between an AI government's grants to one bloc
 te_rb_ai_pv_years = 10
 
+# a bloc whose people's centre lies within this many degrees of its country's is named Central
+te_rb_nm_central = 2.5
+
+# a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other
+te_rb_nm_diag = 2.414
+
 # a bloc's income a year as a share of its member states' GDP (under the Funds cap)
 te_rb_income_share = 0.0002

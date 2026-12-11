@@ -109,6 +109,8 @@ te_rb_country_month = {
 	}
 	# Slice b: the drag and the relief, monthly from the stored figure (te_rb_drag_refresh)
 	te_rb_drag_refresh = yes
+	# the name's word for its units and its body follow the state-power law within the month (te_rb_nm_ub)
+	te_rb_each = { DO = te_rb_nm_ub_n }
 }
 
 # Country scope: the refresh, its steps in order. A step that ends or makes a bloc sets the local te_rb_changed, so
@@ -151,6 +153,7 @@ te_rb_refresh = {
 	te_rb_each = { DO = te_rb_color }
 	te_rb_politics_nat = yes
 	te_rb_each = { DO = te_rb_politics }
+	te_rb_name_all = yes
 	te_rb_each = { DO = te_rb_store }
 	te_rb_self_checks = yes
 }
@@ -1879,6 +1882,16 @@ te_rb_pol_hold = {
 	set_local_variable = { name = te_rb_q_cult value = 0 }
 	set_local_variable = { name = te_rb_q_stick value = 0 }
 	set_local_variable = { name = te_rb_q_sw value = 0 }
+	# what holds it most (te_rb_hd_*: each term's part of the margin over the next-best bloc) and where its people
+	# live (te_rb_gy, te_rb_gx, te_rb_gc: its centre), for its name (te_rb_name_all)
+	set_local_variable = { name = te_rb_q_hw value = 0 }
+	set_local_variable = { name = te_rb_q_hgeo value = 0 }
+	set_local_variable = { name = te_rb_q_hprof value = 0 }
+	set_local_variable = { name = te_rb_q_hcult value = 0 }
+	set_local_variable = { name = te_rb_q_gw value = 0 }
+	set_local_variable = { name = te_rb_q_gy value = 0 }
+	set_local_variable = { name = te_rb_q_gx value = 0 }
+	set_local_variable = { name = te_rb_q_gc value = 0 }
 	scope:te_rb_pb = {
 		if = {
 			limit = { has_variable_list = te_rb_swings }
@@ -1894,6 +1907,20 @@ te_rb_pol_hold = {
 		te_rb_pol_alt = { K = 3 }
 		te_rb_pol_alt = { K = 4 }
 		te_rb_pol_alt = { K = 5 }
+		te_rb_pol_place = yes
+		if = {
+			limit = {
+				NOT = { has_variable = te_rb_is_anchor }
+				has_variable = te_rb_c1_geo
+				has_variable = te_rb_c2_geo
+				has_variable = te_rb_alt
+				var:te_rb_alt > 0
+			}
+			change_local_variable = { name = te_rb_q_hw add = var:te_rb_w }
+			change_local_variable = { name = te_rb_q_hgeo add = { value = var:te_rb_c1_geo subtract = var:te_rb_c2_geo multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_hprof add = { value = var:te_rb_c1_prof subtract = var:te_rb_c2_prof multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_hcult add = { value = var:te_rb_c1_cult subtract = var:te_rb_c2_cult multiply = var:te_rb_w } }
+		}
 		if = {
 			limit = {
 				NOT = { has_variable = te_rb_is_anchor }
@@ -1935,6 +1962,48 @@ te_rb_pol_hold = {
 			set_variable = { name = te_rb_c_cult value = { value = local_var:te_rb_q_cult divide = local_var:te_rb_q_w } }
 			set_variable = { name = te_rb_c_stick value = { value = local_var:te_rb_q_stick divide = local_var:te_rb_q_w } }
 		}
+		set_variable = { name = te_rb_hd_geo value = 0 }
+		set_variable = { name = te_rb_hd_prof value = 0 }
+		set_variable = { name = te_rb_hd_cult value = 0 }
+		if = {
+			limit = { local_var:te_rb_q_hw > 0 }
+			set_variable = { name = te_rb_hd_geo value = { value = local_var:te_rb_q_hgeo divide = local_var:te_rb_q_hw } }
+			set_variable = { name = te_rb_hd_prof value = { value = local_var:te_rb_q_hprof divide = local_var:te_rb_q_hw } }
+			set_variable = { name = te_rb_hd_cult value = { value = local_var:te_rb_q_hcult divide = local_var:te_rb_q_hw } }
+		}
+		te_pa_drop = { VAR = te_rb_gy }
+		te_pa_drop = { VAR = te_rb_gx }
+		te_pa_drop = { VAR = te_rb_gc }
+		if = {
+			limit = { local_var:te_rb_q_gw > 0 }
+			set_variable = { name = te_rb_gy value = { value = local_var:te_rb_q_gy divide = local_var:te_rb_q_gw } }
+			set_variable = { name = te_rb_gx value = { value = local_var:te_rb_q_gx divide = local_var:te_rb_q_gw } }
+			set_variable = { name = te_rb_gc value = { value = local_var:te_rb_q_gc divide = local_var:te_rb_q_gw } }
+		}
+	}
+}
+
+# State scope, te_rb_pol_hold (a member of the bloc, its anchor too): its place, read once (te_rb_geo_read,
+# generated), added to the bloc's centre by its weight. A state with no place known counts in no centre.
+te_rb_pol_place = {
+	if = {
+		limit = {
+			NOR = {
+				has_variable = te_rb_gy
+				has_variable = te_rb_g_none
+			}
+		}
+		te_rb_geo_read = yes
+	}
+	if = {
+		limit = {
+			has_variable = te_rb_gy
+			has_variable = te_rb_w
+		}
+		change_local_variable = { name = te_rb_q_gw add = var:te_rb_w }
+		change_local_variable = { name = te_rb_q_gy add = { value = var:te_rb_gy multiply = var:te_rb_w } }
+		change_local_variable = { name = te_rb_q_gx add = { value = var:te_rb_gx multiply = var:te_rb_w } }
+		change_local_variable = { name = te_rb_q_gc add = { value = var:te_rb_gc multiply = var:te_rb_w } }
 	}
 }
 
@@ -2109,6 +2178,15 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_coh TO = te_pa_r_rb_coh }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_tr1 TO = te_pa_r_rb_tr1 }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_tr2 TO = te_pa_r_rb_tr2 }
+	# the name (te_rb_name_all): what it is named for, its faith or people where it is named for one, its units' word
+	# and its body; and what holds it most (te_rb_hd_*), which the page shows beside it
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_nm TO = te_pa_r_rb_nm }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_nm_s TO = te_pa_r_rb_nm_s }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_nm_u TO = te_pa_r_rb_nm_u }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_nm_b TO = te_pa_r_rb_nm_b }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hd_geo TO = te_pa_r_rb_hd_geo }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hd_prof TO = te_pa_r_rb_hd_prof }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hd_cult TO = te_pa_r_rb_hd_cult }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_geo TO = te_pa_r_rb_c_geo }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_prof TO = te_pa_r_rb_c_prof }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_c_cult TO = te_pa_r_rb_c_cult }
@@ -3183,4 +3261,358 @@ te_rb_ent_refuse = {
 	te_pa_ledger_firm = { VERB = 857 }
 	te_rb_lev_write = yes
 	te_pa_row_sync = yes
+}
+
+# ======================================================================================================================
+# THE NAME (owner, 2026-12-11: "more flavorful names based on the largest contributors to cohesion, with geographic
+# fallbacks", and the country's own word for its units). A bloc is named for what most holds it together:
+#   te_rb_nm      what it is named for: 1-4, 7, 8 a defining trait (te_rb_tr1/_tr2's codes: Agrarian, Industrial,
+#                 Urban, Slaveholding, Rural, Free; 5 and 6, "less" of a share, name nothing); 11-18 the compass point
+#                 of its people's centre from its country's (N, NE, E, SE, S, SW, W, NW), 19 Central; 21 its faith,
+#                 22 its people (te_rb_nm_s, the stored te_rb_religion or te_rb_culture, named only where the page's
+#                 heritage label names it, te_rb_hr_*_on: a label read from the data, never a mechanic, spec § 2.3);
+#                 0 its seat, the anchor's name, which no other bloc can share
+#   te_rb_nm_u    its country's word for its units (te_rb_nm_unit_tag, generated from rb_weights.UNIT_TERMS; else its
+#                 state-power law's): a trait or a compass point names "the Industrial State ...", a faith, a people
+#                 or a seat none ("the Catholic ...")
+#   te_rb_nm_b    its body, by the state-power law: a unitary lobby's League, a federal Coalition, a devolved
+#                 Congress, a feudal Assembly
+# What holds it is each term's part of its members' margin over their next-best bloc (te_rb_hd_*, te_rb_pol_hold):
+# where way of life holds it most it is named for its first trait it can take, then its second, its heritage, its
+# compass point; where heritage does, its faith or its people first (the one that sets it further apart); where
+# land does, its compass point first. The heaviest bloc chooses first and no two of a country's blocs share a name. A
+# name stays while it still fits and no heavier bloc has taken it, so a name does not change with each year's
+# count. The window's focus key is the seat's name (gui/te_pa_ca.gui), so a new name never moves the page.
+
+# Country scope, te_rb_refresh after the politics view: each bloc's name, the heaviest first.
+te_rb_name_all = {
+	set_local_variable = { name = te_rb_nc_w value = 0 }
+	set_local_variable = { name = te_rb_nc_y value = 0 }
+	set_local_variable = { name = te_rb_nc_x value = 0 }
+	set_local_variable = { name = te_rb_nc_c value = 0 }
+	every_scope_state = {
+		limit = {
+			has_variable = te_rb_slot
+			var:te_rb_slot > 0
+			has_variable = te_rb_gy
+			has_variable = te_rb_w
+		}
+		change_local_variable = { name = te_rb_nc_w add = var:te_rb_w }
+		change_local_variable = { name = te_rb_nc_y add = { value = var:te_rb_gy multiply = var:te_rb_w } }
+		change_local_variable = { name = te_rb_nc_x add = { value = var:te_rb_gx multiply = var:te_rb_w } }
+		change_local_variable = { name = te_rb_nc_c add = { value = var:te_rb_gc multiply = var:te_rb_w } }
+	}
+	if = {
+		limit = { local_var:te_rb_nc_w > 0 }
+		change_local_variable = { name = te_rb_nc_y divide = local_var:te_rb_nc_w }
+		change_local_variable = { name = te_rb_nc_x divide = local_var:te_rb_nc_w }
+		change_local_variable = { name = te_rb_nc_c divide = local_var:te_rb_nc_w }
+	}
+	ordered_in_list = {
+		variable = te_pa_cas
+		limit = {
+			has_tag = te_pa_ca
+			var:te_pa_ca_type ?= 2
+			has_variable = te_rb_anchor
+		}
+		order_by = te_rb_nm_order
+		min = 0
+		max = 4
+		check_range_bounds = no
+		te_rb_name_one = yes
+	}
+}
+
+# Bloc scope, te_rb_name_all: its name this year. Its current name first, while it fits; then in the order its
+# strongest bond sets; its seat last, which always fits.
+te_rb_name_one = {
+	te_rb_nm_ub = yes
+	te_rb_nm_dir_read = yes
+	set_local_variable = { name = te_rb_nm_got value = 0 }
+	# the current name, while it fits and no heavier bloc took it
+	if = {
+		limit = {
+			has_variable = te_rb_nm
+			var:te_rb_nm > 0
+		}
+		set_local_variable = { name = te_rb_nm_c value = var:te_rb_nm }
+		clear_saved_scope = te_rb_nm_cs
+		var:te_rb_nm_s ?= { save_scope_as = te_rb_nm_cs }
+		if = {
+			limit = { te_rb_nm_fits = yes }
+			te_rb_nm_try = yes
+		}
+	}
+	# what holds it most
+	if = {
+		limit = {
+			has_variable = te_rb_hd_cult
+			var:te_rb_hd_cult > 0
+			var:te_rb_hd_cult >= var:te_rb_hd_prof
+			var:te_rb_hd_cult >= var:te_rb_hd_geo
+		}
+		te_rb_nm_try_heritage = yes
+		te_rb_nm_try_trait = { T = tr1 }
+		te_rb_nm_try_trait = { T = tr2 }
+		te_rb_nm_try_dir = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = te_rb_hd_geo
+			var:te_rb_hd_geo > 0
+			var:te_rb_hd_geo > var:te_rb_hd_prof
+		}
+		te_rb_nm_try_dir = yes
+		te_rb_nm_try_trait = { T = tr1 }
+		te_rb_nm_try_trait = { T = tr2 }
+		te_rb_nm_try_heritage = yes
+	}
+	else = {
+		te_rb_nm_try_trait = { T = tr1 }
+		te_rb_nm_try_trait = { T = tr2 }
+		te_rb_nm_try_heritage = yes
+		te_rb_nm_try_dir = yes
+	}
+	if = {
+		limit = { local_var:te_rb_nm_got = 0 }
+		set_variable = { name = te_rb_nm value = 0 }
+		te_pa_drop = { VAR = te_rb_nm_s }
+	}
+	set_variable = { name = te_rb_nm_yr value = scope:te_rb_home.var:te_rb_yr }
+	clear_saved_scope = te_rb_nm_cs
+}
+
+# Bloc scope: the candidate local_var:te_rb_nm_c (with scope:te_rb_nm_cs for a faith or a people) is its name, where
+# it has none yet this year and no heavier bloc of its country took it this year.
+te_rb_nm_try = {
+	if = {
+		limit = {
+			local_var:te_rb_nm_got = 0
+			local_var:te_rb_nm_c > 0
+			te_rb_nm_taken = no
+		}
+		set_local_variable = { name = te_rb_nm_got value = 1 }
+		set_variable = { name = te_rb_nm value = local_var:te_rb_nm_c }
+		te_pa_drop = { VAR = te_rb_nm_s }
+		if = {
+			limit = { exists = scope:te_rb_nm_cs }
+			set_variable = { name = te_rb_nm_s value = scope:te_rb_nm_cs }
+		}
+	}
+}
+
+# Bloc scope, te_rb_name_one: its defining trait T (tr1 or tr2) as a candidate, where the trait names a region.
+te_rb_nm_try_trait = {
+	if = {
+		limit = {
+			local_var:te_rb_nm_got = 0
+			te_rb_nm_trait_names = { T = $T$ }
+		}
+		set_local_variable = { name = te_rb_nm_c value = var:te_rb_$T$ }
+		clear_saved_scope = te_rb_nm_cs
+		te_rb_nm_try = yes
+	}
+}
+
+# Bloc scope, te_rb_name_one: the compass point of its people's centre (te_rb_nm_dir_read) as a candidate.
+te_rb_nm_try_dir = {
+	if = {
+		limit = {
+			local_var:te_rb_nm_got = 0
+			local_var:te_rb_nm_dir > 0
+		}
+		set_local_variable = { name = te_rb_nm_c value = local_var:te_rb_nm_dir }
+		clear_saved_scope = te_rb_nm_cs
+		te_rb_nm_try = yes
+	}
+}
+
+# Bloc scope, te_rb_name_one: its faith and its people as candidates, each only where its page names it
+# (te_rb_hr_*_on); the one that sets it further apart from the rest of the country first.
+te_rb_nm_try_heritage = {
+	if = {
+		limit = { local_var:te_rb_nm_got = 0 }
+		set_local_variable = { name = te_rb_nm_hr_rel value = -1 }
+		set_local_variable = { name = te_rb_nm_hr_cu value = -1 }
+		if = {
+			limit = {
+				has_variable = te_rb_hr_rel_on
+				has_variable = te_rb_religion
+			}
+			set_local_variable = { name = te_rb_nm_hr_rel value = { value = var:te_rb_hr_rel_in subtract = var:te_rb_hr_rel_out } }
+		}
+		if = {
+			limit = {
+				has_variable = te_rb_hr_cu_on
+				has_variable = te_rb_culture
+			}
+			set_local_variable = { name = te_rb_nm_hr_cu value = { value = var:te_rb_hr_cu_in subtract = var:te_rb_hr_cu_out } }
+		}
+		if = {
+			limit = { local_var:te_rb_nm_hr_rel >= local_var:te_rb_nm_hr_cu }
+			te_rb_nm_try_faith = yes
+			te_rb_nm_try_people = yes
+		}
+		else = {
+			te_rb_nm_try_people = yes
+			te_rb_nm_try_faith = yes
+		}
+	}
+}
+te_rb_nm_try_faith = {
+	if = {
+		limit = {
+			local_var:te_rb_nm_got = 0
+			local_var:te_rb_nm_hr_rel >= 0
+		}
+		set_local_variable = { name = te_rb_nm_c value = 21 }
+		clear_saved_scope = te_rb_nm_cs
+		var:te_rb_religion = { save_scope_as = te_rb_nm_cs }
+		te_rb_nm_try = yes
+	}
+}
+te_rb_nm_try_people = {
+	if = {
+		limit = {
+			local_var:te_rb_nm_got = 0
+			local_var:te_rb_nm_hr_cu >= 0
+		}
+		set_local_variable = { name = te_rb_nm_c value = 22 }
+		clear_saved_scope = te_rb_nm_cs
+		var:te_rb_culture = { save_scope_as = te_rb_nm_cs }
+		te_rb_nm_try = yes
+	}
+}
+
+# Bloc scope, te_rb_name_one: local_var:te_rb_nm_dir, the compass point of its people's centre (te_rb_gy, _gx) from
+# its country's (local_var:te_rb_nc_*): 19 Central within te_rb_nm_central degrees, else the octant, a diagonal unless
+# one axis is te_rb_nm_diag times the other. A degree of longitude counts at the cosine of the country's latitude. 0
+# where either centre is unknown.
+te_rb_nm_dir_read = {
+	set_local_variable = { name = te_rb_nm_dir value = 0 }
+	if = {
+		limit = {
+			has_variable = te_rb_gy
+			local_var:te_rb_nc_w > 0
+		}
+		set_local_variable = { name = te_rb_nm_dy value = var:te_rb_gy }
+		change_local_variable = { name = te_rb_nm_dy subtract = local_var:te_rb_nc_y }
+		set_local_variable = { name = te_rb_nm_dx value = var:te_rb_gx }
+		change_local_variable = { name = te_rb_nm_dx subtract = local_var:te_rb_nc_x }
+		change_local_variable = { name = te_rb_nm_dx multiply = local_var:te_rb_nc_c }
+		set_local_variable = { name = te_rb_nm_ay value = local_var:te_rb_nm_dy }
+		if = {
+			limit = { local_var:te_rb_nm_ay < 0 }
+			change_local_variable = { name = te_rb_nm_ay multiply = -1 }
+		}
+		set_local_variable = { name = te_rb_nm_ax value = local_var:te_rb_nm_dx }
+		if = {
+			limit = { local_var:te_rb_nm_ax < 0 }
+			change_local_variable = { name = te_rb_nm_ax multiply = -1 }
+		}
+		set_local_variable = { name = te_rb_nm_d2 value = { value = local_var:te_rb_nm_ax multiply = local_var:te_rb_nm_ax } }
+		change_local_variable = { name = te_rb_nm_d2 add = { value = local_var:te_rb_nm_ay multiply = local_var:te_rb_nm_ay } }
+		set_local_variable = { name = te_rb_nm_axd value = { value = local_var:te_rb_nm_ax multiply = te_rb_nm_diag } }
+		set_local_variable = { name = te_rb_nm_ayd value = { value = local_var:te_rb_nm_ay multiply = te_rb_nm_diag } }
+		if = {
+			limit = { local_var:te_rb_nm_d2 < te_rb_nm_central_sq }
+			set_local_variable = { name = te_rb_nm_dir value = 19 }
+		}
+		# north or south
+		else_if = {
+			limit = { local_var:te_rb_nm_ay > local_var:te_rb_nm_axd }
+			if = {
+				limit = { local_var:te_rb_nm_dy > 0 }
+				set_local_variable = { name = te_rb_nm_dir value = 11 }
+			}
+			else = {
+				set_local_variable = { name = te_rb_nm_dir value = 15 }
+			}
+		}
+		# east or west
+		else_if = {
+			limit = { local_var:te_rb_nm_ax > local_var:te_rb_nm_ayd }
+			if = {
+				limit = { local_var:te_rb_nm_dx > 0 }
+				set_local_variable = { name = te_rb_nm_dir value = 13 }
+			}
+			else = {
+				set_local_variable = { name = te_rb_nm_dir value = 17 }
+			}
+		}
+		else_if = {
+			limit = {
+				local_var:te_rb_nm_dy > 0
+				local_var:te_rb_nm_dx > 0
+			}
+			set_local_variable = { name = te_rb_nm_dir value = 12 }
+		}
+		else_if = {
+			limit = { local_var:te_rb_nm_dy > 0 }
+			set_local_variable = { name = te_rb_nm_dir value = 18 }
+		}
+		else_if = {
+			limit = { local_var:te_rb_nm_dx > 0 }
+			set_local_variable = { name = te_rb_nm_dir value = 14 }
+		}
+		else = {
+			set_local_variable = { name = te_rb_nm_dir value = 16 }
+		}
+	}
+}
+
+# Country scope, te_rb_country_month: bloc N's word for its units and its body (te_rb_nm_ub), so a new state-power
+# law renames its blocs within the month.
+te_rb_nm_ub_n = {
+	var:te_rb_b$N$ ?= {
+		te_rb_nm_ub = yes
+	}
+}
+
+# Bloc scope: te_rb_nm_u, its country's word for its units (the country's own, te_rb_nm_unit_tag, else its law's:
+# Federal System a State, Devolution a Region, Feudal Contracts a Domain, else a Province), and te_rb_nm_b, its body
+# by the law (1 a unitary lobby's League, 2 Federal System's Coalition, 3 Devolution's Congress, 4 Feudal Contracts'
+# Assembly).
+te_rb_nm_ub = {
+	set_local_variable = { name = te_rb_nm_uc value = 0 }
+	set_local_variable = { name = te_rb_nm_bc value = 0 }
+	parent ?= {
+		te_rb_nm_unit_tag = yes
+		if = {
+			limit = { local_var:te_rb_nm_uc = 0 }
+			if = {
+				limit = { has_law = law_type:law_federal_system }
+				set_local_variable = { name = te_rb_nm_uc value = 1 }
+			}
+			else_if = {
+				limit = { has_law = law_type:law_devolution }
+				set_local_variable = { name = te_rb_nm_uc value = 8 }
+			}
+			else_if = {
+				limit = { has_law = law_type:law_feudal_contracts }
+				set_local_variable = { name = te_rb_nm_uc value = 11 }
+			}
+			else = {
+				set_local_variable = { name = te_rb_nm_uc value = 2 }
+			}
+		}
+		set_local_variable = { name = te_rb_nm_bc value = 1 }
+		if = {
+			limit = { has_law = law_type:law_federal_system }
+			set_local_variable = { name = te_rb_nm_bc value = 2 }
+		}
+		else_if = {
+			limit = { has_law = law_type:law_devolution }
+			set_local_variable = { name = te_rb_nm_bc value = 3 }
+		}
+		else_if = {
+			limit = { has_law = law_type:law_feudal_contracts }
+			set_local_variable = { name = te_rb_nm_bc value = 4 }
+		}
+	}
+	if = {
+		limit = { local_var:te_rb_nm_bc > 0 }
+		set_variable = { name = te_rb_nm_u value = local_var:te_rb_nm_uc }
+		set_variable = { name = te_rb_nm_b value = local_var:te_rb_nm_bc }
+	}
 }

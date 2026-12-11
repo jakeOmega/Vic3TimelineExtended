@@ -1846,13 +1846,27 @@ blocs**, one for every 7 incorporated states and at most five. Each year the
 states settle again: a state joins the bloc it is most like among those near
 it, by the land they share, the work its people do (farming, industry, towns
 and, where slavery is legal, slaves) and the people it holds in common with the
-bloc's largest state, its **anchor**, after which the bloc is named. A state
-tends to stay where it was. An unincorporated state joins a bloc at half its
+bloc's largest state, its **anchor**. A state tends to stay where it was. An unincorporated state joins a bloc at half its
 weight, only one that reaches it over your land, and never anchors one, so an
 overseas colony belongs to no bloc. A bloc that stays below 6% of the country's weight
 for two years dissolves, and a new one forms where a region has drifted away from every
 bloc. The 1836 United States, for one, settles into a northern, a southern and a
 western bloc.
+
+A bloc is named for what most holds it together. Where its way of life does,
+it takes its defining trait, as in the Industrial State Coalition or the
+Slaveholding State Coalition. Where its people or faith do, it takes theirs, as
+in the Catholic League. Where land does, it takes the part of the country it
+lies in, as in the Western Province League. The middle word is what your
+country calls its units: the United States, Mexico and Germany say State,
+France and much of South America Department, Switzerland Canton, Japan
+Prefecture, Russia Governorate, Britain County and the Ottoman Empire Vilayet.
+Elsewhere it follows your state-power law: State under Federal System, Region
+under Devolved Administration, Domain under Traditional Vassalage and Province
+otherwise. The last word follows the law too: a League under a unitary law, a
+Coalition under Federal System, a Congress under Devolved Administration and an
+Assembly under Traditional Vassalage. A name stays while it still fits, and no
+two of your blocs share one.
 
 Your blocs are listed among the Private Actors tab's Other Actors. A bloc's page
 lists its states, its anchor marked and an unincorporated state starred, and its

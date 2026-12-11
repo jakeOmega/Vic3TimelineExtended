@@ -262,15 +262,26 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn("type = container", custom)
         for field in ("te_pa_r_ca_type", "te_pa_l_ca_type", "te_pa_ca_type"):
             self.assertIn(f"var:{field} ?= 1", custom)
-        for key in re.findall(r"localization_key = (\w+)", custom):
+        text_all = CUSTOM_LOC.read_text(encoding="utf-8-sig")
+        keys = re.findall(r"localization_key = (\w+)", custom)
+        # a Regional Bloc's name is made of its parts (te_rb_name_all), each a custom loc on the same container
+        for part in ("te_rb_nm_desc", "te_rb_nm_unit", "te_rb_nm_body"):
+            block = _no_comments(txt_block(text_all, part))
+            self.assertIn("type = container", block)
+            keys += re.findall(r"localization_key = (\w+)", block)
+        for key in keys:
             with self.subTest(key=key):
                 self.assertIn(key, self.loc)
                 # it is picked through ScriptContainer.GetCustom on a datamodel item, which sees only that item's
                 # context (gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When Called
-                # Directly on It"): plain text, or a Regional Bloc's anchor read from the ScriptContainer alone
+                # Directly on It"): plain text, a Regional Bloc's anchor, faith or people read from the ScriptContainer
+                # alone, or one of the name's parts picked on the ScriptContainer itself
                 for ref in re.findall(r"\[([^\]]*)\]", self.loc[key]):
-                    self.assertRegex(ref, r"^ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_anchor'\)"
-                                          r"\.GetState\.GetName$")
+                    self.assertRegex(ref, r"^(ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_anchor'\)"
+                                          r"\.GetState\.GetName"
+                                          r"|ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_nm_s'\)"
+                                          r"\.Get(Religion|Culture)\.GetNameNoFormatting"
+                                          r"|ScriptContainer\.GetCustom\('te_rb_nm_(desc|unit|body)'\))$")
         for name in ("te_pa_ca_row", "te_pa_ca_switch_row", "te_pa_ca_page_header"):
             with self.subTest(type=name):
                 self.assertIn("ScriptContainer.GetCustom('te_pa_ca_name')", gui_type(name))

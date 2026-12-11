@@ -401,3 +401,73 @@ te_rb_ent_asks = {
 		te_rb_ent_age >= te_rb_ent_ask_months
 	}
 }
+
+# Bloc scope, the name (te_rb_name_all, te_rb_effects.txt): its defining trait T (tr1 or tr2) names a region:
+# Agrarian, Industrial, Urban, Slaveholding, Rural or Free (1-4, 7, 8). "Less agrarian" and "less industrial" (5, 6)
+# name nothing.
+te_rb_nm_trait_names = {
+	OR = {
+		var:te_rb_$T$ ?= 1
+		var:te_rb_$T$ ?= 2
+		var:te_rb_$T$ ?= 3
+		var:te_rb_$T$ ?= 4
+		var:te_rb_$T$ ?= 7
+		var:te_rb_$T$ ?= 8
+	}
+}
+
+# Bloc scope, the name: the candidate local_var:te_rb_nm_c (scope:te_rb_nm_cs a faith or a people) still fits it: a
+# trait it still has, the compass point its centre still lies at (local_var:te_rb_nm_dir), the faith or the people its
+# page still names.
+te_rb_nm_fits = {
+	OR = {
+		AND = {
+			local_var:te_rb_nm_c < 10
+			OR = {
+				AND = {
+					var:te_rb_tr1 ?= local_var:te_rb_nm_c
+					te_rb_nm_trait_names = { T = tr1 }
+				}
+				AND = {
+					var:te_rb_tr2 ?= local_var:te_rb_nm_c
+					te_rb_nm_trait_names = { T = tr2 }
+				}
+			}
+		}
+		AND = {
+			local_var:te_rb_nm_c > 10
+			local_var:te_rb_nm_c < 20
+			local_var:te_rb_nm_c = local_var:te_rb_nm_dir
+		}
+		AND = {
+			local_var:te_rb_nm_c = 21
+			has_variable = te_rb_hr_rel_on
+			exists = scope:te_rb_nm_cs
+			var:te_rb_religion ?= scope:te_rb_nm_cs
+		}
+		AND = {
+			local_var:te_rb_nm_c = 22
+			has_variable = te_rb_hr_cu_on
+			exists = scope:te_rb_nm_cs
+			var:te_rb_culture ?= scope:te_rb_nm_cs
+		}
+	}
+}
+
+# Bloc scope, the name: a heavier bloc of its country (one named this year, te_rb_nm_yr) already took the candidate
+# local_var:te_rb_nm_c (with the same faith or people, scope:te_rb_nm_cs).
+te_rb_nm_taken = {
+	parent ?= {
+		any_in_list = {
+			variable = te_pa_cas
+			has_tag = te_pa_ca
+			var:te_pa_ca_type ?= 2
+			var:te_rb_nm_yr ?= scope:te_rb_home.var:te_rb_yr
+			var:te_rb_nm ?= local_var:te_rb_nm_c
+			OR = {
+				NOT = { exists = scope:te_rb_nm_cs }
+				var:te_rb_nm_s ?= scope:te_rb_nm_cs
+			}
+		}
+	}
+}

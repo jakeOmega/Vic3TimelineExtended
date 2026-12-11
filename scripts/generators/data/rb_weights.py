@@ -147,6 +147,9 @@ WEIGHTS = {
     "ent_ai_lev": (60, "an AI government concedes a permanent settlement to an Entitled bloc of this Leverage or more"),
     "ai_pv_lev": (40, "an AI government grants a bloc of this Leverage the privilege that answers its aim"),
     "ai_pv_years": (10, "years between an AI government's grants to one bloc"),
+    # --- the name (te_rb_name_all): what most holds a bloc together names it ---
+    "nm_central": (2.5, "a bloc whose people's centre lies within this many degrees of its country's is named Central"),
+    "nm_diag": (2.414, "a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other"),
     # --- the actor ---
     "income_share": (0.0002, "a bloc's income a year as a share of its member states' GDP (under the Funds cap)"),
 }
@@ -174,3 +177,28 @@ HISTORIC_SEEDS = {
     "TUR": ("STATE_EASTERN_THRACE", "STATE_BOSNIA", "STATE_ANKARA", "STATE_BAGHDAD"),  # Rumelia, Bosnia, Anatolia, Iraq
     "EGY": ("STATE_LOWER_EGYPT", "STATE_SYRIA"),  # the Delta, Syria
 }
+
+
+# What a country calls the units its blocs are made of (te_rb_nm_u; owner, 2026-12-11: "USA always uses States,
+# France uses Departments"). A country not listed takes its state-power law's word: Federal System "State",
+# Devolution "Region", Feudal Contracts "Domain", any other "Province". A tag here keeps its word whatever its law,
+# except BRZ, an empire of provinces that became a republic of states: its word follows the law (FEDERAL_STATES).
+# The codes are the unit's loc key, te_rb_nm_u_<code>.
+UNIT_CODES = {"state": 1, "province": 2, "department": 3, "canton": 4, "prefecture": 5, "governorate": 6,
+              "county": 7, "region": 8, "crown_land": 9, "vilayet": 10, "domain": 11}
+UNIT_TERMS = {
+    "USA": "state", "CSA": "state", "MEX": "state", "VNZ": "state", "AST": "state",
+    "GER": "state", "NGF": "state", "SGF": "state",
+    "FRA": "department", "CLM": "department", "GCO": "department", "PEU": "department", "BOL": "department",
+    "URU": "department",
+    "SWI": "canton",
+    "JAP": "prefecture",
+    "RUS": "governorate",
+    "GBR": "county", "SWE": "county", "NOR": "county", "HUN": "county",
+    "AUS": "crown_land",
+    "TUR": "vilayet",
+    "CAN": "province", "ARG": "province", "CHI": "province", "SPA": "province", "ITA": "province",
+    "SAR": "province", "NET": "province", "BEL": "province", "PRU": "province", "CHL": "province",
+    "PER": "province",
+}
+FEDERAL_STATES = ("BRZ",)

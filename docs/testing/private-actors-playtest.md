@@ -6143,3 +6143,19 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
 1117. **Slots.** With three pledges running, a fourth gets no entry until one concludes, and then gets one within a
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
+
+### Regional bloc names (items 1118 to 1121; 2026-12-11)
+
+The names come from the bloc's yearly count (`te_rb_name_all`): a new game shows "The <anchor> Bloc" until each
+country's first count, a few months in.
+
+1118. **The names.** As the 1836 USA after its first count: three names of the form "The <word> State Coalition", or
+      "The <faith or people> Coalition", none the same; on the row, the page's head, the window's list and new ledger
+      lines alike. Older ledger lines keep the name they had. `error.log` names no `te_rb_nm` or `te_pa_ca_name` key.
+1119. **The country's word.** France shows "Department", Russia "Governorate", the Ottoman Empire "Vilayet"; a
+      country not on the list under Unitary State shows "Province" and "League". Enact Federal System in such a
+      country: within a month its blocs read "State" and "Coalition".
+1120. **What holds it most.** The page's What Holds It Together card shows "What holds it most" with way of life,
+      land and heritage; the name follows the largest of the three (a trait, a compass point, a faith or people).
+1121. **Hovers name the seat.** The Regional Blocs map's hover and a state's next-best line read "the bloc seated in
+      <state>"; the Entitled demand event reads "the regional bloc seated in <state>".
