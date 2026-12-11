@@ -657,6 +657,11 @@ types te_pa_movement_types
 			tooltip = "te_pa_ma_page_griev_tt"
 			text = "te_pa_ma_page_griev"
 		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ps_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ps_line_tt"
+			text = "te_pa_ps_line"
+		}
 		### The firm's summary in kind (the owner, 2026-12-02): of its five,
 		### Grievance is the line above and the militancy and stage head the
 		### section below; the cartel, Market Power and Boldness are a firm's.

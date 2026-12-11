@@ -122,7 +122,7 @@
  GW_EMISSION_STANDARDS:0 "Mandate Emission Standards"
  GW_PUBLIC_TRANSIT:0 "Invest in Public Transit"
  GW_REFORESTATION:0 "Subsidize Reforestation"
- GW_REFORESTATION_DESC:0 "Fund large-scale tree planting and land restoration.\n[GetStaticModifier('reforestation_subsidies_modifier').GetDesc]"
+ GW_REFORESTATION_DESC:0 "Fund large-scale tree planting and land restoration.\n[GetStaticModifier('reforestation_subsidies_modifier').GetDesc]$te_pa_gen_ps_sys_reforestation$"
  GW_REFORESTATION_ROW:0 "Reforestation Subsidies"
  GW_REMOVE_REFORESTATION:0 "End Reforestation Subsidies"
  GW_RENEWABLE_INVESTMENT:0 "Invest in Renewables"

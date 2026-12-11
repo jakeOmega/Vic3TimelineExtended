@@ -3052,3 +3052,105 @@ PV_PICKER: tuple = (
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.
 PV_AXES: tuple = ("auth", "bur", "exp", "legit")
+
+# ---------------------------------------------------------------------------
+# The policy-stance table (the systems integration's shared piece 1, 2026-12-11)
+# ---------------------------------------------------------------------------
+# Firms take sides on laws through LAW_TABLE, and organizations Demand laws; many of the government's choices in other
+# systems are not laws (the climate policies, and later nuclear posture, the colonial programmes, banking tools, UN
+# standing votes). Each row here is one such policy: the country-scope trigger that says it is in force, the loc key
+# naming it, and a stance of -2 to +2 for each kind of actor it touches. The stance is summed from the row's terms and
+# clamped, as the law table's is. While the policy is in force in an actor's home country, its stance feeds the
+# actor's standing currencies once a year (te_pa_fv_turn, every kind alike): each point for it earns Favor while Favor
+# is under its resting level, quietly, like the Favored posture's point; each point against it adds Grievance. The
+# points counted are capped (NUMBERS ps_points_cap below), so a country's whole policy suite weighs no more than one
+# standing posture. No events: a reaction is standing policy, not a pulse (the owner's rule).
+#
+# A term picks actors by kind:
+#   ("firm", <FEATURES key>, w)         a firm whose sector has the feature
+#   ("org", <movement type>, w)         an organization of that political movement type
+#   ("archetype", <ORG_ARCHETYPE_N key>, w)  every organization of that archetype
+#   ("ca", <te_pa_ca_type number>, w)   a container actor of that type (2: a regional bloc)
+# A new system adds rows, not code: gen_private_actors writes the stance values, the yearly totals, the row's fields,
+# the page's hover lines and the system-side tooltip line (te_pa_gen_ps_sys_<id>, which the policy's own tooltip
+# splices in as $te_pa_gen_ps_sys_<id>$; test_pa_policy_stances.py checks each row has its splice).
+
+NUMBERS.update({
+    # Favor a stance point for a policy in force earns a year, while Favor is under its resting level (the Favored
+    # posture's point is 1, so four points of support weigh as much as Favored).
+    "ps_fv_per_point": 0.25,
+    # Grievance a stance point against a policy in force adds a year (Restrained's is 0.2, one every five years, so
+    # four points of opposition weigh as much as Restrained).
+    "ps_griev_per_point": 0.05,
+    # The points of support, and separately of opposition, counted at most.
+    "ps_points_cap": 4,
+})
+
+
+@dataclass(frozen=True)
+class PolicyStance:
+    id: str          # short id: te_pa_gen_ps_<id>, te_pa_r_ps_<id>
+    system: str      # the system the policy belongs to (docs, tests)
+    active: str      # country-scope trigger: the policy in force
+    name: str        # loc key naming the policy (the system's own row label)
+    terms: tuple     # (kind, key, weight) as above
+    why: str         # what the signs rest on
+    # loc keys that splice in $te_pa_gen_ps_sys_<id>$, the system side's line (the policy's adopt and repeal hovers)
+    splices: tuple
+
+
+_ENV = "movement_environmental"
+# Who a term names, in the system side's line (te_pa_gen_ps_sys_<id>): a firm feature's and an archetype's and a
+# container type's plural; an organization's reads its movement's name.
+PS_FIRM_LABELS = {"fossil": "fossil-fuel firms"}
+PS_ARCHETYPE_LABELS = {"union": "unions", "vanguard": "vanguards", "national": "national organizations",
+                       "reform": "reform leagues"}
+PS_CA_LABELS = {2: "regional blocs", 3: "criminal networks"}
+POLICY_STANCES: tuple = (
+    PolicyStance("carbon_tax", "global_warming", "gw_policy_carbon_tax_active = yes", "GW_CARBON_TAX_ROW",
+                 (("org", _ENV, 2), ("firm", "fossil", -2)),
+                 "A levy on coal and oil: the movement's first ask, and a direct cost to fossil firms' output.",
+                 splices=("GW_CARBON_TAX_DESC", "GW_REMOVE_CARBON_TAX_DESC")),
+    PolicyStance("renewable_investment", "global_warming", "gw_policy_renewable_investment_active = yes",
+                 "GW_RENEWABLE_INVESTMENT_ROW", (("org", _ENV, 1),),
+                 "Public money for clean power: welcome, but it taxes no polluter.",
+                 splices=("GW_RENEWABLE_INVESTMENT_DESC", "GW_REMOVE_RENEWABLE_INVESTMENT_DESC")),
+    PolicyStance("emission_standards", "global_warming", "gw_policy_emission_standards_active = yes",
+                 "GW_EMISSION_STANDARDS_ROW", (("org", _ENV, 2), ("firm", "fossil", -1)),
+                 "Binding limits on industry: what the movement campaigns for; a compliance cost to fossil firms.",
+                 splices=("GW_EMISSION_STANDARDS_DESC", "GW_REMOVE_EMISSION_STANDARDS_DESC")),
+    PolicyStance("climate_adaptation", "global_warming", "gw_policy_climate_adaptation_active = yes",
+                 "GW_CLIMATE_ADAPTATION_ROW", (("org", _ENV, 1),),
+                 "Resilience spending: sensible, but it treats the symptom.",
+                 splices=("GW_CLIMATE_ADAPTATION_DESC", "GW_REMOVE_CLIMATE_ADAPTATION_DESC")),
+    PolicyStance("reforestation", "global_warming", "gw_policy_reforestation_active = yes",
+                 "GW_REFORESTATION_ROW", (("org", _ENV, 2),),
+                 "Replanting forests: a conservation cause as old as the movement.",
+                 splices=("GW_REFORESTATION_DESC", "GW_REMOVE_REFORESTATION_DESC")),
+    PolicyStance("public_transit", "global_warming", "gw_policy_public_transit_active = yes",
+                 "GW_PUBLIC_TRANSIT_ROW", (("org", _ENV, 1),),
+                 "Fewer cars, cleaner cities: welcome, a modest step.",
+                 splices=("GW_PUBLIC_TRANSIT_DESC", "GW_REMOVE_PUBLIC_TRANSIT_DESC")),
+    PolicyStance("fossil_fuel_divestment", "global_warming", "gw_policy_fossil_fuel_divestment_active = yes",
+                 "GW_FOSSIL_FUEL_DIVESTMENT_ROW", (("org", _ENV, 2), ("firm", "fossil", -2)),
+                 "Capital forced out of coal and oil: the movement's campaign, and fossil firms' financing cut.",
+                 splices=("GW_FOSSIL_FUEL_DIVESTMENT_DESC", "GW_REMOVE_FOSSIL_FUEL_DIVESTMENT_DESC")),
+    PolicyStance("green_building_codes", "global_warming", "gw_policy_green_building_codes_active = yes",
+                 "GW_GREEN_BUILDING_CODES_ROW", (("org", _ENV, 1),),
+                 "Efficient new buildings: welcome, a modest step.",
+                 splices=("GW_GREEN_BUILDING_CODES_DESC", "GW_REMOVE_GREEN_BUILDING_CODES_DESC")),
+    PolicyStance("carbon_removal", "global_warming", "gw_policy_carbon_removal_active = yes",
+                 "GW_CARBON_REMOVAL_ROW", (("org", _ENV, 1),),
+                 "Pulling carbon from the air: welcome, though no substitute for cutting it.",
+                 splices=("GW_CARBON_REMOVAL_DESC", "GW_REMOVE_CARBON_REMOVAL_DESC")),
+    # The tariff is the market leader's to set (gw_runs_fossil_fuel_tariffs), so its stance reads the country's own
+    # choice, not a leader's tariff it is subject to.
+    PolicyStance("fossil_fuel_tariffs", "global_warming", "gw_runs_fossil_fuel_tariffs = yes",
+                 "GW_FOSSIL_FUEL_TARIFFS_ROW", (("org", _ENV, 1), ("firm", "fossil", -1)),
+                 "Dearer coal and oil across the market: the movement approves; fossil firms lose trade.",
+                 splices=("GW_FOSSIL_FUEL_TARIFFS_DESC", "GW_REMOVE_FOSSIL_FUEL_TARIFFS_DESC")),
+    PolicyStance("aerosol_injection", "global_warming", "gw_policy_aerosol_injection_active = yes",
+                 "GW_AEROSOL_INJECTION_ROW", (("org", _ENV, -2),),
+                 "Geoengineering that masks warming while emissions go on: the movement calls it a license to pollute.",
+                 splices=("GW_AEROSOL_INJECTION_DESC", "GW_REMOVE_AEROSOL_INJECTION_DESC")),
+)
