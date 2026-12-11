@@ -5159,8 +5159,8 @@ class RapidResponseDeltaVTest(unittest.TestCase):
         (its figure line after) the longest. The battle screening it dropped is the warships' concept's."""
         loc = _loc_english()
         desc = loc["concept_sr_role_rapid_desc"]
-        self.assertIn("When it carries too little for its faster leg, it takes their slower leg.", desc)
-        self.assertIn("In battle it is still slower than fleets on the next drive.", desc)
+        self.assertIn("When short of propellant for its faster leg, it takes their slower leg.", desc)
+        self.assertIn("In battle, it is still slower than fleets on the next drive.", desc)
         self.assertIn("Warships and [concept_sr_role_rapid]s take a fleet's losses first",
                       loc["concept_sr_role_warship_desc"])
 

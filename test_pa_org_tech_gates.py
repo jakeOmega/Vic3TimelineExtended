@@ -33,7 +33,7 @@ from pathlib import Path
 import test_pa_osa as osa
 import test_pa_orgv as orgv
 from test_pa_org import Eval, block, items, parse
-from test_private_actors_window import OrgConceptTest, _all_loc
+from test_private_actors_window import CONCEPT_MAX_WORDS, OrgConceptTest, _all_loc
 
 ROOT = Path(__file__).resolve().parent
 
@@ -445,15 +445,15 @@ class TextTest(unittest.TestCase):
         self.assertEqual(self.loc["concept_te_pa_org_bombing"], "Bombing")
         desc = self.loc["concept_te_pa_org_bombing_desc"]
         self.assertIn(f"${EXPLOSIVES}$", desc)
-        self.assertLessEqual(len(self.render.rendered(desc)), 500)
+        self.assertLessEqual(len(self.render.rendered(desc).split()), CONCEPT_MAX_WORDS)
 
     def test_the_aims_and_kinds_link_it(self):
         for name in LINKED:
             desc = self.loc[f"concept_te_pa_org_{name}_desc"]
             with self.subTest(concept=name):
                 self.assertIn("[Concept('concept_te_pa_org_bombing','", desc)
-                self.assertLessEqual(len(self.render.rendered(desc)), 500)
-                if name != "kind_vanguard":         # at 485 of the 500 characters: the link alone
+                self.assertLessEqual(len(self.render.rendered(desc).split()), CONCEPT_MAX_WORDS)
+                if name != "kind_vanguard":         # the link alone
                     self.assertIn(f"[concept_te_pa_org_bombing] needs ${EXPLOSIVES}$.", desc)
 
     def test_each_technology_spliced_by_its_key(self):
