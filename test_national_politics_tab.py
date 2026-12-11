@@ -8,6 +8,8 @@
 * Every key and script value the cards name exists, and the cards read the shown Country.
 * The Judiciary's rows moved here from the Nation tab, which keeps the overview's box.
 * The Cultural Friction card's figures restate the system's own constants, never new numbers.
+* The Regional Diversity card's figures restate Regional Blocs' stored figures, weights and modifier units, and no
+  GUI expression in the tab reads a state out of a variable (refused at load, "requires non const", PR #2516).
 """
 import difflib
 import re
@@ -108,7 +110,7 @@ class RegistryTest(unittest.TestCase):
     def test_the_types_exist(self):
         text = read(TAB)
         for name in ("te_national_politics_tab_body", "te_np_tab_sections", "te_np_wide_sections",
-                     "te_np_card_judiciary", "te_np_card_friction", "te_np_overview_panel",
+                     "te_np_card_judiciary", "te_np_card_friction", "te_np_card_diversity", "te_np_overview_panel",
                      "te_national_politics_help_body", "te_national_politics_help_popup"):
             self.assertIn(f"type {name} = ", text, name)
         self.assertIn('block "te_np_tab_layout"', text)
@@ -190,6 +192,46 @@ class FrictionFiguresTest(unittest.TestCase):
             block = block[:block.index("}")]
             self.assertEqual(re.search(r"cultural_majority_mult = (-?[\d.]+)", block).group(1),
                              re.search(r"fascist_mult = (-?[\d.]+)", block).group(1), name)
+
+
+class DiversityFiguresTest(unittest.TestCase):
+    """The Regional Diversity card restates slice b's figures, never a number of its own."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.values = read(VALUES)
+        cls.mods = read(ROOT / "common" / "static_modifiers" / "extra_modifiers.txt")
+
+    def _unit(self, name):
+        return float(re.search(rf"^{name} = (-?[\d.]+)", self.values, re.M).group(1))
+
+    def _mod(self, modifier, field):
+        block = self.mods[self.mods.index(f"{modifier} = {{"):]
+        block = block[:block.index("}")]
+        return float(re.search(rf"{field} = (-?[\d.]+)", block).group(1))
+
+    def test_the_units_are_the_modifiers(self):
+        for unit, modifier, field in (
+                ("te_np_div_bur_unit", "te_rb_unitary_drag", "country_bureaucracy_mult"),
+                ("te_np_div_rad_unit", "te_rb_unitary_drag", "political_movement_radicalism_add"),
+                ("te_np_div_out_tax_unit", "te_rb_outlier", "state_tax_capacity_mult"),
+                ("te_np_div_out_cost_unit", "te_rb_outlier", "state_bureaucracy_population_base_cost_factor_mult"),
+                ("te_np_div_rel_tax_unit", "te_rb_member_relief", "state_tax_capacity_mult")):
+            with self.subTest(unit=unit):
+                self.assertEqual(self._unit(unit), self._mod(modifier, field))
+
+    def test_each_law_row_uses_the_weights_table(self):
+        for law in ("unitary", "federal", "devolution", "feudal"):
+            block = self.values[self.values.index(f"te_np_div_under_{law} = {{"):]
+            block = block[:block.index("}")]
+            self.assertIn(f"multiply = te_rb_law_{law}", block)
+
+    def test_the_card_reads_stored_figures(self):
+        for var in ("te_rb_div", "te_rb_drag", "te_rb_relief", "te_rb_giveback"):
+            self.assertIn(f"value = var:{var}", self.values)
+
+    def test_no_state_from_a_variable_in_a_gui_expression(self):
+        self.assertNotRegex(code(read(TAB)), r"Var\('[\w]+'\)\.(?:GetValue\.)?GetState")
 
 
 if __name__ == "__main__":

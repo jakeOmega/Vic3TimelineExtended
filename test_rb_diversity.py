@@ -102,6 +102,14 @@ class SumTest(unittest.TestCase):
         self.assertIn("primary_cultures_percent_state", body)
         self.assertIsNone(re.search(r"\b(cu|rel):\w+", body))
 
+    def test_the_primary_share_names_its_country(self):
+        # The trigger's field is target_country; `target` is refused at load ("Failed to read 'target'", error.log
+        # 2026-12-11) and the culture term never counted.
+        for path in [*ROOT.joinpath("common").rglob("*.txt"), *ROOT.joinpath("events").rglob("*.txt")]:
+            for m in re.finditer(r"primary_cultures_percent_(?:state|country)\s*=\s*\{([^}]*)\}", bare(text(path))):
+                with self.subTest(path=path.name):
+                    self.assertNotRegex(m.group(1), r"\btarget\s*=")
+
 
 if __name__ == "__main__":
     unittest.main()

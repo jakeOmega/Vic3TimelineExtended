@@ -1239,7 +1239,7 @@ te_rb_div_culture = {
 		limit = {
 			NOT = {
 				primary_cultures_percent_state = {
-					target = scope:te_rb_dv_own
+					target_country = scope:te_rb_dv_own
 					value >= 0.5
 				}
 			}
