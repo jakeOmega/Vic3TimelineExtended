@@ -561,6 +561,8 @@ concept_te_pa_rb_admin = {}
 concept_te_pa_rb_devboard = {}
 concept_te_pa_rb_caucus = {}
 concept_te_pa_rb_guard = {}
+# Regional Diversity below its neutral point (2026-12-11): the bonus a country of regions alike gains, te_rb_cohesion.
+concept_te_rb_cohesion = {}
 # The rights track's third pass (2026-11-30): the reach of a petition for investment rights, how attainable the rights
 # are against the country that grants them, and its words as keywords, as the reasons are (te_pa_rp_box_word,
 # te_pa_rp_row_word, te_pa.160's reach sentence; te_pa_rights_triggers.txt § The grantor and the reach).

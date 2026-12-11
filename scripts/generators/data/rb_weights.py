@@ -66,8 +66,12 @@ WEIGHTS = {
     "div_prof_full": (0.4, "a state whose four shares differ from the nation's by this much in sum is a full profile outlier"),
     "div_prof_w": (0.6, "the profile's part of a state's divergence"),
     "div_cult_w": (0.4, "the part of a state's divergence where its primary cultures are under half its people"),
-    "outlier_min": (0.25, "a state this divergent bears the outlier modifier"),
-    "law_unitary": (1, "the drag's factor under Unitary State"),
+    "div_prof_cap": (1.5, "a state's profile part counts to this many full outliers at most (so a state reads 0 to 130)"),
+    "div_neutral": (50, "the Regional Diversity that costs and gives nothing: below it a cohesion bonus, above it a drag "
+                        "that keeps growing past 100 (owner, 2026-12-11)"),
+    "outlier_min": (0.5, "a state more divergent than this bears the outlier modifier, by how far past it it is (the "
+                         "state's own neutral point, as div_neutral is the country's)"),
+    "law_unitary": (1, "the law's share of the drag or the cohesion bonus under Unitary State"),
     "law_federal": (0.5, "under Federal System"),
     "law_devolution": (0.35, "under Devolution"),
     "law_feudal": (1, "under Feudal Contracts: the full drag and no relief (owner, 2026-12-10)"),

@@ -1,14 +1,17 @@
 """Regional Blocs slice (b): Regional Diversity, the unitary drag and the federal relief (plan
 docs/superpowers/plans/2026-12-10-pa-regional-blocs.md § Slice (b)). What is pinned:
 
-- each of the three modifiers has one refresh site, removed before it is added: te_rb_unitary_drag in
-  te_rb_drag_refresh (and the teardown removes it), te_rb_outlier and te_rb_member_relief in te_rb_state_pulse, which
+- each of the four modifiers has one refresh site, removed before it is added: te_rb_unitary_drag and its mirror
+  te_rb_cohesion in te_rb_drag_refresh (and the teardown removes both), te_rb_outlier and te_rb_member_relief in te_rb_state_pulse, which
   only the Private Actors state pulse calls;
 - the laws' factors are the weights table's, Feudal Contracts bearing the drag in full with no relief (owner,
   2026-12-10), and each law's display lines (te_rb_display_types.txt) match them;
 - the relief never exceeds te_rb_relief_max, at most 0.8, and only Federal System and Devolution give it;
 - the give-back joins the grants' bureaucracy sum, not a refresh site of its own;
-- the figure reads culture only in te_rb_div_culture, through primary_cultures_percent_state (identity bar).
+- the figure reads culture only in te_rb_div_culture, through primary_cultures_percent_state (identity bar);
+- the neutral point (owner, 2026-12-11): the drag is the figure's distance from te_rb_div_neutral, signed, relief
+  lifting only a drag; cohesion is the drag's values reversed; nothing caps the figure at 100;
+- the breakdown's five terms add up to the figure, and every largest-term code the card names has its words.
 
 Run: .venv/bin/python -m pytest test_rb_diversity.py -q
 """
@@ -24,7 +27,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts/generators/data"))
 import rb_weights  # noqa: E402
 
-MODS = {"te_rb_unitary_drag": {"te_rb_drag_refresh"}, "te_rb_outlier": {"te_rb_state_pulse"},
+MODS = {"te_rb_unitary_drag": {"te_rb_drag_refresh"}, "te_rb_cohesion": {"te_rb_drag_refresh"},
+        "te_rb_outlier": {"te_rb_state_pulse"},
         "te_rb_member_relief": {"te_rb_state_pulse"}}
 
 
@@ -52,6 +56,7 @@ class ModifierTest(unittest.TestCase):
 
     def test_the_teardown_removes_the_drag(self):
         self.assertIn("MODIFIER = te_rb_unitary_drag", top_level(EFFECTS)["te_rb_teardown"])
+        self.assertIn("MODIFIER = te_rb_cohesion", top_level(EFFECTS)["te_rb_teardown"])
         self.assertIn("te_rb_teardown = yes", top_level(ROOT / "common/scripted_effects/te_pa_core_effects.txt")
                       ["te_pa_teardown"])
 
@@ -109,6 +114,85 @@ class SumTest(unittest.TestCase):
             for m in re.finditer(r"primary_cultures_percent_(?:state|country)\s*=\s*\{([^}]*)\}", bare(text(path))):
                 with self.subTest(path=path.name):
                     self.assertNotRegex(m.group(1), r"\btarget\s*=")
+
+
+MODIFIERS = ROOT / "common/static_modifiers/extra_modifiers.txt"
+VALUES = ROOT / "common/script_values/te_rb_values.txt"
+
+
+def _mod_values(name):
+    body = top_level(MODIFIERS)[name]
+    return {k: float(v) for k, v in re.findall(r"^\s*(\w+)\s*=\s*(-?[\d.]+)\s*$", body, re.M)}
+
+
+class NeutralPointTest(unittest.TestCase):
+    """Regional Diversity costs nothing at te_rb_div_neutral (owner, 2026-12-11): a drag above it, cohesion below."""
+
+    def test_the_neutral_point_is_fifty(self):
+        self.assertEqual(rb_weights.value("div_neutral"), 50)
+        self.assertEqual(rb_weights.value("outlier_min"), rb_weights.value("div_neutral") / 100)
+
+    def test_cohesion_is_the_drag_reversed(self):
+        drag, coh = _mod_values("te_rb_unitary_drag"), _mod_values("te_rb_cohesion")
+        self.assertEqual(set(drag), set(coh))
+        for key, value in drag.items():
+            with self.subTest(modifier=key):
+                self.assertEqual(coh[key], -value)
+
+    def test_the_drag_is_signed_from_the_neutral_point(self):
+        body = top_level(EFFECTS)["te_rb_drag_refresh"]
+        self.assertRegex(body, r"name = te_rb_drag value = \{ value = var:te_rb_div subtract = te_rb_div_neutral "
+                               r"divide = te_rb_div_neutral multiply = te_rb_law_factor \}")
+        # relief lifts a drag only, never the cohesion
+        relief = body.index("multiply = { value = 1 subtract = var:te_rb_relief }")
+        self.assertLess(body.rindex("var:te_rb_drag > 0", 0, relief), relief)
+        self.assertIn("name = te_rb_cohesion multiplier = local_var:te_rb_coh", body)
+        self.assertIn("var:te_rb_drag < -0.005", body)
+
+    def test_nothing_caps_the_figure_at_a_hundred(self):
+        store = top_level(EFFECTS)["te_rb_div_store"]
+        line = re.search(r"name = te_rb_div value = \{([^}]*)\}", store).group(1)
+        self.assertNotIn("max", line)
+        self.assertNotIn("value = 1 }", top_level(EFFECTS)["te_rb_div_culture"])
+        self.assertIn("max = te_rb_div_prof_cap", top_level(VALUES)["te_rb_dv_prof"])
+
+    def test_an_outlier_is_scaled_from_its_own_line(self):
+        body = top_level(VALUES)["te_rb_out_now"]
+        for part in ("subtract = te_rb_outlier_min", "divide = te_rb_outlier_min", "multiply = owner.var:te_rb_bear"):
+            self.assertIn(part, body)
+        self.assertIn("set_variable = { name = te_rb_out_m value = te_rb_out_now }", top_level(EFFECTS)["te_rb_state_pulse"])
+
+
+class BreakdownTest(unittest.TestCase):
+    TERMS = ("agr", "ind", "urb", "slv")
+
+    def test_the_four_shares_and_culture_add_up_to_the_figure(self):
+        store = top_level(EFFECTS)["te_rb_div_store"]
+        for d in self.TERMS:
+            with self.subTest(term=d):
+                self.assertIn(f"te_rb_dv_part_{d} multiply = var:te_rb_w", store)
+                part = top_level(VALUES)[f"te_rb_dv_part_{d}"]
+                for f in (f"te_rb_agap_{d}", "divide = te_rb_div_prof_full", "multiply = te_rb_dv_cap_scale",
+                          "multiply = te_rb_div_prof_w"):
+                    self.assertIn(f, part)
+        self.assertIn("var:te_rb_dv_cu multiply = var:te_rb_w", store)
+        for d in (*self.TERMS, "cul"):
+            self.assertIn(f"name = te_rb_dc_{d} value", store)
+
+    def test_every_largest_term_has_its_words(self):
+        axis = top_level(EFFECTS)["te_rb_dv_axis"]
+        codes = {int(c) for c in re.findall(r"name = te_rb_dv_ax value = (\d+)", axis)}
+        self.assertEqual(codes, {0, 1, 2, 3, 4, 5})
+        custom = text(ROOT / "common/customizable_localization/te_rb_div_custom_loc.txt")
+        loc = "".join(text(p) for p in ROOT.joinpath("localization/english").glob("*.yml"))
+        for k in (1, 2, 3):
+            body = re.search(rf"^te_rb_dt{k}_how = \{{(.*?)^\}}", custom, re.S | re.M).group(1)
+            got = {int(c) for c in re.findall(rf"var:te_rb_dt{k}_ax \?= (-?\d+)", body)}
+            self.assertEqual(got, {1, -1, 2, -2, 3, -3, 4, -4, 5})
+            for key in set(re.findall(r"localization_key = (\w+)", body)):
+                with self.subTest(key=key):
+                    self.assertIn(f" {key}:", loc)
+            self.assertIn(f"te_rb_dt{k}_how", loc)
 
 
 if __name__ == "__main__":

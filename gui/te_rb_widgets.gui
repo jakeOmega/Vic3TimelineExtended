@@ -1,7 +1,8 @@
 ﻿### Regional Blocs, slice b (private_actors.md § Regional Blocs): the Regional Diversity card, a Country the
 ### datacontext. Mounted on the Private Actors tab under Other Actors, and built as its own type so the National
 ### Politics tab can take it as it stands (the plan's Decisions). Every figure is the country's stored one
-### (te_rb_div_store yearly, te_rb_drag_refresh monthly) or the law's factor.
+### (te_rb_div_store yearly, te_rb_drag_refresh monthly) or the law's factor. The score's tooltip breaks the figure into
+### its five terms; the drag line reads Cohesion below the neutral point, its tooltip the sum.
 
 types te_rb_types
 {
@@ -40,10 +41,27 @@ types te_rb_types
 					tooltip = "te_rb_div_drag_tt"
 					text = "te_rb_div_drag"
 				}
+				### The three most divergent states, each with its score and what sets it most apart (te_rb_div_top,
+				### te_rb_div_custom_loc.txt); its tooltip sets its shares against the nation's.
 				te_pa_line = {
 					visible = "[Country.MakeScope.Var('te_rb_dtop1').IsSet]"
 					tooltip = "te_rb_div_top_tt"
 					text = "te_rb_div_top"
+				}
+				te_pa_line = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop1').IsSet]"
+					tooltip = "te_rb_div_top1_tt"
+					text = "te_rb_div_top1"
+				}
+				te_pa_line = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop2').IsSet]"
+					tooltip = "te_rb_div_top2_tt"
+					text = "te_rb_div_top2"
+				}
+				te_pa_line = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop3').IsSet]"
+					tooltip = "te_rb_div_top3_tt"
+					text = "te_rb_div_top3"
 				}
 			}
 		}

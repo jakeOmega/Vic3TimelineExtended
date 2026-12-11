@@ -171,10 +171,10 @@ capacity by 10%. Devolved Administration cuts the bureaucracy cost of
 institutions by 20%, slows assimilation and resists separatism and coups.
 Traditional Vassalage strengthens the aristocrats and costs authority. With
 Private Actors on, the State Power law also sets how much of your **Regional
-Diversity** you bear: all of it under Unitary State and Traditional Vassalage,
-half under Federal System and 35% under Devolved Administration, where
-cooperative regional blocs can relieve most of the rest (see [Regional
-blocs](03-economy.md#regional-blocs)).
+Diversity**'s effect you take, its drag above 50 or its cohesion below: all of
+it under Unitary State and Traditional Vassalage, half under Federal System
+and 35% under Devolved Administration, where cooperative regional blocs can
+relieve most of a drag (see [Regional blocs](03-economy.md#regional-blocs)).
 
 In Judiciary, each law sets a ceiling for **Judicial Independence**, a score
 from 0 to 100: 10 for Executive Tribunals, 40 for Religious Courts, 60 for

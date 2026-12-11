@@ -210,23 +210,69 @@ te_rb_ig_pt = {
 
 # --- Slice b: Regional Diversity, the drag and the relief ---
 
-# State scope, after the profile: its four shares' summed gap from the nation's means (te_rb_nm_<d> on its owner) over
-# te_rb_div_prof_full, at most 1: the profile part of its divergence before its weight te_rb_div_prof_w.
+# State scope, after the profile: each share's gap from the nation's mean (te_rb_nm_<d> on its owner), 0 without
+# the profile, signed (te_rb_gap_<d>: above the nation's mean positive) and plain (te_rb_agap_<d>).
+te_rb_gap_agr = { value = 0 if = { limit = { has_variable = te_rb_p_agr owner ?= { has_variable = te_rb_nm_agr } } value = var:te_rb_p_agr subtract = owner.var:te_rb_nm_agr } }
+te_rb_gap_ind = { value = 0 if = { limit = { has_variable = te_rb_p_ind owner ?= { has_variable = te_rb_nm_ind } } value = var:te_rb_p_ind subtract = owner.var:te_rb_nm_ind } }
+te_rb_gap_urb = { value = 0 if = { limit = { has_variable = te_rb_p_urb owner ?= { has_variable = te_rb_nm_urb } } value = var:te_rb_p_urb subtract = owner.var:te_rb_nm_urb } }
+te_rb_gap_slv = { value = 0 if = { limit = { has_variable = te_rb_p_slv owner ?= { has_variable = te_rb_nm_slv } } value = var:te_rb_p_slv subtract = owner.var:te_rb_nm_slv } }
+te_rb_agap_agr = { value = te_rb_gap_agr if = { limit = { te_rb_gap_agr < 0 } multiply = -1 } }
+te_rb_agap_ind = { value = te_rb_gap_ind if = { limit = { te_rb_gap_ind < 0 } multiply = -1 } }
+te_rb_agap_urb = { value = te_rb_gap_urb if = { limit = { te_rb_gap_urb < 0 } multiply = -1 } }
+te_rb_agap_slv = { value = te_rb_gap_slv if = { limit = { te_rb_gap_slv < 0 } multiply = -1 } }
+
+# State scope: the four gaps summed.
+te_rb_dv_gap_sum = {
+	value = te_rb_agap_agr
+	add = te_rb_agap_ind
+	add = te_rb_agap_urb
+	add = te_rb_agap_slv
+}
+
+# State scope: the four gaps summed over te_rb_div_prof_full, at most te_rb_div_prof_cap: the profile part of its
+# divergence before its weight te_rb_div_prof_w (a state whose shares differ by twice te_rb_div_prof_full or more
+# reads the cap).
 te_rb_dv_prof = {
+	value = te_rb_dv_gap_sum
+	divide = te_rb_div_prof_full
+	max = te_rb_div_prof_cap
+	min = 0
+}
+
+# State scope: 1, or less where the profile part reads its cap (te_rb_div_prof_cap), so each share's part shrinks
+# with it.
+te_rb_dv_cap_scale = {
+	value = 1
+	if = {
+		limit = { te_rb_dv_gap_sum > { value = te_rb_div_prof_cap multiply = te_rb_div_prof_full } }
+		value = te_rb_div_prof_cap
+		multiply = te_rb_div_prof_full
+		divide = te_rb_dv_gap_sum
+	}
+}
+
+# State scope: one share's part of its divergence, the share of the profile part its gap makes up (the four add up to
+# te_rb_dv_prof x te_rb_div_prof_w, so the card's breakdown sums to the figure).
+te_rb_dv_part_agr = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_agr divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+te_rb_dv_part_ind = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_ind divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+te_rb_dv_part_urb = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_urb divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+te_rb_dv_part_slv = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_slv divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
+
+# State scope, te_rb_state_pulse: the outlier modifier's multiplier, (its divergence - te_rb_outlier_min) /
+# te_rb_outlier_min x what its owner bears (te_rb_bear: the law's factor x (1 - relief)); 0 at or under the line.
+te_rb_out_now = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = te_rb_p_agr
-			owner ?= { has_variable = te_rb_nm_agr }
+			has_variable = te_rb_dv
+			var:te_rb_dv > te_rb_outlier_min
+			owner ?= { has_variable = te_rb_bear }
 		}
-		add = { value = var:te_rb_p_agr subtract = owner.var:te_rb_nm_agr if = { limit = { var:te_rb_p_agr < owner.var:te_rb_nm_agr } multiply = -1 } }
-		add = { value = var:te_rb_p_ind subtract = owner.var:te_rb_nm_ind if = { limit = { var:te_rb_p_ind < owner.var:te_rb_nm_ind } multiply = -1 } }
-		add = { value = var:te_rb_p_urb subtract = owner.var:te_rb_nm_urb if = { limit = { var:te_rb_p_urb < owner.var:te_rb_nm_urb } multiply = -1 } }
-		add = { value = var:te_rb_p_slv subtract = owner.var:te_rb_nm_slv if = { limit = { var:te_rb_p_slv < owner.var:te_rb_nm_slv } multiply = -1 } }
-		divide = te_rb_div_prof_full
+		value = var:te_rb_dv
+		subtract = te_rb_outlier_min
+		divide = te_rb_outlier_min
+		multiply = owner.var:te_rb_bear
 	}
-	max = 1
-	min = 0
 }
 
 # Country scope: the state-power law's factor on the drag (owner, 2026-12-10: Feudal Contracts bears it in full, as

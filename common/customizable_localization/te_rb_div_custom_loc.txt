@@ -1,0 +1,138 @@
+﻿# Regional Diversity (private_actors.md § Regional Blocs, slice b): what sets each of the card's three most divergent
+# states most apart, from the country's te_rb_dt<K>_ax (te_rb_dv_axis's code, copied by te_rb_div_top). Called as
+# [Country.GetCustom('te_rb_dt<K>_how')] on the card's own Country.
+
+te_rb_dt1_how = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= 1 }
+		localization_key = te_rb_dv_how_p1
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= -1 }
+		localization_key = te_rb_dv_how_n1
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= 2 }
+		localization_key = te_rb_dv_how_p2
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= -2 }
+		localization_key = te_rb_dv_how_n2
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= 3 }
+		localization_key = te_rb_dv_how_p3
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= -3 }
+		localization_key = te_rb_dv_how_n3
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= 4 }
+		localization_key = te_rb_dv_how_p4
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= -4 }
+		localization_key = te_rb_dv_how_n4
+	}
+	text = {
+		trigger = { var:te_rb_dt1_ax ?= 5 }
+		localization_key = te_rb_dv_how_p5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_rb_dv_how_p0
+	}
+}
+
+te_rb_dt2_how = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= 1 }
+		localization_key = te_rb_dv_how_p1
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= -1 }
+		localization_key = te_rb_dv_how_n1
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= 2 }
+		localization_key = te_rb_dv_how_p2
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= -2 }
+		localization_key = te_rb_dv_how_n2
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= 3 }
+		localization_key = te_rb_dv_how_p3
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= -3 }
+		localization_key = te_rb_dv_how_n3
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= 4 }
+		localization_key = te_rb_dv_how_p4
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= -4 }
+		localization_key = te_rb_dv_how_n4
+	}
+	text = {
+		trigger = { var:te_rb_dt2_ax ?= 5 }
+		localization_key = te_rb_dv_how_p5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_rb_dv_how_p0
+	}
+}
+
+te_rb_dt3_how = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= 1 }
+		localization_key = te_rb_dv_how_p1
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= -1 }
+		localization_key = te_rb_dv_how_n1
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= 2 }
+		localization_key = te_rb_dv_how_p2
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= -2 }
+		localization_key = te_rb_dv_how_n2
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= 3 }
+		localization_key = te_rb_dv_how_p3
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= -3 }
+		localization_key = te_rb_dv_how_n3
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= 4 }
+		localization_key = te_rb_dv_how_p4
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= -4 }
+		localization_key = te_rb_dv_how_n4
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= 5 }
+		localization_key = te_rb_dv_how_p5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_rb_dv_how_p0
+	}
+}

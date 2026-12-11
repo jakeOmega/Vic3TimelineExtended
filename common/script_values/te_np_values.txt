@@ -211,8 +211,9 @@ te_np_div_state = {
 	}
 }
 
-# The figure, 0 to 100, and the drag the country bears now, 0 to 1
-# (te_rb_div / 100 x the law's factor x (1 - relief)).
+# The figure (0 to 130, te_rb_div_neutral costing nothing) and the drag the
+# country bears now, signed: (te_rb_div - te_rb_div_neutral) / te_rb_div_neutral
+# x the law's factor, and above 0 x (1 - relief) too; below 0 a cohesion bonus.
 te_np_div_value = {
 	value = 0
 	if = {
@@ -226,6 +227,21 @@ te_np_div_drag = {
 		limit = { has_variable = te_rb_drag }
 		value = var:te_rb_drag
 	}
+}
+# Its size either way, for a bar and for the cohesion's wording.
+te_np_div_drag_abs = {
+	value = te_np_div_drag
+	if = {
+		limit = { te_np_div_drag < 0 }
+		multiply = -1
+	}
+}
+# The figure's distance from the neutral point over it, before the law: the
+# drag's first factor, signed.
+te_np_div_press = {
+	value = te_np_div_value
+	subtract = te_rb_div_neutral
+	divide = te_rb_div_neutral
 }
 # The cooperative blocs' relief (0 to te_rb_relief_max, under Federal System
 # and Devolution only) and the bureaucracy their give-back returns.
@@ -270,31 +286,52 @@ te_np_div_law_now = {
 	}
 }
 
-# The drag under each state-power law at today's figure, before any relief:
-# te_rb_div / 100 x the law's factor (the weights table's te_rb_law_*).
+# What relief leaves of a drag (1 - relief), for the drag's sum.
+te_np_div_relief_left = {
+	value = 1
+	subtract = te_np_div_relief
+}
+# A state's own score past which it is an outlying state (te_rb_outlier_min x
+# 100, on the figure's scale).
+te_np_div_out_line = {
+	value = te_rb_outlier_min
+	multiply = 100
+}
+
+# The drag under each state-power law at today's figure, before any relief,
+# signed (below 0 a cohesion bonus): te_np_div_press x the law's factor (the
+# weights table's te_rb_law_*). Each one's size for its bar.
 te_np_div_under_unitary = {
-	value = te_np_div_value
-	divide = 100
+	value = te_np_div_press
 	multiply = te_rb_law_unitary
 }
 te_np_div_under_federal = {
-	value = te_np_div_value
-	divide = 100
+	value = te_np_div_press
 	multiply = te_rb_law_federal
 }
 te_np_div_under_devolution = {
-	value = te_np_div_value
-	divide = 100
+	value = te_np_div_press
 	multiply = te_rb_law_devolution
 }
 te_np_div_under_feudal = {
-	value = te_np_div_value
-	divide = 100
+	value = te_np_div_press
 	multiply = te_rb_law_feudal
 }
+te_np_div_press_abs = {
+	value = te_np_div_press
+	if = {
+		limit = { te_np_div_press < 0 }
+		multiply = -1
+	}
+}
+te_np_div_bar_unitary = { value = te_np_div_press_abs multiply = te_rb_law_unitary }
+te_np_div_bar_federal = { value = te_np_div_press_abs multiply = te_rb_law_federal }
+te_np_div_bar_devolution = { value = te_np_div_press_abs multiply = te_rb_law_devolution }
+te_np_div_bar_feudal = { value = te_np_div_press_abs multiply = te_rb_law_feudal }
 
-# What te_rb_unitary_drag gives at the drag now (its unit values in
-# extra_modifiers.txt; test_national_politics_tab.py holds the two equal).
+# What te_rb_unitary_drag gives at the drag now, or te_rb_cohesion below 0
+# (the same values reversed, so one line: its unit values in
+# extra_modifiers.txt; test_national_politics_tab.py holds them equal).
 te_np_div_bur_unit = -0.10
 te_np_div_rad_unit = 0.10
 te_np_div_bur = {
@@ -307,8 +344,9 @@ te_np_div_rad = {
 }
 
 # The outlying states: how many carry te_rb_outlier now, and what it gives the
-# most divergent (te_rb_dtop1: its te_rb_dv x the drag, as te_rb_state_pulse
-# sets te_rb_out_m) at te_rb_outlier's unit values.
+# most divergent (te_rb_dt1_v, its figure x 100, as te_rb_out_now reads it:
+# how far past te_rb_outlier_min over it, x te_rb_bear) at te_rb_outlier's
+# unit values.
 te_np_div_out_tax_unit = -0.20
 te_np_div_out_cost_unit = 0.20
 te_np_div_outliers = {
@@ -322,12 +360,16 @@ te_np_div_out_top = {
 	value = 0
 	if = {
 		limit = {
-			has_variable = te_rb_dtop1
-			var:te_rb_dtop1 ?= { has_variable = te_rb_dv }
+			has_variable = te_rb_dt1_v
+			has_variable = te_rb_bear
 		}
-		value = var:te_rb_dtop1.var:te_rb_dv
-		multiply = te_np_div_drag
+		value = var:te_rb_dt1_v
+		divide = 100
+		subtract = te_rb_outlier_min
+		divide = te_rb_outlier_min
+		multiply = var:te_rb_bear
 	}
+	min = 0
 }
 te_np_div_out_tax = {
 	value = te_np_div_out_top

@@ -8892,12 +8892,19 @@ fossil_fuel_tariffs_modifier = {
 }
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
-# its one refresh site with the multiplier. The unitary drag (country, te_rb_drag_refresh, x te_rb_drag 0-1): a
-# one-size-fits-all administration over regions unlike each other.
+# its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to
+# 1.6 under Unitary State): a one-size-fits-all administration over regions unlike each other. Its mirror, cohesion
+# (x minus te_rb_drag while below 0, at most 1): one administration over regions alike, the same values reversed, so
+# the two make one line through Regional Diversity's neutral point (te_rb_div_neutral).
 te_rb_unitary_drag = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_bureaucracy_mult = -0.10
 	political_movement_radicalism_add = 0.10
+}
+te_rb_cohesion = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_bureaucracy_mult = 0.10
+	political_movement_radicalism_add = -0.10
 }
 # Regional Blocs, slice c3c: an Entitled bloc's Caucus blocks reforms in the legislature (country, te_rb_drag_refresh,
 # x the sum of its Entitled blocs' Caucus strengths over 100).
@@ -8906,7 +8913,8 @@ te_rb_entitled_caucus = {
 	country_law_enactment_success_add = -0.05
 	country_law_enactment_stall_mult = 0.10
 }
-# An outlier state (te_rb_state_pulse, x its divergence x its owner's drag): ruled by rules made for another region.
+# An outlier state (te_rb_state_pulse, x te_rb_out_now: how far its divergence is past te_rb_outlier_min, over it, x its
+# owner's law factor and relief; up to 1.6): ruled by rules made for another region.
 te_rb_outlier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
 	state_tax_capacity_mult = -0.20
