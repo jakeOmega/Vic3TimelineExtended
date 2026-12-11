@@ -155,6 +155,13 @@ eight privileges two rows since 2026-12-09 and its three liabilities one.
 | Revenue Clawback (a bloc's) | `pv_rcl` | awaiting paint: a hook pulling coins back toward a capital's seal | draws a copy of `private_actors_icons/cur_funds.dds` |
 | Conditional Grants (a bloc's) | `pv_cgr` | awaiting paint: a bank draft held down by a padlocked law book | draws a copy of `private_actors_icons/goal_law.dds` |
 | Federal Receivership (a bloc's) | `pv_rcv` | awaiting paint: a governor's chair draped with a national flag, a sealed order on the seat | draws a copy of `private_actors_icons/posture_restrained.dds` |
+| Home Rule Charter (a bloc's) | `pv_hrc` | awaiting paint: a rolled parchment charter with a regional seal of green wax, a small assembly bell beside it | draws a copy of `private_actors_icons/petition.dds` |
+| Special Economic Zone (a bloc's) | `pv_sez` | awaiting paint: a harbor crane over stacked crates behind an open customs gate with a striped barrier raised | draws a copy of `private_actors_icons/goal_market.dds` |
+| Regional Affairs Ministry (a bloc's) | `pv_min` | awaiting paint: a cabinet table's leather chair with a brass nameplate, a ministry portfolio case on the seat | draws a copy of `private_actors_icons/hold_post.dds` |
+| Reapportionment (a bloc's) | `pv_rap` | awaiting paint: a map of electoral districts with a red pencil redrawing one boundary line | draws a copy of `private_actors_icons/goal_law.dds` |
+| Appointed Governors (a bloc's) | `pv_apg` | awaiting paint: a governor's commission scroll sealed with the national crest, a quill laid across it | draws a copy of `private_actors_icons/posture_restrained.dds` |
+| Guard Federalization (a bloc's) | `pv_gfd` | awaiting paint: a state militia cap with a national cockade pinned over the regional badge | draws a copy of `private_actors_icons/ohold_arm.dds` |
+| Unfunded Mandates (a bloc's) | `pv_ufm` | awaiting paint: a stack of thick national decrees weighing down an open, nearly empty regional purse | draws a copy of `private_actors_icons/cur_funds.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Public-Office Ban | `pv_pob` | awaiting paint: a dark wooden office door with a brass nameplate, a strip of red tape sealed across it | draws a copy of `private_actors_icons/posture_restrained.dds` |

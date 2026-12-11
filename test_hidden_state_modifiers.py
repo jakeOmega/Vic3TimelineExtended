@@ -12,7 +12,7 @@ census gives it (Inequality, Primate City, Metropolis ...), which the
 Demographics subtab's Modifiers section lists. The actors' state modifiers too:
 an organization's local (te_pa_local_*) and the firms' holdings (a foundation, a
 company town, a concession, a trading post, the relief works), which the Private
-Actors state card lists, and the eight the regional blocs and Regional Diversity
+Actors state card lists, and those the regional blocs and Regional Diversity
 give a state, which the Regional Bloc tile lists. All of them are hidden from the
 rows.
 
@@ -120,13 +120,13 @@ SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES = (
 DEMOG_COUNT = "gui_state_demog_modifier_count"
 DEMOG_SECTION = "te_state_demog_modifiers"
 
-# The eight state modifiers the Regional Bloc tile lists by name (te_state_rb_tile,
+# The nine state modifiers the Regional Bloc tile lists by name (te_state_rb_tile,
 # gui/te_state_panel_widgets.gui): what the blocs and Regional Diversity do to a
 # state, each from te_rb_state_pulse, its one refresh site. The tile shows while the
 # state carries one (gui_state_rb_modifier_count) or is in a bloc.
 SHOWN_ON_THE_RB_TILE_NAMES = (
     "te_rb_dev_board", "te_rb_fiscal_compact", "te_rb_lb_rcl_states", "te_rb_member_relief",
-    "te_rb_noncompliance", "te_rb_outlier", "te_rb_pv_fis_states", "te_rb_state_guard",
+    "te_rb_noncompliance", "te_rb_outlier", "te_rb_pv_fis_states", "te_rb_pv_sez_states", "te_rb_state_guard",
 )
 RB_COUNT = "gui_state_rb_modifier_count"
 
@@ -308,7 +308,7 @@ class HiddenStateModifierTest(unittest.TestCase):
     def test_card_lists_pick_out_only_card_modifiers(self):
         # te_state_wealth_tile lists the six by name and te_state_demog_modifiers
         # the nine, each taking no space for the rest
-        # and te_state_rb_tile the eight
+        # and te_state_rb_tile the bloc modifiers
         expected = sorted([
             ("gui/te_state_panel_widgets.gui", frozenset(SHOWN_ON_A_CARD_NAMES)),
             ("gui/te_state_panel_widgets.gui", frozenset(SHOWN_ON_THE_RB_TILE_NAMES)),

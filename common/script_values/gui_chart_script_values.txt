@@ -108,7 +108,7 @@ te_tp_imports_from_current = {
 # gm_local_*, the Wealth Concentration tile's six inh_ modifiers, counted again
 # below for the tile's gate, the nine census modifiers the Demographics subtab's
 # Modifiers section lists, counted again for its "none" line, the Private Actors
-# state card's locals and firm holdings, and the Regional Bloc tile's eight, counted
+# state card's locals and firm holdings, and the Regional Bloc tile's bloc modifiers, counted
 # again for its gate), and fades the condensed
 # view's box when the state carries no
 # other: when its modifier count is not above this. A GUI can't count the
@@ -498,6 +498,10 @@ gui_state_hidden_modifier_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_rb_pv_sez_states }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_rb_state_guard }
 		add = 1
 	}
@@ -510,10 +514,10 @@ gui_state_hidden_modifier_count = {
 # REGIONAL BLOC TILE (state scope, GUI-only)
 # ============================================================================
 
-# How many of the eight state modifiers the regional blocs and Regional Diversity
+# How many of the nine state modifiers the regional blocs and Regional Diversity
 # give the state it carries (te_rb_effects.txt: te_rb_state_pulse, their one
 # refresh site). The state panel's Regional Bloc tile lists them and shows while
-# this is above 0 or the state is in a bloc, so hiding the eight from both
+# this is above 0 or the state is in a bloc, so hiding them from both
 # modifier rows never hides them from the player. test_hidden_state_modifiers.py
 # holds both to its SHOWN_ON_THE_RB_TILE_NAMES.
 # Used by: State.MakeScope.ScriptValue('gui_state_rb_modifier_count')
@@ -548,6 +552,10 @@ gui_state_rb_modifier_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_rb_pv_sez_states }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_rb_state_guard }
 		add = 1
 	}
@@ -568,7 +576,7 @@ te_rb_gui_st_in_bloc = {
 	}
 }
 
-# The Regional Bloc tile's gate: in a bloc, or carrying one of the eight.
+# The Regional Bloc tile's gate: in a bloc, or carrying one of the nine.
 # Used by: State.MakeScope.ScriptValue('gui_state_rb_tile_shown')
 gui_state_rb_tile_shown = {
 	value = gui_state_rb_modifier_count

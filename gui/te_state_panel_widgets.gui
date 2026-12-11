@@ -2378,7 +2378,7 @@ types te_state_panel_widget_types
 	### the state modifiers the blocs and Regional Diversity give it, each with
 	### its own tooltip. The tile shows while the state is in a bloc or carries
 	### any of them (gui_state_rb_tile_shown), and both modifier rows in
-	### states_panel.gui leave the same eight out
+	### states_panel.gui leave the same ones out
 	### (test_hidden_state_modifiers.py's SHOWN_ON_THE_RB_TILE_NAMES): a new
 	### bloc modifier on a state goes in this list, in the rows' filter and in
 	### gui_state_rb_modifier_count. The bloc's name is read only behind
@@ -2408,7 +2408,7 @@ types te_state_panel_widget_types
 
 			item = {
 				flowcontainer = {
-					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard')))))))))]"
+					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_sez_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard'))))))))))]"
 					spacing = 4
 					tooltip = "[TimedModifier.GetTooltip]"
 
@@ -3061,7 +3061,7 @@ types te_state_panel_widget_types
 			### bloc and what the blocs and Regional Diversity do to the state,
 			### while it is in one or carries one of their modifiers
 			### (gui_state_rb_tile_shown). Its rows: te_state_rb_tile, above.
-			### Both modifier rows leave the eight out, as this tile lists them.
+			### Both modifier rows leave them out, as this tile lists them.
 			te_state_tile = {
 				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('gui_state_rb_tile_shown'), '(CFixedPoint)0')]"
 				tooltip = "TE_STATE_RB_TT"
