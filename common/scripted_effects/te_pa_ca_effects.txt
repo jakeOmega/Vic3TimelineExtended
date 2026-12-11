@@ -291,6 +291,8 @@ te_pa_ca_row_copy = {
 	var:te_pa_row ?= {
 		# The privileges spec § 11: the grants card's fields (te_pa_gen_pv_row_copy, generated from PV_GRANTS).
 		te_pa_gen_pv_row_copy = yes
+		# The policy-stance table's Policies line (te_pa_gen_ps_row_copy, generated from POLICY_STANCES).
+		te_pa_gen_ps_row_copy = yes
 		set_variable = { name = te_pa_r_ca_type value = scope:te_pa_sync_firm.var:te_pa_ca_type }
 		# Phase 2's Regional Blocs: what the row, the page and the name read (te_rb_ca_row_copy, te_rb_effects.txt).
 		if = {

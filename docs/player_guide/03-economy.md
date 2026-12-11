@@ -1291,6 +1291,20 @@ broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
 Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
 changes nothing.
 
+**Policies in force.** Some of your government's choices outside the laws
+matter to private actors: for now, the eleven climate policies (see
+[Climate policies](15-climate.md#climate-policies)). Each actor takes a side on such a
+policy, from −2 to +2: an Environmental Movement organization supports most of
+them and opposes Aerosol Injection, and fossil-fuel firms oppose the Carbon Tax,
+Fossil-Fuel Divestment, Emission Standards and Fossil-Fuel Tariffs. Each year a
+policy is in force, each point of support earns the actor 0.25 Favor while it
+is below its resting level, and each point of opposition adds 0.05 Grievance;
+at most 4 points of each count, so the whole set weighs no more than a
+Favored or Restrained posture. Firms, organizations and regional blocs all use
+the same rule. The actor's page shows a **Policies** line whose tooltip lists
+each policy it takes a side on, and each climate policy's tooltip names the
+actors for and against it.
+
 The **What Our Firms Want** section of the Private Actors tab, under Standing
 Orders, lists each firm that wants one of these now: the law it is for, the
 legal basis it asks, the investment rights its concession lacks, the good it

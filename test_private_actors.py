@@ -440,7 +440,10 @@ class RowsTest(unittest.TestCase):
         # the privileges spec: the sync's two branches call te_pa_gen_pv_row_copy, the grants card's fields
         gen_text = (ROOT / "common/scripted_effects/te_pa_gen_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + gen_text + "}"))[0]["te_pa_gen_pv_row_copy"][1])
+        gen_parsed = p.parse_object(p.tokenize("{" + gen_text + "}"))[0]
+        bodies.append(gen_parsed["te_pa_gen_pv_row_copy"][1])
+        # the policy-stance table: called beside te_pa_gen_pv_row_copy, the Policies line's fields
+        bodies.append(gen_parsed["te_pa_gen_ps_row_copy"][1])
         # Phase 1's container host: the sync's container branch calls te_pa_ca_row_copy, a container actor's row
         ca_text = (ROOT / "common/scripted_effects/te_pa_ca_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
