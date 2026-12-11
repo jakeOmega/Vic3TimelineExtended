@@ -356,11 +356,11 @@ te_pa_org_parallel = {
 	state_bureaucracy_population_base_cost_factor_mult = 0.1
 }
 # On a movement, untimed with a stamp (§ 21.9), kept by te_pa_orgv_b_quarter and dropped by te_pa_org_suspend:
-# - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for a year (§ 10.9).
+# - te_pa_org_march: the Paramilitary's March let through, its movement's attraction for two years (§ 10.9).
 # - te_pa_org_revulsion: the revulsion after its organization killed the head of state, for two years (§ 10.10).
 te_pa_org_march = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	political_movement_pop_attraction_mult = 0.05
+	political_movement_pop_attraction_mult = 0.1
 }
 te_pa_org_revulsion = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
@@ -373,15 +373,15 @@ te_pa_org_regicide_shock = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_authority_mult = -0.2
 }
-# On the country, timed (§ 10.9): Police the Route's cost in authority for six months, and Forbid It's cost in
-# legitimacy for a year under Protected Speech.
+# On the country, timed (§ 10.9): Police the Route's cost in authority for a year, and Forbid It's cost in
+# legitimacy for two years under Protected Speech.
 te_pa_org_march_policed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_authority_cost_add = 25
+	country_authority_cost_add = 50
 }
 te_pa_org_march_forbidden = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	country_legitimacy_base_add = -3
+	country_legitimacy_base_add = -5
 }
 
 # Organizations B2 (§ 13.3's costs, D2 and D4, D5; § 10.5's Protect), violence against civilians:
