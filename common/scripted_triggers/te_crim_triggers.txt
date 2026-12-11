@@ -1,0 +1,49 @@
+﻿# Private Actors Phase 3, the Criminal Network's triggers (te_crim_effects.txt; docs/systems/mod_systems/
+# private_actors.md § Criminal Networks). Identity bar (spec § 2.3, § 4.5 item 5): nothing here or in te_crim_*
+# reads a culture or a religion.
+
+# Any scope: a container actor that is a Criminal Network (type 3).
+te_crim_is_net = {
+	te_pa_is_ca = yes
+	var:te_pa_ca_type ?= 3
+}
+
+# Country scope: the country runs the network's yearly refresh: the system is on, it may hold container actors (not an
+# uprising while its civil war runs, te_pa_ca_may_make) and it holds an incorporated state.
+te_crim_runs = {
+	te_pa_on = yes
+	te_pa_ca_may_make = yes
+	any_scope_state = { is_incorporated = yes }
+}
+
+# Country scope: the refresh's inputs have been read: a state of the country holds people from the census's walk
+# (te_dg_walk_pop) and class counts (te_dg_cls_shopkeepers, the urban share's). Until then every state's urban share
+# reads 0, so te_crim_country_month holds the first refresh back a month at a time, as the blocs' does.
+te_crim_inputs_ready = {
+	any_scope_state = {
+		has_variable = te_dg_walk_pop
+		var:te_dg_walk_pop > 0
+	}
+	any_scope_state = { has_variable = te_dg_cls_shopkeepers }
+}
+
+# Country scope: one of the country's secret police laws (vanilla's national variants with it).
+te_crim_secret_police = {
+	OR = {
+		has_law = law_type:law_secret_police
+		has_law = law_type:law_shinsengumi
+		has_law = law_type:law_third_section
+		has_law = law_type:law_okhrana
+		has_law = law_type:law_extraordinary_commission
+	}
+}
+
+# State scope, its owner's refresh: the state may be one the network works: incorporated, owned by the refreshing
+# country, with a reading this refresh and not yet picked.
+te_crim_state_open = {
+	is_incorporated = yes
+	owner ?= scope:te_crim_home
+	has_variable = te_crim_so
+	var:te_crim_so > 0
+	NOT = { has_variable = te_crim_pick }
+}

@@ -2050,6 +2050,27 @@ its states keep 10% of their tax capacity for good, a compact that never runs
 out. If you refuse, its Grievance rises by 2 and you lose 20 Favor with it.
 Federal Receivership takes a settlement back.
 
+### Criminal networks
+
+A country can hold one **criminal network**, listed among the Private Actors
+tab's Other Actors. Once a year the game weighs what crime could earn in your
+country, its Opportunity, against how hard you make it, its Enforcement.
+Opportunity comes from high tariffs and closed trade, goods you
+ban, the UN's narcotics convention, cities, unemployment, coastal states and
+states defying you under a regional bloc's Non-Compliance; bans and tariffs
+count for less where there are few cities to sell in. Enforcement comes from
+your Policing and Internal Security laws, Judicial Independence and how much
+you fund the police. A network forms after Opportunity has led by 12 or more
+for two years running, and dissolves after Enforcement has led for three.
+
+A network operates in up to five of your states, those with the most people,
+towns and unemployment, and is named after its seat and what it lives off: a
+Smuggling Ring where tariffs and coasts lead, a Syndicate where cities and
+unemployment do, a Cartel where bans do. Its page shows why it exists,
+each term on hover, and where it operates. For now a network only forms and
+shows; it does nothing to your country yet. The lasting cures are structural:
+lift a ban, lower high tariffs, or invest in policing and the courts.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

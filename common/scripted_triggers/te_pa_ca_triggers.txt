@@ -13,6 +13,8 @@ te_pa_ca_hosted = {
 		}
 		# Phase 2's Regional Blocs (te_rb_effects.txt): always hosted; the refresh makes and ends them.
 		var:te_pa_ca_type ?= 2
+		# Phase 3's Criminal Network (te_crim_effects.txt): always hosted; the refresh makes and ends it.
+		var:te_pa_ca_type ?= 3
 	}
 }
 

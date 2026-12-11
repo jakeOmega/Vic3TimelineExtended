@@ -213,6 +213,8 @@ te_pa_monthly = {
 		# Phase 2's Regional Blocs (te_rb_effects.txt): the country's yearly refresh, which makes and ends its blocs,
 		# before the container actors' month runs their turns.
 		te_rb_country_month = yes
+		# Phase 3's Criminal Network (te_crim_effects.txt): the country's yearly refresh, which makes and ends it.
+		te_crim_country_month = yes
 		te_pa_ca_monthly = yes
 		if = {
 			limit = { NOT = { has_variable = te_pa_q_in } }

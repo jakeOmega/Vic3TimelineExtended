@@ -34,14 +34,15 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
-         "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants"}
+         "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings",
+         "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 # The focus key: the actor's seat's name (a row's te_pa_r_seat), and on a ledger line the seat it stored
 # (te_pa_l_ca_key). Not its name through custom loc: there every bloc's key came out the same (2026-12-10). Not the
 # seat's GetIDString: from a variable the state is const, and the engine refused it at load (2026-12-11).
-FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting )"
-FOCUS_LINE = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetNameNoFormatting )"
+FOCUS = "Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting )"
+FOCUS_LINE = "Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetNameNoFormatting )"
 # What no container type and no container text may read: a company or a political movement (the actor has neither),
 # an owner (a container has none: its country is its parent), the player (the page shows the shown country), and a
 # culture or religion (the spec's identity bar, § 2.3).
@@ -94,7 +95,8 @@ class ContainerGuiTest(unittest.TestCase):
                       gui_type("te_pa_ca_actor_list"))
         # every list a container type draws from is the container rows', the ledger's or a bloc row's states
         lists = set(re.findall(r"GetList\('(\w+)'\)", self.ca_bare))
-        self.assertEqual(lists, {"te_pa_ca_rows", "te_pa_ledger_view", "te_pa_r_rb_states", "te_pa_r_rb_swings"})
+        self.assertEqual(lists, {"te_pa_ca_rows", "te_pa_ledger_view", "te_pa_r_rb_states", "te_pa_r_rb_swings",
+                                 "te_pa_r_crim_states"})
 
     def test_the_tab_mounts_it_after_the_movement_actors(self):
         body = gui_type("te_pa_tab_body")
@@ -190,6 +192,11 @@ class ContainerGuiTest(unittest.TestCase):
         rb = (ROOT / "common" / "scripted_effects" / "te_rb_effects.txt").read_text(encoding="utf-8-sig")
         rb_copy = _no_comments(txt_block(rb, "te_rb_ca_row_copy"))
         written |= set(re.findall(r"\bTO = (te_pa_r_\w+)", rb_copy)) | set(re.findall(r"name = (te_pa_r_\w+)", rb_copy))
+        # Phase 3's Criminal Networks: their branch (te_crim_ca_row_copy, te_crim_effects.txt)
+        self.assertIn("te_crim_ca_row_copy = yes", copy)
+        crim = (ROOT / "common" / "scripted_effects" / "te_crim_effects.txt").read_text(encoding="utf-8-sig")
+        crim_copy = _no_comments(txt_block(crim, "te_crim_ca_row_copy"))
+        written |= set(re.findall(r"\bTO = (te_pa_r_\w+)", crim_copy)) | set(re.findall(r"name = (te_pa_r_\w+)", crim_copy))
         self.assertIn("te_pa_r_fv_rest", written)
         written.add("te_pa_r_firm")
         self.assertGreater(len(written), 25)
@@ -278,14 +285,16 @@ class ContainerGuiTest(unittest.TestCase):
                 self.assertIn(key, self.loc)
                 # it is picked through ScriptContainer.GetCustom on a datamodel item, which sees only that item's
                 # context (gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When Called
-                # Directly on It"): plain text, a Regional Bloc's anchor, faith or people read from the ScriptContainer
-                # alone, or one of the name's parts picked on the ScriptContainer itself
+                # Directly on It"): plain text, a Regional Bloc's anchor, faith or people or a Criminal Network's seat
+                # read from the ScriptContainer alone, or one of the name's parts picked on the ScriptContainer itself
                 for ref in re.findall(r"\[([^\]]*)\]", self.loc[key]):
                     self.assertRegex(ref, r"^(ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_anchor'\)"
                                           r"\.GetState\.GetName"
+                                          r"|ScriptContainer\.MakeScope\.Var\('te_(pa_r_seat|pa_l_ca_key|pa_seat)'\)"
+                                          r"\.GetState\.GetName"
                                           r"|ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_nm_s'\)"
                                           r"\.Get(Religion|Culture)\.GetNameNoFormatting"
-                                          r"|ScriptContainer\.GetCustom\('te_rb_nm_(desc|unit|body)'\))$")
+                                          r"|ScriptContainer\.GetCustom\('te_(rb_nm_(desc|unit|body)|crim_kind_name)'\))$")
         for name in ("te_pa_ca_row", "te_pa_ca_switch_row", "te_pa_ca_page_header"):
             with self.subTest(type=name):
                 self.assertIn("ScriptContainer.GetCustom('te_pa_ca_name')", gui_type(name))
