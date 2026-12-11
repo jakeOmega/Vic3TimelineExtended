@@ -2025,6 +2025,27 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# 104. Illicit Activity (Private Actors Phase 3, step 3c; spec § 4's map): each state a country's criminal network
+		# works, plum by its rackets' strength (te_jmap_crim_factor, pale at none, full at 50); a state a task force has
+		# located stripes orange (map_color_second). Reads only the state's marks, set monthly by te_crim_state_pulse, so
+		# its Bought Officials never show. Every other state te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+				has_variable = te_crim_rk_m
+			}
+			lerp = {
+				min_color = "te_jmap_crim_pale"
+				max_color = "te_jmap_crim"
+				factor = te_jmap_crim_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -2968,7 +2989,8 @@ je_te_map_room = {
 	# bombers' orange on a coast both legs reach (2026-11-26). 93, One Firm: the full color of the second kind a state
 	# holds (te_jmap_fp_second), over the first's (2026-12-07). 94, Regional Blocs: white on a bloc's anchor. 102,
 	# Organizations' Locals: the other kind's color where a state holds both (2026-12-11). 103, Bloc Status: the second
-	# status's color (te_jmap_rbs_second, 2026-12-11). No other map stripes, and a state no branch takes has none
+	# status's color (te_jmap_rbs_second, 2026-12-11). 104, Illicit Activity: orange on a state a task force has
+	# located (2026-12-11). No other map stripes, and a state no branch takes has none
 	# (Trade Capacity striped its Trade Centers while it painted the owner's trade, until 2026-11-11). A state outside
 	# the Map Room's area has none either (te_jmap_in_area, in every branch: a first branch of its own would have to
 	# name a color to stripe with). Under the Color option's Greyscale (2026-11-14) a fitted map stripes every state
@@ -3110,6 +3132,15 @@ je_te_map_room = {
 				te_jmap_rbs_second = 5
 			}
 			value = "te_jmap_rbs_sez"
+		}
+		# 104. Illicit Activity: a state a task force has located, orange.
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+				te_jmap_in_area = yes
+				has_variable = te_crim_loc_m
+			}
+			value = "te_jmap_crim_located"
 		}
 		else_if = {
 			limit = {
@@ -4383,6 +4414,41 @@ je_te_map_room = {
 				te_jmap_selector = 103
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_rb_none
+		}
+		# 104. Illicit Activity: the state, its rackets and their cut to its taxes, then its turf war and smuggling where
+		# it carries them, its seat, and whether a task force has located it.
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+				has_variable = te_crim_rk_m
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_crim
+			custom_tooltip_no_bullet = te_jmap_tt_crim_tax
+			if = {
+				limit = { te_jmap_crim_turf_pct >= 0.5 }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_turf
+			}
+			if = {
+				limit = { te_jmap_crim_smuggling_pct >= 0.5 }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_smuggling
+			}
+			if = {
+				limit = { has_variable = te_crim_seat_m }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_seat
+			}
+			if = {
+				limit = { has_variable = te_crim_loc_m }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_located
+			}
+			else = {
+				custom_tooltip_no_bullet = te_jmap_tt_crim_unlocated
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_crim_none
 		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {

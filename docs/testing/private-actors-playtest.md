@@ -6403,15 +6403,32 @@ guesses until an observer run.
 1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
       next quarter.
 
-### The colonial hooks, step 2 (items 1185 to 1187; 2026-12-11)
+### Phase 3 step 3b: the network's own moves and its rare events (items 1185 to 1190; 2026-12-11)
 
-1185. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
+1185. **The verbs.** Over ten years with a network, its ledger shows a line a year for its aim: "smuggles in a surge of
+      contraband" (Expand the Market), "skims money from firms in its states" (Extort and Infiltrate). Bribes and
+      laundering write no line the player sees; the debug ledger (or the AI probe's secret count) shows 879 and 881.
+1186. **Skim Firms.** A firm headquartered in one of the network's states loses about 2% of its Funds in the year the
+      network skims, and its Funds tally counts it as other spending; a firm elsewhere loses nothing.
+1187. **Intimidate.** With a task force open on an Organized network at Heat 40 or more, the ledger reads "intimidates
+      the task force's investigators" and the task force's months left drop by 6.
+1188. **A Judge Killed.** With `set_variable` on an Armed, Located network (Heat 60, Enforcers), at its next turn the
+      ledger reads "murders a judge", the Criminal Task Force modifier is gone, and te_crim.3 opens a day later with
+      its picture. Reopen: a new task force opens and Court Under Guard is on the country. Let it rest: Cowed Courts.
+1189. **The Ring Exposed and Power Vacuum.** `event te_crim.2` and `event te_crim.1` on a country with a network: both
+      pictures show, the seat's name reads in Power Vacuum, and each option's tooltip gives its figures. Burying the
+      report hides the Bought Officials again and the search reads 0 of 100.
+1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
+
+### The colonial hooks, step 2 (items 1191 to 1193; 2026-12-11)
+
+1191. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
       Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
       Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
       otherwise, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
-1186. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
+1192. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
       Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
-      Investment at +0.67 a level. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
+      Investment at +0.67 at level 1. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
       and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
-1187. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
-      Garrison stance turns from −1 to +1 a level / 3 within a quarter.
+1193. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
+      Garrison stance turns from negative to positive (±1 × level / 3) within a quarter.

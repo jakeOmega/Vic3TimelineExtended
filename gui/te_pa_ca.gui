@@ -509,6 +509,14 @@ types te_pa_ca_types
 
 				te_jmap_rb_map_button = {}
 			}
+			### A Criminal Network's states on the Map Room's Illicit Activity map (te_map_widgets.gui; step 3c).
+			widget = {
+				size = { 29 29 }
+				parentanchor = right|vcenter
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+
+				te_jmap_crim_map_button = {}
+			}
 		}
 		te_pa_line = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"

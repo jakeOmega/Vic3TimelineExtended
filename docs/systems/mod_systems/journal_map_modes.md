@@ -37,7 +37,8 @@ as a value for the first time, each with a once-a-game self-check, and a count o
 sub, and by ICBM") adds Nuclear Reach (§ The Map Room, "The twentieth pass's one"). The twenty-first (2026-12-11, the
 owner's picks from the proposal of that day) adds nine: Local Climate's Building and Farming Harshness and Extreme
 Heat, the climate's change since 1836 to farms and to comfort, in a new Climate group, and four Private Actors and
-Cultural Friction maps in Politics (§ The Map Room, "The twenty-first pass's nine").
+Cultural Friction maps in Politics (§ The Map Room, "The twenty-first pass's nine"). The twenty-second (2026-12-11, step 3c of the criminal
+networks plan) adds Illicit Activity in Politics (§ The Map Room, "The twenty-second pass's one").
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -399,8 +400,16 @@ entry, in no country's journal.
   `test_journal_map_modes.py` holds it to. 103 **Bloc Status**, what a state's regional bloc puts on it, from the marks
   `te_rb_state_pulse` sets monthly: Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy and a Special
   Economic Zone, the first flat and the second striped, a member with none pale blue; Regional Blocs keeps its own map
-  and its anchor stripes. Illicit Activity waits for criminal networks' second step. Unverified (play-test check 40):
-  the nine maps' look and their hovers.
+  and its anchor stripes. Unverified (play-test check 40): the nine maps' look and their hovers.
+- **The twenty-second pass's one** (2026-12-11, Private Actors Phase 3 step 3c; the subnational spec's map, its name
+  and its rule that the map never shows what the state doesn't know). 104 **Illicit Activity**, in Politics beside
+  Locals, gated on `te_pa_on`: each state a country's criminal network works, plum by its rackets (`te_crim_rk_m` × 100,
+  fixed, full at 50: `te_jmap_crim_factor`), striped orange where a task force has located the network
+  (`te_crim_loc_m`). It reads only the marks `te_crim_state_pulse` sets monthly on a worked state (`te_crim_rk_m`,
+  `te_crim_tf_m`, `te_crim_pl_m`, `te_crim_seat_m`, `te_crim_loc_m`), so the network's Bought Officials never show,
+  whoever looks. The hover gives the rackets and their cut to tax capacity, the turf war and smuggling where the state
+  carries them, the seat, and Located or Unlocated. The network's page has a map button (`te_jmap_crim_map_button`)
+  that opens it. Unverified (play-test check 41): its look and its hover.
 - **Picks are scripted GUIs on a page widget, not scripted buttons.** The engine locks a scripted button for a country
   not involved in its entry ("Countries that are not involved in the Journal Entry may not take this action"), and
   nobody is involved in the Map Room. So `te_jmap_pick_<map>_sgui`

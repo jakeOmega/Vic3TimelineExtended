@@ -2099,7 +2099,8 @@ A network operates in up to five of your states, those with the most people,
 towns and unemployment, and is named after its seat and what it lives off: a
 Smuggling Ring where tariffs and coasts lead, a Syndicate where cities and
 unemployment do, a Cartel where bans do. Its page shows why it exists,
-each term on hover, and where it operates. The lasting cures are structural:
+each term on hover, and where it operates, and its map button opens the Map
+Room's Illicit Activity map. The lasting cures are structural:
 lift a ban, lower high tariffs, or invest in policing and the courts.
 
 A network spends its income on four holdings, each up to a ceiling that
@@ -2133,6 +2134,17 @@ for its Bought Officials. Exposure rises with a Ministry of Intelligence, weak
 privacy rights, a secret police, an open task force and its Heat. Open
 government speeds the search. Punishing criminal justice also raises
 Opportunity a little, since prisons recruit, while rehabilitation lowers it.
+
+Each year the network also acts on its aim. Expanding its market, it smuggles in
+a surge of contraband for extra income and Heat. Capturing enforcement, it
+quietly buys more officials. Extorting, it skims 2% of the funds of every firm
+headquartered in its states. Lying low, it launders its takings into
+Connections and cools its Heat. An Organized network at high Heat intimidates a
+task force's investigators and cuts six months off it. An Armed one at higher
+Heat may murder the judge on its case, ending the task force. Three rare events
+follow its worst moments: a power vacuum after a raid breaks it, a report
+naming its bought officials once they are found, and the murdered judge. Each
+asks you to pay now or let it cost you later.
 
 ## Tariffs for all goods at once
 
