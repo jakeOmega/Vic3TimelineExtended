@@ -6,7 +6,9 @@
 #                             day per state across the year)
 #   on_monthly_pulse_state    the first application, on a state with no
 #                             te_climate_warming_applied yet (a new game's first month, a
-#                             save from before Harshness, a newly colonized state), and the
+#                             save from before Harshness, a newly colonized state, or one
+#                             from before the Map Room's change-since-1836 stores,
+#                             te_climate_farm_change, 2026-12-11), and the
 #                             catch-up, on a state whose felt warming has moved
 #                             te_climate_refresh_step since its last refresh (a termination
 #                             shock, a debug jump; plan 2026-12-09 D5)
@@ -45,6 +47,7 @@ local_climate_first_on_action = {
 	trigger = {
 		OR = {
 			NOT = { has_variable = te_climate_warming_applied }
+			NOT = { has_variable = te_climate_farm_change }
 			te_climate_warming_drift >= te_climate_refresh_step
 		}
 	}

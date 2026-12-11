@@ -221,3 +221,31 @@ te_fric_show_surprise = {
 		divide = te_fric_surprise_scale
 	}
 }
+
+# State scope, the Map Room's Cultural Distance (te_journal_maps.txt, 101; 2026-12-11): the state's weighted people of no
+# primary culture over its people at its last reading (te_fr_w over te_fr_p), 0 to 1, and their mean acceptance, 0 to
+# 100 (te_fr_a over te_fr_w); 0 where the walk hasn't read the state (te_fric_state_read). Friction's own file, so the
+# map reads no te_fr_ variable (the identity bar, test_cultural_friction.py).
+te_fric_state_share = {
+	value = 0
+	if = {
+		limit = { te_fric_state_read = yes }
+		value = var:te_fr_w
+		divide = {
+			value = var:te_fr_p
+			min = 1
+		}
+	}
+}
+te_fric_state_acc = {
+	value = 0
+	if = {
+		limit = {
+			te_fric_state_read = yes
+			has_variable = te_fr_a
+			var:te_fr_w > 0
+		}
+		value = var:te_fr_a
+		divide = var:te_fr_w
+	}
+}

@@ -74,6 +74,38 @@ te_update_local_climate_modifier = {
 			}
 		}
 	}
+	# The Map Room's two change maps (2026-12-11; docs/systems/mod_systems/journal_map_modes.md). 1836's comfort before
+	# relief is the region's for good (te_climate_comfort_raw_1836, generated from the calibration model at a felt
+	# anomaly of 0), so a state reads its chain once. Farming Change is what the change since 1836 does to farm output,
+	# percent (a cost above 0, a gain below): the frost part now against 1836's (te_climate_farm_cold_1836), plus the heat
+	# warming has added, from the heat stress just stored (it is measured against 1836 already). Scarce water is left
+	# out, since warming doesn't move it, and so is relief, since technology isn't the climate.
+	if = {
+		limit = { NOT = { has_variable = te_climate_comfort_1836 } }
+		set_variable = { name = te_climate_comfort_1836 value = te_climate_comfort_raw_1836 }
+	}
+	set_variable = {
+		name = te_climate_comfort_change
+		value = {
+			value = var:te_climate_base_penalty
+			subtract = var:te_climate_comfort_1836
+		}
+	}
+	set_variable = {
+		name = te_climate_farm_change
+		value = {
+			value = 0
+			if = {
+				limit = { te_climate_has_record > 0 }
+				add = te_climate_farm_cold
+				subtract = te_climate_farm_cold_1836
+				add = {
+					value = var:te_climate_stress_applied
+					multiply = te_climate_stress_farm_per_point
+				}
+			}
+		}
+	}
 	# The felt anomaly this refresh read: the monthly pass refreshes again once it moves te_climate_refresh_step.
 	set_variable = { name = te_climate_warming_applied value = temperature_anomaly_display }
 	if = {

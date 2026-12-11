@@ -489,6 +489,27 @@ te_climate_farm_cold = {
 	multiply = te_climate_farm_cold_per_degree
 	max = te_climate_farm_cold_max
 }
+# The Map Room's Farming Change (2026-12-11): the coldest month's mean, the frost and the farm output frost took in
+# 1836, at a felt anomaly of 0 (the record holds at te_climate_normals_warming, so 1836 ran that much colder, amplified
+# by latitude, as te_climate_winter_eff reads it). No relief in any of them: no technology lengthens a growing season.
+te_climate_winter_1836 = {
+	value = 0
+	subtract = te_climate_normals_warming
+	multiply = te_climate_amplification
+	add = te_climate_winter_mean
+}
+te_climate_frost_1836 = {
+	value = 0
+	subtract = te_climate_winter_1836
+	min = 0
+}
+te_climate_farm_cold_1836 = {
+	value = te_climate_frost_1836
+	subtract = te_climate_farm_cold_knee
+	min = 0
+	multiply = te_climate_farm_cold_per_degree
+	max = te_climate_farm_cold_max
+}
 # D2: farm output scarce water takes, after a share of water relief.
 te_climate_farm_dry = {
 	value = te_climate_relief_water
