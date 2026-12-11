@@ -40,32 +40,47 @@ te_rb_prof_spread_floor = 0.03
 # the profile distance is held to this
 te_rb_prof_dist_max = 4
 
-# the state's share of the anchor's culture is at least cult_major_share
+# a state's heritage pull for its culture, in full where its kin share of the bloc's culture is cult_major_share
 te_rb_cult_major = 15
 
-# the plurality's stand-in
+# the plurality's stand-in; less pulls in proportion
 te_rb_cult_major_share = 0.4
 
-# the share is at least cult_minor_share (a sizable minority)
-te_rb_cult_minor = 8
-
-# a sizable minority
-te_rb_cult_minor_share = 0.2
-
-# the state's share of the bloc's faith is at least rel_major_share
+# a state's heritage pull for its faith, in full where its kin share of the bloc's faith is rel_major_share
 te_rb_rel_major = 8
 
-# the plurality's stand-in
+# the plurality's stand-in; less pulls in proportion
 te_rb_rel_major_share = 0.4
 
-# the share is at least rel_minor_share (a sizable minority)
-te_rb_rel_minor = 4
-
-# a sizable minority
+# a bloc's faith is held by this share of its people or more
 te_rb_rel_minor_share = 0.2
 
 # a religion of the anchor's is weighed for the bloc's faith from this share of its people
 te_rb_rel_cand_share = 0.05
+
+# two cultures that share a heritage trait are this alike
+te_rb_kin_heritage = 0.15
+
+# else a heritage trait group
+te_rb_kin_heritage_group = 0
+
+# and a language trait
+te_rb_kin_language = 0.15
+
+# else a language trait group
+te_rb_kin_language_group = 0.05
+
+# and a tradition
+te_rb_kin_tradition = 0.05
+
+# two different cultures or faiths are at most this alike
+te_rb_kin_max = 0.35
+
+# two faiths that share a heritage trait are this alike (Catholic and Protestant)
+te_rb_kin_rel_heritage = 0.25
+
+# else a heritage trait group (the Abrahamic faiths)
+te_rb_kin_rel_heritage_group = 0
 
 # a member's bonus for staying in its bloc
 te_rb_stick = 10

@@ -119,7 +119,7 @@ class EntryTest(unittest.TestCase):
             step = do or call
             if not order or order[-1] != step:
                 order.append(step)
-        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
+        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
                                  "te_rb_seed_historic", "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
                                  "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_store",
@@ -149,10 +149,12 @@ class IdentityTest(unittest.TestCase):
                # player transparency, not a mechanic); test_rb_politics.HeritageTest holds it to the page
                "te_rb_pol_heritage", "te_rb_hr_cu_people", "te_rb_hr_rel_people",
                # faith in heritage (owner, 2026-12-11): the bloc's faith, picked by a generic share
-               "te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people"}
+               "te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people",
+               # kinship (owner, 2026-12-11): how alike cultures and faiths are, from the traits they share
+               "te_rb_rel_list", "te_rb_kin_culture", "te_rb_kin_faith", "te_rb_kc_share", "te_rb_kr_share"}
     # the mod's own names (te_rb_religion, the stored faith; te_rb_profile_religion, a call) are not reads
     OWN = re.compile(r"\bte_rb_\w*religion\w*")
-    READS = re.compile(r"\b(culture_percent_state|\w*_scope_culture|has_culture\w*|\w*religion\w*|"
+    READS = re.compile(r"\b(culture_percent_state|\w*_scope_culture|has_culture\w*|\w*religion\w*|shares_\w+|"
                        r"culture\s*=\s*cu:|cu:\w+|rel:\w+)\b")
 
     def test_culture_is_read_only_where_the_bar_allows(self):

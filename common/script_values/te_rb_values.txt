@@ -321,3 +321,11 @@ te_rb_rl_c_people = {
 	value = "religion_percent_state(scope:te_rb_rl_c)"
 	multiply = state_population
 }
+
+# State scope (scope:te_rb_ks): its share of a culture or faith weighed for its heritage (te_rb_aff_culture).
+te_rb_kc_share = {
+	value = "culture_percent_state(scope:te_rb_kc)"
+}
+te_rb_kr_share = {
+	value = "religion_percent_state(scope:te_rb_kr)"
+}

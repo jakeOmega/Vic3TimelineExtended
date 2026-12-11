@@ -101,5 +101,29 @@ class FaithTest(unittest.TestCase):
         self.assertTrue(all(r.get("religions") for r in snap.values()))
 
 
+
+class KinTest(unittest.TestCase):
+    """Heritage weighs how alike cultures and faiths are, from their traits alone (owner, 2026-12-11)."""
+
+    def test_the_same_is_whole(self):
+        self.assertEqual(model.kin("cultures", "mashriqi", "mashriqi"), 1.0)
+
+    def test_kin_cultures_count_in_part(self):
+        w = rb_weights.value
+        # one heritage and one language trait in common
+        self.assertAlmostEqual(model.kin("cultures", "north_german", "south_german"),
+                               min(w("kin_heritage") + w("kin_language"), w("kin_max")))
+        self.assertLess(model.kin("cultures", "north_german", "south_german"), 1.0)
+
+    def test_unlike_cultures_count_for_little(self):
+        self.assertLess(model.kin("cultures", "turkish", "mashriqi"),
+                        model.kin("cultures", "north_german", "south_german"))
+
+    def test_sister_faiths_count_in_part(self):
+        self.assertAlmostEqual(model.kin("religions", "catholic", "protestant"), rb_weights.value("kin_rel_heritage"))
+        self.assertAlmostEqual(model.kin("religions", "sunni", "shiite"), rb_weights.value("kin_rel_heritage"))
+        self.assertLess(model.kin("religions", "sunni", "orthodox"), model.kin("religions", "sunni", "shiite"))
+
+
 if __name__ == "__main__":
     unittest.main()
