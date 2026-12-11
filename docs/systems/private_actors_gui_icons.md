@@ -69,7 +69,7 @@ two on the expanded chip and the card, as the overview box's `icons` block once 
 
 | Mark | Where | Size | Key or texture |
 |---|---|---|---|
-| A petition under way | the roster's row (`te_pa_firm_row`), the expanded row and the window's list (`te_pa_actor_switch_row`), beside the firm whose petition runs | 18 px | `petition` (a rolled parchment petition with a red ribbon and a red wax seal), in place of `alert_icons/can_establish_company.dds` |
+| A petition under way | the roster's row (`te_pa_firm_row`), the expanded row and the window's list (`te_pa_actor_switch_row`), beside the firm whose petition runs; an organization's tab row (`te_pa_ma_row`) and list row (`te_pa_ma_switch_row`), beside the organization whose petition runs | 18 px | `petition` (a rolled parchment petition with a red ribbon and a red wax seal), in place of `alert_icons/can_establish_company.dds` |
 | The goal held | `te_pa_goal_held_icon`, the page's goal list | 20 px | vanilla's `generic_icons/green_checkmark.dds`: the tick says "this one", as everywhere in vanilla |
 | Reach's largest part | `te_pa_page_power`, the `bar_flag` block of each of Reach's three part rows | 18 px | vanilla's `generic_icons/green_checkmark.dds`, the goal list's "the one that counts", in place of `trend_up.dds`, which says rising (rule 5) |
 
