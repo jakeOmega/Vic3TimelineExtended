@@ -6238,24 +6238,52 @@ which reads class shares from building levels; the census may read the states di
 1140. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
       spending a week, matching the Budget panel's State tab for that state.
 
-### Phase 3 step 1: Criminal Networks form and show (items 1141 to 1146; 2026-12-11)
+### Actor modifiers off the state's modifier icons (items 1141 to 1146; 2026-12-11)
+
+The owner, 2026-12-11: the regional blocs' and the private actors' state modifiers are shown in the state's panels, so
+the state's modifier icons should leave them out. Both icon rows in `states_panel.gui` now hide an organization's local
+and the firms' holdings the state card lists (a foundation, a company town, a concession, a trading post, the relief
+works) and the bloc and Regional Diversity modifiers, which a new Regional Bloc tile on the Overview lists
+(`test_hidden_state_modifiers.py`). A firm holding is matched by the one name its state's type variable picks,
+`Localize(Concatenate('te_pa_mn_<family>_', ToString_int32(...)))`: `ToString_int32` is new to the mod, and if it
+doesn't render the number the holding simply stays among the icons (no log line expected).
+
+1141. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
+      town (or a foreign firm's concession), the modifier icons over the state's picture and the condensed view's box
+      no longer show it, while the Firms card at the foot of the Overview lists it; hovering the state's education
+      access or throughput still names it. A trading post on a colony state and a firm's relief works likewise.
+1142. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
+      icons and the state card's local line shows it.
+1143. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
+      tile in the right column: "In the regional bloc seated in New York" (or its seat), then the bloc modifiers the state
+      carries (Development Board, State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic
+      Zone, a Revenue Clawback, Member Relief), each with its icon and its own hover; none of them is among the icons. A state of high divergence in no
+      bloc shows the tile with "In no bloc" and its outlier modifier.
+1144. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
+      an organization's strike or sabotage mark (te_pa_org_*, which no card lists and which keep their time left),
+      strikebreaking (te_pa_strikebreak).
+1145. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
+      `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
+1146. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
+
+### Phase 3 step 1: Criminal Networks form and show (items 1147 to 1152; 2026-12-11)
 
 Plan `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md` step 1 (`private_actors.md` § Criminal Networks): a
 network forms from Opportunity against Enforcement and shows, with no effects yet. Sizes are first guesses until an
 observer run.
 
-1141. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
+1147. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
       policing and real cities (the Canton System, Sakoku, Mercantilism) form one, most as Smuggling Rings; countries
       under Free Trade with Dedicated Police do not; most of the world holds none. Report the countries that hold one
       in 1840 with their kind, and the `crim_terms` line.
-1142. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
+1148. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
       `debug.log`; no `te_crim_` line in `error.log`.
-1143. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
+1149. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
       operates in; Why It Exists gives Opportunity, Enforcement and the net, each term on hover, and the net's hover
       the forming and dissolving rule with real numbers (not 0); Where It Operates lists its states, the seat first.
-1144. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
+1150. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
       bloc's row opens the bloc's page and the network's row the network's, never the same page for both.
-1145. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
+1151. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
       863) by name; after it dissolves (861) its old lines still name it.
-1146. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
+1152. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
       Enforcement leads and the network dissolves (861).
