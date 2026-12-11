@@ -354,8 +354,9 @@ class LedgerTest(unittest.TestCase):
         # 2026-12-11 take 764-780 from c1's room, their buttons in te_rb_sguis.txt too; 860-999 kept for Phase 3
         for n, files in used.items():
             if n >= 860:
-                # Phase 3's Criminal Networks: step 1's 860-863, in te_crim_effects.txt; 864-999 kept
-                self.assertLess(n, 864, n)
+                # Phase 3's Criminal Networks: step 1's 860-863 and step 2's 864-871, in te_crim_effects.txt;
+                # 872-999 kept
+                self.assertLess(n, 872, n)
                 self.assertEqual(files, {"te_crim_effects.txt"}, n)
             elif n >= 720:
                 self.assertLessEqual(files, {"te_rb_effects.txt", "te_rb_sguis.txt"}, n)

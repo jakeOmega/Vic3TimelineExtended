@@ -2508,6 +2508,7 @@ te_pa_teardown = {
 	te_pa_ca_teardown = yes
 	# Regional Blocs slice b: the unitary drag and the give-back the grants' sum reads (te_rb_effects.txt).
 	te_rb_teardown = yes
+	te_crim_teardown = yes
 	remove_variable = te_pa_q_in
 }
 

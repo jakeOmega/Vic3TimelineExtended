@@ -1947,6 +1947,38 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_863
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 864 }
+		localization_key = te_pa_ledger_verb_864
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 865 }
+		localization_key = te_pa_ledger_verb_865
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 866 }
+		localization_key = te_pa_ledger_verb_866
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 867 }
+		localization_key = te_pa_ledger_verb_867
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 868 }
+		localization_key = te_pa_ledger_verb_868
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 869 }
+		localization_key = te_pa_ledger_verb_869
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 870 }
+		localization_key = te_pa_ledger_verb_870
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 871 }
+		localization_key = te_pa_ledger_verb_871
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }
@@ -4803,6 +4835,10 @@ te_pa_k_head = {
 		localization_key = te_pa_k_head_local
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_head_crim
+	}
+	text = {
 		trigger = {
 			var:te_pa_k_kind ?= 6
 			NOT = { has_variable = te_pa_k_firm }
@@ -4833,6 +4869,10 @@ te_pa_k_head_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_head_local_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_head_crim_tt
 	}
 	text = {
 		trigger = {
@@ -4895,6 +4935,10 @@ te_pa_k_name = {
 		localization_key = te_pa_lc_word
 	}
 	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_name_crim
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -4930,6 +4974,10 @@ te_pa_k_line_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_local_tt
+	}
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_k_crim_tt
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -4980,6 +5028,11 @@ te_pa_k_v1_label = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_l_lc_radicals
 	}
+	# Criminal Networks step 2: a network's rackets show their figures in the line's hover, not as V1
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_empty
+	}
 	text = {
 		localization_key = te_pa_empty
 	}
@@ -5023,6 +5076,11 @@ te_pa_k_v1_hover = {
 	text = {
 		trigger = { var:te_pa_k_kind ?= 9 }
 		localization_key = te_pa_k_lc_radicals_tt
+	}
+	# Criminal Networks step 2: a network's rackets show their figures in the line's hover, not as V1
+	text = {
+		trigger = { var:te_pa_k_kind ?= 10 }
+		localization_key = te_pa_empty
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -7185,6 +7243,50 @@ te_crim_kind_name = {
 	}
 	text = {
 		localization_key = te_crim_kind_2
+	}
+}
+
+# A Criminal Network's stage by its row's te_pa_r_crim_stage (step 2; te_pa_ca_page_crim_ring).
+te_crim_stage_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_crim_stage ?= 1 }
+		localization_key = te_crim_stage_1
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_stage ?= 2 }
+		localization_key = te_crim_stage_2
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_stage ?= 3 }
+		localization_key = te_crim_stage_3
+	}
+}
+
+# A Criminal Network's aim by its row's te_pa_r_crim_aim (step 2; te_pa_ca_page_crim_ring).
+te_crim_aim_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 1 }
+		localization_key = te_crim_aim_1
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 2 }
+		localization_key = te_crim_aim_2
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 3 }
+		localization_key = te_crim_aim_3
+	}
+	text = {
+		trigger = { var:te_pa_r_crim_aim ?= 4 }
+		localization_key = te_crim_aim_4
+	}
+	# before its first turn
+	text = {
+		localization_key = te_crim_aim_0
 	}
 }
 # The Year in Brief (te_pa_brief_effects.txt): an entry's line by its kind's table code (te_pa_br_k), its leader's

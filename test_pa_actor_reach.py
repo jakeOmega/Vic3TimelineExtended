@@ -290,6 +290,10 @@ CA_ALLOW = {
     ("databound", "te_crim_income_year", "var:te_crim_opp_n"):
         "Read behind has_variable = te_crim_opp_n, written by its country's te_crim_store each refresh; at the making "
         "(te_pa_ca_make's starting Funds, before the store) it is unset and the income reads 0.",
+    ("databound", "te_crim_v_enf", "var:te_crim_enf_n"):
+        "Step 2's aim and ceilings read the network's Enforcement through te_crim_v_enf, which reads it behind "
+        "has_variable (0 while unset); its country's te_crim_store writes it each refresh, before the network's first "
+        "turn or quarter.",
     ("databound", "te_pa_ca_seat", "var:te_crim_seat"):
         "Read only for type 3 and behind var:te_crim_seat ?= { has_variable = te_crim_in }, written by its country's "
         "te_crim_seat_check; at the making it is unset and the seat falls back to the capital until the store.",

@@ -47,3 +47,10 @@ te_crim_state_open = {
 	var:te_crim_so > 0
 	NOT = { has_variable = te_crim_pick }
 }
+
+# Step 2: a network's holdings for the strength module's te_pa_st_hidden. Only its Bought Officials are secret, until
+# exposed (te_crim_cbo_known, step 3's exposure); their upkeep and points are paid as a secret spend.
+te_pa_st_hidden_crk = { always = no }
+te_pa_st_hidden_cpl = { always = no }
+te_pa_st_hidden_cen = { always = no }
+te_pa_st_hidden_cbo = { NOT = { var:te_crim_cbo_known ?= 1 } }
