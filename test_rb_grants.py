@@ -199,3 +199,64 @@ class EntitledTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# Eight a side (2026-12-11, docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md): three privileges and four
+# liabilities more, their codes in the bloc's room of 764 to 780 (grant 764 + i, revoke 767 + i, the zone's lapse 770,
+# impose 773 + i, lift 777 + i), each new liability never beside the privilege it contradicts, both ways.
+NEW_PV = ("hrc", "sez", "min")
+NEW_LB = ("rap", "apg", "gfd", "ufm")
+NEW_EXCLUDES = {"rap": "veto", "apg": "hrc", "gfd": "lpc"}
+VALUES = ROOT / "common/script_values/te_rb_values.txt"
+
+
+class EightASideTest(unittest.TestCase):
+    def setUp(self):
+        self.triggers = top_level(TRIGGERS)
+        self.sguis = top_level(SGUIS)
+        self.effects = top_level(EFFECTS)
+        self.hold = top_level(HOLD_VALUES)
+        self.values = top_level(VALUES)
+
+    def test_buttons_write_their_ledger_codes(self):
+        for i, pv in enumerate(NEW_PV):
+            self.assertIn(f"ID = {pv} VAR = te_pa_pv_{pv} VERB = {764 + i} }}", self.sguis[f"te_rb_pv_{pv}_grant_sgui"])
+            self.assertIn(f"ID = {pv} VAR = te_pa_pv_{pv} VERB = {767 + i} }}", self.sguis[f"te_rb_pv_{pv}_revoke_sgui"])
+        for i, lb in enumerate(NEW_LB):
+            self.assertIn(f"ID = {lb} VAR = te_pa_pv_{lb} VERB = {773 + i} }}", self.sguis[f"te_rb_lb_{lb}_imp_sgui"])
+            self.assertIn(f"VAR = te_pa_pv_{lb} VERB = {777 + i} }}", self.sguis[f"te_rb_lb_{lb}_lift_sgui"])
+
+    def test_a_lobby_may_hold_the_charter_and_the_ministry_but_not_the_zone(self):
+        for pv in NEW_PV:
+            body = self.triggers[f"te_rb_pv_can_{pv}_row"]
+            self.assertEqual("te_rb_pv_not_lobby = yes" in body, pv == "sez", pv)
+        lapse = self.effects["te_rb_pv_lapse_all"]
+        self.assertIn("te_rb_pv_lapse = { VAR = te_pa_pv_sez VERB = 770 }", lapse)
+        self.assertNotIn("te_pa_pv_hrc", lapse)
+        self.assertNotIn("te_pa_pv_min", lapse)
+
+    def test_each_new_liability_is_never_beside_its_privilege(self):
+        for lb, pv in NEW_EXCLUDES.items():
+            self.assertIn(f"VAR = te_pa_pv_{pv} ", self.triggers[f"te_rb_lb_can_{lb}_imp_row"])
+            self.assertIn(f"VAR = te_pa_pv_{lb} ", self.triggers[f"te_rb_pv_can_{pv}_row"])
+
+    def test_the_charter_and_the_zone_answer_aims(self):
+        body = self.triggers["te_rb_aim_granted"]
+        self.assertRegex(body, r"var:te_rb_aim \?= 3\s+has_variable = te_pa_pv_hrc\b")
+        self.assertRegex(body, r"var:te_rb_aim \?= 2\s+has_variable = te_pa_pv_sez\b")
+
+    def test_their_effects_reach_the_holdings_and_the_bloc(self):
+        self.assertIn("te_pa_pv_hrc", self.hold["te_pa_ct_rba_pv_value"])
+        self.assertIn("te_pa_pv_apg", self.hold["te_pa_ct_rba_pv_value"])
+        self.assertIn("te_pa_pv_sez", self.hold["te_pa_ct_rbd_pv_value"])
+        self.assertIn("te_pa_pv_min", self.hold["te_pa_ct_rbc_pv_value"])
+        self.assertIn("te_pa_pv_rap", self.hold["te_pa_ct_rbc_pv_value"])
+        self.assertIn("te_pa_pv_gfd", self.hold["te_pa_ct_rbg_pv_value"])
+        for lb in ("rap", "apg"):
+            self.assertIn(f"te_pa_pv_{lb}", self.hold["te_rb_lev_pv_value"])
+        self.assertIn("te_pa_pv_apg", self.values["te_rb_coop_now"])
+        self.assertIn("te_rb_pv_min_coop", self.values["te_rb_coop_now"])
+        self.assertIn("te_rb_lb_ufm_income", self.values["te_rb_income_year"])
+        self.assertIn("add_modifier = { name = te_rb_pv_sez_states }", self.effects["te_rb_state_pulse"])
+        self.assertIn("has_variable = te_pa_pv_gfd", self.effects["te_rb_sa_enforce"])
+        self.assertIn("te_rb_rl_hr", self.effects["te_rb_coop_one"])

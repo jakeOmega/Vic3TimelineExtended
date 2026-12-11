@@ -1950,13 +1950,22 @@ paid in money instead):
   rises by 10.
 - **Local Police Control** (weight 1): its State Guard can grow larger and
   calms its states more.
+- **Home Rule Charter** (weight 2): an elected regional assembly. Under a
+  unitary law it gives a provincial lobby a Regional Administration and a share
+  of the relief from Regional Diversity's drag, at a third of a federal bloc's;
+  elsewhere its Regional Administration can grow larger.
+- **Special Economic Zone** (weight 1, also bureaucracy): construction in its
+  states is 10% faster, and its Development Board can grow larger.
+- **Regional Affairs Ministry** (weight 1): a cabinet seat for the region. It
+  cooperates more, its Standing settles higher, and its Caucus can grow larger.
 
 A privilege that answers the bloc's aim stops that aim from adding Leverage, but
 every point of Entrenchment adds 4. Under a unitary law a provincial lobby can
-hold only the Regional Veto, and its other privileges lapse. Revoking one costs
-Grievance and Favor.
+hold only the Regional Veto, the Home Rule Charter and the Regional Affairs
+Ministry, and its other privileges lapse. Revoking one costs Grievance and
+Favor.
 
-You can also impose four liabilities on any bloc, at 1 Grievance and some Favor
+You can also impose eight liabilities on any bloc, at 1 Grievance and some Favor
 each, and lift them for free. The bloc's Grievance rises a little each year
 while it bears them:
 
@@ -1969,6 +1978,16 @@ while it bears them:
 - **Federal Receivership** (weight 2): the capital runs the region. Its holdings
   wear away, its Development Board and State Guard stop working, and any
   Non-Compliance ends and can't begin again.
+- **Reapportionment** (weight 1): its Caucus can grow less, and its Leverage
+  falls by 5. It can't stand beside a Regional Veto.
+- **Appointed Governors** (weight 1): its Regional Administration can grow less
+  and no longer adds to its cooperation, and its Leverage falls by 10. It can't
+  stand beside a Home Rule Charter.
+- **Guard Federalization** (weight 1): its State Guard can grow less, and
+  enforcing federal law against it costs no more however strong its Guard. It
+  can't stand beside Local Police Control.
+- **Unfunded Mandates** (weight 1): its income is halved, and the country gets
+  some bureaucracy back.
 
 A bloc whose privileges reach Entrenchment 4 is **Entitled**. Its Caucus votes
 down your reforms, so laws are harder to enact, and the harder the stronger its

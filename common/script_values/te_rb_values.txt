@@ -178,6 +178,11 @@ te_rb_income_year = {
 		value = var:te_rb_gdp_sum
 		multiply = te_rb_income_share
 	}
+	# 2026-12-11: Unfunded Mandates eat into it
+	if = {
+		limit = { has_variable = te_pa_pv_ufm }
+		multiply = te_rb_lb_ufm_income
+	}
 	min = 0
 }
 
@@ -270,8 +275,16 @@ te_rb_coop_now = {
 		}
 		add = te_rb_coop_griev
 	}
-	# slice c1: its Regional Administration, in proportion to its strength
-	add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	# slice c1: its Regional Administration, in proportion to its strength, unless the capital names its governors
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_apg } }
+		add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	}
+	# 2026-12-11: a Regional Affairs Ministry
+	if = {
+		limit = { has_variable = te_pa_pv_min }
+		add = te_rb_pv_min_coop
+	}
 	max = 1
 }
 

@@ -8951,6 +8951,12 @@ te_rb_lb_rcl_states = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	state_tax_capacity_mult = 0.05
 }
+# A member state of a Regional Bloc that holds a Special Economic Zone (2026-12-11; te_rb_state_pulse). Figure:
+# te_rb_pv_sez_build.
+te_rb_pv_sez_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+}
 # The country audited a Regional Bloc's accounts (slice c2; te_rb_sa_audit, six months). Figure: te_rb_audit_auth.
 te_rb_audit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds

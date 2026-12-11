@@ -276,6 +276,9 @@ te_rb_aim_granted = {
 		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_blk }
 		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_veto }
 		AND = { var:te_rb_aim ?= 4 has_variable = te_pa_pv_rco }
+		# 2026-12-11: a Home Rule Charter answers Autonomy too, a Special Economic Zone Development
+		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_hrc }
+		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_sez }
 	}
 }
 
@@ -306,12 +309,28 @@ te_rb_pv_can_rco_row = {
 }
 te_rb_pv_can_veto_row = {
 	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rap TT = te_rb_lb_lacks_rap_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_pv_no_veto_tt }
 }
 te_rb_pv_can_lpc_row = {
 	te_rb_act_ours = yes
 	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gfd TT = te_rb_lb_lacks_gfd_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_pv_no_lpc_tt }
+}
+te_rb_pv_can_hrc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_apg TT = te_rb_lb_lacks_apg_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_hrc TT = te_rb_pv_no_hrc_tt }
+}
+te_rb_pv_can_sez_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_sez TT = te_rb_pv_no_sez_tt }
+}
+te_rb_pv_can_min_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_min TT = te_rb_pv_no_min_tt }
 }
 te_rb_pv_can_unfis_row = {
 	te_rb_act_ours = yes
@@ -332,6 +351,18 @@ te_rb_pv_can_unveto_row = {
 te_rb_pv_can_unlpc_row = {
 	te_rb_act_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_lpc TT = te_rb_pv_has_lpc_tt }
+}
+te_rb_pv_can_unhrc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_hrc TT = te_rb_pv_has_hrc_tt }
+}
+te_rb_pv_can_unsez_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_sez TT = te_rb_pv_has_sez_tt }
+}
+te_rb_pv_can_unmin_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_min TT = te_rb_pv_has_min_tt }
 }
 
 # ---------------------------------------------------------------------------
@@ -373,6 +404,43 @@ te_rb_lb_can_cgr_lift_row = {
 te_rb_lb_can_rcv_lift_row = {
 	te_rb_act_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_rcv TT = te_rb_lb_has_rcv_tt }
+}
+# 2026-12-11: each the counter of a privilege, never beside it (Reapportionment the Regional Veto, Appointed Governors
+# a Home Rule Charter, Guard Federalization Local Police Control); Unfunded Mandates beside anything.
+te_rb_lb_can_rap_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_lb_rap_no_veto_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rap TT = te_rb_lb_no_rap_tt }
+}
+te_rb_lb_can_apg_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_hrc TT = te_rb_lb_apg_no_hrc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_apg TT = te_rb_lb_no_apg_tt }
+}
+te_rb_lb_can_gfd_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_lb_gfd_no_lpc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gfd TT = te_rb_lb_no_gfd_tt }
+}
+te_rb_lb_can_ufm_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ufm TT = te_rb_lb_no_ufm_tt }
+}
+te_rb_lb_can_rap_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rap TT = te_rb_lb_has_rap_tt }
+}
+te_rb_lb_can_apg_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_apg TT = te_rb_lb_has_apg_tt }
+}
+te_rb_lb_can_gfd_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_gfd TT = te_rb_lb_has_gfd_tt }
+}
+te_rb_lb_can_ufm_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ufm TT = te_rb_lb_has_ufm_tt }
 }
 
 # Container actor scope, a bloc: a liability bars Non-Compliance (Conditional Grants, Federal Receivership).
@@ -458,6 +526,7 @@ te_rb_nm_fits = {
 # local_var:te_rb_nm_c (with the same faith or people, scope:te_rb_nm_cs).
 te_rb_nm_taken = {
 	parent ?= {
+		has_variable_list = te_pa_cas
 		any_in_list = {
 			variable = te_pa_cas
 			has_tag = te_pa_ca

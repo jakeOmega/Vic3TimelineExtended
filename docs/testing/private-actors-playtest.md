@@ -6159,3 +6159,20 @@ country's first count, a few months in.
       land and heritage; the name follows the largest of the three (a trait, a compass point, a faith or people).
 1121. **Hovers name the seat.** The Regional Blocs map's hover and a state's next-best line read "the bloc seated in
       <state>"; the Entitled demand event reads "the regional bloc seated in <state>".
+
+### Regional bloc grants, eight a side (items 1122 to 1126; 2026-12-11)
+
+1122. **The picker.** A bloc's grant picker shows eight privileges and eight liabilities; the seven new tiles draw
+      placeholder icons (copies, awaiting paint) and their hovers name each effect with its figure. `error.log` names
+      no `te_pa_pv_*_hrc`, `_sez`, `_min`, `_rap`, `_apg`, `_gfd` or `_ufm` key.
+1123. **A lobby's charter.** Under Unitary State, grant a lobby a Home Rule Charter: its Regional Administration
+      leaves 0 for about a third of a federal bloc's base, and the Regional Diversity card's relief rises above 0.
+      Grant a Special Economic Zone in the same country: the button is greyed with the lobby line.
+1124. **The zone.** In a federal country, grant a Special Economic Zone: within a month each member state shows
+      "Regional Special Economic Zone", +10% construction.
+1125. **The ministry and the governors.** Grant a Regional Affairs Ministry: the bloc's cooperation reads 0.15 higher
+      at the next refresh. Impose Appointed Governors on another bloc: its Administration ceiling falls by 15 and its
+      cooperation loses the Administration part; the Home Rule Charter button is greyed beside it.
+1126. **Mandates and the Guard.** Impose Unfunded Mandates: the bloc's income halves at its next turn and the
+      country's bureaucracy rises by the give-back. Impose Guard Federalization, then Enforce Federal Law against a
+      Non-Compliance with a strong Guard: the cost is the base 100 authority.

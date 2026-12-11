@@ -1505,6 +1505,7 @@ te_rb_drag_refresh = {
 		save_scope_as = te_pa_home
 		set_local_variable = { name = te_rb_rl value = 0 }
 		set_local_variable = { name = te_rb_gb value = 0 }
+		set_local_variable = { name = te_rb_rl_hr value = 0 }
 		te_rb_each = { DO = te_rb_coop_one }
 		set_variable = { name = te_rb_relief value = 0 }
 		if = {
@@ -1514,6 +1515,11 @@ te_rb_drag_refresh = {
 				limit = { local_var:te_rb_gb > 0 }
 				set_variable = { name = te_rb_giveback value = { value = local_var:te_rb_gb multiply = te_rb_giveback_share multiply = te_rb_bur_unit } }
 			}
+		}
+		# 2026-12-11: under a unitary law, a bloc with a Home Rule Charter relieves its own share as a federal bloc does
+		else_if = {
+			limit = { te_rb_unitary_lobby = yes }
+			set_variable = { name = te_rb_relief value = { value = local_var:te_rb_rl_hr multiply = te_rb_relief_max max = te_rb_relief_max } }
 		}
 		set_variable = { name = te_rb_drag value = { value = var:te_rb_div divide = 100 multiply = te_rb_law_factor multiply = { value = 1 subtract = var:te_rb_relief } min = 0 max = 1 } }
 		if = {
@@ -1549,6 +1555,10 @@ te_rb_coop_one = {
 		set_variable = { name = te_rb_coop value = te_rb_coop_now }
 		set_local_variable = { name = te_rb_x value = { value = var:te_rb_coop multiply = var:te_rb_share } }
 		change_local_variable = { name = te_rb_rl add = local_var:te_rb_x }
+		if = {
+			limit = { has_variable = te_pa_pv_hrc }
+			change_local_variable = { name = te_rb_rl_hr add = local_var:te_rb_x }
+		}
 		if = {
 			limit = {
 				var:te_rb_coop >= te_rb_coop_giveback
@@ -1588,6 +1598,8 @@ te_rb_state_pulse = {
 	te_pa_drop = { VAR = te_rb_fis }
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_lb_rcl_states }
 	te_pa_drop = { VAR = te_rb_rcl }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_pv_sez_states }
+	te_pa_drop = { VAR = te_rb_sez }
 	if = {
 		limit = { te_pa_on = yes }
 		te_pa_drop = { VAR = te_rb_out_m }
@@ -1656,6 +1668,11 @@ te_rb_state_pulse = {
 			limit = { var:te_rb_rcl ?= 1 }
 			add_modifier = { name = te_rb_lb_rcl_states }
 		}
+		# 2026-12-11: a Special Economic Zone
+		if = {
+			limit = { var:te_rb_sez ?= 1 }
+			add_modifier = { name = te_rb_pv_sez_states }
+		}
 	}
 }
 # State scope, te_rb_state_pulse (slice c1): the multipliers of its bloc's Development Board (its strength over 100)
@@ -1709,6 +1726,14 @@ te_rb_hold_slot = {
 			owner.var:te_rb_b$N$ ?= { has_variable = te_pa_pv_fis }
 		}
 		set_variable = { name = te_rb_fis value = 1 }
+	}
+	# 2026-12-11: its bloc's Special Economic Zone
+	if = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			owner.var:te_rb_b$N$ ?= { has_variable = te_pa_pv_sez }
+		}
+		set_variable = { name = te_rb_sez value = 1 }
 	}
 	# slice c3b: a Revenue Clawback on its bloc
 	if = {
@@ -2679,7 +2704,12 @@ te_rb_sa_enforce = {
 	te_pa_ledger_firm = { VERB = 804 }
 	# its State Guard's strength by quarters (a ladder of literals: a variable written here would read unset in the
 	# button's tooltip walk)
+	# 2026-12-11: a federalized Guard answers to the capital, so it adds nothing to the cost
 	if = {
+		limit = { has_variable = te_pa_pv_gfd }
+		scope:te_pa_home = { add_modifier = { name = te_rb_enforcement months = 12 } }
+	}
+	else_if = {
 		limit = { te_pa_v_rbg >= 75 }
 		scope:te_pa_home = { add_modifier = { name = te_rb_enforcement months = 12 multiplier = 1.75 } }
 	}
@@ -2789,7 +2819,8 @@ te_rb_pv_end = {
 }
 
 # Container actor scope, a bloc, at its turn: in a unitary country a lobby holds only the Regional Veto, so any other
-# privilege lapses at no cost (840 to 844), as one granted under a federal law does when the law changes. Its upkeep
+# privilege lapses at no cost (840 to 844, 770 a Special Economic Zone; a Home Rule Charter and a Regional Affairs
+# Ministry stay), as one granted under a federal law does when the law changes. Its upkeep
 # goes at the country's monthly refresh (te_pa_pv_month), the turn running inside the pulse.
 te_rb_pv_lapse_all = {
 	if = {
@@ -2800,12 +2831,14 @@ te_rb_pv_lapse_all = {
 				has_variable = te_pa_pv_blk
 				has_variable = te_pa_pv_rco
 				has_variable = te_pa_pv_lpc
+				has_variable = te_pa_pv_sez
 			}
 		}
 		te_rb_pv_lapse = { VAR = te_pa_pv_fis VERB = 840 }
 		te_rb_pv_lapse = { VAR = te_pa_pv_blk VERB = 841 }
 		te_rb_pv_lapse = { VAR = te_pa_pv_rco VERB = 842 }
 		te_rb_pv_lapse = { VAR = te_pa_pv_lpc VERB = 844 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_sez VERB = 770 }
 	}
 }
 te_rb_pv_lapse = {
@@ -3308,18 +3341,21 @@ te_rb_name_all = {
 		change_local_variable = { name = te_rb_nc_x divide = local_var:te_rb_nc_w }
 		change_local_variable = { name = te_rb_nc_c divide = local_var:te_rb_nc_w }
 	}
-	ordered_in_list = {
-		variable = te_pa_cas
-		limit = {
-			has_tag = te_pa_ca
-			var:te_pa_ca_type ?= 2
-			has_variable = te_rb_anchor
+	if = {
+		limit = { has_variable_list = te_pa_cas }
+		ordered_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				var:te_pa_ca_type ?= 2
+				has_variable = te_rb_anchor
+			}
+			order_by = te_rb_nm_order
+			min = 0
+			max = 4
+			check_range_bounds = no
+			te_rb_name_one = yes
 		}
-		order_by = te_rb_nm_order
-		min = 0
-		max = 4
-		check_range_bounds = no
-		te_rb_name_one = yes
 	}
 }
 

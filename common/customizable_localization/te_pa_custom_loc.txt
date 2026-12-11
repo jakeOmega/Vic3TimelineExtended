@@ -1730,6 +1730,66 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_763
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 764 }
+		localization_key = te_pa_ledger_verb_764
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 765 }
+		localization_key = te_pa_ledger_verb_765
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 766 }
+		localization_key = te_pa_ledger_verb_766
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 767 }
+		localization_key = te_pa_ledger_verb_767
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 768 }
+		localization_key = te_pa_ledger_verb_768
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 769 }
+		localization_key = te_pa_ledger_verb_769
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 770 }
+		localization_key = te_pa_ledger_verb_770
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 773 }
+		localization_key = te_pa_ledger_verb_773
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 774 }
+		localization_key = te_pa_ledger_verb_774
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 775 }
+		localization_key = te_pa_ledger_verb_775
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 776 }
+		localization_key = te_pa_ledger_verb_776
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 777 }
+		localization_key = te_pa_ledger_verb_777
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 778 }
+		localization_key = te_pa_ledger_verb_778
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 779 }
+		localization_key = te_pa_ledger_verb_779
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 780 }
+		localization_key = te_pa_ledger_verb_780
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 800 }
 		localization_key = te_pa_ledger_verb_800
 	}
