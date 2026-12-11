@@ -82,6 +82,12 @@ te_rb_swing_margin = 10
 # a profile share is a defining trait where the bloc's mean departs this many spreads from the nation's
 te_rb_trait_min = 0.5
 
+# a bloc's people or faith is named on its page where it holds this share of the bloc's people
+te_rb_heritage_min = 0.4
+
+# and this much more of them than of the rest of the country's
+te_rb_heritage_gap = 0.15
+
 # a country with this many incorporated states reads its Regional Diversity, blocs or not
 te_rb_div_min_states = 4
 

@@ -279,3 +279,27 @@ te_rb_dv_value = {
 	}
 }
 
+
+# ---------------------------------------------------------------------------
+# What a bloc's people share (te_rb_pol_heritage): the page's labels alone, read by no mechanic
+# ---------------------------------------------------------------------------
+
+# State scope: its people, for the shares below.
+te_rb_hr_pop = {
+	value = state_population
+}
+
+# State scope: its people of the bloc's culture, the one its states' heritage is measured by (scope:te_rb_hr_cu).
+te_rb_hr_cu_people = {
+	value = "culture_percent_state(scope:te_rb_hr_cu)"
+	multiply = state_population
+}
+
+# State scope: its people of the faith being weighed (scope:te_rb_hr_c, a candidate; scope:te_rb_hr_rel, the pick).
+te_rb_hr_c_share = {
+	value = "religion_percent_state(scope:te_rb_hr_c)"
+}
+te_rb_hr_rel_people = {
+	value = "religion_percent_state(scope:te_rb_hr_rel)"
+	multiply = state_population
+}

@@ -10,7 +10,8 @@ A bloc is a container actor of type 2. What is pinned:
   color, store, self-checks);
 - the slots: te_rb_b<n> is written only by te_rb_slot_take and dropped only by te_rb_slot_free;
 - the identity bar (spec § 2.3): culture is read only by te_rb_profile_culture, te_rb_culture_at (its helper),
-  te_rb_aff_culture and the culture self-check, and only by a share of a stored culture, never a named culture or
+  te_rb_aff_culture, the culture self-check, Regional Diversity's te_rb_div_culture and the page's label
+  (te_rb_pol_heritage and its values), and only by a share of a stored culture, never a named culture or
   religion;
 - the ledger: codes 720-739 are slice (a)'s, written only in te_rb_effects.txt;
 - the generated weights match their table (gen_rb_weights.py --check);
@@ -143,7 +144,10 @@ class SlotTest(unittest.TestCase):
 
 class IdentityTest(unittest.TestCase):
     ALLOWED = {"te_rb_profile_culture", "te_rb_culture_at", "te_rb_aff_culture", "te_rb_self_checks",
-               "te_rb_div_culture"}  # slice b: the primary cultures' share, a generic match
+               "te_rb_div_culture",  # slice b: the primary cultures' share, a generic match
+               # the page's label of what a bloc's people share (owner, 2026-12-11: a label derived from the data is
+               # player transparency, not a mechanic); test_rb_politics.HeritageTest holds it to the page
+               "te_rb_pol_heritage", "te_rb_hr_cu_people", "te_rb_hr_c_share", "te_rb_hr_rel_people"}
     READS = re.compile(r"\b(culture_percent_state|\w*_scope_culture|has_culture\w*|\w*religion\w*|"
                        r"culture\s*=\s*cu:|cu:\w+|rel:\w+)\b")
 

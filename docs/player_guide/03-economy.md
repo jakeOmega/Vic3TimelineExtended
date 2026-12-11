@@ -1856,7 +1856,9 @@ A bloc's page also shows its politics: the party
 its states' interest groups back most, and the groups stronger in its states
 than across the country. Under What Holds It Together it gives the bloc's
 **cohesion** (0 to 100, how much more its states are drawn to it than to their
-next-best bloc), its defining traits, such as Agrarian or Industrial, and its
+next-best bloc), its defining traits, such as Agrarian or Industrial, the
+culture and faith its people share where they set it apart from the rest of the
+country (faith is description only: it draws no state to a bloc), and its
 **swing states**, the members nearest to leaving at the next yearly count. A
 state's hover in the list says what draws it to the bloc and to its next best.
 

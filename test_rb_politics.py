@@ -6,7 +6,9 @@ blocs.md § Slice (a2)). What is pinned:
 - it reads the groups only through ig_state_pol_strength_share, party membership and its own stored fields, and no
   culture or religion;
 - the cards and the state lines read only row fields te_rb_ca_row_copy writes, and state fields the refresh writes;
-- no text of the view names a culture or a religion (the identity bar, spec § 2.3).
+- no text of the view names a culture or a religion (the identity bar, spec § 2.3): the one culture and the one faith
+  it shows (te_rb_pol_heritage, owner 2026-12-11) are read from the bloc's stored fields, never written in, and
+  those fields are read by the row copy alone, so the label feeds no mechanic.
 
 Run: .venv/bin/python -m pytest test_rb_politics.py -q
 """
@@ -55,11 +57,66 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(order, sorted(order))
 
 
+HERITAGE_KEYS = {"te_pa_ca_rb_hr_cu", "te_pa_ca_rb_hr_cu_tt", "te_pa_ca_rb_hr_rel", "te_pa_ca_rb_hr_rel_tt"}
+HERITAGE_FIELDS = ("te_rb_hr_rel", "te_rb_hr_cu_on", "te_rb_hr_rel_on", "te_rb_hr_cu_in", "te_rb_hr_cu_out",
+                   "te_rb_hr_rel_in", "te_rb_hr_rel_out")
+
+
 class TextTest(unittest.TestCase):
     def test_no_text_names_a_culture_or_religion(self):
         for key, value in {**loc_lines("te_pa_ca_rb_"), **loc_lines("te_jmap_tt_rb")}.items():
+            if key in HERITAGE_KEYS:
+                continue
             with self.subTest(key=key):
                 self.assertIsNone(re.search(r"(?i)culture|religio|GetCulture|GetReligion", value), value)
+
+    def test_the_heritage_lines_name_only_the_stored_culture_and_faith(self):
+        lines = loc_lines("te_pa_ca_rb_hr_")
+        self.assertEqual(set(lines), HERITAGE_KEYS)
+        for key, value in lines.items():
+            with self.subTest(key=key):
+                named = re.findall(r"Var\('(\w+)'\)\.Get(Culture|Religion)", value)
+                self.assertEqual(len(named), len(re.findall(r"GetCulture|GetReligion", value)), value)
+                self.assertLessEqual({v for v, _k in named}, {"te_pa_r_rb_hr_cu", "te_pa_r_rb_hr_rel"})
+                # no culture or religion written in: neither a database key nor a getter by name
+                self.assertIsNone(re.search(r"\b(cu|rel):|Get(Culture|Religion)\(", value), value)
+
+
+class HeritageTest(unittest.TestCase):
+    """The page's label of what a bloc's people share is description: nothing but the row copy and the self-check
+    reads its fields, and religion is read nowhere else in the blocs' script."""
+
+    def test_the_fields_feed_no_mechanic(self):
+        readers = {}
+        for path in ROOT.joinpath("common").rglob("*.txt"):
+            for name, body in top_level(path).items():
+                for field in HERITAGE_FIELDS:
+                    if re.search(r"var:" + field + r"\b|FROM = " + field + r"\b", bare(body)):
+                        readers.setdefault(field, set()).add(name)
+        allowed = {"te_rb_pol_heritage", "te_rb_hr_flag", "te_rb_ca_row_copy", "te_rb_self_checks"}
+        for field, names in readers.items():
+            with self.subTest(field=field):
+                self.assertLessEqual(names, allowed)
+
+    def test_it_runs_in_the_store_and_writes_only_variables(self):
+        blocks = top_level(EFFECTS)
+        self.assertIn("te_rb_pol_heritage = { N = $N$ }", blocks["te_rb_politics"])
+        for name in ("te_rb_pol_heritage", "te_rb_hr_flag"):
+            effects = set(re.findall(r"\b((?:add|remove|create|destroy|trigger|set|change|clear)_\w+)\s*=",
+                                     blocks[name]))
+            with self.subTest(definition=name):
+                self.assertLessEqual(effects, {"set_variable", "change_variable", "set_local_variable",
+                                               "change_local_variable", "clear_saved_scope"})
+                self.assertNotIn("te_pa_ledger", blocks[name])
+
+    def test_religion_is_read_only_by_the_label(self):
+        from test_rb_blocs import RB_FILES
+        for path in RB_FILES:
+            for name, body in top_level(path).items():
+                if name in {"te_rb_pol_heritage", "te_rb_hr_c_share", "te_rb_hr_rel_people", "te_rb_self_checks"}:
+                    continue
+                with self.subTest(definition=name):
+                    self.assertIsNone(re.search(r"\breligion", bare(body)), name)
 
     def test_the_state_lines_read_fields_the_refresh_writes(self):
         written = set(re.findall(r"name\s*=\s*(te_rb_\w+)", bare(text(EFFECTS))))

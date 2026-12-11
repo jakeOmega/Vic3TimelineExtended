@@ -1612,6 +1612,7 @@ te_rb_politics = {
 	}
 	te_rb_pol_hold = { N = $N$ }
 	te_rb_pol_traits = { N = $N$ }
+	te_rb_pol_heritage = { N = $N$ }
 }
 
 # Country scope, te_rb_politics: the group at place POS (from 0) among bloc N's over-represented groups, stored as
@@ -1772,6 +1773,118 @@ te_rb_pol_trait = {
 	}
 }
 
+# Country scope, te_rb_politics: what bloc N's people share, named on its page and read by nothing else (identity bar,
+# spec § 2.3: the label is derived from the data, never a named culture or religion; test_rb_politics.py holds these
+# fields to the row copy). Its people: the culture its states' heritage is measured by (te_rb_culture, the anchor's).
+# Its faith: the largest religion in its anchor (no trigger gives the plurality, so each religion among the anchor's
+# pops is weighed by its share of the anchor's people and the largest kept). Religion draws no state to a bloc: the
+# faith is description alone. For each, its share of the bloc's people (te_rb_hr_cu_in, te_rb_hr_rel_in) and of the
+# rest of the country's (_out), over every state the country owns, and a flag (te_rb_hr_cu_on, te_rb_hr_rel_on) where
+# it sets the bloc apart: te_rb_heritage_min of its people or more, and te_rb_heritage_gap more than the rest.
+te_rb_pol_heritage = {
+	clear_saved_scope = te_rb_hr_cu
+	clear_saved_scope = te_rb_hr_rel
+	clear_saved_scope = te_rb_hr_st
+	scope:te_rb_pb = {
+		te_pa_drop = { VAR = te_rb_hr_rel }
+		te_pa_drop = { VAR = te_rb_hr_cu_on }
+		te_pa_drop = { VAR = te_rb_hr_rel_on }
+		set_variable = { name = te_rb_hr_p_in value = 0 }
+		set_variable = { name = te_rb_hr_cu_in value = 0 }
+		set_variable = { name = te_rb_hr_cu_out value = 0 }
+		set_variable = { name = te_rb_hr_rel_in value = 0 }
+		set_variable = { name = te_rb_hr_rel_out value = 0 }
+		var:te_rb_culture ?= { save_scope_as = te_rb_hr_cu }
+		var:te_rb_anchor ?= { save_scope_as = te_rb_hr_st }
+	}
+	set_local_variable = { name = te_rb_hr_best value = 0 }
+	if = {
+		limit = { exists = scope:te_rb_hr_st }
+		scope:te_rb_hr_st = {
+			every_scope_pop = {
+				limit = {
+					OR = {
+						NOT = { exists = scope:te_rb_hr_rel }
+						NOT = { religion = scope:te_rb_hr_rel }
+					}
+				}
+				religion = { save_scope_as = te_rb_hr_c }
+				scope:te_rb_hr_st = {
+					set_local_variable = { name = te_rb_hr_x value = te_rb_hr_c_share }
+				}
+				if = {
+					limit = { local_var:te_rb_hr_x > local_var:te_rb_hr_best }
+					set_local_variable = { name = te_rb_hr_best value = local_var:te_rb_hr_x }
+					scope:te_rb_hr_c = { save_scope_as = te_rb_hr_rel }
+				}
+			}
+		}
+	}
+	set_local_variable = { name = te_rb_hr_pin value = 0 }
+	set_local_variable = { name = te_rb_hr_pout value = 0 }
+	set_local_variable = { name = te_rb_hr_cin value = 0 }
+	set_local_variable = { name = te_rb_hr_cout value = 0 }
+	set_local_variable = { name = te_rb_hr_rin value = 0 }
+	set_local_variable = { name = te_rb_hr_rout value = 0 }
+	every_scope_state = {
+		if = {
+			limit = { var:te_rb_slot ?= $N$ }
+			change_local_variable = { name = te_rb_hr_pin add = te_rb_hr_pop }
+			if = {
+				limit = { exists = scope:te_rb_hr_cu }
+				change_local_variable = { name = te_rb_hr_cin add = te_rb_hr_cu_people }
+			}
+			if = {
+				limit = { exists = scope:te_rb_hr_rel }
+				change_local_variable = { name = te_rb_hr_rin add = te_rb_hr_rel_people }
+			}
+		}
+		else = {
+			change_local_variable = { name = te_rb_hr_pout add = te_rb_hr_pop }
+			if = {
+				limit = { exists = scope:te_rb_hr_cu }
+				change_local_variable = { name = te_rb_hr_cout add = te_rb_hr_cu_people }
+			}
+			if = {
+				limit = { exists = scope:te_rb_hr_rel }
+				change_local_variable = { name = te_rb_hr_rout add = te_rb_hr_rel_people }
+			}
+		}
+	}
+	scope:te_rb_pb = {
+		set_variable = { name = te_rb_hr_p_in value = local_var:te_rb_hr_pin }
+		if = {
+			limit = { exists = scope:te_rb_hr_rel }
+			set_variable = { name = te_rb_hr_rel value = scope:te_rb_hr_rel }
+		}
+		if = {
+			limit = { local_var:te_rb_hr_pin > 0 }
+			set_variable = { name = te_rb_hr_cu_in value = { value = local_var:te_rb_hr_cin divide = local_var:te_rb_hr_pin } }
+			set_variable = { name = te_rb_hr_rel_in value = { value = local_var:te_rb_hr_rin divide = local_var:te_rb_hr_pin } }
+		}
+		if = {
+			limit = { local_var:te_rb_hr_pout > 0 }
+			set_variable = { name = te_rb_hr_cu_out value = { value = local_var:te_rb_hr_cout divide = local_var:te_rb_hr_pout } }
+			set_variable = { name = te_rb_hr_rel_out value = { value = local_var:te_rb_hr_rout divide = local_var:te_rb_hr_pout } }
+			te_rb_hr_flag = { T = cu }
+			te_rb_hr_flag = { T = rel }
+		}
+	}
+}
+
+# Bloc scope, te_rb_pol_heritage: te_rb_hr_<T>_on where its people of culture or faith T set it apart from the rest.
+te_rb_hr_flag = {
+	set_local_variable = { name = te_rb_hr_d value = var:te_rb_hr_$T$_in }
+	change_local_variable = { name = te_rb_hr_d subtract = var:te_rb_hr_$T$_out }
+	if = {
+		limit = {
+			var:te_rb_hr_$T$_in >= te_rb_heritage_min
+			local_var:te_rb_hr_d >= te_rb_heritage_gap
+		}
+		set_variable = { name = te_rb_hr_$T$_on value = 1 }
+	}
+}
+
 # Row scope, te_pa_ca_row_copy's bloc branch (scope:te_pa_sync_firm the bloc). What the tab's row, the page and the
 # name read: the anchor (te_pa_r_rb_anchor, the name's), the color, the states, incorporated states and share of the
 # country's weight, and the states heaviest first (te_pa_r_rb_states, the page's States).
@@ -1810,6 +1923,15 @@ te_rb_ca_row_copy = {
 	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_party TO = te_pa_r_rb_party }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_s TO = te_pa_r_rb_party_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_gov TO = te_pa_r_rb_party_gov }
+	# what its people share (te_rb_pol_heritage): the culture and faith named, their shares, and whether each is shown
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_culture TO = te_pa_r_rb_hr_cu }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_hr_rel TO = te_pa_r_rb_hr_rel }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_hr_cu_on TO = te_pa_r_rb_hr_cu_on }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_hr_rel_on TO = te_pa_r_rb_hr_rel_on }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hr_cu_in TO = te_pa_r_rb_hr_cu_in }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hr_cu_out TO = te_pa_r_rb_hr_cu_out }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hr_rel_in TO = te_pa_r_rb_hr_rel_in }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_hr_rel_out TO = te_pa_r_rb_hr_rel_out }
 	# slice c1: Leverage and its terms, the aim, its law and pressure, the cooperation, the four holdings
 	# (each's strength, ceiling, trend, state and ceiling terms)
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev TO = te_pa_r_rb_lev }
@@ -2609,6 +2731,32 @@ te_rb_self_checks = {
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN rb_culture_key country=[THIS.GetCountry.GetTagName] (bloc 1's stored culture reads no people in its anchor: culture_percent_state's form inside a culture walk is not as built; fallback: drop the culture term, te_rb_cult_major and _minor 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_heritage_done }
+			var:te_rb_b1 ?= {
+				has_variable = te_rb_culture
+				has_variable = te_rb_hr_p_in
+				var:te_rb_hr_p_in > 0
+			}
+		}
+		set_global_variable = te_rb_sc_heritage_done
+		set_variable = { name = te_rb_sc_hr_cu value = var:te_rb_b1.var:te_rb_hr_cu_in }
+		set_variable = { name = te_rb_sc_hr_rel value = var:te_rb_b1.var:te_rb_hr_rel_in }
+		if = {
+			limit = {
+				var:te_rb_b1 = {
+					has_variable = te_rb_hr_rel
+					var:te_rb_hr_rel_in > 0
+					var:te_rb_hr_cu_in > 0
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK rb_heritage_shares country=[THIS.GetCountry.GetTagName] people=[THIS.GetCountry.MakeScope.Var('te_rb_sc_hr_cu').GetValue|2] faith=[THIS.GetCountry.MakeScope.Var('te_rb_sc_hr_rel').GetValue|2] (bloc 1's culture and its anchor's largest faith read a share of its people) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_heritage_shares country=[THIS.GetCountry.GetTagName] (bloc 1 has people but its culture's or faith's share reads 0, or no faith was found in its anchor: the quoted culture_percent_state or religion_percent_state value, or the pop's religion link, is not as built; fallback: a ladder of the triggers at 0.1 to 0.9, as te_rb_culture_at) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	if = {

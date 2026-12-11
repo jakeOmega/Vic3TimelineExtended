@@ -158,6 +158,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
 | `rb_inputs_ready` (Phase 2, 2026-12-10) | the world's first country refresh of its blocs | OK always, with `waited=N`: the months the first refresh waited for the census's people and class counts (`te_rb_inputs_ready`). `waited` above 0 confirms the cause of the 1836 seats on ties | none: a wait is the guard working | if `waited` grows past a few months, the census walk is not running at the start; read `te_demog_events.1` |
 | `rb_ig_share` (Phase 2 a2) | the first refresh that holds a bloc, after the politics store | the country's groups' national shares (`te_rb_s0`) sum to 0.5 or more: the value form of `ig_state_pol_strength_share` reads | BROKEN: under 0.5 (it reads nothing) | a ladder of the trigger form at 0.1 to 0.5 in `te_rb_politics_nat` and `te_rb_politics` |
+| `rb_heritage_shares` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds people and a culture, after the politics store | the culture and the anchor's largest faith read a share of the bloc's people above 0 (`people=`, `faith=`): the quoted values `culture_percent_state(scope)` and `religion_percent_state(scope)`, and a pop's `religion` link, read as built | BROKEN: a share reads 0, or no faith was found in the anchor | a ladder of the triggers at 0.1 to 0.9 in `te_rb_pol_heritage`, as `te_rb_culture_at` does for the culture |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -6041,3 +6042,21 @@ company's.
 1100. **The party line.** A bloc page's Politics section reads "Backs most: <party>" with governing or opposition,
       a year into a game with parties (the line read the party through a group before, which the engine refused at
       load). If the name is blank, `Var('te_pa_r_rb_party').GetParty.GetName` is refused too: report it.
+
+### Phase 2: what a bloc's people share (items 1101 to 1103; 2026-12-11)
+
+The owner, 2026-12-11: a bloc's page names the culture and the faith its people share where they set it apart from the
+rest of the country (`te_rb_pol_heritage`), a label derived from the data, read by no mechanic. Faith draws no state to
+a bloc; only the culture is in the heritage term.
+
+1101. **The Ottoman Baghdad bloc.** In an 1836 Ottoman game, a year in, the Baghdad bloc's page under What Holds It
+      Together reads "Its people:" with an Arab culture and a share well above the rest of the country's, and "Its
+      faith:" with Shia if Shia is the largest faith in its anchor. The culture and faith names draw (no raw key, no
+      blank, no `GetCulture` or `GetReligion` line in `error.log`). If its anchor's largest faith is Sunni, as the
+      rest's is, no faith line shows: that is the rule working (the anchor's faith is the one weighed).
+1102. **Where nothing sets a bloc apart.** A bloc whose culture and faith are as common in the rest of the country (an
+      Anatolian bloc's Turkish and Sunni, say, or the 1836 USA's western bloc) shows neither line. The 1836 USA's
+      southern bloc may show its people (Dixie against Yankee).
+1103. **A united Germany.** In a later game with a formed Germany, a southern bloc anchored in Bavaria or Baden shows
+      "Its faith: Catholic" with the rest of the country's share lower; its hover says faith adds nothing to Cohesion.
+      `rb_heritage_shares` reads OK (Self-checks above).
