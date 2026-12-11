@@ -3477,7 +3477,7 @@
  te_pa_gen_ps_sys_carbon_tax:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_ps_sys_tail$"
  te_pa_gen_ps_sys_climate_adaptation:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$"
  te_pa_gen_ps_sys_colonial_assimilation:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ independence organizations (#v -2#!). $te_pa_ps_sys_tail_level$"
- te_pa_gen_ps_sys_colonial_garrison:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms while an independence organization is Underground or Armed (#v +1#!); $te_pa_ps_sys_against$ colonial firms while no independence organization is Underground or Armed (#v -1#!). $te_pa_ps_sys_tail_level$"
+ te_pa_gen_ps_sys_colonial_garrison:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms while an independence organization is Underground or Armed (#v +1#!); $te_pa_ps_sys_against$ colonial firms while no independence organization is Underground or Armed (#v -1#!), independence organizations (#v -1#!). $te_pa_ps_sys_tail_level$"
  te_pa_gen_ps_sys_colonial_investment:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms (#v +2#!). $te_pa_ps_sys_tail_level$"
  te_pa_gen_ps_sys_emission_standards:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$"
  te_pa_gen_ps_sys_fossil_fuel_divestment:0 "\n\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_ps_sys_tail$"

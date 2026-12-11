@@ -594,8 +594,8 @@ drains your Colonial Empire's stability each month, more as it goes
 Underground and takes up arms (see [What moves colonial
 stability](12-decolonization.md#what-moves-colonial-stability)). Its page shows
 how much. Your colonial programs work on it too: the Military Garrison makes it
-easier to expose, Cultural Assimilation adds to its Grievance and Development
-Investment makes its Grievance fade faster (see [The three colonial
+easier to expose, the Garrison and Cultural Assimilation both add to its
+Grievance, and Development Investment makes its Grievance fade faster (see [The three colonial
 programs](12-decolonization.md#the-three-colonial-programs)).
 
 Its acts land in its states: its people's homeland states for a culture's

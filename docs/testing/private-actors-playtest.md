@@ -6442,7 +6442,7 @@ guess.
 1195. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
       Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
       Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
-      otherwise, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
+      otherwise, and independence organizations against it, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
 1196. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
       Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
       Investment at +0.67 at level 1. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)

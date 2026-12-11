@@ -347,7 +347,7 @@ each level:
 | Program | The actors' side, per level as a third of it |
 |---|---|
 | Development Investment | Firms based in a colony support it (+2). An independence organization's Grievance fades faster, about 1.7% more a year for each level. |
-| Military Garrison | Colonial firms support it (+1) while an independence organization is Underground or Armed and oppose it (−1) otherwise. Each level adds 5 to an independence organization's chance of Exposure. |
+| Military Garrison | Colonial firms support it (+1) while an independence organization is Underground or Armed and oppose it (−1) otherwise. Independence organizations resent it (−1), and each level adds 5 to an independence organization's chance of Exposure. |
 | Cultural Assimilation | Independence organizations oppose it (−2), so it slowly adds to their Grievance. Firms don't care. |
 
 Each program's tooltip names who is for and against it, and the actor's page

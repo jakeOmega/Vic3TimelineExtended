@@ -183,7 +183,8 @@ class ProgrammesTest(unittest.TestCase):
         self.assertEqual(signs["colonial_investment"], {("flag", "colonial_firm"): 2})
         self.assertEqual(signs["colonial_assimilation"], {("flag", "independence"): -2})
         self.assertEqual(signs["colonial_garrison"], {("flag", "colonial_firm_threatened"): 1,
-                                                      ("flag", "colonial_firm_safe"): -1})
+                                                      ("flag", "colonial_firm_safe"): -1,
+                                                      ("flag", "independence"): -1})
 
     def test_flags_read_the_side_the_quarter_wrote(self):
         self.assertIn("var:te_pa_ce_side ?= 1", cfg.PS_FLAGS["independence"][1])

@@ -3219,9 +3219,11 @@ POLICY_STANCES: tuple = (
                  "organization speaks for. The firms are neutral.",
                  splices=("je_colonial_empire_tt_assimilation",), scale="colonial_assim_strength"),
     PolicyStance("colonial_garrison", "colonial_empire", "te_pa_ce_garrison_on = yes", "je_colonial_empire_row_garrison",
-                 (("flag", "colonial_firm_threatened", 1), ("flag", "colonial_firm_safe", -1)),
+                 (("flag", "colonial_firm_threatened", 1), ("flag", "colonial_firm_safe", -1),
+                  ("flag", "independence", -1)),
                  "Troops in the colonies: protection the colonial firms want while an independence organization has "
                  "gone underground or armed, and martial law, levies and infamy they would rather do without when "
-                 "none has. Its weight on the organizations is their Exposure, not a stance.",
+                 "none has. An independence organization resents the occupation (the owner, 2026-12-11), beside the "
+                 "Exposure it adds.",
                  splices=("je_colonial_empire_tt_garrison",), scale="colonial_garrison_strength"),
 )
