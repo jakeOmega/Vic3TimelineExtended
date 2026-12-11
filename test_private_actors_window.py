@@ -273,14 +273,16 @@ TERMS = {
     "funds": ("te_pa_rx_l_funds", ("te_pa_funds_rate", "te_pa_funds_cap_years")),
     "connections": ("te_pa_rx_l_conn", ("te_pa_conn_start", "te_pa_conn_decay_quarter", "te_pa_move_refuse_conn",
                                         "te_pa_stall_conn", "te_pa_speed_conn")),
-    "standing": ("te_pa_rx_l_stand", ("te_pa_stand_drift_quarter", "te_pa_stand_neutral", "te_pa_sa_cost_line")),
+    "standing": ("te_pa_rx_l_stand", ("te_pa_stand_drift_quarter", "te_pa_sa_cost_line")),
+    # #2459: the level Standing drifts toward, and what a granted law or tariff petition commits the government to
+    "rest_level": (None, ("te_pa_stand_neutral",)),
+    "pledge": (None, ("te_pa_pl_law_months", "te_pa_pl_tariff_months", "te_pa_pl_speed_months", "te_pa_favor_broken")),
     "boldness": ("te_pa_aw_bold", ("te_pa_bd_base_points", "te_pa_ld_quiet_line", "te_pa_ld_defy_line",
                                    "te_pa_ld_protector_line", "te_pa_relief_terms_bold")),
     "grievance": ("te_pa_aw_l_bd_griev", ("te_pa_griev_restrained_years", "te_pa_bd_griev_points", "te_pa_griev_fade")),
     "market_power": ("te_pa_aw_power", ("te_pa_reach_adv_lo", "te_pa_reach_adv_hi", "te_pa_cartel_power_points")),
     "posture": ("te_pa_how_sub_posture", ("te_pa_ceiling_posture",)),
-    "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn", "te_pa_pl_law_months",
-                        "te_pa_pl_tariff_months")),
+    "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn")),
     # the Concessions track's two (the coordinator, 2026-11-29: "the concessions branch would add two more")
     "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
     "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
@@ -384,8 +386,8 @@ TERMS = {
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
     # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
-    "militancy": (None, ("te_pa_org_up_readings", "te_pa_org_down_readings", "te_pa_org_down_margin",
-                         "te_pa_org_hold_months")),
+    # (the stage readings moved to concept_te_pa_org_stage, #2459)
+    "militancy": (None, ()),
     "open_body": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
                          "te_pa_ceiling_base", "te_pa_ceiling_org_recog")),
     "cells": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
@@ -417,7 +419,7 @@ TERMS = {
     # know of and cannot reach, and the months an exposure Locates it for
     "unlocated": (None, ("te_pa_org_known_months",)),
 }
-TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
+TERM_NAMES = {"pledge": "Pledge", "rest_level": "Resting Level", "strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
               "hold": "Hold", "main_type": "Main Building Type", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
               "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",

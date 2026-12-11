@@ -571,6 +571,12 @@ TEXT_ALLOW: dict = {
         "the Reform league's moves by stage: the Boycott of firms funding against its Demand, sabotage of firms",
     ("text", "text set", "concept_te_pa_press_desc"):
         "the Press is a firm's holding first; a Reform league keeps one too, as its last line says",
+    # #2459: the pledge and the resting level are concepts both kinds of actor link; each names the firm's rule where
+    # it differs from the organization's
+    ("text", "text set", "concept_te_pa_pledge_desc"):
+        "a firm speeds a pledged law at no cost; the pledge's terms are every actor's",
+    ("text", "text set", "concept_te_pa_rest_level_desc"):
+        "a firm's resting level moves with six factors; an organization's has its own paragraph",
     ("text", "text set", "te_pa_org_h_press_tt"):
         "the league's press pushes the exposure of each firm spending against its Demand while it is enacted",
 }

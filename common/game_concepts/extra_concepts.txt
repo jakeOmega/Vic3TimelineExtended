@@ -454,6 +454,8 @@ concept_te_pa_investment_reduction = {}
 concept_te_pa_cartel_control = {}
 concept_te_pa_connections = {}
 concept_te_pa_standing = {}
+# Issue #2459 (tooltip style, rule 6): the level Standing drifts toward and what moves it (te_pa_stand_neutral_now).
+concept_te_pa_rest_level = {}
 concept_te_pa_boldness = {}
 concept_te_pa_grievance = {}
 concept_te_pa_market_power = {}
@@ -469,6 +471,9 @@ concept_te_pa_main_type = {}
 concept_te_pa_firm_research = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
+# Issue #2459 (tooltip style, rule 6): what granting a law or tariff petition commits the government to, spelled out inline
+# in the petition concept and the pledge tooltips (te_pa_pl_* in te_pa_politics_values.txt).
+concept_te_pa_pledge = {}
 # The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
 # Subsidy, the concession payment (named from te_pa_aw_l_priv, which the labels that name it print as
 # te_pa_link_privilege; the key keeps its old name, the privileges spec § 13).
@@ -549,6 +554,9 @@ concept_te_pa_pv_ban = {}
 # te_pa_holding_<h>, which the pages print as te_pa_link_<h>; an organization's holdings are named by kind on its page,
 # so their concepts take the generic name and are linked from the holding's hover.
 concept_te_pa_militancy = {}
+# Issue #2459 (tooltip style, rule 6): the ladder Moderate, Militant, Underground, Armed and what moves an organization along
+# it (te_pa_org_stage_read, te_pa_org_values.txt).
+concept_te_pa_org_stage = {}
 concept_te_pa_open_body = {}
 concept_te_pa_cells = {}
 concept_te_pa_armed_wing = {}
