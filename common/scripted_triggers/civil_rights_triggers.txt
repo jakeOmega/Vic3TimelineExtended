@@ -42,8 +42,5 @@ has_active_civil_rights_movement = {
 
 # Country scope: True if the country has augmentation/BCI technology
 has_augmentation_tech = {
-	OR = {
-		has_technology_researched = biohacking_and_human_augmentation
-		has_technology_researched = brain_computer_interfaces
-	}
+	has_technology_researched = brain_computer_interfaces
 }

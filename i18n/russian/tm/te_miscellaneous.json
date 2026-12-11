@@ -888,8 +888,8 @@
   "ru": "Требуется технология: [GetLawType('law_ministry_of_culture').GetName]."
  },
  "CH_REQUIRES_TELEGRAPH_TT": {
-  "en": "Requires [GetTechnology('electric_telegraph').GetName] or [GetTechnology('mass_media').GetName].",
-  "ru": "Требуется технология: [GetTechnology('electric_telegraph').GetName] или [GetTechnology('mass_media').GetName]."
+  "en": "Requires [GetTechnology('electric_telegraph').GetName].",
+  "ru": "Требуется технология: [GetTechnology('electric_telegraph').GetName]."
  },
  "CH_WORLD_EXPOSITION_DESC": {
   "en": "Dedicate state resources to sustained cultural projection abroad — touring shows, foreign cultural centers, sponsored translations. Costs scale with GDP while the program runs.",
@@ -8020,8 +8020,8 @@
   "ru": "Какая-либо страна изучила технологию «$mass_media$»"
  },
  "ch_unlock_any_telegraph_tt": {
-  "en": "Any country has researched the $electric_telegraph$ or $mass_media$",
-  "ru": "Какая-либо страна изучила технологию «$electric_telegraph$» или «$mass_media$»"
+  "en": "Any country has researched the $electric_telegraph$",
+  "ru": "Какая-либо страна изучила технологию «$electric_telegraph$»"
  },
  "ch_world_exposition_cost": {
   "en": "Cultural Outreach Costs",

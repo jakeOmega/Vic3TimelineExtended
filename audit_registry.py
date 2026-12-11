@@ -250,6 +250,16 @@ AUDITS: tuple[Audit, ...] = (
         where=VALUE_LINE,
     ),
     Audit(
+        "either_tech_audit",
+        "An `OR` of technologies (or a mobilization option's, ship type's or ship modification's any-of "
+        "`unlocking_technologies`) where one already settles it: one is a prerequisite of another, or two "
+        "are two or more eras apart, so the later never decides anything. Each flag says whether the player "
+        "sees the requirement (a `possible` block, a highlighted option shown greyed) or not.",
+        where="trailing on the `OR = {` line, or on the top-level block's opening line to cover every `OR` in it",
+        note="Pure file scan over `common/`, `events/` and `gui/`; eras and prerequisites come from "
+             "`vanilla_parsed/` and the mod's technology files. `--write` writes the report offline.",
+    ),
+    Audit(
         "trigger_range_audit",
         "A comparison whose number lies outside the range the value can take, so it never passes or always "
         "passes: activism, turmoil, radical and loyalist fractions, literacy, clout and the other shares run 0 to "

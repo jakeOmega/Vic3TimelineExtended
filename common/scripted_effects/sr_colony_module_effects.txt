@@ -1053,7 +1053,7 @@ sr_marker_self_check = {
 		limit = {
 			NOT = { has_global_variable = sr_habitat_marker_checked }
 			sr_has_space_colony = yes
-			OR = {
+			OR = {  # REVIEWED 2026-12-11: the five technologies that carry country_sr_habitat_room_add; a hidden self-check
 				has_technology_researched = nuclear_thermal_propulsion
 				has_technology_researched = orbital_manufacturing
 				has_technology_researched = advanced_nanofabrication

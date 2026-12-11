@@ -26,10 +26,7 @@ ch_entry_unlocked = {
 		custom_tooltip = {
 			text = ch_unlock_any_telegraph_tt
 			any_country = {
-				OR = {
-					has_technology_researched = electric_telegraph
-					has_technology_researched = mass_media
-				}
+				has_technology_researched = electric_telegraph
 			}
 		}
 	}
@@ -101,10 +98,7 @@ ch_world_exposition_tech = {
 		limit = { te_cultural_hegemony_early = yes }
 		custom_tooltip = {
 			text = CH_REQUIRES_TELEGRAPH_TT
-			OR = {
-				has_technology_researched = electric_telegraph
-				has_technology_researched = mass_media
-			}
+			has_technology_researched = electric_telegraph
 		}
 	}
 	trigger_else = {
