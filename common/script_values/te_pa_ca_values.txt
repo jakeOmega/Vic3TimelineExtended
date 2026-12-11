@@ -42,6 +42,11 @@ te_pa_ca_income_year = {
 		limit = { var:te_pa_ca_type ?= 2 }
 		value = te_rb_income_year
 	}
+	# Phase 3's Criminal Network: a share of its states' GDP at its country's Opportunity (te_crim_values.txt).
+	else_if = {
+		limit = { var:te_pa_ca_type ?= 3 }
+		value = te_crim_income_year
+	}
 	min = 0
 }
 

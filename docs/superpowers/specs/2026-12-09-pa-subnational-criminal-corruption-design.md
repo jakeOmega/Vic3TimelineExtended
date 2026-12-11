@@ -288,3 +288,18 @@ Asked before the build. The owner's own words are quoted; the rest are the optio
 2. **The Sweep's gate** stays as it is: a Sweep needs a holding Located (exposed in the last three years) or Emergency Measures in force. The weaker raid against Unlocated holdings (§ 4.3) comes with Criminal Networks.
 3. **Where cells and wings show.** An organization's cells and armed wing belong to the country, not a state (an organization is seated in the capital), so Phase 0 shows them on the organization's page and roster row, not on a State Card. State Card lines for Operations in Society come with Phase 3's rackets, which do belong to states.
 4. **This file**: the owner's text with its Markdown repaired, and this appendix.
+
+## Appendix B. Criminal Networks: the agreed design (2026-12-11)
+
+The proposal mapping § 4 onto `main` was settled in review with the owner on 2026-12-11 (all five open questions). The plan is `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md`; what is built is in `docs/systems/mod_systems/private_actors.md` § Criminal Networks.
+
+1. **Form and cap.** One network a country at most, a container actor of type 3. It forms when **Opportunity** has led **Enforcement** by a margin for two yearly readings running and dissolves after three readings with Enforcement ahead.
+2. **Banned goods** are read from the engine's own list (`is_banning_goods`, any good), with the UN narcotics convention as its own term. No new prohibition law group now; the owner notes laws are easy to add later, and vanilla's prohibition and opium chains may become a generic one.
+3. **Six law groups feed it**, beside trade policy: Policing and Internal Security (Enforcement, from step 1), Criminal Justice, Privacy Rights, the Intelligence Ministry and Right to Information (with the holdings, actions and grants that read them, steps 2 to 4; the proposal's table gives each law's effect).
+4. **Capacity rides the organizations' stage ladder**: Loose Ring, Organized, Armed. **Heat** (0 to 100) is a reading beside it, not a fourth stage. The four combinations are distinct: a quiet loose ring (petty smuggling), a loud loose ring (street gangs at war), a quiet organized network (the machine: graft, bought officials), a loud organized or armed one (open cartel violence).
+5. **Holdings**: Rackets (floored, on states, as an organization's locals), the Pipeline, Enforcers (from the Armed stage), Bought Officials (truly hidden until exposed).
+6. **Eight privileges and eight liabilities**, as other actor types. Privileges: Informal Truce, Protected Corridor, Informant Network (a scandal if exposed, but lighter than a Machine Deal's; the organizations it informs on gain Grievance), Machine Deal, Tolerated Vice Districts, Leniency, Hired Muscle, Deniable Asset. Liabilities: Special Task Force, Asset Forfeiture, Witness Protection, Militarized Crackdown, an Anti-Money-Laundering Mandate, Customs Inspection, a Conspiracy Statute, an Anti-Corruption Commission.
+7. **Petitions** only for its own privileges, never an ideological law; only from the Organized stage; about once in ten years. Against reforms that hurt it, it uses the chassis's stall.
+8. **Events** are rare and impactful (three in all); frequent reactions are standing policy, Posture and the laws.
+9. **Systemic Corruption** (§ 5) is its own later thread, informed by this one. The owner's rule for it: escaping high corruption must be hard, since it weakens the very tools used against it, but never impossible (at most about half their effect at 100).
+10. **Build order**: (1) forms and shows, no effects; (2) holdings and Heat; (3) actions and verbs; (4) grants and petitions; (5) the regional bloc links of § 4.4. Each a pull request.

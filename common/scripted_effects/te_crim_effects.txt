@@ -1,0 +1,528 @@
+﻿# Private Actors Phase 3, step 1: the Criminal Network forms and shows, with no effects (spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 4 and its Appendix B, the design
+# agreed with the owner on 2026-12-11; plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md, Task 1;
+# docs/systems/mod_systems/private_actors.md § Criminal Networks).
+#
+# A network is a container actor of type 3 (te_pa_ca_type 3, te_crim_is_net; § The Container Host), so it has the
+# chassis's currencies, row, page and ledger. A country holds at most one. Once a year (te_crim_refresh, staggered
+# from te_crim_country_month) the country reads its Opportunity and its Enforcement (te_crim_values.txt), stores each
+# term, and forms or ends its network by the net between them, with a hysteresis (te_crim_form_at, te_crim_end_at,
+# each held for a run of refreshes). A live network then takes the states that offer it most (te_crim_state_opp, at
+# most te_crim_max_states), seats itself in the first, takes its flavor from the leading kind of opportunity, and
+# stores its states' GDP and its country's Opportunity for its income. Nothing it does touches the country yet: its
+# holdings, Heat and the stage ladder come in step 2.
+#
+# Identity bar (spec § 2.3, § 4.5 item 5): nothing here reads a culture or a religion.
+#
+# Fields. Country: te_crim_in (months to the refresh), te_crim_in_first, te_crim_wait_n, te_crim_yr; the inputs
+# te_crim_urb, te_crim_unemp, te_crim_coast, te_crim_mr; the terms te_crim_o_trade, _o_ban, _o_un, _o_urb, _o_unemp,
+# _o_coast, _o_mr, te_crim_e_police, _e_security, _e_courts, _e_institution; te_crim_opp, te_crim_enf, te_crim_net;
+# te_crim_up_n, te_crim_down_n; te_crim_net_actor (the network). State: te_crim_so (its reading this refresh),
+# te_crim_pick (the refresh's mark), te_crim_in (worked by its owner's network). Network: te_crim_kind (1 Smuggling
+# Ring, 2 Syndicate, 3 Cartel), te_crim_seat, te_crim_states (list), te_crim_states_n, te_crim_gdp, te_crim_opp_n,
+# te_crim_enf_n, te_crim_since.
+#
+# Ledger codes 860-879 (te_pa_ledger_effects.txt's header): 860 forms, 861 dissolves, 862 becomes a <kind>, 863 moves
+# its seat to <target>.
+
+# ---------------------------------------------------------------------------
+# The month
+# ---------------------------------------------------------------------------
+
+# Country scope, te_pa_monthly (scope:te_pa_home the country), before the container actors' month. Counts down to the
+# yearly refresh, staggered by the country's first month in the system (1 to 12 months away, as a turn's). The first
+# refresh waits, a month at a time, for the census's counts (te_crim_inputs_ready), as the blocs' does.
+te_crim_country_month = {
+	if = {
+		limit = {
+			OR = {
+				te_crim_runs = yes
+				has_variable = te_crim_net_actor
+			}
+			te_pa_ca_may_make = yes
+		}
+		if = {
+			limit = { NOT = { has_variable = te_crim_in } }
+			random_list = {
+				1 = { set_variable = { name = te_crim_in value = 1 } }
+				1 = { set_variable = { name = te_crim_in value = 2 } }
+				1 = { set_variable = { name = te_crim_in value = 3 } }
+				1 = { set_variable = { name = te_crim_in value = 4 } }
+				1 = { set_variable = { name = te_crim_in value = 5 } }
+				1 = { set_variable = { name = te_crim_in value = 6 } }
+				1 = { set_variable = { name = te_crim_in value = 7 } }
+				1 = { set_variable = { name = te_crim_in value = 8 } }
+				1 = { set_variable = { name = te_crim_in value = 9 } }
+				1 = { set_variable = { name = te_crim_in value = 10 } }
+				1 = { set_variable = { name = te_crim_in value = 11 } }
+				1 = { set_variable = { name = te_crim_in value = 12 } }
+			}
+			set_variable = { name = te_crim_in_first value = 1 }
+		}
+		change_variable = { name = te_crim_in add = -1 }
+		if = {
+			limit = {
+				var:te_crim_in <= 0
+				has_variable = te_crim_in_first
+				te_crim_inputs_ready = no
+			}
+			set_variable = { name = te_crim_in value = 1 }
+			if = {
+				limit = { NOT = { has_variable = te_crim_wait_n } }
+				set_variable = { name = te_crim_wait_n value = 0 }
+			}
+			change_variable = { name = te_crim_wait_n add = 1 }
+		}
+		else_if = {
+			limit = { var:te_crim_in <= 0 }
+			set_variable = { name = te_crim_in value = 12 }
+			te_pa_drop = { VAR = te_crim_in_first }
+			te_crim_refresh = yes
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The refresh
+# ---------------------------------------------------------------------------
+
+# Country scope: the yearly refresh, in this order: the inputs, the terms and the net, the counters, forming or
+# ending, then a live network's states, seat, flavor and income base, and its row.
+te_crim_refresh = {
+	save_scope_as = te_crim_home
+	save_scope_as = te_pa_home
+	if = {
+		limit = { NOT = { has_variable = te_crim_yr } }
+		set_variable = { name = te_crim_yr value = 0 }
+	}
+	change_variable = { name = te_crim_yr add = 1 }
+	te_crim_prune = yes
+	te_crim_inputs = yes
+	te_crim_terms = yes
+	te_crim_counters = yes
+	te_crim_self_checks = yes
+	if = {
+		limit = {
+			NOT = { has_variable = te_crim_net_actor }
+			te_crim_runs = yes
+			var:te_crim_up_n >= te_crim_form_checks
+		}
+		te_crim_make = yes
+	}
+	else_if = {
+		limit = {
+			has_variable = te_crim_net_actor
+			OR = {
+				var:te_crim_down_n >= te_crim_end_checks
+				te_crim_runs = no
+			}
+		}
+		var:te_crim_net_actor = { te_crim_end = yes }
+	}
+	if = {
+		limit = { has_variable = te_crim_net_actor }
+		var:te_crim_net_actor = { te_crim_store = yes }
+	}
+}
+
+# Country scope: the network the country names is gone (a container culled with a dead parent, or one a revolution
+# moved away): the name is dropped, so a new one may form.
+te_crim_prune = {
+	if = {
+		limit = {
+			has_variable = te_crim_net_actor
+			NOT = { var:te_crim_net_actor ?= { has_tag = te_pa_ca } }
+		}
+		remove_variable = te_crim_net_actor
+	}
+}
+
+# Country scope: the people-weighted urban share, unemployment, coastal share and Non-Compliance share, over its
+# incorporated states; each state's own reading (te_crim_so) for the pick, and last refresh's marks cleared.
+te_crim_inputs = {
+	set_local_variable = { name = te_crim_p value = 0 }
+	set_local_variable = { name = te_crim_pu value = 0 }
+	set_local_variable = { name = te_crim_pe value = 0 }
+	set_local_variable = { name = te_crim_pc value = 0 }
+	set_local_variable = { name = te_crim_pm value = 0 }
+	every_scope_state = {
+		te_pa_drop = { VAR = te_crim_so }
+		te_pa_drop = { VAR = te_crim_pick }
+		te_pa_drop = { VAR = te_crim_in }
+		if = {
+			limit = { is_incorporated = yes }
+			set_local_variable = { name = te_crim_sp value = te_rb_people }
+			change_local_variable = { name = te_crim_p add = local_var:te_crim_sp }
+			change_local_variable = { name = te_crim_pu add = { value = local_var:te_crim_sp multiply = te_rb_share_urb } }
+			change_local_variable = { name = te_crim_pe add = { value = local_var:te_crim_sp multiply = te_demog_unemployment } }
+			if = {
+				limit = { is_coastal = yes }
+				change_local_variable = { name = te_crim_pc add = local_var:te_crim_sp }
+			}
+			if = {
+				limit = { has_variable = te_rb_mr }
+				change_local_variable = { name = te_crim_pm add = local_var:te_crim_sp }
+			}
+			set_variable = { name = te_crim_so value = te_crim_state_opp }
+		}
+	}
+	set_variable = { name = te_crim_urb value = 0 }
+	set_variable = { name = te_crim_unemp value = 0 }
+	set_variable = { name = te_crim_coast value = 0 }
+	set_variable = { name = te_crim_mr value = 0 }
+	if = {
+		limit = { local_var:te_crim_p > 0 }
+		set_variable = { name = te_crim_urb value = { value = local_var:te_crim_pu divide = local_var:te_crim_p } }
+		set_variable = { name = te_crim_unemp value = { value = local_var:te_crim_pe divide = local_var:te_crim_p } }
+		set_variable = { name = te_crim_coast value = { value = local_var:te_crim_pc divide = local_var:te_crim_p } }
+		set_variable = { name = te_crim_mr value = { value = local_var:te_crim_pm divide = local_var:te_crim_p } }
+	}
+}
+
+# Country scope: each term stored, the illicit-trade terms already scaled by the reach of a market, so the stored
+# terms add up to the totals the page shows; then Opportunity, Enforcement and the net.
+te_crim_terms = {
+	set_variable = { name = te_crim_banned value = te_crim_banned_n }
+	set_variable = { name = te_crim_o_trade value = { value = te_crim_o_trade_now multiply = te_crim_reach_now } }
+	set_variable = { name = te_crim_o_ban value = { value = te_crim_o_ban_now multiply = te_crim_reach_now } }
+	set_variable = { name = te_crim_o_un value = { value = te_crim_o_un_now multiply = te_crim_reach_now } }
+	set_variable = { name = te_crim_o_urb value = te_crim_o_urb_now }
+	set_variable = { name = te_crim_o_unemp value = te_crim_o_unemp_now }
+	set_variable = { name = te_crim_o_coast value = te_crim_o_coast_now }
+	set_variable = { name = te_crim_o_mr value = te_crim_o_mr_now }
+	set_variable = { name = te_crim_e_police value = te_crim_e_police_now }
+	set_variable = { name = te_crim_e_security value = te_crim_e_security_now }
+	set_variable = { name = te_crim_e_courts value = te_crim_e_courts_now }
+	set_variable = { name = te_crim_e_institution value = te_crim_e_institution_now }
+	set_variable = {
+		name = te_crim_opp
+		value = {
+			value = var:te_crim_o_trade
+			add = var:te_crim_o_ban
+			add = var:te_crim_o_un
+			add = var:te_crim_o_urb
+			add = var:te_crim_o_unemp
+			add = var:te_crim_o_coast
+			add = var:te_crim_o_mr
+		}
+	}
+	set_variable = {
+		name = te_crim_enf
+		value = {
+			value = var:te_crim_e_police
+			add = var:te_crim_e_security
+			add = var:te_crim_e_courts
+			add = var:te_crim_e_institution
+		}
+	}
+	set_variable = { name = te_crim_net value = { value = var:te_crim_opp subtract = var:te_crim_enf } }
+}
+
+# Country scope: the runs of refreshes at or past each line.
+te_crim_counters = {
+	if = {
+		limit = { NOT = { has_variable = te_crim_up_n } }
+		set_variable = { name = te_crim_up_n value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_crim_down_n } }
+		set_variable = { name = te_crim_down_n value = 0 }
+	}
+	if = {
+		limit = { var:te_crim_net >= te_crim_form_at }
+		change_variable = { name = te_crim_up_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_crim_up_n value = 0 }
+	}
+	if = {
+		limit = { var:te_crim_net < te_crim_end_at }
+		change_variable = { name = te_crim_down_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_crim_down_n value = 0 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Forming and ending
+# ---------------------------------------------------------------------------
+
+# Country scope (scope:te_crim_home): a network forms. The host makes the actor with no ledger line; the network
+# writes its own 860 once its seat and flavor name it.
+te_crim_make = {
+	te_pa_ca_make = { TYPE = 3 LEDGER = no }
+	if = {
+		limit = { exists = scope:te_pa_ca_new }
+		set_variable = { name = te_crim_net_actor value = scope:te_pa_ca_new }
+		set_variable = { name = te_crim_up_n value = 0 }
+		scope:te_pa_ca_new = {
+			set_variable = { name = te_crim_since value = scope:te_crim_home.var:te_crim_yr }
+			set_variable = { name = te_crim_new value = 1 }
+		}
+	}
+}
+
+# Network scope: it dissolves (861, written while it still names itself), its states let go, its country's name of
+# it dropped, then the host ends it.
+te_crim_end = {
+	save_scope_as = te_crim_gone
+	parent ?= {
+		save_scope_as = te_pa_home
+		save_scope_as = te_crim_end_home
+	}
+	if = {
+		limit = { scope:te_crim_end_home ?= { has_variable = te_pa_q_in } }
+		te_pa_ledger_firm = { VERB = 861 }
+	}
+	scope:te_crim_end_home ?= {
+		every_scope_state = { te_pa_drop = { VAR = te_crim_in } }
+		if = {
+			limit = { var:te_crim_net_actor ?= scope:te_crim_gone }
+			remove_variable = te_crim_net_actor
+		}
+		set_variable = { name = te_crim_down_n value = 0 }
+	}
+	te_pa_ca_end = yes
+}
+
+# ---------------------------------------------------------------------------
+# A live network's store
+# ---------------------------------------------------------------------------
+
+# Network scope (scope:te_crim_home its country): the states it works, its seat, its flavor, its income base, its row.
+te_crim_store = {
+	clear_variable_list = te_crim_states
+	set_variable = { name = te_crim_gdp value = 0 }
+	set_variable = { name = te_crim_states_n value = 0 }
+	clear_saved_scope = te_crim_best
+	scope:te_crim_home = {
+		ordered_scope_state = {
+			limit = { te_crim_state_open = yes }
+			order_by = var:te_crim_so
+			max = 1
+			save_scope_as = te_crim_best
+		}
+	}
+	if = {
+		limit = { exists = scope:te_crim_best }
+		set_local_variable = { name = te_crim_cut value = { value = scope:te_crim_best.var:te_crim_so multiply = te_crim_state_cut } }
+		te_crim_pick_one = yes
+		te_crim_pick_one = yes
+		te_crim_pick_one = yes
+		te_crim_pick_one = yes
+		te_crim_pick_one = yes
+		te_crim_seat_check = yes
+	}
+	te_crim_kind_check = yes
+	set_variable = { name = te_crim_opp_n value = scope:te_crim_home.var:te_crim_opp }
+	set_variable = { name = te_crim_enf_n value = scope:te_crim_home.var:te_crim_enf }
+	te_pa_ca_seat = yes
+	if = {
+		limit = { has_variable = te_crim_new }
+		remove_variable = te_crim_new
+		if = {
+			limit = { scope:te_crim_home = { has_variable = te_pa_q_in } }
+			te_pa_ledger_firm = { VERB = 860 }
+		}
+	}
+	te_pa_row_sync = yes
+}
+
+# Network scope: the next state it works, the open state reading most, if it reads at least the cut and the network
+# works fewer than te_crim_max_states. Marked, so the next pass takes another (scripting_best_practices.md
+# § "`ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range").
+te_crim_pick_one = {
+	clear_saved_scope = te_crim_next
+	if = {
+		limit = { var:te_crim_states_n < te_crim_max_states }
+		scope:te_crim_home = {
+			ordered_scope_state = {
+				limit = {
+					te_crim_state_open = yes
+					var:te_crim_so >= local_var:te_crim_cut
+				}
+				order_by = var:te_crim_so
+				max = 1
+				save_scope_as = te_crim_next
+			}
+		}
+	}
+	scope:te_crim_next ?= {
+		set_variable = { name = te_crim_pick value = 1 }
+		set_variable = { name = te_crim_in value = 1 }
+		set_local_variable = { name = te_crim_sg value = gdp }
+		prev = {
+			add_to_variable_list = { name = te_crim_states target = scope:te_crim_next }
+			change_variable = { name = te_crim_states_n add = 1 }
+			change_variable = { name = te_crim_gdp add = local_var:te_crim_sg }
+		}
+	}
+}
+
+# Network scope: its seat is the state it works that offers most (scope:te_crim_best); a seat that moves writes 863
+# (before the move, so the line names it as it was and its target the new seat).
+te_crim_seat_check = {
+	if = {
+		limit = {
+			has_variable = te_crim_seat
+			NOT = { var:te_crim_seat ?= scope:te_crim_best }
+			NOT = { has_variable = te_crim_new }
+			scope:te_crim_home = { has_variable = te_pa_q_in }
+		}
+		scope:te_crim_best = { save_scope_as = te_pa_l_target }
+		te_pa_ledger_firm = { VERB = 863 }
+		clear_saved_scope = te_pa_l_target
+	}
+	set_variable = { name = te_crim_seat value = scope:te_crim_best }
+}
+
+# Network scope: its flavor, from the leading kind of opportunity in its country: 1 a Smuggling Ring (the tariff wedge
+# and the coast), 2 a Syndicate (the cities and idle hands), 3 a Cartel (banned goods and the narcotics convention).
+# A tie keeps the flavor it has; a change writes 862, after the change, naming the new flavor.
+te_crim_kind_check = {
+	scope:te_crim_home = {
+		set_local_variable = { name = te_crim_k1 value = { value = var:te_crim_o_trade add = var:te_crim_o_coast } }
+		set_local_variable = { name = te_crim_k2 value = { value = var:te_crim_o_urb add = var:te_crim_o_unemp } }
+		set_local_variable = { name = te_crim_k3 value = { value = var:te_crim_o_ban add = var:te_crim_o_un } }
+	}
+	set_local_variable = { name = te_crim_kind_was value = 0 }
+	if = {
+		limit = { has_variable = te_crim_kind }
+		set_local_variable = { name = te_crim_kind_was value = var:te_crim_kind }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_crim_kind } }
+		set_variable = { name = te_crim_kind value = 2 }
+	}
+	if = {
+		limit = {
+			local_var:te_crim_k3 > local_var:te_crim_k1
+			local_var:te_crim_k3 > local_var:te_crim_k2
+		}
+		set_variable = { name = te_crim_kind value = 3 }
+	}
+	else_if = {
+		limit = {
+			local_var:te_crim_k1 > local_var:te_crim_k2
+			local_var:te_crim_k1 > local_var:te_crim_k3
+		}
+		set_variable = { name = te_crim_kind value = 1 }
+	}
+	else_if = {
+		limit = {
+			local_var:te_crim_k2 > local_var:te_crim_k1
+			local_var:te_crim_k2 > local_var:te_crim_k3
+		}
+		set_variable = { name = te_crim_kind value = 2 }
+	}
+	if = {
+		limit = {
+			local_var:te_crim_kind_was > 0
+			NOT = { var:te_crim_kind = local_var:te_crim_kind_was }
+			NOT = { has_variable = te_crim_new }
+			scope:te_crim_home = { has_variable = te_pa_q_in }
+		}
+		te_pa_ledger_firm = { VERB = 862 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The row (te_pa_ca_row_copy's type-3 branch; scope:te_pa_sync_firm the network, THIS its row)
+# ---------------------------------------------------------------------------
+
+te_crim_ca_row_copy = {
+	save_scope_as = te_crim_row_self
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_kind TO = te_pa_r_crim_kind }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_states_n TO = te_pa_r_crim_states_n }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_since TO = te_pa_r_crim_since }
+	clear_variable_list = te_pa_r_crim_states
+	scope:te_pa_sync_firm = {
+		every_in_list = {
+			variable = te_crim_states
+			save_scope_as = te_crim_row_state
+			scope:te_crim_row_self = {
+				add_to_variable_list = { name = te_pa_r_crim_states target = scope:te_crim_row_state }
+			}
+		}
+	}
+	# its country's terms and totals, as they stood at the refresh (te_crim_terms)
+	scope:te_pa_sync_firm.parent ?= { save_scope_as = te_crim_row_home }
+	if = {
+		limit = { exists = scope:te_crim_row_home }
+		te_crim_row_term = { FROM = te_crim_opp TO = te_pa_r_crim_opp }
+		te_crim_row_term = { FROM = te_crim_enf TO = te_pa_r_crim_enf }
+		te_crim_row_term = { FROM = te_crim_net TO = te_pa_r_crim_net }
+		te_crim_row_term = { FROM = te_crim_o_trade TO = te_pa_r_crim_o_trade }
+		te_crim_row_term = { FROM = te_crim_o_ban TO = te_pa_r_crim_o_ban }
+		te_crim_row_term = { FROM = te_crim_o_un TO = te_pa_r_crim_o_un }
+		te_crim_row_term = { FROM = te_crim_o_urb TO = te_pa_r_crim_o_urb }
+		te_crim_row_term = { FROM = te_crim_o_unemp TO = te_pa_r_crim_o_unemp }
+		te_crim_row_term = { FROM = te_crim_o_coast TO = te_pa_r_crim_o_coast }
+		te_crim_row_term = { FROM = te_crim_o_mr TO = te_pa_r_crim_o_mr }
+		te_crim_row_term = { FROM = te_crim_e_police TO = te_pa_r_crim_e_police }
+		te_crim_row_term = { FROM = te_crim_e_security TO = te_pa_r_crim_e_security }
+		te_crim_row_term = { FROM = te_crim_e_courts TO = te_pa_r_crim_e_courts }
+		te_crim_row_term = { FROM = te_crim_e_institution TO = te_pa_r_crim_e_institution }
+	}
+	# the rule's constants, for the page's tooltip (a container's text may not read the player)
+	set_variable = { name = te_pa_r_crim_form_at value = te_crim_form_at }
+	set_variable = { name = te_pa_r_crim_form_checks value = te_crim_form_checks }
+	set_variable = { name = te_pa_r_crim_end_checks value = te_crim_end_checks }
+}
+
+# Row scope: one of its country's stored terms (scope:te_crim_row_home), 0 where unset.
+te_crim_row_term = {
+	if = {
+		limit = { scope:te_crim_row_home = { has_variable = $FROM$ } }
+		set_variable = { name = $TO$ value = scope:te_crim_row_home.var:$FROM$ }
+	}
+	else = {
+		set_variable = { name = $TO$ value = 0 }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# A state that changes hands (te_on_state_owner_change)
+# ---------------------------------------------------------------------------
+
+# State scope: it is worked by no network of its old owner; its new owner's next refresh reads it.
+te_crim_state_clear = {
+	te_pa_drop = { VAR = te_crim_in }
+	te_pa_drop = { VAR = te_crim_so }
+	te_pa_drop = { VAR = te_crim_pick }
+}
+
+# ---------------------------------------------------------------------------
+# Self-checks (once a game; the play-test list's Self-checks table)
+# ---------------------------------------------------------------------------
+#   crim_ban_read  a country banning opium (vanilla's opium ban: Qing China at the 1836 start) reads at least one
+#                  banned good (te_crim_banned_n), so the generated count reads the engine's list; skipped in a
+#                  world where no country bans opium, so OK can't be a false pass
+#   crim_terms     the first refresh in a country with people read: its terms, totals and net, for the observer run
+# Country scope, the refresh (scope:te_crim_home), after the terms.
+te_crim_self_checks = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_crim_sc_ban_done }
+			is_banning_goods = g:opium
+		}
+		set_global_variable = te_crim_sc_ban_done
+		if = {
+			limit = { var:te_crim_banned >= 1 }
+			debug_log = "TE_SELF_CHECK OK crim_ban_read country=[THIS.GetCountry.GetTagName] banned=[THIS.GetCountry.MakeScope.Var('te_crim_banned').GetValue|0] (a country banning opium reads its bans) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN crim_ban_read country=[THIS.GetCountry.GetTagName] banned=0 (is_banning_goods = g:opium holds but the generated count reads none: the network's ban term never counts) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_crim_sc_terms_done }
+			has_variable = te_crim_urb
+			var:te_crim_urb > 0
+		}
+		set_global_variable = te_crim_sc_terms_done
+		debug_log = "TE_SELF_CHECK OK crim_terms country=[THIS.GetCountry.GetTagName] opp=[THIS.GetCountry.MakeScope.Var('te_crim_opp').GetValue|1] (trade [THIS.GetCountry.MakeScope.Var('te_crim_o_trade').GetValue|1] ban [THIS.GetCountry.MakeScope.Var('te_crim_o_ban').GetValue|1] un [THIS.GetCountry.MakeScope.Var('te_crim_o_un').GetValue|1] urb [THIS.GetCountry.MakeScope.Var('te_crim_o_urb').GetValue|1] unemp [THIS.GetCountry.MakeScope.Var('te_crim_o_unemp').GetValue|1] coast [THIS.GetCountry.MakeScope.Var('te_crim_o_coast').GetValue|1] mr [THIS.GetCountry.MakeScope.Var('te_crim_o_mr').GetValue|1]) enf=[THIS.GetCountry.MakeScope.Var('te_crim_enf').GetValue|1] (police [THIS.GetCountry.MakeScope.Var('te_crim_e_police').GetValue|1] security [THIS.GetCountry.MakeScope.Var('te_crim_e_security').GetValue|1] courts [THIS.GetCountry.MakeScope.Var('te_crim_e_courts').GetValue|1] institution [THIS.GetCountry.MakeScope.Var('te_crim_e_institution').GetValue|1]) net=[THIS.GetCountry.MakeScope.Var('te_crim_net').GetValue|1] (the terms read: urban share [THIS.GetCountry.MakeScope.Var('te_crim_urb').GetValue|2]) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
