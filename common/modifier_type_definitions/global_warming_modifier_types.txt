@@ -6,6 +6,7 @@
 # and coal-mining tax/throughput levers used by climate events.
 
 state_pollution_generation_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 	script_only = yes
@@ -18,16 +19,19 @@ country_institution_ministry_of_the_environment_max_investment_add = {
 }
 
 country_institution_size_change_speed_institution_ministry_of_the_environment_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_the_environment_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_the_environment_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -74,6 +78,7 @@ country_gw_aerosol_injection_bool = {
 }
 
 country_greenhouse_gas_emissions_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 	script_only = yes
@@ -100,6 +105,7 @@ country_building_highway_require_subsidies_bool = {
 
 # Missing modifier type definitions for climate/colonial systems
 country_enactment_success_chance_law_ministry_of_the_environment_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }

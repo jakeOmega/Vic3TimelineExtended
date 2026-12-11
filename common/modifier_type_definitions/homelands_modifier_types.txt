@@ -18,6 +18,7 @@ country_homelands_can_change_bool = {
 # State-level: modified by laws (all states), decrees (per-state), buildings, etc.
 # Lower value = easier to form homelands; higher = harder
 state_homeland_creation_threshold_add = {
+	decimals = 0
 	color = bad
 	percent = yes
 	game_data = {
@@ -30,6 +31,7 @@ state_homeland_creation_threshold_add = {
 # State-level: modified by laws (all states), decrees (per-state), buildings, etc.
 # Higher value = minority homelands erased sooner; lower = they persist longer
 state_homeland_removal_threshold_add = {
+	decimals = 0
 	color = good
 	percent = yes
 	game_data = {
@@ -42,6 +44,7 @@ state_homeland_removal_threshold_add = {
 # State-level: laws apply to all states, decrees/buildings per-state
 # +1.0 = +100% speed (doubles progress); -0.5 = -50% speed (halves progress)
 state_homeland_change_speed_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 	game_data = {
@@ -56,6 +59,7 @@ state_homeland_change_speed_mult = {
 # (un_cultural_diversity_modifier, scaled by the UN's enforcement); the track
 # never runs below a tenth of its speed.
 state_homeland_removal_speed_mult = {
+	decimals = 0
 	color = neutral
 	percent = yes
 	game_data = {

@@ -239,7 +239,8 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "modifier_visibility_audit",
-        "A modifier value too small to show at its type's `decimals = N`, so the tooltip prints 0.",
+        "A modifier value its type's `decimals = N` cuts to 0 or cuts short (2.5% shown as 2%); a type "
+        "with no `decimals` counts as 0.",
         ci=None,
         where=VALUE_LINE,
     ),
