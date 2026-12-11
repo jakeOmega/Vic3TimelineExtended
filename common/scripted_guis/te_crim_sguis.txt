@@ -1,0 +1,112 @@
+﻿# ============================================================================
+# Criminal Networks (Private Actors Phase 3, step 3a): the buttons on a network's page in the Private Actors window
+# (gui/te_pa_ca.gui, te_pa_ca_page_crim_actions; docs/systems/mod_systems/private_actors.md § Criminal Networks), as
+# a bloc's are (te_rb_sguis.txt): rooted on the player, the row as the one saved scope (te_pa_row).
+#   is_valid  te_crim_can_<x> (te_crim_triggers.txt): the row's actor is this country's network (te_crim_act_ours),
+#             then one custom_tooltip a condition, so a grayed button says which fails
+#   effect    the network saved as scope:te_crim_act and the country as scope:te_pa_home (te_crim_act_save), then
+#             what it does in a custom_tooltip (te_crim_<x>_does_tt), since set_variable renders nothing
+# The buttons sit under te_own_country_only. None is ever the AI's (an AI government acts from te_crim_ai_quarter).
+# ============================================================================
+
+te_crim_posture_favored_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_posture = { POSTURE = 1 NAME = favored } }
+	effect = {
+		custom_tooltip = {
+			text = te_crim_posture_favored_does_tt
+			te_crim_cmd_posture = { POSTURE = 1 VERB = 14 }
+		}
+	}
+}
+
+te_crim_posture_tolerated_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_posture = { POSTURE = 0 NAME = tolerated } }
+	effect = {
+		custom_tooltip = {
+			text = te_crim_posture_tolerated_does_tt
+			te_crim_cmd_posture = { POSTURE = 0 VERB = 15 }
+		}
+	}
+}
+
+te_crim_posture_restrained_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_posture = { POSTURE = -1 NAME = restrained } }
+	effect = {
+		custom_tooltip = {
+			text = te_crim_posture_restrained_does_tt
+			te_crim_cmd_posture = { POSTURE = -1 VERB = 16 }
+		}
+	}
+}
+
+te_crim_sa_tf_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_tf = yes }
+	effect = {
+		te_crim_act_save = yes
+		custom_tooltip = {
+			text = te_crim_tf_does_tt
+			scope:te_crim_act = { te_crim_sa_tf = yes }
+		}
+	}
+}
+
+te_crim_sa_pros_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_pros = yes }
+	effect = {
+		te_crim_act_save = yes
+		custom_tooltip = {
+			text = te_crim_pros_does_tt
+			scope:te_crim_act = { te_crim_sa_pros = yes }
+		}
+	}
+}
+
+te_crim_sa_raid_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_raid = yes }
+	effect = {
+		te_crim_act_save = yes
+		custom_tooltip = {
+			text = te_crim_raid_does_tt
+			scope:te_crim_act = { te_crim_sa_raid = yes }
+		}
+	}
+}
+
+te_crim_sa_purge_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_can_purge = yes }
+	effect = {
+		te_crim_act_save = yes
+		custom_tooltip = {
+			text = te_crim_purge_does_tt
+			scope:te_crim_act = { te_crim_sa_purge = yes }
+		}
+	}
+}

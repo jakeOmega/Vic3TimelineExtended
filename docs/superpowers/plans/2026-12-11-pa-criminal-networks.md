@@ -26,7 +26,9 @@
 
 - [x] **1. Forms and shows.** Opportunity and Enforcement read yearly; forming and dissolving with hysteresis; states, seat and kind; income; the page's Why It Exists and Where It Operates; ledger 860 to 863; self-checks `crim_ban_read`, `crim_terms`.
 - [x] **2. Holdings and Heat.** Rackets, Pipeline, Enforcers, Bought Officials on the strength module with their modifiers; Heat; the stage ladder; aims; Rackets on the State Card as Unlocated; ledger 864 to 871. The Map Room view moves to step 3.
-- [ ] **3. Actions and verbs.** Task Force, Prosecute, Raid, the network's verbs; Criminal Justice, Privacy, Intelligence and Right to Information as terms.
+- [ ] **3. Actions and verbs**, in two pull requests:
+  - [x] **3a. The state's actions.** Exposure and the search for Bought Officials; Open a Task Force (Located), Prosecute, Raid, Anti-Corruption Purge; posture buttons; an AI government's use; Criminal Justice, Privacy, Intelligence and Right to Information as terms; ledger 872 to 877.
+  - [ ] **3b. The network's verbs and events.** Bribe Officials, Skim Firms, Contraband Surge, Money Laundering, the declared Intimidate and Assassinate; the three rare events (Power Vacuum, The Ring Exposed, A Judge Killed); the Map Room view.
 - [ ] **4. Grants and petitions.** The eight privileges and eight liabilities on the grants chassis; petitions for its own privileges from Organized, once in about ten years; stall against reforms.
 - [ ] **5. The bloc links** (§ 4.4): wet states, local machine capture, allied crackdowns.
 

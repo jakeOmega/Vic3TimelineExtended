@@ -6371,14 +6371,34 @@ guesses until an observer run.
       lens), mostly Garrisons during Non-Compliance and Patronage on aggrieved blocs, and they end once the reason
       is gone (no Garrison outlives its Non-Compliance by more than a quarter).
 
-### The colonial hooks, step 1 (items 1176 to 1178; 2026-12-11)
+### Phase 3 step 3a: the state against a network (items 1176 to 1181; 2026-12-11)
 
-1176. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
+1176. **The section.** A network's page shows The State Against It: Exposure with its terms on hover, "Unlocated: no
+      task force", "Search for officials: N of 100", and the three posture and four action buttons, which another
+      country's network does not show. `error.log` names no `te_crim_` or `te_pa_ca_crim_` key.
+1177. **Task Force.** Press Open a Task Force: the ledger reads "has a task force opened against it", the line reads
+      "Located: task force, 36 months left", the country's modifiers list Criminal Task Force, the State Card reads
+      "Rackets (Located)", and Prosecute is no longer grayed. After 36 months the ledger reads "is no longer under a
+      task force".
+1178. **Prosecute and Raid.** Each button's hover gives the share it would take; pressing it cuts the holdings by
+      that share, writes its ledger line and grays the button with its wait. A raid on a Located Organized network
+      reads "falls back to a loose ring".
+1179. **Purge and the search.** Purge a network whose officials are unknown: Unexplained Leakage shrinks and the
+      search moves 50. Once the search reaches 100 (or under Open Government and a Ministry of Intelligence within a
+      few years) the ledger reads "is found to have bought officials" and Holdings show them.
+1180. **The AI.** In an observer run to 1880, AI governments open task forces and prosecute; report how many of each
+      the ledgers show, and whether any network is raided over and over.
+1181. **Criminal justice.** Enact Rehabilitation-Focused Criminal Justice: Why It Exists shows "Criminal justice: -5"
+      at the next refresh.
+
+### The colonial hooks, step 1 (items 1182 to 1184; 2026-12-11)
+
+1182. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
       Colonial Empire's stability bar: it lists Independence organizations and The colonial interest with their counts,
       and the panel's Why Stability Is Moving has a Private actors row whose figure is their sum.
-1177. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
+1183. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
       −0.xx stability a month" on its page once Militant; a reactionary or cultural majority organization shows a
       positive line; a firm headquartered or seated in a colony shows one on its summary and details while it holds
       Favor. The figures match the bar's within a quarter.
-1178. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
+1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
       next quarter.
