@@ -959,6 +959,11 @@ PA_LEDGER = {
     855: ("state", "demands a permanent fiscal settlement"),
     856: ("outcome", "wins a permanent fiscal settlement"),
     857: ("outcome", "is refused a permanent fiscal settlement"),
+    # Phase 3's Criminal Network, step 1 (te_crim_effects.txt): a network forms, dissolves, changes flavor, moves its seat
+    860: ("chassis", "forms"),
+    861: ("chassis", "dissolves"),
+    862: ("threshold", "changes what it lives off"),
+    863: ("threshold", "moves its seat"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

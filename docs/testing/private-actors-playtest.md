@@ -1,4 +1,4 @@
-# Private Actors: play-test
+﻿# Private Actors: play-test
 
 Every company becomes a firm, behind the default-off rule `te_private_actors_rule`: a record on the company, a yearly
 turn in a month of its own, eight goals scored from its markets, the laws and its workers, three currencies, a ledger
@@ -161,6 +161,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_heritage_shares` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds people and a culture, after the politics store | the culture and the bloc's faith read a share of the bloc's people above 0 (`people=`, `faith=`): the quoted values `culture_percent_state(scope)` and `religion_percent_state(scope)`, and a pop's `religion` link, read as built | BROKEN: a share reads 0, or the bloc has no faith | a ladder of the triggers at 0.1 to 0.9 in `te_rb_pol_heritage` and `te_rb_profile_religion`, as `te_rb_culture_at` does for the culture |
 | `rb_religion_key` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a faith | a state of bloc 1 reads the stored faith at `rel_minor_share` or more through `religion_percent_state` with a scope target, the form the heritage term uses | BROKEN: none does, though the faith was picked at that share of the bloc | `rel_major` and `rel_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py` (faith out of heritage; the label stays) |
 | `rb_kin_traits` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a culture and a faith | bloc 1's culture shares its own heritage and language traits, its faith its own heritage trait (`shares_*_with_culture` and `_with_religion` with a scope target), and the country's faith list (`te_rb_rel_list`) holds its faith | BROKEN: one reads false | the `kin_*` weights to 0 in `rb_weights.py`, then `gen_rb_weights.py` (exact matches only) |
+| `crim_ban_read` (Phase 3 step 1, 2026-12-11) | the first network refresh in a country banning opium (`te_crim_self_checks`) | the generated count `te_crim_banned_n` reads 1 or more (`banned=`): `is_banning_goods = g:<good>` reads inside a script value's `if` | BROKEN: the country bans opium but the count reads none, so the ban term never counts | read the bans through a scripted trigger ladder in the effect, storing the count as a variable |
+| `crim_terms` (Phase 3 step 1, 2026-12-11) | the first refresh of a country whose urban share reads above 0 | OK always: logs every Opportunity and Enforcement term with the net; for tuning, set against the 1836 expectations below | none: a reading, not a test | retune `te_crim_values.txt` |
+
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -6263,16 +6266,38 @@ doesn't render the number the holding simply stays among the icons (no log line 
       `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
 1146. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
 
-### A regional bloc's public money, what it does (items 1147 to 1150; 2026-12-11)
+### Phase 3 step 1: Criminal Networks form and show (items 1147 to 1152; 2026-12-11)
 
-1147. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
+Plan `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md` step 1 (`private_actors.md` § Criminal Networks): a
+network forms from Opportunity against Enforcement and shows, with no effects yet. Sizes are first guesses until an
+observer run.
+
+1147. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
+      policing and real cities (the Canton System, Sakoku, Mercantilism) form one, most as Smuggling Rings; countries
+      under Free Trade with Dedicated Police do not; most of the world holds none. Report the countries that hold one
+      in 1840 with their kind, and the `crim_terms` line.
+1148. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
+      `debug.log`; no `te_crim_` line in `error.log`.
+1149. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
+      operates in; Why It Exists gives Opportunity, Enforcement and the net, each term on hover, and the net's hover
+      the forming and dissolving rule with real numbers (not 0); Where It Operates lists its states, the seat first.
+1150. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
+      bloc's row opens the bloc's page and the network's row the network's, never the same page for both.
+1151. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
+      863) by name; after it dissolves (861) its old lines still name it.
+1152. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
+      Enforcement leads and the network dissolves (861).
+
+### A regional bloc's public money, what it does (items 1153 to 1156; 2026-12-11)
+
+1153. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
       the 1836 USA the bloc seated in New York reads a negative term and the bloc seated in Ohio a positive one (offline:
       about −6 and +9). A bloc under 5% of GDP reads 0, and its Fiscal Balance hover says so.
-1148. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
+1154. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
       ledger shows "welcomes new public building in its states" with the percent, the bloc's Favor rises by that much
       (at most 15), and the card's Recent Building hover shows it under Last year.
-1149. **Cuts and neglect.** Downsize a bloc's Government Administrations by a third: the next refresh writes "resents
+1155. **Cuts and neglect.** Downsize a bloc's Government Administrations by a third: the next refresh writes "resents
       cuts" and +1 Grievance at most. Build only in one bloc for several years: the others write "feels passed over"
       (+0.5 Grievance a year) once the country's recent building reaches 10%.
-1150. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
+1156. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
       a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.

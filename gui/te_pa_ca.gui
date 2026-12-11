@@ -36,12 +36,15 @@ types te_pa_ca_types
 	### seat's name after a prefix, read on its row (the open button, the
 	### list's button, the page's mount in gui/te_pa_window.gui, the grant
 	### popup's mount) as
-	### Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting )
-	### or on a ledger entry (Recent's lines) by the seat the line stored,
-	### te_pa_l_ca_key, in the same form. The prefix keeps it from ever
-	### matching a firm's or a movement's name, so the three kinds' pages
-	### never show together; a type's seats must differ within a country
-	### (Phase 2's blocs are seated at their anchors, one bloc a state).
+	### Concatenate( Select_CString( <type is 3>, 'te_pa_crim:', 'te_pa_ca:' ), <te_pa_r_seat's name> )
+	### or on a ledger entry (Recent's lines) by the seat and type the line
+	### stored, te_pa_l_ca_key and te_pa_l_ca_type, in the same form. The
+	### prefix keeps it from ever matching a firm's or a movement's name, so
+	### the three kinds' pages never show together; its type's own prefix
+	### keeps a Criminal Network (type 3) seated in a Regional Bloc's anchor
+	### from sharing the bloc's key (2026-12-11). A type's seats must differ
+	### within a country (Phase 2's blocs are seated at their anchors, one
+	### bloc a state; Phase 3 holds one network a country).
 	### It was the actor's name through custom loc (te_pa_ca_name) until
 	### 2026-12-10: the name read no anchor there, every bloc's key came out
 	### the same and the window drew every bloc's page at once (owner,
@@ -90,7 +93,7 @@ types te_pa_ca_types
 		parentanchor = vcenter
 		tooltip = "te_pa_ca_open_tt"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
@@ -276,9 +279,9 @@ types te_pa_ca_types
 	### wraps and the row grows to it, as the others' do.
 	type te_pa_ca_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) ) )]"
+		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ca_switch_tt"
 
@@ -392,6 +395,8 @@ types te_pa_ca_types
 			}
 			te_pa_ca_page_rb_actions = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}			te_pa_ca_page_crim_why = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 			}
 		}
 		flowcontainer = {
@@ -409,6 +414,9 @@ types te_pa_ca_types
 			}
 			te_pa_ca_page_rb_states = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_crim_states = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 			}
 		}
 		flowcontainer = {
@@ -493,6 +501,11 @@ types te_pa_ca_types
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			tooltip = "te_pa_ca_page_rb_states_tt"
 			text = "te_pa_ca_page_rb_states"
+		}
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			tooltip = "te_pa_ca_page_crim_head_tt"
+			text = "te_pa_ca_page_crim_head"
 		}
 		divider_clean = {
 			blockoverride "size" {
@@ -634,6 +647,67 @@ types te_pa_ca_types
 					using = te_pa_fontsize_row
 					tooltip = "te_pa_ca_rb_state_tt"
 					text = "te_pa_ca_rb_swing_line"
+				}
+			}
+		}
+	}
+
+	### A Criminal Network's causes (its row the datacontext; Phase 3, step 1, read-only): its
+	### country's Opportunity and Enforcement as the last refresh stored them, each with its
+	### terms on its hover (te_pa_r_crim_o_*, te_pa_r_crim_e_*, so they add up to the figure),
+	### and the net that forms or ends it. Every figure is the row's copy (te_crim_ca_row_copy).
+	type te_pa_ca_page_crim_why = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_why_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_opp_tt"
+			text = "te_pa_ca_crim_opp"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_enf_tt"
+			text = "te_pa_ca_crim_enf"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_net_tt"
+			text = "te_pa_ca_crim_net"
+		}
+	}
+
+	### A Criminal Network's states (its row the datacontext), the one offering most first, as
+	### its last refresh stored them (te_pa_r_crim_states, te_crim_ca_row_copy); the seat's line
+	### marked.
+	type te_pa_ca_page_crim_states = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_states_head"
+			}
+		}
+		flowcontainer = {
+			datamodel = "[ScriptContainer.MakeScope.GetList('te_pa_r_crim_states')]"
+			direction = vertical
+			ignoreinvisible = yes
+
+			item = {
+				textbox = {
+					datacontext = "[Scope.GetState]"
+					autoresize = yes
+					minimumsize = { 480 -1 }
+					maximumsize = { 480 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ca_crim_state_tt"
+					text = "te_pa_ca_crim_state_line"
 				}
 			}
 		}
@@ -1448,7 +1522,7 @@ types te_pa_ca_types
 						ignoreinvisible = yes
 
 						flowcontainer = {
-							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetNameNoFormatting ) )]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetNameNoFormatting ) )]"
 							direction = vertical
 							ignoreinvisible = yes
 							margin_bottom = 4

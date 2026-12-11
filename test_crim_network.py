@@ -1,0 +1,251 @@
+"""Private Actors Phase 3, step 1: the Criminal Network forms and shows, with no effects (plan
+docs/superpowers/plans/2026-12-11-pa-criminal-networks.md, Task 1; spec
+docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 4 and Appendix B).
+
+A network is a container actor of type 3. What is pinned:
+
+- the entry: a country refreshes its network from the chassis's month, before the container host's month; a state
+  that changes hands is cleared from the on-action;
+- the host's type-3 branches: hosted, income, seat, the row copy, the name, no host line at its end (it writes 861);
+- the refresh's order (prune, inputs, terms, counters, self-checks, make or end, store) and the hysteresis: forming
+  and ending each read a run of refreshes;
+- one network a country: te_crim_net_actor is written only by te_crim_make and dropped only by te_crim_end and the
+  prune, and te_pa_ca_make is called with TYPE 3 only from te_crim_make;
+- the identity bar (spec § 2.3, § 4.5 item 5): no culture or religion is read in any te_crim_* file;
+- no effect yet: te_crim_* adds no modifier;
+- the ledger: codes 860-863 are written only in te_crim_effects.txt, each has a custom-loc branch, a loc line and an
+  AI-probe tier;
+- the window's focus key gives a network a prefix of its own, so one seated in a bloc's anchor never shares its key;
+- the generated banned-goods count is current (gen_crim_goods.py --check).
+
+Run: .venv/bin/python -m pytest test_crim_network.py -q
+"""
+
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parent
+EFFECTS = ROOT / "common/scripted_effects/te_crim_effects.txt"
+TRIGGERS = ROOT / "common/scripted_triggers/te_crim_triggers.txt"
+VALUES = ROOT / "common/script_values/te_crim_values.txt"
+GOODS = ROOT / "common/script_values/te_crim_goods_generated.txt"
+CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, GOODS)
+CA_EFFECTS = ROOT / "common/scripted_effects/te_pa_ca_effects.txt"
+CA_TRIGGERS = ROOT / "common/scripted_triggers/te_pa_ca_triggers.txt"
+CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
+CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
+ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
+CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
+LEDGER_CODES = (860, 861, 862, 863)
+
+
+def text(path):
+    return Path(path).read_text(encoding="utf-8-sig")
+
+
+def bare(src):
+    return re.sub(r"#[^\n]*", "", src)
+
+
+def top_level(path):
+    """{name: body text} for each top-level block of a script file, comments dropped."""
+    src = bare(text(path))
+    out, i = {}, 0
+    for m in re.finditer(r"^(\w+)\s*=\s*\{", src, re.M):
+        if m.start() < i:
+            continue
+        depth, j = 0, m.end() - 1
+        while True:
+            if src[j] == "{":
+                depth += 1
+            elif src[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        out[m.group(1)] = src[m.end():j]
+        i = j
+    return out
+
+
+def loc_keys():
+    keys = {}
+    for path in (ROOT / "localization/english").glob("*.yml"):
+        for m in re.finditer(r"^ ([\w.]+):\d* \"(.*)\"$", text(path), re.M):
+            keys[m.group(1)] = m.group(2)
+    return keys
+
+
+class EntryTest(unittest.TestCase):
+    def test_month_calls_the_refresh_before_the_host(self):
+        body = top_level(CORE)["te_pa_monthly"]
+        self.assertIn("te_crim_country_month = yes", body)
+        self.assertLess(body.index("te_crim_country_month = yes"), body.index("te_pa_ca_monthly = yes"))
+
+    def test_first_refresh_waits_for_the_census(self):
+        body = top_level(EFFECTS)["te_crim_country_month"]
+        self.assertIn("te_crim_inputs_ready = no", body)
+        self.assertIn("te_pa_ca_may_make = yes", body)
+
+    def test_owner_change_clears_the_state(self):
+        self.assertIn("te_crim_state_clear = yes", bare(text(ON_ACTIONS)))
+
+
+class HostBranchTest(unittest.TestCase):
+    def test_hosted(self):
+        self.assertIn("var:te_pa_ca_type ?= 3", top_level(CA_TRIGGERS)["te_pa_ca_hosted"])
+
+    def test_income(self):
+        body = top_level(CA_VALUES)["te_pa_ca_income_year"]
+        self.assertRegex(body, r"var:te_pa_ca_type \?= 3\s*\}\s*value = te_crim_income_year")
+
+    def test_seat(self):
+        self.assertIn("var:te_crim_seat", top_level(CA_EFFECTS)["te_pa_ca_seat"])
+
+    def test_row_copy(self):
+        self.assertIn("te_crim_ca_row_copy = yes", top_level(CA_EFFECTS)["te_pa_ca_row_copy"])
+
+    def test_end_writes_no_host_line(self):
+        self.assertIn("NOT = { var:te_pa_ca_type ?= 3 }", top_level(CA_EFFECTS)["te_pa_ca_end"])
+
+    def test_name_branches(self):
+        body = top_level(CUSTOM_LOC)["te_pa_ca_name"]
+        keys = loc_keys()
+        for k in ("te_pa_ca_name_3_row", "te_pa_ca_name_3_line", "te_pa_ca_name_3_actor"):
+            self.assertIn(k, body)
+            self.assertIn(k, keys)
+        for k in ("te_crim_kind_1", "te_crim_kind_2", "te_crim_kind_3"):
+            self.assertIn(k, keys)
+
+
+class RefreshTest(unittest.TestCase):
+    def test_order(self):
+        body = top_level(EFFECTS)["te_crim_refresh"]
+        steps = ["te_crim_prune = yes", "te_crim_inputs = yes", "te_crim_terms = yes", "te_crim_counters = yes",
+                 "te_crim_self_checks = yes", "te_crim_make = yes", "te_crim_end = yes", "te_crim_store = yes"]
+        places = [body.index(s) for s in steps]
+        self.assertEqual(places, sorted(places))
+
+    def test_hysteresis(self):
+        body = top_level(EFFECTS)["te_crim_refresh"]
+        self.assertIn("var:te_crim_up_n >= te_crim_form_checks", body)
+        self.assertIn("var:te_crim_down_n >= te_crim_end_checks", body)
+        values = top_level(VALUES)
+        self.assertNotIn("te_crim_form_at", values)  # a bare value, not a block
+        src = bare(text(VALUES))
+        form = float(re.search(r"^te_crim_form_at = (-?[\d.]+)", src, re.M).group(1))
+        end = float(re.search(r"^te_crim_end_at = (-?[\d.]+)", src, re.M).group(1))
+        self.assertGreater(form, end, "forming must need more than ending allows, or a network flickers")
+
+    def test_store_takes_at_most_the_cap(self):
+        body = top_level(EFFECTS)["te_crim_store"]
+        self.assertEqual(body.count("te_crim_pick_one = yes"), 5)
+        self.assertRegex(bare(text(VALUES)), r"(?m)^te_crim_max_states = 5$")
+
+
+class OneNetworkTest(unittest.TestCase):
+    def test_writers(self):
+        for name, body in top_level(EFFECTS).items():
+            if re.search(r"set_variable = \{ name = te_crim_net_actor", body):
+                self.assertEqual(name, "te_crim_make")
+            if "remove_variable = te_crim_net_actor" in body:
+                self.assertIn(name, ("te_crim_end", "te_crim_prune"))
+
+    def test_only_one_maker(self):
+        calls = []
+        for path in (ROOT / "common/scripted_effects").glob("*.txt"):
+            for name, body in top_level(path).items():
+                if re.search(r"te_pa_ca_make = \{ TYPE = 3\b", body):
+                    calls.append(name)
+        self.assertEqual(calls, ["te_crim_make"])
+
+    def test_make_only_without_one(self):
+        body = top_level(EFFECTS)["te_crim_refresh"]
+        make = body.index("te_crim_make = yes")
+        self.assertIn("NOT = { has_variable = te_crim_net_actor }", body[:make])
+
+
+class IdentityBarTest(unittest.TestCase):
+    PATTERN = re.compile(r"culture|religion|faith|has_homeland|primary_cultures", re.I)
+
+    def test_no_culture_or_religion(self):
+        for path in CRIM_FILES:
+            src = bare(text(path))
+            self.assertIsNone(self.PATTERN.search(src), f"{path.name} reads a culture or a religion")
+
+
+class NoEffectYetTest(unittest.TestCase):
+    def test_no_modifier(self):
+        for path in CRIM_FILES:
+            self.assertNotRegex(bare(text(path)), r"\badd_modifier\b", path.name)
+
+
+class LedgerTest(unittest.TestCase):
+    def test_codes_written_only_here(self):
+        for path in (ROOT / "common/scripted_effects").glob("*.txt"):
+            src = bare(text(path))
+            for code in LEDGER_CODES:
+                if re.search(rf"VERB = {code}\b", src):
+                    self.assertEqual(path.name, EFFECTS.name, f"{code} in {path.name}")
+
+    def test_each_code_written_rendered_and_tiered(self):
+        src = bare(text(EFFECTS))
+        loc = bare(text(CUSTOM_LOC))
+        keys = loc_keys()
+        probe = text(ROOT / "scripts/generators/gen_ai_probe.py")
+        for code in LEDGER_CODES:
+            self.assertRegex(src, rf"VERB = {code}\b")
+            self.assertIn(f"localization_key = te_pa_ledger_verb_{code}", loc)
+            self.assertIn(f"te_pa_ledger_verb_{code}", keys)
+            self.assertRegex(probe, rf"\n\s+{code}: \(")
+
+    def test_line_carries_the_flavor(self):
+        body = top_level(ROOT / "common/scripted_effects/te_pa_ledger_effects.txt")["te_pa_ledger_add"]
+        self.assertIn("te_pa_l_crim_kind", body)
+
+
+class FocusKeyTest(unittest.TestCase):
+    def test_prefix_by_type(self):
+        for name in ("te_pa_ca.gui", "te_pa_window.gui", "te_pa_grants.gui"):
+            src = text(ROOT / "gui" / name)
+            for m in re.finditer(r"Concatenate\( [^\n]*'te_pa_ca:'", src):
+                line = src[m.start():src.index("\n", m.start())]
+                self.assertIn("'te_pa_crim:'", line, f"{name}: a container key without the network's prefix")
+
+
+class PageTest(unittest.TestCase):
+    def test_page_keys(self):
+        gui = text(ROOT / "gui/te_pa_ca.gui")
+        keys = loc_keys()
+        for type_name in ("te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"):
+            self.assertIn(f"type {type_name} = flowcontainer", gui)
+            self.assertIn(f"{type_name} = {{", gui)
+        for key in re.findall(r'"(te_pa_ca_(?:page_)?crim_[a-z_]+)"', gui):
+            self.assertIn(key, keys)
+
+    def test_row_fields_written(self):
+        """Every te_pa_r_crim_* field the loc reads is written by the row copy."""
+        body = top_level(EFFECTS)["te_crim_ca_row_copy"]
+        keys = loc_keys()
+        read = set()
+        for k, v in keys.items():
+            if k.startswith(("te_pa_ca_crim_", "te_pa_ca_page_crim_", "te_pa_ca_name_3")):
+                read.update(re.findall(r"'(te_pa_r_crim_\w+)'", v))
+        self.assertTrue(read)
+        for field in read:
+            self.assertIn(field, body, field)
+
+
+class GeneratedTest(unittest.TestCase):
+    def test_goods_current(self):
+        result = subprocess.run([sys.executable, str(ROOT / "scripts/generators/gen_crim_goods.py"), "--check"],
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1929,6 +1929,23 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 857 }
 		localization_key = te_pa_ledger_verb_857
 	}
+	# Phase 3's Criminal Network, step 1 (te_crim_effects.txt).
+	text = {
+		trigger = { var:te_pa_l_verb ?= 860 }
+		localization_key = te_pa_ledger_verb_860
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 861 }
+		localization_key = te_pa_ledger_verb_861
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 862 }
+		localization_key = te_pa_ledger_verb_862
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 863 }
+		localization_key = te_pa_ledger_verb_863
+	}
 	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
@@ -6367,8 +6384,7 @@ te_pa_ca_name = {
 	# Phase 2's Regional Blocs (type 2): its name (te_rb_name_all), "The Industrial State Coalition": what it is named
 	# for (te_rb_nm_desc), its country's word for its units where that names it (te_rb_nm_unit) and its body
 	# (te_rb_nm_body), each read from whichever of the three it is called on carries the name (a row's te_pa_r_rb_nm*,
-	# a ledger line's te_pa_l_rb_nm*, the bloc's own te_rb_nm*). Before its first naming, "The <anchor> Bloc". Phase
-	# 3's Criminal Network (type 3) adds its name here.
+	# a ledger line's te_pa_l_rb_nm*, the bloc's own te_rb_nm*). Before its first naming, "The <anchor> Bloc".
 	text = {
 		trigger = {
 			OR = {
@@ -6411,6 +6427,30 @@ te_pa_ca_name = {
 			has_variable = te_rb_anchor
 		}
 		localization_key = te_pa_ca_name_2_actor
+	}
+	# Phase 3's Criminal Network (type 3): "The <seat> <flavor>", the seat and the flavor read from whichever of the
+	# three it is called on carries them (a row's te_pa_r_seat and te_pa_r_crim_kind, a ledger line's te_pa_l_ca_key
+	# and te_pa_l_crim_kind, the network's own te_pa_seat and te_crim_kind; te_crim_kind_name names the flavor).
+	text = {
+		trigger = {
+			var:te_pa_r_ca_type ?= 3
+			has_variable = te_pa_r_seat
+		}
+		localization_key = te_pa_ca_name_3_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_ca_type ?= 3
+			has_variable = te_pa_l_ca_key
+		}
+		localization_key = te_pa_ca_name_3_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_ca_type ?= 3
+			has_variable = te_pa_seat
+		}
+		localization_key = te_pa_ca_name_3_actor
 	}
 	text = {
 		localization_key = te_pa_ca_name_unknown
@@ -7115,5 +7155,35 @@ te_rb_nm_body = {
 	}
 	text = {
 		localization_key = te_rb_nm_b_0
+	}
+}
+
+# A Criminal Network's flavor (te_crim_kind, te_crim_kind_check): read off a row (te_pa_r_crim_kind), a ledger line
+# (te_pa_l_crim_kind) or the network itself (te_crim_kind). A Syndicate where none is read.
+te_crim_kind_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_crim_kind ?= 1
+				var:te_pa_l_crim_kind ?= 1
+				var:te_crim_kind ?= 1
+			}
+		}
+		localization_key = te_crim_kind_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_crim_kind ?= 3
+				var:te_pa_l_crim_kind ?= 3
+				var:te_crim_kind ?= 3
+			}
+		}
+		localization_key = te_crim_kind_3
+	}
+	text = {
+		localization_key = te_crim_kind_2
 	}
 }
