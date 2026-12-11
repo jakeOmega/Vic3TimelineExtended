@@ -342,21 +342,37 @@ te_pa_ofv_gov_sgui = {
 }
 
 # Holding requests step 5 (§ 4.6): Open a Local Here, the state card's Organization button. scope:te_pa_lc_rq_st the
-# state, scope:te_pa_lc_rq_arch the archetype's number (1 the Union, 4 the Reform league); its organization of that
-# archetype is asked (te_pa_lc_rq, te_pa_lc_effects.txt). The button (te_state_pa_lc, gui/te_state_panel_widgets.gui)
-# is drawn for the archetypes of private_actors_config.LC_REQUEST_ARCHETYPES and shown where the country has that
-# organization. The hover's two lines are the country's own (the price and the Favor read through the organization by
-# te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c), so they do not rest on a scope saved inside a random_ walk in a tooltip;
-# the click itself is hidden, behind its click-only marker. After it, the organization's row and the state cards are rebuilt (te_pa_hr_req's pair).
-te_pa_lc_rq_sgui = {
+# state, scope:te_pa_row a movement actor's row on the country's te_pa_ma_rows, whose organization is asked
+# (te_pa_lc_rq, te_pa_lc_effects.txt). The state card (te_state_pa_lc, gui/te_state_panel_widgets.gui) draws a line a
+# row, shown where that row's organization is one the government may ask (a type of
+# private_actors_config.LC_REQUEST_ARCHETYPES), so the player chooses which organization opens it: a country may hold
+# several Reform leagues (the interface review's I; the owner, 2026-12-11). The hover's two lines are the country's own
+# (the price and the Favor read through the row by te_pa_lc_rq_price_c and te_pa_lc_rq_fv_c), the same organization the
+# click asks; the click itself is hidden, behind its click-only marker. After it, the organization's row and the state
+# cards are rebuilt (te_pa_hr_req's pair).
+# The lines' container is shown while some line could be (te_pa_lc_rq_any_sgui): the country has an organization the
+# government may ask, on our own state.
+te_pa_lc_rq_any_sgui = {
 	scope = country
-	saved_scopes = { te_pa_lc_rq_st te_pa_lc_rq_arch }
-	# Shown on our own states only (the review of the script side): a foreign state's card would show it greyed for
-	# the one reason "the state is ours".
+	saved_scopes = { te_pa_lc_rq_st }
 	is_shown = {
 		te_pa_on = yes
 		scope:te_pa_lc_rq_st ?= { owner ?= root }
 		te_pa_lc_rq_has_org = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+te_pa_lc_rq_sgui = {
+	scope = country
+	saved_scopes = { te_pa_lc_rq_st te_pa_row }
+	# Shown on our own states only (the review of the script side): a foreign state's card would show it greyed for
+	# the one reason "the state is ours". And only on the row of an organization the government may ask.
+	is_shown = {
+		te_pa_on = yes
+		scope:te_pa_lc_rq_st ?= { owner ?= root }
+		scope:te_pa_row ?= { te_pa_lc_rq_row_is = yes }
 	}
 	ai_is_valid = { always = no }
 	is_valid = {

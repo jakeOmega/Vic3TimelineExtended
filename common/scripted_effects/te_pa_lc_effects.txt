@@ -935,13 +935,15 @@ te_pa_lc_rq_mv = {
 	save_scope_value_as = { name = te_pa_l_size value = scope:te_pa_lc_rq_paid }
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = 472 KNOWN = 1 } }
 }
-# Country scope, the button (te_pa_lc_rq_sgui): its organization of the archetype asked (scope:te_pa_lc_rq_arch), saved as
-# scope:te_pa_lc_rq_mv.
+# Country scope, the button (te_pa_lc_rq_sgui): the organization of the line clicked, read through its row
+# (scope:te_pa_row, the GUI's), saved as scope:te_pa_lc_rq_mv; none where the row's organization may not be asked.
 te_pa_lc_rq_find = {
 	clear_saved_scope = te_pa_lc_rq_mv
-	random_political_movement = {
-		limit = { te_pa_lc_rq_is = yes }
-		save_scope_as = te_pa_lc_rq_mv
+	scope:te_pa_row ?= {
+		if = {
+			limit = { te_pa_lc_rq_row_is = yes }
+			var:te_pa_r_firm = { save_scope_as = te_pa_lc_rq_mv }
+		}
 	}
 }
 
