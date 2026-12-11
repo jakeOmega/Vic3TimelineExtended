@@ -393,7 +393,7 @@ every policy it keeps a score, its will, and compares it with that policy's
 threshold in the table below. Every policy's will starts from a shared core: 20
 points per degree of warming beneath any aerosol haze (at most 100), 15 more with the Ministry of the
 Environment established, and 8 more if an environmentalist leads an interest
-group in government. Six signals then push it up or down, weighted by who each
+group in government. Seven signals then push it up or down, weighted by who each
 policy costs or helps:
 
 - laissez-faire economics, against every policy;
@@ -405,6 +405,11 @@ but counts against Climate Adaptation and Reforestation Subsidies;
 Fossil-Fuel Divestment, the Carbon Tax and Fossil-Fuel Tariffs, and mildly
 against Renewable Investment, Public Transit and Emission Standards;
 - the gap Climate Dislocation leaves, for Climate Adaptation alone.
+- under the Private Actors rule, your private actors' stances, up to 10 points
+either way on every policy: the Environmental organization pushes for the
+policies it supports, fossil-fuel firms against the Carbon Tax, Divestment,
+Emission Standards and Fossil-Fuel Tariffs, each weighted by its power or
+strength (see [Favor](03-economy.md#favor), "Policies in force").
 
 Aerosol Injection turns most of them around: laissez-faire, industrialists in
 government and fuel exports count for it, since it asks nothing of industry, and

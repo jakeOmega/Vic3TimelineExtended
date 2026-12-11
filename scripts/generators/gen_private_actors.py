@@ -5839,6 +5839,7 @@ def render_effects(plan: Plan) -> str:
         render_lc_effects(plan),
         render_pv_effects(plan),
         render_ps_row_copy(),
+        render_ps_ai(),
     ])
 
 
@@ -7474,6 +7475,36 @@ def render_ps_row_copy() -> str:
     lines += [f"\t\tsave_scope_value_as = {{ name = {var}_now value = {value} }}" for var, value in fields]
     lines += ["\t}"]
     lines += [f"\tset_variable = {{ name = {var} value = scope:{var}_now }}" for var, _ in fields]
+    lines += ["}"]
+    return _block(lines)
+
+
+def render_ps_ai() -> str:
+    """The country's sum of its actors' stances, for its AI (the climate will's actors signal, gw_ai_sig_actors_<p> in
+    global_warming_ai_values.txt): each actor adds its stance / 2 x its weight (te_pa_ps_weight: a firm's Market Power,
+    an organization's open body / 100, a container actor's Standing / 100), whether or not the policy is in force, at
+    the country's quarter (te_pa_quarter: start before the walks, add in each, end after), held to -1..1."""
+    rows = ps_rows()
+    lines = _comment(
+        "The policy-stance table (POLICY_STANCES), for the AI. Country scope: te_pa_gen_ps_ai_start zeroes the "
+        "quarter's sums; te_pa_gen_ps_ai_add (an actor's scope, scope:te_pa_home its country) adds its stance / 2 x "
+        "its weight to each; te_pa_gen_ps_ai_end holds each to -1..1 as te_pa_ps_ai_<id>, which the policy's AI "
+        "reads; te_pa_gen_ps_ai_clear drops them (the rule's teardown).")
+    lines += ["te_pa_gen_ps_ai_start = {"]
+    lines += [f"	set_variable = {{ name = te_pa_ps_ai_acc_{r.id} value = 0 }}" for r in rows]
+    lines += ["}", "te_pa_gen_ps_ai_add = {", "	save_scope_value_as = { name = te_pa_ps_w value = te_pa_ps_weight }"]
+    for r in rows:
+        lines += ["	if = {", f"		limit = {{ OR = {{ te_pa_gen_ps_s_{r.id} > 0 te_pa_gen_ps_s_{r.id} < 0 }} }}",
+                  f"		save_scope_value_as = {{ name = te_pa_ps_ai_v value = {{ value = te_pa_gen_ps_s_{r.id} "
+                  "multiply = scope:te_pa_ps_w divide = 2 } }",
+                  f"		scope:te_pa_home = {{ change_variable = {{ name = te_pa_ps_ai_acc_{r.id} add = scope:te_pa_ps_ai_v }} }}",
+                  "	}"]
+    lines += ["}", "te_pa_gen_ps_ai_end = {"]
+    for r in rows:
+        lines += [f"	set_variable = {{ name = te_pa_ps_ai_{r.id} value = {{ value = var:te_pa_ps_ai_acc_{r.id} "
+                  "min = -1 max = 1 } }", f"	remove_variable = te_pa_ps_ai_acc_{r.id}"]
+    lines += ["}", "te_pa_gen_ps_ai_clear = {"]
+    lines += [f"	remove_variable = te_pa_ps_ai_{r.id}" for r in rows]
     lines += ["}"]
     return _block(lines)
 

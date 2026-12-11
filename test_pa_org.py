@@ -554,6 +554,8 @@ def env_of(r: dict) -> dict:
            "owner.loyalist_fraction": r["loyal"], "owner.radical_fraction": r["radical"],
            # F7's package 3: a cultural majority or fascist movement's organization, and its country's felt friction
            "te_pa_org_friction_kind": r["fric_kind"], "owner.has_variable:te_fr_xe": r["xe"] is not None,
+           # global warming hook 2: the Environmental organization, and the world's felt warming (none in the readings)
+           "te_pa_org_warming_kind": r.get("warm_kind", False), "temperature_anomaly_display": r.get("temp", 0.0),
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
            # a share of power (te_pa_org_has_voice): its group governs, or it holds Guaranteed Representation (2026-12-09)
@@ -628,6 +630,20 @@ class MilitancyTest(unittest.TestCase):
                         suppressed=banned, slump=slump, towns=3, demand=demand, loyal=0.4, radical=0.1)
             with self.subTest(r=r):
                 self.assertAlmostEqual(script_sum(r)[0], model(r), places=6)
+
+    def test_warming_radicalizes_the_environmental_organization(self):
+        """Global warming hook 2 (the systems integration, 2026-12-11): the Environmental Movement's organization takes 6
+        a degree of felt warming from 0.5 C, at most 24; no other kind takes any, and none below 0.5 C."""
+        cases = ((True, 0.0, 0), (True, 0.4, 0), (True, 0.5, 3), (True, 2.0, 12), (True, 4.0, 24), (True, 5.5, 24),
+                 (False, 3.0, 0))
+        values = parse(ORG_VALUES)
+        for kind, temp, want in cases:
+            r = reading()
+            r["warm_kind"], r["temp"] = kind, temp
+            with self.subTest(kind=kind, temp=temp):
+                self.assertAlmostEqual(Eval(values, env_of(r)).num("te_pa_ml_warming_value"), want, places=6)
+        kinds = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_warming_kind"))
+        self.assertIn("is_political_movement_type = movement_environmental", kinds)
 
     def test_hardship_adds_its_easings_before_it_is_held_to_ten(self):
         """A2a's review: the hardship term adds its sources and its easings, then is held to 0 to 10, so an easing on

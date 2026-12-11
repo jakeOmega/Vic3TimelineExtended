@@ -168,6 +168,8 @@ Militancy rises with:
   between their shares.
 - Cultural friction, for a cultural majority or fascist organization: 7 points
   for each point of your country's friction, at most 21.
+- Global warming, for the Environmental organization: 6 points for each degree
+  of felt warming from 0.5 °C, at most 24.
 - Burden, the weight of the liabilities you impose on it: a ban weighs 2,
   which adds 8 (3, 8, 18 and 30 at a Burden of 1 to 4).
 
