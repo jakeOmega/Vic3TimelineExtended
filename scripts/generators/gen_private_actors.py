@@ -8,7 +8,12 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
 * ``common/scripted_effects/te_pa_gen_effects.txt``
   - ``te_pa_gen_assess`` (company scope): one ``if``/``else_if`` chain on ``is_company_type``, a branch a type,
     writing the firm's sector readings into company variables ``te_pa_g_*`` (the list is in the file's
-    preamble). Every reading is reset to 0 first, so a type with no branch reads as nothing known.
+    preamble). Every reading is reset to 0 first, so a type with no branch reads as nothing known. Issue #2490: a
+    type's goods are read by its main building type (``te_pa_main``, which the hand-written ``te_pa_read_main`` sets
+    from ``te_pa_gen_main_pick``): a ladder over its candidates (``Sector.candidates``, the static one,
+    ``Sector.main``, last), each with the good it makes and its two inputs (``Plan.mains``).
+  - ``te_pa_gen_main_pick`` (company scope, issue #2490): the levels its headquarters owns of each candidate main
+    type, the most of them and the levels of the one in force, for ``te_pa_read_main`` to decide from.
   - ``te_pa_gen_tech_cache`` (any scope): one ``any_country`` per technology in the union of the sectors' lists,
     setting ``te_pa_gen_tech_held_<index>`` (a global variable, 1) where some country holds it and removing it
     where none does. ``te_pa_gen_assess`` reads it for the technology gap; run it once a year.
@@ -105,11 +110,12 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
     ``te_pa_gen_found_apply`` / ``_remove_all`` (state, from the state pulse), ``te_pa_gen_found_pick`` and
     ``te_pa_gen_expand`` (company); the trigger ``te_pa_gen_can_expand``; the values ``te_pa_gen_cartel_tp_country``
     and ``_seat`` (the ``cartel_rents`` self-check's reads) and ``te_pa_gen_enacting_law_index``.
-  - Task 4b: the effect ``te_pa_gen_charter_grant`` (a monopoly charter's ``add_company_monopoly`` on the type's
-    main building type, ``Sector.expand``'s first) and the trigger ``te_pa_gen_charter_held`` (the
-    ``charter_monopoly`` self-check's read).
+  - Task 4b: the effect ``te_pa_gen_charter_grant`` (a monopoly charter's ``add_company_monopoly`` on the building
+    type it was granted on, ``te_pa_ch_bt``: the firm's main type then, issue #2490) and the trigger
+    ``te_pa_gen_charter_held`` (the ``charter_monopoly`` self-check's read); ``te_pa_gen_charter_find`` sets
+    ``te_pa_ch_bt`` for a charter granted before it was kept, from the monopoly it holds.
   - Issue #2202, a law that forbids monopolies (``private_actors_config.MONOPOLY_FORBIDDING``): the effect
-    ``te_pa_gen_charter_remove`` (``remove_monopoly`` on the main building type, where the company holds it), the
+    ``te_pa_gen_charter_remove`` (``remove_monopoly`` on the charter's building type, where the company holds it), the
     trigger ``te_pa_gen_forbids_monopoly``, the values ``te_pa_gen_forbidding_law_index`` and
     ``te_pa_gen_forbidding_law_set`` (country scope), and the country custom loc ``te_pa_gen_forbidding_law_name``.
 * Technology (plan Task 7; spec § 10): ``add_technology_progress`` takes a literal amount, and script has no technology
@@ -118,7 +124,8 @@ hand-set table in ``private_actors_config.py`` (§ 8.1's law table, the sector f
   (``Plan.research``; ``te_pa_gen_tech_held_<N>`` keeps Task 1's numbering of the sectors' union).
   - ``te_pa_gen_assess`` also notes, from the sector's technologies in era order, the first three the home country
     can research (``te_pa_g_tech_c1``-``_c3``) and the one it is researching when it is on the list
-    (``te_pa_g_tech_cur``), and the type's main building type's number (``te_pa_g_main``, for the rival test).
+    (``te_pa_g_tech_cur``), and its main building type's number (``te_pa_g_main``, read at run time since issue
+    #2490).
   - effects ``te_pa_gen_research_grant`` (company scope: ``te_pa_rs_tech`` to its era's ladder),
     ``te_pa_gen_research_era_<N>`` (the ladder: one literal rung for each step of ``te_pa_rs_steps``),
     ``te_pa_gen_steal_find`` (``te_pa_sp_cand`` to the hand-written ``te_pa_steal_find``) and
@@ -308,11 +315,12 @@ HEADER = (
     "# (§ 5.1, § 8.1, § 10.1). Hand-set inputs: scripts/generators/private_actors_config.py.\n"
 )
 
-GOOD_SLOTS = ("in1", "in2", "out")
+GOOD_SLOTS = ("in1", "in2", "out", "main")
 GOOD_UNKNOWN_KEY = "te_pa_good_unknown"
 LAW_UNKNOWN_KEY = "te_pa_law_unknown"
 IG_UNKNOWN_KEY = "te_pa_ig_unknown"
 TECH_UNKNOWN_KEY = "te_pa_tech_unknown"
+BUILDING_UNKNOWN_KEY = "te_pa_building_unknown"
 MOVEMENT_UNKNOWN_KEY = "te_pa_mv_unknown"
 # A movement type whose own name reads script (vanilla's royalists, "[COUNTRY.GetCustom(...)] Movement", which no
 # container or modifier tooltip can resolve) is named by a generated key of its own, its short name and "Movement"
@@ -613,8 +621,10 @@ class Sector:
     jobs: int
     techs: tuple[str, ...]
     features: tuple[str, ...]    # the features that hold, in FEATURES order
-    # Its building types in the order expansion tries them (te_pa_gen_expand): those that make the main output,
-    # most of it first, then the type's other buildings, flagships last. The first is its main building type.
+    # Its building types in the order expansion tries them (te_pa_gen_expand): those that make the good most of all its
+    # building types' output value is (flagships counted, ties to the most of it), the most of it a level first, then
+    # the type's other buildings, flagships last. Issue #2490 left this order as it was: the owned-build verb (#2484's
+    # follow-up) will order expansion by the levels the firm owns. Not its main type: that is Sector.main.
     expand: tuple[str, ...] = ()
     # Its building types that are not a company flagship (a flagship's name is the company's): the concession's
     # pull, the competitor test and Invest Here read these.
@@ -623,6 +633,55 @@ class Sector:
     # industry charter could add to it. Not its sector (see the module's docstring); read only by the rivals'
     # competitor test (render_rival_triggers).
     extensions: tuple[str, ...] = ()
+    # Issue #2490: the building types that may be its main type, in the static order: its plain types that make a good,
+    # its static main type first, then the earliest to open (building_era), then by key. At its turn the firm's main
+    # type is the one its headquarters owns the most levels of (ties to the earlier here), kept until another leads by
+    # te_pa_main_margin; owning none, the first (te_pa_read_main).
+    candidates: tuple[str, ...] = ()
+    # Issue #2490: its static main building type (build_sectors' rule), which makes its static main output: the
+    # fallback for a firm that owns none of its candidates, and the reading of a type by number (a self-check's)
+    main: str | None = None
+
+
+@dataclass(frozen=True)
+class MainReading:
+    """Issue #2490: what a building type gives a firm whose main type it is. Its good, the output its base methods make
+    the most of by value a level (ties by key); how much of it a level; its two largest inputs by value, less local
+    goods, goods it makes itself and INPUTS_LEFT_OUT (private_actors_config.MAIN_INPUT_OVERRIDES where its base
+    method misleads); whether the good is local; and the era it opens in (building_era)."""
+    good: str | None
+    amount: float
+    inputs: tuple[str, ...]
+    local: bool
+    era: int
+
+
+def tech_era(data: Data, tech: str) -> int:
+    era = _unwrap(_body(data.technologies, tech).get("era"))
+    return int(era.removeprefix("era_")) if isinstance(era, str) and era.removeprefix("era_").isdigit() else 0
+
+
+def building_era(data: Data, building: str) -> int:
+    """The era a building type opens in: the latest era of its unlocking technologies, 0 with none."""
+    techs = _names(_body(data.buildings, building).get("unlocking_technologies"))
+    return max((tech_era(data, t) for t in techs if t in data.technologies), default=0)
+
+
+def main_reading(data: Data, building: str, read: Building) -> MainReading:
+    values = {g: a * data.cost(g) for g, a in read.outputs.items() if g in data.goods and a > 0}
+    good = min(values, key=lambda g: (-values[g], g)) if values else None
+    input_value: dict = {}
+    for g, amount in read.inputs.items():
+        if g in data.goods and not data.is_local(g) and g not in read.outputs and g not in cfg.INPUTS_LEFT_OUT:
+            input_value[g] = input_value.get(g, 0.0) + amount * data.cost(g)
+    inputs = tuple(g for g, v in sorted(input_value.items(), key=lambda kv: (-kv[1], kv[0])) if v > 0)[:2]
+    if building in cfg.MAIN_INPUT_OVERRIDES:
+        inputs = tuple(cfg.MAIN_INPUT_OVERRIDES[building])
+        missing = [g for g in inputs if g not in data.goods]
+        if missing:
+            raise ValueError(f"MAIN_INPUT_OVERRIDES[{building}] names no good: {missing}")
+    return MainReading(good, read.outputs.get(good, 0.0) if good else 0.0, inputs,
+                       bool(good and data.is_local(good)), building_era(data, building))
 
 
 def law_sets(data: Data) -> dict:
@@ -668,12 +727,46 @@ def _feature_holds(feature, data: Data, company: str, buildings: list[str], read
     return False
 
 
-def build_sectors(data: Data) -> list[Sector]:
-    """Every company type's sector, by name; excluded types and types with no known building are left out."""
+def type_top_good(data: Data, buildings: list[str], read: dict) -> str | None:
+    """The good most of a type's building types' output value is, each type's share of its own output summed
+    (flagships counted; ties to the most of it by value, then by key): the sector's output before issue #2490, which
+    the expansion order (expansion_order) and the output-category features (_feature_holds) still read."""
+    share: dict = {}
+    raw: dict = {}
+    for b in buildings:
+        values = {g: a * data.cost(g) for g, a in read[b].outputs.items() if g in data.goods}
+        total = sum(values.values())
+        for good, value in values.items():
+            if value > 0 and total > 0:
+                share[good] = share.get(good, 0.0) + value / total
+                raw[good] = raw.get(good, 0.0) + value
+    return min(share, key=lambda g: (-round(share[g], 9), -raw[g], g)) if share else None
+
+
+def expansion_order(data: Data, buildings: list[str], plain: list[str], read: dict) -> tuple[str, ...]:
+    """Sector.expand: the order expansion tries a type's building types in (te_pa_gen_expand), as before issue #2490:
+    the plain types that make its type_top_good, the most of it a level first; then its other plain types; flagships
+    last."""
+    top = type_top_good(data, buildings, read)
+    makers = sorted((b for b in plain if top and read[b].outputs.get(top, 0) > 0), key=lambda b: -read[b].outputs[top])
+    return tuple(makers + [b for b in plain if b not in makers] + [b for b in buildings if b not in plain])
+
+
+def build_sectors(data: Data, mains: dict | None = None) -> list[Sector]:
+    """Every company type's sector, by name; excluded types and types with no known building are left out. MAINS, a
+    dict, is filled with each candidate's MainReading (Plan.mains).
+
+    The static reading (issue #2490), the fallback for a firm that owns none of its candidates and the order that
+    settles a tie: among the goods its candidates make most of, the one most of their output is, each building's share
+    of its output value summed (a building that makes one good counts 1 for it); a tie to the good of the earliest
+    building type to open (the era of its unlocking technologies), then the most of it by value, then by key. Its main
+    type is the candidate whose good that is, the earliest to open, then the one making most of it a level. A company
+    flagship is never a candidate. Its inputs are its main type's."""
     sets = law_sets(data)
     need_goods = data.need_goods()
     researchable = {t for t in data.technologies if _unwrap(_body(data.technologies, t).get("can_research")) != "no"}
     cache: dict[str, Building] = {}
+    readings: dict[str, MainReading] = {}
     sectors = []
     for company in sorted(data.company_types):
         if company in cfg.EXCLUDED_COMPANY_TYPES:
@@ -688,35 +781,38 @@ def build_sectors(data: Data) -> list[Sector]:
             if b not in cache:
                 cache[b] = read_building(data, b)
         read = {b: cache[b] for b in buildings}
-
-        made = set().union(*(read[b].outputs for b in buildings))
-        input_value: dict = {}
-        for b in buildings:
-            for good, amount in read[b].inputs.items():
-                if good in data.goods and not data.is_local(good) and good not in made \
-                        and good not in cfg.INPUTS_LEFT_OUT:
-                    input_value[good] = input_value.get(good, 0.0) + amount * data.cost(good)
-        inputs = tuple(g for g, v in sorted(input_value.items(), key=lambda kv: (-kv[1], kv[0])) if v > 0)[:2]
+        plain = [b for b in buildings if not data.is_flagship(b)]
+        for b in plain:
+            if b not in readings:
+                readings[b] = main_reading(data, b, read[b])
+        cands = [b for b in plain if readings[b].good]
 
         share: dict = {}
         raw: dict = {}
-        for b in buildings:
-            values = {g: a * data.cost(g) for g, a in read[b].outputs.items() if g in data.goods}
+        for b in cands:
+            values = {g: a * data.cost(g) for g, a in read[b].outputs.items() if g in data.goods and a > 0}
             total = sum(values.values())
             for good, value in values.items():
                 if value > 0 and total > 0:
                     share[good] = share.get(good, 0.0) + value / total
                     raw[good] = raw.get(good, 0.0) + value
-        output = min(share, key=lambda g: (-round(share[g], 9), -raw[g], g)) if share else None
+        tops = {readings[b].good for b in cands}
+        opens = {g: min(readings[b].era for b in cands if readings[b].good == g) for g in tops}
+        output = min(tops, key=lambda g: (-round(share[g], 9), opens[g], -raw[g], g)) if tops else None
+        main = min((b for b in cands if readings[b].good == output),
+                   key=lambda b: (readings[b].era, -readings[b].amount, b)) if output else None
+        inputs = readings[main].inputs if main else ()
 
         jobs = round(sum(read[b].jobs for b in buildings) / len(buildings))
         techs = tuple(sorted({t for b in buildings for t in read[b].techs if t in researchable}))
+        top = type_top_good(data, buildings, read)
         features = tuple(name for name, f in cfg.FEATURES.items()
-                         if _feature_holds(f, data, company, buildings, read, output, sets, need_goods))
-        plain = [b for b in buildings if not data.is_flagship(b)]
-        main = sorted((b for b in plain if output and read[b].outputs.get(output, 0) > 0),
-                      key=lambda b: -read[b].outputs[output])
-        expand = tuple(main + [b for b in plain if b not in main] + [b for b in buildings if b not in plain])
+                         if _feature_holds(f, data, company, buildings, read, top, sets, need_goods))
+        expand = expansion_order(data, buildings, plain, read)
+        if not main:
+            main = plain[0] if plain else buildings[0]
+        order = [main] + sorted((b for b in cands if b != main), key=lambda b: (readings[b].era, b)) \
+            if main in cands else []
         extensions = []
         for b in _names(_body(data.company_types, company).get("extension_building_types")):
             if b.startswith("building_") and b in data.buildings and b not in buildings and b not in extensions \
@@ -724,7 +820,9 @@ def build_sectors(data: Data) -> list[Sector]:
                 extensions.append(b)
         sectors.append(Sector(company, tuple(buildings), inputs, output,
                               bool(output and data.is_local(output)), jobs, techs, features, expand, tuple(plain),
-                              tuple(extensions)))
+                              tuple(extensions), tuple(order), main))
+    if mains is not None:
+        mains.update(readings)
     return sectors
 
 
@@ -854,6 +952,9 @@ class Plan:
     od_stances: dict = None
     od_group_laws: dict = None
     od_parents: dict = None
+    # Issue #2490: each candidate main type's MainReading (build_sectors), by building key: the good a firm whose main
+    # type it is makes, and the two inputs its Cheaper Inputs reads
+    mains: dict = None
     # The colonial hooks (2026-12-11, the scoping doc's colonial point 5): the hosted types whose organization is the
     # imperial side, those whose own ideologies or whose leaders' (character_support_trigger) approve a colonial law
     # (CE_IMPERIAL_LAWS), read off the parsed ideologies (_ce_imperial_types)
@@ -883,14 +984,25 @@ class Plan:
                       if 0 < count < len(self.laws) and version != current
                       and dataclasses.replace(self, laws=self.laws[:count]).version() == version)
 
-    def input_maker(self, sector) -> str:
+    def input_maker(self, building: str) -> str:
         """The building type a Cheaper Inputs concession looks for (Task 9, § 7.1: "a state ... that makes its input
-        good"): the main maker of the firm's first input that has one, else of its second, else its own main type."""
-        for good in sector.inputs:
+        good") for a firm whose inputs are those of the main type BUILDING (issue #2490): the main maker of its first
+        input that has one, else of its second, else BUILDING itself."""
+        for good in self.mains[building].inputs if building in (self.mains or {}) else ():
             maker = (self.producers or {}).get(good)
             if maker:
                 return maker
-        return sector.expand[0]
+        return building
+
+    def main_goods(self) -> list[str]:
+        """Every good some candidate main type makes (Plan.mains), by key: the goods a firm's main output may be."""
+        return sorted({m.good for m in (self.mains or {}).values() if m.good})
+
+    def ladder(self, sector) -> tuple[str, ...]:
+        """The building types a reading by the firm's main type tells apart (issue #2490): its candidates, or its
+        static main type alone where it has none (Sector.main). The first is the static one, the ladders' last branch
+        (an else), so a firm whose main type is unread or unknown reads it."""
+        return sector.candidates or (sector.main,)
 
     def good_index(self, good: str) -> int:
         return self.goods.index(good) + 1
@@ -997,24 +1109,25 @@ class Plan:
         return [g for g in self.read_goods() if g not in self.untradeable]
 
     def reach_goods(self) -> list[str]:
-        """The goods Market Power's trade readings read (second pass § 6.2): the sectors' main outputs that are
-        neither local (no world market) nor untradeable (gold), by key. A firm whose output is one of those reads an
-        import share and a world share of 0 and an advantage of -1 (Review Focus 2), so its Reach is the tariff's."""
-        return sorted({s.output for s in self.sectors if s.output and not s.output_local} - self.untradeable)
+        """The goods Market Power's trade readings read (second pass § 6.2): the goods a firm's main output may be
+        (main_goods, issue #2490) that are neither local (no world market) nor untradeable (gold), by key. A firm whose
+        output is one of those reads an import share and a world share of 0 and an advantage of -1 (Review Focus 2),
+        so its Reach is the tariff's."""
+        return sorted({m.good for m in (self.mains or {}).values() if m.good and not m.local} - self.untradeable)
 
     def local_outputs(self) -> list[str]:
-        """The sectors' main outputs that cannot be traded (second pass § 6.2): local (electricity, services,
-        transportation) or untradeable (gold), the complement of ``reach_goods`` among the outputs. A firm that makes
-        one has no world price to take, so its Reach is 1 (``te_pa_gen_reach_local``)."""
-        return sorted({s.output for s in self.sectors if s.output} - set(self.reach_goods()))
+        """The main outputs that cannot be traded (second pass § 6.2): local (electricity, services, transportation)
+        or untradeable (gold), the complement of ``reach_goods`` among main_goods. A firm that makes one has no world
+        price to take, so its Reach is 1 (``te_pa_gen_reach_local``)."""
+        return sorted(set(self.main_goods()) - set(self.reach_goods()))
 
     def read_goods(self) -> list[str]:
-        """The goods some sector reads a price of: its inputs and its main output when not local."""
+        """The goods a firm reads a price of: each candidate main type's inputs and its good when not local."""
         used = set()
-        for s in self.sectors:
-            used.update(s.inputs)
-            if s.output and not s.output_local:
-                used.add(s.output)
+        for m in (self.mains or {}).values():
+            used.update(m.inputs)
+            if m.good and not m.local:
+                used.add(m.good)
         return sorted(used)
 
 
@@ -1077,7 +1190,8 @@ def movement_order(present) -> tuple:
 
 def build_plan(mod_state, root: Path = ROOT) -> Plan:
     data = Data.from_state(mod_state)
-    sectors = build_sectors(data)
+    mains: dict = {}
+    sectors = build_sectors(data, mains)
     for s in sectors:
         if not s.company.startswith("company_"):
             raise ValueError(f"{s.company}: organize_loc files the trust's modifier names by te_pa_*_company_")
@@ -1119,6 +1233,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 movement_rows={m: movement_row(data.political_movements, m) for m in data.political_movements or {}},
                 od_groups={key: _unwrap(_body(data.laws, key).get("group")) for key in _od_law_keys()
                            if key in data.laws},
+                mains={b: mains[b] for s in sectors for b in s.candidates},
                 ce_imperial=_ce_imperial_types(data),
                 **_od_best_data(data))
 
@@ -1199,22 +1314,13 @@ def goods_producers(data: Data) -> dict:
     the one it is most of the output value of (its own product, not a by-product: an iron mine's iron, not the seabed
     mine's), then the one open earliest (the oil rig's oil, not the synthetics plant's: the latest era of the building's
     unlocking technologies), then one named for it, then the most of it a level. A good no building makes has none."""
-
-    def tech_era(tech: str) -> int:
-        era = _unwrap(_body(data.technologies, tech).get("era"))
-        return int(era.removeprefix("era_")) if isinstance(era, str) and era.removeprefix("era_").isdigit() else 0
-
-    def era(building: str) -> int:
-        techs = _names(_body(data.buildings, building).get("unlocking_technologies"))
-        return max((tech_era(t) for t in techs if t in data.technologies), default=0)
-
     best: dict = {}
     for b in sorted(data.buildings):
         if not b.startswith("building_") or data.is_flagship(b):
             continue
         outputs = {g: a for g, a in read_building(data, b).outputs.items() if a > 0 and g in data.goods}
         total = sum(a * data.cost(g) for g, a in outputs.items())
-        opened = era(b) if outputs else 0
+        opened = building_era(data, b) if outputs else 0
         for good, amount in outputs.items():
             share = amount * data.cost(good) / total if total > 0 else 0.0
             rank = (round(share, 6), -opened, good in b, amount)
@@ -1246,13 +1352,22 @@ EFFECTS_PREAMBLE = """\
 #                          a state holds it for its foundation's modifier (te_pa_st_found_type)
 #   te_pa_g_sector_levels  the home country's levels of the type's building types
 #   te_pa_g_jobs           staff a level of its buildings employs by the base methods
-#   te_pa_g_<slot>_good    the good's index (goods by key, from 1; 0 none), slots in1, in2 (its two largest
-#                          inputs by value) and out (its main output). te_pa_row_reason_good and its kin name it
+#   te_pa_g_main           its main building type's number (the sectors' building types by key, from 1; issue
+#                          #2490): te_pa_main, the one its headquarters owns the most levels of (te_pa_read_main,
+#                          at the top of its turn), where set and one of its type's candidates; else the type's
+#                          static main type. Another country's firm that shares it is its rival (te_pa_rival_firm)
+#   te_pa_g_in_main, te_pa_g_out_main  the main type whose inputs (in1, in2) and output (out) its goals read
+#                          (te_pa_gen_main_slots): te_pa_g_main, or while Cheaper Inputs (inputs) or A Protected
+#                          Market (output) is under way, the main type the goal was set with (te_pa_goal_main)
+#   te_pa_g_<slot>_good    the good's index (goods by key, from 1; 0 none), slots in1, in2 (the two inputs of
+#                          te_pa_g_in_main), out (the good te_pa_g_out_main makes) and main (the good te_pa_g_main
+#                          makes: its main output now, which Reach, Standing and the rivals read).
+#                          te_pa_row_reason_good and its kin name it
 #   te_pa_g_<slot>_pricier the home market's price of it over base, less 1, signed (0.4 = 40% above base)
 #   te_pa_g_<slot>_imported, _exported  1 while the home market imports (exports) any of it
 #   te_pa_g_<slot>_tariff  its import tariff level in the home market, -3 (max subventions) to 3 (max tariffs),
 #                          as set: whether the trade policy lets it collect is the hand-written readers' (Task 5b)
-#   te_pa_g_out_local      1 when the main output is a local good, whose price and trade are not read
+#   te_pa_g_out_local, te_pa_g_main_local  1 when that output is a local good, whose price and trade are not read
 #   te_pa_g_f_<feature>    the sector features (private_actors_config.FEATURES), 0 or 1
 #   te_pa_g_tech_count     how many technologies unlock a method of its building types
 #   te_pa_g_tech_gap       how many of them the home country lacks and can research, each counted
@@ -1260,12 +1375,52 @@ EFFECTS_PREAMBLE = """\
 #   te_pa_g_tech_c1, _c2, _c3  Task 7: the first three of them by era (then by key), by their number among every
 #                          researchable technology (by key from 1; 0 none): its research and theft candidates
 #   te_pa_g_tech_cur       Task 7: the technology the home country is researching, when it is one of them (0 not)
-#   te_pa_g_main           Task 7: its main building type's number (the sectors' building types by key, from 1),
-#                          which another country's firm shares to be its rival (te_pa_rival_firm)
 #   te_pa_g_ver            te_pa_gen_version when these were written: an older one means a mod update has
 #                          renumbered the lists since (te_pa_gen_ver_firm assesses the firm again)
 # A static fact is rewritten each call, so a config change never leaves one stale.
 """
+
+
+def _main_ladder(plan: Plan, sector, var: str, body, indent: str) -> list[str]:
+    """A ladder over the firm's main type (issue #2490): one branch for each building of Plan.ladder(sector) but the
+    first, on var:VAR, and the first, the static main type, in the closing else, so a firm whose VAR is unset or names
+    none of them reads the static one. body(building, indent) gives a branch's lines. One building: its lines bare.
+    Branches that do nothing (a body of comments alone) at the chain's end are left out (empty_effect_audit's
+    empty_block): their case falls through to nothing the same; one inside the chain stays, since it claims its case."""
+    order = plan.ladder(sector)
+    if len(order) == 1:
+        return body(order[0], indent)
+    branches = [(b, body(b, indent + "\t")) for b in (*order[1:], order[0])]
+    while branches and all(line.lstrip().startswith("#") for line in branches[-1][1]):
+        branches.pop()
+    if not branches:
+        return [f"{indent}# {', '.join(order)}: nothing read"]
+    lines = []
+    for n, (b, branch) in enumerate(branches):
+        if b == order[0]:
+            lines += [f"{indent}else = {{  # {b}", *branch, f"{indent}}}"]
+        else:
+            lines += [f"{indent}{'if' if n == 0 else 'else_if'} = {{",
+                      f"{indent}\tlimit = {{ var:{var} ?= {plan.building_index(b)} }}  # {b}", *branch, f"{indent}}}"]
+    return lines
+
+
+def _read_inputs(plan: Plan, building: str, indent: str) -> list[str]:
+    inputs = plan.mains[building].inputs if building in (plan.mains or {}) else ()
+    lines = [f"{indent}te_pa_gen_read_good = {{ SLOT = {slot} GOOD = {good} IDX = {plan.good_index(good)} }}"
+             for slot, good in zip(("in1", "in2"), inputs)]
+    return lines or [f"{indent}# {building}: no inputs read"]
+
+
+def _read_output(plan: Plan, building: str, slot: str, indent: str) -> list[str]:
+    reading = (plan.mains or {}).get(building)
+    if not reading or not reading.good:
+        return [f"{indent}# {building}: no output"]
+    n = plan.good_index(reading.good)
+    if reading.local:
+        return [f"{indent}set_variable = {{ name = te_pa_g_{slot}_good value = {n} }}",
+                f"{indent}set_variable = {{ name = te_pa_g_{slot}_local value = 1 }}"]
+    return [f"{indent}te_pa_gen_read_good = {{ SLOT = {slot} GOOD = {reading.good} IDX = {n} }}"]
 
 
 def render_assess(plan: Plan) -> str:
@@ -1276,6 +1431,7 @@ def render_assess(plan: Plan) -> str:
         "\tset_variable = { name = te_pa_g_sector_levels value = 0 }",
         "\tset_variable = { name = te_pa_g_jobs value = 0 }",
         "\tset_variable = { name = te_pa_g_out_local value = 0 }",
+        "\tset_variable = { name = te_pa_g_main_local value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_count value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_gap value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_c1 value = 0 }",
@@ -1283,10 +1439,17 @@ def render_assess(plan: Plan) -> str:
         "\tset_variable = { name = te_pa_g_tech_c3 value = 0 }",
         "\tset_variable = { name = te_pa_g_tech_cur value = 0 }",
         "\tset_variable = { name = te_pa_g_main value = 0 }",
+        "\tset_variable = { name = te_pa_g_in_main value = 0 }",
+        "\tset_variable = { name = te_pa_g_out_main value = 0 }",
         "\tset_variable = { name = te_pa_g_ver value = te_pa_gen_version }",
     ]
     lines += [f"\tte_pa_gen_clear_good = {{ SLOT = {slot} }}" for slot in GOOD_SLOTS]
     lines += [f"\tset_variable = {{ name = te_pa_g_f_{name} value = 0 }}" for name in cfg.FEATURES]
+
+    def main_body(b, indent):
+        return [f"{indent}set_variable = {{ name = te_pa_g_main value = {plan.building_index(b)} }}",
+                *_read_output(plan, b, "main", indent)]
+
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         summary = ", ".join(b.removeprefix("building_") for b in s.buildings)
@@ -1307,17 +1470,11 @@ def render_assess(plan: Plan) -> str:
             "\t\t\t}",
             "\t\t}",
             f"\t\tset_variable = {{ name = te_pa_g_jobs value = {s.jobs} }}",
-            f"\t\tset_variable = {{ name = te_pa_g_main value = {plan.building_index(s.expand[0])} }}",
+            *_main_ladder(plan, s, "te_pa_main", main_body, "\t\t"),
+            "\t\tte_pa_gen_main_slots = yes",
+            *_main_ladder(plan, s, "te_pa_g_in_main", lambda b, i: _read_inputs(plan, b, i), "\t\t"),
+            *_main_ladder(plan, s, "te_pa_g_out_main", lambda b, i: _read_output(plan, b, "out", i), "\t\t"),
         ]
-        for slot, good in zip(("in1", "in2"), s.inputs):
-            lines.append(f"\t\tte_pa_gen_read_good = {{ SLOT = {slot} GOOD = {good} IDX = {plan.good_index(good)} }}")
-        if s.output and s.output_local:
-            lines += [
-                f"\t\tset_variable = {{ name = te_pa_g_out_good value = {plan.good_index(s.output)} }}",
-                "\t\tset_variable = { name = te_pa_g_out_local value = 1 }",
-            ]
-        elif s.output:
-            lines.append(f"\t\tte_pa_gen_read_good = {{ SLOT = out GOOD = {s.output} IDX = {plan.good_index(s.output)} }}")
         lines += [f"\t\tset_variable = {{ name = te_pa_g_f_{name} value = 1 }}" for name in s.features]
         if s.techs:
             lines.append(f"\t\tset_variable = {{ name = te_pa_g_tech_count value = {len(s.techs)} }}")
@@ -1329,6 +1486,32 @@ def render_assess(plan: Plan) -> str:
 
 
 GOOD_HELPERS = """\
+# Scope: a company, inside te_pa_gen_assess's branch for its type, te_pa_g_main written (issue #2490). The main types
+# whose goods its goals read: te_pa_g_in_main for its two inputs (slots in1, in2) and te_pa_g_out_main for its output
+# (out). Each is its main type in force, but a goal under way keeps the main type it was set with (te_pa_goal_main,
+# te_pa_choose_goal): Cheaper Inputs (1) its inputs, A Protected Market (2) its output, so a shift in its holdings never
+# rewrites a goal already set. Its output now, which Reach, Standing and the rivals read, is slot main's.
+te_pa_gen_main_slots = {
+	set_variable = { name = te_pa_g_in_main value = var:te_pa_g_main }
+	set_variable = { name = te_pa_g_out_main value = var:te_pa_g_main }
+	if = {
+		limit = {
+			var:te_pa_goal ?= 1
+			has_variable = te_pa_goal_main
+			var:te_pa_goal_main > 0
+		}
+		set_variable = { name = te_pa_g_in_main value = var:te_pa_goal_main }
+	}
+	else_if = {
+		limit = {
+			var:te_pa_goal ?= 2
+			has_variable = te_pa_goal_main
+			var:te_pa_goal_main > 0
+		}
+		set_variable = { name = te_pa_g_out_main value = var:te_pa_goal_main }
+	}
+}
+
 # Scope: a company. Resets one good slot of te_pa_gen_assess's readings.
 te_pa_gen_clear_good = {
 	set_variable = { name = te_pa_g_$SLOT$_good value = 0 }
@@ -1777,6 +1960,43 @@ def render_hq_find(plan: Plan) -> str:
     return _block(lines)
 
 
+MAIN_PICK_PREAMBLE = """\
+# Issue #2490. Scope: a company at its turn, scope:te_pa_hq its headquarters saved (te_pa_hq_locate). For a type with
+# more than one candidate main type (Sector.candidates: its building types, flagships aside, that make a good), the
+# levels its headquarters owns of each, worldwide (num_building_assets_of_type, as Hold's te_pa_ho reads them):
+# te_pa_mp_best the most, te_pa_mp_pick that type's number (the earlier in the static order on a tie) and te_pa_mp_cur
+# the levels of its main type in force (te_pa_main; while unset, the static one, the first). All 0 for a type with one
+# candidate or without a headquarters. The hand-written te_pa_read_main decides from them and drops them.
+"""
+
+
+def render_main_pick(plan: Plan) -> str:
+    lines = ["te_pa_gen_main_pick = {",
+             *(f"\tset_variable = {{ name = {v} value = 0 }}" for v in ("te_pa_mp_best", "te_pa_mp_pick", "te_pa_mp_cur")),
+             "\tif = {", "\t\tlimit = { exists = scope:te_pa_hq }"]
+    first = True
+    for s in plan.sectors:
+        if len(s.candidates) < 2:
+            continue
+        lines += [f"\t\t{'if' if first else 'else_if'} = {{",
+                  f"\t\t\tlimit = {{ is_company_type = company_type:{s.company} }}"]
+        first = False
+        for n, b in enumerate(s.candidates):
+            idx = plan.building_index(b)
+            in_force = (f"OR = {{ var:te_pa_main ?= {idx} NOT = {{ has_variable = te_pa_main }} }}" if n == 0
+                        else f"var:te_pa_main ?= {idx}")
+            lines += [
+                f"\t\t\tset_variable = {{ name = te_pa_mp_n value = {{ value = 0 scope:te_pa_hq = {{ add ="
+                f" \"num_building_assets_of_type({b})\" }} }} }}",
+                f"\t\t\tif = {{ limit = {{ var:te_pa_mp_n > var:te_pa_mp_best }} set_variable = {{ name = te_pa_mp_best"
+                f" value = var:te_pa_mp_n }} set_variable = {{ name = te_pa_mp_pick value = {idx} }} }}",
+                f"\t\t\tif = {{ limit = {{ {in_force} }} set_variable = {{ name = te_pa_mp_cur value = var:te_pa_mp_n }} }}",
+            ]
+        lines.append("\t\t}")
+    lines += ["\t}", "\tte_pa_drop = { VAR = te_pa_mp_n }", "}"]
+    return MAIN_PICK_PREAMBLE + _block(lines)
+
+
 def render_world_prod_cache(plan: Plan) -> str:
     lines = ["te_pa_gen_world_prod_cache = {"]
     lines += [f"\tset_global_variable = {{ name = te_pa_wp_{g} value = {{ value = 0 every_market = {{ mg:{g} ?= "
@@ -1868,14 +2088,15 @@ def render_hold_effects(plan: Plan) -> str:
 POWER_VALUES_PREAMBLE = """\
 # Market Power's readings (second pass §§ 6.2, 6.4; the hand-written te_pa_read_power, te_pa_core_effects.txt, writes
 # them at the turn and te_pa_core_values.txt makes Hold and Reach of them). Company scope, at the turn: scope:te_pa_hq
-# (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_out_good (te_pa_gen_assess) current. The
+# (te_pa_gen_hq_find) and scope:te_pa_home (its country) saved, te_pa_g_main_good (te_pa_gen_assess) current. The
 # levels its headquarters owns are read a building type at a time, held to the market's and shared out among the
 # country's firms (te_pa_gen_hold_read, an effect: P1 of the 2026-12-03 play-test notes).
 #   te_pa_gen_mkt_levels   its type's building types' levels in every country of its home market (a customs union's
 #                          members too): the turn's reading where no headquarters is found
 #   te_pa_gen_home_levels  those types' levels in its home country alone (any scope:te_pa_hq; the pa7 follow-up: its
 #                          cartel's share of the sector, read at the cartel's quarter, te_pa_cartel_quarter)
-#   te_pa_gen_world_share  its market's production of its main output over the world's (te_pa_wp_<good>), 0 to 1
+#   te_pa_gen_world_share  its market's production of its main output (te_pa_g_main_good: what its main type in force
+#                          makes, issue #2490) over the world's (te_pa_wp_<good>), 0 to 1
 #   te_pa_gen_export_adv   its main output's relative export advantage at its home country's capital, -1 with none
 #   te_pa_gen_imp_share    its market's imports of its main output over its consumption, 0 to 1
 #   te_pa_gen_reach_local  1 when its main output cannot be traded (local or untradeable), else 0
@@ -1915,20 +2136,20 @@ def render_power_values(plan: Plan) -> str:
         n = plan.good_index(g)
         world += [
             f"\t{keyword} = {{",
-            f"\t\tlimit = {{ var:te_pa_g_out_good ?= {n} has_global_variable = te_pa_wp_{g} global_var:te_pa_wp_{g} > 0 }}",
+            f"\t\tlimit = {{ var:te_pa_g_main_good ?= {n} has_global_variable = te_pa_wp_{g} global_var:te_pa_wp_{g} > 0 }}",
             f"\t\towner = {{ market ?= {{ mg:{g} ?= {{ add = market_goods_production }} }} }}",
             f"\t\tdivide = {{ value = global_var:te_pa_wp_{g} min = 1 }}",
             "\t}",
         ]
         adv += [
             f"\t{keyword} = {{",
-            f"\t\tlimit = {{ var:te_pa_g_out_good ?= {n} }}",
+            f"\t\tlimit = {{ var:te_pa_g_main_good ?= {n} }}",
             f"\t\towner = {{ capital ?= {{ sg:{g} ?= {{ value = relative_export_advantage }} }} }}",
             "\t}",
         ]
         imports += [
             f"\t{keyword} = {{",
-            f"\t\tlimit = {{ var:te_pa_g_out_good ?= {n} }}",
+            f"\t\tlimit = {{ var:te_pa_g_main_good ?= {n} }}",
             "\t\towner = {",
             "\t\t\tmarket ?= {",
             f"\t\t\t\tmg:{g} ?= {{",
@@ -1947,7 +2168,7 @@ def render_power_values(plan: Plan) -> str:
     local = ["te_pa_gen_reach_local = {", "\tvalue = 0"]
     for position, g in enumerate(plan.local_outputs()):
         keyword = "if" if position == 0 else "else_if"
-        local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
+        local.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_main_good ?= {plan.good_index(g)} }} value = 1 }}  # {g}")
     local.append("}")
     return POWER_VALUES_PREAMBLE + "\n".join(_block(part) for part in (mkt, home, world, adv, imports, local))
 
@@ -2024,17 +2245,39 @@ def render_drawless_trigger(plan: Plan) -> str:
     return _block(lines + ["}"])
 
 
+def _cn_pick(plan: Plan, sector, b: str) -> str:
+    """The firm (scope:te_pa_cn_firm's own scope) searches with building B as its main type (issue #2490): under
+    Cheaper Inputs the main type its inputs are read from (te_pa_g_in_main), under any other goal its main type in
+    force (te_pa_g_main), as te_pa_gen_cn_search picks; the static one (Plan.ladder's first) where neither names
+    another of the type's."""
+    order = plan.ladder(sector)
+    if b != order[0]:
+        i = plan.building_index(b)
+        return (f"OR = {{ AND = {{ var:te_pa_goal ?= 1 var:te_pa_g_in_main ?= {i} }}"
+                f" AND = {{ NOT = {{ var:te_pa_goal ?= 1 }} var:te_pa_g_main ?= {i} }} }}")
+    others = [plan.building_index(o) for o in order[1:]]
+    in_none = " ".join(f"NOT = {{ var:te_pa_g_in_main ?= {i} }}" for i in others)
+    main_none = " ".join(f"NOT = {{ var:te_pa_g_main ?= {i} }}" for i in others)
+    return (f"OR = {{ AND = {{ var:te_pa_goal ?= 1 {in_none} }}"
+            f" AND = {{ NOT = {{ var:te_pa_goal ?= 1 }} {main_none} }} }}")
+
+
 def render_site_has_trigger(plan: Plan) -> str:
     """te_pa_gen_cn_site_has: the search's te_pa_cn_site_has for the firm's own type, its MAIN and IN as
     te_pa_gen_cn_search passes them, so an opening outside the search (a kept pledge's, te_pa_rights_open) reads the
-    site again with the firm's type's buildings."""
-    cases = [f"\t\tAND = {{ scope:te_pa_cn_firm = {{ var:te_pa_g_type ?= {n} }} "
-             f"te_pa_cn_site_has = {{ MAIN = {s.expand[0]} IN = {plan.input_maker(s)} }} }}"
-             for n, s in enumerate(plan.sectors, 1)]
+    site again with the firm's type's buildings: those of its main type (issue #2490)."""
+    cases = []
+    for n, s in enumerate(plan.sectors, 1):
+        order = plan.ladder(s)
+        for b in order:
+            pick = f" {_cn_pick(plan, s, b)}" if len(order) > 1 else ""
+            cases.append(f"\t\tAND = {{ scope:te_pa_cn_firm = {{ var:te_pa_g_type ?= {n}{pick} }} "
+                         f"te_pa_cn_site_has = {{ MAIN = {b} IN = {plan.input_maker(b)} }} }}")
     lines = ["# State scope (scope:te_pa_cn_firm the firm, its type numbered te_pa_g_type, scope:te_pa_home its country). The",
              "# state still answers the firm's goal with its type's buildings, as the search reads it (te_pa_cn_site_has with",
-             "# te_pa_gen_cn_search's MAIN and IN): a kept pledge's opening reads it again (te_pa_rights_open), since the ask",
-             "# it was given about may be years old. A frontier state passes whatever the type, as in the search.",
+             "# te_pa_gen_cn_search's MAIN and IN, by its main type: issue #2490): a kept pledge's opening reads it again",
+             "# (te_pa_rights_open), since the ask it was given about may be years old. A frontier state passes whatever the",
+             "# type, as in the search.",
              "te_pa_gen_cn_site_has = {"]
     lines += ["\tOR = {", *cases, "\t}"] if cases else ["\talways = no"]
     return _block(lines + ["}"])
@@ -2050,7 +2293,8 @@ STANDING_PREAMBLE = """\
 #   te_pa_gen_out_price_now    company scope: its main output's price over base, less 1, signed (0.4 = 40% above):
 #                              the home market's (te_pa_gen_firm_price_<good>) for a good with a market price, the
 #                              seat's own price (state goods, as the power grid reads Electricity) for a local one;
-#                              0 with no output read (te_pa_g_out_good, the turn's te_pa_gen_assess)
+#                              0 with no output read (te_pa_g_main_good, the turn's te_pa_gen_assess: what its main
+#                              type in force makes, issue #2490)
 #   te_pa_gen_wage_walk        an effect, company scope (scope:te_pa_wg_firm saved, the turn): each building at its
 #                              seat of its type's building types that employ anyone, with the type's jobs a level (the
 #                              base methods' level_scaled employment, Plan.jobs) passed as JOBS to the hand-written
@@ -2088,7 +2332,7 @@ def render_standing_values(plan: Plan) -> str:
         town.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
                     f" var:te_pa_town_state ?= {{ add = te_pa_gen_seat_levels_{s.company} }} }}")
     town.append("}")
-    local = {s.output: s.output_local for s in plan.sectors if s.output}
+    local = {m.good: m.local for m in (plan.mains or {}).values() if m.good}
     price = ["te_pa_gen_out_price_now = {", "\tvalue = 0"]
     for position, good in enumerate(sorted(local)):
         keyword = "if" if position == 0 else "else_if"
@@ -2096,7 +2340,7 @@ def render_standing_values(plan: Plan) -> str:
         if local[good]:
             price += [
                 f"\t{keyword} = {{",
-                f"\t\tlimit = {{ var:te_pa_g_out_good ?= {n} }}",
+                f"\t\tlimit = {{ var:te_pa_g_main_good ?= {n} }}",
                 "\t\tvar:te_pa_seat ?= {",
                 f"\t\t\tsg:{good} ?= {{",
                 "\t\t\t\tadd = { value = state_goods_pricier min = 0 }",
@@ -2106,7 +2350,7 @@ def render_standing_values(plan: Plan) -> str:
                 "\t}",
             ]
         else:
-            price.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_out_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}")
+            price.append(f"\t{keyword} = {{ limit = {{ var:te_pa_g_main_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}")
     price.append("}")
     return STANDING_PREAMBLE + "\n".join(_block(part) for part in (own, here, town, price))
 
@@ -2473,10 +2717,18 @@ def render_expand(plan: Plan) -> str:
 
 CHARTER_PREAMBLE = """\
 # Scope: a company granted a monopoly charter (te_pa_charter_grant, § 6.5: on its petition, or unasked from the
-# firm's detail). The engine's own monopoly on its main building type (Sector.expand's first), through
-# add_company_monopoly, whose target is a building type (bt:). te_pa_gen_charter_held reads it back for the
-# charter_monopoly self-check (te_pa_debug_effects.txt).
+# firm's detail). The engine's own monopoly on the building type its charter was granted on, through
+# add_company_monopoly, whose target is a building type (bt:). Issue #2490: that type is kept (te_pa_ch_bt, its number:
+# its main type when granted, te_pa_charter_grant), so a charter stays on the type it was granted on when the firm's
+# main type moves; one unset reads the type's static main type (the ladders' else). te_pa_gen_charter_held reads it
+# back for the charter_monopoly self-check (te_pa_debug_effects.txt). te_pa_gen_charter_find sets te_pa_ch_bt for a
+# charter granted before it was kept (te_pa_ch_monthly): the first of the type's candidates it holds a monopoly on, else
+# its main type in force.
 """
+
+
+def _charter_ladder(plan: Plan, sector, body, indent: str) -> list[str]:
+    return _main_ladder(plan, sector, "te_pa_ch_bt", body, indent)
 
 
 def render_charter(plan: Plan) -> str:
@@ -2484,20 +2736,45 @@ def render_charter(plan: Plan) -> str:
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         lines += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
-                  f"\t\tadd_company_monopoly = bt:{s.expand[0]}", "\t}"]
+                  *_charter_ladder(plan, s, lambda b, i: [f"{i}add_company_monopoly = bt:{b}"], "\t\t"), "\t}"]
     lines.append("}")
-    return _block(lines)
+    find = ["te_pa_gen_charter_find = {", "\tset_variable = { name = te_pa_ch_bt value = 0 }",
+            "\tif = { limit = { has_variable = te_pa_g_main } set_variable = { name = te_pa_ch_bt value = var:te_pa_g_main } }"]
+    first = True
+    for s in plan.sectors:
+        if len(plan.ladder(s)) < 2:
+            continue
+        find += [f"\t{'if' if first else 'else_if'} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}"]
+        first = False
+        for n, b in enumerate(plan.ladder(s)):
+            find += [f"\t\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ company_has_building_type_monopoly = bt:{b} }}"
+                     f" set_variable = {{ name = te_pa_ch_bt value = {plan.building_index(b)} }} }}"]
+        find.append("\t}")
+    find.append("}")
+    return _block(lines) + "\n" + _block(find)
+
+
+def _charter_on(plan: Plan, sector, b: str) -> str:
+    """The charter is on building B (te_pa_ch_bt names it; the static main type where it names no other)."""
+    order = plan.ladder(sector)
+    if len(order) == 1:
+        return ""
+    if b != order[0]:
+        return f" var:te_pa_ch_bt ?= {plan.building_index(b)}"
+    return "".join(f" NOT = {{ var:te_pa_ch_bt ?= {plan.building_index(o)} }}" for o in order[1:])
 
 
 def render_charter_trigger(plan: Plan) -> str:
     lines = [
-        "# Scope: a company. It holds the engine's monopoly on its main building type (te_pa_gen_charter_grant's).",
+        "# Scope: a company. It holds the engine's monopoly on the building type its charter is on (te_pa_ch_bt,",
+        "# te_pa_gen_charter_grant's).",
         "te_pa_gen_charter_held = {",
         "\tOR = {",
     ]
     for s in plan.sectors:
-        lines += ["\t\tAND = {", f"\t\t\tis_company_type = company_type:{s.company}",
-                  f"\t\t\tcompany_has_building_type_monopoly = bt:{s.expand[0]}", "\t\t}"]
+        for b in plan.ladder(s):
+            lines += ["\t\tAND = {", f"\t\t\tis_company_type = company_type:{s.company}{_charter_on(plan, s, b)}",
+                      f"\t\t\tcompany_has_building_type_monopoly = bt:{b}", "\t\t}"]
     lines += ["\t}", "}"]
     return _block(lines)
 
@@ -2507,7 +2784,8 @@ def render_charter_trigger(plan: Plan) -> str:
 # table here, so a law added to it reaches the detection, the grant's refusal, the ledger line and the event's name.
 CHARTER_REMOVE_PREAMBLE = """\
 # Issue #2202. Scope: a company whose monopoly charter ends under a law that forbids monopolies (te_pa_charter_end):
-# the engine's monopoly on its main building type goes (remove_monopoly, country scope, which takes the monopoly on a
+# the engine's monopoly on the building type its charter is on (te_pa_ch_bt, issue #2490) goes (remove_monopoly,
+# country scope, which takes the monopoly on a
 # building type from whichever company holds it there). Only where the company holds it: the engine strips every
 # monopoly once, within days of such a law coming into force (read in game, 2026-12-01), and nobody has read what a
 # remove_monopoly does where none is held.
@@ -2516,12 +2794,15 @@ CHARTER_REMOVE_PREAMBLE = """\
 
 def render_charter_remove(plan: Plan) -> str:
     lines = ["te_pa_gen_charter_remove = {"]
+
+    def remove(b, indent):
+        return [f"{indent}if = {{ limit = {{ company_has_building_type_monopoly = bt:{b} }} owner = {{ remove_monopoly"
+                f" = bt:{b} }} }}"]
+
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
-        b = s.expand[0]
-        lines += [f"\t{keyword} = {{",
-                  f"\t\tlimit = {{ is_company_type = company_type:{s.company} company_has_building_type_monopoly = bt:{b} }}",
-                  f"\t\towner = {{ remove_monopoly = bt:{b} }}", "\t}"]
+        lines += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+                  *_charter_ladder(plan, s, remove, "\t\t"), "\t}"]
     lines.append("}")
     return _block(lines)
 
@@ -2656,7 +2937,7 @@ def render_town_reads(plan: Plan) -> tuple[str, str]:
             "te_pa_gen_town_tp_read = {", "\tvalue = 0"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
-        b = s.expand[0]
+        b = s.main
         has += ["\t\tAND = {", f"\t\t\tglobal_var:te_pa_sc_tr_type ?= {position + 1}", f"\t\t\thas_building = {b}",
                 "\t\t}"]
         read += [
@@ -4519,7 +4800,7 @@ def render_trust_triggers(plan: Plan) -> str:
 def render_trust_values(plan: Plan) -> str:
     country = [
         "# Scope: a company. The favor_cartel_eased self-check's read (te_pa_favor_effects.txt): its owner's sum of its",
-        "# main building type's throughput modifier.",
+        "# main building type's throughput modifier (te_pa_g_main, its main type in force: issue #2490).",
         "te_pa_gen_cartel_tp_country = {",
         "\tvalue = 0",
     ]
@@ -4533,11 +4814,13 @@ def render_trust_values(plan: Plan) -> str:
             "te_pa_gen_held_levels = {", "\tvalue = 0", "\tif = {", "\t\tlimit = { exists = scope:te_pa_hq }"]
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
-        b = s.expand[0]
-        country.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company} }}"
-                       f" owner = {{ add = modifier:{b}_throughput_add }} }}")
-        main_pts.append(f"\t{keyword} = {{ limit = {{ is_company_type = company_type:{s.company}"
-                        f" owner = {{ has_variable = {CUT_PTS_PREFIX}{b} }} }} owner = {{ add = var:{CUT_PTS_PREFIX}{b} }} }}")
+        country += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+                    *_main_ladder(plan, s, "te_pa_g_main",
+                                  lambda b, i: [f"{i}owner = {{ add = modifier:{b}_throughput_add }}"], "\t\t"), "\t}"]
+        main_pts += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
+                     *_main_ladder(plan, s, "te_pa_g_main",
+                                   lambda b, i: [f"{i}owner = {{ if = {{ limit = {{ has_variable = {CUT_PTS_PREFIX}{b} }}"
+                                                 f" add = var:{CUT_PTS_PREFIX}{b} }} }}"], "\t\t"), "\t}"]
         held += [f"\t\t{keyword} = {{", f"\t\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
                  *(f"\t\t\tadd = {{ value = 0 owner = {{ add = \"country_has_building_type_levels(bt:{b2})\" }}"
                    f" max = {{ value = 0 scope:te_pa_hq = {{ add = \"num_building_assets_of_type({b2})\" }} }} }}"
@@ -5539,8 +5822,10 @@ CONCESSION_PREFIX_DOC = """\
 # never stacks. te_pa_gen_post_apply does the same for a trading post's colony growth on the home country's colony
 # state in the region (te_pa_post_<type>, "<company> Trading Post", te_pa_st_post_type at te_pa_st_post_mult).
 #
-# Scope: a company (te_pa_do_open_concession, its turn). te_pa_gen_cn_search passes its type's main building type and
-# the main maker of its first input (Plan.input_maker) to te_pa_cn_search_sites, which looks for the state to open in.
+# Scope: a company (te_pa_do_open_concession, its turn). te_pa_gen_cn_search passes its main building type and the main
+# maker of that type's first input (Plan.input_maker) to te_pa_cn_search_sites, which looks for the state to open in.
+# Issue #2490: under Cheaper Inputs the type is the one its inputs are read from (te_pa_g_in_main: the main type the goal
+# was set with), under any other goal its main type in force (te_pa_g_main), each a ladder over its candidates.
 """
 
 
@@ -5557,6 +5842,10 @@ def render_concession_effects(plan: Plan) -> str:
         "te_pa_gen_post_remove_all = {",
     ]
     search = ["te_pa_gen_cn_search = {"]
+
+    def call(b, indent):
+        return [f"{indent}te_pa_cn_search_sites = {{ MAIN = {b} IN = {plan.input_maker(b)} }}"]
+
     for position, s in enumerate(plan.sectors):
         keyword = "if" if position == 0 else "else_if"
         name, post_name = f"{CONCESSION_PREFIX}{s.company}", f"{POST_PREFIX}{s.company}"
@@ -5588,12 +5877,15 @@ def render_concession_effects(plan: Plan) -> str:
             "\t}",
         ]
         post_remove.append(f"\tremove_modifier = {post_name}")
-        search += [
-            f"\t{keyword} = {{",
-            f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}",
-            f"\t\tte_pa_cn_search_sites = {{ MAIN = {s.expand[0]} IN = {plan.input_maker(s)} }}",
-            "\t}",
-        ]
+        search += [f"\t{keyword} = {{", f"\t\tlimit = {{ is_company_type = company_type:{s.company} }}"]
+        if len(plan.ladder(s)) == 1:
+            b = plan.ladder(s)[0]
+            search.append(f"\t\tte_pa_cn_search_sites = {{ MAIN = {b} IN = {plan.input_maker(b)} }}")
+        else:
+            search += ["\t\tif = {", "\t\t\tlimit = { var:te_pa_goal ?= 1 }",
+                       *_main_ladder(plan, s, "te_pa_g_in_main", call, "\t\t\t"), "\t\t}", "\t\telse = {",
+                       *_main_ladder(plan, s, "te_pa_g_main", call, "\t\t\t"), "\t\t}"]
+        search.append("\t}")
     return "\n".join([
         _block(apply + ["}"]), _block(remove_all + ["}"]), _block(post + ["}"]), _block(post_remove + ["}"]),
         _block(search + ["}"]),
@@ -5848,6 +6140,7 @@ def render_effects(plan: Plan) -> str:
         render_law_selfcheck(plan),
         SEAT_PREAMBLE + render_seat_pick(plan),
         HQ_PREAMBLE + render_hq_find(plan),
+        render_main_pick(plan),
         render_hold_effects(plan),
         WORLD_PREAMBLE + render_world_prod_cache(plan),
         TRUST_PREAMBLE + render_cartel_effects(plan),
@@ -6211,23 +6504,30 @@ def render_state_card_values(plan: Plan) -> str:
 
 
 def render_custom_loc(plan: Plan) -> str:
+    # Issue #2490: a building type by its number among the sectors' (Plan.buildings), named for those a firm's main type
+    # may be (Plan.ladder's), the rest left to the fallback; a building type's name key is its own key
+    mains = {b for s in plan.sectors for b in plan.ladder(s)}
     names = {"good": plan.goods, "law": [law.key for law in plan.laws], "ig": list(plan.igs),
              "tech": [tech.key for tech in plan.research],
-             "movement": [movement_name_key(plan, m) for m in plan.movements]}
+             "movement": [movement_name_key(plan, m) for m in plan.movements],
+             "building": [b if b in mains else None for b in plan.buildings]}
     unknown = {"good": GOOD_UNKNOWN_KEY, "law": LAW_UNKNOWN_KEY, "ig": IG_UNKNOWN_KEY, "tech": TECH_UNKNOWN_KEY,
-               "movement": MOVEMENT_UNKNOWN_KEY}
+               "movement": MOVEMENT_UNKNOWN_KEY, "building": BUILDING_UNKNOWN_KEY}
     parts = [
         HEADER,
-        "# A good's, a law's, an interest group's, a technology's or a political movement's name from the index a firm's\n"
-        "# readings carry, read from a script container that holds a copy, or from a country\n"
+        "# A good's, a law's, an interest group's, a technology's, a political movement's or a building type's name from\n"
+        "# the index a firm's readings carry, read from a script container that holds a copy, or from a country\n"
         "# (private_actors_config.NAME_LOCS): [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods,\n"
-        "# interest groups, technologies (every researchable one) and movement types are numbered by key from 1, laws\n"
-        "# in the law table's order from 1; a name key is the good's, law's, group's, technology's or movement's own.\n",
+        "# interest groups, technologies (every researchable one), movement types and the sectors' building types are\n"
+        "# numbered by key from 1, laws in the law table's order from 1; a name key is the good's, law's, group's,\n"
+        "# technology's, movement's or building type's own (a building type only where it may be a firm's main type).\n",
     ]
     for entry in cfg.NAME_LOCS:
         lines = [f"# {entry.kind} from var:{entry.variable}", f"{entry.key} = {{", f"\ttype = {entry.scope}",
                  "\trandom_valid = no"]
         for index, key in enumerate(names[entry.kind], start=1):
+            if key is None:
+                continue
             lines += [
                 "\ttext = {",
                 f"\t\ttrigger = {{ var:{entry.variable} ?= {index} }}",
@@ -7612,12 +7912,34 @@ def regenerate(mod_state=None, *, root: Path = ROOT, dry_run: bool = False) -> d
     return {"changed": bool(changed), "changed_files": changed}
 
 
+def main_report(plan: Plan) -> str:
+    """The static reading by firm type (issue #2490's measure): its main output and main type, then each of its
+    candidates in the static order with its good, its era and the two inputs Cheaper Inputs reads under it (marked
+    where private_actors_config.MAIN_INPUT_OVERRIDES names them)."""
+    out = []
+    for s in plan.sectors:
+        out.append(f"{s.company}: out={s.output} main={s.main} in={','.join(s.inputs) or '-'}")
+        for b in s.candidates:
+            m = plan.mains[b]
+            mark = " (override)" if b in cfg.MAIN_INPUT_OVERRIDES else ""
+            out.append(f"    {b}: {m.good} era {m.era} in {','.join(m.inputs) or '-'}{mark}")
+    multi = sum(1 for s in plan.sectors if len(s.candidates) > 1)
+    out.append(f"{len(plan.sectors)} firm types, {multi} with more than one candidate main type")
+    return "\n".join(out)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="report what would change; write nothing")
     mode.add_argument("--check", action="store_true", help="exit 1 if any output is stale")
+    mode.add_argument("--report", action="store_true",
+                      help="print each firm type's static main output and main type, and each candidate main type's "
+                           "good, era and two inputs (issue #2490); write nothing")
     args = parser.parse_args(argv)
+    if args.report:
+        print(main_report(build_plan(load_state())))
+        return 0
     result = regenerate(dry_run=args.dry_run or args.check)
     verb = "stale" if args.check else "would write" if args.dry_run else "wrote"
     for path in result["changed_files"]:

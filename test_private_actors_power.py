@@ -281,17 +281,19 @@ class HeadquartersTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_seat_hq value = 0 }", seat)
         one = seat.index("set_variable = { name = te_pa_seat_hq value = 1 }")
         self.assertIn("var:te_pa_seat = scope:te_pa_hq_state_now", seat[seat.rfind("limit", 0, one):one])
-        # the last turn's headquarters state is where the lookup looks first (te_pa_hq_locate, which the turn's
-        # te_pa_read_power and, since the pa7 follow-up, the cartel's quarter call)
+        # the last turn's headquarters state is where the lookup looks first (te_pa_hq_locate, which the turn and, since
+        # the pa7 follow-up, the cartel's quarter call; the turn's before its main type and Market Power, issue #2490)
         locate = block(read(CORE_EFFECTS), "te_pa_hq_locate")
         self.assertIn("var:te_pa_hq_state = { save_scope_as = te_pa_hq_seat }", locate)
         self.assertNotIn("var:te_pa_seat = { save_scope_as = te_pa_hq_seat }", locate)
-        self.assertIn("te_pa_hq_locate = yes", block(read(CORE_EFFECTS), "te_pa_read_power"))
+        self.assertNotIn("te_pa_hq_locate = yes", block(read(CORE_EFFECTS), "te_pa_read_power"))
         # the row carries the headquarters' state
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")
         self.assertIn("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_hq_state TO = te_pa_r_hq_state }", sync)
         # the turn reads the headquarters before the seat
         turn = block(read(CORE_EFFECTS), "te_pa_turn")
+        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_read_main = yes"))
+        self.assertLess(turn.index("te_pa_read_main = yes"), turn.index("te_pa_gen_assess = yes"))
         self.assertLess(turn.index("te_pa_gen_assess = yes"), turn.index("te_pa_read_power = yes"))
         self.assertLess(turn.index("te_pa_read_position = yes"), turn.index("te_pa_read_power = yes"))
         self.assertLess(turn.index("te_pa_read_power = yes"), turn.index("te_pa_read_seat = yes"))
@@ -365,7 +367,8 @@ class PowerTest(unittest.TestCase):
         for name in ("te_pa_reach_tariff_value", "te_pa_reach_world_value", "te_pa_reach_adv_value"):
             self.clamped(name)
         tariff = self.ops("te_pa_reach_tariff_value")
-        self.assertEqual(tariff[:2], [("value", "te_pa_v_out_tariff"), ("multiply", "te_pa_reach_tariff_step")])
+        # issue #2490: the run-time main output's tariff, not the goal-facing out slot's
+        self.assertEqual(tariff[:2], [("value", "te_pa_v_main_tariff"), ("multiply", "te_pa_reach_tariff_step")])
         closed = dict(tariff)["if"]
         self.assertIn("law_type:law_isolationism", str(dict(items(closed))["limit"]))
         self.assertIn("has_law_or_variant", str(dict(items(closed))["limit"]))
@@ -524,7 +527,7 @@ class PowerTest(unittest.TestCase):
         goods = plan().reach_goods()
         self.assertTrue(goods)
         self.assertNotIn("gold", goods)
-        local = {s.output for s in plan().sectors if s.output_local}
+        local = {m.good for m in plan().mains.values() if m.local}
         self.assertTrue(local)
         self.assertFalse(local & set(goods))
         for name, opening, guard in (("te_pa_gen_imp_share", "value = 0", "mg:{g} ?= {{"),
@@ -533,7 +536,7 @@ class PowerTest(unittest.TestCase):
             body = block(values, name)
             with self.subTest(value=name):
                 self.assertTrue(body.strip().startswith(opening), body[:80])
-                named = set(re.findall(r"var:te_pa_g_out_good \?= (\d+)", body))
+                named = set(re.findall(r"var:te_pa_g_main_good \?= (\d+)", body))
                 self.assertEqual(named, {str(plan().good_index(g)) for g in goods})
                 for g in goods:
                     self.assertIn(guard.format(g=g), body)
@@ -559,10 +562,11 @@ class PowerTest(unittest.TestCase):
         self.assertIn("gold", local)
         self.assertTrue({s.output for s in plan().sectors if s.output_local} <= set(local))
         self.assertFalse(set(local) & set(plan().reach_goods()))
-        self.assertEqual(set(local) | set(plan().reach_goods()), {s.output for s in plan().sectors if s.output})
+        # issue #2490: every good a candidate main type makes, since the main output is read at run time
+        self.assertEqual(set(local) | set(plan().reach_goods()), set(plan().main_goods()))
         body = block(values, "te_pa_gen_reach_local")
         self.assertTrue(body.strip().startswith("value = 0"))
-        named = set(re.findall(r"var:te_pa_g_out_good \?= (\d+) \} value = 1", body))
+        named = set(re.findall(r"var:te_pa_g_main_good \?= (\d+) \} value = 1", body))
         self.assertEqual(named, {str(plan().good_index(g)) for g in local})
         # The turn writes it before Reach, and with it the three parts are not read.
         at = self.read_power.index("set_variable = { name = te_pa_reach_local value = te_pa_gen_reach_local }")

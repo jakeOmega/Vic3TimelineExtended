@@ -6419,3 +6419,20 @@ guesses until an observer run.
       pictures show, the seat's name reads in Power Vacuum, and each option's tooltip gives its figures. Burying the
       report hides the Bought Officials again and the search reads 0 of 100.
 1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
+
+### A firm's main building type (items 1191 to 1194; issue #2490, 2026-12-11)
+
+`private_actors.md` § The Firm Record, "The main building type". The margin (`te_pa_main_margin`, 1.25) is a first
+guess.
+
+1191. **The page.** A firm's page shows "Main Building Type: <type>, making <good>" under its share; the hover names
+      the same, and the concept's hover gives the margin as 25%.
+1192. **Airbus.** A late game where Airbus owns more Aerospace Industry levels than Motor Industry: after its turn, its
+      page reads Aerospace Industry, making Aeroplanes, and its Reach and Standing hovers read that good's tariff and
+      price. A firm with no levels of its types yet (a newly founded one) reads its company's fixed
+      type, Motor Industry for Airbus.
+1193. **The goal keeps its goods.** A firm on Cheaper Inputs whose main type moves (build it another type's levels
+      until it has a quarter more) keeps its goal's two inputs on its row until it changes goal; its page's main
+      type moves at once.
+1194. **The charter keeps its type.** Grant a firm a monopoly charter, then let its main type move: the company keeps
+      the monopoly it was granted (the company's panel), and a law that forbids monopolies takes that one.

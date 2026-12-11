@@ -320,13 +320,14 @@ te_pa_ch_fv_due = {
 }
 
 # Issue #2202. Company scope, a grandfathered firm (scope:te_pa_ch_sc_firm the same, saved by te_pa_ch_monthly's walk):
-# the charter_grandfathered self-check may arm on it and keep reading it. Its main building type is known
-# (te_pa_g_main); its country's laws that forbid monopolies are those it grandfathered under (te_pa_ch_laws against
-# the generated te_pa_gen_forbidding_law_set: a law joining or replacing the other strips the monopolies again, which
-# would read as BROKEN); and no other grandfathered firm of the country shares its main building type (their monthly
-# grants would take the one monopoly from each other).
+# the charter_grandfathered self-check may arm on it and keep reading it. The building type its charter is on is known
+# (te_pa_ch_bt, issue #2490); its country's laws that forbid monopolies are those it grandfathered under (te_pa_ch_laws
+# against the generated te_pa_gen_forbidding_law_set: a law joining or replacing the other strips the monopolies again,
+# which would read as BROKEN); and no other grandfathered firm of the country has its charter on that type (their
+# monthly grants would take the one monopoly from each other).
 te_pa_ch_sc_clean = {
-	te_pa_v_g_main > 0
+	has_variable = te_pa_ch_bt
+	var:te_pa_ch_bt > 0
 	owner = {
 		has_variable = te_pa_ch_laws
 		var:te_pa_ch_laws = te_pa_gen_forbidding_law_set
@@ -334,7 +335,7 @@ te_pa_ch_sc_clean = {
 			any_company = {
 				te_pa_ch_grandfathered = yes
 				NOT = { this = scope:te_pa_ch_sc_firm }
-				var:te_pa_g_main ?= scope:te_pa_ch_sc_firm.var:te_pa_g_main
+				var:te_pa_ch_bt ?= scope:te_pa_ch_sc_firm.var:te_pa_ch_bt
 			}
 		}
 	}

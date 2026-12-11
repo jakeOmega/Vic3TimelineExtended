@@ -125,14 +125,14 @@ te_pa_rv_disc_since = {
 	}
 }
 
-# The good a firm makes (its cartel's good), 0 while unread.
-te_pa_rv_v_out = { value = 0 if = { limit = { has_variable = te_pa_g_out_good } value = var:te_pa_g_out_good } }
+# The good a firm makes, 0 while unread: its main output now (issue #2490: what its main type in force makes, slot main).
+te_pa_rv_v_out = { value = 0 if = { limit = { has_variable = te_pa_g_main_good } value = var:te_pa_g_main_good } }
 
 # Company scope, inside a walk of the attacker's country (scope:te_pa_firm the attacker at its turn): the attacker's
 # figures the rival triggers compare against.
 te_pa_rv_ref_out = {
 	value = 0
-	scope:te_pa_firm = { if = { limit = { has_variable = te_pa_g_out_good } add = var:te_pa_g_out_good } }
+	scope:te_pa_firm = { if = { limit = { has_variable = te_pa_g_main_good } add = var:te_pa_g_main_good } }
 }
 te_pa_rv_ref_stance = {
 	value = 0

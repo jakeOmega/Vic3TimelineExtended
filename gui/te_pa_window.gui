@@ -1854,6 +1854,12 @@ types te_pa_window_types
 			tooltip = "te_pa_det_share_tt"
 			text = "te_pa_det_share"
 		}
+		### Issue #2490: its main building type and the good it makes (te_pa_r_main, te_pa_r_main_good, its row's).
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_main'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_main_tt"
+			text = "te_pa_det_main"
+		}
 		te_pa_note = {
 			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ) )]"
 			tooltip = "te_pa_aw_not_read_tt"

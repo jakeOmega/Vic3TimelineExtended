@@ -438,16 +438,20 @@ class PledgeTest(unittest.TestCase):
         number = dict(re.findall(r"limit = \{ is_company_type = company_type:([\w-]+) \}\n\t\t# [^\n]*\n"
                                  r"\t\tset_variable = \{ name = te_pa_g_known value = 1 \}\n"
                                  r"\t\tset_variable = \{ name = te_pa_g_type value = (\d+) \}", gen_fx))
+        # Issue #2490: a type with more than one candidate main type searches by the one in force (te_pa_g_main, or
+        # te_pa_g_in_main while Cheaper Inputs is held), so the trigger tests each pair the type's search may pass
         search = block(gen_fx, "te_pa_gen_cn_search")
-        wants = {number[c]: (m, i) for c, m, i in re.findall(
-            r"is_company_type = company_type:([\w-]+) \}\n\t\tte_pa_cn_search_sites = \{ MAIN = (\w+) IN = (\w+) \}",
-            search)}
+        wants = {}
+        for part in re.split(r"(?=limit = \{ is_company_type = company_type:)", search)[1:]:
+            company = re.match(r"limit = \{ is_company_type = company_type:([\w-]+) \}", part).group(1)
+            wants[number[company]] = set(re.findall(r"te_pa_cn_search_sites = \{ MAIN = (\w+) IN = (\w+) \}", part))
         has = block(gen_tr, "te_pa_gen_cn_site_has")
-        got = {n: (m, i) for n, m, i in re.findall(
-            r"AND = \{ scope:te_pa_cn_firm = \{ var:te_pa_g_type \?= (\d+) \} "
-            r"te_pa_cn_site_has = \{ MAIN = (\w+) IN = (\w+) \} \}", has)}
+        got = {}
+        for n, m, i in re.findall(r"AND = \{ scope:te_pa_cn_firm = \{ var:te_pa_g_type \?= (\d+)[^\n]*\} "
+                                  r"te_pa_cn_site_has = \{ MAIN = (\w+) IN = (\w+) \} \}", has):
+            got.setdefault(n, set()).add((m, i))
         self.assertGreater(len(wants), 100)
-        self.assertEqual(len(wants), search.count("te_pa_cn_search_sites = {"))
+        self.assertTrue(all(wants.values()))
         self.assertEqual(got, wants)
 
     def test_kept_writes_its_line_pays_and_opens(self):
