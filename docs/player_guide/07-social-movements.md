@@ -19,7 +19,7 @@ countries never get them. The laws are described in
 | Journal entry | Appears with | Succeeds when | Fails when | Time limit |
 |---|---|---|---|---|
 | Civil Rights Movement | Civil Rights Movement (era 7), while an incorporated state holds pops below Provisional Acceptance | Movement Support reaches 100, or you enact Affirmative Action, or Universal Citizenship together with Protection | Movement Support falls to 0, or the Civil Rights political movement is gone | None |
-| Human Augmentation Debate | Human Augmentation or Brain-Computer Interfaces (era 11) | Regulated Augmentation Market, Unrestricted Augmentation or Mandatory Augmentation | Human Purity | 20 years |
+| Human Augmentation Debate | Brain-Computer Interfaces (era 11) | Regulated Augmentation Market, Unrestricted Augmentation or Mandatory Augmentation | Human Purity | 20 years |
 | Morphological Freedom Debate | Morphological Freedom (era 12) | Morphological Freedom or Clade Citizenship; or Licensed Modification in force for 10 years of the debate, or when time runs out | Natural Form still in force when time runs out, or Prescribed Form enacted | 20 years |
 | Digital Rights & Surveillance | Automated Surveillance or Cybersecurity (era 9) | Strong Privacy Rights | Intrusive Surveillance System and Ministry of Intelligence and Security Established, both at once | 20 years |
 | Mental Health Crisis | Mental Health Awareness (era 10) | Rehabilitation-Focused Criminal Justice and the Social Security institution at level 4 or higher | Punishment-Focused Criminal Justice or Penal Labor Camps still in force 10 years after the entry opens | 20 years |

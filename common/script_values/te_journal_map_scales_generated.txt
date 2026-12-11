@@ -15390,6 +15390,1825 @@ te_jmap_unacc_factor = {
 	max = 1
 }
 
+# Building Harshness, Local Climate's cut to construction and infrastructure, percent (stored yearly).
+# Fitted to the world; before the first measure, 0 to 25.
+te_jmap_works_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_works_applied }
+		value = var:te_climate_works_applied
+	}
+}
+te_jmap_works_input_neg = {
+	value = te_jmap_works_input
+	multiply = -1
+}
+te_jmap_works_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_works_lo }
+		value = global_var:te_jmap_rng_works_lo
+	}
+}
+te_jmap_works_hi = {
+	value = 25
+	if = {
+		limit = { has_global_variable = te_jmap_rng_works_hi }
+		value = global_var:te_jmap_rng_works_hi
+	}
+	min = te_jmap_works_hi_floor
+}
+te_jmap_works_hi_floor = {
+	value = te_jmap_works_lo
+	add = 10
+}
+te_jmap_works_span = {
+	value = te_jmap_works_hi
+	subtract = te_jmap_works_lo
+}
+te_jmap_works_d0 = {
+	value = te_jmap_works_span
+	multiply = 1
+}
+te_jmap_works_lg_min = {
+	value = te_jmap_works_hi
+	divide = 64
+}
+te_jmap_works_lg_r = {
+	value = var:te_climate_works_applied
+	multiply = 64
+	divide = te_jmap_works_hi
+	if = {
+		limit = { te_jmap_works_lo > te_jmap_works_lg_min }
+		value = var:te_climate_works_applied
+		divide = te_jmap_works_lo
+	}
+}
+te_jmap_works_lg_t = {
+	if = {
+		limit = { te_jmap_works_lg_r < 2 }
+		value = te_jmap_works_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 4 }
+		value = te_jmap_works_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 8 }
+		value = te_jmap_works_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 16 }
+		value = te_jmap_works_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 32 }
+		value = te_jmap_works_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 64 }
+		value = te_jmap_works_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 128 }
+		value = te_jmap_works_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 256 }
+		value = te_jmap_works_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 512 }
+		value = te_jmap_works_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 1024 }
+		value = te_jmap_works_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 2048 }
+		value = te_jmap_works_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 4096 }
+		value = te_jmap_works_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 8192 }
+		value = te_jmap_works_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 16384 }
+		value = te_jmap_works_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 32768 }
+		value = te_jmap_works_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 65536 }
+		value = te_jmap_works_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 131072 }
+		value = te_jmap_works_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 262144 }
+		value = te_jmap_works_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 524288 }
+		value = te_jmap_works_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_r < 1048576 }
+		value = te_jmap_works_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_works_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_works_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_works_lo > te_jmap_works_lg_min }
+		value = te_jmap_works_hi
+		divide = te_jmap_works_lo
+	}
+}
+te_jmap_works_lg_top = {
+	if = {
+		limit = { te_jmap_works_lg_span_r < 2 }
+		value = te_jmap_works_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 4 }
+		value = te_jmap_works_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 8 }
+		value = te_jmap_works_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 16 }
+		value = te_jmap_works_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 32 }
+		value = te_jmap_works_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 64 }
+		value = te_jmap_works_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 128 }
+		value = te_jmap_works_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 256 }
+		value = te_jmap_works_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 512 }
+		value = te_jmap_works_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 1024 }
+		value = te_jmap_works_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 2048 }
+		value = te_jmap_works_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 4096 }
+		value = te_jmap_works_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 8192 }
+		value = te_jmap_works_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 16384 }
+		value = te_jmap_works_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 32768 }
+		value = te_jmap_works_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 65536 }
+		value = te_jmap_works_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 131072 }
+		value = te_jmap_works_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 262144 }
+		value = te_jmap_works_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 524288 }
+		value = te_jmap_works_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_works_lg_span_r < 1048576 }
+		value = te_jmap_works_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_works_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_works_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_works_applied }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_climate_works_applied subtract = te_jmap_works_lo divide = te_jmap_works_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_climate_works_applied
+			subtract = te_jmap_works_lo
+			divide = te_jmap_works_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_works_lg_t
+			divide = te_jmap_works_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Farming Harshness, Local Climate's cut to farms and plantations, percent (stored yearly).
+# Fitted to the world; before the first measure, 0 to 40.
+te_jmap_farm_input = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_farm_applied }
+		value = var:te_climate_farm_applied
+	}
+}
+te_jmap_farm_input_neg = {
+	value = te_jmap_farm_input
+	multiply = -1
+}
+te_jmap_farm_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_farm_lo }
+		value = global_var:te_jmap_rng_farm_lo
+	}
+}
+te_jmap_farm_hi = {
+	value = 40
+	if = {
+		limit = { has_global_variable = te_jmap_rng_farm_hi }
+		value = global_var:te_jmap_rng_farm_hi
+	}
+	min = te_jmap_farm_hi_floor
+}
+te_jmap_farm_hi_floor = {
+	value = te_jmap_farm_lo
+	add = 10
+}
+te_jmap_farm_span = {
+	value = te_jmap_farm_hi
+	subtract = te_jmap_farm_lo
+}
+te_jmap_farm_d0 = {
+	value = te_jmap_farm_span
+	multiply = 1
+}
+te_jmap_farm_lg_min = {
+	value = te_jmap_farm_hi
+	divide = 64
+}
+te_jmap_farm_lg_r = {
+	value = var:te_climate_farm_applied
+	multiply = 64
+	divide = te_jmap_farm_hi
+	if = {
+		limit = { te_jmap_farm_lo > te_jmap_farm_lg_min }
+		value = var:te_climate_farm_applied
+		divide = te_jmap_farm_lo
+	}
+}
+te_jmap_farm_lg_t = {
+	if = {
+		limit = { te_jmap_farm_lg_r < 2 }
+		value = te_jmap_farm_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 4 }
+		value = te_jmap_farm_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 8 }
+		value = te_jmap_farm_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 16 }
+		value = te_jmap_farm_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 32 }
+		value = te_jmap_farm_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 64 }
+		value = te_jmap_farm_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 128 }
+		value = te_jmap_farm_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 256 }
+		value = te_jmap_farm_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 512 }
+		value = te_jmap_farm_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 1024 }
+		value = te_jmap_farm_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 2048 }
+		value = te_jmap_farm_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 4096 }
+		value = te_jmap_farm_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 8192 }
+		value = te_jmap_farm_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 16384 }
+		value = te_jmap_farm_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 32768 }
+		value = te_jmap_farm_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 65536 }
+		value = te_jmap_farm_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 131072 }
+		value = te_jmap_farm_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 262144 }
+		value = te_jmap_farm_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 524288 }
+		value = te_jmap_farm_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_r < 1048576 }
+		value = te_jmap_farm_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_farm_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_farm_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_farm_lo > te_jmap_farm_lg_min }
+		value = te_jmap_farm_hi
+		divide = te_jmap_farm_lo
+	}
+}
+te_jmap_farm_lg_top = {
+	if = {
+		limit = { te_jmap_farm_lg_span_r < 2 }
+		value = te_jmap_farm_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 4 }
+		value = te_jmap_farm_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 8 }
+		value = te_jmap_farm_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 16 }
+		value = te_jmap_farm_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 32 }
+		value = te_jmap_farm_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 64 }
+		value = te_jmap_farm_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 128 }
+		value = te_jmap_farm_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 256 }
+		value = te_jmap_farm_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 512 }
+		value = te_jmap_farm_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 1024 }
+		value = te_jmap_farm_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 2048 }
+		value = te_jmap_farm_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 4096 }
+		value = te_jmap_farm_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 8192 }
+		value = te_jmap_farm_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 16384 }
+		value = te_jmap_farm_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 32768 }
+		value = te_jmap_farm_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 65536 }
+		value = te_jmap_farm_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 131072 }
+		value = te_jmap_farm_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 262144 }
+		value = te_jmap_farm_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 524288 }
+		value = te_jmap_farm_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_farm_lg_span_r < 1048576 }
+		value = te_jmap_farm_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_farm_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_farm_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_farm_applied }
+		if = {
+			limit = { te_jmap_scale = 0 }
+			value = var:te_climate_farm_applied subtract = te_jmap_farm_lo divide = te_jmap_farm_d0
+		}
+		else_if = {
+			limit = { te_jmap_scale = 1 }
+			value = var:te_climate_farm_applied
+			subtract = te_jmap_farm_lo
+			divide = te_jmap_farm_span
+		}
+		else_if = {
+			limit = { te_jmap_scale = 2 }
+			value = te_jmap_farm_lg_t
+			divide = te_jmap_farm_lg_top
+		}
+		else = {
+			value = 0
+			if = {
+				limit = { has_variable = te_jmap_rank }
+				value = var:te_jmap_rank
+			}
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Extreme Heat, Local Climate's heat-stress points (stored yearly), from the 0.35 the modifier starts at: two-thirds of the color by 5. Fixed: early warming should read as mild.
+# Fixed. Knots: 0.35 -> 0, 5 -> 0.78814, 10 -> 1.
+te_jmap_heat_factor = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_stress_applied }
+		if = {
+			limit = { var:te_climate_stress_applied < 5 }
+			value = var:te_climate_stress_applied subtract = 0.35 divide = 5.9
+		}
+		else = {
+			value = var:te_climate_stress_applied subtract = 5 divide = 23.6 add = 0.78814
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Farming Change, the climate's change since 1836 in farm output, percent: the state's frost and heat and its owner's Climate Dislocation, split at none.
+# Fitted to the world on each side of 0; before the first measure, -25 to 25.
+te_jmap_farm_change_input = {
+	value = te_jmap_farm_change
+}
+te_jmap_farm_change_input_neg = {
+	value = te_jmap_farm_change_input
+	multiply = -1
+}
+te_jmap_farm_change_lo = {
+	value = -25
+	if = {
+		limit = { has_global_variable = te_jmap_rng_farm_change_lo }
+		value = global_var:te_jmap_rng_farm_change_lo
+	}
+}
+te_jmap_farm_change_hi = {
+	value = 25
+	if = {
+		limit = { has_global_variable = te_jmap_rng_farm_change_hi }
+		value = global_var:te_jmap_rng_farm_change_hi
+	}
+	min = te_jmap_farm_change_hi_floor
+}
+te_jmap_farm_change_hi_floor = {
+	value = te_jmap_farm_change_lo
+	add = 2
+}
+te_jmap_farm_change_b = {
+	value = te_jmap_farm_change_hi
+	max = 0
+}
+te_jmap_farm_change_a = {
+	value = te_jmap_farm_change_lo
+	min = 0
+}
+te_jmap_farm_change_span_low = {
+	value = te_jmap_farm_change_b
+	subtract = te_jmap_farm_change_lo
+	min = 2
+}
+te_jmap_farm_change_span_up = {
+	value = te_jmap_farm_change_hi
+	subtract = te_jmap_farm_change_a
+	min = 2
+}
+te_jmap_farm_change_l_d0 = {
+	value = te_jmap_farm_change_span_low
+	multiply = 2
+}
+te_jmap_farm_change_u_d0 = {
+	value = te_jmap_farm_change_span_up
+	multiply = 2
+}
+te_jmap_farm_change_sl_low_r = {
+	value = te_jmap_farm_change_b
+	subtract = te_jmap_farm_change
+	divide = 1
+}
+te_jmap_farm_change_sl_low_t = {
+	if = {
+		limit = { te_jmap_farm_change_sl_low_r < 2 }
+		value = te_jmap_farm_change_sl_low_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 4 }
+		value = te_jmap_farm_change_sl_low_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 8 }
+		value = te_jmap_farm_change_sl_low_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 16 }
+		value = te_jmap_farm_change_sl_low_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 32 }
+		value = te_jmap_farm_change_sl_low_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 64 }
+		value = te_jmap_farm_change_sl_low_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 128 }
+		value = te_jmap_farm_change_sl_low_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 256 }
+		value = te_jmap_farm_change_sl_low_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 512 }
+		value = te_jmap_farm_change_sl_low_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 1024 }
+		value = te_jmap_farm_change_sl_low_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 2048 }
+		value = te_jmap_farm_change_sl_low_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 4096 }
+		value = te_jmap_farm_change_sl_low_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 8192 }
+		value = te_jmap_farm_change_sl_low_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 16384 }
+		value = te_jmap_farm_change_sl_low_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 32768 }
+		value = te_jmap_farm_change_sl_low_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 65536 }
+		value = te_jmap_farm_change_sl_low_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 131072 }
+		value = te_jmap_farm_change_sl_low_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 262144 }
+		value = te_jmap_farm_change_sl_low_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 524288 }
+		value = te_jmap_farm_change_sl_low_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_r < 1048576 }
+		value = te_jmap_farm_change_sl_low_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_farm_change_sl_low_r divide = 1048576 add = 19
+	}
+	add = 1
+}
+te_jmap_farm_change_sl_low_span_r = {
+	value = te_jmap_farm_change_span_low
+	divide = 1
+}
+te_jmap_farm_change_sl_low_top = {
+	if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 2 }
+		value = te_jmap_farm_change_sl_low_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 4 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 8 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 16 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 32 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 64 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 128 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 256 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 512 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 1024 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 2048 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 4096 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 8192 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 16384 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 32768 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 65536 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 131072 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 262144 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 524288 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_low_span_r < 1048576 }
+		value = te_jmap_farm_change_sl_low_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_farm_change_sl_low_span_r divide = 1048576 add = 19
+	}
+	add = 1
+	min = 1
+}
+te_jmap_farm_change_sl_up_r = {
+	value = te_jmap_farm_change
+	subtract = te_jmap_farm_change_a
+	divide = 1
+}
+te_jmap_farm_change_sl_up_t = {
+	if = {
+		limit = { te_jmap_farm_change_sl_up_r < 2 }
+		value = te_jmap_farm_change_sl_up_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 4 }
+		value = te_jmap_farm_change_sl_up_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 8 }
+		value = te_jmap_farm_change_sl_up_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 16 }
+		value = te_jmap_farm_change_sl_up_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 32 }
+		value = te_jmap_farm_change_sl_up_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 64 }
+		value = te_jmap_farm_change_sl_up_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 128 }
+		value = te_jmap_farm_change_sl_up_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 256 }
+		value = te_jmap_farm_change_sl_up_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 512 }
+		value = te_jmap_farm_change_sl_up_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 1024 }
+		value = te_jmap_farm_change_sl_up_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 2048 }
+		value = te_jmap_farm_change_sl_up_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 4096 }
+		value = te_jmap_farm_change_sl_up_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 8192 }
+		value = te_jmap_farm_change_sl_up_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 16384 }
+		value = te_jmap_farm_change_sl_up_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 32768 }
+		value = te_jmap_farm_change_sl_up_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 65536 }
+		value = te_jmap_farm_change_sl_up_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 131072 }
+		value = te_jmap_farm_change_sl_up_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 262144 }
+		value = te_jmap_farm_change_sl_up_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 524288 }
+		value = te_jmap_farm_change_sl_up_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_r < 1048576 }
+		value = te_jmap_farm_change_sl_up_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_farm_change_sl_up_r divide = 1048576 add = 19
+	}
+	add = 1
+}
+te_jmap_farm_change_sl_up_span_r = {
+	value = te_jmap_farm_change_span_up
+	divide = 1
+}
+te_jmap_farm_change_sl_up_top = {
+	if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 2 }
+		value = te_jmap_farm_change_sl_up_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 4 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 8 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 16 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 32 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 64 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 128 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 256 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 512 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 1024 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 2048 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 4096 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 8192 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 16384 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 32768 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 65536 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 131072 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 262144 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 524288 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_farm_change_sl_up_span_r < 1048576 }
+		value = te_jmap_farm_change_sl_up_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_farm_change_sl_up_span_r divide = 1048576 add = 19
+	}
+	add = 1
+	min = 1
+}
+te_jmap_farm_change_factor = {
+	if = {
+		limit = { te_jmap_scale = 0 }
+		if = {
+			limit = { te_jmap_farm_change < 0 }
+			value = te_jmap_farm_change subtract = te_jmap_farm_change_b divide = te_jmap_farm_change_l_d0 add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_farm_change subtract = te_jmap_farm_change_a divide = te_jmap_farm_change_u_d0 add = 0.5
+			min = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 1 }
+		if = {
+			limit = { te_jmap_farm_change < 0 }
+			value = te_jmap_farm_change_b
+			subtract = te_jmap_farm_change
+			divide = te_jmap_farm_change_span_low
+			multiply = -0.5
+			add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_farm_change
+			subtract = te_jmap_farm_change_a
+			divide = te_jmap_farm_change_span_up
+			multiply = 0.5
+			add = 0.5
+			min = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 2 }
+		if = {
+			limit = { te_jmap_farm_change < 0 }
+			value = te_jmap_farm_change_sl_low_t
+			divide = te_jmap_farm_change_sl_low_top
+			multiply = -0.5
+			add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_farm_change_sl_up_t
+			divide = te_jmap_farm_change_sl_up_top
+			multiply = 0.5
+			add = 0.5
+			min = 0.5
+		}
+	}
+	else = {
+		value = 0.5
+		if = {
+			limit = { has_variable = te_jmap_rank }
+			value = var:te_jmap_rank
+		}
+	}
+	min = 0
+	max = 1
+}
+te_jmap_farm_change_factor_lower = {
+	value = te_jmap_farm_change_factor
+	multiply = 2
+	min = 0
+	max = 1
+}
+te_jmap_farm_change_factor_upper = {
+	value = te_jmap_farm_change_factor
+	multiply = 2
+	subtract = 1
+	min = 0
+	max = 1
+}
+
+# Comfort Change, Local Climate's comfort before relief now less 1836's, percent of migration attraction, split at none.
+# Fitted to the world on each side of 0; before the first measure, -20 to 20.
+te_jmap_comfort_change_input = {
+	value = te_jmap_comfort_change
+}
+te_jmap_comfort_change_input_neg = {
+	value = te_jmap_comfort_change_input
+	multiply = -1
+}
+te_jmap_comfort_change_lo = {
+	value = -20
+	if = {
+		limit = { has_global_variable = te_jmap_rng_comfort_change_lo }
+		value = global_var:te_jmap_rng_comfort_change_lo
+	}
+}
+te_jmap_comfort_change_hi = {
+	value = 20
+	if = {
+		limit = { has_global_variable = te_jmap_rng_comfort_change_hi }
+		value = global_var:te_jmap_rng_comfort_change_hi
+	}
+	min = te_jmap_comfort_change_hi_floor
+}
+te_jmap_comfort_change_hi_floor = {
+	value = te_jmap_comfort_change_lo
+	add = 2
+}
+te_jmap_comfort_change_b = {
+	value = te_jmap_comfort_change_hi
+	max = 0
+}
+te_jmap_comfort_change_a = {
+	value = te_jmap_comfort_change_lo
+	min = 0
+}
+te_jmap_comfort_change_span_low = {
+	value = te_jmap_comfort_change_b
+	subtract = te_jmap_comfort_change_lo
+	min = 2
+}
+te_jmap_comfort_change_span_up = {
+	value = te_jmap_comfort_change_hi
+	subtract = te_jmap_comfort_change_a
+	min = 2
+}
+te_jmap_comfort_change_l_d0 = {
+	value = te_jmap_comfort_change_span_low
+	multiply = 2
+}
+te_jmap_comfort_change_u_d0 = {
+	value = te_jmap_comfort_change_span_up
+	multiply = 2
+}
+te_jmap_comfort_change_sl_low_r = {
+	value = te_jmap_comfort_change_b
+	subtract = te_jmap_comfort_change
+	divide = 1
+}
+te_jmap_comfort_change_sl_low_t = {
+	if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 2 }
+		value = te_jmap_comfort_change_sl_low_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 4 }
+		value = te_jmap_comfort_change_sl_low_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 8 }
+		value = te_jmap_comfort_change_sl_low_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 16 }
+		value = te_jmap_comfort_change_sl_low_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 32 }
+		value = te_jmap_comfort_change_sl_low_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 64 }
+		value = te_jmap_comfort_change_sl_low_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 128 }
+		value = te_jmap_comfort_change_sl_low_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 256 }
+		value = te_jmap_comfort_change_sl_low_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 512 }
+		value = te_jmap_comfort_change_sl_low_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 1024 }
+		value = te_jmap_comfort_change_sl_low_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 2048 }
+		value = te_jmap_comfort_change_sl_low_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 4096 }
+		value = te_jmap_comfort_change_sl_low_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 8192 }
+		value = te_jmap_comfort_change_sl_low_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 16384 }
+		value = te_jmap_comfort_change_sl_low_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 32768 }
+		value = te_jmap_comfort_change_sl_low_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 65536 }
+		value = te_jmap_comfort_change_sl_low_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 131072 }
+		value = te_jmap_comfort_change_sl_low_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 262144 }
+		value = te_jmap_comfort_change_sl_low_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 524288 }
+		value = te_jmap_comfort_change_sl_low_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_r < 1048576 }
+		value = te_jmap_comfort_change_sl_low_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_comfort_change_sl_low_r divide = 1048576 add = 19
+	}
+	add = 1
+}
+te_jmap_comfort_change_sl_low_span_r = {
+	value = te_jmap_comfort_change_span_low
+	divide = 1
+}
+te_jmap_comfort_change_sl_low_top = {
+	if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 2 }
+		value = te_jmap_comfort_change_sl_low_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 4 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 8 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 16 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 32 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 64 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 128 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 256 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 512 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 1024 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 2048 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 4096 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 8192 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 16384 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 32768 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 65536 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 131072 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 262144 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 524288 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_low_span_r < 1048576 }
+		value = te_jmap_comfort_change_sl_low_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_comfort_change_sl_low_span_r divide = 1048576 add = 19
+	}
+	add = 1
+	min = 1
+}
+te_jmap_comfort_change_sl_up_r = {
+	value = te_jmap_comfort_change
+	subtract = te_jmap_comfort_change_a
+	divide = 1
+}
+te_jmap_comfort_change_sl_up_t = {
+	if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 2 }
+		value = te_jmap_comfort_change_sl_up_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 4 }
+		value = te_jmap_comfort_change_sl_up_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 8 }
+		value = te_jmap_comfort_change_sl_up_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 16 }
+		value = te_jmap_comfort_change_sl_up_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 32 }
+		value = te_jmap_comfort_change_sl_up_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 64 }
+		value = te_jmap_comfort_change_sl_up_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 128 }
+		value = te_jmap_comfort_change_sl_up_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 256 }
+		value = te_jmap_comfort_change_sl_up_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 512 }
+		value = te_jmap_comfort_change_sl_up_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 1024 }
+		value = te_jmap_comfort_change_sl_up_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 2048 }
+		value = te_jmap_comfort_change_sl_up_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 4096 }
+		value = te_jmap_comfort_change_sl_up_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 8192 }
+		value = te_jmap_comfort_change_sl_up_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 16384 }
+		value = te_jmap_comfort_change_sl_up_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 32768 }
+		value = te_jmap_comfort_change_sl_up_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 65536 }
+		value = te_jmap_comfort_change_sl_up_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 131072 }
+		value = te_jmap_comfort_change_sl_up_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 262144 }
+		value = te_jmap_comfort_change_sl_up_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 524288 }
+		value = te_jmap_comfort_change_sl_up_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_r < 1048576 }
+		value = te_jmap_comfort_change_sl_up_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_comfort_change_sl_up_r divide = 1048576 add = 19
+	}
+	add = 1
+}
+te_jmap_comfort_change_sl_up_span_r = {
+	value = te_jmap_comfort_change_span_up
+	divide = 1
+}
+te_jmap_comfort_change_sl_up_top = {
+	if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 2 }
+		value = te_jmap_comfort_change_sl_up_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 4 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 8 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 16 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 32 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 64 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 128 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 256 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 512 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 1024 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 2048 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 4096 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 8192 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 16384 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 32768 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 65536 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 131072 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 262144 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 524288 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_comfort_change_sl_up_span_r < 1048576 }
+		value = te_jmap_comfort_change_sl_up_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_comfort_change_sl_up_span_r divide = 1048576 add = 19
+	}
+	add = 1
+	min = 1
+}
+te_jmap_comfort_change_factor = {
+	if = {
+		limit = { te_jmap_scale = 0 }
+		if = {
+			limit = { te_jmap_comfort_change < 0 }
+			value = te_jmap_comfort_change subtract = te_jmap_comfort_change_b divide = te_jmap_comfort_change_l_d0 add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_comfort_change subtract = te_jmap_comfort_change_a divide = te_jmap_comfort_change_u_d0 add = 0.5
+			min = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 1 }
+		if = {
+			limit = { te_jmap_comfort_change < 0 }
+			value = te_jmap_comfort_change_b
+			subtract = te_jmap_comfort_change
+			divide = te_jmap_comfort_change_span_low
+			multiply = -0.5
+			add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_comfort_change
+			subtract = te_jmap_comfort_change_a
+			divide = te_jmap_comfort_change_span_up
+			multiply = 0.5
+			add = 0.5
+			min = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 2 }
+		if = {
+			limit = { te_jmap_comfort_change < 0 }
+			value = te_jmap_comfort_change_sl_low_t
+			divide = te_jmap_comfort_change_sl_low_top
+			multiply = -0.5
+			add = 0.5
+			max = 0.5
+		}
+		else = {
+			value = te_jmap_comfort_change_sl_up_t
+			divide = te_jmap_comfort_change_sl_up_top
+			multiply = 0.5
+			add = 0.5
+			min = 0.5
+		}
+	}
+	else = {
+		value = 0.5
+		if = {
+			limit = { has_variable = te_jmap_rank }
+			value = var:te_jmap_rank
+		}
+	}
+	min = 0
+	max = 1
+}
+te_jmap_comfort_change_factor_lower = {
+	value = te_jmap_comfort_change_factor
+	multiply = 2
+	min = 0
+	max = 1
+}
+te_jmap_comfort_change_factor_upper = {
+	value = te_jmap_comfort_change_factor
+	multiply = 2
+	subtract = 1
+	min = 0
+	max = 1
+}
+
+# Regional Diversity's paleness: the state's divergence from its country's profile, full at 1.
+# Fixed. Knots: 0 -> 0, 1 -> 1.
+te_jmap_div_factor = {
+	value = te_jmap_div_value
+	min = 0
+	max = 1
+}
+
+# Cultural Distance, the state's people of no primary culture weighted by how distinct they are, over its people (the yearly walk's): half the color by a fifth of the world's range.
+# Fitted to the world; before the first measure, 0 to 1.
+te_jmap_fric_input = {
+	value = te_jmap_fric_share
+}
+te_jmap_fric_input_neg = {
+	value = te_jmap_fric_input
+	multiply = -1
+}
+te_jmap_fric_lo = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_jmap_rng_fric_lo }
+		value = global_var:te_jmap_rng_fric_lo
+	}
+}
+te_jmap_fric_hi = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_jmap_rng_fric_hi }
+		value = global_var:te_jmap_rng_fric_hi
+	}
+	min = te_jmap_fric_hi_floor
+}
+te_jmap_fric_hi_floor = {
+	value = te_jmap_fric_lo
+	add = 0.05
+}
+te_jmap_fric_span = {
+	value = te_jmap_fric_hi
+	subtract = te_jmap_fric_lo
+}
+te_jmap_fric_k1 = {
+	value = te_jmap_fric_span
+	multiply = 0.2
+	add = te_jmap_fric_lo
+}
+te_jmap_fric_d0 = {
+	value = te_jmap_fric_span
+	multiply = 0.4
+}
+te_jmap_fric_d1 = {
+	value = te_jmap_fric_span
+	multiply = 1.6
+}
+te_jmap_fric_lg_min = {
+	value = te_jmap_fric_hi
+	divide = 64
+}
+te_jmap_fric_lg_r = {
+	value = te_jmap_fric_share
+	multiply = 64
+	divide = te_jmap_fric_hi
+	if = {
+		limit = { te_jmap_fric_lo > te_jmap_fric_lg_min }
+		value = te_jmap_fric_share
+		divide = te_jmap_fric_lo
+	}
+}
+te_jmap_fric_lg_t = {
+	if = {
+		limit = { te_jmap_fric_lg_r < 2 }
+		value = te_jmap_fric_lg_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 4 }
+		value = te_jmap_fric_lg_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 8 }
+		value = te_jmap_fric_lg_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 16 }
+		value = te_jmap_fric_lg_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 32 }
+		value = te_jmap_fric_lg_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 64 }
+		value = te_jmap_fric_lg_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 128 }
+		value = te_jmap_fric_lg_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 256 }
+		value = te_jmap_fric_lg_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 512 }
+		value = te_jmap_fric_lg_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 1024 }
+		value = te_jmap_fric_lg_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 2048 }
+		value = te_jmap_fric_lg_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 4096 }
+		value = te_jmap_fric_lg_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 8192 }
+		value = te_jmap_fric_lg_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 16384 }
+		value = te_jmap_fric_lg_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 32768 }
+		value = te_jmap_fric_lg_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 65536 }
+		value = te_jmap_fric_lg_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 131072 }
+		value = te_jmap_fric_lg_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 262144 }
+		value = te_jmap_fric_lg_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 524288 }
+		value = te_jmap_fric_lg_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_r < 1048576 }
+		value = te_jmap_fric_lg_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_fric_lg_r divide = 1048576 add = 19
+	}
+}
+te_jmap_fric_lg_span_r = {
+	value = 64
+	if = {
+		limit = { te_jmap_fric_lo > te_jmap_fric_lg_min }
+		value = te_jmap_fric_hi
+		divide = te_jmap_fric_lo
+	}
+}
+te_jmap_fric_lg_top = {
+	if = {
+		limit = { te_jmap_fric_lg_span_r < 2 }
+		value = te_jmap_fric_lg_span_r subtract = 1
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 4 }
+		value = te_jmap_fric_lg_span_r divide = 2
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 8 }
+		value = te_jmap_fric_lg_span_r divide = 4 add = 1
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 16 }
+		value = te_jmap_fric_lg_span_r divide = 8 add = 2
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 32 }
+		value = te_jmap_fric_lg_span_r divide = 16 add = 3
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 64 }
+		value = te_jmap_fric_lg_span_r divide = 32 add = 4
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 128 }
+		value = te_jmap_fric_lg_span_r divide = 64 add = 5
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 256 }
+		value = te_jmap_fric_lg_span_r divide = 128 add = 6
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 512 }
+		value = te_jmap_fric_lg_span_r divide = 256 add = 7
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 1024 }
+		value = te_jmap_fric_lg_span_r divide = 512 add = 8
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 2048 }
+		value = te_jmap_fric_lg_span_r divide = 1024 add = 9
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 4096 }
+		value = te_jmap_fric_lg_span_r divide = 2048 add = 10
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 8192 }
+		value = te_jmap_fric_lg_span_r divide = 4096 add = 11
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 16384 }
+		value = te_jmap_fric_lg_span_r divide = 8192 add = 12
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 32768 }
+		value = te_jmap_fric_lg_span_r divide = 16384 add = 13
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 65536 }
+		value = te_jmap_fric_lg_span_r divide = 32768 add = 14
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 131072 }
+		value = te_jmap_fric_lg_span_r divide = 65536 add = 15
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 262144 }
+		value = te_jmap_fric_lg_span_r divide = 131072 add = 16
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 524288 }
+		value = te_jmap_fric_lg_span_r divide = 262144 add = 17
+	}
+	else_if = {
+		limit = { te_jmap_fric_lg_span_r < 1048576 }
+		value = te_jmap_fric_lg_span_r divide = 524288 add = 18
+	}
+	else = {
+		value = te_jmap_fric_lg_span_r divide = 1048576 add = 19
+	}
+	min = 0.001
+}
+te_jmap_fric_factor = {
+	if = {
+		limit = { te_jmap_scale = 0 }
+		if = {
+			limit = { te_jmap_fric_share < te_jmap_fric_k1 }
+			value = te_jmap_fric_share subtract = te_jmap_fric_lo divide = te_jmap_fric_d0
+		}
+		else = {
+			value = te_jmap_fric_share subtract = te_jmap_fric_k1 divide = te_jmap_fric_d1 add = 0.5
+		}
+	}
+	else_if = {
+		limit = { te_jmap_scale = 1 }
+		value = te_jmap_fric_share
+		subtract = te_jmap_fric_lo
+		divide = te_jmap_fric_span
+	}
+	else_if = {
+		limit = { te_jmap_scale = 2 }
+		value = te_jmap_fric_lg_t
+		divide = te_jmap_fric_lg_top
+	}
+	else = {
+		value = 0
+		if = {
+			limit = { has_variable = te_jmap_rank }
+			value = var:te_jmap_rank
+		}
+	}
+	min = 0
+	max = 1
+}
+
+# Organizations' Locals' paleness: the strongest local's strength, pale at 5 and full at 100.
+# Fixed. Knots: 5 -> 0, 100 -> 1.
+te_jmap_lc_factor = {
+	value = te_jmap_lc_strength subtract = 5 divide = 95
+	min = 0
+	max = 1
+}
+
 # Aristocrats, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
 # A doubling at a time, fitted to the world; before the first measure, 250 to 32000.
 te_jmap_class_aristocrats_input = {
@@ -23727,6 +25546,11 @@ te_jmap_pick_fitted = {
 				te_jmap_selector = 87
 				te_jmap_selector = 88
 				te_jmap_selector = 89
+				te_jmap_selector = 95
+				te_jmap_selector = 96
+				te_jmap_selector = 98
+				te_jmap_selector = 99
+				te_jmap_selector = 101
 			}
 		}
 		value = 1
@@ -24233,6 +26057,35 @@ te_jmap_pick_ramp = {
 			value = 1
 		}
 	}
+	else_if = {
+		limit = { te_jmap_selector = 95 has_variable = te_climate_works_applied }
+		if = {
+			limit = { var:te_climate_works_applied > 0.5 }
+			value = 1
+		}
+	}
+	else_if = {
+		limit = { te_jmap_selector = 96 has_variable = te_climate_farm_applied }
+		if = {
+			limit = { var:te_climate_farm_applied > 0.5 }
+			value = 1
+		}
+	}
+	else_if = {
+		limit = { te_jmap_selector = 98 has_variable = te_climate_farm_change }
+		value = 2
+	}
+	else_if = {
+		limit = { te_jmap_selector = 99 has_variable = te_climate_comfort_change }
+		value = 2
+	}
+	else_if = {
+		limit = { te_jmap_selector = 101 }
+		if = {
+			limit = { te_fric_state_read = yes te_jmap_fric_share > 0 }
+			value = 1
+		}
+	}
 }
 # The picked map's factor, 0-1, under the Scale option as every factor is (each tree guards its own read).
 te_jmap_pick_factor = {
@@ -24552,6 +26405,26 @@ te_jmap_pick_factor = {
 	else_if = {
 		limit = { te_jmap_selector = 89 }
 		value = te_jmap_class_spacers_share_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 95 }
+		value = te_jmap_works_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 96 }
+		value = te_jmap_farm_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 98 }
+		value = te_jmap_farm_change_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 99 }
+		value = te_jmap_comfort_change_factor
+	}
+	else_if = {
+		limit = { te_jmap_selector = 101 }
+		value = te_jmap_fric_factor
 	}
 }
 # The factor along each of a shared ramp's 4 lerps: the paint takes the first whose end the factor is

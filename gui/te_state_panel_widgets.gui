@@ -2833,6 +2833,9 @@ types te_state_panel_widget_types
 				blockoverride "rows" {
 					te_state_climate_tile = {}
 				}
+
+				### Farming Harshness in the Map Room (te_map_widgets.gui).
+				te_jmap_climate_map_button = {}
 			}
 
 			### MIGRATION CROWDING: under Local Climate, as both move the

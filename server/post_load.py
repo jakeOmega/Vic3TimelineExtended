@@ -120,6 +120,7 @@ POST_LOAD_AUDITS = [
     ("sol_fraction_audit",            "sol_fraction_audit"),
     ("delayed_event_trigger_audit",   "delayed_event_trigger_audit"),
     ("trigger_range_audit",           "trigger_range_audit"),
+    ("either_tech_audit",             "either_tech_audit"),
     ("change_variable_init_audit",    "change_variable_init_audit"),
     ("script_value_reference_audit",  "script_value_reference_audit"),
     ("pa_identity_audit",             "pa_identity_audit"),
