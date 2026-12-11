@@ -270,3 +270,9 @@ te_pa_org_friction_kind = {
 		is_political_movement_type = movement_fascist
 	}
 }
+
+# Scope: a political movement, an organization. The kind global warming radicalizes (its militancy term,
+# te_pa_ml_warming_value; the systems integration's global warming hook 2, 2026-12-11): the Environmental Movement's.
+te_pa_org_warming_kind = {
+	is_political_movement_type = movement_environmental
+}

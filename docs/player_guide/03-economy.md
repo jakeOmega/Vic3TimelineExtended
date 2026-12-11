@@ -1305,7 +1305,9 @@ at most 4 points of each count, so the whole set weighs no more than a
 Favored or Restrained posture. Firms, organizations and regional blocs all use
 the same rule. The actor's page shows a **Policies** line whose tooltip lists
 each policy it takes a side on, and each climate policy's tooltip names the
-actors for and against it.
+actors for and against it. An AI government also weighs its actors' sides
+when it chooses climate policy (see
+[How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 
 The **What Our Firms Want** section of the Private Actors tab, under Standing
 Orders, lists each firm that wants one of these now: the law it is for, the

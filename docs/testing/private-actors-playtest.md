@@ -6287,3 +6287,12 @@ observer run.
       863) by name; after it dissolves (861) its old lines still name it.
 1152. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
       Enforcement leads and the network dissolves (861).
+
+### The global warming hooks (items 1153 and 1154; 2026-12-11)
+
+1153. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
+      Movement organization's militancy hover shows a Global warming row of 6 a degree from 0.5 °C (at most 24); no
+      other organization shows it.
+1154. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
+      country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
+      outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.
