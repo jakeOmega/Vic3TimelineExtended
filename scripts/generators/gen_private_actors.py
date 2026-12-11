@@ -4819,6 +4819,8 @@ def loc_entries(plan: Plan) -> dict[str, str]:
     for m in lc_keys(plan):
         entries[f"{LC_PREFIX}{m}"] = _name(plan, f"$te_pa_lc_word$: {_splice(plan, movement_name_key(plan, m))}", False)
         entries[f"{LC_PREFIX}{m}_desc"] = '0 "$te_pa_lc_desc$"'
+    # The policy-stance table (POLICY_STANCES): the page hover's lines and the system side's line.
+    entries.update(ps_loc_entries(plan))
     return entries
 
 
@@ -5836,6 +5838,7 @@ def render_effects(plan: Plan) -> str:
         render_org_name_effects(plan),
         render_lc_effects(plan),
         render_pv_effects(plan),
+        render_ps_row_copy(),
     ])
 
 
@@ -5923,6 +5926,7 @@ def render_triggers(plan: Plan) -> str:
     parts.append(render_org_demand_best(plan)[1])
     parts.append(render_lc_triggers(plan))
     parts.append(render_pv_triggers(plan))
+    parts.append(render_ps_triggers())
     return "\n".join(parts)
 
 
@@ -6112,6 +6116,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_pv_values(plan))
     parts.append(render_pv_picker_values())
     parts.append(render_state_card_values(plan))
+    parts.append(render_ps_values())
     return "\n".join(parts)
 
 
@@ -7350,6 +7355,159 @@ def render_pv_custom_loc(plan: Plan) -> str:
         lines += ["\ttext = {", f"\t\tlocalization_key = {g.names[0]}", "\t}", "}"]
         parts.append(_block(lines))
     return "\n".join(parts)
+
+
+# ---------------------------------------------------------------------------
+# The policy-stance table (private_actors_config.POLICY_STANCES)
+# ---------------------------------------------------------------------------
+
+# The kinds a stance branches on, in dispatch order; a term's kind maps to one (an archetype is an organization's).
+PS_KINDS = ("firm", "org", "ca")
+PS_TERM_KIND = {"firm": "firm", "org": "org", "archetype": "org", "ca": "ca"}
+
+
+def _ps_term_test(kind: str, key) -> str:
+    """The actor-scope test a term names, inside its kind's branch."""
+    if kind == "firm":
+        if key not in cfg.FEATURES:
+            raise ValueError(f"policy stance: {key!r} is no FEATURES key")
+        return f"var:te_pa_g_f_{key} ?= 1"
+    if kind == "org":
+        if not cfg.ORG_ARCHETYPE.get(key):
+            raise ValueError(f"policy stance: {key!r} is no hosted organization's movement type (ORG_ARCHETYPE)")
+        return f"is_political_movement_type = {key}"
+    if kind == "archetype":
+        types = sorted(m for m, a in cfg.ORG_ARCHETYPE.items() if a and a[0] == key)
+        if not types:
+            raise ValueError(f"policy stance: {key!r} is no archetype")
+        return "OR = { " + " ".join(f"is_political_movement_type = {m}" for m in types) + " }"
+    if kind == "ca":
+        if key not in cfg.PS_CA_LABELS:
+            raise ValueError(f"policy stance: container type {key!r} has no PS_CA_LABELS entry")
+        return f"var:te_pa_ca_type ?= {int(key)}"
+    raise ValueError(f"policy stance: unknown term kind {kind!r}")
+
+
+def ps_rows() -> tuple:
+    """POLICY_STANCES, checked: unique ids, known terms, weights -2..2 and not 0."""
+    seen = set()
+    for row in cfg.POLICY_STANCES:
+        if row.id in seen:
+            raise ValueError(f"policy stance {row.id}: listed twice")
+        seen.add(row.id)
+        if not row.terms:
+            raise ValueError(f"policy stance {row.id}: no terms")
+        for kind, key, weight in row.terms:
+            _ps_term_test(kind, key)
+            if not weight or abs(weight) > 2:
+                raise ValueError(f"policy stance {row.id}: weight {weight} outside -2..2 or 0")
+    return cfg.POLICY_STANCES
+
+
+def render_ps_triggers() -> str:
+    lines = _comment(
+        "The policy-stance table (private_actors_config.POLICY_STANCES). An actor's scope: the policy is in force in "
+        "its home country, a container actor's parent and a firm's or an organization's owner (a container has no "
+        "owner link).")
+    for row in ps_rows():
+        lines += [f"te_pa_gen_ps_on_{row.id} = {{",
+                  f"\ttrigger_if = {{ limit = {{ te_pa_is_ca = yes }} parent ?= {{ {row.active} }} }}",
+                  f"\ttrigger_else = {{ owner ?= {{ {row.active} }} }}", "}"]
+    return _block(lines)
+
+
+def render_ps_values() -> str:
+    cap = cfg.NUMBERS["ps_points_cap"]
+    lines = _comment(
+        "The policy-stance table (private_actors_config.POLICY_STANCES). An actor's scope. te_pa_gen_ps_s_<id>: its "
+        "stance on the policy, -2 to +2, whether or not the policy is in force (the AI and later readers); "
+        "te_pa_gen_ps_<id>: the same while the policy is in force at home, else 0. The totals: the points for "
+        f"(te_pa_gen_ps_for) and against (te_pa_gen_ps_against), each at most {cap}, how many policies in force it "
+        "takes a side on (te_pa_gen_ps_n), and what they make a year (te_pa_gen_ps_fv_value Favor, read by "
+        "te_pa_fv_turn while Favor is under its resting level; te_pa_gen_ps_griev_value Grievance).")
+    rows = ps_rows()
+    for row in rows:
+        lines += [""] + _comment(f"{row.id} ({row.system}): {row.why}")
+        lines += [f"te_pa_gen_ps_s_{row.id} = {{", "\tvalue = 0"]
+        word = "if"
+        for kind in PS_KINDS:
+            terms = [term for term in row.terms if PS_TERM_KIND[term[0]] == kind]
+            if not terms:
+                continue
+            lines += [f"\t{word} = {{", f"\t\tlimit = {{ {_pv_kind_test(kind)} }}"]
+            lines += [f"\t\tif = {{ limit = {{ {_ps_term_test(k, key)} }} add = {_fmt(w)} }}" for k, key, w in terms]
+            lines += ["\t}"]
+            word = "else_if"
+        lines += ["\tmin = -2", "\tmax = 2", "}"]
+        lines += [f"te_pa_gen_ps_{row.id} = {{", "\tvalue = 0",
+                  f"\tif = {{ limit = {{ te_pa_gen_ps_on_{row.id} = yes }} add = te_pa_gen_ps_s_{row.id} }}", "}"]
+    lines += [""]
+    lines += ["te_pa_gen_ps_for = {", "\tvalue = 0"]
+    lines += [f"\tif = {{ limit = {{ te_pa_gen_ps_{r.id} > 0 }} add = te_pa_gen_ps_{r.id} }}" for r in rows]
+    lines += [f"\tmax = {cap}", "}"]
+    lines += ["te_pa_gen_ps_against = {", "\tvalue = 0"]
+    lines += [f"\tif = {{ limit = {{ te_pa_gen_ps_{r.id} < 0 }} subtract = te_pa_gen_ps_{r.id} }}" for r in rows]
+    lines += [f"\tmax = {cap}", "}"]
+    lines += ["te_pa_gen_ps_n = {", "\tvalue = 0"]
+    lines += [f"\tif = {{ limit = {{ OR = {{ te_pa_gen_ps_{r.id} > 0 te_pa_gen_ps_{r.id} < 0 }} }} add = 1 }}"
+              for r in rows]
+    lines += ["}"]
+    lines += ["te_pa_gen_ps_fv_value = {", "\tvalue = te_pa_gen_ps_for", "\tmultiply = te_pa_gen_ps_fv_per_point", "}"]
+    lines += ["te_pa_gen_ps_griev_value = {", "\tvalue = te_pa_gen_ps_against",
+              "\tmultiply = te_pa_gen_ps_griev_per_point", "}"]
+    return _block(lines)
+
+
+PS_ROW_TOTALS = (("te_pa_r_ps_n", "te_pa_gen_ps_n"), ("te_pa_r_ps_for", "te_pa_gen_ps_for"),
+                 ("te_pa_r_ps_against", "te_pa_gen_ps_against"), ("te_pa_r_ps_fv", "te_pa_gen_ps_fv_value"),
+                 ("te_pa_r_ps_griev", "te_pa_gen_ps_griev_value"))
+
+
+def render_ps_row_copy() -> str:
+    """The row's fields (te_pa_row_sync, te_pa_org_row_copy, te_pa_ca_row_copy, beside te_pa_gen_pv_row_copy): each
+    policy's stance while in force, and the totals the page's Policies line and its hover read."""
+    fields = [*PS_ROW_TOTALS, *((f"te_pa_r_ps_{r.id}", f"te_pa_gen_ps_{r.id}") for r in ps_rows())]
+    lines = _comment(
+        "The policy-stance table (POLICY_STANCES). A row's scope, scope:te_pa_sync_firm its actor: the Policies "
+        "line's fields, read on the actor as saved values and set on the row.")
+    lines += ["te_pa_gen_ps_row_copy = {", "\tscope:te_pa_sync_firm = {"]
+    lines += [f"\t\tsave_scope_value_as = {{ name = {var}_now value = {value} }}" for var, value in fields]
+    lines += ["\t}"]
+    lines += [f"\tset_variable = {{ name = {var} value = scope:{var}_now }}" for var, _ in fields]
+    lines += ["}"]
+    return _block(lines)
+
+
+def _ps_who(plan: Plan, kind: str, key) -> str:
+    if kind == "firm":
+        return cfg.PS_FIRM_LABELS[key]
+    if kind == "org":
+        return f"{_splice(plan, movement_name_key(plan, key))} organizations"
+    if kind == "archetype":
+        return cfg.PS_ARCHETYPE_LABELS[key]
+    return cfg.PS_CA_LABELS[key]
+
+
+def ps_loc_entries(plan: Plan) -> dict[str, str]:
+    """The page hover's lines (te_pa_gen_ps_lines: one line a policy, shown where the row's stance is not 0) and the
+    system side's line for each policy (te_pa_gen_ps_sys_<id>, spliced into the policy's own hovers)."""
+    entries = {}
+    adds = []
+    for row in ps_rows():
+        var = f"te_pa_r_ps_{row.id}"
+        entries[f"te_pa_gen_ps_line_{row.id}"] = (
+            f'0 "\\n• ${row.name}$: #v [ScriptContainer.GetVariableValue(\'{var}\')|+0]#!"')
+        adds.append(f"[AddLocalizationIf( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('{var}'), "
+                    f"'(CFixedPoint)0' ) ), 'te_pa_gen_ps_line_{row.id}' )]")
+        sides = []
+        for sign, word in ((1, "te_pa_ps_sys_for"), (-1, "te_pa_ps_sys_against")):
+            who = [f"{_ps_who(plan, k, key)} (#v {'+' if w > 0 else '-'}{_fmt(abs(w))}#!)"
+                   for k, key, w in row.terms if (w > 0) == (sign > 0)]
+            if who:
+                sides.append(f"${word}$ " + ", ".join(who))
+        entries[f"te_pa_gen_ps_sys_{row.id}"] = f'0 "\\n\\n$te_pa_ps_sys_head$ {"; ".join(sides)}. $te_pa_ps_sys_tail$"'
+    entries["te_pa_gen_ps_lines"] = '0 "' + "".join(adds) + '"'
+    return entries
 
 
 def plan_outputs(mod_state, root: Path = ROOT) -> dict[Path, str]:

@@ -703,7 +703,9 @@ PA_GENERATED_PREFIXES = ("te_pa_cut_building_", "te_pa_cartel_rents_company_", "
                          "te_pa_pvgen_",
                          # the state panel's modifier rows: an alias of each type's state-card modifier name by family
                          # and type number, which the rows find by Localize(Concatenate(...)) (STATE_CARD_FAMILIES)
-                         "te_pa_mn_")
+                         "te_pa_mn_",
+                         # the policy-stance table (POLICY_STANCES): the page hover's lines and the system side's line
+                         "te_pa_gen_ps_")
 PA_GENERATED_TYPES_FILE = os.path.join("common", "modifier_type_definitions", "te_pa_gen_modifier_types.txt")
 _pa_generated_types_cache: dict = {}
 
