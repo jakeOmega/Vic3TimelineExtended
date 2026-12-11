@@ -9,8 +9,9 @@ The weights are the script's own, from scripts/generators/data/rb_weights.py.
     rb_bloc_model.py --refresh [--game-dir DIR]   # rewrite rb_bloc_inputs.json from the base game's history
 
 The game's history isn't in the repo and CI has no game, so its inputs sit beside this file as a snapshot
-(rb_bloc_inputs.json): each state's owner, whether it is incorporated, its people and slaves, its cultures' shares,
-and its building levels by group. The adjacency is demographics_state_adjacency.json (land only, as the script's
+(rb_bloc_inputs.json): each state's owner, whether it is incorporated, its people and slaves, its cultures' and
+religions' shares (a pop with no religion of its own holds its culture's), and its building levels by group. The
+adjacency is demographics_state_adjacency.json (land only, as the script's
 any_neighbouring_state). A state region with two owners (a split state) is one state per owner; both read the
 region's neighbours, which overstates a split state's contiguity until #2420 gives split states their own.
 
@@ -105,13 +106,23 @@ def _building_roots():
     return {k: root(v[1]["building_group"][1]) for k, v in b.items() if "building_group" in v[1]}
 
 
+def _culture_religions(game_dir):
+    out = {}
+    for path in sorted((Path(game_dir) / "common" / "cultures").glob("*.txt")):
+        for key, body in parse(path.read_text(encoding="utf-8-sig")):
+            if key and isinstance(body, list) and _get(body, "religion"):
+                out[key] = _get(body, "religion")[0]
+    return out
+
+
 def build(game_dir):
     hist = Path(game_dir) / "common" / "history"
+    faith_of = _culture_religions(game_dir)
     states = {}
 
     def rec(region, tag):
         return states.setdefault(f"{region}:{tag}", dict(
-            region=region, owner=tag, incorporated=True, people=0, slaves=0, cultures={}, levels={}))
+            region=region, owner=tag, incorporated=True, people=0, slaves=0, cultures={}, religions={}, levels={}))
 
     for path in sorted((hist / "states").glob("*.txt")):
         for _, top in parse(path.read_text(encoding="utf-8-sig")):
@@ -139,6 +150,8 @@ def build(game_dir):
                             r["slaves"] += size
                         cu = (_get(pop, "culture") or ["?"])[0]
                         r["cultures"][cu] = r["cultures"].get(cu, 0) + size
+                        rel = (_get(pop, "religion") or [faith_of.get(cu, "?")])[0]
+                        r["religions"][rel] = r["religions"].get(rel, 0) + size
     roots = _building_roots()
     for path in sorted((hist / "buildings").glob("*.txt")):
         for _, top in parse(path.read_text(encoding="utf-8-sig")):
@@ -165,6 +178,7 @@ def build(game_dir):
             continue
         total = r["people"]
         r["cultures"] = {c: round(n / total, 4) for c, n in sorted(r["cultures"].items(), key=lambda x: -x[1])[:4]}
+        r["religions"] = {c: round(n / total, 4) for c, n in sorted(r["religions"].items(), key=lambda x: -x[1])[:4]}
         out[k] = r
     return out
 
@@ -183,8 +197,8 @@ def neighbours():
 # ---------------------------------------------------------------------------
 
 class Bloc:
-    def __init__(self, n, anchor, culture):
-        self.n, self.anchor, self.culture = n, anchor, culture
+    def __init__(self, n, anchor, culture, religion=None):
+        self.n, self.anchor, self.culture, self.religion = n, anchor, culture, religion
         self.mean = {}
         self.weight = 0.0
         self.members = []
@@ -267,7 +281,30 @@ class Country:
 
     @staticmethod
     def plurality(rec):
-        return max(rec["cultures"], key=rec["cultures"].get) if rec["cultures"] else None
+        got = rec.get("cultures") or {}
+        return max(got, key=got.get) if got else None
+
+    def faith(self, b):
+        """te_rb_profile_religion: of the religions in the bloc's anchor (rel_cand_share of its people or more), the one whose share
+        of the bloc's people most exceeds its share of the rest of the country's, where it holds rel_minor_share of
+        the bloc's people or more. Re-read after each refresh's assignment, and at forming (the anchor alone)."""
+        members = [s for s in self.s if self.slot[s] == b.n] or [b.anchor]
+        rest = [s for s in self.s if s not in members]
+        cands = [r for r, x in (self.s[b.anchor].get("religions") or {}).items() if x >= W("rel_cand_share")]
+
+        def share(states, rel):
+            pop = sum(self.s[s]["people"] for s in states)
+            return sum(self.s[s]["people"] * (self.s[s].get("religions") or {}).get(rel, 0) for s in states) / pop \
+                if pop else 0
+        best, lift = None, None
+        for rel in sorted(cands):
+            inside = share(members, rel)
+            if inside < W("rel_minor_share"):
+                continue
+            x = inside - share(rest, rel)
+            if lift is None or x > lift:
+                best, lift = rel, x
+        return best
 
     def core(self, b):
         """te_rb_core_fill: the members joined to the anchor through members (core_max passes). A member outside it
@@ -293,6 +330,9 @@ class Country:
         prof = -W("prof") * self.pdist(s, b.mean)
         share = self.s[s]["cultures"].get(b.culture, 0)
         cult = W("cult_major") if share >= W("cult_major_share") else W("cult_minor") if share >= W("cult_minor_share") else 0
+        # heritage's faith part (te_rb_aff_culture): the state's share of the bloc's faith (faith())
+        share = self.s[s].get("religions", {}).get(b.religion, 0) if b.religion else 0
+        cult += W("rel_major") if share >= W("rel_major_share") else W("rel_minor") if share >= W("rel_minor_share") else 0
         stick = W("stick") if self.slot[s] == b.n else 0
         return dict(geo=geo, prof=prof, cult=cult, stick=stick, total=geo + prof + cult + stick)
 
@@ -357,6 +397,7 @@ class Country:
         b.mean = dict(self.s[s]["p"])
         self.blocs[n] = b
         self.slot[s] = n
+        b.religion = self.faith(b)
         self.log.append(f"{self.year}: 720 the {s} bloc forms")
         return b
 
@@ -451,6 +492,8 @@ class Country:
                     b.anchor, b.anchor_chal = top, 0
             else:
                 b.anchor_chal = 0
+            # te_rb_profile_culture on the new anchor: the heritage the states are measured by moves with it
+            b.culture = self.plurality(self.s[b.anchor])
 
     def refresh(self):
         self.year += 1
@@ -468,6 +511,7 @@ class Country:
         self.anchors()
         for b in self.blocs.values():
             b.since += 1
+            b.religion = self.faith(b)
         return changed
 
     def report(self):
@@ -475,7 +519,7 @@ class Country:
         for b in sorted(self.blocs.values(), key=lambda x: -x.weight):
             names = [s.replace("STATE_", "").title() + ("" if self.s[s]["incorporated"] else "*") for s in b.members]
             lines.append(f"  The {b.anchor.replace('STATE_', '').replace('_', ' ').title()} Bloc "
-                         f"({b.weight / self.total_w:.0%} of weight, {len(b.members)} states): " + ", ".join(names))
+                         f"({b.weight / self.total_w:.0%} of weight, {len(b.members)} states; {b.culture}, {b.religion}): " + ", ".join(names))
         return "\n".join(lines)
 
 

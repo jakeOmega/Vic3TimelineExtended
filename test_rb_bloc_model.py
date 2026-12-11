@@ -41,5 +41,28 @@ class WorldTest(unittest.TestCase):
                     self.assertTrue(c.s[b.anchor]["incorporated"], b.anchor)
 
 
+
+class FaithTest(unittest.TestCase):
+    """A bloc's faith (te_rb_profile_religion, the model's faith()): the one that sets it apart, not its largest. The
+    1836 Ottoman Baghdad bloc's Sunni outnumber its Shia, but are as common in the rest of the empire (owner,
+    2026-12-11: faith counts in heritage)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tur = model.run("TUR", refreshes=3)
+
+    def test_the_baghdad_bloc_reads_its_shia(self):
+        bloc = next(b for b in self.tur.blocs.values() if b.anchor == "STATE_BAGHDAD")
+        self.assertEqual(bloc.religion, "shiite")
+
+    def test_a_bloc_of_the_country_s_faith_reads_it(self):
+        bloc = next(b for b in self.tur.blocs.values() if b.anchor == "STATE_ANKARA")
+        self.assertEqual(bloc.religion, "sunni")
+
+    def test_the_snapshot_holds_each_state_s_faiths(self):
+        snap = model.load()
+        self.assertTrue(all(r.get("religions") for r in snap.values()))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -31,6 +31,12 @@ WEIGHTS = {
     "cult_major_share": (0.4, "the plurality's stand-in"),
     "cult_minor": (8, "the share is at least cult_minor_share (a sizable minority)"),
     "cult_minor_share": (0.2, "a sizable minority"),
+    # --- faith, heritage's second part (generic: the share of the faith that sets the bloc apart, never a named one) ---
+    "rel_major": (8, "the state's share of the bloc's faith is at least rel_major_share"),
+    "rel_major_share": (0.4, "the plurality's stand-in"),
+    "rel_minor": (4, "the share is at least rel_minor_share (a sizable minority)"),
+    "rel_minor_share": (0.2, "a sizable minority"),
+    "rel_cand_share": (0.05, "a religion of the anchor's is weighed for the bloc's faith from this share of its people"),
     # --- stickiness ---
     "stick": (10, "a member's bonus for staying in its bloc"),
     # --- forming ---

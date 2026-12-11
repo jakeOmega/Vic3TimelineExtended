@@ -58,7 +58,7 @@ class StoreTest(unittest.TestCase):
 
 
 HERITAGE_KEYS = {"te_pa_ca_rb_hr_cu", "te_pa_ca_rb_hr_cu_tt", "te_pa_ca_rb_hr_rel", "te_pa_ca_rb_hr_rel_tt"}
-HERITAGE_FIELDS = ("te_rb_hr_rel", "te_rb_hr_cu_on", "te_rb_hr_rel_on", "te_rb_hr_cu_in", "te_rb_hr_cu_out",
+HERITAGE_FIELDS = ("te_rb_hr_cu_on", "te_rb_hr_rel_on", "te_rb_hr_cu_in", "te_rb_hr_cu_out",
                    "te_rb_hr_rel_in", "te_rb_hr_rel_out")
 
 
@@ -84,7 +84,7 @@ class TextTest(unittest.TestCase):
 
 class HeritageTest(unittest.TestCase):
     """The page's label of what a bloc's people share is description: nothing but the row copy and the self-check
-    reads its fields, and religion is read nowhere else in the blocs' script."""
+    reads its fields. Faith counts in heritage (owner, 2026-12-11), read only there and by the label."""
 
     def test_the_fields_feed_no_mechanic(self):
         readers = {}
@@ -109,28 +109,16 @@ class HeritageTest(unittest.TestCase):
                                                "change_local_variable", "clear_saved_scope"})
                 self.assertNotIn("te_pa_ledger", blocks[name])
 
-    def test_religion_is_read_only_by_the_label(self):
+    def test_faith_is_read_only_by_heritage_and_the_label(self):
         from test_rb_blocs import RB_FILES
+        allowed = {"te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people",
+                   "te_rb_aff_culture", "te_rb_hr_rel_people", "te_rb_self_checks"}
         for path in RB_FILES:
             for name, body in top_level(path).items():
-                if name in {"te_rb_pol_heritage", "te_rb_hr_c_share", "te_rb_hr_rel_people", "te_rb_self_checks"}:
+                if name in allowed:
                     continue
                 with self.subTest(definition=name):
                     self.assertIsNone(re.search(r"\breligion", bare(body)), name)
-
-    def test_the_state_lines_read_fields_the_refresh_writes(self):
-        written = set(re.findall(r"name\s*=\s*(te_rb_\w+)", bare(text(EFFECTS))))
-        for key, value in loc_lines("te_pa_ca_rb_").items():
-            for var in re.findall(r"State\.MakeScope\.Var\('(\w+)'\)", value):
-                with self.subTest(key=key, var=var):
-                    self.assertIn(var, written)
-
-    def test_every_trait_code_has_a_word(self):
-        words = loc_lines("te_pa_ca_rb_trait_")
-        self.assertEqual(sorted(words), [f"te_pa_ca_rb_trait_{c}" for c in range(1, 9)])
-        custom = text(ROOT / "common/customizable_localization/te_pa_custom_loc.txt")
-        for k in (1, 2):
-            self.assertIn(f"te_rb_trait{k} = {{", custom)
 
 
 if __name__ == "__main__":

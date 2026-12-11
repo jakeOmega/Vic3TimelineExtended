@@ -10,8 +10,8 @@ A bloc is a container actor of type 2. What is pinned:
   color, store, self-checks);
 - the slots: te_rb_b<n> is written only by te_rb_slot_take and dropped only by te_rb_slot_free;
 - the identity bar (spec § 2.3): culture is read only by te_rb_profile_culture, te_rb_culture_at (its helper),
-  te_rb_aff_culture, the culture self-check, Regional Diversity's te_rb_div_culture and the page's label
-  (te_rb_pol_heritage and its values), and only by a share of a stored culture, never a named culture or
+  te_rb_aff_culture (with the faith, te_rb_profile_religion and te_rb_rl_weigh), the self-checks, Regional
+  Diversity's te_rb_div_culture and the page's label (te_rb_pol_heritage and its values), and only by a share of a stored culture, never a named culture or
   religion;
 - the ledger: codes 720-739 are slice (a)'s, written only in te_rb_effects.txt;
 - the generated weights match their table (gen_rb_weights.py --check);
@@ -147,7 +147,11 @@ class IdentityTest(unittest.TestCase):
                "te_rb_div_culture",  # slice b: the primary cultures' share, a generic match
                # the page's label of what a bloc's people share (owner, 2026-12-11: a label derived from the data is
                # player transparency, not a mechanic); test_rb_politics.HeritageTest holds it to the page
-               "te_rb_pol_heritage", "te_rb_hr_cu_people", "te_rb_hr_c_share", "te_rb_hr_rel_people"}
+               "te_rb_pol_heritage", "te_rb_hr_cu_people", "te_rb_hr_rel_people",
+               # faith in heritage (owner, 2026-12-11): the bloc's faith, picked by a generic share
+               "te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people"}
+    # the mod's own names (te_rb_religion, the stored faith; te_rb_profile_religion, a call) are not reads
+    OWN = re.compile(r"\bte_rb_\w*religion\w*")
     READS = re.compile(r"\b(culture_percent_state|\w*_scope_culture|has_culture\w*|\w*religion\w*|"
                        r"culture\s*=\s*cu:|cu:\w+|rel:\w+)\b")
 
@@ -157,7 +161,7 @@ class IdentityTest(unittest.TestCase):
                 if name in self.ALLOWED:
                     continue
                 with self.subTest(definition=name):
-                    self.assertIsNone(self.READS.search(body), f"{name} reads culture or religion")
+                    self.assertIsNone(self.READS.search(self.OWN.sub("", body)), f"{name} reads culture or religion")
 
     def test_no_named_culture_or_religion(self):
         for path in RB_FILES:
