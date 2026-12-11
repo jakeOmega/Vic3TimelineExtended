@@ -11869,6 +11869,7 @@
  te_pa_ch_keep_tt:0 "Each keeps its charter: we grant again the monopoly on its main building type that the law strips, and its cartel stays lawful and permanent. When the #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_years')|0]#! years are out, the charter ends as the law has it. If before then no law of ours forbids monopolies any longer, it stands for good."
  te_pa_ch_legit_tt:0 "Our [concept_legitimacy] falls by #R [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_pts')|0]#! for #v [GetPlayer.MakeScope.ScriptValue('te_pa_ch_legit_years')|0]#! years, for keeping the charters against the spirit of our own new law."
  te_pa_ch_more_tt:0 "and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_ch_more_value')|0]#! more"
+ te_pa_character_goto_tt:0 "Open [Character.GetFullName]'s page"
  te_pa_charter_grant_tt:0 "The firm is granted a [concept_te_pa_pv_charter], a monopoly on its main building type. Its cartel becomes lawful under the antitrust law in force and permanent: it no longer ends when the firm's Market Power falls. Its Connections rise by #v [GetPlayer.MakeScope.ScriptValue('te_pa_charter_conn')|0]#!."
  te_pa_charter_resented:0 "Resents a Monopoly Charter"
  te_pa_charter_resented_desc:0 "The government has granted a firm a monopoly charter, closing its trade to everyone else."
