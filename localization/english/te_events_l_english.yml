@@ -6726,8 +6726,8 @@
  te_pa.5.t:0 "Charters Under the New Law"
  te_pa.6.a:0 "Grant the settlement. The region has earned it."
  te_pa.6.b:0 "No government can sign away the treasury of the next."
- te_pa.6.d:0 "The delegation from the [SCOPE.sState('te_rb_ent_seat').GetName] Bloc no longer asks for favors. The privileges we have granted the region, its leaders say, are its by right, and the region will now settle its accounts with the capital for good: it wants to keep part of the taxes its states raise, by a settlement no future government can undo. Until it has one, its members in the legislature will vote down any reform the government brings."
- te_pa.6.f:0 "From the delegation's memorandum, as read into the record:\n\nThe [SCOPE.sState('te_rb_ent_seat').GetName] Bloc has paid into the national treasury for longer than any of us has sat in this chamber. It asks nothing it has not earned. It asks only that what it earns stay where it is earned, and that the arrangement be written so that it outlasts those who sign it."
+ te_pa.6.d:0 "The delegation of the regional bloc seated in [SCOPE.sState('te_rb_ent_seat').GetName] no longer asks for favors. The privileges we have granted the region, its leaders say, are its by right, and the region will now settle its accounts with the capital for good: it wants to keep part of the taxes its states raise, by a settlement no future government can undo. Until it has one, its members in the legislature will vote down any reform the government brings."
+ te_pa.6.f:0 "From the delegation's memorandum, as read into the record:\n\nOur states have paid into the national treasury for longer than any of us has sat in this chamber. They ask nothing they have not earned. They ask only that what they earn stay where it is earned, and that the arrangement be written so that it outlasts those who sign it."
  te_pa.6.t:0 "A Region Asks for Its Due"
 
 #

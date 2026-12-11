@@ -178,6 +178,11 @@ te_rb_income_year = {
 		value = var:te_rb_gdp_sum
 		multiply = te_rb_income_share
 	}
+	# 2026-12-11: Unfunded Mandates eat into it
+	if = {
+		limit = { has_variable = te_pa_pv_ufm }
+		multiply = te_rb_lb_ufm_income
+	}
 	min = 0
 }
 
@@ -316,8 +321,16 @@ te_rb_coop_now = {
 		}
 		add = te_rb_coop_griev
 	}
-	# slice c1: its Regional Administration, in proportion to its strength
-	add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	# slice c1: its Regional Administration, in proportion to its strength, unless the capital names its governors
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_apg } }
+		add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	}
+	# 2026-12-11: a Regional Affairs Ministry
+	if = {
+		limit = { has_variable = te_pa_pv_min }
+		add = te_rb_pv_min_coop
+	}
 	max = 1
 }
 
@@ -374,4 +387,101 @@ te_rb_kc_share = {
 }
 te_rb_kr_share = {
 	value = "religion_percent_state(scope:te_rb_kr)"
+}
+
+# Container scope, a bloc: the order its country names its blocs in (te_rb_name_all), the heaviest first.
+te_rb_nm_order = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_w_sum }
+		value = var:te_rb_w_sum
+	}
+}
+
+# The square of te_rb_nm_central, the distance in degrees within which a bloc's centre is named Central.
+te_rb_nm_central_sq = {
+	value = te_rb_nm_central
+	multiply = te_rb_nm_central
+}
+
+# ---------------------------------------------------------------------------
+# What a bloc does to its country (2026-12-11; the page's "What It Does to Us" card, te_rb_fx_read). The owner: "better
+# show net effects on your country". Each reads the same values its effect applies, so the card cannot drift from it.
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc: its Regional Administration's part of its cooperation (te_rb_coop_now's term).
+te_rb_fx_adm_value = {
+	value = 0
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_apg } }
+		add = { value = te_pa_v_rba multiply = te_rb_coop_adm divide = 100 }
+	}
+}
+# Container actor scope, a bloc: the migration pull its Development Board puts on its states (te_rb_hold_slot's
+# te_rb_dev_m x te_rb_dev_board).
+te_rb_fx_mig_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_rbd
+			NOT = { has_variable = te_pa_pv_rcv }
+		}
+		value = var:te_pa_rbd
+		divide = 100
+		multiply = te_rb_dev_pull
+	}
+}
+# Container actor scope, a bloc: the change its State Guard makes to turmoil's effects in its states while it
+# cooperates (te_rb_hold_slot's te_rb_grd_m x te_rb_state_guard), negative.
+te_rb_fx_calm_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_rbg
+			NOT = { has_variable = te_pa_pv_rcv }
+			has_variable = te_rb_coop
+			var:te_rb_coop >= te_rb_coop_giveback
+		}
+		value = var:te_pa_rbg
+		divide = 100
+		multiply = te_rb_grd_turmoil
+		if = {
+			limit = { has_variable = te_pa_pv_lpc }
+			multiply = { value = te_rb_pv_lpc_calm add = 1 }
+		}
+	}
+}
+# Container actor scope, a bloc: tax capacity in its states, the sum of the parts te_rb_fx_read stores (each a state
+# modifier of te_rb_state_pulse).
+te_rb_fx_tax_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_pv_fis }
+		add = te_rb_pv_fis_tax
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_rcl }
+		add = te_rb_lb_rcl_tax
+	}
+	if = {
+		limit = { te_rb_mr_on = yes }
+		add = te_rb_mr_tax
+	}
+	if = {
+		limit = { te_rb_fc_on = yes }
+		add = te_rb_fc_tax
+	}
+	if = {
+		limit = {
+			has_variable = te_rb_gives
+			has_variable = te_rb_coop
+		}
+		add = { value = var:te_rb_coop multiply = te_rb_rel_tax }
+	}
+}
+# Container actor scope, a bloc: the law enactment success its Caucus takes from reforms while it is Entitled
+# (te_rb_ent_cau_value x te_rb_entitled_caucus), negative.
+te_rb_fx_law_value = {
+	value = te_rb_ent_cau_value
+	multiply = te_rb_ent_law
 }

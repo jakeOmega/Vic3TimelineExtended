@@ -6154,26 +6154,71 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
       greys, with "Moderate or Militant and lawful" unmet; a country with no Union and no league that opens locals
       shows no line and no gap at the card's foot. `error.log` names no `te_pa_lc_rq` or `te_state_pa_lc` line.
 
-### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1120 to 1125; 2026-12-11)
+### Regional bloc names (items 1120 to 1123; 2026-12-11)
+
+The names come from the bloc's yearly count (`te_rb_name_all`): a new game shows "The <anchor> Bloc" until each
+country's first count, a few months in.
+
+1120. **The names.** As the 1836 USA after its first count: three names of the form "The <word> State Coalition", or
+      "The <faith or people> Coalition", none the same; on the row, the page's head, the window's list and new ledger
+      lines alike. Older ledger lines keep the name they had. `error.log` names no `te_rb_nm` or `te_pa_ca_name` key.
+1121. **The country's word.** France shows "Department", Russia "Governorate", the Ottoman Empire "Vilayet"; a
+      country not on the list under Unitary State shows "Province" and "League". Enact Federal System in such a
+      country: within a month its blocs read "State" and "Coalition".
+1122. **What holds it most.** The page's What Holds It Together card shows "What holds it most" with way of life,
+      land and heritage; the name follows the largest of the three (a trait, a compass point, a faith or people).
+1123. **Hovers name the seat.** The Regional Blocs map's hover and a state's next-best line read "the bloc seated in
+      <state>"; the Entitled demand event reads "the regional bloc seated in <state>".
+
+### Regional bloc grants, eight a side (items 1124 to 1128; 2026-12-11)
+
+1124. **The picker.** A bloc's grant picker shows eight privileges and eight liabilities; the seven new tiles draw
+      placeholder icons (copies, awaiting paint) and their hovers name each effect with its figure. `error.log` names
+      no `te_pa_pv_*_hrc`, `_sez`, `_min`, `_rap`, `_apg`, `_gfd` or `_ufm` key.
+1125. **A lobby's charter.** Under Unitary State, grant a lobby a Home Rule Charter: its Regional Administration
+      leaves 0 for about a third of a federal bloc's base, and the Regional Diversity card's relief rises above 0.
+      Grant a Special Economic Zone in the same country: the button is greyed with the lobby line.
+1126. **The zone.** In a federal country, grant a Special Economic Zone: within a month each member state shows
+      "Regional Special Economic Zone", +10% construction.
+1127. **The ministry and the governors.** Grant a Regional Affairs Ministry: the bloc's cooperation reads 0.15 higher
+      at the next refresh. Impose Appointed Governors on another bloc: its Administration ceiling falls by 15 and its
+      cooperation loses the Administration part; the Home Rule Charter button is greyed beside it.
+1128. **Mandates and the Guard.** Impose Unfunded Mandates: the bloc's income halves at its next turn and the
+      country's bureaucracy rises by the give-back. Impose Guard Federalization, then Enforce Federal Law against a
+      Non-Compliance with a strong Guard: the cost is the base 100 authority.
+
+### What a regional bloc does to us (items 1129 to 1131; 2026-12-11)
+
+1129. **The card.** A bloc's page shows What It Does to Us under its currencies: tax capacity in its states always,
+      its hover listing five parts that add up to the line; each other line only while its figure is not 0. Grant
+      Block Grants: a weekly cost appears within a month and matches the treasury's line. `error.log` names no
+      `te_pa_ca_rb_fx` key.
+1130. **The holdings.** Under each held holding a note says what it does now; a non-cooperating bloc's Guard reads
+      "Keeps no order for us".
+1131. **The risk line and the name.** With no Non-Compliance running, Defiance and the Capital reads "Non-Compliance:
+      none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
+      the National Politics tab's diversity rows say "cooperative regional blocs".
+
+### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1132 to 1137; 2026-12-11)
 
 `private_actors.md` § Regional Blocs, "Regional Diversity, the drag and the relief": 50 now costs nothing, below it
 Regional Cohesion, above it the drag, uncapped at 100. Sizes rest on the offline model's 1836 figures (the PR's table),
 which reads class shares from building levels; the census may read the states differently.
 
-1120. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves and Other cultures, each a
+1132. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves and Other cultures, each a
       figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
       show most of its figure under Slaves.
-1121. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
+1133. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
       shows the sum ((figure − 50) / 50 × the law's share), and the country's modifiers list "Regional Cohesion" with
       bureaucracy up and radicalism down by the card's figure. No "Regional Diversity" modifier at the same time.
-1122. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
+1134. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
       very unlike states (a large slave share in some states only, or incorporated states of other cultures) can read
       over 100 and a drag over 100%.
-1123. **The outlying states.** The card lists up to three states, each with its score and its largest difference
+1135. **The outlying states.** The card lists up to three states, each with its score and its largest difference
       ("more slaves", "less farming", "other cultures"); each hover sets its four shares against the nation's and adds
       the culture line where it applies. Only states scoring over 50 list "Outlier Region".
-1124. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
+1136. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
       size, the figure signed (negative for cohesion). The modifier list at the bottom shows whichever of the two
       modifiers the country carries.
-1125. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
+1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
       half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
