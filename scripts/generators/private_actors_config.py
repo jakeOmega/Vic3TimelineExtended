@@ -374,6 +374,8 @@ ORG_RECORD_A2B_STAMPS: tuple = (
 )
 ORG_RECORD_A2B: tuple = (
     *ORG_RECORD_A2B_STAMPS, "te_pa_org_pt_ask", "te_pa_org_pt_law", "te_pa_org_pl_law",
+    # the law pledge extended once by its journal entry (te_pa_pledge_je_effects.txt; its keeping pays half)
+    "te_pa_org_pl_ext",
     "te_pa_org_talks_round", "te_pa_org_talks_a1", "te_pa_org_talks_a2", "te_pa_org_talks_a3",
     "te_pa_org_talks_d1", "te_pa_org_talks_d2", "te_pa_org_talks_pen",
     # its secret campaign money at risk, pounds (§ 21.7; te_pa_org_cm_secret_add, faded at its quarter), and the
@@ -2386,6 +2388,16 @@ class NameLoc:
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
 
+# The law pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same mechanism as vanilla
+# law enactment promises (a journal entry)"). Vanilla gives each promise an entry of its own and keeps two types of
+# it so two can run at once (je_government_petition_negotiation_version and _b); a country holds one entry of a type at
+# a time, so the mod keeps this many, je_te_pa_pledge_<N>, each tracking one law pledge (a firm's or an
+# organization's). A pledge past the last slot waits for one to free; the firm's or the organization's page shows it
+# meanwhile. The country's wait of five years between petitions for a law (te_pa_pt_law_gap_years) keeps more than two
+# rare. test_private_actors_pledge_je.py holds the entries, the buttons and the generated keys to this figure.
+PLEDGE_JE_SLOTS = 3
+
+
 # A good's or a law's name from the index a firm's readings carry (te_pa_g_*_good, te_pa_g_law_*_law), read
 # from a script container that holds a copy of it (the firm's row, plan § Rows). One entry a variable: a task
 # that copies another index to a container (a ledger line, the firm's detail) adds its line here and reruns
@@ -2440,6 +2452,9 @@ NAME_LOCS = (
     # F6 of the 2026-12-07 play-test feedback: the technology a firm's last research grant went to, from its row (its
     # laboratory's card, its page's research hover)
     NameLoc("te_pa_rs_last_tech_name", "tech", "te_pa_r_rs_last_tech"),
+    # The law pledges' journal entries (the owner, 2026-12-11; te_pa_pledge_je_effects.txt): the law a firm's pledge
+    # names, copied onto the country for the entry's slot (te_pa_pje_flaw_<N>), one key a slot
+    *(NameLoc(f"te_pa_pje_law_{n}", "law", f"te_pa_pje_flaw_{n}", "country") for n in range(1, PLEDGE_JE_SLOTS + 1)),
 )
 
 # The law tooltip's firms (gen_law_effects_gui.py's Private Actors firms block; private_actors.md § Politics at

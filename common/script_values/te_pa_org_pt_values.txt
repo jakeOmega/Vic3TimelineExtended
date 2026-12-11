@@ -117,8 +117,8 @@ te_pa_org_pt_demand_hostile_n = {
 # The law pledge (§ 10.4, § 10.7)
 # ---------------------------------------------------------------------------
 
-# Two years to keep it, as kind 3's (te_pa_pl_until's 24 months).
-te_pa_org_pl_months = 24
+# Five years to keep it: every actor's law pledge runs te_pa_pl_law_months (the owner, 2026-12-11: one rule).
+te_pa_org_pl_months = { value = te_pa_pl_law_months }
 te_pa_org_pl_end = {
 	value = te_history_month_index
 	add = te_pa_org_pl_months
@@ -128,6 +128,24 @@ te_pa_org_pl_end = {
 # read as a firm's is). Broken (the deadline passed with the law not in force or being enacted): § 10.7's "a broken
 # pledge 30", and Grievance +1, a refusal's (the firms' te_pa_pledge_break).
 te_pa_org_pl_kept_fv = 30
+# What keeping it pays, halved where the pledge's journal entry extended it (te_pa_pje_extend, te_pa_org_pl_ext).
+te_pa_org_pl_kept_fv_value = {
+	value = te_pa_org_pl_kept_fv
+	if = {
+		limit = { has_variable = te_pa_org_pl_ext }
+		multiply = te_pa_pl_ext_fv_mult
+	}
+}
+# Months left to its deadline, 0 for none (the journal entry's copy).
+te_pa_org_pl_left_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_pl_until }
+		value = var:te_pa_org_pl_until
+		subtract = te_history_month_index
+		min = 0
+	}
+}
 te_pa_org_pl_broke_fv = 30
 te_pa_org_pl_broke_griev = 1
 te_pa_fv_by_opl_broke = { value = te_pa_org_pl_broke_fv multiply = -1 }

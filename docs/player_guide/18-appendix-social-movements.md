@@ -302,7 +302,7 @@ exposure; both are less in proportion below full strength.
 
 | Answer | Effect |
 |---|---|
-| Grant a Demand | Your pledge that the law will be in force within two years. Kept, the Union gains 30 Favor and its years shut out of power restart; broken, it loses 30 Favor and gains a point of Grievance |
+| Grant a Demand | Your pledge that the law will be in force within five years. Kept, the Union gains 30 Favor and its years shut out of power restart; broken, it loses 30 Favor and gains a point of Grievance |
 | Grant recognition | As Recognize, below |
 | Grant terms | It gives up its armed wing and returns to Militant (Underground while banned) under a five-year amnesty pledge, with its Demand pledged and recognition given where they can be |
 | Stand Aside | It waits five years to petition again |

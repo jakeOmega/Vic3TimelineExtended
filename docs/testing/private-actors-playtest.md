@@ -6118,3 +6118,28 @@ An organization's petition marks its row, as a firm's always has, and its alert 
 1111. **The alert opens its page.** Click An Organization's Petition (and its red Falls Due): the Private Actors window
       opens on that organization's page, which shows the petition and its three answers; the hover's action reads
       "window on the organization's page". With a popup open the first click only closes it, as for the firms'.
+
+### Law pledges: five years, one rule, a journal entry each (items 1112 to 1117; 2026-12-11)
+
+The owner, 2026-12-11: law pledges to actors run five years (vanilla's interest group petition), firms and
+organizations keep one rule (kept once the law is in force; broken once the deadline passes with the law neither in
+force nor being enacted; an enactment under way at the deadline is waited for), and each pledge has a journal entry,
+`je_te_pa_pledge_<N>`, with vanilla's Announce Delay (private_actors.md § Politics at Home, "The law pledge's rule",
+"The pledge's journal entry").
+
+1112. **The entry appears.** Take up a firm's petition for a law (console `event te_pa.4` while one is due, or wait for
+      one): within a month an entry "Pledge: Promised Enactment" appears under Internal Affairs, naming the firm and
+      the law, with about 60 months left. The firm's page reads "in force within 60 months".
+1113. **An organization's pledge.** Grant a Union's Demand: an entry appears naming the organization by its own name
+      (not a raw key) and its law. With a culture's or a faith's organization, the name reads "<movement>'s
+      organization".
+1114. **Begun.** Enact the pledged law: the entry's text turns to "We are enacting ...". Cancel the enactment: the
+      text returns to the months left, and the pledge is not kept (no Favor line).
+1115. **Kept and broken.** Pass the law: the entry concludes as completed (gold), the firm's Favor line (205) is in
+      the ledger. With a second pledge left to its deadline unenacted, the entry concludes as failed and the broken
+      notice fires.
+1116. **Announce Delay.** Press it: the months left rise by 36 at once, the button greys with "No delay has been
+      announced for this pledge yet" unmet, and a kept pledge's Favor line is half the one before the delay.
+1117. **Slots.** With three pledges running, a fourth gets no entry until one concludes, and then gets one within a
+      month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
+      off ends every entry, which come back a month or two after it is on again.

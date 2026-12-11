@@ -508,7 +508,9 @@ class StrikeEntryTest(unittest.TestCase):
         vanilla_strike = ("industrial_strike_modifier", "mining_strike_modifier", "railway_strike_modifier",
                           "strike_suppression")
         for path in sorted((ROOT / "common").rglob("te_pa_*.txt")):
-            body = path.read_text(encoding="utf-8-sig")
+            # the law pledges' journal entries are the one entry the system adds (te_pa_pledge_je_effects.txt)
+            body = "\n".join(line.split("#", 1)[0] for line in path.read_text(encoding="utf-8-sig").splitlines())
+            body = body.replace("add_journal_entry = { type = je_te_pa_pledge_$N$ }", "")
             with self.subTest(file=path.name):
                 self.assertNotIn("add_journal_entry", body)
                 for name in vanilla_strike:
