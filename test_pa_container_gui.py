@@ -148,7 +148,12 @@ class ContainerGuiTest(unittest.TestCase):
         keys = sorted(k for k in self.loc if k.startswith("te_pa_ca_")
                       or any(k.startswith(f"te_pa_fig_r_{f}") for f in FIGS))
         self.assertGreater(len(keys), 50)
+        # a bloc's page names the culture and faith its people share, read from its stored fields alone (owner,
+        # 2026-12-11; test_rb_politics.TextTest and HeritageTest pin those four keys and the fields they read)
+        from test_rb_politics import HERITAGE_KEYS
         for key in keys:
+            if key in HERITAGE_KEYS:
+                continue
             with self.subTest(key=key):
                 self.assertIsNone(FORBIDDEN.search(self.loc[key]), self.loc[key])
         custom = CUSTOM_LOC.read_text(encoding="utf-8-sig")
