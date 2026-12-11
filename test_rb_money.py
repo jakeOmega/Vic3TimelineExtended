@@ -1,7 +1,8 @@
 """Regional blocs' public money (2026-12-11, step 1 of the agreed spending design,
 https://claude.ai/artifact/3GFhzEiztR82iK75U3GAdW; docs/systems/mod_systems/private_actors.md § Regional Blocs,
 "Public money"): what a bloc's states pay in against what national spending puts back, measured at the yearly
-refresh and shown on the bloc's page. Nothing reads it yet; step 2 adds the effects."""
+refresh and shown on the bloc's page (step 1), and what it does (step 2): the Regional Leverage term Fiscal Balance,
+Favor and Grievance from public building, and the aims."""
 
 import re
 import sys
@@ -80,7 +81,8 @@ class PageTest(unittest.TestCase):
         shown = set(re.findall(r"te_pa_r_rb_pm_\w+", read(LOC))) | set(re.findall(r"te_pa_r_rb_pm_\w+", read(GUI)))
         self.assertTrue(shown)
         for field in shown:
-            self.assertIn("TO = %s }" % field, copy, field)
+            # the country's own figure (te_pa_r_rb_pm_n5) is set from its parent, not copied from the bloc
+            self.assertRegex(copy, r"(TO|name) = %s\b" % field, field)
 
     def test_the_card_sits_after_what_it_does_to_us(self):
         gui = read(GUI)
@@ -91,6 +93,42 @@ class PageTest(unittest.TestCase):
         self.assertIn("$te_pa_ca_rb_state_money_tt$", loc)
         self.assertIn("State.GetTaxationRevenue", loc)
         self.assertIn("State.GetGovernmentExpenses", loc)
+
+
+class EffectsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fx = read(EFFECTS)
+        cls.sv = read(VALUES)
+
+    def test_the_agreed_sizes(self):
+        want = {"pm_lev_contrib": 20, "pm_lev_dep": 15, "pm_lev_max": 15, "pm_favor_per": 100, "pm_favor_max": 15,
+                "pm_cut_line": 0.05, "pm_cut_griev_max": 1, "pm_neglect_nat": 0.1, "pm_neglect_share": 0.5,
+                "pm_neglect_griev": 0.5, "pm_aim_fiscal": 100, "pm_aim_dev_full": 0.2}
+        for key, val in want.items():
+            self.assertEqual(rb_weights.value(key), val, key)
+
+    def test_fiscal_balance_is_a_term_of_regional_leverage(self):
+        self.assertIn("name = te_rb_lev_fis value = te_rb_lev_fis_value", block(self.fx, "te_rb_lev_write"))
+        self.assertIn("add = var:te_rb_lev_fis", block(self.sv, "te_rb_lev_raw"))
+        self.assertIn("TO = te_pa_r_rb_lev_fis }", block(self.fx, "te_rb_ca_row_copy"))
+        self.assertIn("te_pa_r_rb_lev_fis", read(LOC))
+        body = block(self.sv, "te_rb_lev_fis_value")
+        self.assertIn("te_rb_pm_small", body)
+        self.assertIn("min = te_rb_pm_lev_min", body)
+
+    def test_the_reactions_write_through_the_chassis_and_the_ledger(self):
+        body = block(self.fx, "te_rb_pm_react")
+        self.assertIn("te_pa_favor_set = { BY = te_rb_pm_favor_value WHY = earned }", body)
+        self.assertEqual(body.count("te_pa_pv_griev_add"), 2)
+        for verb in (726, 727, 728):
+            self.assertIn("VERB = %d }" % verb, body)
+            self.assertIn(" te_pa_ledger_verb_%d:" % verb, read(LOC))
+        self.assertIn("te_pa_q_in", block(self.fx, "te_rb_pm_bloc"))
+
+    def test_the_aims_read_public_money(self):
+        self.assertIn("add = te_rb_pm_aim1_value", self.sv)
+        self.assertIn("multiply = te_rb_pm_aim2_factor", self.sv)
 
 
 if __name__ == "__main__":
