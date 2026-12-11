@@ -305,7 +305,9 @@ class EarnTest(unittest.TestCase):
         # a law pledge pays only with its law in force; the keep's hooks sit before the pledge is dropped
         self.assertIn("te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law }", effects["te_pa_fv_pledge_kept"])
         law_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly"))
-        self.assertEqual(law_monthly.count("te_pa_fv_pledge_kept = yes te_pa_pledge_drop = yes"), 2)
+        # kept once, through the law pledge's rule (in force); the journal entry's mark sits between
+        self.assertEqual(law_monthly.count("te_pa_fv_pledge_kept = yes te_pa_pje_end = { KIND = 1 HOW = 1 } "
+                                           "te_pa_pledge_drop = yes"), 1)
         tariff_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_tariff_monthly"))
         self.assertEqual(tariff_monthly.count("te_pa_fv_pledge_kept = yes"), 1)
         self.assertIn("te_pa_pledge_line = { VERB = 53 } te_pa_fv_pledge_kept = yes", tariff_monthly)

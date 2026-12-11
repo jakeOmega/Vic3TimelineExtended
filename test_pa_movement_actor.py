@@ -804,19 +804,49 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn("te_pa_ma_ledger_row_named:0 \"#b [ScriptContainer.MakeScope.Var('te_pa_l_actor')"
                       ".GetPoliticalMovement.GetNameNoFormatting]#!", loc)
 
+    def test_an_organizations_petition_is_marked_on_its_rows(self):
+        """Show outstanding petitions (2026-12-11): the tab's row and the window's list mark the organization whose
+        petition is under way, read live from the country's te_pa_move_org (outer test first, so a country with no
+        organization's petition reads no movement), matched by name, the window's focus key, as the firm's rows
+        match te_pa_move_firm."""
+        outer = "visible = \"[Country.MakeScope.Var('te_pa_move_org').IsSet]\""
+        match = ("EqualTo_string( Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting, "
+                 "ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )")
+        for name, tip in (("te_pa_ma_row", "te_pa_ma_row_petition_tt"),
+                          ("te_pa_ma_switch_row", "te_pa_ma_aw_petition_mark_tt")):
+            with self.subTest(type=name):
+                body = gui_type(name)
+                self.assertIn(outer, body)
+                self.assertIn(match, body)
+                self.assertLess(body.index(outer), body.index(match))
+                self.assertIn("private_actors_icons/petition.dds", body)
+                self.assertIn(f'tooltip = "{tip}"', body)
+                self.assertNotIn("te_pa_r_opt_ask", body)
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for tip in ("te_pa_ma_row_petition_tt", "te_pa_ma_aw_petition_mark_tt"):
+            self.assertIn(f" {tip}:0 ", loc)
+        # the window's list row on the firm's grid: 4 + 28 + 4 + 150 + 4 + 18 + 4
+        switch = gui_type("te_pa_ma_switch_row")
+        self.assertEqual(4 + 28 + 4 + 150 + 4 + 18 + 4, 212)
+        self.assertIn("maximumsize = { 150 -1 }", switch)
+        self.assertIn("position = { 190 0 }", switch)
+
     def test_the_row_shows_its_dues_and_fits(self):
         row = gui_type("te_pa_ma_row")
         self.assertIn("'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small'", row)
         self.assertIn("te_pa_ma_cond_name", row)
-        # icon 28, 4, name 146, 4, condition 134, 4, bars 40, the firm's holdings and mark's slot with its gaps 96,
-        # arrow 24 (organizations A1b's review, 2026-12-02: the condition cell took 4 from the name's for the chips)
-        self.assertEqual(28 + 4 + 146 + 4 + 134 + 4 + 40 + 96 + 24, 480)
-        for at in ("position = { 32 0 }", "position = { 182 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+        # icon 28, 4, name 146, 4, condition 116, 4, bars 40, 4, chips 88, 2, petition mark 18, 2, arrow 24
+        # (organizations A1b's review, 2026-12-02: the condition cell took 4 from the name's for the chips; the
+        # petition mark, 2026-12-11, took 18 from the condition's, so the mark sits at 436 as the firm's row's does)
+        self.assertEqual(28 + 4 + 146 + 4 + 116 + 4 + 40 + 4 + 88 + 2 + 18 + 2 + 24, 480)
+        for at in ("position = { 32 0 }", "position = { 182 0 }", "position = { 302 0 }", "position = { 346 0 }",
+                   "position = { 436 0 }", "position = { 456 0 }"):
             self.assertIn(at, row)
         self.assertIn("size = { 146 44 }", row)
-        self.assertIn("size = { 134 44 }", row)
+        self.assertIn("size = { 116 44 }", row)
+        self.assertIn("size = { 88 44 }", row)
         # the condition and dues of a movement's row, and an organization's stage and militancy (A2b's layout)
-        self.assertEqual(row.count("max_width = 134"), 4)
+        self.assertEqual(row.count("max_width = 116"), 4)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()

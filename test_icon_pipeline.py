@@ -208,6 +208,7 @@ class RegistryTests(unittest.TestCase):
         The Map Room (te_journal_maps.txt) borrows vanilla's event_map.dds while it is under test
         (docs/testing/journal-map-modes-playtest.md); its page is opened only by buttons. The World Climate
         entry (je_world_climate.txt, #1448) shares Global Warming's icon, as the same climate seen from the world.
+        The Private Actors' law pledges (je_te_pa_pledges.txt) use vanilla's promise icon, event_scales.dds.
         The culture merge entries (te_culture_merges_generated.txt, one per merge) share one picture, the
         journal_entry_shared entry the generator points them all at (#1508): checked here by its path, since the
         registry does not wire a generated file.
@@ -226,8 +227,10 @@ class RegistryTests(unittest.TestCase):
         self.assertIn("je_te_culture_merge", ip.ICONS["journal_entry_shared"])
         generated = Path(MOD_ROOT, "common", "journal_entries", "te_culture_merges_generated.txt").read_text(encoding="utf-8-sig")
         self.assertEqual(len(re.findall(r'^\ticon = "%s"$' % re.escape(gcm.JE_ICON), generated, re.M)), len(merges))
+        # The Private Actors' law pledges use vanilla's promise icon (event_scales.dds), as vanilla's petitions do.
         self.assertEqual(defined - registered - merges,
-                         {"je_nuclear_program", "je_te_map_room", "je_world_climate"})
+                         {"je_nuclear_program", "je_te_map_room", "je_world_climate",
+                          "je_te_pa_pledge_1", "je_te_pa_pledge_2", "je_te_pa_pledge_3"})
         self.assertEqual(registered - defined, set())
 
 

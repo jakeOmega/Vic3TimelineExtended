@@ -544,7 +544,7 @@ class ReseedTest(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 FROZEN_CLOCKS = ("te_pa_org_case_end", "te_pa_org_sweep_until", "te_pa_org_inquiry_until", "te_pa_org_deal_until",
-                 # A2b: a pledge on its Demand's law (§ 10.4): its two years wait out the freeze too
+                 # A2b: a pledge on its Demand's law (§ 10.4): its five years wait out the freeze too
                  "te_pa_org_pl_until")
 
 

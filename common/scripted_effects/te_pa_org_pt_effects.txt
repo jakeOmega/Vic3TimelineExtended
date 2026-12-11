@@ -21,7 +21,8 @@
 #                         recognition, 3 terms); te_pa_org_pt_law the Demand's number it names
 #   te_pa_org_pt_again    the month it may petition again after a refusal or a stand-aside (five years)
 #   te_pa_org_pl_law      the law of the government's pledge on its Demand; te_pa_org_pl_until the pledge's deadline;
-#                         te_pa_org_pl_kept_month the month the last was kept
+#                         te_pa_org_pl_kept_month the month the last was kept; te_pa_org_pl_ext its journal entry
+#                         extended it (te_pa_pledge_je_effects.txt)
 #   te_pa_org_talks_round the talks' round (1 to 3) while they run; te_pa_org_talks_a1 to _a3 its asks (codes: 1 its
 #                         Demand, 2 recognition, 4 the ban lifted, 5 an amnesty, 6 the Restrained posture dropped);
 #                         _d1, _d2 the asks the government's counters dropped; _pen the counters' unpaid part;
@@ -519,7 +520,7 @@ te_pa_org_pt_answered = {
 }
 
 # ---------------------------------------------------------------------------
-# The law pledge (§ 10.4, § 10.7): on its Demand's law, two years to keep it
+# The law pledge (§ 10.4, § 10.7): on its Demand's law, on every actor's rule (te_pa_law_pledge_kept, _broken)
 # ---------------------------------------------------------------------------
 
 # LAW the record field holding the Demand's number (te_pa_org_pt_law, a petition's; te_pa_org_demand, accepted terms').
@@ -539,18 +540,16 @@ te_pa_org_pl_month = {
 	if = {
 		limit = { has_variable = te_pa_org_pl_law }
 		if = {
-			limit = { te_pa_gen_od_in_force = { VAR = te_pa_org_pl_law } }
-			te_pa_favor_set = { BY = te_pa_org_pl_kept_fv WHY = petition }
+			limit = { te_pa_law_pledge_kept = { IN_FORCE = te_pa_org_pl_in_force } }
+			te_pa_favor_set = { BY = te_pa_org_pl_kept_fv_value WHY = petition }
 			set_variable = { name = te_pa_org_pl_kept_month value = te_history_month_index }
 			te_pa_org_pl_line = { VERB = 390 }
+			te_pa_pje_end = { KIND = 2 HOW = 1 }
 			te_pa_org_pl_drop = yes
 			te_pa_row_sync = yes
 		}
 		else_if = {
-			limit = {
-				te_pa_org_pl_v_until <= te_history_month_index
-				NOT = { te_pa_gen_od_enacting = { VAR = te_pa_org_pl_law } }
-			}
+			limit = { te_pa_law_pledge_broken = { UNTIL = te_pa_org_pl_until ENACTING = te_pa_org_pl_enacting } }
 			if = {
 				limit = { NOT = { has_variable = te_pa_griev } }
 				set_variable = { name = te_pa_griev value = 0 }
@@ -559,6 +558,7 @@ te_pa_org_pl_month = {
 			te_pa_favor_set = { BY = te_pa_fv_by_opl_broke WHY = lost }
 			set_variable = { name = te_pa_org_broke_month value = te_history_month_index }
 			te_pa_org_pl_line = { VERB = 391 }
+			te_pa_pje_end = { KIND = 2 HOW = 2 }
 			save_scope_as = te_pa_note_mv
 			scope:te_pa_home = {
 				if = {
@@ -580,9 +580,19 @@ te_pa_org_pl_line = {
 		set_variable = { name = te_pa_l_olaw value = scope:te_pa_org_line_mv.var:te_pa_org_pl_law }
 	}
 }
+# The pledge's journal entry's Announce Delay (te_pa_pje_extend): its deadline te_pa_pl_ext_months later, once, and its
+# keeping's Favor halved (te_pa_org_pl_kept_fv_value reads the mark).
+te_pa_org_pl_extend = {
+	if = {
+		limit = { has_variable = te_pa_org_pl_until }
+		change_variable = { name = te_pa_org_pl_until add = te_pa_pl_ext_months }
+	}
+	set_variable = { name = te_pa_org_pl_ext value = 1 }
+}
 te_pa_org_pl_drop = {
 	te_pa_drop = { VAR = te_pa_org_pl_law }
 	te_pa_drop = { VAR = te_pa_org_pl_until }
+	te_pa_drop = { VAR = te_pa_org_pl_ext }
 }
 
 # ---------------------------------------------------------------------------

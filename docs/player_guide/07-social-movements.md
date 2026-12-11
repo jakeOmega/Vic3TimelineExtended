@@ -498,13 +498,15 @@ rival.
 As with the Union, an act done through cells or an armed wing that you have not
 exposed shows in your ledger with its author unknown.
 
-**The March.** Once in three years a Militant paramilitary marches its militia
-through your capital, and an event asks what you do. Letting them march gives
-its movement more attraction for a year and angers the left's organizations.
-Lining the route with police costs 25 Authority for six months and nothing
-else. Forbidding it is a hostile act: it costs the organization's Favor and
-adds a point of its Grievance, and under Protected Speech you lose 3 Legitimacy
-for a year. Policing is the safe choice when you have Authority to spare.
+**The March.** Now and then a Militant paramilitary marches its militia
+through your capital: after each march, another comes no sooner than 10 to 30
+years later, whichever paramilitary marches. An event asks what you do.
+Letting them march gives its movement more attraction for two years and badly
+angers the left's organizations. Lining the route with police costs 50
+Authority for a year and nothing else. Forbidding it is a hostile act: it costs
+the organization 10 Favor and adds two points of its Grievance, and under
+Protected Speech you lose 5 Legitimacy for two years. Policing is the safe
+choice when you have Authority to spare.
 
 **An attempt on the head of state.** The anarchists, the nihilists, the
 dynastic circles and the National organizations, once Armed, sometimes aim an
@@ -647,7 +649,8 @@ The Union petitions you on the same terms as a firm, and one petition, a firm's
 or an organization's, runs at a time. It asks for one of three things:
 
 - Its Demand: your pledge that the law its movement most wants will be in
-  force within two years. Nothing enacts the law for you; a kept pledge earns
+  force within five years, on the same rule and with the same journal entry as
+  a firm's law pledge. Nothing enacts the law for you; a kept pledge earns
   its Favor, a broken one costs Favor and Grievance. An organization petitions
   only for laws that bear on the people it speaks for. While its movement most
   wants some other law, the organization asks instead for a law of its cause,
@@ -660,8 +663,10 @@ or an organization's, runs at a time. It asks for one of three things:
 - Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
   with its Demand pledged and recognition given where they can be.
 
-A notification and an alert announce the petition, its page shows it with
-Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
+A notification and an alert announce the petition, and a petition mark sits on
+the organization's row in the Movements lists while it runs. A click on the
+alert opens its page, which shows it with Grant, Stand Aside and Refuse, and its
+event comes six months later. Refusing
 costs Grievance, Connections and Favor, and a Union you stood aside on or
 refused waits five years to ask again, half that if it holds Guaranteed
 Representation.

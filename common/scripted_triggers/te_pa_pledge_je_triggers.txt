@@ -1,0 +1,53 @@
+﻿# Private Actors: the law pledges' journal entries (te_pa_pledge_je_effects.txt; private_actors.md § Politics at Home,
+# "The pledge's journal entry"). Country scope unless a line says otherwise. N is a slot, 1 to
+# private_actors_config.PLEDGE_JE_SLOTS; KIND 1 a firm's law pledge, 2 an organization's.
+
+# The slot holds no entry: none running, and none concluded in the last few weeks (te_pa_pje_cool_<N>, set by the
+# entry's outcome, so an add never meets the record of an entry that has just concluded).
+te_pa_pje_free = {
+	NOT = { has_journal_entry = je_te_pa_pledge_$N$ }
+	NOT = { has_variable = te_pa_pje_cool_$N$ }
+}
+
+# scope:te_pa_pje_who (a company for KIND 1, a political movement for KIND 2) is what slot N tracks. The kind is read
+# first, in its own test, so a company is never compared with a movement.
+te_pa_pje_holds = {
+	var:te_pa_pje_kind_$N$ ?= $KIND$
+	var:te_pa_pje_$N$ ?= scope:te_pa_pje_who
+}
+
+# Some slot tracks scope:te_pa_pje_who.
+te_pa_pje_tracked = {
+	OR = {
+		te_pa_pje_holds = { N = 1 KIND = $KIND$ }
+		te_pa_pje_holds = { N = 2 KIND = $KIND$ }
+		te_pa_pje_holds = { N = 3 KIND = $KIND$ }
+	}
+}
+
+# The entry in slot N has nothing left to track: the rule switched off (a pledge waits while it is off: § the rule
+# off), or the firm or the organization gone, or its law pledge gone without the end the pledge's own month marks
+# (te_pa_pje_end_<N>: a lapse, a disbanding, a mod update renumbering the law). The entry's invalid outcome.
+te_pa_pje_lost = {
+	OR = {
+		te_pa_on = no
+		NOT = { has_variable = te_pa_pje_$N$ }
+		AND = {
+			var:te_pa_pje_kind_$N$ ?= 1
+			NOT = { var:te_pa_pje_$N$ ?= { var:te_pa_pl_kind ?= 1 } }
+		}
+		AND = {
+			var:te_pa_pje_kind_$N$ ?= 2
+			NOT = { var:te_pa_pje_$N$ ?= { has_variable = te_pa_org_pl_law } }
+		}
+	}
+}
+
+# The extension (vanilla's Announce Delay, negotiation_extension_button: once a promise, three more years) may be
+# asked for in slot N once, at any time while the pledge runs, as vanilla's.
+te_pa_pje_can_extend = {
+	custom_tooltip = {
+		text = te_pa_pje_ext_once_tt
+		NOT = { var:te_pa_pje_ext_$N$ ?= 1 }
+	}
+}

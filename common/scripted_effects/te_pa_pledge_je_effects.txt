@@ -1,0 +1,191 @@
+﻿# Private Actors: the law pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same
+# mechanism as vanilla law enactment promises (a journal entry)"; private_actors.md § Politics at Home, "The pledge's
+# journal entry"). Vanilla tracks each promise of a law with an entry of its own (je_government_petition, and the
+# negotiation's je_government_petition_negotiation_version and _b), and offers one extension of three years
+# (negotiation_extension_button) at the cost of part of the reward. Here each law pledge the government made, a
+# firm's (te_pa_pl_kind 1, te_pa_politics_effects.txt) or an organization's (te_pa_org_pl_law,
+# te_pa_org_pt_effects.txt), takes one of PLEDGE_JE_SLOTS entries, je_te_pa_pledge_<N>
+# (common/journal_entries/je_te_pa_pledges.txt), for a player's country.
+#
+# The entries are a view: the pledge's own month (te_pa_pledge_law_monthly, te_pa_org_pl_month) keeps it or breaks it,
+# as before, and marks the end on the slot (te_pa_pje_end), which the entry's success or failure outcome reads. An entry
+# whose pledge went any other way (a lapse, a disbanded firm, the rule off) ends through its hidden invalid outcome.
+# Nothing here writes the pledge, except the extension.
+#
+# On the country, slot N (te_pa_pje_clear drops them all):
+#   te_pa_pje_<N>        the firm (a company) or the organization (a political movement) the slot tracks
+#   te_pa_pje_kind_<N>   1 a firm, 2 an organization
+#   te_pa_pje_flaw_<N>   the firm's pledged law, its number in the law table (te_pa_pje_law_<N>'s name)
+#   te_pa_pje_olaw_<N>   the organization's, its number in ORG_DEMAND_LAWS (te_pa_pje_olaw_<N>'s name)
+#   te_pa_pje_left_<N>   months to the deadline, at the month's refresh
+#   te_pa_pje_begun_<N>  1 while the law is being enacted (a firm's begun pledge; an organization's law)
+#   te_pa_pje_ext_<N>    1 once extended
+#   te_pa_pje_end_<N>    1 kept, 2 broken, written by the pledge's month for the entry's outcome
+#   te_pa_pje_cool_<N>   a few weeks after an entry of the slot concluded (timed), so no add meets its record
+# On the firm, te_pa_pl_ext, and on the organization, te_pa_org_pl_ext: the pledge was extended (once a pledge; the
+# Favor its keeping pays is halved, te_pa_pl_ext_fv_mult).
+
+# Country scope, te_pa_monthly after te_pa_politics_monthly (scope:te_pa_home this): each slot's copy refreshed, then
+# a law pledge no slot tracks takes the first free slot. A player's country only: an AI government answers no entry.
+te_pa_pje_month = {
+	if = {
+		limit = { is_ai = no }
+		te_pa_pje_refresh = { N = 1 }
+		te_pa_pje_refresh = { N = 2 }
+		te_pa_pje_refresh = { N = 3 }
+		every_company = {
+			limit = { var:te_pa_pl_kind ?= 1 }
+			te_pa_pje_take = { KIND = 1 }
+		}
+		every_political_movement = {
+			limit = { has_variable = te_pa_org_pl_law }
+			te_pa_pje_take = { KIND = 2 }
+		}
+	}
+}
+
+# A firm's (KIND 1) or an organization's (KIND 2) scope holding a law pledge, scope:te_pa_home its country.
+te_pa_pje_take = {
+	save_scope_as = te_pa_pje_who
+	scope:te_pa_home = {
+		if = {
+			limit = { NOT = { te_pa_pje_tracked = { KIND = $KIND$ } } }
+			if = {
+				limit = { te_pa_pje_free = { N = 1 } }
+				te_pa_pje_open = { N = 1 KIND = $KIND$ }
+			}
+			else_if = {
+				limit = { te_pa_pje_free = { N = 2 } }
+				te_pa_pje_open = { N = 2 KIND = $KIND$ }
+			}
+			else_if = {
+				limit = { te_pa_pje_free = { N = 3 } }
+				te_pa_pje_open = { N = 3 KIND = $KIND$ }
+			}
+		}
+	}
+}
+
+# Country scope: slot N takes scope:te_pa_pje_who and its entry starts (an entry with no activation triggers, so the
+# add takes effect at once and no inactive copy refuses it).
+te_pa_pje_open = {
+	te_pa_pje_clear = { N = $N$ }
+	set_variable = { name = te_pa_pje_$N$ value = scope:te_pa_pje_who }
+	set_variable = { name = te_pa_pje_kind_$N$ value = $KIND$ }
+	te_pa_pje_refresh = { N = $N$ }
+	add_journal_entry = { type = je_te_pa_pledge_$N$ } # REVIEWED 2026-12-11 (add_journal_entry): je_te_pa_pledge_<N> has no activation triggers, so no inactive copy exists; te_pa_pje_free holds the slot until a concluded entry's record has gone
+}
+
+# Country scope (scope:te_pa_home this): slot N's copy of its pledge, for the entry's text and its button.
+te_pa_pje_refresh = {
+	var:te_pa_pje_$N$ ?= {
+		if = {
+			limit = {
+				scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 1 }
+				has_variable = te_pa_pl_law
+			}
+			save_scope_value_as = { name = te_pa_pje_law_now value = var:te_pa_pl_law }
+			save_scope_value_as = { name = te_pa_pje_left_now value = te_pa_pl_left_value }
+			save_scope_value_as = { name = te_pa_pje_begun_now value = te_pa_pje_firm_begun_value }
+			save_scope_value_as = { name = te_pa_pje_ext_now value = te_pa_pje_firm_ext_value }
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_pje_flaw_$N$ value = scope:te_pa_pje_law_now }
+				te_pa_pje_copy = { N = $N$ }
+			}
+		}
+		else_if = {
+			limit = {
+				scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 2 }
+				has_variable = te_pa_org_pl_law
+			}
+			save_scope_value_as = { name = te_pa_pje_law_now value = var:te_pa_org_pl_law }
+			save_scope_value_as = { name = te_pa_pje_left_now value = te_pa_org_pl_left_value }
+			save_scope_value_as = { name = te_pa_pje_begun_now value = te_pa_pje_org_begun_value }
+			save_scope_value_as = { name = te_pa_pje_ext_now value = te_pa_pje_org_ext_value }
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_pje_olaw_$N$ value = scope:te_pa_pje_law_now }
+				te_pa_pje_copy = { N = $N$ }
+			}
+		}
+	}
+}
+te_pa_pje_copy = {
+	set_variable = { name = te_pa_pje_left_$N$ value = scope:te_pa_pje_left_now }
+	set_variable = { name = te_pa_pje_begun_$N$ value = scope:te_pa_pje_begun_now }
+	set_variable = { name = te_pa_pje_ext_$N$ value = scope:te_pa_pje_ext_now }
+}
+
+# Country scope: slot N's variables go (a new pledge's start, and the entry's every outcome).
+te_pa_pje_clear = {
+	te_pa_drop = { VAR = te_pa_pje_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_kind_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_flaw_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_olaw_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_left_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_begun_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_ext_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_end_$N$ }
+}
+
+# Country scope, the entry's outcomes: the slot cleared, and held a few weeks before another pledge takes it.
+te_pa_pje_close = {
+	hidden_effect = {
+		te_pa_pje_clear = { N = $N$ }
+		set_variable = { name = te_pa_pje_cool_$N$ value = 1 days = 20 }
+	}
+}
+
+# A firm's (KIND 1) or an organization's (KIND 2) scope, scope:te_pa_home its country, from the pledge's own month as
+# it is kept (HOW 1) or broken (HOW 2): the slot tracking it is marked, for its entry's outcome.
+te_pa_pje_end = {
+	save_scope_as = te_pa_pje_who
+	scope:te_pa_home = {
+		if = {
+			limit = { te_pa_pje_holds = { N = 1 KIND = $KIND$ } }
+			set_variable = { name = te_pa_pje_end_1 value = $HOW$ }
+		}
+		else_if = {
+			limit = { te_pa_pje_holds = { N = 2 KIND = $KIND$ } }
+			set_variable = { name = te_pa_pje_end_2 value = $HOW$ }
+		}
+		else_if = {
+			limit = { te_pa_pje_holds = { N = 3 KIND = $KIND$ } }
+			set_variable = { name = te_pa_pje_end_3 value = $HOW$ }
+		}
+	}
+}
+
+# Country scope, the extension button's (te_pa_pje_extend_<N>): the deadline moves on by te_pa_pl_ext_months (vanilla's
+# three years), once a pledge, and the Favor the pledge pays when kept is halved (vanilla halves an interest group's
+# reward for a petition met late). The reminder before the deadline is armed again.
+te_pa_pje_extend = {
+	custom_tooltip = te_pa_pje_extend_tt
+	hidden_effect = {
+		save_scope_as = te_pa_home
+		var:te_pa_pje_$N$ ?= {
+			if = {
+				limit = { scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 1 } }
+				if = {
+					limit = { has_variable = te_pa_pl_until }
+					change_variable = { name = te_pa_pl_until add = te_pa_pl_ext_months }
+				}
+				if = {
+					limit = { has_variable = te_pa_fv_pl_pts }
+					change_variable = { name = te_pa_fv_pl_pts multiply = te_pa_pl_ext_fv_mult }
+				}
+				te_pa_drop = { VAR = te_pa_pl_reminded }
+				set_variable = { name = te_pa_pl_ext value = 1 }
+			}
+			else_if = {
+				limit = { scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 2 } }
+				te_pa_org_pl_extend = yes
+			}
+			te_pa_row_sync = yes
+		}
+		set_variable = { name = te_pa_pje_ext_$N$ value = 1 }
+		if = {
+			limit = { has_variable = te_pa_pje_left_$N$ }
+			change_variable = { name = te_pa_pje_left_$N$ add = te_pa_pl_ext_months }
+		}
+	}
+}

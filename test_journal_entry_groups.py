@@ -74,7 +74,10 @@ RIGHTS_ENTRIES = frozenset({
 })
 # The mod's own entries that stay in a vanilla group: The Gathering Storm, State Collapse and Create New Religion,
 # and the Map Room, which is contextless and listed in no journal.
-OUTSIDE = frozenset({"je_world_war", "je_state_collapse", "je_create_new_religion", "je_te_map_room"})
+# The Private Actors' law pledges (je_te_pa_pledge_<N>) sit with vanilla's own promises of a law, in Internal Affairs
+# (je_government_petition and the negotiation's), as the owner asked them tracked "via the same mechanism".
+OUTSIDE = frozenset({"je_world_war", "je_state_collapse", "je_create_new_religion", "je_te_map_room",
+                     "je_te_pa_pledge_1", "je_te_pa_pledge_2", "je_te_pa_pledge_3"})
 
 
 def merge_entries() -> frozenset[str]:
@@ -175,7 +178,7 @@ class JournalEntryGroupTest(unittest.TestCase):
 
     def test_counts(self):
         self.assertEqual(len(SYSTEM_ENTRIES | merge_entries()), len(SYSTEM_ENTRIES) + len(cfg.MERGES))
-        self.assertEqual((len(SYSTEM_ENTRIES), len(RIGHTS_ENTRIES), len(OUTSIDE)), (21, 6, 4))
+        self.assertEqual((len(SYSTEM_ENTRIES), len(RIGHTS_ENTRIES), len(OUTSIDE)), (21, 6, 7))
 
 
 if __name__ == "__main__":

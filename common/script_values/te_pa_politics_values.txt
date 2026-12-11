@@ -1100,14 +1100,20 @@ te_pa_pt_side_conn = 20
 te_pa_pt_side_per = 5
 # A record whose answer is this many months past due and whose move has gone (a lapse) is cleared.
 te_pa_pt_grace = 2
-# The pledge (Take it up): a law begun within two years, a tariff kept five years; the firm's free speed at most
-# once this often; its backing at the next election waited for at most this long; a player's reminder this long
-# before a law's deadline.
-te_pa_pl_law_months = 24
+# The pledge (Take it up): a law in force within five years, on every actor's rule (te_pa_law_pledge_broken; the owner, 2026-12-11: "substantially longer", vanilla as the
+# template: an interest group's petition, je_government_petition, gives five years), a tariff kept five years; the
+# firm's free speed at most once this often; its backing at the next election waited for at most this long; a player's
+# reminder this long before a law's deadline.
+te_pa_pl_law_months = 60
 te_pa_pl_tariff_months = 60
 te_pa_pl_speed_months = 12
 te_pa_pl_back_months = 60
 te_pa_pl_due_months = 6
+# The extension a law pledge's journal entry offers once (te_pa_pje_extend; vanilla's negotiation_extension_button,
+# 1,095 days): the deadline moves on this many months, and the Favor the pledge pays when kept is multiplied by this
+# (vanilla halves an interest group's reward for a petition met after an extension).
+te_pa_pl_ext_months = 36
+te_pa_pl_ext_fv_mult = 0.5
 # The highest import tariff level (max tariffs).
 te_pa_tariff_top = 3
 
@@ -1520,3 +1526,10 @@ te_pa_pol_pt_amt_against_1 = { value = 0 if = { limit = { has_variable = te_pa_p
 te_pa_pol_pt_amt_against_2 = { value = 0 if = { limit = { has_variable = te_pa_pt_amt_against_2 } value = var:te_pa_pt_amt_against_2 } }
 te_pa_pol_pt_amt_against_3 = { value = 0 if = { limit = { has_variable = te_pa_pt_amt_against_3 } value = var:te_pa_pt_amt_against_3 } }
 te_pa_pol_pt_months_value = { value = te_pa_v_move_months }
+
+# The law pledges' journal entries (te_pa_pledge_je_effects.txt): 1 or 0, read in a firm's or an organization's scope
+# for its slot's copy.
+te_pa_pje_firm_begun_value = { value = 0 if = { limit = { has_variable = te_pa_pl_begun } value = 1 } }
+te_pa_pje_firm_ext_value = { value = 0 if = { limit = { has_variable = te_pa_pl_ext } value = 1 } }
+te_pa_pje_org_begun_value = { value = 0 if = { limit = { te_pa_org_pl_enacting = yes } value = 1 } }
+te_pa_pje_org_ext_value = { value = 0 if = { limit = { has_variable = te_pa_org_pl_ext } value = 1 } }

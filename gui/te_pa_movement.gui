@@ -65,20 +65,22 @@ types te_pa_movement_types
 	### (two lines at most), its condition over its dues (the year's to its
 	### last turn; the reading behind both on the cell's hover), the four
 	### currencies as short bars, and the arrow to its page in the window.
-	### Icon 28, 4, name 146, 4, condition 134, 4, bars 40, 96 (the slot a
-	### firm's holdings and petition mark take with their gaps, which a
-	### movement actor fills when it has holdings), arrow 24: 480. The
-	### condition cell is 134; every movement's name wraps in two lines at 146.
+	### Icon 28, 4, name 146, 4, condition 116, 4, bars 40, 4, chips 88, 2,
+	### petition mark 18, 2, arrow 24: 480 (the mark, while its organization's
+	### petition is under way, sits where the firm's row has its own, at 436).
+	### Every movement's name wraps in two lines at 146.
 	### An organization's row (A2b, play-test item 468; the owner, 2026-12-02:
 	### "We can reformat if you think it'll look better"): its own name over up
 	### to two lines in the name's cell, without the country's adjective (the
 	### list is the country's; the full name and its movement are on the
 	### hover, the movement on the icon's); its stage over its militancy in
 	### the condition's cell, where "In the Uprising" (103.2 in the game's
-	### EBGaramond-Medium at 17) and "Underground" in bold (97.6) fit the 134
+	### EBGaramond-Medium at 17) and "Underground" in bold (97.6) fit the 116
 	### that the slot's 88 did not; and in the slot its chips, wrapped a word
 	### a line ("Recognized," is 82.0), or else its movement's condition, whose
-	### hover gives the dues. The bars stay at 320, in the firms' column.
+	### hover gives the dues. The bars sit at 302, 18 left of the firms' column at 320:
+	### the mark needs its 18 and the chips their 88 (Show outstanding
+	### petitions, 2026-12-11).
 	type te_pa_ma_row = widget {
 		size = { 480 44 }
 
@@ -144,7 +146,7 @@ types te_pa_movement_types
 		widget = {
 			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
 			position = { 182 0 }
-			size = { 134 44 }
+			size = { 116 44 }
 			tooltip = "te_pa_ma_row_cond_tt"
 
 			flowcontainer = {
@@ -154,7 +156,7 @@ types te_pa_movement_types
 
 				textbox = {
 					autoresize = yes
-					max_width = 134
+					max_width = 116
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
@@ -162,7 +164,7 @@ types te_pa_movement_types
 				textbox = {
 					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
 					autoresize = yes
-					max_width = 134
+					max_width = 116
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					default_format = "#lore"
@@ -183,7 +185,7 @@ types te_pa_movement_types
 
 			textbox = {
 				autoresize = yes
-				max_width = 134
+				max_width = 116
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
@@ -192,7 +194,7 @@ types te_pa_movement_types
 			}
 			textbox = {
 				autoresize = yes
-				max_width = 134
+				max_width = 116
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
@@ -201,7 +203,7 @@ types te_pa_movement_types
 			}
 		}
 		widget = {
-			position = { 320 0 }
+			position = { 302 0 }
 			size = { 40 44 }
 
 			flowcontainer = {
@@ -253,7 +255,7 @@ types te_pa_movement_types
 		### hover gives the dues (its page gives them too).
 		widget = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
-			position = { 364 0 }
+			position = { 346 0 }
 			size = { 88 44 }
 
 			textbox = {
@@ -277,6 +279,25 @@ types te_pa_movement_types
 				using = te_pa_fontsize_row
 				tooltip = "te_pa_ma_row_cond_tt"
 				text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
+			}
+		}
+		### The petition mark, while this organization's petition is under
+		### way: the country's move read live (te_pa_move_org against the
+		### row's movement, by name, the window's focus key), never the row's
+		### copy, as the firm's row reads te_pa_move_firm. The outer test
+		### first, so a country with no organization's petition reads no
+		### movement.
+		widget = {
+			position = { 436 0 }
+			size = { 18 44 }
+			visible = "[Country.MakeScope.Var('te_pa_move_org').IsSet]"
+
+			icon = {
+				visible = "[EqualTo_string( Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+				size = { 18 18 }
+				parentanchor = center
+				texture = "gfx/interface/icons/private_actors_icons/petition.dds"
+				tooltip = "te_pa_ma_row_petition_tt"
 			}
 		}
 		### The arrow to its page in the window, under the own-country guard
@@ -363,9 +384,11 @@ types te_pa_movement_types
 
 	### A movement actor in the window's list, as te_pa_actor_switch_row is a
 	### firm: its icon and its name on a button, greyed for the one shown; its
-	### hover gives the name whole. 212: 4 + 28 + 4 + 172 + 4 (no petition
-	### mark: a movement actor makes no petition yet). The name wraps and the
-	### row grows to it, as the firm's does.
+	### hover gives the name whole, and the petition mark while its
+	### organization's petition is under way (te_pa_move_org, read live by
+	### name, as the firm's row reads te_pa_move_firm). 212: 4 + 28 + 4 + 150
+	### + 4 + 18 + 4, the firm's row's grid. The name wraps and the row grows
+	### to it, as the firm's does.
 	type te_pa_ma_switch_row = button {
 		using = clean_button
 		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting ) )]"
@@ -393,10 +416,24 @@ types te_pa_movement_types
 				autoresize = yes
 				multiline = yes
 				elide = right
-				maximumsize = { 172 -1 }
+				maximumsize = { 150 -1 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+			widget = {
+				position = { 190 0 }
+				size = { 18 18 }
+				parentanchor = left|vcenter
+				visible = "[Country.MakeScope.Var('te_pa_move_org').IsSet]"
+
+				icon = {
+					visible = "[EqualTo_string( Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+					size = { 18 18 }
+					parentanchor = center
+					texture = "gfx/interface/icons/private_actors_icons/petition.dds"
+					tooltip = "te_pa_ma_aw_petition_mark_tt"
+				}
 			}
 		}
 	}
