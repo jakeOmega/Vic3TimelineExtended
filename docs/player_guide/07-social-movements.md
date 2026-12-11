@@ -620,7 +620,9 @@ Society, the French Feminist League. Its armed wing is a Defense Corps.
 It pursues Its Demand, Recognition, Growth and Resistance. While Moderate it
 petitions, campaigns and rallies, as a Union does. Every league but the
 minority rights one opens locals as a Union does, and you can ask it for one
-with Open a Local Here; its Hold Back request is Suspend the Campaign.
+with Open a Local Here. The state's card has a line for each organization you
+can ask, so with several leagues you choose which one opens the local. Its Hold
+Back request is Suspend the Campaign.
 
 | Act | Stage | Does |
 |---|---|---|

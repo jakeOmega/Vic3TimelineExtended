@@ -6144,7 +6144,17 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
 
-### Actor modifiers off the state's modifier icons (items 1118 to 1123; 2026-12-11)
+### Open a Local Here, one line an organization (2026-12-11)
+
+1118. **Two leagues.** In a country with a Union and two Reform leagues (or two leagues), the state card of one of
+      your states shows an Open a Local Here line for each, with its movement's icon and "Our <organization>", the
+      movement's name on the name's hover. Click the second league's line: that league's Favor drops by the price its
+      hover named and its local opens there; the other organizations' Favor is untouched.
+1119. **Greyed per line.** With one league Underground and the other Moderate, only the Underground league's line
+      greys, with "Moderate or Militant and lawful" unmet; a country with no Union and no league that opens locals
+      shows no line and no gap at the card's foot. `error.log` names no `te_pa_lc_rq` or `te_state_pa_lc` line.
+
+### Actor modifiers off the state's modifier icons (items 1120 to 1125; 2026-12-11)
 
 The owner, 2026-12-11: the regional blocs' and the private actors' state modifiers are shown in the state's panels, so
 the state's modifier icons should leave them out. Both icon rows in `states_panel.gui` now hide an organization's local
@@ -6154,20 +6164,20 @@ works) and the eight bloc and Regional Diversity modifiers, which a new Regional
 `Localize(Concatenate('te_pa_mn_<family>_', ToString_int32(...)))`: `ToString_int32` is new to the mod, and if it
 doesn't render the number the holding simply stays among the icons (no log line expected).
 
-1118. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
+1120. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
       town (or a foreign firm's concession), the modifier icons over the state's picture and the condensed view's box
       no longer show it, while the Firms card at the foot of the Overview lists it; hovering the state's education
       access or throughput still names it. A trading post on a colony state and a firm's relief works likewise.
-1119. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
+1121. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
       icons and the state card's local line shows it.
-1120. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
+1122. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
       tile in the right column: "In the New York Bloc" (or its anchor's), then the bloc modifiers the state carries
       (Development Board, State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Revenue Clawback, Member
       Relief), each with its icon and its own hover; none of them is among the icons. A state of high divergence in no
       bloc shows the tile with "In no bloc" and its outlier modifier.
-1121. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
+1123. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
       an organization's strike or sabotage mark (te_pa_org_*, which no card lists and which keep their time left),
       strikebreaking (te_pa_strikebreak).
-1122. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
+1124. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
       `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
-1123. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
+1125. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
