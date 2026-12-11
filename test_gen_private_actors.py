@@ -1707,7 +1707,11 @@ class AuditsTest(unittest.TestCase):
               "common/scripted_effects/te_rb_effects.txt",
               # (slice c3a) a bloc's grant kind's gate (te_rb_is_bloc) and the buttons that set its grants' months
               "common/scripted_triggers/te_rb_triggers.txt",
-              "common/scripted_guis/te_rb_sguis.txt")
+              "common/scripted_guis/te_rb_sguis.txt",
+              # The policy-stance table: each POLICY_STANCES row's in-force trigger (te_pa_gen_ps_on_<id>), the climate
+              # policies' first, and the Favor values its yearly step reads beside (te_pa_favor_values.txt)
+              "common/scripted_triggers/global_warming_triggers.txt",
+              "common/script_values/te_pa_favor_values.txt")
 
     @classmethod
     def setUpClass(cls):

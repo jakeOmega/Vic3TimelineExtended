@@ -35,6 +35,9 @@ te_pa_gen_post_colony_growth = 0.25
 te_pa_gen_concession_pull = 2000
 te_pa_gen_camp_mv_cap_for = 0.25
 te_pa_gen_camp_mv_cap_against = 0.1
+te_pa_gen_ps_fv_per_point = 0.25
+te_pa_gen_ps_griev_per_point = 0.05
+te_pa_gen_ps_points_cap = 4
 
 
 # The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,
@@ -39695,3 +39698,249 @@ te_pa_gen_pvr_upk_rcv_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv
 te_pa_gen_pvr_upk_rcv_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_rcv_auth } }
 te_pa_gen_pvr_base_rcv_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rcv_up_bur } }
 te_pa_gen_pvr_base_rcv_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_rcv_up_auth } }
+
+# The policy-stance table (private_actors_config.POLICY_STANCES). An actor's scope. te_pa_gen_ps_s_<id>: its
+# stance on the policy, -2 to +2, whether or not the policy is in force (the AI and later readers);
+# te_pa_gen_ps_<id>: the same while the policy is in force at home, else 0. The totals: the points for
+# (te_pa_gen_ps_for) and against (te_pa_gen_ps_against), each at most 4, how many policies in force it takes a
+# side on (te_pa_gen_ps_n), and what they make a year (te_pa_gen_ps_fv_value Favor, read by te_pa_fv_turn
+# while Favor is under its resting level; te_pa_gen_ps_griev_value Grievance).
+
+# carbon_tax (global_warming): A levy on coal and oil: the movement's first ask, and a direct cost to fossil
+# firms' output.
+te_pa_gen_ps_s_carbon_tax = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -2 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_carbon_tax = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_carbon_tax = yes } add = te_pa_gen_ps_s_carbon_tax }
+}
+
+# renewable_investment (global_warming): Public money for clean power: welcome, but it taxes no polluter.
+te_pa_gen_ps_s_renewable_investment = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_renewable_investment = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_renewable_investment = yes } add = te_pa_gen_ps_s_renewable_investment }
+}
+
+# emission_standards (global_warming): Binding limits on industry: what the movement campaigns for; a
+# compliance cost to fossil firms.
+te_pa_gen_ps_s_emission_standards = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_emission_standards = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_emission_standards = yes } add = te_pa_gen_ps_s_emission_standards }
+}
+
+# climate_adaptation (global_warming): Resilience spending: sensible, but it treats the symptom.
+te_pa_gen_ps_s_climate_adaptation = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_climate_adaptation = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_climate_adaptation = yes } add = te_pa_gen_ps_s_climate_adaptation }
+}
+
+# reforestation (global_warming): Replanting forests: a conservation cause as old as the movement.
+te_pa_gen_ps_s_reforestation = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_reforestation = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_reforestation = yes } add = te_pa_gen_ps_s_reforestation }
+}
+
+# public_transit (global_warming): Fewer cars, cleaner cities: welcome, a modest step.
+te_pa_gen_ps_s_public_transit = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_public_transit = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_public_transit = yes } add = te_pa_gen_ps_s_public_transit }
+}
+
+# fossil_fuel_divestment (global_warming): Capital forced out of coal and oil: the movement's campaign, and
+# fossil firms' financing cut.
+te_pa_gen_ps_s_fossil_fuel_divestment = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -2 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_fossil_fuel_divestment = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_fossil_fuel_divestment = yes } add = te_pa_gen_ps_s_fossil_fuel_divestment }
+}
+
+# green_building_codes (global_warming): Efficient new buildings: welcome, a modest step.
+te_pa_gen_ps_s_green_building_codes = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_green_building_codes = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_green_building_codes = yes } add = te_pa_gen_ps_s_green_building_codes }
+}
+
+# carbon_removal (global_warming): Pulling carbon from the air: welcome, though no substitute for cutting it.
+te_pa_gen_ps_s_carbon_removal = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_carbon_removal = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_carbon_removal = yes } add = te_pa_gen_ps_s_carbon_removal }
+}
+
+# fossil_fuel_tariffs (global_warming): Dearer coal and oil across the market: the movement approves; fossil
+# firms lose trade.
+te_pa_gen_ps_s_fossil_fuel_tariffs = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_fossil_fuel_tariffs = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_fossil_fuel_tariffs = yes } add = te_pa_gen_ps_s_fossil_fuel_tariffs }
+}
+
+# aerosol_injection (global_warming): Geoengineering that masks warming while emissions go on: the movement
+# calls it a license to pollute.
+te_pa_gen_ps_s_aerosol_injection = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = -2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_aerosol_injection = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_aerosol_injection = yes } add = te_pa_gen_ps_s_aerosol_injection }
+}
+
+te_pa_gen_ps_for = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_carbon_tax > 0 } add = te_pa_gen_ps_carbon_tax }
+	if = { limit = { te_pa_gen_ps_renewable_investment > 0 } add = te_pa_gen_ps_renewable_investment }
+	if = { limit = { te_pa_gen_ps_emission_standards > 0 } add = te_pa_gen_ps_emission_standards }
+	if = { limit = { te_pa_gen_ps_climate_adaptation > 0 } add = te_pa_gen_ps_climate_adaptation }
+	if = { limit = { te_pa_gen_ps_reforestation > 0 } add = te_pa_gen_ps_reforestation }
+	if = { limit = { te_pa_gen_ps_public_transit > 0 } add = te_pa_gen_ps_public_transit }
+	if = { limit = { te_pa_gen_ps_fossil_fuel_divestment > 0 } add = te_pa_gen_ps_fossil_fuel_divestment }
+	if = { limit = { te_pa_gen_ps_green_building_codes > 0 } add = te_pa_gen_ps_green_building_codes }
+	if = { limit = { te_pa_gen_ps_carbon_removal > 0 } add = te_pa_gen_ps_carbon_removal }
+	if = { limit = { te_pa_gen_ps_fossil_fuel_tariffs > 0 } add = te_pa_gen_ps_fossil_fuel_tariffs }
+	if = { limit = { te_pa_gen_ps_aerosol_injection > 0 } add = te_pa_gen_ps_aerosol_injection }
+	max = 4
+}
+te_pa_gen_ps_against = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_carbon_tax < 0 } subtract = te_pa_gen_ps_carbon_tax }
+	if = { limit = { te_pa_gen_ps_renewable_investment < 0 } subtract = te_pa_gen_ps_renewable_investment }
+	if = { limit = { te_pa_gen_ps_emission_standards < 0 } subtract = te_pa_gen_ps_emission_standards }
+	if = { limit = { te_pa_gen_ps_climate_adaptation < 0 } subtract = te_pa_gen_ps_climate_adaptation }
+	if = { limit = { te_pa_gen_ps_reforestation < 0 } subtract = te_pa_gen_ps_reforestation }
+	if = { limit = { te_pa_gen_ps_public_transit < 0 } subtract = te_pa_gen_ps_public_transit }
+	if = { limit = { te_pa_gen_ps_fossil_fuel_divestment < 0 } subtract = te_pa_gen_ps_fossil_fuel_divestment }
+	if = { limit = { te_pa_gen_ps_green_building_codes < 0 } subtract = te_pa_gen_ps_green_building_codes }
+	if = { limit = { te_pa_gen_ps_carbon_removal < 0 } subtract = te_pa_gen_ps_carbon_removal }
+	if = { limit = { te_pa_gen_ps_fossil_fuel_tariffs < 0 } subtract = te_pa_gen_ps_fossil_fuel_tariffs }
+	if = { limit = { te_pa_gen_ps_aerosol_injection < 0 } subtract = te_pa_gen_ps_aerosol_injection }
+	max = 4
+}
+te_pa_gen_ps_n = {
+	value = 0
+	if = { limit = { OR = { te_pa_gen_ps_carbon_tax > 0 te_pa_gen_ps_carbon_tax < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_renewable_investment > 0 te_pa_gen_ps_renewable_investment < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_emission_standards > 0 te_pa_gen_ps_emission_standards < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_climate_adaptation > 0 te_pa_gen_ps_climate_adaptation < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_reforestation > 0 te_pa_gen_ps_reforestation < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_public_transit > 0 te_pa_gen_ps_public_transit < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_fossil_fuel_divestment > 0 te_pa_gen_ps_fossil_fuel_divestment < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_green_building_codes > 0 te_pa_gen_ps_green_building_codes < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_carbon_removal > 0 te_pa_gen_ps_carbon_removal < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_fossil_fuel_tariffs > 0 te_pa_gen_ps_fossil_fuel_tariffs < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_aerosol_injection > 0 te_pa_gen_ps_aerosol_injection < 0 } } add = 1 }
+}
+te_pa_gen_ps_fv_value = {
+	value = te_pa_gen_ps_for
+	multiply = te_pa_gen_ps_fv_per_point
+}
+te_pa_gen_ps_griev_value = {
+	value = te_pa_gen_ps_against
+	multiply = te_pa_gen_ps_griev_per_point
+}

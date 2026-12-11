@@ -1,0 +1,141 @@
+"""Private Actors: the policy-stance table (private_actors_config.POLICY_STANCES; docs/systems/mod_systems/
+private_actors.md § The policy-stance table; the systems-integration scoping's shared piece 1, the owner, 2026-12-11).
+
+Each row is a government policy outside the laws (the climate policies first) and a stance of -2 to +2 for each kind
+of actor it touches. gen_private_actors writes the stance values, the in-force triggers, the row's fields, the page
+hover's lines and the system side's line. What is pinned here:
+
+- every row names a scripted trigger that exists, a loc key that exists, and has its system-side line spliced into
+  every hover it lists (the rule for every hook: the link shows from both ends);
+- the generated script holds one stance, one in-force trigger and one row field a row, every kind gate tested first;
+- the yearly step sits in te_pa_fv_turn (every kind's turn) and the row copy beside te_pa_gen_pv_row_copy at every
+  site, so firms, organizations and container actors all read and show it;
+- each of the three actor pages draws the Policies line, and the numbers it states come from the config.
+
+Run: .venv/bin/python -m pytest test_pa_policy_stances.py -q
+"""
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+
+import private_actors_config as cfg  # noqa: E402
+
+LOC_DIR = ROOT / "localization" / "english"
+LOC_LINE = re.compile(r'^ ([\w.]+):\d* "(.*)"', re.M)
+
+
+def read(relative: str) -> str:
+    return (ROOT / relative).read_text(encoding="utf-8-sig")
+
+
+def loc() -> dict:
+    out = {}
+    for path in LOC_DIR.glob("*.yml"):
+        for key, value in LOC_LINE.findall(path.read_text(encoding="utf-8-sig")):
+            out[key] = value
+    return out
+
+
+def scripted_triggers() -> set:
+    names = set()
+    for path in (ROOT / "common" / "scripted_triggers").glob("*.txt"):
+        names.update(re.findall(r"^(\w+)\s*=\s*\{", path.read_text(encoding="utf-8-sig"), re.M))
+    return names
+
+
+class TableTest(unittest.TestCase):
+    def test_rows_are_well_formed(self):
+        import gen_private_actors as gen
+        rows = gen.ps_rows()
+        self.assertTrue(rows)
+        self.assertEqual(len({r.id for r in rows}), len(rows))
+
+    def test_active_triggers_exist(self):
+        names = scripted_triggers()
+        for row in cfg.POLICY_STANCES:
+            trigger = row.active.split("=")[0].strip()
+            self.assertIn(trigger, names, f"{row.id}: {trigger} is no scripted trigger")
+
+    def test_names_and_splices(self):
+        keys = loc()
+        for row in cfg.POLICY_STANCES:
+            self.assertIn(row.name, keys, f"{row.id}: no loc key {row.name}")
+            self.assertTrue(row.splices, f"{row.id}: no system-side hover lists its line")
+            for key in row.splices:
+                self.assertIn(key, keys, f"{row.id}: no loc key {key}")
+                self.assertIn(f"$te_pa_gen_ps_sys_{row.id}$", keys[key],
+                              f"{key} does not splice the actors' line for {row.id}")
+            self.assertIn(f"te_pa_gen_ps_sys_{row.id}", keys)
+            self.assertIn(f"te_pa_gen_ps_line_{row.id}", keys)
+            self.assertIn(f"'te_pa_gen_ps_line_{row.id}'", keys["te_pa_gen_ps_lines"])
+
+
+class GeneratedTest(unittest.TestCase):
+    def test_one_of_each_a_row(self):
+        values = read("common/script_values/te_pa_gen_values.txt")
+        triggers = read("common/scripted_triggers/te_pa_gen_triggers.txt")
+        effects = read("common/scripted_effects/te_pa_gen_effects.txt")
+        for row in cfg.POLICY_STANCES:
+            self.assertEqual(values.count(f"\nte_pa_gen_ps_s_{row.id} = {{"), 1, row.id)
+            self.assertEqual(values.count(f"\nte_pa_gen_ps_{row.id} = {{"), 1, row.id)
+            self.assertEqual(triggers.count(f"\nte_pa_gen_ps_on_{row.id} = {{"), 1, row.id)
+            self.assertIn(f"name = te_pa_r_ps_{row.id} value = scope:te_pa_r_ps_{row.id}_now", effects)
+
+    def test_in_force_reads_the_home_country_by_kind(self):
+        triggers = read("common/scripted_triggers/te_pa_gen_triggers.txt")
+        for row in cfg.POLICY_STANCES:
+            body = triggers.split(f"\nte_pa_gen_ps_on_{row.id} = {{", 1)[1].split("\n}", 1)[0]
+            # a container actor has no owner link: its parent is its country
+            self.assertIn(f"limit = {{ te_pa_is_ca = yes }} parent ?= {{ {row.active} }}", body)
+            self.assertIn(f"trigger_else = {{ owner ?= {{ {row.active} }} }}", body)
+
+    def test_totals_are_capped(self):
+        values = read("common/script_values/te_pa_gen_values.txt")
+        cap = cfg.NUMBERS["ps_points_cap"]
+        for name in ("te_pa_gen_ps_for", "te_pa_gen_ps_against"):
+            body = values.split(f"\n{name} = {{", 1)[1].split("\n}", 1)[0]
+            self.assertIn(f"max = {cap}", body)
+
+
+class WiringTest(unittest.TestCase):
+    def test_yearly_step_in_the_shared_favor_turn(self):
+        text = read("common/scripted_effects/te_pa_favor_effects.txt")
+        body = text.split("\nte_pa_fv_turn = {", 1)[1].split("\n}", 1)[0]
+        self.assertIn("te_pa_pv_griev_add = { BY = te_pa_gen_ps_griev_value }", body)
+        self.assertIn("te_pa_favor_set = { BY = te_pa_ps_fv_by WHY = earned }", body)
+        # the support's Favor is quiet, like Favored's point: it does not restart the fade's grace
+        step = body.split("te_pa_gen_ps_fv_value > 0", 1)[1].split("remove_variable = te_pa_fv_quiet", 1)[0]
+        self.assertIn("set_variable = { name = te_pa_fv_quiet value = 1 }", step)
+
+    def test_row_copy_beside_every_grants_copy(self):
+        for relative in ("common/scripted_effects/te_pa_core_effects.txt",
+                         "common/scripted_effects/te_pa_ca_effects.txt"):
+            text = read(relative)
+            self.assertEqual(text.count("te_pa_gen_pv_row_copy = yes"), text.count("te_pa_gen_ps_row_copy = yes"),
+                             relative)
+        total = sum(read(r).count("te_pa_gen_ps_row_copy = yes")
+                    for r in ("common/scripted_effects/te_pa_core_effects.txt",
+                              "common/scripted_effects/te_pa_ca_effects.txt"))
+        self.assertEqual(total, 3, "the firm's, the organization's and the container actor's rows")
+
+    def test_each_actor_page_draws_the_line(self):
+        for relative in ("gui/te_pa_window.gui", "gui/te_pa_movement.gui", "gui/te_pa_ca.gui"):
+            text = read(relative)
+            self.assertIn('text = "te_pa_ps_line"', text, relative)
+            self.assertIn('tooltip = "te_pa_ps_line_tt"', text, relative)
+
+    def test_hover_reads_the_numbers(self):
+        keys = loc()
+        tt = keys["te_pa_ps_line_tt"]
+        for name in ("te_pa_gen_ps_griev_per_point", "te_pa_gen_ps_fv_per_point", "te_pa_gen_ps_points_cap"):
+            self.assertIn(f"ScriptValue('{name}')", tt)
+        self.assertIn("$te_pa_gen_ps_lines$", tt)
+
+
+if __name__ == "__main__":
+    unittest.main()

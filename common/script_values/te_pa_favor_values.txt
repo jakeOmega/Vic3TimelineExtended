@@ -1028,3 +1028,12 @@ te_pa_fw_firms_n = {
 		add = 1
 	}
 }
+
+# An actor's scope, the turn (te_pa_fv_turn): the Favor its support for the policies in force earns this year
+# (te_pa_gen_ps_fv_value, the policy-stance table), at most the gap to its resting level.
+te_pa_ps_fv_by = {
+	value = te_pa_fv_rest_value
+	subtract = te_pa_v_fv
+	min = 0
+	max = te_pa_gen_ps_fv_value
+}

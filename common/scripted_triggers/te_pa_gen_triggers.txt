@@ -13136,3 +13136,51 @@ te_pa_gen_pv_holds_any = {
 		has_variable = te_pa_pv_rcv
 	}
 }
+
+# The policy-stance table (private_actors_config.POLICY_STANCES). An actor's scope: the policy is in force in
+# its home country, a container actor's parent and a firm's or an organization's owner (a container has no
+# owner link).
+te_pa_gen_ps_on_carbon_tax = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_carbon_tax_active = yes } }
+	trigger_else = { owner ?= { gw_policy_carbon_tax_active = yes } }
+}
+te_pa_gen_ps_on_renewable_investment = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_renewable_investment_active = yes } }
+	trigger_else = { owner ?= { gw_policy_renewable_investment_active = yes } }
+}
+te_pa_gen_ps_on_emission_standards = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_emission_standards_active = yes } }
+	trigger_else = { owner ?= { gw_policy_emission_standards_active = yes } }
+}
+te_pa_gen_ps_on_climate_adaptation = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_climate_adaptation_active = yes } }
+	trigger_else = { owner ?= { gw_policy_climate_adaptation_active = yes } }
+}
+te_pa_gen_ps_on_reforestation = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_reforestation_active = yes } }
+	trigger_else = { owner ?= { gw_policy_reforestation_active = yes } }
+}
+te_pa_gen_ps_on_public_transit = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_public_transit_active = yes } }
+	trigger_else = { owner ?= { gw_policy_public_transit_active = yes } }
+}
+te_pa_gen_ps_on_fossil_fuel_divestment = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_fossil_fuel_divestment_active = yes } }
+	trigger_else = { owner ?= { gw_policy_fossil_fuel_divestment_active = yes } }
+}
+te_pa_gen_ps_on_green_building_codes = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_green_building_codes_active = yes } }
+	trigger_else = { owner ?= { gw_policy_green_building_codes_active = yes } }
+}
+te_pa_gen_ps_on_carbon_removal = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_carbon_removal_active = yes } }
+	trigger_else = { owner ?= { gw_policy_carbon_removal_active = yes } }
+}
+te_pa_gen_ps_on_fossil_fuel_tariffs = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_runs_fossil_fuel_tariffs = yes } }
+	trigger_else = { owner ?= { gw_runs_fossil_fuel_tariffs = yes } }
+}
+te_pa_gen_ps_on_aerosol_injection = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_aerosol_injection_active = yes } }
+	trigger_else = { owner ?= { gw_policy_aerosol_injection_active = yes } }
+}
