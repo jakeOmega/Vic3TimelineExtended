@@ -83,6 +83,8 @@ concept_solar_colonization = {}
 # Space Race panel terms (gui/journal_entry_widgets/space_race_widget.gui)
 concept_sr_approach = {}
 concept_sr_funding = {}
+# One step of the program's funding (#2459: the levels' cost and pace, once spelled out in the approach, funding and help texts).
+concept_sr_funding_level = {}
 concept_sr_setback_risk = {}
 concept_sr_estimate = {}
 # Solar colonization's terms (the colony sections of space_race_widget.gui),
@@ -111,6 +113,8 @@ concept_sr_launch_window = {}
 # it and the window hovers link.
 concept_sr_propellant_depots = {}
 concept_sr_module = {}
+# The people who run a module (#2459: moved out of the module concept; the autonomy build text links it).
+concept_sr_crew = {}
 # The colonies an Orbital Yard builds modules for: its world, and a giant planet's
 # moons (the owner, 2026-11-25; gen_solar_sites.yard_mates).
 concept_sr_yard_reach = {}
@@ -124,6 +128,8 @@ concept_sr_free_colony = {}
 concept_sr_blockade = {}
 concept_sr_integrity = {}
 concept_sr_marines = {}
+# The marines landed at a colony to meet its demand for self-government (#2459: moved out of the marines concept).
+concept_sr_garrison = {}
 # Our people on the Moon or on Mars, at our colonies there that no one occupies
 # (sr_world_people_<moon|mars>): what marines on a shared world hold together. The
 # owner, 2026-12-04: a concept so the label "Our Lunar Population" needs no
@@ -260,6 +266,10 @@ concept_power_grid = {
 }
 # An unused share of a basin (seabed claims spec § 1).
 concept_seabed_claim = {
+	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
+}
+# How a country's claim to a basin is counted when the pools are divided (#2459: moved out of the licence concept).
+concept_seabed_claim_weight = {
 	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
 }
 # How the seabed pools are divided: Open, Regulated or Scramble (te_seabed_widgets.gui's Regime cell).
