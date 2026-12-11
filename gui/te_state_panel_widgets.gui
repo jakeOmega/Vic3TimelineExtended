@@ -1194,7 +1194,7 @@ types te_state_panel_widget_types
 	### on request, te_pa_hreq_effects.txt) also on a foreign state where our
 	### home holds a legal basis for some firm (te_pa_hr_section_shown).
 	type te_state_pa_card = flowcontainer {
-		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), Or( GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) ) ) ) )]"
+		visible = "[And( GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( State.GetOwner.MakeScope ).End ), Or( Not( IsDataModelEmpty( State.MakeScope.GetList('te_pa_st_cards') ) ), And( Not( GetMetaPlayer.IsObserver ), Or( GetScriptedGui('te_pa_fv_inv_list_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fv_inv_st', State.MakeScope ).AddScope( 'te_pa_hr_kind', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End ) ) ) ) )]"
 		direction = vertical
 		parentanchor = hcenter
 		margin_top = 10
@@ -1240,48 +1240,38 @@ types te_state_panel_widget_types
 
 	### Open a Local Here (holding requests step 5: te_pa_lc_rq_sgui,
 	### te_pa_lc_effects.txt; private_actors.md § Organizations, "Locals"). On
-	### the player's own state, not to an observer: a line for each archetype
-	### whose organization the government may ask for a local
-	### (private_actors_config.LC_REQUEST_ARCHETYPES: 1 the Union, 4 the Reform
-	### league), shown while the country has that organization (the scripted
-	### GUI's is_shown). The button greys with its reasons (IsValidTooltip);
-	### its hover prices the request, read live as a call to action, the line
-	### at most ten times a second. The chip 28, 6, the name 236, 4, the button
-	### 236: 510. Hidden where no line shows (a country with no Union), so the
+	### the player's own state, not to an observer: a line for each
+	### organization the government may ask for a local (a type of
+	### private_actors_config.LC_REQUEST_ARCHETYPES: the Union, the Reform
+	### leagues), one a movement actor's row on the country's te_pa_ma_rows,
+	### so the player chooses which organization opens it: a country may hold
+	### several Reform leagues (the interface review's I; the owner,
+	### 2026-12-11). Each line shows while its row's organization may be asked
+	### (the scripted GUI's is_shown), with the movement's icon and the
+	### organization's name, the movement's on the hover. The button greys with
+	### its reasons (IsValidTooltip); its hover prices the request, read live
+	### as a call to action, the lines at most ten times a second. The icon 28,
+	### 6, the name 236, 4, the button 236: 510. Hidden where no line could show
+	### (te_pa_lc_rq_any_sgui: a country with no such organization), so the
 	### card's foot keeps no empty gap (the second review's I).
 	type te_state_pa_lc = flowcontainer {
-		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), Or( GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End ), GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+		visible = "[And( And( Not( GetMetaPlayer.IsObserver ), ObjectsEqual( State.GetOwner, GetPlayer.Self ) ), GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End ) )]"
+		datamodel = "[GetPlayer.MakeScope.GetList('te_pa_ma_rows')]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 4
 		minimumsize = { 510 -1 }
 		max_update_rate = 10
 
-		te_state_pa_lc_line = {
-			visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-			blockoverride "lc_who" {
-				text = "te_state_pa_lc_who_1"
-			}
-			blockoverride "lc_button" {
-				enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				tooltip = "te_state_pa_lc_btn_1_tt"
-			}
-		}
-		te_state_pa_lc_line = {
-			visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-			blockoverride "lc_who" {
-				text = "te_state_pa_lc_who_4"
-			}
-			blockoverride "lc_button" {
-				enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-				onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-				tooltip = "te_state_pa_lc_btn_4_tt"
+		item = {
+			te_state_pa_lc_line = {
+				datacontext = "[Scope.GetScriptContainer]"
 			}
 		}
 	}
 
 	type te_state_pa_lc_line = flowcontainer {
+		visible = "[GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
 		direction = horizontal
 		ignoreinvisible = yes
 
@@ -1289,9 +1279,10 @@ types te_state_panel_widget_types
 			size = { 28 28 }
 
 			icon = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 				size = { 26 26 }
 				parentanchor = center
-				texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+				texture = "[PoliticalMovement.GetTexture]"
 			}
 		}
 		widget = {
@@ -1302,14 +1293,16 @@ types te_state_panel_widget_types
 			align = left|vcenter|nobaseline
 			using = te_pa_fontsize_row
 			elide = right
+			text = "te_state_pa_lc_who"
 			tooltip = "te_state_pa_lc_who_tt"
-			block "lc_who" {}
 		}
 		widget = {
 			size = { 4 28 }
 		}
 		te_pa_action_button = {
-			block "lc_button" {}
+			enabled = "[GetScriptedGui('te_pa_lc_rq_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_pa_lc_rq_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_state_pa_lc_btn_tt"
 			blockoverride "action_text" {
 				text = "te_state_pa_lc_btn"
 			}

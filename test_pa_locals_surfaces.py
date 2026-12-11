@@ -10,9 +10,9 @@ states A, B, C, a foreign country FOR with state D), with what the model lacks f
 - the state card's line, kind 9 (CardLineTest): one a local, carrying the local's own strength, ceiling, price, upkeep,
   its state, its organization and the span; its figures the modifier's lines at the multiplier applied; the page's rows
   are the same lines, cleared with them;
-- Open a Local Here (ButtonTest): offered only for the archetypes of private_actors_config.LC_REQUEST_ARCHETYPES, at
-  both levels (the GUI's lines and the trigger that finds the organization), each gate of its is_valid with its reason
-  line, the organization saved bare before them; the button's hover and the click read the same organization;
+- Open a Local Here (ButtonTest): a line for each movement actor's row whose organization the request keys (a type of
+  private_actors_config.LC_REQUEST_ARCHETYPES), so the player chooses which organization opens it; each gate of its
+  is_valid with its reason line, read through the row; the button's hover and the click read the same organization;
 - the Map Room (MapTest): a state with a local of the viewer's organization is marked at home, a local of another
   country's organization is not, and the hover tells a local from a firm's holdings.
 
@@ -149,17 +149,6 @@ def runner(w):
     run.saved["te_pa_home"] = w.home
     run.root = w.home                   # the button's scripted GUI is the country's
     return run
-
-
-def second_movement(w, **vars_):
-    """Another organization of the country's, not of a type that holds locals, so the button's wrappers' limits are
-    pinned (the interface review's E, M13)."""
-    m = Obj("movement", "RAD", owner=w.home)
-    m.mvtype = "movement_radical"
-    m.vars.update({"te_pa_init": 1.0, "te_pa_stage": 1.0, "te_pa_funds": 10000.0, "te_pa_org": 40.0,
-                   "te_pa_org_name": 4.0, **vars_})
-    w.movements.append(m)
-    return m
 
 
 def sgui_effect():
@@ -392,50 +381,93 @@ class CardLineTest(unittest.TestCase):
         self.assertIn("te_pa_k_span", strings["te_pa_lc_row_price_tt"])
 
 
-class ButtonTest(unittest.TestCase):
-    """Open a Local Here on the state card."""
+ROW_ARGS = ("GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope )"
+            ".AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End")
+ANY_ARGS = "GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope ).End"
 
-    def test_offered_only_for_the_listed_archetypes(self):
-        want = {cfg.ORG_ARCHETYPE_N[a] for a in cfg.LC_REQUEST_ARCHETYPES}
+
+def row_of(m):
+    """A movement actor's row (te_pa_row_make): a container whose te_pa_r_firm is the organization's movement."""
+    row = Obj("container", f"ROW_{m.name}" if hasattr(m, "name") else "ROW")
+    row.vars["te_pa_r_firm"] = m
+    return row
+
+
+def league(w, mvtype="movement_feminist", **vars_):
+    """A Reform league of the country's, of a type the request keys, open and rich in Favor."""
+    m = Obj("movement", "LEAGUE", owner=w.home)
+    m.mvtype = mvtype
+    m.vars.update({"te_pa_init": 1.0, "te_pa_stage": 1.0, "te_pa_funds": 10000.0, "te_pa_org": 40.0,
+                   "te_pa_org_name": 4.0, "te_pa_mil": 20.0, "te_pa_fv": 100.0, **vars_})
+    w.movements.append(m)
+    return m
+
+
+def asked(run, w, state, mv):
+    run.saved.update({"te_pa_lc_rq_st": w.states[state], "te_pa_row": row_of(mv)})
+
+
+class ButtonTest(unittest.TestCase):
+    """Open a Local Here on the state card: a line an organization, so the player chooses which one opens the local
+    (the interface review's I; the owner, 2026-12-11: a country with several Reform leagues could not choose)."""
+
+    def test_a_line_for_each_movement_actor_row(self):
         lc_gui = block(STATE_GUI, "type te_state_pa_lc")
-        got = {int(n) for n in re.findall(r"'te_pa_lc_rq_arch', MakeScopeValue\( '\(CFixedPoint\)(\d+)' \)", lc_gui)}
-        self.assertEqual(got, want)
-        # each line's shown, enabled, click and hover name the same archetype
-        for n in want:
-            with self.subTest(archetype=n):
-                arg = f"MakeScopeValue( '(CFixedPoint){n}' )"
-                # IsShown twice: the line's own, and the container's, which hides where no line shows (the second
-                # review's I)
-                for part, n_want in (("IsShown(", 2), ("IsValid(", 1), ("Execute(", 1)):
-                    self.assertEqual(len(re.findall(re.escape(part) + r"[^\]]*?" + re.escape(arg), lc_gui)), n_want,
-                                     part)
-                self.assertIn(f'tooltip = "te_state_pa_lc_btn_{n}_tt"', lc_gui)
-        # the trigger that finds the organization reads the request's generated key, written from the same list
+        self.assertIn("datamodel = \"[GetPlayer.MakeScope.GetList('te_pa_ma_rows')]\"", lc_gui)
+        self.assertIn('te_state_pa_lc_line = { datacontext = "[Scope.GetScriptContainer]" }', flat(lc_gui))
+        # nothing is keyed by archetype any more, in the GUI, the loc or the script
+        for rel in (STATE_GUI, SGUIS, LC_TR, LC_FX, "common/script_values/te_pa_lc_values.txt"):
+            self.assertNotIn("te_pa_lc_rq_arch", read(rel), rel)
+        self.assertNotIn("random_political_movement", block(LC_FX, "te_pa_lc_rq_find"))
+        # the trigger that finds the organization reads the request's generated key, written from the config's list
         self.assertIn("te_pa_gen_lc_rq_keyed = yes", block(LC_TR, "te_pa_lc_rq_is"))
-        for name in ("te_pa_lc_rq_has_org", "te_pa_lc_rq_find_can"):
-            self.assertIn("te_pa_lc_rq_is = yes", block(LC_TR, name))
-        self.assertIn("te_pa_lc_rq_is = yes", block(LC_FX, "te_pa_lc_rq_find"))
+        self.assertIn("te_pa_lc_rq_is = yes", block(LC_TR, "te_pa_lc_rq_row_is"))
+        self.assertIn("te_pa_lc_rq_is = yes", block(LC_TR, "te_pa_lc_rq_has_org"))
         keyed = block(GEN_TR, "te_pa_gen_lc_rq_keyed")
         types = set(re.findall(r"is_political_movement_type = (\w+)", keyed))
         self.assertTrue(types)
         for t in types:
             self.assertIn(cfg.ORG_ARCHETYPE[t][0], cfg.LC_REQUEST_ARCHETYPES)
 
-    def test_shown_only_where_the_country_has_that_organization(self):
+    def test_one_set_of_scopes_for_each_line(self):
+        # the interface review's E (M2): the line's shown, enabled, click and the hover's reasons and effects name the
+        # same state and row
+        line = block(STATE_GUI, "type te_state_pa_lc_line")
+        text = line + loc()["te_state_pa_lc_btn_tt"]
+        calls = re.findall(r"GetScriptedGui\('te_pa_lc_rq_sgui'\)\.(\w+)\( (GuiScope.*?\.End) \)", text)
+        self.assertEqual({m for m, _ in calls}, {"IsShown", "IsValid", "Execute", "IsValidTooltip", "ExecuteTooltip"})
+        self.assertEqual({args for _, args in calls}, {ROW_ARGS})
+        self.assertIn('tooltip = "te_state_pa_lc_btn_tt"', line)
+
+    def test_shown_on_the_row_of_an_organization_that_may_be_asked(self):
+        sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
+        self.assertIn("is_shown = { te_pa_on = yes scope:te_pa_lc_rq_st ?= { owner ?= root } "
+                      "scope:te_pa_row ?= { te_pa_lc_rq_row_is = yes } }", sgui)
         w = world()
         run = runner(w)
-        for arch, shown in ((1, True), (4, False), (2, False)):
-            with self.subTest(archetype=arch):
-                run.saved["te_pa_lc_rq_arch"] = float(arch)
-                self.assertEqual(run.cond([("te_pa_lc_rq_has_org", "=", "yes")], w.home), shown)
-        # not on a state we do not own (its is_shown; the GUI's line holds the same test)
-        sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
+        lg = league(w)
+        other = Obj("movement", "FOREIGN", owner=w.abroad)
+        other.mvtype = "movement_feminist"
+        other.vars.update({"te_pa_init": 1.0})
+        for name, mv, shown in (("the Union", w.mv, True), ("a league", lg, True), ("another country's", other, False)):
+            with self.subTest(row=name):
+                self.assertEqual(run.cond([("te_pa_lc_rq_row_is", "=", "yes")], row_of(mv)), shown)
+        lg.mvtype = "movement_minority_rights"            # a type that holds no locals is not offered
+        self.assertFalse(run.cond([("te_pa_lc_rq_row_is", "=", "yes")], row_of(lg)))
+        del w.mv.vars["te_pa_init"]                        # nor an organization not yet running
+        self.assertFalse(run.cond([("te_pa_lc_rq_row_is", "=", "yes")], row_of(w.mv)))
+
+    def test_the_container_shows_where_some_organization_may_be_asked(self):
+        sgui = flat(block(SGUIS, "te_pa_lc_rq_any_sgui"))
         self.assertIn("is_shown = { te_pa_on = yes scope:te_pa_lc_rq_st ?= { owner ?= root } te_pa_lc_rq_has_org = yes }",
                       sgui)
-        # a Union whose type the request does not key (a stand-in) is not offered
-        w.mv.mvtype = "movement_radical"
-        run.saved["te_pa_lc_rq_arch"] = 1.0
+        w = world()
+        run = runner(w)
+        self.assertTrue(run.cond([("te_pa_lc_rq_has_org", "=", "yes")], w.home))
+        w.mv.mvtype = "movement_minority_rights"
         self.assertFalse(run.cond([("te_pa_lc_rq_has_org", "=", "yes")], w.home))
+        league(w)
+        self.assertTrue(run.cond([("te_pa_lc_rq_has_org", "=", "yes")], w.home))
 
     def test_every_gate_has_its_reason(self):
         can = flat(block(LC_TR, "te_pa_lc_rq_can"))
@@ -446,10 +478,10 @@ class ButtonTest(unittest.TestCase):
         self.assertEqual(re.findall(r"text = (\w+)", find), reasons)
         for test in ("te_pa_lc_rq_open", "te_pa_lc_rq_ours", "te_pa_lc_rq_free", "te_pa_lc_rq_affords"):
             self.assertIn(f"{test} = yes", can)
-        # each reason stands alone and finds the organization itself (the second review's A): a scope saved inside a
-        # hidden_trigger is gone when the engine builds the hover, so no reason may read one
+        # each reason reads the organization through the row the GUI passed (the second review's A): a scope saved
+        # inside a hidden_trigger is gone when the engine builds the hover, so no reason may read one
         for test in ("te_pa_lc_rq_open", "te_pa_lc_rq_free", "te_pa_lc_rq_affords"):
-            self.assertIn(f"any_political_movement = {{ te_pa_lc_rq_is = yes {test} = yes }}", find)
+            self.assertIn(f"scope:te_pa_row ?= {{ var:te_pa_r_firm ?= {{ {test} = yes }} }}", find)
         self.assertIn("text = te_pa_lc_rq_ours_tt scope:te_pa_lc_rq_st ?= { owner ?= root }", find)
         self.assertNotIn("hidden_trigger", find)
         from test_nuclear_back_tooltip_scopes import hidden_saved_scope_reads
@@ -460,53 +492,6 @@ class ButtonTest(unittest.TestCase):
         strings = loc()
         for key in reasons:
             self.assertIn(key, strings)
-
-    def test_each_reason_finds_the_organization_itself(self):
-        cases = (("open", {}, "A", True), ("closed", {"te_pa_stage": 3.0}, "A", False),
-                 ("short of Favor", {"te_pa_fv": 5.0}, "A", False), ("abroad", {}, "D", False))
-        for name, mv, state, ok in cases:
-            with self.subTest(case=name):
-                w = world()
-                for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
-                    w.states[s].vars["_pop"] = pop
-                w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 60.0, **mv})
-                run = runner(w)
-                run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states[state]})
-                self.assertEqual(run.cond([("te_pa_lc_rq_find_can", "=", "yes")], w.home), ok)
-                self.assertNotIn("te_pa_lc_rq_mv", run.saved)              # nothing saved for the reasons to read
-                # the button and the organization's own test agree
-                self.assertEqual(run.cond([("te_pa_lc_rq_can", "=", "yes")], w.mv), ok)
-        w = world()
-        w.local("B", 20)
-        run = runner(w)
-        w.mv.vars["te_pa_fv"] = 60.0
-        run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states["B"]})
-        self.assertFalse(run.cond([("te_pa_lc_rq_find_can", "=", "yes")], w.home))
-
-    def test_the_click_is_behind_its_marker_and_its_gates(self):
-        # the second review's B: a hover walks the effect (hidden_effect included) every frame, so the click's work
-        # sits under the click-only marker; and the request runs only while its gates hold, so a second click charges
-        # and opens nothing
-        sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
-        self.assertIn("hidden_effect = { set_variable = te_pa_lc_rq_click if = { limit = { has_variable = "
-                      "te_pa_lc_rq_click } remove_variable = te_pa_lc_rq_click te_pa_lc_rq_find = yes "
-                      "scope:te_pa_lc_rq_mv ?= { if = { limit = { te_pa_lc_rq_can = yes } te_pa_lc_rq = yes "
-                      "te_pa_row_sync = yes } } te_pa_cards_refresh_click = yes } }", sgui)
-        effect = hr.parse_block(hr.tokenize(block(SGUIS, "te_pa_lc_rq_sgui")))[0][0][2]
-        effect = next(v for k, _o, v in effect if k == "effect")
-        w = world()
-        for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
-            w.states[s].vars["_pop"] = pop
-        w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 60.0})
-        run = runner(w)
-        run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states["B"]})
-        lines = lc.ledger(run)
-        run.run(effect, w.home)
-        self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472")), (32.0, 1))
-        w.states["B"].vars[st("str")] = 25.0                 # it has grown since: a second click must not reset it
-        run.run(effect, w.home)
-        self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472"), w.states["B"].vars[st("str")]), (32.0, 1, 25.0))
-        self.assertNotIn("te_pa_lc_rq_click", w.home.vars)
 
     def test_each_reason_reads_its_own_test(self):
         # the interface review's E (M7): each reason line is evaluated alone, and in each case only the reason the case
@@ -526,14 +511,73 @@ class ButtonTest(unittest.TestCase):
                 for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
                     w.states[s].vars["_pop"] = pop
                 w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 100.0, **mv})
-                # another organization, open and rich in Favor, never stands in for the Union
-                second_movement(w, te_pa_fv=100.0)
+                # another organization, open and rich in Favor, never stands in for the one asked
+                league(w)
                 if local:
                     w.local(local, 20)
                 run = runner(w)
-                run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states[state]})
+                asked(run, w, state, w.mv)
                 got = {text for text, conds in reasons if not run.cond(conds, w.home)}
                 self.assertEqual(got, unmet)
+                self.assertNotIn("te_pa_lc_rq_mv", run.saved)      # nothing saved for the reasons to read
+                # the button and the organization's own test agree
+                self.assertEqual(run.cond([("te_pa_lc_rq_can", "=", "yes")], w.mv), not unmet)
+
+    def test_the_click_is_behind_its_marker_and_its_gates(self):
+        # the second review's B: a hover walks the effect (hidden_effect included) every frame, so the click's work
+        # sits under the click-only marker; and the request runs only while its gates hold, so a second click charges
+        # and opens nothing
+        sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
+        self.assertIn("hidden_effect = { set_variable = te_pa_lc_rq_click if = { limit = { has_variable = "
+                      "te_pa_lc_rq_click } remove_variable = te_pa_lc_rq_click te_pa_lc_rq_find = yes "
+                      "scope:te_pa_lc_rq_mv ?= { if = { limit = { te_pa_lc_rq_can = yes } te_pa_lc_rq = yes "
+                      "te_pa_row_sync = yes } } te_pa_cards_refresh_click = yes } }", sgui)
+        w = world()
+        for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
+            w.states[s].vars["_pop"] = pop
+        w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 60.0})
+        run = runner(w)
+        asked(run, w, "B", w.mv)
+        lines = lc.ledger(run)
+        run.run(sgui_effect(), w.home)
+        self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472")), (32.0, 1))
+        w.states["B"].vars[st("str")] = 25.0                 # it has grown since: a second click must not reset it
+        run.run(sgui_effect(), w.home)
+        self.assertEqual((w.mv.vars["te_pa_fv"], lines.count("472"), w.states["B"].vars[st("str")]), (32.0, 1, 25.0))
+        self.assertNotIn("te_pa_lc_rq_click", w.home.vars)
+
+    def test_the_organization_clicked_is_the_one_asked(self):
+        # the owner's report of 2026-12-11: with two organizations that may be asked, each line's click charges and
+        # opens for its own organization, whichever the country's list holds first
+        for pick in ("union", "league"):
+            with self.subTest(clicked=pick):
+                w = world()
+                for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
+                    w.states[s].vars["_pop"] = pop
+                w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 100.0})
+                lg = league(w)
+                chosen, other = (w.mv, lg) if pick == "union" else (lg, w.mv)
+                run = runner(w)
+                asked(run, w, "B", chosen)
+                hovered = run.value("te_pa_lc_rq_price_c", w.home)
+                self.assertEqual(hovered, run.value("te_pa_lc_rq_price", chosen))
+                self.assertEqual(run.value("te_pa_lc_rq_fv_c", w.home), 100.0)
+                run.run(sgui_effect(), w.home)
+                self.assertIs(run.saved["te_pa_lc_rq_mv"], chosen)
+                self.assertEqual(100.0 - chosen.vars["te_pa_fv"], hovered)
+                self.assertEqual(other.vars["te_pa_fv"], 100.0)      # the other organization pays nothing
+
+    def test_a_row_that_may_not_be_asked_opens_nothing(self):
+        w = world()
+        w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 100.0})
+        foreign = Obj("movement", "FOREIGN", owner=w.abroad)
+        foreign.mvtype = "movement_feminist"
+        foreign.vars.update({"te_pa_init": 1.0, "te_pa_stage": 1.0, "te_pa_fv": 100.0})
+        run = runner(w)
+        asked(run, w, "B", foreign)
+        run.run(sgui_effect(), w.home)
+        self.assertNotIn("te_pa_lc_rq_mv", run.saved)
+        self.assertEqual((foreign.vars["te_pa_fv"], w.mv.vars["te_pa_fv"]), (100.0, 100.0))
 
     def test_the_price_paid_is_the_price_hovered(self):
         # the interface review's E (M1): at the most populous state, a small one and a harsh town's, the hover's price
@@ -546,9 +590,9 @@ class ButtonTest(unittest.TestCase):
                     w.states[s].vars["_pop"] = pop
                 w.states["C"].vars["te_pa_st_town_harsh"] = 1.0
                 w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 100.0})
-                second_movement(w, te_pa_fv=100.0, te_pa_mil=50.0)
+                league(w, te_pa_mil=50.0)
                 run = runner(w)
-                run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states[state]})
+                asked(run, w, state, w.mv)
                 hovered = run.value("te_pa_lc_rq_price_c", w.home)
                 self.assertEqual(hovered, run.value("te_pa_lc_rq_price", w.mv))
                 self.assertEqual(run.value("te_pa_lc_rq_fv_c", w.home), 100.0)
@@ -561,67 +605,42 @@ class ButtonTest(unittest.TestCase):
         self.assertEqual(prices["A"], prices["C"])
         self.assertGreater(prices["B"], prices["A"])
 
-    def test_one_set_of_scopes_for_each_line(self):
-        # the interface review's E (M2): the line's shown, enabled, click and the hover's reasons and effects name the
-        # same state and archetype
-        text = block(STATE_GUI, "type te_state_pa_lc") + "".join(
-            loc()[f"te_state_pa_lc_btn_{cfg.ORG_ARCHETYPE_N[a]}_tt"] for a in cfg.LC_REQUEST_ARCHETYPES)
-        calls = re.findall(r"GetScriptedGui\('te_pa_lc_rq_sgui'\)\.(\w+)\( (GuiScope.*?\.End) \)", text)
-        for a in cfg.LC_REQUEST_ARCHETYPES:
-            n = cfg.ORG_ARCHETYPE_N[a]
-            with self.subTest(archetype=n):
-                mine = [(m, args) for m, args in calls if f"MakeScopeValue( '(CFixedPoint){n}' )" in args]
-                self.assertEqual({m for m, _ in mine}, {"IsShown", "IsValid", "Execute", "IsValidTooltip",
-                                                        "ExecuteTooltip"})
-                self.assertEqual({args for _, args in mine}, {
-                    "GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_lc_rq_st', State.MakeScope )"
-                    f".AddScope( 'te_pa_lc_rq_arch', MakeScopeValue( '(CFixedPoint){n}' ) ).End"})
-
     def test_the_lines_container_hides_with_no_line(self):
-        # the second review's I: on our state with no organization to ask (no Union), the container draws nothing,
-        # not an empty gap at the card's foot
+        # the second review's I: on our state with no organization to ask, the container draws nothing, not an empty
+        # gap at the card's foot
         lc_gui = block(STATE_GUI, "type te_state_pa_lc")
         vis = re.search(r'visible = "(\[.*?\])"', lc_gui).group(1)
-        want = [cfg.ORG_ARCHETYPE_N[a] for a in cfg.LC_REQUEST_ARCHETYPES]
 
-        def shown(lines, observer=False, ours=True):
+        def shown(any_org, observer=False, ours=True):
             e = vis.strip("[]").replace("GetMetaPlayer.IsObserver", str(observer))
             e = e.replace("ObjectsEqual( State.GetOwner, GetPlayer.Self )", str(ours))
-            e = re.sub(r"GetScriptedGui\('te_pa_lc_rq_sgui'\)\.IsShown\( GuiScope.*?MakeScopeValue\( "
-                       r"'\(CFixedPoint\)(\d+)' \) \)\.End \)", lambda m: str(int(m.group(1)) in lines), e)
+            e = e.replace(f"GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( {ANY_ARGS} )", str(any_org))
             e = e.replace("And(", "all_(").replace("Or(", "any_(").replace("Not(", "not_(")
             self.assertRegex(e, r"^[\w(), ]*$")
             return eval(e, {"all_": lambda *a: all(a), "any_": lambda *a: any(a), "not_": lambda a: not a,
                             "True": True, "False": False})
 
-        self.assertFalse(shown(set()))
-        for n in want:
-            with self.subTest(archetype=n):
-                self.assertTrue(shown({n}))
-                self.assertFalse(shown({n}, observer=True))
-                self.assertFalse(shown({n}, ours=False))
+        self.assertFalse(shown(False))
+        self.assertTrue(shown(True))
+        self.assertFalse(shown(True, observer=True))
+        self.assertFalse(shown(True, ours=False))
 
     def test_the_card_is_shown_for_the_line_alone(self):
         # the interface review's E (M9): the state card shows on our state for the request's line even with no holding
         card = block(STATE_GUI, "type te_state_pa_card")
         vis = re.search(r'visible = "(\[.*?\])"', card).group(1)
-        for a in cfg.LC_REQUEST_ARCHETYPES:
-            n = cfg.ORG_ARCHETYPE_N[a]
-            with self.subTest(archetype=n):
-                self.assertIn("GetScriptedGui('te_pa_lc_rq_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope )"
-                              ".AddScope( 'te_pa_lc_rq_st', State.MakeScope ).AddScope( 'te_pa_lc_rq_arch', "
-                              f"MakeScopeValue( '(CFixedPoint){n}' ) ).End )", vis)
+        self.assertIn(f"GetScriptedGui('te_pa_lc_rq_any_sgui').IsShown( {ANY_ARGS} )", vis)
 
-    def test_the_hover_prices_the_organization_found(self):
+    def test_the_hover_prices_the_organization_of_the_row(self):
         w = world()
         for s, pop in (("A", 2000.0), ("B", 100.0), ("C", 1000.0)):
             w.states[s].vars["_pop"] = pop
         w.mv.vars.update({"te_pa_mil": 20.0, "te_pa_fv": 60.0})
         run = runner(w)
-        run.saved.update({"te_pa_lc_rq_arch": 1.0, "te_pa_lc_rq_st": w.states["B"]})
+        asked(run, w, "B", w.mv)
         self.assertEqual(run.value("te_pa_lc_rq_price_c", w.home), 28.0)
         self.assertEqual(run.value("te_pa_lc_rq_fv_c", w.home), 60.0)
-        run.saved["te_pa_lc_rq_arch"] = 4.0
+        del run.saved["te_pa_row"]
         self.assertEqual(run.value("te_pa_lc_rq_price_c", w.home), 0.0)
 
     def test_the_line_and_its_hover(self):
@@ -633,17 +652,18 @@ class ButtonTest(unittest.TestCase):
         line = block(STATE_GUI, "type te_state_pa_lc_line")
         self.assertEqual([int(n) for n in re.findall(r"size = \{ (\d+) 28 \}", line)], [28, 6, 236, 4])
         self.assertEqual(28 + 6 + 236 + 4 + 236, 510)
-        loc = read("localization/english/te_miscellaneous_l_english.yml")
-        for n in (1, 4):
-            tt = re.search(rf"(?m)^ te_state_pa_lc_btn_{n}_tt:0 \"(.*)\"$", loc).group(1)
-            arg = f"MakeScopeValue( '(CFixedPoint){n}' )"
-            self.assertIn("IsValidTooltip(", tt)
-            self.assertIn("ExecuteTooltip(", tt)
-            self.assertEqual(tt.count(arg), 2)
+        # the line names its organization, and its hover the movement, so two leagues can be told apart
+        self.assertIn("PoliticalMovement.GetTexture", line)
+        strings = loc()
+        self.assertIn("te_pa_org_name_c", strings["te_state_pa_lc_who"])
+        self.assertIn("GetPoliticalMovement.GetNameNoFormatting", strings["te_state_pa_lc_who_tt"])
+        tt = strings["te_state_pa_lc_btn_tt"]
+        self.assertIn("IsValidTooltip(", tt)
+        self.assertIn("ExecuteTooltip(", tt)
+        self.assertEqual(tt.count(ROW_ARGS), 2)
         sgui = flat(block(SGUIS, "te_pa_lc_rq_sgui"))
         self.assertIn("custom_tooltip = te_pa_lc_rq_pay_c_tt", sgui)
-        pay = re.search(r"(?m)^ te_pa_lc_rq_pay_c_tt:0 \"(.*)\"$", loc).group(1)
-        self.assertIn("te_pa_lc_rq_price_c", pay)
+        self.assertIn("te_pa_lc_rq_price_c", strings["te_pa_lc_rq_pay_c_tt"])
 
 
 class MapTest(unittest.TestCase):

@@ -6144,26 +6144,36 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
 
-### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1118 to 1123; 2026-12-11)
+### Open a Local Here, one line an organization (2026-12-11)
+
+1118. **Two leagues.** In a country with a Union and two Reform leagues (or two leagues), the state card of one of
+      your states shows an Open a Local Here line for each, with its movement's icon and "Our <organization>", the
+      movement's name on the name's hover. Click the second league's line: that league's Favor drops by the price its
+      hover named and its local opens there; the other organizations' Favor is untouched.
+1119. **Greyed per line.** With one league Underground and the other Moderate, only the Underground league's line
+      greys, with "Moderate or Militant and lawful" unmet; a country with no Union and no league that opens locals
+      shows no line and no gap at the card's foot. `error.log` names no `te_pa_lc_rq` or `te_state_pa_lc` line.
+
+### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1120 to 1125; 2026-12-11)
 
 `private_actors.md` § Regional Blocs, "Regional Diversity, the drag and the relief": 50 now costs nothing, below it
 Regional Cohesion, above it the drag, uncapped at 100. Sizes rest on the offline model's 1836 figures (the PR's table),
 which reads class shares from building levels; the census may read the states differently.
 
-1118. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves and Other cultures, each a
+1120. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves and Other cultures, each a
       figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
       show most of its figure under Slaves.
-1119. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
+1121. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
       shows the sum ((figure − 50) / 50 × the law's share), and the country's modifiers list "Regional Cohesion" with
       bureaucracy up and radicalism down by the card's figure. No "Regional Diversity" modifier at the same time.
-1120. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
+1122. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
       very unlike states (a large slave share in some states only, or incorporated states of other cultures) can read
       over 100 and a drag over 100%.
-1121. **The outlying states.** The card lists up to three states, each with its score and its largest difference
+1123. **The outlying states.** The card lists up to three states, each with its score and its largest difference
       ("more slaves", "less farming", "other cultures"); each hover sets its four shares against the nation's and adds
       the culture line where it applies. Only states scoring over 50 list "Outlier Region".
-1122. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
+1124. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
       size, the figure signed (negative for cohesion). The modifier list at the bottom shows whichever of the two
       modifiers the country carries.
-1123. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
+1125. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
       half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
