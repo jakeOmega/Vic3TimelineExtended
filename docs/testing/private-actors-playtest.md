@@ -6334,22 +6334,39 @@ guesses until an observer run.
 1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
       Leakage are gone.
 
-### A regional bloc's directives (items 1166 to 1170; 2026-12-11)
+### The character buttons and the Year in Brief (items 1166 to 1170; 2026-12-11)
 
-1166. **Issue and withdraw.** On your own bloc's page, The Capital's Directive card: Patronage is enabled with 50
+1166. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+      follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
+      or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
+1167. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+      brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
+      the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
+1168. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+      with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
+      secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
+1169. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+      line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
+      and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
+1170. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+      (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).
+
+### A regional bloc's directives (items 1171 to 1175; 2026-12-11)
+
+1171. **Issue and withdraw.** On your own bloc's page, The Capital's Directive card: Patronage is enabled with 50
       authority free, issues a decree at the bloc's seat (the state's decree list shows Federal Patronage), the ledger
       reads "is placed under Federal Patronage", the line reads "Directive: Federal Patronage", and the Budget's
       authority in use rises by about the decree's cost. Withdraw frees it and writes "sees the capital's directive
       withdrawn". The other three buttons are then disabled while one is held.
-1167. **Its effects show.** Under Development Priority the bloc's states show the Regional Development Priority
+1172. **Its effects show.** Under Development Priority the bloc's states show the Regional Development Priority
       modifier on the Regional Bloc tile (not among the state's icons) with +10% construction; under a Regional
       Commissioner the Regional Leverage hover's "The capital's directive" row reads −15, the Regional Administration
       ceiling hover −20 under "Its grants and the capital's directive", and the states +5% tax capacity.
-1168. **It lapses.** Issue a Federal Garrison on a bloc at 30 Leverage or more, then let its Leverage fall below 30 with
+1173. **It lapses.** Issue a Federal Garrison on a bloc at 30 Leverage or more, then let its Leverage fall below 30 with
       no Non-Compliance: within a week the decree is gone, and at the bloc's next quarter the ledger reads "sees the
       capital's directive lapse". Grant Appointed Governors to a bloc under a Regional Commissioner: the same.
-1169. **It follows the seat.** Under a directive, let the bloc's seat move (723): the old seat loses the decree and the
+1174. **It follows the seat.** Under a directive, let the bloc's seat move (723): the old seat loses the decree and the
       new one holds it, with no lapse line. Lose the seat in a war: it lapses.
-1170. **The AI uses it.** Observer run to 1860 with the rule on: some AI countries' blocs hold directives (the decree
+1175. **The AI uses it.** Observer run to 1860 with the rule on: some AI countries' blocs hold directives (the decree
       lens), mostly Garrisons during Non-Compliance and Patronage on aggrieved blocs, and they end once the reason
       is gone (no Garrison outlives its Non-Compliance by more than a quarter).

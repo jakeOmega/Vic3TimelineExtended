@@ -2690,6 +2690,87 @@ blockoverride "link_own" {
 	}
 
 	### ----------------------------------------------------------------------
+	### The Year in Brief (the owner, 2026-12-11; te_pa_brief_effects.txt):
+	### what the country's actors did over the last year and who did the most
+	### of each kind, one line a kind that happened, from the country's list
+	### te_pa_brief (rewritten each January, in the table's order). Open by
+	### default (te_pa_brief_closed closes it): it is the year's cause and
+	### effect at a glance. A line names its leader as the ledger does, from
+	### the entry's own te_pa_l_ fields, so it reads after the actor has gone.
+	### Stored, a description and not a call to action (style rule 5).
+	### ----------------------------------------------------------------------
+	type te_pa_brief_panel = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+		spacing = 4
+
+		section_header_button = {
+			blockoverride "layout" {
+				parentanchor = hcenter
+				size = { 520 38 }
+			}
+			blockoverride "left_text" {
+				text = "te_pa_brief_header"
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_pa_brief_closed')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[GetVariableSystem.Exists('te_pa_brief_closed')]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[Not(GetVariableSystem.Exists('te_pa_brief_closed'))]"
+			}
+		}
+
+		te_pa_panel = {
+			visible = "[Not(GetVariableSystem.Exists('te_pa_brief_closed'))]"
+
+			te_pa_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_brief_rolled_value'), '(CFixedPoint)0' )]"
+				text = "te_pa_brief_first"
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_brief_rolled_value'), '(CFixedPoint)0' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_pa_note = {
+					tooltip = "te_pa_brief_intro_tt"
+					text = "te_pa_brief_intro"
+				}
+				te_pa_note = {
+					visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_brief') )]"
+					text = "te_pa_brief_none"
+				}
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+					margin_top = 4
+					margin_bottom = 4
+					datamodel = "[Country.MakeScope.GetList('te_pa_brief')]"
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_line = {
+								tooltip = "[ScriptContainer.GetCustom('te_pa_brief_tt')]"
+								text = "te_pa_brief_row"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
 	### The ledger (rule 1: a list of past items, collapsed; te_pa_ledger_open):
 	### who did what, newest first, at most 20 lines. A line is the firm's
 	### name, then what it did (te_pa_ledger_line, a predicate): "author
@@ -2951,6 +3032,7 @@ blockoverride "link_own" {
 				te_pa_roster_panel = {}
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
+				te_pa_brief_panel = {}
 				te_pa_ledger_panel = {}
 			}
 		}
@@ -2990,6 +3072,7 @@ blockoverride "link_own" {
 		blockoverride "column_3" {
 			te_pa_politics_panel = {}
 			te_pa_abroad_panel = {}
+			te_pa_brief_panel = {}
 			te_pa_ledger_panel = {}
 		}
 	}
