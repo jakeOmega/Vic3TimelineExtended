@@ -6332,3 +6332,23 @@ guesses until an observer run.
       a strength and bar, and the hover's three figures matching the state's modifiers.
 1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
       Leakage are gone.
+
+### Phase 3 step 3a: the state against a network (items 1166 to 1171; 2026-12-11)
+
+1166. **The section.** A network's page shows The State Against It: Exposure with its terms on hover, "Unlocated: no
+      task force", "Search for officials: N of 100", and the three posture and four action buttons, which another
+      country's network does not show. `error.log` names no `te_crim_` or `te_pa_ca_crim_` key.
+1167. **Task Force.** Press Open a Task Force: the ledger reads "has a task force opened against it", the line reads
+      "Located: task force, 36 months left", the country's modifiers list Criminal Task Force, the State Card reads
+      "Rackets (Located)", and Prosecute is no longer grayed. After 36 months the ledger reads "is no longer under a
+      task force".
+1168. **Prosecute and Raid.** Each button's hover gives the share it would take; pressing it cuts the holdings by
+      that share, writes its ledger line and grays the button with its wait. A raid on a Located Organized network
+      reads "falls back to a loose ring".
+1169. **Purge and the search.** Purge a network whose officials are unknown: Unexplained Leakage shrinks and the
+      search moves 50. Once the search reaches 100 (or under Open Government and a Ministry of Intelligence within a
+      few years) the ledger reads "is found to have bought officials" and Holdings show them.
+1170. **The AI.** In an observer run to 1880, AI governments open task forces and prosecute; report how many of each
+      the ledgers show, and whether any network is raided over and over.
+1171. **Criminal justice.** Enact Rehabilitation-Focused Criminal Justice: Why It Exists shows "Criminal justice: -5"
+      at the next refresh.

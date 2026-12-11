@@ -5215,6 +5215,30 @@
   "871": [
    "goal",
    "lies low"
+  ],
+  "872": [
+   "state",
+   "has a task force opened against it"
+  ],
+  "873": [
+   "state",
+   "is no longer under a task force"
+  ],
+  "874": [
+   "state",
+   "is prosecuted"
+  ],
+  "875": [
+   "state",
+   "is raided"
+  ],
+  "876": [
+   "state",
+   "loses officials to a purge"
+  ],
+  "877": [
+   "state",
+   "is found to have bought officials"
   ]
  }
 }
