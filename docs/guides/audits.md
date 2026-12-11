@@ -36,7 +36,7 @@ One comment on an event's opening line is read by every audit that reads that li
 | `modifier_multiplier_var_audit` | An `add_modifier { multiplier = var:X }` whose variable can read as `none`: the multiplier resolves against ROOT, not the scope the effect runs in. | CI, reload |
 | `je_multiplier_scope_audit` | A country-only read inside a `je:` modifier multiplier, followed through named script values and scripted triggers. Reads through `owner` or an explicit scope path are safe. | CI, reload |
 | `modifier_duration_audit` | An `add_modifier` duration written as `{ value = N }` or computed, which the engine reads as 0 days. Followed through helpers' `$DAYS$`. | CI, reload |
-| `modifier_visibility_audit` | A modifier value too small to show at its type's `decimals = N`, so the tooltip prints 0. | reload |
+| `modifier_visibility_audit` | A modifier value its type's `decimals = N` cuts to 0 or cuts short (2.5% shown as 2%); a type with no `decimals` counts as 0. | reload |
 | `sol_fraction_audit` | A `*_standard_of_living_add` that is not a whole number and is not scaled before it applies. Standard of living is an integer, so the fraction does nothing on its own (#338). | CI, reload |
 | `trigger_range_audit` | A comparison whose number lies outside the range the value can take, so it never passes or always passes: activism, turmoil, radical and loyalist fractions, literacy, clout and the other shares run 0 to 1 (`political_movement_radicalism >= 25` never passes, #1829). The ranges and the evidence for each are the audit's `RANGES` table. | CI, reload |
 | `change_variable_clamp_audit` | A `min =` / `max =` inside `change_variable`, where which way it clamps is a guess. | CI, reload |
