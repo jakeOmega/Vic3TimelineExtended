@@ -6930,7 +6930,7 @@ cultural_hegemony_effect = {
 	goods_trade_advantage_fine_art_mult = 0.01
 	country_loyalists_from_legitimacy_mult = 0.01
 	country_leverage_generation_mult = 0.01
-	country_diplomatic_reputation_add = 0.1  # REVIEWED 2026-05-06: Multiplied by cultural hegemony score - need 10% of global cultural influence to get to +1
+	country_diplomatic_reputation_add = 0.1  # multiplied by the cultural hegemony score: 10% of global cultural influence gives +1
 	country_infamy_decay_mult = 0.01  # REVIEWED 2026-05-13 (issue #18): structural — soft-power package, not contrition; no generation_mult pairing
 	state_assimilation_mult = 0.05
 }

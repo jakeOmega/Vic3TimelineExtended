@@ -1,10 +1,10 @@
 """Detects mod modifier values too small to display given the modifier type's
-`decimals = N` rounding precision.
+`decimals = N` display precision.
 
 Background: Vic3 modifier types declare a `decimals` field controlling display
-rounding. With `decimals = 0` and `percent = yes` (the case for vanilla
-`country_prestige_mult` and ~37% of all vanilla modifier types), any value with
-|value| < 0.005 displays as "+0%" — silently invisible while still applying
+precision, and the engine cuts the shown figure toward zero at it. With
+`decimals = 0` and `percent = yes` (~37% of all vanilla modifier types), any
+value with |value| < 0.01 displays as "+0%" — silently invisible while still applying
 mechanically. Mod authors who forget to anchor against the type's display
 precision quietly ship invisible bonuses.
 
@@ -67,11 +67,14 @@ _SCALING_WRAPPER_RE = re.compile(
 def _min_visible_abs(decimals: int, percent: bool) -> float:
     """Smallest |value| that displays as non-zero given decimals + percent.
 
-    Engine displays `value * (100 if percent else 1)` rounded to `decimals`
-    places. Anything below `0.5 * 10^-decimals` of the displayed magnitude
-    rounds to 0.
+    Engine displays `value * (100 if percent else 1)` cut toward zero at
+    `decimals` places, not rounded (docs/guides/gui_modding_guide.md, "The
+    engine's number formats cut toward zero"): a two-decimal 0.007 prints
+    "+0.00". So anything below `10^-decimals` of the displayed magnitude
+    prints 0. Until 2026-12-11 this took half that, and missed
+    `state_literacy_growth_add = 0.00005` (+0.005% at decimals = 2).
     """
-    base = 0.5 * (10 ** (-decimals))
+    base = 10 ** (-decimals)
     return base / 100.0 if percent else base
 
 
@@ -168,7 +171,7 @@ def _scan_file(file_path: str, rel_path: str, registry: dict[str, tuple[int, boo
                     value_float = None
                 if value_float is not None and value_float != 0.0:
                     min_visible = _min_visible_abs(decimals, percent)
-                    if abs(value_float) < min_visible:
+                    if abs(value_float) < min_visible * (1 - 1e-9):  # a float 10^-N can sit a hair high
                         flags.append(VisibilityFlag(
                             file=rel_path,
                             line=i,
@@ -265,7 +268,7 @@ def audit(ms, mod_path: str | None = None, engine_modifiers: list[dict] | None =
 
 
 def _format_displayed(flag: VisibilityFlag) -> str:
-    """How the value renders in tooltips (always rounds to 0 here, by construction)."""
+    """How the value renders in tooltips (always 0 here, by construction)."""
     return "+0%" if flag.percent else "+0"
 
 
@@ -290,7 +293,7 @@ def render_report(result: AuditResult) -> str:
         "",
         "Flagged: a literal modifier value too small to display non-zero given",
         "the modifier type's `decimals = N` (and `percent = yes/no`) precision.",
-        "The modifier still applies mechanically — only the tooltip rounds to 0.",
+        "The modifier still applies mechanically — only the tooltip shows 0.",
         "",
         "Two ways to fix:",
         "1. **Bump the value** above the visibility threshold (preferred —",

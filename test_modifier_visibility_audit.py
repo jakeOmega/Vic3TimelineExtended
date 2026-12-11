@@ -2,9 +2,11 @@
 
 Run: python3 test_modifier_visibility_audit.py
 """
+import os
+import tempfile
 import unittest
 
-from modifier_visibility_audit import AuditResult, VisibilityFlag, render_report
+from modifier_visibility_audit import AuditResult, VisibilityFlag, audit, render_report
 
 
 def _flag(line: int, exemption: dict | None = None) -> VisibilityFlag:
@@ -39,6 +41,25 @@ class RenderReportTests(unittest.TestCase):
             self.assertNotIn(gone, report)
         self.assertIn("- total flags: 2", report)
         self.assertIn("- exempted: 1", report)
+
+
+class ThresholdTests(unittest.TestCase):
+    def _flags(self, lines: str, decimals: int, percent: bool) -> list[str]:
+        with tempfile.TemporaryDirectory() as root:
+            os.makedirs(os.path.join(root, "common", "static_modifiers"))
+            with open(os.path.join(root, "common", "static_modifiers", "x.txt"), "w") as f:
+                f.write("m = {\n" + lines + "}\n")
+            result = audit(None, mod_path=root, engine_modifiers=[
+                {"name": "t_add", "decimals": decimals, "percent": percent}])
+        return [flag.value for flag in result.flags]
+
+    def test_the_engine_cuts_toward_zero(self):
+        """The engine cuts a figure toward zero at its decimals, so 0.00005 at two
+        percent decimals prints +0.00% (state_literacy_growth_add, 2026-12-11) and
+        0.009 at none prints +0%; one unit of the last shown place prints."""
+        self.assertEqual(self._flags("\tt_add = 0.00005\n\tt_add = 0.0001\n", 2, True), ["0.00005"])
+        self.assertEqual(self._flags("\tt_add = 0.009\n\tt_add = -0.01\n", 0, True), ["0.009"])
+        self.assertEqual(self._flags("\tt_add = 0.5\n\tt_add = 1\n", 0, False), ["0.5"])
 
 
 if __name__ == "__main__":

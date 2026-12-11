@@ -1,0 +1,54 @@
+﻿# Display precision for vanilla modifier types the mod applies at values their
+# vanilla `decimals` cuts to zero. The engine's number formats cut toward zero
+# (docs/guides/gui_modding_guide.md, "The engine's number formats cut toward
+# zero"), so a type at `decimals = N` prints nothing below 10^-N of its shown
+# unit: +0.005 prestige at decimals = 0 printed "+0%". Each block restates the
+# vanilla type (vic3 game/common/modifier_type_definitions/00_modifier_types.txt)
+# with only `decimals` raised; re-diff it when vanilla changes the type
+# (docs/guides/vanilla_patch_runbook.md). Same precedent as
+# REPLACE:country_loan_interest_rate_add (banking_cycle_modifier_types.txt).
+# modifier_visibility_audit flags the next one (docs/engine/modifier_visibility_report.md).
+
+# Era 6-13 technologies and the education principles grant +0.005% to +0.01%
+# a month; vanilla's decimals = 2 printed "+0.00%". Vanilla: decimals=2.
+REPLACE:state_literacy_growth_add = {
+	decimals = 3
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Fifteen event and flag modifiers carry +/-0.5% (prestige_loss_tiny,
+# colonial_stability_*_event, ...), and two carry +1.5% and +2.5%.
+# Vanilla: decimals=0.
+REPLACE:country_prestige_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# bureaucracy_loss_tiny / bureaucracy_gain_tiny carry -/+0.5%. Vanilla: decimals=0.
+REPLACE:country_bureaucracy_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# The Races Only discovery bonuses carry +0.5, and the cultural hegemony unit
+# modifier +0.1 a point. Vanilla: decimals=0, script_only.
+REPLACE:country_diplomatic_reputation_add = {
+	script_only = yes
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
