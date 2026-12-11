@@ -410,8 +410,24 @@ types te_national_politics_widget_types
 					text = "te_rb_div_top"
 					tooltip = "te_np_div_top_tt"
 				}
+				te_nation_row = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop1').IsSet]"
+					text = "te_rb_div_top1"
+					tooltip = "te_rb_div_top1_tt"
+				}
+				te_nation_row = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop2').IsSet]"
+					text = "te_rb_div_top2"
+					tooltip = "te_rb_div_top2_tt"
+				}
+				te_nation_row = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop3').IsSet]"
+					text = "te_rb_div_top3"
+					tooltip = "te_rb_div_top3_tt"
+				}
 
-				### The drag each law would make of today's figure, before relief.
+				### The drag or cohesion each law would make of today's figure, before relief;
+				### each bar its size, the figure signed.
 				te_np_card_subheader = {
 					text = "te_np_sub_by_law"
 				}
@@ -421,7 +437,7 @@ types te_national_politics_widget_types
 						text = "te_np_div_law_unitary"
 					}
 					blockoverride "bar" {
-						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_unitary') )]"
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_bar_unitary') )]"
 					}
 					blockoverride "value" {
 						text = "te_np_div_law_unitary_fig"
@@ -433,7 +449,7 @@ types te_national_politics_widget_types
 						text = "te_np_div_law_feudal"
 					}
 					blockoverride "bar" {
-						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_feudal') )]"
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_bar_feudal') )]"
 					}
 					blockoverride "value" {
 						text = "te_np_div_law_feudal_fig"
@@ -445,7 +461,7 @@ types te_national_politics_widget_types
 						text = "te_np_div_law_federal"
 					}
 					blockoverride "bar" {
-						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_federal') )]"
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_bar_federal') )]"
 					}
 					blockoverride "value" {
 						text = "te_np_div_law_federal_fig"
@@ -457,7 +473,7 @@ types te_national_politics_widget_types
 						text = "te_np_div_law_devolution"
 					}
 					blockoverride "bar" {
-						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_devolution') )]"
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_bar_devolution') )]"
 					}
 					blockoverride "value" {
 						text = "te_np_div_law_devolution_fig"
@@ -468,7 +484,7 @@ types te_national_politics_widget_types
 					text = "te_np_sub_effects"
 				}
 				te_nation_row = {
-					text = "te_np_div_drag_row"
+					text = "te_rb_div_drag"
 					tooltip = "te_np_div_drag_tt"
 				}
 				te_nation_row = {
@@ -477,7 +493,7 @@ types te_national_politics_widget_types
 					tooltip = "te_np_div_relief_tt"
 				}
 				te_nation_row = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_drag'), '(CFixedPoint)0' )]"
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_drag_abs'), '(CFixedPoint)0' )]"
 					text = "te_np_div_nat_row"
 					tooltip = "te_np_div_nat_tt"
 				}
@@ -501,7 +517,7 @@ types te_national_politics_widget_types
 				### Nation tab's lists; this is its one other place).
 				te_nation_list = {
 					blockoverride "filter" {
-						visible = "[EqualTo_string( TimedModifier.GetName, Localize('te_rb_unitary_drag') )]"
+						visible = "[Or( EqualTo_string( TimedModifier.GetName, Localize('te_rb_unitary_drag') ), EqualTo_string( TimedModifier.GetName, Localize('te_rb_cohesion') ) )]"
 					}
 				}
 			}
