@@ -6370,3 +6370,23 @@ guesses until an observer run.
 1175. **The AI uses it.** Observer run to 1860 with the rule on: some AI countries' blocs hold directives (the decree
       lens), mostly Garrisons during Non-Compliance and Patronage on aggrieved blocs, and they end once the reason
       is gone (no Garrison outlives its Non-Compliance by more than a quarter).
+
+### Phase 3 step 3a: the state against a network (items 1176 to 1181; 2026-12-11)
+
+1176. **The section.** A network's page shows The State Against It: Exposure with its terms on hover, "Unlocated: no
+      task force", "Search for officials: N of 100", and the three posture and four action buttons, which another
+      country's network does not show. `error.log` names no `te_crim_` or `te_pa_ca_crim_` key.
+1177. **Task Force.** Press Open a Task Force: the ledger reads "has a task force opened against it", the line reads
+      "Located: task force, 36 months left", the country's modifiers list Criminal Task Force, the State Card reads
+      "Rackets (Located)", and Prosecute is no longer grayed. After 36 months the ledger reads "is no longer under a
+      task force".
+1178. **Prosecute and Raid.** Each button's hover gives the share it would take; pressing it cuts the holdings by
+      that share, writes its ledger line and grays the button with its wait. A raid on a Located Organized network
+      reads "falls back to a loose ring".
+1179. **Purge and the search.** Purge a network whose officials are unknown: Unexplained Leakage shrinks and the
+      search moves 50. Once the search reaches 100 (or under Open Government and a Ministry of Intelligence within a
+      few years) the ledger reads "is found to have bought officials" and Holdings show them.
+1180. **The AI.** In an observer run to 1880, AI governments open task forces and prosecute; report how many of each
+      the ledgers show, and whether any network is raided over and over.
+1181. **Criminal justice.** Enact Rehabilitation-Focused Criminal Justice: Why It Exists shows "Criminal justice: -5"
+      at the next refresh.
