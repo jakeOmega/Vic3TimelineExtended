@@ -286,7 +286,7 @@ class LedgerTest(unittest.TestCase):
             self.assertRegex(probe, rf"\n\s+{code}: \(")
 
     def test_line_carries_the_flavor(self):
-        body = top_level(ROOT / "common/scripted_effects/te_pa_ledger_effects.txt")["te_pa_ledger_add"]
+        body = top_level(ROOT / "common/scripted_effects/te_pa_ledger_effects.txt")["te_pa_ledger_actor_fields"]
         self.assertIn("te_pa_l_crim_kind", body)
 
 
