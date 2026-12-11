@@ -1,0 +1,112 @@
+﻿# Private Actors: the colonial hooks (the systems-integration scoping, colonial points 1, 2 and 5; the owner's go-ahead,
+# 2026-12-11; docs/systems/mod_systems/private_actors.md § The Colonial Empire). Values te_pa_ce_values.txt, triggers
+# te_pa_ce_triggers.txt. Standing terms, no events: each quarter every actor's share of the Colonial Empire's stability
+# bar is worked out and kept on it, and summed on its country, which the bar's two leaves read monthly.
+#
+# On an actor (a firm or an organization), written at its quarter while it has a side, dropped when it has none:
+#   te_pa_ce_term   its share of the bar a month, signed (an independence organization below 0, the colonial
+#                   interest above)
+#   te_pa_ce_side   1 an independence organization, 2 an imperial organization, 3 a colonial firm
+# On the country (te_pa_quarter: zeroed before the walks, held to the caps after the last):
+#   te_pa_ce_ind, te_pa_ce_ind_n, te_pa_ce_ind_armed   the independence organizations' drain (te_pa_ce_ind_min at
+#                   most), their number, how many are Armed
+#   te_pa_ce_imp, te_pa_ce_imp_orgs_n, te_pa_ce_imp_firms_n   the colonial interest's support (te_pa_ce_imp_cap at
+#                   most) and the number of organizations and firms behind it
+
+# Country scope, te_pa_quarter before the walks.
+te_pa_ce_start = {
+	set_variable = { name = te_pa_ce_ind_acc value = 0 }
+	set_variable = { name = te_pa_ce_imp_acc value = 0 }
+	set_variable = { name = te_pa_ce_ind_n_acc value = 0 }
+	set_variable = { name = te_pa_ce_ind_armed_acc value = 0 }
+	set_variable = { name = te_pa_ce_imp_orgs_acc value = 0 }
+	set_variable = { name = te_pa_ce_imp_firms_acc value = 0 }
+}
+
+# Scope: a company, a firm, at its quarter (scope:te_pa_home its country).
+te_pa_ce_firm_add = {
+	if = {
+		limit = { te_pa_ce_is_colonial_firm = yes }
+		set_variable = { name = te_pa_ce_side value = 3 }
+		set_variable = { name = te_pa_ce_term value = te_pa_ce_imp_firm_value }
+		te_pa_ce_add_imp = { KIND = firms }
+	}
+	else = {
+		te_pa_ce_drop = yes
+	}
+}
+
+# Scope: a political movement, an organization or a bare movement actor, at its quarter.
+te_pa_ce_org_add = {
+	if = {
+		limit = { te_pa_ce_is_independence = yes }
+		set_variable = { name = te_pa_ce_side value = 1 }
+		set_variable = { name = te_pa_ce_term value = te_pa_ce_ind_value }
+		save_scope_value_as = { name = te_pa_ce_v value = var:te_pa_ce_term }
+		scope:te_pa_home = {
+			change_variable = { name = te_pa_ce_ind_acc add = scope:te_pa_ce_v }
+			change_variable = { name = te_pa_ce_ind_n_acc add = 1 }
+		}
+		if = {
+			limit = { te_pa_v_stage >= 4 }
+			scope:te_pa_home = { change_variable = { name = te_pa_ce_ind_armed_acc add = 1 } }
+		}
+	}
+	else_if = {
+		limit = { te_pa_ce_is_imperial_org = yes }
+		set_variable = { name = te_pa_ce_side value = 2 }
+		set_variable = { name = te_pa_ce_term value = te_pa_ce_imp_org_value }
+		te_pa_ce_add_imp = { KIND = orgs }
+	}
+	else = {
+		te_pa_ce_drop = yes
+	}
+}
+
+# The colonial interest's share, the actor's te_pa_ce_term, onto its country. KIND: orgs or firms.
+te_pa_ce_add_imp = {
+	save_scope_value_as = { name = te_pa_ce_v value = var:te_pa_ce_term }
+	scope:te_pa_home = {
+		change_variable = { name = te_pa_ce_imp_acc add = scope:te_pa_ce_v }
+		change_variable = { name = te_pa_ce_imp_$KIND$_acc add = 1 }
+	}
+}
+
+# Scope: an actor with no side this quarter.
+te_pa_ce_drop = {
+	remove_variable = te_pa_ce_term
+	remove_variable = te_pa_ce_side
+}
+
+# Country scope, te_pa_quarter after the last walk: the sums, held to the caps.
+te_pa_ce_end = {
+	set_variable = { name = te_pa_ce_ind value = { value = var:te_pa_ce_ind_acc min = te_pa_ce_ind_min max = 0 } }
+	set_variable = { name = te_pa_ce_imp value = { value = var:te_pa_ce_imp_acc min = 0 max = te_pa_ce_imp_cap } }
+	set_variable = { name = te_pa_ce_ind_n value = var:te_pa_ce_ind_n_acc }
+	set_variable = { name = te_pa_ce_ind_armed value = var:te_pa_ce_ind_armed_acc }
+	set_variable = { name = te_pa_ce_imp_orgs_n value = var:te_pa_ce_imp_orgs_acc }
+	set_variable = { name = te_pa_ce_imp_firms_n value = var:te_pa_ce_imp_firms_acc }
+	remove_variable = te_pa_ce_ind_acc
+	remove_variable = te_pa_ce_imp_acc
+	remove_variable = te_pa_ce_ind_n_acc
+	remove_variable = te_pa_ce_ind_armed_acc
+	remove_variable = te_pa_ce_imp_orgs_acc
+	remove_variable = te_pa_ce_imp_firms_acc
+}
+
+# Country scope, te_pa_teardown: the sums go, so the bar's leaves read 0 while the rule is off. The actors' own
+# te_pa_ce_term and te_pa_ce_side stay with their records and are written again at the first quarter back.
+te_pa_ce_clear = {
+	remove_variable = te_pa_ce_ind
+	remove_variable = te_pa_ce_imp
+	remove_variable = te_pa_ce_ind_n
+	remove_variable = te_pa_ce_ind_armed
+	remove_variable = te_pa_ce_imp_orgs_n
+	remove_variable = te_pa_ce_imp_firms_n
+}
+
+# Scope: the row, at its sync (scope:te_pa_sync_firm the actor): the page's Colonial Empire line.
+te_pa_ce_row_copy = {
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ce_term TO = te_pa_r_ce_term }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ce_side TO = te_pa_r_ce_side }
+}

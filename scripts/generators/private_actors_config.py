@@ -427,6 +427,8 @@ LC_CEILING_TERMS: tuple = ("body", "rivals")
 # mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
 # as it was.
 MA_MIRROR_FIELDS: tuple = (
+    # the colonial hooks: its people's homeland takes in a colony, as its last turn found it (te_pa_orgv_c_colony_read)
+    "te_pa_ce_col_people",
     # the marker, the record's kind and the turn's countdown; the month the record was made (never shifted)
     "te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_ma_born",
     # turns taken, its age in quarters
@@ -525,6 +527,8 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
 # and temperaments of 0 until its first turn. A new voice writes no ledger line (344 is kept reserved: the soak of
 # 2026-12-02 found its lines crowding the firms' out of the ledger's 20), so no last voice is kept to compare with.
 MA_DERIVED_FIELDS: tuple = (
+    # the colonial hooks' side and share of the Colonial Empire's bar, written at every quarter (te_pa_ce_org_add)
+    "te_pa_ce_term", "te_pa_ce_side",
     # the Year in Brief (te_pa_brief_effects.txt): an author's part of each kind this period, and the period it was
     # listed in; dropped and begun afresh at its first deed of each period (te_pa_brief_add), so nothing needs keeping
     "te_pa_br_seen", "te_pa_br_ord",
@@ -3102,6 +3106,10 @@ class PolicyStance:
     # loc keys that splice in $te_pa_gen_ps_sys_<id>$, the system side's line (the policy's adopt and repeal hovers)
     splices: tuple
 
+
+# The colonial hooks (the scoping doc's colonial points 1, 2 and 5; the owner's go-ahead, 2026-12-11): an organization
+# whose type's ideologies or leaders approve one of these laws is the imperial side (te_pa_gen_org_imperial)
+CE_IMPERIAL_LAWS: tuple = ("law_colonial_exploitation", "law_colonial_resettlement")
 
 _ENV = "movement_environmental"
 # Who a term names, in the system side's line (te_pa_gen_ps_sys_<id>): a firm feature's and an archetype's and a

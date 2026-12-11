@@ -273,6 +273,8 @@
  je_colonial_empire_decision_planned_tt:0 "Wind up the entire colonial empire at once. Every eligible territory is listed for confirmation before anything is released, and you can withdraw."
  je_colonial_empire_drift_acceptance:0 "Colonial [concept_acceptance]"
  je_colonial_empire_drift_acceptance_tt:0 "Colonies with a severely unaccepted population drain stability; overseas states where everyone is well accepted add to it."
+ je_colonial_empire_drift_actors:0 "Private actors"
+ je_colonial_empire_drift_actors_tt:0 "#header Private actors#!\nUnder the Private Actors rule, read each quarter. National organizations whose people's homeland takes in a colony drain stability by their stage and strength, at most #v 1#! a month together. Organizations whose cause backs the empire, and firms based in a colony, add to it by strength and Market Power, at most #v 0.5#! together. Each one's page under Private Actors shows its part."
  je_colonial_empire_drift_base:0 "Base decline"
  je_colonial_empire_drift_base_tt:0 "Every colonial empire loses some stability each month as the age of empire ends."
  je_colonial_empire_drift_cap:0 "Monthly limit"

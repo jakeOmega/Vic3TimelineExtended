@@ -25776,6 +25776,7 @@ te_pa_gen_ma_temper_attach = {
 # restores the record (te_pa_ma_effects.txt).
 te_pa_gen_ma_fields_set = {
 	value = 0
+	if = { limit = { has_variable = te_pa_ce_col_people } add = 1 }
 	if = { limit = { has_variable = te_pa_init } add = 1 }
 	if = { limit = { has_variable = te_pa_kind } add = 1 }
 	if = { limit = { has_variable = te_pa_turn_in } add = 1 }
@@ -26013,6 +26014,14 @@ te_pa_gen_org_people = {
 	value = 0
 	if = { limit = { OR = { is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_slave_revolt } } value = 1 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_majority is_political_movement_type = movement_religious_minority } } value = 2 }
+}
+
+# Scope: a political movement. 1 where its organization is the imperial side on the Colonial Empire's bar (the
+# colonial hooks, te_pa_ce_effects.txt): its type's own ideologies or its leaders' approve a colonial law
+# (private_actors_config.CE_IMPERIAL_LAWS; Plan.ce_imperial), else 0.
+te_pa_gen_org_imperial = {
+	value = 0
+	if = { limit = { OR = { is_political_movement_type = movement_bonapartist is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_modernizer is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary } } value = 1 }
 }
 
 # Scope: a political movement. The flavor of its organization (§ 7.2, § 7.5, ORG_FLAVOR_N): 1 the Vanguard, 2
