@@ -635,7 +635,8 @@ AUDITS: tuple[Audit, ...] = (
     Audit(
         "concept_reference_audit",
         "A loc link to a game concept that doesn't exist. The link breaks and logs three errors a "
-        "render (#1257).",
+        "render (#1257). Also `[concept_X]s` on a name that takes `-es`/`-ies`, which renders "
+        "\"Free Colonys\" (#2461): use `Concept('concept_X','<plural>')`.",
         where="trailing on the loc line",
         note="Builds a ModState from vanilla_parsed/ (about 7 s).",
         builds_mod_state=True,

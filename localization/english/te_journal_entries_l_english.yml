@@ -1617,7 +1617,7 @@
  je_space_race_widget_colony_vesta_science_tt:0 "#header $sr_colony_vesta_science$#!\n[GetStaticModifier('sr_colony_vesta_science').GetDesc]"
  je_space_race_widget_control_header:0 "Mission Control"
  je_space_race_widget_cv_autonomy:0 "Autonomy"
- je_space_race_widget_cv_autonomy_tt:0 "Each colony's [concept_sr_colony_autonomy], charter or garrison, with the [concept_sr_free_colony]s below them. Click a colony's name for everything about it on one page."
+ je_space_race_widget_cv_autonomy_tt:0 "Each colony's [concept_sr_colony_autonomy], charter or garrison, with the [Concept('concept_sr_free_colony','Free Colonies')] below them. Click a colony's name for everything about it on one page."
  je_space_race_widget_cv_bases:0 "Mines"
  je_space_race_widget_cv_bases_tt:0 "Where our $building_space_mine$ levels work, what a level earns and makes at each site, and the levels we assign to each. A level's output is shown for [JournalEntry.GetCountry.GetCustom('sr_eb_method_name')], the method most of our levels run. Every mining method makes the same goods in the same proportions. A colony's name opens its page."
  je_space_race_widget_cv_defences:0 "Defenses"
