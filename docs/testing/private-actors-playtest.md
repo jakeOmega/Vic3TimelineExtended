@@ -6143,3 +6143,20 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
 1117. **Slots.** With three pledges running, a fourth gets no entry until one concludes, and then gets one within a
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
+
+### The character buttons and the Year in Brief (items 1118 to 1122; 2026-12-11)
+
+1118. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+      follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
+      or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
+1119. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+      brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
+      the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
+1120. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+      with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
+      secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
+1121. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+      line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
+      and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
+1122. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+      (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).

@@ -133,7 +133,7 @@ WINDOW_BODIES = [
      "te_pa_tab_layout", ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
                           "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
                           "te_rb_div_card", "te_pa_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel",
-                          "te_pa_ledger_panel"],
+                          "te_pa_brief_panel", "te_pa_ledger_panel"],
      None),
 ]
 

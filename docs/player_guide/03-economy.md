@@ -816,6 +816,15 @@ firm's concession with its Trouble, and an arrow to the firm's page, read-only
 for another country's firm.
 A secret holding is not listed. The lines are brought up to date each quarter.
 
+The Year in Brief, above the Ledger, sums up the last year each January: how
+many attacks and sabotage, attempts on a life, street fights, strikes, boycotts,
+tax refusals and parallel administrations the country's actors began, the
+treasury robbed, the money they spent on campaigns, patronage and movements,
+and how often a region refused national law. Each line names the actor that did
+the most of it and how much, and counts apart what was done by authors still
+unknown. The tax line adds an estimate of the revenue lost to tax refusals,
+parallel administrations and attacks on tax offices.
+
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
 reaching Market Power 40, a firm founded or dissolved, a change of

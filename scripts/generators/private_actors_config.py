@@ -525,6 +525,10 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
 # and temperaments of 0 until its first turn. A new voice writes no ledger line (344 is kept reserved: the soak of
 # 2026-12-02 found its lines crowding the firms' out of the ledger's 20), so no last voice is kept to compare with.
 MA_DERIVED_FIELDS: tuple = (
+    # the Year in Brief (te_pa_brief_effects.txt): an author's part of each kind this period, and the period it was
+    # listed in; dropped and begun afresh at its first deed of each period (te_pa_brief_add), so nothing needs keeping
+    "te_pa_br_seen", "te_pa_br_ord",
+    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy")),
     "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
     "te_pa_exec",
     "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",

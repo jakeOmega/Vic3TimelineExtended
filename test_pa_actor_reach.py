@@ -281,7 +281,7 @@ _CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind sco
                 "700, its 701, its posture's 14 to 16) the guard is false and none of the organization's fields is read. "
                 "The reach does not read a variable guard on another scope.")
 CA_ALLOW = {
-    ("databound", "te_pa_ledger_add", "var:te_pa_org_name"): _CA_ORG_LINE,
+    ("databound", "te_pa_ledger_actor_fields", "var:te_pa_org_name"): _CA_ORG_LINE,
     ("databound", "te_pa_org_ledger_fields", "var:te_pa_org_wing"): _CA_ORG_LINE,
     ("direct", "te_pa_org_ledger_fields", "link:culture"): _CA_ORG_LINE,
     ("direct", "te_pa_org_ledger_fields", "link:religion"): _CA_ORG_LINE,
@@ -561,7 +561,10 @@ TEXT_ALLOW: dict = {
 #   own        in a module that is the firm's own (the trust, technology, the workforce, relief, abroad, rivals, the
 #              generated law tooltip): stays a company walk
 #   org        an organization's own verb walks the firms it presses (organizations A2a): no movement sibling
+#   brief      the Year in Brief's list of this year's authors (te_pa_br_who), every kind of actor on it: no sibling
 WALKS = {
+    "te_pa_brief_roll_one": {"any_in_list:te_pa_br_who": ["brief"], "ordered_in_list:te_pa_br_who": ["brief"],
+                             "every_in_list:te_pa_br_who": ["brief"]},
     # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root
     # in MA_ROOTS, test_each_s2_walk_has_its_movement_sibling). te_pa_monthly's first walk, the record walk, gets S4's
     # attach walk beside it rather than a sibling; its second, the turn's countdown, has S2's.
