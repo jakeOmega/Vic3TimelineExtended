@@ -8890,6 +8890,28 @@ fossil_fuel_tariffs_modifier = {
 	country_oil_export_tariffs_rate_add = 0.10
 	country_authority_cost_add = 100
 }
+# A state a Criminal Network works (step 2; te_crim_state_pulse): its rackets skim the taxes, x the state's rackets'
+# strength over 100 (te_crim_st_rk_m).
+te_crim_racket = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.10
+}
+# Its turf war: turmoil hits harder, x Heat over 100 times the state's share (te_crim_st_turf_m).
+te_crim_turf = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+}
+# A coastal state it works: smuggled imports dodge the tariff, x its Pipeline over 100 (te_crim_st_pl_m).
+te_crim_smuggling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tariff_import_add = -0.15
+}
+# Its Bought Officials (te_crim_mods_refresh, country): the administration leaks, x their strength over 100. Named for
+# what the country sees, since the holding is hidden until exposed.
+te_crim_leakage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.05
+}
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
 # its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to

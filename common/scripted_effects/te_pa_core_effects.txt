@@ -289,6 +289,9 @@ te_pa_monthly = {
 		# Organizations B2 (§ 21.19): an attack on civilians' six-month window, its verdict at its end (kept on the
 		# country, so it runs whether or not its organization still stands).
 		te_pa_org_deed_monthly = yes
+		# The Year in Brief (te_pa_brief_effects.txt): the month's revenue lost to the actors' tax marks, and in
+		# January the year's tallies made the brief.
+		te_pa_brief_month = yes
 		te_pa_ov_refresh = yes
 		te_pa_debug_monthly = yes
 	}
@@ -2505,6 +2508,7 @@ te_pa_teardown = {
 	te_pa_ca_teardown = yes
 	# Regional Blocs slice b: the unitary drag and the give-back the grants' sum reads (te_rb_effects.txt).
 	te_rb_teardown = yes
+	te_crim_teardown = yes
 	remove_variable = te_pa_q_in
 }
 

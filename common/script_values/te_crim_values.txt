@@ -280,6 +280,8 @@ te_crim_income_year = {
 		}
 		value = var:te_crim_gdp
 		multiply = te_crim_income_share
+		# step 2: its Rackets and Pipeline (te_crim_inc_factor)
+		multiply = te_crim_inc_factor
 		multiply = {
 			value = var:te_crim_opp_n
 			divide = 100

@@ -261,6 +261,8 @@ te_pa_orgv_mark_attacked = {
 	else = {
 		add_modifier = { name = te_pa_org_attacked days = 365 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_attacked BASE = 0.15 }
 }
 te_pa_orgv_mark_sabotaged_infra = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged_infra }

@@ -163,6 +163,20 @@ gui_state_hidden_modifier_count = {
 		limit = { has_modifier = te_construction_market_crew_modifier }
 		add = 1
 	}
+	# A Criminal Network's rackets, turf war and smuggling (te_crim_state_pulse), which the Private Actors state card's
+	# Rackets line lists (kind 10)
+	if = {
+		limit = { has_modifier = te_crim_racket }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_crim_smuggling }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_crim_turf }
+		add = 1
+	}
 	if = {
 		limit = { has_modifier = free_port_state_modifier }
 		add = 1
