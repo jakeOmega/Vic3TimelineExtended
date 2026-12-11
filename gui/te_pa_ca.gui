@@ -381,6 +381,9 @@ types te_pa_ca_types
 			te_pa_ca_page_rb_fx = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
+			te_pa_ca_page_rb_money = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 			te_pa_ca_page_rb_lev = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
@@ -723,6 +726,38 @@ types te_pa_ca_types
 			visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_law'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_ca_rb_fx_law_tt"
 			text = "te_pa_ca_rb_fx_law"
+		}
+	}
+
+	### A Regional Bloc's public money (2026-12-11, step 1 of the agreed spending design; its row the datacontext;
+	### te_rb_pm_bloc): what its states pay in (their share of national GDP, with its fiscal grants), what national
+	### spending puts back (its share of the government-funded buildings and of recent government construction) and
+	### the two's ratio. Each state's own taxes and government spending, which script cannot read, are on its line's
+	### hover in States.
+	type te_pa_ca_page_rb_money = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_pm_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_pm_c_tt"
+			text = "te_pa_ca_rb_pm_c"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_pm_s_tt"
+			text = "te_pa_ca_rb_pm_s"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_pm_r_tt"
+			text = "te_pa_ca_rb_pm_r"
+		}
+		te_pa_note = {
+			text = "te_pa_ca_rb_pm_note"
 		}
 	}
 

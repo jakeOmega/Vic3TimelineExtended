@@ -320,3 +320,161 @@ te_rb_ent_ask_months = { value = te_rb_ent_ask_years multiply = 12 }
 # Country scope, te_rb_drag_refresh: an Entitled bloc's Caucus, its strength over 100 (0-1), the weight of its hold
 # on the legislature (te_rb_entitled_caucus's multiplier, summed over its blocs).
 te_rb_ent_cau_value = { value = 0 if = { limit = { te_rb_entitled = yes has_variable = te_pa_rbc } value = var:te_pa_rbc divide = 100 } }
+
+# ---------------------------------------------------------------------------
+# Public money (2026-12-11, step 1 of the agreed spending design, https://claude.ai/artifact/3GFhzEiztR82iK75U3GAdW;
+# docs/systems/mod_systems/private_actors.md § Regional Blocs, "Public money"): what a bloc's states pay in against
+# what national spending puts back. Measured and shown; nothing reads it yet. The engine gives script no per-state
+# tax take (the Budget panel's State.GetTaxationRevenue is a GUI function), so a state's GDP stands for its tax base.
+# ---------------------------------------------------------------------------
+
+# Building scope: the weight of a staffed level of a government-funded building.
+te_rb_pm_w_value = {
+	value = te_rb_pm_w_other
+	if = {
+		limit = { is_building_group = bg_government }
+		value = te_rb_pm_w_gov
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_building_group = bg_monuments
+				is_building_group = bg_grand_monuments
+			}
+		}
+		value = te_rb_pm_w_monument
+	}
+}
+# State scope: its public stock, each government-funded building's levels x its occupancy x its weight.
+te_rb_pm_pub_value = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_government_funded = yes
+			level >= 1
+		}
+		add = {
+			value = level
+			multiply = occupancy
+			multiply = te_rb_pm_w_value
+		}
+	}
+}
+# State scope: the levels of its other buildings that a country owns (government-built industry). The fraction reads
+# as a value (docs/guides/scripting_best_practices.md, "The ownership fractions read as values").
+te_rb_pm_own_value = {
+	value = 0
+	every_scope_building = {
+		limit = {
+			is_government_funded = no
+			is_subsistence_building = no
+			level >= 1
+		}
+		add = {
+			value = level
+			multiply = country_ownership_fraction
+		}
+	}
+}
+# Bloc scope: what it pays in, 0-1: its share of national GDP, less under Fiscal Autonomy or a fiscal compact, more
+# under a Revenue Clawback or Unfunded Mandates.
+te_rb_pm_c_value = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_gdp_sum
+			parent ?= {
+				has_variable = te_rb_gdp_tot
+				var:te_rb_gdp_tot > 0
+			}
+		}
+		value = var:te_rb_gdp_sum
+		divide = parent.var:te_rb_gdp_tot
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_pa_pv_fis
+					te_rb_fc_on = yes
+				}
+			}
+			multiply = te_rb_pm_fis_mult
+		}
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_pa_pv_rcl
+					has_variable = te_pa_pv_ufm
+				}
+			}
+			multiply = te_rb_pm_rcl_mult
+		}
+	}
+	min = 0
+	max = 1
+}
+# Bloc scope: its share of the national public stock and of national recent construction (the stock's share where
+# the nation built nothing).
+te_rb_pm_stock_share = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_pm_pub_sum
+			parent ?= {
+				has_variable = te_rb_pm_pub_tot
+				var:te_rb_pm_pub_tot > 0
+			}
+		}
+		value = var:te_rb_pm_pub_sum
+		divide = parent.var:te_rb_pm_pub_tot
+	}
+	min = 0
+	max = 1
+}
+te_rb_pm_rec_share = {
+	value = te_rb_pm_stock_share
+	if = {
+		limit = {
+			has_variable = te_rb_pm_rec_sum
+			parent ?= {
+				has_variable = te_rb_pm_rec_tot
+				var:te_rb_pm_rec_tot > 0
+			}
+		}
+		value = var:te_rb_pm_rec_sum
+		divide = parent.var:te_rb_pm_rec_tot
+	}
+	min = 0
+	max = 1
+}
+# Bloc scope: what comes back, 0-1: te_rb_pm_stock of the stock's share and the rest of recent construction's, and
+# Block Grants' part.
+te_rb_pm_s_value = {
+	value = te_rb_pm_stock_share
+	multiply = te_rb_pm_stock
+	add = {
+		value = 1
+		subtract = te_rb_pm_stock
+		multiply = te_rb_pm_rec_share
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_blk }
+		add = {
+			value = te_rb_pm_c_value
+			multiply = te_rb_pm_blk_add
+		}
+	}
+	min = 0
+	max = 1
+}
+# Bloc scope: what comes back for each part it pays in (1 even; above 1 it depends on national spending; 1 where it
+# pays nothing in), held to 0-10.
+te_rb_pm_r_value = {
+	value = 1
+	if = {
+		limit = { te_rb_pm_c_value > 0 }
+		value = te_rb_pm_s_value
+		divide = te_rb_pm_c_value
+	}
+	min = 0
+	max = 10
+}

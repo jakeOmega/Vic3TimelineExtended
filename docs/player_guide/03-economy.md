@@ -1936,6 +1936,14 @@ shows only while its figure is not zero. Under Defiance and the Capital the
 page also says, while no Non-Compliance runs, the Leverage at which one can
 begin and where the bloc stands now.
 
+**Public money.** Below it, Public Money compares what the bloc's states pay in
+(their share of your GDP, 10% less under Fiscal Autonomy or a fiscal compact)
+with what your spending puts back (their share of your staffed government-funded
+buildings and of your government building there over the last five years or
+so). Above 1, the bloc depends on national spending; below 1, it pays in more
+than it gets back. Each state's actual taxes and government spending are on its
+hover under States. For now the figure only informs; it changes nothing.
+
 **Defiance and the capital.** A bloc with Leverage of 50 or more that does not
 cooperate and presses an aim may begin **Non-Compliance**: for two years its
 states collect 15% less tax. Two blocs pressing for the same national law form
