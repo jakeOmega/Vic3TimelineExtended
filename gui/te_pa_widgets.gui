@@ -224,6 +224,20 @@ types te_pa_widget_types
 		onclick = "[State.ZoomToCapital]"
 	}
 
+	### A character: its panel opened (a firm's executive, a movement's voice;
+	### the owner, 2026-12-11). The instance gives the Character as its
+	### datacontext; a character who has died since the row's last sync draws
+	### no arrow. Not a control: vanilla opens another country's characters
+	### the same way, so it needs no te_own_country_only.
+	type te_pa_character_goto = button_icon_goto {
+		size = { 20 20 }
+		parentanchor = vcenter
+		visible = "[Character.IsValid]"
+		tooltip = "te_pa_character_goto_tt"
+		onclick = "[GetVariableSystem.Clear('te_popup')]"
+		onclick = "[InformationPanelBar.OpenCharacterPanel( Character.AccessSelf )]"
+	}
+
 	### Another country's firm: its page in the window, read-only. The click
 	### keeps the firm's row on our own country (te_pa_view_firm_sgui, given
 	### where the firm is named: the instance's "view_click" passes the

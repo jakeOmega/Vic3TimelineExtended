@@ -1,0 +1,377 @@
+﻿# Private Actors: the Year in Brief (docs/systems/mod_systems/private_actors.md, § The Year in Brief; the owner,
+# 2026-12-11: "an annual brief within the Private Actors page that shows the net total effect of actions taken by
+# actors ... [x] attacks occurred within the last year. The plurality were done by [y], who launched [z] of the
+# attacks."). Every actor's deed already writes one ledger line through one writer (te_pa_ledger_add), so the brief
+# counts there: a line whose verb is in the table below adds to its kind's tally on the country, and to the actor's
+# own while its author is known. Each January the year's tallies become the brief, one container a kind that
+# happened (tag te_pa_brief, on the country's list te_pa_brief), each naming the actor that did the most of it with
+# the ledger's own fields (te_pa_ledger_actor_fields), so the tab names it as the ledger does, after it has gone too.
+#
+# The kinds. To add one (a new actor type's deeds): a row here, its verbs in te_pa_brief_note, its K in
+# te_pa_brief_roll and te_pa_brief_actor_reset, a branch in te_pa_brief_line (te_pa_custom_loc.txt) and its key
+# te_pa_brief_line_<K>. test_private_actors_brief.py holds the five to this table. Of kill's verbs, the successes
+# (409 410 423-426 429 430) also count as its X.
+#
+# code  K        what                                   the ledger's verbs                       figure, leader by
+#  1    attack   attacks and sabotage                   407 408 419-422 441 442 450              count
+#  2    kill     attempts on a life                     409-411 423-432                          count, the
+#                                                                                                successes as X
+#  3    fight    street fights                          416 417                                  count
+#  4    tax      tax refusals and parallel admin.       436-439 445                              count; the revenue
+#                                                                                                lost as X (monthly)
+#  5    strike   strikes called                         402 403                                  count
+#  6    boycott  boycotts called                        404 440 444                              count
+#  7    rob      the treasury robbed                    418                                      money
+#  8    pol      money given in politics                43 44 183 184                            money
+#  9    defy     national law refused by a region       800                                      count
+#
+# A kind's tallies on the country: te_pa_br_<K>_n (count, or money for a money kind), _u (the part whose author was
+# unknown), _x (its extra figure); on an actor, te_pa_br_<K>_a (its known part), and te_pa_br_seen, the period it was
+# listed in (te_pa_br_who, the country's list of this year's authors: a flag rather than a list test, since comparing
+# a company with a political movement logs a script error, te_pa_ledger_add_replacing's note).
+
+# Country scope, the ledger's home (scope:te_pa_l_home), from te_pa_ledger_add: the line VERB (KNOWN 1 or 0) counted
+# into its kind, by scope:te_pa_l_actor where it exists, scope:te_pa_l_size its money where the kind counts money.
+te_pa_brief_note = {
+	te_pa_brief_init = yes
+	set_local_variable = { name = te_pa_br_v value = $VERB$ }
+	set_local_variable = { name = te_pa_br_known value = $KNOWN$ }
+	if = {
+		limit = {
+			OR = {
+				local_var:te_pa_br_v = 407
+				local_var:te_pa_br_v = 408
+				AND = { local_var:te_pa_br_v >= 419 local_var:te_pa_br_v <= 422 }
+				local_var:te_pa_br_v = 441
+				local_var:te_pa_br_v = 442
+				local_var:te_pa_br_v = 450
+			}
+		}
+		te_pa_brief_count = { K = attack }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = { local_var:te_pa_br_v >= 409 local_var:te_pa_br_v <= 411 }
+				AND = { local_var:te_pa_br_v >= 423 local_var:te_pa_br_v <= 432 }
+			}
+		}
+		te_pa_brief_count = { K = kill }
+		if = {
+			limit = {
+				OR = {
+					local_var:te_pa_br_v = 409
+					local_var:te_pa_br_v = 410
+					AND = { local_var:te_pa_br_v >= 423 local_var:te_pa_br_v <= 426 }
+					local_var:te_pa_br_v = 429
+					local_var:te_pa_br_v = 430
+				}
+			}
+			te_pa_brief_inc = { VAR = te_pa_br_kill_x AMOUNT = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				local_var:te_pa_br_v = 416
+				local_var:te_pa_br_v = 417
+			}
+		}
+		te_pa_brief_count = { K = fight }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				AND = { local_var:te_pa_br_v >= 436 local_var:te_pa_br_v <= 439 }
+				local_var:te_pa_br_v = 445
+			}
+		}
+		te_pa_brief_count = { K = tax }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				local_var:te_pa_br_v = 402
+				local_var:te_pa_br_v = 403
+			}
+		}
+		te_pa_brief_count = { K = strike }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				local_var:te_pa_br_v = 404
+				local_var:te_pa_br_v = 440
+				local_var:te_pa_br_v = 444
+			}
+		}
+		te_pa_brief_count = { K = boycott }
+	}
+	else_if = {
+		limit = { local_var:te_pa_br_v = 418 }
+		te_pa_brief_money = { K = rob }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				local_var:te_pa_br_v = 43
+				local_var:te_pa_br_v = 44
+				local_var:te_pa_br_v = 183
+				local_var:te_pa_br_v = 184
+			}
+		}
+		te_pa_brief_money = { K = pol }
+	}
+	else_if = {
+		limit = { local_var:te_pa_br_v = 800 }
+		te_pa_brief_count = { K = defy }
+	}
+}
+
+# Country scope: the brief's period begun, the first time the country counts anything: from this month, its roll
+# the next January.
+te_pa_brief_init = {
+	if = {
+		limit = { NOT = { has_variable = te_pa_br_next } }
+		set_variable = { name = te_pa_br_from value = te_history_month_index }
+		set_variable = { name = te_pa_br_next value = te_pa_brief_next_january }
+		if = {
+			limit = { NOT = { has_variable = te_pa_br_period } }
+			set_variable = { name = te_pa_br_period value = 1 }
+		}
+	}
+}
+
+# Any scope: AMOUNT added to VAR, which starts at 0 (change_variable alone creates nothing).
+te_pa_brief_inc = {
+	if = {
+		limit = { NOT = { has_variable = $VAR$ } }
+		set_variable = { name = $VAR$ value = 0 }
+	}
+	change_variable = { name = $VAR$ add = $AMOUNT$ }
+}
+
+# Country scope: one deed of kind K, its author scope:te_pa_l_actor where known.
+te_pa_brief_count = {
+	te_pa_brief_add = { K = $K$ AMOUNT = 1 }
+}
+
+# Country scope: a money kind's line, scope:te_pa_l_size its amount (none: nothing counted).
+te_pa_brief_money = {
+	if = {
+		limit = {
+			exists = scope:te_pa_l_size
+			scope:te_pa_l_size > 0
+		}
+		te_pa_brief_add = { K = $K$ AMOUNT = scope:te_pa_l_size }
+	}
+}
+
+# Country scope: AMOUNT onto kind K's tally, and onto its author's while known; the unknown part kept apart.
+te_pa_brief_add = {
+	te_pa_brief_inc = { VAR = te_pa_br_$K$_n AMOUNT = $AMOUNT$ }
+	if = {
+		limit = {
+			local_var:te_pa_br_known = 1
+			exists = scope:te_pa_l_actor
+		}
+		set_local_variable = { name = te_pa_br_amt value = $AMOUNT$ }
+		set_local_variable = { name = te_pa_br_period_now value = var:te_pa_br_period }
+		save_scope_as = te_pa_br_home
+		scope:te_pa_l_actor = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_br_seen } }
+				set_variable = { name = te_pa_br_seen value = 0 }
+			}
+			if = {
+				limit = { NOT = { var:te_pa_br_seen = local_var:te_pa_br_period_now } }
+				te_pa_brief_actor_reset = yes
+				set_variable = { name = te_pa_br_seen value = local_var:te_pa_br_period_now }
+				scope:te_pa_br_home = { add_to_variable_list = { name = te_pa_br_who target = scope:te_pa_l_actor } }
+			}
+			te_pa_brief_inc = { VAR = te_pa_br_$K$_a AMOUNT = local_var:te_pa_br_amt }
+		}
+	}
+	else = {
+		te_pa_brief_inc = { VAR = te_pa_br_$K$_u AMOUNT = $AMOUNT$ }
+	}
+}
+
+# An actor's scope (a company, a political movement or a container): last period's tallies dropped, before its first
+# deed of a new one. Every kind's K.
+te_pa_brief_actor_reset = {
+	te_pa_drop = { VAR = te_pa_br_attack_a }
+	te_pa_drop = { VAR = te_pa_br_kill_a }
+	te_pa_drop = { VAR = te_pa_br_fight_a }
+	te_pa_drop = { VAR = te_pa_br_tax_a }
+	te_pa_drop = { VAR = te_pa_br_strike_a }
+	te_pa_drop = { VAR = te_pa_br_boycott_a }
+	te_pa_drop = { VAR = te_pa_br_rob_a }
+	te_pa_drop = { VAR = te_pa_br_pol_a }
+	te_pa_drop = { VAR = te_pa_br_defy_a }
+	te_pa_drop = { VAR = te_pa_br_ord }
+}
+
+# Country scope, te_pa_monthly (scope:te_pa_home the country): the month's tax revenue lost to the actors' marks on its
+# states, onto the tax kind's extra figure; then, in January, the roll.
+te_pa_brief_month = {
+	te_pa_brief_init = yes
+	if = {
+		limit = {
+			gdp > 0
+			any_scope_state = { te_pa_brief_tax_marked = yes }
+		}
+		# its taxes a month for each pound of GDP: tax_income is a week's
+		set_local_variable = {
+			name = te_pa_br_tax_rate
+			value = {
+				value = tax_income
+				multiply = 4.345
+				divide = gdp
+			}
+		}
+		save_scope_as = te_pa_br_home
+		every_scope_state = {
+			limit = { te_pa_brief_tax_marked = yes }
+			# its share of the country's GDP at the country's rate, times what the marks withhold of what it would
+			# collect without them (collected = untouched x (1 + the state's whole tax collection modifier))
+			set_local_variable = {
+				name = te_pa_br_lost
+				value = {
+					value = local_var:te_pa_br_tax_rate
+					multiply = gdp
+					multiply = te_pa_brief_state_withheld
+					divide = te_pa_brief_state_collected
+				}
+			}
+			scope:te_pa_br_home = { te_pa_brief_inc = { VAR = te_pa_br_tax_x AMOUNT = local_var:te_pa_br_lost } }
+		}
+	}
+	if = {
+		limit = { te_history_month_index >= var:te_pa_br_next }
+		te_pa_brief_roll = yes
+	}
+}
+
+# State scope, a timed tax mark's writer (te_pa_orgv_mark_attacked, _disobey, _parallel), after its ladder: the share
+# of the state's taxes the mark withholds, BASE (its modifier's state_tax_collection_mult, as a positive figure) at
+# the rung of local te_pa_orgv_sm, kept as VAR for te_pa_brief_month.
+te_pa_brief_tax_mark = {
+	set_variable = {
+		name = $VAR$
+		value = {
+			value = 0.25
+			if = { limit = { local_var:te_pa_orgv_sm >= 0.375 } value = 0.5 }
+			if = { limit = { local_var:te_pa_orgv_sm >= 0.625 } value = 0.75 }
+			if = { limit = { local_var:te_pa_orgv_sm >= 0.875 } value = 1 }
+			if = { limit = { local_var:te_pa_orgv_sm >= 1.125 } value = 1.25 }
+			if = { limit = { local_var:te_pa_orgv_sm >= 1.375 } value = 1.5 }
+			multiply = $BASE$
+		}
+	}
+}
+
+# Country scope, each January: the year's tallies become the brief. The old brief goes, then one container a kind
+# that happened, in the table's order; the actors' list and the period move on.
+te_pa_brief_roll = {
+	save_scope_as = te_pa_br_home
+	if = {
+		limit = { has_variable_list = te_pa_brief }
+		every_in_list = {
+			variable = te_pa_brief
+			destroy_container = yes
+		}
+		clear_variable_list = te_pa_brief
+	}
+	set_variable = { name = te_pa_br_months value = te_history_month_index }
+	change_variable = { name = te_pa_br_months subtract = var:te_pa_br_from }
+	te_pa_brief_roll_one = { K = attack CODE = 1 }
+	te_pa_brief_roll_one = { K = kill CODE = 2 }
+	te_pa_brief_roll_one = { K = fight CODE = 3 }
+	te_pa_brief_roll_one = { K = tax CODE = 4 }
+	te_pa_brief_roll_one = { K = strike CODE = 5 }
+	te_pa_brief_roll_one = { K = boycott CODE = 6 }
+	te_pa_brief_roll_one = { K = rob CODE = 7 }
+	te_pa_brief_roll_one = { K = pol CODE = 8 }
+	te_pa_brief_roll_one = { K = defy CODE = 9 }
+	if = {
+		limit = { has_variable_list = te_pa_br_who }
+		clear_variable_list = te_pa_br_who
+	}
+	change_variable = { name = te_pa_br_period add = 1 }
+	set_variable = { name = te_pa_br_from value = te_history_month_index }
+	set_variable = { name = te_pa_br_next value = te_pa_brief_next_january }
+	set_variable = { name = te_pa_br_rolled value = 1 }
+}
+
+# Country scope (scope:te_pa_br_home): kind K (its table code CODE) into a brief container while it happened, with its
+# leader; its tallies cleared either way.
+te_pa_brief_roll_one = {
+	if = {
+		limit = {
+			OR = {
+				has_variable = te_pa_br_$K$_n
+				has_variable = te_pa_br_$K$_x
+			}
+		}
+		clear_saved_scope = te_pa_br_new
+		create_container = {
+			tags = { te_pa_brief }
+			parent = scope:te_pa_br_home
+			save_scope_as = te_pa_br_new
+		}
+		if = {
+			limit = { exists = scope:te_pa_br_new }
+			scope:te_pa_br_new = {
+				set_variable = { name = te_pa_br_k value = $CODE$ }
+				te_pa_copy_from = { FIRM = te_pa_br_home FROM = te_pa_br_$K$_n TO = te_pa_br_n }
+				te_pa_copy_from = { FIRM = te_pa_br_home FROM = te_pa_br_$K$_u TO = te_pa_br_u }
+				te_pa_copy_from = { FIRM = te_pa_br_home FROM = te_pa_br_$K$_x TO = te_pa_br_x }
+			}
+			clear_saved_scope = te_pa_l_actor
+			if = {
+				limit = {
+					has_variable_list = te_pa_br_who
+					any_in_list = {
+						variable = te_pa_br_who
+						exists = this
+						has_variable = te_pa_br_$K$_a
+					}
+				}
+				# how many known authors shared in it, so a line can say when the leader stood alone; each one's part
+				# copied to te_pa_br_ord, which the ranking reads (order_by takes a named value)
+				set_local_variable = { name = te_pa_br_authors value = 0 }
+				every_in_list = {
+					variable = te_pa_br_who
+					limit = {
+						exists = this
+						has_variable = te_pa_br_$K$_a
+					}
+					change_local_variable = { name = te_pa_br_authors add = 1 }
+					set_variable = { name = te_pa_br_ord value = var:te_pa_br_$K$_a }
+				}
+				ordered_in_list = {
+					variable = te_pa_br_who
+					limit = {
+						exists = this
+						has_variable = te_pa_br_$K$_a
+					}
+					order_by = te_pa_brief_order_value
+					save_scope_as = te_pa_l_actor
+				}
+				scope:te_pa_br_new = {
+					set_variable = { name = te_pa_l_actor value = scope:te_pa_l_actor }
+					set_variable = { name = te_pa_l_known value = 1 }
+					set_variable = { name = te_pa_br_top value = scope:te_pa_l_actor.var:te_pa_br_$K$_a }
+					set_variable = { name = te_pa_br_authors value = local_var:te_pa_br_authors }
+					te_pa_ledger_actor_fields = yes
+				}
+				clear_saved_scope = te_pa_l_actor
+			}
+			scope:te_pa_br_home = { add_to_variable_list = { name = te_pa_brief target = scope:te_pa_br_new } }
+		}
+	}
+	te_pa_drop = { VAR = te_pa_br_$K$_n }
+	te_pa_drop = { VAR = te_pa_br_$K$_u }
+	te_pa_drop = { VAR = te_pa_br_$K$_x }
+}

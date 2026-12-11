@@ -695,12 +695,15 @@ class LedgerKindTest(unittest.TestCase):
 
     def test_an_entry_by_a_movement_actor_carries_its_kind(self):
         add = block(LEDGER_EFFECTS, "te_pa_ledger_add")
+        # the actor's fields are written by te_pa_ledger_actor_fields (the Year in Brief's leaders share it), called
+        # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
+        call = add.index("te_pa_ledger_actor_fields = yes")
+        self.assertLess(add.index("name = te_pa_l_actor value = scope:te_pa_l_actor"), call)
+        self.assertLess(call, add.index("scope:te_pa_l_replace = {"))
+        add = block(LEDGER_EFFECTS, "te_pa_ledger_actor_fields")
         m = re.search(r"if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ma = yes \} \}\s*"
                       r"set_variable = \{ name = te_pa_l_akind value = 2 \}\s*\}", add)
         self.assertIsNotNone(m)
-        # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
-        self.assertLess(add.index("name = te_pa_l_actor value = scope:te_pa_l_actor"), m.start())
-        self.assertLess(m.start(), add.index("scope:te_pa_l_replace = {"))
         # Phase 1's container host: a container actor's entry carries kind 3 and its type, read -1 by the value
         self.assertEqual(add.count("te_pa_l_akind"), 2)
         self.assertRegex(add, r"else_if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ca = yes \} \}\s*"
