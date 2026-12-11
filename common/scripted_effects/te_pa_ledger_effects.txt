@@ -72,6 +72,9 @@
 #   724  dissolves into its neighbors         725  is displaced by a larger region (te_rb_end)
 #   726  welcomes new public building, <size>% (public money, te_rb_pm_react)
 #   727  resents cuts to public building, <size>%  728  feels passed over by national building
+#   729  is placed under Federal Patronage    730  is given Development Priority (directives, te_rb_dir_line)
+#   731  receives a Regional Commissioner     732  has a Federal Garrison posted to its seat
+#   733  its directive withdrawn (te_rb_dir_withdraw)  734  its directive lapses (te_rb_dir_sync)
 #   741  starts giving bureaucracy back (slice b, te_rb_coop_one)
 # Phase 3's Criminal Network (te_crim_effects.txt), step 1's 860-879, named after the flavor the line carries
 # (te_pa_l_crim_kind) and its seat (te_pa_l_ca_key):

@@ -157,7 +157,7 @@ class StateModifierTest(unittest.TestCase):
 
 
 class LeverageTest(unittest.TestCase):
-    TERMS = ("griev", "drag", "aim", "cau", "law", "cmp", "fis", "pv", "held")
+    TERMS = ("griev", "drag", "aim", "cau", "law", "cmp", "fis", "pv", "dir", "held")
 
     def test_the_terms_are_written_then_summed(self):
         body = bare(top_level(EFFECTS)["te_rb_lev_write"])
