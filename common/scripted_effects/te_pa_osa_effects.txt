@@ -1524,14 +1524,16 @@ te_pa_osa_teardown = {
 	te_pa_drop = { VAR = te_pa_c_protect_auth }
 }
 # Country scope, te_pa_resume (scope:te_pa_home this country): Emergency Measures' month, its lapse clock, the
-# underground alert's month and an attack on civilians' window moved on by the months off, as the records' stamps are
-# (te_pa_gen_ma_stamps_shift).
+# underground alert's month, an attack on civilians' window and the last March moved on by the months off, as the
+# records' stamps are (te_pa_gen_ma_stamps_shift).
 te_pa_osa_resume = {
 	te_pa_month_shift = { VAR = te_pa_c_emergency }
 	te_pa_month_shift = { VAR = te_pa_c_em_none_since }
 	te_pa_month_shift = { VAR = te_pa_c_under_month }
 	# slice B2: an attack on civilians' open window
 	te_pa_org_deed_resume = yes
+	# slice B1: the country's last March (te_pa_orgv_may_march's three years a country)
+	te_pa_month_shift = { VAR = te_pa_org_march_cn_month }
 }
 
 # Political movement scope, te_pa_ma_suspend before the mirror's last write (§ 21.12): a running case or Sweep closes with

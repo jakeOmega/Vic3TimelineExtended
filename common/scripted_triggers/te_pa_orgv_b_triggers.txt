@@ -277,7 +277,9 @@ te_pa_orgv_regicide_open = {
 # ---------------------------------------------------------------------------
 
 # At its turn, after its verb: the Paramilitary flavor at Militant, its verb this turn Rally or Street Fight (the turn's
-# locals, te_pa_orgv_try), not marched in three years (te_pa_org_march_month), not frozen.
+# locals, te_pa_orgv_try), not marched in six years (te_pa_org_march_month), no March by any organization of its
+# country in three years (te_pa_org_march_cn_month, the owner's 2026-12-11 ask: several paramilitaries each on their
+# own three years marched about once a year), not frozen.
 te_pa_orgv_may_march = {
 	te_pa_orgv_right = yes
 	# Assembly and Uniform Restrictions (2026-12-09)
@@ -285,6 +287,7 @@ te_pa_orgv_may_march = {
 	te_pa_v_stage = 2
 	te_pa_org_frozen = no
 	te_pa_orgv_v_march <= te_pa_orgv_march_since
+	owner = { te_pa_orgv_v_march_cn <= te_pa_orgv_march_cn_since }
 	OR = {
 		local_var:te_pa_orgv_did_rally ?= 1
 		local_var:te_pa_orgv_did_street_fight ?= 1

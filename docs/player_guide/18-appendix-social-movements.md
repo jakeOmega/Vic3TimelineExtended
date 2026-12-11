@@ -207,8 +207,9 @@ Attack and Sabotage need Dynamite, as the Union's Sabotage does.
 | Sabotage | The left's: a firm's works as the Union's Sabotage, or the state with the most turmoil: infrastructure −20% and construction −10% for a year, scaled as an Attack |
 | Assassinate | As the Union's: tried at a year's turn with a 10% chance, at most once in five years, succeeding at 50% less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength. The group or organization names a new leader |
 
-**The March**, once in three years for a Militant paramilitary whose act that
-year was a rally or a street fight:
+**The March**, at most once in six years for a Militant paramilitary whose act
+that year was a rally or a street fight, and never within three years of
+another organization's march in the same country:
 
 | Answer | Effect |
 |---|---|

@@ -498,8 +498,10 @@ rival.
 As with the Union, an act done through cells or an armed wing that you have not
 exposed shows in your ledger with its author unknown.
 
-**The March.** Once in three years a Militant paramilitary marches its militia
-through your capital, and an event asks what you do. Letting them march gives
+**The March.** A Militant paramilitary marches its militia through your
+capital at most once in six years, and no paramilitary marches within three
+years of another's march, so you face one every few years at most. An event
+asks what you do. Letting them march gives
 its movement more attraction for a year and angers the left's organizations.
 Lining the route with police costs 25 Authority for six months and nothing
 else. Forbidding it is a hostile act: it costs the organization's Favor and

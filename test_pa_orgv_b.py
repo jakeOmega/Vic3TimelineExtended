@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent
 
 B_EFFECTS = "common/scripted_effects/te_pa_orgv_b_effects.txt"
 B_VALUES = "common/script_values/te_pa_orgv_b_values.txt"
+B_TRIGGERS = "common/scripted_triggers/te_pa_orgv_b_triggers.txt"
 
 
 def text(rel: str) -> str:
@@ -159,8 +160,16 @@ class MarchTest(unittest.TestCase):
                 got = tuple(ev.value(f"te_pa_org_march_ai_{n}") for n in ("let", "police", "forbid"))
                 self.assertEqual(got, march_model(gov, posture))
 
-    def test_once_in_three_years(self):
-        self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_since"), 964)
+    def test_once_in_six_years_an_organization(self):
+        self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_since"), 928)
+
+    def test_once_in_three_years_a_country(self):
+        # the owner's 2026-12-11 ask: one country's several paramilitaries no longer each march on their own clock
+        self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_cn_since"), 964)
+        may = block(B_TRIGGERS, "te_pa_orgv_may_march")
+        self.assertIn("owner = { te_pa_orgv_v_march_cn <= te_pa_orgv_march_cn_since }", may)
+        turn = block(B_EFFECTS, "te_pa_orgv_march_turn")
+        self.assertIn("set_variable = { name = te_pa_org_march_cn_month value = te_history_month_index }", turn)
 
     def test_the_ai_draws_by_the_weights(self):
         turn = block(B_EFFECTS, "te_pa_orgv_march_turn")
