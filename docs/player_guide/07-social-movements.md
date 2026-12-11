@@ -647,7 +647,8 @@ The Union petitions you on the same terms as a firm, and one petition, a firm's
 or an organization's, runs at a time. It asks for one of three things:
 
 - Its Demand: your pledge that the law its movement most wants will be in
-  force within two years. Nothing enacts the law for you; a kept pledge earns
+  force within five years, on the same rule and with the same journal entry as
+  a firm's law pledge. Nothing enacts the law for you; a kept pledge earns
   its Favor, a broken one costs Favor and Grievance. An organization petitions
   only for laws that bear on the people it speaks for. While its movement most
   wants some other law, the organization asks instead for a law of its cause,

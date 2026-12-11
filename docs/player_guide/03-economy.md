@@ -1157,7 +1157,7 @@ unanswered waits five years before asking for the same thing again.
 |---|---|---|
 | A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a proven cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
-| A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law begun within two years |
+| A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law in force within five years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
 | Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
 | Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
@@ -1463,11 +1463,17 @@ most, and the event names them.
 
 Taking it up is a pledge. A tariff is set at once and must stay there for five
 years, unless you have already moved it as far as the firm asked, when nothing
-is set or pledged; a law must be in force or being enacted within two years,
-and while you enact it the firm speeds it once a year at no cost. At the next election
-campaign the firm puts money behind your governing party. The firm's page
-shows the pledge and the time left, and a notification reminds you six months
-before a law's deadline. A pledge broken (the law not begun in time, the tariff
+is set or pledged; a law must be in force within five years, and while you
+enact it the firm speeds it once a year at no cost. An enactment still under
+way at the deadline is waited for: the pledge is kept if it passes and broken
+if it fails. This is vanilla's rule for an interest group's petition, and an
+organization's pledge keeps it too. At the next election
+campaign the firm puts money behind your governing party. Each law pledge gets
+its own journal entry, which names the firm and the law and counts the months
+left; its Announce Delay button moves the deadline three years later, once,
+and halves the Favor the pledge earns when kept. The firm's page also shows
+the pledge, and a notification reminds you six months before a law's deadline.
+A pledge broken (the law not in force in time, the tariff
 moved back, or a trade policy under which a raised tariff no longer collects)
 counts as a refusal. Refusing costs the firm 10 Connections and a point of
 Grievance, and every firm on the other side gains 5. Standing aside changes

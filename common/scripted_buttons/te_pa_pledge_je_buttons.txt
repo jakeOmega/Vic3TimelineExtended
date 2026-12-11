@@ -1,0 +1,66 @@
+﻿# Private Actors: the law pledges' journal entries' one button each (je_te_pa_pledge_<N>, te_pa_pledge_je_effects.txt):
+# vanilla's Announce Delay (negotiation_extension_button), three more years once a pledge, the Favor its keeping pays
+# halved. Only a player's country holds the entries, so the AI never presses it.
+
+te_pa_pje_extend_1 = {
+	name = te_pa_pje_extend
+	desc = te_pa_pje_extend_desc
+
+	visible = {
+		has_variable = te_pa_pje_1
+	}
+
+	possible = {
+		te_pa_pje_can_extend = { N = 1 }
+	}
+
+	effect = {
+		te_pa_pje_extend = { N = 1 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_extend_2 = {
+	name = te_pa_pje_extend
+	desc = te_pa_pje_extend_desc
+
+	visible = {
+		has_variable = te_pa_pje_2
+	}
+
+	possible = {
+		te_pa_pje_can_extend = { N = 2 }
+	}
+
+	effect = {
+		te_pa_pje_extend = { N = 2 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_extend_3 = {
+	name = te_pa_pje_extend
+	desc = te_pa_pje_extend_desc
+
+	visible = {
+		has_variable = te_pa_pje_3
+	}
+
+	possible = {
+		te_pa_pje_can_extend = { N = 3 }
+	}
+
+	effect = {
+		te_pa_pje_extend = { N = 3 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
