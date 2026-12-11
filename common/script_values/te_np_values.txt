@@ -183,3 +183,168 @@ te_np_fric_high = {
 		value = 1
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The Regional Diversity card (Regional Blocs slice b: te_rb_div_store yearly,
+# te_rb_drag_refresh monthly, te_rb_state_pulse; te_rb_values.txt). Every
+# figure is a stored one or the weights table's; none reads itself. Its state:
+# 0 with Private Actors off, 1 on with fewer than te_rb_div_min_states
+# incorporated states and no figure, 2 on with enough and no figure yet (the
+# first count waits for the census), 3 with the figure.
+# ---------------------------------------------------------------------------
+te_np_div_state = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_rb_div
+		}
+		value = 3
+	}
+	else_if = {
+		limit = { te_rb_div_runs = yes }
+		value = 2
+	}
+	else_if = {
+		limit = { te_pa_on = yes }
+		value = 1
+	}
+}
+
+# The figure, 0 to 100, and the drag the country bears now, 0 to 1
+# (te_rb_div / 100 x the law's factor x (1 - relief)).
+te_np_div_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_div }
+		value = var:te_rb_div
+	}
+}
+te_np_div_drag = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_drag }
+		value = var:te_rb_drag
+	}
+}
+# The cooperative blocs' relief (0 to te_rb_relief_max, under Federal System
+# and Devolution only) and the bureaucracy their give-back returns.
+te_np_div_relief = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_relief }
+		value = var:te_rb_relief
+	}
+}
+te_np_div_giveback = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_giveback }
+		value = var:te_rb_giveback
+	}
+}
+# 1 under a law whose blocs can relieve the drag (te_rb_relief_law).
+te_np_div_relief_law = {
+	value = 0
+	if = {
+		limit = { te_rb_relief_law = yes }
+		value = 1
+	}
+}
+
+# The state-power law in force: 1 Unitary State, 2 Federal System, 3
+# Devolution, 4 Feudal Contracts (te_rb_law_factor's order).
+te_np_div_law_now = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_federal_system }
+		value = 2
+	}
+	else_if = {
+		limit = { has_law = law_type:law_devolution }
+		value = 3
+	}
+	else_if = {
+		limit = { has_law = law_type:law_feudal_contracts }
+		value = 4
+	}
+}
+
+# The drag under each state-power law at today's figure, before any relief:
+# te_rb_div / 100 x the law's factor (the weights table's te_rb_law_*).
+te_np_div_under_unitary = {
+	value = te_np_div_value
+	divide = 100
+	multiply = te_rb_law_unitary
+}
+te_np_div_under_federal = {
+	value = te_np_div_value
+	divide = 100
+	multiply = te_rb_law_federal
+}
+te_np_div_under_devolution = {
+	value = te_np_div_value
+	divide = 100
+	multiply = te_rb_law_devolution
+}
+te_np_div_under_feudal = {
+	value = te_np_div_value
+	divide = 100
+	multiply = te_rb_law_feudal
+}
+
+# What te_rb_unitary_drag gives at the drag now (its unit values in
+# extra_modifiers.txt; test_national_politics_tab.py holds the two equal).
+te_np_div_bur_unit = -0.10
+te_np_div_rad_unit = 0.10
+te_np_div_bur = {
+	value = te_np_div_drag
+	multiply = te_np_div_bur_unit
+}
+te_np_div_rad = {
+	value = te_np_div_drag
+	multiply = te_np_div_rad_unit
+}
+
+# The outlying states: how many carry te_rb_outlier now, and what it gives the
+# most divergent (te_rb_dtop1: its te_rb_dv x the drag, as te_rb_state_pulse
+# sets te_rb_out_m) at te_rb_outlier's unit values.
+te_np_div_out_tax_unit = -0.20
+te_np_div_out_cost_unit = 0.20
+te_np_div_outliers = {
+	value = 0
+	every_scope_state = {
+		limit = { has_modifier = te_rb_outlier }
+		add = 1
+	}
+}
+te_np_div_out_top = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_rb_dtop1
+			var:te_rb_dtop1 ?= { has_variable = te_rb_dv }
+		}
+		value = var:te_rb_dtop1.var:te_rb_dv
+		multiply = te_np_div_drag
+	}
+}
+te_np_div_out_tax = {
+	value = te_np_div_out_top
+	multiply = te_np_div_out_tax_unit
+}
+te_np_div_out_cost = {
+	value = te_np_div_out_top
+	multiply = te_np_div_out_cost_unit
+}
+
+# The members of blocs that give back: how many carry te_rb_member_relief, up
+# to te_rb_member_relief's unit value of tax capacity each.
+te_np_div_rel_tax_unit = 0.10
+te_np_div_relieved = {
+	value = 0
+	every_scope_state = {
+		limit = { has_modifier = te_rb_member_relief }
+		add = 1
+	}
+}

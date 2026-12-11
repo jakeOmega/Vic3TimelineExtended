@@ -6,14 +6,13 @@
 ### National Info (scripts/generators/gen_te_systems_window.py's TABS). The Nation
 ### tab keeps the overview's Judiciary box and points here for the rest.
 ###
-### CARDS. Built now: Judiciary (Judicial Independence) and Cultural Friction.
-### Room is left for three more as their systems land (spec §§ 3, 4, 5): Regional
-### Diversity (the Unitary Cost, and the Regional Blocs it draws), Systemic
-### Corruption (and the Criminal Network that feeds it). Each is a type,
+### CARDS. Built now: Judiciary (Judicial Independence), Cultural Friction and
+### Regional Diversity (the Unitary Cost, Regional Blocs slice b). Room is left
+### for Systemic Corruption (and the Criminal Network that feeds it, spec § 4). Each is a type,
 ### te_np_card_<system>, placed in te_np_tab_sections (narrow, in the cards'
 ### order) and te_np_wide_sections (full screen: the overview and Judiciary,
-### then Cultural Friction; a third column for Regional Diversity and
-### Corruption when they come), with an overview box in
+### then Cultural Friction, then Regional Diversity; Corruption joins the third
+### column), with an overview box in
 ### te_np_overview_panel and its explanation on the Help page.
 ###
 ### DATA. No journal entry and no gate: every card reads the shown country,
@@ -84,7 +83,8 @@ types te_national_politics_widget_types
 
 	### ----------------------------------------------------------------------
 	### The overview (style rule 4): one box a system, two to a row, always
-	### shown. Regional Diversity and Corruption take the second row.
+	### shown. Regional Diversity takes the second row, Corruption its second
+	### box when it comes. te_nation_panel stacks the rows.
 	### ----------------------------------------------------------------------
 	type te_np_overview_panel = te_nation_panel {
 		flowcontainer = {
@@ -119,6 +119,26 @@ types te_national_politics_widget_types
 				}
 				blockoverride "fig" {
 					text = "te_np_ov_fric_fig"
+				}
+			}
+		}
+		flowcontainer = {
+			direction = horizontal
+			spacing = 4
+
+			te_nation_ov_cell = {
+				tooltip = "te_np_ov_div_tt"
+				blockoverride "icon" {
+					texture = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+				}
+				blockoverride "caption" {
+					text = "te_np_ov_div_cap"
+				}
+				blockoverride "word" {
+					text = "te_np_ov_div_word"
+				}
+				blockoverride "fig" {
+					text = "te_np_ov_div_fig"
 				}
 			}
 		}
@@ -326,6 +346,169 @@ types te_national_politics_widget_types
 	}
 
 	### ----------------------------------------------------------------------
+	### REGIONAL DIVERSITY (Regional Blocs slice b, private_actors.md
+	### § Regional Blocs): how much the incorporated states differ (0 to 100,
+	### yearly), the states most unlike the rest, the drag each state-power law
+	### would make of today's figure, then what the drag does now: the country
+	### modifier (its own tooltip, at its current scale), the outlying states'
+	### and, under Federal System or Devolution, the cooperative blocs' relief,
+	### give-back and members' tax. Private Actors off, one line; too few
+	### incorporated states or no figure yet, one line. Every figure is a
+	### stored one or the weights table's (te_np_values.txt); no state is read
+	### from a variable in a GUI expression, only in loc (te_rb_div_top).
+	### ----------------------------------------------------------------------
+	type te_np_card_diversity = flowcontainer {
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_np_sec_diversity"
+			}
+		}
+		te_nation_panel = {
+			te_nation_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)0' )]"
+				text = "te_np_div_off"
+			}
+			te_nation_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)1' )]"
+				text = "te_np_div_few"
+			}
+			te_nation_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)2' )]"
+				text = "te_np_div_unset"
+			}
+
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_state'), '(CFixedPoint)3' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_nation_row = {
+					text = "te_np_div_row"
+					tooltip = "te_np_div_row_tt"
+				}
+				widget = {
+					size = { 480 14 }
+					parentanchor = hcenter
+
+					default_progressbar_horizontal = {
+						size = { 100% 100% }
+						blockoverride "values" {
+							value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_value') )]"
+							min = 0
+							max = 100
+						}
+					}
+				}
+				### The Private Actors card's line: the state names in loc.
+				te_nation_row = {
+					visible = "[Country.MakeScope.Var('te_rb_dtop1').IsSet]"
+					text = "te_rb_div_top"
+					tooltip = "te_np_div_top_tt"
+				}
+
+				### The drag each law would make of today's figure, before relief.
+				te_np_card_subheader = {
+					text = "te_np_sub_by_law"
+				}
+				te_np_term_row = {
+					tooltip = "te_np_div_law_unitary_tt"
+					blockoverride "label" {
+						text = "te_np_div_law_unitary"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_unitary') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_div_law_unitary_fig"
+					}
+				}
+				te_np_term_row = {
+					tooltip = "te_np_div_law_feudal_tt"
+					blockoverride "label" {
+						text = "te_np_div_law_feudal"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_feudal') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_div_law_feudal_fig"
+					}
+				}
+				te_np_term_row = {
+					tooltip = "te_np_div_law_federal_tt"
+					blockoverride "label" {
+						text = "te_np_div_law_federal"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_federal') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_div_law_federal_fig"
+					}
+				}
+				te_np_term_row = {
+					tooltip = "te_np_div_law_devolution_tt"
+					blockoverride "label" {
+						text = "te_np_div_law_devolution"
+					}
+					blockoverride "bar" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_np_div_under_devolution') )]"
+					}
+					blockoverride "value" {
+						text = "te_np_div_law_devolution_fig"
+					}
+				}
+
+				te_np_card_subheader = {
+					text = "te_np_sub_effects"
+				}
+				te_nation_row = {
+					text = "te_np_div_drag_row"
+					tooltip = "te_np_div_drag_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_relief_law'), '(CFixedPoint)0' )]"
+					text = "te_np_div_relief_row"
+					tooltip = "te_np_div_relief_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_drag'), '(CFixedPoint)0' )]"
+					text = "te_np_div_nat_row"
+					tooltip = "te_np_div_nat_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_outliers'), '(CFixedPoint)0' )]"
+					text = "te_np_div_out_row"
+					tooltip = "te_np_div_out_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_giveback'), '(CFixedPoint)0' )]"
+					text = "te_np_div_gb_row"
+					tooltip = "te_np_div_gb_tt"
+				}
+				te_nation_row = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_div_relieved'), '(CFixedPoint)0' )]"
+					text = "te_np_div_rel_row"
+					tooltip = "te_np_div_rel_tt"
+				}
+				### The country modifier itself, its tooltip at its current
+				### scale (gen_nation_tab.py's KEEP_IN_LIST keeps it out of the
+				### Nation tab's lists; this is its one other place).
+				te_nation_list = {
+					blockoverride "filter" {
+						visible = "[EqualTo_string( TimedModifier.GetName, Localize('te_rb_unitary_drag') )]"
+					}
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
 	### The Help page, in te_popups (gui/te_popups.gui): how each card's system
 	### works, one subheading a system. Reads no country, so it opens from any
 	### host (test_te_help_pages.py).
@@ -359,6 +542,14 @@ types te_national_politics_widget_types
 		te_nation_note = {
 			text = "te_np_how_fric"
 		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_np_how_sub_div"
+			}
+		}
+		te_nation_note = {
+			text = "te_np_how_div"
+		}
 	}
 
 	type te_national_politics_help_popup = te_ui_help_popup {
@@ -373,8 +564,8 @@ types te_national_politics_widget_types
 		}
 	}
 
-	### The tab narrow: the overview, then the cards in order. Regional
-	### Diversity and Corruption go after Cultural Friction.
+	### The tab narrow: the overview, then the cards in order. Corruption
+	### goes after Regional Diversity.
 	type te_np_tab_sections = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -384,13 +575,14 @@ types te_national_politics_widget_types
 		te_np_overview_panel = {}
 		te_np_card_judiciary = {}
 		te_np_card_friction = {}
+		te_np_card_diversity = {}
 	}
 
 	### The tab full screen (the window's full-screen mount, National Info, and
-	### the Politics window, which is full screen only): two 520 columns, the
-	### overview and Judiciary, then Cultural Friction. Regional Diversity and
-	### Corruption make it te_ui_columns_three, the third column theirs.
-	type te_np_wide_sections = te_ui_columns_two {
+	### the Politics window, which is full screen only): three 520 columns, the
+	### overview and Judiciary, then Cultural Friction, then Regional
+	### Diversity. Corruption joins the third column when it comes.
+	type te_np_wide_sections = te_ui_columns_three {
 		blockoverride "column_1" {
 			te_np_overview_panel = {}
 			te_np_card_judiciary = {
@@ -402,6 +594,14 @@ types te_national_politics_widget_types
 
 		blockoverride "column_2" {
 			te_np_card_friction = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
+		}
+
+		blockoverride "column_3" {
+			te_np_card_diversity = {
 				blockoverride "te_nation_header_size" {
 					size = { 520 44 }
 				}

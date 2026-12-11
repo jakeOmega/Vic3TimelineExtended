@@ -1866,7 +1866,8 @@ state's hover in the list says what draws it to the bloc and to its next best.
 reads, once a year, how much its states differ from one another: in farming,
 industry, towns and slaves, and where a state's people are mostly not of the
 country's primary cultures. The score runs from 0 to 100 and shows on the
-Private Actors tab, with the states most unlike the rest. A country bears it as
+Private Actors tab, with the states most unlike the rest, and on the National
+Politics tab with what it costs you under each state-power law. A country bears it as
 a drag: at a full drag bureaucracy falls by 10% and movements grow 10% more
 radical, and each outlying state, one that differs from the rest by a quarter
 or more, collects up to 20% less tax and costs up to 20% more bureaucracy to
