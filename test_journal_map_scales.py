@@ -223,10 +223,11 @@ class ScalesTest(unittest.TestCase):
         # 100, so 5 to 100 is its whole range wherever it is; the owner's F5 choice, 2026-12-07), and One Firm's by the
         # same strength (fp, 2026-12-07).
         # 2026-12-11: Extreme Heat, on a fixed curve so that early warming reads as mild (the owner's pick), and the
-        # paleness of Regional Diversity's and the organizations' locals' categories (div, lc), as Ownership's is.
+        # paleness of Regional Diversity's and the organizations' locals' categories (div, lc), as Ownership's is; and
+        # the criminal networks' rackets (crim), a strength on a two-color map, as the locals' is.
         self.assertEqual({s["name"] for s in FIXED},
                          {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp", "heat", "div",
-                          "lc"})
+                          "lc", "crim"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:

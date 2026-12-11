@@ -955,10 +955,10 @@ types te_map_room_picks_generated
 		}
 
 		# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the
-		# newcomers' cultural distance and the organizations' locals; then the political models the world follows, the
-		# United Nations and the colonial empires, each while its system's rule is on; and each country's Regional
-		# Blocs, what they put on their states and how far each state stands from its country, while Private Actors
-		# runs.
+		# newcomers' cultural distance, the organizations' locals and the criminal networks' rackets; then the
+		# political models the world follows, the United Nations and the colonial empires, each while its system's
+		# rule is on; and each country's Regional Blocs, what they put on their states and how far each state stands
+		# from its country, while Private Actors runs.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_politics"
@@ -1031,6 +1031,15 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_org_locals_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_org_locals_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_org_locals_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_illicit_activity"
+					tooltip = "te_jmap_pick_illicit_activity_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_illicit_activity_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_illicit_activity_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_illicit_activity_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

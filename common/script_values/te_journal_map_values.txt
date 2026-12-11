@@ -28,7 +28,7 @@
 # one firm's holdings (the firm chosen on its page in the Private Actors window; 2026-12-07); 94 regional blocs
 # (2026-12-10); the climate maps (2026-12-11): 95 building harshness, 96 farming harshness, 97 extreme heat, 98 farming
 # change and 99 comfort change since 1836; 100 regional diversity, 101 cultural distance, 102 organizations' locals,
-# 103 bloc status (2026-12-11); 0 none. 6
+# 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -1070,5 +1070,47 @@ te_jmap_comfort_base_effect = {
 		limit = { has_variable = te_climate_base_penalty }
 		value = var:te_climate_base_penalty
 		multiply = -1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Illicit Activity (104), 2026-12-11, Private Actors Phase 3 step 3c: the criminal networks
+# ---------------------------------------------------------------------------
+# Each reads only the marks te_crim_state_pulse puts on a state its owner's network works, monthly (te_crim_effects.txt):
+# te_crim_rk_m its rackets' strength over 100, te_crim_tf_m its turf war's, te_crim_pl_m its smuggling's, te_crim_seat_m
+# its seat, te_crim_loc_m a task force has it located. Its rackets in points, 0 to 100 (the paint's paleness and the
+# hover), 0 where no network works it.
+te_jmap_crim_rackets = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_rk_m }
+		value = var:te_crim_rk_m
+		multiply = 100
+	}
+}
+# The hover's other figures, as percents of the modifiers they scale: tax capacity -10%, turmoil's effects +25% and the
+# import tariff -15% at full strength (te_crim_racket, te_crim_turf, te_crim_smuggling)
+te_jmap_crim_tax_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_rk_m }
+		value = var:te_crim_rk_m
+		multiply = 10
+	}
+}
+te_jmap_crim_turf_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_tf_m }
+		value = var:te_crim_tf_m
+		multiply = 25
+	}
+}
+te_jmap_crim_smuggling_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_pl_m }
+		value = var:te_crim_pl_m
+		multiply = 15
 	}
 }

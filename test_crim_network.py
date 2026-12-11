@@ -441,5 +441,32 @@ class MovesTest(unittest.TestCase):
             self.assertIn(f"{name}_desc", keys)
 
 
+class MapRoomTest(unittest.TestCase):
+    """Step 3c: the Map Room's Illicit Activity map (104) reads only the marks the state pulse puts on a state its
+    owner's network works, and the network's page opens it."""
+
+    def test_pulse_marks_the_seat_and_located(self):
+        pulse = top_level(EFFECTS)["te_crim_state_pulse"]
+        for var in ("te_crim_seat_m", "te_crim_loc_m"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", pulse)
+            self.assertIn(f"set_variable = {{ name = {var} value = 1 }}", pulse)
+
+    def test_map_reads_the_marks(self):
+        room = text(ROOT / "common/journal_entries/te_journal_maps.txt")
+        self.assertRegex(room, r"te_jmap_selector = 104\s+has_variable = te_crim_rk_m\s*\}")
+        self.assertRegex(room, r"te_jmap_selector = 104\s+te_jmap_in_area = yes\s+has_variable = te_crim_loc_m")
+        # never its Bought Officials (spec § 4's map: secrecy holds on the map)
+        self.assertNotIn("cbo", room[room.index("te_jmap_selector = 104"):])
+        picks = text(ROOT / "scripts/generators/gen_journal_map_picks.py")
+        self.assertIn('dict(key="illicit_activity", sel=104, gate="te_pa_on = yes")', picks)
+
+    def test_page_map_button(self):
+        page = text(ROOT / "gui/te_pa_ca.gui")
+        widgets = text(ROOT / "gui/te_map_widgets.gui")
+        self.assertIn("te_jmap_crim_map_button = {}", page)
+        self.assertIn("te_jmap_pick_illicit_activity_sgui", widgets)
+        self.assertIn("te_jmap_crim_button_tt", loc_keys())
+
+
 if __name__ == "__main__":
     unittest.main()

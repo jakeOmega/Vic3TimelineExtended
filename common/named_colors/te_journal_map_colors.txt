@@ -458,4 +458,11 @@ colors = {
 	te_jmap_rbs_fis = hsv360 { 50 90 92 }
 	te_jmap_rbs_sez = hsv360 { 176 72 62 }
 	te_jmap_rbs_member = hsv360 { 210 22 88 }
+
+	# je_te_map_room: Illicit Activity (2026-12-11), each state a country's criminal network works, plum by its rackets'
+	# strength, pale at none and full at 50; a state a task force has located stripes orange (map_color_second). A state
+	# no network works te_jmap_none.
+	te_jmap_crim = hsv360 { 300 62 52 }
+	te_jmap_crim_pale = hsv360 { 300 14 92 }
+	te_jmap_crim_located = hsv360 { 24 88 96 }
 }
