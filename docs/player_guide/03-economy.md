@@ -815,6 +815,8 @@ holding with its strength and its effect on the state in figures, a foreign
 firm's concession with its Trouble, and an arrow to the firm's page, read-only
 for another country's firm.
 A secret holding is not listed. The lines are brought up to date each quarter.
+What the card lists, a foundation, a company town, a concession, a trading post
+or an organization's local, is left out of the state's modifier icons.
 
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
@@ -1857,7 +1859,9 @@ western bloc.
 Your blocs are listed among the Private Actors tab's Other Actors. A bloc's page
 lists its states, its anchor marked and an unincorporated state starred, and its
 map button opens the Map Room's Regional Blocs map, which colors every state by
-its bloc and stripes each anchor.
+its bloc and stripes each anchor. A member state's Overview has a Regional
+Bloc tile naming its bloc and listing what the blocs and Regional Diversity do
+to it, which the state's modifier icons leave out.
 
 A bloc's page also shows its politics: the party
 its states' interest groups back most, and the groups stronger in its states

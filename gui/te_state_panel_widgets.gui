@@ -2379,6 +2379,65 @@ types te_state_panel_widget_types
 		}
 	}
 
+	### REGIONAL BLOC (Private Actors, § Regional Blocs)
+	###
+	### The Regional Bloc tile's rows: the bloc the state belongs to, then
+	### the state modifiers the blocs and Regional Diversity give it, each with
+	### its own tooltip. The tile shows while the state is in a bloc or carries
+	### any of them (gui_state_rb_tile_shown), and both modifier rows in
+	### states_panel.gui leave the same eight out
+	### (test_hidden_state_modifiers.py's SHOWN_ON_THE_RB_TILE_NAMES): a new
+	### bloc modifier on a state goes in this list, in the rows' filter and in
+	### gui_state_rb_modifier_count. The bloc's name is read only behind
+	### te_rb_gui_st_in_bloc, so a state in no bloc reads no missing variable.
+	type te_state_rb_tile = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_state_tile_line = {
+			visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_rb_gui_st_in_bloc'), '(CFixedPoint)0')]"
+			text = "TE_STATE_RB_IN_BLOC"
+		}
+
+		te_state_tile_line = {
+			visible = "[Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_rb_gui_st_in_bloc'), '(CFixedPoint)0'))]"
+			text = "TE_STATE_RB_NO_BLOC"
+		}
+
+		### Names wrap rather than elide (rule 3), as the Dynastic Wealth
+		### tile's do: 20 + 4 + 146, the text column.
+		flowcontainer = {
+			datamodel = "[State.GetTimedModifiers]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			item = {
+				flowcontainer = {
+					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard')))))))))]"
+					spacing = 4
+					tooltip = "[TimedModifier.GetTooltip]"
+
+					icon = {
+						texture = "[TimedModifier.GetIcon]"
+						size = { 20 20 }
+						parentanchor = vcenter
+					}
+					textbox = {
+						text = "[TimedModifier.GetName]"
+						autoresize = yes
+						multiline = yes
+						maximumsize = { 146 -1 }
+						align = nobaseline
+						parentanchor = vcenter
+						using = fontsize_medium
+					}
+				}
+			}
+		}
+	}
+
 	### THE MOD'S TILES ON THE OVERVIEW
 	###
 	### After vanilla's whole Overview (its status grid with the state's traits,
@@ -3002,6 +3061,25 @@ types te_state_panel_widget_types
 				}
 				blockoverride "rows" {
 					te_state_homeland_tracks = {}
+				}
+			}
+
+			### REGIONAL BLOC (Private Actors, § Regional Blocs): the state's
+			### bloc and what the blocs and Regional Diversity do to the state,
+			### while it is in one or carries one of their modifiers
+			### (gui_state_rb_tile_shown). Its rows: te_state_rb_tile, above.
+			### Both modifier rows leave the eight out, as this tile lists them.
+			te_state_tile = {
+				visible = "[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('gui_state_rb_tile_shown'), '(CFixedPoint)0')]"
+				tooltip = "TE_STATE_RB_TT"
+				blockoverride "texture" {
+					texture = "gfx/interface/icons/law_icons/law_federal_system.dds"
+				}
+				blockoverride "name" {
+					text = "TE_STATE_RB_STATUS"
+				}
+				blockoverride "rows" {
+					te_state_rb_tile = {}
 				}
 			}
 		}

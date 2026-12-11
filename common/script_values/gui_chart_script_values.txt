@@ -106,12 +106,16 @@ te_tp_imports_from_current = {
 # icon (gfx/interface/icons/timed_modifier_icons/modifier_system.dds) and every
 # modifier a card of the state panel already shows (the Grand Monument card's
 # gm_local_*, the Wealth Concentration tile's six inh_ modifiers, counted again
-# below for the tile's gate, and the nine census modifiers the Demographics subtab's
-# Modifiers section lists, counted again for its "none" line), and fades the condensed
+# below for the tile's gate, the nine census modifiers the Demographics subtab's
+# Modifiers section lists, counted again for its "none" line, the Private Actors
+# state card's locals and firm holdings, and the Regional Bloc tile's eight, counted
+# again for its gate), and fades the condensed
 # view's box when the state carries no
 # other: when its modifier count is not above this. A GUI can't count the
 # modifiers it hides, so the box needs them named here: one term per hidden
-# static modifier. test_hidden_state_modifiers.py fails when one has no term.
+# static modifier, but for the firms' holdings, a modifier a firm type each, which
+# te_pa_gen_st_card_mod_count counts. test_hidden_state_modifiers.py fails when one
+# has no term.
 # Used by: State.MakeScope.ScriptValue('gui_state_hidden_modifier_count')
 gui_state_hidden_modifier_count = {
 	value = 0
@@ -401,6 +405,174 @@ gui_state_hidden_modifier_count = {
 		limit = { has_modifier = te_demog_provincial_neglect }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_anti_slavery }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_anti_war }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_civil_rights }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_corporatist }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_environmental }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_feminist }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_labor }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_land_reform }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_liberal }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_modernizer }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_positivist }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_radical }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_royalist_constitutional }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_technocratic }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_transhumanist }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_pa_local_movement_utilitarian }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_dev_board }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_fiscal_compact }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_lb_rcl_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_member_relief }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_noncompliance }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_outlier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_pv_fis_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_state_guard }
+		add = 1
+	}
+	# The firms' holdings the state card lists, one modifier a holding, each a firm type's
+	# (te_pa_gen_values.txt, STATE_CARD_SLOTS in gen_private_actors.py)
+	add = te_pa_gen_st_card_mod_count
+}
+
+# ============================================================================
+# REGIONAL BLOC TILE (state scope, GUI-only)
+# ============================================================================
+
+# How many of the eight state modifiers the regional blocs and Regional Diversity
+# give the state it carries (te_rb_effects.txt: te_rb_state_pulse, their one
+# refresh site). The state panel's Regional Bloc tile lists them and shows while
+# this is above 0 or the state is in a bloc, so hiding the eight from both
+# modifier rows never hides them from the player. test_hidden_state_modifiers.py
+# holds both to its SHOWN_ON_THE_RB_TILE_NAMES.
+# Used by: State.MakeScope.ScriptValue('gui_state_rb_modifier_count')
+gui_state_rb_modifier_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_rb_dev_board }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_fiscal_compact }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_lb_rcl_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_member_relief }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_noncompliance }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_outlier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_pv_fis_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_state_guard }
+		add = 1
+	}
+}
+
+# 1 while the state is in a regional bloc (te_rb_anchor_st, its bloc's anchor,
+# which the yearly refresh writes on every member) and the Private Actors rule is
+# on, else 0: the tile's bloc line reads the anchor only behind it.
+# Used by: State.MakeScope.ScriptValue('te_rb_gui_st_in_bloc')
+te_rb_gui_st_in_bloc = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_rb_anchor_st
+		}
+		value = 1
+	}
+}
+
+# The Regional Bloc tile's gate: in a bloc, or carrying one of the eight.
+# Used by: State.MakeScope.ScriptValue('gui_state_rb_tile_shown')
+gui_state_rb_tile_shown = {
+	value = gui_state_rb_modifier_count
+	add = te_rb_gui_st_in_bloc
 }
 
 # How many of the six state modifiers wealth concentration and the inheritance

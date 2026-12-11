@@ -9,8 +9,26 @@ effect (gm_local_*), which its card lists, and the six modifiers wealth
 concentration and the inheritance law give a state, which the Wealth
 Concentration tile lists, and the nine standing modifiers the Demographics
 census gives it (Inequality, Primate City, Metropolis ...), which the
-Demographics subtab's Modifiers section lists. All three kinds are hidden from
-the rows.
+Demographics subtab's Modifiers section lists. The actors' state modifiers too:
+an organization's local (te_pa_local_*) and the firms' holdings (a foundation, a
+company town, a concession, a trading post, the relief works), which the Private
+Actors state card lists, and the eight the regional blocs and Regional Diversity
+give a state, which the Regional Bloc tile lists. All of them are hidden from the
+rows.
+
+A firm holding's modifier is one a firm type (325 a family), too many names for a
+row to test each frame, so the rows compare the name with the one the state's type
+variable picks: Localize(Concatenate('te_pa_mn_<family>_', <its type as text>)),
+an alias the generator writes for each type (STATE_CARD_SLOTS in
+scripts/generators/gen_private_actors.py).
+
+Registering a new actor modifier on a state: first make sure a card or tile in the
+state panel shows it whenever the state carries it (a modifier no card shows stays
+in the rows). Then: a single modifier goes in both rows' name filter, one term in
+gui_state_hidden_modifier_count and the list of its card here (a new local is
+covered by the te_pa_local_ prefix, a bloc modifier by SHOWN_ON_THE_RB_TILE_NAMES
+and the tile's own list); a new firm-holding family a firm type goes in
+STATE_CARD_FAMILIES and STATE_CARD_SLOTS, and its slot's term in both rows.
 A GUI can't read a timed modifier's key
 (`TimedModifier` has no GetKey), and its icon can't be compared:
 `EqualTo_string(TimedModifier.GetIcon, ...)` fails at runtime with "FetchData
@@ -28,9 +46,25 @@ modifier by a has_modifier term.
 """
 import os
 import re
+import sys
 import unittest
 
 from paradox_file_parser import ParadoxFileParser
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "generators"))
+from gen_private_actors import (  # noqa: E402
+    STATE_CARD_COUNT, STATE_CARD_FAMILIES, STATE_CARD_NAME_PREFIX, STATE_CARD_SLOTS, state_card_type_value,
+)
+
+# The firms' holdings the Private Actors state card lists, a modifier a firm type each:
+# hidden by the slot terms below, not by name.
+STATE_CARD_PREFIXES = tuple(prefix for _, prefix in STATE_CARD_FAMILIES)
+
+
+def _slot_term(family, var):
+    """The rows' test for a state-card slot: the name its state's type variable picks."""
+    return ("EqualTo_string(TimedModifier.GetName, Localize(Concatenate('" + STATE_CARD_NAME_PREFIX + family + "_', "
+            "ToString_int32(FixedPointToInt(State.MakeScope.ScriptValue('" + state_card_type_value(var) + "'))))))")
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 GUI = os.path.join(REPO, "gui")
@@ -52,6 +86,9 @@ HIDDEN_ICONS = (
 # (common/static_modifiers/gm_modifiers.txt), so a new dedication is hidden too.
 SHOWN_ON_A_CARD_PREFIXES = (
     "gm_local_",
+    # An organization's local in the state (te_pa_local_<movement>), a line of the
+    # Private Actors state card (te_state_pa_card, kind 9).
+    "te_pa_local_",
 )
 
 # State modifiers the state panel's Wealth Concentration tile lists by name
@@ -82,6 +119,16 @@ SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES = (
 )
 DEMOG_COUNT = "gui_state_demog_modifier_count"
 DEMOG_SECTION = "te_state_demog_modifiers"
+
+# The eight state modifiers the Regional Bloc tile lists by name (te_state_rb_tile,
+# gui/te_state_panel_widgets.gui): what the blocs and Regional Diversity do to a
+# state, each from te_rb_state_pulse, its one refresh site. The tile shows while the
+# state carries one (gui_state_rb_modifier_count) or is in a bloc.
+SHOWN_ON_THE_RB_TILE_NAMES = (
+    "te_rb_dev_board", "te_rb_fiscal_compact", "te_rb_lb_rcl_states", "te_rb_member_relief",
+    "te_rb_noncompliance", "te_rb_outlier", "te_rb_pv_fis_states", "te_rb_state_guard",
+)
+RB_COUNT = "gui_state_rb_modifier_count"
 
 DATAMODEL = 'datamodel = "[State.GetTimedModifiers]"'
 
@@ -202,12 +249,13 @@ def _static_modifiers():
 
 
 def _hidden_modifiers():
-    """The static modifiers both rows leave out: the blank-icon ones and the
-    ones a card already shows."""
+    """The static modifiers both rows leave out by name: the blank-icon ones and the
+    ones a card already shows (the firms' holdings, hidden by slot, aside)."""
     return {name for name, icons in _static_modifiers().items()
-            if any(icon in HIDDEN_ICONS for icon in icons)
-            or name.startswith(SHOWN_ON_A_CARD_PREFIXES) or name in SHOWN_ON_A_CARD_NAMES
-            or name in SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES}
+            if not name.startswith(STATE_CARD_PREFIXES)
+            and (any(icon in HIDDEN_ICONS for icon in icons)
+                 or name.startswith(SHOWN_ON_A_CARD_PREFIXES) or name in SHOWN_ON_A_CARD_NAMES
+                 or name in SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES or name in SHOWN_ON_THE_RB_TILE_NAMES)}
 
 
 def _count_terms(count=COUNT):
@@ -244,7 +292,7 @@ class HiddenStateModifierTest(unittest.TestCase):
                 self.assertTrue([name for name in hidden if name.startswith(prefix)])
         self.assertIn("gm_local_tourism", hidden)
         statics = _static_modifiers()
-        for name in SHOWN_ON_A_CARD_NAMES + SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES:
+        for name in SHOWN_ON_A_CARD_NAMES + SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES + SHOWN_ON_THE_RB_TILE_NAMES:
             self.assertIn(name, statics)
             self.assertIn(name, hidden)
 
@@ -260,19 +308,24 @@ class HiddenStateModifierTest(unittest.TestCase):
     def test_card_lists_pick_out_only_card_modifiers(self):
         # te_state_wealth_tile lists the six by name and te_state_demog_modifiers
         # the nine, each taking no space for the rest
-        expected = {
-            "gui/te_state_panel_widgets.gui": set(SHOWN_ON_A_CARD_NAMES),
-            "gui/te_demographics_widgets.gui": set(SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES),
-        }
-        self.assertEqual(sorted(s["where"].split(":")[0] for s in self.cards), sorted(expected),
+        # and te_state_rb_tile the eight
+        expected = sorted([
+            ("gui/te_state_panel_widgets.gui", frozenset(SHOWN_ON_A_CARD_NAMES)),
+            ("gui/te_state_panel_widgets.gui", frozenset(SHOWN_ON_THE_RB_TILE_NAMES)),
+            ("gui/te_demographics_widgets.gui", frozenset(SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES)),
+        ], key=lambda pair: (pair[0], sorted(pair[1])))
+        found = []
+        for site in self.cards:
+            visible = re.findall(r'visible\s*=\s*"([^"]*)"', site["item"])
+            named = frozenset(re.findall(r"EqualTo_string\(TimedModifier\.GetName, Localize\('(\w+)'\)\)", visible[0])) if visible else frozenset()
+            found.append((site["where"].split(":")[0], named))
+        self.assertEqual(sorted(found, key=lambda pair: (pair[0], sorted(pair[1]))), expected,
                          [s["where"] for s in self.cards])
         for site in self.cards:
             with self.subTest(site=site["where"]):
                 visible = re.findall(r'visible\s*=\s*"([^"]*)"', site["item"])
                 self.assertEqual(len(visible), 1)
                 self.assertTrue(visible[0].startswith("[Or("))
-                named = set(re.findall(r"EqualTo_string\(TimedModifier\.GetName, Localize\('(\w+)'\)\)", visible[0]))
-                self.assertEqual(named, expected[site["where"].split(":")[0]])
                 self.assertEqual(visible[0].count("("), visible[0].count(")"), "the Or chain's parentheses balance")
                 self.assertEqual(site["container"], "flowcontainer")
                 self.assertRegex(site["own"], r"\bignoreinvisible\s*=\s*yes\b")
@@ -320,6 +373,10 @@ class HiddenStateModifierTest(unittest.TestCase):
                 extra = sorted(named - hidden)
                 self.assertFalse(extra, f"the row's name filter hides modifiers with neither the blank icon nor a card prefix: {extra}")
                 self.assertTrue(visible[0].startswith("[Not("))
+                for _, family, var in STATE_CARD_SLOTS:
+                    self.assertEqual(visible[0].count(_slot_term(family, var)), 1, (family, var))
+                self.assertEqual(visible[0].count("Localize(Concatenate("), len(STATE_CARD_SLOTS))
+                self.assertEqual(visible[0].count("("), visible[0].count(")"), "the Or chain's parentheses balance")
 
     def test_hidden_items_take_no_space(self):
         # flowcontainer, hbox and vbox lay out invisible children unless told not to; an
@@ -361,6 +418,70 @@ class HiddenStateModifierTest(unittest.TestCase):
         extra = sorted(set(terms) - hidden)
         self.assertFalse(extra, f"{COUNT} counts modifiers the state panel shows (icon not in HIDDEN_ICONS, name not in SHOWN_ON_A_CARD_PREFIXES): {extra}")
         self.assertEqual(set(terms.values()), {"1"})
+        # the firms' holdings, a modifier a firm type each, by the generated count
+        tree = dict((k, v) for k, _, v in _entries(_parse(COUNT_FILE)))
+        adds = [v for k, _, v in _entries(tree[COUNT]) if k == "add"]
+        self.assertEqual(adds, [STATE_CARD_COUNT])
+
+
+class StateCardSlotsTest(unittest.TestCase):
+    """The firm holdings the rows hide by slot are the state modifiers the state card lists."""
+
+    def test_every_family_is_a_state_modifier_of_every_firm_type(self):
+        statics = _static_modifiers()
+        for family, prefix in STATE_CARD_FAMILIES:
+            with self.subTest(family=family):
+                names = [name for name in statics if name.startswith(prefix)]
+                self.assertGreater(len(names), 300, prefix)
+
+    def test_every_slot_names_a_family(self):
+        families = {family for family, _ in STATE_CARD_FAMILIES}
+        self.assertEqual({family for _, family, _ in STATE_CARD_SLOTS}, families)
+
+    def test_the_generated_values_read_each_slot(self):
+        with open(os.path.join(REPO, "common", "script_values", "te_pa_gen_values.txt"), encoding="utf-8-sig") as f:
+            text = f.read()
+        for _, _, var in STATE_CARD_SLOTS:
+            with self.subTest(var=var):
+                self.assertIn(f"{state_card_type_value(var)} = {{ value = 0 if = {{ limit = {{ has_variable = {var} }} "
+                              f"value = var:{var} }} }}", text)
+        self.assertIn(f"\n{STATE_CARD_COUNT} = {{", text)
+
+    def test_the_aliases_name_each_type(self):
+        with open(os.path.join(REPO, "localization", "english", "te_pa_generated_l_english.yml"), encoding="utf-8-sig") as f:
+            text = f.read()
+        for family, prefix in STATE_CARD_FAMILIES:
+            with self.subTest(family=family):
+                aliases = re.findall(rf'^ {STATE_CARD_NAME_PREFIX}{family}_(\d+):0 "\$([\w-]+)\$"', text, re.M)
+                self.assertEqual(aliases[0], ("0", f"{STATE_CARD_NAME_PREFIX}none"), aliases[:1])
+                named = {int(n): key for n, key in aliases if n != "0"}
+                self.assertEqual(sorted(named), list(range(1, len(named) + 1)))
+                self.assertTrue(all(key.startswith(prefix) for key in named.values()))
+
+
+class RegionalBlocTileTest(unittest.TestCase):
+    def test_the_tile_shows_whenever_a_bloc_modifier_is_there(self):
+        terms = _count_terms(RB_COUNT)
+        self.assertEqual(set(terms), set(SHOWN_ON_THE_RB_TILE_NAMES))
+        self.assertEqual(set(terms.values()), {"1"})
+        tree = dict((k, v) for k, _, v in _entries(_parse(COUNT_FILE)))
+        gate = dict((k, v) for k, _, v in _entries(tree["gui_state_rb_tile_shown"]))
+        self.assertEqual(gate["value"], RB_COUNT)
+        with open(os.path.join(GUI, "te_state_panel_widgets.gui"), encoding="utf-8-sig") as f:
+            panel = _strip_comments(f.read())
+        tile = panel.index("te_state_rb_tile = {}")
+        opener, start, end = _block_around(panel, panel.rfind('blockoverride "rows"', 0, tile) - 1)
+        self.assertEqual(opener, "te_state_tile")
+        gates = re.findall(r'visible\s*=\s*"([^"]*)"', _own_lines(panel[start:end]))
+        self.assertEqual(gates, ["[GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('gui_state_rb_tile_shown'), '(CFixedPoint)0')]"])
+
+    def test_every_bloc_modifier_is_applied_by_the_state_pulse(self):
+        with open(os.path.join(REPO, "common", "scripted_effects", "te_rb_effects.txt"), encoding="utf-8-sig") as f:
+            text = f.read()
+        pulse = text[text.index("\nte_rb_state_pulse = {"):]
+        pulse = pulse[:pulse.index("\n}\n")]
+        applied = set(re.findall(r"add_modifier = \{ name = (te_rb_\w+)", pulse))
+        self.assertEqual(applied, set(SHOWN_ON_THE_RB_TILE_NAMES))
 
 
 if __name__ == "__main__":

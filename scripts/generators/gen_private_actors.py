@@ -261,6 +261,39 @@ CONCESSION_PREFIX = "te_pa_concession_"
 POST_PREFIX = "te_pa_post_"
 CONCESSION_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds"
 POST_ICON = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+# The state panel's modifier rows leave out the firms' state modifiers that the state card (te_state_pa_card) already
+# lists: a family a holding, each one modifier a firm type, numbered as te_pa_g_type numbers the types. A row can't
+# test 325 names a family each frame, so it compares the modifier's name with the one name its state's type variable
+# picks: Localize(Concatenate('te_pa_mn_<family>_', <the type as text>)), where te_pa_mn_<family>_<N> is an alias of
+# type N's modifier name (and _0, no type, a text no modifier carries). The type reaches the GUI through
+# te_pa_gui_st_<slot>_t, the variable or 0. (family, its modifiers' prefix); then (slot, family, the state variable
+# holding its type). test_hidden_state_modifiers.py holds both rows and the count to these tables.
+STATE_CARD_FAMILIES = (
+    ("found", FOUNDATION_PREFIX),
+    ("town_mild", TOWN_MILD_PREFIX),
+    ("town_harsh", TOWN_HARSH_PREFIX),
+    ("cn", CONCESSION_PREFIX),
+    ("post", POST_PREFIX),
+    ("lift", RELIEF_LIFT_PREFIX),
+)
+STATE_CARD_SLOTS = (
+    ("found", "found", "te_pa_st_found_type"),
+    ("town_mild", "town_mild", "te_pa_st_town_type"),
+    ("town_harsh", "town_harsh", "te_pa_st_town_type"),
+    ("c1", "cn", "te_pa_c1_type"),
+    ("c2", "cn", "te_pa_c2_type"),
+    ("post", "post", "te_pa_st_post_type"),
+    ("lift", "lift", "te_pa_st_lift_type"),
+)
+STATE_CARD_NAME_PREFIX = "te_pa_mn_"
+STATE_CARD_COUNT = "te_pa_gen_st_card_mod_count"
+
+
+def state_card_type_value(var: str) -> str:
+    """The script value a state-card slot's type variable reaches the GUI through: te_pa_gui_st_<found|town|c1|...>_t."""
+    return f"te_pa_gui_st_{var.removeprefix('te_pa_st_').removeprefix('te_pa_').removesuffix('_type')}_t"
+
+
 # The draw's modifier type for a building group (Plan.draw_groups): vanilla generates one for each group that sets
 # construction_efficiency_modifier = yes, the mod registers its own four (mod_entity_modifier_types.txt).
 DRAW_TYPE = "building_group_{}_construction_efficiency_add"
@@ -4775,6 +4808,13 @@ def loc_entries(plan: Plan) -> dict[str, str]:
     # The Concessions track's C7: the draw's groups by name (te_pa_cn_draw_groups).
     for key, names in draw_groups_names(plan).items():
         entries[key] = f'0 "{names}"'
+    # The state panel's rows: an alias of each type's state-card modifier name, by family and type number
+    # (STATE_CARD_FAMILIES), and a no-type text no modifier carries.
+    entries[f"{STATE_CARD_NAME_PREFIX}none"] = '0 "(No Holding)"'
+    for family, prefix in STATE_CARD_FAMILIES:
+        entries[f"{STATE_CARD_NAME_PREFIX}{family}_0"] = '0 "$te_pa_mn_none$"'
+        for number, s in enumerate(plan.sectors, 1):
+            entries[f"{STATE_CARD_NAME_PREFIX}{family}_{number}"] = f'0 "${prefix}{s.company}$"'
     # Holding requests step 4: each local's state modifier, named by its movement (te_pa_local_<key>).
     for m in lc_keys(plan):
         entries[f"{LC_PREFIX}{m}"] = _name(plan, f"$te_pa_lc_word$: {_splice(plan, movement_name_key(plan, m))}", False)
@@ -6071,6 +6111,7 @@ def render_values(plan: Plan) -> str:
     parts.append(render_org_demand_best(plan)[0])
     parts.append(render_pv_values(plan))
     parts.append(render_pv_picker_values())
+    parts.append(render_state_card_values(plan))
     return "\n".join(parts)
 
 
@@ -6090,6 +6131,39 @@ def movement_name_entries(plan: Plan) -> dict[str, str]:
             out[key] = (f'0 "${m}_short$ $te_pa_mv_word$"' if short and "[" not in short
                         else f'0 "${MOVEMENT_UNKNOWN_KEY}$"')
     return out
+
+
+def render_state_card_values(plan: Plan) -> str:
+    """The state panel's reads of the firms' state-card modifiers (STATE_CARD_SLOTS): each slot's type, or 0, for the
+    rows' name test, and how many of them the state carries, for the condensed view's fade (gui_state_hidden_modifier_count
+    adds it). A slot's modifier counts only while it is the one its type variable names, as the rows hide only that one."""
+    lines = _comment(
+        "Scope: a state. The type number of each firm holding the state card lists (te_pa_gen_effects.txt's applies "
+        "read the same variables), 0 with none: the state panel's modifier rows compare a modifier's name with "
+        "te_pa_mn_<family>_<type> (STATE_CARD_SLOTS, gen_private_actors.py; test_hidden_state_modifiers.py).")
+    seen = set()
+    for slot, _, var in STATE_CARD_SLOTS:
+        name = state_card_type_value(var)
+        if name in seen:
+            continue
+        seen.add(name)
+        lines.append(f"{name} = {{ value = 0 if = {{ limit = {{ has_variable = {var} }} value = var:{var} }} }}")
+    lines += [""]
+    lines += _comment(
+        "Scope: a state. How many of the state card's firm modifiers the state carries, each the one its slot's type "
+        "names: the condensed modifier box's count of hidden modifiers adds it (gui_state_hidden_modifier_count).")
+    lines += [f"{STATE_CARD_COUNT} = {{", "\tvalue = 0"]
+    prefixes = dict(STATE_CARD_FAMILIES)
+    for slot, family, var in STATE_CARD_SLOTS:
+        lines += [f"\t# {slot}: {prefixes[family]}<type>, by {var}", "\tif = {",
+                  f"\t\tlimit = {{ has_variable = {var} }}"]
+        for number, s in enumerate(plan.sectors, 1):
+            keyword = "if" if number == 1 else "else_if"
+            lines.append(f"\t\t{keyword} = {{ limit = {{ var:{var} = {number} has_modifier = {prefixes[family]}{s.company} }} "
+                         f"add = 1 }}")
+        lines.append("\t}")
+    lines.append("}")
+    return _block(lines)
 
 
 def render_custom_loc(plan: Plan) -> str:
