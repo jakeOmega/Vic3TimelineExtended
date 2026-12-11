@@ -663,8 +663,10 @@ or an organization's, runs at a time. It asks for one of three things:
 - Terms, while it is Underground or Armed: it disarms under a five-year amnesty,
   with its Demand pledged and recognition given where they can be.
 
-A notification and an alert announce the petition, its page shows it with
-Grant, Stand Aside and Refuse, and its event comes six months later. Refusing
+A notification and an alert announce the petition, and a petition mark sits on
+the organization's row in the Movements lists while it runs. A click on the
+alert opens its page, which shows it with Grant, Stand Aside and Refuse, and its
+event comes six months later. Refusing
 costs Grievance, Connections and Favor, and a Union you stood aside on or
 refused waits five years to ask again, half that if it holds Guaranteed
 Representation.

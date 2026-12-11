@@ -427,6 +427,9 @@ class StructureTest(unittest.TestCase):
                                                                   # firm (country variables), the window's focus key
                                                                   "te_pa_move_firm", "te_pa_pt_firm",
                                                                   "te_pa_actor_focus",
+                                                                  # an organization's petition (a country variable,
+                                                                  # its movement) its rows' mark reads, 2026-12-11
+                                                                  "te_pa_move_org",
                                                                   # W2: the window's client-side flag (Show All went
                                                                   # when the cards closed to their heads, 2026-12-08)
                                                                   "te_pa_property_open",

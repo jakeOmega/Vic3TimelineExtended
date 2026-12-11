@@ -8,9 +8,10 @@
 ### `open_panel` value sets.
 ###
 ### WHERE EACH LEADS. Private Actors (#2179): a petition to the firm's page
-### in the Private Actors window, a move abroad to the Private Actors tab.
-### The Space Race, Colonial Empire and seabed alerts (#2186), each to the
-### Timeline Extended window's tab for what it is about, and the Space Race's
+### in the Private Actors window, an organization's petition to its page
+### there, a move abroad to the Private Actors tab. The Space Race, Colonial
+### Empire and seabed alerts (#2186), each to the Timeline Extended window's
+### tab for what it is about, and the Space Race's
 ### to the part of the tab that answers it: the module queue to Colonies'
 ### Modules view, a colony's autonomy to Colonies' Autonomy view, a fleet bound
 ### for Earth to Fleets, a rival to the tab. The other mod alerts open a tab
@@ -76,6 +77,7 @@ types te_alert_clicks {
 
 		### MOD: Alert clicks: a mod alert's click leads to the mod's own window (the types below)
 		te_alert_click_pa_firm = {}
+		te_alert_click_pa_org = {}
 		te_alert_click_pa_tab = {}
 		te_alert_click_sr_modules = {}
 		te_alert_click_sr_autonomy = {}
@@ -112,16 +114,30 @@ types te_alert_clicks {
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 
+	### An Organization's Petition and its red twin: the Private Actors window
+	### on the petitioning organization's page, which shows the petition and
+	### its answers, as the arrow at the end of its row opens it
+	### (te_pa_ma_open_button, gui/te_pa_movement.gui): the movement is the
+	### country's te_pa_move_org, which both alerts' `valid` require, and the
+	### focus key its name. Until 2026-12-11 these opened the tab, which left
+	### the player to find the organization (Show outstanding petitions).
+	type te_alert_click_pa_org = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_pt_pending_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_pt_due_name' ) ) ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', GetPlayer.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting )]"
+		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
+	}
+
 	### A Move Abroad: the Private Actors tab of the Timeline Extended window,
 	### whose Abroad section lists the concession and the move. Its firm may be
 	### another country's, and the window lists only ours (private_actors.md
 	### § The Window). As the state view's links open a tab: the tab, then the
 	### window. With a popup open the click never gets here (above). Also an
 	### organization Armed or gone Underground (Organizations A1b), whose
-	### Movements section lists each organization and its stage, and an
-	### organization's petition (Organizations A2b).
+	### Movements section lists each organization and its stage.
 	type te_alert_click_pa_tab = te_alert_click {
-		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_armed_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_deed_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_underground_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_pt_pending_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_pt_due_name' ) ) ) ) ) ) ) )]"
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_move_abroad_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_armed_name' ) ), Or( EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_deed_name' ) ), EqualTo_string( Alert.GetName, Localize( 'alert_te_pa_org_underground_name' ) ) ) ) ) )]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'private_actors' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}
