@@ -129,8 +129,9 @@ te_pa_ca_end = {
 		limit = {
 			exists = scope:te_pa_home
 			te_pa_on = yes
-			# a Regional Bloc wrote its own ending (724 or 725, te_rb_end)
+			# a Regional Bloc wrote its own ending (724 or 725, te_rb_end), a Criminal Network its own (861, te_crim_end)
 			NOT = { var:te_pa_ca_type ?= 2 }
+			NOT = { var:te_pa_ca_type ?= 3 }
 		}
 		te_pa_ledger_firm = { VERB = 701 }
 	}
@@ -187,6 +188,15 @@ te_pa_ca_seat = {
 			var:te_rb_anchor ?= { has_variable = te_rb_is_anchor }
 		}
 		var:te_rb_anchor = { save_scope_as = te_pa_ca_seat_pick }
+	}
+	# a Criminal Network's is the state it works that offers most (te_crim_seat_check), while its country holds it
+	if = {
+		limit = {
+			var:te_pa_ca_type ?= 3
+			# te_crim_in is cleared when a state changes hands (te_crim_state_clear), so a marked seat is its own
+			var:te_crim_seat ?= { has_variable = te_crim_in }
+		}
+		var:te_crim_seat = { save_scope_as = te_pa_ca_seat_pick }
 	}
 	if = {
 		limit = { exists = scope:te_pa_ca_seat_pick }
@@ -289,6 +299,11 @@ te_pa_ca_row_copy = {
 			limit = { scope:te_pa_sync_firm = { te_rb_is_bloc = yes } }
 			te_rb_ca_row_copy = yes
 		}
+		# Phase 3's Criminal Network: its flavor, states and its country's terms (te_crim_ca_row_copy).
+		if = {
+			limit = { scope:te_pa_sync_firm = { te_crim_is_net = yes } }
+			te_crim_ca_row_copy = yes
+		}
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cond TO = te_pa_r_cond }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }
@@ -383,6 +398,8 @@ te_pa_ca_quarter = {
 				has_variable = te_pa_init
 			}
 			te_pa_ca_quarter_one = yes
+			# The policy-stance table's sums for the AI (te_pa_quarter's te_pa_gen_ps_ai_start and _end).
+			te_pa_gen_ps_ai_add = yes
 		}
 	}
 }

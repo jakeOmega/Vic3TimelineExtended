@@ -391,6 +391,27 @@ te_pa_ml_convict_value = {
 	}
 }
 
+# warming: the Environmental Movement's organization only (the systems integration's global warming hook 2, the owner,
+# 2026-12-11). The felt warming (temperature_anomaly_display, beneath any aerosol haze's mask) radicalizes it even
+# where the climate policies are in force: 6 a degree from 0.5 C, at most 24 (4 C, the journal entry's catastrophe). 0
+# while the Global Warming rule is off, since no warming accrues.
+te_pa_ml_warming_pts = 6
+te_pa_ml_warming_from = 0.5
+te_pa_ml_warming_max = 24
+te_pa_ml_warming_value = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_org_warming_kind = yes
+			temperature_anomaly_display >= te_pa_ml_warming_from
+		}
+		value = temperature_anomaly_display
+		multiply = te_pa_ml_warming_pts
+	}
+	max = te_pa_ml_warming_max
+	min = 0
+}
+
 # The terms as written at the last quarter, summed before the clamp (the hover's sum), and militancy itself, held to 0
 # to 100.
 te_pa_org_mil_raw = {
@@ -417,6 +438,7 @@ te_pa_org_mil_raw = {
 	if = { limit = { has_variable = te_pa_ml_posture } add = var:te_pa_ml_posture }
 	if = { limit = { has_variable = te_pa_ml_defeat } add = var:te_pa_ml_defeat }
 	if = { limit = { has_variable = te_pa_ml_convict } add = var:te_pa_ml_convict }
+	if = { limit = { has_variable = te_pa_ml_warming } add = var:te_pa_ml_warming }
 }
 te_pa_org_mil_value = {
 	value = te_pa_org_mil_raw

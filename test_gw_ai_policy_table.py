@@ -8,7 +8,7 @@ above it, repeal only a band below it. That only works while each button pair
 reads the SAME threshold, and nothing in the engine notices when a pair drifts
 apart -- a repeal gate above its adopt gate flips a policy every roll, and an
 adopt with no repeal is the old ratchet again. Each policy's will is a shared
-core plus the same six signals under per-policy weights; the weights are a
+core plus the same seven signals under per-policy weights; the weights are a
 table in the values file's header, checked here against the code so the table
 a reader edits is the one the game runs. Everything is derived from the
 journal entry's `scripted_button = gw_*` lines.
@@ -28,10 +28,10 @@ VALUES = ROOT / "common/script_values/global_warming_ai_values.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/global_warming_triggers.txt"
 MODIFIERS = ROOT / "common/static_modifiers/extra_modifiers.txt"
 
-# The six signals every policy's will weighs, in the header table's column
+# The seven signals every policy's will weighs, in the header table's column
 # order. Industrialists is the one that flips on its own (at elections) and is
 # yes/no, so its weight must stay inside the repeal band in every row.
-SIGNALS = ("laissez_faire", "industrialists", "movement", "wealth", "fossil", "dislocation")
+SIGNALS = ("laissez_faire", "industrialists", "movement", "wealth", "fossil", "dislocation", "actors")
 ELECTION_SIGNALS = ("industrialists",)
 
 
@@ -95,6 +95,9 @@ def _code_weights(values, policy):
     for term in _items(will["add"]):
         block = _body(term)
         signal = block["value"][1].removeprefix("gw_ai_sig_")
+        # the private actors' signal is one per policy (gw_ai_sig_actors_<p>, the policy-stance table's sum)
+        if signal == f"actors_{policy}":
+            signal = "actors"
         order.append(signal)
         weights[signal] = int(block["multiply"][1])
     return will["value"][1], weights, order
@@ -186,7 +189,8 @@ class GwAiPolicyTableTest(unittest.TestCase):
                 # would otherwise be indistinguishable from a zero weight.
                 self.assertEqual(sorted(order), sorted(SIGNALS))
                 for signal in SIGNALS:
-                    self.assertIn(f"gw_ai_sig_{signal}", self.values)
+                    name = f"gw_ai_sig_actors_{p}" if signal == "actors" else f"gw_ai_sig_{signal}"
+                    self.assertIn(name, self.values)
 
     def test_header_table_matches_the_code(self):
         table = _header_table()

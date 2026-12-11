@@ -1,4 +1,4 @@
-# Private Actors: play-test
+﻿# Private Actors: play-test
 
 Every company becomes a firm, behind the default-off rule `te_private_actors_rule`: a record on the company, a yearly
 turn in a month of its own, eight goals scored from its markets, the laws and its workers, three currencies, a ledger
@@ -161,6 +161,9 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_heritage_shares` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds people and a culture, after the politics store | the culture and the bloc's faith read a share of the bloc's people above 0 (`people=`, `faith=`): the quoted values `culture_percent_state(scope)` and `religion_percent_state(scope)`, and a pop's `religion` link, read as built | BROKEN: a share reads 0, or the bloc has no faith | a ladder of the triggers at 0.1 to 0.9 in `te_rb_pol_heritage` and `te_rb_profile_religion`, as `te_rb_culture_at` does for the culture |
 | `rb_religion_key` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a faith | a state of bloc 1 reads the stored faith at `rel_minor_share` or more through `religion_percent_state` with a scope target, the form the heritage term uses | BROKEN: none does, though the faith was picked at that share of the bloc | `rel_major` and `rel_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py` (faith out of heritage; the label stays) |
 | `rb_kin_traits` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a culture and a faith | bloc 1's culture shares its own heritage and language traits, its faith its own heritage trait (`shares_*_with_culture` and `_with_religion` with a scope target), and the country's faith list (`te_rb_rel_list`) holds its faith | BROKEN: one reads false | the `kin_*` weights to 0 in `rb_weights.py`, then `gen_rb_weights.py` (exact matches only) |
+| `crim_ban_read` (Phase 3 step 1, 2026-12-11) | the first network refresh in a country banning opium (`te_crim_self_checks`) | the generated count `te_crim_banned_n` reads 1 or more (`banned=`): `is_banning_goods = g:<good>` reads inside a script value's `if` | BROKEN: the country bans opium but the count reads none, so the ban term never counts | read the bans through a scripted trigger ladder in the effect, storing the count as a variable |
+| `crim_terms` (Phase 3 step 1, 2026-12-11) | the first refresh of a country whose urban share reads above 0 | OK always: logs every Opportunity and Enforcement term with the net; for tuning, set against the 1836 expectations below | none: a reading, not a test | retune `te_crim_values.txt` |
+
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -6263,19 +6266,50 @@ doesn't render the number the holding simply stays among the icons (no log line 
       `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
 1146. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
 
-### The character buttons and the Year in Brief (items 1147 to 1151; 2026-12-11)
+### Phase 3 step 1: Criminal Networks form and show (items 1147 to 1152; 2026-12-11)
 
-1147. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+Plan `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md` step 1 (`private_actors.md` § Criminal Networks): a
+network forms from Opportunity against Enforcement and shows, with no effects yet. Sizes are first guesses until an
+observer run.
+
+1147. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
+      policing and real cities (the Canton System, Sakoku, Mercantilism) form one, most as Smuggling Rings; countries
+      under Free Trade with Dedicated Police do not; most of the world holds none. Report the countries that hold one
+      in 1840 with their kind, and the `crim_terms` line.
+1148. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
+      `debug.log`; no `te_crim_` line in `error.log`.
+1149. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
+      operates in; Why It Exists gives Opportunity, Enforcement and the net, each term on hover, and the net's hover
+      the forming and dissolving rule with real numbers (not 0); Where It Operates lists its states, the seat first.
+1150. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
+      bloc's row opens the bloc's page and the network's row the network's, never the same page for both.
+1151. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
+      863) by name; after it dissolves (861) its old lines still name it.
+1152. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
+      Enforcement leads and the network dissolves (861).
+
+### The global warming hooks (items 1153 and 1154; 2026-12-11)
+
+1153. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
+      Movement organization's militancy hover shows a Global warming row of 6 a degree from 0.5 °C (at most 24); no
+      other organization shows it.
+1154. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
+      country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
+      outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.
+
+### The character buttons and the Year in Brief (items 1155 to 1159; 2026-12-11)
+
+1155. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
       follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
       or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
-1148. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+1156. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
       brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
       the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
-1149. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+1157. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
       with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
       secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
-1150. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+1158. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
       line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
       and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
-1151. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+1159. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
       (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).

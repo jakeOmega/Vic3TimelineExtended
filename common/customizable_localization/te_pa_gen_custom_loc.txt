@@ -15642,6 +15642,10 @@ te_pa_org_ml_top1_c = {
 		localization_key = te_pa_org_ml_name_convict
 	}
 	text = {
+		trigger = { var:te_pa_r_ml_top1 ?= 23 }
+		localization_key = te_pa_org_ml_name_warming
+	}
+	text = {
 		localization_key = te_pa_empty
 	}
 }
@@ -15734,6 +15738,10 @@ te_pa_org_ml_top2_c = {
 	text = {
 		trigger = { var:te_pa_r_ml_top2 ?= 22 }
 		localization_key = te_pa_org_ml_name_convict
+	}
+	text = {
+		trigger = { var:te_pa_r_ml_top2 ?= 23 }
+		localization_key = te_pa_org_ml_name_warming
 	}
 	text = {
 		localization_key = te_pa_empty

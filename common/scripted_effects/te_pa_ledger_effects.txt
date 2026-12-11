@@ -71,6 +71,10 @@
 #   722  loses <size> states (te_rb_store)    723  moves its seat to <target> (te_rb_anchor_move)
 #   724  dissolves into its neighbors         725  is displaced by a larger region (te_rb_end)
 #   741  starts giving bureaucracy back (slice b, te_rb_coop_one)
+# Phase 3's Criminal Network (te_crim_effects.txt), step 1's 860-879, named after the flavor the line carries
+# (te_pa_l_crim_kind) and its seat (te_pa_l_ca_key):
+#   860  forms (te_crim_store)                 861  dissolves (te_crim_end)
+#   862  becomes a <kind> (te_crim_kind_check) 863  moves its seat to <target> (te_crim_seat_check)
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),
@@ -360,6 +364,11 @@ te_pa_ledger_actor_fields = {
 				limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_s } }
 				set_variable = { name = te_pa_l_rb_nm_s value = scope:te_pa_l_actor.var:te_rb_nm_s }
 			}
+		}
+		# Phase 3's Criminal Network: the flavor its name reads (te_pa_ca_name), as it stood.
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_crim_kind } }
+			set_variable = { name = te_pa_l_crim_kind value = scope:te_pa_l_actor.var:te_crim_kind }
 		}
 	}
 	# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its

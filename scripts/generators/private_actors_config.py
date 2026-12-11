@@ -404,7 +404,7 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 ORG_MIL_TERMS: tuple = (
     "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "friction", "enacting", "repress",
     "outrage", "hardship", "share", "demand", "recog", "burden", "grant", "deal", "favor", "posture", "defeat",
-    "convict",
+    "convict", "warming",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
 # in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record

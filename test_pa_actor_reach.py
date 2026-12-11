@@ -281,6 +281,18 @@ _CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind sco
                 "700, its 701, its posture's 14 to 16) the guard is false and none of the organization's fields is read. "
                 "The reach does not read a variable guard on another scope.")
 CA_ALLOW = {
+    # Phase 3's Criminal Networks (te_crim_effects.txt): three of the network's own fields, written by its country's
+    # store (te_crim_store, at country scope inside the network's scope) and read guarded on the chassis's paths
+    ("databound", "te_pa_ledger_actor_fields", "var:te_crim_kind"):
+        "Copied onto a ledger line (te_pa_l_crim_kind) only behind scope:te_pa_l_actor = { has_variable = "
+        "te_crim_kind }: a network's kind, written by its country's te_crim_kind_check before its first line (860); on "
+        "any other container the guard is false.",
+    ("databound", "te_crim_income_year", "var:te_crim_opp_n"):
+        "Read behind has_variable = te_crim_opp_n, written by its country's te_crim_store each refresh; at the making "
+        "(te_pa_ca_make's starting Funds, before the store) it is unset and the income reads 0.",
+    ("databound", "te_pa_ca_seat", "var:te_crim_seat"):
+        "Read only for type 3 and behind var:te_crim_seat ?= { has_variable = te_crim_in }, written by its country's "
+        "te_crim_seat_check; at the making it is unset and the seat falls back to the capital until the store.",
     ("databound", "te_pa_ledger_actor_fields", "var:te_pa_org_name"): _CA_ORG_LINE,
     ("databound", "te_pa_org_ledger_fields", "var:te_pa_org_wing"): _CA_ORG_LINE,
     ("direct", "te_pa_org_ledger_fields", "link:culture"): _CA_ORG_LINE,

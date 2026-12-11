@@ -1037,3 +1037,25 @@ te_pa_ps_fv_by = {
 	min = 0
 	max = te_pa_gen_ps_fv_value
 }
+
+# An actor's scope, te_pa_quarter (te_pa_gen_ps_ai_add): how much its stances weigh in its country's AI, 0 to 1. A
+# firm's Market Power; an organization's open body (its strength / 100: a network underground lobbies no one); a
+# container actor's Standing / 100. The policy-stance table's AI sums read it.
+te_pa_ps_weight = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ca = yes }
+		value = te_pa_v_stand
+		divide = 100
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		value = te_pa_v_org
+		divide = 100
+	}
+	else = {
+		value = te_pa_v_power
+	}
+	min = 0
+	max = 1
+}
