@@ -27,16 +27,22 @@ WEIGHTS = {
     "prof_spread_floor": (0.03, "a share's spread is read as at least this, so a uniform share weighs little"),
     "prof_dist_max": (4, "the profile distance is held to this"),
     # --- culture (generic: the share of the anchor's own culture, never a named culture) ---
-    "cult_major": (15, "the state's share of the anchor's culture is at least cult_major_share"),
-    "cult_major_share": (0.4, "the plurality's stand-in"),
-    "cult_minor": (8, "the share is at least cult_minor_share (a sizable minority)"),
-    "cult_minor_share": (0.2, "a sizable minority"),
+    "cult_major": (15, "a state's heritage pull for its culture, in full where its kin share of the bloc's culture is cult_major_share"),
+    "cult_major_share": (0.4, "the plurality's stand-in; less pulls in proportion"),
     # --- faith, heritage's second part (generic: the share of the faith that sets the bloc apart, never a named one) ---
-    "rel_major": (8, "the state's share of the bloc's faith is at least rel_major_share"),
-    "rel_major_share": (0.4, "the plurality's stand-in"),
-    "rel_minor": (4, "the share is at least rel_minor_share (a sizable minority)"),
-    "rel_minor_share": (0.2, "a sizable minority"),
+    "rel_major": (8, "a state's heritage pull for its faith, in full where its kin share of the bloc's faith is rel_major_share"),
+    "rel_major_share": (0.4, "the plurality's stand-in; less pulls in proportion"),
+    "rel_minor_share": (0.2, "a bloc's faith is held by this share of its people or more"),
     "rel_cand_share": (0.05, "a religion of the anchor's is weighed for the bloc's faith from this share of its people"),
+    # --- kinship: how alike two cultures or faiths are, from their traits (heritage credit scales with it) ---
+    "kin_heritage": (0.15, "two cultures that share a heritage trait are this alike"),
+    "kin_heritage_group": (0, "else a heritage trait group"),
+    "kin_language": (0.15, "and a language trait"),
+    "kin_language_group": (0.05, "else a language trait group"),
+    "kin_tradition": (0.05, "and a tradition"),
+    "kin_max": (0.35, "two different cultures or faiths are at most this alike"),
+    "kin_rel_heritage": (0.25, "two faiths that share a heritage trait are this alike (Catholic and Protestant)"),
+    "kin_rel_heritage_group": (0, "else a heritage trait group (the Abrahamic faiths)"),
     # --- stickiness ---
     "stick": (10, "a member's bonus for staying in its bloc"),
     # --- forming ---
