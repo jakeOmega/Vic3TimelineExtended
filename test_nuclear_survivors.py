@@ -418,11 +418,11 @@ class TestDecapitationScript(unittest.TestCase):
         self.assertIn("sr_mod_bunker_redundancy_per_level = { value = 2 }", colony)
         self.assertIn("sr_mod_bunker_redundancy_max = { value = 6 }", colony)
         concept = loc_value("concept_command_redundancy_desc")
-        for words in ("It is 1, and:", "Each ten warheads the country holds: #v +1#!",
+        for words in ("Redundancy starts at 1", "Each ten warheads the country holds: #v +1#!",
                       "[GetTechnology('satellite_communications').GetName]: #v +2#!",
                       "[GetTechnology('mainframe_computers').GetName]: #v +1#!", "Each 20 survivability: #v +1#!",
                       "#v +2#!, at most #v +6#!", "#v +1#! for each 10 above 50, #v −1#! for each 10 below",
-                      "never below 1", "twice the redundancy gives three in four",
+                      "never below 1", "Twice the redundancy gives 75%",
                       "25 warheads against a redundancy of 6 give 94%"):
             self.assertIn(words, concept)
         self.assertEqual(round(decapitation_chance(50, 25)), 75)
