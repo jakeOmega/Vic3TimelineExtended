@@ -148010,6 +148010,8 @@ te_pa_gen_fv_lg_shift = {
 te_pa_gen_ma_mirror_write = {
 	save_scope_as = te_pa_mam_actor
 	owner = {
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ce_col_people } } set_variable = { name = te_pa_mam_ce_col_people_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ce_col_people } }
+		else_if = { limit = { has_variable = te_pa_mam_ce_col_people_$MV$ } remove_variable = te_pa_mam_ce_col_people_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_init } } set_variable = { name = te_pa_mam_init_$MV$ value = scope:te_pa_mam_actor.var:te_pa_init } }
 		else_if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_kind } } set_variable = { name = te_pa_mam_kind_$MV$ value = scope:te_pa_mam_actor.var:te_pa_kind } }
@@ -148450,6 +148452,8 @@ te_pa_gen_ma_mirror_write = {
 # attach removes it), and the ma_revolution self-check's mark for the type, moved to te_pa_ma_rev_want for the
 # attach to read.
 te_pa_gen_ma_mirror_read = {
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ce_col_people_$MV$ } } set_variable = { name = te_pa_ce_col_people value = scope:te_pa_home.var:te_pa_mam_ce_col_people_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ce_col_people } remove_variable = te_pa_ce_col_people }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_init_$MV$ } } set_variable = { name = te_pa_init value = scope:te_pa_home.var:te_pa_mam_init_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_init } remove_variable = te_pa_init }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_kind_$MV$ } } set_variable = { name = te_pa_kind value = scope:te_pa_home.var:te_pa_mam_kind_$MV$ } }
@@ -148908,6 +148912,7 @@ te_pa_gen_ma_mirror_clear = {
 # check's mark for the key (te_pa_gen_ma_cw_restore's): te_pa_gen_ma_mirror_clear's, and the identity slot's
 # when its record is closed or the slot let go (te_pa_org_slot_free, the organizations design § 14).
 te_pa_gen_ma_mirror_drop = {
+	if = { limit = { has_variable = te_pa_mam_ce_col_people_$MV$ } remove_variable = te_pa_mam_ce_col_people_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_kind_$MV$ } remove_variable = te_pa_mam_kind_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_turn_in_$MV$ } remove_variable = te_pa_mam_turn_in_$MV$ }
@@ -149140,6 +149145,8 @@ te_pa_gen_ma_mirror_drop = {
 te_pa_gen_ma_cw_restore = {
 	if = {
 		limit = { scope:te_cw_loser ?= { has_variable = te_pa_mam_month_$MV$ } }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ce_col_people_$MV$ } } set_variable = { name = te_pa_mam_ce_col_people_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ce_col_people_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ce_col_people_$MV$ } remove_variable = te_pa_mam_ce_col_people_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_init_$MV$ } } set_variable = { name = te_pa_mam_init_$MV$ value = scope:te_cw_loser.var:te_pa_mam_init_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_init_$MV$ } remove_variable = te_pa_mam_init_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_kind_$MV$ } } set_variable = { name = te_pa_mam_kind_$MV$ value = scope:te_cw_loser.var:te_pa_mam_kind_$MV$ } }

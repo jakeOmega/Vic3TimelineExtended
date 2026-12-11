@@ -671,6 +671,17 @@ types te_pa_movement_types
 			tooltip = "te_pa_ps_line_tt"
 			text = "te_pa_ps_line"
 		}
+		### The colonial hooks (te_pa_ce_effects.txt): its part of the Colonial Empire's bar.
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ce_side'), '(CFixedPoint)1' )]"
+			tooltip = "te_pa_ce_line_ind_tt"
+			text = "te_pa_ce_line"
+		}
+		te_pa_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ce_side'), '(CFixedPoint)2' )]"
+			tooltip = "te_pa_ce_line_imp_tt"
+			text = "te_pa_ce_line"
+		}
 		### The firm's summary in kind (the owner, 2026-12-02): of its five,
 		### Grievance is the line above and the militancy and stage head the
 		### section below; the cartel, Market Power and Boldness are a firm's.

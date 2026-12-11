@@ -29,10 +29,7 @@ social_tensions_events.1 = {
 
 	trigger = {
 		country_rank >= rank_value:major_power
-		OR = {
-			has_technology_researched = dynamite
-			has_technology_researched = terrorism_and_anti_terrorism
-		}
+		has_technology_researched = dynamite
 		NOR = {
 			has_modifier = terror_crackdown_modifier
 			has_modifier = terror_resilience_modifier
@@ -592,10 +589,7 @@ social_tensions_events.6 = {
 	option = { # Commission an inquiry into root causes
 		name = social_tensions_events.6.c
 		trigger = {
-			OR = {
-				has_technology_researched = civil_rights_movement
-				has_technology_researched = behaviorism
-			}
+			has_technology_researched = behaviorism
 		}
 		highlighted_option = yes
 		add_modifier = { name = riot_commission_modifier days = long_modifier_time is_decaying = yes }
@@ -831,10 +825,7 @@ social_tensions_events.9 = {
 	option = { # Push for campaign finance reform
 		name = social_tensions_events.9.c
 		trigger = {
-			OR = {
-				has_technology_researched = mass_media
-				has_technology_researched = social_media
-			}
+			has_technology_researched = mass_media
 		}
 		highlighted_option = yes
 		add_modifier = { name = campaign_scandal_reform_modifier days = long_modifier_time is_decaying = yes }
@@ -993,10 +984,7 @@ social_tensions_events.11 = {
 	option = { # Fund integration programs
 		name = social_tensions_events.11.c
 		trigger = {
-			OR = {
-				has_technology_researched = civil_rights_movement
-				has_technology_researched = social_justice_movements
-			}
+			has_technology_researched = civil_rights_movement
 		}
 		highlighted_option = yes
 		add_modifier = { name = immigration_integrate_modifier days = long_modifier_time is_decaying = yes }
@@ -1092,10 +1080,7 @@ social_tensions_events.12 = {
 	option = { # Host a national dialogue on identity
 		name = social_tensions_events.12.c
 		trigger = {
-			OR = {
-				has_technology_researched = mass_media
-				has_technology_researched = television_broadcasting
-			}
+			has_technology_researched = mass_media
 		}
 		highlighted_option = yes
 		add_modifier = { name = nativist_dialogue_modifier days = long_modifier_time is_decaying = yes }
@@ -1148,7 +1133,6 @@ social_tensions_events.13 = {
 		}
 		# Need some technology that makes religion feel threatened
 		OR = {
-			has_technology_researched = decline_of_organized_religion
 			has_technology_researched = sexual_revolution
 			has_technology_researched = social_media
 		}
@@ -1222,9 +1206,7 @@ social_tensions_events.14 = {
 		# Tension between religion and progressive laws
 		OR = {
 			has_law = law_type:law_total_separation
-			has_technology_researched = LGBTQ_rights_movement
 			has_technology_researched = second_wave_feminism
-			has_technology_researched = sexual_revolution
 		}
 	}
 
@@ -1424,10 +1406,7 @@ social_tensions_events.16 = {
 	option = { # Foster cultural synthesis
 		name = social_tensions_events.16.c
 		trigger = {
-			OR = {
-				has_technology_researched = pop_culture
-				has_technology_researched = digital_entertainment
-			}
+			has_technology_researched = pop_culture
 		}
 		highlighted_option = yes
 		add_modifier = { name = cultural_synthesis_modifier days = long_modifier_time is_decaying = yes }

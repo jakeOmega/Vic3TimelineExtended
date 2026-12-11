@@ -2893,7 +2893,8 @@ class SummaryTest(unittest.TestCase):
         for line in ("quiet", "defy", "protector"):
             self.assertIn(f"te_pa_ld_{line}_line", self.summary)
         lines = _blocks(self.summary, "te_pa_sum_line = {")
-        self.assertEqual(len(lines), 4)        # Market Power, Boldness before it is read, Grievance, Policies
+        self.assertEqual(len(lines), 5)        # Market Power, Boldness before it is read, Grievance, Policies,
+        # the Colonial Empire
         self.assertNotIn("progressbar", "".join(lines))
 
     def test_a_firm_with_no_cartel_says_so(self):

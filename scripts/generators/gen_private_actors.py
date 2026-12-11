@@ -955,6 +955,10 @@ class Plan:
     # Issue #2490: each candidate main type's MainReading (build_sectors), by building key: the good a firm whose main
     # type it is makes, and the two inputs its Cheaper Inputs reads
     mains: dict = None
+    # The colonial hooks (2026-12-11, the scoping doc's colonial point 5): the hosted types whose organization is the
+    # imperial side, those whose own ideologies or whose leaders' (character_support_trigger) approve a colonial law
+    # (CE_IMPERIAL_LAWS), read off the parsed ideologies (_ce_imperial_types)
+    ce_imperial: tuple = ()
 
     def version(self) -> int:
         """te_pa_gen_version: a stable number for every list this file numbers (the company types, goods, sector and
@@ -1230,6 +1234,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
                 od_groups={key: _unwrap(_body(data.laws, key).get("group")) for key in _od_law_keys()
                            if key in data.laws},
                 mains={b: mains[b] for s in sectors for b in s.candidates},
+                ce_imperial=_ce_imperial_types(data),
                 **_od_best_data(data))
 
 
@@ -1269,6 +1274,31 @@ def _od_best_data(data) -> dict:
                 parents[law] = _unwrap(body.get("parent"))
     return {"od_ideologies": kinds, "od_stances": stances,
             "od_group_laws": {g: tuple(laws) for g, laws in group_laws.items()}, "od_parents": parents}
+
+
+def _ce_imperial_types(data) -> tuple:
+    """The hosted types whose organization counts as the imperial side on the Colonial Empire's bar
+    (te_pa_gen_org_imperial): one of its own ideologies (_od_type_ideologies) or of the ideologies its
+    character_support_trigger names (the leaders it draws, as the jingoist leader for the reactionaries, the cultural
+    majority, the Bonapartists, the Meiji Restorationists and the Cossacks) approves a law of CE_IMPERIAL_LAWS."""
+    movements = data.political_movements or {}
+    out = []
+    for m in cfg.MA_HOSTED:
+        if m not in movements:
+            continue
+        body = _body(movements, m)
+        ideologies = list(_od_type_ideologies(movements, m))
+        for found in _keys_deep(body.get("character_support_trigger"), "has_ideology"):
+            ideologies += [n.removeprefix("ideology:") for n in _names(found)]
+        for ideology in ideologies:
+            stances = {}
+            for key, group in _body(data.ideologies or {}, ideology).items():
+                if key.startswith("lawgroup_") and isinstance(_unwrap(group), dict):
+                    stances.update({law: _OD_STANCE.get(_unwrap(v), 0) for law, v in _unwrap(group).items()})
+            if any(stances.get(law, 0) >= 1 for law in cfg.CE_IMPERIAL_LAWS):
+                out.append(m)
+                break
+    return tuple(out)
 
 
 def movement_row(movements: dict, key: str) -> tuple:
@@ -3730,6 +3760,14 @@ def render_org_values(plan: Plan) -> str:
         if types:
             lines.append(f"\t{'if' if n == 0 else 'else_if'} = {{ limit = {{ {_org_types_test(types)} }} "
                          f"value = {number} }}")
+    out.append(_block(lines + ["}"]))
+    lines = _comment(
+        "Scope: a political movement. 1 where its organization is the imperial side on the Colonial Empire's bar (the "
+        "colonial hooks, te_pa_ce_effects.txt): its type's own ideologies or its leaders' approve a colonial law "
+        "(private_actors_config.CE_IMPERIAL_LAWS; Plan.ce_imperial), else 0.")
+    lines += ["te_pa_gen_org_imperial = {", "\tvalue = 0"]
+    if plan.ce_imperial:
+        lines.append(f"\tif = {{ limit = {{ {_org_types_test(list(plan.ce_imperial))} }} value = 1 }}")
     out.append(_block(lines + ["}"]))
     lines = _comment(
         "Scope: a political movement. The flavor of its organization (§ 7.2, § 7.5, ORG_FLAVOR_N): 1 the Vanguard, 2 "

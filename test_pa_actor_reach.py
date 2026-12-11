@@ -281,6 +281,11 @@ _CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind sco
                 "700, its 701, its posture's 14 to 16) the guard is false and none of the organization's fields is read. "
                 "The reach does not read a variable guard on another scope.")
 CA_ALLOW = {
+    # Phase 3 step 3b: a network's Skim Firms walks its country's companies by design (te_crim_skim), each firm
+    # filtered on its own record (te_pa_init, te_pa_hq_state), never compared with the network
+    ("walker", "te_crim_skim", "every_company"):
+        "Skim Firms takes from the firms headquartered in the network's states: the walk is its country's companies, "
+        "each read on its own fields; the network is reached only as scope:te_crim_skimmer to credit the sum.",
     # Phase 3's Criminal Networks (te_crim_effects.txt): three of the network's own fields, written by its country's
     # store (te_crim_store, at country scope inside the network's scope) and read guarded on the chassis's paths
     ("databound", "te_pa_ledger_actor_fields", "var:te_crim_kind"):
@@ -326,6 +331,8 @@ CA_ALLOW = {
 # ("text", "text set", loc key) -> why its wording may stand where a container actor's is read. The keys its path writes
 # (700, 701, the posture's 14 to 16 and their labels) say nothing of firms.
 CA_TEXT_ALLOW: dict = {
+    ("text", "text set", "te_pa_ledger_verb_880"):
+        "a Criminal Network's Skim Firms (step 3b) names the firms it skims, which are what the line is about",
     ("text", "text set", "te_pa_ca_count_tt"):
         "the Other Actors header's hover (te_pa_ca_roster_panel, te_pa_ca_actor_list) says what they are by what they "
         "are not: private actors that are neither firms nor political movements",
@@ -362,6 +369,8 @@ REF_KINDS = {
     # Phase 2's Regional Blocs (slice c2): the bloc a state action acts on, and the bloc an Interstate Compact compares
     # with its country's others (te_rb_effects.txt)
     ("scope", "te_rb_act"): "container",
+    # the network that skims (te_crim_skim, step 3b)
+    ("scope", "te_crim_skimmer"): "container",
     ("scope", "te_rb_cmp_me"): "container",
     # slice c3c: an Entitled bloc's demand, the bloc saved and held on its country for te_pa.6
     ("scope", "te_rb_ent_bloc"): "container",

@@ -2288,9 +2288,15 @@ def _union_mod_modifier_types(engine_docs: dict) -> None:
     base_data = ms.base_parsers.get("Modifier Types")
     if mod_data is None:
         return
-    base_keys = set(base_data.data.keys()) if base_data is not None else set()
+    base_types = base_data.data if base_data is not None else {}
+    base_keys = set(base_types.keys())
+    # mod_parsers holds vanilla merged with the mod, so a vanilla key is the mod's
+    # own only where a `REPLACE:` changed it (te_display_precision_modifier_types.txt
+    # raises vanilla `decimals`): keep those, or the visibility audit reads
+    # vanilla's precision and flags values the mod's type shows.
     mod_types = {
-        k: v for k, v in mod_data.data.items() if k not in base_keys
+        k: v for k, v in mod_data.data.items()
+        if k not in base_keys or v != base_types.get(k)
     }
     if not mod_types:
         return
@@ -2328,7 +2334,7 @@ def _union_mod_modifier_types(engine_docs: dict) -> None:
                 existing["decimals"] = decimals
             if percent is not None:
                 existing["percent"] = percent
-            if is_script_only:
+            if is_script_only and name not in base_keys:
                 existing["mod_script_only"] = True
                 # Contamination signal: a script_only modifier in the "vanilla"
                 # snapshot means the snapshot was actually mod-loaded. Track for

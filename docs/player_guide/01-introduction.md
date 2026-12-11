@@ -31,7 +31,7 @@ A tab with a journal entry ends on the entry's modifier icons, the ones its
 journal page shows at the top right, above the Open Journal Entry button. Hover
 an icon for its effects.
 
-The Map Room is a page of world maps with a button for each, in eight
+The Map Room is a page of world maps with a button for each, in nine
 groups by theme. Click a group's header to open it or close it; every group
 starts closed, and one you open stays open as you switch maps. The census's
 maps show only while the Demographics census runs, and a system's map only
@@ -44,9 +44,10 @@ while its game rule is on; a group with none of its maps to show is hidden.
 | Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
 | Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Political Models, United Nations, Colonies, Regional Blocs |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
 | Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
-| Land and Environment | Base Comfort, Current Comfort, Tourism Appeal, Pollution, Emissions, Ocean Basins, Grandeur |
+| Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
+| Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
 
 Hover a state for its figure. Trade Capacity colors each state by its own
 Trade Capacity, what its Trade Center can carry. Investment colors it by what
@@ -143,7 +144,25 @@ firm's page in the Private Actors window chooses the firm and opens the map;
 the Map Room's button shows the last firm chosen and is grayed until then.
 Regional Blocs, also shown while Private Actors is on, colors each of your
 states by its [regional bloc](03-economy.md#regional-blocs), its anchor
-striped white.
+striped white. Bloc Status colors a bloc's states by what the bloc has won or
+done: Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy or a
+Special Economic Zone, with a second striped. Regional Diversity colors each
+state by what sets it most apart from the rest of its country (farming,
+industry, town work, slaves, other cultures or other faiths), fuller the more it
+diverges. Locals colors a state where an organization keeps a local, the
+Union red and a Reform league teal, by the stronger, paler the weaker it is.
+Cultural Distance, while Cultural Friction is on, is the share of a state's
+people of no primary culture, each counted by how far their culture stands from
+the primary ones.
+
+Building Harshness, Farming Harshness and Extreme Heat show the state panel's
+Local Climate rows: what the climate costs construction and infrastructure,
+farm output, and the points of extreme heat warming has brought, on a fixed
+scale so early warming reads as mild. Farming Change and Comfort Change show
+what the climate's change since 1836 has done, green a gain and red a cost:
+farm output from frost and heat, with the owner's Climate Dislocation cut on
+top, and the comfort that draws or repels migrants, before any technology. The
+Local Climate tile's map button opens Farming Harshness.
 Colonies colors each colony by its empire's colonial stability. Leading Cause
 colors a state by what killed most of its people, in the colors of the Causes
 of Death chart, full where that cause took 90% of the deaths and paler as its
@@ -212,7 +231,8 @@ is the low end whatever you have set.
 The tabs of the nine systems with a map here (Emissions, Nuclear Weapons,
 Agent Networks, United Nations, Political Models, Ocean Basins, Grandeur,
 Colonies and Power Grids), and Demographics', have a map button left of the
-"?" that opens the Map Room on their map. Seven of the nine (all but Ocean
+"?" that opens the Map Room on their map, except that the Global Warming tab's
+opens Extreme Heat. Seven of the nine (all but Ocean
 Basins and Power Grids) also draw the same map in their own journal entry while its page is
 open. Banking's button opens its journal entry,
 which colors every country by the phase of its banking cycle. A journal

@@ -37,7 +37,7 @@ local_climate_farming = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_system.dds
 	building_group_bg_agriculture_throughput_add = -0.01
 	building_group_bg_plantations_throughput_add = -0.01
-	building_group_bg_ranching_throughput_add = -0.005
+	building_group_bg_ranching_throughput_add = -0.005 # REVIEWED 2026-12-11: a unit modifier applied with multiplier = te_climate_farm_applied, so the applied line shows; only the per-point line prints 0
 }
 # Per heat-stress point. Never eased by technology: air conditioning doesn't cool a field or a street.
 local_climate_heat_stress = {

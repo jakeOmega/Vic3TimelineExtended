@@ -5687,6 +5687,30 @@
  te_cc.4.t:0 "Our Bloc Leaves Us to Our Creditors"
 
 #
+# TE_CRIM
+#
+ te_crim.1.a:0 "Put more police on the streets."
+ te_crim.1.a_tt:0 "The criminal network's Heat falls by [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_heat')|0]."
+ te_crim.1.b:0 "Let them fight it out."
+ te_crim.1.b_tt:0 "The criminal network loses [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_stand')|0] Standing and [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_loss_pct')|0]% of its Rackets."
+ te_crim.1.d:0 "The raid broke the criminal network in [SCOPE.sState('te_crim_ev_seat').GetName]. Its bosses are in the cells or in hiding, and the men who worked under them are already fighting over what it held. A shopkeeper who paid one gang now finds three at his door, and pays all three. The police chief asks for more men on the streets until it settles."
+ te_crim.1.f:0 "\"Nobody is in charge down there now, and that is worse.\""
+ te_crim.1.t:0 "Power Vacuum"
+ te_crim.2.a:0 "Put the officials on trial."
+ te_crim.2.a_tt:0 "The criminal network loses [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_ring_loss_pct')|0]% of its Bought Officials."
+ te_crim.2.b:0 "Lock the report away."
+ te_crim.2.b_tt:0 "Its Bought Officials are hidden again, and the search for them starts over. The criminal network gains [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_burial_conn')|0] Connections."
+ te_crim.2.d:0 "Our investigators have finished their report. It names clerks, customs men and police officers who have taken the criminal network's money for years, and two of them sit in ministries. The papers have heard of it but not yet read it. The ministers named in it would rather they never did."
+ te_crim.2.f:0 "\"Every name on this list was vouched for by someone in this room.\""
+ te_crim.2.t:0 "The Ring Exposed"
+ te_crim.3.a:0 "Reopen the case under armed guard."
+ te_crim.3.a_tt:0 "A new Task Force opens against the criminal network."
+ te_crim.3.b:0 "Let the case rest."
+ te_crim.3.d:0 "The judge hearing the case against the criminal network was shot on the steps of the courthouse this morning. The task force's witnesses have stopped answering their doors, and its files are with a court that now has no one willing to sit. The network has made its point, and everyone in the profession has heard it."
+ te_crim.3.f:0 "\"He knew what they would do. He sat anyway.\""
+ te_crim.3.t:0 "A Judge Killed"
+
+#
 # TE_CULTURE_MERGE
 #
  te_culture_merge.1.a:0 "One people, at last."

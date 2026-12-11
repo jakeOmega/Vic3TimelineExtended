@@ -11,3 +11,10 @@ te_fric_high = {
 	has_variable = te_fr_xe
 	var:te_fr_xe >= 1
 }
+
+# State scope: the yearly walk has read the state (an incorporated state while the rule is on): the Map Room's Cultural
+# Distance (2026-12-11) paints only such a state.
+te_fric_state_read = {
+	has_variable = te_fr_w
+	has_variable = te_fr_p
+}

@@ -1,12 +1,13 @@
-"""Detects mod modifier values too small to display given the modifier type's
-`decimals = N` rounding precision.
+"""Detects mod modifier values whose figure the modifier type's `decimals = N`
+cuts to zero or cuts short (2.5% shown as 2%).
 
 Background: Vic3 modifier types declare a `decimals` field controlling display
-rounding. With `decimals = 0` and `percent = yes` (the case for vanilla
-`country_prestige_mult` and ~37% of all vanilla modifier types), any value with
-|value| < 0.005 displays as "+0%" — silently invisible while still applying
-mechanically. Mod authors who forget to anchor against the type's display
-precision quietly ship invisible bonuses.
+precision, and the engine cuts the shown figure toward zero at it. With
+`decimals = 0` and `percent = yes` (~37% of all vanilla modifier types), any
+value with |value| < 0.01 displays as "+0%" — silently invisible while still applying
+mechanically — and 0.025 displays as "+2%", which reads as the real figure. A
+type with no `decimals` shows none (owner, 2026-12-11). Lines inside
+`workforce_scaled` / `level_scaled` / `throughput_scaled` are skipped.
 
 Suppress an intentional sub-threshold value with a same-line comment:
 
@@ -19,6 +20,7 @@ passes; this module reads the merged engine_docs['modifiers'] table.
 import os
 import re
 from dataclasses import dataclass, field
+from decimal import ROUND_DOWN, Decimal
 
 from audit_common import AuditResult as _AuditResult
 from audit_common import parse_reviewed, write_text
@@ -67,12 +69,30 @@ _SCALING_WRAPPER_RE = re.compile(
 def _min_visible_abs(decimals: int, percent: bool) -> float:
     """Smallest |value| that displays as non-zero given decimals + percent.
 
-    Engine displays `value * (100 if percent else 1)` rounded to `decimals`
-    places. Anything below `0.5 * 10^-decimals` of the displayed magnitude
-    rounds to 0.
+    Engine displays `value * (100 if percent else 1)` cut toward zero at
+    `decimals` places, not rounded (docs/guides/gui_modding_guide.md, "The
+    engine's number formats cut toward zero"): a two-decimal 0.007 prints
+    "+0.00". So anything below `10^-decimals` of the displayed magnitude
+    prints 0. Until 2026-12-11 this took half that, and missed
+    `state_literacy_growth_add = 0.00005` (+0.005% at decimals = 2).
     """
-    base = 0.5 * (10 ** (-decimals))
+    base = 10 ** (-decimals)
     return base / 100.0 if percent else base
+
+
+def _places_needed(literal: str, percent: bool) -> int:
+    """Decimal places the shown figure of `literal` needs to print in full:
+    `0.025` needs 1 as a percent (2.5%) and 3 as a plain number."""
+    shown = abs(Decimal(literal) * (100 if percent else 1)).normalize()
+    return max(0, -shown.as_tuple().exponent)
+
+
+def _shown(flag: "VisibilityFlag") -> str:
+    """The figure the tooltip prints: cut toward zero at the type's decimals."""
+    shown = Decimal(flag.value) * (100 if flag.percent else 1)
+    cut = shown.quantize(Decimal(1).scaleb(-flag.decimals), rounding=ROUND_DOWN)
+    sign = "-" if cut < 0 else "+"
+    return f"{sign}{abs(cut)}{'%' if flag.percent else ''}"
 
 
 def _build_registry(engine_modifiers: list[dict]) -> dict[str, tuple[int, bool]]:
@@ -81,7 +101,13 @@ def _build_registry(engine_modifiers: list[dict]) -> dict[str, tuple[int, bool]]
     for entry in engine_modifiers:
         decimals = entry.get("decimals")
         if decimals is None:
-            continue
+            # A mod type with no `decimals` shows none (owner, 2026-12-11: treat it
+            # as `decimals = 0`). Vanilla declares one on every type but
+            # country_lobby_support, and an engine-only entry from modifiers.log
+            # has no file to say, so those stay out. A boolean takes only `yes`.
+            if entry.get("origin") != "mod" or entry.get("is_boolean"):
+                continue
+            decimals = 0
         try:
             decimals_int = int(decimals)
         except (TypeError, ValueError):
@@ -168,7 +194,7 @@ def _scan_file(file_path: str, rel_path: str, registry: dict[str, tuple[int, boo
                     value_float = None
                 if value_float is not None and value_float != 0.0:
                     min_visible = _min_visible_abs(decimals, percent)
-                    if abs(value_float) < min_visible:
+                    if _places_needed(m.group("value"), percent) > decimals:
                         flags.append(VisibilityFlag(
                             file=rel_path,
                             line=i,
@@ -265,17 +291,15 @@ def audit(ms, mod_path: str | None = None, engine_modifiers: list[dict] | None =
 
 
 def _format_displayed(flag: VisibilityFlag) -> str:
-    """How the value renders in tooltips (always rounds to 0 here, by construction)."""
-    return "+0%" if flag.percent else "+0"
+    """How the value renders in tooltips: cut toward zero at the type's decimals."""
+    return _shown(flag)
 
 
 def _format_intended(flag: VisibilityFlag) -> str:
-    """The author's likely intent — the literal value with one extra decimal
-    place so the hidden magnitude is visible."""
-    extra = flag.decimals + (2 if flag.percent else 1)
-    if flag.percent:
-        return f"{flag.value_float * 100:+.{extra}f}%"
-    return f"{flag.value_float:+.{extra}f}"
+    """The figure in full, as the literal gives it."""
+    shown = (Decimal(flag.value) * (100 if flag.percent else 1)).normalize()
+    sign = "-" if shown < 0 else "+"
+    return f"{sign}{abs(shown):f}{'%' if flag.percent else ''}"
 
 
 def render_report(result: AuditResult) -> str:
@@ -288,15 +312,16 @@ def render_report(result: AuditResult) -> str:
         "Auto-generated by `modifier_visibility_audit.py` on every full",
         "`POST /reload` of the mod state server. Do not hand-edit.",
         "",
-        "Flagged: a literal modifier value too small to display non-zero given",
-        "the modifier type's `decimals = N` (and `percent = yes/no`) precision.",
-        "The modifier still applies mechanically — only the tooltip rounds to 0.",
+        "Flagged: a literal modifier value whose figure the modifier type's",
+        "`decimals = N` (and `percent = yes/no`) cuts to zero or cuts short",
+        "(2.5% shown as 2%). A type with no `decimals` shows none. The",
+        "modifier still applies in full; only the tooltip is wrong.",
         "",
         "Two ways to fix:",
-        "1. **Bump the value** above the visibility threshold (preferred —",
-        "   small-by-design effects probably aren't doing what you want).",
-        "2. **Override the modifier type's `decimals`** in",
-        "   `common/modifier_type_definitions/`.",
+        "1. **Raise the modifier type's `decimals`** (preferred when in doubt,",
+        "   owner 2026-12-11): the mod's own type in place, a vanilla one with a",
+        "   `REPLACE:` in `te_display_precision_modifier_types.txt`.",
+        "2. **Move the value** to a step the type shows.",
         "",
         "Suppress an intentional sub-threshold value with a same-line comment:",
         "`# REVIEWED YYYY-MM-DD: rationale`",

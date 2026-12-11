@@ -2140,6 +2140,17 @@ privacy rights, a secret police, an open task force and its Heat. Open
 government speeds the search. Punishing criminal justice also raises
 Opportunity a little, since prisons recruit, while rehabilitation lowers it.
 
+Each year the network also acts on its aim. Expanding its market, it smuggles in
+a surge of contraband for extra income and Heat. Capturing enforcement, it
+quietly buys more officials. Extorting, it skims 2% of the funds of every firm
+headquartered in its states. Lying low, it launders its takings into
+Connections and cools its Heat. An Organized network at high Heat intimidates a
+task force's investigators and cuts six months off it. An Armed one at higher
+Heat may murder the judge on its case, ending the task force. Three rare events
+follow its worst moments: a power vacuum after a raid breaks it, a report
+naming its bought officials once they are found, and the murdered judge. Each
+asks you to pay now or let it cost you later.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

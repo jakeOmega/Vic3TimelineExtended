@@ -1072,6 +1072,14 @@ types te_pa_window_types
 				text = "te_pa_ps_line"
 			}
 		}
+		### The colonial hooks (te_pa_ce_effects.txt): its part of the Colonial Empire's bar.
+		te_pa_sum_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ce_side'), '(CFixedPoint)3' )]"
+			tooltip = "te_pa_ce_line_firm_tt"
+			blockoverride "sum_text" {
+				text = "te_pa_ce_line"
+			}
+		}
 	}
 
 	### A summary line with a bar: te_pa_page_meter's cells (icon 20, 4, text
@@ -2548,6 +2556,11 @@ types te_pa_window_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ps_n'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_ps_line_tt"
 				text = "te_pa_ps_line"
+			}
+			te_pa_line = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ce_side'), '(CFixedPoint)3' )]"
+				tooltip = "te_pa_ce_line_firm_tt"
+				text = "te_pa_ce_line"
 			}
 			te_pa_line = {
 				tooltip = "te_pa_det_money_tt"
