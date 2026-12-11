@@ -722,6 +722,11 @@ te_rb_end = {
 		te_pa_ledger_firm = { VERB = $VERB$ }
 	}
 	var:te_rb_anchor ?= {
+		# step 3: its directive ends with it
+		if = {
+			limit = { owner ?= scope:te_rb_end_home }
+			te_rb_dir_strip = yes
+		}
 		set_variable = { name = te_rb_seed_no value = scope:te_rb_end_home.var:te_rb_yr }
 		change_variable = { name = te_rb_seed_no add = te_rb_seed_wait }
 	}
@@ -755,6 +760,14 @@ te_rb_end = {
 # before the move, so the line names the bloc as it was and its target the new seat). The bloc keeps everything; its
 # name, culture and seat follow the anchor.
 te_rb_anchor_move = {
+	# step 3: a directive moves with the seat (one the old seat lost lapses, te_rb_dir_sync)
+	te_rb_dir_sync = yes
+	var:te_rb_anchor ?= {
+		if = {
+			limit = { owner ?= scope:te_rb_home }
+			te_rb_dir_strip = yes
+		}
+	}
 	if = {
 		limit = { scope:te_rb_home = { has_variable = te_pa_q_in } }
 		scope:te_rb_top = { save_scope_as = te_pa_l_target }
@@ -775,6 +788,7 @@ te_rb_anchor_move = {
 	te_rb_profile_culture = yes
 	te_pa_ca_seat = yes
 	scope:te_rb_home = { te_rb_cu_copy = { N = $N$ } }
+	te_rb_dir_put = yes
 }
 
 # Country scope: bloc N's anchor check. Its heaviest incorporated member challenges an anchor it outweighs by
@@ -1881,6 +1895,10 @@ te_rb_state_pulse = {
 	te_pa_drop = { VAR = te_rb_rcl }
 	remove_modifier_if_exists_effect = { MODIFIER = te_rb_pv_sez_states }
 	te_pa_drop = { VAR = te_rb_sez }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_dir_dev_states }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_dir_com_states }
+	remove_modifier_if_exists_effect = { MODIFIER = te_rb_dir_gar_states }
+	te_pa_drop = { VAR = te_rb_dir_s }
 	if = {
 		limit = { te_pa_on = yes }
 		te_pa_drop = { VAR = te_rb_out_m }
@@ -1931,7 +1949,15 @@ te_rb_state_pulse = {
 		}
 		# slice c2: its bloc's Non-Compliance (te_rb_mr, the mark Phase 3's Criminal Network reads, spec § 4.4) and a
 		# fiscal compact (te_rb_hold_slot set them)
+		# step 3: a Federal Garrison halves it
 		if = {
+			limit = {
+				var:te_rb_mr ?= 1
+				var:te_rb_dir_s ?= 4
+			}
+			add_modifier = { name = te_rb_noncompliance multiplier = te_rb_dir_gar_mr }
+		}
+		else_if = {
 			limit = { var:te_rb_mr ?= 1 }
 			add_modifier = { name = te_rb_noncompliance }
 		}
@@ -1953,6 +1979,19 @@ te_rb_state_pulse = {
 		if = {
 			limit = { var:te_rb_sez ?= 1 }
 			add_modifier = { name = te_rb_pv_sez_states }
+		}
+		# step 3: its bloc's directive
+		if = {
+			limit = { var:te_rb_dir_s ?= 2 }
+			add_modifier = { name = te_rb_dir_dev_states }
+		}
+		else_if = {
+			limit = { var:te_rb_dir_s ?= 3 }
+			add_modifier = { name = te_rb_dir_com_states }
+		}
+		else_if = {
+			limit = { var:te_rb_dir_s ?= 4 }
+			add_modifier = { name = te_rb_dir_gar_states }
 		}
 	}
 }
@@ -2023,6 +2062,14 @@ te_rb_hold_slot = {
 			owner.var:te_rb_b$N$ ?= { has_variable = te_pa_pv_rcl }
 		}
 		set_variable = { name = te_rb_rcl value = 1 }
+	}
+	# step 3: its bloc's directive
+	if = {
+		limit = {
+			var:te_rb_slot ?= $N$
+			owner.var:te_rb_b$N$ ?= { has_variable = te_rb_dir }
+		}
+		set_variable = { name = te_rb_dir_s value = owner.var:te_rb_b$N$.var:te_rb_dir }
 	}
 }
 te_rb_rel_slot = {
@@ -2593,6 +2640,9 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_cmp TO = te_pa_r_rb_lev_cmp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_fis TO = te_pa_r_rb_lev_fis }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_pv TO = te_pa_r_rb_lev_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev_dir TO = te_pa_r_rb_lev_dir }
+	# step 3: its directive (te_rb_dir, 1 to 4)
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_dir TO = te_pa_r_rb_dir }
 	# slice c3a: whether its privileges' Entrenchment has reached the Entitled line (te_pa_pv_line)
 	set_variable = { name = te_pa_r_rb_ent value = 0 }
 	if = {
@@ -2728,6 +2778,8 @@ te_rb_turn = {
 	te_rb_lb_turn = yes
 	# slice c2: its stamps run out, then whether it begins Non-Compliance
 	te_rb_verb = yes
+	# step 3: a directive's year of Grievance
+	te_rb_dir_turn = yes
 	# slice c3c: an Entitled bloc's demand for a permanent fiscal settlement
 	te_rb_ent_check = yes
 }
@@ -2797,6 +2849,8 @@ te_rb_aim_try = {
 # te_rb_buy, its aim's holding first; each holding's trend), without the firm's retrenchment, regulator and
 # concessions, which a bloc has none of; Leverage; and its aim's pressure as it stands.
 te_rb_quarter = {
+	# step 3: its directive as its seat holds it
+	te_rb_dir_sync = yes
 	te_rb_dvm_write = yes
 	te_pa_strength_quarter_start = yes
 	te_rb_h_quarter = { H = rba }
@@ -2913,6 +2967,7 @@ te_rb_lev_write = {
 	set_variable = { name = te_rb_lev_cmp value = te_rb_lev_cmp_value }
 	set_variable = { name = te_rb_lev_fis value = te_rb_lev_fis_value }
 	set_variable = { name = te_rb_lev_pv value = te_rb_lev_pv_value }
+	set_variable = { name = te_rb_lev_dir value = te_rb_lev_dir_value }
 	set_variable = { name = te_rb_lev_held value = te_rb_lev_held_value }
 	set_variable = { name = te_rb_lev value = te_rb_lev_value }
 }
@@ -3147,6 +3202,8 @@ te_rb_ai_quarter = {
 			limit = { te_rb_mr_on = no }
 			te_rb_pv_ai = yes
 		}
+		# step 3: a directive issued or withdrawn
+		te_rb_dir_ai = yes
 	}
 }
 
@@ -3360,6 +3417,8 @@ te_rb_inputs_check = {
 }
 
 te_rb_self_checks = {
+	# step 3: whether a directive added from script charges its Authority
+	te_rb_dir_selfcheck = yes
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_rb_sc_ring_done }
@@ -4043,5 +4102,299 @@ te_rb_nm_ub = {
 		limit = { local_var:te_rb_nm_bc > 0 }
 		set_variable = { name = te_rb_nm_u value = local_var:te_rb_nm_uc }
 		set_variable = { name = te_rb_nm_b value = local_var:te_rb_nm_bc }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Directives (the spending and Authority design, step 3): a decree at the bloc's seat (common/decrees/te_rb_decrees.txt),
+# te_rb_dir on the bloc 1 Federal Patronage, 2 Development Priority, 3 Regional Commissioner, 4 Federal Garrison.
+# What each does is read where it acts: Favor's resting level and drift (te_pa_fv_rest_value, te_pa_fv_turn),
+# Grievance's fade (te_pa_griev_keep), Leverage (te_rb_lev_dir_value), the ceilings (te_pa_ct_<h>_pv_value),
+# public building's Favor and Regional Development (te_rb_pm_favor_value, te_rb_p_aim2), Non-Compliance
+# (te_rb_lb_bars_mr), its states (te_rb_hold_slot), and a year's Grievance (te_rb_dir_turn). Ledger 729 + d - 1
+# issued (d 1 to 4), 733 withdrawn, 734 lapsed (the seat lost it: the seat changed hands, the bloc no longer fits it,
+# the rule went off).
+# ---------------------------------------------------------------------------
+
+# Container actor scope, a bloc (scope:te_pa_home its country), its quarter and before its seat moves: te_rb_dir as
+# its seat holds it. One the seat holds that the bloc did not know (issued from the state's decree panel) writes its
+# issue line; one the bloc knew that the seat no longer holds lapsed (734).
+te_rb_dir_sync = {
+	set_local_variable = { name = te_rb_dir_now value = 0 }
+	if = {
+		limit = { te_rb_dir_seat_has = { NAME = patronage } }
+		set_local_variable = { name = te_rb_dir_now value = 1 }
+	}
+	else_if = {
+		limit = { te_rb_dir_seat_has = { NAME = development } }
+		set_local_variable = { name = te_rb_dir_now value = 2 }
+	}
+	else_if = {
+		limit = { te_rb_dir_seat_has = { NAME = commissioner } }
+		set_local_variable = { name = te_rb_dir_now value = 3 }
+	}
+	else_if = {
+		limit = { te_rb_dir_seat_has = { NAME = garrison } }
+		set_local_variable = { name = te_rb_dir_now value = 4 }
+	}
+	if = {
+		limit = {
+			has_variable = te_rb_dir
+			NOT = { var:te_rb_dir = local_var:te_rb_dir_now }
+		}
+		if = {
+			limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+			te_pa_ledger_firm = { VERB = 734 }
+		}
+		remove_variable = te_rb_dir
+	}
+	if = {
+		limit = {
+			local_var:te_rb_dir_now > 0
+			NOT = { has_variable = te_rb_dir }
+		}
+		set_variable = { name = te_rb_dir value = local_var:te_rb_dir_now }
+		te_rb_dir_line = yes
+	}
+}
+
+# Container actor scope, a bloc (scope:te_pa_home its country): the issue line of the directive te_rb_dir names.
+te_rb_dir_line = {
+	if = {
+		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+		if = {
+			limit = { var:te_rb_dir ?= 1 }
+			te_pa_ledger_firm = { VERB = 729 }
+		}
+		else_if = {
+			limit = { var:te_rb_dir ?= 2 }
+			te_pa_ledger_firm = { VERB = 730 }
+		}
+		else_if = {
+			limit = { var:te_rb_dir ?= 3 }
+			te_pa_ledger_firm = { VERB = 731 }
+		}
+		else_if = {
+			limit = { var:te_rb_dir ?= 4 }
+			te_pa_ledger_firm = { VERB = 732 }
+		}
+	}
+}
+
+# State scope, a seat: every directive's decree it holds removed.
+te_rb_dir_strip = {
+	if = {
+		limit = { has_decree = decree_te_rb_patronage }
+		remove_decree = decree_te_rb_patronage
+	}
+	if = {
+		limit = { has_decree = decree_te_rb_development }
+		remove_decree = decree_te_rb_development
+	}
+	if = {
+		limit = { has_decree = decree_te_rb_commissioner }
+		remove_decree = decree_te_rb_commissioner
+	}
+	if = {
+		limit = { has_decree = decree_te_rb_garrison }
+		remove_decree = decree_te_rb_garrison
+	}
+}
+
+# Container actor scope, a bloc: the decree of the directive te_rb_dir names, at its seat (te_rb_anchor). The engine
+# charges its Authority as any decree's.
+te_rb_dir_put = {
+	var:te_rb_anchor ?= {
+		if = {
+			limit = { prev.var:te_rb_dir ?= 1 }
+			add_decree = decree_te_rb_patronage
+		}
+		else_if = {
+			limit = { prev.var:te_rb_dir ?= 2 }
+			add_decree = decree_te_rb_development
+		}
+		else_if = {
+			limit = { prev.var:te_rb_dir ?= 3 }
+			add_decree = decree_te_rb_commissioner
+		}
+		else_if = {
+			limit = { prev.var:te_rb_dir ?= 4 }
+			add_decree = decree_te_rb_garrison
+		}
+	}
+}
+
+# Container actor scope, a bloc (scope:te_pa_home its country): issue directive D (1 to 4) at its seat, which holds
+# none. Its issue line now; te_rb_dir set at once, since a decree added is not read back in the same effect. The
+# self-check's figures: the country's Authority in use before, and the month (te_rb_dir_selfcheck).
+te_rb_dir_issue = {
+	set_variable = { name = te_rb_dir value = $D$ }
+	te_rb_dir_put = yes
+	te_rb_dir_line = yes
+	scope:te_pa_home = {
+		if = {
+			limit = { NOT = { has_global_variable = te_rb_sc_dir_done } }
+			set_variable = { name = te_rb_sc_dir_auth value = te_rb_auth_used }
+			set_variable = { name = te_rb_sc_dir_m value = te_history_month_index }
+			set_variable = { name = te_rb_sc_dir_cost value = $COST$ }
+		}
+	}
+	te_pa_row_sync = yes
+}
+
+# Container actor scope, a bloc (scope:te_pa_home its country): withdraw its directive (733).
+te_rb_dir_withdraw = {
+	var:te_rb_anchor ?= { te_rb_dir_strip = yes }
+	if = {
+		limit = { has_variable = te_rb_dir }
+		remove_variable = te_rb_dir
+		if = {
+			limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+			te_pa_ledger_firm = { VERB = 733 }
+		}
+	}
+	te_pa_row_sync = yes
+}
+
+# Container actor scope, a bloc, at its turn (scope:te_pa_home its country), after the shared turn's Grievance fade
+# and before its Favor turn (te_pa_ca_turn): what a directive does over a year. Federal Patronage fades its Grievance
+# again (te_rb_dir_pat_keep, so 10% a year in all) and earns Favor toward its higher level, te_rb_dir_pat_rest over the
+# resting level, by the privilege drift's share of the gap (te_rb_dir_pat_drift_value); earned, not quiet, so the
+# fade's grace holds while Patronage stands and the level holds. A Regional Commissioner costs te_rb_dir_com_griev where the bloc has home rule (no unitary lobby); a Federal
+# Garrison te_rb_dir_gar_griev; a net contributor (its fiscal ratio under 1) resents another bloc of its country under
+# Development Priority, te_rb_dir_dev_rival.
+te_rb_dir_turn = {
+	if = {
+		limit = { var:te_rb_dir ?= 1 }
+		if = {
+			limit = { te_pa_v_griev > 0 }
+			change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }
+			te_pa_griev_tidy = yes
+		}
+		if = {
+			limit = { te_rb_dir_pat_drift_value > 0 }
+			te_pa_favor_set = { BY = te_rb_dir_pat_drift_value WHY = earned }
+		}
+	}
+	if = {
+		limit = {
+			var:te_rb_dir ?= 3
+			parent ?= { te_rb_unitary_lobby = no }
+		}
+		te_pa_pv_griev_add = { BY = te_rb_dir_com_griev }
+	}
+	if = {
+		limit = { var:te_rb_dir ?= 4 }
+		te_pa_pv_griev_add = { BY = te_rb_dir_gar_griev }
+	}
+	if = {
+		limit = {
+			NOT = { var:te_rb_dir ?= 2 }
+			has_variable = te_rb_pm_r
+			var:te_rb_pm_r < 1
+			NOT = { var:te_rb_pm_small ?= 1 }
+			te_rb_dir_rival_favored = yes
+		}
+		te_pa_pv_griev_add = { BY = te_rb_dir_dev_rival }
+	}
+}
+
+# Container actor scope, a bloc, an AI government's quarter (te_rb_ai_quarter, scope:te_rb_act itself): withdraw a
+# directive whose reason is gone (the AI cannot be counted on to drop a decree promptly: the lesson "The AI Never Revokes a Decree"), then issue one where a reason stands and
+# its Authority allows: a Federal Garrison against a Non-Compliance, a Regional Commissioner over a bloc of
+# te_rb_dir_ai_com_lev Regional Leverage, Federal Patronage for a bloc of te_rb_dir_ai_pat_griev Grievance,
+# Development Priority for a bloc pressing Regional Development. Each held on a lower line than it is issued at.
+te_rb_dir_ai = {
+	if = {
+		limit = {
+			has_variable = te_rb_dir
+			OR = {
+				AND = {
+					var:te_rb_dir = 1
+					te_pa_v_griev < te_rb_dir_ai_pat_keep
+				}
+				AND = {
+					var:te_rb_dir = 2
+					NOT = { var:te_rb_aim ?= 2 }
+				}
+				AND = {
+					var:te_rb_dir = 3
+					OR = {
+						NOT = { has_variable = te_rb_lev }
+						var:te_rb_lev < te_rb_dir_ai_com_keep
+					}
+				}
+				AND = {
+					var:te_rb_dir = 4
+					te_rb_mr_on = no
+				}
+			}
+		}
+		te_rb_dir_withdraw = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_rb_dir }
+			var:te_rb_anchor ?= { owner ?= scope:te_pa_home }
+		}
+		if = {
+			limit = {
+				te_rb_mr_on = yes
+				te_rb_dir_fits_gar = yes
+				scope:te_pa_home = { authority > te_rb_dir_ai_gar_need }
+			}
+			te_rb_dir_issue = { D = 4 COST = te_rb_dir_gar_cost }
+		}
+		else_if = {
+			limit = {
+				has_variable = te_rb_lev
+				var:te_rb_lev >= te_rb_dir_ai_com_lev
+				te_rb_dir_fits_com = yes
+				scope:te_pa_home = { authority > te_rb_dir_ai_com_need }
+			}
+			te_rb_dir_issue = { D = 3 COST = te_rb_dir_com_cost }
+		}
+		else_if = {
+			limit = {
+				te_pa_v_griev >= te_rb_dir_ai_pat_griev
+				scope:te_pa_home = { authority > te_rb_dir_ai_pat_need }
+			}
+			te_rb_dir_issue = { D = 1 COST = te_rb_dir_pat_cost }
+		}
+		else_if = {
+			limit = {
+				var:te_rb_aim ?= 2
+				scope:te_pa_home = { authority > te_rb_dir_ai_dev_need }
+			}
+			te_rb_dir_issue = { D = 2 COST = te_rb_dir_dev_cost }
+		}
+	}
+}
+
+# Country scope, the refresh: whether a decree added from script charges its Authority (the decree's cost, which the
+# engine scales with rank, so OK reads half of it or more). Read once, two months or more after the first directive
+# issued, with no Authority freed in between ruled out only roughly: the figures are logged. Fallback: a permanent
+# country_authority_cost_add modifier for each directive held (private_actors.md § Regional Blocs, Directives).
+te_rb_dir_selfcheck = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_dir_done }
+			has_variable = te_rb_sc_dir_m
+			te_rb_sc_dir_age >= 2
+		}
+		set_global_variable = te_rb_sc_dir_done
+		set_variable = { name = te_rb_sc_dir_d value = te_rb_auth_used }
+		change_variable = { name = te_rb_sc_dir_d subtract = var:te_rb_sc_dir_auth }
+		if = {
+			limit = { var:te_rb_sc_dir_d >= te_rb_sc_dir_half }
+			debug_log = "TE_SELF_CHECK OK rb_dir_authority country=[THIS.GetCountry.GetTagName] rise=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_d').GetValue|1] cost=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_cost').GetValue|0] (a directive added from script is charged as a decree) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_dir_authority country=[THIS.GetCountry.GetTagName] rise=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_d').GetValue|1] cost=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_cost').GetValue|0] (Authority in use rose by less than half a directive's cost: add_decree from script may not charge it, or Authority was freed meanwhile; fallback: a country_authority_cost_add modifier for each directive) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_variable = te_rb_sc_dir_auth
+		remove_variable = te_rb_sc_dir_m
+		remove_variable = te_rb_sc_dir_cost
+		remove_variable = te_rb_sc_dir_d
 	}
 }

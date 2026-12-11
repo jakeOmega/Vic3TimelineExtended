@@ -1,0 +1,297 @@
+﻿# Private Actors Phase 3, step 3a: the state against a Criminal Network: Exposure, the Task Force that locates its
+# holdings, and the four actions (plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md step 3; spec
+# docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 4.3 and Appendix B;
+# docs/systems/mod_systems/private_actors.md § Criminal Networks). The effects are te_crim_effects.txt's (§ Step 3a).
+#
+# Container actor scope, the network, unless said: its country is parent. Every reading is 0 while unset.
+
+# ---------------------------------------------------------------------------
+# Weights
+# ---------------------------------------------------------------------------
+
+# Exposure (0-100), read at its turn: the Intelligence Ministry, the privacy law, a secret police or commission, an
+# open Task Force and its Heat raise it; its Bought Officials and Connections lower it.
+te_crim_ex_intel = 15
+te_crim_ex_intrusive = 15
+te_crim_ex_minimal = 8
+te_crim_ex_moderate = 4
+te_crim_ex_secret = 10
+te_crim_ex_tf = 20
+te_crim_ex_w_heat = 0.3
+te_crim_ex_w_cbo = 0.3
+te_crim_ex_w_conn = 0.1
+# Bought Officials come to light once a year's Exposure, times the Right to Information law's pace, has added up to
+# 100: Open Government 1.5, Freedom of Information 1.25, Informal Secrecy (or none) 1, State Secrets 0.75
+te_crim_ex_found_at = 100
+
+# The Task Force: how long its holdings stay Located (Intrusive Surveillance keeps them a year longer)
+te_crim_tf_months = 36
+te_crim_tf_months_intrusive = 48
+
+# Prosecute: its share of each Located holding, before the terms below; again after pros_months
+te_crim_pros_hit = 0.4
+te_crim_pros_months = 24
+# a punishing justice law hits harder and raises Heat
+te_crim_pros_punish = 1.25
+te_crim_pros_heat = 5
+# what its Bought Officials and Connections take off the hit (each point / this)
+te_crim_pros_cbo_div = 200
+te_crim_pros_conn_div = 200
+te_crim_pros_min = 0.05
+
+# Raid: its share of a Located holding and of an Unlocated one; again after raid_months
+te_crim_raid_loc = 0.5
+te_crim_raid_unloc = 0.15
+te_crim_raid_months = 12
+# Militarized Police hit harder and raise Heat; a National Guard hits the Enforcers harder; Guaranteed Liberties
+# halve the hit on Unlocated holdings
+te_crim_raid_militarized = 1.25
+te_crim_raid_heat = 15
+te_crim_raid_guard_cen = 0.15
+te_crim_raid_liberties = 0.5
+te_crim_raid_griev = 2
+
+# Anti-Corruption Purge: what Bought Officials keep when known (a secret police or commission cuts deeper), and when
+# not yet known (the Purge then also adds purge_found to the search); again after purge_months
+te_crim_purge_keep = 0.4
+te_crim_purge_keep_secret = 0.25
+te_crim_purge_keep_unknown = 0.7
+te_crim_purge_found = 50
+te_crim_purge_months = 36
+
+# An AI government acts from Heat at ai_heat, and opens a Task Force on an Organized network once its authority is
+# above ai_auth
+te_crim_ai_heat = 50
+te_crim_ai_auth = 150
+
+# ---------------------------------------------------------------------------
+# Exposure's terms (te_crim_ex_<t>, stored at its turn for the hover)
+# ---------------------------------------------------------------------------
+
+te_crim_ex_intel_value = {
+	value = 0
+	if = {
+		limit = { parent ?= { has_law = law_type:law_ministry_of_intelligence_and_security } }
+		value = te_crim_ex_intel
+	}
+}
+te_crim_ex_privacy_value = {
+	value = 0
+	if = {
+		limit = { parent ?= { has_law = law_type:law_intrusive_surveillance } }
+		value = te_crim_ex_intrusive
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_minimal_privacy_protection } }
+		value = te_crim_ex_minimal
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_moderate_data_privacy } }
+		value = te_crim_ex_moderate
+	}
+}
+te_crim_ex_secret_value = {
+	value = 0
+	if = {
+		limit = { parent ?= { te_crim_secret_police = yes } }
+		value = te_crim_ex_secret
+	}
+}
+te_crim_ex_tf_value = {
+	value = 0
+	if = {
+		limit = { te_crim_located = yes }
+		value = te_crim_ex_tf
+	}
+}
+te_crim_ex_heat_value = { value = te_crim_v_heat multiply = te_crim_ex_w_heat }
+te_crim_ex_cbo_value = { value = te_pa_v_cbo multiply = te_crim_ex_w_cbo multiply = -1 }
+te_crim_ex_conn_value = { value = te_pa_v_conn multiply = te_crim_ex_w_conn multiply = -1 }
+te_crim_exposure_value = {
+	value = te_crim_ex_intel_value
+	add = te_crim_ex_privacy_value
+	add = te_crim_ex_secret_value
+	add = te_crim_ex_tf_value
+	add = te_crim_ex_heat_value
+	add = te_crim_ex_cbo_value
+	add = te_crim_ex_conn_value
+	min = 0
+	max = 100
+}
+te_crim_v_exposure = { value = 0 if = { limit = { has_variable = te_crim_ex } value = var:te_crim_ex } }
+
+# The Right to Information law's pace for the search for Bought Officials
+te_crim_ex_pace = {
+	value = 1
+	if = {
+		limit = { parent ?= { has_law = law_type:law_open_government } }
+		value = 1.5
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_freedom_of_information } }
+		value = 1.25
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_state_secrets } }
+		value = 0.75
+	}
+}
+# the search's progress (0-100) after this year's Exposure
+te_crim_ex_prog_next = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_ex_prog }
+		value = var:te_crim_ex_prog
+	}
+	add = { value = te_crim_v_exposure multiply = te_crim_ex_pace }
+}
+te_crim_v_ex_prog = { value = 0 if = { limit = { has_variable = te_crim_ex_prog } value = var:te_crim_ex_prog } }
+
+# ---------------------------------------------------------------------------
+# The Task Force and the actions' waits (months since, read off the network's marks)
+# ---------------------------------------------------------------------------
+
+te_crim_tf_len = {
+	value = te_crim_tf_months
+	if = {
+		limit = { parent ?= { has_law = law_type:law_intrusive_surveillance } }
+		value = te_crim_tf_months_intrusive
+	}
+}
+# Country scope (the modifier's multiplier, read where it is added): the Task Force's authority price, × its
+# modifier: stronger privacy rights make wiretaps and warrants dearer
+te_crim_tf_price = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_strong_privacy_rights }
+		value = 1.5
+	}
+	else_if = {
+		limit = { has_law = law_type:law_moderate_data_privacy }
+		value = 1.25
+	}
+}
+# months the Task Force has left (0 with none open): its length was stored at its opening (te_crim_tf_n)
+te_crim_tf_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_crim_tf_m
+			has_variable = te_crim_tf_n
+		}
+		value = var:te_crim_tf_m
+		add = var:te_crim_tf_n
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_crim_pros_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_pros_m }
+		value = var:te_crim_pros_m
+		add = te_crim_pros_months
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_crim_raid_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_raid_m }
+		value = var:te_crim_raid_m
+		add = te_crim_raid_months
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_crim_purge_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_purge_m }
+		value = var:te_crim_purge_m
+		add = te_crim_purge_months
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The actions' strength
+# ---------------------------------------------------------------------------
+
+# Prosecute: the share of each Located holding it takes: pros_hit, × 1.25 under a punishing justice law, × the courts
+# (0.5 + their Enforcement term / 30, that is Judicial Independence / 200), less what its Bought Officials and
+# Connections shield
+te_crim_pros_share = {
+	value = te_crim_pros_hit
+	if = {
+		limit = {
+			parent ?= {
+				OR = {
+					has_law = law_type:law_punishment_focused_criminal_justice
+					has_law = law_type:law_penal_labor_camps
+				}
+			}
+		}
+		multiply = te_crim_pros_punish
+	}
+	if = {
+		limit = { parent ?= { has_variable = te_crim_e_courts } }
+		multiply = {
+			value = parent.var:te_crim_e_courts
+			divide = 30
+			add = 0.5
+			max = 1
+		}
+	}
+	else = {
+		multiply = 0.5
+	}
+	multiply = {
+		value = 1
+		subtract = { value = te_pa_v_cbo divide = te_crim_pros_cbo_div }
+		subtract = { value = te_pa_v_conn divide = te_crim_pros_conn_div }
+		min = 0
+	}
+	min = te_crim_pros_min
+	max = 0.9
+}
+# Raid: the share of the Rackets and the Pipeline it takes, by whether they are Located
+te_crim_raid_share = {
+	value = te_crim_raid_unloc
+	if = {
+		limit = { te_crim_located = yes }
+		value = te_crim_raid_loc
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_guaranteed_liberties } }
+		multiply = te_crim_raid_liberties
+	}
+	if = {
+		limit = { parent ?= { has_law = law_type:law_militarized_police } }
+		multiply = te_crim_raid_militarized
+	}
+	max = 0.9
+}
+# and of its Enforcers, more under a National Guard
+te_crim_raid_share_cen = {
+	value = te_crim_raid_share
+	if = {
+		limit = { parent ?= { has_law = law_type:law_national_guard } }
+		add = te_crim_raid_guard_cen
+	}
+	max = 0.9
+}
+# what the Purge leaves its Bought Officials
+te_crim_purge_keeps = {
+	value = te_crim_purge_keep_unknown
+	if = {
+		limit = { var:te_crim_cbo_known ?= 1 }
+		value = te_crim_purge_keep
+		if = {
+			limit = { parent ?= { te_crim_secret_police = yes } }
+			value = te_crim_purge_keep_secret
+		}
+	}
+}

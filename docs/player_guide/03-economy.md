@@ -827,6 +827,15 @@ A secret holding is not listed. The lines are brought up to date each quarter.
 What the card lists, a foundation, a company town, a concession, a trading post
 or an organization's local, is left out of the state's modifier icons.
 
+The Year in Brief, above the Ledger, sums up the last year each January: how
+many attacks and sabotage, attempts on a life, street fights, strikes, boycotts,
+tax refusals and parallel administrations the country's actors began, the
+treasury robbed, the money they spent on campaigns, patronage and movements,
+and how often a region refused national law. Each line names the actor that did
+the most of it and how much, and counts apart what was done by authors still
+unknown. The tax line adds an estimate of the revenue lost to tax refusals,
+parallel administrations and attacks on tax offices.
+
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
 reaching Market Power 40, a firm founded or dissolved, a change of
@@ -2007,6 +2016,18 @@ page you can set its posture and act:
 - **Enforce Federal Law** ends a Non-Compliance at once, at 100 authority for a
   year (up to 175 against a strong State Guard) and 2 Grievance.
 
+**Directives.** Under The Capital's Directive you can place one directive on
+each of your blocs. It is a decree at the bloc's seat, so it holds its
+authority for as long as it stands, as any decree does; it moves when the seat
+moves and lapses if the seat is lost. Withdraw it to free the authority.
+
+| Directive | Authority | What it does |
+|---|---|---|
+| Federal Patronage | 50 | Favor rests 10 higher and drifts up to it; Grievance fades 10% a year instead of 5%; Leverage −5 |
+| Development Priority | 75 | +10% construction in its states; its public building counts 1.5 times for Favor; Regional Development presses half as hard. Every other bloc that pays in more than it gets back gains 0.25 Grievance a year |
+| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolution or Feudal Contracts, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
+| Federal Garrison | 100 | State Guard ceiling −30; turmoil weighs 25% less in its states; a running Non-Compliance costs half the taxes; 0.5 Grievance a year. Only while the bloc has 30 Leverage or more, or defies you |
+
 **A bloc's privileges.** You can grant your own blocs privileges from the grant
 picker, as you would a firm, at an authority cost each month (Block Grants is
 paid in money instead):
@@ -2102,6 +2123,22 @@ as a Loose Ring, grows Organized as its holdings and Standing grow, and arms
 itself only when it is strong and its Heat is high. Each year it picks an aim:
 expanding its market, capturing enforcement, extortion, or lying low when Heat
 runs high.
+
+The network's page has a section, The State Against It, with your posture
+toward it and four actions. **Open a Task Force** locates its holdings for
+three years (four under Intrusive Surveillance), at an authority cost that
+rises with privacy rights. Prosecute works only on located holdings and
+cuts each by up to 40%. It hits harder under punishing criminal justice and
+independent courts, and the network's Bought Officials and Connections shield
+it. A Raid cuts located holdings by half but unlocated ones by only 15%, and
+a raid on a located Organized or Armed network breaks it down a stage.
+Militarized Police hit harder but raise its Heat. An Anti-Corruption Purge
+cuts its Bought Officials, deeply once they are known, at a cost in approval
+with your governing interest groups. Each year its Exposure adds to the search
+for its Bought Officials. Exposure rises with a Ministry of Intelligence, weak
+privacy rights, a secret police, an open task force and its Heat. Open
+government speeds the search. Punishing criminal justice also raises
+Opportunity a little, since prisons recruit, while rehabilitation lowers it.
 
 ## Tariffs for all goods at once
 

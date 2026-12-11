@@ -354,9 +354,9 @@ class LedgerTest(unittest.TestCase):
         # 2026-12-11 take 764-780 from c1's room, their buttons in te_rb_sguis.txt too; 860-999 kept for Phase 3
         for n, files in used.items():
             if n >= 860:
-                # Phase 3's Criminal Networks: step 1's 860-863 and step 2's 864-871, in te_crim_effects.txt;
-                # 872-999 kept
-                self.assertLess(n, 872, n)
+                # Phase 3's Criminal Networks: step 1's 860-863, step 2's 864-871 and step 3a's 872-877, in
+                # te_crim_effects.txt; 878-999 kept
+                self.assertLess(n, 878, n)
                 self.assertEqual(files, {"te_crim_effects.txt"}, n)
             elif n >= 720:
                 self.assertLessEqual(files, {"te_rb_effects.txt", "te_rb_sguis.txt"}, n)
@@ -364,7 +364,8 @@ class LedgerTest(unittest.TestCase):
                     self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
-        add = blocks(read(LEDGER_EFFECTS))["te_pa_ledger_add"]
+        self.assertIn("te_pa_ledger_actor_fields = yes", blocks(read(LEDGER_EFFECTS))["te_pa_ledger_add"])
+        add = blocks(read(LEDGER_EFFECTS))["te_pa_ledger_actor_fields"]
         self.assertRegex(add, r"else_if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ca = yes \} \}\s*"
                               r"set_variable = \{ name = te_pa_l_akind value = 3 \}\s*"
                               r"set_variable = \{ name = te_pa_l_ca_type value = scope:te_pa_l_actor\.var:te_pa_ca_type \}")

@@ -51,6 +51,11 @@ NOT_MOVED = {
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",
+    # the Year in Brief's calendar (te_pa_brief_effects.txt): its period's first month, the span the brief on show
+    # covers, and the next roll. A brief due while the rule was off is drawn up at the first pulse after it, over the
+    # whole span, months off and all, and the next falls in January again: no wait to keep
+    "te_pa_br_from": "a date in the record", "te_pa_br_months": "a span, not a stamp",
+    "te_pa_br_next": "a calendar date, January",
     "te_pa_pr_quiet_since": "a date in the record",
     # the rule's own marks: the month it went off, for the gap
     "te_pa_off_month": "the rule's mark",
@@ -78,6 +83,9 @@ NOT_MOVED = {
     # F6 of the 2026-12-07 play-test feedback: the month of a firm's last research grant, which its row copies for the
     # card and the country's total reads: a date in the record
     "te_pa_rs_last_month": "a date in the record",
+    # the directives' self-check (step 3 of the regional blocs' spending design): the month the first directive was
+    # issued, read once two months on (te_rb_dir_selfcheck)
+    "te_rb_sc_dir_m": "a self-check's mark: a record's date",
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror

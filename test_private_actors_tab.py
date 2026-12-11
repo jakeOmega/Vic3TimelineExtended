@@ -206,7 +206,7 @@ class StructureTest(unittest.TestCase):
         self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
                          ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_wants_panel",
                           "te_pa_ma_roster_panel", "te_pa_ca_roster_panel", "te_pa_roster_panel",
-                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
+                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_brief_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -221,7 +221,8 @@ class StructureTest(unittest.TestCase):
                                     "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
                                     "te_rb_div_card"],
                                    ["te_pa_roster_panel"],
-                                   ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
+                                   ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_brief_panel",
+                                    "te_pa_ledger_panel"]])
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
 
     def test_the_registry(self):
@@ -427,6 +428,10 @@ class StructureTest(unittest.TestCase):
                                                                   # firm (country variables), the window's focus key
                                                                   "te_pa_move_firm", "te_pa_pt_firm",
                                                                   "te_pa_actor_focus",
+                                                                  # the Year in Brief: its list, its client-side flag
+                                                                  # and the value saying a brief has been drawn up
+                                                                  "te_pa_brief", "te_pa_brief_closed",
+                                                                  "te_pa_brief_rolled_value",
                                                                   # an organization's petition (a country variable,
                                                                   # its movement) its rows' mark reads, 2026-12-11
                                                                   "te_pa_move_org",
