@@ -1532,8 +1532,8 @@ te_pa_osa_resume = {
 	te_pa_month_shift = { VAR = te_pa_c_under_month }
 	# slice B2: an attack on civilians' open window
 	te_pa_org_deed_resume = yes
-	# slice B1: the country's last March (te_pa_orgv_may_march's three years a country)
-	te_pa_month_shift = { VAR = te_pa_org_march_cn_month }
+	# slice B1: the month the country's next March may come (te_pa_orgv_may_march)
+	te_pa_month_shift = { VAR = te_pa_org_march_cn_next }
 }
 
 # Political movement scope, te_pa_ma_suspend before the mirror's last write (§ 21.12): a running case or Sweep closes with

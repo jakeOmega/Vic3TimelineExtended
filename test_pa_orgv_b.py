@@ -163,13 +163,25 @@ class MarchTest(unittest.TestCase):
     def test_once_in_six_years_an_organization(self):
         self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_since"), 928)
 
-    def test_once_in_three_years_a_country(self):
-        # the owner's 2026-12-11 ask: one country's several paramilitaries no longer each march on their own clock
-        self.assertEqual(OsaEval({"te_history_month_index": 1000}).value("te_pa_orgv_march_cn_since"), 964)
+    def test_once_in_10_to_30_years_a_country(self):
+        # the owner's 2026-12-11 ask: a country's March once in 10 to 30 years, whichever organization marches
         may = block(B_TRIGGERS, "te_pa_orgv_may_march")
-        self.assertIn("owner = { te_pa_orgv_v_march_cn <= te_pa_orgv_march_cn_since }", may)
+        self.assertIn("owner = { te_pa_orgv_v_march_cn_next <= te_history_month_index }", may)
         turn = block(B_EFFECTS, "te_pa_orgv_march_turn")
-        self.assertIn("set_variable = { name = te_pa_org_march_cn_month value = te_history_month_index }", turn)
+        self.assertIn("set_variable = { name = te_pa_org_march_cn_next value = te_history_month_index }", turn)
+        gaps = [int(n) for n in re.findall(r"name = te_pa_org_march_cn_next add = (\d+)", turn)]
+        self.assertEqual(gaps, [120, 180, 240, 300, 360])
+        self.assertEqual(OsaEval({}).value("te_pa_orgv_v_march_cn_next"), -1000)
+
+    def test_the_answers_weigh_more(self):
+        # the same ask: rarer, so each answer counts for more
+        ev = OsaEval({})
+        got = {n: ev.value(n) for n in ("te_pa_org_march_months", "te_pa_org_march_outrage", "te_pa_org_march_griev",
+                                        "te_pa_org_march_fv", "te_pa_org_march_repress")}
+        self.assertEqual(got, {"te_pa_org_march_months": 24, "te_pa_org_march_outrage": 10,
+                               "te_pa_org_march_griev": 2, "te_pa_org_march_fv": 10, "te_pa_org_march_repress": 10})
+        self.assertIn("days = 365", block(B_EFFECTS, "te_pa_org_march_police"))
+        self.assertIn("days = 730", block(B_EFFECTS, "te_pa_org_march_forbid"))
 
     def test_the_ai_draws_by_the_weights(self):
         turn = block(B_EFFECTS, "te_pa_orgv_march_turn")

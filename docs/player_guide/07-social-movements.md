@@ -498,15 +498,15 @@ rival.
 As with the Union, an act done through cells or an armed wing that you have not
 exposed shows in your ledger with its author unknown.
 
-**The March.** A Militant paramilitary marches its militia through your
-capital at most once in six years, and no paramilitary marches within three
-years of another's march, so you face one every few years at most. An event
-asks what you do. Letting them march gives
-its movement more attraction for a year and angers the left's organizations.
-Lining the route with police costs 25 Authority for six months and nothing
-else. Forbidding it is a hostile act: it costs the organization's Favor and
-adds a point of its Grievance, and under Protected Speech you lose 3 Legitimacy
-for a year. Policing is the safe choice when you have Authority to spare.
+**The March.** Now and then a Militant paramilitary marches its militia
+through your capital: after each march, another comes no sooner than 10 to 30
+years later, whichever paramilitary marches. An event asks what you do.
+Letting them march gives its movement more attraction for two years and badly
+angers the left's organizations. Lining the route with police costs 50
+Authority for a year and nothing else. Forbidding it is a hostile act: it costs
+the organization 10 Favor and adds two points of its Grievance, and under
+Protected Speech you lose 5 Legitimacy for two years. Policing is the safe
+choice when you have Authority to spare.
 
 **An attempt on the head of state.** The anarchists, the nihilists, the
 dynastic circles and the National organizations, once Armed, sometimes aim an

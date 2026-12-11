@@ -13,7 +13,7 @@
 #   te_pa_org_anger_until        the year of public anger against it, after an attempt on the head of state or the heir
 # On a struck state (state variables):
 #   te_pa_st_attacked_by, te_pa_st_sabotaged_infra_by   the struck country, so the mark ends where the state changes hands
-# On the country: te_pa_org_march_cn_month (its organizations' last March, once in three years).
+# On the country: te_pa_org_march_cn_next (the month its organizations' next March may come, 10 to 30 years on).
 # On the country: te_pa_org_note_ig (a notice's group, te_pa_org_note_ig_name), te_pa_org_note_aim (a failed attempt's
 # target for te_pa_org.32: 1 the head of state, 2 the heir). Globals: the org_regicide_succession self-check's.
 #
@@ -737,7 +737,15 @@ te_pa_orgv_march_turn = {
 		set_variable = { name = te_pa_org_march_month value = te_history_month_index }
 		save_scope_as = te_pa_org_ev_mv
 		scope:te_pa_home = {
-			set_variable = { name = te_pa_org_march_cn_month value = te_history_month_index }
+			# the country's next March no sooner than 10, 15, 20, 25 or 30 years on, one drawn (20 on average)
+			set_variable = { name = te_pa_org_march_cn_next value = te_history_month_index }
+			random_list = {
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 120 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 180 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 240 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 300 } }
+				1 = { change_variable = { name = te_pa_org_march_cn_next add = 360 } }
+			}
 			if = {
 				limit = { is_ai = no }
 				te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }
@@ -766,8 +774,8 @@ te_pa_orgv_march_turn = {
 	}
 }
 # Movement scope, the marching organization (scope:te_pa_home its country). Let It March: its movement's attraction
-# +0.05 for a year (te_pa_org_march, untimed with its stamp, kept by te_pa_osa_quarter), the left's and the Union's
-# outrage +5; its line 433.
+# +0.10 for two years (te_pa_org_march, untimed with its stamp, kept by te_pa_osa_quarter), the left's and the Union's
+# outrage +10; its line 433.
 te_pa_org_march_let = {
 	set_variable = { name = te_pa_org_march_until value = te_pa_org_march_end }
 	remove_modifier = te_pa_org_march
@@ -785,16 +793,16 @@ te_pa_org_march_let = {
 	}
 	te_pa_org_march_line = { VERB = 433 }
 }
-# Police the Route: authority +25 for six months (te_pa_org_march_policed, a timed country modifier); its line 434.
+# Police the Route: authority +50 for a year (te_pa_org_march_policed, a timed country modifier); its line 434.
 te_pa_org_march_police = {
 	owner = {
 		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_march_policed }
-		add_modifier = { name = te_pa_org_march_policed days = 180 }
+		add_modifier = { name = te_pa_org_march_policed days = 365 }
 	}
 	te_pa_org_march_line = { VERB = 434 }
 }
 # Forbid It: a hostile act on it (Grievance +1, Favor -5, the fading part of its repress +5); under Protected Speech the
-# government's legitimacy -3 for a year (te_pa_org_march_forbidden, timed); its line 435.
+# government's legitimacy -5 for two years (te_pa_org_march_forbidden, timed); its line 435.
 te_pa_org_march_forbid = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_griev } }
@@ -807,7 +815,7 @@ te_pa_org_march_forbid = {
 		if = {
 			limit = { has_law = law_type:law_protected_speech }
 			remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_march_forbidden }
-			add_modifier = { name = te_pa_org_march_forbidden days = 365 }
+			add_modifier = { name = te_pa_org_march_forbidden days = 730 }
 		}
 	}
 	te_pa_org_march_line = { VERB = 435 }
