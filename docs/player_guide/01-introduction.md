@@ -44,7 +44,7 @@ while its game rule is on; a group with none of its maps to show is hidden.
 | Living Conditions | Standard of Living, Wealth, SoL vs Wealth, SoL vs Expected, Below Expected SoL, Literacy, Life Expectancy, Infant Mortality, Leading Cause, Health Care |
 | Classes | Every pop type, from Aristocrats to Soldiers and the mod's Spacers |
 | Economy | GDP, GDP per Capita, Unemployment, Vacant Jobs, Gini Coefficient, Dynastic Wealth, Ownership, Company HQs, Investment, Trade Capacity, Infrastructure, Market Access, Concessions, Firm Holdings, Power Grids, Grid Flows |
-| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
+| Politics | Turmoil, Radicals/Loyalists, Discrimination, Cultural Distance, Locals, Illicit Activity, Political Models, United Nations, Colonies, Regional Blocs, Bloc Status, Regional Diversity |
 | Military and Security | Armed Forces, Fighting-Age Men, War Dead, Devastation, Nuclear Weapons, Nuclear Reach, Agent Networks |
 | Climate | Base Comfort, Current Comfort, Comfort Change, Building Harshness, Farming Harshness, Farming Change, Extreme Heat, Emissions |
 | Land and Environment | Tourism Appeal, Pollution, Ocean Basins, Grandeur |
@@ -151,6 +151,9 @@ state by what sets it most apart from the rest of its country (farming,
 industry, town work, slaves, other cultures or other faiths), fuller the more it
 diverges. Locals colors a state where an organization keeps a local, the
 Union red and a Reform league teal, by the stronger, paler the weaker it is.
+Illicit Activity colors each state a criminal network works by the strength of
+its rackets, striped orange where a task force has located it. It never shows
+the officials a network has bought.
 Cultural Distance, while Cultural Friction is on, is the share of a state's
 people of no primary culture, each counted by how far their culture stands from
 the primary ones.

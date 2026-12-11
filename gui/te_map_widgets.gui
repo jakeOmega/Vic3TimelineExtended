@@ -307,6 +307,29 @@ types te_map_widgets
 		}
 	}
 
+	### A Criminal Network's page head (te_pa_ca_page_header, gui/te_pa_ca.gui; step 3c): opens the Map Room on the
+	### Illicit Activity map, as te_jmap_rb_map_button opens a bloc's. Shown only on a network's page (its row's type 3).
+	type te_jmap_crim_map_button = widget {
+		size = { 29 29 }
+		parentanchor = right|vcenter
+		using = te_own_country_only
+
+		widget = {
+			size = { 29 29 }
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+			te_map_button = {
+				datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+				tooltip = "te_jmap_crim_button_tt"
+				onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+				onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onclick = "[GetScriptedGui('te_jmap_pick_illicit_activity_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+				onclick = "[GetVariableSystem.Clear('te_popup')]"
+			}
+		}
+	}
+
 	### The Timeline Extended window's Map Room button, left of its width toggle in both frames
 	### (te_systems_window_toggle): opens the Map Room on whatever map was picked last, then closes the window, which
 	### would cover the page (both are side panels, and the full screen covers the map). The close comes last: a button

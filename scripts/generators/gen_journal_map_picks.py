@@ -130,6 +130,9 @@ MAPS = [
     dict(key="cultural_distance", sel=101, gate="te_fric_on = yes"),
     dict(key="org_locals", sel=102, gate="te_pa_on = yes"),
     dict(key="bloc_status", sel=103, gate="te_pa_on = yes"),
+    # Private Actors Phase 3's Illicit Activity (2026-12-11, step 3c): each state a criminal network works, by its
+    # rackets, a located one striped
+    dict(key="illicit_activity", sel=104, gate="te_pa_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -186,12 +189,13 @@ GROUPS = [
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
          note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
-              "newcomers' cultural distance and the organizations' locals; then the political models the world "
+              "newcomers' cultural distance, the organizations' locals and the criminal networks' rackets; then the "
+              "political models the world "
               "follows, the United Nations and the colonial empires, each while its system's rule is on; and each "
               "country's Regional Blocs, what they put on their states and how far each state stands from its "
               "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
-               ["cultural_distance", "org_locals"],
+               ["cultural_distance", "org_locals", "illicit_activity"],
                ["political_models", "united_nations", "colonies"],
                ["regional_blocs", "bloc_status", "regional_diversity"]]),
     dict(key="military", name="Military and Security",

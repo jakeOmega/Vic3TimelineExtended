@@ -842,6 +842,8 @@ te_pa_ct_terms_cbo = {
 # State scope, te_pa_state_monthly (ROOT the state, so a multiplier resolves here): a state its owner's network works
 # carries its rackets (te_crim_racket, x te_crim_st_rk_m), its turf war (te_crim_turf, x te_crim_st_turf_m) and, on a
 # coast, its smuggling (te_crim_smuggling, x te_crim_st_pl_m). All off with the rule.
+# It also marks the state for the Map Room's Illicit Activity (step 3c): te_crim_seat_m on the network's seat, te_crim_loc_m while a task
+# force has it located.
 te_crim_state_pulse = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_racket }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_turf }
@@ -849,6 +851,8 @@ te_crim_state_pulse = {
 	te_pa_drop = { VAR = te_crim_rk_m }
 	te_pa_drop = { VAR = te_crim_tf_m }
 	te_pa_drop = { VAR = te_crim_pl_m }
+	te_pa_drop = { VAR = te_crim_seat_m }
+	te_pa_drop = { VAR = te_crim_loc_m }
 	if = {
 		limit = {
 			te_pa_on = yes
@@ -857,6 +861,18 @@ te_crim_state_pulse = {
 		set_variable = { name = te_crim_rk_m value = te_crim_st_rk_m }
 		set_variable = { name = te_crim_tf_m value = te_crim_st_turf_m }
 		set_variable = { name = te_crim_pl_m value = te_crim_st_pl_m }
+		# step 3c: the Map Room's marks (its Illicit Activity map reads the state's own fields): its network's seat, and
+		# a network a task force has located
+		save_scope_as = te_crim_ps_st
+		if = {
+			limit = { owner ?= { var:te_crim_net_actor ?= { var:te_crim_seat ?= scope:te_crim_ps_st } } }
+			set_variable = { name = te_crim_seat_m value = 1 }
+		}
+		if = {
+			limit = { owner ?= { var:te_crim_net_actor ?= { te_crim_located = yes } } }
+			set_variable = { name = te_crim_loc_m value = 1 }
+		}
+		clear_saved_scope = te_crim_ps_st
 		if = {
 			limit = { var:te_crim_rk_m > te_crim_mod_min }
 			add_modifier = { name = te_crim_racket multiplier = var:te_crim_rk_m }

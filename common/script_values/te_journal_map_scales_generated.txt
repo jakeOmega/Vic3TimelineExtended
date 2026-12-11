@@ -17209,6 +17209,14 @@ te_jmap_lc_factor = {
 	max = 1
 }
 
+# Illicit Activity's paleness: the state's rackets, pale at none and full at 50.
+# Fixed. Knots: 0 -> 0, 50 -> 1.
+te_jmap_crim_factor = {
+	value = te_jmap_crim_rackets divide = 50
+	min = 0
+	max = 1
+}
+
 # Aristocrats, their people (the yearly walk's): the same share of the color for each doubling from the world's low (at least 10 people) to its high.
 # A doubling at a time, fitted to the world; before the first measure, 250 to 32000.
 te_jmap_class_aristocrats_input = {
