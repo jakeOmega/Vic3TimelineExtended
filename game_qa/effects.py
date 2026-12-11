@@ -1,12 +1,14 @@
 """Count the scripted effects a run will load, so that a launch past the largest total measured to load is refused
 before anything is launched (#2193 part 1).
 
-Vanilla 1.15.2 never finished loading once vanilla and its loaded mods together defined about 8,190 top-level
-scripted effects (measured 2026-11-30: 8,189 loaded, 8,190 hung). Vanilla 1.15.3 loaded every total tried, up to
-70,000, and hung at none (re-measured 2026-12-01, #2237; docs/guides/scripting_best_practices.md, "Vanilla 1.15.3
-Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190"). The refusal stands at the edge of what was
-measured (`MEASURED_LOADS`), where nothing is known, and a run that large is likelier a generator gone wrong than a
-mod meant to be so. The counter and the figures are `scripts/analysis/scripted_effect_budget.py`'s, loaded from the
+A player's game never finishes loading once vanilla and its loaded mods together define more than about 8,189
+top-level scripted effects, on 1.15.2 (2026-11-30) and 1.15.3 (2026-12-11) alike. The harness's own launches on
+1.15.3 do not hit that line: they loaded every total tried, up to 70,000, and hung at none (2026-12-01, #2237;
+docs/guides/scripting_best_practices.md, "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190
+Scripted Effects (1.15.2 and 1.15.3)"). So this refusal guards the harness's launches, not a player's: it stands at
+the edge of what a harness launch was seen to load (`MEASURED_LOADS`), where nothing is known, and a run that large
+is likelier a generator gone wrong than a mod meant to be so. A run that loads under it proves nothing about a
+player's game; the budget script's `--check` holds the mod under the player's line. The counter and the figures are `scripts/analysis/scripted_effect_budget.py`'s, loaded from the
 checkout this runs in, so that there is one counter and the count is made as the measurements were: vanilla as the
 budget's constant (VANILLA_EFFECTS), and each mod's `common/scripted_effects/*.txt` by `effect_names`.
 

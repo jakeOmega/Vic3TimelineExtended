@@ -599,12 +599,13 @@ CHECKS: tuple[Check, ...] = (
           check_line_endings, CRLF_DOCS,
           fix="Restore the file's line endings (`unix2dos <file>`, or redo the edit with "
               "newline=\"\" on read and write)."),
-    Check("effect-count", "content", "Scripted effects stay within the largest total measured to load",
+    Check("effect-count", "content", "Scripted effects stay under the line a player's game hangs at",
           command(PY, "scripts/analysis/scripted_effect_budget.py", "--check"),
           ("common/scripted_effects/*", "scripts/analysis/scripted_effect_budget.py", "game_qa/overlay.py"),
-          fix="Look for a generator writing one effect per entity, and fold a family of near-copies into one "
-              "parameterized effect (`python3 scripts/analysis/scripted_effect_budget.py --families` lists them); "
-              "a mod meant to be that large is measured first (scripts/analysis/effect_ceiling_probe.py)."),
+          fix="Free room rather than raise the budget: fold a family of near-copies into one parameterized effect "
+              "(`python3 scripts/analysis/scripted_effect_budget.py --families` lists them), or drop a wrapper "
+              "whose whole body is one call. Past about 8,190 with vanilla's, a player's game never finishes "
+              "loading, and neither CI nor the QA harness can see it."),
     # --- audits ---------------------------------------------------------------
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),
