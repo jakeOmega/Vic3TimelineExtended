@@ -1539,7 +1539,7 @@ te_rb_politics_nat = {
 #                         runs), and the three most over-represented against te_rb_s0: te_rb_top1..3 (the group),
 #                         _d (bloc share less national), _s (bloc share)
 #   the party it backs    each party's strength as the sum of its member groups' shares in the bloc: the strongest
-#                         as one of its groups (te_rb_party_ig: a party is read through its group) and te_rb_party_s
+#                         as te_rb_party (the party itself), its share te_rb_party_s and te_rb_party_gov (1 governing)
 #   what holds it         its members' mean affinity by term for it (te_rb_c_geo, _prof, _cult, _stick), Cohesion
 #                         (te_rb_coh, 0-100: the mean margin over the next-best bloc, at te_rb_cohesion_full 100),
 #                         the swing states (te_rb_swing on the state, the bloc's list te_rb_swings, te_rb_swing_n) and
@@ -1588,8 +1588,9 @@ te_rb_politics = {
 		}
 	}
 	scope:te_rb_pb = {
-		te_pa_drop = { VAR = te_rb_party_ig }
+		te_pa_drop = { VAR = te_rb_party }
 		set_variable = { name = te_rb_party_s value = 0 }
+		set_variable = { name = te_rb_party_gov value = 0 }
 	}
 	ordered_interest_group = {
 		limit = { var:te_rb_pt > 0 }
@@ -1599,8 +1600,14 @@ te_rb_politics = {
 		save_scope_as = te_rb_tk
 		set_local_variable = { name = te_rb_x value = var:te_rb_pt }
 		scope:te_rb_pb = {
-			set_variable = { name = te_rb_party_ig value = scope:te_rb_tk }
+			# the party itself, and whether its group governs: the page can't reach either through the group, since a
+			# group read out of a variable is const and InterestGroup.GetParty needs a non-const one (error.log at load)
+			set_variable = { name = te_rb_party value = scope:te_rb_tk.party }
 			set_variable = { name = te_rb_party_s value = local_var:te_rb_x }
+			if = {
+				limit = { scope:te_rb_tk = { is_in_government = yes } }
+				set_variable = { name = te_rb_party_gov value = 1 }
+			}
 		}
 	}
 	te_rb_pol_hold = { N = $N$ }
@@ -1800,8 +1807,9 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top1_s TO = te_pa_r_rb_top1_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top2_s TO = te_pa_r_rb_top2_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top3_s TO = te_pa_r_rb_top3_s }
-	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_party_ig TO = te_pa_r_rb_party_ig }
+	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_party TO = te_pa_r_rb_party }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_s TO = te_pa_r_rb_party_s }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_gov TO = te_pa_r_rb_party_gov }
 	# slice c1: Leverage and its terms, the aim, its law and pressure, the cooperation, the four holdings
 	# (each's strength, ceiling, trend, state and ceiling terms)
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_lev TO = te_pa_r_rb_lev }

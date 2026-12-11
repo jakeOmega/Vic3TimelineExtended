@@ -6273,7 +6273,7 @@ te_pa_oties_why_3 = {
 
 # A container actor's name, by its type, from whichever container it is evaluated on: its row (te_pa_r_ca_type, the
 # tab's row, the window's list and its page), a ledger entry (te_pa_l_ca_type, so a line still reads after its actor
-# has gone) or the actor itself (te_pa_ca_type). The window's focus key is not this name but the actor's seat's id
+# has gone) or the actor itself (te_pa_ca_type). The window's focus key is not this name but the actor's seat's name
 # (te_pa_r_seat on a row, te_pa_l_ca_key on an entry; gui/te_pa_ca.gui's contract): keyed on the name, every bloc's
 # key came out the same (2026-12-10). The text is plain: no figure, no data context (it is picked through
 # GetCustom on a datamodel item, gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When

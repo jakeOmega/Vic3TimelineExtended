@@ -11727,7 +11727,7 @@
  te_pa_ca_rb_mr:0 "Non-Compliance: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left')|0]#! months left"
  te_pa_ca_rb_mr_tt:0 "#b Non-Compliance#!\nThe bloc's officials drag their feet on national law, and its states collect #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! of their tax capacity less. It runs out on its own, ends with a fiscal compact, or is ended by Federal Enforcement."
  te_pa_ca_rb_opp:0 "(out of government)"
- te_pa_ca_rb_party:0 "Backs most: #v [ScriptContainer.MakeScope.Var('te_pa_r_rb_party_ig').GetInterestGroup.GetParty.GetName]#! [SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_r_rb_party_ig').GetInterestGroup.IsInGovernment, 'te_pa_ca_rb_gov', 'te_pa_ca_rb_opp' )]"
+ te_pa_ca_rb_party:0 "Backs most: #v [ScriptContainer.MakeScope.Var('te_pa_r_rb_party').GetParty.GetName]#! [SelectLocalization( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_party_gov'), '(CFixedPoint)1' ), 'te_pa_ca_rb_gov', 'te_pa_ca_rb_opp' )]"
  te_pa_ca_rb_party_tt:0 "#b The Party It Backs#!\nThe party whose interest groups hold the most political strength in the bloc's states: together #v [ScriptContainer.GetVariableValue('te_pa_r_rb_party_s')|%0]#! of it. This is the backing of the party's groups, not a vote."
  te_pa_ca_rb_pol_head:0 "Politics"
  te_pa_ca_rb_pol_none:0 "No interest group is stronger here than across the country."

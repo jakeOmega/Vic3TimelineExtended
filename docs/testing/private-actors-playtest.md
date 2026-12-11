@@ -6017,8 +6017,27 @@ bloc on one page.
       seat's weight to take it, `anchor_ratio_hist`). If New York's bloc is already on Connecticut a year in, the
       weights read 0 at the first refresh (`te_rb_w`), which would also explain the old seats: report it.
 1096. **One page a bloc.** Click each bloc's row on the tab, then each in the window's list: each opens its own page
-      alone, and Recent shows only that bloc's lines (the focus key is the seat's id, `te_pa_r_seat`; a line written
+      alone, and Recent shows only that bloc's lines (the focus key is the seat, `te_pa_r_seat`; a line written
       before this build shows in no bloc's Recent).
 1097. **The first refresh waits for its inputs.** `debug.log` holds `TE_SELF_CHECK OK rb_inputs_ready` once, with
       `waited=` the months the first refresh waited; with item 1094's seats right, and no state of a bloc country
       reading `te_rb_w` 0 at the first refresh.
+
+
+### Phase 2: one page a bloc, again (items 1098 to 1100; 2026-12-11)
+
+The owner, 2026-12-11: after #2513 the window still stacked every bloc's page under "Choose an actor at the left."
+The first lines of `error.log` showed why: `Invalid promote 'Var'(1) for '...Var('te_pa_r_seat').GetState.GetIDString',
+requires non const promote`, then `Malformed token` and `failed reading callback`. A state read out of a variable is
+const, and `State.GetIDString` wants a non-const one, so every binding on the key was dropped: no click set the focus,
+and each page's `visible` fell back to shown. The key is now the seat's `GetNameNoFormatting`, as a firm's is its
+company's.
+
+1098. **One page a bloc.** Click each bloc in the window's list, then each bloc's row on the tab: each opens its own
+      page alone, its list button greys, and "Choose an actor at the left." goes. With nothing picked, no bloc's page
+      shows. Recent shows only that bloc's lines.
+1099. **Clean load.** The first lines of `error.log` after a launch hold no `requires non const promote`, `Malformed
+      token` or `failed reading` line for `gui/te_pa_ca.gui`, `gui/te_pa_grants.gui` or `gui/te_pa_window.gui`.
+1100. **The party line.** A bloc page's Politics section reads "Backs most: <party>" with governing or opposition,
+      a year into a game with parties (the line read the party through a group before, which the engine refused at
+      load). If the name is blank, `Var('te_pa_r_rb_party').GetParty.GetName` is refused too: report it.

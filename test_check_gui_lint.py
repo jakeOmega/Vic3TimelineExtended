@@ -418,7 +418,22 @@ class ConstMovementPromoteTest(unittest.TestCase):
                 if m:
                     hits += [f"{os.path.relpath(p, repo)}: {m.group(1)}: {chain}"
                              for _ln, chain, _step in lint.const_movement_promote(m.group(2))]
+                    hits += [f"{os.path.relpath(p, repo)}: {m.group(1)}: {step}"
+                             for _ln, step in lint.const_var_step(m.group(2))]
+        for p in sorted(glob.glob(os.path.join(repo, "gui", "**", "*.gui"), recursive=True)):
+            hits += [f"{os.path.relpath(p, repo)}:{ln}: {step}"
+                     for ln, step in lint.const_var_step(lint.strip_comments(lint._read(p)))]
         self.assertEqual(hits, [])
+
+    def test_other_steps_refused_from_a_variable(self):
+        # error.log, 2026-12-11: both refused at load ("requires non const promote"); the name and country are fine
+        text = ("a = \"[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString]\"\n"
+                "b = \"[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting]\"\n"
+                "c = \"[ScriptContainer.MakeScope.Var('x').GetInterestGroup.GetParty.GetName]\"\n"
+                "d = \"[ScriptContainer.MakeScope.Var('x').GetParty.GetName] [State.GetIDString]\"\n"
+                "e = \"[GetGlobalVariable('x').GetState.GetIDString]\"\n")
+        self.assertEqual(lint.const_var_step(text), [
+            (1, "GetState.GetIDString"), (3, "GetInterestGroup.GetParty"), (5, "GetState.GetIDString")])
 
 
 class CustomLocContextTest(unittest.TestCase):
