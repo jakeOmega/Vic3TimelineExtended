@@ -2,7 +2,7 @@
 ### datacontext. Mounted on the Private Actors tab under Other Actors, and built as its own type so the National
 ### Politics tab can take it as it stands (the plan's Decisions). Every figure is the country's stored one
 ### (te_rb_div_store yearly, te_rb_drag_refresh monthly) or the law's factor. The score's tooltip breaks the figure into
-### its five terms; the drag line reads Cohesion below the neutral point, its tooltip the sum.
+### its six terms; the drag line reads Cohesion below the neutral point, its tooltip the sum.
 
 types te_rb_types
 {

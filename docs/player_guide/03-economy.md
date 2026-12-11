@@ -1885,8 +1885,9 @@ state's hover in the list says what draws it to the bloc and to its next best.
 
 **Regional Diversity.** Every country with four incorporated states or more
 reads, once a year, how much its states differ from one another: in farming,
-industry, towns and slaves, and where a state's people are mostly not of the
-country's primary cultures. Each state gets its own score and the country's is
+industry, towns and slaves, where a state's people are mostly not of the
+country's primary cultures, and, at half that weight, where they mostly do not
+follow its state religion. Each state gets its own score and the country's is
 their average, the larger states counting for more; hover the score for what
 each kind of difference adds. It shows on the Private Actors tab, with the
 three states most unlike the rest and what sets each apart, and on the

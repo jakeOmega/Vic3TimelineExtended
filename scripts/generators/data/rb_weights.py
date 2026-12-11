@@ -66,7 +66,9 @@ WEIGHTS = {
     "div_prof_full": (0.4, "a state whose four shares differ from the nation's by this much in sum is a full profile outlier"),
     "div_prof_w": (0.6, "the profile's part of a state's divergence"),
     "div_cult_w": (0.4, "the part of a state's divergence where its primary cultures are under half its people"),
-    "div_prof_cap": (1.5, "a state's profile part counts to this many full outliers at most (so a state reads 0 to 130)"),
+    "div_rel_w": (0.2, "the part where its people of the state religion are under half, half the culture term (owner, "
+                       "2026-12-11)"),
+    "div_prof_cap": (1.5, "a state's profile part counts to this many full outliers at most (so a state reads 0 to 150)"),
     "div_neutral": (50, "the Regional Diversity that costs and gives nothing: below it a cohesion bonus, above it a drag "
                         "that keeps growing past 100 (owner, 2026-12-11)"),
     "outlier_min": (0.5, "a state more divergent than this bears the outlier modifier, by how far past it it is (the "

@@ -104,6 +104,12 @@ class SumTest(unittest.TestCase):
         values = top_level(ROOT / "common/script_values/te_pa_pv_values.txt")["te_pa_pv_sum_bur"]
         self.assertIn("subtract = var:te_rb_giveback", values)
 
+    def test_the_faith_term_is_half_the_culture_term(self):
+        self.assertEqual(rb_weights.value("div_rel_w"), rb_weights.value("div_cult_w") / 2)
+        body = top_level(EFFECTS)["te_rb_div_culture"]
+        self.assertIn("religion = { save_scope_as = te_rb_dv_rel }", body)
+        self.assertIn('"religion_percent_state(scope:te_rb_dv_rel)"', top_level(VALUES)["te_rb_dv_rel_share"])
+
     def test_culture_only_through_the_primary_share(self):
         body = top_level(EFFECTS)["te_rb_div_culture"]
         self.assertIn("primary_cultures_percent_state", body)
@@ -178,19 +184,20 @@ class BreakdownTest(unittest.TestCase):
                           "multiply = te_rb_div_prof_w"):
                     self.assertIn(f, part)
         self.assertIn("var:te_rb_dv_cu multiply = var:te_rb_w", store)
-        for d in (*self.TERMS, "cul"):
+        self.assertIn("var:te_rb_dv_re multiply = var:te_rb_w", store)
+        for d in (*self.TERMS, "cul", "rel"):
             self.assertIn(f"name = te_rb_dc_{d} value", store)
 
     def test_every_largest_term_has_its_words(self):
         axis = top_level(EFFECTS)["te_rb_dv_axis"]
         codes = {int(c) for c in re.findall(r"name = te_rb_dv_ax value = (\d+)", axis)}
-        self.assertEqual(codes, {0, 1, 2, 3, 4, 5})
+        self.assertEqual(codes, {0, 1, 2, 3, 4, 5, 6})
         custom = text(ROOT / "common/customizable_localization/te_rb_div_custom_loc.txt")
         loc = "".join(text(p) for p in ROOT.joinpath("localization/english").glob("*.yml"))
         for k in (1, 2, 3):
             body = re.search(rf"^te_rb_dt{k}_how = \{{(.*?)^\}}", custom, re.S | re.M).group(1)
             got = {int(c) for c in re.findall(rf"var:te_rb_dt{k}_ax \?= (-?\d+)", body)}
-            self.assertEqual(got, {1, -1, 2, -2, 3, -3, 4, -4, 5})
+            self.assertEqual(got, {1, -1, 2, -2, 3, -3, 4, -4, 5, 6})
             for key in set(re.findall(r"localization_key = (\w+)", body)):
                 with self.subTest(key=key):
                     self.assertIn(f" {key}:", loc)

@@ -6205,8 +6205,8 @@ country's first count, a few months in.
 Regional Cohesion, above it the drag, uncapped at 100. Sizes rest on the offline model's 1836 figures (the PR's table),
 which reads class shares from building levels; the census may read the states differently.
 
-1132. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves and Other cultures, each a
-      figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
+1132. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves, Other cultures and Other
+      faiths, each a figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
       show most of its figure under Slaves.
 1133. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
       shows the sum ((figure − 50) / 50 × the law's share), and the country's modifiers list "Regional Cohesion" with
@@ -6215,8 +6215,8 @@ which reads class shares from building levels; the census may read the states di
       very unlike states (a large slave share in some states only, or incorporated states of other cultures) can read
       over 100 and a drag over 100%.
 1135. **The outlying states.** The card lists up to three states, each with its score and its largest difference
-      ("more slaves", "less farming", "other cultures"); each hover sets its four shares against the nation's and adds
-      the culture line where it applies. Only states scoring over 50 list "Outlier Region".
+      ("more slaves", "less farming", "other cultures", "other faiths"); each hover sets its four shares against the nation's and adds
+      the culture and faith lines where they apply. The Ottoman Empire's Balkan states should show a faith term. Only states scoring over 50 list "Outlier Region".
 1136. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
       size, the figure signed (negative for cohesion). The modifier list at the bottom shows whichever of the two
       modifiers the country carries.

@@ -1419,14 +1419,14 @@ te_rb_div_only = {
 	te_rb_div_store = yes
 }
 
-# Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0 to 1.3) and
-# the country's Regional Diversity te_rb_div (their weighted mean x 100: 0 to 130, te_rb_div_neutral the point where
+# Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0 to 1.5) and
+# the country's Regional Diversity te_rb_div (their weighted mean x 100: 0 to 150, te_rb_div_neutral the point where
 # it costs and gives nothing). A state's divergence: its four shares' summed gap from the nation's means over
 # te_rb_div_prof_full (at most te_rb_div_prof_cap) x te_rb_div_prof_w, and te_rb_div_cult_w where the country's
-# primary cultures are under half its people (identity bar, spec § 2.3: primary_cultures_percent_state against its
+# primary cultures are under half its people, and te_rb_div_rel_w where its state religion is (identity bar, spec § 2.3: primary_cultures_percent_state against its
 # owner, a generic match, never a named culture). An unincorporated state reads 0 and does not count: diversity reads
 # incorporated states only (owner, 2026-12-10).
-# The card's breakdown (owner, 2026-12-11: show what the figure is made of): te_rb_dc_<agr|ind|urb|slv|cul>, each
+# The card's breakdown (owner, 2026-12-11: show what the figure is made of): te_rb_dc_<agr|ind|urb|slv|cul|rel>, each
 # term's weighted mean x 100, which add up to te_rb_div; each state's largest term te_rb_dv_ax (te_rb_dv_axis); and
 # the three most divergent states with their figure, largest term and shares (te_rb_div_top).
 te_rb_div_store = {
@@ -1437,9 +1437,11 @@ te_rb_div_store = {
 	set_local_variable = { name = te_rb_du value = 0 }
 	set_local_variable = { name = te_rb_ds value = 0 }
 	set_local_variable = { name = te_rb_dc value = 0 }
+	set_local_variable = { name = te_rb_dr value = 0 }
 	every_scope_state = {
 		te_pa_drop = { VAR = te_rb_dv }
 		te_pa_drop = { VAR = te_rb_dv_cu }
+		te_pa_drop = { VAR = te_rb_dv_re }
 		te_pa_drop = { VAR = te_rb_dv_ax }
 		if = {
 			limit = {
@@ -1457,6 +1459,7 @@ te_rb_div_store = {
 			change_local_variable = { name = te_rb_du add = { value = te_rb_dv_part_urb multiply = var:te_rb_w } }
 			change_local_variable = { name = te_rb_ds add = { value = te_rb_dv_part_slv multiply = var:te_rb_w } }
 			change_local_variable = { name = te_rb_dc add = { value = var:te_rb_dv_cu multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_dr add = { value = var:te_rb_dv_re multiply = var:te_rb_w } }
 		}
 	}
 	set_variable = { name = te_rb_div value = 0 }
@@ -1465,6 +1468,7 @@ te_rb_div_store = {
 	set_variable = { name = te_rb_dc_urb value = 0 }
 	set_variable = { name = te_rb_dc_slv value = 0 }
 	set_variable = { name = te_rb_dc_cul value = 0 }
+	set_variable = { name = te_rb_dc_rel value = 0 }
 	if = {
 		limit = { local_var:te_rb_dw > 0 }
 		set_variable = { name = te_rb_div value = { value = local_var:te_rb_dd divide = local_var:te_rb_dw multiply = 100 min = 0 } }
@@ -1473,6 +1477,7 @@ te_rb_div_store = {
 		set_variable = { name = te_rb_dc_urb value = { value = local_var:te_rb_du divide = local_var:te_rb_dw multiply = 100 } }
 		set_variable = { name = te_rb_dc_slv value = { value = local_var:te_rb_ds divide = local_var:te_rb_dw multiply = 100 } }
 		set_variable = { name = te_rb_dc_cul value = { value = local_var:te_rb_dc divide = local_var:te_rb_dw multiply = 100 } }
+		set_variable = { name = te_rb_dc_rel value = { value = local_var:te_rb_dr divide = local_var:te_rb_dw multiply = 100 } }
 	}
 	# the card's three most divergent states
 	te_rb_div_top = { K = 1 POS = 0 }
@@ -1481,7 +1486,7 @@ te_rb_div_store = {
 }
 # Country scope, te_rb_div_store: the Kth most divergent state (te_rb_dtop<K>) and, for the card's line and its
 # tooltip, its figure x 100 (te_rb_dt<K>_v), its largest term (te_rb_dt<K>_ax, te_rb_dv_axis's code), its culture
-# term (te_rb_dt<K>_cu) and its four shares (te_rb_dt<K>_<share>), which the card sets against the nation's means (te_rb_nm_<share>). Copied to the
+# and faith terms (te_rb_dt<K>_cu, _re) and its four shares (te_rb_dt<K>_<share>), which the card sets against the nation's means (te_rb_nm_<share>). Copied to the
 # country so the card reads no state out of a variable but its name (gui_modding_guide.md, "A Movement Read Out of a
 # Variable Is Const").
 te_rb_div_top = {
@@ -1493,6 +1498,7 @@ te_rb_div_top = {
 	te_pa_drop = { VAR = te_rb_dt$K$_urb }
 	te_pa_drop = { VAR = te_rb_dt$K$_slv }
 	te_pa_drop = { VAR = te_rb_dt$K$_cu }
+	te_pa_drop = { VAR = te_rb_dt$K$_re }
 	ordered_scope_state = {
 		limit = { has_variable = te_rb_dv }
 		order_by = te_rb_dv_value
@@ -1508,15 +1514,27 @@ te_rb_div_top = {
 			set_variable = { name = te_rb_dt$K$_urb value = scope:te_rb_dts.var:te_rb_p_urb }
 			set_variable = { name = te_rb_dt$K$_slv value = scope:te_rb_dts.var:te_rb_p_slv }
 			set_variable = { name = te_rb_dt$K$_cu value = scope:te_rb_dts.var:te_rb_dv_cu }
+			set_variable = { name = te_rb_dt$K$_re value = scope:te_rb_dts.var:te_rb_dv_re }
 		}
 	}
 }
 
-# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture, spec § 2.3). The
-# culture part of its divergence te_rb_dv_cu, where its owner's primary cultures are under half its people.
+# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture and faith, spec
+# § 2.3). The culture part of its divergence te_rb_dv_cu, where its owner's primary cultures are under half its people,
+# and the faith part te_rb_dv_re (owner, 2026-12-11: half the culture term), where its people of its owner's state
+# religion are under half (te_rb_dv_rel_share): generic matches, never a named culture or faith.
 te_rb_div_culture = {
-	owner = { save_scope_as = te_rb_dv_own }
+	owner = {
+		save_scope_as = te_rb_dv_own
+		religion = { save_scope_as = te_rb_dv_rel }
+	}
 	set_variable = { name = te_rb_dv_cu value = 0 }
+	set_variable = { name = te_rb_dv_re value = 0 }
+	if = {
+		limit = { te_rb_dv_rel_share < 0.5 }
+		set_variable = { name = te_rb_dv_re value = te_rb_div_rel_w }
+		change_variable = { name = te_rb_dv add = te_rb_div_rel_w }
+	}
 	if = {
 		limit = {
 			NOT = {
@@ -1533,7 +1551,7 @@ te_rb_div_culture = {
 
 # State scope, te_rb_div_store, after te_rb_div_culture: its largest term, te_rb_dv_ax, for the card's "how it
 # differs": 1 farming, 2 industry, 3 towns, 4 slaves, negative where the state has less of it than the nation, 5 its
-# people mostly not of the primary cultures; 0 where it reads 0. Ties go to the first.
+# people mostly not of the primary cultures, 6 mostly not of the state religion; 0 where it reads 0. Ties go to the first.
 te_rb_dv_axis = {
 	set_local_variable = { name = te_rb_ax_m value = 0 }
 	set_variable = { name = te_rb_dv_ax value = 0 }
@@ -1559,7 +1577,12 @@ te_rb_dv_axis = {
 	}
 	if = {
 		limit = { var:te_rb_dv_cu > local_var:te_rb_ax_m }
+		set_local_variable = { name = te_rb_ax_m value = var:te_rb_dv_cu }
 		set_variable = { name = te_rb_dv_ax value = 5 }
+	}
+	if = {
+		limit = { var:te_rb_dv_re > local_var:te_rb_ax_m }
+		set_variable = { name = te_rb_dv_ax value = 6 }
 	}
 	if = {
 		limit = {

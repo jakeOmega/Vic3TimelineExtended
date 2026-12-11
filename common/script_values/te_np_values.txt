@@ -211,7 +211,7 @@ te_np_div_state = {
 	}
 }
 
-# The figure (0 to 130, te_rb_div_neutral costing nothing) and the drag the
+# The figure (0 to 150, te_rb_div_neutral costing nothing) and the drag the
 # country bears now, signed: (te_rb_div - te_rb_div_neutral) / te_rb_div_neutral
 # x the law's factor, and above 0 x (1 - relief) too; below 0 a cohesion bonus.
 te_np_div_value = {

@@ -263,6 +263,12 @@ te_rb_dv_part_ind = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_
 te_rb_dv_part_urb = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_urb divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
 te_rb_dv_part_slv = { value = 0 if = { limit = { te_rb_dv_prof > 0 } value = te_rb_agap_slv divide = te_rb_div_prof_full multiply = te_rb_dv_cap_scale multiply = te_rb_div_prof_w } }
 
+# State scope, te_rb_div_culture (identity bar, its one other definition allowed to read faith): its share of its
+# owner's state religion (scope:te_rb_dv_rel).
+te_rb_dv_rel_share = {
+	value = "religion_percent_state(scope:te_rb_dv_rel)"
+}
+
 # State scope, te_rb_state_pulse: the outlier modifier's multiplier, (its divergence - te_rb_outlier_min) /
 # te_rb_outlier_min x what its owner bears (te_rb_bear: the law's factor x (1 - relief)); 0 at or under the line.
 te_rb_out_now = {

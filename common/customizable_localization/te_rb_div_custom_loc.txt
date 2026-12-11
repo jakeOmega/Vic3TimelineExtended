@@ -42,6 +42,10 @@ te_rb_dt1_how = {
 		localization_key = te_rb_dv_how_p5
 	}
 	text = {
+		trigger = { var:te_rb_dt1_ax ?= 6 }
+		localization_key = te_rb_dv_how_p6
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_rb_dv_how_p0
 	}
@@ -87,6 +91,10 @@ te_rb_dt2_how = {
 		localization_key = te_rb_dv_how_p5
 	}
 	text = {
+		trigger = { var:te_rb_dt2_ax ?= 6 }
+		localization_key = te_rb_dv_how_p6
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_rb_dv_how_p0
 	}
@@ -130,6 +138,10 @@ te_rb_dt3_how = {
 	text = {
 		trigger = { var:te_rb_dt3_ax ?= 5 }
 		localization_key = te_rb_dv_how_p5
+	}
+	text = {
+		trigger = { var:te_rb_dt3_ax ?= 6 }
+		localization_key = te_rb_dv_how_p6
 	}
 	text = {
 		trigger = { always = yes }
