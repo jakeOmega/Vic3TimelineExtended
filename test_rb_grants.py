@@ -197,9 +197,6 @@ class EntitledTest(unittest.TestCase):
         self.assertIn("te_pa_drop = { VAR = te_rb_fc_perm }", self.effects["te_rb_lb_set"])
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 # Eight a side (2026-12-11, docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md): three privileges and four
 # liabilities more, their codes in the bloc's room of 764 to 780 (grant 764 + i, revoke 767 + i, the zone's lapse 770,
@@ -260,3 +257,7 @@ class EightASideTest(unittest.TestCase):
         self.assertIn("add_modifier = { name = te_rb_pv_sez_states }", self.effects["te_rb_state_pulse"])
         self.assertIn("has_variable = te_pa_pv_gfd", self.effects["te_rb_sa_enforce"])
         self.assertIn("te_rb_rl_hr", self.effects["te_rb_coop_one"])
+
+
+if __name__ == "__main__":
+    unittest.main()

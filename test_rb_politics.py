@@ -124,9 +124,6 @@ class HeritageTest(unittest.TestCase):
                     self.assertIsNone(re.search(r"\breligion", bare(body)), name)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class NameTest(unittest.TestCase):
     """A bloc's name (te_rb_name_all, owner 2026-12-11) may name its faith or its people, as the page's label does:
@@ -160,3 +157,7 @@ class NameTest(unittest.TestCase):
                 continue
             with self.subTest(path=path.name):
                 self.assertIsNone(re.search(r"var:te_rb_nm(_s)?\b", bare(text(path))))
+
+
+if __name__ == "__main__":
+    unittest.main()
