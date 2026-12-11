@@ -448,6 +448,10 @@ TERM_FIGURES = {"strength": {"50", "0"}, "market_power": {"25"}, **{f"pv_{g}": {
                                               "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
                                               "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
                                               "ufm")}}
+# A fraction is a numeral in rules text (tooltip_style_guide.md rule 4): the seat's 25% less pressure for a law
+# (1 minus te_pa_pv_seat_law_mult) and the contract's 0.25% of GDP cap (te_pa_pv_proc_gdp_cap) are typed figures.
+TERM_FIGURES["pv_seat"] = {"1", "25"}
+TERM_FIGURES["pv_proc"] = {"1", "0", "25"}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
 # fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege
