@@ -761,7 +761,7 @@ def render_lx_values():
     o("value = 0")
     o("if = {")
     o("limit = {")
-    o("OR = {")
+    o("OR = {  # REVIEWED 2026-12-11: every ageing-rate and rejuvenation technology, from demographics_params; a hidden test")
     for tech in sorted(set(P.AGEING_RATE_LINES) | set(P.REJUVENATION_LINES)):
         o(f"has_technology_researched = {tech}")
     o("}")

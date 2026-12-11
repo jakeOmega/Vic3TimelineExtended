@@ -40,12 +40,7 @@ repeatable_events.10 = {
 			has_law = law_type:law_labour_suffrage
 		}
 
-		OR = {
-			has_technology_researched = television_broadcasting
-			has_technology_researched = social_media
-			has_technology_researched = virtual_reality
-			has_technology_researched = neural_lace
-		}
+		has_technology_researched = television_broadcasting
 	}
 
 	immediate = {
@@ -90,7 +85,7 @@ repeatable_events.10 = {
 
 	option = { # Microtarget
 		name = repeatable_events.10.c
-		trigger = { OR = { has_technology_researched = social_media has_technology_researched = virtual_reality has_technology_researched = neural_lace } }
+		trigger = { has_technology_researched = social_media }
 		highlighted_option = yes
 		add_modifier = { name = re_debate_microtargeting days = short_modifier_time }
 		if = { limit = { exists = scope:re_debate_government_party } scope:re_debate_government_party = { add_momentum = momentum_medium } }
@@ -174,7 +169,7 @@ repeatable_events.30 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
-		OR = { has_technology_researched = machine_learning has_technology_researched = robotics }
+		has_technology_researched = robotics
 		any_scope_building = { is_building_type = building_motor_industry level >= 5 }
 		# Strong worker protections + old age pension cushion the shock
 		NOT = {
@@ -234,11 +229,7 @@ repeatable_events.40 = {
 	cooldown = { days = normal_modifier_time }
 
 	trigger = {
-		OR = {
-			has_technology_researched = mass_media
-			has_technology_researched = social_media
-			has_technology_researched = neural_lace
-		}
+		has_technology_researched = mass_media
 		# Strong free press with privacy protections prevents panics
 		NOT = {
 			AND = {
@@ -309,8 +300,6 @@ repeatable_events.50 = {
 		OR = {
 			has_technology_researched = cybersecurity
 			has_technology_researched = military_grade_cybersecurity
-			has_technology_researched = quantum_computing
-			has_technology_researched = quantum_communications
 		}
 		# Strong intelligence ministry (level 5) prevents most breaches
 		NOT = {
@@ -374,7 +363,6 @@ repeatable_events.60 = {
 		OR = {
 			has_technology_researched = satellite_communications
 			has_technology_researched = recon_satellites
-			has_technology_researched = quantum_communications
 		}
 	}
 
@@ -423,11 +411,7 @@ repeatable_events.70 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
-		OR = {
-			has_technology_researched = satellite_communications
-			has_technology_researched = orbital_manufacturing
-			has_technology_researched = orbital_weapon_platforms
-		}
+		has_technology_researched = satellite_communications
 		# The text is about our platform in orbit: with the space race on, only a
 		# country that has reached orbit has one.
 		OR = {
@@ -584,10 +568,7 @@ repeatable_events.100 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
-		OR = {
-			has_technology_researched = machine_learning
-			has_technology_researched = quantum_computing
-		}
+		has_technology_researched = machine_learning
 		OR = {
 			any_scope_building = { is_building_type = building_software_industry level >= 4 }
 			any_scope_building = { is_building_type = building_electronic_components_and_semiconductor_industry level >= 4 }

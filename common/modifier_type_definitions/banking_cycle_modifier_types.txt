@@ -116,7 +116,7 @@ country_can_create_unbacked_money_bool     = { color = good boolean = yes }
 country_credit_standing_add = {
 	color = bad
 	percent = yes
-	decimals = 1
+	decimals = 2
 	script_only = yes
 	game_data = { ai_value = 0 }
 }
@@ -127,7 +127,7 @@ country_credit_standing_add = {
 country_risk_premium_add = {
 	color = bad
 	percent = yes
-	decimals = 1
+	decimals = 2
 	script_only = yes
 	game_data = { ai_value = 0 }
 }
@@ -323,7 +323,7 @@ country_te_mon_fx_target_support_add = {
 country_te_mon_fx_debt_protection_add = {
 	color = good
 	percent = yes
-	decimals = 0
+	decimals = 3
 	script_only = yes
 	game_data = { ai_value = 0 }
 }

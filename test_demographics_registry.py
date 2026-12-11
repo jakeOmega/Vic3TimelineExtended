@@ -1823,8 +1823,9 @@ class TestEngineLineTypes(unittest.TestCase):
 
     TYPES = ROOT / "common" / "modifier_type_definitions" / "demographics_engine_line_types.txt"
     # A type that shows more decimals than its vanilla field: the Healthcare principles carry the absorbed mortality
-    # line at half a point a level of the Health System (owner, 2026-11-14), which no decimals would round away.
-    MORE_DECIMALS = {"state_demog_absorbed_mortality_mult": "1"}
+    # line at half a point a level of the Health System (owner, 2026-11-14), which no decimals would round away; the
+    # on-top birth line at -2.5% on Era 8's technologies, which no decimals printed as -2% (2026-12-11).
+    MORE_DECIMALS = {"state_demog_absorbed_mortality_mult": "1", "state_demog_ontop_birth_rate_mult": "1"}
 
     def _vanilla_types(self):
         import json

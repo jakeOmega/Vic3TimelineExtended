@@ -950,7 +950,7 @@ class RepoTests(unittest.TestCase):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(eg.main(["--trigger", "has_augmentation_tech"]), 0)
-        self.assertIn("scripted trigger has_augmentation_tech tests: one of", out.getvalue())
+        self.assertIn("scripted trigger has_augmentation_tech tests: brain_computer_interfaces (era 11)", out.getvalue())
 
 
 if __name__ == "__main__":

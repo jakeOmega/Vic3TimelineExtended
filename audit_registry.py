@@ -239,7 +239,8 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "modifier_visibility_audit",
-        "A modifier value too small to show at its type's `decimals = N`, so the tooltip prints 0.",
+        "A modifier value its type's `decimals = N` cuts to 0 or cuts short (2.5% shown as 2%); a type "
+        "with no `decimals` counts as 0.",
         ci=None,
         where=VALUE_LINE,
     ),
@@ -248,6 +249,16 @@ AUDITS: tuple[Audit, ...] = (
         "A `*_standard_of_living_add` that is not a whole number and is not scaled before it applies. "
         "Standard of living is an integer, so the fraction does nothing on its own (#338).",
         where=VALUE_LINE,
+    ),
+    Audit(
+        "either_tech_audit",
+        "An `OR` of technologies (or a mobilization option's, ship type's or ship modification's any-of "
+        "`unlocking_technologies`) where one already settles it: one is a prerequisite of another, or two "
+        "are two or more eras apart, so the later never decides anything. Each flag says whether the player "
+        "sees the requirement (a `possible` block, a highlighted option shown greyed) or not.",
+        where="trailing on the `OR = {` line, or on the top-level block's opening line to cover every `OR` in it",
+        note="Pure file scan over `common/`, `events/` and `gui/`; eras and prerequisites come from "
+             "`vanilla_parsed/` and the mod's technology files. `--write` writes the report offline.",
     ),
     Audit(
         "trigger_range_audit",
