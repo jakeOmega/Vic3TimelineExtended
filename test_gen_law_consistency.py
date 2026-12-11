@@ -93,7 +93,7 @@ class CarrierLawDenylistTest(unittest.TestCase):
             }),
             [],
         )
-        block = gen.emit_lawgroup_helper(GROUP, list(laws), laws, {})
+        block = gen.emit_lawgroup_section(GROUP, list(laws), laws, {})
         for carrier in CARRIERS:
             self.assertNotIn(carrier, block)
 
@@ -165,7 +165,7 @@ class SameGroupUnlockingTest(unittest.TestCase):
 
     def test_no_cascade_for_held_legacy_slavery(self):
         laws = _slavery_table()
-        block = gen.emit_lawgroup_helper("lawgroup_slavery", list(laws), laws, {})
+        block = gen.emit_lawgroup_section("lawgroup_slavery", list(laws), laws, {})
         self.assertNotIn("# Active: law_legacy_slavery", block)
         # As a replacement candidate it stays gated on coming from Slave Trade.
         self.assertIn("# Active: law_slave_trade", block)

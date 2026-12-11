@@ -215,8 +215,8 @@ class CaptureGeneratorTest(unittest.TestCase):
         self.assertIn("NOT = { has_technology_researched = carbon_capture_and_storage }", clause)
         self.assertEqual(law_gen._violation_clause(law, "", "law_other_legacy"), "")
         script = (ROOT / "common/scripted_effects/extra_law_consistency_generated.txt").read_text(encoding="utf-8-sig")
-        helper = script.split("te_fix_inconsistent_lawgroup_resource_transition = {", 1)[1]
-        self.assertIn("NOT = { has_technology_researched = carbon_capture_and_storage }", helper)
+        step = law_gen.group_section(script, "lawgroup_resource_transition")
+        self.assertIn("NOT = { has_technology_researched = carbon_capture_and_storage }", step)
 
 
 if __name__ == "__main__":
