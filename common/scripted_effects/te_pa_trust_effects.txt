@@ -1015,6 +1015,9 @@ te_pa_state_monthly = {
 	# Regional Blocs slice b: the outlier and member-relief modifiers' one refresh site (te_rb_effects.txt), removed
 	# with the rule off.
 	te_rb_state_pulse = yes
+	# Criminal Networks step 2: the rackets', turf war's and smuggling's state modifiers (te_crim_effects.txt), removed
+	# with the rule off.
+	te_crim_state_pulse = yes
 	# Task 9: the concessions here and a trading post's colony growth (te_pa_abroad_effects.txt).
 	if = {
 		limit = { te_pa_on = yes }

@@ -262,6 +262,10 @@ KEEP_IN_LIST = {
     "te_rb_cohesion": "Regional Blocs: Regional Diversity's cohesion bonus, te_rb_unitary_drag's mirror below the "
                       "neutral point, re-added by the same monthly refresh (te_rb_drag_refresh); shown where the "
                       "drag is",
+    "te_crim_leakage": "Criminal Networks: the bureaucracy a network's Bought Officials drain, at a multiplier of "
+                       "their strength, which the system's own monthly refresh (te_crim_mods_refresh) re-adds; the "
+                       "modifier names no network, since the holding is hidden until exposed, and All Modifiers shows "
+                       "it",
     "te_rb_entitled_caucus": "Regional Blocs: an Entitled bloc's Caucus blocking reforms, at a multiplier of its "
                              "Entitled blocs' Caucus strengths, which the system's own monthly refresh "
                              "(te_rb_drag_refresh) re-adds; each bloc's page shows Entitled and its Caucus, and All "
@@ -399,6 +403,8 @@ NOT_ON_COUNTRY = {
     "te_rb_noncompliance": "states", "te_rb_fiscal_compact": "states", "te_rb_pv_fis_states": "states", "te_rb_lb_rcl_states": "states", "te_rb_pv_sez_states": "states",
     # step 3: a directive's members (Development Priority, a Regional Commissioner, a Federal Garrison)
     "te_rb_dir_dev_states": "states", "te_rb_dir_com_states": "states", "te_rb_dir_gar_states": "states",
+    # Criminal Networks (step 2): its rackets, turf war and smuggling on the states it works (te_crim_state_pulse)
+    "te_crim_racket": "states", "te_crim_turf": "states", "te_crim_smuggling": "states",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",

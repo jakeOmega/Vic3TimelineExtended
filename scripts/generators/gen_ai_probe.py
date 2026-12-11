@@ -967,6 +967,14 @@ PA_LEDGER = {
     861: ("chassis", "dissolves"),
     862: ("threshold", "changes what it lives off"),
     863: ("threshold", "moves its seat"),
+    864: ("threshold", "grows organized"),
+    865: ("threshold", "arms itself"),
+    866: ("threshold", "falls back to a loose ring"),
+    867: ("threshold", "lays down its guns"),
+    868: ("goal", "turns to expanding its market"),
+    869: ("goal", "turns to buying officials"),
+    870: ("goal", "turns to extortion"),
+    871: ("goal", "lies low"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

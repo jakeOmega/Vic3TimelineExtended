@@ -26,7 +26,8 @@ Registering a new actor modifier on a state: first make sure a card or tile in t
 state panel shows it whenever the state carries it (a modifier no card shows stays
 in the rows). Then: a single modifier goes in both rows' name filter, one term in
 gui_state_hidden_modifier_count and the list of its card here (a new local is
-covered by the te_pa_local_ prefix, a bloc modifier by SHOWN_ON_THE_RB_TILE_NAMES
+covered by the te_pa_local_ prefix, a bloc modifier by SHOWN_ON_THE_RB_TILE_NAMES, a criminal
+network's by SHOWN_ON_THE_PA_CARD_NAMES
 and the tile's own list); a new firm-holding family a firm type goes in
 STATE_CARD_FAMILIES and STATE_CARD_SLOTS, and its slot's term in both rows.
 A GUI can't read a timed modifier's key
@@ -129,6 +130,11 @@ SHOWN_ON_THE_RB_TILE_NAMES = (
     "te_rb_noncompliance", "te_rb_outlier", "te_rb_pv_fis_states", "te_rb_pv_sez_states", "te_rb_state_guard",
 )
 RB_COUNT = "gui_state_rb_modifier_count"
+
+# A Criminal Network's state modifiers (te_crim_state_pulse, their one refresh site), which
+# the Private Actors state card's Rackets line (te_state_pa_card, kind 10) lists by name with
+# its tax capacity, turmoil and import tariff figures: on every state the network works.
+SHOWN_ON_THE_PA_CARD_NAMES = ("te_crim_racket", "te_crim_smuggling", "te_crim_turf")
 
 DATAMODEL = 'datamodel = "[State.GetTimedModifiers]"'
 
@@ -255,7 +261,8 @@ def _hidden_modifiers():
             if not name.startswith(STATE_CARD_PREFIXES)
             and (any(icon in HIDDEN_ICONS for icon in icons)
                  or name.startswith(SHOWN_ON_A_CARD_PREFIXES) or name in SHOWN_ON_A_CARD_NAMES
-                 or name in SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES or name in SHOWN_ON_THE_RB_TILE_NAMES)}
+                 or name in SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES or name in SHOWN_ON_THE_RB_TILE_NAMES
+                 or name in SHOWN_ON_THE_PA_CARD_NAMES)}
 
 
 def _count_terms(count=COUNT):
@@ -292,7 +299,8 @@ class HiddenStateModifierTest(unittest.TestCase):
                 self.assertTrue([name for name in hidden if name.startswith(prefix)])
         self.assertIn("gm_local_tourism", hidden)
         statics = _static_modifiers()
-        for name in SHOWN_ON_A_CARD_NAMES + SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES + SHOWN_ON_THE_RB_TILE_NAMES:
+        for name in (SHOWN_ON_A_CARD_NAMES + SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES + SHOWN_ON_THE_RB_TILE_NAMES
+                     + SHOWN_ON_THE_PA_CARD_NAMES):
             self.assertIn(name, statics)
             self.assertIn(name, hidden)
 

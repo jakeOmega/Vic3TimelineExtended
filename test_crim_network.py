@@ -32,15 +32,19 @@ ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common/scripted_effects/te_crim_effects.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/te_crim_triggers.txt"
 VALUES = ROOT / "common/script_values/te_crim_values.txt"
+HOLD_VALUES = ROOT / "common/script_values/te_crim_hold_values.txt"
 GOODS = ROOT / "common/script_values/te_crim_goods_generated.txt"
-CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, GOODS)
+CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, GOODS)
+HOLDINGS = ("crk", "cpl", "cen", "cbo")
+MODIFIERS = {"te_crim_racket": "te_crim_state_pulse", "te_crim_turf": "te_crim_state_pulse",
+             "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_mods_refresh"}
 CA_EFFECTS = ROOT / "common/scripted_effects/te_pa_ca_effects.txt"
 CA_TRIGGERS = ROOT / "common/scripted_triggers/te_pa_ca_triggers.txt"
 CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = (860, 861, 862, 863)
+LEDGER_CODES = tuple(range(860, 872))
 
 
 def text(path):
@@ -178,10 +182,81 @@ class IdentityBarTest(unittest.TestCase):
             self.assertIsNone(self.PATTERN.search(src), f"{path.name} reads a culture or a religion")
 
 
-class NoEffectYetTest(unittest.TestCase):
-    def test_no_modifier(self):
+class ModifierTest(unittest.TestCase):
+    """Step 2's four modifiers: each added from one refresh site, removed there first, defined, named and placed in
+    the Nation tab's registry."""
+
+    def test_one_refresh_site_each(self):
+        effects = top_level(EFFECTS)
+        for name, site in MODIFIERS.items():
+            with self.subTest(modifier=name):
+                adders = [k for k, body in effects.items() if re.search(rf"add_modifier = {{ name = {name}\b", body)]
+                self.assertEqual(adders, [site])
+                body = effects[site]
+                self.assertLess(body.index(f"MODIFIER = {name} }}"), body.index(f"name = {name} "))
         for path in CRIM_FILES:
-            self.assertNotRegex(bare(text(path)), r"\badd_modifier\b", path.name)
+            for m in re.finditer(r"add_modifier = \{ name = (\w+)", bare(text(path))):
+                self.assertIn(m.group(1), MODIFIERS)
+
+    def test_defined_named_and_registered(self):
+        statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        keys = loc_keys()
+        tab = text(ROOT / "scripts/generators/gen_nation_tab.py")
+        for name in MODIFIERS:
+            with self.subTest(modifier=name):
+                self.assertRegex(statics, rf"\n{name} = \{{")
+                self.assertIn(name, keys)
+                self.assertIn(f"{name}_desc", keys)
+                self.assertIn(f'"{name}"', tab)
+
+    def test_off_with_the_rule(self):
+        pulse = top_level(EFFECTS)["te_crim_state_pulse"]
+        self.assertIn("te_pa_on = yes", pulse)
+        self.assertIn("te_crim_teardown = yes", top_level(CORE)["te_pa_teardown"])
+        self.assertIn("te_crim_state_pulse = yes", text(ROOT / "common/scripted_effects/te_pa_trust_effects.txt"))
+
+
+class HoldingsTest(unittest.TestCase):
+    """Step 2's holdings on the strength module, as a bloc's: each with the module's values, its ceiling terms (the
+    effect's and the values' agree), its secrecy, its step and its buying."""
+
+    def test_strength_module_pieces(self):
+        values = top_level(HOLD_VALUES)
+        effects = top_level(EFFECTS)
+        triggers = top_level(TRIGGERS)
+        for h in HOLDINGS:
+            with self.subTest(holding=h):
+                for v in (f"te_pa_v_{h}", f"te_pa_{h}_ceiling_value", f"te_pa_{h}_base_price", f"te_pa_{h}_base_upkeep",
+                          f"te_pa_{h}_in_conn", f"te_pa_{h}_price_value", f"te_pa_{h}_upkeep_value",
+                          f"te_pa_{h}_unpaid_quarter"):
+                    self.assertRegex(bare(text(HOLD_VALUES)), rf"(?m)^{v} =")
+                terms = re.findall(rf"H = {h} T = (\w+)", effects[f"te_pa_ct_terms_{h}"])
+                self.assertEqual(len(terms), 3)
+                for t in terms:
+                    self.assertIn(f"te_pa_ct_{h}_{t}_value", values)
+                    self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])
+                self.assertIn(f"te_pa_st_hidden_{h}", triggers)
+                self.assertRegex(effects["te_crim_quarter"], rf"te_crim_h_quarter = {{ H = {h} ")
+                self.assertIn(f"H = {h} ", effects["te_crim_buy"])
+        self.assertIn("always = no", triggers["te_pa_st_hidden_crk"])
+        self.assertIn("te_crim_cbo_known", triggers["te_pa_st_hidden_cbo"])
+
+    def test_enforcers_only_when_armed(self):
+        values = top_level(HOLD_VALUES)
+        self.assertIn("te_crim_v_stage < 3", values["te_pa_ct_cen_stage_value"])
+
+    def test_hidden_officials_stay_off_the_row(self):
+        body = top_level(EFFECTS)["te_crim_ca_row_copy"]
+        known = body.index("te_crim_cbo_known ?= 1")
+        self.assertNotIn("TO = te_pa_r_cbo ", body[:known])
+
+    def test_turn_and_quarter_marks(self):
+        ca = text(CA_EFFECTS)
+        turn = top_level(CA_EFFECTS)["te_pa_ca_turn"]
+        quarter = top_level(CA_EFFECTS)["te_pa_ca_quarter_one"]
+        self.assertIn("te_crim_turn = yes", turn)
+        self.assertIn("te_crim_quarter = yes", quarter)
+        self.assertTrue(ca)
 
 
 class LedgerTest(unittest.TestCase):
@@ -221,7 +296,8 @@ class PageTest(unittest.TestCase):
     def test_page_keys(self):
         gui = text(ROOT / "gui/te_pa_ca.gui")
         keys = loc_keys()
-        for type_name in ("te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"):
+        for type_name in ("te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states", "te_pa_ca_page_crim_ring",
+                          "te_pa_ca_page_crim_holdings"):
             self.assertIn(f"type {type_name} = flowcontainer", gui)
             self.assertIn(f"{type_name} = {{", gui)
         for key in re.findall(r'"(te_pa_ca_(?:page_)?crim_[a-z_]+)"', gui):

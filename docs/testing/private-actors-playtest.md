@@ -6312,22 +6312,44 @@ observer run.
 1158. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
       a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.
 
-### A regional bloc's directives (items 1159 to 1163; 2026-12-11)
+### Phase 3 step 2: the network's holdings, Heat and stage (items 1159 to 1165; 2026-12-11)
 
-1159. **Issue and withdraw.** On your own bloc's page, The Capital's Directive card: Patronage is enabled with 50
+Plan step 2 (`private_actors.md` § Criminal Networks, "Holdings", "Effects", "Stage, Heat and aim"). Sizes are first
+guesses until an observer run.
+
+1159. **Holdings grow.** A network a few years old: its page's Holdings show Rackets above 5 and at least one of the
+      Pipeline or Bought Officials (hidden) growing; each line's hover gives the ceiling's three terms, adding up to
+      the ceiling. Report a network's four figures and its Funds after five years.
+1160. **The state modifiers.** A state it works: its modifiers list Criminal Rackets (tax capacity down), and once
+      Heat is above 0 Turf War; a coastal one Smuggling. A state it stops working loses them within a month.
+1161. **Unexplained Leakage.** The country's modifiers list Unexplained Leakage (bureaucracy down) once the network
+      buys officials, with no network named in it; the page shows "Bought Officials: hidden until exposed".
+1162. **The stage ladder.** Over an observer run, at least one network grows Organized (ledger "grows organized")
+      and some reach Armed only with Heat (Militarized Police or Enforcers); the How It Operates hovers give capacity's
+      and Heat's terms. Report how many networks sit at each stage in 1860 and 1900.
+1163. **Aims.** A network's aim changes when its country's terms shift (a ban lifted, Militarized Police enacted), with
+      a ledger line ("turns to ..."), and its aim's holding grows first.
+1164. **The State Card.** A state it works shows a line "The <seat> <kind>" with the cell chip, "Rackets (Unlocated)",
+      a strength and bar, and the hover's three figures matching the state's modifiers.
+1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
+      Leakage are gone.
+
+### A regional bloc's directives (items 1166 to 1170; 2026-12-11)
+
+1166. **Issue and withdraw.** On your own bloc's page, The Capital's Directive card: Patronage is enabled with 50
       authority free, issues a decree at the bloc's seat (the state's decree list shows Federal Patronage), the ledger
       reads "is placed under Federal Patronage", the line reads "Directive: Federal Patronage", and the Budget's
       authority in use rises by about the decree's cost. Withdraw frees it and writes "sees the capital's directive
       withdrawn". The other three buttons are then disabled while one is held.
-1160. **Its effects show.** Under Development Priority the bloc's states show the Regional Development Priority
+1167. **Its effects show.** Under Development Priority the bloc's states show the Regional Development Priority
       modifier on the Regional Bloc tile (not among the state's icons) with +10% construction; under a Regional
       Commissioner the Regional Leverage hover's "The capital's directive" row reads −15, the Regional Administration
       ceiling hover −20 under "Its grants and the capital's directive", and the states +5% tax capacity.
-1161. **It lapses.** Issue a Federal Garrison on a bloc at 30 Leverage or more, then let its Leverage fall below 30 with
+1168. **It lapses.** Issue a Federal Garrison on a bloc at 30 Leverage or more, then let its Leverage fall below 30 with
       no Non-Compliance: within a week the decree is gone, and at the bloc's next quarter the ledger reads "sees the
       capital's directive lapse". Grant Appointed Governors to a bloc under a Regional Commissioner: the same.
-1162. **It follows the seat.** Under a directive, let the bloc's seat move (723): the old seat loses the decree and the
+1169. **It follows the seat.** Under a directive, let the bloc's seat move (723): the old seat loses the decree and the
       new one holds it, with no lapse line. Lose the seat in a war: it lapses.
-1163. **The AI uses it.** Observer run to 1860 with the rule on: some AI countries' blocs hold directives (the decree
+1170. **The AI uses it.** Observer run to 1860 with the rule on: some AI countries' blocs hold directives (the decree
       lens), mostly Garrisons during Non-Compliance and Patronage on aggrieved blocs, and they end once the reason
       is gone (no Garrison outlives its Non-Compliance by more than a quarter).
