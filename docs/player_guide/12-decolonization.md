@@ -210,6 +210,7 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Programs | Whatever your running colonial programs are worth. |
 | War and Turmoil | −0.5 while at war, a further −0.5 for each war of independence (−0.25 once its accords are signed), −1 during a revolution, and a penalty that grows with national turmoil. |
 | Overlord support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
+| Private actors | Under the Private Actors rule: National organizations whose people's homeland takes in one of your colonies drain it by stage (Militant 0.1, Underground 0.2, Armed 0.4 a month at full strength, half that when weak), at most 1 together; organizations whose cause backs the empire and firms based in a colony add to it, by strength and Market Power, at most 0.5 together. Each one's page shows its part (see [The National organization](07-social-movements.md#the-national-organization)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
 | Colonial Acceptance | −0.4 for each colony with a severely unaccepted population, +0.5 for each overseas state where everyone is well accepted. |

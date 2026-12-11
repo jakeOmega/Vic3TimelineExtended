@@ -456,6 +456,11 @@ class RowsTest(unittest.TestCase):
         crim_text = (ROOT / "common/scripted_effects/te_crim_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + crim_text + "}"))[0]["te_crim_ca_row_copy"][1])
+        # the colonial hooks: called beside te_pa_gen_ps_row_copy at the firm's and the organization's syncs, the
+        # Colonial Empire line's fields
+        ce_text = (ROOT / "common/scripted_effects/te_pa_ce_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + ce_text + "}"))[0]["te_pa_ce_row_copy"][1])
         for body in bodies:
             for key, value in walk(body):
                 if key in ("te_pa_copy_from", "te_pa_copy_scope", "te_pa_copy_flag", "te_crim_row_term"):

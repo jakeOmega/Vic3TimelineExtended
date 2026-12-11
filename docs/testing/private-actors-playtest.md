@@ -6391,19 +6391,31 @@ guesses until an observer run.
 1181. **Criminal justice.** Enact Rehabilitation-Focused Criminal Justice: Why It Exists shows "Criminal justice: -5"
       at the next refresh.
 
-### Phase 3 step 3b: the network's own moves and its rare events (items 1182 to 1187; 2026-12-11)
+### The colonial hooks, step 1 (items 1182 to 1184; 2026-12-11)
 
-1182. **The verbs.** Over ten years with a network, its ledger shows a line a year for its aim: "smuggles in a surge of
+1182. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
+      Colonial Empire's stability bar: it lists Independence organizations and The colonial interest with their counts,
+      and the panel's Why Stability Is Moving has a Private actors row whose figure is their sum.
+1183. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
+      −0.xx stability a month" on its page once Militant; a reactionary or cultural majority organization shows a
+      positive line; a firm headquartered or seated in a colony shows one on its summary and details while it holds
+      Favor. The figures match the bar's within a quarter.
+1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
+      next quarter.
+
+### Phase 3 step 3b: the network's own moves and its rare events (items 1185 to 1190; 2026-12-11)
+
+1185. **The verbs.** Over ten years with a network, its ledger shows a line a year for its aim: "smuggles in a surge of
       contraband" (Expand the Market), "skims money from firms in its states" (Extort and Infiltrate). Bribes and
       laundering write no line the player sees; the debug ledger (or the AI probe's secret count) shows 879 and 881.
-1183. **Skim Firms.** A firm headquartered in one of the network's states loses about 2% of its Funds in the year the
+1186. **Skim Firms.** A firm headquartered in one of the network's states loses about 2% of its Funds in the year the
       network skims, and its Funds tally counts it as other spending; a firm elsewhere loses nothing.
-1184. **Intimidate.** With a task force open on an Organized network at Heat 40 or more, the ledger reads "intimidates
+1187. **Intimidate.** With a task force open on an Organized network at Heat 40 or more, the ledger reads "intimidates
       the task force's investigators" and the task force's months left drop by 6.
-1185. **A Judge Killed.** With `set_variable` on an Armed, Located network (Heat 60, Enforcers), at its next turn the
+1188. **A Judge Killed.** With `set_variable` on an Armed, Located network (Heat 60, Enforcers), at its next turn the
       ledger reads "murders a judge", the Criminal Task Force modifier is gone, and te_crim.3 opens a day later with
       its picture. Reopen: a new task force opens and Court Under Guard is on the country. Let it rest: Cowed Courts.
-1186. **The Ring Exposed and Power Vacuum.** `event te_crim.2` and `event te_crim.1` on a country with a network: both
+1189. **The Ring Exposed and Power Vacuum.** `event te_crim.2` and `event te_crim.1` on a country with a network: both
       pictures show, the seat's name reads in Power Vacuum, and each option's tooltip gives its figures. Burying the
       report hides the Bought Officials again and the search reads 0 of 100.
-1187. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
+1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
