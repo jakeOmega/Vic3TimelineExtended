@@ -324,3 +324,176 @@ te_rb_lb_rcv_lift_sgui = {
 		te_rb_lb_cmd_lift = { VAR = te_pa_pv_rcv VERB = 853 }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# The eight-a-side grants of 2026-12-11 (docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md): grant 764 + i,
+# revoke 767 + i, i by hrc, sez, min; impose 773 + i, lift 777 + i, i by rap, apg, gfd, ufm.
+# ---------------------------------------------------------------------------
+
+te_rb_pv_hrc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_hrc_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_hrc_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = hrc VAR = te_pa_pv_hrc VERB = 764 }
+	}
+}
+
+te_rb_pv_hrc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unhrc_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_hrc_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = hrc VAR = te_pa_pv_hrc VERB = 767 }
+	}
+}
+
+te_rb_pv_sez_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_sez_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_sez_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = sez VAR = te_pa_pv_sez VERB = 765 }
+	}
+}
+
+te_rb_pv_sez_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unsez_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_sez_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = sez VAR = te_pa_pv_sez VERB = 768 }
+	}
+}
+
+te_rb_pv_min_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_min_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_min_grant_does_tt
+		te_rb_pv_cmd_grant = { ID = min VAR = te_pa_pv_min VERB = 766 }
+	}
+}
+
+te_rb_pv_min_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_pv_can_unmin_row = yes }
+	effect = {
+		custom_tooltip = te_rb_pv_min_revoke_does_tt
+		te_rb_pv_cmd_revoke = { ID = min VAR = te_pa_pv_min VERB = 769 }
+	}
+}
+
+te_rb_lb_rap_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_rap_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_rap_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = rap VAR = te_pa_pv_rap VERB = 773 }
+	}
+}
+
+te_rb_lb_rap_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_rap_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_rap_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_rap VERB = 777 }
+	}
+}
+
+te_rb_lb_apg_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_apg_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_apg_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = apg VAR = te_pa_pv_apg VERB = 774 }
+	}
+}
+
+te_rb_lb_apg_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_apg_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_apg_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_apg VERB = 778 }
+	}
+}
+
+te_rb_lb_gfd_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_gfd_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_gfd_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = gfd VAR = te_pa_pv_gfd VERB = 775 }
+	}
+}
+
+te_rb_lb_gfd_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_gfd_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_gfd_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_gfd VERB = 779 }
+	}
+}
+
+te_rb_lb_ufm_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_ufm_imp_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_ufm_imp_does_tt
+		te_rb_lb_cmd_impose = { ID = ufm VAR = te_pa_pv_ufm VERB = 776 }
+	}
+}
+
+te_rb_lb_ufm_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_lb_can_ufm_lift_row = yes }
+	effect = {
+		custom_tooltip = te_rb_lb_ufm_lift_does_tt
+		te_rb_lb_cmd_lift = { VAR = te_pa_pv_ufm VERB = 780 }
+	}
+}

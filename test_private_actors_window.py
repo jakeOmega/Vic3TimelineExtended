@@ -371,6 +371,14 @@ TERMS = {
     "pv_rcl": (None, ("te_rb_lb_rcl_tax", "te_rb_lb_rcl_ceil", "te_pa_gen_pv_rcl_up_auth")),
     "pv_cgr": (None, ("te_rb_lb_cgr_lev", "te_pa_gen_pv_cgr_up_auth")),
     "pv_rcv": (None, ("te_pa_gen_pv_rcv_up_bur", "te_pa_gen_pv_rcv_up_auth")),
+    # eight a side (2026-12-11)
+    "pv_hrc": (None, ("te_rb_h_unitary", "te_rb_pv_hrc_ceil", "te_pa_gen_pv_hrc_up_auth")),
+    "pv_sez": (None, ("te_rb_pv_sez_build", "te_rb_pv_sez_ceil", "te_pa_gen_pv_sez_up_auth", "te_pa_gen_pv_sez_up_bur")),
+    "pv_min": (None, ("te_rb_pv_min_coop", "te_rb_pv_min_stand", "te_rb_pv_min_ceil", "te_pa_gen_pv_min_up_auth")),
+    "pv_rap": (None, ("te_rb_lb_rap_ceil", "te_rb_lb_rap_lev", "te_pa_gen_pv_rap_up_auth")),
+    "pv_apg": (None, ("te_rb_lb_apg_ceil", "te_rb_lb_apg_lev", "te_pa_gen_pv_apg_up_auth")),
+    "pv_gfd": (None, ("te_rb_lb_gfd_ceil", "te_pa_gen_pv_gfd_up_auth")),
+    "pv_ufm": (None, ("te_rb_lb_ufm_income", "te_pa_gen_pv_ufm_up_auth", "te_pa_gen_pv_ufm_up_bur")),
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
     # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
@@ -424,19 +432,22 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_fis": "Fiscal Autonomy", "pv_blk": "Block Grants", "pv_rco": "Regulatory Carve-Out",
               "pv_veto": "Regional Veto", "pv_lpc": "Local Police Control",
               "pv_icp": "Interstate Commerce Preemption", "pv_rcl": "Revenue Clawback", "pv_cgr": "Conditional Grants",
-              "pv_rcv": "Federal Receivership",
+              "pv_rcv": "Federal Receivership", "pv_hrc": "Home Rule Charter", "pv_sez": "Special Economic Zone",
+              "pv_min": "Regional Affairs Ministry", "pv_rap": "Reapportionment", "pv_apg": "Appointed Governors",
+              "pv_gfd": "Guard Federalization", "pv_ufm": "Unfunded Mandates",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
               "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
 TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
-                                                                        "adm", "rsv", "fis", "veto", "rcv")},
+                                                                        "adm", "rsv", "fis", "veto", "rcv", "hrc")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
                                               "scr", "util", "lcd", "pol",
                                               "recog", "pat", "media", "thr", "fund",
                                               "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
-                                              "icp", "rcl", "cgr")}}
+                                              "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
+                                              "ufm")}}
 # A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
 # actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
 # fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege

@@ -34,7 +34,8 @@ VALUES = ROOT / "common/script_values/te_rb_values.txt"
 RB_FILES = (EFFECTS, TRIGGERS, VALUES,
             ROOT / "common/script_values/te_rb_slots_generated.txt",
             ROOT / "common/script_values/te_rb_weights_generated.txt",
-            ROOT / "common/scripted_effects/te_rb_historic_generated.txt")
+            ROOT / "common/scripted_effects/te_rb_historic_generated.txt",
+            ROOT / "common/scripted_effects/te_rb_names_generated.txt")
 
 
 def text(path):
@@ -122,7 +123,7 @@ class EntryTest(unittest.TestCase):
         self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
                                  "te_rb_seed_historic", "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
-                                 "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_store",
+                                 "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_name_all", "te_rb_store",
                                  "te_rb_self_checks"])
 
 
@@ -151,7 +152,10 @@ class IdentityTest(unittest.TestCase):
                # faith in heritage (owner, 2026-12-11): the bloc's faith, picked by a generic share
                "te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people",
                # kinship (owner, 2026-12-11): how alike cultures and faiths are, from the traits they share
-               "te_rb_rel_list", "te_rb_kin_culture", "te_rb_kin_faith", "te_rb_kc_share", "te_rb_kr_share"}
+               "te_rb_rel_list", "te_rb_kin_culture", "te_rb_kin_faith", "te_rb_kc_share", "te_rb_kr_share",
+               # the name (owner, 2026-12-11: "Catholic Bloc"): the stored faith or people, only where the page's
+               # label names it; test_rb_politics.NameTest holds it to the label
+               "te_rb_nm_try_heritage", "te_rb_nm_try_faith", "te_rb_nm_try_people", "te_rb_nm_fits"}
     # the mod's own names (te_rb_religion, the stored faith; te_rb_profile_religion, a call) are not reads
     OWN = re.compile(r"\bte_rb_\w*religion\w*")
     READS = re.compile(r"\b(culture_percent_state|\w*_scope_culture|has_culture\w*|\w*religion\w*|shares_\w+|"

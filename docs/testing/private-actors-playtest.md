@@ -6153,3 +6153,48 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
 1119. **Greyed per line.** With one league Underground and the other Moderate, only the Underground league's line
       greys, with "Moderate or Militant and lawful" unmet; a country with no Union and no league that opens locals
       shows no line and no gap at the card's foot. `error.log` names no `te_pa_lc_rq` or `te_state_pa_lc` line.
+
+### Regional bloc names (items 1120 to 1123; 2026-12-11)
+
+The names come from the bloc's yearly count (`te_rb_name_all`): a new game shows "The <anchor> Bloc" until each
+country's first count, a few months in.
+
+1120. **The names.** As the 1836 USA after its first count: three names of the form "The <word> State Coalition", or
+      "The <faith or people> Coalition", none the same; on the row, the page's head, the window's list and new ledger
+      lines alike. Older ledger lines keep the name they had. `error.log` names no `te_rb_nm` or `te_pa_ca_name` key.
+1121. **The country's word.** France shows "Department", Russia "Governorate", the Ottoman Empire "Vilayet"; a
+      country not on the list under Unitary State shows "Province" and "League". Enact Federal System in such a
+      country: within a month its blocs read "State" and "Coalition".
+1122. **What holds it most.** The page's What Holds It Together card shows "What holds it most" with way of life,
+      land and heritage; the name follows the largest of the three (a trait, a compass point, a faith or people).
+1123. **Hovers name the seat.** The Regional Blocs map's hover and a state's next-best line read "the bloc seated in
+      <state>"; the Entitled demand event reads "the regional bloc seated in <state>".
+
+### Regional bloc grants, eight a side (items 1124 to 1128; 2026-12-11)
+
+1124. **The picker.** A bloc's grant picker shows eight privileges and eight liabilities; the seven new tiles draw
+      placeholder icons (copies, awaiting paint) and their hovers name each effect with its figure. `error.log` names
+      no `te_pa_pv_*_hrc`, `_sez`, `_min`, `_rap`, `_apg`, `_gfd` or `_ufm` key.
+1125. **A lobby's charter.** Under Unitary State, grant a lobby a Home Rule Charter: its Regional Administration
+      leaves 0 for about a third of a federal bloc's base, and the Regional Diversity card's relief rises above 0.
+      Grant a Special Economic Zone in the same country: the button is greyed with the lobby line.
+1126. **The zone.** In a federal country, grant a Special Economic Zone: within a month each member state shows
+      "Regional Special Economic Zone", +10% construction.
+1127. **The ministry and the governors.** Grant a Regional Affairs Ministry: the bloc's cooperation reads 0.15 higher
+      at the next refresh. Impose Appointed Governors on another bloc: its Administration ceiling falls by 15 and its
+      cooperation loses the Administration part; the Home Rule Charter button is greyed beside it.
+1128. **Mandates and the Guard.** Impose Unfunded Mandates: the bloc's income halves at its next turn and the
+      country's bureaucracy rises by the give-back. Impose Guard Federalization, then Enforce Federal Law against a
+      Non-Compliance with a strong Guard: the cost is the base 100 authority.
+
+### What a regional bloc does to us (items 1129 to 1131; 2026-12-11)
+
+1129. **The card.** A bloc's page shows What It Does to Us under its currencies: tax capacity in its states always,
+      its hover listing five parts that add up to the line; each other line only while its figure is not 0. Grant
+      Block Grants: a weekly cost appears within a month and matches the treasury's line. `error.log` names no
+      `te_pa_ca_rb_fx` key.
+1130. **The holdings.** Under each held holding a note says what it does now; a non-cooperating bloc's Guard reads
+      "Keeps no order for us".
+1131. **The risk line and the name.** With no Non-Compliance running, Defiance and the Capital reads "Non-Compliance:
+      none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
+      the National Politics tab's diversity rows say "cooperative regional blocs".

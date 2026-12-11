@@ -508,9 +508,11 @@ MA_MONTH_STAMPS: tuple = (
 # a bloc's Non-Compliance, fiscal compact and last audit.
 CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
                           # a bloc's grants (PV_GRANTS kind "bloc"): each its month and its Favor's month
-                          *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc") for s in ("", "_fv_month")),
-                          # its liabilities (slice c3b), imposed only, so no mode and no Favor month
-                          *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv")),
+                          *(f"te_pa_pv_{g}{s}" for g in ("fis", "blk", "rco", "veto", "lpc", "hrc", "sez", "min")
+                            for s in ("", "_fv_month")),
+                          # its liabilities (slice c3b; eight a side 2026-12-11), imposed only, so no mode and no Favor
+                          # month
+                          *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv", "rap", "apg", "gfd", "ufm")),
                           # its last demand for a permanent fiscal settlement while Entitled (slice c3c)
                           "te_pa_rb_ent_m")
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
@@ -2775,6 +2777,41 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_rcv_1", "te_pa_pv_name_rcv_2", "te_pa_pv_name_rcv_3"),
             why="Federal Receivership / Direct Rule: the capital runs the region. Every holding's ceiling is 0 and the "
                 "Board and Guard act on no state, a Non-Compliance ends and none may begin"),
+    # The bloc's privileges of 2026-12-11 (eight a side, docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md):
+    # a way in for a unitary country's lobby, the region's economy and its place in government.
+    PvGrant("hrc", "bloc", "privilege", "te_pa_pv_hrc", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            names=("te_pa_pv_name_hrc_1", "te_pa_pv_name_hrc_2", "te_pa_pv_name_hrc_3"),
+            why="Home Rule Charter: an elected assembly of the region's own. A unitary country's lobby may hold it, and "
+                "with it its Regional Administration (at the unitary third) and a share of the drag's relief, as a "
+                "federal bloc's; elsewhere its Regional Administration's ceiling +10. Its Jurisdictional Autonomy aim "
+                "met; never beside Appointed Governors"),
+    PvGrant("sez", "bloc", "privilege", "te_pa_pv_sez", 1, upkeep=(("auth", 25), ("bur", 0.5)), revoke=(2, -20, 0),
+            pays_favor=True,
+            names=("te_pa_pv_name_sez_1", "te_pa_pv_name_sez_2", "te_pa_pv_name_sez_3"),
+            why="Special Economic Zone: investment on easier terms. Construction +10% in its states, its Development "
+                "Board's ceiling +10, its Regional Development aim met"),
+    PvGrant("min", "bloc", "privilege", "te_pa_pv_min", 1, upkeep=(("auth", 50),), revoke=(2, -20, 0), pays_favor=True,
+            names=("te_pa_pv_name_min_1", "te_pa_pv_name_min_2", "te_pa_pv_name_min_3"),
+            why="Regional Affairs Ministry: a cabinet seat for the region. Its cooperation +0.15, its Standing rests 10 "
+                "higher, its Regional Caucus's ceiling +5; a unitary country's lobby may hold it"),
+    # The bloc's liabilities of 2026-12-11 (eight a side): the Caucus, the Administration, the Guard and the cost of
+    # national programs, each the counter of a privilege.
+    PvGrant("rap", "bloc", "liability", "te_pa_pv_rap", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_rap_1", "te_pa_pv_name_rap_2", "te_pa_pv_name_rap_3"),
+            why="Reapportionment: the region's seats are redrawn. Its Regional Caucus's ceiling -20, Regional Leverage "
+                "-5; never beside the Regional Veto"),
+    PvGrant("apg", "bloc", "liability", "te_pa_pv_apg", 1, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_apg_1", "te_pa_pv_name_apg_2", "te_pa_pv_name_apg_3"),
+            why="Appointed Governors: the capital names the region's governors. Its Regional Administration's ceiling "
+                "-15 and no part of its cooperation, Regional Leverage -10; never beside a Home Rule Charter"),
+    PvGrant("gfd", "bloc", "liability", "te_pa_pv_gfd", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_gfd_1", "te_pa_pv_name_gfd_2", "te_pa_pv_name_gfd_3"),
+            why="Guard Federalization: the State Guard answers to the capital. Its ceiling -20, and Federal "
+                "Enforcement costs no more for it; never beside Local Police Control"),
+    PvGrant("ufm", "bloc", "liability", "te_pa_pv_ufm", 1, upkeep=(("auth", 25), ("bur", -0.5)), modes=("coerced",),
+            names=("te_pa_pv_name_ufm_1", "te_pa_pv_name_ufm_2", "te_pa_pv_name_ufm_3"),
+            why="Unfunded Mandates: national programs the region must pay for. Its income halved, and the country "
+                "gets half an institution level's bureaucracy back"),
 )
 # The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
 # page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
@@ -2982,6 +3019,35 @@ PV_PICKER: tuple = (
            (("imp", "te_rb_lb_rcv_imp_sgui", "te_rb_lb_rcv_imp_btn", "te_rb_lb_rcv_imp_btn_tt"),
             ("lift", "te_rb_lb_rcv_lift_sgui", "te_rb_lb_rcv_lift_btn", "te_rb_lb_rcv_lift_btn_tt")),
            year_rows=(("hold", True), ("mr", True)), imp_appr=False),
+    # the eight-a-side grants of 2026-12-11
+    PvPick("hrc", _ICONS + "private_actors_icons/pv_hrc.dds",
+           (("grant", "te_rb_pv_hrc_grant_sgui", "te_rb_pv_hrc_grant_btn", "te_rb_pv_hrc_grant_btn_tt"),
+            ("revoke", "te_rb_pv_hrc_revoke_sgui", "te_rb_pv_hrc_revoke_btn", "te_rb_pv_hrc_revoke_btn_tt")),
+           year_rows=(("lobby", True), ("aim", False), ("ceil", False))),
+    PvPick("sez", _ICONS + "private_actors_icons/pv_sez.dds",
+           (("grant", "te_rb_pv_sez_grant_sgui", "te_rb_pv_sez_grant_btn", "te_rb_pv_sez_grant_btn_tt"),
+            ("revoke", "te_rb_pv_sez_revoke_sgui", "te_rb_pv_sez_revoke_btn", "te_rb_pv_sez_revoke_btn_tt")),
+           year_rows=(("build", True), ("aim", False), ("ceil", False))),
+    PvPick("min", _ICONS + "private_actors_icons/pv_min.dds",
+           (("grant", "te_rb_pv_min_grant_sgui", "te_rb_pv_min_grant_btn", "te_rb_pv_min_grant_btn_tt"),
+            ("revoke", "te_rb_pv_min_revoke_sgui", "te_rb_pv_min_revoke_btn", "te_rb_pv_min_revoke_btn_tt")),
+           year_rows=(("coop", True), ("stand", False), ("ceil", False))),
+    PvPick("rap", _ICONS + "private_actors_icons/pv_rap.dds",
+           (("imp", "te_rb_lb_rap_imp_sgui", "te_rb_lb_rap_imp_btn", "te_rb_lb_rap_imp_btn_tt"),
+            ("lift", "te_rb_lb_rap_lift_sgui", "te_rb_lb_rap_lift_btn", "te_rb_lb_rap_lift_btn_tt")),
+           year_rows=(("ceil", False), ("lev", True)), imp_appr=False),
+    PvPick("apg", _ICONS + "private_actors_icons/pv_apg.dds",
+           (("imp", "te_rb_lb_apg_imp_sgui", "te_rb_lb_apg_imp_btn", "te_rb_lb_apg_imp_btn_tt"),
+            ("lift", "te_rb_lb_apg_lift_sgui", "te_rb_lb_apg_lift_btn", "te_rb_lb_apg_lift_btn_tt")),
+           year_rows=(("ceil", False), ("coop", True), ("lev", True)), imp_appr=False),
+    PvPick("gfd", _ICONS + "private_actors_icons/pv_gfd.dds",
+           (("imp", "te_rb_lb_gfd_imp_sgui", "te_rb_lb_gfd_imp_btn", "te_rb_lb_gfd_imp_btn_tt"),
+            ("lift", "te_rb_lb_gfd_lift_sgui", "te_rb_lb_gfd_lift_btn", "te_rb_lb_gfd_lift_btn_tt")),
+           year_rows=(("ceil", False), ("enf", True)), imp_appr=False),
+    PvPick("ufm", _ICONS + "private_actors_icons/pv_ufm.dds",
+           (("imp", "te_rb_lb_ufm_imp_sgui", "te_rb_lb_ufm_imp_btn", "te_rb_lb_ufm_imp_btn_tt"),
+            ("lift", "te_rb_lb_ufm_lift_sgui", "te_rb_lb_ufm_lift_btn", "te_rb_lb_ufm_lift_btn_tt")),
+           year_rows=(("income", True),), imp_appr=False),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.

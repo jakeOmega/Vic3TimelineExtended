@@ -1860,13 +1860,27 @@ blocs**, one for every 7 incorporated states and at most five. Each year the
 states settle again: a state joins the bloc it is most like among those near
 it, by the land they share, the work its people do (farming, industry, towns
 and, where slavery is legal, slaves) and the people it holds in common with the
-bloc's largest state, its **anchor**, after which the bloc is named. A state
-tends to stay where it was. An unincorporated state joins a bloc at half its
+bloc's largest state, its **anchor**. A state tends to stay where it was. An unincorporated state joins a bloc at half its
 weight, only one that reaches it over your land, and never anchors one, so an
 overseas colony belongs to no bloc. A bloc that stays below 6% of the country's weight
 for two years dissolves, and a new one forms where a region has drifted away from every
 bloc. The 1836 United States, for one, settles into a northern, a southern and a
 western bloc.
+
+A bloc is named for what most holds it together. Where its way of life does,
+it takes its defining trait, as in the Industrial State Coalition or the
+Slaveholding State Coalition. Where its people or faith do, it takes theirs, as
+in the Catholic League. Where land does, it takes the part of the country it
+lies in, as in the Western Province League. The middle word is what your
+country calls its units: the United States, Mexico and Germany say State,
+France and much of South America Department, Switzerland Canton, Japan
+Prefecture, Russia Governorate, Britain County and the Ottoman Empire Vilayet.
+Elsewhere it follows your state-power law: State under Federal System, Region
+under Devolved Administration, Domain under Traditional Vassalage and Province
+otherwise. The last word follows the law too: a League under a unitary law, a
+Coalition under Federal System, a Congress under Devolved Administration and an
+Assembly under Traditional Vassalage. A name stays while it still fits, and no
+two of your blocs share one.
 
 Your blocs are listed among the Private Actors tab's Other Actors. A bloc's page
 lists its states, its anchor marked and an unincorporated state starred, and its
@@ -1901,7 +1915,7 @@ relief reaches at most 80%. A bloc that cooperates at least halfway also runs
 part of the administration, giving back bureaucracy, and its states collect up
 to 10% more tax.
 
-**Holdings, Leverage and aims.** A bloc earns a small income from its states and
+**Holdings, Regional Leverage and aims.** A bloc earns a small income from its states and
 spends it on four holdings, each bought point by point up to a ceiling as a
 firm's are: Regional Administration, which adds to its cooperation; a
 Development Board, which draws migrants to its states; a Regional Caucus, its
@@ -1914,11 +1928,27 @@ Once a year a bloc picks an aim: a larger fiscal share where its states bear
 the drag, development where its wealth lags its weight, autonomy where its
 states differ most from the rest, or the national law its region's work favors
 (slavery kept, Protectionism, Free Trade or Worker Protections). Its
-**Leverage**, 0 to 100, measures what it can make the capital concede. It rises
-with its Grievance, the drag its states bear, an unmet aim and its Caucus, and
-rests 5 higher under Devolved Administration and 15 under Traditional
-Vassalage. A unitary lobby's Leverage stays under 33. The bloc's page shows
-Leverage with its parts, its aim and its holdings.
+**Regional Leverage**, 0 to 100, measures what it can make the capital concede.
+It is a bloc's sway over its own government, not the leverage that countries
+and power blocs hold over each other; the page and its tooltips always say
+Regional Leverage. It rises with its Grievance, the drag its states bear, an
+unmet aim and its Caucus, and rests 5 higher under Devolved Administration and
+15 under Traditional Vassalage. A unitary lobby's Leverage stays under 33. The
+bloc's page shows Regional Leverage with its parts, its aim and its holdings,
+and under each holding what it does for you now: the cooperation, migration
+pull, Leverage or order it adds.
+
+**What it does to you.** At the top of a bloc's page, What It Does to Us sums up
+its effects on your country now: tax capacity in its states, with each cause on
+the hover (Fiscal Autonomy, a Revenue Clawback, Non-Compliance, a fiscal compact
+and its own cooperation); the bureaucracy it gives back; the upkeep of its
+privileges and liabilities and the cost of Block Grants; the part of the
+Regional Diversity drag it lifts; its Development Board's migration pull and its
+State Guard's calm in its states; a Special Economic Zone's construction; and,
+while it is Entitled, what its Caucus takes from your law enactment. A line
+shows only while its figure is not zero. Under Defiance and the Capital the
+page also says, while no Non-Compliance runs, the Leverage at which one can
+begin and where the bloc stands now.
 
 **Defiance and the capital.** A bloc with Leverage of 50 or more that does not
 cooperate and presses an aim may begin **Non-Compliance**: for two years its
@@ -1950,13 +1980,22 @@ paid in money instead):
   rises by 10.
 - **Local Police Control** (weight 1): its State Guard can grow larger and
   calms its states more.
+- **Home Rule Charter** (weight 2): an elected regional assembly. Under a
+  unitary law it gives a provincial lobby a Regional Administration and a share
+  of the relief from Regional Diversity's drag, at a third of a federal bloc's;
+  elsewhere its Regional Administration can grow larger.
+- **Special Economic Zone** (weight 1, also bureaucracy): construction in its
+  states is 10% faster, and its Development Board can grow larger.
+- **Regional Affairs Ministry** (weight 1): a cabinet seat for the region. It
+  cooperates more, its Standing settles higher, and its Caucus can grow larger.
 
 A privilege that answers the bloc's aim stops that aim from adding Leverage, but
 every point of Entrenchment adds 4. Under a unitary law a provincial lobby can
-hold only the Regional Veto, and its other privileges lapse. Revoking one costs
-Grievance and Favor.
+hold only the Regional Veto, the Home Rule Charter and the Regional Affairs
+Ministry, and its other privileges lapse. Revoking one costs Grievance and
+Favor.
 
-You can also impose four liabilities on any bloc, at 1 Grievance and some Favor
+You can also impose eight liabilities on any bloc, at 1 Grievance and some Favor
 each, and lift them for free. The bloc's Grievance rises a little each year
 while it bears them:
 
@@ -1969,6 +2008,16 @@ while it bears them:
 - **Federal Receivership** (weight 2): the capital runs the region. Its holdings
   wear away, its Development Board and State Guard stop working, and any
   Non-Compliance ends and can't begin again.
+- **Reapportionment** (weight 1): its Caucus can grow less, and its Leverage
+  falls by 5. It can't stand beside a Regional Veto.
+- **Appointed Governors** (weight 1): its Regional Administration can grow less
+  and no longer adds to its cooperation, and its Leverage falls by 10. It can't
+  stand beside a Home Rule Charter.
+- **Guard Federalization** (weight 1): its State Guard can grow less, and
+  enforcing federal law against it costs no more however strong its Guard. It
+  can't stand beside Local Police Control.
+- **Unfunded Mandates** (weight 1): its income is halved, and the country gets
+  some bureaucracy back.
 
 A bloc whose privileges reach Entrenchment 4 is **Entitled**. Its Caucus votes
 down your reforms, so laws are harder to enact, and the harder the stronger its
