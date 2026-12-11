@@ -193,6 +193,63 @@ def neighbours():
 
 
 # ---------------------------------------------------------------------------
+# Kinship: how alike two cultures or two faiths are (te_rb_kin_culture, te_rb_kin_faith), from their traits alone
+# ---------------------------------------------------------------------------
+
+_TRAITS = {}
+
+
+def _traits():
+    if not _TRAITS:
+        vp = ROOT / "vanilla_parsed" / "common"
+        dt = json.loads((vp / "discrimination_traits.json").read_text(encoding="utf-8"))
+        group = {k: (v[1].get("trait_group") or [None, None])[1] for k, v in dt.items() if isinstance(v[1], dict)}
+
+        def one(v, key):
+            x = v.get(key)
+            return x[1] if x else None
+
+        def many(v, key):
+            x = v.get(key)
+            return set(x[1]) if x and isinstance(x[1], list) else set()
+        cu = json.loads((vp / "cultures.json").read_text(encoding="utf-8"))
+        _TRAITS["cultures"] = {k: dict(her=one(v[1], "heritage"), lang=one(v[1], "language"),
+                                       trad=many(v[1], "traditions")) for k, v in cu.items()}
+        rl = json.loads((vp / "religions.json").read_text(encoding="utf-8"))
+        _TRAITS["religions"] = {k: dict(her=one(v[1], "heritage")) for k, v in rl.items()}
+        _TRAITS["group"] = group
+    return _TRAITS
+
+
+def kin(field, a, b):
+    """How alike two cultures (field "cultures") or two faiths ("religions") are, 0 to 1: 1 the same; otherwise a
+    shared heritage trait (else trait group), language trait (else group) and tradition each add their part
+    (rb_weights kin_*), capped at kin_max. The script's te_rb_kin_culture and te_rb_kin_faith read the same traits
+    through the engine's shares_* triggers."""
+    if a == b:
+        return 1.0
+    t = _traits()
+    x, y = t[field].get(a), t[field].get(b)
+    if not x or not y:
+        return 0.0
+    g = t["group"]
+    pre = "kin_" if field == "cultures" else "kin_rel_"
+    s = 0.0
+    if x["her"] and x["her"] == y["her"]:
+        s += W(pre + "heritage")
+    elif x["her"] and g.get(x["her"]) and g.get(x["her"]) == g.get(y["her"]):
+        s += W(pre + "heritage_group")
+    if field == "cultures":
+        if x["lang"] and x["lang"] == y["lang"]:
+            s += W("kin_language")
+        elif x["lang"] and g.get(x["lang"]) and g.get(x["lang"]) == g.get(y["lang"]):
+            s += W("kin_language_group")
+        if x["trad"] & y["trad"]:
+            s += W("kin_tradition")
+    return min(s, W("kin_max"))
+
+
+# ---------------------------------------------------------------------------
 # The refresh
 # ---------------------------------------------------------------------------
 
@@ -328,11 +385,13 @@ class Country:
             geo = -W("geo_ring_step") * (g - 1)
         geo *= self.ease
         prof = -W("prof") * self.pdist(s, b.mean)
-        share = self.s[s]["cultures"].get(b.culture, 0)
-        cult = W("cult_major") if share >= W("cult_major_share") else W("cult_minor") if share >= W("cult_minor_share") else 0
-        # heritage's faith part (te_rb_aff_culture): the state's share of the bloc's faith (faith())
-        share = self.s[s].get("religions", {}).get(b.religion, 0) if b.religion else 0
-        cult += W("rel_major") if share >= W("rel_major_share") else W("rel_minor") if share >= W("rel_minor_share") else 0
+        # heritage (te_rb_aff_culture): the state's people weighted by how alike their culture is to the bloc's, and
+        # their faith to its faith (kin()), full at cult_major_share and rel_major_share
+        share = sum(x * kin("cultures", c, b.culture) for c, x in self.s[s]["cultures"].items()) if b.culture else 0
+        cult = W("cult_major") * min(1.0, share / W("cult_major_share"))
+        share = sum(x * kin("religions", r, b.religion) for r, x in (self.s[s].get("religions") or {}).items()) \
+            if b.religion else 0
+        cult += W("rel_major") * min(1.0, share / W("rel_major_share"))
         stick = W("stick") if self.slot[s] == b.n else 0
         return dict(geo=geo, prof=prof, cult=cult, stick=stick, total=geo + prof + cult + stick)
 

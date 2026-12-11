@@ -125,6 +125,7 @@ te_rb_refresh = {
 	set_variable = { name = te_rb_ease value = te_rb_ease_now }
 	te_rb_prune = yes
 	te_rb_profile_all = yes
+	te_rb_rel_list = yes
 	te_rb_div_store = yes
 	te_rb_each = { DO = te_rb_repin }
 	te_rb_each = { DO = te_rb_means }
@@ -1114,67 +1115,149 @@ te_rb_score = {
 	}
 }
 
+# Country scope, the refresh (identity bar: allowed to read faith, spec § 2.3): the faiths its people hold, in the
+# country list te_rb_rels, for the heritage term's kinship (te_rb_aff_culture). No trigger walks a state's faiths, so
+# the country's pops are walked once a refresh, each faith listed once. Working storage, rebuilt each refresh.
+te_rb_rel_list = {
+	if = {
+		limit = { has_variable_list = te_rb_rels }
+		clear_variable_list = te_rb_rels
+	}
+	every_scope_pop = {
+		religion = { save_scope_as = te_rb_rl_any }
+		if = {
+			limit = {
+				scope:te_rb_home = {
+					NOT = { is_target_in_variable_list = { name = te_rb_rels target = scope:te_rb_rl_any } }
+				}
+			}
+			scope:te_rb_home = { add_to_variable_list = { name = te_rb_rels target = scope:te_rb_rl_any } }
+		}
+	}
+}
+
 # State scope, te_rb_score (identity bar: allowed to read culture and faith, spec § 2.3). The local te_rb_x_cult, its
-# heritage: te_rb_cult_major where the state's share of bloc N's culture (te_rb_cu<N>, its anchor's plurality, stored
-# by te_rb_profile_culture) reaches te_rb_cult_major_share, te_rb_cult_minor at te_rb_cult_minor_share; plus
-# te_rb_rel_major or te_rb_rel_minor for its share of the bloc's faith (te_rb_rl<N>, te_rb_profile_religion) at
-# te_rb_rel_major_share or te_rb_rel_minor_share. A share of a stored culture or faith: never a named one.
+# heritage pull to bloc N: te_rb_cult_major x its kin share of the bloc's culture (te_rb_cu<N>, its anchor's plurality,
+# te_rb_profile_culture) over te_rb_cult_major_share, at most 1; plus te_rb_rel_major x its kin share of the bloc's
+# faith (te_rb_rl<N>, te_rb_profile_religion) over te_rb_rel_major_share, at most 1. A kin share is the state's people
+# weighted by how alike each one's culture or faith is to the bloc's: 1 the same, else the traits they share
+# (te_rb_kin_culture, te_rb_kin_faith; owner 2026-12-11). Generic: traits compared, never a named culture or faith.
+# The offline model's affinity() and kin() are the same rules.
 te_rb_aff_culture = {
 	set_local_variable = { name = te_rb_x_cult value = 0 }
+	save_scope_as = te_rb_ks
 	clear_saved_scope = te_rb_cult
+	clear_saved_scope = te_rb_relg
 	owner = {
 		if = {
 			limit = { has_variable = te_rb_cu$N$ }
 			var:te_rb_cu$N$ = { save_scope_as = te_rb_cult }
 		}
-	}
-	if = {
-		limit = {
-			exists = scope:te_rb_cult
-			culture_percent_state = {
-				target = scope:te_rb_cult
-				value >= te_rb_cult_major_share
-			}
-		}
-		set_local_variable = { name = te_rb_x_cult value = te_rb_cult_major }
-	}
-	else_if = {
-		limit = {
-			exists = scope:te_rb_cult
-			culture_percent_state = {
-				target = scope:te_rb_cult
-				value >= te_rb_cult_minor_share
-			}
-		}
-		set_local_variable = { name = te_rb_x_cult value = te_rb_cult_minor }
-	}
-	# heritage's second part, the faith that sets the bloc apart (te_rb_profile_religion)
-	clear_saved_scope = te_rb_relg
-	owner = {
 		if = {
 			limit = { has_variable = te_rb_rl$N$ }
 			var:te_rb_rl$N$ = { save_scope_as = te_rb_relg }
 		}
 	}
 	if = {
-		limit = {
-			exists = scope:te_rb_relg
-			religion_percent_state = {
-				target = scope:te_rb_relg
-				value >= te_rb_rel_major_share
+		limit = { exists = scope:te_rb_cult }
+		set_local_variable = { name = te_rb_kin value = 0 }
+		every_scope_culture = {
+			save_scope_as = te_rb_kc
+			te_rb_kin_culture = yes
+			if = {
+				limit = { local_var:te_rb_ksim > 0 }
+				scope:te_rb_ks = {
+					change_local_variable = { name = te_rb_kin add = { value = te_rb_kc_share multiply = local_var:te_rb_ksim } }
+				}
 			}
 		}
-		change_local_variable = { name = te_rb_x_cult add = te_rb_rel_major }
+		change_local_variable = { name = te_rb_kin divide = te_rb_cult_major_share }
+		if = {
+			limit = { local_var:te_rb_kin > 1 }
+			set_local_variable = { name = te_rb_kin value = 1 }
+		}
+		set_local_variable = { name = te_rb_x_cult value = { value = te_rb_cult_major multiply = local_var:te_rb_kin } }
+	}
+	if = {
+		limit = {
+			exists = scope:te_rb_relg
+			owner = { has_variable_list = te_rb_rels }
+		}
+		set_local_variable = { name = te_rb_kin value = 0 }
+		owner = {
+			every_in_list = {
+				variable = te_rb_rels
+				save_scope_as = te_rb_kr
+				te_rb_kin_faith = yes
+				if = {
+					limit = { local_var:te_rb_ksim > 0 }
+					scope:te_rb_ks = {
+						change_local_variable = { name = te_rb_kin add = { value = te_rb_kr_share multiply = local_var:te_rb_ksim } }
+					}
+				}
+			}
+		}
+		change_local_variable = { name = te_rb_kin divide = te_rb_rel_major_share }
+		if = {
+			limit = { local_var:te_rb_kin > 1 }
+			set_local_variable = { name = te_rb_kin value = 1 }
+		}
+		change_local_variable = { name = te_rb_x_cult add = { value = te_rb_rel_major multiply = local_var:te_rb_kin } }
+	}
+}
+
+# Culture scope, te_rb_aff_culture: the local te_rb_ksim, how alike this culture is to scope:te_rb_cult (1 the same;
+# else a shared heritage trait, else trait group; a shared language trait, else group; a shared tradition; at most
+# te_rb_kin_max). The model's kin("cultures").
+te_rb_kin_culture = {
+	set_local_variable = { name = te_rb_ksim value = 0 }
+	if = {
+		limit = { this = scope:te_rb_cult }
+		set_local_variable = { name = te_rb_ksim value = 1 }
+	}
+	else = {
+		if = {
+			limit = { shares_heritage_trait_with_culture = scope:te_rb_cult }
+			change_local_variable = { name = te_rb_ksim add = te_rb_kin_heritage }
+		}
+		else_if = {
+			limit = { shares_heritage_trait_group_with_culture = scope:te_rb_cult }
+			change_local_variable = { name = te_rb_ksim add = te_rb_kin_heritage_group }
+		}
+		if = {
+			limit = { shares_language_trait_with_culture = scope:te_rb_cult }
+			change_local_variable = { name = te_rb_ksim add = te_rb_kin_language }
+		}
+		else_if = {
+			limit = { shares_language_trait_group_with_culture = scope:te_rb_cult }
+			change_local_variable = { name = te_rb_ksim add = te_rb_kin_language_group }
+		}
+		if = {
+			limit = { shares_tradition_trait_with_culture = scope:te_rb_cult }
+			change_local_variable = { name = te_rb_ksim add = te_rb_kin_tradition }
+		}
+		if = {
+			limit = { local_var:te_rb_ksim > te_rb_kin_max }
+			set_local_variable = { name = te_rb_ksim value = te_rb_kin_max }
+		}
+	}
+}
+
+# Religion scope, te_rb_aff_culture: the local te_rb_ksim, how alike this faith is to scope:te_rb_relg (1 the same;
+# else a shared heritage trait, else trait group). The model's kin("religions").
+te_rb_kin_faith = {
+	set_local_variable = { name = te_rb_ksim value = 0 }
+	if = {
+		limit = { this = scope:te_rb_relg }
+		set_local_variable = { name = te_rb_ksim value = 1 }
 	}
 	else_if = {
-		limit = {
-			exists = scope:te_rb_relg
-			religion_percent_state = {
-				target = scope:te_rb_relg
-				value >= te_rb_rel_minor_share
-			}
-		}
-		change_local_variable = { name = te_rb_x_cult add = te_rb_rel_minor }
+		limit = { shares_heritage_trait_with_religion = scope:te_rb_relg }
+		set_local_variable = { name = te_rb_ksim value = te_rb_kin_rel_heritage }
+	}
+	else_if = {
+		limit = { shares_heritage_trait_group_with_religion = scope:te_rb_relg }
+		set_local_variable = { name = te_rb_ksim value = te_rb_kin_rel_heritage_group }
 	}
 }
 
@@ -2834,6 +2917,35 @@ te_rb_self_checks = {
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN rb_culture_key country=[THIS.GetCountry.GetTagName] (bloc 1's stored culture reads no people in its anchor: culture_percent_state's form inside a culture walk is not as built; fallback: drop the culture term, te_rb_cult_major and _minor 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_kin_done }
+			var:te_rb_b1 ?= {
+				has_variable = te_rb_culture
+				has_variable = te_rb_religion
+			}
+		}
+		set_global_variable = te_rb_sc_kin_done
+		clear_saved_scope = te_rb_cult
+		clear_saved_scope = te_rb_relg
+		var:te_rb_b1.var:te_rb_culture = { save_scope_as = te_rb_cult }
+		var:te_rb_b1.var:te_rb_religion = { save_scope_as = te_rb_relg }
+		if = {
+			limit = {
+				scope:te_rb_cult = {
+					shares_heritage_trait_with_culture = scope:te_rb_cult
+					shares_language_trait_with_culture = scope:te_rb_cult
+				}
+				scope:te_rb_relg = { shares_heritage_trait_with_religion = scope:te_rb_relg }
+				has_variable_list = te_rb_rels
+				is_target_in_variable_list = { name = te_rb_rels target = scope:te_rb_relg }
+			}
+			debug_log = "TE_SELF_CHECK OK rb_kin_traits country=[THIS.GetCountry.GetTagName] (bloc 1's culture shares its own heritage and language traits, its faith its own heritage trait, and the faith list holds it) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_kin_traits country=[THIS.GetCountry.GetTagName] (a culture or faith reads no trait in common with itself, or the country's faith list misses bloc 1's faith: the shares_* triggers with a scope target or te_rb_rel_list are not as built; fallback: the kin_* weights to 0 in rb_weights.py, exact matches only) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 	if = {

@@ -160,6 +160,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_ig_share` (Phase 2 a2) | the first refresh that holds a bloc, after the politics store | the country's groups' national shares (`te_rb_s0`) sum to 0.5 or more: the value form of `ig_state_pol_strength_share` reads | BROKEN: under 0.5 (it reads nothing) | a ladder of the trigger form at 0.1 to 0.5 in `te_rb_politics_nat` and `te_rb_politics` |
 | `rb_heritage_shares` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds people and a culture, after the politics store | the culture and the bloc's faith read a share of the bloc's people above 0 (`people=`, `faith=`): the quoted values `culture_percent_state(scope)` and `religion_percent_state(scope)`, and a pop's `religion` link, read as built | BROKEN: a share reads 0, or the bloc has no faith | a ladder of the triggers at 0.1 to 0.9 in `te_rb_pol_heritage` and `te_rb_profile_religion`, as `te_rb_culture_at` does for the culture |
 | `rb_religion_key` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a faith | a state of bloc 1 reads the stored faith at `rel_minor_share` or more through `religion_percent_state` with a scope target, the form the heritage term uses | BROKEN: none does, though the faith was picked at that share of the bloc | `rel_major` and `rel_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py` (faith out of heritage; the label stays) |
+| `rb_kin_traits` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a culture and a faith | bloc 1's culture shares its own heritage and language traits, its faith its own heritage trait (`shares_*_with_culture` and `_with_religion` with a scope target), and the country's faith list (`te_rb_rel_list`) holds its faith | BROKEN: one reads false | the `kin_*` weights to 0 in `rb_weights.py`, then `gen_rb_weights.py` (exact matches only) |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -6066,3 +6067,17 @@ state holding it at 40% or more adds 8 to its heritage pull, at 20% 4 (culture: 
       the Vitebsk bloc (Catholic) to the Kiev bloc (Orthodox). A state's hover in a bloc's list gives a heritage figure
       that includes its faith (a Shia state beside the Baghdad bloc reads 4 or 8 more than a Sunni one).
       `rb_religion_key` and `rb_heritage_shares` read OK (Self-checks above).
+
+### Phase 2: heritage weighs how alike peoples and faiths are (item 1105; 2026-12-11)
+
+The owner, 2026-12-11: heritage gave credit for the bloc's own culture and faith alone. Now a state's people count by
+how alike their culture or faith is to the bloc's, from the traits they share (`te_rb_kin_culture`, `te_rb_kin_faith`;
+a shared heritage trait 0.15, language trait 0.15 or group 0.05, tradition 0.05, at most 0.35; a faith of the same
+heritage 0.25), and the pull rises with the share instead of in two steps (15 at 40%, in proportion below).
+
+1105. **Kin count in part.** The model's 1836 runs against exact matches only: the USA's three blocs hold (Kentucky
+      moves to the southern bloc); China's Guangdong bloc takes Fujian; Russia's Belarusian and Lithuanian states join
+      the Kiev bloc, leaving Vitebsk alone until the floor ends it, and by the twelfth year a Tatar bloc stands at Kazan;
+      Spain keeps its Catalan bloc (the Balearics leave it); Ottoman Macedonia joins the Thrace bloc. In game, a state's hover in a bloc's list gives a heritage figure between the
+      whole and nothing for a kin people (a Bedouin state beside the Baghdad bloc reads more than a Turkish one).
+      `rb_kin_traits` reads OK (Self-checks above).
