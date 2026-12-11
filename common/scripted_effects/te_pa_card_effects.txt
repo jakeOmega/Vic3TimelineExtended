@@ -492,6 +492,11 @@ te_pa_k_crim_lines = {
 					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_tax TO = te_pa_k_crim_tax }
 					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_turmoil TO = te_pa_k_crim_turmoil }
 					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_tariff TO = te_pa_k_crim_tariff }
+					# step 3a: Located while a Task Force runs (te_pa_k_name's kind-10 branch)
+					if = {
+						limit = { scope:te_pa_k_crim = { te_crim_located = yes } }
+						set_variable = { name = te_pa_l_crim_loc value = 1 }
+					}
 				}
 				te_pa_drop = { VAR = te_crim_k_tax }
 				te_pa_drop = { VAR = te_crim_k_turmoil }

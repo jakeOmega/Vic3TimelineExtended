@@ -1,0 +1,277 @@
+﻿# Display precision for vanilla modifier types the mod applies at values their
+# vanilla `decimals` cuts to zero or cuts short (2.5% shown as 2%). The engine's number formats cut toward zero
+# (docs/guides/gui_modding_guide.md, "The engine's number formats cut toward
+# zero"), so a type at `decimals = N` prints nothing below 10^-N of its shown
+# unit: +0.005 prestige at decimals = 0 printed "+0%". Each block restates the
+# vanilla type (vic3 game/common/modifier_type_definitions/00_modifier_types.txt)
+# with only `decimals` raised; re-diff it when vanilla changes the type
+# (docs/guides/vanilla_patch_runbook.md). Same precedent as
+# REPLACE:country_loan_interest_rate_add (banking_cycle_modifier_types.txt).
+# When in doubt, add a decimal (owner, 2026-12-11): a figure shown short reads as
+# the real one, a trailing zero only looks untidy.
+# modifier_visibility_audit flags the next one (docs/engine/modifier_visibility_report.md).
+
+# Era 6-13 technologies and the education principles grant +0.005% to +0.01%
+# a month; vanilla's decimals = 2 printed "+0.00%". Vanilla: decimals=2.
+REPLACE:state_literacy_growth_add = {
+	decimals = 3
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Fifteen event and flag modifiers carry +/-0.5% (prestige_loss_tiny,
+# colonial_stability_*_event, ...), and two carry +1.5% and +2.5%.
+# Vanilla: decimals=0.
+REPLACE:country_prestige_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# bureaucracy_loss_tiny / bureaucracy_gain_tiny carry -/+0.5%. Vanilla: decimals=0.
+REPLACE:country_bureaucracy_mult = {
+	decimals = 1
+	color = good
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# The Races Only discovery bonuses carry +0.5, and the cultural hegemony unit
+# modifier +0.1 a point. Vanilla: decimals=0, script_only.
+REPLACE:country_diplomatic_reputation_add = {
+	script_only = yes
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+# Types whose figures the mod's values cut short, each raised to the decimals
+# its smallest-step value needs (tax_land_add's 0.025 steps, +2.5 voting power,
+# +/-1.25% trade advantage, +0.25 standard of living, ...). Vanilla's decimals
+# are in each comment.
+
+# vanilla 00_modifier_types.txt: decimals=0
+REPLACE:country_military_goods_cost_mult={
+	decimals=1
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=0
+REPLACE:country_primary_culture_fervor_from_laws_add = {
+	decimals = 1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=0
+REPLACE:country_tech_research_speed_mult={
+	decimals=1
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=2
+REPLACE:ship_marine_capacity_add = {
+	decimals=3
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=0
+REPLACE:state_export_advantage_mult={
+	decimals=2
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=0
+REPLACE:state_import_advantage_mult={
+	decimals=2
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=1
+REPLACE:state_middle_strata_standard_of_living_add={
+	decimals=2
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=0
+REPLACE:state_mortality_mult={
+	decimals=1
+	color=bad
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=1
+REPLACE:state_standard_of_living_add={
+	decimals=2
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=1
+REPLACE:state_upper_strata_standard_of_living_add={
+	decimals=2
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=2
+REPLACE:tax_land_add={
+	decimals=3
+	color=neutral
+	prefix="MONEY_PREFIX"
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 00_modifier_types.txt: decimals=1
+REPLACE:unit_army_experience_gain_add={
+	decimals=2
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 01_building_modifier_types.txt: decimals=0
+REPLACE:building_group_bg_agriculture_throughput_add={
+	decimals=1
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 01_building_modifier_types.txt: decimals=1
+REPLACE:goods_input_ammunition_add={
+	decimals=2
+	color=bad
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 06_country_modifier_types.txt: decimals=1
+REPLACE:country_standard_of_living_full_acceptance_add = {
+	decimals=2
+	color=good
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_aristocrats_voting_power_add={
+	decimals=1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_bureaucrats_voting_power_add={
+	decimals=1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_capitalists_voting_power_add={
+	decimals=1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_engineers_voting_power_add={
+	decimals=1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_officers_pol_str_mult={
+	decimals=1
+	color=neutral
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_officers_voting_power_add={
+	decimals=1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:country_shopkeepers_voting_power_add={
+	decimals=1
+	color=neutral
+	game_data={
+		ai_value=0
+	}
+}
+
+# vanilla 99_todo_sort_into_other_files.txt: decimals=0
+REPLACE:state_capitalists_investment_pool_contribution_add={
+	decimals=1
+	color=good
+	percent=yes
+	game_data={
+		ai_value=0
+	}
+}

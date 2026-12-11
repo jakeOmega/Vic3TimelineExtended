@@ -497,3 +497,83 @@ te_rb_lb_ufm_lift_sgui = {
 		te_rb_lb_cmd_lift = { VAR = te_pa_pv_ufm VERB = 780 }
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 3: the directives (common/decrees/te_rb_decrees.txt; te_rb_effects.txt § Directives), on the page's actions:
+# issue one (729 to 732) at the bloc's seat, or withdraw it (733).
+# ---------------------------------------------------------------------------
+
+te_rb_dir_pat_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_dir = { D = pat } }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_dir_pat_does_tt
+			scope:te_rb_act = { te_rb_dir_issue = { D = 1 COST = te_rb_dir_pat_cost } }
+		}
+	}
+}
+
+te_rb_dir_dev_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_dir = { D = dev } }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_dir_dev_does_tt
+			scope:te_rb_act = { te_rb_dir_issue = { D = 2 COST = te_rb_dir_dev_cost } }
+		}
+	}
+}
+
+te_rb_dir_com_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_dir = { D = com } }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_dir_com_does_tt
+			scope:te_rb_act = { te_rb_dir_issue = { D = 3 COST = te_rb_dir_com_cost } }
+		}
+	}
+}
+
+te_rb_dir_gar_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_dir = { D = gar } }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_dir_gar_does_tt
+			scope:te_rb_act = { te_rb_dir_issue = { D = 4 COST = te_rb_dir_gar_cost } }
+		}
+	}
+}
+
+te_rb_dir_withdraw_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_rb_can_dir_withdraw = yes }
+	effect = {
+		te_rb_act_save = yes
+		custom_tooltip = {
+			text = te_rb_dir_withdraw_does_tt
+			scope:te_rb_act = { te_rb_dir_withdraw = yes }
+		}
+	}
+}

@@ -481,6 +481,81 @@ te_rb_pm_aim_fiscal = 100
 # recent building of this share of what stands answers Regional Development in full
 te_rb_pm_aim_dev_full = 0.2
 
+# Federal Patronage's Authority, the decree's cost (the engine scales it with rank)
+te_rb_dir_pat_cost = 50
+
+# Development Priority's Authority
+te_rb_dir_dev_cost = 75
+
+# Regional Commissioner's Authority
+te_rb_dir_com_cost = 100
+
+# Federal Garrison's Authority
+te_rb_dir_gar_cost = 100
+
+# Federal Patronage raises the bloc's Favor resting level by this, and it drifts toward it
+te_rb_dir_pat_rest = 10
+
+# Federal Patronage adds this to Grievance's yearly fade (10% a year in all)
+te_rb_dir_pat_fade = 0.05
+
+# Regional Leverage Federal Patronage takes
+te_rb_dir_pat_lev = 5
+
+# Development Priority's construction in the bloc's states (+10%)
+te_rb_dir_dev_build = 0.1
+
+# Development Priority counts the bloc's public building this many times for Favor
+te_rb_dir_dev_favor = 1.5
+
+# Development Priority leaves this share of Regional Development's pressure
+te_rb_dir_dev_aim = 0.5
+
+# Grievance a year for each other bloc that pays in more than it gets, while one is favored
+te_rb_dir_dev_rival = 0.25
+
+# Regional Leverage a Regional Commissioner takes
+te_rb_dir_com_lev = 15
+
+# the Regional Administration ceiling a Regional Commissioner takes
+te_rb_dir_com_rba = 20
+
+# a Regional Commissioner's tax capacity in the bloc's states (+5%)
+te_rb_dir_com_tax = 0.05
+
+# Grievance a year a Regional Commissioner costs where the bloc has home rule (not a unitary lobby)
+te_rb_dir_com_griev = 0.25
+
+# the State Guard ceiling a Federal Garrison takes
+te_rb_dir_gar_rbg = 30
+
+# a Federal Garrison's cut to turmoil's effects in the bloc's states (-25%)
+te_rb_dir_gar_calm = 0.25
+
+# what is left of a running Non-Compliance's tax loss under a Federal Garrison
+te_rb_dir_gar_mr = 0.5
+
+# Grievance a year a Federal Garrison costs
+te_rb_dir_gar_griev = 0.5
+
+# a Federal Garrison stands only while the bloc holds this much Regional Leverage or defies
+te_rb_dir_gar_lev = 30
+
+# an AI government places a bloc of this much Grievance under Federal Patronage
+te_rb_dir_ai_pat_griev = 3
+
+# and withdraws it once Grievance is under this
+te_rb_dir_ai_pat_keep = 1.5
+
+# an AI government sends a Regional Commissioner to a bloc of this much Regional Leverage
+te_rb_dir_ai_com_lev = 50
+
+# and recalls it once Regional Leverage is under this
+te_rb_dir_ai_com_keep = 35
+
+# an AI government keeps this much Authority free beyond a directive's cost
+te_rb_dir_ai_spare = 25
+
 # a bloc whose people's centre lies within this many degrees of its country's is named Central
 te_rb_nm_central = 2.5
 

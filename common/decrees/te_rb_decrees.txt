@@ -1,0 +1,71 @@
+﻿# ============================================================================
+# Regional Blocs' directives (the spending and Authority design, step 3; docs/systems/mod_systems/private_actors.md
+# § Regional Blocs, "Directives"): four decrees, each issued only at a bloc's seat (its anchor state), one a bloc.
+# Authority is the decree's own cost (a literal; rb_weights.py's dir_<d>_cost mirrors it, test_rb_directives), so
+# the engine charges it as any decree's (TE_SELF_CHECK rb_dir_authority reads it). The decrees carry no modifier:
+# what each does is bloc-wide, read off the bloc's te_rb_dir (te_rb_dir_sync): its states' modifiers
+# (te_rb_state_pulse), its Leverage (te_rb_lev_dir_value), its ceilings, Favor and Grievance. The page's buttons
+# issue and withdraw one (te_rb_sguis.txt); an AI government does from te_rb_ai_quarter, so ai_weight is 0.
+# state_trigger fails, and the engine ends the decree within a week, where the seat no longer seats the bloc or the
+# directive no longer fits it (te_rb_dir_seat_fits).
+# ============================================================================
+
+decree_te_rb_patronage = {
+	texture = "gfx/interface/icons/decree/decree_political_patronage.dds"
+	modifier = {
+	}
+	unlocking_technologies = {
+	}
+	cost = 50
+	state_trigger = {
+		te_rb_dir_seat_fits = { D = pat }
+	}
+	ai_weight = {
+		value = 0
+	}
+}
+
+decree_te_rb_development = {
+	texture = "gfx/interface/icons/decree/decree_road_maintenance.dds"
+	modifier = {
+	}
+	unlocking_technologies = {
+	}
+	cost = 75
+	state_trigger = {
+		te_rb_dir_seat_fits = { D = dev }
+	}
+	ai_weight = {
+		value = 0
+	}
+}
+
+decree_te_rb_commissioner = {
+	texture = "gfx/interface/icons/decree/decree_bureaucracy_reform.dds"
+	modifier = {
+	}
+	unlocking_technologies = {
+	}
+	cost = 100
+	state_trigger = {
+		te_rb_dir_seat_fits = { D = com }
+	}
+	ai_weight = {
+		value = 0
+	}
+}
+
+decree_te_rb_garrison = {
+	texture = "gfx/interface/icons/decree/decree_violent_suppression.dds"
+	modifier = {
+	}
+	unlocking_technologies = {
+	}
+	cost = 100
+	state_trigger = {
+		te_rb_dir_seat_fits = { D = gar }
+	}
+	ai_weight = {
+		value = 0
+	}
+}

@@ -2416,7 +2416,7 @@ types te_state_panel_widget_types
 
 			item = {
 				flowcontainer = {
-					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_sez_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard'))))))))))]"
+					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_com_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_dev_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_gar_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_sez_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard')))))))))))))]"
 					spacing = 4
 					tooltip = "[TimedModifier.GetTooltip]"
 
@@ -2833,6 +2833,9 @@ types te_state_panel_widget_types
 				blockoverride "rows" {
 					te_state_climate_tile = {}
 				}
+
+				### Farming Harshness in the Map Room (te_map_widgets.gui).
+				te_jmap_climate_map_button = {}
 			}
 
 			### MIGRATION CROWDING: under Local Climate, as both move the

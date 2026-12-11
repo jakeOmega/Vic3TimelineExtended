@@ -8,6 +8,7 @@
 # and gating triggers.
 
 building_annual_space_elevator_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 
@@ -17,12 +18,14 @@ building_annual_space_elevator_progress = {
 }
 
 building_total_space_elevator_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
 }
 
 building_annual_solar_collector_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 
@@ -32,6 +35,7 @@ building_annual_solar_collector_progress = {
 }
 
 building_total_solar_collector_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
@@ -44,6 +48,7 @@ country_solar_receiver_max_level_add = {
 }
 
 building_annual_orbital_battlestation_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 
@@ -53,12 +58,14 @@ building_annual_orbital_battlestation_progress = {
 }
 
 building_total_orbital_battlestation_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
 }
 
 building_annual_mind_upload_nexus_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 
@@ -68,6 +75,7 @@ building_annual_mind_upload_nexus_progress = {
 }
 
 building_total_mind_upload_nexus_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
@@ -77,11 +85,13 @@ building_total_mind_upload_nexus_progress = {
 # Antimatter Facility Modifier Types
 #==================================================
 building_annual_antimatter_facility_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_total_antimatter_facility_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -96,11 +106,13 @@ country_antimatter_facility_max_level_add = {
 # Nanofabrication Center Modifier Types
 #==================================================
 building_annual_nanofabrication_center_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_total_nanofabrication_center_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -109,11 +121,13 @@ building_total_nanofabrication_center_progress = {
 # Consciousness Network Modifier Types
 #==================================================
 building_annual_consciousness_network_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_total_consciousness_network_progress = {
+	decimals = 0
 	color = good
 	percent = yes
 }

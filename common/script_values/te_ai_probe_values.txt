@@ -3285,6 +3285,9 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 724 te_aip_pa_verb_now <= 725 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now >= 726 te_aip_pa_verb_now <= 727 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 728 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 729 te_aip_pa_verb_now <= 731 } value = 1 }
+	else_if = { limit = { te_aip_pa_verb_now = 732 } value = 3 }
+	else_if = { limit = { te_aip_pa_verb_now >= 733 te_aip_pa_verb_now <= 734 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 741 } value = 9 }
 	else_if = { limit = { te_aip_pa_verb_now >= 760 te_aip_pa_verb_now <= 763 } value = 8 }
 	else_if = { limit = { te_aip_pa_verb_now >= 764 te_aip_pa_verb_now <= 769 } value = 6 }
@@ -3306,6 +3309,7 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 860 te_aip_pa_verb_now <= 861 } value = 10 }
 	else_if = { limit = { te_aip_pa_verb_now >= 862 te_aip_pa_verb_now <= 867 } value = 3 }
 	else_if = { limit = { te_aip_pa_verb_now >= 868 te_aip_pa_verb_now <= 871 } value = 8 }
+	else_if = { limit = { te_aip_pa_verb_now >= 872 te_aip_pa_verb_now <= 877 } value = 6 }
 }
 # What an E line prints, from the country variables te_aip_pa_ledger sets (a script value in a debug_log line
 # can't see a saved scope).

@@ -21,6 +21,7 @@ country_un_membership_obligation_bool = {
 #   - je_united_nations.txt: scales that member's un_membership_benefits_modifier by
 #     (1 + alignment), so the bloc both feeds and feeds off UN authority.
 country_un_institutional_alignment = {
+	decimals = 2
 	color = good
 	percent = no
 	script_only = yes
@@ -68,6 +69,7 @@ country_un_authority_target_add = {
 #     monthly step and cap; un_lobby_accept_general_value: the pledge
 #     actions' acceptance line in common/diplomatic_actions/un_lobbying.txt).
 country_un_lobbying_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
@@ -83,6 +85,7 @@ country_un_lobbying_mult = {
 #     (un_dev_fund_patron_pulse, un_economy_effects.txt).
 # Read by: the same two values, when the member lobbied draws a grant.
 country_un_lobbying_fund_recipients_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes

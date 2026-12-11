@@ -18,7 +18,7 @@ country_space_race_max_funding_add = {
 country_space_race_progress_add = {
 	color = good
 	percent = no
-	decimals = 1
+	decimals = 2
 	game_data = {
 		ai_value = 5000
 	}
@@ -26,6 +26,7 @@ country_space_race_progress_add = {
 
 # Space race progress multiplier (ambitious approach: +50% per JE)
 country_space_race_progress_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 	game_data = {
@@ -35,6 +36,7 @@ country_space_race_progress_mult = {
 
 # Space race failure risk multiplier (safe approach: -50% per JE)
 country_space_race_risk_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 	game_data = {
