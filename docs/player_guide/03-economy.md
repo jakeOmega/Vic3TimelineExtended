@@ -2007,6 +2007,18 @@ page you can set its posture and act:
 - **Enforce Federal Law** ends a Non-Compliance at once, at 100 authority for a
   year (up to 175 against a strong State Guard) and 2 Grievance.
 
+**Directives.** Under The Capital's Directive you can place one directive on
+each of your blocs. It is a decree at the bloc's seat, so it holds its
+authority for as long as it stands, as any decree does; it moves when the seat
+moves and lapses if the seat is lost. Withdraw it to free the authority.
+
+| Directive | Authority | What it does |
+|---|---|---|
+| Federal Patronage | 50 | Favor rests 10 higher and drifts up to it; Grievance fades 10% a year instead of 5%; Leverage −5 |
+| Development Priority | 75 | +10% construction in its states; its public building counts 1.5 times for Favor; Regional Development presses half as hard. Every other bloc that pays in more than it gets back gains 0.25 Grievance a year |
+| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolution or Feudal Contracts, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
+| Federal Garrison | 100 | State Guard ceiling −30; turmoil weighs 25% less in its states; a running Non-Compliance costs half the taxes; 0.5 Grievance a year. Only while the bloc has 30 Leverage or more, or defies you |
+
 **A bloc's privileges.** You can grant your own blocs privileges from the grant
 picker, as you would a firm, at an authority cost each month (Block Grants is
 paid in money instead):

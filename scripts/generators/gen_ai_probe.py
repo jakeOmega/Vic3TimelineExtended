@@ -913,6 +913,9 @@ PA_LEDGER = {
     # public money (te_rb_pm_react): the year's public building pleases or sours a bloc
     726: ("routine", "welcomes new public building in its states"), 727: ("routine", "resents cuts to public building"),
     728: ("threshold", "feels passed over by national building"),
+    729: ("routine", "is placed under Federal Patronage"), 730: ("routine", "is given Development Priority"),
+    731: ("routine", "receives a Regional Commissioner"), 732: ("threshold", "has a Federal Garrison posted to its seat"),
+    733: ("routine", "sees the capital's directive withdrawn"), 734: ("routine", "sees the capital's directive lapse"),
     741: ("posture", "starts giving bureaucracy back"),
     760: ("goal", "now presses for a larger fiscal share"),
     761: ("goal", "now presses for regional development"),

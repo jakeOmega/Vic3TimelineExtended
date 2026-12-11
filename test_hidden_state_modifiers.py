@@ -121,12 +121,12 @@ SHOWN_ON_THE_DEMOGRAPHICS_TAB_NAMES = (
 DEMOG_COUNT = "gui_state_demog_modifier_count"
 DEMOG_SECTION = "te_state_demog_modifiers"
 
-# The nine state modifiers the Regional Bloc tile lists by name (te_state_rb_tile,
+# The twelve state modifiers the Regional Bloc tile lists by name (te_state_rb_tile,
 # gui/te_state_panel_widgets.gui): what the blocs and Regional Diversity do to a
 # state, each from te_rb_state_pulse, its one refresh site. The tile shows while the
 # state carries one (gui_state_rb_modifier_count) or is in a bloc.
 SHOWN_ON_THE_RB_TILE_NAMES = (
-    "te_rb_dev_board", "te_rb_fiscal_compact", "te_rb_lb_rcl_states", "te_rb_member_relief",
+    "te_rb_dev_board", "te_rb_dir_com_states", "te_rb_dir_dev_states", "te_rb_dir_gar_states", "te_rb_fiscal_compact", "te_rb_lb_rcl_states", "te_rb_member_relief",
     "te_rb_noncompliance", "te_rb_outlier", "te_rb_pv_fis_states", "te_rb_pv_sez_states", "te_rb_state_guard",
 )
 RB_COUNT = "gui_state_rb_modifier_count"

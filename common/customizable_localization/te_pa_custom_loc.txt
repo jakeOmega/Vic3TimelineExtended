@@ -1722,6 +1722,30 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_728
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 729 }
+		localization_key = te_pa_ledger_verb_729
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 730 }
+		localization_key = te_pa_ledger_verb_730
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 731 }
+		localization_key = te_pa_ledger_verb_731
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 732 }
+		localization_key = te_pa_ledger_verb_732
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 733 }
+		localization_key = te_pa_ledger_verb_733
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 734 }
+		localization_key = te_pa_ledger_verb_734
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 741 }
 		localization_key = te_pa_ledger_verb_741
 	}
@@ -6647,6 +6671,48 @@ te_rb_trait2 = {
 
 # A Regional Bloc's aim (slice c1, te_rb_aim_pick), on its row: te_pa_r_rb_aim 1 Fiscal Share, 2 Regional Development,
 # 3 Jurisdictional Autonomy, 4 Policy Alignment; none otherwise.
+# A Regional Bloc's directive (step 3; te_pa_r_rb_dir, 1 to 4), its name and what it does.
+te_rb_dir_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = decree_te_rb_patronage
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = decree_te_rb_development
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = decree_te_rb_commissioner
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = decree_te_rb_garrison
+	}
+}
+te_rb_dir_does = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = te_rb_dir_pat_effects
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = te_rb_dir_dev_effects
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = te_rb_dir_com_effects
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = te_rb_dir_gar_effects
+	}
+}
+
 te_rb_aim_name = {
 	type = container
 	random_valid = no
