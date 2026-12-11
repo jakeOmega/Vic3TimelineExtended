@@ -487,7 +487,7 @@ types te_pa_grant_types
 					item = {
 						flowcontainer = {
 							datacontext = "[Scope.GetScriptContainer]"
-							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) )]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 							direction = vertical
 							ignoreinvisible = yes
 

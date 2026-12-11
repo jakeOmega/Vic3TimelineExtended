@@ -33,10 +33,10 @@ types te_pa_ca_types
 	### THE WINDOW'S FOCUS KEY. The window shows the page whose name the
 	### client-side key te_pa_actor_focus holds: a firm's company's
 	### GetNameNoFormatting, a movement's own. A container actor's is its
-	### seat's id after a prefix, read on its row (the open button, the
+	### seat's name after a prefix, read on its row (the open button, the
 	### list's button, the page's mount in gui/te_pa_window.gui, the grant
 	### popup's mount) as
-	### Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString )
+	### Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting )
 	### or on a ledger entry (Recent's lines) by the seat the line stored,
 	### te_pa_l_ca_key, in the same form. The prefix keeps it from ever
 	### matching a firm's or a movement's name, so the three kinds' pages
@@ -45,7 +45,15 @@ types te_pa_ca_types
 	### It was the actor's name through custom loc (te_pa_ca_name) until
 	### 2026-12-10: the name read no anchor there, every bloc's key came out
 	### the same and the window drew every bloc's page at once (owner,
-	### playtest item 1054).
+	### playtest item 1054). From then until 2026-12-11 it was the seat's
+	### GetIDString, which the engine refused at load: a state read out of
+	### a variable is const and State.GetIDString needs a non-const one
+	### ("Invalid promote 'Var'(1) ... requires non const promote", then
+	### "Malformed token" and "failed reading callback" in error.log). Every
+	### binding that read it was dropped, so no click set the focus and
+	### every page's visible fell back to shown: the window still stacked
+	### every bloc (owner, playtest item 1098). GetNameNoFormatting from a
+	### variable is const, as a firm's key reads its company's.
 	###
 	### READ ONLY IN PHASE 1. The page draws what the row holds and nothing
 	### more: no posture buttons, actions, petitions, requests or grants,
@@ -82,7 +90,7 @@ types te_pa_ca_types
 		parentanchor = vcenter
 		tooltip = "te_pa_ca_open_tt"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
@@ -268,9 +276,9 @@ types te_pa_ca_types
 	### wraps and the row grows to it, as the others' do.
 	type te_pa_ca_switch_row = button {
 		using = clean_button
-		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) ) )]"
+		enabled = "[Not( GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_actor_foreign' )]"
-		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) )]"
+		onclick = "[GetVariableSystem.Set( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 		onclick = "[GetVariableSystem.Clear( 'te_pa_pv_pick' )]"
 		tooltip = "te_pa_ca_switch_tt"
 
@@ -513,8 +521,10 @@ types te_pa_ca_types
 	}
 
 	### A Regional Bloc's politics (its row the datacontext; slice a2, read-only): the party its
-	### states' groups back most (read through one of its groups, te_pa_r_rb_party_ig, since a
-	### party is reached through a group) and whether it governs, then the three groups most
+	### states' groups back most (te_pa_r_rb_party) and whether it governs
+	### (te_pa_r_rb_party_gov), both stored in script: read through one of
+	### its groups, InterestGroup.GetParty was refused at load (a group out
+	### of a variable is const, 2026-12-11). Then the three groups most
 	### over-represented in the bloc against the nation (te_pa_r_rb_top<k>, its share here and
 	### the gap). Every figure is the row's copy of te_rb_politics.
 	type te_pa_ca_page_rb_politics = flowcontainer {
@@ -528,12 +538,12 @@ types te_pa_ca_types
 			}
 		}
 		te_pa_line = {
-			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_party_ig')]"
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_party')]"
 			tooltip = "te_pa_ca_rb_party_tt"
 			text = "te_pa_ca_rb_party"
 		}
 		te_pa_note = {
-			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_rb_party_ig') ), Not( ScriptContainer.HasVariable('te_pa_r_rb_top1') ) )]"
+			visible = "[And( Not( ScriptContainer.HasVariable('te_pa_r_rb_party') ), Not( ScriptContainer.HasVariable('te_pa_r_rb_top1') ) )]"
 			text = "te_pa_ca_rb_pol_none"
 		}
 		te_pa_line = {
@@ -1290,7 +1300,7 @@ types te_pa_ca_types
 						ignoreinvisible = yes
 
 						flowcontainer = {
-							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetIDString ) )]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetNameNoFormatting ) )]"
 							direction = vertical
 							ignoreinvisible = yes
 							margin_bottom = 4

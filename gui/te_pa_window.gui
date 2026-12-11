@@ -316,7 +316,7 @@ types te_pa_window_types
 						}
 						### Phase 1's container host: a container actor's page, from its own
 						### list (te_pa_ca_rows), built only while the focus names it. Its
-						### focus key is its seat's id (te_pa_r_seat) after the prefix
+						### focus key is its seat's name (te_pa_r_seat) after the prefix
 						### 'te_pa_ca:', so it never matches a firm's or a movement's name
 						### and each bloc has its own (gui/te_pa_ca.gui's contract).
 						flowcontainer = {
@@ -328,7 +328,7 @@ types te_pa_window_types
 							item = {
 								flowcontainer = {
 									datacontext = "[Scope.GetScriptContainer]"
-									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString ) )]"
+									visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
 									direction = vertical
 									ignoreinvisible = yes
 

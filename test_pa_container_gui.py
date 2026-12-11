@@ -8,7 +8,7 @@ Task 2): a container actor's own section, list, read-only page and ledger line, 
   movement's, and Recent the same test;
 - no container type, and no text of the container's own, reads a company, a political movement, an owner, the player,
   or a culture or religion (the spec's identity bar): the actor has no vanilla object, and a container has no owner;
-- the window's focus key is one form everywhere, its seat's id after the prefix 'te_pa_ca:' (on a ledger line the seat
+- the window's focus key is one form everywhere, its seat's name after the prefix 'te_pa_ca:' (on a ledger line the seat
   the line stored), so it never matches a firm's or a movement's (both vanilla names, which hold no colon) and two
   blocs never share one;
 - the page is read only in Phase 1: every click sets a client-side flag, none runs script;
@@ -37,10 +37,11 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
-# The focus key: the actor's seat's id (a row's te_pa_r_seat), and on a ledger line the seat it stored
-# (te_pa_l_ca_key). Not its name through custom loc: there every bloc's key came out the same (2026-12-10).
-FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetIDString )"
-FOCUS_LINE = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetIDString )"
+# The focus key: the actor's seat's name (a row's te_pa_r_seat), and on a ledger line the seat it stored
+# (te_pa_l_ca_key). Not its name through custom loc: there every bloc's key came out the same (2026-12-10). Not the
+# seat's GetIDString: from a variable the state is const, and the engine refused it at load (2026-12-11).
+FOCUS = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting )"
+FOCUS_LINE = "Concatenate( 'te_pa_ca:', ScriptContainer.MakeScope.Var('te_pa_l_ca_key').GetState.GetNameNoFormatting )"
 # What no container type and no container text may read: a company or a political movement (the actor has neither),
 # an owner (a container has none: its country is its parent), the player (the page shows the shown country), and a
 # culture or religion (the spec's identity bar, § 2.3).
