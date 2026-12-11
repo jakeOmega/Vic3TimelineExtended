@@ -6223,7 +6223,19 @@ which reads class shares from building levels; the census may read the states di
 1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
       half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
 
-### Actor modifiers off the state's modifier icons (items 1138 to 1143; 2026-12-11)
+### A regional bloc's public money (items 1138 to 1140; 2026-12-11)
+
+1138. **The card.** A bloc's page shows Public Money after What It Does to Us: Pays in, Gets back and the ratio. In the
+      1836 USA the bloc seated in New York reads above 1 and the bloc seated in Ohio below 1 (the offline 1836 figures:
+      about 1.4 and 0.5). The shares across the country's blocs add up to 100% or less (unincorporated states outside
+      any bloc hold the rest). `error.log` names no `te_pa_ca_rb_pm` key.
+1139. **Recent building.** Build a University in one of a bloc's states; at its country's next yearly refresh Gets
+      back's hover shows that bloc's recent building share up and the others' down. Annex a state: it adds no recent
+      building to its new bloc.
+1140. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
+      spending a week, matching the Budget panel's State tab for that state.
+
+### Actor modifiers off the state's modifier icons (items 1141 to 1146; 2026-12-11)
 
 The owner, 2026-12-11: the regional blocs' and the private actors' state modifiers are shown in the state's panels, so
 the state's modifier icons should leave them out. Both icon rows in `states_panel.gui` now hide an organization's local
@@ -6233,20 +6245,20 @@ works) and the bloc and Regional Diversity modifiers, which a new Regional Bloc 
 `Localize(Concatenate('te_pa_mn_<family>_', ToString_int32(...)))`: `ToString_int32` is new to the mod, and if it
 doesn't render the number the holding simply stays among the icons (no log line expected).
 
-1138. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
+1141. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
       town (or a foreign firm's concession), the modifier icons over the state's picture and the condensed view's box
       no longer show it, while the Firms card at the foot of the Overview lists it; hovering the state's education
       access or throughput still names it. A trading post on a colony state and a firm's relief works likewise.
-1139. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
+1142. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
       icons and the state card's local line shows it.
-1140. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
+1143. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
       tile in the right column: "In the regional bloc seated in New York" (or its seat), then the bloc modifiers the state
       carries (Development Board, State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic
       Zone, a Revenue Clawback, Member Relief), each with its icon and its own hover; none of them is among the icons. A state of high divergence in no
       bloc shows the tile with "In no bloc" and its outlier modifier.
-1141. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
+1144. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
       an organization's strike or sabotage mark (te_pa_org_*, which no card lists and which keep their time left),
       strikebreaking (te_pa_strikebreak).
-1142. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
+1145. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
       `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
-1143. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
+1146. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
