@@ -93,7 +93,9 @@ class HeritageTest(unittest.TestCase):
                 for field in HERITAGE_FIELDS:
                     if re.search(r"var:" + field + r"\b|FROM = " + field + r"\b", bare(body)):
                         readers.setdefault(field, set()).add(name)
-        allowed = {"te_rb_pol_heritage", "te_rb_hr_flag", "te_rb_ca_row_copy", "te_rb_self_checks"}
+        # the name reads them as the label does, to name a bloc for its faith or its people (owner, 2026-12-11)
+        allowed = {"te_rb_pol_heritage", "te_rb_hr_flag", "te_rb_ca_row_copy", "te_rb_self_checks",
+                   "te_rb_nm_try_heritage"}
         for field, names in readers.items():
             with self.subTest(field=field):
                 self.assertLessEqual(names, allowed)
@@ -120,6 +122,41 @@ class HeritageTest(unittest.TestCase):
                     continue
                 with self.subTest(definition=name):
                     self.assertIsNone(re.search(r"\breligion", bare(body)), name)
+
+
+
+class NameTest(unittest.TestCase):
+    """A bloc's name (te_rb_name_all, owner 2026-12-11) may name its faith or its people, as the page's label does:
+    only the stored faith and culture, only where the label names them, and nothing reads the name's fields but the
+    name itself."""
+
+    CUSTOM = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
+
+    def test_the_faith_and_people_are_the_stored_ones(self):
+        blocks = top_level(EFFECTS)
+        self.assertIn("var:te_rb_religion = { save_scope_as = te_rb_nm_cs }", blocks["te_rb_nm_try_faith"])
+        self.assertIn("var:te_rb_culture = { save_scope_as = te_rb_nm_cs }", blocks["te_rb_nm_try_people"])
+        heritage = blocks["te_rb_nm_try_heritage"]
+        self.assertIn("has_variable = te_rb_hr_rel_on", heritage)
+        self.assertIn("has_variable = te_rb_hr_cu_on", heritage)
+        writers = {n for n, b in blocks.items() if re.search(r"name\s*=\s*te_rb_nm_s\b", b)}
+        self.assertEqual(writers, {"te_rb_nm_try"})
+
+    def test_the_name_keys_read_only_the_stored_faith_and_people(self):
+        lines = loc_lines("te_rb_nm_d_")
+        for key, value in lines.items():
+            with self.subTest(key=key):
+                for v, _k in re.findall(r"Var\('(\w+)'\)\.Get(Culture|Religion)", value):
+                    self.assertIn(v, {"te_pa_r_rb_nm_s", "te_pa_l_rb_nm_s", "te_rb_nm_s"})
+                self.assertIsNone(re.search(r"\b(cu|rel):|Get(Culture|Religion)\(", value), value)
+
+    def test_the_name_feeds_no_mechanic(self):
+        for path in ROOT.joinpath("common").rglob("*.txt"):
+            if path.name in ("te_rb_effects.txt", "te_rb_triggers.txt", "te_pa_ledger_effects.txt",
+                             "te_pa_custom_loc.txt", "te_rb_values.txt"):
+                continue
+            with self.subTest(path=path.name):
+                self.assertIsNone(re.search(r"var:te_rb_nm(_s)?\b", bare(text(path))))
 
 
 if __name__ == "__main__":

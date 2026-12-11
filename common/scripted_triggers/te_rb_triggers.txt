@@ -276,6 +276,9 @@ te_rb_aim_granted = {
 		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_blk }
 		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_veto }
 		AND = { var:te_rb_aim ?= 4 has_variable = te_pa_pv_rco }
+		# 2026-12-11: a Home Rule Charter answers Autonomy too, a Special Economic Zone Development
+		AND = { var:te_rb_aim ?= 3 has_variable = te_pa_pv_hrc }
+		AND = { var:te_rb_aim ?= 2 has_variable = te_pa_pv_sez }
 	}
 }
 
@@ -306,12 +309,28 @@ te_rb_pv_can_rco_row = {
 }
 te_rb_pv_can_veto_row = {
 	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rap TT = te_rb_lb_lacks_rap_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_pv_no_veto_tt }
 }
 te_rb_pv_can_lpc_row = {
 	te_rb_act_ours = yes
 	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gfd TT = te_rb_lb_lacks_gfd_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_pv_no_lpc_tt }
+}
+te_rb_pv_can_hrc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_apg TT = te_rb_lb_lacks_apg_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_hrc TT = te_rb_pv_no_hrc_tt }
+}
+te_rb_pv_can_sez_row = {
+	te_rb_act_ours = yes
+	te_rb_pv_not_lobby = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_sez TT = te_rb_pv_no_sez_tt }
+}
+te_rb_pv_can_min_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_min TT = te_rb_pv_no_min_tt }
 }
 te_rb_pv_can_unfis_row = {
 	te_rb_act_ours = yes
@@ -332,6 +351,18 @@ te_rb_pv_can_unveto_row = {
 te_rb_pv_can_unlpc_row = {
 	te_rb_act_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_lpc TT = te_rb_pv_has_lpc_tt }
+}
+te_rb_pv_can_unhrc_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_hrc TT = te_rb_pv_has_hrc_tt }
+}
+te_rb_pv_can_unsez_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_sez TT = te_rb_pv_has_sez_tt }
+}
+te_rb_pv_can_unmin_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_min TT = te_rb_pv_has_min_tt }
 }
 
 # ---------------------------------------------------------------------------
@@ -374,6 +405,43 @@ te_rb_lb_can_rcv_lift_row = {
 	te_rb_act_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_rcv TT = te_rb_lb_has_rcv_tt }
 }
+# 2026-12-11: each the counter of a privilege, never beside it (Reapportionment the Regional Veto, Appointed Governors
+# a Home Rule Charter, Guard Federalization Local Police Control); Unfunded Mandates beside anything.
+te_rb_lb_can_rap_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_veto TT = te_rb_lb_rap_no_veto_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_rap TT = te_rb_lb_no_rap_tt }
+}
+te_rb_lb_can_apg_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_hrc TT = te_rb_lb_apg_no_hrc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_apg TT = te_rb_lb_no_apg_tt }
+}
+te_rb_lb_can_gfd_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_lpc TT = te_rb_lb_gfd_no_lpc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_gfd TT = te_rb_lb_no_gfd_tt }
+}
+te_rb_lb_can_ufm_imp_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_ufm TT = te_rb_lb_no_ufm_tt }
+}
+te_rb_lb_can_rap_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_rap TT = te_rb_lb_has_rap_tt }
+}
+te_rb_lb_can_apg_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_apg TT = te_rb_lb_has_apg_tt }
+}
+te_rb_lb_can_gfd_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_gfd TT = te_rb_lb_has_gfd_tt }
+}
+te_rb_lb_can_ufm_lift_row = {
+	te_rb_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_ufm TT = te_rb_lb_has_ufm_tt }
+}
 
 # Container actor scope, a bloc: a liability bars Non-Compliance (Conditional Grants, Federal Receivership).
 te_rb_lb_bars_mr = {
@@ -399,5 +467,76 @@ te_rb_ent_asks = {
 	trigger_if = {
 		limit = { has_variable = te_pa_rb_ent_m }
 		te_rb_ent_age >= te_rb_ent_ask_months
+	}
+}
+
+# Bloc scope, the name (te_rb_name_all, te_rb_effects.txt): its defining trait T (tr1 or tr2) names a region:
+# Agrarian, Industrial, Urban, Slaveholding, Rural or Free (1-4, 7, 8). "Less agrarian" and "less industrial" (5, 6)
+# name nothing.
+te_rb_nm_trait_names = {
+	OR = {
+		var:te_rb_$T$ ?= 1
+		var:te_rb_$T$ ?= 2
+		var:te_rb_$T$ ?= 3
+		var:te_rb_$T$ ?= 4
+		var:te_rb_$T$ ?= 7
+		var:te_rb_$T$ ?= 8
+	}
+}
+
+# Bloc scope, the name: the candidate local_var:te_rb_nm_c (scope:te_rb_nm_cs a faith or a people) still fits it: a
+# trait it still has, the compass point its centre still lies at (local_var:te_rb_nm_dir), the faith or the people its
+# page still names.
+te_rb_nm_fits = {
+	OR = {
+		AND = {
+			local_var:te_rb_nm_c < 10
+			OR = {
+				AND = {
+					var:te_rb_tr1 ?= local_var:te_rb_nm_c
+					te_rb_nm_trait_names = { T = tr1 }
+				}
+				AND = {
+					var:te_rb_tr2 ?= local_var:te_rb_nm_c
+					te_rb_nm_trait_names = { T = tr2 }
+				}
+			}
+		}
+		AND = {
+			local_var:te_rb_nm_c > 10
+			local_var:te_rb_nm_c < 20
+			local_var:te_rb_nm_c = local_var:te_rb_nm_dir
+		}
+		AND = {
+			local_var:te_rb_nm_c = 21
+			has_variable = te_rb_hr_rel_on
+			exists = scope:te_rb_nm_cs
+			var:te_rb_religion ?= scope:te_rb_nm_cs
+		}
+		AND = {
+			local_var:te_rb_nm_c = 22
+			has_variable = te_rb_hr_cu_on
+			exists = scope:te_rb_nm_cs
+			var:te_rb_culture ?= scope:te_rb_nm_cs
+		}
+	}
+}
+
+# Bloc scope, the name: a heavier bloc of its country (one named this year, te_rb_nm_yr) already took the candidate
+# local_var:te_rb_nm_c (with the same faith or people, scope:te_rb_nm_cs).
+te_rb_nm_taken = {
+	parent ?= {
+		has_variable_list = te_pa_cas
+		any_in_list = {
+			variable = te_pa_cas
+			has_tag = te_pa_ca
+			var:te_pa_ca_type ?= 2
+			var:te_rb_nm_yr ?= scope:te_rb_home.var:te_rb_yr
+			var:te_rb_nm ?= local_var:te_rb_nm_c
+			OR = {
+				NOT = { exists = scope:te_rb_nm_cs }
+				var:te_rb_nm_s ?= scope:te_rb_nm_cs
+			}
+		}
 	}
 }
