@@ -2027,6 +2027,30 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_877
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 878 }
+		localization_key = te_pa_ledger_verb_878
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 879 }
+		localization_key = te_pa_ledger_verb_879
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 880 }
+		localization_key = te_pa_ledger_verb_880
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 881 }
+		localization_key = te_pa_ledger_verb_881
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 882 }
+		localization_key = te_pa_ledger_verb_882
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 883 }
+		localization_key = te_pa_ledger_verb_883
+	}
+	text = {
 		localization_key = te_pa_ledger_verb_unknown
 	}
 }

@@ -982,6 +982,13 @@ PA_LEDGER = {
     875: ("state", "is raided"),
     876: ("state", "loses officials to a purge"),
     877: ("state", "is found to have bought officials"),
+    # step 3b: the network's own verbs (878 to 881; 879 and 881 secret) and declared moves (882, 883)
+    878: ("routine", "smuggles in a surge of contraband"),
+    879: ("routine", "buys more officials"),
+    880: ("routine", "skims money from firms in its states"),
+    881: ("routine", "launders its takings"),
+    882: ("declared", "intimidates the task force's investigators"),
+    883: ("declared", "murders a judge"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

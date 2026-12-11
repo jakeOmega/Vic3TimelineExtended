@@ -6402,3 +6402,20 @@ guesses until an observer run.
       Favor. The figures match the bar's within a quarter.
 1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
       next quarter.
+
+### Phase 3 step 3b: the network's own moves and its rare events (items 1185 to 1190; 2026-12-11)
+
+1185. **The verbs.** Over ten years with a network, its ledger shows a line a year for its aim: "smuggles in a surge of
+      contraband" (Expand the Market), "skims money from firms in its states" (Extort and Infiltrate). Bribes and
+      laundering write no line the player sees; the debug ledger (or the AI probe's secret count) shows 879 and 881.
+1186. **Skim Firms.** A firm headquartered in one of the network's states loses about 2% of its Funds in the year the
+      network skims, and its Funds tally counts it as other spending; a firm elsewhere loses nothing.
+1187. **Intimidate.** With a task force open on an Organized network at Heat 40 or more, the ledger reads "intimidates
+      the task force's investigators" and the task force's months left drop by 6.
+1188. **A Judge Killed.** With `set_variable` on an Armed, Located network (Heat 60, Enforcers), at its next turn the
+      ledger reads "murders a judge", the Criminal Task Force modifier is gone, and te_crim.3 opens a day later with
+      its picture. Reopen: a new task force opens and Court Under Guard is on the country. Let it rest: Cowed Courts.
+1189. **The Ring Exposed and Power Vacuum.** `event te_crim.2` and `event te_crim.1` on a country with a network: both
+      pictures show, the seat's name reads in Power Vacuum, and each option's tooltip gives its figures. Burying the
+      report hides the Bought Officials again and the search reads 0 of 100.
+1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
