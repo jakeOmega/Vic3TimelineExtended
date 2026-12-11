@@ -59,6 +59,8 @@ te_pa_ct_rba_pv_value = {
 	}
 	else_if = { limit = { has_variable = te_pa_pv_hrc } add = te_rb_pv_hrc_ceil }
 	if = { limit = { has_variable = te_pa_pv_apg } subtract = te_rb_lb_apg_ceil }
+	# step 3: a Regional Commissioner
+	if = { limit = { var:te_rb_dir ?= 3 } subtract = te_rb_dir_com_rba }
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rba_base_value subtract = te_pa_ct_rba_law_value }
 }
 te_pa_ct_rbd_pv_value = {
@@ -79,6 +81,8 @@ te_pa_ct_rbg_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_lpc } add = te_rb_pv_lpc_ceil }
 	if = { limit = { has_variable = te_pa_pv_gfd } subtract = te_rb_lb_gfd_ceil }
+	# step 3: a Federal Garrison
+	if = { limit = { var:te_rb_dir ?= 4 } subtract = te_rb_dir_gar_rbg }
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbg_base_value subtract = te_pa_ct_rbg_law_value }
 }
 
@@ -175,7 +179,7 @@ te_rb_gdp_short = {
 
 # Public money (step 2): a net contributor presses Fiscal Share too; recent building answers Regional Development.
 te_rb_p_aim1 = { value = te_rb_drag_borne multiply = te_rb_aim_fiscal add = te_rb_pm_aim1_value min = 0 max = 100 }
-te_rb_p_aim2 = { value = te_rb_gdp_short multiply = te_rb_aim_dev multiply = te_rb_pm_aim2_factor min = 0 max = 100 }
+te_rb_p_aim2 = { value = te_rb_gdp_short multiply = te_rb_aim_dev multiply = te_rb_pm_aim2_factor multiply = te_rb_dir_aim2_factor min = 0 max = 100 }
 te_rb_p_aim3 = {
 	value = te_rb_v_dvm
 	multiply = te_rb_aim_auto
@@ -262,6 +266,7 @@ te_rb_lev_raw = {
 	if = { limit = { has_variable = te_rb_lev_cmp } add = var:te_rb_lev_cmp }
 	if = { limit = { has_variable = te_rb_lev_fis } add = var:te_rb_lev_fis }
 	if = { limit = { has_variable = te_rb_lev_pv } add = var:te_rb_lev_pv }
+	if = { limit = { has_variable = te_rb_lev_dir } add = var:te_rb_lev_dir }
 	if = { limit = { has_variable = te_rb_lev_law } add = var:te_rb_lev_law }
 }
 te_rb_lev_cap = {
@@ -523,7 +528,7 @@ te_rb_pm_g_value = {
 }
 te_rb_pm_g_pct = { value = te_rb_pm_g_value multiply = 100 }
 te_rb_pm_cut_neg = { value = te_rb_pm_cut_line multiply = -1 }
-te_rb_pm_favor_value = { value = te_rb_pm_g_value multiply = te_rb_pm_favor_per min = 0 max = te_rb_pm_favor_max }
+te_rb_pm_favor_value = { value = te_rb_pm_g_value multiply = te_rb_pm_favor_per multiply = te_rb_dir_favor_factor min = 0 max = te_rb_pm_favor_max }
 te_rb_pm_cut_value = { value = te_rb_pm_g_value multiply = te_rb_pm_cut_griev_per multiply = -1 min = 0 max = te_rb_pm_cut_griev_max }
 # Bloc scope: the Fiscal Balance term of Regional Leverage: + te_rb_pm_lev_contrib a unit its ratio is under 1, -
 # te_rb_pm_lev_dep a unit over, held to te_rb_pm_lev_max either way; 0 for a bloc too small to count.
@@ -588,3 +593,42 @@ te_rb_pm_neglect_line = {
 		multiply = te_rb_pm_neglect_share
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Directives (the spending and Authority design, step 3; te_rb_effects.txt § Directives). Bloc scope unless noted.
+# ---------------------------------------------------------------------------
+
+# Leverage's directive term: Federal Patronage takes te_rb_dir_pat_lev, a Regional Commissioner te_rb_dir_com_lev.
+te_rb_lev_dir_value = {
+	value = 0
+	if = { limit = { var:te_rb_dir ?= 1 } subtract = te_rb_dir_pat_lev }
+	else_if = { limit = { var:te_rb_dir ?= 3 } subtract = te_rb_dir_com_lev }
+}
+# Development Priority's factors: on public building's Favor, and on Regional Development's pressure (1 without it).
+te_rb_dir_favor_factor = { value = 1 if = { limit = { var:te_rb_dir ?= 2 } value = te_rb_dir_dev_favor } }
+te_rb_dir_aim2_factor = { value = 1 if = { limit = { var:te_rb_dir ?= 2 } value = te_rb_dir_dev_aim } }
+# Federal Patronage: what is left of Grievance after its own fade, on top of the shared one (te_pa_griev_keep), so the
+# year's total is te_pa_griev_fade + te_rb_dir_pat_fade; and the year's Favor toward te_rb_dir_pat_rest over the
+# resting level, the privilege drift's share of the gap (te_pa_pv_fv_drift), 0 at or above it.
+te_rb_dir_pat_keep = {
+	value = 1
+	subtract = te_pa_griev_fade
+	subtract = te_rb_dir_pat_fade
+	divide = te_pa_griev_keep
+}
+te_rb_dir_pat_level = { value = te_pa_fv_rest_value add = te_rb_dir_pat_rest }
+te_rb_dir_pat_drift_value = {
+	value = te_rb_dir_pat_level
+	subtract = te_pa_v_fv
+	multiply = te_pa_pv_fv_drift
+	min = 0
+}
+# An AI government's Authority to spare before it issues each (its cost and te_rb_dir_ai_spare).
+te_rb_dir_ai_pat_need = { value = te_rb_dir_pat_cost add = te_rb_dir_ai_spare }
+te_rb_dir_ai_dev_need = { value = te_rb_dir_dev_cost add = te_rb_dir_ai_spare }
+te_rb_dir_ai_com_need = { value = te_rb_dir_com_cost add = te_rb_dir_ai_spare }
+te_rb_dir_ai_gar_need = { value = te_rb_dir_gar_cost add = te_rb_dir_ai_spare }
+# Country scope: Authority in use, and the self-check's figures (te_rb_dir_selfcheck).
+te_rb_auth_used = { value = authority_usage }
+te_rb_sc_dir_age = { value = 0 if = { limit = { has_variable = te_rb_sc_dir_m } value = te_history_month_index subtract = var:te_rb_sc_dir_m } }
+te_rb_sc_dir_half = { value = 0 if = { limit = { has_variable = te_rb_sc_dir_cost } value = var:te_rb_sc_dir_cost multiply = 0.5 } }
