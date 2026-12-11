@@ -169,6 +169,17 @@ WEIGHTS = {
     "ent_ai_lev": (60, "an AI government concedes a permanent settlement to an Entitled bloc of this Leverage or more"),
     "ai_pv_lev": (40, "an AI government grants a bloc of this Leverage the privilege that answers its aim"),
     "ai_pv_years": (10, "years between an AI government's grants to one bloc"),
+    # --- public money (2026-12-11, step 1 of the agreed design https://claude.ai/artifact/3GFhzEiztR82iK75U3GAdW,
+    # te_rb_pm_*): what a bloc's states pay in against what national spending puts back. Measured and shown only. ---
+    "pm_w_gov": (1.0, "a staffed level of a government building (Administration, University) counts this much public spending"),
+    "pm_w_other": (0.75, "a staffed level of any other government-funded building (military, public infrastructure)"),
+    "pm_w_monument": (0.5, "a staffed level of a monument, mostly prestige"),
+    "pm_decay": (0.8, "recent construction keeps this much of each earlier year's growth (about five years' worth)"),
+    "pm_stock": (0.7, "spending share = this x its share of the public stock + the rest x its share of recent construction"),
+    "pm_fis_mult": (0.9, "what a bloc with Fiscal Autonomy or a fiscal compact pays in, as a share of its GDP share"),
+    "pm_rcl_mult": (1.05, "what a bloc under a Revenue Clawback or Unfunded Mandates pays in, as a share of its GDP share"),
+    "pm_blk_add": (0.25, "Block Grants add this much of what a bloc pays in to its share of spending"),
+    "pm_min_share": (0.05, "a bloc with less than this share of national GDP reads its fiscal balance as too small to count"),
     # --- the name (te_rb_name_all): what most holds a bloc together names it ---
     "nm_central": (2.5, "a bloc whose people's centre lies within this many degrees of its country's is named Central"),
     "nm_diag": (2.414, "a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other"),

@@ -412,6 +412,33 @@ te_rb_ai_pv_lev = 40
 # years between an AI government's grants to one bloc
 te_rb_ai_pv_years = 10
 
+# a staffed level of a government building (Administration, University) counts this much public spending
+te_rb_pm_w_gov = 1
+
+# a staffed level of any other government-funded building (military, public infrastructure)
+te_rb_pm_w_other = 0.75
+
+# a staffed level of a monument, mostly prestige
+te_rb_pm_w_monument = 0.5
+
+# recent construction keeps this much of each earlier year's growth (about five years' worth)
+te_rb_pm_decay = 0.8
+
+# spending share = this x its share of the public stock + the rest x its share of recent construction
+te_rb_pm_stock = 0.7
+
+# what a bloc with Fiscal Autonomy or a fiscal compact pays in, as a share of its GDP share
+te_rb_pm_fis_mult = 0.9
+
+# what a bloc under a Revenue Clawback or Unfunded Mandates pays in, as a share of its GDP share
+te_rb_pm_rcl_mult = 1.05
+
+# Block Grants add this much of what a bloc pays in to its share of spending
+te_rb_pm_blk_add = 0.25
+
+# a bloc with less than this share of national GDP reads its fiscal balance as too small to count
+te_rb_pm_min_share = 0.05
+
 # a bloc whose people's centre lies within this many degrees of its country's is named Central
 te_rb_nm_central = 2.5
 

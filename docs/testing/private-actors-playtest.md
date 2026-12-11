@@ -6226,24 +6226,36 @@ which reads class shares from building levels; the census may read the states di
 1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
       half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
 
-### Phase 3 step 1: Criminal Networks form and show (items 1138 to 1143; 2026-12-11)
+### A regional bloc's public money (items 1138 to 1140; 2026-12-11)
+
+1138. **The card.** A bloc's page shows Public Money after What It Does to Us: Pays in, Gets back and the ratio. In the
+      1836 USA the bloc seated in New York reads above 1 and the bloc seated in Ohio below 1 (the offline 1836 figures:
+      about 1.4 and 0.5). The shares across the country's blocs add up to 100% or less (unincorporated states outside
+      any bloc hold the rest). `error.log` names no `te_pa_ca_rb_pm` key.
+1139. **Recent building.** Build a University in one of a bloc's states; at its country's next yearly refresh Gets
+      back's hover shows that bloc's recent building share up and the others' down. Annex a state: it adds no recent
+      building to its new bloc.
+1140. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
+      spending a week, matching the Budget panel's State tab for that state.
+
+### Phase 3 step 1: Criminal Networks form and show (items 1141 to 1146; 2026-12-11)
 
 Plan `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md` step 1 (`private_actors.md` § Criminal Networks): a
 network forms from Opportunity against Enforcement and shows, with no effects yet. Sizes are first guesses until an
 observer run.
 
-1138. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
+1141. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
       policing and real cities (the Canton System, Sakoku, Mercantilism) form one, most as Smuggling Rings; countries
       under Free Trade with Dedicated Police do not; most of the world holds none. Report the countries that hold one
       in 1840 with their kind, and the `crim_terms` line.
-1139. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
+1142. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
       `debug.log`; no `te_crim_` line in `error.log`.
-1140. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
+1143. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
       operates in; Why It Exists gives Opportunity, Enforcement and the net, each term on hover, and the net's hover
       the forming and dissolving rule with real numbers (not 0); Where It Operates lists its states, the seat first.
-1141. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
+1144. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
       bloc's row opens the bloc's page and the network's row the network's, never the same page for both.
-1142. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
+1145. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
       863) by name; after it dissolves (861) its old lines still name it.
-1143. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
+1146. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
       Enforcement leads and the network dissolves (861).
