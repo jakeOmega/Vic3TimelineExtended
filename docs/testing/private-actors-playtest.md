@@ -6288,24 +6288,47 @@ observer run.
 1152. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
       Enforcement leads and the network dissolves (861).
 
-### Phase 3 step 2: the network's holdings, Heat and stage (items 1153 to 1159; 2026-12-11)
+### The global warming hooks (items 1153 and 1154; 2026-12-11)
+
+1153. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
+      Movement organization's militancy hover shows a Global warming row of 6 a degree from 0.5 °C (at most 24); no
+      other organization shows it.
+1154. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
+      country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
+      outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.
+
+### A regional bloc's public money, what it does (items 1155 to 1158; 2026-12-11)
+
+1157. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
+      the 1836 USA the bloc seated in New York reads a negative term and the bloc seated in Ohio a positive one (offline:
+      about −6 and +9). A bloc under 5% of GDP reads 0, and its Fiscal Balance hover says so.
+1158. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
+      ledger shows "welcomes new public building in its states" with the percent, the bloc's Favor rises by that much
+      (at most 15), and the card's Recent Building hover shows it under Last year.
+1157. **Cuts and neglect.** Downsize a bloc's Government Administrations by a third: the next refresh writes "resents
+      cuts" and +1 Grievance at most. Build only in one bloc for several years: the others write "feels passed over"
+      (+0.5 Grievance a year) once the country's recent building reaches 10%.
+1158. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
+      a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.
+
+### Phase 3 step 2: the network's holdings, Heat and stage (items 1159 to 1165; 2026-12-11)
 
 Plan step 2 (`private_actors.md` § Criminal Networks, "Holdings", "Effects", "Stage, Heat and aim"). Sizes are first
 guesses until an observer run.
 
-1153. **Holdings grow.** A network a few years old: its page's Holdings show Rackets above 5 and at least one of the
+1159. **Holdings grow.** A network a few years old: its page's Holdings show Rackets above 5 and at least one of the
       Pipeline or Bought Officials (hidden) growing; each line's hover gives the ceiling's three terms, adding up to
       the ceiling. Report a network's four figures and its Funds after five years.
-1154. **The state modifiers.** A state it works: its modifiers list Criminal Rackets (tax capacity down), and once
+1160. **The state modifiers.** A state it works: its modifiers list Criminal Rackets (tax capacity down), and once
       Heat is above 0 Turf War; a coastal one Smuggling. A state it stops working loses them within a month.
-1155. **Unexplained Leakage.** The country's modifiers list Unexplained Leakage (bureaucracy down) once the network
+1161. **Unexplained Leakage.** The country's modifiers list Unexplained Leakage (bureaucracy down) once the network
       buys officials, with no network named in it; the page shows "Bought Officials: hidden until exposed".
-1156. **The stage ladder.** Over an observer run, at least one network grows Organized (ledger "grows organized")
+1162. **The stage ladder.** Over an observer run, at least one network grows Organized (ledger "grows organized")
       and some reach Armed only with Heat (Militarized Police or Enforcers); the How It Operates hovers give capacity's
       and Heat's terms. Report how many networks sit at each stage in 1860 and 1900.
-1157. **Aims.** A network's aim changes when its country's terms shift (a ban lifted, Militarized Police enacted), with
+1163. **Aims.** A network's aim changes when its country's terms shift (a ban lifted, Militarized Police enacted), with
       a ledger line ("turns to ..."), and its aim's holding grows first.
-1158. **The State Card.** A state it works shows a line "The <seat> <kind>" with the cell chip, "Rackets (Unlocated)",
+1164. **The State Card.** A state it works shows a line "The <seat> <kind>" with the cell chip, "Rackets (Unlocated)",
       a strength and bar, and the hover's three figures matching the state's modifiers.
-1159. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
+1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
       Leakage are gone.

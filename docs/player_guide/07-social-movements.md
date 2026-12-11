@@ -367,7 +367,9 @@ in government, recognition, patronage appointments and the other privileges
 you grant it, a deal with you, Favor and a Favored posture lower it. Your country's mood counts for every organization: loyalists among your
 people hold it back and radicals drive it on, up to 35 points either way, and
 [cultural friction](#cultural-friction) drives a cultural majority or fascist
-organization, up to 21 points. From Militant up, its page names the two things
+organization, up to 21 points. Global warming drives the Environmental
+organization: 6 points per degree of felt warming once it reaches 0.5 °C, up
+to 24 (see [Climate and pollution](15-climate.md)). From Militant up, its page names the two things
 that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 

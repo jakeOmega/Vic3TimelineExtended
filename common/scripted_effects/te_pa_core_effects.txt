@@ -990,8 +990,12 @@ te_pa_quarter = {
 	set_variable = { name = te_pa_kb_rent_q value = 0 }
 	# Task 5a: the sides checked and the presses' list rebuilt before the firms (te_pa_politics_effects.txt).
 	te_pa_politics_quarter_start = yes
+	# The policy-stance table, for the AI: the quarter's sums of every actor's stances (te_pa_gen_ps_ai_*, generated;
+	# read by the climate will's actors signal), zeroed here, added by each actor below, held to -1..1 after the last.
+	te_pa_gen_ps_ai_start = yes
 	every_company = {
 		limit = { has_variable = te_pa_init }
+		te_pa_gen_ps_ai_add = yes
 		# Second pass § 6.3: the quarter's income first, so the holdings' buying knows half of it (te_pa_strength_effects.txt);
 		# a concession's privilege is paid at its own step in te_pa_abroad_firm_quarter, after the buying at home.
 		te_pa_accrue = yes
@@ -1030,8 +1034,10 @@ te_pa_quarter = {
 		}
 		te_pa_ma_quarter_one = yes
 	}
-	# Phase 1's container host: each container actor's quarter, after the movement actors' (te_pa_ca_quarter).
+	# Phase 1's container host: each container actor's quarter, after the movement actors' (te_pa_ca_quarter). Each
+	# movement and container actor's quarter adds its stances to the AI's sums too (te_pa_gen_ps_ai_add); then they end.
 	te_pa_ca_quarter = yes
+	te_pa_gen_ps_ai_end = yes
 	# The privileges spec § 8.2: counter-polarization, once every movement actor's quarter has run, so each reads its
 	# Demand as its turn left it (te_pa_pv_effects.txt).
 	te_pa_pv_counter_quarter = yes
@@ -2411,6 +2417,8 @@ te_pa_teardown = {
 	# Task 8: the relief lines' costs (country) and lifts (state), the retrenchment flags (te_pa_relief_effects.txt).
 	te_pa_relief_teardown = yes
 	te_pa_trust_teardown = yes
+	# The policy-stance table's sums for the AI, so a rule off leaves the climate will no actors signal.
+	te_pa_gen_ps_ai_clear = yes
 	# Task 4b: the declared move and its candidates (the alerts' conditions), and the actions' approval modifiers.
 	te_pa_actions_teardown = yes
 	# The privileges spec § 12: the grants' four country modifiers and the groups' resentment; the stamps stay.

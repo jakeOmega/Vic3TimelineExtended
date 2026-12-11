@@ -1305,7 +1305,9 @@ at most 4 points of each count, so the whole set weighs no more than a
 Favored or Restrained posture. Firms, organizations and regional blocs all use
 the same rule. The actor's page shows a **Policies** line whose tooltip lists
 each policy it takes a side on, and each climate policy's tooltip names the
-actors for and against it.
+actors for and against it. An AI government also weighs its actors' sides
+when it chooses climate policy (see
+[How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 
 The **What Our Firms Want** section of the Private Actors tab, under Standing
 Orders, lists each firm that wants one of these now: the law it is for, the
@@ -1970,7 +1972,15 @@ with what your spending puts back (their share of your staffed government-funded
 buildings and of your government building there over the last five years or
 so). Above 1, the bloc depends on national spending; below 1, it pays in more
 than it gets back. Each state's actual taxes and government spending are on its
-hover under States. For now the figure only informs; it changes nothing.
+hover under States. A bloc that pays in more than it gets back gains up to 15
+Regional Leverage and presses for its Fiscal Share; one that depends on national
+spending loses up to 15. A bloc too small to matter (under 5% of your GDP) is
+left out. Building there also wins it over: each year, government-funded
+building and state-owned industry that add 1% or more to what stands in its
+states earn Favor (1 a percent, at most 15), cuts of 5% or more cost Grievance,
+and while you build 10% or more nationally, a bloc left at under half your rate
+feels passed over and gains Grievance. Recent building answers its Regional
+Development aim.
 
 **Defiance and the capital.** A bloc with Leverage of 50 or more that does not
 cooperate and presses an aim may begin **Non-Compliance**: for two years its

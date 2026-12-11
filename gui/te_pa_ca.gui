@@ -909,6 +909,10 @@ types te_pa_ca_types
 			tooltip = "te_pa_ca_rb_pm_r_tt"
 			text = "te_pa_ca_rb_pm_r"
 		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_pm_b_tt"
+			text = "te_pa_ca_rb_pm_b"
+		}
 		te_pa_note = {
 			text = "te_pa_ca_rb_pm_note"
 		}

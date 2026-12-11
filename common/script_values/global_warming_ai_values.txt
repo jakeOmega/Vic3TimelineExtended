@@ -22,23 +22,23 @@
 #
 # ONE WILL PER POLICY, BUILT FROM THE SAME PARTS. Every will is the shared core
 # (temperature, the environment ministry, an environmentalist in government)
-# plus the same six signals, each 0..1 or -1..1, weighted by who the policy
+# plus the same seven signals, each 0..1 or -1..1, weighted by who the policy
 # actually costs or helps. The weights are the table below; every will lists
-# all six signals, zeros included, and test_gw_ai_policy_table.py checks the
+# all seven signals, zeros included, and test_gw_ai_policy_table.py checks the
 # table against the code, so edit both together.
 #
-#   policy                   laissez_faire  industrialists  movement  wealth  fossil  dislocation
-#   climate_adaptation                 -10               0         5     -10       0          15
-#   reforestation                      -10               0        10      -5       0           0
-#   carbon_removal                     -20              -5        10      10       0           0
-#   renewable_investment               -20              -5        10      10     -10           0
-#   public_transit                     -10               0        10       5      -5           0
-#   green_building_codes               -20              -5        10      10       0           0
-#   emission_standards                 -20             -12        10      10      -5           0
-#   fossil_fuel_tariffs                -20              -8        10       5     -20           0
-#   carbon_tax                         -25             -12        10      10     -20           0
-#   fossil_fuel_divestment             -25              -8        10      10     -25           0
-#   aerosol_injection                   10               8       -20       5      10           0
+#   policy                   laissez_faire  industrialists  movement  wealth  fossil  dislocation  actors
+#   climate_adaptation                 -10               0         5     -10       0          15      10
+#   reforestation                      -10               0        10      -5       0           0      10
+#   carbon_removal                     -20              -5        10      10       0           0      10
+#   renewable_investment               -20              -5        10      10     -10           0      10
+#   public_transit                     -10               0        10       5      -5           0      10
+#   green_building_codes               -20              -5        10      10       0           0      10
+#   emission_standards                 -20             -12        10      10      -5           0      10
+#   fossil_fuel_tariffs                -20              -8        10       5     -20           0      10
+#   carbon_tax                         -25             -12        10      10     -20           0      10
+#   fossil_fuel_divestment             -25              -8        10      10     -25           0      10
+#   aerosol_injection                   10               8       -20       5      10           0      10
 #
 # Why each row departs from the plain -20 / -8 / 10 / 10 / -10 of the first
 # version, read off the policy's modifier in extra_modifiers.txt:
@@ -131,7 +131,7 @@ gw_ai_will_urgency = {
 }
 
 # ----------------------------------------------------------------------------
-# The six signals the table weights.
+# The seven signals the table weights (the actors' one per policy).
 # ----------------------------------------------------------------------------
 
 # 1 under laissez-faire.
@@ -200,6 +200,24 @@ gw_ai_sig_dislocation = {
 	max = 1
 }
 
+# The country's private actors on this policy, -1 to 1 (the systems integration's global warming hook 3, the owner,
+# 2026-12-11): the Private Actors policy-stance table's sum of each actor's stance / 2 x its weight (a firm's Market
+# Power, an organization's open body, a container actor's Standing), te_pa_ps_ai_<p>, written at the country's
+# Private Actors quarter (te_pa_gen_ps_ai_end). So the Environmental organization pulls toward most policies and
+# against Aerosol Injection, and fossil firms against the carbon tax, divestment, standards and tariffs. 0 with the
+# Private Actors rule off or before its first quarter. The same weight, 10, in every row: the stance carries the sign.
+gw_ai_sig_actors_climate_adaptation = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_climate_adaptation } value = var:te_pa_ps_ai_climate_adaptation } min = -1 max = 1 }
+gw_ai_sig_actors_reforestation = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_reforestation } value = var:te_pa_ps_ai_reforestation } min = -1 max = 1 }
+gw_ai_sig_actors_carbon_removal = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_carbon_removal } value = var:te_pa_ps_ai_carbon_removal } min = -1 max = 1 }
+gw_ai_sig_actors_renewable_investment = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_renewable_investment } value = var:te_pa_ps_ai_renewable_investment } min = -1 max = 1 }
+gw_ai_sig_actors_public_transit = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_public_transit } value = var:te_pa_ps_ai_public_transit } min = -1 max = 1 }
+gw_ai_sig_actors_green_building_codes = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_green_building_codes } value = var:te_pa_ps_ai_green_building_codes } min = -1 max = 1 }
+gw_ai_sig_actors_emission_standards = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_emission_standards } value = var:te_pa_ps_ai_emission_standards } min = -1 max = 1 }
+gw_ai_sig_actors_fossil_fuel_tariffs = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_fossil_fuel_tariffs } value = var:te_pa_ps_ai_fossil_fuel_tariffs } min = -1 max = 1 }
+gw_ai_sig_actors_carbon_tax = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_carbon_tax } value = var:te_pa_ps_ai_carbon_tax } min = -1 max = 1 }
+gw_ai_sig_actors_fossil_fuel_divestment = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_fossil_fuel_divestment } value = var:te_pa_ps_ai_fossil_fuel_divestment } min = -1 max = 1 }
+gw_ai_sig_actors_aerosol_injection = { value = 0 if = { limit = { has_variable = te_pa_ps_ai_aerosol_injection } value = var:te_pa_ps_ai_aerosol_injection } min = -1 max = 1 }
+
 # Coal and oil production over consumption for this country's market.
 gw_ai_market_fossil_output_ratio = {
 	value = 0
@@ -228,6 +246,7 @@ gw_ai_will_climate_adaptation = {
 	add = { value = gw_ai_sig_wealth multiply = -10 }
 	add = { value = gw_ai_sig_fossil multiply = 0 }
 	add = { value = gw_ai_sig_dislocation multiply = 15 }
+	add = { value = gw_ai_sig_actors_climate_adaptation multiply = 10 }
 }
 
 gw_ai_will_reforestation = {
@@ -238,6 +257,7 @@ gw_ai_will_reforestation = {
 	add = { value = gw_ai_sig_wealth multiply = -5 }
 	add = { value = gw_ai_sig_fossil multiply = 0 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_reforestation multiply = 10 }
 }
 
 gw_ai_will_renewable_investment = {
@@ -248,6 +268,7 @@ gw_ai_will_renewable_investment = {
 	add = { value = gw_ai_sig_wealth multiply = 10 }
 	add = { value = gw_ai_sig_fossil multiply = -10 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_renewable_investment multiply = 10 }
 }
 
 gw_ai_will_public_transit = {
@@ -258,6 +279,7 @@ gw_ai_will_public_transit = {
 	add = { value = gw_ai_sig_wealth multiply = 5 }
 	add = { value = gw_ai_sig_fossil multiply = -5 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_public_transit multiply = 10 }
 }
 
 gw_ai_will_green_building_codes = {
@@ -268,6 +290,7 @@ gw_ai_will_green_building_codes = {
 	add = { value = gw_ai_sig_wealth multiply = 10 }
 	add = { value = gw_ai_sig_fossil multiply = 0 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_green_building_codes multiply = 10 }
 }
 
 gw_ai_will_emission_standards = {
@@ -278,6 +301,7 @@ gw_ai_will_emission_standards = {
 	add = { value = gw_ai_sig_wealth multiply = 10 }
 	add = { value = gw_ai_sig_fossil multiply = -5 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_emission_standards multiply = 10 }
 }
 
 gw_ai_will_carbon_tax = {
@@ -288,6 +312,7 @@ gw_ai_will_carbon_tax = {
 	add = { value = gw_ai_sig_wealth multiply = 10 }
 	add = { value = gw_ai_sig_fossil multiply = -20 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_carbon_tax multiply = 10 }
 }
 
 gw_ai_will_fossil_fuel_divestment = {
@@ -298,6 +323,7 @@ gw_ai_will_fossil_fuel_divestment = {
 	add = { value = gw_ai_sig_wealth multiply = 10 }
 	add = { value = gw_ai_sig_fossil multiply = -25 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_fossil_fuel_divestment multiply = 10 }
 }
 
 # ----------------------------------------------------------------------------
@@ -305,7 +331,7 @@ gw_ai_will_fossil_fuel_divestment = {
 # margin is derived from it, so the two can never drift apart
 # (test_gw_ai_policy_table.py checks the pairing).
 #
-# What the thresholds mean for a country whose six signals are all 0 -- no
+# What the thresholds mean for a country whose seven signals are all 0 -- no
 # laissez-faire, no industrialists or environmentalists in government, no
 # movement, average wealth, no fuel exports, no dislocation -- where every
 # policy's will is the shared core:
@@ -754,6 +780,7 @@ gw_ai_will_carbon_removal = {
 	add = { value = gw_ai_sig_wealth multiply = 10 }
 	add = { value = gw_ai_sig_fossil multiply = 0 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_carbon_removal multiply = 10 }
 }
 
 gw_ai_adopt_margin_carbon_removal = {
@@ -774,6 +801,7 @@ gw_ai_will_fossil_fuel_tariffs = {
 	add = { value = gw_ai_sig_wealth multiply = 5 }
 	add = { value = gw_ai_sig_fossil multiply = -20 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_fossil_fuel_tariffs multiply = 10 }
 }
 
 gw_ai_adopt_margin_fossil_fuel_tariffs = {
@@ -795,6 +823,7 @@ gw_ai_will_aerosol_injection = {
 	add = { value = gw_ai_sig_wealth multiply = 5 }
 	add = { value = gw_ai_sig_fossil multiply = 10 }
 	add = { value = gw_ai_sig_dislocation multiply = 0 }
+	add = { value = gw_ai_sig_actors_aerosol_injection multiply = 10 }
 }
 
 # A last resort, and once started hard to stop: the will reads the warming

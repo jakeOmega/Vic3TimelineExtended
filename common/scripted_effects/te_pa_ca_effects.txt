@@ -408,6 +408,8 @@ te_pa_ca_quarter = {
 				has_variable = te_pa_init
 			}
 			te_pa_ca_quarter_one = yes
+			# The policy-stance table's sums for the AI (te_pa_quarter's te_pa_gen_ps_ai_start and _end).
+			te_pa_gen_ps_ai_add = yes
 		}
 	}
 }
