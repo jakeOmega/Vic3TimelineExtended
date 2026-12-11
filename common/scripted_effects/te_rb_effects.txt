@@ -127,6 +127,7 @@ te_rb_refresh = {
 	set_variable = { name = te_rb_ease value = te_rb_ease_now }
 	te_rb_prune = yes
 	te_rb_profile_all = yes
+	te_rb_pm_states = yes
 	te_rb_rel_list = yes
 	te_rb_div_store = yes
 	te_rb_each = { DO = te_rb_repin }
@@ -154,6 +155,7 @@ te_rb_refresh = {
 	te_rb_politics_nat = yes
 	te_rb_each = { DO = te_rb_politics }
 	te_rb_name_all = yes
+	te_rb_each = { DO = te_rb_pm_bloc }
 	te_rb_each = { DO = te_rb_store }
 	te_rb_self_checks = yes
 }
@@ -1407,6 +1409,72 @@ te_rb_store = {
 }
 
 # ---------------------------------------------------------------------------
+# Public money (2026-12-11, step 1 of the agreed spending design; values te_rb_hold_values.txt § Public money)
+# ---------------------------------------------------------------------------
+
+# Country scope, the refresh after the profile: each state's public stock (te_rb_pm_pub), its stock and government-
+# owned levels as of this refresh (te_rb_pm_last), their growth since the last (te_rb_pm_grow, 0 at a state's first
+# refresh or after it changes hands) and its recent construction (te_rb_pm_rec: te_rb_pm_decay of the last refresh's
+# plus this growth, never below 0); and the country's sums of the stock and of recent construction.
+te_rb_pm_states = {
+	set_variable = { name = te_rb_pm_pub_tot value = 0 }
+	set_variable = { name = te_rb_pm_rec_tot value = 0 }
+	every_scope_state = {
+		set_local_variable = { name = te_rb_pm_p value = te_rb_pm_pub_value }
+		set_local_variable = { name = te_rb_pm_now value = { value = local_var:te_rb_pm_p add = te_rb_pm_own_value } }
+		set_local_variable = { name = te_rb_pm_g value = 0 }
+		if = {
+			limit = { has_variable = te_rb_pm_last }
+			set_local_variable = { name = te_rb_pm_g value = { value = local_var:te_rb_pm_now subtract = var:te_rb_pm_last } }
+		}
+		set_variable = { name = te_rb_pm_pub value = local_var:te_rb_pm_p }
+		set_variable = { name = te_rb_pm_last value = local_var:te_rb_pm_now }
+		set_variable = { name = te_rb_pm_grow value = local_var:te_rb_pm_g }
+		if = {
+			limit = { NOT = { has_variable = te_rb_pm_rec } }
+			set_variable = { name = te_rb_pm_rec value = 0 }
+		}
+		set_variable = { name = te_rb_pm_rec value = { value = var:te_rb_pm_rec multiply = te_rb_pm_decay add = local_var:te_rb_pm_g } }
+		if = {
+			limit = { var:te_rb_pm_rec < 0 }
+			set_variable = { name = te_rb_pm_rec value = 0 }
+		}
+		set_local_variable = { name = te_rb_pm_r value = var:te_rb_pm_rec }
+		scope:te_rb_home = {
+			change_variable = { name = te_rb_pm_pub_tot add = local_var:te_rb_pm_p }
+			change_variable = { name = te_rb_pm_rec_tot add = local_var:te_rb_pm_r }
+		}
+	}
+}
+
+# Country scope: bloc N's sums of its members' stock and recent construction, then what it pays in (te_rb_pm_c),
+# what comes back (te_rb_pm_s, from its stock share te_rb_pm_ss and recent share te_rb_pm_rs) and their ratio
+# (te_rb_pm_r), and whether it is too small to count (te_rb_pm_small).
+te_rb_pm_bloc = {
+	set_local_variable = { name = te_rb_pm_a_p value = 0 }
+	set_local_variable = { name = te_rb_pm_a_r value = 0 }
+	every_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		change_local_variable = { name = te_rb_pm_a_p add = var:te_rb_pm_pub }
+		change_local_variable = { name = te_rb_pm_a_r add = var:te_rb_pm_rec }
+	}
+	var:te_rb_b$N$ = {
+		set_variable = { name = te_rb_pm_pub_sum value = local_var:te_rb_pm_a_p }
+		set_variable = { name = te_rb_pm_rec_sum value = local_var:te_rb_pm_a_r }
+		set_variable = { name = te_rb_pm_c value = te_rb_pm_c_value }
+		set_variable = { name = te_rb_pm_ss value = te_rb_pm_stock_share }
+		set_variable = { name = te_rb_pm_rs value = te_rb_pm_rec_share }
+		set_variable = { name = te_rb_pm_s value = te_rb_pm_s_value }
+		set_variable = { name = te_rb_pm_r value = te_rb_pm_r_value }
+		set_variable = { name = te_rb_pm_small value = 0 }
+		if = {
+			limit = { te_rb_pm_c_value < te_rb_pm_min_share }
+			set_variable = { name = te_rb_pm_small value = 1 }
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------
 # Slice b: Regional Diversity, the unitary drag and the federal relief
 # ---------------------------------------------------------------------------
 
@@ -2485,6 +2553,15 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_cmp TO = te_pa_r_rb_cmp }
 	# slice c3c: a permanent fiscal settlement
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fc_perm TO = te_pa_r_rb_fc_perm }
+	# 2026-12-11: public money (te_rb_pm_bloc), the page's Public Money card
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_c TO = te_pa_r_rb_pm_c }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_s TO = te_pa_r_rb_pm_s }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_ss TO = te_pa_r_rb_pm_ss }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_rs TO = te_pa_r_rb_pm_rs }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_r TO = te_pa_r_rb_pm_r }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_small TO = te_pa_r_rb_pm_small }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_pub_sum TO = te_pa_r_rb_pm_pub }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_pm_rec_sum TO = te_pa_r_rb_pm_rec }
 	# 2026-12-11: what it does to its country (te_rb_fx_read), the "What It Does to Us" card
 	scope:te_pa_sync_firm = { te_rb_fx_read = yes }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_tax TO = te_pa_r_rb_fx_tax }
@@ -3168,6 +3245,11 @@ te_rb_state_clear = {
 	te_pa_drop = { VAR = te_rb_ar_3 }
 	te_pa_drop = { VAR = te_rb_ar_4 }
 	te_pa_drop = { VAR = te_rb_ar_5 }
+	# public money: a state that changes hands starts its count again (no conquest reads as construction)
+	te_pa_drop = { VAR = te_rb_pm_pub }
+	te_pa_drop = { VAR = te_rb_pm_last }
+	te_pa_drop = { VAR = te_rb_pm_grow }
+	te_pa_drop = { VAR = te_rb_pm_rec }
 }
 
 # ---------------------------------------------------------------------------

@@ -6222,9 +6222,24 @@ which reads class shares from building levels; the census may read the states di
       modifiers the country carries.
 1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
       half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
-1138. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
+
+### A regional bloc's public money (items 1138 to 1140; 2026-12-11)
+
+1138. **The card.** A bloc's page shows Public Money after What It Does to Us: Pays in, Gets back and the ratio. In the
+      1836 USA the bloc seated in New York reads above 1 and the bloc seated in Ohio below 1 (the offline 1836 figures:
+      about 1.4 and 0.5). The shares across the country's blocs add up to 100% or less (unincorporated states outside
+      any bloc hold the rest). `error.log` names no `te_pa_ca_rb_pm` key.
+1139. **Recent building.** Build a University in one of a bloc's states; at its country's next yearly refresh Gets
+      back's hover shows that bloc's recent building share up and the others' down. Annex a state: it adds no recent
+      building to its new bloc.
+1140. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
+      spending a week, matching the Budget panel's State tab for that state.
+
+### The global warming hooks (items 1141 and 1142; 2026-12-11)
+
+1141. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
       Movement organization's militancy hover shows a Global warming row of 6 a degree from 0.5 °C (at most 24); no
       other organization shows it.
-1139. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
+1142. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
       country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
       outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.

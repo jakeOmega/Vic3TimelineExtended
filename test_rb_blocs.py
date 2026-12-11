@@ -120,10 +120,10 @@ class EntryTest(unittest.TestCase):
             step = do or call
             if not order or order[-1] != step:
                 order.append(step)
-        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
+        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_pm_states", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
                                  "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
                                  "te_rb_seed_historic", "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
-                                 "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_name_all", "te_rb_store",
+                                 "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_name_all", "te_rb_pm_bloc", "te_rb_store",
                                  "te_rb_self_checks"])
 
 
