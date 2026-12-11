@@ -74,7 +74,7 @@ CAPPED = {"te_dg_wc": "100", "te_demog_wc_target": "100", "te_homeland_project_p
 # The design (PR body, gui/state-tiles): each column opens with its always-shown tile, then the conditional ones.
 LEFT = ["TE_STATE_ARABLE_TT", "TE_STATE_WEALTH_TT", "TE_STATE_SEABED_TT", "TE_STATE_SEABED_BASIN_TT",
         "TE_STATE_SOLAR_TT", "TE_STATE_ANTIMATTER_TT", "TE_STATE_UN_MISSION_TT"]
-RIGHT = ["TE_STATE_CLIMATE_TT", "TE_STATE_CROWDING_TT", "TE_STATE_GRID_TT", "TE_STATE_HOMELAND_TT"]
+RIGHT = ["TE_STATE_CLIMATE_TT", "TE_STATE_CROWDING_TT", "TE_STATE_GRID_TT", "TE_STATE_HOMELAND_TT", "TE_STATE_RB_TT"]
 
 ROW_TYPES = {  # type: (label, value), each cell's width
     "te_state_tile_row": (92, 74),
@@ -82,7 +82,8 @@ ROW_TYPES = {  # type: (label, value), each cell's width
     "te_state_tile_culture_row": (115, 51),
     "te_state_vanilla_tile_row": (84, 72),
 }
-TILE_BODIES = ("te_state_climate_tile", "te_state_wealth_tile", "te_state_homeland_tracks", "te_state_homeland_project")
+TILE_BODIES = ("te_state_climate_tile", "te_state_wealth_tile", "te_state_homeland_tracks", "te_state_homeland_project",
+               "te_state_rb_tile")
 
 
 def strip_comments(text):
