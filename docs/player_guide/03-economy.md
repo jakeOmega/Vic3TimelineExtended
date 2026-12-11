@@ -818,6 +818,15 @@ A secret holding is not listed. The lines are brought up to date each quarter.
 What the card lists, a foundation, a company town, a concession, a trading post
 or an organization's local, is left out of the state's modifier icons.
 
+The Year in Brief, above the Ledger, sums up the last year each January: how
+many attacks and sabotage, attempts on a life, street fights, strikes, boycotts,
+tax refusals and parallel administrations the country's actors began, the
+treasury robbed, the money they spent on campaigns, patronage and movements,
+and how often a region refused national law. Each line names the actor that did
+the most of it and how much, and counts apart what was done by authors still
+unknown. The tax line adds an estimate of the revenue lost to tax refusals,
+parallel administrations and attacks on tax offices.
+
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
 reaching Market Power 40, a firm founded or dissolved, a change of
@@ -2075,9 +2084,24 @@ A network operates in up to five of your states, those with the most people,
 towns and unemployment, and is named after its seat and what it lives off: a
 Smuggling Ring where tariffs and coasts lead, a Syndicate where cities and
 unemployment do, a Cartel where bans do. Its page shows why it exists,
-each term on hover, and where it operates. For now a network only forms and
-shows; it does nothing to your country yet. The lasting cures are structural:
+each term on hover, and where it operates. The lasting cures are structural:
 lift a ban, lower high tariffs, or invest in policing and the courts.
+
+A network spends its income on four holdings, each up to a ceiling that
+Opportunity raises and Enforcement lowers. Rackets cut tax capacity in the
+states it works by up to 10%. A Smuggling Pipeline lowers the import tariff in
+its coastal states by up to 15 points. Enforcers appear only once it is armed.
+Bought Officials stay hidden: you see them only as Unexplained Leakage, up to 5%
+less bureaucracy, and they grow faster under Local Police or Private Policing.
+The State Card lists its rackets in each state as Unlocated.
+
+Its **Heat**, from 0 to 100, is how much violence it uses. Heat rises with
+Enforcers, Militarized Police, punishing criminal justice and turf wars when its
+Standing is low, and it makes turmoil hit harder in its states. A network starts
+as a Loose Ring, grows Organized as its holdings and Standing grow, and arms
+itself only when it is strong and its Heat is high. Each year it picks an aim:
+expanding its market, capturing enforcement, extortion, or lying low when Heat
+runs high.
 
 ## Tariffs for all goods at once
 

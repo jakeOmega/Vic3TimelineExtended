@@ -1651,7 +1651,7 @@ types te_state_panel_widget_types
 				icon = {
 					size = { 26 26 }
 					parentanchor = center
-					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ) ) ) )]"
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)10' ) ) ) ) ) )]"
 					texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				}
 				### An organization's local (9): the organization's chip, as on
@@ -1661,6 +1661,14 @@ types te_state_panel_widget_types
 					parentanchor = center
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' )]"
 					texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+				}
+				### A criminal network's rackets (10): the cell's chip, as for
+				### an Unlocated holding.
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)10' )]"
+					texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
 				}
 			}
 			widget = {

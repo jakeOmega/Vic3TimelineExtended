@@ -33,6 +33,8 @@
 # yearly refresh, staggered by the country's first month in the system (1 to 12 months away, as a turn's). The first
 # refresh waits, a month at a time, for the census's counts (te_crim_inputs_ready), as the blocs' does.
 te_crim_country_month = {
+	# step 2: the Bought Officials' country modifier, its one refresh site
+	te_crim_mods_refresh = yes
 	if = {
 		limit = {
 			OR = {
@@ -149,6 +151,7 @@ te_crim_inputs = {
 		te_pa_drop = { VAR = te_crim_so }
 		te_pa_drop = { VAR = te_crim_pick }
 		te_pa_drop = { VAR = te_crim_in }
+		te_pa_drop = { VAR = te_crim_rk_f }
 		if = {
 			limit = { is_incorporated = yes }
 			set_local_variable = { name = te_crim_sp value = te_rb_people }
@@ -259,6 +262,9 @@ te_crim_make = {
 		scope:te_pa_ca_new = {
 			set_variable = { name = te_crim_since value = scope:te_crim_home.var:te_crim_yr }
 			set_variable = { name = te_crim_new value = 1 }
+			# step 2: it starts a Loose Ring, cool, with no aim until its first turn
+			set_variable = { name = te_crim_stage value = 1 }
+			set_variable = { name = te_crim_heat value = 0 }
 		}
 	}
 }
@@ -276,7 +282,10 @@ te_crim_end = {
 		te_pa_ledger_firm = { VERB = 861 }
 	}
 	scope:te_crim_end_home ?= {
-		every_scope_state = { te_pa_drop = { VAR = te_crim_in } }
+		every_scope_state = {
+			te_pa_drop = { VAR = te_crim_in }
+			te_pa_drop = { VAR = te_crim_rk_f }
+		}
 		if = {
 			limit = { var:te_crim_net_actor ?= scope:te_crim_gone }
 			remove_variable = te_crim_net_actor
@@ -351,6 +360,8 @@ te_crim_pick_one = {
 	scope:te_crim_next ?= {
 		set_variable = { name = te_crim_pick value = 1 }
 		set_variable = { name = te_crim_in value = 1 }
+		# step 2: its rackets' share of the network's, by what it offers against the best state (te_crim_cut's 0.25 to 1)
+		set_variable = { name = te_crim_rk_f value = { value = var:te_crim_so divide = scope:te_crim_best.var:te_crim_so min = 0 max = 1 } }
 		set_local_variable = { name = te_crim_sg value = gdp }
 		prev = {
 			add_to_variable_list = { name = te_crim_states target = scope:te_crim_next }
@@ -465,10 +476,72 @@ te_crim_ca_row_copy = {
 		te_crim_row_term = { FROM = te_crim_e_courts TO = te_pa_r_crim_e_courts }
 		te_crim_row_term = { FROM = te_crim_e_institution TO = te_pa_r_crim_e_institution }
 	}
+	# step 2: its stage and capacity, Heat and its target's terms, its aim and the aims' scores
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_stage TO = te_pa_r_crim_stage }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_cap TO = te_pa_r_crim_cap }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_cap_hold TO = te_pa_r_crim_cap_hold }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_cap_stand TO = te_pa_r_crim_cap_stand }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_heat TO = te_pa_r_crim_heat }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_target TO = te_pa_r_crim_ht_target }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_cen TO = te_pa_r_crim_ht_cen }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_police TO = te_pa_r_crim_ht_police }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_justice TO = te_pa_r_crim_ht_justice }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_turf TO = te_pa_r_crim_ht_turf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_armed TO = te_pa_r_crim_ht_armed }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_low TO = te_pa_r_crim_ht_low }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_aim TO = te_pa_r_crim_aim }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_as1 TO = te_pa_r_crim_as1 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_as2 TO = te_pa_r_crim_as2 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_as3 TO = te_pa_r_crim_as3 }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_as4 TO = te_pa_r_crim_as4 }
+	# its holdings, each with its ceiling, trend, status and ceiling terms (Bought Officials only once exposed)
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_crk TO = te_pa_r_crk }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_crk_ceil TO = te_pa_r_crk_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_crk_dy TO = te_pa_r_crk_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_crk_st TO = te_pa_r_crk_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_base TO = te_pa_r_ct_crk_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_opp TO = te_pa_r_ct_crk_opp }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_enf TO = te_pa_r_ct_crk_enf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl TO = te_pa_r_cpl }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_ceil TO = te_pa_r_cpl_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_dy TO = te_pa_r_cpl_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_st TO = te_pa_r_cpl_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_base TO = te_pa_r_ct_cpl_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_opp TO = te_pa_r_ct_cpl_opp }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_enf TO = te_pa_r_ct_cpl_enf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen TO = te_pa_r_cen }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_ceil TO = te_pa_r_cen_ceil }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_dy TO = te_pa_r_cen_dy }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_st TO = te_pa_r_cen_st }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_base TO = te_pa_r_ct_cen_base }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_stage TO = te_pa_r_ct_cen_stage }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_enf TO = te_pa_r_ct_cen_enf }
+	if = {
+		limit = { scope:te_pa_sync_firm = { var:te_crim_cbo_known ?= 1 } }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo TO = te_pa_r_cbo }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo_ceil TO = te_pa_r_cbo_ceil }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo_dy TO = te_pa_r_cbo_dy }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo_st TO = te_pa_r_cbo_st }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_base TO = te_pa_r_ct_cbo_base }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_law TO = te_pa_r_ct_cbo_law }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_enf TO = te_pa_r_ct_cbo_enf }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_cbo }
+		te_pa_drop = { VAR = te_pa_r_cbo_ceil }
+		te_pa_drop = { VAR = te_pa_r_cbo_dy }
+		te_pa_drop = { VAR = te_pa_r_cbo_st }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_base }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_law }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_enf }
+	}
 	# the rule's constants, for the page's tooltip (a container's text may not read the player)
 	set_variable = { name = te_pa_r_crim_form_at value = te_crim_form_at }
 	set_variable = { name = te_pa_r_crim_form_checks value = te_crim_form_checks }
 	set_variable = { name = te_pa_r_crim_end_checks value = te_crim_end_checks }
+	set_variable = { name = te_pa_r_crim_cap_org value = te_crim_cap_org }
+	set_variable = { name = te_pa_r_crim_cap_arm value = te_crim_cap_arm }
+	set_variable = { name = te_pa_r_crim_heat_arm value = te_crim_heat_arm }
 }
 
 # Row scope: one of its country's stored terms (scope:te_crim_row_home), 0 where unset.
@@ -489,6 +562,7 @@ te_crim_row_term = {
 # State scope: it is worked by no network of its old owner; its new owner's next refresh reads it.
 te_crim_state_clear = {
 	te_pa_drop = { VAR = te_crim_in }
+	te_pa_drop = { VAR = te_crim_rk_f }
 	te_pa_drop = { VAR = te_crim_so }
 	te_pa_drop = { VAR = te_crim_pick }
 }
@@ -525,4 +599,268 @@ te_crim_self_checks = {
 		set_global_variable = te_crim_sc_terms_done
 		debug_log = "TE_SELF_CHECK OK crim_terms country=[THIS.GetCountry.GetTagName] opp=[THIS.GetCountry.MakeScope.Var('te_crim_opp').GetValue|1] (trade [THIS.GetCountry.MakeScope.Var('te_crim_o_trade').GetValue|1] ban [THIS.GetCountry.MakeScope.Var('te_crim_o_ban').GetValue|1] un [THIS.GetCountry.MakeScope.Var('te_crim_o_un').GetValue|1] urb [THIS.GetCountry.MakeScope.Var('te_crim_o_urb').GetValue|1] unemp [THIS.GetCountry.MakeScope.Var('te_crim_o_unemp').GetValue|1] coast [THIS.GetCountry.MakeScope.Var('te_crim_o_coast').GetValue|1] mr [THIS.GetCountry.MakeScope.Var('te_crim_o_mr').GetValue|1]) enf=[THIS.GetCountry.MakeScope.Var('te_crim_enf').GetValue|1] (police [THIS.GetCountry.MakeScope.Var('te_crim_e_police').GetValue|1] security [THIS.GetCountry.MakeScope.Var('te_crim_e_security').GetValue|1] courts [THIS.GetCountry.MakeScope.Var('te_crim_e_courts').GetValue|1] institution [THIS.GetCountry.MakeScope.Var('te_crim_e_institution').GetValue|1]) net=[THIS.GetCountry.MakeScope.Var('te_crim_net').GetValue|1] (the terms read: urban share [THIS.GetCountry.MakeScope.Var('te_crim_urb').GetValue|2]) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Step 2: holdings, Heat, the stage ladder and aims
+# ---------------------------------------------------------------------------
+# Ledger 864 grows Organized, 865 arms itself, 866 falls back to a loose ring, 867 lays down its guns; 868 to 871 its
+# new aim (867 + the aim: 1 Expand the Market, 2 Capture Enforcement, 3 Extort and Infiltrate, 4 Lay Low).
+# Fields (network): te_crim_stage (1-3), te_crim_cap with te_crim_cap_hold and te_crim_cap_stand, te_crim_heat with
+# its target's terms te_crim_ht_cen, _police, _justice, _turf, _armed, _low; te_crim_aim with the scores
+# te_crim_as1..4; the holdings te_pa_crk, te_pa_cpl, te_pa_cen, te_pa_cbo with the strength module's figures.
+
+# Container actor scope, a network, te_pa_ca_turn's mark (scope:te_pa_home its country): Heat moves toward its target,
+# then the stage ladder reads capacity and Heat, then the aim.
+te_crim_turn = {
+	te_crim_heat_write = yes
+	te_crim_stage_check = yes
+	te_crim_aim_pick = yes
+}
+
+# Network scope: Heat's terms (for the hover) and its next reading.
+te_crim_heat_write = {
+	set_variable = { name = te_crim_ht_cen value = te_crim_ht_cen_value }
+	set_variable = { name = te_crim_ht_police value = te_crim_ht_police_value }
+	set_variable = { name = te_crim_ht_justice value = te_crim_ht_justice_value }
+	set_variable = { name = te_crim_ht_turf value = te_crim_ht_turf_value }
+	set_variable = { name = te_crim_ht_armed value = te_crim_ht_armed_value }
+	set_variable = { name = te_crim_ht_low value = te_crim_ht_low_value }
+	set_variable = { name = te_crim_ht_target value = te_crim_heat_target }
+	set_variable = { name = te_crim_heat value = te_crim_heat_next }
+}
+
+# Network scope: capacity and its terms, then the stage (864 to 867 when it moves, written after the move).
+te_crim_stage_check = {
+	set_variable = { name = te_crim_cap_hold value = te_crim_cap_hold_value }
+	set_variable = { name = te_crim_cap_stand value = te_crim_cap_stand_value }
+	set_variable = { name = te_crim_cap value = te_crim_cap_value }
+	set_local_variable = { name = te_crim_was value = te_crim_v_stage }
+	set_variable = { name = te_crim_stage value = te_crim_stage_now }
+	if = {
+		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+		if = {
+			limit = {
+				local_var:te_crim_was < 2
+				var:te_crim_stage = 2
+			}
+			te_pa_ledger_firm = { VERB = 864 }
+		}
+		else_if = {
+			limit = { var:te_crim_stage = 3 }
+			if = {
+				limit = { local_var:te_crim_was < 3 }
+				te_pa_ledger_firm = { VERB = 865 }
+			}
+		}
+		else_if = {
+			limit = {
+				local_var:te_crim_was = 2
+				var:te_crim_stage = 1
+			}
+			te_pa_ledger_firm = { VERB = 866 }
+		}
+		else_if = {
+			limit = {
+				local_var:te_crim_was = 3
+				var:te_crim_stage = 2
+			}
+			te_pa_ledger_firm = { VERB = 867 }
+		}
+	}
+}
+
+# Network scope: each aim's score (te_crim_aim_s1..4, the held one's with its bonus), the highest taken; a change
+# from a held aim writes 867 + the aim.
+te_crim_aim_pick = {
+	set_variable = { name = te_crim_as1 value = te_crim_aim_s1 }
+	set_variable = { name = te_crim_as2 value = te_crim_aim_s2 }
+	set_variable = { name = te_crim_as3 value = te_crim_aim_s3 }
+	set_variable = { name = te_crim_as4 value = te_crim_aim_s4 }
+	set_local_variable = { name = te_crim_ab value = var:te_crim_as1 }
+	set_local_variable = { name = te_crim_ac value = 1 }
+	te_crim_aim_try = { K = 2 }
+	te_crim_aim_try = { K = 3 }
+	te_crim_aim_try = { K = 4 }
+	if = {
+		limit = {
+			has_variable = te_crim_aim
+			NOT = { var:te_crim_aim = local_var:te_crim_ac }
+		}
+		set_variable = { name = te_crim_aim value = local_var:te_crim_ac }
+		if = {
+			limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+			if = {
+				limit = { var:te_crim_aim = 1 }
+				te_pa_ledger_firm = { VERB = 868 }
+			}
+			else_if = {
+				limit = { var:te_crim_aim = 2 }
+				te_pa_ledger_firm = { VERB = 869 }
+			}
+			else_if = {
+				limit = { var:te_crim_aim = 3 }
+				te_pa_ledger_firm = { VERB = 870 }
+			}
+			else = {
+				te_pa_ledger_firm = { VERB = 871 }
+			}
+		}
+	}
+	else = {
+		set_variable = { name = te_crim_aim value = local_var:te_crim_ac }
+	}
+}
+te_crim_aim_try = {
+	if = {
+		limit = { var:te_crim_as$K$ > local_var:te_crim_ab }
+		set_local_variable = { name = te_crim_ab value = var:te_crim_as$K$ }
+		set_local_variable = { name = te_crim_ac value = $K$ }
+	}
+}
+
+# Container actor scope, a network, te_pa_ca_quarter_one's mark (scope:te_pa_home its country), after its income: its
+# holdings' steps, then its buying as a bloc's (the reserve, its aim's holding first, each holding's trend).
+te_crim_quarter = {
+	te_pa_strength_quarter_start = yes
+	te_crim_h_quarter = { H = crk FLOOR = te_crim_h_floor }
+	te_crim_h_quarter = { H = cpl FLOOR = te_crim_h_seed }
+	te_crim_h_quarter = { H = cen FLOOR = te_crim_h_seed }
+	te_crim_h_quarter = { H = cbo FLOOR = te_crim_h_seed }
+	set_variable = { name = te_pa_st_reserve value = te_crim_reserve_value }
+	te_crim_buy = { N = te_pa_buy_points_quarter }
+	te_pa_strength_trend = { H = crk }
+	te_pa_strength_trend = { H = cpl }
+	te_pa_strength_trend = { H = cen }
+	te_pa_strength_trend = { H = cbo }
+}
+
+# Network scope: holding H's quarter, as a bloc's (te_rb_h_quarter). While its ceiling is above 0 it is held at FLOOR
+# at least (the Rackets at te_crim_h_floor, the rest at te_crim_h_seed, the point the strength module's buying needs
+# to start from) and takes the strength module's step; once its ceiling is 0 (the Enforcers below the Armed stage) it
+# wears down and ends.
+te_crim_h_quarter = {
+	if = {
+		limit = { te_pa_$H$_ceiling_value > 0 }
+		if = {
+			limit = { te_pa_v_$H$ < $FLOOR$ }
+			set_variable = { name = te_pa_$H$ value = $FLOOR$ }
+		}
+		te_pa_strength_step = { H = $H$ }
+		if = {
+			limit = { te_pa_v_$H$ < $FLOOR$ }
+			set_variable = { name = te_pa_$H$ value = $FLOOR$ }
+		}
+	}
+	else_if = {
+		limit = { te_pa_v_$H$ > 0 }
+		te_pa_strength_step = { H = $H$ }
+		if = {
+			limit = { te_pa_v_$H$ <= 0.5 }
+			te_pa_drop = { VAR = te_pa_$H$ }
+			te_pa_strength_drop_figures = { H = $H$ }
+		}
+	}
+}
+
+# Network scope, te_crim_quarter (N points a holding at most): its aim's holding first (Expand the Market its
+# Pipeline, Capture Enforcement its Bought Officials, Extort and Infiltrate its Rackets; Lay Low buys no Enforcers),
+# then Rackets, Bought Officials, the Pipeline and the Enforcers.
+te_crim_buy = {
+	if = {
+		limit = { var:te_crim_aim ?= 1 }
+		te_pa_strength_buy = { H = cpl N = $N$ }
+	}
+	else_if = {
+		limit = { var:te_crim_aim ?= 2 }
+		te_pa_strength_buy = { H = cbo N = $N$ }
+	}
+	te_pa_strength_buy = { H = crk N = $N$ }
+	te_pa_strength_buy = { H = cbo N = $N$ }
+	te_pa_strength_buy = { H = cpl N = $N$ }
+	if = {
+		limit = { NOT = { var:te_crim_aim ?= 4 } }
+		te_pa_strength_buy = { H = cen N = $N$ }
+	}
+}
+
+# Each holding's ceiling terms, in the hover's order (te_pa_strength_step writes them; te_crim_ca_row_copy copies
+# them).
+te_pa_ct_terms_crk = {
+	te_pa_ct_do_$DO$ = { H = crk T = base }
+	te_pa_ct_do_$DO$ = { H = crk T = opp }
+	te_pa_ct_do_$DO$ = { H = crk T = enf }
+}
+te_pa_ct_terms_cpl = {
+	te_pa_ct_do_$DO$ = { H = cpl T = base }
+	te_pa_ct_do_$DO$ = { H = cpl T = opp }
+	te_pa_ct_do_$DO$ = { H = cpl T = enf }
+}
+te_pa_ct_terms_cen = {
+	te_pa_ct_do_$DO$ = { H = cen T = base }
+	te_pa_ct_do_$DO$ = { H = cen T = stage }
+	te_pa_ct_do_$DO$ = { H = cen T = enf }
+}
+te_pa_ct_terms_cbo = {
+	te_pa_ct_do_$DO$ = { H = cbo T = base }
+	te_pa_ct_do_$DO$ = { H = cbo T = law }
+	te_pa_ct_do_$DO$ = { H = cbo T = enf }
+}
+
+# ---------------------------------------------------------------------------
+# Step 2: the modifiers, each with one refresh site, removed first
+# ---------------------------------------------------------------------------
+
+# State scope, te_pa_state_monthly (ROOT the state, so a multiplier resolves here): a state its owner's network works
+# carries its rackets (te_crim_racket, x te_crim_st_rk_m), its turf war (te_crim_turf, x te_crim_st_turf_m) and, on a
+# coast, its smuggling (te_crim_smuggling, x te_crim_st_pl_m). All off with the rule.
+te_crim_state_pulse = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_racket }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_turf }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_smuggling }
+	te_pa_drop = { VAR = te_crim_rk_m }
+	te_pa_drop = { VAR = te_crim_tf_m }
+	te_pa_drop = { VAR = te_crim_pl_m }
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_crim_in
+		}
+		set_variable = { name = te_crim_rk_m value = te_crim_st_rk_m }
+		set_variable = { name = te_crim_tf_m value = te_crim_st_turf_m }
+		set_variable = { name = te_crim_pl_m value = te_crim_st_pl_m }
+		if = {
+			limit = { var:te_crim_rk_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_racket multiplier = var:te_crim_rk_m }
+		}
+		if = {
+			limit = { var:te_crim_tf_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_turf multiplier = var:te_crim_tf_m }
+		}
+		if = {
+			limit = { var:te_crim_pl_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_smuggling multiplier = var:te_crim_pl_m }
+		}
+	}
+}
+
+# Country scope, te_crim_country_month (monthly while the rule is on): its network's Bought Officials drain the
+# administration (te_crim_leakage, x their strength over 100).
+te_crim_mods_refresh = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
+	te_pa_drop = { VAR = te_crim_lk_m }
+	if = {
+		limit = { var:te_crim_net_actor ?= { te_pa_v_cbo > 0 } }
+		set_variable = { name = te_crim_lk_m value = { value = var:te_crim_net_actor.var:te_pa_cbo divide = 100 } }
+		if = {
+			limit = { var:te_crim_lk_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_leakage multiplier = var:te_crim_lk_m }
+		}
+	}
+}
+
+# Country scope, te_pa_teardown: the country modifier (the states' go at their own pulse with the rule off).
+te_crim_teardown = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
+	te_pa_drop = { VAR = te_crim_lk_m }
 }

@@ -77,6 +77,11 @@
 # (te_pa_l_crim_kind) and its seat (te_pa_l_ca_key):
 #   860  forms (te_crim_store)                 861  dissolves (te_crim_end)
 #   862  becomes a <kind> (te_crim_kind_check) 863  moves its seat to <target> (te_crim_seat_check)
+#   step 2's (te_crim_stage_check, te_crim_aim_pick):
+#   864  grows organized                       865  arms itself
+#   866  falls back to a loose ring            867  lays down its guns
+#   868  turns to expanding its market         869  turns to buying officials
+#   870  turns to extortion                    871  lies low
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),
@@ -88,6 +93,8 @@
 # counts a rewritten line as it counts a new one: it is still a move the firm made.
 te_pa_ledger_add = {
 	save_scope_as = te_pa_l_home
+	# The Year in Brief counts the deeds in its table by their lines (te_pa_brief_effects.txt).
+	te_pa_brief_note = { VERB = $VERB$ KNOWN = $KNOWN$ }
 	# The AI telemetry probe (TEMPORARY, scripts/generators/gen_ai_probe.py): counts the line by its tier while the
 	# probe is armed. Remove this with the probe (docs/testing/ai-probe-runbook.md, Removing it).
 	if = {
@@ -118,51 +125,8 @@ te_pa_ledger_add = {
 					limit = { exists = scope:te_pa_l_actor }
 					set_variable = { name = te_pa_l_actor value = scope:te_pa_l_actor }
 				}
-				# The chassis S3 (§ 7.6): a movement actor's line carries its kind beside its actor, so the tab draws
-				# it with the movement's widgets (te_pa_l_is_ma_value). A firm's line gets no field.
-				if = {
-					limit = { scope:te_pa_l_actor ?= { te_pa_is_ma = yes } }
-					set_variable = { name = te_pa_l_akind value = 2 }
-				}
-				# Phase 1's container host: a container actor's line carries its kind and its type, so the tab draws it
-				# with the container's widgets (te_pa_l_is_ma_value reads -1) and names it after the actor has gone.
-				else_if = {
-					limit = { scope:te_pa_l_actor ?= { te_pa_is_ca = yes } }
-					set_variable = { name = te_pa_l_akind value = 3 }
-					set_variable = { name = te_pa_l_ca_type value = scope:te_pa_l_actor.var:te_pa_ca_type }
-					# the window's focus key (gui/te_pa_ca.gui's contract): its seat as it stood, as its row's te_pa_r_seat
-					if = {
-						limit = { scope:te_pa_l_actor = { has_variable = te_pa_seat } }
-						set_variable = { name = te_pa_l_ca_key value = scope:te_pa_l_actor.var:te_pa_seat }
-					}
-					# Phase 2's Regional Blocs: the anchor the bloc's name reads (te_pa_ca_name), as it stood.
-					if = {
-						limit = { scope:te_pa_l_actor = { has_variable = te_rb_anchor } }
-						set_variable = { name = te_pa_l_rb_anchor value = scope:te_pa_l_actor.var:te_rb_anchor }
-					}
-					# and its name as it stood (te_rb_name_all), where it had one yet
-					if = {
-						limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 } }
-						set_variable = { name = te_pa_l_rb_nm value = scope:te_pa_l_actor.var:te_rb_nm }
-						set_variable = { name = te_pa_l_rb_nm_u value = scope:te_pa_l_actor.var:te_rb_nm_u }
-						set_variable = { name = te_pa_l_rb_nm_b value = scope:te_pa_l_actor.var:te_rb_nm_b }
-						if = {
-							limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_s } }
-							set_variable = { name = te_pa_l_rb_nm_s value = scope:te_pa_l_actor.var:te_rb_nm_s }
-						}
-					}
-					# Phase 3's Criminal Network: the flavor its name reads (te_pa_ca_name), as it stood.
-					if = {
-						limit = { scope:te_pa_l_actor = { has_variable = te_crim_kind } }
-						set_variable = { name = te_pa_l_crim_kind value = scope:te_pa_l_actor.var:te_crim_kind }
-					}
-				}
-				# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its
-				# movement is gone (te_pa_org_ledger_fields).
-				if = {
-					limit = { scope:te_pa_l_actor ?= { has_variable = te_pa_org_name } }
-					te_pa_org_ledger_fields = yes
-				}
+				# who wrote it, as the tab names it (te_pa_ledger_actor_fields, below)
+				te_pa_ledger_actor_fields = yes
 				if = {
 					limit = { exists = scope:te_pa_l_target }
 					set_variable = { name = te_pa_l_target value = scope:te_pa_l_target }
@@ -368,5 +332,56 @@ te_pa_copy_from = {
 	}
 	else = {
 		set_variable = { name = $TO$ value = 0 }
+	}
+}
+
+# Container scope, an entry that names an actor (scope:te_pa_l_actor saved): the fields the tab draws its name from,
+# so it renders after the actor has gone. The ledger's lines (te_pa_ledger_add) and the Year in Brief's leaders
+# (te_pa_brief_effects.txt) both write them, so a brief names an actor exactly as the ledger does.
+te_pa_ledger_actor_fields = {
+	# The chassis S3 (§ 7.6): a movement actor's line carries its kind beside its actor, so the tab draws
+	# it with the movement's widgets (te_pa_l_is_ma_value). A firm's line gets no field.
+	if = {
+		limit = { scope:te_pa_l_actor ?= { te_pa_is_ma = yes } }
+		set_variable = { name = te_pa_l_akind value = 2 }
+	}
+	# Phase 1's container host: a container actor's line carries its kind and its type, so the tab draws it
+	# with the container's widgets (te_pa_l_is_ma_value reads -1) and names it after the actor has gone.
+	else_if = {
+		limit = { scope:te_pa_l_actor ?= { te_pa_is_ca = yes } }
+		set_variable = { name = te_pa_l_akind value = 3 }
+		set_variable = { name = te_pa_l_ca_type value = scope:te_pa_l_actor.var:te_pa_ca_type }
+		# the window's focus key (gui/te_pa_ca.gui's contract): its seat as it stood, as its row's te_pa_r_seat
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_pa_seat } }
+			set_variable = { name = te_pa_l_ca_key value = scope:te_pa_l_actor.var:te_pa_seat }
+		}
+		# Phase 2's Regional Blocs: the anchor the bloc's name reads (te_pa_ca_name), as it stood.
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_rb_anchor } }
+			set_variable = { name = te_pa_l_rb_anchor value = scope:te_pa_l_actor.var:te_rb_anchor }
+		}
+		# and its name as it stood (te_rb_name_all), where it had one yet
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 } }
+			set_variable = { name = te_pa_l_rb_nm value = scope:te_pa_l_actor.var:te_rb_nm }
+			set_variable = { name = te_pa_l_rb_nm_u value = scope:te_pa_l_actor.var:te_rb_nm_u }
+			set_variable = { name = te_pa_l_rb_nm_b value = scope:te_pa_l_actor.var:te_rb_nm_b }
+			if = {
+				limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_s } }
+				set_variable = { name = te_pa_l_rb_nm_s value = scope:te_pa_l_actor.var:te_rb_nm_s }
+			}
+		}
+		# Phase 3's Criminal Network: the flavor its name reads (te_pa_ca_name), as it stood.
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_crim_kind } }
+			set_variable = { name = te_pa_l_crim_kind value = scope:te_pa_l_actor.var:te_crim_kind }
+		}
+	}
+	# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its
+	# movement is gone (te_pa_org_ledger_fields).
+	if = {
+		limit = { scope:te_pa_l_actor ?= { has_variable = te_pa_org_name } }
+		te_pa_org_ledger_fields = yes
 	}
 }
