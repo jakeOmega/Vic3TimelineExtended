@@ -207,14 +207,16 @@ Attack and Sabotage need Dynamite, as the Union's Sabotage does.
 | Sabotage | The left's: a firm's works as the Union's Sabotage, or the state with the most turmoil: infrastructure −20% and construction −10% for a year, scaled as an Attack |
 | Assassinate | As the Union's: tried at a year's turn with a 10% chance, at most once in five years, succeeding at 50% less 5 for each level of Home Affairs and 15 under a secret police law, scaled by the wing's strength. The group or organization names a new leader |
 
-**The March**, once in three years for a Militant paramilitary whose act that
-year was a rally or a street fight:
+**The March**, for a Militant paramilitary whose act that year was a rally or a
+street fight, at most once in six years for each organization. Each march sets
+the country's next no sooner than 10, 15, 20, 25 or 30 years later, drawn at
+random, whichever organization marches:
 
 | Answer | Effect |
 |---|---|
-| Let them march | Its movement +5% attraction for a year; the left's organizations' outrage +5 |
-| Line the route with police | Authority −25 for six months |
-| Forbid the march | Its Favor −5, a point of its Grievance, more repression in its militancy; under Protected Speech, Legitimacy −3 for a year |
+| Let them march | Its movement +10% attraction for two years; the left's organizations' outrage +10 |
+| Line the route with police | Authority −50 for a year |
+| Forbid the march | Its Favor −10, two points of its Grievance, repression +10 in its militancy; under Protected Speech, Legitimacy −5 for two years |
 
 **An attempt on the head of state or the heir.** One in twenty of an Armed
 anarchist, nihilist, dynastic or National organization's assassination attempts
