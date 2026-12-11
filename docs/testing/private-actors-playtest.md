@@ -6436,3 +6436,16 @@ guess.
       type moves at once.
 1194. **The charter keeps its type.** Grant a firm a monopoly charter, then let its main type move: the company keeps
       the monopoly it was granted (the company's panel), and a law that forbids monopolies takes that one.
+
+### The colonial hooks, step 2 (items 1195 to 1197; 2026-12-11)
+
+1195. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
+      Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
+      Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
+      otherwise, and independence organizations against it, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
+1196. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
+      Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
+      Investment at +0.67 at level 1. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
+      and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
+1197. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
+      Garrison stance turns from negative to positive (±1 × level / 3) within a quarter.

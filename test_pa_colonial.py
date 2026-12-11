@@ -161,5 +161,94 @@ class DrainTest(unittest.TestCase):
         self.assertIn("add = te_pa_ce_ind_floor", factor)
 
 
+
+class ProgrammesTest(unittest.TestCase):
+    """Colonial step 2 (the scoping doc's colonial points 2 and 3): the three programmes as standing policy toward
+    the actors. Assimilation and the firms' stances are policy-stance rows scaled by the level; the Garrison's
+    Exposure and the Investment's second Grievance fade act on independence organizations directly."""
+
+    ROWS = {"colonial_investment": "colonial_invest_strength", "colonial_assimilation": "colonial_assim_strength",
+            "colonial_garrison": "colonial_garrison_strength"}
+
+    def rows(self):
+        return {row.id: row for row in cfg.POLICY_STANCES if row.system == "colonial_empire"}
+
+    def test_the_three_rows(self):
+        rows = self.rows()
+        self.assertEqual(set(rows), set(self.ROWS))
+        for rid, scale in self.ROWS.items():
+            self.assertEqual(rows[rid].scale, scale)
+        signs = {rid: {(k, key): w for k, key, w in row.terms} for rid, row in rows.items()}
+        # Investment for, Assimilation neutral (no firm term), Garrison mixed: for under threat, against otherwise
+        self.assertEqual(signs["colonial_investment"], {("flag", "colonial_firm"): 2})
+        self.assertEqual(signs["colonial_assimilation"], {("flag", "independence"): -2})
+        self.assertEqual(signs["colonial_garrison"], {("flag", "colonial_firm_threatened"): 1,
+                                                      ("flag", "colonial_firm_safe"): -1,
+                                                      ("flag", "independence"): -1})
+
+    def test_flags_read_the_side_the_quarter_wrote(self):
+        self.assertIn("var:te_pa_ce_side ?= 1", cfg.PS_FLAGS["independence"][1])
+        self.assertIn("var:te_pa_ce_side ?= 3", cfg.PS_FLAGS["colonial_firm"][1])
+        self.assertIn("te_pa_ce_ind_hid_n", cfg._CE_THREAT)
+        self.assertIn(cfg._CE_THREAT, cfg.PS_FLAGS["colonial_firm_threatened"][1])
+        self.assertIn(f"NOT = {{ {cfg._CE_THREAT} }}", cfg.PS_FLAGS["colonial_firm_safe"][1])
+
+    def test_the_stance_is_scaled_by_the_level(self):
+        values = read("common/script_values/te_pa_gen_values.txt")
+        for rid, scale in self.ROWS.items():
+            text = body("common/script_values/te_pa_gen_values.txt", f"te_pa_gen_ps_{rid}")
+            self.assertIn(f"owner ?= {{ multiply = {scale} }}", text)
+            self.assertIn(f"add = te_pa_gen_ps_s_{rid}", text)
+        self.assertIn("\nte_pa_gen_ps_s_colonial_investment = {", values)
+
+    def test_in_force_needs_the_entry(self):
+        for name in ("te_pa_ce_invest_on", "te_pa_ce_garrison_on", "te_pa_ce_assim_on"):
+            text = body("common/scripted_triggers/te_pa_ce_triggers.txt", name)
+            self.assertIn("has_journal_entry = je_colonial_empire", text)
+            self.assertIn(">= 1", text)
+
+    def test_the_hidden_count(self):
+        start = body(CE, "te_pa_ce_start")
+        self.assertIn("te_pa_ce_ind_hid_acc value = 0", start)
+        add = body(CE, "te_pa_ce_org_add")
+        self.assertIn("limit = { te_pa_v_stage >= 3 }", add)
+        self.assertIn("name = te_pa_ce_ind_hid_n value = var:te_pa_ce_ind_hid_acc", body(CE, "te_pa_ce_end"))
+        self.assertIn("remove_variable = te_pa_ce_ind_hid_n", body(CE, "te_pa_ce_clear"))
+
+    def test_garrison_exposure(self):
+        expose = body("common/script_values/te_pa_osa_values.txt", "te_pa_org_expose_value")
+        self.assertIn("add = te_pa_osa_expose_garrison_term", expose)
+        self.assertLess(expose.index("te_pa_osa_expose_garrison_term"), expose.index("min = 0"))
+        term = body("common/script_values/te_pa_osa_values.txt", "te_pa_osa_expose_garrison_term")
+        self.assertIn("var:te_pa_ce_side ?= 1", term)
+        self.assertIn("te_pa_ce_garrison_on = yes", term)
+        self.assertIn("\nte_pa_ce_garrison_expose = 5\n", read("common/script_values/te_pa_osa_values.txt"))
+
+    def test_investment_fade_at_the_turn(self):
+        turn = body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_turn")
+        self.assertLess(turn.index("te_pa_griev_fade_year = yes"), turn.index("te_pa_ce_turn = yes"))
+        fade = body(CE, "te_pa_ce_turn")
+        self.assertIn("var:te_pa_ce_side ?= 1", fade)
+        self.assertIn("multiply = te_pa_ce_invest_keep", fade)
+        # the full programme nearly doubles the shared 5% fade (0.95 x 0.95: 9.75% a year), so a Grievance of 10 is
+        # about 3.6 after ten years against 6.0 without it
+        full = constant("te_pa_ce_invest_fade")
+        self.assertEqual(full, 0.05)
+        self.assertAlmostEqual(10 * (0.95 * (1 - full)) ** 10, 3.58, places=2)
+
+    def test_both_ends_show_it(self):
+        keys = loc()
+        for prog, rid in (("invest", "colonial_investment"), ("garrison", "colonial_garrison"),
+                          ("assimilation", "colonial_assimilation")):
+            self.assertIn(f"$te_pa_gen_ps_sys_{rid}$", keys[f"je_colonial_empire_tt_{prog}"])
+        self.assertIn("$te_pa_ce_prog_garrison_sys$", keys["je_colonial_empire_tt_garrison"])
+        self.assertIn("$te_pa_ce_prog_invest_sys$", keys["je_colonial_empire_tt_invest"])
+        ind = keys["te_pa_ce_line_ind_tt"]
+        self.assertIn("te_pa_ce_garrison_expose_now", ind)
+        self.assertIn("te_pa_ce_invest_fade_now", ind)
+        self.assertIn("te_pa_ce_garrison_expose", keys["te_pa_osa_expose_tt"])
+        self.assertIn("te_pa_ps_sys_tail_level", keys["te_pa_gen_ps_sys_colonial_garrison"])
+
+
 if __name__ == "__main__":
     unittest.main()

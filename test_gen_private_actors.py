@@ -1803,7 +1803,10 @@ class AuditsTest(unittest.TestCase):
               # The policy-stance table: each POLICY_STANCES row's in-force trigger (te_pa_gen_ps_on_<id>), the climate
               # policies' first, and the Favor values its yearly step reads beside (te_pa_favor_values.txt)
               "common/scripted_triggers/global_warming_triggers.txt",
-              "common/script_values/te_pa_favor_values.txt")
+              "common/script_values/te_pa_favor_values.txt",
+              # and the colonial programmes' rows (colonial step 2): their in-force triggers and the level scale
+              "common/scripted_triggers/te_pa_ce_triggers.txt",
+              "common/script_values/colonial_empire_values.txt")
 
     @classmethod
     def setUpClass(cls):
