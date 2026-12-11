@@ -47,10 +47,11 @@ NAME_TEST = re.compile(r"EqualTo_string\( Alert\.GetName, Localize\( 'alert_(\w+
 # the Colonial Empire's and the seabed's, each a tab of the Timeline Extended window, the Space Race's on a view.
 CLICKS = {
     "te_alert_click_pa_firm": {"te_pa_move_pending", "te_pa_move_due"},
-    # organizations A2b: an organization's petition, pending and due (its row in the tab's Movements section)
+    # organizations A2b: an organization's petition, pending and due, to its page in the window (2026-12-11; the tab
+    # before)
+    "te_alert_click_pa_org": {"te_pa_org_pt_pending", "te_pa_org_pt_due"},
     # organizations B2: an attack on civilians' window (the author's page in the tab)
-    "te_alert_click_pa_tab": {"te_pa_move_abroad", "te_pa_org_armed", "te_pa_org_underground", "te_pa_org_pt_pending",
-                              "te_pa_org_pt_due", "te_pa_org_deed"},
+    "te_alert_click_pa_tab": {"te_pa_move_abroad", "te_pa_org_armed", "te_pa_org_underground", "te_pa_org_deed"},
     "te_alert_click_sr_modules": {"sr_module_queue_empty", "sr_module_stock_full"},
     "te_alert_click_sr_autonomy": {"sr_colony_demand_ahead", "sr_colony_break_ahead"},
     "te_alert_click_sr_fleets": {"sr_earth_fleet_inbound"},
@@ -61,6 +62,7 @@ CLICKS = {
     "te_alert_click_seabed_tab": {"te_seabed_claims_unused"},
 }
 FIRM = "GetPlayer.MakeScope.Var('te_pa_move_firm').GetCompany"
+ORG = "GetPlayer.MakeScope.Var('te_pa_move_org').GetPoliticalMovement"
 
 # The Timeline Extended window's tab each tab click opens, and the keys it sets first: the Space Race frame's views,
 # each as that frame's own button sets it (space_race_widget.gui), and the section it opens if folded.
@@ -362,6 +364,17 @@ class ClickTest(unittest.TestCase):
                 valid = parse_text(PA_ALERTS.read_text(encoding="utf-8-sig"))[name][1]
                 self.assertEqual(dict(items(dict(items(valid))["valid"]))["has_variable"], "te_pa_move_firm")
 
+    def test_the_organization_click_opens_the_window_as_its_rows_arrow_does(self):
+        arrow = own_lines(_type_body(_strip_comments(pa_gui(ROOT)), "te_pa_ma_open_button"), "onclick")
+        expected = [line.replace("PoliticalMovement.", ORG + ".") for line in arrow]
+        got = own_lines(self.bodies["te_alert_click_pa_org"], "onclick")
+        self.assertEqual([re.sub(r"\s", "", x) for x in got], [re.sub(r"\s", "", x) for x in expected])
+        self.assertIn("GetVariableSystem.Set('te_popup','pa_actor')", re.sub(r"\s", "", "".join(got)))
+        for name in CLICKS["te_alert_click_pa_org"]:
+            with self.subTest(alert=name):
+                valid = parse_text(PA_ALERTS.read_text(encoding="utf-8-sig"))[name][1]
+                self.assertEqual(dict(items(dict(items(valid))["valid"]))["has_variable"], "te_pa_move_org")
+
     def test_the_tab_click_opens_the_private_actors_tab(self):
         got = [re.sub(r"\s", "", x) for x in own_lines(self.bodies["te_alert_click_pa_tab"], "onclick")]
         # No Clear('te_popup'): an open popup's click-outside backdrop takes the click first (seen 2026-11-30).
@@ -372,7 +385,7 @@ class ClickTest(unittest.TestCase):
 
     def test_each_tab_click_sets_its_views_then_the_tab_then_the_window(self):
         """As the state view's links open a tab (the tab, then the window), after the keys of the part it lands on."""
-        self.assertEqual(set(TAB_CLICKS) | {"te_alert_click_pa_firm"}, set(CLICKS))
+        self.assertEqual(set(TAB_CLICKS) | {"te_alert_click_pa_firm", "te_alert_click_pa_org"}, set(CLICKS))
         tabs = {tab.key for tab in window_gen.TABS}
         for click, (tab, views) in TAB_CLICKS.items():
             with self.subTest(click=click):

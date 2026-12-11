@@ -6101,3 +6101,20 @@ land (`te_rb_score`): one that none reaches joins none.
       US plains, Siberia) still joins one.
 1108. **Clean refresh.** `error.log` names no `te_rb_` line from the refresh, and `TE_SELF_CHECK OK rb_no_orphans`
       still reads OK (a state with no bloc is slot 0, not an orphan).
+
+### Outstanding petitions shown on the actors' rows (items 1109 to 1111; 2026-12-11)
+
+An organization's petition marks its row, as a firm's always has, and its alert opens its page
+(`te_pa_ma_row`, `te_pa_ma_switch_row`, `te_alert_click_pa_org`; `test_pa_movement_actor.py`,
+`test_alert_clicks.py`).
+
+1109. **The marks.** With an organization's petition under way (`te_pa_move_org` set), the petition icon shows at the
+      right of its row in the tab's Movements section, beside the arrow, and at the right of its name in the
+      Private Actors window's list, each with its hover; no other movement's row has one, and both go the day the
+      petition is answered, early or at its event. `error.log` and `gui.log` hold no line from either.
+1110. **The row still fits.** An organization's row with its petition mark: "In the Uprising" and "Underground" fit the
+      condition's cell (now 116), its chips ("Recognized," the widest) fit their 88 without touching the mark, and
+      the bars sit just left of the firms' bars.
+1111. **The alert opens its page.** Click An Organization's Petition (and its red Falls Due): the Private Actors window
+      opens on that organization's page, which shows the petition and its three answers; the hover's action reads
+      "window on the organization's page". With a popup open the first click only closes it, as for the firms'.
