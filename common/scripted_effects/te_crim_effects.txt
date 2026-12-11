@@ -639,6 +639,8 @@ te_crim_turn = {
 	te_crim_exposure_write = yes
 	te_crim_stage_check = yes
 	te_crim_aim_pick = yes
+	te_crim_verb = yes
+	te_crim_declared = yes
 }
 
 # Network scope: Heat's terms (for the hover) and its next reading.
@@ -931,6 +933,7 @@ te_crim_found_check = {
 		set_variable = { name = te_crim_cbo_known value = 1 }
 		set_variable = { name = te_crim_ex_prog value = 0 }
 		te_pa_ledger_firm = { VERB = 877 }
+		te_crim_ev_fire = { N = 2 }
 	}
 }
 
@@ -1038,11 +1041,13 @@ te_crim_sa_raid = {
 			limit = { te_crim_v_stage >= 3 }
 			set_variable = { name = te_crim_stage value = 2 }
 			te_pa_ledger_firm = { VERB = 867 }
+			te_crim_ev_fire = { N = 1 }
 		}
 		else_if = {
 			limit = { te_crim_v_stage >= 2 }
 			set_variable = { name = te_crim_stage value = 1 }
 			te_pa_ledger_firm = { VERB = 866 }
+			te_crim_ev_fire = { N = 1 }
 		}
 	}
 	if = {
@@ -1133,4 +1138,145 @@ te_crim_act_stage = {
 	set_variable = { name = te_crim_pros_pct value = { value = te_crim_pros_share multiply = 100 } }
 	set_variable = { name = te_crim_raid_pct value = { value = te_crim_raid_share multiply = 100 } }
 	set_variable = { name = te_crim_purge_pct value = { value = 1 subtract = te_crim_purge_keeps multiply = 100 } }
+}
+
+# ---------------------------------------------------------------------------
+# Step 3b: the network's own moves (te_crim_verb_values.txt) and the three rare events (events/te_crim_events.txt)
+# ---------------------------------------------------------------------------
+
+# Network scope, its turn after its aim (scope:te_pa_home its country): the year's verb, by its aim. Contraband Surge
+# (878) needs a Pipeline, Skim Firms (880) its Rackets; Bribe Officials (879) and Money Laundering (881) are spends
+# the state doesn't see (KNOWN 0), and one it can't afford is not made. Nothing before the country's first quarter.
+te_crim_verb = {
+	if = {
+		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+		if = {
+			limit = {
+				var:te_crim_aim ?= 1
+				te_pa_v_cpl > 0
+			}
+			te_pa_income = { AMOUNT = te_crim_surge_amt SRC = other }
+			set_variable = { name = te_pa_cpl value = te_crim_cpl_after_surge }
+			set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_surge_heat max = 100 } }
+			te_pa_ledger_firm = { VERB = 878 }
+		}
+		else_if = {
+			limit = { var:te_crim_aim ?= 2 }
+			te_pa_spend_funds = { AMOUNT = te_crim_bribe_amt USE = secret }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				set_variable = { name = te_pa_cbo value = te_crim_cbo_after_bribe }
+				te_crim_ledger_secret = { VERB = 879 }
+			}
+		}
+		else_if = {
+			limit = {
+				var:te_crim_aim ?= 3
+				te_pa_v_crk > 0
+			}
+			te_crim_skim = yes
+		}
+		else_if = {
+			limit = { var:te_crim_aim ?= 4 }
+			te_pa_spend_funds = { AMOUNT = te_crim_launder_amt USE = secret }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				te_pa_conn_set = { TO = te_crim_conn_after_launder WHY = in }
+				set_variable = { name = te_crim_heat value = { value = te_crim_v_heat subtract = te_crim_launder_heat min = 0 } }
+				te_crim_ledger_secret = { VERB = 881 }
+			}
+		}
+	}
+}
+
+# Network scope: a ledger line the state doesn't see (te_pa_ledger_firm writes KNOWN 1).
+te_crim_ledger_secret = {
+	save_scope_as = te_pa_l_actor
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 0 } }
+}
+
+# Network scope (scope:te_pa_home its country): Skim Firms (880). Each firm of the country with its headquarters in a
+# state the network works pays it te_crim_skim_take of its Funds, as an outlay of its own (other); the network takes
+# the sum as income. No line when no firm paid.
+te_crim_skim = {
+	save_scope_as = te_crim_skimmer
+	set_variable = { name = te_crim_skim_sum value = 0 }
+	scope:te_pa_home = {
+		every_company = {
+			limit = {
+				has_variable = te_pa_init
+				var:te_pa_hq_state ?= {
+					owner ?= scope:te_pa_home
+					has_variable = te_crim_in
+				}
+			}
+			save_scope_as = te_crim_sk_firm
+			te_pa_spend_funds = { AMOUNT = te_crim_skim_take USE = other }
+			if = {
+				limit = { var:te_pa_spent ?= 1 }
+				scope:te_crim_skimmer = {
+					change_variable = { name = te_crim_skim_sum add = scope:te_crim_sk_firm.var:te_pa_spend_amt }
+				}
+			}
+		}
+	}
+	if = {
+		limit = { te_crim_skim_got > 0 }
+		te_pa_income = { AMOUNT = te_crim_skim_got SRC = other }
+		te_pa_ledger_firm = { VERB = 880 }
+	}
+	te_pa_drop = { VAR = te_crim_skim_sum }
+	clear_saved_scope = te_crim_skimmer
+	clear_saved_scope = te_crim_sk_firm
+}
+
+# Network scope, its turn (scope:te_pa_home its country): a declared move, at most one a year. An Armed network
+# assassinates a judge before it intimidates; nothing before the country's first quarter.
+te_crim_declared = {
+	if = {
+		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+		if = {
+			limit = { te_crim_can_assn = yes }
+			te_crim_assassinate = yes
+		}
+		else_if = {
+			limit = { te_crim_can_intim = yes }
+			te_crim_intimidate = yes
+		}
+	}
+}
+
+# Network scope: Intimidate (882). The Task Force loses te_crim_intim_cut months; Heat rises.
+te_crim_intimidate = {
+	change_variable = { name = te_crim_tf_n subtract = te_crim_intim_cut }
+	set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_intim_add_heat max = 100 } }
+	set_variable = { name = te_crim_intim_m value = te_history_month_index }
+	te_pa_ledger_firm = { VERB = 882 }
+	te_crim_act_stage = yes
+}
+
+# Network scope: Assassinate (883). The judge on its case is killed: the Task Force ends with its cost, a prosecution
+# must wait again from now, Heat rises; the country answers in A Judge Killed (te_crim.3).
+te_crim_assassinate = {
+	te_pa_drop = { VAR = te_crim_tf_m }
+	te_pa_drop = { VAR = te_crim_tf_n }
+	scope:te_pa_home = { remove_modifier = te_crim_task_force }
+	set_variable = { name = te_crim_pros_m value = te_history_month_index }
+	set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_assn_add_heat max = 100 } }
+	set_variable = { name = te_crim_assn_m value = te_history_month_index }
+	te_pa_ledger_firm = { VERB = 883 }
+	te_crim_ev_fire = { N = 3 }
+	te_crim_act_stage = yes
+}
+
+# Network scope (scope:te_pa_home its country): rare event te_crim.N, a day on, unless one of its kind fired in the
+# last te_crim_ev_months_wait months (te_crim_ev_ready; te_crim_ev<N>_at the month it may fire again).
+te_crim_ev_fire = {
+	scope:te_pa_home = {
+		if = {
+			limit = { te_crim_ev_ready = { N = $N$ } }
+			set_variable = { name = te_crim_ev$N$_at value = { value = te_history_month_index add = te_crim_ev_months_wait } }
+			trigger_event = { id = te_crim.$N$ days = 1 }
+		}
+	}
 }

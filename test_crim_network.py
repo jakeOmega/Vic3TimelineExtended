@@ -34,9 +34,11 @@ TRIGGERS = ROOT / "common/scripted_triggers/te_crim_triggers.txt"
 VALUES = ROOT / "common/script_values/te_crim_values.txt"
 HOLD_VALUES = ROOT / "common/script_values/te_crim_hold_values.txt"
 ACT_VALUES = ROOT / "common/script_values/te_crim_act_values.txt"
+VERB_VALUES = ROOT / "common/script_values/te_crim_verb_values.txt"
+CRIM_EVENTS = ROOT / "events/te_crim_events.txt"
 SGUIS = ROOT / "common/scripted_guis/te_crim_sguis.txt"
 GOODS = ROOT / "common/script_values/te_crim_goods_generated.txt"
-CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, ACT_VALUES, SGUIS, GOODS)
+CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, ACT_VALUES, VERB_VALUES, SGUIS, GOODS, CRIM_EVENTS)
 HOLDINGS = ("crk", "cpl", "cen", "cbo")
 MODIFIERS = {"te_crim_racket": "te_crim_state_pulse", "te_crim_turf": "te_crim_state_pulse",
              "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_mods_refresh"}
@@ -51,7 +53,11 @@ CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = tuple(range(860, 878))
+LEDGER_CODES = tuple(range(860, 884))
+# Step 3b: the rare events' timed modifiers, added by an option (events/te_crim_events.txt) or the purge's on the
+# governing groups
+EVENT_TIMED = ("te_crim_vacuum_patrols", "te_crim_vacuum_war", "te_crim_cover_up", "te_crim_judge_guard",
+               "te_crim_courts_cowed")
 
 
 def text(path):
@@ -203,7 +209,7 @@ class ModifierTest(unittest.TestCase):
                 self.assertLess(body.index(f"MODIFIER = {name} }}"), body.index(f"name = {name} "))
         for path in CRIM_FILES:
             for m in re.finditer(r"add_modifier = \{ name = (\w+)", bare(text(path))):
-                self.assertIn(m.group(1), {**MODIFIERS, **TIMED})
+                self.assertIn(m.group(1), {**MODIFIERS, **TIMED, **dict.fromkeys(EVENT_TIMED)})
 
     def test_defined_named_and_registered(self):
         statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
@@ -386,6 +392,53 @@ class ActionsTest(unittest.TestCase):
         terms = top_level(EFFECTS)["te_crim_terms"]
         self.assertIn("add = var:te_crim_o_justice", terms)
         self.assertIn("te_pa_r_crim_o_justice", text(ROOT / "localization/english/te_miscellaneous_l_english.yml"))
+
+
+class MovesTest(unittest.TestCase):
+    """Step 3b: the network's own moves. A verb a year by its aim and a declared move at its turn, after its aim;
+    the secret verbs written with KNOWN 0; the three rare events fired from their causes, guarded, each with a
+    picture, a default option and their modifiers named and defined."""
+
+    def test_turn_order(self):
+        turn = top_level(EFFECTS)["te_crim_turn"]
+        self.assertLess(turn.index("te_crim_aim_pick"), turn.index("te_crim_verb"))
+        self.assertLess(turn.index("te_crim_verb"), turn.index("te_crim_declared"))
+
+    def test_secret_verbs(self):
+        effects = top_level(EFFECTS)
+        verb = effects["te_crim_verb"]
+        for code in (879, 881):
+            self.assertIn(f"te_crim_ledger_secret = {{ VERB = {code} }}", verb)
+        self.assertIn("KNOWN = 0", effects["te_crim_ledger_secret"])
+        self.assertIn("USE = secret", verb)
+
+    def test_skim_reads_the_headquarters(self):
+        skim = top_level(EFFECTS)["te_crim_skim"]
+        self.assertIn("te_pa_hq_state", skim)
+        self.assertIn("has_variable = te_crim_in", skim)
+
+    def test_events_fired_and_guarded(self):
+        effects = top_level(EFFECTS)
+        self.assertIn("te_crim_ev_fire = { N = 1 }", effects["te_crim_sa_raid"])
+        self.assertIn("te_crim_ev_fire = { N = 2 }", effects["te_crim_found_check"])
+        self.assertIn("te_crim_ev_fire = { N = 3 }", effects["te_crim_assassinate"])
+        self.assertIn("te_crim_ev_ready", effects["te_crim_ev_fire"])
+        src = text(CRIM_EVENTS)
+        statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        keys = loc_keys()
+        for n in (1, 2, 3):
+            with self.subTest(event=n):
+                body = src[src.index(f"te_crim.{n} = {{"):]
+                body = body[: body.index("\nte_crim.", 1)] if f"te_crim.{n + 1} = {{" in body else body
+                self.assertIn("event_image", body)
+                self.assertIn("te_pa_on = yes", body)
+                self.assertEqual(body.count("default_option = yes"), 1)
+                for suffix in ("t", "d", "f", "a", "b"):
+                    self.assertIn(f"te_crim.{n}.{suffix}", keys)
+        for name in re.findall(r"add_modifier = \{ name = (te_crim_\w+)", src):
+            self.assertRegex(statics, rf"\n{name} = \{{")
+            self.assertIn(name, keys)
+            self.assertIn(f"{name}_desc", keys)
 
 
 if __name__ == "__main__":

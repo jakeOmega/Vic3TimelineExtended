@@ -8933,6 +8933,31 @@ te_crim_purge_ig = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
 	interest_group_approval_add = -2
 }
+# Step 3b, the rare events (events/te_crim_events.txt). Power Vacuum: police on the streets for a year
+te_crim_vacuum_patrols = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 25
+}
+# Power Vacuum: rivals fight over what the network held, in its seat, for two years
+te_crim_vacuum_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+}
+# The Ring Exposed, a buried report: the rot spreads, for five years
+te_crim_cover_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.03
+}
+# A Judge Killed, the case reopened: the court under guard, for a year
+te_crim_judge_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 25
+}
+# A Judge Killed, the case let rest: the courts seen to bow, for five years
+te_crim_courts_cowed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -5
+}
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
 # its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to

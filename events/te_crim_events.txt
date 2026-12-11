@@ -1,0 +1,174 @@
+﻿namespace = te_crim
+
+# Private Actors Phase 3, Criminal Networks step 3b: the three rare events (docs/systems/mod_systems/private_actors.md
+# § Criminal Networks; spec § 4). Each fires a day after what causes it, from te_crim_ev_fire in te_crim_effects.txt,
+# and at most once in te_crim_ev_months_wait months of its kind (te_crim_ev_ready). The country's network is read from
+# te_crim_net_actor and saved as scope:te_crim_ev_net; the country as scope:te_pa_home, as the network's effects need.
+#
+# te_crim.1  Power Vacuum: a raid has broken a network down a stage (te_crim_sa_raid). Police the streets (authority)
+#            or let its rivals fight over what it held (turmoil in its seat; the network loses Standing and Rackets).
+# te_crim.2  The Ring Exposed: its Bought Officials have come to light (te_crim_found_check, 877). Try them (the
+#            governing interest groups' approval; the network keeps half) or bury the report (they are hidden again,
+#            the network gains Connections, and the administration rots).
+# te_crim.3  A Judge Killed: the network has assassinated a judge (te_crim_assassinate, 883). Reopen the case under
+#            guard (a new Task Force and its guard's authority) or let it rest (legitimacy).
+
+te_crim.1 = {
+	type = country_event
+	placement = root
+
+	title = te_crim.1.t
+	desc = te_crim.1.d
+	flavor = te_crim.1.f
+
+	event_image = { video = "unspecific_vandalized_storefront" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_fire.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-11 (delayed_trigger): cancels if the network has gone in the day; queued from its own effect, so it holds when queued
+		te_pa_on = yes
+		var:te_crim_net_actor ?= { var:te_pa_seat ?= { owner ?= root } }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_crim_net_actor = {
+			save_scope_as = te_crim_ev_net
+			var:te_pa_seat = { save_scope_as = te_crim_ev_seat }
+		}
+	}
+
+	option = { # Police the streets
+		name = te_crim.1.a
+		add_modifier = { name = te_crim_vacuum_patrols months = 12 }
+		custom_tooltip = te_crim.1.a_tt
+		scope:te_crim_ev_net = {
+			hidden_effect = {
+				set_variable = { name = te_crim_heat value = { value = te_crim_v_heat subtract = te_crim_vacuum_heat min = 0 } }
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Let them fight it out
+		name = te_crim.1.b
+		default_option = yes
+		scope:te_crim_ev_seat = { add_modifier = { name = te_crim_vacuum_war months = 24 } }
+		custom_tooltip = te_crim.1.b_tt
+		scope:te_crim_ev_net = {
+			hidden_effect = {
+				te_pa_stand_set = { TO = te_crim_stand_after_vacuum }
+				set_variable = { name = te_pa_crk value = { value = te_pa_v_crk multiply = te_crim_vacuum_keep } }
+				te_pa_row_sync = yes
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_crim.2 = {
+	type = country_event
+	placement = root
+
+	title = te_crim.2.t
+	desc = te_crim.2.d
+	flavor = te_crim.2.f
+
+	event_image = { texture = "gfx/event_pictures/political_scandal_expose.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-11 (delayed_trigger): cancels if the network has gone in the day; queued from its own effect, so it holds when queued
+		te_pa_on = yes
+		var:te_crim_net_actor ?= { var:te_crim_cbo_known ?= 1 }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_crim_net_actor = { save_scope_as = te_crim_ev_net }
+	}
+
+	option = { # Try the officials
+		name = te_crim.2.a
+		custom_tooltip = te_crim.2.a_tt
+		scope:te_crim_ev_net = {
+			hidden_effect = {
+				set_variable = { name = te_pa_cbo value = { value = te_pa_v_cbo multiply = te_crim_ring_keep } }
+				te_crim_act_stage = yes
+				te_pa_row_sync = yes
+			}
+		}
+		every_interest_group = {
+			limit = { is_in_government = yes }
+			add_modifier = { name = te_crim_purge_ig months = 12 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Bury the report
+		name = te_crim.2.b
+		default_option = yes
+		custom_tooltip = te_crim.2.b_tt
+		scope:te_crim_ev_net = {
+			hidden_effect = {
+				te_pa_drop = { VAR = te_crim_cbo_known }
+				te_pa_conn_set = { TO = te_crim_conn_after_burial WHY = ev }
+				te_pa_row_sync = yes
+			}
+		}
+		add_modifier = { name = te_crim_cover_up months = 60 }
+		ai_chance = { base = 1 }
+	}
+}
+
+te_crim.3 = {
+	type = country_event
+	placement = root
+
+	title = te_crim.3.t
+	desc = te_crim.3.d
+	flavor = te_crim.3.f
+
+	event_image = { video = "middleeast_courtroom_upheaval" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_skull.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-11 (delayed_trigger): cancels if the network has gone in the day; queued from its own effect, so it holds when queued
+		te_pa_on = yes
+		has_variable = te_crim_net_actor
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_crim_net_actor = { save_scope_as = te_crim_ev_net }
+	}
+
+	option = { # Reopen the case under guard
+		name = te_crim.3.a
+		custom_tooltip = te_crim.3.a_tt
+		scope:te_crim_ev_net = {
+			hidden_effect = { te_crim_sa_tf = yes }
+		}
+		add_modifier = { name = te_crim_judge_guard months = 12 }
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Let the case rest
+		name = te_crim.3.b
+		default_option = yes
+		add_modifier = { name = te_crim_courts_cowed months = 60 }
+		ai_chance = { base = 1 }
+	}
+}
