@@ -6041,3 +6041,24 @@ company's.
 1100. **The party line.** A bloc page's Politics section reads "Backs most: <party>" with governing or opposition,
       a year into a game with parties (the line read the party through a group before, which the engine refused at
       load). If the name is blank, `Var('te_pa_r_rb_party').GetParty.GetName` is refused too: report it.
+
+
+### Phase 2: no bloc of nothing, no bloc overseas (items 1101 to 1103; 2026-12-11)
+
+The owner, 2026-12-11: a new 1836 game showed a Russian bloc of two states, Russian Dobrudja (its anchor) and
+Sakhalin. A seed was any incorporated state far from the seats, however light, and the seed's score (its weight times
+its distance and unlikeness from every seat) let a sliver of the Danube delta win; an unincorporated state that no bloc
+reached over land still joined the bloc nearest it in profile. Now a seed weighs at least `seed_min_share` (1%) of its
+country (`te_rb_seed_ok`), and an unincorporated state scores only the blocs whose rings reach it over its country's
+land (`te_rb_score`): one that none reaches joins none.
+
+1101. **Russia's blocs.** A new game, a month in, Russia's page: no bloc is anchored on Russian Dobrudja or any state
+      under 1% of Russia's weight, and no bloc's States list is its anchor and an unincorporated state alone. Report
+      Russia's five blocs (anchor and state count), so the offline model (`rb_bloc_model.py RUS --refreshes 1`) can be
+      set against them.
+1102. **Overseas colonies join no bloc.** The Regional Blocs map: Sakhalin (if Russia holds it), and an overseas
+      unincorporated state of any bloc country (Britain's or France's colonies, if either forms blocs), shows no bloc
+      color and its hover names no anchor; an unincorporated state that borders a bloc over its country's land (the
+      US plains, Siberia) still joins one.
+1103. **Clean refresh.** `error.log` names no `te_rb_` line from the refresh, and `TE_SELF_CHECK OK rb_no_orphans`
+      still reads OK (a state with no bloc is slot 0, not an orphan).

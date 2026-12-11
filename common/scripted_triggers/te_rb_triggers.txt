@@ -33,12 +33,15 @@ te_rb_inputs_ready = {
 	any_scope_state = { has_variable = te_dg_cls_peasants }
 }
 
-# State scope, its owner's refresh: it may seed a bloc. Incorporated, read this refresh, no anchor, not the anchor of
-# a bloc that ended within te_rb_seed_wait refreshes (te_rb_seed_no, the refresh count it waits for), and at least
-# te_rb_seed_min_ring rings from every anchor (te_rb_ar_<n>, unset beyond the count).
+# State scope, its owner's refresh: it may seed a bloc. Incorporated, read this refresh, at least te_rb_seed_min_share
+# of its country's weight (a lighter seed makes a bloc of nothing: the 1836 Russian Dobrudja's held itself and
+# Sakhalin, owner 2026-12-11), no anchor, not the anchor of a bloc that ended within te_rb_seed_wait refreshes
+# (te_rb_seed_no, the refresh count it waits for), and at least te_rb_seed_min_ring rings from every anchor
+# (te_rb_ar_<n>, unset beyond the count).
 te_rb_seed_ok = {
 	is_incorporated = yes
 	has_variable = te_rb_w
+	var:te_rb_w >= te_rb_seed_min_w
 	NOT = { has_variable = te_rb_is_anchor }
 	OR = {
 		NOT = { has_variable = te_rb_seed_no }
