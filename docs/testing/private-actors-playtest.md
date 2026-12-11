@@ -5911,15 +5911,15 @@ first guesses until then.
 1063. **The card.** On the Private Actors tab, under Other Actors, the Regional Diversity card: a score of 0 to 100,
       the law's share, the drag and the three states most unlike the rest. In 1836 the USA should read high (its
       slave states), Japan and China low, Austria and the Ottomans middling on their cultures.
-1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%, 100% for
-      Traditional Vassalage) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
+1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%; none on
+      Traditional Vassalage since 2026-12-11) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
 1065. **The drag.** The country's modifiers list "Regional Diversity" with bureaucracy and radicalism at the card's
       drag; an outlying state lists "Outlier Region" on its modifiers.
 1066. **The relief.** Under Federal System with blocs at Tolerated, Standing 50 or more and Grievance under 2, the card
       shows the relief, the drag falls, member states list "Cooperative Regional Bloc", the ledger says the bloc
       "cooperates with the government", and the bureaucracy panel's privilege line nets the give-back.
-1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag rises to the full score and the
-      relief and give-back go.
+1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag or cohesion goes to none, every
+      Outlier Region goes within a month, and the relief and give-back go (owner, 2026-12-11).
 1068. **The rule off.** Private Actors switched off: the three modifiers go within a month, and come back a month
       after it is switched on.
 
@@ -6199,19 +6199,43 @@ country's first count, a few months in.
       none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
       the National Politics tab's diversity rows say "cooperative regional blocs".
 
-### The character buttons and the Year in Brief (items 1132 to 1136; 2026-12-11)
+### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1132 to 1137; 2026-12-11)
 
-1132. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+`private_actors.md` § Regional Blocs, "Regional Diversity, the drag and the relief": 50 now costs nothing, below it
+Regional Cohesion, above it the drag, uncapped at 100. Sizes rest on the offline model's 1836 figures (the PR's table),
+which reads class shares from building levels; the census may read the states differently.
+
+1132. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves, Other cultures and Other
+      faiths, each a figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
+      show most of its figure under Slaves.
+1133. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
+      shows the sum ((figure − 50) / 50 × the law's share), and the country's modifiers list "Regional Cohesion" with
+      bureaucracy up and radicalism down by the card's figure. No "Regional Diversity" modifier at the same time.
+1134. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
+      very unlike states (a large slave share in some states only, or incorporated states of other cultures) can read
+      over 100 and a drag over 100%.
+1135. **The outlying states.** The card lists up to three states, each with its score and its largest difference
+      ("more slaves", "less farming", "other cultures", "other faiths"); each hover sets its four shares against the nation's and adds
+      the culture and faith lines where they apply. The Ottoman Empire's Balkan states should show a faith term. Only states scoring over 50 list "Outlier Region".
+1136. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
+      size, the figure signed (negative for cohesion). The modifier list at the bottom shows whichever of the two
+      modifiers the country carries.
+1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
+      half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
+
+### The character buttons and the Year in Brief (items 1138 to 1142; 2026-12-11)
+
+1138. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
       follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
       or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
-1133. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+1139. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
       brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
       the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
-1134. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+1140. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
       with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
       secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
-1135. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+1141. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
       line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
       and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
-1136. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+1142. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
       (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).
