@@ -6310,3 +6310,25 @@ observer run.
       (+0.5 Grievance a year) once the country's recent building reaches 10%.
 1158. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
       a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.
+
+### Phase 3 step 2: the network's holdings, Heat and stage (items 1159 to 1165; 2026-12-11)
+
+Plan step 2 (`private_actors.md` § Criminal Networks, "Holdings", "Effects", "Stage, Heat and aim"). Sizes are first
+guesses until an observer run.
+
+1159. **Holdings grow.** A network a few years old: its page's Holdings show Rackets above 5 and at least one of the
+      Pipeline or Bought Officials (hidden) growing; each line's hover gives the ceiling's three terms, adding up to
+      the ceiling. Report a network's four figures and its Funds after five years.
+1160. **The state modifiers.** A state it works: its modifiers list Criminal Rackets (tax capacity down), and once
+      Heat is above 0 Turf War; a coastal one Smuggling. A state it stops working loses them within a month.
+1161. **Unexplained Leakage.** The country's modifiers list Unexplained Leakage (bureaucracy down) once the network
+      buys officials, with no network named in it; the page shows "Bought Officials: hidden until exposed".
+1162. **The stage ladder.** Over an observer run, at least one network grows Organized (ledger "grows organized")
+      and some reach Armed only with Heat (Militarized Police or Enforcers); the How It Operates hovers give capacity's
+      and Heat's terms. Report how many networks sit at each stage in 1860 and 1900.
+1163. **Aims.** A network's aim changes when its country's terms shift (a ban lifted, Militarized Police enacted), with
+      a ledger line ("turns to ..."), and its aim's holding grows first.
+1164. **The State Card.** A state it works shows a line "The <seat> <kind>" with the cell chip, "Rackets (Unlocated)",
+      a strength and bar, and the hover's three figures matching the state's modifiers.
+1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
+      Leakage are gone.
