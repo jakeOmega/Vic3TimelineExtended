@@ -10,7 +10,8 @@ hover's lines and the system side's line. What is pinned here:
 - the generated script holds one stance, one in-force trigger and one row field a row, every kind gate tested first;
 - the yearly step sits in te_pa_fv_turn (every kind's turn) and the row copy beside te_pa_gen_pv_row_copy at every
   site, so firms, organizations and container actors all read and show it;
-- each of the three actor pages draws the Policies line, and the numbers it states come from the config.
+- each of the three actor pages draws the Policies line, and the numbers it states come from the config;
+- the AI's sums: every kind adds its weighted stance each quarter, and each climate will reads its row's sum.
 
 Run: .venv/bin/python -m pytest test_pa_policy_stances.py -q
 """
@@ -135,6 +136,60 @@ class WiringTest(unittest.TestCase):
         for name in ("te_pa_gen_ps_griev_per_point", "te_pa_gen_ps_fv_per_point", "te_pa_gen_ps_points_cap"):
             self.assertIn(f"ScriptValue('{name}')", tt)
         self.assertIn("$te_pa_gen_ps_lines$", tt)
+
+
+def effect_body(relative: str, name: str) -> str:
+    text = read(relative)
+    return text.split(f"\n{name} = {{", 1)[1].split("\n}", 1)[0]
+
+
+class AiSumTest(unittest.TestCase):
+    """The global warming hooks' point 3: each quarter the country sums its actors' weighted stances per row
+    (te_pa_ps_ai_<id>), and each climate will reads it as a signal."""
+
+    CORE = "common/scripted_effects/te_pa_core_effects.txt"
+
+    def test_quarter_order(self):
+        body = effect_body(self.CORE, "te_pa_quarter")
+        start = body.index("te_pa_gen_ps_ai_start = yes")
+        add = body.index("te_pa_gen_ps_ai_add = yes")
+        ca = body.index("te_pa_ca_quarter = yes")
+        end = body.index("te_pa_gen_ps_ai_end = yes")
+        self.assertLess(start, add)
+        self.assertLess(ca, end, "the sum is written after the container actors have added theirs")
+        self.assertEqual(body.count("te_pa_gen_ps_ai_add = yes"), 1, "the firm walk alone, in te_pa_quarter")
+
+    def test_every_kind_adds(self):
+        ma = effect_body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_quarter_one")
+        self.assertIn("te_pa_gen_ps_ai_add = yes", ma)
+        self.assertLess(ma.index("te_pa_gen_ps_ai_add = yes"), ma.rindex("te_pa_row_sync = yes"))
+        ca = effect_body("common/scripted_effects/te_pa_ca_effects.txt", "te_pa_ca_quarter")
+        self.assertIn("te_pa_gen_ps_ai_add = yes", ca)
+
+    def test_teardown_clears(self):
+        self.assertIn("te_pa_gen_ps_ai_clear = yes", effect_body(self.CORE, "te_pa_teardown"))
+
+    def test_generated_per_row(self):
+        gen = read("common/scripted_effects/te_pa_gen_effects.txt")
+        for row in cfg.POLICY_STANCES:
+            self.assertIn(f"te_pa_ps_ai_acc_{row.id}", gen, row.id)
+            self.assertIn(f"name = te_pa_ps_ai_{row.id}", gen, row.id)
+
+    def test_each_will_reads_its_sum(self):
+        text = read("common/script_values/global_warming_ai_values.txt")
+        for row in cfg.POLICY_STANCES:
+            if row.system != "global_warming":
+                continue
+            sig = f"gw_ai_sig_actors_{row.id}"
+            self.assertIn(f"{sig} = {{", text, row.id)
+            self.assertIn(f"var:te_pa_ps_ai_{row.id}", text.split(f"{sig} = {{", 1)[1].split("\n}", 1)[0])
+            will = text.split(f"\ngw_ai_will_{row.id} = {{", 1)[1].split("\n}", 1)[0]
+            self.assertIn(f"value = {sig}", will, row.id)
+
+    def test_weight_by_kind(self):
+        body = read("common/script_values/te_pa_favor_values.txt").split("\nte_pa_ps_weight = {", 1)[1].split("\n}", 1)[0]
+        for reading in ("te_pa_v_stand", "te_pa_v_org", "te_pa_v_power", "te_pa_is_ca = yes", "te_pa_is_ma = yes"):
+            self.assertIn(reading, body)
 
 
 if __name__ == "__main__":

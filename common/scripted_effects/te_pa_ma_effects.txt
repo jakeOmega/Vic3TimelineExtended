@@ -215,6 +215,8 @@ te_pa_ma_quarter_one = {
 	}
 	te_pa_strength_quarter_start = yes
 	te_pa_strength_buy_quarter = yes
+	# The policy-stance table's sums for the AI (te_pa_quarter's te_pa_gen_ps_ai_start and _end).
+	te_pa_gen_ps_ai_add = yes
 	te_pa_row_sync = yes
 }
 
