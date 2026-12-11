@@ -32,75 +32,90 @@
 # === Goods (input/output add+mult for mod and vanilla goods) ===
 
 goods_output_consumer_appliances_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 goods_output_electronic_components_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_output_tech_metals_add = {
+	decimals = 2
 	color = good
 	percent = no
 }
 
 goods_output_digital_access_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_output_digital_assets_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_output_advanced_materials_add = {
+	decimals = 2
 	color = good
 	percent = no
 }
 
 goods_output_tourism_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_input_electronic_components_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_tea_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_tech_metals_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_gold_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_digital_access_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_digital_assets_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_launch_capacity_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_output_launch_capacity_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
@@ -109,72 +124,86 @@ goods_output_launch_capacity_add = {
 # Grid Transfer Station's method carries the _add pair, and its upload and
 # download modifiers (power_grid_modifiers.txt) scale them with the _mult pair.
 goods_input_grid_power_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_output_grid_power_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_input_robotics_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_output_robotics_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_input_advanced_materials_add = {
+	decimals = 2
 	color = bad
 	percent = no
 }
 
 goods_input_consumer_appliances_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_services_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_construction_add = {
+	decimals = 2
 	color = bad
 	percent = no
 }
 
 goods_output_construction_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 goods_input_luxury_clothes_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_fine_art_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_input_coffee_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 # The Resort Colony's Luxury Resorts (#1948): no vanilla building takes the good in.
 goods_input_luxury_furniture_add = {
+	decimals = 1
 	color = bad
 	percent = no
 }
 
 goods_output_luxury_furniture_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -184,6 +213,7 @@ goods_output_luxury_furniture_mult = {
 }
 
 goods_output_furniture_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -193,6 +223,7 @@ goods_output_furniture_mult = {
 }
 
 goods_output_services_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -202,6 +233,7 @@ goods_output_services_mult = {
 }
 
 goods_output_consumer_appliances_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -211,6 +243,7 @@ goods_output_consumer_appliances_mult = {
 }
 
 goods_output_construction_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -220,6 +253,7 @@ goods_output_construction_mult = {
 }
 
 goods_output_digital_access_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -229,6 +263,7 @@ goods_output_digital_access_mult = {
 }
 
 goods_output_clothes_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -238,6 +273,7 @@ goods_output_clothes_mult = {
 }
 
 goods_output_luxury_clothes_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -247,6 +283,7 @@ goods_output_luxury_clothes_mult = {
 }
 
 goods_output_glass_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -256,6 +293,7 @@ goods_output_glass_mult = {
 }
 
 goods_output_steel_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -265,6 +303,7 @@ goods_output_steel_mult = {
 }
 
 goods_output_groceries_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -274,6 +313,7 @@ goods_output_groceries_mult = {
 }
 
 goods_output_porcelain_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -283,6 +323,7 @@ goods_output_porcelain_mult = {
 }
 
 goods_output_fertilizer_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -292,6 +333,7 @@ goods_output_fertilizer_mult = {
 }
 
 goods_output_explosives_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -301,6 +343,7 @@ goods_output_explosives_mult = {
 }
 
 goods_output_telephones_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -310,6 +353,7 @@ goods_output_telephones_mult = {
 }
 
 goods_input_grain_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -319,6 +363,7 @@ goods_input_grain_mult = {
 }
 
 goods_output_grain_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -331,6 +376,7 @@ goods_output_grain_mult = {
 # so the Strategic Reserve hub flow modifier silently no-ops without this entry.
 # See docs/guides/scripting_best_practices.md § dynamic modifier per-entity registration.
 goods_input_aeroplanes_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -343,6 +389,7 @@ goods_input_aeroplanes_mult = {
 # registered above. The Strategic Reserve's st_res_fertilizer_store_flow needs
 # the input axis too, or the hub's chemicals intake silently no-ops.
 goods_input_fertilizer_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -352,6 +399,7 @@ goods_input_fertilizer_mult = {
 }
 
 goods_output_fish_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -361,6 +409,7 @@ goods_output_fish_mult = {
 }
 
 goods_output_meat_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -370,6 +419,7 @@ goods_output_meat_mult = {
 }
 
 goods_output_wood_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -379,6 +429,7 @@ goods_output_wood_mult = {
 }
 
 goods_output_coal_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -388,6 +439,7 @@ goods_output_coal_mult = {
 }
 
 goods_output_iron_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -397,6 +449,7 @@ goods_output_iron_mult = {
 }
 
 goods_output_copper_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -409,6 +462,7 @@ goods_output_copper_mult = {
 # st_res_copper_store_flow needs the input axis (#1405), or the hub's copper
 # intake silently no-ops, as aeroplanes' once did.
 goods_input_copper_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -421,6 +475,7 @@ goods_input_copper_mult = {
 # (sr_ebase_mix_lead_bonus / _penalty) needs its display entry, as the other six goods
 # of the base's basket have theirs.
 goods_output_lead_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -430,6 +485,7 @@ goods_output_lead_mult = {
 }
 
 goods_output_gold_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -439,6 +495,7 @@ goods_output_gold_mult = {
 }
 
 goods_output_sulfur_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -448,6 +505,7 @@ goods_output_sulfur_mult = {
 }
 
 goods_output_rubber_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -457,6 +515,7 @@ goods_output_rubber_mult = {
 }
 
 goods_output_coffee_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -466,6 +525,7 @@ goods_output_coffee_mult = {
 }
 
 goods_output_dye_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -475,6 +535,7 @@ goods_output_dye_mult = {
 }
 
 goods_output_opium_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -484,6 +545,7 @@ goods_output_opium_mult = {
 }
 
 goods_output_tea_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -493,6 +555,7 @@ goods_output_tea_mult = {
 }
 
 goods_output_tobacco_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -502,6 +565,7 @@ goods_output_tobacco_mult = {
 }
 
 goods_output_paper_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -511,6 +575,7 @@ goods_output_paper_mult = {
 }
 
 goods_output_transportation_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -520,6 +585,7 @@ goods_output_transportation_mult = {
 }
 
 goods_output_advanced_materials_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -529,6 +595,7 @@ goods_output_advanced_materials_mult = {
 }
 
 goods_output_tourism_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -538,6 +605,7 @@ goods_output_tourism_mult = {
 }
 
 goods_input_coal_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -547,6 +615,7 @@ goods_input_coal_mult = {
 }
 
 goods_input_electricity_mult = {
+	decimals = 1
 	color = bad
 	percent = yes
 
@@ -557,6 +626,7 @@ goods_input_electricity_mult = {
 
 # Space Command's maintenance line, the fleets' upkeep (sr_fleet_upkeep_goods, Space Race UI pass design § 10)
 goods_input_telephones_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -567,6 +637,7 @@ goods_input_telephones_mult = {
 
 # Space Command's maintenance line, the fleets' upkeep (sr_fleet_upkeep_goods, Space Race UI pass design § 10)
 goods_input_digital_assets_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -577,6 +648,7 @@ goods_input_digital_assets_mult = {
 
 # Space Command's maintenance line, the fleets' upkeep (sr_fleet_upkeep_goods, Space Race UI pass design § 10)
 goods_input_robotics_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -587,6 +659,7 @@ goods_input_robotics_mult = {
 
 # uploaded minds (2026-10-19): the Mind Upload Nexus's inputs follow its hosted minds under Full (te_demog_um_nexus_*)
 goods_input_electronic_components_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -597,6 +670,7 @@ goods_input_electronic_components_mult = {
 
 # uploaded minds (2026-10-19): the Mind Upload Nexus's inputs follow its hosted minds under Full (te_demog_um_nexus_*)
 goods_input_digital_access_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -607,6 +681,7 @@ goods_input_digital_access_mult = {
 
 # uploaded minds (2026-10-19): the Mind Upload Nexus's inputs follow its hosted minds under Full (te_demog_um_nexus_*)
 goods_input_advanced_materials_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -616,6 +691,7 @@ goods_input_advanced_materials_mult = {
 }
 
 goods_input_construction_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -625,6 +701,7 @@ goods_input_construction_mult = {
 }
 
 goods_input_wood_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -634,6 +711,7 @@ goods_input_wood_mult = {
 }
 
 goods_output_launch_capacity_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -668,6 +746,7 @@ goods_input_grid_power_mult = {
 }
 
 goods_output_grid_power_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -677,6 +756,7 @@ goods_output_grid_power_mult = {
 }
 
 goods_output_electronic_components_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -686,6 +766,7 @@ goods_output_electronic_components_mult = {
 }
 
 goods_output_tech_metals_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -695,6 +776,7 @@ goods_output_tech_metals_mult = {
 }
 
 goods_output_robotics_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -704,6 +786,7 @@ goods_output_robotics_mult = {
 }
 
 goods_output_digital_assets_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -713,6 +796,7 @@ goods_output_digital_assets_mult = {
 }
 
 goods_trade_advantage_digital_assets_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 
@@ -722,6 +806,7 @@ goods_trade_advantage_digital_assets_mult = {
 }
 
 goods_output_merchant_marine_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 
@@ -731,6 +816,7 @@ goods_output_merchant_marine_mult = {
 }
 
 goods_input_merchant_marine_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -837,31 +923,37 @@ goods_output_magnetic_drive_ships_mult = {
 # === Buildings (throughput, max-level for mod buildings) ===
 
 building_space_program_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_electrics_industry_radio_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_oil_rig_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_hydro_plant_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_renewable_energy_plant_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_airport_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -1044,11 +1136,13 @@ building_fusion_plant_throughput_add = {
 }
 
 building_nuclear_plant_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_highway_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -1110,6 +1204,7 @@ building_synthetics_plant_drinks_throughput_add = {
 # === Building employment (per-pop-type employment scaling) ===
 
 building_employment_clerks_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -1119,6 +1214,7 @@ building_employment_clerks_mult = {
 }
 
 building_employment_engineers_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -1128,6 +1224,7 @@ building_employment_engineers_mult = {
 }
 
 building_employment_farmers_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -1137,6 +1234,7 @@ building_employment_farmers_mult = {
 }
 
 building_employment_machinists_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -1146,6 +1244,7 @@ building_employment_machinists_mult = {
 }
 
 building_employment_shopkeepers_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 
@@ -1155,16 +1254,19 @@ building_employment_shopkeepers_mult = {
 }
 
 building_employment_deportee_add = {
+	decimals = 1
 	color = neutral
 	percent = no
 }
 
 building_employment_peasants_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 building_employment_capitalists_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 	game_data = {
@@ -1176,46 +1278,55 @@ building_employment_capitalists_mult = {
 # === Building groups (group-scoped throughput, employee, etc.) ===
 
 building_group_bg_trade_employee_mult = {
+	decimals = 1
 	color = bad
 	percent = yes
 }
 
 building_group_bg_urban_facilities_employee_mult = {
+	decimals = 1
 	color = bad
 	percent = yes
 }
 
 building_group_bg_military_standard_of_living_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
 
 building_group_bg_bureaucracy_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_group_bg_construction_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_group_bg_biotechnology_throughput_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 building_group_bg_heavy_industry_infrastructure_usage_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 building_group_bg_power_infrastructure_usage_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 building_group_bg_arts_standard_of_living_add = {
+	decimals = 1
 	color = good
 	percent = no
 }
@@ -1269,351 +1380,421 @@ building_group_bg_ship_construction_construction_efficiency_add = {
 # === State buildings (max-level for mod company / megastructure / utility buildings) ===
 
 state_building_hydro_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_airport_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_highway_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_national_park_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_state_youth_centers_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_orbital_defense_battery_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_un_headquarters_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_space_elevator_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_solar_collector_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_orbital_battlestation_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_mind_upload_nexus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_antimatter_facility_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_nanofabrication_center_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_consciousness_network_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_volkswagen_autostadt_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_toyota_kaikan_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_samsung_digital_city_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_hp_labs_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_sony_pictures_studios_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_ikea_almhult_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_intel_ronler_acres_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_microsoft_redmond_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_apple_park_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_tsmc_fab_18_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_huawei_ox_horn_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_amazon_fulfillment_center_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_nvidia_endeavor_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_googleplex_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_netflix_animation_studios_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_spacex_starbase_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_bytedance_data_fortress_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_openai_research_lab_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_catl_gigafactory_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_boston_dynamics_ai_institute_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_asml_veldhoven_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_lockheed_skunk_works_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_bae_samlesbury_aerodrome_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_roscosmos_vostochny_cosmodrome_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_airbus_lagardere_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_dassault_merignac_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_hyundai_ulsan_factory_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_sap_headquarters_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_tencent_seafront_towers_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_alibaba_cainiao_park_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_nintendo_development_center_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_gazprom_lakhta_center_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_saudi_aramco_abqaiq_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_petrobras_cenpes_center_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_rosatom_mayak_association_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_oracle_cloud_data_center_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_softbank_vision_fund_hq_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_roche_tower_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_pfizer_rd_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_vale_carajas_mine_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_disney_world_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_universal_studios_hollywood_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_verizon_building_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_reliance_jamnagar_refinery_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_fanuc_forest_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_eni_palazzo_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_ferrari_maranello_factory_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_blackberry_rim_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_shopify_fulfillment_hub_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_bhp_mount_whaleback_mine_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_cochlear_global_hq_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_infosys_mysore_campus_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_jsw_vijayanagar_works_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_industrial_zone_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_media_hq_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_resource_depository_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
@@ -1621,58 +1802,69 @@ state_building_generic_resource_depository_max_level_add = {
 # building_generic_hq_skyscraper is retired (potential = { always = no }); no
 # company grants this any more. Kept with its loc so nothing that named it breaks.
 state_building_generic_hq_skyscraper_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_power_hub_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_robotics_institute_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_proving_grounds_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_data_fortress_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_materials_lab_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_rd_complex_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_generic_logistics_hub_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_strategic_reserve_hub_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 # One Grid Transfer Station per state, from base_values.
 state_building_grid_transfer_station_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 # One HVDC Undersea Interconnector per state, from base_values.
 state_building_grid_hvdc_interconnector_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
@@ -1742,6 +1934,7 @@ country_building_grid_transfer_station_require_subsidies_bool = {
 }
 
 state_building_resettlement_colony_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
@@ -3189,41 +3382,49 @@ state_building_rejoovenesense_compound_max_level_add = {
 # === Combat units (offense/defense for mod unit types) ===
 
 unit_combat_unit_type_jet_powered_fighters_offense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_stealth_aircraft_offense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_orbital_tactical_vehicles_offense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_orbital_weapons_platforms_offense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_jet_powered_fighters_defense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_stealth_aircraft_defense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_orbital_tactical_vehicles_defense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 unit_combat_unit_type_orbital_weapons_platforms_defense_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -3605,96 +3806,115 @@ country_institution_ministry_of_international_aid_max_investment_add = {
 }
 
 country_institution_cost_institution_ministry_of_culture_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_commerce_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_war_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_consumer_protection_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_national_bank_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_religion_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_propaganda_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_foreign_affairs_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_ministry_of_urban_planning_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_cost_institution_migration_controls_mult = {
+	decimals = 0
 	color = bad
 	percent = yes
 }
 
 country_institution_impact_institution_schools_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_police_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_intelligence_and_security_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_foreign_affairs_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_war_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_refugee_affairs_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_commerce_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_ministry_of_science_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_institution_impact_institution_national_bank_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -3712,36 +3932,43 @@ country_institution_cost_institution_ministry_of_intelligence_and_security_mult 
 # === Law-gated modifiers (enactment chance / lawgroup-impose for mod laws) ===
 
 country_enactment_success_chance_law_ministry_of_propaganda_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_ministry_of_religion_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_national_bank_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_ministry_of_consumer_protection_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_ministry_of_commerce_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_ministry_of_war_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_ministry_of_science_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -3763,16 +3990,19 @@ country_can_impose_same_lawgroup_minority_rights_in_power_bloc_bool = {
 }
 
 country_enactment_success_chance_law_compulsory_primary_school_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_free_trade_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
 
 country_enactment_success_chance_law_ministry_of_culture_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -3780,6 +4010,7 @@ country_enactment_success_chance_law_ministry_of_culture_add = {
 # The Free Soil Case's ruling (te_jud_case_free_soil, te_judiciary_modifiers.txt):
 # vanilla registers this pattern for six laws only, and Slavery Banned isn't one.
 country_enactment_success_chance_law_slavery_banned_add = {
+	decimals = 0
 	color = good
 	percent = yes
 }
@@ -3912,6 +4143,7 @@ state_harvest_condition_frost_duration_mult = {
 # === Miscellaneous capacity / counter / feature-flag modifiers ===
 
 building_group_te_construction_market_bg_employee_mult = {
+	decimals = 1
 	color = bad
 	percent = yes
 }
@@ -3921,6 +4153,7 @@ building_group_te_construction_market_bg_employee_mult = {
 # Ministry of Thought Control grants it nationally; the Consciousness
 # Network's social-control mode grants it only in its own state.
 state_monthly_loyalists_add = {
+	decimals = 1
 	color = good
 	percent = yes
 	script_only = yes
@@ -3950,6 +4183,7 @@ state_infrastructure_from_transportation_consumption_add = {
 }
 
 country_leverage_threshold_change_add = {
+	decimals = 0
 	color = bad
 	percent = no
 	script_only = yes
@@ -4005,6 +4239,7 @@ country_remove_decentralized_claims_bool = {
 }
 
 state_arable_land_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
@@ -4029,6 +4264,7 @@ REPLACE:state_birth_rate_mult = {
 }
 
 state_war_support_monthly_add = {
+	decimals = 3
 	color = good
 	percent = no
 	script_only = yes
@@ -4039,23 +4275,27 @@ state_war_support_monthly_add = {
 # (war_propaganda_support_script_value). The Sacred Civics principles grant it
 # nationally.
 state_war_support_monthly_add_religion = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 country_economic_dependence_leverage_gain_mult = {
+	decimals = 0
 	color = good
 	percent = yes
 	script_only = yes
 }
 
 state_yearly_cultural_acceptance_add = {
+	decimals = 2
 	color = good
 	percent = no
 	script_only = yes
 }
 
 state_min_cultural_acceptance_delta_add = {
+	decimals = 0
 	color = good
 	percent = no
 	script_only = yes
@@ -4079,6 +4319,7 @@ country_combined_arms_bonus_enabled_bool = {
 }
 
 state_migration_crowding_density_mult = {
+	decimals = 1
 	color = good
 	percent = yes
 	game_data = {
@@ -4132,76 +4373,91 @@ state_fortification_level_add = {
 
 # Synthetic rubber companies (issue #43) bespoke building max-level adds
 state_building_dupont_experimental_station_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_ig_farben_buna_werke_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_shell_pernis_refinery_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_jsr_yokkaichi_complex_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_sibur_tobolsk_complex_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_rolls_royce_derby_works_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_bp_refinery_complex_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_bayer_leverkusen_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_thyssen_steelworks_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_boeing_everett_factory_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_renault_billancourt_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_michelin_clermont_ferrand_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_pirelli_bicocca_plant_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_jardine_princeps_house_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }
 
 state_building_sumitomo_besshi_mine_max_level_add = {
+	decimals = 0
 	color = good
 	percent = no
 }

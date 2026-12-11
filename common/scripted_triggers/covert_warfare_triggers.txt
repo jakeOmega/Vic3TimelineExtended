@@ -12,7 +12,7 @@
 # unlock it is the whole gate; under the early unlock it is where the agency's
 # budget cap lifts (covert_agency_limited).
 covert_warfare_slot_source = {
-	OR = {
+	OR = {  # REVIEWED 2026-12-11: names every slot source, as test_covert_warfare_gate.py holds it; shown only as the custom_tooltip's line
 		has_technology_researched = mainframe_computers
 		has_technology_researched = computer_networks
 		has_technology_researched = cyber_warfare

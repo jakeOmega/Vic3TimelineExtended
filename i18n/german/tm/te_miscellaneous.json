@@ -888,8 +888,8 @@
   "de": "Erfordert [GetLawType('law_ministry_of_culture').GetName]."
  },
  "CH_REQUIRES_TELEGRAPH_TT": {
-  "en": "Requires [GetTechnology('electric_telegraph').GetName] or [GetTechnology('mass_media').GetName].",
-  "de": "Erfordert [GetTechnology('electric_telegraph').GetName] oder [GetTechnology('mass_media').GetName]."
+  "en": "Requires [GetTechnology('electric_telegraph').GetName].",
+  "de": "Erfordert [GetTechnology('electric_telegraph').GetName]."
  },
  "CH_WORLD_EXPOSITION_DESC": {
   "en": "Dedicate state resources to sustained cultural projection abroad — touring shows, foreign cultural centers, sponsored translations. Costs scale with GDP while the program runs.",
@@ -8176,8 +8176,8 @@
   "de": "Ein beliebiges Land hat $mass_media$ erforscht"
  },
  "ch_unlock_any_telegraph_tt": {
-  "en": "Any country has researched the $electric_telegraph$ or $mass_media$",
-  "de": "Ein Land hat $electric_telegraph$ oder $mass_media$ erforscht"
+  "en": "Any country has researched the $electric_telegraph$",
+  "de": "Ein Land hat $electric_telegraph$ erforscht"
  },
  "ch_world_exposition_cost": {
   "en": "Cultural Outreach Costs",

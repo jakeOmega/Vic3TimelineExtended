@@ -450,10 +450,7 @@ inheritance_events.6 = {
 	duration = 3
 
 	trigger = {
-		OR = {
-			has_technology_researched = mind_backups
-			has_technology_researched = biological_immortality
-		}
+		has_technology_researched = biological_immortality
 		NOT = { has_variable = te_inh_posthumous_decided }
 	}
 

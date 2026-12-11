@@ -602,7 +602,7 @@ Estates for Sale comes after 15 years of an estate duty, and The First Cohort
 once, five years after you attach the Birthright Endowment. Their answers move
 the score, a pop group or a modifier for up to ten years.
 
-With Mind Backups or Biological Immortality, Posthumous Title asks whether a
+With Biological Immortality, Posthumous Title asks whether a
 person can outlive their estate. Recognizing continuity of title freezes
 Dynastic Wealth where it stands, at a cost of 10% innovation and 10%
 qualifications, and five years later the young who will never inherit

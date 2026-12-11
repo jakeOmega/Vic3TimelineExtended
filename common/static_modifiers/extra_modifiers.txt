@@ -6930,7 +6930,7 @@ cultural_hegemony_effect = {
 	goods_trade_advantage_fine_art_mult = 0.01
 	country_loyalists_from_legitimacy_mult = 0.01
 	country_leverage_generation_mult = 0.01
-	country_diplomatic_reputation_add = 0.1  # REVIEWED 2026-05-06: Multiplied by cultural hegemony score - need 10% of global cultural influence to get to +1
+	country_diplomatic_reputation_add = 0.1  # multiplied by the cultural hegemony score: 10% of global cultural influence gives +1
 	country_infamy_decay_mult = 0.01  # REVIEWED 2026-05-13 (issue #18): structural — soft-power package, not contrition; no generation_mult pairing
 	state_assimilation_mult = 0.05
 }
@@ -8911,6 +8911,27 @@ te_crim_smuggling = {
 te_crim_leakage = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_bureaucracy_mult = -0.05
+}
+# Step 3a: what the state's actions against a Criminal Network cost it (te_crim_sa_*, each timed). A Task Force's
+# authority for as long as it runs (36 months, 48 under Intrusive Surveillance; x te_crim_tf_price by the privacy law)
+te_crim_task_force = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 15
+}
+# A prosecution's, for a year
+te_crim_prosecution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+# A raid's, for six months
+te_crim_raid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 50
+}
+# An Anti-Corruption Purge on each governing interest group, for a year
+te_crim_purge_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -2
 }
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from

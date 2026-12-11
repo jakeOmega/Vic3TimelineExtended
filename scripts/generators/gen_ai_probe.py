@@ -975,6 +975,13 @@ PA_LEDGER = {
     869: ("goal", "turns to buying officials"),
     870: ("goal", "turns to extortion"),
     871: ("goal", "lies low"),
+    # step 3a: the state's actions against it (te_crim_sa_*), its Task Force closing, its Bought Officials found
+    872: ("state", "has a task force opened against it"),
+    873: ("state", "is no longer under a task force"),
+    874: ("state", "is prosecuted"),
+    875: ("state", "is raided"),
+    876: ("state", "loses officials to a purge"),
+    877: ("state", "is found to have bought officials"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
