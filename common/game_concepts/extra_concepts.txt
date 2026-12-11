@@ -323,6 +323,8 @@ concept_covert_funding = {}
 concept_operation_slots = {}
 concept_funding_stealth = {}
 concept_operation_phase = {}
+# A country the covert system treats as a friend (cordial plus a tie, or amicable); #2459 added it.
+concept_covert_friend = {}
 
 # Institutions
 concept_ministry_system = {}
