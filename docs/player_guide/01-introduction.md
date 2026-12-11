@@ -468,7 +468,10 @@ box. The Cultural Friction card shows your
 as bars, the standard-of-living factor, and what it gives: support for the
 cultural majority and fascist movements in each incorporated state, the
 militancy it adds to their organizations under Private Actors, and, from 1,
-nativist unrest.
+nativist unrest. Under Private Actors, the Regional Diversity card shows your
+[Regional Diversity](03-economy.md#regional-blocs) and the states most unlike
+the rest, the drag each state-power law would make of it, and what the drag
+costs you now, with any relief your cooperative regional blocs give.
 
 ## How the guide is organized
 
