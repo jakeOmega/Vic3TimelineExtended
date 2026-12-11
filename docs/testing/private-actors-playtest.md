@@ -6420,15 +6420,32 @@ guesses until an observer run.
       report hides the Bought Officials again and the search reads 0 of 100.
 1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
 
-### The colonial hooks, step 2 (items 1191 to 1193; 2026-12-11)
+### A firm's main building type (items 1191 to 1194; issue #2490, 2026-12-11)
 
-1191. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
+`private_actors.md` § The Firm Record, "The main building type". The margin (`te_pa_main_margin`, 1.25) is a first
+guess.
+
+1191. **The page.** A firm's page shows "Main Building Type: <type>, making <good>" under its share; the hover names
+      the same, and the concept's hover gives the margin as 25%.
+1192. **Airbus.** A late game where Airbus owns more Aerospace Industry levels than Motor Industry: after its turn, its
+      page reads Aerospace Industry, making Aeroplanes, and its Reach and Standing hovers read that good's tariff and
+      price. A firm with no levels of its types yet (a newly founded one) reads its company's fixed
+      type, Motor Industry for Airbus.
+1193. **The goal keeps its goods.** A firm on Cheaper Inputs whose main type moves (build it another type's levels
+      until it has a quarter more) keeps its goal's two inputs on its row until it changes goal; its page's main
+      type moves at once.
+1194. **The charter keeps its type.** Grant a firm a monopoly charter, then let its main type move: the company keeps
+      the monopoly it was granted (the company's panel), and a law that forbids monopolies takes that one.
+
+### The colonial hooks, step 2 (items 1195 to 1197; 2026-12-11)
+
+1195. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
       Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
       Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
       otherwise, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
-1192. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
+1196. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
       Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
       Investment at +0.67 at level 1. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
       and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
-1193. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
+1197. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
       Garrison stance turns from negative to positive (±1 × level / 3) within a quarter.

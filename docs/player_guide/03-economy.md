@@ -675,6 +675,15 @@ from what the firm faces:
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
 
+A firm's goods are those of its main building type: the type on its company's
+list, company buildings aside, that it owns the most levels of anywhere. Its
+output is the good that type makes, and its two inputs are the ones that type
+uses most. A firm moves to another type only once it owns 25% more levels of
+that type than of its current one, and a firm that owns none of them takes a
+fixed type for its company. A goal keeps the goods it was chosen for until the
+firm changes goal. The firm's page in the Private Actors window shows its main
+building type and output.
+
 The executive's temperament weighs each pressure by 0.5 to 1.5: a bold
 executive leans toward Dominance and a technical lead, and one with strong
 views on workers, kindly or harsh, toward labor peace. So does how the firm is
@@ -1166,7 +1175,7 @@ unanswered waits five years before asking for the same thing again.
 
 | Petition | Who asks | Granted |
 |---|---|---|
-| A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
+| A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, which it keeps if the firm later moves to another type; its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a proven cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law in force within five years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
