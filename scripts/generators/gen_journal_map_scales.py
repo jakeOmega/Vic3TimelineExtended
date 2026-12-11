@@ -536,7 +536,7 @@ TABLE = [
          note="Regional Diversity's paleness: the state's divergence from its country's profile, full at 1"),
     # Cultural Distance (2026-12-11): the share of the state's people of no primary culture, weighted by distance.
     dict(name="fric", input="te_jmap_fric_share", guards=[], three=False, sel=101,
-         where=["has_variable = te_fr_w", "has_variable = te_fr_p", "te_jmap_fric_share > 0"],
+         where=["te_fric_state_read = yes", "te_jmap_fric_share > 0"],
          world=rel(soft_cap(0, 0.2, 1)), min_span=0.05,
          note="Cultural Distance, the state's people of no primary culture weighted by how distinct they are, over "
               "its people (the yearly walk's): half the color by a fifth of the world's range"),

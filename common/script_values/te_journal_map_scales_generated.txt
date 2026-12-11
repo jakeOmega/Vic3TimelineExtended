@@ -26080,9 +26080,9 @@ te_jmap_pick_ramp = {
 		value = 2
 	}
 	else_if = {
-		limit = { te_jmap_selector = 101 has_variable = te_fr_w has_variable = te_fr_p }
+		limit = { te_jmap_selector = 101 }
 		if = {
-			limit = { te_jmap_fric_share > 0 }
+			limit = { te_fric_state_read = yes te_jmap_fric_share > 0 }
 			value = 1
 		}
 	}

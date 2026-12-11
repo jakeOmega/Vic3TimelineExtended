@@ -391,7 +391,7 @@ entry, in no country's journal.
   largest term's color (`te_rb_dv_ax`: farming, industry, town work, slaves, culture, faith), faded by its divergence
   (`te_rb_dv`, full at 1), and the hover names the term in the Regional Blocs card's words and the Outlier Region
   drag; 101 **Cultural Distance**, Cultural Friction's people of no primary culture weighted by distance over the
-  state's people (`te_fr_w` / `te_fr_p`, the yearly walk's), fitted, an unincorporated state pale since friction
+  state's people (`te_fric_state_share`, Cultural Friction's own value over the yearly walk's `te_fr_w` and `te_fr_p`), fitted, an unincorporated state pale since friction
   doesn't count it; 102 **Locals**, the Union's red or the Reform leagues' teal, whichever's strongest local here is
   the stronger, faded by its strength (5 to 100), the other kind striped where a state holds both. A local counts only
   where it stands in its holder's own state (`te_pa_lc_at_home`, as its modifier asks); its stage isn't on the state,

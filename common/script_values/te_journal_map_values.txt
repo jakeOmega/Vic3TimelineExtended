@@ -863,37 +863,18 @@ te_jmap_div_drag = {
 
 # Cultural Distance: the state's people of no primary culture, each weighted by how distinct their culture is from the
 # primary ones (0 to 1: heritage, language and religion, Cultural Friction's distance), over its people, at the yearly
-# walk (te_fr_w over te_fr_p; te_fric_effects.txt). 0 to 1; 0 for a state the walk hasn't read.
+# walk; 0 to 1, 0 for a state the walk hasn't read. Friction's own values (te_fric_values.txt), since nothing outside
+# its files reads a te_fr_ variable.
 te_jmap_fric_share = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_fr_w
-			has_variable = te_fr_p
-		}
-		value = var:te_fr_w
-		divide = {
-			value = var:te_fr_p
-			min = 1
-		}
-	}
+	value = te_fric_state_share
 }
-# The hover's figures: the share as a percentage, and the newcomers' mean acceptance, 0 to 100 (te_fr_a over te_fr_w).
+# The hover's figures: the share as a percentage, and the newcomers' mean acceptance, 0 to 100.
 te_jmap_fric_pct = {
-	value = te_jmap_fric_share
+	value = te_fric_state_share
 	multiply = 100
 }
 te_jmap_fric_acc = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_fr_a
-			has_variable = te_fr_w
-			var:te_fr_w > 0
-		}
-		value = var:te_fr_a
-		divide = var:te_fr_w
-	}
+	value = te_fric_state_acc
 }
 
 # Organizations' Locals: the strongest local of the Union here (movement_labor's, the Union's one type), and of the

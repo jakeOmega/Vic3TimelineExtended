@@ -1635,7 +1635,7 @@ te_jmap_range_fric = {
 	}
 	set_global_variable = { name = te_jmap_n value = 0 }
 	every_state = {
-		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		limit = { te_fric_state_read = yes te_jmap_fric_share > 0 te_jmap_in_area = yes }
 		change_global_variable = { name = te_jmap_n add = 1 }
 	}
 	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
@@ -1647,14 +1647,14 @@ te_jmap_range_fric = {
 # Its two ends: the state K places from the top, and from the bottom.
 te_jmap_measure_fric = {
 	ordered_state = {
-		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		limit = { te_fric_state_read = yes te_jmap_fric_share > 0 te_jmap_in_area = yes }
 		order_by = te_jmap_fric_input
 		position = $K$
 		check_range_bounds = no
 		set_global_variable = { name = te_jmap_rng_fric_hi value = te_jmap_fric_input }
 	}
 	ordered_state = {
-		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		limit = { te_fric_state_read = yes te_jmap_fric_share > 0 te_jmap_in_area = yes }
 		order_by = te_jmap_fric_input_neg
 		position = $K$
 		check_range_bounds = no
@@ -2882,7 +2882,7 @@ te_jmap_rank_fric = {
 	set_global_variable = { name = te_jmap_i value = -1 }
 	set_global_variable = { name = te_jmap_prev value = -1000000000 }
 	ordered_state = {
-		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		limit = { te_fric_state_read = yes te_jmap_fric_share > 0 te_jmap_in_area = yes }
 		order_by = te_jmap_fric_input_neg
 		min = 0
 		max = 5000
@@ -2895,7 +2895,7 @@ te_jmap_rank_fric = {
 		set_variable = { name = te_jmap_rank value = te_jmap_rank_place }
 	}
 	every_state = {
-		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes has_variable = te_jmap_rank }
+		limit = { te_fric_state_read = yes te_jmap_fric_share > 0 te_jmap_in_area = yes has_variable = te_jmap_rank }
 		set_variable = { name = te_jmap_rank value = te_jmap_rank_share }
 	}
 }

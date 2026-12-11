@@ -1911,8 +1911,7 @@ je_te_map_room = {
 		else_if = {
 			limit = {
 				te_jmap_selector = 101
-				has_variable = te_fr_w
-				has_variable = te_fr_p
+				te_fric_state_read = yes
 				te_jmap_fric_share > 0
 			}
 			lerp = {
@@ -1924,10 +1923,23 @@ je_te_map_room = {
 		else_if = {
 			limit = {
 				te_jmap_selector = 101
-				has_variable = te_fr_w
-				has_variable = te_fr_p
+				te_fric_state_read = yes
 			}
 			value = "te_jmap_none"
+		}
+		# An unincorporated state, which friction never counts, pale; an incorporated one the walk hasn't read yet grey.
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				is_incorporated = no
+			}
+			value = "te_jmap_none"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+			}
+			value = "te_jmap_no_data"
 		}
 		# 102. Organizations' Locals (Private Actors): the Union's red or the Reform leagues' teal, whichever kind's strongest
 		# local here is the stronger (te_jmap_lc_lead), faded by that local's strength; a state holding both kinds stripes the
@@ -2943,7 +2955,6 @@ je_te_map_room = {
 					te_jmap_selector = 97
 					te_jmap_selector = 98
 					te_jmap_selector = 99
-					te_jmap_selector = 101
 				}
 			}
 			value = "te_jmap_no_data"
@@ -4283,8 +4294,7 @@ je_te_map_room = {
 		else_if = {
 			limit = {
 				te_jmap_selector = 101
-				has_variable = te_fr_w
-				has_variable = te_fr_p
+				te_fric_state_read = yes
 				te_jmap_fric_share > 0
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_fric
@@ -4292,8 +4302,7 @@ je_te_map_room = {
 		else_if = {
 			limit = {
 				te_jmap_selector = 101
-				has_variable = te_fr_w
-				has_variable = te_fr_p
+				te_fric_state_read = yes
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_fric_none
 		}
@@ -4303,6 +4312,12 @@ je_te_map_room = {
 				is_incorporated = no
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_fric_uninc
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_no_census
 		}
 		# 102. Organizations' Locals: the Union's local and the Reform leagues' strongest, each where it stands.
 		else_if = {
@@ -5065,7 +5080,6 @@ je_te_map_room = {
 					te_jmap_selector = 75
 					te_jmap_selector = 76
 					te_jmap_selector = 87
-					te_jmap_selector = 101
 				}
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_no_census
