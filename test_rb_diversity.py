@@ -71,8 +71,9 @@ class LawTest(unittest.TestCase):
     LAWS = {"law_unitary_state": "law_unitary", "law_federal_system": "law_federal",
             "law_devolution": "law_devolution", "law_feudal_contracts": "law_feudal"}
 
-    def test_feudal_bears_the_drag_in_full(self):
-        self.assertEqual(rb_weights.value("law_feudal"), rb_weights.value("law_unitary"))
+    def test_feudal_takes_neither_drag_nor_cohesion(self):
+        # owner, 2026-12-11: the regions run by their own lords (replacing 2026-12-10's full drag)
+        self.assertEqual(rb_weights.value("law_feudal"), 0)
         self.assertEqual(rb_weights.value("law_unitary"), 1)
         self.assertLess(rb_weights.value("law_devolution"), rb_weights.value("law_federal"))
 
@@ -88,8 +89,9 @@ class LawTest(unittest.TestCase):
         for law, key in self.LAWS.items():
             body = re.search(rf"^{law} = \{{(.*?)^\}}", laws, re.S | re.M).group(1)
             with self.subTest(law=law):
-                shown = float(re.search(r"country_te_rb_diversity_weight_mult = ([\d.]+)", body).group(1))
-                self.assertEqual(shown, rb_weights.value(key))
+                shown = re.search(r"country_te_rb_diversity_weight_mult = ([\d.]+)", body)
+                # a law that takes none of the effect shows no line
+                self.assertEqual(float(shown.group(1)) if shown else 0, rb_weights.value(key))
                 relief = re.search(r"country_te_rb_bloc_relief_max_mult = ([\d.]+)", body)
                 if law in ("law_federal_system", "law_devolution"):
                     self.assertEqual(float(relief.group(1)), rb_weights.value("relief_max"))

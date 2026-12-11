@@ -275,8 +275,8 @@ te_rb_out_now = {
 	}
 }
 
-# Country scope: the state-power law's factor on the drag (owner, 2026-12-10: Feudal Contracts bears it in full, as
-# Unitary State does, and has no relief: a law to reform away from).
+# Country scope: the state-power law's share of Regional Diversity's effect, drag or cohesion (owner, 2026-12-11:
+# Feudal Contracts takes none of it, its regions run by their own lords; the law's other effects keep it the worst).
 te_rb_law_factor = {
 	value = te_rb_law_unitary
 	if = {

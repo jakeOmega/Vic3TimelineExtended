@@ -1884,10 +1884,11 @@ less radical. Above it you bear a **drag**: at 100, bureaucracy falls by 10%
 and movements grow 10% more radical, and more again past 100. Each state
 scoring over 50 on its own is an outlying state and, at a score of 100,
 collects 20% less tax and costs 20% more bureaucracy to run, more past it.
-Unitary State and Traditional Vassalage take all of the effect either way,
-Federal System half and Devolved Administration 35%, so a country of like
-regions gains most from a centralized state and a country of unlike regions
-suffers most from one. Under Federal System and Devolved Administration, each
+Unitary State takes all of the effect either way, Federal System half and
+Devolved Administration 35%, so a country of like regions gains most from a
+centralized state and a country of unlike regions suffers most from one.
+Traditional Vassalage takes none of it, neither drag nor cohesion, and has no
+outlying states: its regions are run by their own lords. Under Federal System and Devolved Administration, each
 regional bloc relieves the drag (never the cohesion) by its share of the
 country and how far it cooperates: a bloc cooperates while you do not restrain
 it, its Standing is 50 or more, its Grievance is under 2 and its Regional

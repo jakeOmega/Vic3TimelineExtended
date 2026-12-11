@@ -3058,8 +3058,7 @@ law_feudal_contracts = {
 		state_incorporation_speed_mult = -0.25
 		country_authority_cost_add = 100
 		country_legislative_override_capacity_add = -3
-		# Regional Blocs slice b, display only (te_rb_display_types.txt)
-		country_te_rb_diversity_weight_mult = 1
+		# Regional Blocs slice b: takes none of Regional Diversity's effect (owner, 2026-12-11), so no display line
 	}
 
 	ai_enact_weight_modifier = {

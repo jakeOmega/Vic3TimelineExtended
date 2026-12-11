@@ -151,8 +151,8 @@ te_rb_law_federal = 0.5
 # under Devolution
 te_rb_law_devolution = 0.35
 
-# under Feudal Contracts: the full drag and no relief (owner, 2026-12-10)
-te_rb_law_feudal = 1
+# under Feudal Contracts: neither drag nor cohesion, the regions run by their own lords (owner, 2026-12-11, replacing the full drag of 2026-12-10); the law's other effects keep it the worst of the four
+te_rb_law_feudal = 0
 
 # the most a federal or devolved country's cooperative blocs relieve of the drag
 te_rb_relief_max = 0.8
