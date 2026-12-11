@@ -75,6 +75,11 @@
 # (te_pa_l_crim_kind) and its seat (te_pa_l_ca_key):
 #   860  forms (te_crim_store)                 861  dissolves (te_crim_end)
 #   862  becomes a <kind> (te_crim_kind_check) 863  moves its seat to <target> (te_crim_seat_check)
+#   step 2's (te_crim_stage_check, te_crim_aim_pick):
+#   864  grows organized                       865  arms itself
+#   866  falls back to a loose ring            867  lays down its guns
+#   868  turns to expanding its market         869  turns to buying officials
+#   870  turns to extortion                    871  lies low
 
 # Country scope, the firm's home. One writer for the ledger: appends an entry and evicts the oldest past 20.
 # VERB: the verb code. KNOWN: 1, or 0 for a secret move. The caller saves scope:te_pa_l_actor (the firm),

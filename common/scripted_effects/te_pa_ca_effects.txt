@@ -226,6 +226,11 @@ te_pa_ca_turn = {
 		limit = { te_rb_is_bloc = yes }
 		te_rb_turn = yes
 	}
+	# Phase 3's Criminal Network: its Heat, stage and aim (te_crim_turn; its states are its country's refresh).
+	if = {
+		limit = { te_crim_is_net = yes }
+		te_crim_turn = yes
+	}
 	te_pa_ai_posture = yes
 	te_pa_fv_turn = yes
 	change_variable = { name = te_pa_turns add = 1 }
@@ -272,6 +277,11 @@ te_pa_ca_quarter_one = {
 	if = {
 		limit = { te_rb_is_bloc = yes }
 		te_rb_quarter = yes
+	}
+	# Phase 3's Criminal Network: its holdings (te_crim_quarter).
+	if = {
+		limit = { te_crim_is_net = yes }
+		te_crim_quarter = yes
 	}
 	te_pa_row_sync = yes
 }
