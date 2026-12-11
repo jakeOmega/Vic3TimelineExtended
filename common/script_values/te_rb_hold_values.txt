@@ -48,22 +48,37 @@ te_pa_ct_rba_pv_value = {
 	if = { limit = { has_variable = te_pa_pv_fis } add = te_rb_pv_fis_ceil }
 	if = { limit = { has_variable = te_pa_pv_rco } add = te_rb_pv_rco_ceil }
 	if = { limit = { has_variable = te_pa_pv_rcl } subtract = te_rb_lb_rcl_ceil }
+	# 2026-12-11: a Home Rule Charter gives a unitary country's lobby its Administration at the unitary third (the law
+	# term takes all of it), and adds te_rb_pv_hrc_ceil elsewhere; Appointed Governors take te_rb_lb_apg_ceil
+	if = {
+		limit = {
+			has_variable = te_pa_pv_hrc
+			parent ?= { te_rb_unitary_lobby = yes }
+		}
+		add = { value = te_rb_h_base_rba multiply = te_rb_h_unitary }
+	}
+	else_if = { limit = { has_variable = te_pa_pv_hrc } add = te_rb_pv_hrc_ceil }
+	if = { limit = { has_variable = te_pa_pv_apg } subtract = te_rb_lb_apg_ceil }
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rba_base_value subtract = te_pa_ct_rba_law_value }
 }
 te_pa_ct_rbd_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_blk } add = te_rb_pv_blk_ceil }
 	if = { limit = { has_variable = te_pa_pv_icp } subtract = te_rb_lb_icp_ceil }
+	if = { limit = { has_variable = te_pa_pv_sez } add = te_rb_pv_sez_ceil }
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbd_base_value subtract = te_pa_ct_rbd_law_value }
 }
 te_pa_ct_rbc_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_ceil }
+	if = { limit = { has_variable = te_pa_pv_min } add = te_rb_pv_min_ceil }
+	if = { limit = { has_variable = te_pa_pv_rap } subtract = te_rb_lb_rap_ceil }
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbc_base_value subtract = te_pa_ct_rbc_law_value }
 }
 te_pa_ct_rbg_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_lpc } add = te_rb_pv_lpc_ceil }
+	if = { limit = { has_variable = te_pa_pv_gfd } subtract = te_rb_lb_gfd_ceil }
 	if = { limit = { has_variable = te_pa_pv_rcv } value = 0 subtract = te_pa_ct_rbg_base_value subtract = te_pa_ct_rbg_law_value }
 }
 
@@ -227,6 +242,8 @@ te_rb_lev_pv_value = {
 	multiply = te_rb_lev_entr
 	if = { limit = { has_variable = te_pa_pv_veto } add = te_rb_pv_veto_lev }
 	if = { limit = { has_variable = te_pa_pv_cgr } subtract = te_rb_lb_cgr_lev }
+	if = { limit = { has_variable = te_pa_pv_rap } subtract = te_rb_lb_rap_lev }
+	if = { limit = { has_variable = te_pa_pv_apg } subtract = te_rb_lb_apg_lev }
 }
 te_rb_lev_law_value = {
 	value = 0

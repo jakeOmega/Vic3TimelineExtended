@@ -350,8 +350,8 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(host, {700: {"te_pa_ca_effects.txt"}, 701: {"te_pa_ca_effects.txt"}},
                          "700-719 the host's, written only in te_pa_ca_effects.txt; 720-999 kept for Phase 2 and 3")
         # Phase 2's Regional Blocs: slice a's 720-739, slice b's 740-759, slice c1's 760-799, slice c2's 800-829 and
-        # slice c3's 830-859, in te_rb_effects.txt (c3a's grant buttons pass theirs from te_rb_sguis.txt); 860-999 kept
-        # for Phase 3
+        # slice c3's 830-859, in te_rb_effects.txt (c3a's grant buttons pass theirs from te_rb_sguis.txt); the grants of
+        # 2026-12-11 take 764-780 from c1's room, their buttons in te_rb_sguis.txt too; 860-999 kept for Phase 3
         for n, files in used.items():
             if n >= 860:
                 # Phase 3's Criminal Networks: step 1's 860-863, in te_crim_effects.txt; 864-999 kept
@@ -359,7 +359,7 @@ class LedgerTest(unittest.TestCase):
                 self.assertEqual(files, {"te_crim_effects.txt"}, n)
             elif n >= 720:
                 self.assertLessEqual(files, {"te_rb_effects.txt", "te_rb_sguis.txt"}, n)
-                if n < 830:
+                if n < 830 and not 764 <= n <= 780:
                     self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
@@ -431,8 +431,9 @@ class GrantKindTest(unittest.TestCase):
         # its last demand while Entitled (slice c3c)
         priv = [g.id for g in self.cfg.PV_GRANTS if g.kind == "bloc" and g.side == "privilege"]
         liab = [g.id for g in self.cfg.PV_GRANTS if g.kind == "bloc" and g.side == "liability"]
-        self.assertEqual(priv, ["fis", "blk", "rco", "veto", "lpc"])
-        self.assertEqual(liab, ["icp", "rcl", "cgr", "rcv"])
+        # eight a side from 2026-12-11 (docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md)
+        self.assertEqual(priv, ["fis", "blk", "rco", "veto", "lpc", "hrc", "sez", "min"])
+        self.assertEqual(liab, ["icp", "rcl", "cgr", "rcv", "rap", "apg", "gfd", "ufm"])
         self.assertEqual(self.cfg.CA_MONTH_STAMPS,
                          ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
                           *(f"te_pa_pv_{g}{s}" for g in priv for s in ("", "_fv_month")),

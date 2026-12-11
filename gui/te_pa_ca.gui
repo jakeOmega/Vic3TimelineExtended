@@ -381,6 +381,9 @@ types te_pa_ca_types
 
 			te_pa_ca_page_header = {}
 			te_pa_ca_page_currencies = {}
+			te_pa_ca_page_rb_fx = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 			te_pa_ca_page_rb_lev = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
@@ -604,6 +607,10 @@ types te_pa_ca_types
 			text = "te_pa_ca_rb_pull"
 		}
 		te_pa_line = {
+			tooltip = "te_pa_ca_rb_hold_most_tt"
+			text = "te_pa_ca_rb_hold_most"
+		}
+		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_hr_cu_on')]"
 			tooltip = "te_pa_ca_rb_hr_cu_tt"
 			text = "te_pa_ca_rb_hr_cu"
@@ -732,6 +739,67 @@ types te_pa_ca_types
 		}
 	}
 
+	### A Regional Bloc's effects on its country (2026-12-11; its row the datacontext; te_rb_fx_read): the owner's "better
+	### show net effects on your country". Tax capacity in its states always, with its parts on the hover; then each
+	### other line only while it is not 0: the bureaucracy it gives back, its grants' upkeep, Block Grants' cost, its part
+	### of the drag's relief, its holdings' effects on its states, a Special Economic Zone, an Entitled Caucus's drag on
+	### reform. Every figure is the row's copy of the value its effect applies.
+	type te_pa_ca_page_rb_fx = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_fx_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_rb_fx_tax_tt"
+			text = "te_pa_ca_rb_fx_tax"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_gb'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_gb_tt"
+			text = "te_pa_ca_rb_fx_gb"
+		}
+		te_pa_line = {
+			visible = "[Or( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_up_auth'), '(CFixedPoint)0' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_up_bur'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_ca_rb_fx_up_tt"
+			text = "te_pa_ca_rb_fx_up"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_money'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_money_tt"
+			text = "te_pa_ca_rb_fx_money"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_relief_tt"
+			text = "te_pa_ca_rb_fx_relief"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_mig_tt"
+			text = "te_pa_ca_rb_fx_mig"
+		}
+		te_pa_line = {
+			visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_calm_tt"
+			text = "te_pa_ca_rb_fx_calm"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_build_tt"
+			text = "te_pa_ca_rb_fx_build"
+		}
+		te_pa_line = {
+			visible = "[LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fx_law'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fx_law_tt"
+			text = "te_pa_ca_rb_fx_law"
+		}
+	}
+
 	### A Regional Bloc's Leverage and aim (its row the datacontext; slice c1): Leverage as a
 	### meter, its terms on its hover (te_pa_r_rb_lev_*, so they add up to the figure); its aim
 	### (custom loc te_rb_aim_name) and the pressure behind it; its cooperation (slice b's, with
@@ -791,20 +859,40 @@ types te_pa_ca_types
 			tooltip = "te_pa_ca_rb_h_rba_tt"
 			text = "te_pa_ca_rb_h_rba"
 		}
+		te_pa_note = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rba')]"
+			tooltip = "te_pa_ca_rb_h_rba_fx_tt"
+			text = "te_pa_ca_rb_h_rba_fx"
+		}
 		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rbd')]"
 			tooltip = "te_pa_ca_rb_h_rbd_tt"
 			text = "te_pa_ca_rb_h_rbd"
+		}
+		te_pa_note = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rbd')]"
+			tooltip = "te_pa_ca_rb_h_rbd_fx_tt"
+			text = "te_pa_ca_rb_h_rbd_fx"
 		}
 		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rbc')]"
 			tooltip = "te_pa_ca_rb_h_rbc_tt"
 			text = "te_pa_ca_rb_h_rbc"
 		}
+		te_pa_note = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rbc')]"
+			tooltip = "te_pa_ca_rb_h_rbc_fx_tt"
+			text = "te_pa_ca_rb_h_rbc_fx"
+		}
 		te_pa_line = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_rbg')]"
 			tooltip = "te_pa_ca_rb_h_rbg_tt"
 			text = "te_pa_ca_rb_h_rbg"
+		}
+		te_pa_note = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rbg')]"
+			tooltip = "te_pa_ca_rb_h_rbg_fx_tt"
+			text = "te_pa_ca_rb_h_rbg_fx"
 		}
 		te_pa_note = {
 			visible = "[Not( Or( Or( ScriptContainer.HasVariable('te_pa_r_rba'), ScriptContainer.HasVariable('te_pa_r_rbd') ), Or( ScriptContainer.HasVariable('te_pa_r_rbc'), ScriptContainer.HasVariable('te_pa_r_rbg') ) ) )]"
@@ -831,6 +919,11 @@ types te_pa_ca_types
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_ca_rb_mr_tt"
 			text = "te_pa_ca_rb_mr"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ca_rb_mr_risk_tt"
+			text = "te_pa_ca_rb_mr_risk"
 		}
 		te_pa_line = {
 			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left'), '(CFixedPoint)0' )]"

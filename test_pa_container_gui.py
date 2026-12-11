@@ -34,8 +34,8 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
-         "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants",
-         "te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"}
+         "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions",
+         "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 # The focus key: the actor's seat's name (a row's te_pa_r_seat), and on a ledger line the seat it stored
@@ -269,17 +269,28 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn("type = container", custom)
         for field in ("te_pa_r_ca_type", "te_pa_l_ca_type", "te_pa_ca_type"):
             self.assertIn(f"var:{field} ?= 1", custom)
-        for key in re.findall(r"localization_key = (\w+)", custom):
+        text_all = CUSTOM_LOC.read_text(encoding="utf-8-sig")
+        keys = re.findall(r"localization_key = (\w+)", custom)
+        # a Regional Bloc's name is made of its parts (te_rb_name_all), each a custom loc on the same container
+        for part in ("te_rb_nm_desc", "te_rb_nm_unit", "te_rb_nm_body"):
+            block = _no_comments(txt_block(text_all, part))
+            self.assertIn("type = container", block)
+            keys += re.findall(r"localization_key = (\w+)", block)
+        for key in keys:
             with self.subTest(key=key):
                 self.assertIn(key, self.loc)
                 # it is picked through ScriptContainer.GetCustom on a datamodel item, which sees only that item's
                 # context (gui_modding_guide.md, "Text a Custom Localization Picks Reads a Data Context Only When Called
-                # Directly on It"): plain text, a Regional Bloc's anchor or a Criminal Network's seat read from the
-                # ScriptContainer alone, and the network's kind picked on the same ScriptContainer
+                # Directly on It"): plain text, a Regional Bloc's anchor, faith or people or a Criminal Network's seat
+                # read from the ScriptContainer alone, or one of the name's parts picked on the ScriptContainer itself
                 for ref in re.findall(r"\[([^\]]*)\]", self.loc[key]):
-                    self.assertRegex(ref, r"^(ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb_anchor|pa_l_rb_anchor|rb_anchor"
-                                          r"|pa_r_seat|pa_l_ca_key|pa_seat)'\)\.GetState\.GetName"
-                                          r"|ScriptContainer\.GetCustom\('te_crim_kind_name'\))$")
+                    self.assertRegex(ref, r"^(ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_anchor'\)"
+                                          r"\.GetState\.GetName"
+                                          r"|ScriptContainer\.MakeScope\.Var\('te_(pa_r_seat|pa_l_ca_key|pa_seat)'\)"
+                                          r"\.GetState\.GetName"
+                                          r"|ScriptContainer\.MakeScope\.Var\('te_(pa_r_rb|pa_l_rb|rb)_nm_s'\)"
+                                          r"\.Get(Religion|Culture)\.GetNameNoFormatting"
+                                          r"|ScriptContainer\.GetCustom\('te_(rb_nm_(desc|unit|body)|crim_kind_name)'\))$")
         for name in ("te_pa_ca_row", "te_pa_ca_switch_row", "te_pa_ca_page_header"):
             with self.subTest(type=name):
                 self.assertIn("ScriptContainer.GetCustom('te_pa_ca_name')", gui_type(name))

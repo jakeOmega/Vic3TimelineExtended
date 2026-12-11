@@ -141,12 +141,31 @@ WEIGHTS = {
     "lb_rcl_tax": (0.05, "tax capacity in a member state of a bloc under a Revenue Clawback (te_rb_lb_rcl_states)"),
     "lb_rcl_ceil": (15, "Regional Administration's ceiling lost under a Revenue Clawback"),
     "lb_cgr_lev": (10, "Leverage lost under Conditional Grants"),
+    # --- the eight-a-side grants (2026-12-11, docs/superpowers/specs/2026-12-11-rb-grants-eight-design.md) ---
+    "pv_hrc_ceil": (10, "Regional Administration's ceiling under a Home Rule Charter, outside a unitary country"),
+    "pv_sez_ceil": (10, "Development Board's ceiling under a Special Economic Zone"),
+    "pv_sez_build": (0.1, "construction in a member state of a bloc with a Special Economic Zone (te_rb_pv_sez_states)"),
+    "pv_min_coop": (0.15, "cooperation a Regional Affairs Ministry adds"),
+    "pv_min_stand": (10, "where the Standing of a bloc with a Regional Affairs Ministry rests"),
+    "pv_min_ceil": (5, "Regional Caucus's ceiling under a Regional Affairs Ministry"),
+    "lb_rap_ceil": (20, "Regional Caucus's ceiling lost under Reapportionment"),
+    "lb_rap_lev": (5, "Regional Leverage lost under Reapportionment"),
+    "lb_apg_ceil": (15, "Regional Administration's ceiling lost under Appointed Governors"),
+    "lb_apg_lev": (10, "Regional Leverage lost under Appointed Governors (the spending thread's Commissioner may stack)"),
+    "lb_gfd_ceil": (20, "State Guard's ceiling lost under Guard Federalization"),
+    "lb_ufm_income": (0.5, "a bloc's income under Unfunded Mandates, as a share of its usual"),
+    # --- the page's "What It Does to Us" card (2026-12-11): the modifiers' figures it reads, held equal by test ---
+    "rel_tax": (0.1, "tax capacity in a member state of a bloc that gives back, x its cooperation (te_rb_member_relief)"),
+    "ent_law": (-0.05, "law enactment success under an Entitled bloc's Caucus at full strength (te_rb_entitled_caucus)"),
     "ent_ask_years": (10, "years between an Entitled bloc's demands for a permanent fiscal settlement"),
     "ent_refuse_griev": (2, "Grievance a refused fiscal settlement adds"),
     "ent_refuse_favor": (20, "Favor a refused fiscal settlement costs (te_pa_fv_by_rb_ent_refuse)"),
     "ent_ai_lev": (60, "an AI government concedes a permanent settlement to an Entitled bloc of this Leverage or more"),
     "ai_pv_lev": (40, "an AI government grants a bloc of this Leverage the privilege that answers its aim"),
     "ai_pv_years": (10, "years between an AI government's grants to one bloc"),
+    # --- the name (te_rb_name_all): what most holds a bloc together names it ---
+    "nm_central": (2.5, "a bloc whose people's centre lies within this many degrees of its country's is named Central"),
+    "nm_diag": (2.414, "a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other"),
     # --- the actor ---
     "income_share": (0.0002, "a bloc's income a year as a share of its member states' GDP (under the Funds cap)"),
 }
@@ -174,3 +193,28 @@ HISTORIC_SEEDS = {
     "TUR": ("STATE_EASTERN_THRACE", "STATE_BOSNIA", "STATE_ANKARA", "STATE_BAGHDAD"),  # Rumelia, Bosnia, Anatolia, Iraq
     "EGY": ("STATE_LOWER_EGYPT", "STATE_SYRIA"),  # the Delta, Syria
 }
+
+
+# What a country calls the units its blocs are made of (te_rb_nm_u; owner, 2026-12-11: "USA always uses States,
+# France uses Departments"). A country not listed takes its state-power law's word: Federal System "State",
+# Devolution "Region", Feudal Contracts "Domain", any other "Province". A tag here keeps its word whatever its law,
+# except BRZ, an empire of provinces that became a republic of states: its word follows the law (FEDERAL_STATES).
+# The codes are the unit's loc key, te_rb_nm_u_<code>.
+UNIT_CODES = {"state": 1, "province": 2, "department": 3, "canton": 4, "prefecture": 5, "governorate": 6,
+              "county": 7, "region": 8, "crown_land": 9, "vilayet": 10, "domain": 11}
+UNIT_TERMS = {
+    "USA": "state", "CSA": "state", "MEX": "state", "VNZ": "state", "AST": "state",
+    "GER": "state", "NGF": "state", "SGF": "state",
+    "FRA": "department", "CLM": "department", "GCO": "department", "PEU": "department", "BOL": "department",
+    "URU": "department",
+    "SWI": "canton",
+    "JAP": "prefecture",
+    "RUS": "governorate",
+    "GBR": "county", "SWE": "county", "NOR": "county", "HUN": "county",
+    "AUS": "crown_land",
+    "TUR": "vilayet",
+    "CAN": "province", "ARG": "province", "CHI": "province", "SPA": "province", "ITA": "province",
+    "SAR": "province", "NET": "province", "BEL": "province", "PRU": "province", "CHL": "province",
+    "PER": "province",
+}
+FEDERAL_STATES = ("BRZ",)
