@@ -6333,14 +6333,31 @@ guesses until an observer run.
 1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
       Leakage are gone.
 
-### The colonial hooks, step 1 (items 1166 to 1168; 2026-12-11)
+### The character buttons and the Year in Brief (items 1166 to 1170; 2026-12-11)
 
-1166. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
+1166. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+      follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
+      or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
+1167. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+      brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
+      the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
+1168. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+      with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
+      secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
+1169. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+      line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
+      and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
+1170. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+      (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).
+
+### The colonial hooks, step 1 (items 1171 to 1173; 2026-12-11)
+
+1171. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
       Colonial Empire's stability bar: it lists Independence organizations and The colonial interest with their counts,
       and the panel's Why Stability Is Moving has a Private actors row whose figure is their sum.
-1167. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
+1172. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
       −0.xx stability a month" on its page once Militant; a reactionary or cultural majority organization shows a
       positive line; a firm headquartered or seated in a colony shows one on its summary and details while it holds
       Favor. The figures match the bar's within a quarter.
-1168. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
+1173. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
       next quarter.

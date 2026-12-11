@@ -328,6 +328,8 @@ te_pa_orgv_mark_disobey = {
 	else = {
 		add_modifier = { name = te_pa_org_disobey days = 365 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_disobey BASE = 0.15 }
 }
 
 # ---------------------------------------------------------------------------
@@ -394,6 +396,8 @@ te_pa_orgv_mark_parallel = {
 	else = {
 		add_modifier = { name = te_pa_org_parallel days = 730 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_parallel BASE = 0.25 }
 }
 # At its turn while it stands: half a year's dues into its Funds, where the state is still its country's and still
 # carries its mark (the quarter drops it otherwise). The mark is the state's owner field (te_pa_st_parallel_by), which

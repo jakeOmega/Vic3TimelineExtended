@@ -732,9 +732,18 @@ types te_pa_window_types
 				tooltip = "te_pa_ord_exempt_btn_tt"
 			}
 		}
-		te_pa_line = {
-			tooltip = "te_pa_row_exec_tt"
-			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
+		### The character, its panel a click away (the owner, 2026-12-11).
+		te_pa_linked_line = {
+			blockoverride "linked_text" {
+				tooltip = "te_pa_row_exec_tt"
+				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
+			}
+			blockoverride "linked_goto" {
+				te_pa_character_goto = {
+					visible = "[And( ScriptContainer.HasVariable('te_pa_r_exec'), Character.IsValid )]"
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter]"
+				}
+			}
 		}
 		### Where it is: the headquarters' state once a turn has found it
 		### (te_pa_r_hq_state, te_pa_read_seat), and the works' state beside it
