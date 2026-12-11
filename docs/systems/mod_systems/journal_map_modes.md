@@ -34,7 +34,10 @@ living standards, the economy and politics, Literacy among them on its old selec
 pass's ten"). The nineteenth (the same day, #1977, the last of the four) adds five: four engine figures the mod reads
 as a value for the first time, each with a once-a-game self-check, and a count of the yearly walk (§ The Map Room,
 "The nineteenth pass's five"). The twentieth (2026-11-26, the owner's ask: "what states are reachable by bomber, by
-sub, and by ICBM") adds Nuclear Reach (§ The Map Room, "The twentieth pass's one").
+sub, and by ICBM") adds Nuclear Reach (§ The Map Room, "The twentieth pass's one"). The twenty-first (2026-12-11, the
+owner's picks from the proposal of that day) adds nine: Local Climate's Building and Farming Harshness and Extreme
+Heat, the climate's change since 1836 to farms and to comfort, in a new Climate group, and four Private Actors and
+Cultural Friction maps in Politics (§ The Map Room, "The twenty-first pass's nine").
 `docs/testing/journal-map-modes-playtest.md` lists what is still open, and this file says which parts rest on an
 unverified engine fact. Update both as the answers come in.
 
@@ -366,6 +369,38 @@ entry, in no country's journal.
   variable a reach hover reads: the map's own, and public). It is read as `THIS.GetState.MakeScope.Var(...)`: a
   `State` has no `Var`, so `THIS.GetState.Var(...)` logged `Could not find promote for 'Var'` on every frame of a hover
   and drew a broken tooltip until 2026-12-02 (#2297).
+- **The twenty-first pass's nine** (2026-12-11, the owner's picks from the Map Room proposal: "Generally agree with
+  your recommendations", and two change maps, not one with a switch). A new **Climate** group holds Base and Current
+  Comfort, Comfort Change, the two Harshness maps, Farming Change, Extreme Heat and Emissions; Land and Environment
+  keeps Tourism Appeal, Pollution, Ocean Basins and Grandeur. 95 **Building Harshness** and 96 **Farming Harshness**
+  paint what Local Climate's refresh stores for the state tile (`te_climate_works_applied`, `te_climate_farm_applied`),
+  fitted (a straight curve, a range of ten points at least), a state under the refresh's 0.5% gate pale. 97 **Extreme
+  Heat** paints `te_climate_stress_applied` on a fixed curve from the 0.35 at which it starts, two-thirds of the color
+  by 5 points, so early warming reads as mild; the Global Warming tab's map button opens it, no longer Emissions.
+  The Local Climate tile on the state panel has a map button of its own (`te_jmap_climate_map_button`), which opens
+  Farming Harshness. 98 **Farming Change** and 99 **Comfort Change** run both ways from no change on Comfort's colors,
+  a gain green and a cost red, and read two variables the same refresh stores (`local_climate_effects.txt`):
+  `te_climate_farm_change`, the frost cost now less 1836's (`te_climate_farm_cold_1836`, the record's coldest month at
+  a felt anomaly of 0) plus the heat stress's farm cut, to which the paint adds the owner's Climate Dislocation
+  (`gw_disp_dislocation_farms_pct`, every state of a country alike); and `te_climate_comfort_change`, Base Comfort now
+  less 1836's. 1836's comfort is a generated chain (`te_climate_comfort_raw_1836`, `gen_local_climate.py`, from the
+  calibration model's `terms()` at no warming and no relief), read once per state into `te_climate_comfort_1836`. The
+  two are not summed (the owner's ruling). Scarce water and relief are left out of Farming Change: warming doesn't move
+  water, and technology isn't the climate. An older save's state gains the two within a month (the monthly first
+  application also asks for `te_climate_farm_change`). In Politics: 100 **Regional Diversity** paints each state in its
+  largest term's color (`te_rb_dv_ax`: farming, industry, town work, slaves, culture, faith), faded by its divergence
+  (`te_rb_dv`, full at 1), and the hover names the term in the Regional Blocs card's words and the Outlier Region
+  drag; 101 **Cultural Distance**, Cultural Friction's people of no primary culture weighted by distance over the
+  state's people (`te_fr_w` / `te_fr_p`, the yearly walk's), fitted, an unincorporated state pale since friction
+  doesn't count it; 102 **Locals**, the Union's red or the Reform leagues' teal, whichever's strongest local here is
+  the stronger, faded by its strength (5 to 100), the other kind striped where a state holds both. A local counts only
+  where it stands in its holder's own state (`te_pa_lc_at_home`, as its modifier asks); its stage isn't on the state,
+  so the proposal's Militant stripes aren't drawn. The list of types is `te_pa_gen_lc_held_by`'s, which
+  `test_journal_map_modes.py` holds it to. 103 **Bloc Status**, what a state's regional bloc puts on it, from the marks
+  `te_rb_state_pulse` sets monthly: Non-Compliance, a Revenue Clawback, a fiscal compact, Fiscal Autonomy and a Special
+  Economic Zone, the first flat and the second striped, a member with none pale blue; Regional Blocs keeps its own map
+  and its anchor stripes. Illicit Activity waits for criminal networks' second step. Unverified (play-test check 40):
+  the nine maps' look and their hovers.
 - **Picks are scripted GUIs on a page widget, not scripted buttons.** The engine locks a scripted button for a country
   not involved in its entry ("Countries that are not involved in the Journal Entry may not take this action"), and
   nobody is involved in the Map Room. So `te_jmap_pick_<map>_sgui`

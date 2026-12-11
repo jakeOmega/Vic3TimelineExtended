@@ -500,6 +500,49 @@ TABLE = [
          where=["has_variable = te_dg_unacc", "has_variable = te_dg_walk_pop", "var:te_dg_walk_pop > 0"],
          world=rel(linear(0, 1)), min_span=0.1,
          note="Discrimination, the share of the state's people below Full Acceptance (the yearly walk's)"),
+    # The climate maps (2026-12-11): Local Climate's Harshness, each as the state tile shows it (stored by its refresh),
+    # a state under the refresh's 0.5% gate pale, apart from the scale. 1836's spread runs from Yakutsk's 15% Building
+    # and 25% Farming down to none across the temperate heartlands, and narrows as relief arrives, so the narrowest
+    # range is ten points.
+    dict(name="works", input="var:te_climate_works_applied", guards=["te_climate_works_applied"], three=False, sel=95,
+         where=["has_variable = te_climate_works_applied", "var:te_climate_works_applied > 0.5"],
+         world=rel(linear(0, 25)), min_span=10,
+         note="Building Harshness, Local Climate's cut to construction and infrastructure, percent (stored yearly)"),
+    dict(name="farm", input="var:te_climate_farm_applied", guards=["te_climate_farm_applied"], three=False, sel=96,
+         where=["has_variable = te_climate_farm_applied", "var:te_climate_farm_applied > 0.5"],
+         world=rel(linear(0, 40)), min_span=10,
+         note="Farming Harshness, Local Climate's cut to farms and plantations, percent (stored yearly)"),
+    # Extreme Heat stays on a fixed curve (the owner's pick of the proposal's recommendation, 2026-12-11): a fitted
+    # range would paint the first tenths of a point as a crisis. Delhi reads 4.9 points at +2 degrees.
+    dict(name="heat", input="var:te_climate_stress_applied", guards=["te_climate_stress_applied"], three=False,
+         knots=soft_cap(0.35, 5, 10),
+         note="Extreme Heat, Local Climate's heat-stress points (stored yearly), from the 0.35 the modifier starts at: "
+              "two-thirds of the color by 5. Fixed: early warming should read as mild"),
+    # What the climate's change since 1836 has done (2026-12-11; the owner: two maps, farming with Climate Dislocation
+    # in it, and comfort), each diverging at no change: a gain green, a cost red.
+    dict(name="farm_change", input="te_jmap_farm_change", guards=[], three=True, sel=98,
+         where=["has_variable = te_climate_farm_change"],
+         world=rel_mid(diverging(-25, 0, 25), 0, 2), min_span=2,
+         note="Farming Change, the climate's change since 1836 in farm output, percent: the state's frost and heat "
+              "and its owner's Climate Dislocation, split at none"),
+    dict(name="comfort_change", input="te_jmap_comfort_change", guards=[], three=True, sel=99,
+         where=["has_variable = te_climate_comfort_change"],
+         world=rel_mid(diverging(-20, 0, 20), 0, 2), min_span=2,
+         note="Comfort Change, Local Climate's comfort before relief now less 1836's, percent of migration "
+              "attraction, split at none"),
+    # Regional Diversity (2026-12-11): the paleness of the state's largest term's color, by its divergence (te_rb_dv,
+    # 0 to 1.5). Fixed, as Ownership's and the leading cause's paleness are: a share on a categorical map.
+    dict(name="div", input="te_jmap_div_value", guards=[], three=False, knots=linear(0, 1),
+         note="Regional Diversity's paleness: the state's divergence from its country's profile, full at 1"),
+    # Cultural Distance (2026-12-11): the share of the state's people of no primary culture, weighted by distance.
+    dict(name="fric", input="te_jmap_fric_share", guards=[], three=False, sel=101,
+         where=["has_variable = te_fr_w", "has_variable = te_fr_p", "te_jmap_fric_share > 0"],
+         world=rel(soft_cap(0, 0.2, 1)), min_span=0.05,
+         note="Cultural Distance, the state's people of no primary culture weighted by how distinct they are, over "
+              "its people (the yearly walk's): half the color by a fifth of the world's range"),
+    # Organizations' Locals (2026-12-11): the paleness of the leading kind's color, by its strongest local's strength.
+    dict(name="lc", input="te_jmap_lc_strength", guards=[], three=False, knots=linear(5, 100),
+         note="Organizations' Locals' paleness: the strongest local's strength, pale at 5 and full at 100"),
 ]
 
 

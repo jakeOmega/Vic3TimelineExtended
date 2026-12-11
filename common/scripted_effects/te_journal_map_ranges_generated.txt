@@ -725,7 +725,8 @@ te_jmap_family_measure_positive = {
 #     has_variable = FIGURE
 # and in the Map Room's area. Its maps, each with its figure:
 # urban (te_dg_urban_share), gini (te_dg_gini), wc (te_dg_wc), tourism (te_tourism_base_appeal), comfort_base
-# (te_climate_base_penalty), means (te_dg_means), health (te_dg_acc), unemp (te_jmap_unemp).
+# (te_climate_base_penalty), means (te_dg_means), health (te_dg_acc), unemp (te_jmap_unemp), farm_change
+# (te_climate_farm_change), comfort_change (te_climate_comfort_change).
 # The Map Room's range, under its options.
 te_jmap_range_stored = {
 	if = {
@@ -1541,6 +1542,126 @@ te_jmap_measure_sol_wealth = {
 	}
 }
 
+# Building Harshness, Local Climate's cut to construction and infrastructure, percent (stored yearly).
+# The Map Room's range, under its options.
+te_jmap_range_works = {
+	if = {
+		limit = { has_global_variable = te_jmap_rng_works_lo }
+		remove_global_variable = te_jmap_rng_works_lo
+	}
+	if = {
+		limit = { has_global_variable = te_jmap_rng_works_hi }
+		remove_global_variable = te_jmap_rng_works_hi
+	}
+	set_global_variable = { name = te_jmap_n value = 0 }
+	every_state = {
+		limit = { has_variable = te_climate_works_applied var:te_climate_works_applied > 0.5 te_jmap_in_area = yes }
+		change_global_variable = { name = te_jmap_n add = 1 }
+	}
+	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
+	te_jmap_measure_at = { MAP = works }
+	# What the Map Room's page says the map was measured over.
+	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
+	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
+}
+# Its two ends: the state K places from the top, and from the bottom.
+te_jmap_measure_works = {
+	ordered_state = {
+		limit = { has_variable = te_climate_works_applied var:te_climate_works_applied > 0.5 te_jmap_in_area = yes }
+		order_by = te_jmap_works_input
+		position = $K$
+		check_range_bounds = no
+		set_global_variable = { name = te_jmap_rng_works_hi value = te_jmap_works_input }
+	}
+	ordered_state = {
+		limit = { has_variable = te_climate_works_applied var:te_climate_works_applied > 0.5 te_jmap_in_area = yes }
+		order_by = te_jmap_works_input_neg
+		position = $K$
+		check_range_bounds = no
+		set_global_variable = { name = te_jmap_rng_works_lo value = te_jmap_works_input }
+	}
+}
+
+# Farming Harshness, Local Climate's cut to farms and plantations, percent (stored yearly).
+# The Map Room's range, under its options.
+te_jmap_range_farm = {
+	if = {
+		limit = { has_global_variable = te_jmap_rng_farm_lo }
+		remove_global_variable = te_jmap_rng_farm_lo
+	}
+	if = {
+		limit = { has_global_variable = te_jmap_rng_farm_hi }
+		remove_global_variable = te_jmap_rng_farm_hi
+	}
+	set_global_variable = { name = te_jmap_n value = 0 }
+	every_state = {
+		limit = { has_variable = te_climate_farm_applied var:te_climate_farm_applied > 0.5 te_jmap_in_area = yes }
+		change_global_variable = { name = te_jmap_n add = 1 }
+	}
+	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
+	te_jmap_measure_at = { MAP = farm }
+	# What the Map Room's page says the map was measured over.
+	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
+	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
+}
+# Its two ends: the state K places from the top, and from the bottom.
+te_jmap_measure_farm = {
+	ordered_state = {
+		limit = { has_variable = te_climate_farm_applied var:te_climate_farm_applied > 0.5 te_jmap_in_area = yes }
+		order_by = te_jmap_farm_input
+		position = $K$
+		check_range_bounds = no
+		set_global_variable = { name = te_jmap_rng_farm_hi value = te_jmap_farm_input }
+	}
+	ordered_state = {
+		limit = { has_variable = te_climate_farm_applied var:te_climate_farm_applied > 0.5 te_jmap_in_area = yes }
+		order_by = te_jmap_farm_input_neg
+		position = $K$
+		check_range_bounds = no
+		set_global_variable = { name = te_jmap_rng_farm_lo value = te_jmap_farm_input }
+	}
+}
+
+# Cultural Distance, the state's people of no primary culture weighted by how distinct they are, over its people (the yearly walk's): half the color by a fifth of the world's range.
+# The Map Room's range, under its options.
+te_jmap_range_fric = {
+	if = {
+		limit = { has_global_variable = te_jmap_rng_fric_lo }
+		remove_global_variable = te_jmap_rng_fric_lo
+	}
+	if = {
+		limit = { has_global_variable = te_jmap_rng_fric_hi }
+		remove_global_variable = te_jmap_rng_fric_hi
+	}
+	set_global_variable = { name = te_jmap_n value = 0 }
+	every_state = {
+		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		change_global_variable = { name = te_jmap_n add = 1 }
+	}
+	set_global_variable = { name = te_jmap_k value = te_jmap_trim_count }
+	te_jmap_measure_at = { MAP = fric }
+	# What the Map Room's page says the map was measured over.
+	set_global_variable = { name = te_jmap_shown_n value = te_jmap_states }
+	set_global_variable = { name = te_jmap_shown_k value = te_jmap_cut }
+}
+# Its two ends: the state K places from the top, and from the bottom.
+te_jmap_measure_fric = {
+	ordered_state = {
+		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		order_by = te_jmap_fric_input
+		position = $K$
+		check_range_bounds = no
+		set_global_variable = { name = te_jmap_rng_fric_hi value = te_jmap_fric_input }
+	}
+	ordered_state = {
+		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		order_by = te_jmap_fric_input_neg
+		position = $K$
+		check_range_bounds = no
+		set_global_variable = { name = te_jmap_rng_fric_lo value = te_jmap_fric_input }
+	}
+}
+
 # The pick's map, if it is fitted to the world (te_jmap_selector, te_journal_map_values.txt).
 te_jmap_refresh_range = {
 	# One rank variable serves every map: no place outlives the pick or the setting it was taken under.
@@ -1861,6 +1982,26 @@ te_jmap_refresh_range = {
 		limit = { te_jmap_selector = 89 }
 		te_jmap_range_walked = { MAP = class_spacers_share FIGURE = te_dg_cls_spacers }
 	}
+	else_if = {
+		limit = { te_jmap_selector = 95 }
+		te_jmap_range_works = yes
+	}
+	else_if = {
+		limit = { te_jmap_selector = 96 }
+		te_jmap_range_farm = yes
+	}
+	else_if = {
+		limit = { te_jmap_selector = 98 }
+		te_jmap_range_stored = { MAP = farm_change FIGURE = te_climate_farm_change }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 99 }
+		te_jmap_range_stored = { MAP = comfort_change FIGURE = te_climate_comfort_change }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 101 }
+		te_jmap_range_fric = yes
+	}
 	# The Scale option's Ranked setting: the pick's places, taken with its range.
 	if = {
 		limit = { te_jmap_scale = 3 }
@@ -2005,7 +2146,8 @@ te_jmap_rank_stored = {
 # The family stored (its places, each side of MID, its midpoint). MAP: the map. FIGURE: the figure its states are picked by, those where
 #     has_variable = FIGURE
 # and in the Map Room's area. Its maps, each with its figure:
-# wc (te_dg_wc), comfort_base (te_climate_base_penalty), comfort (te_climate_base_penalty).
+# wc (te_dg_wc), comfort_base (te_climate_base_penalty), comfort (te_climate_base_penalty), farm_change
+# (te_climate_farm_change), comfort_change (te_climate_comfort_change).
 te_jmap_rank_stored_mid = {
 	set_global_variable = te_jmap_ranks
 	# Below the midpoint, the nearest first: 0.5 down to 0.
@@ -2683,6 +2825,81 @@ te_jmap_rank_sol_wealth = {
 	}
 }
 
+# Building Harshness, Local Climate's cut to construction and infrastructure, percent (stored yearly).
+te_jmap_rank_works = {
+	set_global_variable = te_jmap_ranks
+	# From the lowest: 0 to 1.
+	set_global_variable = { name = te_jmap_i value = -1 }
+	set_global_variable = { name = te_jmap_prev value = -1000000000 }
+	ordered_state = {
+		limit = { has_variable = te_climate_works_applied var:te_climate_works_applied > 0.5 te_jmap_in_area = yes }
+		order_by = te_jmap_works_input_neg
+		min = 0
+		max = 5000
+		check_range_bounds = no
+		if = {
+			limit = { te_jmap_works_input > te_jmap_rank_prev }
+			change_global_variable = { name = te_jmap_i add = 1 }
+			set_global_variable = { name = te_jmap_prev value = te_jmap_works_input }
+		}
+		set_variable = { name = te_jmap_rank value = te_jmap_rank_place }
+	}
+	every_state = {
+		limit = { has_variable = te_climate_works_applied var:te_climate_works_applied > 0.5 te_jmap_in_area = yes has_variable = te_jmap_rank }
+		set_variable = { name = te_jmap_rank value = te_jmap_rank_share }
+	}
+}
+
+# Farming Harshness, Local Climate's cut to farms and plantations, percent (stored yearly).
+te_jmap_rank_farm = {
+	set_global_variable = te_jmap_ranks
+	# From the lowest: 0 to 1.
+	set_global_variable = { name = te_jmap_i value = -1 }
+	set_global_variable = { name = te_jmap_prev value = -1000000000 }
+	ordered_state = {
+		limit = { has_variable = te_climate_farm_applied var:te_climate_farm_applied > 0.5 te_jmap_in_area = yes }
+		order_by = te_jmap_farm_input_neg
+		min = 0
+		max = 5000
+		check_range_bounds = no
+		if = {
+			limit = { te_jmap_farm_input > te_jmap_rank_prev }
+			change_global_variable = { name = te_jmap_i add = 1 }
+			set_global_variable = { name = te_jmap_prev value = te_jmap_farm_input }
+		}
+		set_variable = { name = te_jmap_rank value = te_jmap_rank_place }
+	}
+	every_state = {
+		limit = { has_variable = te_climate_farm_applied var:te_climate_farm_applied > 0.5 te_jmap_in_area = yes has_variable = te_jmap_rank }
+		set_variable = { name = te_jmap_rank value = te_jmap_rank_share }
+	}
+}
+
+# Cultural Distance, the state's people of no primary culture weighted by how distinct they are, over its people (the yearly walk's): half the color by a fifth of the world's range.
+te_jmap_rank_fric = {
+	set_global_variable = te_jmap_ranks
+	# From the lowest: 0 to 1.
+	set_global_variable = { name = te_jmap_i value = -1 }
+	set_global_variable = { name = te_jmap_prev value = -1000000000 }
+	ordered_state = {
+		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes }
+		order_by = te_jmap_fric_input_neg
+		min = 0
+		max = 5000
+		check_range_bounds = no
+		if = {
+			limit = { te_jmap_fric_input > te_jmap_rank_prev }
+			change_global_variable = { name = te_jmap_i add = 1 }
+			set_global_variable = { name = te_jmap_prev value = te_jmap_fric_input }
+		}
+		set_variable = { name = te_jmap_rank value = te_jmap_rank_place }
+	}
+	every_state = {
+		limit = { has_variable = te_fr_w has_variable = te_fr_p te_jmap_fric_share > 0 te_jmap_in_area = yes has_variable = te_jmap_rank }
+		set_variable = { name = te_jmap_rank value = te_jmap_rank_share }
+	}
+}
+
 # The pick's places, if it is fitted to the world.
 te_jmap_refresh_rank = {
 	if = {
@@ -3000,6 +3217,26 @@ te_jmap_refresh_rank = {
 	else_if = {
 		limit = { te_jmap_selector = 89 }
 		te_jmap_rank_walked = { MAP = class_spacers_share FIGURE = te_dg_cls_spacers }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 95 }
+		te_jmap_rank_works = yes
+	}
+	else_if = {
+		limit = { te_jmap_selector = 96 }
+		te_jmap_rank_farm = yes
+	}
+	else_if = {
+		limit = { te_jmap_selector = 98 }
+		te_jmap_rank_stored_mid = { MAP = farm_change FIGURE = te_climate_farm_change MID = 0 }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 99 }
+		te_jmap_rank_stored_mid = { MAP = comfort_change FIGURE = te_climate_comfort_change MID = 0 }
+	}
+	else_if = {
+		limit = { te_jmap_selector = 101 }
+		te_jmap_rank_fric = yes
 	}
 }
 
