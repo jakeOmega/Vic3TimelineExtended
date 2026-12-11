@@ -31,6 +31,12 @@ WEIGHTS = {
     "cult_major_share": (0.4, "the plurality's stand-in"),
     "cult_minor": (8, "the share is at least cult_minor_share (a sizable minority)"),
     "cult_minor_share": (0.2, "a sizable minority"),
+    # --- faith, heritage's second part (generic: the share of the faith that sets the bloc apart, never a named one) ---
+    "rel_major": (8, "the state's share of the bloc's faith is at least rel_major_share"),
+    "rel_major_share": (0.4, "the plurality's stand-in"),
+    "rel_minor": (4, "the share is at least rel_minor_share (a sizable minority)"),
+    "rel_minor_share": (0.2, "a sizable minority"),
+    "rel_cand_share": (0.05, "a religion of the anchor's is weighed for the bloc's faith from this share of its people"),
     # --- stickiness ---
     "stick": (10, "a member's bonus for staying in its bloc"),
     # --- forming ---
@@ -47,6 +53,8 @@ WEIGHTS = {
     "cohesion_full": (60, "a bloc whose members' mean margin over their next-best bloc reaches this reads Cohesion 100"),
     "swing_margin": (10, "a member whose margin over its next-best bloc is under this is a swing state"),
     "trait_min": (0.5, "a profile share is a defining trait where the bloc's mean departs this many spreads from the nation's"),
+    "heritage_min": (0.4, "a bloc's people or faith is named on its page where it holds this share of the bloc's people"),
+    "heritage_gap": (0.15, "and this much more of them than of the rest of the country's"),
     # --- slice b: Regional Diversity, the unitary drag and the federal relief ---
     "div_min_states": (4, "a country with this many incorporated states reads its Regional Diversity, blocs or not"),
     "div_prof_full": (0.4, "a state whose four shares differ from the nation's by this much in sum is a full profile outlier"),

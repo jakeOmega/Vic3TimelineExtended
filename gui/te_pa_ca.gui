@@ -565,7 +565,8 @@ types te_pa_ca_types
 
 	### What holds a Regional Bloc together (its row the datacontext; slice a2): Cohesion, its
 	### defining traits (custom loc te_rb_trait1 and 2 on the row), its members' mean pull by
-	### term, and its swing states (te_pa_r_rb_swings), the members nearest to leaving.
+	### term, the culture and faith its people share where they set it apart (te_rb_pol_heritage),
+	### and its swing states (te_pa_r_rb_swings), the members nearest to leaving.
 	type te_pa_ca_page_rb_cohesion = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -588,6 +589,16 @@ types te_pa_ca_types
 		te_pa_line = {
 			tooltip = "te_pa_ca_rb_pull_tt"
 			text = "te_pa_ca_rb_pull"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_hr_cu_on')]"
+			tooltip = "te_pa_ca_rb_hr_cu_tt"
+			text = "te_pa_ca_rb_hr_cu"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_hr_rel_on')]"
+			tooltip = "te_pa_ca_rb_hr_rel_tt"
+			text = "te_pa_ca_rb_hr_rel"
 		}
 		te_pa_line = {
 			tooltip = "te_pa_ca_rb_swing_tt"

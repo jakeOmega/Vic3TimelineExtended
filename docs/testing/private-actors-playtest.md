@@ -158,6 +158,8 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
 | `rb_inputs_ready` (Phase 2, 2026-12-10) | the world's first country refresh of its blocs | OK always, with `waited=N`: the months the first refresh waited for the census's people and class counts (`te_rb_inputs_ready`). `waited` above 0 confirms the cause of the 1836 seats on ties | none: a wait is the guard working | if `waited` grows past a few months, the census walk is not running at the start; read `te_demog_events.1` |
 | `rb_ig_share` (Phase 2 a2) | the first refresh that holds a bloc, after the politics store | the country's groups' national shares (`te_rb_s0`) sum to 0.5 or more: the value form of `ig_state_pol_strength_share` reads | BROKEN: under 0.5 (it reads nothing) | a ladder of the trigger form at 0.1 to 0.5 in `te_rb_politics_nat` and `te_rb_politics` |
+| `rb_heritage_shares` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds people and a culture, after the politics store | the culture and the bloc's faith read a share of the bloc's people above 0 (`people=`, `faith=`): the quoted values `culture_percent_state(scope)` and `religion_percent_state(scope)`, and a pop's `religion` link, read as built | BROKEN: a share reads 0, or the bloc has no faith | a ladder of the triggers at 0.1 to 0.9 in `te_rb_pol_heritage` and `te_rb_profile_religion`, as `te_rb_culture_at` does for the culture |
+| `rb_religion_key` (Phase 2, 2026-12-11) | the first refresh whose bloc 1 holds a faith | a state of bloc 1 reads the stored faith at `rel_minor_share` or more through `religion_percent_state` with a scope target, the form the heritage term uses | BROKEN: none does, though the faith was picked at that share of the bloc | `rel_major` and `rel_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py` (faith out of heritage; the label stays) |
 ## An observer run (Task 11a)
 
 The AI telemetry probe (`docs/testing/ai-probe-runbook.md`, version 7) reads the firms in an unattended run. Set
@@ -6042,8 +6044,30 @@ company's.
       a year into a game with parties (the line read the party through a group before, which the engine refused at
       load). If the name is blank, `Var('te_pa_r_rb_party').GetParty.GetName` is refused too: report it.
 
+### Phase 2: what a bloc's people share (items 1101 to 1104; 2026-12-11)
 
-### Phase 2: no bloc of nothing, no bloc overseas (items 1101 to 1103; 2026-12-11)
+The owner, 2026-12-11: a bloc's page names the culture and the faith its people share where they set it apart from the
+rest of the country (`te_rb_pol_heritage`), a label derived from the data, read by no mechanic. Then, the same day:
+faith counts in heritage too. A bloc's faith is, of its anchor's faiths, the one whose share of the bloc's people most
+exceeds its share of the rest of the country's (`te_rb_profile_religion`, re-read after each yearly assignment); a
+state holding it at 40% or more adds 8 to its heritage pull, at 20% 4 (culture: 15 and 8).
+
+1101. **The Ottoman Baghdad bloc.** In an 1836 Ottoman game, a year in, the Baghdad bloc's page under What Holds It
+      Together reads "Its people:" with an Arab culture (Mashriqi) and "Its faith: Shia" (the offline model's pick:
+      Shia, though its anchor holds more Sunni, who are as common across the empire), each with a share well above the
+      rest of the country's. The names draw (no raw key, no blank, no `GetCulture` or `GetReligion` line in
+      `error.log`).
+1102. **Where nothing sets a bloc apart.** A bloc whose culture and faith are as common in the rest of the country (the
+      1836 USA's western bloc: Yankee and Protestant) shows neither line. The southern bloc may show its people (Dixie).
+1103. **A united Germany.** In a later game with a formed Germany, a southern bloc anchored in Bavaria or Baden shows
+      "Its faith: Catholic" with the rest of the country's share lower.
+1104. **Faith draws states.** The model's 1836 runs with the faith term against without it: the USA's three blocs are
+      unchanged; China's Sichuan bloc gives Formosa to the Beijing bloc and reads Mahayana; Russia's Mogilev moves from
+      the Vitebsk bloc (Catholic) to the Kiev bloc (Orthodox). A state's hover in a bloc's list gives a heritage figure
+      that includes its faith (a Shia state beside the Baghdad bloc reads 4 or 8 more than a Sunni one).
+      `rb_religion_key` and `rb_heritage_shares` read OK (Self-checks above).
+
+### Phase 2: no bloc of nothing, no bloc overseas (items 1105 to 1107; 2026-12-11)
 
 The owner, 2026-12-11: a new 1836 game showed a Russian bloc of two states, Russian Dobrudja (its anchor) and
 Sakhalin. A seed was any incorporated state far from the seats, however light, and the seed's score (its weight times
@@ -6052,13 +6076,13 @@ reached over land still joined the bloc nearest it in profile. Now a seed weighs
 country (`te_rb_seed_ok`), and an unincorporated state scores only the blocs whose rings reach it over its country's
 land (`te_rb_score`): one that none reaches joins none.
 
-1101. **Russia's blocs.** A new game, a month in, Russia's page: no bloc is anchored on Russian Dobrudja or any state
+1105. **Russia's blocs.** A new game, a month in, Russia's page: no bloc is anchored on Russian Dobrudja or any state
       under 1% of Russia's weight, and no bloc's States list is its anchor and an unincorporated state alone. Report
       Russia's five blocs (anchor and state count), so the offline model (`rb_bloc_model.py RUS --refreshes 1`) can be
       set against them.
-1102. **Overseas colonies join no bloc.** The Regional Blocs map: Sakhalin (if Russia holds it), and an overseas
+1106. **Overseas colonies join no bloc.** The Regional Blocs map: Sakhalin (if Russia holds it), and an overseas
       unincorporated state of any bloc country (Britain's or France's colonies, if either forms blocs), shows no bloc
       color and its hover names no anchor; an unincorporated state that borders a bloc over its country's land (the
       US plains, Siberia) still joins one.
-1103. **Clean refresh.** `error.log` names no `te_rb_` line from the refresh, and `TE_SELF_CHECK OK rb_no_orphans`
+1107. **Clean refresh.** `error.log` names no `te_rb_` line from the refresh, and `TE_SELF_CHECK OK rb_no_orphans`
       still reads OK (a state with no bloc is slot 0, not an orphan).

@@ -52,6 +52,21 @@ te_rb_cult_minor = 8
 # a sizable minority
 te_rb_cult_minor_share = 0.2
 
+# the state's share of the bloc's faith is at least rel_major_share
+te_rb_rel_major = 8
+
+# the plurality's stand-in
+te_rb_rel_major_share = 0.4
+
+# the share is at least rel_minor_share (a sizable minority)
+te_rb_rel_minor = 4
+
+# a sizable minority
+te_rb_rel_minor_share = 0.2
+
+# a religion of the anchor's is weighed for the bloc's faith from this share of its people
+te_rb_rel_cand_share = 0.05
+
 # a member's bonus for staying in its bloc
 te_rb_stick = 10
 
@@ -84,6 +99,12 @@ te_rb_swing_margin = 10
 
 # a profile share is a defining trait where the bloc's mean departs this many spreads from the nation's
 te_rb_trait_min = 0.5
+
+# a bloc's people or faith is named on its page where it holds this share of the bloc's people
+te_rb_heritage_min = 0.4
+
+# and this much more of them than of the rest of the country's
+te_rb_heritage_gap = 0.15
 
 # a country with this many incorporated states reads its Regional Diversity, blocs or not
 te_rb_div_min_states = 4
