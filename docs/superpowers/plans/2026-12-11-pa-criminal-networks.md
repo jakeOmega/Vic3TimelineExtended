@@ -29,7 +29,7 @@
 - [ ] **3. Actions and verbs**, in two pull requests:
   - [x] **3a. The state's actions.** Exposure and the search for Bought Officials; Open a Task Force (Located), Prosecute, Raid, Anti-Corruption Purge; posture buttons; an AI government's use; Criminal Justice, Privacy, Intelligence and Right to Information as terms; ledger 872 to 877.
   - [x] **3b. The network's verbs and events.** Bribe Officials, Skim Firms, Contraband Surge, Money Laundering, the declared Intimidate and Assassinate; the three rare events (Power Vacuum, The Ring Exposed, A Judge Killed); ledger 878 to 883.
-  - [ ] **3c. The Map Room view**, moved out of 3b as its own pull request: the Map Room's selector and its generated picks are a piece of their own (as the blocs' selector 94).
+  - [x] **3c. The Map Room view**, moved out of 3b as its own pull request: Illicit Activity (selector 104, the spec's name), plum by the rackets, a located network's states striped orange, from marks the state pulse sets; a map button on the network's page.
 - [ ] **4. Grants and petitions.** The eight privileges and eight liabilities on the grants chassis; petitions for its own privileges from Organized, once in about ten years; stall against reforms.
 - [ ] **5. The bloc links** (§ 4.4): wet states, local machine capture, allied crackdowns.
 

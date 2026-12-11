@@ -543,6 +543,10 @@ TABLE = [
     # Organizations' Locals (2026-12-11): the paleness of the leading kind's color, by its strongest local's strength.
     dict(name="lc", input="te_jmap_lc_strength", guards=[], three=False, knots=linear(5, 100),
          note="Organizations' Locals' paleness: the strongest local's strength, pale at 5 and full at 100"),
+    # Illicit Activity (2026-12-11, Private Actors Phase 3 step 3c): the paleness of a worked state's color, by its
+    # rackets' strength. Fixed: a network's ceiling is 35 plus its Opportunity, so 50 is a strong one.
+    dict(name="crim", input="te_jmap_crim_rackets", guards=[], three=False, knots=linear(0, 50),
+         note="Illicit Activity's paleness: the state's rackets, pale at none and full at 50"),
 ]
 
 

@@ -2105,7 +2105,8 @@ A network operates in up to five of your states, those with the most people,
 towns and unemployment, and is named after its seat and what it lives off: a
 Smuggling Ring where tariffs and coasts lead, a Syndicate where cities and
 unemployment do, a Cartel where bans do. Its page shows why it exists,
-each term on hover, and where it operates. The lasting cures are structural:
+each term on hover, and where it operates, and its map button opens the Map
+Room's Illicit Activity map. The lasting cures are structural:
 lift a ban, lower high tariffs, or invest in policing and the courts.
 
 A network spends its income on four holdings, each up to a ceiling that
