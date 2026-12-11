@@ -259,6 +259,9 @@ KEEP_IN_LIST = {
                           "(te_rb_drag_refresh) re-adds; the Private Actors tab's Regional Diversity card shows the "
                           "figures, the National Politics tab's card the figures and the modifier, and All "
                           "Modifiers the modifier",
+    "te_rb_cohesion": "Regional Blocs: Regional Diversity's cohesion bonus, te_rb_unitary_drag's mirror below the "
+                      "neutral point, re-added by the same monthly refresh (te_rb_drag_refresh); shown where the "
+                      "drag is",
     "te_rb_entitled_caucus": "Regional Blocs: an Entitled bloc's Caucus blocking reforms, at a multiplier of its "
                              "Entitled blocs' Caucus strengths, which the system's own monthly refresh "
                              "(te_rb_drag_refresh) re-adds; each bloc's page shows Entitled and its Caucus, and All "

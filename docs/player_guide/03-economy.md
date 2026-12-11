@@ -1903,21 +1903,31 @@ state's hover in the list says what draws it to the bloc and to its next best.
 
 **Regional Diversity.** Every country with four incorporated states or more
 reads, once a year, how much its states differ from one another: in farming,
-industry, towns and slaves, and where a state's people are mostly not of the
-country's primary cultures. The score runs from 0 to 100 and shows on the
-Private Actors tab, with the states most unlike the rest, and on the National
-Politics tab with what it costs you under each state-power law. A country bears it as
-a drag: at a full drag bureaucracy falls by 10% and movements grow 10% more
-radical, and each outlying state, one that differs from the rest by a quarter
-or more, collects up to 20% less tax and costs up to 20% more bureaucracy to
-run. Unitary State and Traditional Vassalage bear all of the score, Federal
-System half and Devolved Administration 35%. Under those two, each regional
-bloc relieves the drag by its share of the country and how far it cooperates:
-a bloc cooperates while you do not restrain it, its Standing is 50 or more,
-its Grievance is under 2 and its Regional Administration is strong, and the
-relief reaches at most 80%. A bloc that cooperates at least halfway also runs
-part of the administration, giving back bureaucracy, and its states collect up
-to 10% more tax.
+industry, towns and slaves, where a state's people are mostly not of the
+country's primary cultures, and, at half that weight, where they mostly do not
+follow its state religion. Each state gets its own score and the country's is
+their average, the larger states counting for more; hover the score for what
+each kind of difference adds. It shows on the Private Actors tab, with the
+three states most unlike the rest and what sets each apart, and on the
+National Politics tab with what it does to you under each state-power law.
+
+50 is the neutral point. Below it your regions are alike and you gain
+**Regional Cohesion**: at 0, bureaucracy rises by 10% and movements grow 10%
+less radical. Above it you bear a **drag**: at 100, bureaucracy falls by 10%
+and movements grow 10% more radical, and more again past 100. Each state
+scoring over 50 on its own is an outlying state and, at a score of 100,
+collects 20% less tax and costs 20% more bureaucracy to run, more past it.
+Unitary State takes all of the effect either way, Federal System half and
+Devolved Administration 35%, so a country of like regions gains most from a
+centralized state and a country of unlike regions suffers most from one.
+Traditional Vassalage takes none of it, neither drag nor cohesion, and has no
+outlying states: its regions are run by their own lords. Under Federal System and Devolved Administration, each
+regional bloc relieves the drag (never the cohesion) by its share of the
+country and how far it cooperates: a bloc cooperates while you do not restrain
+it, its Standing is 50 or more, its Grievance is under 2 and its Regional
+Administration is strong, and the relief reaches at most 80%. A bloc that
+cooperates at least halfway also runs part of the administration, giving back
+bureaucracy, and its states collect up to 10% more tax.
 
 **Holdings, Regional Leverage and aims.** A bloc earns a small income from its states and
 spends it on four holdings, each bought point by point up to a ceiling as a

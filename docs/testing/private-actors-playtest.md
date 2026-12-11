@@ -5911,15 +5911,15 @@ first guesses until then.
 1063. **The card.** On the Private Actors tab, under Other Actors, the Regional Diversity card: a score of 0 to 100,
       the law's share, the drag and the three states most unlike the rest. In 1836 the USA should read high (its
       slave states), Japan and China low, Austria and the Ottomans middling on their cultures.
-1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%, 100% for
-      Traditional Vassalage) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
+1064. **The laws.** Each State Power law's tooltip lists "Regional Diversity Borne" (100%, 50%, 35%; none on
+      Traditional Vassalage since 2026-12-11) and, on Federal System and Devolved Administration, "Relief from Cooperative Blocs" 80%.
 1065. **The drag.** The country's modifiers list "Regional Diversity" with bureaucracy and radicalism at the card's
       drag; an outlying state lists "Outlier Region" on its modifiers.
 1066. **The relief.** Under Federal System with blocs at Tolerated, Standing 50 or more and Grievance under 2, the card
       shows the relief, the drag falls, member states list "Cooperative Regional Bloc", the ledger says the bloc
       "cooperates with the government", and the bureaucracy panel's privilege line nets the give-back.
-1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag rises to the full score and the
-      relief and give-back go.
+1067. **Feudal Contracts.** Switched to Traditional Vassalage by console, the drag or cohesion goes to none, every
+      Outlier Region goes within a month, and the relief and give-back go (owner, 2026-12-11).
 1068. **The rule off.** Private Actors switched off: the three modifiers go within a month, and come back a month
       after it is switched on.
 
@@ -6199,7 +6199,31 @@ country's first count, a few months in.
       none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
       the National Politics tab's diversity rows say "cooperative regional blocs".
 
-### Actor modifiers off the state's modifier icons (items 1132 to 1137; 2026-12-11)
+### Regional Diversity: a neutral point at 50, a breakdown and why each state stands out (items 1132 to 1137; 2026-12-11)
+
+`private_actors.md` § Regional Blocs, "Regional Diversity, the drag and the relief": 50 now costs nothing, below it
+Regional Cohesion, above it the drag, uncapped at 100. Sizes rest on the offline model's 1836 figures (the PR's table),
+which reads class shares from building levels; the census may read the states differently.
+
+1132. **The score's breakdown.** Hover the card's score: Farming, Industry, Towns, Slaves, Other cultures and Other
+      faiths, each a figure, adding up (within rounding) to the score, and the neutral point named. The United States in 1836 should
+      show most of its figure under Slaves.
+1133. **Cohesion.** A country under 50 (Prussia, Britain, Japan in 1836): the effect line reads "Cohesion", its hover
+      shows the sum ((figure − 50) / 50 × the law's share), and the country's modifiers list "Regional Cohesion" with
+      bureaucracy up and radicalism down by the card's figure. No "Regional Diversity" modifier at the same time.
+1134. **The drag past 100.** A country over 50 reads "Drag" and lists "Regional Diversity"; by console, a country of
+      very unlike states (a large slave share in some states only, or incorporated states of other cultures) can read
+      over 100 and a drag over 100%.
+1135. **The outlying states.** The card lists up to three states, each with its score and its largest difference
+      ("more slaves", "less farming", "other cultures", "other faiths"); each hover sets its four shares against the nation's and adds
+      the culture and faith lines where they apply. The Ottoman Empire's Balkan states should show a faith term. Only states scoring over 50 list "Outlier Region".
+1136. **The National Politics card.** The By Law rows read "Drag or Cohesion by State-Power Law"; each bar is the
+      size, the figure signed (negative for cohesion). The modifier list at the bottom shows whichever of the two
+      modifiers the country carries.
+1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
+      half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
+
+### Actor modifiers off the state's modifier icons (items 1138 to 1143; 2026-12-11)
 
 The owner, 2026-12-11: the regional blocs' and the private actors' state modifiers are shown in the state's panels, so
 the state's modifier icons should leave them out. Both icon rows in `states_panel.gui` now hide an organization's local
@@ -6209,20 +6233,20 @@ works) and the bloc and Regional Diversity modifiers, which a new Regional Bloc 
 `Localize(Concatenate('te_pa_mn_<family>_', ToString_int32(...)))`: `ToString_int32` is new to the mod, and if it
 doesn't render the number the holding simply stays among the icons (no log line expected).
 
-1132. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
+1138. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
       town (or a foreign firm's concession), the modifier icons over the state's picture and the condensed view's box
       no longer show it, while the Firms card at the foot of the Overview lists it; hovering the state's education
       access or throughput still names it. A trading post on a colony state and a firm's relief works likewise.
-1133. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
+1139. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
       icons and the state card's local line shows it.
-1134. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
+1140. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
       tile in the right column: "In the regional bloc seated in New York" (or its seat), then the bloc modifiers the state
       carries (Development Board, State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic
       Zone, a Revenue Clawback, Member Relief), each with its icon and its own hover; none of them is among the icons. A state of high divergence in no
       bloc shows the tile with "In no bloc" and its outlier modifier.
-1135. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
+1141. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
       an organization's strike or sabotage mark (te_pa_org_*, which no card lists and which keep their time left),
       strikebreaking (te_pa_strikebreak).
-1136. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
+1142. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
       `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
-1137. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
+1143. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
