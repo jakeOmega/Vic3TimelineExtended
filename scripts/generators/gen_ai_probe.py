@@ -910,6 +910,9 @@ PA_LEDGER = {
     720: ("chassis", "forms"), 721: ("routine", "gains member states"), 722: ("routine", "loses member states"),
     723: ("threshold", "moves its seat"), 724: ("chassis", "dissolves, and its states join their neighbors"),
     725: ("chassis", "is displaced by a larger region"),
+    # public money (te_rb_pm_react): the year's public building pleases or sours a bloc
+    726: ("routine", "welcomes new public building in its states"), 727: ("routine", "resents cuts to public building"),
+    728: ("threshold", "feels passed over by national building"),
     741: ("posture", "starts giving bureaucracy back"),
     760: ("goal", "now presses for a larger fiscal share"),
     761: ("goal", "now presses for regional development"),

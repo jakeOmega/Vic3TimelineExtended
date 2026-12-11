@@ -6296,3 +6296,17 @@ observer run.
 1154. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
       country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
       outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.
+
+### A regional bloc's public money, what it does (items 1155 to 1158; 2026-12-11)
+
+1157. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
+      the 1836 USA the bloc seated in New York reads a negative term and the bloc seated in Ohio a positive one (offline:
+      about −6 and +9). A bloc under 5% of GDP reads 0, and its Fiscal Balance hover says so.
+1158. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
+      ledger shows "welcomes new public building in its states" with the percent, the bloc's Favor rises by that much
+      (at most 15), and the card's Recent Building hover shows it under Last year.
+1157. **Cuts and neglect.** Downsize a bloc's Government Administrations by a third: the next refresh writes "resents
+      cuts" and +1 Grievance at most. Build only in one bloc for several years: the others write "feels passed over"
+      (+0.5 Grievance a year) once the country's recent building reaches 10%.
+1158. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
+      a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.
