@@ -8934,7 +8934,7 @@ te_crim_purge_ig = {
 	interest_group_approval_add = -2
 }
 # Step 3b, the rare events (events/te_crim_events.txt). Power Vacuum: police on the streets for a year
-te_crim_vacuum_patrols = {
+te_crim_street_patrols = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
 	country_authority_cost_add = 25
 }

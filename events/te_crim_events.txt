@@ -44,7 +44,7 @@ te_crim.1 = {
 
 	option = { # Police the streets
 		name = te_crim.1.a
-		add_modifier = { name = te_crim_vacuum_patrols months = 12 }
+		add_modifier = { name = te_crim_street_patrols months = 12 }
 		custom_tooltip = te_crim.1.a_tt
 		scope:te_crim_ev_net = {
 			hidden_effect = {
