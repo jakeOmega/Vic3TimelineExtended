@@ -343,6 +343,12 @@ Other national measures protect people and calm the Environmental Movement ([The
 Movement](#the-environmental-movement)). Climate Adaptation and Reforestation
 Subsidies soften warming's harm at home whatever other countries do.
 
+Private actors take sides on the policies: an Environmental Movement
+organization gains Favor from most of them and Grievance from Aerosol
+Injection, and fossil-fuel firms gain Grievance from the Carbon Tax, Fossil-Fuel
+Divestment, Emission Standards and Fossil-Fuel Tariffs. Each policy's tooltip
+names who is for and against it (see [Favor](03-economy.md#favor), "Policies in force").
+
 Your industrial policies, household measures and capture work whether you lead
 your market or are a member. Tariffs are a separate choice for leaders: they can
 reduce fossil-fuel trade, but higher import tariffs can also protect domestic
