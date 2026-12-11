@@ -6143,3 +6143,13 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
 1117. **Slots.** With three pledges running, a fourth gets no entry until one concludes, and then gets one within a
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
+
+### Open a Local Here, one line an organization (2026-12-11)
+
+1118. **Two leagues.** In a country with a Union and two Reform leagues (or two leagues), the state card of one of
+      your states shows an Open a Local Here line for each, with its movement's icon and "Our <organization>", the
+      movement's name on the name's hover. Click the second league's line: that league's Favor drops by the price its
+      hover named and its local opens there; the other organizations' Favor is untouched.
+1119. **Greyed per line.** With one league Underground and the other Moderate, only the Underground league's line
+      greys, with "Moderate or Militant and lawful" unmet; a country with no Union and no league that opens locals
+      shows no line and no gap at the card's foot. `error.log` names no `te_pa_lc_rq` or `te_state_pa_lc` line.
