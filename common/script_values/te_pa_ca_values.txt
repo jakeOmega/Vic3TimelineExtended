@@ -61,6 +61,14 @@ te_pa_ca_income_quarter = {
 # own.
 te_pa_ca_stand_neutral = {
 	value = te_pa_stand_neutral
+	# a Regional Bloc's Regional Affairs Ministry (2026-12-11)
+	if = {
+		limit = {
+			var:te_pa_ca_type ?= 2
+			has_variable = te_pa_pv_min
+		}
+		add = te_rb_pv_min_stand
+	}
 }
 
 # ---------------------------------------------------------------------------

@@ -343,6 +343,48 @@ te_rb_lb_rcl_ceil = 15
 # Leverage lost under Conditional Grants
 te_rb_lb_cgr_lev = 10
 
+# Regional Administration's ceiling under a Home Rule Charter, outside a unitary country
+te_rb_pv_hrc_ceil = 10
+
+# Development Board's ceiling under a Special Economic Zone
+te_rb_pv_sez_ceil = 10
+
+# construction in a member state of a bloc with a Special Economic Zone (te_rb_pv_sez_states)
+te_rb_pv_sez_build = 0.1
+
+# cooperation a Regional Affairs Ministry adds
+te_rb_pv_min_coop = 0.15
+
+# where the Standing of a bloc with a Regional Affairs Ministry rests
+te_rb_pv_min_stand = 10
+
+# Regional Caucus's ceiling under a Regional Affairs Ministry
+te_rb_pv_min_ceil = 5
+
+# Regional Caucus's ceiling lost under Reapportionment
+te_rb_lb_rap_ceil = 20
+
+# Regional Leverage lost under Reapportionment
+te_rb_lb_rap_lev = 5
+
+# Regional Administration's ceiling lost under Appointed Governors
+te_rb_lb_apg_ceil = 15
+
+# Regional Leverage lost under Appointed Governors (the spending thread's Commissioner may stack)
+te_rb_lb_apg_lev = 10
+
+# State Guard's ceiling lost under Guard Federalization
+te_rb_lb_gfd_ceil = 20
+
+# a bloc's income under Unfunded Mandates, as a share of its usual
+te_rb_lb_ufm_income = 0.5
+
+# tax capacity in a member state of a bloc that gives back, x its cooperation (te_rb_member_relief)
+te_rb_rel_tax = 0.1
+
+# law enactment success under an Entitled bloc's Caucus at full strength (te_rb_entitled_caucus)
+te_rb_ent_law = -0.05
+
 # years between an Entitled bloc's demands for a permanent fiscal settlement
 te_rb_ent_ask_years = 10
 
@@ -360,6 +402,12 @@ te_rb_ai_pv_lev = 40
 
 # years between an AI government's grants to one bloc
 te_rb_ai_pv_years = 10
+
+# a bloc whose people's centre lies within this many degrees of its country's is named Central
+te_rb_nm_central = 2.5
+
+# a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other
+te_rb_nm_diag = 2.414
 
 # a bloc's income a year as a share of its member states' GDP (under the Funds cap)
 te_rb_income_share = 0.0002

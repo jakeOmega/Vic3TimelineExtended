@@ -350,6 +350,17 @@ te_pa_ledger_actor_fields = {
 			limit = { scope:te_pa_l_actor = { has_variable = te_rb_anchor } }
 			set_variable = { name = te_pa_l_rb_anchor value = scope:te_pa_l_actor.var:te_rb_anchor }
 		}
+		# and its name as it stood (te_rb_name_all), where it had one yet
+		if = {
+			limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 } }
+			set_variable = { name = te_pa_l_rb_nm value = scope:te_pa_l_actor.var:te_rb_nm }
+			set_variable = { name = te_pa_l_rb_nm_u value = scope:te_pa_l_actor.var:te_rb_nm_u }
+			set_variable = { name = te_pa_l_rb_nm_b value = scope:te_pa_l_actor.var:te_rb_nm_b }
+			if = {
+				limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_s } }
+				set_variable = { name = te_pa_l_rb_nm_s value = scope:te_pa_l_actor.var:te_rb_nm_s }
+			}
+		}
 	}
 	# Organizations A1a (§ 21.13): an organization's line carries its name's pieces, so it renders after its
 	# movement is gone (te_pa_org_ledger_fields).

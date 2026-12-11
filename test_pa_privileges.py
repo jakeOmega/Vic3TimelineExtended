@@ -107,7 +107,8 @@ class TableTest(unittest.TestCase):
                                         "ip", "levy", "scr", "util", "lcd", "pol", "recog", "pat", "media", "excl",
                                         "fund", "dep", "adm", "rsv", "ovo", "thr", "pob", "asm", "frz", "inj", "neu",
                                         "ban", "fis", "blk", "rco", "veto", "lpc",
-                                        "icp", "rcl", "cgr", "rcv"])
+                                        "icp", "rcl", "cgr", "rcv", "hrc", "sez", "min", "rap", "apg", "gfd",
+                                        "ufm"])
         self.assertEqual({g.id: (g.kind, g.side, g.var) for g in cfg.PV_GRANTS}, {
             "charter": ("firm", "privilege", "te_pa_charter"),
             "champ": ("firm", "privilege", "te_pa_pv_champ"),
@@ -152,6 +153,14 @@ class TableTest(unittest.TestCase):
             "rcl": ("bloc", "liability", "te_pa_pv_rcl"),
             "cgr": ("bloc", "liability", "te_pa_pv_cgr"),
             "rcv": ("bloc", "liability", "te_pa_pv_rcv"),
+            # eight a side (2026-12-11)
+            "hrc": ("bloc", "privilege", "te_pa_pv_hrc"),
+            "sez": ("bloc", "privilege", "te_pa_pv_sez"),
+            "min": ("bloc", "privilege", "te_pa_pv_min"),
+            "rap": ("bloc", "liability", "te_pa_pv_rap"),
+            "apg": ("bloc", "liability", "te_pa_pv_apg"),
+            "gfd": ("bloc", "liability", "te_pa_pv_gfd"),
+            "ufm": ("bloc", "liability", "te_pa_pv_ufm"),
         })
         pv_values = values(PV_VALUES)
         for g in cfg.PV_GRANTS:
@@ -725,8 +734,10 @@ class SurfacesTest(unittest.TestCase):
         "inj": ("te_pa_pv_inj_neg_set_tt", "te_pa_pv_inj_imp_set_tt"),
         "neu": ("te_pa_pv_neu_neg_set_tt", "te_pa_pv_neu_imp_set_tt"), "ban": ("te_pa_osa_ban_does_tt",),
         # a Regional Bloc's (Phase 2, slice c3a)
-        **{g: (f"te_rb_pv_{g}_set_tt", f"te_rb_pv_{g}_grant_does_tt") for g in ("fis", "blk", "rco", "veto", "lpc")},
-        **{g: (f"te_rb_lb_{g}_set_tt", f"te_rb_lb_{g}_imp_does_tt") for g in ("icp", "rcl", "cgr", "rcv")},
+        **{g: (f"te_rb_pv_{g}_set_tt", f"te_rb_pv_{g}_grant_does_tt") for g in ("fis", "blk", "rco", "veto", "lpc", "hrc",
+                                                                                      "sez", "min")},
+        **{g: (f"te_rb_lb_{g}_set_tt", f"te_rb_lb_{g}_imp_does_tt") for g in ("icp", "rcl", "cgr", "rcv", "rap", "apg",
+                                                                              "gfd", "ufm")},
     }
 
     def test_every_grant_button_says_what_it_grants(self):
@@ -1870,7 +1881,7 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
     # a contract weighs 1 since the owner's ruling of 2026-12-08 (2 until then), so it pays 10
     PAYS = {"champ": 20, "seat": 10, "proc": 10, "rsg": 10, "ext": 20, "tax": 10, "llc": 10, "pat": 10, "media": 10,
             "excl": 20, "fund": 10, "dep": 20, "adm": 20, "rsv": 20,
-            "fis": 20, "blk": 10, "rco": 10, "veto": 20, "lpc": 10}
+            "fis": 20, "blk": 10, "rco": 10, "veto": 20, "lpc": 10, "hrc": 20, "sez": 10, "min": 10}
     MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 
     def test_the_paying_privileges_pay_weight_times_ten(self):
@@ -1940,7 +1951,7 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         for gid in self.PAYS:
             with self.subTest(grant=gid):
                 # a Regional Bloc's buttons are te_rb_pv_<id>_* (Phase 2)
-                pre = "te_rb_pv" if gid in ("fis", "blk", "rco", "veto", "lpc") else "te_pa_pv"
+                pre = "te_rb_pv" if gid in ("fis", "blk", "rco", "veto", "lpc", "hrc", "sez", "min") else "te_pa_pv"
                 line = re.search(rf"(?m)^ {pre}_{gid}_grant_does_tt:0 \"(.*)\"$", loc).group(1)
                 self.assertIn(f"ScriptValue('te_pa_gen_pv_gfv_{gid}')", line)
                 self.assertIn("ScriptValue('te_pa_favor_again_years')", line)
@@ -2127,7 +2138,7 @@ class PickerGuiTest(unittest.TestCase):
         # below 0 (Regulatory Self-Governance's bureaucracy, held at max = 0).
         gui = text(PICKER_GUI)
         back = {(g.id, axis) for g in cfg.PV_GRANTS for axis, base in g.upkeep if not isinstance(base, str) and base < 0}
-        self.assertEqual(back, {("rsg", "bur"), ("adm", "bur")})
+        self.assertEqual(back, {("rsg", "bur"), ("adm", "bur"), ("ufm", "bur")})
         held = list(re.finditer(r'text = "te_pa_pvgen_(\w+?)_upk_(\w+)_held_v"', gui))
         self.assertTrue(held)
         for m in held:

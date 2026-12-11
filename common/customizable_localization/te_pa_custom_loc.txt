@@ -1730,6 +1730,66 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_763
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 764 }
+		localization_key = te_pa_ledger_verb_764
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 765 }
+		localization_key = te_pa_ledger_verb_765
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 766 }
+		localization_key = te_pa_ledger_verb_766
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 767 }
+		localization_key = te_pa_ledger_verb_767
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 768 }
+		localization_key = te_pa_ledger_verb_768
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 769 }
+		localization_key = te_pa_ledger_verb_769
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 770 }
+		localization_key = te_pa_ledger_verb_770
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 773 }
+		localization_key = te_pa_ledger_verb_773
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 774 }
+		localization_key = te_pa_ledger_verb_774
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 775 }
+		localization_key = te_pa_ledger_verb_775
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 776 }
+		localization_key = te_pa_ledger_verb_776
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 777 }
+		localization_key = te_pa_ledger_verb_777
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 778 }
+		localization_key = te_pa_ledger_verb_778
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 779 }
+		localization_key = te_pa_ledger_verb_779
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 780 }
+		localization_key = te_pa_ledger_verb_780
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 800 }
 		localization_key = te_pa_ledger_verb_800
 	}
@@ -6292,9 +6352,33 @@ te_pa_ca_name = {
 		}
 		localization_key = te_pa_ca_name_1
 	}
-	# Phase 2's Regional Blocs (type 2): "The <anchor> Bloc", the anchor read from whichever of the three it is called
-	# on carries it (a row's te_pa_r_rb_anchor, a ledger line's te_pa_l_rb_anchor, the bloc's own te_rb_anchor), so
-	# the name is the same on each and the focus key matches. Phase 3's Criminal Network (type 3) adds its name here.
+	# Phase 2's Regional Blocs (type 2): its name (te_rb_name_all), "The Industrial State Coalition": what it is named
+	# for (te_rb_nm_desc), its country's word for its units where that names it (te_rb_nm_unit) and its body
+	# (te_rb_nm_body), each read from whichever of the three it is called on carries the name (a row's te_pa_r_rb_nm*,
+	# a ledger line's te_pa_l_rb_nm*, the bloc's own te_rb_nm*). Before its first naming, "The <anchor> Bloc". Phase
+	# 3's Criminal Network (type 3) adds its name here.
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_ca_type ?= 2
+					has_variable = te_pa_r_rb_nm_b
+					var:te_pa_r_rb_nm_b > 0
+				}
+				AND = {
+					var:te_pa_l_ca_type ?= 2
+					has_variable = te_pa_l_rb_nm_b
+					var:te_pa_l_rb_nm_b > 0
+				}
+				AND = {
+					var:te_pa_ca_type ?= 2
+					has_variable = te_rb_nm_b
+					var:te_rb_nm_b > 0
+				}
+			}
+		}
+		localization_key = te_pa_ca_name_2
+	}
 	text = {
 		trigger = {
 			var:te_pa_r_ca_type ?= 2
@@ -6469,6 +6553,556 @@ te_rb_aim_law_name = {
 	}
 	text = {
 		localization_key = te_pa_empty
+	}
+}
+
+# A Regional Bloc's name, its parts (te_pa_ca_name's bloc branch; te_rb_name_all in te_rb_effects.txt). Each is read on
+# a bloc's row (te_pa_r_rb_nm*), a ledger line (te_pa_l_rb_nm*) or the bloc itself (te_rb_nm*), whichever it is called
+# on. What it is named for: a defining trait, a compass point, its faith, its people (the stored faith and culture
+# alone, as the page's heritage label names them: test_rb_politics.py) or its seat.
+te_rb_nm_desc = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 1
+				var:te_pa_l_rb_nm ?= 1
+				var:te_rb_nm ?= 1
+			}
+		}
+		localization_key = te_rb_nm_d_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 2
+				var:te_pa_l_rb_nm ?= 2
+				var:te_rb_nm ?= 2
+			}
+		}
+		localization_key = te_rb_nm_d_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 3
+				var:te_pa_l_rb_nm ?= 3
+				var:te_rb_nm ?= 3
+			}
+		}
+		localization_key = te_rb_nm_d_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 4
+				var:te_pa_l_rb_nm ?= 4
+				var:te_rb_nm ?= 4
+			}
+		}
+		localization_key = te_rb_nm_d_4
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 7
+				var:te_pa_l_rb_nm ?= 7
+				var:te_rb_nm ?= 7
+			}
+		}
+		localization_key = te_rb_nm_d_7
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 8
+				var:te_pa_l_rb_nm ?= 8
+				var:te_rb_nm ?= 8
+			}
+		}
+		localization_key = te_rb_nm_d_8
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 11
+				var:te_pa_l_rb_nm ?= 11
+				var:te_rb_nm ?= 11
+			}
+		}
+		localization_key = te_rb_nm_d_11
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 12
+				var:te_pa_l_rb_nm ?= 12
+				var:te_rb_nm ?= 12
+			}
+		}
+		localization_key = te_rb_nm_d_12
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 13
+				var:te_pa_l_rb_nm ?= 13
+				var:te_rb_nm ?= 13
+			}
+		}
+		localization_key = te_rb_nm_d_13
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 14
+				var:te_pa_l_rb_nm ?= 14
+				var:te_rb_nm ?= 14
+			}
+		}
+		localization_key = te_rb_nm_d_14
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 15
+				var:te_pa_l_rb_nm ?= 15
+				var:te_rb_nm ?= 15
+			}
+		}
+		localization_key = te_rb_nm_d_15
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 16
+				var:te_pa_l_rb_nm ?= 16
+				var:te_rb_nm ?= 16
+			}
+		}
+		localization_key = te_rb_nm_d_16
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 17
+				var:te_pa_l_rb_nm ?= 17
+				var:te_rb_nm ?= 17
+			}
+		}
+		localization_key = te_rb_nm_d_17
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 18
+				var:te_pa_l_rb_nm ?= 18
+				var:te_rb_nm ?= 18
+			}
+		}
+		localization_key = te_rb_nm_d_18
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm ?= 19
+				var:te_pa_l_rb_nm ?= 19
+				var:te_rb_nm ?= 19
+			}
+		}
+		localization_key = te_rb_nm_d_19
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_rb_nm ?= 21
+			has_variable = te_pa_r_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_faith_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_r_rb_nm ?= 22
+			has_variable = te_pa_r_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_people_row
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_rb_nm ?= 21
+			has_variable = te_pa_l_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_faith_line
+	}
+	text = {
+		trigger = {
+			var:te_pa_l_rb_nm ?= 22
+			has_variable = te_pa_l_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_people_line
+	}
+	text = {
+		trigger = {
+			var:te_rb_nm ?= 21
+			has_variable = te_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_faith_actor
+	}
+	text = {
+		trigger = {
+			var:te_rb_nm ?= 22
+			has_variable = te_rb_nm_s
+		}
+		localization_key = te_rb_nm_d_people_actor
+	}
+	text = {
+		trigger = { has_variable = te_pa_r_rb_anchor }
+		localization_key = te_rb_nm_d_seat_row
+	}
+	text = {
+		trigger = { has_variable = te_pa_l_rb_anchor }
+		localization_key = te_rb_nm_d_seat_line
+	}
+	text = {
+		trigger = { has_variable = te_rb_anchor }
+		localization_key = te_rb_nm_d_seat_actor
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its units' word, " State", where its name is a trait or a compass point (1-19); none for a faith, a people or a seat.
+te_rb_nm_unit = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 1
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 1
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 1
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 2
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 2
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 2
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 3
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 3
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 3
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 4
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 4
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 4
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_4
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 5
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 5
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 5
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_5
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 6
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 6
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 6
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_6
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 7
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 7
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 7
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_7
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 8
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 8
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 8
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_8
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 9
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 9
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 9
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_9
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 10
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 10
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 10
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_10
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					var:te_pa_r_rb_nm_u ?= 11
+					has_variable = te_pa_r_rb_nm
+					var:te_pa_r_rb_nm > 0
+					var:te_pa_r_rb_nm < 20
+				}
+				AND = {
+					var:te_pa_l_rb_nm_u ?= 11
+					has_variable = te_pa_l_rb_nm
+					var:te_pa_l_rb_nm > 0
+					var:te_pa_l_rb_nm < 20
+				}
+				AND = {
+					var:te_rb_nm_u ?= 11
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					var:te_rb_nm < 20
+				}
+			}
+		}
+		localization_key = te_rb_nm_u_11
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its body, by the state-power law: 1 League (a unitary lobby), 2 Coalition (Federal System), 3 Congress (Devolution),
+# 4 Assembly (Feudal Contracts).
+te_rb_nm_body = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 1
+				var:te_pa_l_rb_nm_b ?= 1
+				var:te_rb_nm_b ?= 1
+			}
+		}
+		localization_key = te_rb_nm_b_1
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 2
+				var:te_pa_l_rb_nm_b ?= 2
+				var:te_rb_nm_b ?= 2
+			}
+		}
+		localization_key = te_rb_nm_b_2
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 3
+				var:te_pa_l_rb_nm_b ?= 3
+				var:te_rb_nm_b ?= 3
+			}
+		}
+		localization_key = te_rb_nm_b_3
+	}
+	text = {
+		trigger = {
+			OR = {
+				var:te_pa_r_rb_nm_b ?= 4
+				var:te_pa_l_rb_nm_b ?= 4
+				var:te_rb_nm_b ?= 4
+			}
+		}
+		localization_key = te_rb_nm_b_4
+	}
+	text = {
+		localization_key = te_rb_nm_b_0
 	}
 }
 

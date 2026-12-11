@@ -206,7 +206,7 @@ class PrivateActorsIconsTest(unittest.TestCase):
 # painted pick is committed.
 AWAITING_PAINT = {"rsg", "ext", "tax", "llc", "scr", "util", "lcd", "pol", "excl", "fund", "dep", "adm", "rsv",
                   "pob", "asm", "frz", "inj", "neu", "fis", "blk", "rco", "veto", "lpc",
-                  "icp", "rcl", "cgr", "rcv"}
+                  "icp", "rcl", "cgr", "rcv", "hrc", "sez", "min", "rap", "apg", "gfd", "ufm"}
 
 
 class GrantPickerIconsTest(unittest.TestCase):
