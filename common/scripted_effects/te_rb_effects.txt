@@ -1067,10 +1067,19 @@ te_rb_core_pass = {
 }
 
 # State scope, te_rb_assign_pass: its affinity for bloc N by term (geography, profile, culture, stickiness), kept as
-# the best or second best so far (locals te_rb_best, _sec, their slots and their terms).
+# the best or second best so far (locals te_rb_best, _sec, their slots and their terms). An unincorporated state reads
+# only a bloc that reaches it over its country's land (te_rb_ring_<N>, from the bloc's core): one that none reaches, an
+# island or an overseas colony, joins none and keeps slot 0 (the 1836 Russian Sakhalin joined a bloc on the Danube,
+# owner 2026-12-11).
 te_rb_score = {
 	if = {
-		limit = { owner = { has_variable = te_rb_b$N$ } }
+		limit = {
+			owner = { has_variable = te_rb_b$N$ }
+			OR = {
+				is_incorporated = yes
+				has_variable = te_rb_ring_$N$
+			}
+		}
 		set_local_variable = { name = te_rb_x_geo value = te_rb_geo_$N$ }
 		set_local_variable = { name = te_rb_x_prof value = te_rb_pd_$N$ }
 		change_local_variable = { name = te_rb_x_prof multiply = te_rb_prof }
@@ -1262,13 +1271,21 @@ te_rb_kin_faith = {
 }
 
 # State scope: the pass's move. Joins and leaves are counted on the blocs (te_rb_joins, te_rb_leaves) for the
-# store's ledger lines.
+# store's ledger lines. A state that leaves for no bloc (an unincorporated state none reaches, te_rb_score) lets go of
+# its bloc's color, seat and swing, as te_rb_slot_free does.
 te_rb_commit = {
 	if = {
 		limit = { NOT = { var:te_rb_slot_new = var:te_rb_slot } }
 		te_rb_tally = { V = te_rb_leaves S = var:te_rb_slot }
 		te_rb_tally = { V = te_rb_joins S = var:te_rb_slot_new }
 		set_variable = { name = te_rb_slot value = var:te_rb_slot_new }
+		if = {
+			limit = { var:te_rb_slot = 0 }
+			te_pa_drop = { VAR = te_rb_col }
+			te_pa_drop = { VAR = te_rb_anchor_st }
+			te_pa_drop = { VAR = te_rb_swing }
+			te_pa_drop = { VAR = te_rb_alt_anchor }
+		}
 	}
 	remove_variable = te_rb_slot_new
 }

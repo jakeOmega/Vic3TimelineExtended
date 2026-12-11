@@ -49,6 +49,8 @@ WEIGHTS = {
     "form_passes": (4, "assignment passes at a refresh that seeded a bloc, so the new blocs grow out to their edges"),
     "seed_ring_cap": (4, "a seed's ring distance from an existing anchor is counted to this"),
     "seed_min_ring": (2, "a later seed (or a challenger) must lie at least this many rings from every anchor"),
+    "seed_min_share": (0.01, "a seed (or a challenger) must weigh at least this share of its country: the 1836 Russian "
+                       "Dobrudja, 0.02%, seeded a bloc that held nothing but itself and Sakhalin (owner, 2026-12-11)"),
     # --- anchor, floor, displacement ---
     "anchor_ratio": (1.25, "a member at this times the anchor's weight challenges it"),
     "anchor_ratio_hist": (2, "a member at this times a historical seat's weight challenges it (HISTORIC_SEEDS)"),

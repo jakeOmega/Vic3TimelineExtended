@@ -40,6 +40,43 @@ class WorldTest(unittest.TestCase):
                 for b in c.blocs.values():
                     self.assertTrue(c.s[b.anchor]["incorporated"], b.anchor)
 
+    def test_no_seed_lighter_than_the_floor_share(self):
+        """The 1836 Russian Dobrudja (0.02% of Russia) seeded a bloc of itself and Sakhalin (owner, 2026-12-11)."""
+        least = rb_weights.value("seed_min_share")
+        for tag, c in model.countries().items():
+            if not c.cap():
+                continue
+            c.refresh()
+            with self.subTest(tag=tag):
+                for b in c.blocs.values():
+                    self.assertGreaterEqual(c.s[b.anchor]["w"], least * c.total_w, b.anchor)
+        rus = model.run("RUS", refreshes=1)
+        self.assertNotIn("STATE_DOBRUDJA", [b.anchor for b in rus.blocs.values()])
+
+
+class OverseasTest(unittest.TestCase):
+    """An unincorporated state that no bloc reaches over its country's land joins none (te_rb_score)."""
+
+    def test_an_island_colony_joins_no_bloc(self):
+        def rec(region, inc=True, people=100000):
+            return dict(region=region, owner="XXX", incorporated=inc, people=people, slaves=0,
+                        cultures={"a": 1.0}, levels={"bg_agriculture": 1})
+        regions = [f"S{i}" for i in range(16)]
+        recs = [rec(r) for r in regions] + [rec("ISLAND", inc=False), rec("FRONTIER", inc=False)]
+        adj = {r: set() for r in regions + ["ISLAND", "FRONTIER"]}
+        for a, b in zip(regions, regions[1:]):
+            adj[a].add(b)
+            adj[b].add(a)
+        adj["S15"].add("FRONTIER")
+        adj["FRONTIER"].add("S15")
+        c = model.Country("XXX", recs, adj)
+        for _ in range(3):
+            c.refresh()
+        self.assertTrue(c.blocs)
+        self.assertEqual(c.slot["ISLAND"], 0)
+        self.assertNotEqual(c.slot["FRONTIER"], 0)
+        self.assertTrue(all(c.slot[r] for r in regions))
+
 
 
 class FaithTest(unittest.TestCase):

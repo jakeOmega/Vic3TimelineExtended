@@ -438,7 +438,8 @@ class Country:
         (te_rb_hist_seat): a challenger needs anchor_ratio_hist times its weight, not anchor_ratio."""
         seeded = False
         for s in rb_weights.HISTORIC_SEEDS.get(self.tag, ()):
-            if len(self.blocs) >= self.cap() or s not in self.s or not self.s[s]["incorporated"]:
+            if len(self.blocs) >= self.cap() or s not in self.s or not self.s[s]["incorporated"] \
+                    or not self.seedable(s):
                 continue
             ar = {b.n: self.rings([b.anchor]) for b in self.blocs.values()}
             if all(ar[b.n].get(s, 99) >= W("seed_min_ring") for b in self.blocs.values()):
@@ -448,7 +449,10 @@ class Country:
         return seeded
 
     def seedable(self, s):
-        return self.year - self.no_seed.get(s, -999) >= W("seed_wait")
+        """te_rb_seed_ok's waits and weight: not the anchor of a bloc that ended within seed_wait refreshes, and at
+        least seed_min_share of the country's weight (a seed too light to clear the floor makes a bloc of nothing)."""
+        return self.year - self.no_seed.get(s, -999) >= W("seed_wait") \
+            and self.s[s]["w"] >= W("seed_min_share") * self.total_w
 
     def make(self, s):
         n = min(set(range(1, 6)) - set(self.blocs))
@@ -523,9 +527,12 @@ class Country:
         new = {}
         self.why = {}
         for s in self.s:
-            scored = sorted(((self.affinity(s, b, rings[b.n]), b.n) for b in self.blocs.values()),
+            # te_rb_score: an unincorporated state joins only a bloc that reaches it over its country's land (a ring
+            # from the bloc's core); one that none reaches, an island or an overseas colony, joins none (slot 0).
+            reach = [b for b in self.blocs.values() if self.s[s]["incorporated"] or s in rings[b.n]]
+            scored = sorted(((self.affinity(s, b, rings[b.n]), b.n) for b in reach),
                             key=lambda x: (-x[0]["total"], x[1]))
-            pick = scored[0][1]
+            pick = scored[0][1] if scored else 0
             for b in self.blocs.values():
                 if b.anchor == s:
                     pick = b.n

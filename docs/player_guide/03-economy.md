@@ -1842,7 +1842,8 @@ it, by the land they share, the work its people do (farming, industry, towns
 and, where slavery is legal, slaves) and the people it holds in common with the
 bloc's largest state, its **anchor**, after which the bloc is named. A state
 tends to stay where it was. An unincorporated state joins a bloc at half its
-weight and never anchors one. A bloc that stays below 6% of the country's weight
+weight, only one that reaches it over your land, and never anchors one, so an
+overseas colony belongs to no bloc. A bloc that stays below 6% of the country's weight
 for two years dissolves, and a new one forms where a region has drifted away from every
 bloc. The 1836 United States, for one, settles into a northern, a southern and a
 western bloc.

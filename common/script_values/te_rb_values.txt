@@ -43,6 +43,17 @@ te_rb_ease_now = {
 	}
 }
 
+# State scope, its owner's refresh: the least weight a seed may have (te_rb_seed_ok), te_rb_seed_min_share of its
+# country's (te_rb_w_tot, just summed).
+te_rb_seed_min_w = {
+	value = 0
+	if = {
+		limit = { owner ?= { has_variable = te_rb_w_tot } }
+		value = owner.var:te_rb_w_tot
+		multiply = te_rb_seed_min_share
+	}
+}
+
 # ---------------------------------------------------------------------------
 # A state's profile (te_rb_profile_all stores each)
 # ---------------------------------------------------------------------------

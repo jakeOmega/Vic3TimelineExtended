@@ -94,6 +94,9 @@ te_rb_seed_ring_cap = 4
 # a later seed (or a challenger) must lie at least this many rings from every anchor
 te_rb_seed_min_ring = 2
 
+# a seed (or a challenger) must weigh at least this share of its country: the 1836 Russian Dobrudja, 0.02%, seeded a bloc that held nothing but itself and Sakhalin (owner, 2026-12-11)
+te_rb_seed_min_share = 0.01
+
 # a member at this times the anchor's weight challenges it
 te_rb_anchor_ratio = 1.25
 
