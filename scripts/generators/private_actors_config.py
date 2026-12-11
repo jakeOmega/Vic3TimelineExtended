@@ -1189,6 +1189,20 @@ INPUT_MAKER_OVERRIDES = {
     "hardwood": "building_logging_camp",
 }
 
+# Issue #2490: a firm's two inputs, those Cheaper Inputs reads, are its main building type's (the base methods' two
+# largest by value: gen_private_actors.main_reading). Where a type's base method is the 1836 one and nobody runs it
+# past the first decades, its inputs mislead for most of a game, so the type's two are named here: the inputs of the
+# methods most of its levels run (the wood of the first tooling workshops, the hardwood of muskets and of the first
+# aeroplanes). Each good must be one the type's methods take; test_gen_private_actors.py holds them to it.
+MAIN_INPUT_OVERRIDES = {
+    "building_tooling_workshop": ("steel", "rubber"),
+    "building_shipyard": ("steel", "engines"),
+    "building_construction_sector": ("steel", "glass"),
+    "building_arms_industry": ("steel", "tools"),
+    "building_artillery_foundry": ("steel", "tools"),
+    "building_aerospace_industry": ("engines", "tech_metals"),
+}
+
 # ---------------------------------------------------------------------------
 # Company types that are not firms
 # ---------------------------------------------------------------------------
@@ -2382,8 +2396,9 @@ IDEOLOGY_BUSINESS = {
 class NameLoc:
     key: str        # the customizable localization's key
     kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1), "tech" (a
-                    # researchable technology, numbered by key from 1: Plan.research) or "movement" (a political
-                    # movement type, numbered by key from 1: Plan.movements)
+                    # researchable technology, numbered by key from 1: Plan.research), "movement" (a political
+                    # movement type, numbered by key from 1: Plan.movements) or "building" (a sector building type,
+                    # numbered by key from 1: Plan.buildings, te_pa_g_main's numbering)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
@@ -2452,6 +2467,9 @@ NAME_LOCS = (
     # F6 of the 2026-12-07 play-test feedback: the technology a firm's last research grant went to, from its row (its
     # laboratory's card, its page's research hover)
     NameLoc("te_pa_rs_last_tech_name", "tech", "te_pa_r_rs_last_tech"),
+    # Issue #2490: the firm's main building type and the good it makes, from its row (its page's Market Power section)
+    NameLoc("te_pa_row_main_name", "building", "te_pa_r_main"),
+    NameLoc("te_pa_row_main_good", "good", "te_pa_r_main_good"),
     # The law pledges' journal entries (the owner, 2026-12-11; te_pa_pledge_je_effects.txt): the law a firm's pledge
     # names, copied onto the country for the entry's slot (te_pa_pje_flaw_<N>), one key a slot
     *(NameLoc(f"te_pa_pje_law_{n}", "law", f"te_pa_pje_flaw_{n}", "country") for n in range(1, PLEDGE_JE_SLOTS + 1)),

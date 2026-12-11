@@ -6332,3 +6332,20 @@ guesses until an observer run.
       a strength and bar, and the hover's three figures matching the state's modifiers.
 1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
       Leakage are gone.
+
+### A firm's main building type (items 1166 to 1169; issue #2490, 2026-12-11)
+
+`private_actors.md` § The Firm Record, "The main building type". The margin (`te_pa_main_margin`, 1.25) is a first
+guess.
+
+1166. **The page.** A firm's page shows "Main Building Type: <type>, making <good>" under its share; the hover names
+      the same, and the concept's hover gives the margin as 25%.
+1167. **Airbus.** A late game where Airbus owns more Aerospace Industry levels than Motor Industry: after its turn, its
+      page reads Aerospace Industry, making Aeroplanes, and its Reach and Standing hovers read that good's tariff and
+      price. A firm with no levels of its types yet (a newly founded one) reads its company's fixed
+      type, Motor Industry for Airbus.
+1168. **The goal keeps its goods.** A firm on Cheaper Inputs whose main type moves (build it another type's levels
+      until it has a quarter more) keeps its goal's two inputs on its row until it changes goal; its page's main
+      type moves at once.
+1169. **The charter keeps its type.** Grant a firm a monopoly charter, then let its main type move: the company keeps
+      the monopoly it was granted (the company's panel), and a law that forbids monopolies takes that one.

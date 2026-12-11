@@ -734,7 +734,7 @@ WALKS = {
     "te_pa_ch_fv_paying_value": {"every_company": ["own"]},
     "te_pa_ch_fv_unpaid_value": {"every_company": ["own"]},
     "te_pa_ch_keep_all": {"any_company": ["own"], "every_company": ["own"]},
-    "te_pa_ch_monthly": {"any_company": ["own", "own"], "every_company": ["own"]},
+    "te_pa_ch_monthly": {"any_company": ["own", "own"], "every_company": ["own", "own"]},  # #2490: the charter type found
     "te_pa_ch_sc_clean": {"any_company": ["own"]},
     "te_pa_cn_host_presses": {"any_company": ["own"]},
     "te_pa_do_hire_away": {"ordered_company": ["own"]},

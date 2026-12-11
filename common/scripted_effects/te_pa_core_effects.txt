@@ -385,10 +385,14 @@ te_pa_turn = {
 	te_pa_griev_fade_year = yes
 	# The privileges spec § 5.3: Burden's Grievance, after the fade, so the year's figure reads it.
 	te_pa_pv_turn = yes
+	# Issue #2490: its headquarters found (scope:te_pa_hq, which Market Power reads below) and its main building type read
+	# from the levels it owns there, before the assessment reads its goods by that type.
+	te_pa_hq_locate = yes
+	te_pa_read_main = yes
 	te_pa_gen_assess = yes
 	te_pa_read_position = yes
-	# Second pass: the headquarters and Market Power (before the seat, which records the headquarters' state beside it,
-	# and the law pick, whose antitrust stances read the power).
+	# Second pass: Market Power at the headquarters found above (before the seat, which records the headquarters' state
+	# beside it, and the law pick, whose antitrust stances read the power).
 	te_pa_read_power = yes
 	# P4 of the play-test notes of 2026-12-04: its size, its profit as a share of the world's GDP, read at the
 	# headquarters the line above found (te_pa_size_read below; the concession cap and diversifying read it).
@@ -533,8 +537,9 @@ te_pa_own_read = {
 
 # Company scope, scope:te_pa_home its country saved. Its headquarters, saved as scope:te_pa_hq (unset when none is
 # found): looked for first in the state the last turn found it in (te_pa_hq_state, saved as scope:te_pa_hq_seat) while
-# that state stays in the country, then in every building of the country (te_pa_gen_hq_find). The turn's
-# (te_pa_read_power) and the cartel's quarter's (te_pa_cartel_quarter, the pa7 follow-up: its share of the sector).
+# that state stays in the country, then in every building of the country (te_pa_gen_hq_find). The turn's (te_pa_turn,
+# before te_pa_read_main and te_pa_read_power, issue #2490) and the cartel's quarter's (te_pa_cartel_quarter, the pa7
+# follow-up: its share of the sector).
 te_pa_hq_locate = {
 	clear_saved_scope = te_pa_hq_seat
 	if = {
@@ -550,17 +555,50 @@ te_pa_hq_locate = {
 	te_pa_gen_hq_find = yes
 }
 
+# Issue #2490. Company scope, the turn, scope:te_pa_hq its headquarters where found (te_pa_hq_locate). Its main building
+# type, te_pa_main (a number of the generated building numbering, which te_pa_gen_assess turns into te_pa_g_main and its
+# goods): among its company type's candidates (its building types, a flagship aside, that make a good), the one its
+# headquarters owns the most levels of, raw and worldwide (te_pa_gen_main_pick; a tie to the earlier in the type's
+# static order). The main type in force stays while it owns any of it and no other passes te_pa_main_margin times its
+# levels, so a firm whose holdings are close to even does not trade its main type back and forth. Owning none of them,
+# te_pa_main goes and the type's static main type stands (the generator's reading, earliest to open first); a type with
+# one candidate reads it always. Without a headquarters found, the last reading stands.
+te_pa_read_main = {
+	if = {
+		limit = { exists = scope:te_pa_hq }
+		te_pa_gen_main_pick = yes
+		if = {
+			limit = { var:te_pa_mp_best > 0 }
+			if = {
+				limit = {
+					OR = {
+						var:te_pa_mp_cur <= 0
+						var:te_pa_mp_best > te_pa_main_bar
+					}
+				}
+				set_variable = { name = te_pa_main value = var:te_pa_mp_pick }
+			}
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_main }
+		}
+	}
+	te_pa_drop = { VAR = te_pa_mp_best }
+	te_pa_drop = { VAR = te_pa_mp_pick }
+	te_pa_drop = { VAR = te_pa_mp_cur }
+}
+
 # Market Power (second pass §§ 6.2, 6.4; the values are te_pa_core_values.txt's). The firm's own headquarters is
 # looked for first in the state the last turn found it in, while that state stays in the country (te_pa_hq_state as
 # scope:te_pa_hq_seat, a few buildings), then in every building of its home country (te_pa_gen_hq_find, generated:
-# scope:te_pa_hq). Its owned levels of its building types are read there; without one (a new company before its
+# scope:te_pa_hq), at the top of the turn (te_pa_turn). Its owned levels of its building types are read there; without one (a new company before its
 # building exists, a headquarters in a state that has left the country, a type the generator does not know) they are
 # the levels ladder, as the share reads them. Then its market's levels of those types, the import share, Hold, Reach's
 # three parts, Reach and Power, each written before what is made of it. A main output that cannot be traded
 # (te_pa_reach_local 1, generated) gives a Reach of 1 and its three parts are not read (0). A tradeable good nobody
 # makes or consumes reads 0 (an advantage of -1), so its Reach is the tariff's (te_pa_gen_values.txt).
 te_pa_read_power = {
-	te_pa_hq_locate = yes
+	# The headquarters is the turn's (te_pa_hq_locate, before te_pa_read_main).
 	# pa7: its owners' group, read where its headquarters is found (the split of its money, te_pa_cm_pick).
 	te_pa_own_read = yes
 	# P1 of the 2026-12-03 play-test notes, Hold by type, shared out, and issue #2289, the count in the market: with a
@@ -1511,6 +1549,10 @@ te_pa_row_sync = {
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_labor_y TO = te_pa_r_out_labor }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_abroad_y TO = te_pa_r_out_abroad }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_out_other_y TO = te_pa_r_out_other }
+			# Issue #2490: its main building type and the good it makes, for its page's Market Power section
+			# (te_pa_row_main_name, te_pa_row_main_good).
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_main TO = te_pa_r_main }
+			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_g_main_good TO = te_pa_r_main_good }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_conn TO = te_pa_r_conn }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_stand TO = te_pa_r_stand }
 			# Second pass § 6.7: Connections over its last turn-year (in, faded, spent on verbs, moved by events), the anchor
@@ -2767,6 +2809,15 @@ te_pa_clear_firm = {
 te_pa_gen_ver_firm = {
 	if = {
 		limit = { te_pa_gen_ver_stale = { VAR = te_pa_g_ver } }
+		# Issue #2490: the building types it keeps by number go where the numbering moved: its main type (read again at
+		# its turn), the one a goal under way was set with (the goal reads its main type in force) and the one its
+		# charter is on (found again from the monopoly it holds, te_pa_ch_monthly).
+		if = {
+			limit = { NOT = { te_pa_gen_ver_compatible = { VAR = te_pa_g_ver } } }
+			te_pa_drop = { VAR = te_pa_main }
+			te_pa_drop = { VAR = te_pa_goal_main }
+			te_pa_drop = { VAR = te_pa_ch_bt }
+		}
 		te_pa_gen_assess = yes
 		te_pa_gen_law_pick = yes
 	}

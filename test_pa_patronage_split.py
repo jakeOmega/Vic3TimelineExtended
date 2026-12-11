@@ -379,12 +379,17 @@ class OwnersReadTest(unittest.TestCase):
 
     def test_read_where_the_headquarters_is_found(self):
         # the headquarters is looked for first (te_pa_hq_locate, shared with the cartel's quarter since the pa7
-        # follow-up), then the owners are read where it is found
+        # follow-up; at the turn's start since issue #2490, whose main type reads it), then the owners are read where
+        # it is found
         power = block(CORE_EFFECTS, "te_pa_read_power")
-        self.assertLess(power.index("te_pa_hq_locate = yes"), power.index("te_pa_own_read = yes"))
+        self.assertIn("te_pa_own_read = yes", power)
+        self.assertNotIn("te_pa_hq_locate = yes", power)
         self.assertIn("te_pa_gen_hq_find = yes", block(CORE_EFFECTS, "te_pa_hq_locate"))
         turn = block(CORE_EFFECTS, "te_pa_turn")
-        self.assertIn("save_scope_as = te_pa_firm", turn[:turn.index("te_pa_read_power = yes")])
+        self.assertIn("save_scope_as = te_pa_firm", turn[:turn.index("te_pa_hq_locate = yes")])
+        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_read_main = yes"))
+        self.assertLess(turn.index("te_pa_read_main = yes"), turn.index("te_pa_gen_assess = yes"))
+        self.assertLess(turn.index("te_pa_gen_assess = yes"), turn.index("te_pa_read_power = yes"))
 
     def test_the_kinds_and_their_groups(self):
         read = block(CORE_EFFECTS, "te_pa_own_read")
