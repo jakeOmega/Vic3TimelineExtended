@@ -525,6 +525,7 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
                           # and an AI government's last grant to it
                           *(f"te_pa_pv_{g}{s}" for g in CRIM_PRIVILEGES for s in ("", "_fv_month")),
                           "te_pa_crim_pvai_m")
+# (its own waits from steps 3a and 3b, te_crim_*, are moved by te_crim_resume, which te_pa_ca_resume calls)
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the

@@ -1,4 +1,4 @@
-﻿# Private Actors Phase 1: the container host (docs/superpowers/plans/2026-12-09-pa-container-host.md; spec
+# Private Actors Phase 1: the container host (docs/superpowers/plans/2026-12-09-pa-container-host.md; spec
 # docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 2.2, § 6; docs/systems/mod_systems/
 # private_actors.md § The Container Host).
 #
@@ -530,6 +530,11 @@ te_pa_ca_resume = {
 			}
 			te_pa_gen_ma_stamps_shift = yes
 			te_pa_gen_ca_stamps_shift = yes
+			# a Criminal Network's own waits (te_crim_*, which CA_MONTH_STAMPS can't name)
+			if = {
+				limit = { var:te_pa_ca_type ?= 3 }
+				te_crim_resume = yes
+			}
 		}
 	}
 }

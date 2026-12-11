@@ -1,4 +1,4 @@
-﻿# Private Actors Phase 3, step 1: the Criminal Network forms and shows, with no effects (spec
+# Private Actors Phase 3, step 1: the Criminal Network forms and shows, with no effects (spec
 # docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 4 and its Appendix B, the design
 # agreed with the owner on 2026-12-11; plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md, Task 1;
 # docs/systems/mod_systems/private_actors.md § Criminal Networks).
@@ -1492,4 +1492,16 @@ te_crim_pv_mods_refresh = {
 te_crim_pv_ai_grant = {
 	te_crim_pv_grant_set = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
 	set_variable = { name = te_pa_crim_pvai_m value = te_history_month_index }
+}
+
+# Network scope, te_pa_ca_resume (scope:te_pa_home its country, te_pa_off_gap set): its own waits move on by the months
+# the rule was off, so a task force keeps its term and an action its wait (steps 3a and 3b): the task force's month,
+# Prosecute's, Raid's and the Purge's, Intimidate's and Assassinate's.
+te_crim_resume = {
+	te_pa_month_shift = { VAR = te_crim_tf_m }
+	te_pa_month_shift = { VAR = te_crim_pros_m }
+	te_pa_month_shift = { VAR = te_crim_raid_m }
+	te_pa_month_shift = { VAR = te_crim_purge_m }
+	te_pa_month_shift = { VAR = te_crim_intim_m }
+	te_pa_month_shift = { VAR = te_crim_assn_m }
 }

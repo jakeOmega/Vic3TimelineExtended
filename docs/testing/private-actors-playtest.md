@@ -6420,7 +6420,7 @@ guesses until an observer run.
       report hides the Bought Officials again and the search reads 0 of 100.
 1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
 
-### Phase 3 step 4a: a Criminal Network's eight privileges (items 1194 to 1201; 2026-12-11)
+### Phase 3 step 4a: a Criminal Network's eight privileges (items 1194 to 1202; 2026-12-11)
 
 Numbered from 1194 to leave 1191 to 1193 to the colonial programmes' list (PR 2547).
 
@@ -6442,3 +6442,5 @@ Numbered from 1194 to leave 1191 to 1193 to the colonial programmes' list (PR 25
 1200. **Leniency's upkeep.** Under Rehabilitation-Focused Criminal Justice the Leniency tile's upkeep reads 25, not 50.
 1201. **The AI.** In an observer run, an AI country with an Organized network at Heat 60 or more grants it an Informal
       Truce, and none again within ten years; `error.log` names no `te_crim_pv` or `te_pa_pv_*_trc` key.
+1202. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
+      read what they did when it went off, not a year less.
