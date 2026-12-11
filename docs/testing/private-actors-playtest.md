@@ -6176,3 +6176,15 @@ country's first count, a few months in.
 1126. **Mandates and the Guard.** Impose Unfunded Mandates: the bloc's income halves at its next turn and the
       country's bureaucracy rises by the give-back. Impose Guard Federalization, then Enforce Federal Law against a
       Non-Compliance with a strong Guard: the cost is the base 100 authority.
+
+### What a regional bloc does to us (items 1127 to 1129; 2026-12-11)
+
+1127. **The card.** A bloc's page shows What It Does to Us under its currencies: tax capacity in its states always,
+      its hover listing five parts that add up to the line; each other line only while its figure is not 0. Grant
+      Block Grants: a weekly cost appears within a month and matches the treasury's line. `error.log` names no
+      `te_pa_ca_rb_fx` key.
+1128. **The holdings.** Under each held holding a note says what it does now; a non-cooperating bloc's Guard reads
+      "Keeps no order for us".
+1129. **The risk line and the name.** With no Non-Compliance running, Defiance and the Capital reads "Non-Compliance:
+      none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
+      the National Politics tab's diversity rows say "cooperative regional blocs".

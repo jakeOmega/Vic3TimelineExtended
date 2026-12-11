@@ -1901,7 +1901,7 @@ relief reaches at most 80%. A bloc that cooperates at least halfway also runs
 part of the administration, giving back bureaucracy, and its states collect up
 to 10% more tax.
 
-**Holdings, Leverage and aims.** A bloc earns a small income from its states and
+**Holdings, Regional Leverage and aims.** A bloc earns a small income from its states and
 spends it on four holdings, each bought point by point up to a ceiling as a
 firm's are: Regional Administration, which adds to its cooperation; a
 Development Board, which draws migrants to its states; a Regional Caucus, its
@@ -1914,11 +1914,27 @@ Once a year a bloc picks an aim: a larger fiscal share where its states bear
 the drag, development where its wealth lags its weight, autonomy where its
 states differ most from the rest, or the national law its region's work favors
 (slavery kept, Protectionism, Free Trade or Worker Protections). Its
-**Leverage**, 0 to 100, measures what it can make the capital concede. It rises
-with its Grievance, the drag its states bear, an unmet aim and its Caucus, and
-rests 5 higher under Devolved Administration and 15 under Traditional
-Vassalage. A unitary lobby's Leverage stays under 33. The bloc's page shows
-Leverage with its parts, its aim and its holdings.
+**Regional Leverage**, 0 to 100, measures what it can make the capital concede.
+It is a bloc's sway over its own government, not the leverage that countries
+and power blocs hold over each other; the page and its tooltips always say
+Regional Leverage. It rises with its Grievance, the drag its states bear, an
+unmet aim and its Caucus, and rests 5 higher under Devolved Administration and
+15 under Traditional Vassalage. A unitary lobby's Leverage stays under 33. The
+bloc's page shows Regional Leverage with its parts, its aim and its holdings,
+and under each holding what it does for you now: the cooperation, migration
+pull, Leverage or order it adds.
+
+**What it does to you.** At the top of a bloc's page, What It Does to Us sums up
+its effects on your country now: tax capacity in its states, with each cause on
+the hover (Fiscal Autonomy, a Revenue Clawback, Non-Compliance, a fiscal compact
+and its own cooperation); the bureaucracy it gives back; the upkeep of its
+privileges and liabilities and the cost of Block Grants; the part of the
+Regional Diversity drag it lifts; its Development Board's migration pull and its
+State Guard's calm in its states; a Special Economic Zone's construction; and,
+while it is Entitled, what its Caucus takes from your law enactment. A line
+shows only while its figure is not zero. Under Defiance and the Capital the
+page also says, while no Non-Compliance runs, the Leverage at which one can
+begin and where the bloc stands now.
 
 **Defiance and the capital.** A bloc with Leverage of 50 or more that does not
 cooperate and presses an aim may begin **Non-Compliance**: for two years its

@@ -154,6 +154,9 @@ WEIGHTS = {
     "lb_apg_lev": (10, "Regional Leverage lost under Appointed Governors (the spending thread's Commissioner may stack)"),
     "lb_gfd_ceil": (20, "State Guard's ceiling lost under Guard Federalization"),
     "lb_ufm_income": (0.5, "a bloc's income under Unfunded Mandates, as a share of its usual"),
+    # --- the page's "What It Does to Us" card (2026-12-11): the modifiers' figures it reads, held equal by test ---
+    "rel_tax": (0.1, "tax capacity in a member state of a bloc that gives back, x its cooperation (te_rb_member_relief)"),
+    "ent_law": (-0.05, "law enactment success under an Entitled bloc's Caucus at full strength (te_rb_entitled_caucus)"),
     "ent_ask_years": (10, "years between an Entitled bloc's demands for a permanent fiscal settlement"),
     "ent_refuse_griev": (2, "Grievance a refused fiscal settlement adds"),
     "ent_refuse_favor": (20, "Favor a refused fiscal settlement costs (te_pa_fv_by_rb_ent_refuse)"),

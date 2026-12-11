@@ -1506,6 +1506,17 @@ te_rb_drag_refresh = {
 		set_local_variable = { name = te_rb_rl value = 0 }
 		set_local_variable = { name = te_rb_gb value = 0 }
 		set_local_variable = { name = te_rb_rl_hr value = 0 }
+		# 2026-12-11: which blocs relieve the drag (1 every bloc, under a relief law; 2 a unitary lobby with a Home
+		# Rule Charter), for each bloc's own part (te_rb_fx_rl, the page's "What It Does to Us" card)
+		set_local_variable = { name = te_rb_rl_mode value = 0 }
+		if = {
+			limit = { te_rb_relief_law = yes }
+			set_local_variable = { name = te_rb_rl_mode value = 1 }
+		}
+		else_if = {
+			limit = { te_rb_unitary_lobby = yes }
+			set_local_variable = { name = te_rb_rl_mode value = 2 }
+		}
 		te_rb_each = { DO = te_rb_coop_one }
 		set_variable = { name = te_rb_relief value = 0 }
 		if = {
@@ -1558,6 +1569,19 @@ te_rb_coop_one = {
 		if = {
 			limit = { has_variable = te_pa_pv_hrc }
 			change_local_variable = { name = te_rb_rl_hr add = local_var:te_rb_x }
+		}
+		set_variable = { name = te_rb_fx_rl value = 0 }
+		if = {
+			limit = {
+				OR = {
+					local_var:te_rb_rl_mode = 1
+					AND = {
+						local_var:te_rb_rl_mode = 2
+						has_variable = te_pa_pv_hrc
+					}
+				}
+			}
+			set_variable = { name = te_rb_fx_rl value = { value = local_var:te_rb_x multiply = te_rb_relief_max max = te_rb_relief_max } }
 		}
 		if = {
 			limit = {
@@ -2185,6 +2209,67 @@ te_rb_hr_flag = {
 # Row scope, te_pa_ca_row_copy's bloc branch (scope:te_pa_sync_firm the bloc). What the tab's row, the page and the
 # name read: the anchor (te_pa_r_rb_anchor, the name's), the color, the states, incorporated states and share of the
 # country's weight, and the states heaviest first (te_pa_r_rb_states, the page's States).
+# Container actor scope, a bloc, at its row's copy (te_rb_ca_row_copy): what it does to its country now, for the page's
+# "What It Does to Us" card (owner, 2026-12-11: "better show net effects on your country"; values te_rb_fx_* in
+# te_rb_values.txt): tax capacity in its states and its five parts, the bureaucracy it gives back, its grants' upkeep,
+# Block Grants' weekly cost, its part of the drag's relief, its holdings' effects (cooperation, migration, turmoil), a
+# Special Economic Zone's construction and an Entitled Caucus's drag on reform.
+te_rb_fx_read = {
+	set_variable = { name = te_rb_fx_tax value = te_rb_fx_tax_value }
+	set_variable = { name = te_rb_fx_t_fis value = 0 }
+	set_variable = { name = te_rb_fx_t_rcl value = 0 }
+	set_variable = { name = te_rb_fx_t_mr value = 0 }
+	set_variable = { name = te_rb_fx_t_fc value = 0 }
+	set_variable = { name = te_rb_fx_t_rel value = 0 }
+	if = {
+		limit = { has_variable = te_pa_pv_fis }
+		set_variable = { name = te_rb_fx_t_fis value = te_rb_pv_fis_tax }
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_rcl }
+		set_variable = { name = te_rb_fx_t_rcl value = te_rb_lb_rcl_tax }
+	}
+	if = {
+		limit = { te_rb_mr_on = yes }
+		set_variable = { name = te_rb_fx_t_mr value = te_rb_mr_tax }
+	}
+	if = {
+		limit = { te_rb_fc_on = yes }
+		set_variable = { name = te_rb_fx_t_fc value = te_rb_fc_tax }
+	}
+	set_variable = { name = te_rb_fx_gb value = 0 }
+	if = {
+		limit = {
+			has_variable = te_rb_gives
+			has_variable = te_rb_coop
+		}
+		set_variable = { name = te_rb_fx_t_rel value = { value = var:te_rb_coop multiply = te_rb_rel_tax } }
+		parent = { save_scope_value_as = { name = te_rb_fx_bu value = te_rb_bur_unit } }
+		set_variable = { name = te_rb_fx_gb value = { value = var:te_rb_coop multiply = te_rb_giveback_share multiply = scope:te_rb_fx_bu } }
+	}
+	set_variable = { name = te_rb_fx_up_auth value = te_pa_gen_pv_up_auth_value }
+	set_variable = { name = te_rb_fx_up_bur value = te_pa_gen_pv_up_bur_value }
+	set_variable = { name = te_rb_fx_money value = 0 }
+	if = {
+		limit = { has_variable = te_pa_pv_blk }
+		set_variable = { name = te_rb_fx_money value = te_pa_pv_blk_week_value }
+	}
+	set_variable = { name = te_rb_fx_relief value = 0 }
+	if = {
+		limit = { has_variable = te_rb_fx_rl }
+		set_variable = { name = te_rb_fx_relief value = var:te_rb_fx_rl }
+	}
+	set_variable = { name = te_rb_fx_adm value = te_rb_fx_adm_value }
+	set_variable = { name = te_rb_fx_mig value = te_rb_fx_mig_value }
+	set_variable = { name = te_rb_fx_calm value = te_rb_fx_calm_value }
+	set_variable = { name = te_rb_fx_build value = 0 }
+	if = {
+		limit = { has_variable = te_pa_pv_sez }
+		set_variable = { name = te_rb_fx_build value = te_rb_pv_sez_build }
+	}
+	set_variable = { name = te_rb_fx_law value = te_rb_fx_law_value }
+}
+
 te_rb_ca_row_copy = {
 	te_pa_drop = { VAR = te_pa_r_rb_anchor }
 	scope:te_pa_sync_firm.var:te_rb_anchor ?= {
@@ -2269,6 +2354,24 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_cmp TO = te_pa_r_rb_cmp }
 	# slice c3c: a permanent fiscal settlement
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fc_perm TO = te_pa_r_rb_fc_perm }
+	# 2026-12-11: what it does to its country (te_rb_fx_read), the "What It Does to Us" card
+	scope:te_pa_sync_firm = { te_rb_fx_read = yes }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_tax TO = te_pa_r_rb_fx_tax }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_t_fis TO = te_pa_r_rb_fx_t_fis }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_t_rcl TO = te_pa_r_rb_fx_t_rcl }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_t_mr TO = te_pa_r_rb_fx_t_mr }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_t_fc TO = te_pa_r_rb_fx_t_fc }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_t_rel TO = te_pa_r_rb_fx_t_rel }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_gb TO = te_pa_r_rb_fx_gb }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_up_auth TO = te_pa_r_rb_fx_up_auth }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_up_bur TO = te_pa_r_rb_fx_up_bur }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_money TO = te_pa_r_rb_fx_money }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_relief TO = te_pa_r_rb_fx_relief }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_adm TO = te_pa_r_rb_fx_adm }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_mig TO = te_pa_r_rb_fx_mig }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_calm TO = te_pa_r_rb_fx_calm }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_build TO = te_pa_r_rb_fx_build }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_fx_law TO = te_pa_r_rb_fx_law }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba TO = te_pa_r_rba }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba_ceil TO = te_pa_r_rba_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rba_dy TO = te_pa_r_rba_dy }

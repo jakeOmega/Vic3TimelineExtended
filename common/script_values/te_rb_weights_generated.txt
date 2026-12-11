@@ -379,6 +379,12 @@ te_rb_lb_gfd_ceil = 20
 # a bloc's income under Unfunded Mandates, as a share of its usual
 te_rb_lb_ufm_income = 0.5
 
+# tax capacity in a member state of a bloc that gives back, x its cooperation (te_rb_member_relief)
+te_rb_rel_tax = 0.1
+
+# law enactment success under an Entitled bloc's Caucus at full strength (te_rb_entitled_caucus)
+te_rb_ent_law = -0.05
+
 # years between an Entitled bloc's demands for a permanent fiscal settlement
 te_rb_ent_ask_years = 10
 
