@@ -1,4 +1,4 @@
-# Private Actors: play-test
+﻿# Private Actors: play-test
 
 Every company becomes a firm, behind the default-off rule `te_private_actors_rule`: a record on the company, a yearly
 turn in a month of its own, eight goals scored from its markets, the laws and its workers, three currencies, a ledger
@@ -6147,24 +6147,34 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
 
-### Phase 3 step 1: Criminal Networks form and show (items 1118 to 1123; 2026-12-11)
+### Open a Local Here, one line an organization (2026-12-11)
+
+1118. **Two leagues.** In a country with a Union and two Reform leagues (or two leagues), the state card of one of
+      your states shows an Open a Local Here line for each, with its movement's icon and "Our <organization>", the
+      movement's name on the name's hover. Click the second league's line: that league's Favor drops by the price its
+      hover named and its local opens there; the other organizations' Favor is untouched.
+1119. **Greyed per line.** With one league Underground and the other Moderate, only the Underground league's line
+      greys, with "Moderate or Militant and lawful" unmet; a country with no Union and no league that opens locals
+      shows no line and no gap at the card's foot. `error.log` names no `te_pa_lc_rq` or `te_state_pa_lc` line.
+
+### Phase 3 step 1: Criminal Networks form and show (items 1120 to 1125; 2026-12-11)
 
 Plan `docs/superpowers/plans/2026-12-11-pa-criminal-networks.md` step 1 (`private_actors.md` § Criminal Networks): a
 network forms from Opportunity against Enforcement and shows, with no effects yet. Sizes are first guesses until an
 observer run.
 
-1118. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
+1120. **Who has one by 1840.** An observer run from 1836 to 1840. Expected: closed or high-tariff countries with weak
       policing and real cities (the Canton System, Sakoku, Mercantilism) form one, most as Smuggling Rings; countries
       under Free Trade with Dedicated Police do not; most of the world holds none. Report the countries that hold one
       in 1840 with their kind, and the `crim_terms` line.
-1119. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
+1121. **Self-checks.** `TE_SELF_CHECK OK crim_ban_read` (once a country bans opium) and the `crim_terms` line in
       `debug.log`; no `te_crim_` line in `error.log`.
-1120. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
+1122. **The page.** Open a network from the tab's Other Actors row: the head says its kind and how many states it
       operates in; Why It Exists gives Opportunity, Enforcement and the net, each term on hover, and the net's hover
       the forming and dissolving rule with real numbers (not 0); Where It Operates lists its states, the seat first.
-1121. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
+1123. **The focus key.** A network seated in the anchor state of a Regional Bloc (likely in a large country): the
       bloc's row opens the bloc's page and the network's row the network's, never the same page for both.
-1122. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
+1124. **The ledger.** The tab's ledger reads "The <seat> <kind> forms" (860) and, later, a kind or seat change (862,
       863) by name; after it dissolves (861) its old lines still name it.
-1123. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
+1125. **Structural levers.** As a forming country, enact Dedicated Police and lower tariffs: within three refreshes
       Enforcement leads and the network dissolves (861).
