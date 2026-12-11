@@ -1472,6 +1472,8 @@ te_pa_row_sync = {
 			set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
 			# The privileges spec § 11: the grants card's fields (te_pa_gen_pv_row_copy, generated from PV_GRANTS).
 			te_pa_gen_pv_row_copy = yes
+			# The policy-stance table's Policies line (te_pa_gen_ps_row_copy, generated from POLICY_STANCES).
+			te_pa_gen_ps_row_copy = yes
 			# Task 8: the relief line and retrenchment, for the detail's lines and the End the Relief Line button.
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_left TO = te_pa_r_rl_left }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_rl_weekly_shown TO = te_pa_r_rl_weekly }
@@ -1849,6 +1851,8 @@ te_pa_row_sync = {
 			set_variable = { name = te_pa_r_firm value = scope:te_pa_sync_firm }
 			# The privileges spec § 11: the grants card's fields (te_pa_gen_pv_row_copy, generated from PV_GRANTS).
 			te_pa_gen_pv_row_copy = yes
+			# The policy-stance table's Policies line (te_pa_gen_ps_row_copy, generated from POLICY_STANCES).
+			te_pa_gen_ps_row_copy = yes
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cond TO = te_pa_r_cond }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cycle TO = te_pa_r_cycle }
 			te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_funds TO = te_pa_r_funds }

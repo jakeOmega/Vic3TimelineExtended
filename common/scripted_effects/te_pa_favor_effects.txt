@@ -141,6 +141,23 @@ te_pa_fv_turn = {
 		te_pa_favor_set = { BY = te_pa_pv_fv_drift_value WHY = earned }
 		remove_variable = te_pa_fv_quiet
 	}
+	# The policy-stance table (private_actors_config.POLICY_STANCES; private_actors.md § The policy-stance table): the
+	# government's standing policies outside the laws (the climate policies first) that the actor takes a side on, each
+	# -2 to +2 (te_pa_gen_ps_<id>). Every kind alike. Its opposition adds Grievance; its support earns Favor up to the
+	# resting level, quiet like Favored's point, and after it, so the gap is what that left.
+	if = {
+		limit = { te_pa_gen_ps_griev_value > 0 }
+		te_pa_pv_griev_add = { BY = te_pa_gen_ps_griev_value }
+	}
+	if = {
+		limit = {
+			te_pa_gen_ps_fv_value > 0
+			te_pa_v_fv < te_pa_fv_rest_value
+		}
+		set_variable = { name = te_pa_fv_quiet value = 1 }
+		te_pa_favor_set = { BY = te_pa_ps_fv_by WHY = earned }
+		remove_variable = te_pa_fv_quiet
+	}
 	# A tariff moved its way earns a firm Favor; tariffs are the firm's (the chassis § 7.5), so a movement actor's turn
 	# (te_pa_ma_turn) takes the fade and Favored's point alone, and so does a container actor's (te_pa_ca_turn).
 	if = {

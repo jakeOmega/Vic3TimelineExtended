@@ -1064,6 +1064,14 @@ types te_pa_window_types
 				text = "te_pa_det_griev"
 			}
 		}
+		### The policy-stance table: the policies in force it takes a side on.
+		te_pa_sum_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ps_n'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ps_line_tt"
+			blockoverride "sum_text" {
+				text = "te_pa_ps_line"
+			}
+		}
 	}
 
 	### A summary line with a bar: te_pa_page_meter's cells (icon 20, 4, text
@@ -2529,6 +2537,11 @@ types te_pa_window_types
 			te_pa_line = {
 				tooltip = "te_pa_det_griev_tt"
 				text = "te_pa_det_griev"
+			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ps_n'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_ps_line_tt"
+				text = "te_pa_ps_line"
 			}
 			te_pa_line = {
 				tooltip = "te_pa_det_money_tt"
