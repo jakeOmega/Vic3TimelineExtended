@@ -10,6 +10,8 @@
 # On the country (te_pa_quarter: zeroed before the walks, held to the caps after the last):
 #   te_pa_ce_ind, te_pa_ce_ind_n, te_pa_ce_ind_armed   the independence organizations' drain (te_pa_ce_ind_min at
 #                   most), their number, how many are Armed
+#   te_pa_ce_ind_hid_n   how many are Underground or Armed (step 2: the colonial firms' stance on the Garrison,
+#                   private_actors_config.PS_FLAGS)
 #   te_pa_ce_imp, te_pa_ce_imp_orgs_n, te_pa_ce_imp_firms_n   the colonial interest's support (te_pa_ce_imp_cap at
 #                   most) and the number of organizations and firms behind it
 
@@ -19,6 +21,7 @@ te_pa_ce_start = {
 	set_variable = { name = te_pa_ce_imp_acc value = 0 }
 	set_variable = { name = te_pa_ce_ind_n_acc value = 0 }
 	set_variable = { name = te_pa_ce_ind_armed_acc value = 0 }
+	set_variable = { name = te_pa_ce_ind_hid_acc value = 0 }
 	set_variable = { name = te_pa_ce_imp_orgs_acc value = 0 }
 	set_variable = { name = te_pa_ce_imp_firms_acc value = 0 }
 }
@@ -50,6 +53,10 @@ te_pa_ce_org_add = {
 		if = {
 			limit = { te_pa_v_stage >= 4 }
 			scope:te_pa_home = { change_variable = { name = te_pa_ce_ind_armed_acc add = 1 } }
+		}
+		if = {
+			limit = { te_pa_v_stage >= 3 }
+			scope:te_pa_home = { change_variable = { name = te_pa_ce_ind_hid_acc add = 1 } }
 		}
 	}
 	else_if = {
@@ -84,12 +91,14 @@ te_pa_ce_end = {
 	set_variable = { name = te_pa_ce_imp value = { value = var:te_pa_ce_imp_acc min = 0 max = te_pa_ce_imp_cap } }
 	set_variable = { name = te_pa_ce_ind_n value = var:te_pa_ce_ind_n_acc }
 	set_variable = { name = te_pa_ce_ind_armed value = var:te_pa_ce_ind_armed_acc }
+	set_variable = { name = te_pa_ce_ind_hid_n value = var:te_pa_ce_ind_hid_acc }
 	set_variable = { name = te_pa_ce_imp_orgs_n value = var:te_pa_ce_imp_orgs_acc }
 	set_variable = { name = te_pa_ce_imp_firms_n value = var:te_pa_ce_imp_firms_acc }
 	remove_variable = te_pa_ce_ind_acc
 	remove_variable = te_pa_ce_imp_acc
 	remove_variable = te_pa_ce_ind_n_acc
 	remove_variable = te_pa_ce_ind_armed_acc
+	remove_variable = te_pa_ce_ind_hid_acc
 	remove_variable = te_pa_ce_imp_orgs_acc
 	remove_variable = te_pa_ce_imp_firms_acc
 }
@@ -101,6 +110,7 @@ te_pa_ce_clear = {
 	remove_variable = te_pa_ce_imp
 	remove_variable = te_pa_ce_ind_n
 	remove_variable = te_pa_ce_ind_armed
+	remove_variable = te_pa_ce_ind_hid_n
 	remove_variable = te_pa_ce_imp_orgs_n
 	remove_variable = te_pa_ce_imp_firms_n
 }
@@ -109,4 +119,21 @@ te_pa_ce_clear = {
 te_pa_ce_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ce_term TO = te_pa_r_ce_term }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ce_side TO = te_pa_r_ce_side }
+}
+
+# Political movement scope, an organization, at its turn (te_pa_ma_turn, after the shared fade): colonial step 2's
+# Development Investment. An independence organization's Grievance fades again by te_pa_ce_invest_fade a year at the
+# full programme, a third of it a level (te_pa_ce_invest_keep), the way Federal Patronage's second fade works on a
+# regional bloc. Read off the side its last quarter wrote.
+te_pa_ce_turn = {
+	if = {
+		limit = {
+			var:te_pa_ce_side ?= 1
+			owner ?= { te_pa_ce_invest_on = yes }
+			has_variable = te_pa_griev
+			var:te_pa_griev > 0
+		}
+		change_variable = { name = te_pa_griev multiply = te_pa_ce_invest_keep }
+		te_pa_griev_tidy = yes
+	}
 }

@@ -7405,6 +7405,14 @@ PS_KINDS = ("firm", "org", "ca")
 PS_TERM_KIND = {"firm": "firm", "org": "org", "archetype": "org", "ca": "ca"}
 
 
+def _ps_term_actor(term) -> str:
+    """The actor kind a term's test runs in: a flag's own (cfg.PS_FLAGS), else its kind's."""
+    kind, key = term[0], term[1]
+    if kind == "flag":
+        return cfg.PS_FLAGS[key][0]
+    return PS_TERM_KIND[kind]
+
+
 def _ps_term_test(kind: str, key) -> str:
     """The actor-scope test a term names, inside its kind's branch."""
     if kind == "firm":
@@ -7424,6 +7432,13 @@ def _ps_term_test(kind: str, key) -> str:
         if key not in cfg.PS_CA_LABELS:
             raise ValueError(f"policy stance: container type {key!r} has no PS_CA_LABELS entry")
         return f"var:te_pa_ca_type ?= {int(key)}"
+    if kind == "flag":
+        if key not in cfg.PS_FLAGS:
+            raise ValueError(f"policy stance: flag {key!r} has no PS_FLAGS entry")
+        actor, test, _label = cfg.PS_FLAGS[key]
+        if actor not in PS_KINDS:
+            raise ValueError(f"policy stance: flag {key!r} names no actor kind of {PS_KINDS}")
+        return test
     raise ValueError(f"policy stance: unknown term kind {kind!r}")
 
 
@@ -7470,7 +7485,7 @@ def render_ps_values() -> str:
         lines += [f"te_pa_gen_ps_s_{row.id} = {{", "\tvalue = 0"]
         word = "if"
         for kind in PS_KINDS:
-            terms = [term for term in row.terms if PS_TERM_KIND[term[0]] == kind]
+            terms = [term for term in row.terms if _ps_term_actor(term) == kind]
             if not terms:
                 continue
             lines += [f"\t{word} = {{", f"\t\tlimit = {{ {_pv_kind_test(kind)} }}"]
@@ -7478,8 +7493,15 @@ def render_ps_values() -> str:
             lines += ["\t}"]
             word = "else_if"
         lines += ["\tmin = -2", "\tmax = 2", "}"]
-        lines += [f"te_pa_gen_ps_{row.id} = {{", "\tvalue = 0",
-                  f"\tif = {{ limit = {{ te_pa_gen_ps_on_{row.id} = yes }} add = te_pa_gen_ps_s_{row.id} }}", "}"]
+        lines += [f"te_pa_gen_ps_{row.id} = {{", "\tvalue = 0"]
+        if row.scale:
+            # a policy run at a level: the stance x its home country's scale (0 to 1) while in force
+            lines += ["\tif = {", f"\t\tlimit = {{ te_pa_gen_ps_on_{row.id} = yes }}",
+                      f"\t\tadd = te_pa_gen_ps_s_{row.id}",
+                      f"\t\tif = {{ limit = {{ te_pa_is_ca = yes }} parent ?= {{ multiply = {row.scale} }} }}",
+                      f"\t\telse = {{ owner ?= {{ multiply = {row.scale} }} }}", "\t}", "}"]
+        else:
+            lines += [f"\tif = {{ limit = {{ te_pa_gen_ps_on_{row.id} = yes }} add = te_pa_gen_ps_s_{row.id} }}", "}"]
     lines += [""]
     lines += ["te_pa_gen_ps_for = {", "\tvalue = 0"]
     lines += [f"\tif = {{ limit = {{ te_pa_gen_ps_{r.id} > 0 }} add = te_pa_gen_ps_{r.id} }}" for r in rows]
@@ -7554,6 +7576,8 @@ def _ps_who(plan: Plan, kind: str, key) -> str:
         return f"{_splice(plan, movement_name_key(plan, key))} organizations"
     if kind == "archetype":
         return cfg.PS_ARCHETYPE_LABELS[key]
+    if kind == "flag":
+        return cfg.PS_FLAGS[key][2]
     return cfg.PS_CA_LABELS[key]
 
 
@@ -7564,8 +7588,9 @@ def ps_loc_entries(plan: Plan) -> dict[str, str]:
     adds = []
     for row in ps_rows():
         var = f"te_pa_r_ps_{row.id}"
+        shown = "+2" if row.scale else "+0"
         entries[f"te_pa_gen_ps_line_{row.id}"] = (
-            f'0 "\\n• ${row.name}$: #v [ScriptContainer.GetVariableValue(\'{var}\')|+0]#!"')
+            f'0 "\\n• ${row.name}$: #v [ScriptContainer.GetVariableValue(\'{var}\')|{shown}]#!"')
         adds.append(f"[AddLocalizationIf( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('{var}'), "
                     f"'(CFixedPoint)0' ) ), 'te_pa_gen_ps_line_{row.id}' )]")
         sides = []
@@ -7574,7 +7599,8 @@ def ps_loc_entries(plan: Plan) -> dict[str, str]:
                    for k, key, w in row.terms if (w > 0) == (sign > 0)]
             if who:
                 sides.append(f"${word}$ " + ", ".join(who))
-        entries[f"te_pa_gen_ps_sys_{row.id}"] = f'0 "\\n\\n$te_pa_ps_sys_head$ {"; ".join(sides)}. $te_pa_ps_sys_tail$"'
+        tail = "te_pa_ps_sys_tail_level" if row.scale else "te_pa_ps_sys_tail"
+        entries[f"te_pa_gen_ps_sys_{row.id}"] = f'0 "\\n\\n$te_pa_ps_sys_head$ {"; ".join(sides)}. ${tail}$"'
     entries["te_pa_gen_ps_lines"] = '0 "' + "".join(adds) + '"'
     return entries
 

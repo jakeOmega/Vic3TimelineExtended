@@ -6402,3 +6402,16 @@ guesses until an observer run.
       Favor. The figures match the bar's within a quarter.
 1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
       next quarter.
+
+### The colonial hooks, step 2 (items 1185 to 1187; 2026-12-11)
+
+1185. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
+      Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
+      Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
+      otherwise, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
+1186. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
+      Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
+      Investment at +0.67 a level. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
+      and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
+1187. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
+      Garrison stance turns from −1 to +1 a level / 3 within a quarter.

@@ -42595,6 +42595,71 @@ te_pa_gen_ps_aerosol_injection = {
 	if = { limit = { te_pa_gen_ps_on_aerosol_injection = yes } add = te_pa_gen_ps_s_aerosol_injection }
 }
 
+# colonial_investment (colonial_empire): Public money for roads, ports and offices in the colonies: contracts
+# and a richer market for the firms based there.
+te_pa_gen_ps_s_colonial_investment = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_ce_side ?= 3 } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_colonial_investment = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_ps_on_colonial_investment = yes }
+		add = te_pa_gen_ps_s_colonial_investment
+		if = { limit = { te_pa_is_ca = yes } parent ?= { multiply = colonial_invest_strength } }
+		else = { owner ?= { multiply = colonial_invest_strength } }
+	}
+}
+
+# colonial_assimilation (colonial_empire): Schools, language and offices made the metropole's: an attack on
+# the people an independence organization speaks for. The firms are neutral.
+te_pa_gen_ps_s_colonial_assimilation = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { var:te_pa_ce_side ?= 1 } add = -2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_colonial_assimilation = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_ps_on_colonial_assimilation = yes }
+		add = te_pa_gen_ps_s_colonial_assimilation
+		if = { limit = { te_pa_is_ca = yes } parent ?= { multiply = colonial_assim_strength } }
+		else = { owner ?= { multiply = colonial_assim_strength } }
+	}
+}
+
+# colonial_garrison (colonial_empire): Troops in the colonies: protection the colonial firms want while an
+# independence organization has gone underground or armed, and martial law, levies and infamy they would
+# rather do without when none has. Its weight on the organizations is their Exposure, not a stance.
+te_pa_gen_ps_s_colonial_garrison = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_ce_side ?= 3 owner ?= { has_variable = te_pa_ce_ind_hid_n var:te_pa_ce_ind_hid_n > 0 } } add = 1 }
+		if = { limit = { var:te_pa_ce_side ?= 3 NOT = { owner ?= { has_variable = te_pa_ce_ind_hid_n var:te_pa_ce_ind_hid_n > 0 } } } add = -1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_colonial_garrison = {
+	value = 0
+	if = {
+		limit = { te_pa_gen_ps_on_colonial_garrison = yes }
+		add = te_pa_gen_ps_s_colonial_garrison
+		if = { limit = { te_pa_is_ca = yes } parent ?= { multiply = colonial_garrison_strength } }
+		else = { owner ?= { multiply = colonial_garrison_strength } }
+	}
+}
+
 te_pa_gen_ps_for = {
 	value = 0
 	if = { limit = { te_pa_gen_ps_carbon_tax > 0 } add = te_pa_gen_ps_carbon_tax }
@@ -42608,6 +42673,9 @@ te_pa_gen_ps_for = {
 	if = { limit = { te_pa_gen_ps_carbon_removal > 0 } add = te_pa_gen_ps_carbon_removal }
 	if = { limit = { te_pa_gen_ps_fossil_fuel_tariffs > 0 } add = te_pa_gen_ps_fossil_fuel_tariffs }
 	if = { limit = { te_pa_gen_ps_aerosol_injection > 0 } add = te_pa_gen_ps_aerosol_injection }
+	if = { limit = { te_pa_gen_ps_colonial_investment > 0 } add = te_pa_gen_ps_colonial_investment }
+	if = { limit = { te_pa_gen_ps_colonial_assimilation > 0 } add = te_pa_gen_ps_colonial_assimilation }
+	if = { limit = { te_pa_gen_ps_colonial_garrison > 0 } add = te_pa_gen_ps_colonial_garrison }
 	max = 4
 }
 te_pa_gen_ps_against = {
@@ -42623,6 +42691,9 @@ te_pa_gen_ps_against = {
 	if = { limit = { te_pa_gen_ps_carbon_removal < 0 } subtract = te_pa_gen_ps_carbon_removal }
 	if = { limit = { te_pa_gen_ps_fossil_fuel_tariffs < 0 } subtract = te_pa_gen_ps_fossil_fuel_tariffs }
 	if = { limit = { te_pa_gen_ps_aerosol_injection < 0 } subtract = te_pa_gen_ps_aerosol_injection }
+	if = { limit = { te_pa_gen_ps_colonial_investment < 0 } subtract = te_pa_gen_ps_colonial_investment }
+	if = { limit = { te_pa_gen_ps_colonial_assimilation < 0 } subtract = te_pa_gen_ps_colonial_assimilation }
+	if = { limit = { te_pa_gen_ps_colonial_garrison < 0 } subtract = te_pa_gen_ps_colonial_garrison }
 	max = 4
 }
 te_pa_gen_ps_n = {
@@ -42638,6 +42709,9 @@ te_pa_gen_ps_n = {
 	if = { limit = { OR = { te_pa_gen_ps_carbon_removal > 0 te_pa_gen_ps_carbon_removal < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_fossil_fuel_tariffs > 0 te_pa_gen_ps_fossil_fuel_tariffs < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_aerosol_injection > 0 te_pa_gen_ps_aerosol_injection < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_colonial_investment > 0 te_pa_gen_ps_colonial_investment < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_colonial_assimilation > 0 te_pa_gen_ps_colonial_assimilation < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_colonial_garrison > 0 te_pa_gen_ps_colonial_garrison < 0 } } add = 1 }
 }
 te_pa_gen_ps_fv_value = {
 	value = te_pa_gen_ps_for

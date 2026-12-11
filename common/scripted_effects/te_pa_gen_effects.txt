@@ -133281,6 +133281,9 @@ te_pa_gen_ps_row_copy = {
 		save_scope_value_as = { name = te_pa_r_ps_carbon_removal_now value = te_pa_gen_ps_carbon_removal }
 		save_scope_value_as = { name = te_pa_r_ps_fossil_fuel_tariffs_now value = te_pa_gen_ps_fossil_fuel_tariffs }
 		save_scope_value_as = { name = te_pa_r_ps_aerosol_injection_now value = te_pa_gen_ps_aerosol_injection }
+		save_scope_value_as = { name = te_pa_r_ps_colonial_investment_now value = te_pa_gen_ps_colonial_investment }
+		save_scope_value_as = { name = te_pa_r_ps_colonial_assimilation_now value = te_pa_gen_ps_colonial_assimilation }
+		save_scope_value_as = { name = te_pa_r_ps_colonial_garrison_now value = te_pa_gen_ps_colonial_garrison }
 	}
 	set_variable = { name = te_pa_r_ps_n value = scope:te_pa_r_ps_n_now }
 	set_variable = { name = te_pa_r_ps_for value = scope:te_pa_r_ps_for_now }
@@ -133298,6 +133301,9 @@ te_pa_gen_ps_row_copy = {
 	set_variable = { name = te_pa_r_ps_carbon_removal value = scope:te_pa_r_ps_carbon_removal_now }
 	set_variable = { name = te_pa_r_ps_fossil_fuel_tariffs value = scope:te_pa_r_ps_fossil_fuel_tariffs_now }
 	set_variable = { name = te_pa_r_ps_aerosol_injection value = scope:te_pa_r_ps_aerosol_injection_now }
+	set_variable = { name = te_pa_r_ps_colonial_investment value = scope:te_pa_r_ps_colonial_investment_now }
+	set_variable = { name = te_pa_r_ps_colonial_assimilation value = scope:te_pa_r_ps_colonial_assimilation_now }
+	set_variable = { name = te_pa_r_ps_colonial_garrison value = scope:te_pa_r_ps_colonial_garrison_now }
 }
 
 # The policy-stance table (POLICY_STANCES), for the AI. Country scope: te_pa_gen_ps_ai_start zeroes the
@@ -133316,6 +133322,9 @@ te_pa_gen_ps_ai_start = {
 	set_variable = { name = te_pa_ps_ai_acc_carbon_removal value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_fossil_fuel_tariffs value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_aerosol_injection value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_colonial_investment value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_colonial_assimilation value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_colonial_garrison value = 0 }
 }
 te_pa_gen_ps_ai_add = {
 	save_scope_value_as = { name = te_pa_ps_w value = te_pa_ps_weight }
@@ -133374,6 +133383,21 @@ te_pa_gen_ps_ai_add = {
 		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_aerosol_injection multiply = scope:te_pa_ps_w divide = 2 } }
 		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_aerosol_injection add = scope:te_pa_ps_ai_v } }
 	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_colonial_investment > 0 te_pa_gen_ps_s_colonial_investment < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_investment multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_investment add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_colonial_assimilation > 0 te_pa_gen_ps_s_colonial_assimilation < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_assimilation multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_assimilation add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_colonial_garrison > 0 te_pa_gen_ps_s_colonial_garrison < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_garrison multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_garrison add = scope:te_pa_ps_ai_v } }
+	}
 }
 te_pa_gen_ps_ai_end = {
 	set_variable = { name = te_pa_ps_ai_carbon_tax value = { value = var:te_pa_ps_ai_acc_carbon_tax min = -1 max = 1 } }
@@ -133398,6 +133422,12 @@ te_pa_gen_ps_ai_end = {
 	remove_variable = te_pa_ps_ai_acc_fossil_fuel_tariffs
 	set_variable = { name = te_pa_ps_ai_aerosol_injection value = { value = var:te_pa_ps_ai_acc_aerosol_injection min = -1 max = 1 } }
 	remove_variable = te_pa_ps_ai_acc_aerosol_injection
+	set_variable = { name = te_pa_ps_ai_colonial_investment value = { value = var:te_pa_ps_ai_acc_colonial_investment min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_colonial_investment
+	set_variable = { name = te_pa_ps_ai_colonial_assimilation value = { value = var:te_pa_ps_ai_acc_colonial_assimilation min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_colonial_assimilation
+	set_variable = { name = te_pa_ps_ai_colonial_garrison value = { value = var:te_pa_ps_ai_acc_colonial_garrison min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_colonial_garrison
 }
 te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_carbon_tax
@@ -133411,4 +133441,7 @@ te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_carbon_removal
 	remove_variable = te_pa_ps_ai_fossil_fuel_tariffs
 	remove_variable = te_pa_ps_ai_aerosol_injection
+	remove_variable = te_pa_ps_ai_colonial_investment
+	remove_variable = te_pa_ps_ai_colonial_assimilation
+	remove_variable = te_pa_ps_ai_colonial_garrison
 }

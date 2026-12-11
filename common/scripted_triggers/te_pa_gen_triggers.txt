@@ -13191,3 +13191,15 @@ te_pa_gen_ps_on_aerosol_injection = {
 	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_aerosol_injection_active = yes } }
 	trigger_else = { owner ?= { gw_policy_aerosol_injection_active = yes } }
 }
+te_pa_gen_ps_on_colonial_investment = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_invest_on = yes } }
+	trigger_else = { owner ?= { te_pa_ce_invest_on = yes } }
+}
+te_pa_gen_ps_on_colonial_assimilation = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_assim_on = yes } }
+	trigger_else = { owner ?= { te_pa_ce_assim_on = yes } }
+}
+te_pa_gen_ps_on_colonial_garrison = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_garrison_on = yes } }
+	trigger_else = { owner ?= { te_pa_ce_garrison_on = yes } }
+}
