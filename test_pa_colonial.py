@@ -161,9 +161,6 @@ class DrainTest(unittest.TestCase):
         self.assertIn("add = te_pa_ce_ind_floor", factor)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class ProgrammesTest(unittest.TestCase):
     """Colonial step 2 (the scoping doc's colonial points 2 and 3): the three programmes as standing policy toward
@@ -250,3 +247,7 @@ class ProgrammesTest(unittest.TestCase):
         self.assertIn("te_pa_ce_invest_fade_now", ind)
         self.assertIn("te_pa_ce_garrison_expose", keys["te_pa_osa_expose_tt"])
         self.assertIn("te_pa_ps_sys_tail_level", keys["te_pa_gen_ps_sys_colonial_garrison"])
+
+
+if __name__ == "__main__":
+    unittest.main()
