@@ -488,6 +488,18 @@ gui_state_hidden_modifier_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_rb_dir_com_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_dir_dev_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_dir_gar_states }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_rb_fiscal_compact }
 		add = 1
 	}
@@ -539,6 +551,18 @@ gui_state_rb_modifier_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_rb_dev_board }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_dir_com_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_dir_dev_states }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_rb_dir_gar_states }
 		add = 1
 	}
 	if = {

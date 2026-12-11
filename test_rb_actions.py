@@ -92,8 +92,10 @@ class ActionTest(unittest.TestCase):
     def test_each_is_a_row_scoped_player_button(self):
         names = [f"te_rb_sa_{a}_sgui" for a in self.ACTIONS] + [
             f"te_rb_posture_{p}_sgui" for p in ("favored", "tolerated", "restrained")]
-        # slice c3a's grant buttons and c3b's liability buttons share the file (test_rb_grants.py)
-        self.assertEqual(sorted(s for s in self.sguis if not s.startswith(("te_rb_pv_", "te_rb_lb_"))), sorted(names))
+        # slice c3a's grant buttons and c3b's liability buttons share the file (test_rb_grants.py), and step 3's
+        # directives (test_rb_directives.py)
+        self.assertEqual(sorted(s for s in self.sguis if not s.startswith(("te_rb_pv_", "te_rb_lb_", "te_rb_dir_"))),
+                         sorted(names))
         for name in names:
             with self.subTest(sgui=name):
                 body = bare(self.sguis[name])
