@@ -34,7 +34,7 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
-         "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants"}
+         "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 # The focus key: the actor's seat's name (a row's te_pa_r_seat), and on a ledger line the seat it stored

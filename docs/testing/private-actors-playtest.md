@@ -6223,19 +6223,31 @@ which reads class shares from building levels; the census may read the states di
 1137. **Relief only lifts a drag.** Under Federal System with cooperative blocs and a figure under 50, the cohesion is
       half Unitary State's and the relief changes nothing; over 50, the relief cuts the drag as before.
 
-### The character buttons and the Year in Brief (items 1138 to 1142; 2026-12-11)
+### A regional bloc's public money (items 1138 to 1140; 2026-12-11)
 
-1138. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+1138. **The card.** A bloc's page shows Public Money after What It Does to Us: Pays in, Gets back and the ratio. In the
+      1836 USA the bloc seated in New York reads above 1 and the bloc seated in Ohio below 1 (the offline 1836 figures:
+      about 1.4 and 0.5). The shares across the country's blocs add up to 100% or less (unincorporated states outside
+      any bloc hold the rest). `error.log` names no `te_pa_ca_rb_pm` key.
+1139. **Recent building.** Build a University in one of a bloc's states; at its country's next yearly refresh Gets
+      back's hover shows that bloc's recent building share up and the others' down. Annex a state: it adds no recent
+      building to its new bloc.
+1140. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
+      spending a week, matching the Budget panel's State tab for that state.
+
+### The character buttons and the Year in Brief (items 1141 to 1145; 2026-12-11)
+
+1141. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
       follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
       or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
-1139. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+1142. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
       brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
       the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
-1140. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+1143. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
       with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
       secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
-1141. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+1144. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
       line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
       and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
-1142. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+1145. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
       (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).
