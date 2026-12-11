@@ -51,7 +51,7 @@ and Court Stripping (they belong with the Constitutional Challenge court cases t
   federal or devolved law it adds Administration +10. Answers Jurisdictional Autonomy beside the Veto. Never beside
   Appointed Governors.
 - **Special Economic Zone** (`sez`, weight 1, 25 authority and 0.5 bureaucracy). The region's states take investment on
-  easier terms: construction cost −5% and throughput +5% in its member states (`te_rb_pv_sez_states`), Board +10.
+  easier terms: construction +10% in its member states (`te_rb_pv_sez_states`), Board +10.
   Answers Regional Development beside Block Grants. The Industrialists like it; nothing resents it.
 - **Regional Affairs Ministry** (`min`, weight 1, 50 authority). A cabinet seat for the region. Its cooperation +0.15,
   its Standing's anchor +10, its Grievance fades twice as fast, Caucus +5.
@@ -75,5 +75,5 @@ the four before it. Each privilege is granted from the picker as the five before
 ## Open questions for the owner
 
 1. Home Rule Charter's relief under Unitary State: the bloc's own share only, as written, or a smaller fraction?
-2. Special Economic Zone's figures (−5% construction cost, +5% throughput) are a first guess.
+2. Special Economic Zone's figures (construction +10% in its states, as built) are a first guess; a throughput term was left out to keep it from overlapping the Development Board.
 3. Should the AI grant Home Rule to a unitary lobby pressing Autonomy, as it grants the aim's privilege today?
