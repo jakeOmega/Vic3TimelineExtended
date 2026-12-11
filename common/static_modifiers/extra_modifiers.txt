@@ -8988,6 +8988,20 @@ te_rb_pv_sez_states = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	state_construction_mult = 0.1
 }
+# A member state of a Regional Bloc under a directive (step 3; te_rb_state_pulse): Development Priority (figure
+# te_rb_dir_dev_build), a Regional Commissioner (te_rb_dir_com_tax), a Federal Garrison (te_rb_dir_gar_calm).
+te_rb_dir_dev_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+}
+te_rb_dir_com_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.05
+}
+te_rb_dir_gar_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.25
+}
 # The country audited a Regional Bloc's accounts (slice c2; te_rb_sa_audit, six months). Figure: te_rb_audit_auth.
 te_rb_audit = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
