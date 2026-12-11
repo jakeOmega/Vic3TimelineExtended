@@ -4300,7 +4300,7 @@ te_rb_dir_turn = {
 }
 
 # Container actor scope, a bloc, an AI government's quarter (te_rb_ai_quarter, scope:te_rb_act itself): withdraw a
-# directive whose reason is gone (the AI never revokes a decree on its own), then issue one where a reason stands and
+# directive whose reason is gone (the AI cannot be counted on to drop a decree promptly: the lesson "The AI Never Revokes a Decree"), then issue one where a reason stands and
 # its Authority allows: a Federal Garrison against a Non-Compliance, a Regional Commissioner over a bloc of
 # te_rb_dir_ai_com_lev Regional Leverage, Federal Patronage for a bloc of te_rb_dir_ai_pat_griev Grievance,
 # Development Priority for a bloc pressing Regional Development. Each held on a lower line than it is issued at.
