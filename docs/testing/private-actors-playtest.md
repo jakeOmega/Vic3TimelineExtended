@@ -6297,19 +6297,33 @@ observer run.
       country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
       outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.
 
-### The character buttons and the Year in Brief (items 1155 to 1159; 2026-12-11)
+### A regional bloc's public money, what it does (items 1155 to 1158; 2026-12-11)
 
-1155. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+1157. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
+      the 1836 USA the bloc seated in New York reads a negative term and the bloc seated in Ohio a positive one (offline:
+      about −6 and +9). A bloc under 5% of GDP reads 0, and its Fiscal Balance hover says so.
+1158. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
+      ledger shows "welcomes new public building in its states" with the percent, the bloc's Favor rises by that much
+      (at most 15), and the card's Recent Building hover shows it under Last year.
+1157. **Cuts and neglect.** Downsize a bloc's Government Administrations by a third: the next refresh writes "resents
+      cuts" and +1 Grievance at most. Build only in one bloc for several years: the others write "feels passed over"
+      (+0.5 Grievance a year) once the country's recent building reaches 10%.
+1158. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
+      a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.
+
+### The character buttons and the Year in Brief (items 1159 to 1163; 2026-12-11)
+
+1159. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
       follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
       or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
-1156. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+1160. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
       brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
       the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
-1157. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+1161. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
       with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
       secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
-1158. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+1162. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
       line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
       and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
-1159. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+1163. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
       (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).

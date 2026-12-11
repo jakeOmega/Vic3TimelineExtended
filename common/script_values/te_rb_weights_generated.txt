@@ -439,6 +439,48 @@ te_rb_pm_blk_add = 0.25
 # a bloc with less than this share of national GDP reads its fiscal balance as too small to count
 te_rb_pm_min_share = 0.05
 
+# Regional Leverage for each unit a net contributor's ratio falls below 1 (+15 at 0.25)
+te_rb_pm_lev_contrib = 20
+
+# Regional Leverage lost for each unit a dependent bloc's ratio rises above 1 (-15 at 2)
+te_rb_pm_lev_dep = 15
+
+# the Fiscal Balance term is held to this either way
+te_rb_pm_lev_max = 15
+
+# Favor for each unit of growth in a bloc's public stock and owned levels in a year (5% gives 5)
+te_rb_pm_favor_per = 100
+
+# the most Favor a year's public building earns
+te_rb_pm_favor_max = 15
+
+# growth under this (1%) earns nothing and writes no line
+te_rb_pm_favor_min_g = 0.01
+
+# a year's loss of this share of a bloc's public stock and owned levels or more costs Grievance
+te_rb_pm_cut_line = 0.05
+
+# Grievance for each unit lost (0.25 for each 5%)
+te_rb_pm_cut_griev_per = 5
+
+# the most Grievance a year's cuts cost
+te_rb_pm_cut_griev_max = 1
+
+# neglect counts only while the nation's recent building is this share of what stands or more
+te_rb_pm_neglect_nat = 0.1
+
+# a bloc whose recent building rate is under this share of the nation's is passed over
+te_rb_pm_neglect_share = 0.5
+
+# Grievance a year for a bloc passed over
+te_rb_pm_neglect_griev = 0.5
+
+# Fiscal Share's pressure for each unit a net contributor's ratio falls below 1
+te_rb_pm_aim_fiscal = 100
+
+# recent building of this share of what stands answers Regional Development in full
+te_rb_pm_aim_dev_full = 0.2
+
 # a bloc whose people's centre lies within this many degrees of its country's is named Central
 te_rb_nm_central = 2.5
 
