@@ -6198,3 +6198,15 @@ country's first count, a few months in.
 1131. **The risk line and the name.** With no Non-Compliance running, Defiance and the Capital reads "Non-Compliance:
       none. It may begin at Regional Leverage 50 (now N)". The Leverage card's head and hover say Regional Leverage, and
       the National Politics tab's diversity rows say "cooperative regional blocs".
+
+### A regional bloc's public money (items 1132 to 1134; 2026-12-11)
+
+1132. **The card.** A bloc's page shows Public Money after What It Does to Us: Pays in, Gets back and the ratio. In the
+      1836 USA the bloc seated in New York reads above 1 and the bloc seated in Ohio below 1 (the offline 1836 figures:
+      about 1.4 and 0.5). The shares across the country's blocs add up to 100% or less (unincorporated states outside
+      any bloc hold the rest). `error.log` names no `te_pa_ca_rb_pm` key.
+1133. **Recent building.** Build a University in one of a bloc's states; at its country's next yearly refresh Gets
+      back's hover shows that bloc's recent building share up and the others' down. Annex a state: it adds no recent
+      building to its new bloc.
+1134. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
+      spending a week, matching the Budget panel's State tab for that state.
