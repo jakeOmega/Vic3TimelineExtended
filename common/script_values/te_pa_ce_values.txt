@@ -1,0 +1,92 @@
+﻿# Private Actors: the colonial hooks' values (te_pa_ce_effects.txt; docs/systems/mod_systems/private_actors.md § The
+# Colonial Empire). Each actor's share of the Colonial Empire bar is worked out at the system's quarter and kept on the
+# actor (te_pa_ce_term) and summed on its country (te_pa_ce_ind, te_pa_ce_imp), which the bar's two leaves read
+# (colonial_stability_term_independence_orgs, _colonial_interest, colonial_empire_values.txt). First guesses, to read
+# against a game.
+
+# An independence organization's drain a month, by its stage (te_pa_v_stage: 1 Moderate, 2 Militant, 3 Underground, 4
+# Armed), at full strength; half of it at strength 0 (te_pa_ce_ind_floor).
+te_pa_ce_ind_militant = 0.1
+te_pa_ce_ind_underground = 0.2
+te_pa_ce_ind_armed = 0.4
+te_pa_ce_ind_floor = 0.5
+# The most the independence organizations take off the bar together, a month.
+te_pa_ce_ind_min = -1
+# An imperial organization's support a month, at strength 100, and a colonial firm's at Market Power 100; the firm's
+# only while it holds some Favor with the government (te_pa_v_fv above 0: the scoping doc's "while they Favor the
+# government"; a firm with none lobbies for nothing).
+te_pa_ce_imp_org_full = 0.15
+te_pa_ce_imp_firm_full = 0.25
+# The most the colonial interest adds to the bar together, a month.
+te_pa_ce_imp_cap = 0.5
+
+# Scope: a political movement, an independence organization (te_pa_ce_is_independence). Its drain, 0 or below.
+te_pa_ce_ind_value = {
+	value = 0
+	if = {
+		limit = { te_pa_v_stage >= 2 }
+		if = {
+			limit = { te_pa_v_stage >= 4 }
+			value = te_pa_ce_ind_armed
+		}
+		else_if = {
+			limit = { te_pa_v_stage >= 3 }
+			value = te_pa_ce_ind_underground
+		}
+		else = {
+			value = te_pa_ce_ind_militant
+		}
+		multiply = te_pa_ce_strength_factor
+		multiply = -1
+	}
+}
+
+# Scope: a political movement. 0.5 at strength 0 to 1 at 100.
+te_pa_ce_strength_factor = {
+	value = te_pa_v_org
+	divide = 100
+	min = 0
+	max = 1
+	multiply = {
+		value = 1
+		subtract = te_pa_ce_ind_floor
+	}
+	add = te_pa_ce_ind_floor
+}
+
+# Scope: a political movement, an imperial organization (te_pa_ce_is_imperial_org). Its support, 0 or above.
+te_pa_ce_imp_org_value = {
+	value = te_pa_v_org
+	divide = 100
+	min = 0
+	max = 1
+	multiply = te_pa_ce_imp_org_full
+}
+
+# Scope: a company, a colonial firm (te_pa_ce_is_colonial_firm). Its support, 0 or above.
+te_pa_ce_imp_firm_value = {
+	value = 0
+	if = {
+		limit = { te_pa_v_fv > 0 }
+		value = te_pa_v_power
+		min = 0
+		max = 1
+		multiply = te_pa_ce_imp_firm_full
+	}
+}
+
+# Country scope: the bar's two leaves' figures, from the sums the quarter wrote (0 with none).
+te_pa_ce_ind_country = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ce_ind }
+		value = var:te_pa_ce_ind
+	}
+}
+te_pa_ce_imp_country = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ce_imp }
+		value = var:te_pa_ce_imp
+	}
+}

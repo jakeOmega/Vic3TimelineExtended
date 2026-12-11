@@ -6390,3 +6390,15 @@ guesses until an observer run.
       the ledgers show, and whether any network is raided over and over.
 1181. **Criminal justice.** Enact Rehabilitation-Focused Criminal Justice: Why It Exists shows "Criminal justice: -5"
       at the next refresh.
+
+### The colonial hooks, step 1 (items 1182 to 1184; 2026-12-11)
+
+1182. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
+      Colonial Empire's stability bar: it lists Independence organizations and The colonial interest with their counts,
+      and the panel's Why Stability Is Moving has a Private actors row whose figure is their sum.
+1183. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
+      −0.xx stability a month" on its page once Militant; a reactionary or cultural majority organization shows a
+      positive line; a firm headquartered or seated in a colony shows one on its summary and details while it holds
+      Favor. The figures match the bar's within a quarter.
+1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
+      next quarter.
