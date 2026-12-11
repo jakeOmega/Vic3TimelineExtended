@@ -395,7 +395,11 @@ types te_pa_ca_types
 			}
 			te_pa_ca_page_rb_actions = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}			te_pa_ca_page_crim_why = {
+			}
+			te_pa_ca_page_rb_directive = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_crim_why = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 			}
 		}
@@ -1078,6 +1082,97 @@ types te_pa_ca_types
 					tooltip = "te_rb_enforce_btn_tt"
 					blockoverride "action_text" {
 						text = "te_rb_enforce_btn"
+					}
+				}
+				}
+			}
+		}
+	}
+
+	### A Regional Bloc's directive (step 3; its row the datacontext): the one its seat holds
+	### (te_pa_r_rb_dir, custom loc te_rb_dir_name) or none, what each does on its line's hover,
+	### and the buttons that issue one as a decree at the seat or withdraw it (te_rb_sguis.txt).
+	type te_pa_ca_page_rb_directive = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_dir_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_dir_tt"
+			text = "te_pa_ca_rb_dir"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ca_rb_dir_none_tt"
+			text = "te_pa_ca_rb_dir_none"
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 480 62 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				spacing = 6
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_pat_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_pat_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_pat_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_dev_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_dev_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_dev_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_com_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_com_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_com_btn"
+					}
+				}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_gar_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_gar_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_gar_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_withdraw_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_withdraw_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_withdraw_btn"
 					}
 				}
 				}

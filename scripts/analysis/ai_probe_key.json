@@ -4960,6 +4960,30 @@
    "threshold",
    "feels passed over by national building"
   ],
+  "729": [
+   "routine",
+   "is placed under Federal Patronage"
+  ],
+  "730": [
+   "routine",
+   "is given Development Priority"
+  ],
+  "731": [
+   "routine",
+   "receives a Regional Commissioner"
+  ],
+  "732": [
+   "threshold",
+   "has a Federal Garrison posted to its seat"
+  ],
+  "733": [
+   "routine",
+   "sees the capital's directive withdrawn"
+  ],
+  "734": [
+   "routine",
+   "sees the capital's directive lapse"
+  ],
   "741": [
    "posture",
    "starts giving bureaucracy back"

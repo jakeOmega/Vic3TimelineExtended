@@ -397,6 +397,8 @@ NOT_ON_COUNTRY = {
     "te_rb_dev_board": "states", "te_rb_state_guard": "states",
     # slice c2: a bloc's Non-Compliance and its fiscal compact on its member states
     "te_rb_noncompliance": "states", "te_rb_fiscal_compact": "states", "te_rb_pv_fis_states": "states", "te_rb_lb_rcl_states": "states", "te_rb_pv_sez_states": "states",
+    # step 3: a directive's members (Development Priority, a Regional Commissioner, a Federal Garrison)
+    "te_rb_dir_dev_states": "states", "te_rb_dir_com_states": "states", "te_rb_dir_gar_states": "states",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",

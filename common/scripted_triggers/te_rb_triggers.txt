@@ -443,11 +443,14 @@ te_rb_lb_can_ufm_lift_row = {
 	te_pa_pv_row_holds = { VAR = te_pa_pv_ufm TT = te_rb_lb_has_ufm_tt }
 }
 
-# Container actor scope, a bloc: a liability bars Non-Compliance (Conditional Grants, Federal Receivership).
+# Container actor scope, a bloc: a liability bars Non-Compliance (Conditional Grants, Federal Receivership), or a
+# Regional Commissioner (step 3).
 te_rb_lb_bars_mr = {
 	OR = {
 		has_variable = te_pa_pv_cgr
 		has_variable = te_pa_pv_rcv
+		# step 3: a Regional Commissioner
+		var:te_rb_dir ?= 3
 	}
 }
 
@@ -549,4 +552,107 @@ te_rb_pm_neglected = {
 		var:te_rb_pm_n5 >= te_rb_pm_neglect_nat
 	}
 	te_rb_pm_b5_value < te_rb_pm_neglect_line
+}
+
+# ---------------------------------------------------------------------------
+# Directives (the spending and Authority design, step 3; common/decrees/te_rb_decrees.txt): D is pat, dev, com or gar.
+# ---------------------------------------------------------------------------
+
+# State scope, a decree's state_trigger: the state seats a bloc of its owner, with the rule on, and directive D fits
+# that bloc (te_rb_dir_fits_<D>).
+te_rb_dir_seat_fits = {
+	owner = { te_pa_on = yes }
+	has_variable = te_rb_is_anchor
+	OR = {
+		AND = {
+			var:te_rb_slot ?= 1
+			owner.var:te_rb_b1 ?= { te_rb_dir_fits_$D$ = yes }
+		}
+		AND = {
+			var:te_rb_slot ?= 2
+			owner.var:te_rb_b2 ?= { te_rb_dir_fits_$D$ = yes }
+		}
+		AND = {
+			var:te_rb_slot ?= 3
+			owner.var:te_rb_b3 ?= { te_rb_dir_fits_$D$ = yes }
+		}
+		AND = {
+			var:te_rb_slot ?= 4
+			owner.var:te_rb_b4 ?= { te_rb_dir_fits_$D$ = yes }
+		}
+		AND = {
+			var:te_rb_slot ?= 5
+			owner.var:te_rb_b5 ?= { te_rb_dir_fits_$D$ = yes }
+		}
+	}
+}
+# Bloc scope: what each directive needs of the bloc. A Regional Commissioner never goes to a bloc under Appointed
+# Governors (that liability already takes its Leverage); a Federal Garrison stands only while the bloc holds
+# te_rb_dir_gar_lev Regional Leverage or defies.
+te_rb_dir_fits_pat = {
+	te_rb_is_bloc = yes
+}
+te_rb_dir_fits_dev = {
+	te_rb_is_bloc = yes
+}
+te_rb_dir_fits_com = {
+	te_rb_is_bloc = yes
+	NOT = { has_variable = te_pa_pv_apg }
+}
+te_rb_dir_fits_gar = {
+	te_rb_is_bloc = yes
+	OR = {
+		te_rb_mr_on = yes
+		AND = {
+			has_variable = te_rb_lev
+			var:te_rb_lev >= te_rb_dir_gar_lev
+		}
+	}
+}
+# Bloc scope: its seat holds the decree of directive NAME (patronage, development, commissioner, garrison).
+te_rb_dir_seat_has = {
+	var:te_rb_anchor ?= { has_decree = decree_te_rb_$NAME$ }
+}
+# Bloc scope: a bloc of its country is under Development Priority (te_rb_dir_turn asks it of a bloc that is not).
+te_rb_dir_rival_favored = {
+	parent ?= {
+		OR = {
+			var:te_rb_b1 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b2 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b3 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b4 ?= { var:te_rb_dir ?= 2 }
+			var:te_rb_b5 ?= { var:te_rb_dir ?= 2 }
+		}
+	}
+}
+
+# Country scope, a scripted GUI's (scope:te_pa_row): the page may issue directive D (pat, dev, com, gar; COST its
+# Authority, te_rb_dir_<D>_cost) on the row's bloc. Ours; it holds none (one a bloc: withdraw first); its seat is
+# ours; the Authority is free; the directive fits the bloc (te_rb_dir_fits_<D>, which the decree's state_trigger reads).
+te_rb_can_dir = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_dir_one_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { NOT = { has_variable = te_rb_dir } } }
+	}
+	custom_tooltip = {
+		text = te_rb_dir_seat_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { var:te_rb_anchor ?= { owner ?= root } } }
+	}
+	custom_tooltip = {
+		text = te_rb_dir_auth_$D$_tt
+		authority >= te_rb_dir_$D$_cost
+	}
+	custom_tooltip = {
+		text = te_rb_dir_fits_$D$_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_rb_dir_fits_$D$ = yes } }
+	}
+}
+# Country scope, a scripted GUI's: the row's bloc holds a directive to withdraw.
+te_rb_can_dir_withdraw = {
+	te_rb_act_ours = yes
+	custom_tooltip = {
+		text = te_rb_dir_none_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { has_variable = te_rb_dir } }
+	}
 }
