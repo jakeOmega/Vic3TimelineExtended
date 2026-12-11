@@ -189,6 +189,17 @@ jobs:
           python3 -m pip install -r requirements.txt
           python3 -m pip install "pytest==9.1.1" "pytest-xdist==3.8.0"
 
+      # The runner's memory while the tests run (#2324). Until #2337 (2026-12-04)
+      # the 3.11 job's runner ran out of its 16 GB near the end of the suite and
+      # was shut down ("The runner has received a shutdown signal") with no test
+      # failed. This samples MemAvailable every 15 s in the background, and the
+      # step after the tests prints the lowest, so the headroom shows in a green
+      # run's log before it runs out. Reading /proc costs nothing measurable.
+      - name: Watch memory (background)
+        run: |
+          nohup sh -c 'while :; do awk "/^MemAvailable:/ {print \$2}" /proc/meminfo; sleep 15; done' \
+            > "$RUNNER_TEMP/mem_available_kb" 2>/dev/null &
+
       # The tests are unittest classes; pytest runs them unchanged, one worker
       # per CPU (-n auto). --dist loadfile runs each file whole, in order, on one
       # worker, as unittest does: under loadscope a file's classes are split into
@@ -209,6 +220,24 @@ jobs:
             python3 scripts/preflight.py --ci --only tests --base HEAD^1 --shard "$SHARD"
           else
             python3 scripts/preflight.py --ci --only tests --daily
+          fi
+
+      # Under 2 GB left at the low point is a warning: the next suite growth may
+      # shut the runner down again (python_tools.md, "What a worker keeps").
+      - name: Lowest free memory during the tests
+        if: ${{ always() }}
+        run: |
+          samples="$RUNNER_TEMP/mem_available_kb"
+          if [ ! -s "$samples" ]; then
+            echo "No memory samples."
+            exit 0
+          fi
+          low_kb=$(sort -n "$samples" | head -n 1)
+          total_kb=$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)
+          awk -v low="$low_kb" -v total="$total_kb" -v n="$(wc -l < "$samples")" \
+            'BEGIN { printf "Lowest MemAvailable: %.1f GB of %.1f GB (%d samples, 15 s apart)\n", low/1048576, total/1048576, n }'
+          if [ "$low_kb" -lt 2097152 ]; then
+            echo "::warning::The runner had under 2 GB free at its low point during the tests (#2324): see docs/guides/python_tools.md, What a worker keeps."
           fi
 
   daily-failure:
