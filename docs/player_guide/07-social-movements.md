@@ -588,6 +588,13 @@ religion, and a slave revolt's for Slavery Banned. A faith across borders asks
 for its faith's place in the law, Religious Schools or, at its furthest,
 Theocracy.
 
+**In a colony.** Where a culture's organization has its people's homeland in
+one of your colonies, it is an independence organization: once Militant it
+drains your Colonial Empire's stability each month, more as it goes
+Underground and takes up arms (see [What moves colonial
+stability](12-decolonization.md#what-moves-colonial-stability)). Its page shows
+how much.
+
 Its acts land in its states: its people's homeland states for a culture's
 organization, and the three incorporated states with the most turmoil for a
 faith's or a cause's; for a faith across borders, the three most restless of

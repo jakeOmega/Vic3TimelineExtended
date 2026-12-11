@@ -1,0 +1,42 @@
+﻿# Private Actors: the colonial hooks (the systems-integration scoping, colonial points 1, 2 and 5; the owner's go-ahead,
+# 2026-12-11). Values te_pa_ce_values.txt, effects te_pa_ce_effects.txt; docs/systems/mod_systems/private_actors.md
+# § The Colonial Empire. Each reads te_jmap_ce_colony (a state of its owner's that the Colonial Empire entry counted as a
+# colony this month or last), so nothing here counts while the entry does not run.
+
+# Scope: a political movement. A National organization speaking for a people whose homeland takes in a colony of its
+# country, as its last turn found it (te_pa_ce_col_people, te_pa_orgv_c_colony_read): the independence side.
+te_pa_ce_is_independence = {
+	te_pa_ce_home_has_colonies = yes
+	te_pa_gen_org_built = yes
+	te_pa_gen_org_arch = 3
+	has_variable = te_pa_ce_col_people
+}
+
+# Scope: a political movement. An organization of the imperial side (te_pa_gen_org_imperial) in a country holding
+# colonies.
+te_pa_ce_is_imperial_org = {
+	te_pa_gen_org_built = yes
+	te_pa_gen_org_imperial = 1
+	te_pa_ce_home_has_colonies = yes
+}
+
+# Scope: a company, a firm. Its headquarters, its seat, its foundation or its company town is in a colony of its
+# country: the colonial interest.
+te_pa_ce_is_colonial_firm = {
+	te_pa_ce_home_has_colonies = yes
+	OR = {
+		var:te_pa_hq_state ?= { te_jmap_ce_colony = yes }
+		var:te_pa_seat ?= { te_jmap_ce_colony = yes }
+		var:te_pa_found_state ?= { te_jmap_ce_colony = yes }
+		var:te_pa_town_state ?= { te_jmap_ce_colony = yes }
+	}
+}
+
+# Any scope, scope:te_pa_home a country: it counted a colony at the entry's last refresh.
+te_pa_ce_home_has_colonies = {
+	scope:te_pa_home = {
+		has_journal_entry = je_colonial_empire
+		has_variable = colonial_empire_colony_count
+		var:colonial_empire_colony_count > 0
+	}
+}

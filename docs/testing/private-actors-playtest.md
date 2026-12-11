@@ -6332,3 +6332,15 @@ guesses until an observer run.
       a strength and bar, and the hover's three figures matching the state's modifiers.
 1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
       Leakage are gone.
+
+### The colonial hooks, step 1 (items 1166 to 1168; 2026-12-11)
+
+1166. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
+      Colonial Empire's stability bar: it lists Independence organizations and The colonial interest with their counts,
+      and the panel's Why Stability Is Moving has a Private actors row whose figure is their sum.
+1167. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
+      −0.xx stability a month" on its page once Militant; a reactionary or cultural majority organization shows a
+      positive line; a firm headquartered or seated in a colony shows one on its summary and details while it holds
+      Favor. The figures match the bar's within a quarter.
+1168. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
+      next quarter.
