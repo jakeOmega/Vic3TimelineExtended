@@ -6235,11 +6235,39 @@ which reads class shares from building levels; the census may read the states di
 1140. **Each state's money.** Hover a state under States: its last two lines show taxes collected and government
       spending a week, matching the Budget panel's State tab for that state.
 
-### The global warming hooks (items 1141 and 1142; 2026-12-11)
+### Actor modifiers off the state's modifier icons (items 1141 to 1146; 2026-12-11)
 
-1141. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
+The owner, 2026-12-11: the regional blocs' and the private actors' state modifiers are shown in the state's panels, so
+the state's modifier icons should leave them out. Both icon rows in `states_panel.gui` now hide an organization's local
+and the firms' holdings the state card lists (a foundation, a company town, a concession, a trading post, the relief
+works) and the bloc and Regional Diversity modifiers, which a new Regional Bloc tile on the Overview lists
+(`test_hidden_state_modifiers.py`). A firm holding is matched by the one name its state's type variable picks,
+`Localize(Concatenate('te_pa_mn_<family>_', ToString_int32(...)))`: `ToString_int32` is new to the mod, and if it
+doesn't render the number the holding simply stays among the icons (no log line expected).
+
+1141. **A foundation, a company town and a concession leave the icons.** On a state with a firm's foundation or company
+      town (or a foreign firm's concession), the modifier icons over the state's picture and the condensed view's box
+      no longer show it, while the Firms card at the foot of the Overview lists it; hovering the state's education
+      access or throughput still names it. A trading post on a colony state and a firm's relief works likewise.
+1142. **A local leaves the icons.** On a state with an organization's local, "Local: <movement>" is gone from the
+      icons and the state card's local line shows it.
+1143. **The Regional Bloc tile.** In a country with blocs (the 1836 USA), a member state's Overview has a Regional Bloc
+      tile in the right column: "In the regional bloc seated in New York" (or its seat), then the bloc modifiers the state
+      carries (Development Board, State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic
+      Zone, a Revenue Clawback, Member Relief), each with its icon and its own hover; none of them is among the icons. A state of high divergence in no
+      bloc shows the tile with "In no bloc" and its outlier modifier.
+1144. **Nothing else went.** The icons still show everything else: tourism's absence aside, an event's timed modifier,
+      an organization's strike or sabotage mark (te_pa_org_*, which no card lists and which keep their time left),
+      strikebreaking (te_pa_strikebreak).
+1145. **No log noise.** `error.log` and `debug.log` name no `te_pa_mn_`, `ToString_int32`, `te_pa_gui_st_` or
+      `te_rb_anchor_st` line after a minute with the state panel open on a state with a foundation and a bloc.
+1146. **German.** In German the same holdings leave the icons (the alias keys resolve to the translated names).
+
+### The global warming hooks (items 1147 and 1148; 2026-12-11)
+
+1147. **Warming radicalizes the Environmental organization.** In a game past 1 °C of felt warming, an Environmental
       Movement organization's militancy hover shows a Global warming row of 6 a degree from 0.5 °C (at most 24); no
       other organization shows it.
-1142. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
+1148. **The AI's climate will reads the actors.** `event te_debug_gw.1` option l, then read `te_pa_ps_ai_<policy>` on an AI
       country with fossil firms and an Environmental organization: Carbon Tax's sum is below 0 where the fossil firms
       outweigh the organization, every sum lies in −1..1, and the variables are gone after the rule is switched off.
