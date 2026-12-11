@@ -115,6 +115,8 @@ te_pa_org_expose_value = {
 	add = te_pa_osa_expose_restrained_term
 	add = te_pa_osa_expose_decree_term
 	add = te_pa_osa_expose_support_term
+	# a Criminal Network's Informant Network in its country (te_crim_pv_values.txt)
+	add = te_pa_osa_expose_crim_inf_term
 	min = 0
 	max = te_pa_org_expose_max
 	round = yes

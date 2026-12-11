@@ -501,6 +501,10 @@ MA_MONTH_STAMPS: tuple = (
     # the privileges spec: each of its grants' months, so tenure pauses while it waits
     *ORG_RECORD_PV,
 )
+# Phase 3's Criminal Network's privileges (step 4a; PV_GRANTS kind "crim"), in their order: Informal Truce, Protected
+# Smuggling Corridor, Informant Network, Political Machine Deal, Tolerated Vice Districts, Leniency for Cooperation,
+# Hired Muscle, Deniable Asset. Its ledger: 884 + i granted, 892 + i revoked, 900 + i exposed.
+CRIM_PRIVILEGES: tuple = ("trc", "cor", "inf", "mch", "vic", "len", "mus", "dna")
 # The container host (Phase 1 of docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md;
 # private_actors.md § The Container Host): the month stamps a container actor's type keeps of its own, beyond the shared
 # modules' (MA_MONTH_STAMPS, which te_pa_ca_resume moves on a container actor too). The generated
@@ -516,7 +520,11 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
                           # month
                           *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv", "rap", "apg", "gfd", "ufm")),
                           # its last demand for a permanent fiscal settlement while Entitled (slice c3c)
-                          "te_pa_rb_ent_m")
+                          "te_pa_rb_ent_m",
+                          # Phase 3's Criminal Network (step 4a): its privileges, each its month and its Favor's month,
+                          # and an AI government's last grant to it
+                          *(f"te_pa_pv_{g}{s}" for g in CRIM_PRIVILEGES for s in ("", "_fv_month")),
+                          "te_pa_crim_pvai_m")
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -2820,6 +2828,51 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_ufm_1", "te_pa_pv_name_ufm_2", "te_pa_pv_name_ufm_3"),
             why="Unfunded Mandates: national programs the region must pay for. Its income halved, and the country "
                 "gets half an institution level's bureaucracy back"),
+    # Phase 3's Criminal Network (plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md step 4a; the agreed
+    # design, spec Appendix B item 6): its privileges, informal toleration on its script container (te_crim_effects.txt
+    # § Step 4a). Each is covert for as long as it holds (te_crim_pv_covert_law): a roll at its turn, at a chance the
+    # Right to Information law sets, exposes it as a scandal (an Informant Network's lighter). A network has no interest
+    # group of its own, so revoking one costs no approval.
+    PvGrant("trc", "crim", "privilege", "te_pa_pv_trc", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_trc_1", "te_pa_pv_name_trc_2", "te_pa_pv_name_trc_3"),
+            why="Informal Truce: the police look the other way. Heat's target -20 and the turf war in its states halved, "
+                "its Rackets' ceiling +10, so more tax lost"),
+    PvGrant("cor", "crim", "privilege", "te_pa_pv_cor", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_cor_1", "te_pa_pv_name_cor_2", "te_pa_pv_name_cor_3"),
+            why="Protected Smuggling Corridor: goods through embargoes and wars. Its Pipeline's ceiling +20"),
+    PvGrant("inf", "crim", "privilege", "te_pa_pv_inf", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_inf_1", "te_pa_pv_name_inf_2", "te_pa_pv_name_inf_3"),
+            why="Informant Network: its people inform on armed organizations, for leniency. Every organization's chance "
+                "of exposure +10, +20 with a Ministry of Intelligence; the network's Exposure -10; each organization "
+                "with an armed wing or a network Grievance +1 when made; its scandal half as long"),
+    PvGrant("mch", "crim", "privilege", "te_pa_pv_mch", 2, upkeep=(("auth", 25),), revoke=(3, -30, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_mch_1", "te_pa_pv_name_mch_2", "te_pa_pv_name_mch_3"),
+            why="Political Machine Deal: its fixers bring out the vote for the government. Legitimacy up to +10 by its "
+                "Connections, its Bought Officials' ceiling +15"),
+    PvGrant("vic", "crim", "privilege", "te_pa_pv_vic", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_vic_1", "te_pa_pv_name_vic_2", "te_pa_pv_name_vic_3"),
+            why="Tolerated Vice Districts: rackets taxed as semi-legal trade. Heat's target -10, the Rackets' tax loss "
+                "in its states halved, its income -20%"),
+    PvGrant("len", "crim", "privilege", "te_pa_pv_len", 1, upkeep=(("auth", "te_pa_pv_len_auth_value"),),
+            revoke=(2, -20, 0), pays_favor=True, covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_len_1", "te_pa_pv_name_len_2", "te_pa_pv_name_len_3"),
+            why="Leniency for Cooperation: plea deals. Heat's target -10, its Exposure +15, its Standing -3 a year; "
+                "half the upkeep under Rehabilitation or Restorative Justice"),
+    PvGrant("mus", "crim", "privilege", "te_pa_pv_mus", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_mus_1", "te_pa_pv_name_mus_2", "te_pa_pv_name_mus_3"),
+            why="Hired Muscle: the state hires its toughs to break strikes. The Trade Unions' clout -10%, Heat's "
+                "target +10, its income +10%; only from the Organized stage"),
+    PvGrant("dna", "crim", "privilege", "te_pa_pv_dna", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_dna_1", "te_pa_pv_name_dna_2", "te_pa_pv_name_dna_3"),
+            why="Deniable Asset: its smugglers run errands abroad for the intelligence service. Connections +3 a year, "
+                "its Exposure -5; only under the Ministry of Intelligence, and it lapses when the Ministry goes"),
 )
 # The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
 # page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
@@ -3056,6 +3109,39 @@ PV_PICKER: tuple = (
            (("imp", "te_rb_lb_ufm_imp_sgui", "te_rb_lb_ufm_imp_btn", "te_rb_lb_ufm_imp_btn_tt"),
             ("lift", "te_rb_lb_ufm_lift_sgui", "te_rb_lb_ufm_lift_btn", "te_rb_lb_ufm_lift_btn_tt")),
            year_rows=(("income", True),), imp_appr=False),
+    # a Criminal Network's privileges (Phase 3, step 4a)
+    PvPick("trc", _ICONS + "private_actors_icons/pv_trc.dds",
+           (("grant", "te_crim_pv_trc_grant_sgui", "te_crim_pv_trc_grant_btn", "te_crim_pv_trc_grant_btn_tt"),
+            ("revoke", "te_crim_pv_trc_revoke_sgui", "te_crim_pv_trc_revoke_btn", "te_crim_pv_trc_revoke_btn_tt")),
+           year_rows=(("heat", True), ("turf", True), ("ceil", False))),
+    PvPick("cor", _ICONS + "private_actors_icons/pv_cor.dds",
+           (("grant", "te_crim_pv_cor_grant_sgui", "te_crim_pv_cor_grant_btn", "te_crim_pv_cor_grant_btn_tt"),
+            ("revoke", "te_crim_pv_cor_revoke_sgui", "te_crim_pv_cor_revoke_btn", "te_crim_pv_cor_revoke_btn_tt")),
+           year_rows=(("ceil", False),)),
+    PvPick("inf", _ICONS + "private_actors_icons/pv_inf.dds",
+           (("grant", "te_crim_pv_inf_grant_sgui", "te_crim_pv_inf_grant_btn", "te_crim_pv_inf_grant_btn_tt"),
+            ("revoke", "te_crim_pv_inf_revoke_sgui", "te_crim_pv_inf_revoke_btn", "te_crim_pv_inf_revoke_btn_tt")),
+           now_rows=(("griev", True),), year_rows=(("orgs", True), ("ex", False))),
+    PvPick("mch", _ICONS + "private_actors_icons/pv_mch.dds",
+           (("grant", "te_crim_pv_mch_grant_sgui", "te_crim_pv_mch_grant_btn", "te_crim_pv_mch_grant_btn_tt"),
+            ("revoke", "te_crim_pv_mch_revoke_sgui", "te_crim_pv_mch_revoke_btn", "te_crim_pv_mch_revoke_btn_tt")),
+           year_rows=(("legit", True), ("ceil", False))),
+    PvPick("vic", _ICONS + "private_actors_icons/pv_vic.dds",
+           (("grant", "te_crim_pv_vic_grant_sgui", "te_crim_pv_vic_grant_btn", "te_crim_pv_vic_grant_btn_tt"),
+            ("revoke", "te_crim_pv_vic_revoke_sgui", "te_crim_pv_vic_revoke_btn", "te_crim_pv_vic_revoke_btn_tt")),
+           year_rows=(("heat", False), ("tax", True), ("income", False))),
+    PvPick("len", _ICONS + "private_actors_icons/pv_len.dds",
+           (("grant", "te_crim_pv_len_grant_sgui", "te_crim_pv_len_grant_btn", "te_crim_pv_len_grant_btn_tt"),
+            ("revoke", "te_crim_pv_len_revoke_sgui", "te_crim_pv_len_revoke_btn", "te_crim_pv_len_revoke_btn_tt")),
+           year_rows=(("heat", False), ("ex", False), ("stand", False))),
+    PvPick("mus", _ICONS + "private_actors_icons/pv_mus.dds",
+           (("grant", "te_crim_pv_mus_grant_sgui", "te_crim_pv_mus_grant_btn", "te_crim_pv_mus_grant_btn_tt"),
+            ("revoke", "te_crim_pv_mus_revoke_sgui", "te_crim_pv_mus_revoke_btn", "te_crim_pv_mus_revoke_btn_tt")),
+           year_rows=(("unions", True), ("heat", False), ("income", False))),
+    PvPick("dna", _ICONS + "private_actors_icons/pv_dna.dds",
+           (("grant", "te_crim_pv_dna_grant_sgui", "te_crim_pv_dna_grant_btn", "te_crim_pv_dna_grant_btn_tt"),
+            ("revoke", "te_crim_pv_dna_revoke_sgui", "te_crim_pv_dna_revoke_btn", "te_crim_pv_dna_revoke_btn_tt")),
+           year_rows=(("conn", False), ("ex", False))),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.

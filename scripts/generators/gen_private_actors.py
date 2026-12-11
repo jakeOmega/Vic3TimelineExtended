@@ -6451,18 +6451,19 @@ PV_PREAMBLE = """\
 
 # The grants' kinds (PvGrant.kind), in the order their branches are written: a firm's, an organization's (on its
 # movement actor) and a container actor's (the container host, Phase 2's and 3's types).
-PV_KINDS = ("firm", "org", "bloc", "ca")
+PV_KINDS = ("firm", "org", "bloc", "crim", "ca")
 # The kinds held on a container actor (its country its parent, walked from the country's list te_pa_cas): a Regional
 # Bloc's ("bloc", Phase 2) and any type's ("ca"), each with its own grid and popup. A bloc's branch comes first, since a
-# bloc is a container actor too and the dispatch takes the first branch whose gate holds.
-PV_CONTAINER_KINDS = ("ca", "bloc")
+# bloc is a container actor too and the dispatch takes the first branch whose gate holds. A Criminal Network's ("crim",
+# Phase 3) comes before the any-type branch for the same reason.
+PV_CONTAINER_KINDS = ("ca", "bloc", "crim")
 
 
 def _pv_kind_test(kind: str) -> str:
     """A branch's kind gate: a firm's names the container actor too (te_pa_is_ca = no), which would otherwise take
     it as a firm (the reach analysis's container side, test_pa_actor_reach.py)."""
     return {"firm": "te_pa_is_ma = no te_pa_is_ca = no", "org": "te_pa_is_ma = yes", "ca": "te_pa_is_ca = yes",
-            "bloc": "te_rb_is_bloc = yes"}[kind]
+            "bloc": "te_rb_is_bloc = yes", "crim": "te_crim_is_net = yes"}[kind]
 
 
 def _pv_home(g) -> str:
@@ -6864,7 +6865,7 @@ def _pv_upkeep_rows(g, axes, live: bool, indent: str, kind: str = "te_pa_pv_row"
 # The hover on a privilege's "past the line" row, by kind: what an actor past te_pa_pv_line does (a firm's and an
 # organization's overmighty turn, a bloc's Entitled).
 PV_OVER_TT = {"firm": "te_pa_pv_card_om_tt", "org": "te_pa_pv_card_om_org_tt", "ca": "te_pa_pv_card_om_org_tt",
-              "bloc": "te_rb_pv_card_om_tt"}
+              "bloc": "te_rb_pv_card_om_tt", "crim": "te_crim_pv_card_om_tt"}
 
 
 def _pv_section(g, pick) -> list:
@@ -7097,7 +7098,7 @@ def render_pv_picker_gui() -> str:
                 continue
             # a bloc's label is its own (te_rb_pvg_row_*): the frame's links the firms' concept of a privilege, which a
             # container actor's page may not reach (test_pa_actor_reach.py, TextTest)
-            label = f"te_rb_pvg_row_{word}" if kind == "bloc" else f"te_pa_pvg_row_{word}"
+            label = {"bloc": f"te_rb_pvg_row_{word}", "crim": f"te_crim_pvg_row_{word}"}.get(kind, f"te_pa_pvg_row_{word}")
             out.append(f'\t\tte_pa_pv_grid_label = {{ blockoverride "label_text" {{ text = "{label}" }} }}')
             for at in range(0, len(mine), PV_TILES_A_ROW):
                 out += ["\t\tflowcontainer = {", "\t\t\tdirection = horizontal", "\t\t\tspacing = 8", ""]

@@ -379,6 +379,15 @@ TERMS = {
     "pv_apg": (None, ("te_rb_lb_apg_ceil", "te_rb_lb_apg_lev", "te_pa_gen_pv_apg_up_auth")),
     "pv_gfd": (None, ("te_rb_lb_gfd_ceil", "te_pa_gen_pv_gfd_up_auth")),
     "pv_ufm": (None, ("te_rb_lb_ufm_income", "te_pa_gen_pv_ufm_up_auth", "te_pa_gen_pv_ufm_up_bur")),
+    # a Criminal Network's privileges (Phase 3, step 4a)
+    "pv_trc": (None, ('te_crim_pv_trc_heat', 'te_crim_pv_trc_turf', 'te_crim_pv_trc_crk', 'te_pa_gen_pv_trc_up_auth',)),
+    "pv_cor": (None, ('te_crim_pv_cor_cpl', 'te_pa_gen_pv_cor_up_auth',)),
+    "pv_inf": (None, ('te_crim_pv_inf_org', 'te_crim_pv_inf_org_intel', 'te_crim_pv_inf_ex', 'te_crim_pv_inf_griev', 'te_pa_gen_pv_inf_up_auth',)),
+    "pv_mch": (None, ('te_crim_pv_mch_conn_div', 'te_crim_pv_mch_legit', 'te_crim_pv_mch_cbo', 'te_pa_gen_pv_mch_up_auth',)),
+    "pv_vic": (None, ('te_crim_pv_vic_heat', 'te_crim_pv_vic_tax', 'te_crim_pv_vic_inc', 'te_pa_gen_pv_vic_up_auth',)),
+    "pv_len": (None, ('te_crim_pv_len_heat', 'te_crim_pv_len_ex', 'te_crim_pv_len_stand', 'te_pa_gen_pv_len_up_auth',)),
+    "pv_mus": (None, ('te_crim_pv_mus_unions', 'te_crim_pv_mus_heat', 'te_crim_pv_mus_inc', 'te_pa_gen_pv_mus_up_auth',)),
+    "pv_dna": (None, ('te_crim_pv_dna_conn', 'te_crim_pv_dna_ex', 'te_pa_gen_pv_dna_up_auth',)),
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
     # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
@@ -435,19 +444,23 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_rcv": "Federal Receivership", "pv_hrc": "Home Rule Charter", "pv_sez": "Special Economic Zone",
               "pv_min": "Regional Affairs Ministry", "pv_rap": "Reapportionment", "pv_apg": "Appointed Governors",
               "pv_gfd": "Guard Federalization", "pv_ufm": "Unfunded Mandates",
+              "pv_trc": "Informal Truce", "pv_cor": "Protected Smuggling Corridor", "pv_inf": "Informant Network",
+              "pv_mch": "Political Machine Deal", "pv_vic": "Tolerated Vice Districts", "pv_len": "Leniency for Cooperation",
+              "pv_mus": "Hired Muscle", "pv_dna": "Deniable Asset",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
               "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
 TERM_FIGURES = {"strength": {"50", "0"}, "market_power": {"25"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
-                                                                        "adm", "rsv", "fis", "veto", "rcv", "hrc")},
+                                                                        "adm", "rsv", "fis", "veto", "rcv", "hrc", "trc",
+                                                                        "mch")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
                                               "scr", "util", "lcd", "pol",
                                               "recog", "pat", "media", "thr", "fund",
                                               "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
                                               "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
-                                              "ufm")}}
+                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna")}}
 # A fraction is a numeral in rules text (tooltip_style_guide.md rule 4): the seat's 25% less pressure for a law
 # (1 minus te_pa_pv_seat_law_mult) and the contract's 0.25% of GDP cap (te_pa_pv_proc_gdp_cap) are typed figures.
 TERM_FIGURES["pv_seat"] = {"1", "25"}

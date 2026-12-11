@@ -2143,6 +2143,19 @@ follow its worst moments: a power vacuum after a raid breaks it, a report
 naming its bought officials once they are found, and the murdered judge. Each
 asks you to pay now or let it cost you later.
 
+You can also strike quiet deals with a network, on the Deals section of its
+page. There are eight, each paid for in authority, each earning the network's
+Favor and costing Grievance and Favor to revoke. An Informal Truce cools its
+Heat and its turf wars but lets its rackets grow. A Protected Smuggling Corridor
+widens its pipeline. An Informant Network makes every other organization easier
+to expose. A Political Machine Deal turns its Connections into legitimacy for
+you. Tolerated Vice Districts and Leniency for Cooperation cool its Heat in
+other ways. Hired Muscle, for an Organized network, cuts the Trade Unions'
+clout. A Deniable Asset, under a Ministry of Intelligence, has its smugglers
+work abroad for you. Every deal is covert. Each year each one may come to
+light, more often the more open your government's information is, and a deal
+that does costs you legitimacy for up to five years.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

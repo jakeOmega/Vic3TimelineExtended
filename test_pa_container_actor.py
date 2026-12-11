@@ -355,9 +355,11 @@ class LedgerTest(unittest.TestCase):
         for n, files in used.items():
             if n >= 860:
                 # Phase 3's Criminal Networks: step 1's 860-863, step 2's 864-871 and step 3a's 872-877, in
-                # te_crim_effects.txt; 884-999 kept
-                self.assertLess(n, 884, n)
-                self.assertEqual(files, {"te_crim_effects.txt"}, n)
+                # te_crim_effects.txt; step 4a's 884-909 (privileges), their buttons in te_crim_sguis.txt too; 910-999 kept
+                self.assertLess(n, 910, n)
+                self.assertLessEqual(files, {"te_crim_effects.txt", "te_crim_sguis.txt"}, n)
+                if n < 884:
+                    self.assertEqual(files, {"te_crim_effects.txt"}, n)
             elif n >= 720:
                 self.assertLessEqual(files, {"te_rb_effects.txt", "te_rb_sguis.txt"}, n)
                 if n < 830 and not 764 <= n <= 780:
@@ -439,7 +441,10 @@ class GrantKindTest(unittest.TestCase):
         self.assertEqual(self.cfg.CA_MONTH_STAMPS,
                          ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", "te_pa_rb_pvai_m",
                           *(f"te_pa_pv_{g}{s}" for g in priv for s in ("", "_fv_month")),
-                          *(f"te_pa_pv_{g}" for g in liab), "te_pa_rb_ent_m"))
+                          *(f"te_pa_pv_{g}" for g in liab), "te_pa_rb_ent_m",
+                          # Phase 3's Criminal Networks: its privileges' months and their Favor's months (step 4a), the AI's grant
+                          *(f"te_pa_pv_{g}{s}" for g in self.cfg.CRIM_PRIVILEGES for s in ("", "_fv_month")),
+                          "te_pa_crim_pvai_m"))
 
     def test_a_container_grant_is_read_on_a_container_alone_and_its_country_through_parent(self):
         self.with_fake()

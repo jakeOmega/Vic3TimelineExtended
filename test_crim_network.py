@@ -33,15 +33,20 @@ EFFECTS = ROOT / "common/scripted_effects/te_crim_effects.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/te_crim_triggers.txt"
 VALUES = ROOT / "common/script_values/te_crim_values.txt"
 HOLD_VALUES = ROOT / "common/script_values/te_crim_hold_values.txt"
+PV_VALUES = ROOT / "common/script_values/te_crim_pv_values.txt"
 ACT_VALUES = ROOT / "common/script_values/te_crim_act_values.txt"
 VERB_VALUES = ROOT / "common/script_values/te_crim_verb_values.txt"
 CRIM_EVENTS = ROOT / "events/te_crim_events.txt"
 SGUIS = ROOT / "common/scripted_guis/te_crim_sguis.txt"
 GOODS = ROOT / "common/script_values/te_crim_goods_generated.txt"
-CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, ACT_VALUES, VERB_VALUES, SGUIS, GOODS, CRIM_EVENTS)
+CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, PV_VALUES, ACT_VALUES, VERB_VALUES, SGUIS, GOODS, CRIM_EVENTS)
 HOLDINGS = ("crk", "cpl", "cen", "cbo")
 MODIFIERS = {"te_crim_racket": "te_crim_state_pulse", "te_crim_turf": "te_crim_state_pulse",
-             "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_mods_refresh"}
+             "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_mods_refresh",
+             # step 4a: a Political Machine Deal's legitimacy, scaled by the network's Connections
+             "te_crim_pv_mch": "te_crim_pv_mods_refresh"}
+# Step 4a: Hired Muscle's flat modifier, re-added by the same refresh while the deal holds
+FLAT = {"te_crim_pv_mus": "te_crim_pv_mods_refresh"}
 # Step 3a's timed modifiers, what the state's actions cost it: each added by its action with a literal duration
 TIMED = {"te_crim_task_force": "te_crim_sa_tf", "te_crim_prosecution": "te_crim_sa_pros", "te_crim_raid": "te_crim_sa_raid",
          "te_crim_purge_ig": "te_crim_sa_purge"}
@@ -53,7 +58,7 @@ CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = tuple(range(860, 884))
+LEDGER_CODES = tuple(range(860, 910))
 # Step 3b: the rare events' timed modifiers, added by an option (events/te_crim_events.txt) or the purge's on the
 # governing groups
 EVENT_TIMED = ("te_crim_street_patrols", "te_crim_vacuum_war", "te_crim_cover_up", "te_crim_judge_guard",
@@ -209,7 +214,7 @@ class ModifierTest(unittest.TestCase):
                 self.assertLess(body.index(f"MODIFIER = {name} }}"), body.index(f"name = {name} "))
         for path in CRIM_FILES:
             for m in re.finditer(r"add_modifier = \{ name = (\w+)", bare(text(path))):
-                self.assertIn(m.group(1), {**MODIFIERS, **TIMED, **dict.fromkeys(EVENT_TIMED)})
+                self.assertIn(m.group(1), {**MODIFIERS, **FLAT, **TIMED, **dict.fromkeys(EVENT_TIMED)})
 
     def test_defined_named_and_registered(self):
         statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
@@ -244,9 +249,10 @@ class HoldingsTest(unittest.TestCase):
                           f"te_pa_{h}_unpaid_quarter"):
                     self.assertRegex(bare(text(HOLD_VALUES)), rf"(?m)^{v} =")
                 terms = re.findall(rf"H = {h} T = (\w+)", effects[f"te_pa_ct_terms_{h}"])
-                self.assertEqual(len(terms), 3)
+                # step 4a adds the privileges' term (pv) to the three, in te_crim_pv_values.txt
+                self.assertEqual(len(terms), 4 if h != "cen" else 3)
                 for t in terms:
-                    self.assertIn(f"te_pa_ct_{h}_{t}_value", values)
+                    self.assertIn(f"te_pa_ct_{h}_{t}_value", {**values, **top_level(PV_VALUES)})
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])
                 self.assertIn(f"te_pa_st_hidden_{h}", triggers)
                 self.assertRegex(effects["te_crim_quarter"], rf"te_crim_h_quarter = {{ H = {h} ")
@@ -281,7 +287,8 @@ class LedgerTest(unittest.TestCase):
                     self.assertEqual(path.name, EFFECTS.name, f"{code} in {path.name}")
 
     def test_each_code_written_rendered_and_tiered(self):
-        src = bare(text(EFFECTS))
+        # step 4a's grant and revoke buttons pass their codes (884-899) from te_crim_sguis.txt
+        src = bare(text(EFFECTS)) + bare(text(SGUIS))
         loc = bare(text(CUSTOM_LOC))
         keys = loc_keys()
         probe = text(ROOT / "scripts/generators/gen_ai_probe.py")

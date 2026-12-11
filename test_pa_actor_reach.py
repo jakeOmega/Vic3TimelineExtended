@@ -288,6 +288,11 @@ CA_ALLOW = {
         "each read on its own fields; the network is reached only as scope:te_crim_skimmer to credit the sum.",
     # Phase 3's Criminal Networks (te_crim_effects.txt): three of the network's own fields, written by its country's
     # store (te_crim_store, at country scope inside the network's scope) and read guarded on the chassis's paths
+    # Phase 3 step 4a: Leniency for Cooperation's upkeep halves under a reforming criminal-justice law, read on the
+    # actor's country (parent ?=, the container's country, as every container grant's upkeep is)
+    ("direct", "te_pa_pv_len_auth_value", "engine:has_law"):
+        "Read inside parent ?= { }, the container's country, whose laws are the ones that halve the upkeep; on a firm "
+        "or movement that has no Leniency the grant's upkeep is never summed.",
     ("databound", "te_pa_ledger_actor_fields", "var:te_crim_kind"):
         "Copied onto a ledger line (te_pa_l_crim_kind) only behind scope:te_pa_l_actor = { has_variable = "
         "te_crim_kind }: a network's kind, written by its country's te_crim_kind_check before its first line (860); on "

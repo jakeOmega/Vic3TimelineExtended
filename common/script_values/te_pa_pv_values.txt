@@ -1066,3 +1066,21 @@ te_pa_pv_neu_stand = 10
 
 # Regional Blocs, slice c3c: the Favor a refused fiscal settlement costs (te_rb_ent_refuse), a loss signed below 0.
 te_pa_fv_by_rb_ent_refuse = { value = te_rb_ent_refuse_favor multiply = -1 }
+
+# Phase 3's Criminal Network, step 4a: Leniency for Cooperation's authority upkeep (te_pa_gen_pv_len_up_auth), half
+# under Rehabilitation-Focused or Restorative Justice, where plea deals are the courts' own habit. Container actor
+# scope, the network; its country is parent.
+te_pa_pv_len_auth_value = {
+	value = te_crim_pv_len_auth
+	if = {
+		limit = {
+			parent ?= {
+				OR = {
+					has_law = law_type:law_rehabilitation_focused_criminal_justice
+					has_law = law_type:law_restorative_justice
+				}
+			}
+		}
+		value = te_crim_pv_len_auth_reform
+	}
+}
