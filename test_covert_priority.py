@@ -41,6 +41,14 @@ def _top_level_block(body, header):
     return block[: block.index("\n}\n") + 3]
 
 
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
+
+
 def _all_loc():
     return "".join(p.read_text(encoding="utf-8-sig") for p in LOC_DIR.rglob("*.yml"))
 
@@ -396,14 +404,14 @@ class HarnessTests(unittest.TestCase):
         # Each step runs covert_ops_sync_all, whose detection refresh re-saves
         # scope:iw_op per container, so the pick is held under its own name
         # and re-saved before every step.
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_covert_max_priority = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.2.h")
         self.assertIn("save_scope_as = iw_debug_op", block)
         self.assertEqual(block.count("scope:iw_debug_op = { save_scope_as = iw_op }"), 2)
         self.assertEqual(block.count("covert_effect_priority_up = yes"), 2)
 
     def test_the_operations_console_offers_it(self):
         block = _top_level_block(_text(DEBUG_EVENTS), "te_debug_covert.2 = {")
-        self.assertIn("te_debug_covert_max_priority = yes", block)
+        self.assertIn("name = te_debug_covert.2.h", block)
         self.assertIn(" te_debug_covert.2.h:", _all_loc())
 
 
