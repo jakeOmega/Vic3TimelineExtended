@@ -2145,7 +2145,7 @@ class LunarAtEarthTest(unittest.TestCase):
         after = _block(self.generated, "sr_cb_worlds_after_earth")
         for w in self.lunar:
             with self.subTest(site=w.key):
-                self.assertIn(f"sr_site_assault_step = {{ KEY = {w.key} INDEX = {w.index} }}", after)
+                self.assertIn(f"sr_site_assault_step = {{ KEY = {w.key} INDEX = {w.index} SHARE = {w.key} }}", after)
                 self.assertIn(f"sr_site_lunar_blockade_step = {{ KEY = {w.key} }}", after)
         # The generic step's stand-off test never holds at Earth, so it is not called there.
         self.assertNotIn("sr_site_blockade_step", after)
@@ -2359,22 +2359,37 @@ class SharedWorldTest(unittest.TestCase):
                 for t in gss.world_mates(site):
                     self.assertIn(f"has_global_variable = sr_cb_c_{t.key} {self._shares(k, t.key)} }} add = global_var:sr_cb_c_{t.key}",
                                   total)
-                losses = _block(self.generated, f"sr_cb_def_losses_{gss.fleet_location(site)}")
-                self.assertIn(f"multiply = var:sr_cb_s3_{k} divide = sr_cb_c_shared_{k} }}", losses)
-                self.assertNotIn(f"divide = global_var:sr_cb_c_{k}", losses)
+                # Each world's losses are sr_cb_losses_world's, through its location's walk.
+                self.assertIn(f"sr_cb_$DO$_world = {{ KEY = {k} }}",
+                              _block(self.generated, f"sr_cb_each_world_{gss.fleet_location(site)}"))
+        losses = _block(self.generated, "sr_cb_losses_world")
+        self.assertIn("multiply = var:sr_cb_s3_$KEY$ divide = sr_cb_c_shared_$KEY$ }", losses)
+        self.assertNotIn("divide = global_var:sr_cb_c_$KEY$", losses)
+        self.assertIn("sr_cb_each_world_$LOC$ = { DO = losses }", _block(self.combat, "sr_combat_at"))
 
     def test_an_occupation_takes_the_holder_s_marines_on_the_world(self):
         occupy = _block(self.combat, "sr_site_occupy")
         # Before the occupier is set, while the world still shares.
-        self.assertLess(occupy.index("sr_site_lose_shared_marines_$KEY$ = yes"),
+        self.assertLess(occupy.index("sr_site_lose_shared_marines_$SHARE$ = { KEY = $KEY$ }"),
                         occupy.index("set_global_variable = { name = sr_site_occupier_$KEY$"))
+        # SHARE comes down from the world's month: none where no other colony defends
+        # the world (one effect for them all), else the world's own key.
+        self.assertIn("sr_site_seize = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ }",
+                      _block(self.combat, "sr_site_assault_step"))
+        self.assertIn("sr_site_occupy = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ }", _block(self.combat, "sr_site_seize"))
+        alone = _block(self.generated, "sr_site_lose_shared_marines_none")
+        self.assertEqual(" ".join(alone.split()), "if = { limit = { has_global_variable = sr_site_marines_$KEY$ } "
+                                                  "remove_global_variable = sr_site_marines_$KEY$ }")
         for site in gss.SITES:
             k = site.key
+            share = k if gss.world_mates(site) else "none"
             with self.subTest(site=k):
-                lose = _block(self.generated, f"sr_site_lose_shared_marines_{k}")
-                self.assertIn(f"remove_global_variable = sr_site_marines_{k}", lose)
+                self.assertIn(f"sr_site_assault_step = {{ KEY = {k} INDEX = {site.index} SHARE = {share} }}",
+                              _block(self.generated, f"sr_cb_worlds_after_{gss.fleet_location(site)}"))
+                lose = _block(self.generated, f"sr_site_lose_shared_marines_{share}")
+                self.assertIn("remove_global_variable = sr_site_marines_$KEY$", lose)
                 for t in gss.world_mates(site):
-                    self.assertIn(f"has_global_variable = sr_site_marines_{t.key} {self._shares(k, t.key)} }} "
+                    self.assertIn(f"has_global_variable = sr_site_marines_{t.key} {self._shares('$KEY$', t.key)} }} "
                                   f"remove_global_variable = sr_site_marines_{t.key}", lose)
                 self.assertEqual(lose.count("remove_global_variable"), len(gss.world_mates(site)) + 1)
 
@@ -2681,7 +2696,7 @@ class ReadinessTest(unittest.TestCase):
         # runs inside the fleet powers' walk.
         at = _block(self.combat, "sr_combat_at")
         self.assertRegex(at, r"every_in_global_list = \{\s*variable = sr_fleet_powers\s*limit = \{ is_country_alive = yes \}\s*"
-                             r"sr_cb_clear_\$LOC\$ = yes\s*if = \{\s*limit = \{ has_variable = sr_fl_at_\$LOC\$ \}\s*"
+                             r"sr_cb_clear = \{ LOC = \$LOC\$ \}\s*if = \{\s*limit = \{ has_variable = sr_fl_at_\$LOC\$ \}\s*"
                              r"sr_fl_each_slot = \{ DO = gather \}")
 
     def test_only_the_fleets_fire_is_halved(self):

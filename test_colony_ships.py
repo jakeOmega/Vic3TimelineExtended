@@ -53,6 +53,21 @@ def _flat(text):
     return " ".join(text.split())
 
 
+def _branch(text, limit):
+    """The body of the branch whose limit is exactly `limit` (flattened text)."""
+    m = re.search(rf"limit = \{{ {re.escape(limit)} \}}", text)
+    assert m, f"no branch {limit}"
+    depth = 1
+    for i in range(m.end(), len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[m.end():i]
+    raise AssertionError(f"unbalanced branch {limit}")
+
+
 # ---- A small evaluator of the script these tests read ------------------------------
 # Triggers, script values and effects as the engine reads them, for the forms
 # the colony ships' script uses: enough to run a rule on a worked case rather
@@ -558,7 +573,8 @@ class LandingTest(Texts):
             loc = lc.key
             sites = [s for s in gss.SITES if gss.fleet_location(s) == loc]
             self.assertTrue(sites)
-            body = _flat(_block(self.fl_effects, f"sr_cf_found_any_{loc}"))
+            # the location's branch of the one effect (not an effect a location)
+            body = _branch(_flat(_block(self.fl_effects, "sr_fl_cf_found_here_at")), f"var:sr_fl_$N$_loc = {lc.code}")
             calls = re.findall(r"sr_fl_cf_found_site = \{ N = \$N\$ KEY = (\w+) INDEX = (\d+) \}", body)
             with self.subTest(loc=loc):
                 keys = [k for k, _ in calls]
