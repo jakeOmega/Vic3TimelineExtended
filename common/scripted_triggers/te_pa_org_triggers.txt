@@ -285,4 +285,10 @@ te_pa_fb_current = {
 	has_variable = te_pa_fb_month
 	var:te_pa_fb_month >= te_pa_fb_stale_month
 }
+# PR 2: an Undermine a Foreign Organization operation's, the same way (its exposure term reads it).
+te_pa_ub_current = {
+	has_variable = te_pa_ub_by
+	has_variable = te_pa_ub_month
+	var:te_pa_ub_month >= te_pa_fb_stale_month
+}
 

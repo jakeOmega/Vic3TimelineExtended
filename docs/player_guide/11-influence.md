@@ -365,7 +365,7 @@ no longer drifts down while nothing runs.
 
 ### The covert operations
 
-There are nineteen operations: eighteen run against another country, and one,
+There are twenty operations: nineteen run against another country, and one,
 Counterintelligence Support, helps a friend. Every operation against another
 country needs a free slot, room under the per-type limit, no operation of the
 same type already running against that target, funding of at least 1, a target
@@ -410,6 +410,7 @@ have agencies of their own.
 | Sabotage Colony | The target's most populous colony loses 1% of its people a month and gains 0.25 autonomy | Target holds a colony; Simple or Full Colonies; Seasoned Tradecraft | 100 |
 | Survey Colony Defenses | Your fleets fire 20% harder on the defenses of the target's colonies, and your Fleets panel shows their Defenses, integrity and marines | Target holds a colony; Full Colonies setting | 50 |
 | Fund a Foreign Organization | One of the target's organizations, the one you are best aligned with, receives money from abroad each quarter (0.025% of the target's GDP a year, up to four times that), and its militancy rises by up to 12; Another Organization on the row switches to the next one and starts over. Exposed, it is marked foreign-backed for 10 years | Target has an organization no other country funds; Private Actors rule | 50 |
+| Undermine a Foreign Organization | One of the target's organizations, the one your political model stands against most (an independence organization in your own subject first), loses money each quarter (0.025% of the target's GDP a year, up to four times that, never more than it holds), its open body (or its network once underground) takes 5 pressure a quarter per step, and its chance of having its secrets uncovered rises by 5 per step, at most 20; Another Organization on the row switches to the next one. Exposed, the organization's outrage rises by 10 and its grievance by 1 | Target has an organization you don't fund and no other country works against; Private Actors rule | 50 |
 | Counterintelligence Support | Target: +8 economic, military and ideological covert defense. You: nothing | Target is a friend and has no other protector | 25 |
 
 An operation uses its influence for as long as it runs, more the worse the
@@ -576,7 +577,7 @@ the establishing phase the costs are:
 | Exposure tier | Operations | Recall and apologize | Deny everything |
 |---|---|---|---|
 | Routine espionage | Industrial, Military and Space Program Espionage, Cultivate Assets, Secure Loose Material | +1 infamy, −5 relations | +0.5 infamy, −10 relations |
-| Interference in internal affairs | Election Interference, Financial Subversion, Influence Campaign, Survey Colony Defenses, Fund a Foreign Organization | +2 infamy, −10 relations | +1 infamy, −20 relations |
+| Interference in internal affairs | Election Interference, Financial Subversion, Influence Campaign, Survey Colony Defenses, Fund a Foreign Organization, Undermine a Foreign Organization | +2 infamy, −10 relations | +1 infamy, −20 relations |
 | Attempt to bring down a government | Ideological Subversion, Destabilization, Regime Change, Nuclear Program Sabotage, Incite Colonial Autonomy, Sabotage Colony | +4 infamy, −20 relations | +2 infamy, −40 relations |
 | Wartime sabotage, exposed during the war | Infrastructure Sabotage, Communications Disruption | Nothing | Nothing |
 | Wartime sabotage, exposed before the war | The same | +4 infamy, −10 relations | +2 infamy, −20 relations |

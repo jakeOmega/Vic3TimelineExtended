@@ -54,25 +54,25 @@ class OperationTest(unittest.TestCase):
     def test_the_pulse_writes_each_established_operation(self):
         apply = body(CW_E, "covert_ops_apply_all_phase_effects")
         self.assertRegex(apply, r"has_tag = iw_op_fund_org\s*covert_op_is_established = yes\s*\}\s*"
-                                r"te_pa_fb_op_month = yes")
+                                r"te_pa_fb_op_month = \{ K = fb VERB = 478 \}")
 
     def test_the_month_writes_backer_multiplier_and_month(self):
         month = body(FB_E, "te_pa_fb_op_month")
-        for line in ("set_variable = { name = te_pa_fb_by value = root }",
-                     "set_variable = { name = te_pa_fb_mult value = scope:te_pa_fb_m }",
-                     "set_variable = { name = te_pa_fb_month value = te_history_month_index }",
+        for line in ("set_variable = { name = te_pa_$K$_by value = root }",
+                     "set_variable = { name = te_pa_$K$_mult value = scope:te_pa_fb_m }",
+                     "set_variable = { name = te_pa_$K$_month value = te_history_month_index }",
                      "save_scope_value_as = { name = te_pa_fb_m value = covert_op_effect_mult }"):
             self.assertIn(line, month)
         # a gone or taken organization makes it pick again
-        self.assertIn("te_pa_fb_pick = yes", month)
+        self.assertIn("te_pa_fb_pick = { K = $K$ }", month)
 
     def test_the_action_names_the_best_aligned(self):
         action = read(ACTIONS).split("\ncovert_fund_org_action = {", 1)[1].split("\n}\n", 1)[0]
         self.assertIn("te_pa_on = yes", action.split("possible = {")[0])
         self.assertIn("scope:target_country = { te_pa_fb_has_fundable = yes }", action)
-        self.assertIn("scope:iw_new_op = { te_pa_fb_pick = yes }", action)
+        self.assertIn("scope:iw_new_op = { te_pa_fb_pick = { K = fb } }", action)
         pick = body(FB_E, "te_pa_fb_pick")
-        self.assertIn("order_by = te_pa_fb_score", pick)
+        self.assertIn("order_by = te_pa_$K$_score", pick)
         self.assertIn("exists = scope:te_pa_fb_chosen", pick)
 
     def test_switching_starts_over(self):
@@ -87,6 +87,8 @@ class OperationTest(unittest.TestCase):
         self.assertIn("te_pa_osa_live = yes", t)
         self.assertIn("NOT = { owner = root }", t)
         self.assertIn("NOT = { var:te_pa_fb_by = root }", t)
+        # never one root undermines (PR 2)
+        self.assertIn("var:te_pa_ub_by = root", t)
 
 
 class QuarterTest(unittest.TestCase):
@@ -129,7 +131,7 @@ class ExposureTest(unittest.TestCase):
     def test_a_watched_operation_is_known(self):
         month = body(FB_E, "te_pa_fb_op_month")
         self.assertIn("var:iw_known ?= 1", month)
-        self.assertIn("te_pa_ledger_add = { VERB = 478 KNOWN = 1 }", month)
+        self.assertIn("te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }", month)
 
     def test_ledger_lines(self):
         text = loc()
@@ -161,6 +163,91 @@ class FieldsTest(unittest.TestCase):
             self.assertIn(f, cfg.MA_DERIVED_FIELDS)
         self.assertIn("te_pa_fb_marked", cfg.MA_MIRROR_FIELDS)
         self.assertIn("te_pa_fb_marked", cfg.MA_MONTH_STAMPS)
+
+
+UB_ACTION = "\ncovert_undermine_org_action = {"
+
+
+class UndermineTest(unittest.TestCase):
+    """PR 2: Undermine a Foreign Organization, covert operation code 19, the mirror."""
+
+    def action(self) -> str:
+        return read(ACTIONS).split(UB_ACTION, 1)[1].split("\n}\n", 1)[0]
+
+    def test_the_pulse_writes_each_established_operation(self):
+        apply = body(CW_E, "covert_ops_apply_all_phase_effects")
+        self.assertRegex(apply, r"has_tag = iw_op_undermine_org\s*covert_op_is_established = yes\s*\}\s*"
+                                r"te_pa_fb_op_month = \{ K = ub VERB = 449 \}")
+
+    def test_the_action_picks_by_its_own_score(self):
+        action = self.action()
+        self.assertIn("te_pa_on = yes", action.split("possible = {")[0])
+        self.assertIn("scope:target_country = { te_pa_ub_has_fundable = yes }", action)
+        self.assertIn("scope:iw_new_op = { te_pa_fb_pick = { K = ub } }", action)
+        self.assertIn("CODE = 19", action)
+        score = body(FB_V, "te_pa_ub_score")
+        for part in ("te_pa_ub_model_clash = yes", "te_pa_ub_subject_indep = yes", "value = te_pa_v_stage"):
+            self.assertIn(part, score)
+
+    def test_undermine_excludes_own_funded_and_others_undermined(self):
+        t = body(FB_T, "te_pa_ub_fundable")
+        self.assertIn("NOT = { owner = root }", t)
+        self.assertIn("var:te_pa_fb_by = root", t)
+        self.assertIn("NOT = { var:te_pa_ub_by = root }", t)
+
+    def test_the_quarter_drains_and_presses(self):
+        q = body(FB_E, "te_pa_fb_quarter")
+        self.assertIn("limit = { te_pa_ub_current = yes }", q)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_ub_drain_quarter USE = other }", q)
+        self.assertIn("te_pa_rv_set = { H = org TO = te_pa_ub_rv_after WHY = in }", q)
+        self.assertIn("te_pa_rv_set = { H = cell TO = te_pa_ub_rv_after WHY = in }", q)
+        drain = body(FB_V, "te_pa_ub_drain_quarter")
+        self.assertIn("max = te_pa_v_funds", drain)
+        self.assertRegex(read(FB_V), r"(?m)^te_pa_ub_rv_pts = 5$")
+
+    def test_exposure_term(self):
+        org_v = "common/script_values/te_pa_org_values.txt"
+        term = body(org_v, "te_pa_ub_expose_term")
+        self.assertIn("limit = { te_pa_ub_current = yes }", term)
+        self.assertIn("max = te_pa_ub_expose_max", term)
+        self.assertRegex(read(org_v), r"(?m)^te_pa_ub_expose_max = 20$")
+        self.assertIn("add = te_pa_ub_expose_term",
+                      body("common/script_values/te_pa_osa_values.txt", "te_pa_org_expose_value"))
+
+    def test_caught_hardens_the_organization(self):
+        ev = read(CW_EV)
+        after = ev[ev.index("covert_warfare.1 = {"):ev.index("covert_warfare.2 = {")]
+        hit = after.index("te_pa_ub_exposed = { TARGET = scope:detected_by_country }")
+        self.assertLess(hit, after.index("covert_op_burn = { TYPE = undermine_org"))
+        self.assertIn("var:iw_burned_type_code ?= 19", after[hit - 120:hit])
+        e = body(FB_E, "te_pa_ub_exposed")
+        self.assertIn("te_pa_orgv_outrage = { TO = te_pa_ub_outrage_after }", e)
+        self.assertIn("change_variable = { name = te_pa_griev add = te_pa_ub_griev }", e)
+        self.assertIn("te_pa_ledger_add = { VERB = 479 KNOWN = 1 }", e)
+        self.assertRegex(read(FB_V), r"(?m)^te_pa_ub_outrage = 10$")
+
+    def test_ledger_and_page(self):
+        text = loc()
+        custom = read("common/customizable_localization/te_pa_custom_loc.txt")
+        for verb in (479, 449):
+            self.assertIn("te_pa_l_country", text[f"te_pa_ledger_verb_{verb}"])
+            self.assertIn(f"localization_key = te_pa_ledger_verb_{verb}", custom)
+        gui = read("gui/te_pa_movement.gui")
+        for key in ("te_pa_org_page_ub_hidden", "te_pa_org_page_ub_known"):
+            self.assertIn(f'text = "{key}"', gui)
+        row = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_row_copy")
+        for field in ("TO = te_pa_r_ub_year", "TO = te_pa_r_ub_known", "name = te_pa_r_ub_by"):
+            self.assertIn(field, row)
+
+    def test_classed(self):
+        for f in ("te_pa_ub_by", "te_pa_ub_mult", "te_pa_ub_month", "te_pa_ub_year", "te_pa_ub_known"):
+            self.assertIn(f, cfg.MA_DERIVED_FIELDS)
+
+    def test_switch_and_let_go_cover_both(self):
+        sg = read("common/scripted_guis/covert_warfare_sguis.txt")
+        self.assertIn("te_pa_fb_next = { K = ub }", sg)
+        self.assertIn("te_pa_fb_next = { K = fb }", sg)
+        self.assertIn("has_tag = iw_op_undermine_org", body(FB_E, "te_pa_fb_let_go"))
 
 
 if __name__ == "__main__":

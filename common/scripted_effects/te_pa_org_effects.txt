@@ -927,6 +927,17 @@ te_pa_org_row_copy = {
 	}
 	scope:te_pa_sync_firm = { save_scope_value_as = { name = te_pa_r_fb_marked_now value = te_pa_fb_marked_left } }
 	set_variable = { name = te_pa_r_fb_marked value = scope:te_pa_r_fb_marked_now }
+	# PR 2: the Funds an undermining abroad drains a year, whether its government knows who and who.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ub_year TO = te_pa_r_ub_year }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ub_known TO = te_pa_r_ub_known }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_ub_current = yes } }
+		set_variable = { name = te_pa_r_ub_by value = scope:te_pa_sync_firm.var:te_pa_ub_by }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_ub_by }
+		set_variable = { name = te_pa_r_ub_year value = 0 }
+	}
 	# The Byzantium feedback's F7.2: the two terms that raise it most, for the page's sentence.
 	te_pa_org_row_top_terms = yes
 	# Its aims' breakdown (the owner, 2026-12-08: "Movements should probably get a aim breakdown similar to the goal

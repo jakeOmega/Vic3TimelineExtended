@@ -657,6 +657,27 @@ covert_stand_down_fund_org_sgui = {
 	}
 }
 
+covert_stand_down_undermine_org_sgui = {
+	scope = country
+	saved_scopes = { iw_tgt }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		covert_possible_stand_down = { TYPE = undermine_org }
+	}
+
+	effect = {
+		covert_effect_stand_down = { TYPE = undermine_org ACTION = covert_undermine_org_action }
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
 # ---- PRIORITY: the row stepper ----------------------------------------------
 # Two handlers, up and down, so the row's container can travel alone in a
 # SINGLE AddScope — the shape the stand-down handlers use. Both delegate to
@@ -884,11 +905,34 @@ te_pa_fb_next_sgui = {
 	}
 
 	is_valid = {
-		te_pa_fb_can_switch = yes
+		te_pa_fb_can_switch = { K = fb }
 	}
 
 	effect = {
-		te_pa_fb_next = yes
+		te_pa_fb_next = { K = fb }
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+}
+
+# Another Organization on an Undermine a Foreign Organization row: work
+# against the target's next organization, the operation starting over.
+te_pa_ub_next_sgui = {
+	scope = country
+	saved_scopes = { te_pa_fb_op }
+
+	is_shown = {
+		always = yes
+	}
+
+	is_valid = {
+		te_pa_fb_can_switch = { K = ub }
+	}
+
+	effect = {
+		te_pa_fb_next = { K = ub }
 	}
 
 	ai_is_valid = {

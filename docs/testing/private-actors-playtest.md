@@ -6653,3 +6653,22 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       are gone by the next quarter.
 1259. **The AI.** In an observer game with both rules on, an AI at war with or rivaling a country that holds an
       aligned organization launches the operation now and then; the target's organization shows the unexplained income.
+
+### The cross-system plan, foreign backing PR 2: Undermine a Foreign Organization (items 1260 to 1265; 2026-12-12)
+
+1260. **Launch from the lens.** "Covert: Undermine a Foreign Organization" on a country that holds an organization
+      launches; the row reads "Undermining: the organization of the <movement>" (one your political model stands
+      against, or an independence organization in your own subject, first). An organization you fund is never named,
+      and Fund a Foreign Organization never names one you undermine.
+1261. **Another Organization.** As for funding: the next organization, Preparatory again, round to the first.
+1262. **The drain and the pressure.** Once Establishing, the organization's Funds fall at its next quarter (about
+      0.025% of its country's GDP a year at priority 1, never below 0), its open body (or its network, once
+      Underground) shows 5 more rivals' pressure a quarter at priority 1, and as the host its page reads "Unexplained
+      losses".
+1263. **Exposure chance.** While it runs, the organization's secrets are found more often (its exposure chance is
+      5 higher at priority 1 establishing, at most 20).
+1264. **Caught.** As the host, catch and watch it: the page reads "Undermined by <country>" and the ledger "finds
+      <country> working against it". Expose it instead: the ledger reads "catches <country> working against it", the
+      organization's outrage is 10 higher and its Grievance 1 higher, and the drain stops by the next quarter.
+1265. **The AI.** In an observer game, an overlord with an independence organization in its subject, or a rival of a
+      country whose movement its model stands against, launches it now and then.

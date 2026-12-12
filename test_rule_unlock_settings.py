@@ -220,7 +220,7 @@ COVERT_LATE_GATE = ("OR = { has_technology_researched = mainframe_computers "
 COVERT_PRE_COMPUTER = {"industrial_espionage", "military_espionage", "infrastructure_sabotage", "cultivate_assets",
                        "counterintel_support",
                        # paying a foreign organization is as old as organizations (Private Actors' foreign backing)
-                       "fund_org"}
+                       "fund_org", "undermine_org"}
 # Operations with no technology of their own whose target can't exist before the late gate: a nuclear programme,
 # a space race lead, loose nuclear material, a space colony.
 COVERT_NEED_A_LATE_TARGET = {"nuclear_sabotage": "iw_target_nuclear_programme_tt",
@@ -281,7 +281,7 @@ class CovertEarlyUnlockTest(EntryNetShape, unittest.TestCase):
         eras = tech_eras()
         text = code(COVERT_ACTIONS)
         actions = re.findall(r"^covert_(\w+)_action = \{", text, re.M)
-        self.assertEqual(len(actions), 19)
+        self.assertEqual(len(actions), 20)
         for name in actions:
             with self.subTest(op=name):
                 possible = braced(braced(text, rf"^covert_{name}_action = \{{"), r"^\tpossible = \{")

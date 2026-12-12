@@ -58,3 +58,66 @@ te_pa_fb_marked_left = {
 	}
 	min = 0
 }
+
+# ---------------------------------------------------------------------------
+# PR 2, Undermine a Foreign Organization (covert_undermine_org_action, code 19)
+# ---------------------------------------------------------------------------
+
+# Political movement scope, root the operator: the lens's and the AI's pick among a target's organizations. +3 its
+# movement is one the operator's political model stands against (te_pa_ub_model_clash); +3 an independence organization
+# in the operator's own subject (te_pa_ub_subject_indep); +1 a stage above Moderate. Below 1 it is never picked; the
+# player may still undermine any organization from its row.
+te_pa_ub_score = {
+	value = te_pa_v_stage
+	subtract = 1
+	if = {
+		limit = { te_pa_ub_model_clash = yes }
+		add = 3
+	}
+	if = {
+		limit = { te_pa_ub_subject_indep = yes }
+		add = 3
+	}
+	min = 0
+}
+
+# Political movement scope, a current undermining (te_pa_ub_current): the Funds it drains a year, the host's GDP x
+# te_pa_fb_gdp_share x the operation's effect multiplier as last written (te_pa_ub_mult; 1 to 4), the same size as
+# funding pays.
+te_pa_ub_drain_year = {
+	value = 0
+	if = {
+		limit = { te_pa_ub_current = yes }
+		value = te_pa_ma_home_gdp
+		multiply = te_pa_fb_gdp_share
+		multiply = var:te_pa_ub_mult
+	}
+	min = 0
+}
+# A quarter's, never more than its Funds hold (not below 0).
+te_pa_ub_drain_quarter = {
+	value = te_pa_ub_drain_year
+	divide = 4
+	max = te_pa_v_funds
+	min = 0
+}
+
+# Rivals' pressure a quarter on its floored holding: 5 x the effect multiplier, through the rivals' one writer, held to
+# the cap (te_pa_rv_cap).
+te_pa_ub_rv_pts = 5
+te_pa_ub_rv_after = {
+	value = var:te_pa_ub_mult
+	multiply = te_pa_ub_rv_pts
+	add = te_pa_rv_v_old
+	max = te_pa_rv_cap
+	min = 0
+}
+
+# Caught: outrage +10 (held to 30) and Grievance +1 on the organization it worked on.
+te_pa_ub_outrage = 10
+te_pa_ub_griev = 1
+te_pa_ub_outrage_after = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_ub_outrage
+	max = te_pa_org_outrage_max
+}

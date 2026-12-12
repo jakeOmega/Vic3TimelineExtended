@@ -2667,6 +2667,7 @@ nd_crisis_concede_covert_ops = {
 		nd_crisis_end_known_op = { TYPE = sabotage_colony ACTION = covert_sabotage_colony_action }
 		nd_crisis_end_known_op = { TYPE = survey_defences ACTION = covert_survey_defences_action }
 		nd_crisis_end_known_op = { TYPE = fund_org ACTION = covert_fund_org_action }
+		nd_crisis_end_known_op = { TYPE = undermine_org ACTION = covert_undermine_org_action }
 		set_variable = { name = nd_crisis_covert_bar value = scope:nd_issuer days = 3650 }
 	}
 }

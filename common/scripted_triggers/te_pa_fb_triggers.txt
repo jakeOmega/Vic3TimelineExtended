@@ -2,10 +2,11 @@
 # Fund a Foreign Organization, a covert operation (covert_fund_org_action, code 18) that pays into one organization in
 # its target. The operation's container names the organization (iw_fb_org); each month an established one writes the
 # backing on the organization (te_pa_fb_op_month), and the organization's quarter turns it into Funds and a militancy
-# term (te_pa_fb_quarter).
+# term (te_pa_fb_quarter). PR 2, Undermine a Foreign Organization (covert_undermine_org_action, code 19), is its mirror:
+# the same container field and pick, its record te_pa_ub_* (te_pa_fb_effects.txt's header), draining the organization.
 
 # Political movement scope. An organization root (a country) may fund: a live organization of another country, while
-# the Private Actors rule is on, and not one another country already funds.
+# the Private Actors rule is on, not one another country already funds, and not one root undermines (PR 2).
 te_pa_fb_fundable = {
 	te_pa_on = yes
 	te_pa_osa_live = yes
@@ -14,6 +15,32 @@ te_pa_fb_fundable = {
 		AND = {
 			te_pa_fb_current = yes
 			NOT = { var:te_pa_fb_by = root }
+		}
+	}
+	NOT = {
+		AND = {
+			te_pa_ub_current = yes
+			var:te_pa_ub_by = root
+		}
+	}
+}
+
+# Political movement scope (PR 2). An organization root may undermine: a live organization of another country, while
+# the Private Actors rule is on, not one root funds, and not one another country already undermines.
+te_pa_ub_fundable = {
+	te_pa_on = yes
+	te_pa_osa_live = yes
+	NOT = { owner = root }
+	NOT = {
+		AND = {
+			te_pa_fb_current = yes
+			var:te_pa_fb_by = root
+		}
+	}
+	NOT = {
+		AND = {
+			te_pa_ub_current = yes
+			NOT = { var:te_pa_ub_by = root }
 		}
 	}
 }
@@ -79,6 +106,50 @@ te_pa_fb_model_match = {
 	}
 }
 
+# Political movement scope (PR 2). Its movement is one root's political model stands against (te_pa_fb_model_match's
+# families: the left against the authoritarian right and the crown; the authoritarian right and the crown against the
+# left and the liberals; the liberals against the authoritarian right and absolute monarchy). The technocratic and
+# developmental models stand against none.
+te_pa_ub_model_clash = {
+	root = { has_variable = ch_model }
+	OR = {
+		AND = {
+			root = { OR = { var:ch_model = 1 var:ch_model = 2 var:ch_model = 5 } }
+			OR = {
+				is_political_movement_type = movement_fascist
+				is_political_movement_type = movement_reactionary
+				is_political_movement_type = movement_corporatist
+				is_political_movement_type = movement_royalist_absolutist
+			}
+		}
+		AND = {
+			root = { OR = { var:ch_model = 3 var:ch_model = 4 var:ch_model = 9 var:ch_model = 10 var:ch_model = 6 var:ch_model = 8 } }
+			OR = {
+				is_political_movement_type = movement_communist
+				is_political_movement_type = movement_anarchist
+				is_political_movement_type = movement_socialist
+				is_political_movement_type = movement_liberal
+				is_political_movement_type = movement_radical
+			}
+		}
+		AND = {
+			root = { OR = { var:ch_model = 7 var:ch_model = 11 var:ch_model = 14 } }
+			OR = {
+				is_political_movement_type = movement_fascist
+				is_political_movement_type = movement_reactionary
+				is_political_movement_type = movement_royalist_absolutist
+			}
+		}
+	}
+}
+
+# Political movement scope (PR 2): an independence organization (the colonial hooks' te_pa_ce_side 1, written at its
+# quarter) in a subject of root's.
+te_pa_ub_subject_indep = {
+	var:te_pa_ce_side ?= 1
+	owner = { is_subject_of = root }
+}
+
 # Political movement scope: its country and root are at war or rivals, either way.
 te_pa_fb_owner_hostile = {
 	owner = {
@@ -104,15 +175,29 @@ te_pa_fb_has_fundable = {
 	any_political_movement = { te_pa_fb_fundable = yes }
 }
 
-# Country scope (the player), te_pa_fb_next_sgui, scope:te_pa_fb_op its Fund a Foreign Organization operation: another
-# organization in its target may be funded.
+# Country scope (an operation's target), PR 2: it holds an organization root may undermine at a score of at least 1
+# (te_pa_ub_score), the AI's test.
+te_pa_ub_has_aligned = {
+	any_political_movement = {
+		te_pa_ub_fundable = yes
+		te_pa_ub_score >= 1
+	}
+}
+
+# Country scope (an operation's target), PR 2: it holds any organization root may undermine, the action's gate.
+te_pa_ub_has_fundable = {
+	any_political_movement = { te_pa_ub_fundable = yes }
+}
+
+# Country scope (the player), te_pa_fb_next_sgui or te_pa_ub_next_sgui, scope:te_pa_fb_op its Fund (K fb) or
+# Undermine (K ub) a Foreign Organization operation: another organization in its target may be funded or undermined.
 te_pa_fb_can_switch = {
 	custom_tooltip = {
-		text = te_pa_fb_tt_other
+		text = te_pa_$K$_tt_other
 		scope:te_pa_fb_op = {
 			var:iw_target ?= {
 				any_political_movement = {
-					te_pa_fb_fundable = yes
+					te_pa_$K$_fundable = yes
 					NOT = { scope:te_pa_fb_op.var:iw_fb_org ?= this }
 				}
 			}

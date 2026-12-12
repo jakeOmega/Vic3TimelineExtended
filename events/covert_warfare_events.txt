@@ -283,6 +283,12 @@ covert_warfare.1 = {
 				limit = { var:iw_burned_type_code ?= 18 }
 				te_pa_fb_exposed = { TARGET = scope:detected_by_country }
 			}
+			# The same for Undermine a Foreign Organization: the organization
+			# learns who worked against it.
+			if = {
+				limit = { var:iw_burned_type_code ?= 19 }
+				te_pa_ub_exposed = { TARGET = scope:detected_by_country }
+			}
 			if = {
 				limit = { var:iw_burned_type_code = 0 }
 				covert_op_burn = { TYPE = election_interference ACTION = covert_election_interference_action TARGET = scope:detected_by_country CODE = 0 }
@@ -360,6 +366,10 @@ covert_warfare.1 = {
 			else_if = {
 				limit = { var:iw_burned_type_code = 18 }
 				covert_op_burn = { TYPE = fund_org ACTION = covert_fund_org_action TARGET = scope:detected_by_country CODE = 18 }
+			}
+			else_if = {
+				limit = { var:iw_burned_type_code = 19 }
+				covert_op_burn = { TYPE = undermine_org ACTION = covert_undermine_org_action TARGET = scope:detected_by_country CODE = 19 }
 			}
 
 			# The defender's public turns on the interest groups friendly to

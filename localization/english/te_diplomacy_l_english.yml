@@ -44,6 +44,7 @@
  covert_secure_material_action_pact_desc:0 "We are searching for loose nuclear material in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
  covert_space_espionage_action_pact_desc:0 "We are stealing space program designs from [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
  covert_survey_defences_action_pact_desc:0 "We are surveying the colony defenses of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ covert_undermine_org_action_pact_desc:0 "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
  decol_support_colonial_empire_pact_desc:0 "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName]."
  decol_support_colonial_empire_proposal_accepted_desc:0 "[TARGET_COUNTRY.GetName] accepted our offer to support its colonial empire."
  decol_support_colonial_empire_proposal_accepted_name:0 "Colonial support accepted"

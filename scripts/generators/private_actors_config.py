@@ -621,6 +621,8 @@ MA_DERIVED_FIELDS: tuple = (
     # current and dropped when it lapses (te_pa_fb_quarter); a re-formed organization starts unbacked, and the
     # operation names it again at its next month
     "te_pa_fb_by", "te_pa_fb_mult", "te_pa_fb_month", "te_pa_fb_year", "te_pa_fb_known",
+    # PR 2: an Undermine a Foreign Organization operation's record, written and dropped the same way
+    "te_pa_ub_by", "te_pa_ub_mult", "te_pa_ub_month", "te_pa_ub_year", "te_pa_ub_known",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).

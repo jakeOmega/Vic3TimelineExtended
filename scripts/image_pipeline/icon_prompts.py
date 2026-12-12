@@ -1036,6 +1036,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "covert_sabotage_colony_action": {"subject": "a black-gloved hand turning a big red valve wheel on top of a tall dented silver oxygen tank standing on a round grey moon rock", "seed": 2},
         "covert_survey_defences_action": {"subject": "a small brass spy camera on a tripod aimed at a squat grey domed fortress with two gun turrets, standing on a round grey moon rock", "seed": 1},
         "covert_fund_org_action": {"subject": "a plain brown envelope stuffed with banknotes passed between two gloved hands, a small red protest banner behind", "seed": 1},
+        "covert_undermine_org_action": {"subject": "a black-gloved hand cutting the strings of a small red protest banner with silver scissors, a few coins spilling from a torn purse below", "seed": 1},
         # Not a covert operation: no glove. FLUX will not break things, so the strike is a burst.
         "te_asat_strike_action": {"subject": "a slim grey interceptor missile on a bright orange flame trail striking a small gold-foil satellite with blue solar panel wings, a burst of orange fire and flying metal shards where they meet", "seed": 3},
         # Global Commons, on vanilla's Raise Payments until now.
