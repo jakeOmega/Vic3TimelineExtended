@@ -650,9 +650,9 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(tally.count("inc_dues"), 1)
 
     def test_nothing_but_the_rows_script_names_the_movement_rows_yet(self):
-        """In script, the rows' side names their list, S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n) and S4's
-        suspend, which takes a row off it (te_pa_ma_effects.txt); so the Firms roster and the overview read te_pa_rows
-        alone. In the GUI (whose names sit in expressions, which mask
+        """In script, the rows' side names their list, S3's count (te_pa_ma_values.txt's te_pa_ma_tab_n, and beside it
+        the overview's movement line, te_pa_ov_ma_*) and S4's suspend, which takes a row off it (te_pa_ma_effects.txt);
+        so the Firms roster and the firms' boxes read te_pa_rows alone. In the GUI (whose names sit in expressions, which mask
         blanks), S3's te_pa_ma_* types name it, and no firm type but the window's body, which holds the movement
         actors' pages beside the firms' and picks its "choose" note by it."""
         users = set()

@@ -147,6 +147,72 @@ te_pa_ma_tab_n = {
 	}
 }
 
+# The overview's movement line (te_pa_ov_ma_line; the owner's brief of 2026-12-12: one overview for every kind of
+# actor). It reads the rows' copies (te_pa_r_stage, te_pa_r_mil, as the rows under Movements print them), so the line
+# never disagrees with its rows. Named te_pa_ov_*, so the firm-side overview calls no movement actor's own definition
+# (test_pa_actor_reach.py). An organization's row has te_pa_r_stage; a bare movement's has none.
+# Country scope: how many movement actors it has.
+te_pa_ov_ma_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ma_rows }
+		every_in_list = {
+			variable = te_pa_ma_rows
+			add = 1
+		}
+	}
+}
+# Country scope: how many of its movement actors are organizations.
+te_pa_ov_orgs = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ma_rows }
+		every_in_list = {
+			variable = te_pa_ma_rows
+			limit = { has_variable = te_pa_r_stage }
+			add = 1
+		}
+	}
+}
+# Container scope, a movement actor's row: the order the overview finds the furthest stage and the highest militancy
+# by (ordered_in_list sorts the highest first); a bare movement's row last.
+te_pa_ov_row_stage_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_stage } value = var:te_pa_r_stage }
+}
+te_pa_ov_row_mil_order = {
+	value = -1
+	if = { limit = { has_variable = te_pa_r_stage has_variable = te_pa_r_mil } value = var:te_pa_r_mil }
+}
+# Country scope: the furthest stage an organization of its has reached (1 Moderate to 4 Armed), 0 with none.
+te_pa_ov_org_stage = {
+	value = 0
+	if = {
+		limit = { te_pa_ov_orgs > 0 }
+		ordered_in_list = {
+			variable = te_pa_ma_rows
+			order_by = te_pa_ov_row_stage_order
+			position = 0
+			check_range_bounds = no
+			add = te_pa_ov_row_stage_order
+		}
+	}
+}
+# Country scope: the highest militancy among its organizations (0 to 100), 0 with none.
+te_pa_ov_org_mil = {
+	value = 0
+	if = {
+		limit = { te_pa_ov_orgs > 0 }
+		ordered_in_list = {
+			variable = te_pa_ma_rows
+			order_by = te_pa_ov_row_mil_order
+			position = 0
+			check_range_bounds = no
+			add = te_pa_ov_row_mil_order
+		}
+	}
+}
+
 # The dues hover's figure (te_pa_ma_inc_dues_tt): a year's dues at a tenth's support, as a share of the country's GDP.
 te_pa_ma_dues_share_tenth = {
 	value = te_pa_ma_dues_share

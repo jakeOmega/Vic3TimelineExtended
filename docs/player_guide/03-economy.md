@@ -751,7 +751,10 @@ at the right.
 
 The overview counts your firms, how many are prospering and failing, the firm
 with the most Market Power and its Market Power, and the goal most of your
-firms pursue, and totals the research your firms funded over the last year. While one of your firms has a petition under way, the petition
+firms pursue, and totals the research your firms funded over the last year.
+While you have movements with a record of their own, a line counts your
+organizations and gives the furthest stage any has reached and the highest
+militancy among them; a last line counts any other actors. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it come What Our Firms Want,
 while a firm wants something, the Year in Brief, and Standing Orders, which holds

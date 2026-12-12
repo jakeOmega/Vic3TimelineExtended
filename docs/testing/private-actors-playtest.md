@@ -6739,3 +6739,12 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1286. **An organization's card.** The same head; stage, militancy, support and Grievance; "Aim:" with its concept
       link; its holdings as chips with their strength. A bare movement shows its condition and dues in the strip.
 1287. **National Info.** Another country's cards draw with every hover and no line that speaks as "we".
+
+### The tab redesign, PR 4: the overview for every actor (items 1288 to 1290; 2026-12-12)
+
+1288. **Organizations.** With an organization founded, the overview's line reads "Organizations: N, the furthest
+      <stage>, Militancy up to M", the stage in its row's color, matching the highest stage and militancy in the
+      Movements rows; it is absent in a country with none.
+1289. **No firm yet.** A country with movements but no firm shows the movement line under the "no firm" note.
+1290. **Other actors.** The debug container host's line counts its actors; National Info shows both lines with
+      their hovers.
