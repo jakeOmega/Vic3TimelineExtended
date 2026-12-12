@@ -130,6 +130,8 @@ te_pa_orgv_do_expropriate = {
 				value = local_var:te_pa_orgv_take
 				multiply = -1
 			}
+			# the amount, for the notice's text (te_pa_org_note_amt_sv)
+			set_variable = { name = te_pa_org_note_amt value = local_var:te_pa_orgv_take }
 		}
 		te_pa_income = { AMOUNT = local_var:te_pa_orgv_take SRC = other }
 		set_variable = { name = te_pa_spent value = 1 }
