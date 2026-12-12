@@ -1144,7 +1144,7 @@ te_demog_rates_clear = {
 # THIS = a state, in te_demog_flows straight after the residual (te_dg_mig, after Internal Resettlement's known moves):
 # an armed state's verdict, then a candidate baseline from the window just measured.
 te_demog_rbm_selfcheck_flows = {
-	# the console's replay (te_debug_demog_replay) runs te_demog_flows with no walk: nothing to read, so nothing here
+	# the console's replay (te_debug_demog.1 option a) runs te_demog_flows with no walk: nothing to read, so nothing here
 	if = {
 		limit = { has_local_variable = te_dg_w_ed0 }
 		if = {

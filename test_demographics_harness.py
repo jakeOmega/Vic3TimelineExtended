@@ -25,9 +25,9 @@ import demographics_save_inputs as S  # noqa: E402
 
 SLICE = ROOT / "test_fixtures" / "demographics" / "gb_1836_slice.v3"
 ANCHORS = ROOT / "test_fixtures" / "demographics" / "history_anchors.csv"
-CONSOLE = ROOT / "common" / "scripted_effects" / "te_debug_demog_effects.txt"
+CONSOLE_EVENTS = ROOT / "events" / "te_debug_demog_events.txt"
 GENERATED_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_generated_effects.txt"
-LOG_PREFIX = "[12:00:00][jomini_effect_impl.cpp:454]: common/scripted_effects/te_debug_demog_effects.txt:66: "
+LOG_PREFIX = "[12:00:00][jomini_effect_impl.cpp:454]: events/te_debug_demog_events.txt:158: "
 # one in-game step's replay lines: the head, then each ten slots' before and after lines (the ring's years / 10 each)
 REPLAY_LINES = 1 + 2 * P.RING_YEARS // 10
 
@@ -780,6 +780,14 @@ def _debug_logs(path, effect):
     return re.findall(r'debug_log = "([^"]*)"', text[m.end():i])
 
 
+def _option_debug_logs(path, option):
+    """The debug_log strings of an event option (the one named `option`), in order."""
+    text = Path(path).read_text(encoding="utf-8-sig")
+    at = text.index(f"\t\tname = {option}\n")
+    start = text.rindex("\n\toption = {", 0, at)
+    return re.findall(r'debug_log = "([^"]*)"', text[start:text.index("\n\t}\n", at)])
+
+
 def _render(template, resolve):
     """The line the game writes: each [..] template replaced by what resolve(inside) returns."""
     return re.sub(r"\[([^\]]*)\]", lambda m: resolve(m.group(1)), template)
@@ -793,13 +801,13 @@ def _game_number(x, places):
 class TestConsoleReplayLines(unittest.TestCase):
     """te_debug_demog.1 option a's lines, rendered from the script's own debug_log templates with a
     model step's numbers (as the game would print them), must parse, check and replay: a field
-    renamed or dropped in te_debug_demog_effects.txt, or in the generated ring lines, fails here."""
+    renamed or dropped in te_debug_demog_events.txt, or in the generated ring lines, fails here."""
 
     step = TestHarness._step
 
     @staticmethod
     def _heads():
-        heads = _debug_logs(CONSOLE, "te_debug_demog_replay")
+        heads = _option_debug_logs(CONSOLE_EVENTS, "te_debug_demog.1.a")
         assert len(heads) == 2, heads
         negative = [h for h in heads if " mig=-[" in h]
         other = [h for h in heads if " mig=[" in h]
