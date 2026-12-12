@@ -136,3 +136,8 @@ te_pa_ce_invest_fade_level = {
 	multiply = 100
 	divide = colonial_programme_max_level
 }
+
+# Colonial step 3a, the neocolonial exit (te_pa_ce_exit): the strength a holding kept as a concession starts at, where
+# a concession opened abroad starts at te_pa_cn_start (10). The property was the firm's already, so it starts at
+# three times that, below the ceiling a basis gives (40, plus the investment treaty's term under Neocolonialism).
+te_pa_ce_exit_str = 30

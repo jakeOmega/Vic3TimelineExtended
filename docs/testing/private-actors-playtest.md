@@ -6457,3 +6457,15 @@ guess.
       firm based at home appears in neither.
 1199. **An old save.** Load a save from before this change with a law petition or pledge running: it keeps its law
       (the numbering only appended laws 57 to 62), and the ledger names the same law.
+
+### The colonial hooks, step 3a: the neocolonial exit (items 1200 to 1202; 2026-12-12)
+
+1200. **A release under Neocolonialism.** With Private Actors on, as an empire under Neocolonialism with a firm
+      headquartered in a colony, release that colony from the Colonial Empire panel. The new country signs a
+      neocolonial treaty with you (investment rights and trade privileges, 25 years); your ledger and the new
+      country's read "keeps its property in <state> as a concession when the colony goes free", and the Abroad
+      section shows the concession at strength 30 with basis Investment rights.
+1201. **Without Neocolonialism.** The same release under Colonial Exploitation: the concession opens with no basis
+      (no treaty is signed) and wears down over the following years; the firm's home holding ends at its next quarter.
+1202. **A war of independence lost.** Lose a war of independence: no concession opens and no treaty is signed.
+
