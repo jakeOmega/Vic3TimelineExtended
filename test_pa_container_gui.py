@@ -35,7 +35,7 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
          "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings",
-         "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_why",
+         "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_grants", "te_pa_ca_page_crim_why",
          "te_pa_ca_page_crim_states", "te_pa_ca_page_crim_ring", "te_pa_ca_page_crim_holdings",
          "te_pa_ca_page_crim_actions"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
@@ -217,10 +217,11 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn("te_pa_r_fv_rest", read)
         # no grants card, the firm's or the movement's, and no grant tile (the open button's clearing of the picker's
         # flag, te_pa_pv_pick, as the firm's and the movement's do, draws nothing), but a Regional Bloc's card and its
-        # kind's grid (slice c3a)
+        # kind's grid (slice c3a), and a Criminal Network's (step 4a)
         drawn = set(re.findall(r"\b(te_pa_\w+) = \{", self.ca_bare))
         self.assertEqual({d for d in drawn if "grant" in d or d.startswith("te_pa_pv_")},
-                         {"te_pa_ca_page_rb_grants", "te_pa_pv_grid_bloc"})
+                         {"te_pa_ca_page_rb_grants", "te_pa_pv_grid_bloc", "te_pa_ca_page_crim_grants",
+                          "te_pa_pv_grid_crim"})
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_fv_rest')", gui_type("te_pa_ca_page_currencies"))
         self.assertNotIn("te_pa_favor_rest", gui_type("te_pa_ca_page_currencies"))
 
@@ -238,10 +239,10 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"), 1)
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS_LINE} )"), 1)
         # a firm's and a movement's key are their vanilla names: no other kind's key carries the prefix, but the grant
-        # picker's mount of a bloc's popup (slice c3a), which reads it in the one form
+        # picker's mounts of a bloc's popup (slice c3a) and a Criminal Network's (step 4a), which read it in the one form
         rest = _no_comments(pa_gui()).replace(self.ca_bare, "").replace(mount, "")
         popup = f"visible = \"[GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )]\""
-        self.assertEqual(rest.count(popup), 1)
+        self.assertEqual(rest.count(popup), 2)
         self.assertNotIn("'te_pa_ca:'", rest.replace(popup, ""))
 
     def test_the_page_is_read_only(self):

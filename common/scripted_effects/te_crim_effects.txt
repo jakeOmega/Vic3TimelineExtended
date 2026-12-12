@@ -492,6 +492,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_turf TO = te_pa_r_crim_ht_turf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_armed TO = te_pa_r_crim_ht_armed }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_low TO = te_pa_r_crim_ht_low }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ht_pv TO = te_pa_r_crim_ht_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_aim TO = te_pa_r_crim_aim }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_as1 TO = te_pa_r_crim_as1 }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_as2 TO = te_pa_r_crim_as2 }
@@ -505,6 +506,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_base TO = te_pa_r_ct_crk_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_opp TO = te_pa_r_ct_crk_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_enf TO = te_pa_r_ct_crk_enf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_pv TO = te_pa_r_ct_crk_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl TO = te_pa_r_cpl }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_ceil TO = te_pa_r_cpl_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_dy TO = te_pa_r_cpl_dy }
@@ -512,6 +514,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_base TO = te_pa_r_ct_cpl_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_opp TO = te_pa_r_ct_cpl_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_enf TO = te_pa_r_ct_cpl_enf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_pv TO = te_pa_r_ct_cpl_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen TO = te_pa_r_cen }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_ceil TO = te_pa_r_cen_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_dy TO = te_pa_r_cen_dy }
@@ -528,6 +531,7 @@ te_crim_ca_row_copy = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_base TO = te_pa_r_ct_cbo_base }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_law TO = te_pa_r_ct_cbo_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_enf TO = te_pa_r_ct_cbo_enf }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_pv TO = te_pa_r_ct_cbo_pv }
 	}
 	else = {
 		te_pa_drop = { VAR = te_pa_r_cbo }
@@ -537,6 +541,7 @@ te_crim_ca_row_copy = {
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_base }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_law }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_enf }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_pv }
 	}
 	# step 3a: Exposure and its terms, the search, the Task Force and the actions' waits and strength
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex TO = te_pa_r_crim_ex }
@@ -547,6 +552,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_heat TO = te_pa_r_crim_ex_heat }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_cbo TO = te_pa_r_crim_ex_cbo }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_conn TO = te_pa_r_crim_ex_conn }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_pv TO = te_pa_r_crim_ex_pv }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_prog TO = te_pa_r_crim_ex_prog }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_cbo_known TO = te_pa_r_crim_cbo_known }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_tf_lf TO = te_pa_r_crim_tf_left }
@@ -635,10 +641,14 @@ te_crim_self_checks = {
 # Container actor scope, a network, te_pa_ca_turn's mark (scope:te_pa_home its country): Heat moves toward its target,
 # then the stage ladder reads capacity and Heat, then the aim.
 te_crim_turn = {
+	# step 4a: a privilege whose law is gone lapses first, so nothing below reads it
+	te_crim_pv_lapse_all = yes
 	te_crim_heat_write = yes
 	te_crim_exposure_write = yes
 	te_crim_stage_check = yes
 	te_crim_aim_pick = yes
+	# step 4a: its privileges' year (Leniency's Standing, a Deniable Asset's Connections) and the covert rolls
+	te_crim_pv_turn = yes
 	te_crim_verb = yes
 	te_crim_declared = yes
 }
@@ -651,6 +661,7 @@ te_crim_heat_write = {
 	set_variable = { name = te_crim_ht_turf value = te_crim_ht_turf_value }
 	set_variable = { name = te_crim_ht_armed value = te_crim_ht_armed_value }
 	set_variable = { name = te_crim_ht_low value = te_crim_ht_low_value }
+	set_variable = { name = te_crim_ht_pv value = te_crim_ht_pv_value }
 	set_variable = { name = te_crim_ht_target value = te_crim_heat_target }
 	set_variable = { name = te_crim_heat value = te_crim_heat_next }
 }
@@ -818,11 +829,13 @@ te_pa_ct_terms_crk = {
 	te_pa_ct_do_$DO$ = { H = crk T = base }
 	te_pa_ct_do_$DO$ = { H = crk T = opp }
 	te_pa_ct_do_$DO$ = { H = crk T = enf }
+	te_pa_ct_do_$DO$ = { H = crk T = pv }
 }
 te_pa_ct_terms_cpl = {
 	te_pa_ct_do_$DO$ = { H = cpl T = base }
 	te_pa_ct_do_$DO$ = { H = cpl T = opp }
 	te_pa_ct_do_$DO$ = { H = cpl T = enf }
+	te_pa_ct_do_$DO$ = { H = cpl T = pv }
 }
 te_pa_ct_terms_cen = {
 	te_pa_ct_do_$DO$ = { H = cen T = base }
@@ -833,6 +846,7 @@ te_pa_ct_terms_cbo = {
 	te_pa_ct_do_$DO$ = { H = cbo T = base }
 	te_pa_ct_do_$DO$ = { H = cbo T = law }
 	te_pa_ct_do_$DO$ = { H = cbo T = enf }
+	te_pa_ct_do_$DO$ = { H = cbo T = pv }
 }
 
 # ---------------------------------------------------------------------------
@@ -849,6 +863,7 @@ te_crim_state_pulse = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_turf }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_smuggling }
 	te_pa_drop = { VAR = te_crim_rk_m }
+	te_pa_drop = { VAR = te_crim_tx_m }
 	te_pa_drop = { VAR = te_crim_tf_m }
 	te_pa_drop = { VAR = te_crim_pl_m }
 	te_pa_drop = { VAR = te_crim_seat_m }
@@ -859,6 +874,8 @@ te_crim_state_pulse = {
 			has_variable = te_crim_in
 		}
 		set_variable = { name = te_crim_rk_m value = te_crim_st_rk_m }
+		# step 4a: the tax loss, less under Tolerated Vice Districts (te_crim_st_tax_m)
+		set_variable = { name = te_crim_tx_m value = te_crim_st_tax_m }
 		set_variable = { name = te_crim_tf_m value = te_crim_st_turf_m }
 		set_variable = { name = te_crim_pl_m value = te_crim_st_pl_m }
 		# step 3c: the Map Room's marks (its Illicit Activity map reads the state's own fields): its network's seat, and
@@ -874,8 +891,8 @@ te_crim_state_pulse = {
 		}
 		clear_saved_scope = te_crim_ps_st
 		if = {
-			limit = { var:te_crim_rk_m > te_crim_mod_min }
-			add_modifier = { name = te_crim_racket multiplier = var:te_crim_rk_m }
+			limit = { var:te_crim_tx_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_racket multiplier = var:te_crim_tx_m }
 		}
 		if = {
 			limit = { var:te_crim_tf_m > te_crim_mod_min }
@@ -901,12 +918,17 @@ te_crim_mods_refresh = {
 			add_modifier = { name = te_crim_leakage multiplier = var:te_crim_lk_m }
 		}
 	}
+	# step 4a: its privileges' country modifiers
+	te_crim_pv_mods_refresh = yes
 }
 
 # Country scope, te_pa_teardown: the country modifier (the states' go at their own pulse with the rule off).
 te_crim_teardown = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
 	te_pa_drop = { VAR = te_crim_lk_m }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
+	te_pa_drop = { VAR = te_crim_mch_m }
 }
 
 # ---------------------------------------------------------------------------
@@ -927,6 +949,7 @@ te_crim_exposure_write = {
 	set_variable = { name = te_crim_ex_heat value = te_crim_ex_heat_value }
 	set_variable = { name = te_crim_ex_cbo value = te_crim_ex_cbo_value }
 	set_variable = { name = te_crim_ex_conn value = te_crim_ex_conn_value }
+	set_variable = { name = te_crim_ex_pv value = te_crim_ex_pv_value }
 	set_variable = { name = te_crim_ex value = te_crim_exposure_value }
 	if = {
 		limit = { te_pa_v_cbo > 0 }
@@ -1125,6 +1148,11 @@ te_crim_ai_quarter = {
 			}
 			te_crim_sa_pros = yes
 		}
+		# step 4a: a government too weak to fight a hot, organized network buys a truce instead (te_crim_pv_ai_truce_fits)
+		else_if = {
+			limit = { te_crim_pv_ai_truce_fits = yes }
+			te_crim_pv_ai_grant = { ID = trc VAR = te_pa_pv_trc VERB = 884 }
+		}
 		else_if = {
 			limit = {
 				te_crim_v_heat >= te_crim_ai_heat
@@ -1139,6 +1167,12 @@ te_crim_ai_quarter = {
 				scope:te_pa_home = { authority > te_crim_ai_auth }
 			}
 			te_crim_sa_tf = yes
+		}
+		# step 4a: informants against its country's armed organizations
+		else_if = {
+			limit = { te_crim_pv_ai_inf_fits = yes }
+			te_crim_pv_ai_grant = { ID = inf VAR = te_pa_pv_inf VERB = 886 }
+			te_crim_pv_inf_made = yes
 		}
 	}
 }
@@ -1295,4 +1329,179 @@ te_crim_ev_fire = {
 			trigger_event = { id = te_crim.$N$ days = 1 }
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Step 4a: its privileges (private_actors_config.PV_GRANTS kind "crim"; te_crim_pv_values.txt; the buttons in
+# te_crim_sguis.txt). A grant held is its variable on the network, te_pa_pv_<id>, the month it began (CA_MONTH_STAMPS);
+# the chassis's generated dispatch (te_pa_gen_pv_*) reads its Entrenchment, upkeep and revocation cost, and the
+# country's refresh (te_pa_pv_refresh) charges the upkeep. What each does is read where it acts: Heat's and Exposure's
+# privilege terms, the holdings' ceilings, its income, its states' modifiers (te_crim_state_pulse), the country's
+# (te_crim_pv_mods_refresh) and the organizations' chance of exposure (te_pa_osa_expose_crim_inf_term). Each is covert
+# (te_crim_pv_covert_law): a yearly roll exposes it as a scandal.
+# Ledger: 884 + i granted, 892 + i revoked, 900 + i exposed, i by trc, cor, inf, mch, vic, len, mus, dna; 908 a Deniable
+# Asset lapses with the Ministry, 909 Hired Muscle lapses below the Organized stage.
+# ---------------------------------------------------------------------------
+
+# Country scope (scope:te_pa_row the network's row; a scripted GUI's click): grant privilege ID (its variable VAR, its
+# line VERB).
+te_crim_pv_cmd_grant = {
+	te_crim_act_save = yes
+	scope:te_crim_act = {
+		custom_tooltip = {
+			text = te_crim_pv_$ID$_set_tt
+			te_crim_pv_grant_set = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Network scope (scope:te_pa_home its country): a privilege made. Its stamp this month, covert again, the Favor it pays
+# once in ten years (te_pa_pv_grant_pay), its line and its row.
+te_crim_pv_grant_set = {
+	set_variable = { name = $VAR$ value = te_history_month_index }
+	te_pa_drop = { VAR = te_pa_pv_$ID$_out }
+	te_pa_pv_grant_pay = { VAR = $VAR$ ID = $ID$ }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_row_sync = yes
+}
+
+# Network scope (scope:te_pa_home its country): an Informant Network made. Each organization of the country with an
+# armed wing or a network of cells, the ones its people inform on, gains te_crim_pv_inf_griev Grievance.
+te_crim_pv_inf_made = {
+	scope:te_pa_home = {
+		every_political_movement = {
+			limit = {
+				te_pa_is_ma = yes
+				OR = {
+					te_pa_v_arm > 0
+					te_pa_v_cell > 0
+				}
+			}
+			te_pa_pv_griev_add = { BY = te_crim_pv_inf_griev }
+		}
+	}
+}
+
+# Country scope (scope:te_pa_row the network's row): revoke privilege ID, at its revocation cost read while it still
+# stands (§ 5.5: Grievance and Favor, each its base x te_pa_gen_pv_rv_mult_<ID>; a network has no group of its own to
+# lose the approval of), then its end with a line of its own.
+te_crim_pv_cmd_revoke = {
+	te_crim_act_save = yes
+	scope:te_crim_act = {
+		custom_tooltip = {
+			text = te_crim_pv_revoke_cost_tt
+			te_pa_pv_griev_add = { BY = te_pa_gen_pv_rvg_$ID$ }
+			te_pa_favor_set = { BY = te_pa_gen_pv_rvf_$ID$ WHY = lost }
+		}
+		hidden_effect = { te_crim_pv_end = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ } }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Network scope: a privilege ends at no further cost. Its stamp, whether it was exposed, its line, its row.
+te_crim_pv_end = {
+	te_pa_drop = { VAR = $VAR$ }
+	te_pa_drop = { VAR = te_pa_pv_$ID$_out }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_row_sync = yes
+}
+
+# Network scope, at its turn (scope:te_pa_home its country): a Deniable Asset lapses once the Ministry of Intelligence
+# is gone (908), Hired Muscle once the network falls below the Organized stage (909). Their upkeep goes at the
+# country's monthly refresh.
+te_crim_pv_lapse_all = {
+	if = {
+		limit = {
+			has_variable = te_pa_pv_dna
+			scope:te_pa_home = { te_crim_pv_dna_law = no }
+		}
+		te_crim_pv_end = { ID = dna VAR = te_pa_pv_dna VERB = 908 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_pv_mus
+			te_crim_v_stage < 2
+		}
+		te_crim_pv_end = { ID = mus VAR = te_pa_pv_mus VERB = 909 }
+	}
+}
+
+# Network scope, at its turn (scope:te_pa_home its country): Leniency costs it Standing, a Deniable Asset brings it
+# Connections; then each covert privilege rolls for exposure.
+te_crim_pv_turn = {
+	if = {
+		limit = { has_variable = te_pa_pv_len }
+		te_pa_stand_set = { TO = te_crim_pv_len_stand_after }
+	}
+	if = {
+		limit = { has_variable = te_pa_pv_dna }
+		te_pa_conn_set = { TO = te_crim_pv_dna_conn_after WHY = in }
+	}
+	te_crim_pv_cov_roll = { ID = trc VERB = 900 LEN = full }
+	te_crim_pv_cov_roll = { ID = cor VERB = 901 LEN = full }
+	te_crim_pv_cov_roll = { ID = inf VERB = 902 LEN = half }
+	te_crim_pv_cov_roll = { ID = mch VERB = 903 LEN = full }
+	te_crim_pv_cov_roll = { ID = vic VERB = 904 LEN = full }
+	te_crim_pv_cov_roll = { ID = len VERB = 905 LEN = full }
+	te_crim_pv_cov_roll = { ID = mus VERB = 906 LEN = full }
+	te_crim_pv_cov_roll = { ID = dna VERB = 907 LEN = full }
+}
+
+# Network scope: while privilege ID is covert (held, not yet exposed), a roll at te_crim_pv_expose_chance. Exposed: it
+# stays, known (te_pa_pv_<ID>_out: no more rolls), and the country takes the frame's scandal (te_pa_pv_scandal, applied
+# at the month by te_pa_pv_scandal_refresh) until te_crim_pv_scandal_until_<LEN> (an Informant Network's half as long).
+te_crim_pv_cov_roll = {
+	if = {
+		limit = { te_pa_gen_pv_cov_$ID$ > 0 }
+		random = {
+			chance = te_crim_pv_expose_chance
+			set_variable = { name = te_pa_pv_$ID$_out value = 1 }
+			save_scope_value_as = { name = te_crim_pv_until value = te_crim_pv_scandal_until_$LEN$ }
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_pv_scandal_until value = scope:te_crim_pv_until }
+			}
+			te_pa_ledger_firm = { VERB = $VERB$ }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Country scope (te_crim_mods_refresh, monthly): its network's privileges on the country, each removed first. A
+# Political Machine Deal's legitimacy by its Connections (x te_crim_pv_mch_m), Hired Muscle's cut to the unions.
+te_crim_pv_mods_refresh = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
+	te_pa_drop = { VAR = te_crim_mch_m }
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mch } }
+		set_variable = { name = te_crim_mch_m value = te_crim_pv_mch_m }
+		if = {
+			limit = { var:te_crim_mch_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_pv_mch multiplier = var:te_crim_mch_m }
+		}
+	}
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mus } }
+		add_modifier = { name = te_crim_pv_mus }
+	}
+}
+
+# Network scope, an AI government's quarter (te_crim_ai_quarter; scope:te_pa_home its country): privilege ID granted,
+# and the month noted, so it grants the network nothing more for te_crim_ai_pv_years.
+te_crim_pv_ai_grant = {
+	te_crim_pv_grant_set = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
+	set_variable = { name = te_pa_crim_pvai_m value = te_history_month_index }
+}
+
+# Network scope, te_pa_ca_resume (scope:te_pa_home its country, te_pa_off_gap set): its own waits move on by the months
+# the rule was off, so a task force keeps its term and an action its wait (steps 3a and 3b): the task force's month,
+# Prosecute's, Raid's and the Purge's, Intimidate's and Assassinate's.
+te_crim_resume = {
+	te_pa_month_shift = { VAR = te_crim_tf_m }
+	te_pa_month_shift = { VAR = te_crim_pros_m }
+	te_pa_month_shift = { VAR = te_crim_raid_m }
+	te_pa_month_shift = { VAR = te_crim_purge_m }
+	te_pa_month_shift = { VAR = te_crim_intim_m }
+	te_pa_month_shift = { VAR = te_crim_assn_m }
 }

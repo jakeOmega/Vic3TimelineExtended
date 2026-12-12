@@ -5291,6 +5291,110 @@
   "883": [
    "declared",
    "murders a judge"
+  ],
+  "884": [
+   "state",
+   "is granted an Informal Truce by its government"
+  ],
+  "885": [
+   "state",
+   "is granted a Protected Smuggling Corridor by its government"
+  ],
+  "886": [
+   "state",
+   "is granted an Informant Network by its government"
+  ],
+  "887": [
+   "state",
+   "is granted a Political Machine Deal by its government"
+  ],
+  "888": [
+   "state",
+   "is granted Tolerated Vice Districts by its government"
+  ],
+  "889": [
+   "state",
+   "is granted Leniency for Cooperation by its government"
+  ],
+  "890": [
+   "state",
+   "is granted Hired Muscle by its government"
+  ],
+  "891": [
+   "state",
+   "is granted a Deniable Asset deal by its government"
+  ],
+  "892": [
+   "state",
+   "loses an Informal Truce: its government revoked it"
+  ],
+  "893": [
+   "state",
+   "loses a Protected Smuggling Corridor: its government revoked it"
+  ],
+  "894": [
+   "state",
+   "loses an Informant Network: its government revoked it"
+  ],
+  "895": [
+   "state",
+   "loses a Political Machine Deal: its government revoked it"
+  ],
+  "896": [
+   "state",
+   "loses Tolerated Vice Districts: its government revoked it"
+  ],
+  "897": [
+   "state",
+   "loses Leniency for Cooperation: its government revoked it"
+  ],
+  "898": [
+   "state",
+   "loses Hired Muscle: its government revoked it"
+  ],
+  "899": [
+   "state",
+   "loses a Deniable Asset deal: its government revoked it"
+  ],
+  "900": [
+   "outcome",
+   "is exposed in a scandal over an Informal Truce"
+  ],
+  "901": [
+   "outcome",
+   "is exposed in a scandal over a Protected Smuggling Corridor"
+  ],
+  "902": [
+   "outcome",
+   "is exposed in a scandal over an Informant Network"
+  ],
+  "903": [
+   "outcome",
+   "is exposed in a scandal over a Political Machine Deal"
+  ],
+  "904": [
+   "outcome",
+   "is exposed in a scandal over Tolerated Vice Districts"
+  ],
+  "905": [
+   "outcome",
+   "is exposed in a scandal over Leniency for Cooperation"
+  ],
+  "906": [
+   "outcome",
+   "is exposed in a scandal over Hired Muscle"
+  ],
+  "907": [
+   "outcome",
+   "is exposed in a scandal over a Deniable Asset deal"
+  ],
+  "908": [
+   "outcome",
+   "loses its Deniable Asset deal with the Ministry of Intelligence"
+  ],
+  "909": [
+   "outcome",
+   "loses its Hired Muscle contract below the Organized stage"
   ]
  }
 }
