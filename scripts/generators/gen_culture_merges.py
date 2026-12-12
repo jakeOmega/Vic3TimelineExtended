@@ -58,9 +58,10 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   included (they too need their parts held and accepted). Per merge ``<m>``:
   ``te_cmg_<m>_is_candidate``, ``_core_ok``, ``_census_wanted`` (triggers);
   ``te_cmg_<m>_<c>_available``, ``_measured``, ``_years_met`` (tiers 2 and 3),
-  ``_switched_in`` and ``_can_join`` per slot culture; ``te_cmg_census_<m>_country`` (effects),
-  ``te_cmg_<m>_result_sol`` (merges with optional parts), plus the global ``te_cmg_census_all`` and
-  ``te_cmg_census``, the census every merge shares, called with ``MERGE`` (``census_call``).
+  ``_switched_in`` and ``_can_join`` per slot culture; ``te_cmg_census_<m>_country`` (effects; for a merge with
+  optional parts it walks the result's standard of living where it needs it, ``result_sol_text``), plus the global
+  ``te_cmg_census_all`` and ``te_cmg_census``, the census every merge shares, called with ``MERGE``
+  (``census_call``).
   A part that has switched is skipped by the census and counts as met in
   ``core_ok``; a part that has joined is walked with its merge's result.
   The hand-written helpers they call are in
@@ -73,12 +74,16 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   ``te_cmg_<m>_bar`` per merge, the progress values the bar shows, and the entry's loc
   (``entry_loc``) in the generated loc file above. The triggers and effects above gain
   ``te_cmg_<m>_can_start`` (each condition its own custom_tooltip), ``_is_starter``,
-  ``_has_other_starter``, ``_starter_gone``, ``_all_switched``, ``te_cmg_<m>_join_ready``, ``_settle`` (a merge with a
-  core wait; the others share ``te_cmg_settle``: ``settle_call``), the start button's effect (``te_cmg_start``,
+  ``_has_other_starter``, ``_starter_gone``, ``_all_switched``, ``te_cmg_<m>_join_ready``, the census's tail (a merge
+  with a core wait has its own, written in place at the end of its census; the others share ``te_cmg_settle``:
+  ``settle_call``, ``settle_text``), the start button's effect (``te_cmg_start``,
   ``_switchable``, ``_gated`` or ``_switchable_gated``, shared and called with ``MERGE`` and ``RESULT``:
   ``start_call``) and ``te_cmg_release_lost_starters``. (The effects alike but for the merge are shared since
   2026-11-30, when the game was found to stop loading once vanilla and the mods define about 8,190 scripted
-  effects.)
+  effects. For the same reason, since 2026-12-11 what one call of this generator's would run as an effect of its
+  own, a merge's result walk, its own settle, its tell and a result's parts in the homeland tie-in, is written in
+  place at that call, under the comment it had: a scripted-effect call expands its body in place, so the script is
+  the same.)
 * The same two files carry the running merge (Task 6). Triggers: ``te_cmg_<m>_core_switched`` (no joined core
   part is left unswitched, and one has switched: the merge is then complete), and over every culture that can
   switch into a result ``te_cmg_is_switched_part`` and ``te_cmg_switched_part_kept`` (a switched part's homeland
@@ -93,8 +98,8 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
   ``te_cmg_formed_country`` (the same on ``on_country_formed``, then the result back as a primary culture in a
   sphere country that had begun converting, where a part that joined is primary: R34) and
   ``te_cmg_remove_switched_part_homelands`` (the homeland of every part that switched into the culture whose
-  homeland was just removed, and down the chain through ``te_cmg_remove_parts_of_<culture>`` for a part that is
-  itself a result). Merges chain only after the lower one is finished (R33): another merge's result is available
+  homeland was just removed, and down the chain, written in place, the parts of a part that is itself a result:
+  ``remove_parts_text``). Merges chain only after the lower one is finished (R33): another merge's result is available
   only once that merge is complete with every joined part switched, or has no part joined, and a merge whose
   result has switched into a higher merge's (``te_cmg_<m>_result_switched``, the one place that test is written)
   joins, converts, measures and switches nothing more and is no candidate. A lower merge takes no new part once a
@@ -126,8 +131,9 @@ Outputs, all rewritten only when their content changes (UTF-8 BOM):
 * The notices (2026-11-14): who else is told of a merge's start, a culture's switch and its completion
   (``docs/systems/mod_systems/culture_merges.md`` § The Notices). The triggers file gains ``te_cmg_<m>_involves`` (a
   culture of the merge is a primary culture here, or a state here is a homeland of one: ``involving_cultures``); the
-  effects file ``te_cmg_<m>_tell``, which ``te_cmg_dominance_all`` runs at the end of a merge's pass when a culture
-  switched in it, and a ``te_cm_tell_start`` call at the end of each start effect. The loc file gains
+  effects file the merge's tell, which ``te_cmg_dominance_all`` holds at the end of a merge's pass and runs when a
+  culture switched in it (``tell_text``), and a ``te_cm_tell_start`` call at the end of each start effect. The loc
+  file gains
   ``te_cmg_<m>_core_names`` and ``te_cmg_<m>_core_switched``, and
   ``common/customizable_localization/te_culture_merges_generated_custom_loc.txt`` the culture-typed ``te_cm_core_names``
   and ``te_cm_core_switched`` that pick them by result (``render_custom_loc``), so one generic text names the cultures a
@@ -1494,7 +1500,8 @@ def _write_involves(out: "_Script", merge: cfg.Merge) -> None:
     out.line("# Country scope. Does the %s merge reach this country? One of its primary cultures is a culture of the merge (a" % key)
     out.line("# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a")
     out.line("# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,")
-    out.line("# te_cmg_%s_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries." % key)
+    out.line("# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for")
+    out.line("# human countries.")
     with out.block("te_cmg_%s_involves" % key):
         with out.block("OR"):
             for culture in involving_cultures(merge):
@@ -1581,12 +1588,31 @@ def start_call(merge: cfg.Merge, merges: tuple[cfg.Merge, ...]) -> str:
     return "%s = { MERGE = %s RESULT = %s }" % (start_effect(merge, merges), merge.key, merge.result)
 
 
-def settle_call(merge: cfg.Merge) -> str:
-    """The tail of a merge's census: te_cmg_settle, shared, or the merge's own where a core part waits on a vanilla
-    entry (te_cmg_<m>_settle, whose wait year names the entries)."""
+def settle_call(merge: cfg.Merge) -> str | None:
+    """The tail of a merge's census: the call of te_cmg_settle, shared, or None where a core part waits on a vanilla
+    entry, whose settle names the entries in its wait year and is written in place (``settle_text``)."""
     if core_waits(merge):
-        return "te_cmg_%s_settle = yes" % merge.key
+        return None
     return "te_cmg_settle = { MERGE = %s }" % merge.key
+
+
+def _write_settle_tail(out: "_Script", merge: cfg.Merge) -> None:
+    """The census's tail: the shared settle's call, or the merge's own settle written in place, under its note."""
+    call = settle_call(merge)
+    if call is not None:
+        out.line(call)
+        return
+    out.line("# Country scope: the tail of te_cmg_census_%s_country, run after the part gates are fresh." % merge.key)
+    for line in _SETTLE_NOTE:
+        out.line(line)
+    _write_settle(out, merge, core_waits(merge))
+
+
+def settle_text(merge: cfg.Merge) -> str:
+    """The census's tail as ``te_cmg_census_<m>_country`` ends in it (``_write_settle_tail``), unindented."""
+    out = _Script()
+    _write_settle_tail(out, merge)
+    return out.text()
 
 
 def census_call(merge: cfg.Merge) -> str:
@@ -1718,7 +1744,7 @@ def _write_shared_effects(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None
                 out.line("te_cmg_census_%s_country = yes" % m.key)
     out.line()
     out.line("# Country scope: the tail of te_cmg_census_<m>_country, run after the part gates are fresh, for a merge with no")
-    out.line("# core part waiting on a vanilla entry (one that waits has its own, te_cmg_<m>_settle).")
+    out.line("# core part waiting on a vanilla entry (one that waits has its own, written in place in its census).")
     for line in _SETTLE_NOTE[2:]:
         out.line(line.replace("# 2. The", "# 1. The").replace("# 3. Late", "# 2. Late"))
     with out.block("te_cmg_settle"):
@@ -1742,6 +1768,44 @@ def _write_shared_effects(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None
             _write_start(out, m, switch, gate)
 
 
+def _write_result_sol(out: "_Script", merge: cfg.Merge) -> None:
+    """The result's standard of living, the reference for an optional part (country scope: the candidate, or the
+    running merge's starter), written in place in the census where it is needed (until 2026-12-11 an effect of its
+    own, te_cmg_<m>_result_sol, which the census called once)."""
+    out.line("# Country scope: the candidate (or the running merge's starter). The %s result's average standard of" % merge.key)
+    out.line("# living, pop-weighted, over its pops in the sphere's part of the core parts' homeland states (a state")
+    out.line("# that is the homeland of several counts once). Sets te_cm_sg_ref, 0 when the result has no pops there.")
+    out.line("# The reference an optional part is held against once no core part has a figure left; run only then.")
+    out.line("save_temporary_scope_as = te_cm_starter")
+    out.line("set_local_variable = { name = te_cm_sg_rpops value = 0 }")
+    out.line("set_local_variable = { name = te_cm_sg_rsolw value = 0 }")
+    with out.block("every_country"):
+        out.line("limit = { te_cm_in_sphere = yes }")
+        with out.block("every_scope_state"):
+            with out.block("limit"):
+                with out.block("OR"):
+                    for culture in _core_cultures(merge):
+                        out.line("state_region = { is_homeland = cu:%s }" % culture)
+            with out.block("every_scope_pop"):
+                out.line("limit = { culture = cu:%s }" % merge.result)
+                out.line("change_local_variable = { name = te_cm_sg_rpops add = total_size }")
+                out.line("change_local_variable = { name = te_cm_sg_rsolw add = { value = standard_of_living multiply = total_size } }")
+    with out.block("if"):
+        out.line("limit = { local_var:te_cm_sg_rpops >= 1 }")
+        with out.block("set_local_variable"):
+            out.line("name = te_cm_sg_ref")
+            with out.block("value"):
+                out.line("value = local_var:te_cm_sg_rsolw")
+                out.line("divide = local_var:te_cm_sg_rpops")
+
+
+def result_sol_text(merge: cfg.Merge) -> str:
+    """The result walk as the census holds it (``_write_result_sol``), unindented."""
+    out = _Script()
+    _write_result_sol(out, merge)
+    return out.text()
+
+
 def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> str:
     """The per-merge census effects and te_cmg_census_all, after the effects the merges share."""
     merges = cfg.MERGES if merges is None else merges
@@ -1754,34 +1818,6 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
         optional = [c for part in merge.optional for c in part.cultures]
         out.line()
         out.line("# ---- %s ----" % key)
-        if optional:
-            out.line()
-            out.line("# Country scope: the candidate (or the running merge's starter). The %s result's average standard of" % key)
-            out.line("# living, pop-weighted, over its pops in the sphere's part of the core parts' homeland states (a state")
-            out.line("# that is the homeland of several counts once). Sets te_cm_sg_ref, 0 when the result has no pops there.")
-            out.line("# The reference an optional part is held against once no core part has a figure left; run only then.")
-            with out.block("te_cmg_%s_result_sol" % key):
-                out.line("save_temporary_scope_as = te_cm_starter")
-                out.line("set_local_variable = { name = te_cm_sg_rpops value = 0 }")
-                out.line("set_local_variable = { name = te_cm_sg_rsolw value = 0 }")
-                with out.block("every_country"):
-                    out.line("limit = { te_cm_in_sphere = yes }")
-                    with out.block("every_scope_state"):
-                        with out.block("limit"):
-                            with out.block("OR"):
-                                for culture in _core_cultures(merge):
-                                    out.line("state_region = { is_homeland = cu:%s }" % culture)
-                        with out.block("every_scope_pop"):
-                            out.line("limit = { culture = cu:%s }" % merge.result)
-                            out.line("change_local_variable = { name = te_cm_sg_rpops add = total_size }")
-                            out.line("change_local_variable = { name = te_cm_sg_rsolw add = { value = standard_of_living multiply = total_size } }")
-                with out.block("if"):
-                    out.line("limit = { local_var:te_cm_sg_rpops >= 1 }")
-                    with out.block("set_local_variable"):
-                        out.line("name = te_cm_sg_ref")
-                        with out.block("value"):
-                            out.line("value = local_var:te_cm_sg_rsolw")
-                            out.line("divide = local_var:te_cm_sg_rpops")
         out.line()
         out.line("# Country scope: one candidate (or the running merge's starter). Measures every part that hasn't")
         out.line("# switched, then the standard-of-living gap over the core parts, te_cm_sol_ok_%s, with hysteresis:" % key)
@@ -1872,21 +1908,13 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
                                 with out.block("AND"):
                                     out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
                                     out.line("var:te_cm_ok_%s_%s ?= 1" % (key, culture))
-                    out.line("te_cmg_%s_result_sol = yes" % key)
+                    _write_result_sol(out, merge)
             for culture in optional:
                 with out.block("if"):
                     out.line("limit = { NOT = { has_global_variable = te_cm_switched_%s } }" % culture)
                     out.line("te_cm_sol_gate_part = { MERGE = %s CULTURE = %s }" % (key, culture))
-            out.line(settle_call(merge))
+            _write_settle_tail(out, merge)
         _write_join_ready(out, merge, merges)
-        waits = core_waits(merge)
-        if waits:
-            out.line()
-            out.line("# Country scope: the tail of te_cmg_census_%s_country, run after the part gates are fresh." % key)
-            for line in _SETTLE_NOTE:
-                out.line(line)
-            with out.block("te_cmg_%s_settle" % key):
-                _write_settle(out, merge, waits)
 
     # ---- a running merge whose starter is gone ----
     out.line()
@@ -2002,6 +2030,67 @@ def _write_debug_dump(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None:
                     out.line("te_cm_debug_dump_part = { MERGE = %s CULTURE = %s SOL_OK = %s }" % (key, culture, gate))
 
 
+# The notices of a switch and of a completion, at the head of te_cmg_dominance_all.
+_TELL_NOTE = [
+    "# The tell, one per merge, at the end of the merge's pass when a culture switched in it (an effect of its own,",
+    "# te_cmg_<m>_tell, until 2026-12-11). Every human country but the starter (which has te_culture_merge.1 and its",
+    "# journal entry) is told, from the locals the pass set:",
+    "# - The merge completed in this pass (te_cm_tl_done): a country the merge reaches (te_cmg_<m>_involves) gets",
+    "#   te_culture_merge.4, naming one of its own cultures that switched in the same pass if one did (one event, not",
+    "#   two): a primary culture first, so the event says the result becomes one too, then one whose homeland it holds,",
+    "#   each in roster order; any other country a feed notice.",
+    "# - Otherwise: a country tied to a culture that switched (te_cm_tied_to: a primary culture, or a homeland it holds)",
+    "#   gets te_culture_merge.3 for each such culture. A country the switch doesn't touch hears nothing.",
+    "# The branches of each event's text are decided here, as saved scopes (te_cm_ev_note_part), not when it is read: the",
+    "# monthly upkeep can take the switched culture off the primary cultures before the player opens the event.",
+]
+
+
+def _write_tell(out: "_Script", merge: cfg.Merge) -> None:
+    """The merge's tell (any scope), written in place at the end of its pass in te_cmg_dominance_all: ``_TELL_NOTE``."""
+    key = merge.key
+    told = _joinable_slot_cultures(merge)
+    out.line("# The %s merge's tell: the other human countries hear what this pass switched or completed." % key)
+    out.line("global_var:te_cm_starter_%s = { save_scope_as = te_cm_ev_starter }" % key)
+    out.line("cu:%s = { save_scope_as = te_cm_ev_result }" % merge.result)
+    with out.block("every_country"):
+        with out.block("limit"):
+            out.line("is_ai = no")
+            out.line("NOT = { this = scope:te_cm_ev_starter }")
+        with out.block("if"):
+            out.line("limit = { local_var:te_cm_tl_done = 1 }")
+            with out.block("if"):
+                out.line("limit = { te_cmg_%s_involves = yes }" % key)
+                out.line("te_cm_ev_clear_part = yes")
+                # A switched primary culture first: a homeland held only would hide that the result becomes
+                # a primary culture here too. Then any switched culture tied to the country.
+                picks = ([(c, "country_has_primary_culture = cu:%s" % c) for c in told]
+                         + [(c, "te_cm_tied_to = { CULTURE = %s }" % c) for c in told])
+                for index, (culture, test) in enumerate(picks):
+                    with out.block("if" if index == 0 else "else_if"):
+                        with out.block("limit"):
+                            out.line("local_var:te_cm_tl_%s = 1" % culture)
+                            out.line(test)
+                        out.line("te_cm_ev_note_part = { CULTURE = %s }" % culture)
+                out.line("te_cm_tell_complete = yes")
+            with out.block("else"):
+                out.line("post_notification = te_cm_merge_complete_notice")
+        with out.block("else"):
+            for culture in told:
+                with out.block("if"):
+                    with out.block("limit"):
+                        out.line("local_var:te_cm_tl_%s = 1" % culture)
+                        out.line("te_cm_tied_to = { CULTURE = %s }" % culture)
+                    out.line("te_cm_tell_switch = { CULTURE = %s }" % culture)
+
+
+def tell_text(merge: cfg.Merge) -> str:
+    """The merge's tell as te_cmg_dominance_all holds it (``_write_tell``), unindented."""
+    out = _Script()
+    _write_tell(out, merge)
+    return out.text()
+
+
 def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.Merge, ...]) -> None:
     """The yearly conversion, the switch, the monthly upkeep of the primary cultures, the fervor copy and the homeland
     tie-in (plan Task 6): ``te_cmg_yearly_country``, ``te_cmg_dominance_all``, ``te_cmg_monthly_country``,
@@ -2072,8 +2161,11 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
     out.line("# merge whose starter is alive (a dead one's census wasn't taken) and whose own result has not switched into a higher")
     out.line("# merge's (R33). Debug targets call it on its own.")
     out.line("# The notices: te_cm_switch_part marks each culture that switches in a merge's pass (te_cm_tl_<c>, te_cm_tl_any) and a")
-    out.line("# completion (te_cm_tl_done), in locals reset at the start of the pass, and once the pass is over te_cmg_<m>_tell tells")
-    out.line("# the other human countries, so a pass that switches a country's culture and completes the merge sends it one event.")
+    out.line("# completion (te_cm_tl_done), in locals reset at the start of the pass, and once the pass is over the merge's tell (the")
+    out.line("# last block of its pass) tells the other human countries, so a pass that switches a country's culture and completes")
+    out.line("# the merge sends it one event.")
+    for line in _TELL_NOTE:
+        out.line(line)
     with out.block("te_cmg_dominance_all"):
         for merge in merges:
             key = merge.key
@@ -2096,57 +2188,7 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
                         out.line("te_cm_switch_part = { MERGE = %s CULTURE = %s RESULT = %s }" % (key, culture, merge.result))
                 with out.block("if"):
                     out.line("limit = { local_var:te_cm_tl_any = 1 }")
-                    out.line("te_cmg_%s_tell = yes" % key)
-
-    # ---- the notices of a switch and of a completion ----
-    out.line()
-    out.line("# Any scope, one per merge: te_cmg_dominance_all runs it at the end of the merge's pass when a culture switched in it.")
-    out.line("# Every human country but the starter (which has te_culture_merge.1 and its journal entry) is told, from the locals")
-    out.line("# the pass set:")
-    out.line("# - The merge completed in this pass (te_cm_tl_done): a country the merge reaches (te_cmg_<m>_involves) gets")
-    out.line("#   te_culture_merge.4, naming one of its own cultures that switched in the same pass if one did (one event, not")
-    out.line("#   two): a primary culture first, so the event says the result becomes one too, then one whose homeland it holds,")
-    out.line("#   each in roster order; any other country a feed notice.")
-    out.line("# - Otherwise: a country tied to a culture that switched (te_cm_tied_to: a primary culture, or a homeland it holds)")
-    out.line("#   gets te_culture_merge.3 for each such culture. A country the switch doesn't touch hears nothing.")
-    out.line("# The branches of each event's text are decided here, as saved scopes (te_cm_ev_note_part), not when it is read: the")
-    out.line("# monthly upkeep can take the switched culture off the primary cultures before the player opens the event.")
-    for merge in merges:
-        key = merge.key
-        told = _joinable_slot_cultures(merge)
-        out.line()
-        with out.block("te_cmg_%s_tell" % key):
-            out.line("global_var:te_cm_starter_%s = { save_scope_as = te_cm_ev_starter }" % key)
-            out.line("cu:%s = { save_scope_as = te_cm_ev_result }" % merge.result)
-            with out.block("every_country"):
-                with out.block("limit"):
-                    out.line("is_ai = no")
-                    out.line("NOT = { this = scope:te_cm_ev_starter }")
-                with out.block("if"):
-                    out.line("limit = { local_var:te_cm_tl_done = 1 }")
-                    with out.block("if"):
-                        out.line("limit = { te_cmg_%s_involves = yes }" % key)
-                        out.line("te_cm_ev_clear_part = yes")
-                        # A switched primary culture first: a homeland held only would hide that the result becomes
-                        # a primary culture here too. Then any switched culture tied to the country.
-                        picks = ([(c, "country_has_primary_culture = cu:%s" % c) for c in told]
-                                 + [(c, "te_cm_tied_to = { CULTURE = %s }" % c) for c in told])
-                        for index, (culture, test) in enumerate(picks):
-                            with out.block("if" if index == 0 else "else_if"):
-                                with out.block("limit"):
-                                    out.line("local_var:te_cm_tl_%s = 1" % culture)
-                                    out.line(test)
-                                out.line("te_cm_ev_note_part = { CULTURE = %s }" % culture)
-                        out.line("te_cm_tell_complete = yes")
-                    with out.block("else"):
-                        out.line("post_notification = te_cm_merge_complete_notice")
-                with out.block("else"):
-                    for culture in told:
-                        with out.block("if"):
-                            with out.block("limit"):
-                                out.line("local_var:te_cm_tl_%s = 1" % culture)
-                                out.line("te_cm_tied_to = { CULTURE = %s }" % culture)
-                            out.line("te_cm_tell_switch = { CULTURE = %s }" % culture)
+                    _write_tell(out, merge)
 
     # ---- the monthly upkeep ----
     out.line()
@@ -2237,7 +2279,8 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
     out.line("# State region scope. Dynamic Homeland Progress has just removed the homeland of scope:te_cm_removed_culture here")
     out.line("# (te_homeland_removal_monthly_effect): the homeland of every part that switched into that culture goes with it, so an old")
     out.line("# homeland never outlives its successor. It follows the chain: a part that is itself a result (cm_italian into cm_latin,")
-    out.line("# Corsican into cm_italian) takes the parts that switched into it with it, through te_cmg_remove_parts_of_<culture>.")
+    out.line("# Corsican into cm_italian) takes the parts that switched into it with it, written in place under its own branch")
+    out.line("# (an effect of its own, te_cmg_remove_parts_of_<culture>, until 2026-12-11).")
     out.line("# Not behind the rule: it is about map state.")
     with out.block("te_cmg_remove_switched_part_homelands"):
         for culture in cultures:
@@ -2247,22 +2290,32 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
                     out.line("is_homeland = cu:%s" % culture)
                 out.line("remove_homeland = cu:%s" % culture)
                 if culture in parts_of:
-                    out.line("te_cmg_remove_parts_of_%s = yes" % culture)
-    for result in parts_of:
-        if result not in cultures:
-            continue  # a result that is no part of another merge is never removed through the tie-in, so nothing calls this
-        out.line()
-        out.line("# State region scope. The homeland of %s has just been removed here: so is that of each part that switched into it," % result)
-        out.line("# and, down the chain, of the parts that switched into those.")
-        with out.block("te_cmg_remove_parts_of_%s" % result):
-            for part in parts_of[result]:
-                with out.block("if"):
-                    with out.block("limit"):
-                        out.line("global_var:te_cm_switched_%s ?= cu:%s" % (part, result))
-                        out.line("is_homeland = cu:%s" % part)
-                    out.line("remove_homeland = cu:%s" % part)
-                    if part in parts_of:
-                        out.line("te_cmg_remove_parts_of_%s = yes" % part)
+                    _write_remove_parts(out, culture, parts_of)
+
+
+def _write_remove_parts(out: "_Script", result: str, parts_of: dict[str, list[str]], chain: tuple[str, ...] = ()) -> None:
+    """The homeland of each part that switched into ``result``, removed where ``result``'s was just removed, and down the
+    chain those of the parts that switched into a part that is itself a result (state region scope)."""
+    if result in chain:
+        raise ValueError("the switches run in a circle: %s" % " > ".join(chain + (result,)))
+    out.line("# State region scope. The homeland of %s has just been removed here: so is that of each part that switched into it," % result)
+    out.line("# and, down the chain, of the parts that switched into those.")
+    for part in parts_of[result]:
+        with out.block("if"):
+            with out.block("limit"):
+                out.line("global_var:te_cm_switched_%s ?= cu:%s" % (part, result))
+                out.line("is_homeland = cu:%s" % part)
+            out.line("remove_homeland = cu:%s" % part)
+            if part in parts_of:
+                _write_remove_parts(out, part, parts_of, chain + (result,))
+
+
+def remove_parts_text(result: str, merges: tuple[cfg.Merge, ...] | None = None) -> str:
+    """What follows the removal of ``result``'s homeland in te_cmg_remove_switched_part_homelands
+    (``_write_remove_parts``), unindented."""
+    out = _Script()
+    _write_remove_parts(out, result, switched_into(cfg.MERGES if merges is None else merges))
+    return out.text()
 
 
 def cultures_below(result: str, merges: tuple[cfg.Merge, ...]) -> list[str]:
@@ -3238,7 +3291,7 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
     out.line(HEADER)
     out.line()
     out.line("# Each entry is added two ways: the engine activates a candidate's inactive record once both")
-    out.line("# is_shown_when_inactive and possible hold, and the yearly census (te_cmg_<m>_settle) adds one to a country")
+    out.line("# is_shown_when_inactive and possible hold, and the yearly census's settle adds one to a country")
     out.line("# that holds no record, behind the entry's own gate and a skip of any inactive copy")
     out.line("# (test_add_journal_entry_guard.py). Merge mechanics never key on the entry.")
     for merge in merges:

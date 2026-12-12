@@ -36,10 +36,20 @@ SOL_SHOWN = ("best", "worst", "hi", "lo", "gap")
 BOM = b"\xef\xbb\xbf"
 
 
+def script_of(raw):
+    """Script text without comments."""
+    return "\n".join(line.split("#", 1)[0].rstrip() for line in raw.splitlines())
+
+
 def text_of(path):
     """A script file's text without the BOM and without comments."""
-    raw = path.read_text(encoding="utf-8-sig")
-    return "\n".join(line.split("#", 1)[0].rstrip() for line in raw.splitlines())
+    return script_of(path.read_text(encoding="utf-8-sig"))
+
+
+def in_place(text):
+    """A block the generator writes in place (gen.result_sol_text, settle_text, tell_text, remove_parts_text), as
+    a test reads the file: comments off, squashed."""
+    return squash(script_of(text))
 
 
 def block(text, name):
@@ -612,10 +622,10 @@ class SolGateTest(unittest.TestCase):
         for merge in cfg.MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
             optional = [c for part in merge.optional for c in part.cultures]
-            call = "te_cmg_%s_result_sol = yes" % merge.key
+            # The walk, written in place where it is needed (te_cmg_<m>_result_sol until 2026-12-11).
+            call = in_place(gen.result_sol_text(merge))
             if not optional:
-                self.assertNotIn("result_sol", body, merge.key)
-                self.assertIsNone(block(self.effects, "te_cmg_%s_result_sol" % merge.key), merge.key)
+                self.assertNotIn("te_cm_sg_rpops", body, merge.key)
                 continue
             self.assertEqual(body.count(call), 1, merge.key)
             # I2: while any optional part has not switched, joined or not. A part that has joined keeps
@@ -638,7 +648,7 @@ class SolGateTest(unittest.TestCase):
             optional = [c for part in merge.optional for c in part.cultures]
             if not optional:
                 continue
-            body = squash(block(self.effects, "te_cmg_%s_result_sol" % merge.key))
+            body = in_place(gen.result_sol_text(merge))
             homelands = " ".join("state_region = { is_homeland = cu:%s }" % c for part in merge.core for c in part.cultures)
             self.assertTrue(body.startswith("save_temporary_scope_as = te_cm_starter"), merge.key)
             self.assertIn(
@@ -649,9 +659,8 @@ class SolGateTest(unittest.TestCase):
             self.assertIn("value = standard_of_living multiply = total_size", body)
             self.assertIn("limit = { local_var:te_cm_sg_rpops >= 1 }", body)
             self.assertIn("divide = local_var:te_cm_sg_rpops", body)
-        self.assertIn(
-            "culture = cu:cm_german", squash(block(self.effects, "te_cmg_german_result_sol"))
-        )
+        self.assertIn("culture = cu:cm_german", in_place(gen.result_sol_text(cfg.merge_by_key("german"))))
+        self.assertNotIn("_result_sol", self.effects)
 
     def test_no_slot_qualifying_leaves_the_gate_as_it_was(self):
         body = squash(block(self.effects, "te_cmg_census_german_country"))
@@ -1257,7 +1266,10 @@ class SolFiguresScenarioTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         body = block(text_of(GEN_EFFECTS), "te_cmg_census_east_slavic_country")
-        body = body[body.index("set_local_variable = { name = te_cm_sg_min"):body.index("te_cmg_east_slavic_settle")]
+        # Up to the merge's own settle, written in place at the end of the census (gen.settle_text): its first block
+        # is the wait year's, under the merge's start basics.
+        settle = body.index("te_cmg_east_slavic_start_basics = yes")
+        body = body[body.index("set_local_variable = { name = te_cm_sg_min"):body.rindex("if = {", 0, settle)]
         track = block(text_of(EFFECTS), "te_cm_sol_track")
         cls.cultures = [part.cultures[0] for part in cfg.merge_by_key("east_slavic").core]
         for culture in cls.cultures:

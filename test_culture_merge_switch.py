@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 import culture_merges_config as cfg  # noqa: E402
 import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, call_body, slot_cultures, squash, text_of, tier_of  # noqa: E402
+from test_culture_merge_census import block, call_body, in_place, slot_cultures, squash, text_of, tier_of  # noqa: E402
 from test_culture_merge_entries import World, all_english_loc_keys, child, children, definitions, entry_nodes, holds  # noqa: E402
 from test_homeland_progress import Script, obj  # noqa: E402
 
@@ -787,27 +787,31 @@ class HomelandTieTest(unittest.TestCase):
     def test_the_removal_takes_every_part_that_switched_into_the_removed_culture(self):
         body = squash(block(self.effects, "te_cmg_remove_switched_part_homelands"))
         below = gen.switched_into(cfg.MERGES)
+        chained = 0
         for culture in switchable():
-            # M1: a part that is itself a result takes the parts that switched into it, through its own helper.
-            follow = " te_cmg_remove_parts_of_%s = yes" % culture if culture in below else ""
+            # M1: a part that is itself a result takes the parts that switched into it, written in place under its
+            # branch (gen.remove_parts_text; te_cmg_remove_parts_of_<culture> until 2026-12-11).
+            follow = " " + in_place(gen.remove_parts_text(culture)) if culture in below else ""
+            chained += follow.count("remove_homeland")
             self.assertIn(
                 "if = { limit = { global_var:te_cm_switched_%s ?= scope:te_cm_removed_culture is_homeland = cu:%s } "
                 "remove_homeland = cu:%s%s }" % (culture, culture, culture, follow),
                 body, culture,
             )
-        self.assertEqual(body.count("remove_homeland"), len(switchable()))
+        self.assertEqual(body.count("remove_homeland"), len(switchable()) + chained)
 
     def test_the_removal_follows_the_chain_down_the_roster(self):
         below = gen.switched_into(cfg.MERGES)
         # The example from the review: cm_latin takes cm_italian, which takes Corsican.
         self.assertIn("cm_italian", below["cm_latin"])
         self.assertIn("corsican", below["cm_italian"])
-        helpers = set(re.findall(r"^te_cmg_remove_parts_of_(\w+) = \{", self.effects, re.M))
-        self.assertEqual(helpers, {r for r in below if r in switchable()})
-        for result in helpers:
-            body = squash(block(self.effects, "te_cmg_remove_parts_of_%s" % result))
+        self.assertNotIn("te_cmg_remove_parts_of_", self.effects)
+        tie_in = squash(block(self.effects, "te_cmg_remove_switched_part_homelands"))
+        for result in [r for r in below if r in switchable()]:
+            body = in_place(gen.remove_parts_text(result))
+            self.assertIn("remove_homeland = cu:%s %s" % (result, body), tie_in, result)
             for part in below[result]:
-                follow = " te_cmg_remove_parts_of_%s = yes" % part if part in below else ""
+                follow = " " + in_place(gen.remove_parts_text(part)) if part in below else ""
                 self.assertIn(
                     "if = { limit = { global_var:te_cm_switched_%s ?= cu:%s is_homeland = cu:%s } remove_homeland = cu:%s%s }"
                     % (part, result, part, part, follow),
@@ -1383,7 +1387,11 @@ class SolWalkScenarioTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         node = definitions(GEN_EFFECTS)["te_cmg_census_german_country"]
-        cls.walk_if = next(n for n in node.children if n.key == "if" and any(c.key == "te_cmg_german_result_sol" for c in n.children))
+        # The result walk, written in place (gen.result_sol_text): the if that saves the starter for its walk.
+        walks = [n for n in node.children if n.key == "if"
+                 and any(c.key == "save_temporary_scope_as" and c.value == "te_cm_starter" for c in n.children)]
+        assert len(walks) == 1, walks
+        cls.walk_if = walks[0]
 
     def runs(self, joined=(), switched=(), n=0, allcore=1, ok=("alemannic", "east_german")):
         g = {"te_cm_joined_german_%s" % c: 1 for c in joined}
