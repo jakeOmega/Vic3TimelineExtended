@@ -107,6 +107,8 @@ te_rb_country_month = {
 			}
 		}
 	}
+	# Multilingual Federalism enacted or repealed since the figure was read: read it again now (te_rb_div_reread)
+	te_rb_div_reread = yes
 	# Slice b: the drag and the relief, monthly from the stored figure (te_rb_drag_refresh)
 	te_rb_drag_refresh = yes
 	# the name's word for its units and its body follow the state-power law within the month (te_rb_nm_ub)
@@ -1561,6 +1563,32 @@ te_rb_div_only = {
 	te_rb_div_store = yes
 }
 
+# Country scope, monthly (te_rb_country_month, before the drag refresh): where Multilingual Federalism has been
+# enacted or repealed since the figure was last read (te_rb_div_ml, set by te_rb_div_store while the law holds), the
+# figure is read again from the stored profile, so the law's change to the culture term and the drag show within the
+# month, not at the next yearly reading (owner's rule: make cause and effect obvious).
+te_rb_div_reread = {
+	if = {
+		limit = {
+			has_variable = te_rb_div
+			te_rb_div_runs = yes
+			OR = {
+				AND = {
+					has_law = law_type:law_multilingual_federalism
+					NOT = { has_variable = te_rb_div_ml }
+				}
+				AND = {
+					NOT = { has_law = law_type:law_multilingual_federalism }
+					has_variable = te_rb_div_ml
+				}
+			}
+		}
+		save_scope_as = te_rb_home
+		save_scope_as = te_pa_home
+		te_rb_div_store = yes
+	}
+}
+
 # Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0 to 1.5) and
 # the country's Regional Diversity te_rb_div (their weighted mean x 100: 0 to 150, te_rb_div_neutral the point where
 # it costs and gives nothing). A state's divergence: its four shares' summed gap from the nation's means over
@@ -1621,6 +1649,24 @@ te_rb_div_store = {
 		set_variable = { name = te_rb_dc_cul value = { value = local_var:te_rb_dc divide = local_var:te_rb_dw multiply = 100 } }
 		set_variable = { name = te_rb_dc_rel value = { value = local_var:te_rb_dr divide = local_var:te_rb_dw multiply = 100 } }
 	}
+	# what Multilingual Federalism took off the culture term, for the breakdown's line (te_rb_div_lang_note), and
+	# whether the law held at this reading (te_rb_div_ml, for te_rb_div_reread), and the culture term in points
+	# for the most unlike states' hovers (te_rb_div_cw, te_rb_div_top_cu)
+	te_pa_drop = { VAR = te_rb_dc_lang }
+	te_pa_drop = { VAR = te_rb_div_ml }
+	set_variable = { name = te_rb_div_cw value = { value = te_rb_div_cult_w_now multiply = 100 } }
+	if = {
+		limit = { has_law = law_type:law_multilingual_federalism }
+		set_variable = { name = te_rb_div_ml value = 1 }
+	}
+	if = {
+		limit = {
+			has_law = law_type:law_multilingual_federalism
+			te_rb_div_cult_multilingual > 0
+			var:te_rb_dc_cul > 0
+		}
+		set_variable = { name = te_rb_dc_lang value = { value = var:te_rb_dc_cul divide = te_rb_div_cult_multilingual subtract = var:te_rb_dc_cul } }
+	}
 	# the card's three most divergent states
 	te_rb_div_top = { K = 1 POS = 0 }
 	te_rb_div_top = { K = 2 POS = 1 }
@@ -1662,13 +1708,15 @@ te_rb_div_top = {
 }
 
 # State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture and faith, spec
-# § 2.3). The culture part of its divergence te_rb_dv_cu, where its owner's primary cultures are under half its people,
+# § 2.3). The culture part of its divergence te_rb_dv_cu (te_rb_div_cult_w, less under Multilingual Federalism:
+# te_rb_div_cult_w_now), where its owner's primary cultures are under half its people,
 # and the faith part te_rb_dv_re (owner, 2026-12-11: half the culture term), where its people of its owner's state
 # religion are under half (te_rb_dv_rel_share): generic matches, never a named culture or faith.
 te_rb_div_culture = {
 	owner = {
 		save_scope_as = te_rb_dv_own
 		religion = { save_scope_as = te_rb_dv_rel }
+		set_local_variable = { name = te_rb_cw value = te_rb_div_cult_w_now }
 	}
 	set_variable = { name = te_rb_dv_cu value = 0 }
 	set_variable = { name = te_rb_dv_re value = 0 }
@@ -1686,8 +1734,8 @@ te_rb_div_culture = {
 				}
 			}
 		}
-		set_variable = { name = te_rb_dv_cu value = te_rb_div_cult_w }
-		change_variable = { name = te_rb_dv add = te_rb_div_cult_w }
+		set_variable = { name = te_rb_dv_cu value = local_var:te_rb_cw }
+		change_variable = { name = te_rb_dv add = local_var:te_rb_cw }
 	}
 }
 

@@ -4029,6 +4029,10 @@ law_multilingual_federalism = {
 		state_homeland_creation_threshold_add = 0.05
 		state_homeland_removal_threshold_add = -0.05
 		state_homeland_change_speed_mult = -0.15
+
+		# Regional Diversity: other cultures weigh half as much (display only; te_rb_div_cult_w_now reads the law,
+		# rb_weights.py div_cult_multilingual, test_rb_diversity.py holds this line to it)
+		country_te_rb_culture_diversity_mult = -0.5
 	}
 
 	ai_enact_weight_modifier = {
