@@ -2444,6 +2444,8 @@ decolonization_events_on_action = {
 							limit = { decol_iw_bar_crumbling = yes }
 							add = 20
 						}
+						# Private Actors, colonial step 3b: Armed independence organizations (te_pa_ce_values.txt)
+						add = te_pa_ce_iw_pool_add
 					}
 					trigger_event = { id = decolonization_events.70 }
 				}

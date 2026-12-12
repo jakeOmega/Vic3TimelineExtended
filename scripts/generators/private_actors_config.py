@@ -288,6 +288,8 @@ ORG_RECORD_LASTING: tuple = (
     "te_pa_org_name", "te_pa_org_wing", "te_pa_org_outrage", "te_pa_org_outrage_month",
     "te_pa_org", "te_pa_cell", "te_pa_arm",
     "te_pa_org_defeat_month", "te_pa_org_free_ban_until", "te_pa_org_cw",
+    # colonial step 3b: the rebels whose war of independence it joined (te_pa_ce_iw_month), kept as te_pa_org_cw is
+    "te_pa_ce_iw_rebels",
 )
 # Read by A1a's militancy terms and ceilings, written by A1b's actions (§ 10.5): mirrored, and the stamps among them
 # moved, from the slice that first reads them, so a wait holds across a disbanding and a rule-off (the ban's month,

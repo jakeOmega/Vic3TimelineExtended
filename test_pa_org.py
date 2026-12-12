@@ -950,7 +950,8 @@ class UprisingTest(unittest.TestCase):
 
     def test_a_joined_organization_is_defeated_only_through_the_month_and_says_why(self):
         body = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_month"))
-        self.assertIn("limit = { te_pa_org_in_uprising = yes }", body)
+        # colonial step 3b: an organization in its people's war of independence (te_pa_orgv_c_iw_month) is left out
+        self.assertIn("limit = { NOT = { has_variable = te_pa_ce_iw_rebels } te_pa_org_in_uprising = yes }", body)
         self.assertIn("else = { te_pa_org_selfcheck_war = { OK = yes } }", body)
         self.assertIn("limit = { te_pa_org_cw_linked = yes } te_pa_org_selfcheck_war = { OK = no } } "
                       "te_pa_org_uprising_lost = yes", body)

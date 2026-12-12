@@ -31819,6 +31819,7 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_org_defeat_month } add = 1 }
 	if = { limit = { has_variable = te_pa_org_free_ban_until } add = 1 }
 	if = { limit = { has_variable = te_pa_org_cw } add = 1 }
+	if = { limit = { has_variable = te_pa_ce_iw_rebels } add = 1 }
 	if = { limit = { has_variable = te_pa_org_banned } add = 1 }
 	if = { limit = { has_variable = te_pa_org_recog } add = 1 }
 	if = { limit = { has_variable = te_pa_org_deal_until } add = 1 }

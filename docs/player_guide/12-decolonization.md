@@ -513,6 +513,13 @@ that declared, or that you won back, waits ten years before it declares again.
 Below 40, Blood in the Colonies also turns its suppression into a war of
 independence; at 40 or above it stays a police action.
 
+Under the Private Actors rule, each Armed independence organization makes a
+declaration more likely (two of them double the chance), and a colony in its
+people's homeland is the first to rise. When its people's rebels fight you, it
+joins them: its stage holds while the war lasts, and the rebels' units fight
+up to 10% harder (Armed Wings at Our Side). If you win, it is driven
+underground; if its people go free, it stands down.
+
 The popup names the territory, the people who would form the new country and,
 when your own people are a tenth or more of the territory, its settlers.
 

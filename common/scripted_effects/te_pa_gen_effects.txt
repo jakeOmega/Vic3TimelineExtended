@@ -148356,6 +148356,8 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_org_free_ban_until_$MV$ } remove_variable = te_pa_mam_org_free_ban_until_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_cw } } set_variable = { name = te_pa_mam_org_cw_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_cw } }
 		else_if = { limit = { has_variable = te_pa_mam_org_cw_$MV$ } remove_variable = te_pa_mam_org_cw_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_ce_iw_rebels } } set_variable = { name = te_pa_mam_ce_iw_rebels_$MV$ value = scope:te_pa_mam_actor.var:te_pa_ce_iw_rebels } }
+		else_if = { limit = { has_variable = te_pa_mam_ce_iw_rebels_$MV$ } remove_variable = te_pa_mam_ce_iw_rebels_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_banned } } set_variable = { name = te_pa_mam_org_banned_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_banned } }
 		else_if = { limit = { has_variable = te_pa_mam_org_banned_$MV$ } remove_variable = te_pa_mam_org_banned_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_org_recog } } set_variable = { name = te_pa_mam_org_recog_$MV$ value = scope:te_pa_mam_actor.var:te_pa_org_recog } }
@@ -148798,6 +148800,8 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_org_free_ban_until } remove_variable = te_pa_org_free_ban_until }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_cw_$MV$ } } set_variable = { name = te_pa_org_cw value = scope:te_pa_home.var:te_pa_mam_org_cw_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_cw } remove_variable = te_pa_org_cw }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_ce_iw_rebels_$MV$ } } set_variable = { name = te_pa_ce_iw_rebels value = scope:te_pa_home.var:te_pa_mam_ce_iw_rebels_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_ce_iw_rebels } remove_variable = te_pa_ce_iw_rebels }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_banned_$MV$ } } set_variable = { name = te_pa_org_banned value = scope:te_pa_home.var:te_pa_mam_org_banned_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_org_banned } remove_variable = te_pa_org_banned }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_org_recog_$MV$ } } set_variable = { name = te_pa_org_recog value = scope:te_pa_home.var:te_pa_mam_org_recog_$MV$ } }
@@ -149155,6 +149159,7 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_org_defeat_month_$MV$ } remove_variable = te_pa_mam_org_defeat_month_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_free_ban_until_$MV$ } remove_variable = te_pa_mam_org_free_ban_until_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_cw_$MV$ } remove_variable = te_pa_mam_org_cw_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_ce_iw_rebels_$MV$ } remove_variable = te_pa_mam_ce_iw_rebels_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_banned_$MV$ } remove_variable = te_pa_mam_org_banned_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_recog_$MV$ } remove_variable = te_pa_mam_org_recog_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_org_deal_until_$MV$ } remove_variable = te_pa_mam_org_deal_until_$MV$ }
@@ -149491,6 +149496,8 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_org_free_ban_until_$MV$ } remove_variable = te_pa_mam_org_free_ban_until_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_cw_$MV$ } } set_variable = { name = te_pa_mam_org_cw_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_cw_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_cw_$MV$ } remove_variable = te_pa_mam_org_cw_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_ce_iw_rebels_$MV$ } } set_variable = { name = te_pa_mam_ce_iw_rebels_$MV$ value = scope:te_cw_loser.var:te_pa_mam_ce_iw_rebels_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_ce_iw_rebels_$MV$ } remove_variable = te_pa_mam_ce_iw_rebels_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_banned_$MV$ } } set_variable = { name = te_pa_mam_org_banned_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_banned_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_org_banned_$MV$ } remove_variable = te_pa_mam_org_banned_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_org_recog_$MV$ } } set_variable = { name = te_pa_mam_org_recog_$MV$ value = scope:te_cw_loser.var:te_pa_mam_org_recog_$MV$ } }

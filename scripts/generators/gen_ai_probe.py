@@ -748,6 +748,10 @@ PA_LEDGER = {
     # spending against its Demand and its tax strike in the capital, routine as the others' verbs
     444: ("routine", "calls a boycott of a firm spending against the law it demands"),
     445: ("routine", "leads a tax strike in the capital"),
+    # colonial step 3b (te_pa_ce_effects.txt): an Armed independence organization and its people's war of independence
+    446: ("outcome", "joins its people's war of independence"),
+    447: ("outcome", "is defeated with its people's war of independence"),
+    448: ("outcome", "stands down: its people have won their independence"),
     # Organizations B2 (§ 13.3, § 10.5; te_pa_orgv_b2_effects.txt): the attack on civilians, routine as the others'
     # verbs; Protect, the state's; the window's verdict, an outcome
     450: ("routine", "attacks civilians in a state"),
