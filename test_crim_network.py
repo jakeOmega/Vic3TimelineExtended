@@ -60,7 +60,7 @@ CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = tuple(range(860, 926))
+LEDGER_CODES = tuple(range(860, 931))
 # Step 3b: the rare events' timed modifiers, added by an option (events/te_crim_events.txt) or the purge's on the
 # governing groups
 EVENT_TIMED = ("te_crim_street_patrols", "te_crim_vacuum_war", "te_crim_cover_up", "te_crim_judge_guard",
@@ -251,8 +251,9 @@ class HoldingsTest(unittest.TestCase):
                           f"te_pa_{h}_unpaid_quarter"):
                     self.assertRegex(bare(text(HOLD_VALUES)), rf"(?m)^{v} =")
                 terms = re.findall(rf"H = {h} T = (\w+)", effects[f"te_pa_ct_terms_{h}"])
-                # step 4a adds the grants' term (pv) to the three, in te_crim_pv_values.txt (the Enforcers' from 4b)
-                self.assertEqual(len(terms), 4)
+                # step 4a adds the grants' term (pv) to the three, in te_crim_pv_values.txt (the Enforcers' from 4b);
+                # step 5 the regional blocs' (bloc) to the Rackets, the Pipeline and Bought Officials
+                self.assertEqual(len(terms), 4 if h == "cen" else 5)
                 for t in terms:
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", {**values, **top_level(PV_VALUES)})
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])

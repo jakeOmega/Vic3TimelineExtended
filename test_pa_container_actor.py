@@ -356,8 +356,8 @@ class LedgerTest(unittest.TestCase):
             if n >= 860:
                 # Phase 3's Criminal Networks: step 1's 860-863, step 2's 864-871 and step 3a's 872-877, in
                 # te_crim_effects.txt; step 4a's 884-909 (privileges) and step 4b's 910-925 (liabilities), their buttons in
-                # te_crim_sguis.txt too; 926-999 kept
-                self.assertLess(n, 926, n)
+                # te_crim_sguis.txt too; step 4c's 926-930; 931-999 kept
+                self.assertLess(n, 931, n)
                 self.assertLessEqual(files, {"te_crim_effects.txt", "te_crim_sguis.txt"}, n)
                 if n < 884:
                     self.assertEqual(files, {"te_crim_effects.txt"}, n)
@@ -447,7 +447,9 @@ class GrantKindTest(unittest.TestCase):
                           *(f"te_pa_pv_{g}{s}" for g in self.cfg.CRIM_PRIVILEGES for s in ("", "_fv_month")),
                           "te_pa_crim_pvai_m",
                           # its liabilities' months (step 4b, imposed only: no Favor month)
-                          *(f"te_pa_pv_{g}" for g in self.cfg.CRIM_LIABILITIES)))
+                          *(f"te_pa_pv_{g}" for g in self.cfg.CRIM_LIABILITIES),
+                          # its last demand for a permanent truce (step 4c)
+                          "te_pa_crim_ent_m"))
 
     def test_a_container_grant_is_read_on_a_container_alone_and_its_country_through_parent(self):
         self.with_fake()

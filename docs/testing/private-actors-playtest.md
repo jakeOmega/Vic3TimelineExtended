@@ -6515,3 +6515,29 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
       prosecution cuts them too.
 1218. **Income.** Asset Forfeiture and the Anti-Money-Laundering Mandate together bring the income line to about
       0.64 of itself; a network lying low earns no Connections from laundering under the mandate, half under forfeiture.
+
+### Phase 3 step 4c1: a Criminal Network's stall and Entitled's demand (items 1219 to 1222; 2026-12-12)
+
+1219. **The stall.** With a network holding 15 or more Bought Officials, start enacting Dedicated Police (from Local
+      Police): within a quarter the enactment takes a setback, and the network's Bought Officials fall by 5. While its
+      officials are unknown the ledger shows no line; once known, the line reads "stalls <law> through officials it has
+      bought". No second setback from it within a year.
+1220. **Entitled's demand.** Grant an Informal Truce and a Political Machine Deal (Entrenchment 4): at the network's next
+      turn "A Truce for Good" opens. Refuse: its Grievance +2 and Favor −20 on its page.
+1221. **A permanent truce.** Concede instead: the Truce's Revoke greys out with its tooltip naming the permanent truce;
+      the ledger reads "wins a permanent truce". Raid the network: the ledger reads "has its permanent truce broken by a
+      raid" and the Truce ends.
+1222. **No second demand.** After refusing, no new demand comes for ten years; `error.log` names no `te_crim.4` key.
+
+### Phase 3 step 5: a Criminal Network and the regional blocs (items 1223 to 1226; 2026-12-12)
+
+1223. **Wet states.** With a network working a state in a bloc that begins Non-Compliance, at the network's next quarter
+      the Rackets and Pipeline ceiling hovers show "States under a regional bloc's Non-Compliance" above 0; after
+      Federal Enforcement ends it, the line returns to 0 at the next quarter.
+1224. **Local Police Control.** Grant Local Police Control to a bloc holding one of the network's states: the Bought
+      Officials ceiling hover (once they are known) shows the regional blocs' line above 0.
+1225. **Shield and allies.** A bloc of Standing under 30 holding one of its states lowers the Exposure hover's regional
+      blocs line below 0; open a task force and at the next turn it reads 0 or above. A cooperative bloc of Standing
+      60 or more raises it above 0, and the Raid button's cut grows.
+1226. **No blocs.** In a country with no regional blocs all four lines read 0 and
+      `error.log` names no `te_crim_bl` or `te_rb_b` key.
