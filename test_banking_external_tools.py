@@ -185,7 +185,8 @@ class Script:
                     is_at_war='at_war',
                     **{'modifier:country_banking_lock_capital_controls_bool': 'controls_locked'})[key]
                 answer = self.inputs[name] == (val == 'yes')
-            elif key == 'modifier:country_banking_intervention_max_add':
+            elif key in ('banking_points_free', 'modifier:country_banking_intervention_max_add'):
+                # The gates' count (test_banking_points_live.py runs it) and the engine's sum.
                 answer = self.compare(self.inputs['points'], op, self.number(val))
             elif key in self.triggers and isinstance(val, list):
                 answer = self.check(call_body(self.triggers[key], val))

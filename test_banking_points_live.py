@@ -1,0 +1,182 @@
+# -*- coding: utf-8 -*-
+"""The intervention budget follows a press while the game is paused (2026-12-11).
+
+The engine works ``modifier:country_banking_intervention_max_add`` out again only once a day has passed, so a
+paused player who switched tools on and off saw the same points free, and the same buttons open, until they
+unpaused (read in game, build 5d5748a40: three tools on, 5 points held, the budget still "2 used, 6 free").
+``has_modifier`` sees a switch as soon as its effect ends. So a player's gates and the Budget cell read
+``banking_points_free``, which counts the grants less the tools ``has_modifier`` finds (``banking_points_held``).
+
+The count restates what the modifiers say, and the engine would report nothing if the two parted. So:
+
+* ``banking_points_held`` lists every modifier that holds points, at its cost, in the scope it is put on;
+* over many sets of laws and tools it comes to the sum the engine reaches a day later;
+* every tool's gate asks it for that tool's own cost, and nothing in the gates reads the sum;
+* with the sum frozen, as it is on a paused game, a press closes the gates it no longer leaves room for, and a
+  lift opens them again.
+"""
+
+import itertools
+import random
+import re
+import unittest
+from pathlib import Path
+
+from test_banking_overdraft_shed import POINTS, Bank, Pulse, field, parsed, point_holders, tool_triggers
+from test_banking_tool_roster import _switch_on_tools
+
+ROOT = Path(__file__).resolve().parent
+VALUES = "common/script_values/extra_script_values.txt"
+GATES = "common/scripted_triggers/banking_policy_triggers.txt"
+LAWS = ("law_unregulated_banking", "law_free_mutual_banking", "law_universal_banking_light_prudence",
+        "law_prudential_narrow_banking", "law_directed_credit_development_banks", "law_state_owned_banking",
+        "law_central_bank_independence")
+
+
+def held_rows():
+    """({modifier: cost} on the journal entry, {modifier: cost} on the country) from banking_points_held."""
+    entry, own = {}, {}
+
+    def rows(body, into):
+        for key, _, val in body:
+            assert key == "if", key
+            (limit, _, test), (sub, _, cost) = val
+            assert (limit, sub) == ("limit", "add"), val
+            (has, _, modifier), = test
+            assert has == "has_modifier" and modifier not in into, test
+            into[modifier] = float(cost)
+
+    body = parsed(VALUES)["banking_points_held"]
+    assert body[0] == ("value", "=", "0"), body[0]
+    guard = body[1]
+    assert guard[0] == "if" and field(guard[2], "limit") == [("has_journal_entry", "=", "je_banking_cycle")], guard
+    rows(field(guard[2], "je:je_banking_cycle"), entry)
+    rows(body[2:], own)
+    return entry, own
+
+
+class Paused(Pulse):
+    """A country whose game is paused: every ``modifier:`` sum stays as it was, ``has_modifier`` is live."""
+
+    def __init__(self):
+        super().__init__(stale_has_modifier=False)
+
+    def pause(self, bank):
+        self.opening = (bank.entry.copy(), bank.own.copy())
+
+    def value(self, body, scope, root, initial=0):
+        n, rest = initial, []
+        for item in body:
+            if item[0] != "je:je_banking_cycle":
+                rest.append(item)
+                continue
+            n, rest, self.in_entry = super().value(rest, scope, root, n), [], True
+            try:
+                n = super().value(item[2], scope, root, n)
+            finally:
+                self.in_entry = False
+        return super().value(rest, scope, root, n)
+
+    def test(self, key, op, val, scope, root):
+        if key == "has_journal_entry":
+            return val == "je_banking_cycle"
+        if key == "te_mon_mod_has":
+            return (scope.entry + scope.own)[field(val, "NAME")] > 0
+        return super().test(key, op, val, scope, root)
+
+    def free(self, bank):
+        return self.number("banking_points_free", bank, bank)
+
+    def opens(self, bank, cost):
+        """Does a gate that asks for `cost` points pass?"""
+        return self.check([("banking_points_free", ">=", str(cost))], bank, bank)
+
+
+class HeldTest(unittest.TestCase):
+    def test_every_modifier_that_holds_points_is_counted_at_its_cost(self):
+        entry, own = held_rows()
+        self.assertEqual({**entry, **own}, point_holders())
+        self.assertEqual(set(entry) & set(own), set())
+
+    def test_each_is_looked_for_where_it_is_put(self):
+        # A tool sits on the banking entry, a crash intervention on the country; has_modifier sees only its scope.
+        entry, own = held_rows()
+        self.assertEqual(set(entry), set(tool_triggers().values()) & set(point_holders()))
+        self.assertEqual(set(_switch_on_tools().values()) - set(entry), set())
+        self.assertTrue(all(name.startswith("banking_crash_intervention_") for name in own), own)
+
+    def test_the_count_comes_to_the_engines_sum(self):
+        s, rng = Paused(), random.Random(20261211)
+        entry, own = held_rows()
+        grants = ("te_mon_union_banking_union", "te_mon_union_issuer_bank")
+        for law, _ in itertools.product(LAWS, range(40)):
+            bank = Bank({law}, rng.sample(sorted(entry), rng.randint(0, 6)))
+            bank.own.update(rng.sample(sorted(own), rng.randint(0, 2)))
+            bank.entry.update(rng.sample(grants, rng.randint(0, 2)))
+            bank.vars["te_mon_union_issuer_bank_applied"] = 1     # one point a copy, as the modifier's own line
+            s.pause(bank)
+            with self.subTest(law=law, entry=dict(bank.entry), own=dict(bank.own)):
+                self.assertEqual(s.free(bank), s.budget(bank))
+
+    def test_the_ai_reads_the_engines_sum(self):
+        # It presses on a running game's tick, never on a paused one.
+        s, bank = Paused(), Bank({"law_prudential_narrow_banking"}, [], ai=True)
+        s.pause(bank)
+        bank.entry["banking_moral_suasion"] = 1
+        self.assertEqual(s.free(bank), 8)
+        bank.ai = False
+        self.assertEqual(s.free(bank), 7)
+
+
+class GateTest(unittest.TestCase):
+    def test_each_gate_asks_for_its_own_tools_cost(self):
+        costs, gates = point_holders(), parsed(GATES)
+        tools = _switch_on_tools()
+        self.assertEqual(len(tools), 38)
+        for tool, modifier in tools.items():
+            asks = [(op, val) for key, _, body in gates["banking_possible_" + tool] if key == "custom_tooltip"
+                    for name, op, val in body if name == "banking_points_free"]
+            with self.subTest(tool=tool):
+                self.assertEqual(asks, [(">=", f"{costs[modifier]:g}")])
+
+    def test_no_gate_reads_the_sum(self):
+        text = re.sub(r"#.*", "", (ROOT / GATES).read_text(encoding="utf-8-sig"))
+        self.assertNotIn("modifier:" + POINTS, text)
+
+    def test_the_budget_cell_shows_the_gates_figure(self):
+        self.assertEqual(parsed(VALUES)["banking_display_points_free"], [("value", "=", "banking_points_free")])
+
+
+class PausedTest(unittest.TestCase):
+    """Prudential Banking with a National Bank: 8 points."""
+
+    def setUp(self):
+        self.s = Paused()
+        self.bank = Bank({"law_prudential_narrow_banking"}, [])
+        self.s.pause(self.bank)
+
+    def used(self):
+        return self.s.number("banking_display_points_used", self.bank, self.bank)
+
+    def test_a_press_closes_what_it_leaves_no_room_for(self):
+        self.assertEqual((self.s.free(self.bank), self.used()), (8, 0))
+        self.bank.entry["banking_expand_deposit_guarantee"] = 1     # 4
+        self.assertTrue(self.s.opens(self.bank, 4))
+        self.bank.entry["banking_raise_margin_requirements"] = 1    # 2
+        self.assertFalse(self.s.opens(self.bank, 4))
+        self.assertTrue(self.s.opens(self.bank, 2))
+        self.bank.entry["banking_reserve_requirements"] = 1         # 2
+        self.assertEqual((self.s.free(self.bank), self.used()), (0, 8))
+        self.assertFalse(self.s.opens(self.bank, 1))
+
+    def test_a_lift_opens_them_again(self):
+        self.bank.entry.update(["banking_expand_deposit_guarantee", "banking_bank_holiday", "banking_reserve_requirements"])
+        self.s.pause(self.bank)
+        self.assertFalse(self.s.opens(self.bank, 1))
+        del self.bank.entry["banking_bank_holiday"]
+        self.assertTrue(self.s.opens(self.bank, 2))
+        self.assertFalse(self.s.opens(self.bank, 3))
+
+
+if __name__ == "__main__":
+    unittest.main()
