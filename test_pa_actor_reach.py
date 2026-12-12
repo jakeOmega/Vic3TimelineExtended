@@ -384,6 +384,8 @@ REF_KINDS = {
     # slice c3c: an Entitled bloc's demand, the bloc saved and held on its country for te_pa.6
     ("scope", "te_rb_ent_bloc"): "container",
     ("var", "te_rb_ent_ask"): "container",
+    ("scope", "te_crim_ent_net"): "container",
+    ("var", "te_crim_ent_ask"): "container",
     ("scope", "te_pa_ma_gone"): "movement",     # te_pa_ma_suspend
     # the law pledges' journal entries (te_pa_pledge_je_effects.txt): the firm or the organization a slot tracks,
     # compared with the slot's holder only after its kind (te_pa_pje_holds)

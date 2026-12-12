@@ -1034,6 +1034,12 @@ PA_LEDGER = {
     923: ("state", "has a Customs Inspection Regime lifted by its government"),
     924: ("state", "has a Conspiracy Statute lifted by its government"),
     925: ("state", "has an Anti-Corruption Commission lifted by its government"),
+    # step 4c: the stall and Entitled's demand
+    926: ("routine", "stalls a reform through its Bought Officials"),
+    927: ("state", "demands its Informal Truce be made permanent"),
+    928: ("outcome", "wins a permanent truce"),
+    929: ("outcome", "is refused a permanent truce"),
+    930: ("state", "has its permanent truce broken by a raid"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.
