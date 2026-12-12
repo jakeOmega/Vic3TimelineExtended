@@ -15047,3 +15047,31 @@ te_pa_gen_ps_on_colonial_garrison = {
 	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_garrison_on = yes } }
 	trigger_else = { owner ?= { te_pa_ce_garrison_on = yes } }
 }
+te_pa_gen_ps_on_nuclear_programme = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_nk_programme_on = yes } }
+	trigger_else = { owner ?= { te_pa_nk_programme_on = yes } }
+}
+te_pa_gen_ps_on_nuclear_arsenal = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { nd_is_armed = yes } }
+	trigger_else = { owner ?= { nd_is_armed = yes } }
+}
+te_pa_gen_ps_on_nuclear_high_alert = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_nk_alert_on = yes } }
+	trigger_else = { owner ?= { te_pa_nk_alert_on = yes } }
+}
+te_pa_gen_ps_on_nuclear_no_first_use = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_nk_nfu_on = yes } }
+	trigger_else = { owner ?= { te_pa_nk_nfu_on = yes } }
+}
+te_pa_gen_ps_on_nuclear_freeze = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_nk_freeze_on = yes } }
+	trigger_else = { owner ?= { te_pa_nk_freeze_on = yes } }
+}
+te_pa_gen_ps_on_nuclear_disarmament = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_nk_disarm_on = yes } }
+	trigger_else = { owner ?= { te_pa_nk_disarm_on = yes } }
+}
+te_pa_gen_ps_on_nuclear_ban = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { nd_taboo_is_ban_party = yes } }
+	trigger_else = { owner ?= { nd_taboo_is_ban_party = yes } }
+}

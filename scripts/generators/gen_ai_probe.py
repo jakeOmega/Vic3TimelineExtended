@@ -758,6 +758,11 @@ PA_LEDGER = {
     451: ("state", "has the state it attacked protected by the government"),
     452: ("outcome", "is let be: its attack on civilians goes unanswered"),
     453: ("outcome", "is answered for its attack on civilians"),
+    # The nuclear hooks (te_pa_nk_effects.txt): an Anti-War organization's reaction to its government's nuclear act,
+    # an outcome as a war of independence's lines are
+    454: ("outcome", "is outraged by its government's nuclear strike"),
+    455: ("outcome", "condemns its government's nuclear answer to a strike"),
+    456: ("outcome", "protests its government's nuclear ultimatum"),
     # P2 of the 2026-12-03 play-test notes (te_pa_favor_effects.txt § P2): Favor's three more routes, outcomes as the
     # Favor track's earns (200-205) are
     460: ("outcome", "counts a market opened to its output in its government's favor"),

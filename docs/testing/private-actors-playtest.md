@@ -6570,3 +6570,21 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
       ("Our Covert Warfare journal entry is running").
 1235. **AI.** In an observer run, an AI country with an Armed or Underground organization, or an Organized criminal
       network, shows an investigation on it (`te_pa_di_target` on the country) within a quarter.
+
+### The cross-system plan, nukes step 1: the Anti-War organization and arms firms (items 1236 to 1240; 2026-12-12)
+
+1236. **Stances.** With Private Actors on and an Anti-War Movement organization, run a funded program at High Alert:
+      its page's Policies line lists Nuclear Weapons Program Funding −1, Holding Nuclear Weapons −1 and Nuclear Forces
+      on High Alert −2, and its Grievance rises by 0.2 at its next yearly turn. An arms firm's Policies line shows the
+      funding at +1.
+1237. **System side.** The funding buttons' hover, the High Alert target's hover, No First Use's adoption, Dismantle's
+      hover, the freeze article's effects and the ban treaty's terms each end with a "Private actors:" line naming the
+      Anti-War organizations (and arms firms on the funding).
+1238. **A strike.** Launch a first strike: the organization's Grievance rises by 2, its militancy hover's outrage term by
+      10, and its ledger reads "is outraged by its government's nuclear strike". An answer to their strike gives half,
+      with "condemns its government's nuclear answer to a strike".
+1239. **An ultimatum.** Issue a public ultimatum, or make a private warning public: +1 Grievance, +5 outrage, the
+      ledger's "protests its government's nuclear ultimatum", and the confirmation's hover says so. A private warning
+      changes nothing.
+1240. **The brief.** The next January's Year in Brief has a "Protests at our nuclear strikes and ultimatums" line with
+      the count.

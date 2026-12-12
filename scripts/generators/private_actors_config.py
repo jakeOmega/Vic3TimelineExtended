@@ -549,7 +549,7 @@ MA_DERIVED_FIELDS: tuple = (
     # the Year in Brief (te_pa_brief_effects.txt): an author's part of each kind this period, and the period it was
     # listed in; dropped and begun afresh at its first deed of each period (te_pa_brief_add), so nothing needs keeping
     "te_pa_br_seen", "te_pa_br_ord",
-    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy")),
+    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy", "nuke")),
     "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
     "te_pa_exec",
     "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
@@ -3372,9 +3372,10 @@ class PolicyStance:
 CE_IMPERIAL_LAWS: tuple = ("law_colonial_exploitation", "law_colonial_resettlement")
 
 _ENV = "movement_environmental"
+_AW = "movement_anti_war"
 # Who a term names, in the system side's line (te_pa_gen_ps_sys_<id>): a firm feature's and an archetype's and a
 # container type's plural; an organization's reads its movement's name.
-PS_FIRM_LABELS = {"fossil": "fossil-fuel firms"}
+PS_FIRM_LABELS = {"fossil": "fossil-fuel firms", "military": "arms firms"}
 PS_ARCHETYPE_LABELS = {"union": "unions", "vanguard": "vanguards", "national": "national organizations",
                        "reform": "reform leagues"}
 PS_CA_LABELS = {2: "regional blocs", 3: "criminal networks"}
@@ -3462,4 +3463,38 @@ POLICY_STANCES: tuple = (
                  "none has. An independence organization resents the occupation (the owner, 2026-12-11), beside the "
                  "Exposure it adds.",
                  splices=("je_colonial_empire_tt_garrison",), scale="colonial_garrison_strength"),
+    # Nuclear weapons (the scoping doc's nukes point 1; the owner, 2026-12-11: arms firms as a funding interest are a
+    # nice-to-have, here as one term since the military feature already names them). The Anti-War Movement's
+    # organization is the restraint side: against a funded programme, against holding warheads at all, most of all
+    # against High Alert; for No First Use, a frozen or capped programme, disarmament and the UN's ban. Each test is a
+    # te_pa_nk_* trigger (te_pa_nk_triggers.txt), all off with the nuclear rule. The ban is the UN resolution that
+    # bears most directly on an actor, so it alone keeps a standing term (the owner, 2026-12-11: a vote otherwise moves
+    # actors once, at the vote).
+    PolicyStance("nuclear_programme", "nuclear", "te_pa_nk_programme_on = yes", "nuclear_weapon_program_funding",
+                 (("org", _AW, -1), ("firm", "military", 1)),
+                 "Money for warheads: the movement's oldest target, and procurement for the arms makers.",
+                 splices=("INCREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC",
+                          "DECREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC")),
+    PolicyStance("nuclear_arsenal", "nuclear", "nd_is_armed = yes", "te_pa_nk_row_arsenal", (("org", _AW, -1),),
+                 "Holding the bomb at all: the movement asks for none.",
+                 splices=("nd_home_row_possession_tt",)),
+    PolicyStance("nuclear_high_alert", "nuclear", "te_pa_nk_alert_on = yes", "nd_readiness_mod_3",
+                 (("org", _AW, -2),),
+                 "Forces ready to fire within minutes: the danger of an accident the movement campaigns against.",
+                 splices=("nd_tt_readiness_target_3",)),
+    PolicyStance("nuclear_no_first_use", "nuclear", "te_pa_nk_nfu_on = yes", "te_pa_nk_row_nfu", (("org", _AW, 1),),
+                 "A pledge never to strike first: welcome, though the warheads stay.",
+                 splices=("nd_tt_doctrine_adopted_1",)),
+    PolicyStance("nuclear_freeze", "nuclear", "te_pa_nk_freeze_on = yes", "country_nuclear_program_pause_bool",
+                 (("org", _AW, 2),),
+                 "A programme frozen by treaty or held at a ceiling: what the movement asks of every government.",
+                 splices=("nuclear_program_pause_effects_desc",)),
+    PolicyStance("nuclear_disarmament", "nuclear", "te_pa_nk_disarm_on = yes", "te_pa_nk_row_disarm",
+                 (("org", _AW, 2),),
+                 "Warheads taken apart, or given up for good: the movement's goal reached.",
+                 splices=("nd_taboo_tt_dismantle_start",)),
+    PolicyStance("nuclear_ban", "nuclear", "nd_taboo_is_ban_party = yes", "je_un_conv_name_nuclear_ban",
+                 (("org", _AW, 2),),
+                 "A party to the UN's Treaty on the Prohibition of Nuclear Weapons: the movement's cause made law.",
+                 splices=("je_un_terms_nuclear_ban",)),
 )

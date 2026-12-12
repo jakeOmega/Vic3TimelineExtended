@@ -39,7 +39,7 @@ LOC = "".join(_read("localization", "english", f) for f in os.listdir(os.path.jo
 LOC_KEYS = set(re.findall(r"(?m)^ ([\w.]+):\d* ", LOC))
 
 # The header's table: code, K, what, verbs.
-TABLE = re.findall(r"(?m)^#\s+(\d)\s+(\w+)\s{2,}.*?\s{2,}([\d\- ]+?)\s{2,}", EFFECTS)
+TABLE = re.findall(r"(?m)^#\s+(\d+)\s+(\w+)\s{2,}.*?\s{2,}([\d\- ]+?)\s{2,}", EFFECTS)
 
 
 def _verbs(spec):

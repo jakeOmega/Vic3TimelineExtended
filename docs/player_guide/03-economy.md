@@ -1330,7 +1330,8 @@ changes nothing.
 matter to private actors: the eleven climate policies (see
 [Climate policies](15-climate.md#climate-policies)) and the three colonial
 programs (see [The three colonial
-programs](12-decolonization.md#the-three-colonial-programs)). Each actor takes a side on such a
+programs](12-decolonization.md#the-three-colonial-programs)), and your nuclear
+posture (see [Private actors and the bomb](14-nuclear.md#private-actors-and-the-bomb)). Each actor takes a side on such a
 policy, from −2 to +2: an Environmental Movement organization supports most of
 them and opposes Aerosol Injection, and fossil-fuel firms oppose the Carbon Tax,
 Fossil-Fuel Divestment, Emission Standards and Fossil-Fuel Tariffs. A colonial
@@ -1340,8 +1341,8 @@ is below its resting level, and each point of opposition adds 0.05 Grievance;
 at most 4 points of each count, so the whole set weighs no more than a
 Favored or Restrained posture. Firms, organizations and regional blocs all use
 the same rule. The actor's page shows a **Policies** line whose tooltip lists
-each policy it takes a side on, and each climate policy's and colonial
-program's tooltip names the actors for and against it. An AI government also weighs its actors' sides
+each policy it takes a side on, and each such policy's tooltip names the
+actors for and against it. An AI government also weighs its actors' sides
 when it chooses climate policy (see
 [How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 

@@ -64,6 +64,8 @@ Phase 2: the mutual article `nuclear_arms_limitation` (a `quantity` ceiling for 
 
 The per-country half (possession, exits, history) runs from the entry's monthly pulse as `nd_taboo_country_monthly`, with ROOT = the country. The nuclear-powers leaderboard now updates once a month from the world's step.
 
+**Private actors** (2026-12-12): the Anti-War Movement's organization and arms firms take sides on the programme's funding, the arsenal, High Alert, No First Use, a freeze, disarmament and the UN ban as policy-stance rows, and a strike (`nd_record_nuclear_use`) or a public ultimatum (`nd_crisis_open`, `nd_crisis_act_go_public`) moves the organization once: [Private Actors](private_actors.md) § Nuclear Weapons and the UN.
+
 ## Nuclear Deterrence and Crisis Diplomacy (part of `je_nuclear_program`)
 
 > Design and what shipped: `docs/systems/nuclear_crisis_design.md` (**read §0 first**). Panel: `docs/systems/journal_entry_systems.md` → Nuclear Deterrence Widget.

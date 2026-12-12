@@ -2706,7 +2706,17 @@ nd_record_nuclear_use = {
 	nd_exchange_note_launch = { ENEMY = $VICTIM$ }
 	nd_log_context = yes
 	debug_log = "TE_NUCLEAR: type=action; action=nuclear_use; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
+	# Private actors (te_pa_nk_effects.txt): our Anti-War organization's
+	# Grievance and outrage, once a launch; half for an answer to their strike.
+	te_pa_nk_shock_tt = { K = use }
 	hidden_effect = {
+		if = {
+			limit = { nd_was_struck_by = { ENEMY = $VICTIM$ } }
+			te_pa_nk_shock = { K = retal VERB = 455 }
+		}
+		else = {
+			te_pa_nk_shock = { K = use VERB = 454 }
+		}
 		# A strike outside a war (rework spec §8.5, dispute 6): the struck
 		# country remembers its striker for two years. Not an answer to the
 		# victim's own first strike: the country that fired first has no
