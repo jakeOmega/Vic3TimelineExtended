@@ -6449,3 +6449,11 @@ guess.
       and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
 1197. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
       Garrison stance turns from negative to positive (±1 × level / 3) within a quarter.
+
+### The colonial hooks, step 2b (items 1198 to 1199; 2026-12-12)
+
+1198. **The law tooltip.** As an empire with a firm headquartered in a colony, hover Colonial Exploitation and No
+      Colonial Affairs in the law panel: the Firms block names that firm for the first and against the second; a
+      firm based at home appears in neither.
+1199. **An old save.** Load a save from before this change with a law petition or pledge running: it keeps its law
+      (the numbering only appended laws 57 to 62), and the ledger names the same law.

@@ -839,23 +839,29 @@ class Law:
 
 def law_catalog(data: Data) -> list[Law]:
     """The covered laws that exist, in the table's order, numbered from 1; then the trade policies a firm may ask
-    for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them, so no number a save holds
-    moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
+    for (cfg.TRADE_POLICIES' candidates, the owner's of 2026-11-29), numbered after them; then the groups added
+    later (cfg.LAW_GROUPS_AFTER_TRADE: the Colonization group, 2026-12-11), so no number a save holds moves. A candidate's one term is its protection stance signed by the move (cfg.trade)."""
     def gate(group):
         found = data.group_gate(group)
         return _script(found) if found is not None else ""
 
     laws = []
-    for group, rows in cfg.LAW_TABLE.items():
-        for key, row in rows.items():
-            if key in data.laws:
-                laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)), data.law_has_can_enact(key),
-                                gate(group)))
+
+    def table(groups):
+        for group in groups:
+            for key, row in cfg.LAW_TABLE[group].items():
+                if key in data.laws:
+                    laws.append(Law(key, group, len(laws) + 1, row, tuple(data.law_techs(key)),
+                                    data.law_has_can_enact(key), gate(group)))
+
+    table([g for g in cfg.LAW_TABLE if g not in cfg.LAW_GROUPS_AFTER_TRADE])
     for key, policy in cfg.TRADE_POLICIES.items():
         if policy.candidate and key in data.laws:
             row = cfg.row(cfg.trade(policy.protection), why=policy.why)
             laws.append(Law(key, cfg.TRADE_POLICY_GROUP, len(laws) + 1, row, tuple(data.law_techs(key)),
                             data.law_has_can_enact(key), gate(cfg.TRADE_POLICY_GROUP)))
+    # groups added after the trade candidates were numbered (cfg.LAW_GROUPS_AFTER_TRADE), so no number moves
+    table(cfg.LAW_GROUPS_AFTER_TRADE)
     return laws
 
 
