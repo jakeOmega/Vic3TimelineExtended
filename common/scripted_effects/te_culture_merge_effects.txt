@@ -382,7 +382,7 @@ te_cm_sol_track = {
 #   - While some core part still has a figure (te_cm_sg_n > 0), the reference is the best-off
 #     core part (te_cm_sg_max).
 #   - Once every core part has switched there is no core figure left, and the reference is the
-#     result culture: its average standard of living (te_cm_sg_ref, from te_cmg_<m>_result_sol)
+#     result culture: its average standard of living (te_cm_sg_ref, from the census's result walk)
 #     in the sphere's part of the core parts' homeland states. With no reference figure either
 #     (the walk wasn't needed, or the result has no pops there) the gate stays as it was.
 te_cm_sol_gate_part = {
@@ -690,7 +690,7 @@ te_cm_census_dominance = {
 #    has switched (te_cmg_<m>_core_switched). A late part still converts, and still switches, after that.
 # 5. The starter, if a human plays it, gets te_culture_merge.1 naming the part and the result.
 # 6. The switch, and a completion, are marked in locals (te_cm_tl_<c>, te_cm_tl_any, te_cm_tl_done) that te_cmg_dominance_all
-#    resets at the start of the merge's pass and its te_cmg_<m>_tell reads at the end, to tell the other human countries.
+#    resets at the start of the merge's pass and its tell (in te_cmg_dominance_all) reads at the end, to tell the other human countries.
 te_cm_switch_part = {
 	if = {
 		limit = {
@@ -735,7 +735,7 @@ te_cm_switch_part = {
 			set_global_variable = { name = te_cm_state_$MERGE$ value = 2 }
 			set_local_variable = { name = te_cm_tl_done value = 1 }
 		}
-		# 6. For the notices at the end of the pass (te_cmg_<m>_tell).
+		# 6. For the notices at the end of the pass (the merge's tell).
 		set_local_variable = { name = te_cm_tl_$CULTURE$ value = 1 }
 		set_local_variable = { name = te_cm_tl_any value = 1 }
 		# 5. The starter hears of it (te_culture_merge.1), a human only: nothing else tells the player a culture switched.
@@ -953,7 +953,7 @@ te_cm_lift_community = {
 # event, any other a feed notice:
 #   the start          te_culture_merge.2, or te_cm_merge_started_notice    (te_cm_tell_start, from te_cmg_start_<m>);
 #                      te_cm_merge_started_sphere_notice where the country is in the starter's sphere
-#   a culture switches te_culture_merge.3 to a country tied to that culture  (te_cmg_<m>_tell, end of the census's pass)
+#   a culture switches te_culture_merge.3 to a country tied to that culture  (the merge's tell, end of the census's pass)
 #   the completion     te_culture_merge.4, or te_cm_merge_complete_notice   (the same; it takes the switch's place)
 # The events change nothing; they name the starter, the result and the cultures from saved scopes. The permanent names
 # here (te_cm_ev_*) are saved nowhere as temporaries: a permanent scope refuses a temporary one of the same name, and
@@ -1029,7 +1029,7 @@ te_cm_ev_note_part = {
 }
 
 # Country scope: a human country tied to $CULTURE$, which has just switched into the result of a merge that did not
-# complete in this pass (te_cmg_<m>_tell has saved te_cm_ev_starter and te_cm_ev_result). A popup: one of its own
+# complete in this pass (the merge's tell in te_cmg_dominance_all has saved te_cm_ev_starter and te_cm_ev_result). A popup: one of its own
 # primary cultures, or the people of a homeland it holds, has changed.
 te_cm_tell_switch = {
 	te_cm_ev_clear_part = yes
@@ -1037,7 +1037,7 @@ te_cm_tell_switch = {
 	trigger_event = { id = te_culture_merge.3 popup = yes }
 }
 
-# Country scope: a human country the merge reaches, as it completes (te_cmg_<m>_tell has saved te_cm_ev_starter and
+# Country scope: a human country the merge reaches, as it completes (the merge's tell in te_cmg_dominance_all has saved te_cm_ev_starter and
 # te_cm_ev_result, cleared te_cm_ev_own_part and noted the country's own culture that switched in the same pass, if any).
 # A popup where its own culture switched, as te_culture_merge.3 would have been; a card otherwise.
 te_cm_tell_complete = {

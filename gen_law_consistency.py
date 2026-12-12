@@ -9,11 +9,15 @@ unlocking_laws aren't met any more, but vanilla never re-checks).
 
 This script reads every law's `group`, `progressiveness`, `unlocking_laws`,
 `disallowing_laws`, plus per-ideology attitudes (vanilla files +
-`ideology_modifications.modifications`), and emits one scripted effect per
-lawgroup that detects the active law's constraint violations and replaces it
-with the closest-progressiveness valid alternative. A thin dispatcher
-`te_fix_inconsistent_laws` walks all groups in priority order; it is wired into
-`on_law_activated` and `on_monthly_pulse_country` from
+`ideology_modifications.modifications`), and emits one scripted effect,
+`te_fix_inconsistent_laws`, that walks all groups in priority order. Each group's
+step (`emit_lawgroup_section`, under a `# ---- lawgroup_<group> ----` heading;
+`group_section` finds it in the output) detects the active law's constraint
+violations and replaces it with the closest-progressiveness valid alternative.
+The steps are written in the effect's body rather than as an effect per group
+(`te_fix_inconsistent_lawgroup_<group>`, until 2026-12-11), since the game stops
+loading past about 8,190 scripted effects, vanilla's and every mod's together.
+The effect is wired into `on_law_activated` and `on_monthly_pulse_country` from
 `common/on_actions/extra_on_actions.txt`.
 
 Replacement-candidate ordering when active law L is invalid:
@@ -138,7 +142,7 @@ LAWGROUP_PRIORITY = [
     "lawgroup_automation_policy",
     "lawgroup_financial_regulation",
     "lawgroup_internet_governance",
-    # No constrained law today, so no helper; listed for when one gains a
+    # No constrained law today, so no step; listed for when one gains a
     # constraint (te_frontier_ai_laws.txt's header).
     "lawgroup_frontier_ai_control",
     "lawgroup_privacy_rights",
@@ -735,10 +739,19 @@ def _replacement_lines(cand_id):
     ]
 
 
-def emit_lawgroup_helper(group_id, group_law_ids, laws, attitudes):
-    """Build the `te_fix_inconsistent_lawgroup_<group> = { ... }` block."""
-    name = f"te_fix_inconsistent_lawgroup_{group_id[len('lawgroup_'):]}"
-    out = [f"{name} = {{"]
+def group_heading(group_id):
+    """The comment line that opens a group's step in `te_fix_inconsistent_laws`."""
+    return f"\t# ---- {group_id} ----"
+
+
+def emit_lawgroup_section(group_id, group_law_ids, laws, attitudes):
+    """One group's step of `te_fix_inconsistent_laws`: its heading, then an `if`
+    per constrained law that detects the held law's violation and cascades
+    through the replacements. Written in the dispatcher's body, not as an effect
+    of its own: one effect per group cost 42 of the scripted effects the game
+    loads (it stops loading past about 8,190, vanilla's and every mod's
+    together)."""
+    out = [group_heading(group_id)]
 
     constrained = [
         lid for lid in group_law_ids
@@ -789,19 +802,34 @@ def emit_lawgroup_helper(group_id, group_law_ids, laws, attitudes):
         out.append("\t}")
         out.append("")
 
-    out.append("}")
     return "\n".join(out)
 
 
-def emit_dispatcher(ordered_groups):
+def group_section(text, group_id):
+    """The text of `group_id`'s step in a generated file's `te_fix_inconsistent_laws`
+    (from its heading to the next group's, or the dispatcher's end), or None."""
+    start = text.find(group_heading(group_id) + "\n")
+    if start < 0:
+        return None
+    end = text.find("\n\t# ---- lawgroup_", start + 1)
+    if end < 0:
+        end = text.find("\n}", start)
+    return text[start:end]
+
+
+def emit_dispatcher(sections):
     # The on_law_activated wrapper `te_fix_inconsistent_laws_from_law_scope`
     # is defined as an on_action in common/on_actions/extra_on_actions.txt
     # (must be an on_action, not a scripted_effect, since on_actions invoke
     # other on_actions by tag and won't resolve scripted_effect names).
-    out = ["te_fix_inconsistent_laws = {"]
-    for g in ordered_groups:
-        helper = f"te_fix_inconsistent_lawgroup_{g[len('lawgroup_'):]}"
-        out.append(f"\t{helper} = yes")
+    out = [
+        "# Every law group with a constrained law, in LAWGROUP_PRIORITY order: a group's",
+        "# step moves a law whose unlocking_laws / disallowing_laws no longer hold to the",
+        "# closest valid law of its group, so a later group sees the earlier ones fixed.",
+        "te_fix_inconsistent_laws = {",
+    ]
+    out.extend(section.rstrip("\n") if i == len(sections) - 1 else section
+               for i, section in enumerate(sections))
     out.append("}")
     return "\n".join(out)
 
@@ -827,7 +855,7 @@ def build_output(laws, attitudes):
 
     # Lawgroups in LAWGROUP_PRIORITY but with no constraint-having laws are
     # silently skipped; print summary so the user sees what's actually emitted.
-    print(f"[gen_law_consistency] {len(ordered_groups)} groups emit helpers: {ordered_groups}")
+    print(f"[gen_law_consistency] {len(ordered_groups)} groups emit a step: {ordered_groups}")
 
     carriers = sorted(lid for lid in laws if lid in CARRIER_LAW_DENYLIST)
     if carriers:
@@ -874,13 +902,8 @@ def build_output(laws, attitudes):
             file=sys.stderr,
         )
 
-    parts = [HEADER]
-    for g in ordered_groups:
-        parts.append(emit_lawgroup_helper(g, grouped[g], laws, attitudes))
-        parts.append("")
-    parts.append(emit_dispatcher(ordered_groups))
-    parts.append("")
-    return "\n".join(parts)
+    sections = [emit_lawgroup_section(g, grouped[g], laws, attitudes) for g in ordered_groups]
+    return "\n".join([HEADER, emit_dispatcher(sections), ""])
 
 
 def write_output(content, dry_run=False):
