@@ -6177,6 +6177,7 @@ def render_effects(plan: Plan) -> str:
         render_pv_effects(plan),
         render_ps_row_copy(),
         render_ps_ai(),
+        render_un_vote_tt(),
     ])
 
 
@@ -7761,6 +7762,10 @@ def ps_rows() -> tuple:
         seen.add(row.id)
         if not row.terms:
             raise ValueError(f"policy stance {row.id}: no terms")
+        if bool(row.active) == bool(row.topic):
+            raise ValueError(f"policy stance {row.id}: a row is a policy in force (active) or a UN vote (topic)")
+        if row.topic and (row.splices or row.scale):
+            raise ValueError(f"policy stance {row.id}: a UN vote's row has no splices and no scale")
         for kind, key, weight in row.terms:
             _ps_term_test(kind, key)
             if not weight or abs(weight) > 2:
@@ -7768,12 +7773,22 @@ def ps_rows() -> tuple:
     return cfg.POLICY_STANCES
 
 
+def ps_standing() -> tuple:
+    """The rows of policies in force (the yearly step, the row's fields, the page's lines)."""
+    return tuple(r for r in ps_rows() if r.active)
+
+
+def ps_votes() -> tuple:
+    """The UN votes' rows (topic): a stance and the AI's sum, read once at a vote and by the member's lean."""
+    return tuple(r for r in ps_rows() if r.topic)
+
+
 def render_ps_triggers() -> str:
     lines = _comment(
         "The policy-stance table (private_actors_config.POLICY_STANCES). An actor's scope: the policy is in force in "
         "its home country, a container actor's parent and a firm's or an organization's owner (a container has no "
         "owner link).")
-    for row in ps_rows():
+    for row in ps_standing():
         lines += [f"te_pa_gen_ps_on_{row.id} = {{",
                   f"\ttrigger_if = {{ limit = {{ te_pa_is_ca = yes }} parent ?= {{ {row.active} }} }}",
                   f"\ttrigger_else = {{ owner ?= {{ {row.active} }} }}", "}"]
@@ -7803,6 +7818,8 @@ def render_ps_values() -> str:
             lines += ["\t}"]
             word = "else_if"
         lines += ["\tmin = -2", "\tmax = 2", "}"]
+        if row.topic:
+            continue
         lines += [f"te_pa_gen_ps_{row.id} = {{", "\tvalue = 0"]
         if row.scale:
             # a policy run at a level: the stance x its home country's scale (0 to 1) while in force
@@ -7812,6 +7829,7 @@ def render_ps_values() -> str:
                       f"\t\telse = {{ owner ?= {{ multiply = {row.scale} }} }}", "\t}", "}"]
         else:
             lines += [f"\tif = {{ limit = {{ te_pa_gen_ps_on_{row.id} = yes }} add = te_pa_gen_ps_s_{row.id} }}", "}"]
+    rows = ps_standing()
     lines += [""]
     lines += ["te_pa_gen_ps_for = {", "\tvalue = 0"]
     lines += [f"\tif = {{ limit = {{ te_pa_gen_ps_{r.id} > 0 }} add = te_pa_gen_ps_{r.id} }}" for r in rows]
@@ -7826,6 +7844,26 @@ def render_ps_values() -> str:
     lines += ["te_pa_gen_ps_fv_value = {", "\tvalue = te_pa_gen_ps_for", "\tmultiply = te_pa_gen_ps_fv_per_point", "}"]
     lines += ["te_pa_gen_ps_griev_value = {", "\tvalue = te_pa_gen_ps_against",
               "\tmultiply = te_pa_gen_ps_griev_per_point", "}"]
+    votes = ps_votes()
+    lines += [""] + _comment(
+        "The UN votes' rows (topic). An actor's scope, scope:un_resolution the resolution: te_pa_gen_un_stance, its "
+        "stance on the resolution's topic (0 for a topic no row names). A member's scope: te_pa_gen_un_lean, its "
+        "actors' weighted sum on the topic (te_pa_ps_ai_<id>, written at its quarter, -1..1) x te_pa_gen_un_lean_scale, "
+        "its lean's domestic pressure (un_lean_domestic).")
+    lines += ["te_pa_gen_un_stance = {", "\tvalue = 0"]
+    word = "if"
+    for r in votes:
+        lines += [f"\t{word} = {{ limit = {{ scope:un_resolution ?= {{ has_tag = {r.topic} }} }} "
+                  f"add = te_pa_gen_ps_s_{r.id} }}"]
+        word = "else_if"
+    lines += ["}", "te_pa_gen_un_lean = {", "\tvalue = 0"]
+    word = "if"
+    for r in votes:
+        lines += [f"\t{word} = {{", f"\t\tlimit = {{ scope:un_resolution ?= {{ has_tag = {r.topic} }} "
+                  f"has_variable = te_pa_ps_ai_{r.id} }}",
+                  f"\t\tadd = {{ value = var:te_pa_ps_ai_{r.id} multiply = te_pa_gen_un_lean_scale }}", "\t}"]
+        word = "else_if"
+    lines += ["}"]
     return _block(lines)
 
 
@@ -7837,7 +7875,7 @@ PS_ROW_TOTALS = (("te_pa_r_ps_n", "te_pa_gen_ps_n"), ("te_pa_r_ps_for", "te_pa_g
 def render_ps_row_copy() -> str:
     """The row's fields (te_pa_row_sync, te_pa_org_row_copy, te_pa_ca_row_copy, beside te_pa_gen_pv_row_copy): each
     policy's stance while in force, and the totals the page's Policies line and its hover read."""
-    fields = [*PS_ROW_TOTALS, *((f"te_pa_r_ps_{r.id}", f"te_pa_gen_ps_{r.id}") for r in ps_rows())]
+    fields = [*PS_ROW_TOTALS, *((f"te_pa_r_ps_{r.id}", f"te_pa_gen_ps_{r.id}") for r in ps_standing())]
     lines = _comment(
         "The policy-stance table (POLICY_STANCES). A row's scope, scope:te_pa_sync_firm its actor: the Policies "
         "line's fields, read on the actor as saved values and set on the row.")
@@ -7879,6 +7917,22 @@ def render_ps_ai() -> str:
     return _block(lines)
 
 
+def render_un_vote_tt() -> str:
+    """The ballot's hover (te_pa_un_vote_tt, in un_vote_cast_yes and _no): the actors for and against the topic in
+    session, from the row's te_pa_gen_ps_un_tt_<id>."""
+    lines = _comment(
+        "The UN votes' rows (POLICY_STANCES with a topic). Country scope, scope:un_resolution the resolution: the "
+        "line naming who is for and against its topic (te_pa_gen_ps_un_tt_<id>), for the ballot's hover.")
+    lines += ["te_pa_gen_un_vote_tt = {"]
+    word = "if"
+    for r in ps_votes():
+        lines += [f"\t{word} = {{ limit = {{ scope:un_resolution ?= {{ has_tag = {r.topic} }} }} "
+                  f"custom_tooltip = te_pa_gen_ps_un_tt_{r.id} }}"]
+        word = "else_if"
+    lines += ["}"]
+    return _block(lines)
+
+
 def _ps_who(plan: Plan, kind: str, key) -> str:
     if kind == "firm":
         return cfg.PS_FIRM_LABELS[key]
@@ -7896,7 +7950,15 @@ def ps_loc_entries(plan: Plan) -> dict[str, str]:
     system side's line for each policy (te_pa_gen_ps_sys_<id>, spliced into the policy's own hovers)."""
     entries = {}
     adds = []
-    for row in ps_rows():
+    for row in ps_votes():
+        sides = []
+        for sign, word in ((1, "te_pa_ps_sys_for"), (-1, "te_pa_ps_sys_against")):
+            who = [f"{_ps_who(plan, k, key)} (#v {'+' if w > 0 else '-'}{_fmt(abs(w))}#!)"
+                   for k, key, w in row.terms if (w > 0) == (sign > 0)]
+            if who:
+                sides.append(f"${word}$ " + ", ".join(who))
+        entries[f"te_pa_gen_ps_un_tt_{row.id}"] = f'0 "$te_pa_ps_sys_head$ ${row.name}$, {"; ".join(sides)}. $te_pa_un_sys_tail$"'
+    for row in ps_standing():
         var = f"te_pa_r_ps_{row.id}"
         shown = "+2" if row.scale else "+0"
         entries[f"te_pa_gen_ps_line_{row.id}"] = (

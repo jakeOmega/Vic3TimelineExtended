@@ -38,6 +38,9 @@ te_pa_gen_camp_mv_cap_against = 0.1
 te_pa_gen_ps_fv_per_point = 0.25
 te_pa_gen_ps_griev_per_point = 0.05
 te_pa_gen_ps_points_cap = 4
+te_pa_gen_un_fv_per_point = 3
+te_pa_gen_un_griev_per_point = 0.25
+te_pa_gen_un_lean_scale = 20
 
 
 # The lists' version (Plan.version): a stable number for the company types, goods, technologies, laws,
@@ -49596,6 +49599,169 @@ te_pa_gen_ps_nuclear_ban = {
 	if = { limit = { te_pa_gen_ps_on_nuclear_ban = yes } add = te_pa_gen_ps_s_nuclear_ban }
 }
 
+# un_ceasefire (un): A ceasefire: what the movement asks of every war.
+te_pa_gen_ps_s_un_ceasefire = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_arms_embargo (un): An arms embargo: fewer guns in a war, and lost orders for the arms makers.
+te_pa_gen_ps_s_un_arms_embargo = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_military ?= 1 } add = -1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_military_mandate (un): Authorizing a war: the movement's opposite, and orders for the arms makers.
+te_pa_gen_ps_s_un_military_mandate = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_military ?= 1 } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = -2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_npt (un): The Non-Proliferation Treaty: fewer bombs in the world.
+te_pa_gen_ps_s_un_npt = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_nuclear_ban (un): The ban on nuclear weapons: the movement's cause.
+te_pa_gen_ps_s_un_nuclear_ban = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_physical_protection (un): Securing nuclear material: welcome, a modest step.
+te_pa_gen_ps_s_un_physical_protection = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_human_rights (un): A declaration of rights: the civil-rights cause, and protection for minorities.
+te_pa_gen_ps_s_un_human_rights = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_civil_rights } add = 2 }
+		if = { limit = { is_political_movement_type = movement_minority_rights } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_credentials (un): Refusing a regime's credentials: a stand for legitimate government.
+te_pa_gen_ps_s_un_credentials = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_civil_rights } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_cultural_diversity (un): Protecting cultures from a hegemon's pull: the minorities' and the peoples'
+# cause.
+te_pa_gen_ps_s_un_cultural_diversity = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_minority_rights } add = 2 }
+		if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_refugee (un): Shelter for refugees: welcome to the rights leagues.
+te_pa_gen_ps_s_un_refugee = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_minority_rights } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_referendum (un): A vote on self-determination: what a people's cause asks.
+te_pa_gen_ps_s_un_referendum = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_decolonization (un): Ending empire: the independence organizations' cause, and a threat to the colonial
+# firms.
+te_pa_gen_ps_s_un_decolonization = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_ce_side ?= 3 } add = -2 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { var:te_pa_ce_side ?= 1 } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
+# un_climate (un): A climate accord: the movement's cause, and a cost to coal and oil.
+te_pa_gen_ps_s_un_climate = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_fossil ?= 1 } add = -2 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_environmental } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+
 te_pa_gen_ps_for = {
 	value = 0
 	if = { limit = { te_pa_gen_ps_carbon_tax > 0 } add = te_pa_gen_ps_carbon_tax }
@@ -49677,4 +49843,80 @@ te_pa_gen_ps_fv_value = {
 te_pa_gen_ps_griev_value = {
 	value = te_pa_gen_ps_against
 	multiply = te_pa_gen_ps_griev_per_point
+}
+
+# The UN votes' rows (topic). An actor's scope, scope:un_resolution the resolution: te_pa_gen_un_stance, its
+# stance on the resolution's topic (0 for a topic no row names). A member's scope: te_pa_gen_un_lean, its
+# actors' weighted sum on the topic (te_pa_ps_ai_<id>, written at its quarter, -1..1) x
+# te_pa_gen_un_lean_scale, its lean's domestic pressure (un_lean_domestic).
+te_pa_gen_un_stance = {
+	value = 0
+	if = { limit = { scope:un_resolution ?= { has_tag = un_topic_ceasefire } } add = te_pa_gen_ps_s_un_ceasefire }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_arms_embargo } } add = te_pa_gen_ps_s_un_arms_embargo }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_military_mandate } } add = te_pa_gen_ps_s_un_military_mandate }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_npt } } add = te_pa_gen_ps_s_un_npt }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_nuclear_ban } } add = te_pa_gen_ps_s_un_nuclear_ban }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_physical_protection } } add = te_pa_gen_ps_s_un_physical_protection }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_human_rights } } add = te_pa_gen_ps_s_un_human_rights }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_credentials } } add = te_pa_gen_ps_s_un_credentials }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_cultural_diversity } } add = te_pa_gen_ps_s_un_cultural_diversity }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_refugee } } add = te_pa_gen_ps_s_un_refugee }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_referendum } } add = te_pa_gen_ps_s_un_referendum }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_decolonization } } add = te_pa_gen_ps_s_un_decolonization }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_climate } } add = te_pa_gen_ps_s_un_climate }
+}
+te_pa_gen_un_lean = {
+	value = 0
+	if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_ceasefire } has_variable = te_pa_ps_ai_un_ceasefire }
+		add = { value = var:te_pa_ps_ai_un_ceasefire multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_arms_embargo } has_variable = te_pa_ps_ai_un_arms_embargo }
+		add = { value = var:te_pa_ps_ai_un_arms_embargo multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_military_mandate } has_variable = te_pa_ps_ai_un_military_mandate }
+		add = { value = var:te_pa_ps_ai_un_military_mandate multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_npt } has_variable = te_pa_ps_ai_un_npt }
+		add = { value = var:te_pa_ps_ai_un_npt multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_nuclear_ban } has_variable = te_pa_ps_ai_un_nuclear_ban }
+		add = { value = var:te_pa_ps_ai_un_nuclear_ban multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_physical_protection } has_variable = te_pa_ps_ai_un_physical_protection }
+		add = { value = var:te_pa_ps_ai_un_physical_protection multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_human_rights } has_variable = te_pa_ps_ai_un_human_rights }
+		add = { value = var:te_pa_ps_ai_un_human_rights multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_credentials } has_variable = te_pa_ps_ai_un_credentials }
+		add = { value = var:te_pa_ps_ai_un_credentials multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_cultural_diversity } has_variable = te_pa_ps_ai_un_cultural_diversity }
+		add = { value = var:te_pa_ps_ai_un_cultural_diversity multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_refugee } has_variable = te_pa_ps_ai_un_refugee }
+		add = { value = var:te_pa_ps_ai_un_refugee multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_referendum } has_variable = te_pa_ps_ai_un_referendum }
+		add = { value = var:te_pa_ps_ai_un_referendum multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_decolonization } has_variable = te_pa_ps_ai_un_decolonization }
+		add = { value = var:te_pa_ps_ai_un_decolonization multiply = te_pa_gen_un_lean_scale }
+	}
+	else_if = {
+		limit = { scope:un_resolution ?= { has_tag = un_topic_climate } has_variable = te_pa_ps_ai_un_climate }
+		add = { value = var:te_pa_ps_ai_un_climate multiply = te_pa_gen_un_lean_scale }
+	}
 }

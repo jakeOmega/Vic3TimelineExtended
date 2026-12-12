@@ -409,7 +409,17 @@ the Recorded Ballot shows every voter's lean and why the members voted as they d
 | The target accepted the verdict | +15 |
 | The cost to us, on aid and peacekeeping requests | −15 per earlier contribution, up to three; more for aid to a great, major or richer country; −30 for a major power in default or near its debt ceiling, which a carried request would bill |
 | Our interests on this topic | Laws, technologies and what the convention's terms would do to us. On the World Development Fund: +30 below its line and up to +30 more for the grant it would pay us; the richest −5 and laissez-faire governments −5 under the founding charter, when it takes nothing from the budget; once a charter reform gives it a share, the richest −25, those above the average −10, laissez-faire −15 |
+| Our private actors at home (Private Actors rule) | Our firms' and organizations' stance on the topic, up to ±20 |
 | Lobbying campaigns on us (AI members only) | 3 a month per campaign, up to 15, more from a lobbyist with UN Lobbying Effectiveness; at most 20 each way |
+
+With the Private Actors rule on, your ballot also moves your own firms and
+organizations once, at the vote: those that wanted your vote gain Favor, those
+that opposed it gain Grievance. The Anti-War Movement cares about ceasefires,
+embargoes, mandates and the nuclear conventions; arms firms about embargoes and
+mandates; civil and minority rights organizations about human rights,
+credentials, refugees and referendums; independence organizations and colonial
+firms about decolonization; environmental organizations and fossil-fuel firms
+about climate. The ballot's tooltip names who is on each side.
 
 An AI member votes in favor when its lean, plus a random −20 to +20, is above
 0. An AI permanent member vetoes a binding resolution at a lean of −30 or below

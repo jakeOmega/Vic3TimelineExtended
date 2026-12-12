@@ -45,3 +45,26 @@ te_pa_nk_reacts = {
 	is_political_movement_type = movement_anti_war
 	te_pa_org_frozen = no
 }
+
+# The UN votes (te_pa_un_effects.txt). An actor's scope, scope:un_resolution the resolution: it takes a side on the
+# topic.
+te_pa_un_has_stance = {
+	OR = {
+		te_pa_gen_un_stance > 0
+		te_pa_gen_un_stance < 0
+	}
+}
+
+# Country scope, scope:un_resolution the resolution: a firm or an organization of ours takes a side on its topic.
+te_pa_un_any_stance = {
+	OR = {
+		any_company = {
+			has_variable = te_pa_init
+			te_pa_un_has_stance = yes
+		}
+		any_political_movement = {
+			te_pa_osa_is_org = yes
+			te_pa_un_has_stance = yes
+		}
+	}
+}

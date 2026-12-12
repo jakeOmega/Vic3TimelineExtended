@@ -1,0 +1,67 @@
+﻿# Private Actors: the UN votes (docs/systems/mod_systems/private_actors.md § Nuclear Weapons and the UN; the
+# cross-system scoping doc's UN points 1 and 2; the owner, 2026-12-11: a vote moves actors once, at the vote, and a
+# standing term is kept only for the resolution most tied to an actor, the nuclear ban). The stances are the
+# policy-stance table's rows with a topic (private_actors_config.POLICY_STANCES, system "un"); the lean's half is
+# un_lean_domestic (te_pa_un_values.txt), read from the quarter's sum.
+#
+# Called from un_vote_cast_yes (YES = yes), un_vote_cast_no and un_vote_cast_veto (YES = no), the one implementation
+# of a ballot for a human's popup, the chamber's buttons and the AI's cast, at the end of each, inside the ballot's
+# un_vote_can_cast_ballot wrapper. An abstention moves nobody.
+
+# Country scope, the member that voted; scope:un_resolution the resolution. The ballot's hover names who is for and
+# against the topic; then each firm and organization of the member with a stance on it (te_pa_gen_un_stance) reacts.
+te_pa_un_vote = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			te_pa_un_any_stance = yes
+		}
+		te_pa_gen_un_vote_tt = yes
+		hidden_effect = {
+			save_scope_as = te_pa_home
+			every_company = {
+				limit = {
+					has_variable = te_pa_init
+					te_pa_un_has_stance = yes
+				}
+				te_pa_un_vote_one = { YES = $YES$ }
+			}
+			every_political_movement = {
+				limit = {
+					te_pa_osa_is_org = yes
+					te_pa_org_frozen = no
+					te_pa_un_has_stance = yes
+				}
+				te_pa_un_vote_one = { YES = $YES$ }
+			}
+		}
+	}
+}
+
+# An actor's scope (a firm or an organization), scope:te_pa_home its country. Voted its way: Favor, its stance's
+# points x te_pa_gen_un_fv_per_point, ledger 457. Voted against it: Grievance, the points x
+# te_pa_gen_un_griev_per_point, ledger 458. Its row synced.
+te_pa_un_vote_one = {
+	save_scope_value_as = { name = te_pa_un_s value = te_pa_gen_un_stance }
+	if = {
+		limit = {
+			OR = {
+				AND = {
+					always = $YES$
+					scope:te_pa_un_s > 0
+				}
+				AND = {
+					NOT = { always = $YES$ }
+					scope:te_pa_un_s < 0
+				}
+			}
+		}
+		te_pa_favor_set = { BY = te_pa_un_fv_by WHY = earned }
+		te_pa_ledger_firm = { VERB = 457 }
+	}
+	else = {
+		te_pa_pv_griev_add = { BY = te_pa_un_griev_by }
+		te_pa_ledger_firm = { VERB = 458 }
+	}
+	te_pa_row_sync = yes
+}

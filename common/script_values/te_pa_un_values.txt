@@ -1,0 +1,26 @@
+﻿# Private Actors: the UN votes' values (te_pa_un_effects.txt; docs/systems/mod_systems/private_actors.md § Nuclear
+# Weapons and the UN). The sizes are private_actors_config.NUMBERS' (te_pa_gen_un_*).
+
+# An actor's scope at a ballot, scope:te_pa_un_s its stance on the topic (-2..2): the Favor its government's vote earns
+# it, and the Grievance it adds, by the stance's points.
+te_pa_un_fv_by = {
+	value = scope:te_pa_un_s
+	if = { limit = { scope:te_pa_un_s < 0 } multiply = -1 }
+	multiply = te_pa_gen_un_fv_per_point
+}
+te_pa_un_griev_by = {
+	value = scope:te_pa_un_s
+	if = { limit = { scope:te_pa_un_s < 0 } multiply = -1 }
+	multiply = te_pa_gen_un_griev_per_point
+}
+
+# A member's scope, scope:un_resolution the resolution in session: the lean's domestic pressure, its firms' and
+# organizations' weighted stance on the topic, summed at its last quarter (te_pa_ps_ai_<id>, -1..1) x 20. 0 with the
+# rule off (the teardown clears the sums) or for a topic no actor kind cares about.
+un_lean_domestic = {
+	value = 0
+	if = {
+		limit = { te_pa_on = yes }
+		add = te_pa_gen_un_lean
+	}
+}
