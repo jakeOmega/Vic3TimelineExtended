@@ -1379,6 +1379,8 @@ CONDITIONS = {
     # Labor Peace held labor_held_years turns running (te_pa_labor_years, te_pa_workforce_effects.txt).
     "automatable_firm": "var:te_pa_g_f_automatable ?= 1",
     "labor_held": "has_variable = te_pa_labor_years var:te_pa_labor_years >= te_pa_gen_labor_held_years",
+    # colonial step 2b: based in a colony, as its last quarter read (te_pa_ce_firm_add)
+    "colonial_firm": "var:te_pa_ce_side ?= 3",
 }
 
 # ---------------------------------------------------------------------------
@@ -1992,7 +1994,44 @@ LAW_TABLE = {
             why="Political strength from wealth -25%: private campaign money counts for least.",
         ),
     },
+    # Colonial step 2b (the scoping doc's colonial point 2, the owner's go-ahead 2026-12-11): only a colonial firm (one
+    # based in a colony, te_pa_ce_side 3, the "colonial_firm" condition) takes a side, for the laws that keep the
+    # colonies worked for the metropole and its firms. Numbered after the trade policies (LAW_GROUPS_AFTER_TRADE).
+    "lawgroup_colonization": {
+        "law_no_colonial_affairs": row(
+            when("colonial_firm", -1),
+            why=(
+                "No colonial institution: the state stops running the colonies the firm works in. Opposed, not hard: "
+                "what it defends is its property, not the flag."
+            ),
+        ),
+        "law_internal_colonization": none(
+            "Settling the country's own unincorporated land: nothing for a firm based overseas."
+        ),
+        "law_frontier_colonization": none(
+            "Pushing into neighboring decentralized land: nothing for a firm based overseas."
+        ),
+        "law_colonial_resettlement": row(
+            when("colonial_firm", 1),
+            why="Settlers and colonial institutions: a larger, steadier market where the firm is based.",
+        ),
+        "law_colonial_exploitation": row(
+            when("colonial_firm", 2),
+            why="The colonies run for extraction: cheap land, labor and concessions for the firms based there.",
+        ),
+        "law_neocolonialism": row(
+            when("colonial_firm", 1),
+            why=(
+                "Independence on terms that keep foreign property (Investment effectiveness +0.25, the releases' "
+                "neocolonial terms): the owner's reading, a colonial firm accepts an exit that keeps its holdings."
+            ),
+        ),
+    },
 }
+
+# The law groups numbered after the trade policies, in LAW_TABLE's order, so a group added after the trade candidates
+# were numbered moves no number a save holds (each one needs a COMPATIBLE_VERSIONS entry for the numbering before it).
+LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 
 # ---------------------------------------------------------------------------
 # Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
@@ -2124,6 +2163,16 @@ CAN_ENACT_MIRROR = {
     "law_command_economy": "te_cred_leads_consortium = no",
     "law_factory_councils": "is_revolutionary = yes",
     "law_managed_fossil_phaseout": "rt_ministry_funded_for_phaseout = yes",
+    # colonial step 2b: the Colonization group's three gated laws, as vanilla writes them, but for the scope ROOT names
+    # there (the country enacting): in a scripted trigger ROOT is the caller's, so the country is reached as prev (the
+    # decentralized country's) and owner (the state's)
+    "law_no_colonial_affairs": "modifier:country_disallow_law_no_colonial_affairs_bool = no",
+    "law_internal_colonization": "OR = { is_country_type = colonial any_scope_state = { is_incorporated = no } }",
+    "law_frontier_colonization": (
+        "OR = { AND = { country_is_colonial_or_company = yes any_decentralized_country = { is_adjacent_to_country = "
+        "prev } } any_scope_state = { is_homeland_of_country_cultures = owner any_neighbouring_state = { owner = { "
+        "is_country_type = decentralized } } } }"
+    ),
 }
 
 # An AI country enacts a law only while the law's ai_will_do holds (vanilla's common/laws/readme.md: the AI may not
@@ -2165,6 +2214,31 @@ AI_WILL_DO_MIRROR = {
     "law_mercantilism": (
         "NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }"
     ),
+    # colonial step 2b: the Colonization group
+    "law_no_colonial_affairs": (
+        "has_law_or_variant = law_type:law_council_republic trigger_if = { limit = { c:RUS ?= this "
+        "has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_internal_colonization": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 "
+        "has_journal_entry = je_tp_pool_develop_frontier }"
+    ),
+    "law_frontier_colonization": (
+        "NOR = { has_law_or_variant = law_type:law_colonial_exploitation has_law_or_variant = "
+        "law_type:law_colonial_resettlement } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_resettlement": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_exploitation": (
+        "OR = { has_law_or_variant = law_type:law_colonial_resettlement navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_neocolonialism": "has_ruling_interest_group = ig_industrialists",
 }
 
 # ---------------------------------------------------------------------------
@@ -2184,6 +2258,7 @@ AI_WILL_DO_MIRROR = {
 # losing every pledge to an update that renumbers nothing would go against that.
 COMPATIBLE_VERSIONS = {
     77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
+    44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
 }
 
 # ---------------------------------------------------------------------------
@@ -3097,6 +3172,9 @@ PV_AXES: tuple = ("auth", "bur", "exp", "legit")
 #   ("org", <movement type>, w)         an organization of that political movement type
 #   ("archetype", <ORG_ARCHETYPE_N key>, w)  every organization of that archetype
 #   ("ca", <te_pa_ca_type number>, w)   a container actor of that type (2: a regional bloc)
+#   ("flag", <PS_FLAGS key>, w)         an actor a standing reading marks (PS_FLAGS: its kind, its test, its label),
+#                                       for a side that is not a fixed kind (the colonial hooks: a firm based in a
+#                                       colony, an independence organization, both read off te_pa_ce_side)
 # A new system adds rows, not code: gen_private_actors writes the stance values, the yearly totals, the row's fields,
 # the page's hover lines and the system-side tooltip line (te_pa_gen_ps_sys_<id>, which the policy's own tooltip
 # splices in as $te_pa_gen_ps_sys_<id>$; test_pa_policy_stances.py checks each row has its splice).
@@ -3123,6 +3201,9 @@ class PolicyStance:
     why: str         # what the signs rest on
     # loc keys that splice in $te_pa_gen_ps_sys_<id>$, the system side's line (the policy's adopt and repeal hovers)
     splices: tuple
+    # A policy that runs at a level, not on or off: a script value of the country, 0 to 1, that the stance is
+    # multiplied by while in force (the colonial programmes: their level / 3). Empty: the whole stance.
+    scale: str = ""
 
 
 # The colonial hooks (the scoping doc's colonial points 1, 2 and 5; the owner's go-ahead, 2026-12-11): an organization
@@ -3136,6 +3217,21 @@ PS_FIRM_LABELS = {"fossil": "fossil-fuel firms"}
 PS_ARCHETYPE_LABELS = {"union": "unions", "vanguard": "vanguards", "national": "national organizations",
                        "reform": "reform leagues"}
 PS_CA_LABELS = {2: "regional blocs", 3: "criminal networks"}
+# The "flag" terms: (the actor kind the test runs in, the actor-scope test, the plural the system side's line names).
+# Each reads a field the actor's quarter writes, so the stance holds wherever it is read (the turn, the row's sync, the
+# AI's sum) without a saved scope. The colonial hooks' (the scoping doc's colonial points 2 and 3, step 2): the side
+# te_pa_ce_firm_add / te_pa_ce_org_add wrote (1 an independence organization, 3 a colonial firm), and for the
+# Garrison's mixed stance whether an Underground or Armed independence organization stands in the firm's country
+# (te_pa_ce_ind_hid_n, the country's count at its last quarter).
+_CE_THREAT = "owner ?= { has_variable = te_pa_ce_ind_hid_n var:te_pa_ce_ind_hid_n > 0 }"
+PS_FLAGS = {
+    "independence": ("org", "var:te_pa_ce_side ?= 1", "independence organizations"),
+    "colonial_firm": ("firm", "var:te_pa_ce_side ?= 3", "colonial firms"),
+    "colonial_firm_threatened": ("firm", f"var:te_pa_ce_side ?= 3 {_CE_THREAT}",
+                                 "colonial firms while an independence organization is Underground or Armed"),
+    "colonial_firm_safe": ("firm", f"var:te_pa_ce_side ?= 3 NOT = {{ {_CE_THREAT} }}",
+                           "colonial firms while no independence organization is Underground or Armed"),
+}
 POLICY_STANCES: tuple = (
     PolicyStance("carbon_tax", "global_warming", "gw_policy_carbon_tax_active = yes", "GW_CARBON_TAX_ROW",
                  (("org", _ENV, 2), ("firm", "fossil", -2)),
@@ -3183,4 +3279,26 @@ POLICY_STANCES: tuple = (
                  "GW_AEROSOL_INJECTION_ROW", (("org", _ENV, -2),),
                  "Geoengineering that masks warming while emissions go on: the movement calls it a license to pollute.",
                  splices=("GW_AEROSOL_INJECTION_DESC", "GW_REMOVE_AEROSOL_INJECTION_DESC")),
+    # The colonial programmes (the scoping doc's colonial points 2 and 3, the owner's go-ahead 2026-12-11), each at
+    # its level / 3 (colonial_<p>_strength): standing policy toward the actors with a stake in the colonies. The
+    # programmes' other two hooks are not stances: the Garrison's Exposure (te_pa_osa_expose_garrison_term) and the
+    # Investment's faster Grievance fade (te_pa_ce_turn), both on independence organizations.
+    PolicyStance("colonial_investment", "colonial_empire", "te_pa_ce_invest_on = yes", "je_colonial_empire_row_invest",
+                 (("flag", "colonial_firm", 2),),
+                 "Public money for roads, ports and offices in the colonies: contracts and a richer market for the "
+                 "firms based there.",
+                 splices=("je_colonial_empire_tt_invest",), scale="colonial_invest_strength"),
+    PolicyStance("colonial_assimilation", "colonial_empire", "te_pa_ce_assim_on = yes",
+                 "je_colonial_empire_row_assimilation", (("flag", "independence", -2),),
+                 "Schools, language and offices made the metropole's: an attack on the people an independence "
+                 "organization speaks for. The firms are neutral.",
+                 splices=("je_colonial_empire_tt_assimilation",), scale="colonial_assim_strength"),
+    PolicyStance("colonial_garrison", "colonial_empire", "te_pa_ce_garrison_on = yes", "je_colonial_empire_row_garrison",
+                 (("flag", "colonial_firm_threatened", 1), ("flag", "colonial_firm_safe", -1),
+                  ("flag", "independence", -1)),
+                 "Troops in the colonies: protection the colonial firms want while an independence organization has "
+                 "gone underground or armed, and martial law, levies and infamy they would rather do without when "
+                 "none has. An independence organization resents the occupation (the owner, 2026-12-11), beside the "
+                 "Exposure it adds.",
+                 splices=("je_colonial_empire_tt_garrison",), scale="colonial_garrison_strength"),
 )

@@ -21531,6 +21531,10 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_in_force = { LAW = law_unregulated_donations N = 51 }
 	te_pa_gen_law_pick_in_force = { LAW = law_donation_limits N = 52 }
 	te_pa_gen_law_pick_in_force = { LAW = law_publicly_funded_elections N = 53 }
+	te_pa_gen_law_pick_in_force = { LAW = law_no_colonial_affairs N = 57 }
+	te_pa_gen_law_pick_in_force = { LAW = law_colonial_resettlement N = 60 }
+	te_pa_gen_law_pick_in_force = { LAW = law_colonial_exploitation N = 61 }
+	te_pa_gen_law_pick_in_force = { LAW = law_neocolonialism N = 62 }
 	te_pa_gen_law_pick_open = { LAW = law_traditionalism N = 1 SIDE = te_pa_gen_stance_law_traditionalism }
 	te_pa_gen_law_pick_open = { LAW = law_interventionism N = 2 SIDE = te_pa_gen_stance_law_interventionism }
 	te_pa_gen_law_pick_open = { LAW = law_agrarianism N = 3 SIDE = te_pa_gen_stance_law_agrarianism }
@@ -21582,6 +21586,10 @@ te_pa_gen_law_pick = {
 	te_pa_gen_law_pick_open = { LAW = law_free_trade N = 54 SIDE = te_pa_gen_stance_law_free_trade }
 	te_pa_gen_law_pick_open = { LAW = law_protectionism N = 55 SIDE = te_pa_gen_stance_law_protectionism }
 	te_pa_gen_law_pick_open = { LAW = law_mercantilism N = 56 SIDE = te_pa_gen_stance_law_mercantilism }
+	te_pa_gen_law_pick_open = { LAW = law_no_colonial_affairs N = 57 SIDE = te_pa_gen_stance_law_no_colonial_affairs }
+	te_pa_gen_law_pick_open = { LAW = law_colonial_resettlement N = 60 SIDE = te_pa_gen_stance_law_colonial_resettlement }
+	te_pa_gen_law_pick_open = { LAW = law_colonial_exploitation N = 61 SIDE = te_pa_gen_stance_law_colonial_exploitation }
+	te_pa_gen_law_pick_open = { LAW = law_neocolonialism N = 62 SIDE = te_pa_gen_stance_law_neocolonialism }
 	if = {
 		limit = {
 			has_variable = te_pa_g_law_kept_score
@@ -21657,6 +21665,10 @@ te_pa_gen_law_pick = {
 		te_pa_gen_law_pick_enacting = { LAW = law_free_trade N = 54 SIDE = te_pa_gen_stance_law_free_trade }
 		te_pa_gen_law_pick_enacting = { LAW = law_protectionism N = 55 SIDE = te_pa_gen_stance_law_protectionism }
 		te_pa_gen_law_pick_enacting = { LAW = law_mercantilism N = 56 SIDE = te_pa_gen_stance_law_mercantilism }
+		te_pa_gen_law_pick_enacting = { LAW = law_no_colonial_affairs N = 57 SIDE = te_pa_gen_stance_law_no_colonial_affairs }
+		te_pa_gen_law_pick_enacting = { LAW = law_colonial_resettlement N = 60 SIDE = te_pa_gen_stance_law_colonial_resettlement }
+		te_pa_gen_law_pick_enacting = { LAW = law_colonial_exploitation N = 61 SIDE = te_pa_gen_stance_law_colonial_exploitation }
+		te_pa_gen_law_pick_enacting = { LAW = law_neocolonialism N = 62 SIDE = te_pa_gen_stance_law_neocolonialism }
 	}
 }
 
@@ -22137,6 +22149,39 @@ te_pa_gen_law_selfcheck = {
 		change_variable = { name = te_pa_sc_law_open add = 1 }
 		if = {
 			limit = { NOT = { has_technology_researched = international_trade } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_colonial_resettlement }
+			any_law = { type = law_type:law_colonial_resettlement law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = colonization } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_colonial_exploitation }
+			any_law = { type = law_type:law_colonial_exploitation law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = colonization } }
+			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_law = law_type:law_neocolonialism }
+			any_law = { type = law_type:law_neocolonialism law_is_available = yes }
+		}
+		change_variable = { name = te_pa_sc_law_open add = 1 }
+		if = {
+			limit = { NOT = { has_technology_researched = decolonization } }
 			change_variable = { name = te_pa_sc_law_open_untech add = 1 }
 		}
 	}
@@ -96683,6 +96728,10 @@ te_pa_gen_camp_mv_for = {
 	else_if = { limit = { var:te_pa_camp_law ?= 54 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 55 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 56 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 57 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_colonial_affairs value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 60 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_resettlement value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 61 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_exploitation value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 62 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_neocolonialism value > neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 }
 
 # Scope: a company, its home read through owner. The movement with the most support that stands against the law numbered by
@@ -96741,6 +96790,10 @@ te_pa_gen_camp_mv_against = {
 	else_if = { limit = { var:te_pa_camp_law ?= 54 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 55 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 	else_if = { limit = { var:te_pa_camp_law ?= 56 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 57 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_colonial_affairs value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 60 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 61 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
+	else_if = { limit = { var:te_pa_camp_law ?= 62 } owner = { ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } } }
 }
 
 # Scope: a country. The movement with the most support that stands against the law numbered by
@@ -96799,6 +96852,10 @@ te_pa_gen_pt_mv_against = {
 	else_if = { limit = { var:te_pa_pt_law ?= 54 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 	else_if = { limit = { var:te_pa_pt_law ?= 55 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 	else_if = { limit = { var:te_pa_pt_law ?= 56 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 57 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_no_colonial_affairs value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 60 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 61 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
+	else_if = { limit = { var:te_pa_pt_law ?= 62 } ordered_political_movement = { limit = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } order_by = political_movement_support position = 0 check_range_bounds = no save_scope_as = $SAVE$ } }
 }
 
 # The campaign for a law's movement money (the third pass's laws track, L1; te_pa_campaign_effects.txt calls these).
@@ -111366,6 +111423,46 @@ te_pa_gen_tip_names_for = {
 				custom_tooltip_no_bullet = $LINE$
 			}
 		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_colonial_affairs }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_colonial_affairs > 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_colonial_resettlement }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_colonial_resettlement > 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_colonial_exploitation }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_colonial_exploitation > 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_neocolonialism }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_neocolonialism > 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
 	}
 }
 
@@ -111880,6 +111977,46 @@ te_pa_gen_tip_names_against = {
 			limit = { scope:te_pa_tip_law.type = law_type:law_mercantilism }
 			ordered_company = {
 				limit = { has_variable = te_pa_init te_pa_gen_stance_law_mercantilism < 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_no_colonial_affairs }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_no_colonial_affairs < 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_colonial_resettlement }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_colonial_resettlement < 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_colonial_exploitation }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_colonial_exploitation < 0 }
+				order_by = te_pa_v_power
+				max = $MAX$
+				check_range_bounds = no
+				custom_tooltip_no_bullet = $LINE$
+			}
+		}
+		else_if = {
+			limit = { scope:te_pa_tip_law.type = law_type:law_neocolonialism }
+			ordered_company = {
+				limit = { has_variable = te_pa_init te_pa_gen_stance_law_neocolonialism < 0 }
 				order_by = te_pa_v_power
 				max = $MAX$
 				check_range_bounds = no
@@ -147954,6 +148091,7 @@ te_pa_gen_fv_lg_stamp = {
 	else_if = { limit = { var:te_pa_fv_g ?= 10 } set_variable = { name = te_pa_fv_lg_10 value = te_history_month_index } }
 	else_if = { limit = { var:te_pa_fv_g ?= 11 } set_variable = { name = te_pa_fv_lg_11 value = te_history_month_index } }
 	else_if = { limit = { var:te_pa_fv_g ?= 12 } set_variable = { name = te_pa_fv_lg_12 value = te_history_month_index } }
+	else_if = { limit = { var:te_pa_fv_g ?= 13 } set_variable = { name = te_pa_fv_lg_13 value = te_history_month_index } }
 }
 
 # Scope: a company. Every group's month goes (the firm's clear).
@@ -147970,6 +148108,7 @@ te_pa_gen_fv_lg_clear = {
 	te_pa_drop = { VAR = te_pa_fv_lg_10 }
 	te_pa_drop = { VAR = te_pa_fv_lg_11 }
 	te_pa_drop = { VAR = te_pa_fv_lg_12 }
+	te_pa_drop = { VAR = te_pa_fv_lg_13 }
 }
 
 # Scope: a company (scope:te_pa_home holding te_pa_off_gap). Every group's month moves on by the months
@@ -147987,6 +148126,7 @@ te_pa_gen_fv_lg_shift = {
 	te_pa_month_shift = { VAR = te_pa_fv_lg_10 }
 	te_pa_month_shift = { VAR = te_pa_fv_lg_11 }
 	te_pa_month_shift = { VAR = te_pa_fv_lg_12 }
+	te_pa_month_shift = { VAR = te_pa_fv_lg_13 }
 }
 
 
@@ -151789,6 +151929,9 @@ te_pa_gen_ps_row_copy = {
 		save_scope_value_as = { name = te_pa_r_ps_carbon_removal_now value = te_pa_gen_ps_carbon_removal }
 		save_scope_value_as = { name = te_pa_r_ps_fossil_fuel_tariffs_now value = te_pa_gen_ps_fossil_fuel_tariffs }
 		save_scope_value_as = { name = te_pa_r_ps_aerosol_injection_now value = te_pa_gen_ps_aerosol_injection }
+		save_scope_value_as = { name = te_pa_r_ps_colonial_investment_now value = te_pa_gen_ps_colonial_investment }
+		save_scope_value_as = { name = te_pa_r_ps_colonial_assimilation_now value = te_pa_gen_ps_colonial_assimilation }
+		save_scope_value_as = { name = te_pa_r_ps_colonial_garrison_now value = te_pa_gen_ps_colonial_garrison }
 	}
 	set_variable = { name = te_pa_r_ps_n value = scope:te_pa_r_ps_n_now }
 	set_variable = { name = te_pa_r_ps_for value = scope:te_pa_r_ps_for_now }
@@ -151806,6 +151949,9 @@ te_pa_gen_ps_row_copy = {
 	set_variable = { name = te_pa_r_ps_carbon_removal value = scope:te_pa_r_ps_carbon_removal_now }
 	set_variable = { name = te_pa_r_ps_fossil_fuel_tariffs value = scope:te_pa_r_ps_fossil_fuel_tariffs_now }
 	set_variable = { name = te_pa_r_ps_aerosol_injection value = scope:te_pa_r_ps_aerosol_injection_now }
+	set_variable = { name = te_pa_r_ps_colonial_investment value = scope:te_pa_r_ps_colonial_investment_now }
+	set_variable = { name = te_pa_r_ps_colonial_assimilation value = scope:te_pa_r_ps_colonial_assimilation_now }
+	set_variable = { name = te_pa_r_ps_colonial_garrison value = scope:te_pa_r_ps_colonial_garrison_now }
 }
 
 # The policy-stance table (POLICY_STANCES), for the AI. Country scope: te_pa_gen_ps_ai_start zeroes the
@@ -151824,6 +151970,9 @@ te_pa_gen_ps_ai_start = {
 	set_variable = { name = te_pa_ps_ai_acc_carbon_removal value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_fossil_fuel_tariffs value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_aerosol_injection value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_colonial_investment value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_colonial_assimilation value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_colonial_garrison value = 0 }
 }
 te_pa_gen_ps_ai_add = {
 	save_scope_value_as = { name = te_pa_ps_w value = te_pa_ps_weight }
@@ -151882,6 +152031,21 @@ te_pa_gen_ps_ai_add = {
 		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_aerosol_injection multiply = scope:te_pa_ps_w divide = 2 } }
 		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_aerosol_injection add = scope:te_pa_ps_ai_v } }
 	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_colonial_investment > 0 te_pa_gen_ps_s_colonial_investment < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_investment multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_investment add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_colonial_assimilation > 0 te_pa_gen_ps_s_colonial_assimilation < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_assimilation multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_assimilation add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_colonial_garrison > 0 te_pa_gen_ps_s_colonial_garrison < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_garrison multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_garrison add = scope:te_pa_ps_ai_v } }
+	}
 }
 te_pa_gen_ps_ai_end = {
 	set_variable = { name = te_pa_ps_ai_carbon_tax value = { value = var:te_pa_ps_ai_acc_carbon_tax min = -1 max = 1 } }
@@ -151906,6 +152070,12 @@ te_pa_gen_ps_ai_end = {
 	remove_variable = te_pa_ps_ai_acc_fossil_fuel_tariffs
 	set_variable = { name = te_pa_ps_ai_aerosol_injection value = { value = var:te_pa_ps_ai_acc_aerosol_injection min = -1 max = 1 } }
 	remove_variable = te_pa_ps_ai_acc_aerosol_injection
+	set_variable = { name = te_pa_ps_ai_colonial_investment value = { value = var:te_pa_ps_ai_acc_colonial_investment min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_colonial_investment
+	set_variable = { name = te_pa_ps_ai_colonial_assimilation value = { value = var:te_pa_ps_ai_acc_colonial_assimilation min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_colonial_assimilation
+	set_variable = { name = te_pa_ps_ai_colonial_garrison value = { value = var:te_pa_ps_ai_acc_colonial_garrison min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_colonial_garrison
 }
 te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_carbon_tax
@@ -151919,4 +152089,7 @@ te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_carbon_removal
 	remove_variable = te_pa_ps_ai_fossil_fuel_tariffs
 	remove_variable = te_pa_ps_ai_aerosol_injection
+	remove_variable = te_pa_ps_ai_colonial_investment
+	remove_variable = te_pa_ps_ai_colonial_assimilation
+	remove_variable = te_pa_ps_ai_colonial_garrison
 }
