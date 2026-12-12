@@ -148,6 +148,27 @@ ch_possible_disable_world_exposition = {
 	hidden_trigger = { ch_active_world_exposition = yes }
 }
 
+# Sponsor Kindred Organizations (Private Actors' foreign backing, PR 3): the
+# hegemon's open backing of organizations abroad that share its model
+# (te_pa_fb_effects.txt). It backs only while this country leads the world's
+# culture, so it may be started at any time but costs money for nothing below
+# the top.
+ch_possible_sponsor_orgs = {
+	custom_tooltip = {
+		text = CH_REQUIRES_MINISTRY_TT
+		has_law = law_type:law_ministry_of_culture
+	}
+	custom_tooltip = {
+		text = CH_REQUIRES_PRIVATE_ACTORS_TT
+		te_pa_on = yes
+	}
+}
+
+ch_possible_disable_sponsor_orgs = {
+	has_journal_entry = je_cultural_hegemony
+	hidden_trigger = { ch_active_sponsor_orgs = yes }
+}
+
 ch_possible_cultural_institutes = {
 	custom_tooltip = {
 		text = CH_REQUIRES_MINISTRY_TT
@@ -231,6 +252,13 @@ ch_active_cultural_institutes = {
 	has_variable = ch_cultural_institutes_on
 }
 
+# Off with the Private Actors rule too, so its cost stops with the backing.
+ch_active_sponsor_orgs = {
+	has_journal_entry = je_cultural_hegemony
+	has_variable = ch_sponsor_orgs_on
+	te_pa_on = yes
+}
+
 ch_active_global_media_campaign = {
 	has_journal_entry = je_cultural_hegemony
 	has_variable = ch_global_media_campaign_on
@@ -270,6 +298,10 @@ ch_shown_world_exposition = {
 
 ch_shown_cultural_institutes = {
 	NOT = { ch_active_cultural_institutes = yes }
+}
+
+ch_shown_sponsor_orgs = {
+	NOT = { ch_active_sponsor_orgs = yes }
 }
 
 ch_shown_global_media_campaign = {

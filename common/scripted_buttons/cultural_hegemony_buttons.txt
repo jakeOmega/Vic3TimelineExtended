@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # CULTURAL HEGEMONY — journal-entry buttons (AI-only surface)
 # ============================================================================
-# These ten buttons are the AI's ONLY path into the cultural-hegemony policy
+# These twelve buttons are the AI's ONLY path into the cultural-hegemony policy
 # system: the AI picks a policy through their `ai_chance` blocks, so never delete
 # a `scripted_button = …` line from je_cultural_hegemony.txt.
 #
@@ -373,5 +373,75 @@ ch_disable_cultural_protectionism_button = {
 
 	effect = {
 		ch_effect_disable_cultural_protectionism = yes
+	}
+}
+
+# Sponsor Kindred Organizations (Private Actors' foreign backing, PR 3): the AI
+# runs it while it leads the world's culture and can afford a funding step, and
+# drops it once it no longer leads, or the money or the Ministry is gone.
+ch_sponsor_orgs_button = {
+	name = "CH_SPONSOR_ORGS"
+	desc = "CH_SPONSOR_ORGS_DESC"
+
+	visible = {
+		is_ai = yes
+		has_journal_entry = je_cultural_hegemony
+		ch_shown_sponsor_orgs = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_global_variable = ch_rank_1
+				global_var:ch_rank_1 = root
+				in_default = no
+				net_fixed_income > ch_program_funding_cost_mult
+			}
+			add = 25
+		}
+	}
+
+	possible = {
+		ch_possible_sponsor_orgs = yes
+	}
+
+	effect = {
+		ch_effect_sponsor_orgs = yes
+	}
+}
+
+ch_disable_sponsor_orgs_button = {
+	name = "CH_DISABLE_SPONSOR_ORGS"
+	desc = "CH_DISABLE_SPONSOR_ORGS_DESC"
+
+	visible = {
+		is_ai = yes
+		has_journal_entry = je_cultural_hegemony
+		ch_active_sponsor_orgs = yes
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_law = law_type:law_ministry_of_culture }
+					NOT = { has_global_variable = ch_rank_1 }
+					NOT = { global_var:ch_rank_1 = root }
+					in_default = yes
+					net_fixed_income < 0
+				}
+			}
+			add = 100
+		}
+	}
+
+	possible = {
+		ch_possible_disable_sponsor_orgs = yes
+	}
+
+	effect = {
+		ch_effect_disable_sponsor_orgs = yes
 	}
 }

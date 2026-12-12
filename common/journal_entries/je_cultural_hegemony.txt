@@ -46,6 +46,8 @@ je_cultural_hegemony = {
 	scripted_button = ch_disable_global_media_campaign_button
 	scripted_button = ch_cultural_protectionism_button
 	scripted_button = ch_disable_cultural_protectionism_button
+	scripted_button = ch_sponsor_orgs_button
+	scripted_button = ch_disable_sponsor_orgs_button
 
 	# The human-facing surface. Every scripted button above carries `is_ai = yes`,
 	# so the vanilla button grid renders nothing for a player; these panels
@@ -157,6 +159,18 @@ je_cultural_hegemony = {
 			value = 0
 			if = {
 				limit = { ch_active_world_exposition = yes }
+				add = ch_program_funding_cost_mult
+			}
+		}
+	}
+	# Sponsor Kindred Organizations (Private Actors' foreign backing): its cost,
+	# one funding step's worth, as International Cultural Outreach's.
+	scaling_modifiers_while_active = {
+		modifier = ch_sponsor_orgs_cost
+		value = {
+			value = 0
+			if = {
+				limit = { ch_active_sponsor_orgs = yes }
 				add = ch_program_funding_cost_mult
 			}
 		}

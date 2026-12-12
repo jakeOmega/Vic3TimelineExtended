@@ -45,14 +45,15 @@ te_pa_ub_fundable = {
 	}
 }
 
-# Political movement scope. Its movement is one root's political model raises abroad (cultural hegemony's
-# ch_apply_hegemon_movement_pressure: the model's primary type and its two fallbacks). root's model is the census's
-# (ch_model, cultural_hegemony_effects.txt), unset while the Cultural Hegemony rule is off, when nothing matches.
+# Political movement scope. Its movement is one WHO's political model raises abroad (cultural hegemony's
+# ch_apply_hegemon_movement_pressure: the model's primary type and its two fallbacks). WHO (root for a backer's
+# operation; global_var:ch_rank_1, the cultural hegemon, for open backing, PR 3) holds the census's model (ch_model,
+# cultural_hegemony_effects.txt), unset while the Cultural Hegemony rule is off, when nothing matches.
 te_pa_fb_model_match = {
-	root = { has_variable = ch_model }
+	$WHO$ = { has_variable = ch_model }
 	OR = {
 		AND = {
-			root = { OR = { var:ch_model = 1 var:ch_model = 2 var:ch_model = 5 } }
+			$WHO$ = { OR = { var:ch_model = 1 var:ch_model = 2 var:ch_model = 5 } }
 			OR = {
 				is_political_movement_type = movement_communist
 				is_political_movement_type = movement_anarchist
@@ -61,7 +62,7 @@ te_pa_fb_model_match = {
 			}
 		}
 		AND = {
-			root = { OR = { var:ch_model = 3 var:ch_model = 4 var:ch_model = 9 var:ch_model = 10 } }
+			$WHO$ = { OR = { var:ch_model = 3 var:ch_model = 4 var:ch_model = 9 var:ch_model = 10 } }
 			OR = {
 				is_political_movement_type = movement_fascist
 				is_political_movement_type = movement_reactionary
@@ -69,7 +70,7 @@ te_pa_fb_model_match = {
 			}
 		}
 		AND = {
-			root = { OR = { var:ch_model = 6 var:ch_model = 8 } }
+			$WHO$ = { OR = { var:ch_model = 6 var:ch_model = 8 } }
 			OR = {
 				is_political_movement_type = movement_royalist_absolutist
 				is_political_movement_type = movement_royalist_constitutional
@@ -77,7 +78,7 @@ te_pa_fb_model_match = {
 			}
 		}
 		AND = {
-			root = { OR = { var:ch_model = 7 var:ch_model = 11 var:ch_model = 14 } }
+			$WHO$ = { OR = { var:ch_model = 7 var:ch_model = 11 var:ch_model = 14 } }
 			OR = {
 				is_political_movement_type = movement_liberal
 				is_political_movement_type = movement_civil_rights
@@ -88,7 +89,7 @@ te_pa_fb_model_match = {
 			}
 		}
 		AND = {
-			root = { var:ch_model = 13 }
+			$WHO$ = { var:ch_model = 13 }
 			OR = {
 				is_political_movement_type = movement_technocratic
 				is_political_movement_type = movement_positivist
@@ -96,7 +97,7 @@ te_pa_fb_model_match = {
 			}
 		}
 		AND = {
-			root = { var:ch_model = 15 }
+			$WHO$ = { var:ch_model = 15 }
 			OR = {
 				is_political_movement_type = movement_modernizer
 				is_political_movement_type = movement_land_reform
@@ -203,4 +204,34 @@ te_pa_fb_can_switch = {
 			}
 		}
 	}
+}
+
+# ---------------------------------------------------------------------------
+# PR 3: open backing by the cultural hegemon (Sponsor Kindred Organizations, a cultural programme)
+# ---------------------------------------------------------------------------
+
+# Political movement scope, an organization at its quarter: the world's leading cultural power (global_var:ch_rank_1)
+# runs Sponsor Kindred Organizations (ch_active_sponsor_orgs), its country trails that power (ch_trails_hegemon: the
+# Foreign Cultural Benchmark), its movement is one the hegemon's model raises, and its government has neither barred
+# foreign funding of it (te_pa_ob_barred) nor proscribed it or frozen its assets.
+te_pa_ob_eligible = {
+	te_pa_on = yes
+	has_global_variable = ch_rank_1
+	NOT = { owner = global_var:ch_rank_1 }
+	global_var:ch_rank_1 = { ch_active_sponsor_orgs = yes }
+	owner = { ch_trails_hegemon = yes }
+	te_pa_fb_model_match = { WHO = global_var:ch_rank_1 }
+	NOT = {
+		AND = {
+			has_variable = te_pa_ob_barred
+			var:te_pa_ob_barred > te_history_month_index
+		}
+	}
+	NOT = { has_variable = te_pa_org_banned }
+	NOT = { has_variable = te_pa_pv_frz }
+}
+
+# Political movement scope: the hegemon backed it openly at its last quarter (Bar Foreign Funding's test).
+te_pa_ob_backed_now = {
+	has_variable = te_pa_ob_by
 }

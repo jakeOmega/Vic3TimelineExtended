@@ -9090,3 +9090,18 @@ te_rb_enforcement = {
 	country_authority_cost_add = 100
 }
 
+
+# Private Actors' foreign backing (PR 3): Bar Foreign Funding against an organization the cultural hegemon backs
+# openly. Added for two years, decaying (te_pa_ob_bar, te_pa_fb_effects.txt).
+te_pa_ob_bar_backlash = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# Cultural Hegemony: the running cost of Sponsor Kindred Organizations (Private Actors' foreign backing, PR 3), one
+# funding step's worth, as International Cultural Outreach's (je_cultural_hegemony declares it).
+ch_sponsor_orgs_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_culture_add = 1
+}

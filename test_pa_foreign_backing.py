@@ -11,6 +11,9 @@ here, the Private Actors side:
 - the page: unexplained income while unknown, the backer once known, the mark's months;
 - the record's fields classed for the mirror.
 
+PR 2 adds Undermine (code 19); PR 3 the hegemon's open backing (the programme Sponsor Kindred Organizations) and the
+host's Bar Foreign Funding.
+
 Run: .venv/bin/python -m pytest test_pa_foreign_backing.py -q
 """
 
@@ -248,6 +251,74 @@ class UndermineTest(unittest.TestCase):
         self.assertIn("te_pa_fb_next = { K = ub }", sg)
         self.assertIn("te_pa_fb_next = { K = fb }", sg)
         self.assertIn("has_tag = iw_op_undermine_org", body(FB_E, "te_pa_fb_let_go"))
+
+
+CH_E = "common/scripted_effects/cultural_hegemony_effects.txt"
+CH_T = "common/scripted_triggers/cultural_hegemony_triggers.txt"
+
+
+class OpenBackingTest(unittest.TestCase):
+    """PR 3: the hegemon's open backing is the cultural programme Sponsor Kindred Organizations (Jake's decision,
+    2026-12-12: a programme the hegemon funds, never automatic), and the host can bar it."""
+
+    def test_eligibility(self):
+        t = body(FB_T, "te_pa_ob_eligible")
+        for clause in ("global_var:ch_rank_1 = { ch_active_sponsor_orgs = yes }",
+                       "NOT = { owner = global_var:ch_rank_1 }", "owner = { ch_trails_hegemon = yes }",
+                       "te_pa_fb_model_match = { WHO = global_var:ch_rank_1 }", "has_variable = te_pa_ob_barred",
+                       "has_variable = te_pa_org_banned", "has_variable = te_pa_pv_frz"):
+            self.assertIn(clause, t)
+        self.assertIn("te_pa_fb_model_match = { WHO = root }", read(FB_V))
+
+    def test_the_quarter_pays_and_records(self):
+        q = body(FB_E, "te_pa_fb_quarter")
+        self.assertIn("limit = { te_pa_ob_eligible = yes }", q)
+        self.assertIn("te_pa_income = { AMOUNT = te_pa_ob_funds_quarter_value SRC = other }", q)
+        self.assertIn("set_variable = { name = te_pa_ob_by value = global_var:ch_rank_1 }", q)
+        self.assertIn("te_pa_drop = { VAR = te_pa_ob_by }", q)
+        v = body(FB_V, "te_pa_ob_funds_year_value")
+        self.assertIn("var:ch_benchmark_applied", v)
+
+    def test_the_programme(self):
+        self.assertIn("set_variable = { name = ch_sponsor_orgs_on value = yes }", body(CH_E, "ch_effect_sponsor_orgs"))
+        self.assertIn("remove_variable = ch_sponsor_orgs_on", body(CH_E, "ch_effect_disable_sponsor_orgs"))
+        self.assertIn("remove_variable = ch_sponsor_orgs_on", body(CH_E, "ch_shut_down_programmes"))
+        self.assertIn("te_pa_on = yes", body(CH_T, "ch_active_sponsor_orgs"))
+        je = read("common/journal_entries/je_cultural_hegemony.txt")
+        for button in ("ch_sponsor_orgs_button", "ch_disable_sponsor_orgs_button"):
+            self.assertIn(f"scripted_button = {button}", je)
+            self.assertIn(f"\n{button} = {{", read("common/scripted_buttons/cultural_hegemony_buttons.txt"))
+        self.assertIn("ch_active_sponsor_orgs = yes", body(CH_E, "ch_set_display_state"))
+
+    def test_bar(self):
+        e = body(FB_E, "te_pa_ob_bar")
+        for clause in ("set_variable = { name = te_pa_ob_barred value = te_pa_ob_barred_until }",
+                       "name = te_pa_ob_bar_backlash", "te_pa_gen_org_arch = 4",
+                       "value = te_pa_ob_bar_relations", "te_pa_ledger_firm = { VERB = 494 }",
+                       "te_pa_drop = { VAR = te_pa_ob_by }", "te_pa_row_sync = yes"):
+            self.assertIn(clause, e)
+        self.assertRegex(read(FB_V), r"(?m)^te_pa_ob_bar_years = 10$")
+        self.assertIn("IS = te_pa_ob_backed_now",
+                      body("common/scripted_triggers/te_pa_osa_triggers.txt", "te_pa_osa_obar_row"))
+        self.assertIn("te_pa_ob_bar = yes", body("common/scripted_guis/te_pa_osa_sguis.txt", "te_pa_osa_obar_sgui"))
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_ob_bar_backlash }",
+                      read("common/scripted_effects/te_pa_osa_effects.txt"))
+
+    def test_page_ledger_and_fields(self):
+        text = loc()
+        self.assertIn("te_pa_l_country", text["te_pa_ledger_verb_494"])
+        self.assertIn("localization_key = te_pa_ledger_verb_494",
+                      read("common/customizable_localization/te_pa_custom_loc.txt"))
+        gui = read("gui/te_pa_movement.gui")
+        for key in ("te_pa_org_page_ob", "te_pa_org_page_ob_barred", "te_pa_osa_obar_btn"):
+            self.assertIn(f'"{key}"', gui)
+        row = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_row_copy")
+        for field in ("te_pa_r_ob_year", "te_pa_r_ob_by", "te_pa_r_ob_barred"):
+            self.assertIn(field, row)
+        for f in ("te_pa_ob_by", "te_pa_ob_year"):
+            self.assertIn(f, cfg.MA_DERIVED_FIELDS)
+        self.assertIn("te_pa_ob_barred", cfg.MA_MIRROR_FIELDS)
+        self.assertIn("te_pa_ob_barred", cfg.MA_MONTH_STAMPS)
 
 
 if __name__ == "__main__":

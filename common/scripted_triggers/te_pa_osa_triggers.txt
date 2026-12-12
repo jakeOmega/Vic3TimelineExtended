@@ -279,6 +279,11 @@ te_pa_osa_inquiry_row = {
 	# (te_pa_orders_month), so the order and a click never both pay for the same year, as on a firm's row.
 	te_pa_osa_row_isnt = { IS = te_pa_ord_oversees TT = te_pa_sa_not_overseen_tt }
 }
+# Foreign backing PR 3: Bar Foreign Funding, on one of ours the cultural hegemon backs openly now.
+te_pa_osa_obar_row = {
+	te_pa_osa_row_ours = yes
+	te_pa_osa_row_is = { IS = te_pa_ob_backed_now TT = te_pa_ob_backed_tt }
+}
 te_pa_osa_recognize_row = {
 	te_pa_osa_row_ours = yes
 	te_pa_osa_row_is = { IS = te_pa_osa_open_stage TT = te_pa_osa_open_stage_tt }

@@ -22,6 +22,19 @@ te_pa_osa_inquiry_sgui = {
 	}
 }
 
+# Foreign backing PR 3: Bar Foreign Funding (te_pa_ob_bar, te_pa_fb_effects.txt).
+te_pa_osa_obar_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_osa_obar_row = yes }
+	effect = {
+		save_scope_as = te_pa_home
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_pa_ob_bar = yes } }
+	}
+}
+
 te_pa_osa_recognize_sgui = {
 	scope = country
 	saved_scopes = { te_pa_row }
