@@ -670,6 +670,11 @@ types covert_operations_widget_types
 					visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
 					texture = "gfx/interface/icons/diplomatic_action_icons/covert_fund_org_action.dds"
 				}
+				icon = {
+					size = { 32 32 }
+					visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+					texture = "gfx/interface/icons/diplomatic_action_icons/covert_undermine_org_action.dds"
+				}
 			}
 
 			widget_je_covert_operation_text = {
@@ -767,6 +772,11 @@ types covert_operations_widget_types
 				text = "je_iw_op_row_fund_org"
 				tooltip = "je_iw_op_row_fund_org_tt"
 			}
+			widget_je_covert_operation_text = {
+				visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+				text = "je_iw_op_row_undermine_org"
+				tooltip = "je_iw_op_row_undermine_org_tt"
+			}
 		}
 
 		# ---- Phase, and how long until the next one ----
@@ -847,6 +857,17 @@ types covert_operations_widget_types
 			visible = "[And( ScriptContainer.HasTag('iw_op_fund_org'), Not( ScriptContainer.MakeScope.Var('iw_fb_org').IsSet ) )]"
 			text = "je_iw_op_row_fund_org_none"
 		}
+		# ---- Undermine a Foreign Organization only: the organization it
+		#      works against, or none ----
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_undermine_org'), ScriptContainer.MakeScope.Var('iw_fb_org').IsSet )]"
+			text = "je_iw_op_row_undermine_org_who"
+			tooltip = "je_iw_op_row_undermine_org_who_tt"
+		}
+		widget_je_covert_operation_detail = {
+			visible = "[And( ScriptContainer.HasTag('iw_op_undermine_org'), Not( ScriptContainer.MakeScope.Var('iw_fb_org').IsSet ) )]"
+			text = "je_iw_op_row_undermine_org_none"
+		}
 
 		# ---- Espionage only: technology stolen so far and the latest
 		#      technology (covert tech theft, 2026-10). "Nothing yet" until the
@@ -886,6 +907,30 @@ types covert_operations_widget_types
 				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
 				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
 				tooltip = "te_pa_fb_next_tt"
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 140
+					elide = right
+					using = covert_fontsize_row
+					text = "te_pa_fb_next_button"
+				}
+			}
+
+			### Undermine a Foreign Organization only: work against the target's
+			### next organization instead, the operation starting over
+			### (te_pa_ub_next_sgui).
+			button = {
+				using = default_button_action
+				size = { 150 28 }
+				parentanchor = vcenter
+				visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
+				datacontext = "[GetScriptedGui('te_pa_ub_next_sgui')]"
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
+				tooltip = "te_pa_ub_next_tt"
 
 				textbox = {
 					parentanchor = center
@@ -1048,6 +1093,14 @@ types covert_operations_widget_types
 				}
 				blockoverride "sd_visible" {
 					visible = "[ScriptContainer.HasTag('iw_op_fund_org')]"
+				}
+			}
+			covert_op_stand_down_button = {
+				blockoverride "sd_context" {
+					datacontext = "[GetScriptedGui('covert_stand_down_undermine_org_sgui')]"
+				}
+				blockoverride "sd_visible" {
+					visible = "[ScriptContainer.HasTag('iw_op_undermine_org')]"
 				}
 			}
 		}
@@ -1233,6 +1286,11 @@ types covert_operations_widget_types
 							visible = "[ScriptContainer.HasTag('iw_known_fund_org')]"
 							texture = "gfx/interface/icons/diplomatic_action_icons/covert_fund_org_action.dds"
 						}
+						icon = {
+							size = { 32 32 }
+							visible = "[ScriptContainer.HasTag('iw_known_undermine_org')]"
+							texture = "gfx/interface/icons/diplomatic_action_icons/covert_undermine_org_action.dds"
+						}
 					}
 
 					widget_je_covert_known_op_name = {
@@ -1324,6 +1382,11 @@ types covert_operations_widget_types
 						visible = "[ScriptContainer.HasTag('iw_known_fund_org')]"
 						text = "iw_op_name_fund_org"
 						tooltip = "iw_op_exposed_desc_fund_org"
+					}
+					widget_je_covert_known_op_name = {
+						visible = "[ScriptContainer.HasTag('iw_known_undermine_org')]"
+						text = "iw_op_name_undermine_org"
+						tooltip = "iw_op_exposed_desc_undermine_org"
 					}
 				}
 			}

@@ -373,7 +373,11 @@ to 24 (see [Climate and pollution](15-climate.md)). Money from a foreign
 government's Fund a Foreign Organization operation drives it too, up to 12
 points; until counterintelligence catches the operation, its page shows the
 money only as unexplained income (see [The covert
-operations](11-influence.md#the-covert-operations)). From Militant up, its page names the two things
+operations](11-influence.md#the-covert-operations)). A foreign government can also work against one of
+your organizations with Undermine a Foreign Organization: it drains the
+organization's Funds, presses its open body (its network once underground) and
+makes its secrets easier for you to uncover, and its page shows the losses as unexplained until
+the operation is caught. From Militant up, its page names the two things
 that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 

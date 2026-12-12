@@ -774,6 +774,8 @@ PA_LEDGER = {
     # foreign backing (te_pa_fb_effects.txt): a covert backer's money found out, burned or watched
     477: ("outcome", "is exposed as funded from abroad"),
     478: ("outcome", "is found to be funded from abroad"),
+    479: ("outcome", "catches a foreign government working against it"),
+    449: ("outcome", "finds a foreign government working against it"),
     # P2 of the 2026-12-03 play-test notes (te_pa_favor_effects.txt § P2): Favor's three more routes, outcomes as the
     # Favor track's earns (200-205) are
     460: ("outcome", "counts a market opened to its output in its government's favor"),

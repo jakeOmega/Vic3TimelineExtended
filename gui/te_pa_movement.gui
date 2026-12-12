@@ -841,6 +841,19 @@ types te_pa_movement_types
 			tooltip = "te_pa_org_fb_marked_tt"
 			text = "te_pa_org_page_fb_marked"
 		}
+		### PR 2: an undermining from abroad, as its government sees it:
+		### unexplained losses while it doesn't know who, the operator named
+		### once it does.
+		te_pa_line = {
+			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ub_year'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ub_known'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_org_ub_hidden_tt"
+			text = "te_pa_org_page_ub_hidden"
+		}
+		te_pa_line = {
+			visible = "[And( ScriptContainer.MakeScope.Var('te_pa_r_ub_by').IsSet, GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ub_known'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_org_ub_known_tt"
+			text = "te_pa_org_page_ub_known"
+		}
 	}
 
 	### An organization's holding's line: its icon 22 ("holding_icon"), 6,

@@ -294,6 +294,9 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
          "te_pa_org_frozen",
          # the nuclear hooks' outrage cap, a constant (te_pa_nk_values.txt)
          "te_pa_org_outrage_max",
+         # foreign backing PR 2: which holding an undermining abroad presses, read in the organization's quarter behind
+         # te_pa_gen_org_built (te_pa_fb_quarter)
+         "te_pa_org_floored_org", "te_pa_org_floored_cell",
          # the privileges spec (§ 6.2): a covert grant's yearly roll, from the organization's turn, at its exposure
          # chance (te_pa_pv_ovo_roll)
          "te_pa_org_expose_value",

@@ -51,6 +51,9 @@ NOT_MOVED = {
     # foreign backing: the month the operation abroad last wrote its backing, rewritten each month while the operation
     # runs; the rule off ends the operation (its pact needs te_pa_on), so the backing lapses rather than waits
     "te_pa_fb_month": "rewritten each month by the operation abroad, which the rule off ends",
+    "te_pa_ub_month": "rewritten each month by the operation abroad, which the rule off ends",
+    # the operation's month write, shared by funding (K fb) and undermining (K ub): te_pa_fb_op_month
+    "te_pa_<P>_month": "te_pa_fb_month and te_pa_ub_month, written by one effect for both operations (above)",
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",

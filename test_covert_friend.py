@@ -49,7 +49,7 @@ BREAKABLE = tuple(t for t in FORMERLY_GATED if t not in WARTIME)
 # start (solar colonization slices 5 and 6). Unlike the four above, the AI does
 # not call them off when the target turns friend: their break reasons are their
 # own.
-AI_SPARES_FRIENDS = ("incite_autonomy", "sabotage_colony", "survey_defences", "fund_org")
+AI_SPARES_FRIENDS = ("incite_autonomy", "sabotage_colony", "survey_defences", "fund_org", "undermine_org")
 
 FRIEND_WARNING = "covert_friend_target_warning_tt"
 RELATIONS_TOOLTIPS = ("iw_no_good_relations_tt", "iw_no_cordial_relations_tt")

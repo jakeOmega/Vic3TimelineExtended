@@ -61,7 +61,10 @@
 #        cells: the owner's note of 2026-12-05)
 #   475  sets off a stolen nuclear device       476  has its stolen nuclear device seized (te_pa_nk_plot_log)
 #   477  is exposed as funded by <country>      478  is found to be funded by <country> (foreign backing,
-#        te_pa_fb_effects.txt; te_pa_l_country the backer); 479 free
+#        te_pa_fb_effects.txt; te_pa_l_country the backer)
+#   479  catches <country> working against it (Undermine a Foreign Organization exposed, te_pa_ub_exposed)
+#   449  finds <country> working against it (the same operation caught and let run, te_pa_fb_op_month); te_pa_l_country
+#        the operator on both
 # The privileges spec's (480 to 699, te_pa_pv_effects.txt; 559 until the eight-a-side grants of 2026-12-08), a firm's
 # grants and an organization's, written after the actor's name: listed in that file's header and its sections.
 # A container actor's own lines (Phase 1's container host, te_pa_ca_effects.txt) take 700 and up: 700-719 the host's,

@@ -3521,7 +3521,7 @@ covert_fund_org_action = {
 			scope:target_country = { save_scope_as = te_pa_fb_host }
 			if = {
 				limit = { exists = scope:iw_new_op }
-				scope:iw_new_op = { te_pa_fb_pick = yes }
+				scope:iw_new_op = { te_pa_fb_pick = { K = fb } }
 			}
 		}
 	}
@@ -3658,6 +3658,205 @@ covert_fund_org_action = {
 			OR = {
 				AND = {
 					NOT = { has_war_with = scope:target_country }
+					covert_ai_hostility_gone = { TARGET = scope:target_country }
+				}
+				influence < 0
+			}
+		}
+
+		propose_score = {
+			value = 5
+			if = {
+				limit = { has_war_with = scope:target_country }
+				add = 5
+			}
+		}
+	}
+}
+
+# Undermine a Foreign Organization (Private Actors' foreign backing, PR 2, private_actors.md § Foreign Backing): the
+# mirror of Fund a Foreign Organization, against one organization in the target, named on the container (iw_fb_org).
+# From the diplomacy lens it works against the organization our political model stands against most, an independence
+# organization in our own subject first (te_pa_ub_score); Another Organization on its row turns to the next one. Each
+# month, once established, the undermining is written on the organization (te_pa_fb_op_month): at its quarter its Funds
+# are drained, its floored holding pressed, and its chance of exposure rises. Off with the Private Actors rule.
+covert_undermine_org_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/covert_undermine_org_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = yes
+	should_notify_third_parties = no
+
+	accept_effect = {
+		custom_tooltip = {
+			text = covert_undermine_org_extra_tt
+		}
+		covert_op_launch_summary = yes
+		if = {
+			limit = { covert_is_friend = { TARGET = scope:target_country } }
+			custom_tooltip = {
+				text = covert_friend_target_warning_tt
+			}
+		}
+		covert_op_start = { TYPE = undermine_org DEFENSE_MOD = country_covert_defense_ideological_add CODE = 19 }
+		hidden_effect = {
+			scope:target_country = { save_scope_as = te_pa_fb_host }
+			if = {
+				limit = { exists = scope:iw_new_op }
+				scope:iw_new_op = { te_pa_fb_pick = { K = ub } }
+			}
+		}
+	}
+
+	potential = {
+		te_covert_warfare_on = yes
+		te_pa_on = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = iw_target_has_underminable_org_tt
+			scope:target_country = { te_pa_ub_has_fundable = yes }
+		}
+		custom_tooltip = {
+			text = iw_funding_not_zero_tt
+			has_variable = iw_funding_level
+			var:iw_funding_level >= 1
+		}
+		custom_tooltip = {
+			text = covert_op_capacity_undermine_org_tt
+			covert_ops_type_below_cap = { TYPE = covert_undermine_org_action }
+		}
+		custom_tooltip = {
+			text = iw_has_available_slot_tt
+			covert_operations_available_slots >= 1
+		}
+		custom_tooltip = {
+			text = iw_no_duplicate_target_tt
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = covert_undermine_org_action } }
+		}
+		custom_tooltip = {
+			text = iw_target_not_decentralized_tt
+			scope:target_country = { covert_action_valid_target = yes }
+		}
+		custom_tooltip = {
+			text = iw_no_truce_tt
+			NOT = { has_truce_with = scope:target_country }
+		}
+		# A covert-operations concession in a nuclear crisis (dispute 9,
+		# nd_crisis_concede_covert_ops).
+		custom_tooltip = {
+			text = nd_tt_covert_conceded
+			NOT = { var:nd_crisis_covert_bar ?= scope:target_country }
+		}
+		# Allowed during war: no has_war guard
+		custom_tooltip = {
+			text = iw_no_intel_sharing_tt
+			NOT = {
+				any_scope_treaty = {
+					binds = scope:target_country
+					any_scope_article = { has_type = intelligence_sharing_pact }
+				}
+			}
+		}
+	}
+
+	pact = {
+		cost = 50 # influence, moderate tier (INFLUENCE, file header)
+		is_two_sided_pact = no
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		show_in_outliner = yes
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = iw_funding_not_zero_tt
+					has_variable = iw_funding_level
+					var:iw_funding_level >= 1
+				}
+			}
+		}
+
+		# The Private Actors rule switched off: nothing left to undermine.
+		requirement_to_maintain = {
+			trigger = {
+				te_pa_on = yes
+			}
+		}
+
+		# Allowed during war: do not auto-break when war starts
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = iw_no_truce_tt
+					NOT = { has_truce_with = scope:target_country }
+				}
+			}
+		}
+		manual_break_effect = { covert_op_end = { TYPE = undermine_org } }
+		auto_break_effect = { covert_op_end = { TYPE = undermine_org } }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.02
+			if = {
+				limit = { ruler_is_aggressive = yes }
+				add = 0.02
+			}
+			if = {
+				limit = { ruler_is_cautious = yes }
+				multiply = 0.5
+			}
+		}
+
+		# Against a rival, an enemy at war with us or our own subject that holds
+		# an organization we would work against (te_pa_ub_score at least 1: one
+		# our political model stands against, an independence organization in
+		# our subject, or a militant one).
+		will_propose = {
+			OR = {
+				has_diplomatic_pact = { who = scope:target_country type = rivalry }
+				has_war_with = scope:target_country
+				scope:target_country = { is_subject_of = root }
+			}
+			# A friend only where it is our own subject (the overlord's case)
+			OR = {
+				NOT = { covert_is_friend = { TARGET = scope:target_country } }
+				scope:target_country = { is_subject_of = root }
+			}
+			scope:target_country = { te_pa_ub_has_aligned = yes }
+			covert_operations_available_slots >= 1
+			has_variable = iw_funding_level
+			var:iw_funding_level >= 1
+			in_default = no
+			# Its influence, with some to spare
+			covert_ai_can_spare_influence = { TYPE = covert_undermine_org_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
+		}
+
+		# Kept until fully operational, then until the hostility is gone (and
+		# we are not at war with the target, nor is it our subject with an
+		# organization to work against) or influence runs into deficit
+		will_break = {
+			covert_ai_op_settled = { TYPE = undermine_org TARGET = scope:target_country }
+			OR = {
+				AND = {
+					NOT = { has_war_with = scope:target_country }
+					NOT = {
+						scope:target_country = {
+							is_subject_of = root
+							te_pa_ub_has_aligned = yes
+						}
+					}
 					covert_ai_hostility_gone = { TARGET = scope:target_country }
 				}
 				influence < 0

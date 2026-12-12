@@ -936,4 +936,18 @@ te_pa_fb_stale_month = {
 	value = te_history_month_index
 	subtract = 2
 }
+# PR 2, Undermine a Foreign Organization: what it passes the host on the organization's chance of exposure, 5 x the
+# operation's effect multiplier, at most 20, while it is current (te_pa_ub_current; te_pa_org_expose_value).
+te_pa_ub_expose_pts = 5
+te_pa_ub_expose_max = 20
+te_pa_ub_expose_term = {
+	value = 0
+	if = {
+		limit = { te_pa_ub_current = yes }
+		value = var:te_pa_ub_mult
+		multiply = te_pa_ub_expose_pts
+	}
+	max = te_pa_ub_expose_max
+	min = 0
+}
 
