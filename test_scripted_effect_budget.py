@@ -1,9 +1,9 @@
 """The scripted-effect budget (scripts/analysis/scripted_effect_budget.py).
 
 A player's game hangs while loading once vanilla and every loaded mod together define more than about 8,189 scripted
-effects: vanilla 1.15.2 (2026-11-30) and vanilla 1.15.3 (2026-12-11, the owner's launches) alike. The QA harness's
-launches load past it on 1.15.3, so only a player's launch shows it. These tests hold the counter to what the engine
-counts, the figures to their sources, the report to the line, and the mod to its budget.
+effects: vanilla 1.15.2 (2026-11-30) and vanilla 1.15.3 (2026-12-11, the owner's launches) alike. QA-harness launches
+past it on 1.15.3 sometimes load and sometimes hang (#2554), so only a player's launch shows it. These tests hold the
+counter to what the engine counts, the figures to their sources, the report to the line, and the mod to its budget.
 """
 import sys
 import unittest
@@ -82,8 +82,8 @@ class Figures(unittest.TestCase):
         self.assertLess(budget.PLAYER_HANGS, 8200 + 1)
 
     def test_the_harness_measurement_is_its_own(self):
-        """#2237: harness launches on 1.15.3 loaded up to 70,000 and none hung; game_qa refuses past it. It is not
-        the budget's line."""
+        """#2237: harness launches on 1.15.3 loaded up to 70,000; game_qa refuses past it. No total past which they
+        always hang is known (one hung at 8,199, #2554), so MEASURED_HANGS stays None. It is not the budget's line."""
         self.assertEqual((budget.MEASURED_ON, budget.MEASURED_LOADS), ("1.15.3", 70000))
         self.assertIsNone(budget.MEASURED_HANGS)
         self.assertGreater(budget.MEASURED_LOADS, budget.PLAYER_HANGS)

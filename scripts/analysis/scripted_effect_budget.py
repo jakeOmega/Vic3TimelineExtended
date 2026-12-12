@@ -8,9 +8,10 @@ dummy effects: 8,189 loaded, 8,190 hung), and vanilla 1.15.3 has it too (2026-12
 from the merge of #2535, which took the total from 8,184 to 8,200, and loaded again with 99 effects taken out; the
 launcher, the launcher with -debug_mode, and the bare executable without Steam all hung).
 
-The QA harness does not see the line on 1.15.3: its launches loaded 70,000 on 2026-12-01 (#2237) and the mod at
-8,290 on 2026-12-11, so a harness load proves nothing about it (which of its launch options avoids it is not known).
-That re-measure is why this budget stood at 68,117 for ten days while the mod grew from 5,724 to 6,875 effects.
+QA-harness launches past the line are inconsistent on 1.15.3: they loaded 70,000 with dummy effects on 2026-12-01
+(#2237) and the mod at 8,290 on 2026-12-11, and hung at 8,199 on 2026-12-12 (#2554). So a harness load past the line
+proves nothing. The 2026-12-01 re-measure is why this budget stood at 68,117 for ten days while the mod grew from 5,724
+to 6,875 effects.
 
 The budget is the line less vanilla's effects and a reserve for a player's other mods. `--check` fails past it, in
 preflight and CI, so a merge cannot hang the game again. The 2026-12-11 cut took the mod from 6,879 effects to 6,089
@@ -47,17 +48,19 @@ PLAYER_LOADS = 8189      # the largest total seen to load (1.15.2, 2026-11-30; 1
 PLAYER_HANGS = 8190      # the smallest total seen to hang (1.15.2, 2026-11-30; 1.15.3 hung at 8,200 on 2026-12-11)
 PLAYER_ON = "1.15.3"     # the newest game version the line was seen on
 
-# The QA harness's own launches, which do not hit the line on 1.15.3. game_qa's `effect_ceiling` refuses a run past
-# MEASURED_LOADS, the largest total a harness launch was seen to load (#2237, 2026-12-01).
+# The QA harness's own launches past the line, which sometimes load and sometimes hang on 1.15.3 (#2554). game_qa's
+# `effect_ceiling` refuses a run past MEASURED_LOADS, the largest total a harness launch was seen to load (#2237).
 MEASURED_ON = "1.15.3"
 MEASURED_LOADS = 70000
-MEASURED_HANGS = None    # the smallest total a harness launch was seen to hang at; None: none did up to MEASURED_LOADS
+MEASURED_HANGS = None    # kept None: the harness hung at 8,199 (2026-12-12) below totals that loaded, so no figure
+                         # past which it always hangs is known (game_qa reads this; #2554)
 
 # History: the 1.15.2 probe's figures, which effect_ceiling_probe.py reads.
 LOADED_ON_1_15_2 = 8189
 HUNG_ON_1_15_2 = 8190
 
-# What the budget leaves for everyone else. The harness's overlay is not counted: its launches do not hit the line.
+# The harness's overlay, which the budget does not count: a harness run of a mod at its budget still loads well under
+# the line (the mod's budget, vanilla's, these and 30 setups come to about 7,800).
 HARNESS_SLOTS_AND_FIXED = 32   # game_qa's overlay: its spare setup slots, te_qa_pad and te_qa_loaded (the test holds
                                # this to game_qa.overlay)
 HARNESS_SETUPS = 18            # setups named at `start`, one effect each
@@ -160,7 +163,7 @@ def report(by_file: dict[str, list[str]], top: int = 10) -> str:
         f"({budget - count:,} to spare)." if count <= budget else
         f"Scripted effects in the mod: {count:,}, which is {count - budget:,} over the budget of {budget:,}.",
         f"A player's game hangs while loading once vanilla and its mods define more than {PLAYER_LOADS:,} scripted "
-        f"effects (seen on {PLAYER_ON}; QA-harness launches load past it, so a harness load proves nothing). Vanilla "
+        f"effects (seen on {PLAYER_ON}; a QA-harness launch past it may load or hang, so a harness load proves nothing). Vanilla "
         f"{VANILLA_VERSION} has {VANILLA_EFFECTS:,}, and {OTHER_MODS} are kept for a player's other mods.",
     ]
     together = count + VANILLA_EFFECTS

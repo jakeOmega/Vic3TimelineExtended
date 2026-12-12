@@ -80,8 +80,8 @@ class CountTest(unittest.TestCase):
         self.assertIn("Nothing was launched", effects.detail(over))
 
     def test_no_hang_measured_reads_as_none_and_the_texts_say_so(self):
-        """MEASURED_HANGS is None on 1.15.3 (no total hung up to 70,000): the reply carries None, and neither the
-        refusal's text nor the summary prints it."""
+        """MEASURED_HANGS is None on 1.15.3 (no total past which a harness launch always hangs is known): the reply
+        carries None, and neither the refusal's text nor the summary prints it."""
         mod = self.mod("ours")
         effects_file(mod, "a.txt", ["x1"])
         with mock.patch.object(self.budget, "MEASURED_HANGS", None):
