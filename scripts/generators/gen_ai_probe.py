@@ -768,6 +768,9 @@ PA_LEDGER = {
     458: ("outcome", "resents its government's vote at the United Nations"),
     # UN sanctions on a host (te_pa_un_sanction_hit): a concession in the sanctioned country troubled, as 134 is
     459: ("state", "has a concession troubled by UN sanctions"),
+    # loose-warhead plots (te_pa_nk_plot_log): the carrier's device detonated or seized
+    475: ("outcome", "sets off a stolen nuclear device"),
+    476: ("outcome", "has its stolen nuclear device seized"),
     # P2 of the 2026-12-03 play-test notes (te_pa_favor_effects.txt § P2): Favor's three more routes, outcomes as the
     # Favor track's earns (200-205) are
     460: ("outcome", "counts a market opened to its output in its government's favor"),

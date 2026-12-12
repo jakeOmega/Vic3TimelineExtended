@@ -6608,3 +6608,14 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1246. **The lean.** Before the vote, the chamber's "our private actors at home" term for the firm's country reads −5 for
       each such concession, at most −20. The target's notice says foreign concessions in its states face more Trouble.
 1247. **The brief.** The next January's Year in Brief has a "Concessions troubled by UN sanctions" line with the count.
+
+### The cross-system plan, nukes step 4: loose-warhead plots carried by actors (items 1248 to 1250; 2026-12-12)
+
+1248. **The gate.** With Private Actors on and warheads loose, a country with an Armed Vanguard organization or an Armed
+      Criminal Network can draw a nuclear terror plot; one without either never does. That actor's page shows "Could
+      carry a loose-warhead plot" with its hover.
+1249. **The foil.** Put the carrier under the Domestic Investigation (or Locate the network with a Task Force): the
+      seizure chance rises by 25 (at most 75).
+1250. **The record.** After a plot, the carrier's ledger reads "sets off a stolen nuclear device" or "has its stolen
+      nuclear device seized by the security services", and the next Year in Brief counts it under "Loose-warhead plots
+      carried by private actors".

@@ -144,6 +144,9 @@ CA = "container"
 # Task 3), entered with a container actor as THIS: a script container holding a record, te_pa_kind 3, its country its
 # parent (te_pa_ca_effects.txt). Each type Phase 2 and Phase 3 build adds its own turn, quarter and verbs here.
 CA_ROOTS = {
+    # nukes step 4: a loose-warhead plot's carrier (te_pa_nk_triggers.txt, te_pa_nk_effects.txt)
+    "te_pa_nk_has_carrier@any_in_list#1": CA,
+    "te_pa_nk_plot_pick@random_in_list#1": CA,
     # the Funds rate's and Standing's dispatchers (their container branches, te_pa_ca_income_year and
     # te_pa_ca_stand_neutral), as MA_ROOTS' S1 roots the movement's
     "te_pa_funds_year": CA,
@@ -374,6 +377,7 @@ REF_KINDS = {
     ("var", "te_pa_l_actor"): "either",         # a ledger entry's author
     ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' a firm, te_pa_ma_rows' a movement, te_pa_ca_rows' a container)
     ("scope", "te_pa_di_new"): "either",        # the Domestic Investigation's new actor (te_pa_di_effects.txt)
+    ("scope", "te_pa_nk_plotter"): "either",    # a loose-warhead plot's carrier, an organization or a network (te_pa_nk_effects.txt)
     ("var", "te_pa_di_target"): "either",       # the actor under the Domestic Investigation, on its country
     # a container actor alone (te_pa_ca_effects.txt): the new one (te_pa_ca_make), the one ending (te_pa_ca_end), each
     # kept by the prune's rebuild (te_pa_ca_prune), and each a revolution's winner takes (te_pa_ca_cw_take)

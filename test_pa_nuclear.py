@@ -139,5 +139,44 @@ class SurfacesTest(unittest.TestCase):
         self.assertIn("te_pa_brief_count = { K = nuke }", note)
 
 
+class PlotTest(unittest.TestCase):
+    """Step 4: loose-warhead plots come from actors (the scoping doc's nukes point 3)."""
+
+    def test_gate(self):
+        gate = body("common/scripted_triggers/nuclear_loose_triggers.txt", "nd_loose_plot_possible")
+        self.assertIn("te_pa_nk_plot_allowed = yes", gate)
+        allowed = body("common/scripted_triggers/te_pa_nk_triggers.txt", "te_pa_nk_plot_allowed")
+        self.assertIn("NOT = { te_pa_on = yes }", allowed)
+        self.assertIn("te_pa_nk_has_carrier = yes", allowed)
+        org = body("common/scripted_triggers/te_pa_nk_triggers.txt", "te_pa_nk_carrier_org")
+        self.assertIn("te_pa_osa_armed = yes", org)
+        self.assertIn(f"te_pa_gen_org_arch = {cfg.ORG_ARCHETYPE_N['vanguard']}", org)
+        net = body("common/scripted_triggers/te_pa_nk_triggers.txt", "te_pa_nk_carrier_net")
+        self.assertIn("te_crim_v_stage >= 3", net)
+
+    def test_pick_foil_and_log(self):
+        surface = body("common/scripted_effects/nuclear_loose_effects.txt", "nd_loose_surface")
+        pick, rest = surface.split("te_pa_nk_plot_pick = yes", 1)
+        roll, after = rest.split("chance = nd_loose_foil_chance", 1)
+        self.assertIn("te_pa_nk_plot_log = yes", after.split("nd_loose_attribute = yes", 1)[0])
+        foil = body("common/script_values/nuclear_loose_values.txt", "nd_loose_foil_chance")
+        self.assertLess(foil.index("add = te_pa_nk_foil_term"), foil.index("max = 75"))
+        log = body("common/scripted_effects/te_pa_nk_effects.txt", "te_pa_nk_plot_log")
+        self.assertIn("VERB = 475", log)
+        self.assertIn("VERB = 476", log)
+
+    def test_surfaces(self):
+        keys = loc()
+        for key in ("te_pa_ledger_verb_475", "te_pa_ledger_verb_476", "te_pa_brief_line_plot", "te_pa_nk_plot_line",
+                    "te_pa_nk_plot_line_tt"):
+            self.assertIn(key, keys)
+        brief = read("common/scripted_effects/te_pa_brief_effects.txt")
+        self.assertIn("te_pa_brief_roll_one = { K = plot CODE = 13 }", brief)
+        for gui in ("gui/te_pa_movement.gui", "gui/te_pa_ca.gui"):
+            self.assertIn("te_pa_r_nk_plot", read(gui))
+        self.assertIn("te_pa_nk_carrier_org = yes }", read("common/scripted_effects/te_pa_core_effects.txt"))
+        self.assertIn("te_pa_nk_carrier_net = yes }", read("common/scripted_effects/te_pa_ca_effects.txt"))
+
+
 if __name__ == "__main__":
     unittest.main()
