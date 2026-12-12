@@ -83,3 +83,49 @@ te_pa_un_cn_foreign = {
 	var:te_pa_c$N$_str > 0
 	NOT = { var:te_pa_c$N$_home ?= owner }
 }
+
+# ---------------------------------------------------------------------------
+# Step 4: loose-warhead plots come from actors (the scoping doc's nukes point 3). With the rule on, a plot needs a
+# carrier in the country it strikes: an Armed Vanguard organization, or a Criminal Network at its Armed stage.
+# ---------------------------------------------------------------------------
+
+# Political movement scope: an organization that could carry a plot.
+te_pa_nk_carrier_org = {
+	te_pa_osa_live = yes
+	te_pa_osa_armed = yes
+	te_pa_gen_org_arch = 2
+}
+
+# Any scope, a container actor: a Criminal Network that could carry a plot.
+te_pa_nk_carrier_net = {
+	has_tag = te_pa_ca
+	te_crim_is_net = yes
+	te_crim_v_stage >= 3
+}
+
+# Country scope: it holds a carrier.
+te_pa_nk_has_carrier = {
+	OR = {
+		any_political_movement = { te_pa_nk_carrier_org = yes }
+		AND = {
+			has_variable_list = te_pa_cas
+			any_in_list = { variable = te_pa_cas has_tag = te_pa_ca te_pa_nk_carrier_net = yes }
+		}
+	}
+}
+
+# Country scope, nuclear_loose.1's gate: with the rule off any country the pool draws may be struck, as before; with it
+# on, only one that holds a carrier.
+te_pa_nk_plot_allowed = {
+	OR = {
+		NOT = { te_pa_on = yes }
+		te_pa_nk_has_carrier = yes
+	}
+}
+
+# Any scope: warheads are loose in the world (an actor's page line, te_pa_nk_row_copy).
+te_pa_nk_loose_now = {
+	has_game_rule = nuclear_weapons_enabled
+	has_global_variable = nd_loose_warheads
+	global_var:nd_loose_warheads > 0
+}

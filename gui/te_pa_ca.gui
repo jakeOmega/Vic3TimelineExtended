@@ -574,6 +574,12 @@ types te_pa_ca_types
 			tooltip = "te_pa_ps_line_tt"
 			text = "te_pa_ps_line"
 		}
+		### Loose warheads (te_pa_nk_effects.txt): it could carry a plot.
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_nk_plot'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_nk_plot_line_tt"
+			text = "te_pa_nk_plot_line"
+		}
 		te_pa_page_meter = {
 			tooltip = "te_pa_ca_row_fv_tt"
 			blockoverride "meter_icon" {

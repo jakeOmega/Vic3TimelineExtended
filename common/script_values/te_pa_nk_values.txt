@@ -29,3 +29,24 @@ te_pa_nk_threat_outrage_after = {
 	add = te_pa_nk_threat_outrage
 	max = te_pa_org_outrage_max
 }
+
+# Step 4: the victim's services find the device more often when they are watching its carrier: under the Domestic
+# Investigation, or (a Criminal Network) Located by a Task Force. Country scope, the victim; nd_loose_foil_chance adds
+# it before its cap.
+te_pa_nk_foil_watch = 25
+te_pa_nk_foil_term = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:te_pa_nk_plotter
+			OR = {
+				var:te_pa_di_target ?= scope:te_pa_nk_plotter
+				scope:te_pa_nk_plotter = {
+					te_pa_nk_carrier_net = yes
+					te_crim_located = yes
+				}
+			}
+		}
+		add = te_pa_nk_foil_watch
+	}
+}

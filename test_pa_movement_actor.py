@@ -633,7 +633,10 @@ class RowsTest(unittest.TestCase):
                # playtest notes U1: the group it speaks for (a firm's ties are te_pa_ties_row's)
                "te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_ma_ig TO = te_pa_r_ma_ig }",
                # Actionable Secrecy's follow-up: an organization's open acts, its page's Acts line
-               "set_variable = { name = te_pa_r_out_acts value = scope:te_pa_sync_firm.te_pa_org_out_acts_value }"}
+               "set_variable = { name = te_pa_r_out_acts value = scope:te_pa_sync_firm.te_pa_org_out_acts_value }",
+               # nukes step 4: an organization could carry a loose-warhead plot (no firm can)
+               "set_variable = { name = te_pa_r_nk_plot value = 1 }",
+               "set_variable = { name = te_pa_r_nk_plot value = 0 }"}
         repeated = [ln for ln in lines(movement) if ln.startswith(("te_pa_copy_", "set_variable")) and ln not in own]
         self.assertGreater(len(repeated), 20)
         firm_lines = set(lines(firm))

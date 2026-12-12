@@ -6622,3 +6622,14 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Repeal it: within the month the term returns and the note is gone.
 1250. **Outlying states.** A state that was over 50 mostly through the culture term (0.4 of it) can drop out of the
       outlying states, and the three most unlike states' hovers show a culture line of 20, not 40.
+
+### The cross-system plan, nukes step 4: loose-warhead plots carried by actors (items 1251 to 1253; 2026-12-12)
+
+1251. **The gate.** With Private Actors on and warheads loose, a country with an Armed Vanguard organization or an Armed
+      Criminal Network can draw a nuclear terror plot; one without either never does. That actor's page shows "Could
+      carry a loose-warhead plot" with its hover.
+1252. **The foil.** Put the carrier under the Domestic Investigation (or Locate the network with a Task Force): the
+      seizure chance rises by 25 (at most 75).
+1253. **The record.** After a plot, the carrier's ledger reads "sets off a stolen nuclear device" or "has its stolen
+      nuclear device seized by the security services", and the next Year in Brief counts it under "Loose-warhead plots
+      carried by private actors".

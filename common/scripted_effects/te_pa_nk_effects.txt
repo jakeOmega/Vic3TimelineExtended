@@ -37,3 +37,54 @@ te_pa_nk_shock_tt = {
 		custom_tooltip = te_pa_nk_$K$_tt
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 4: loose-warhead plots come from actors (te_pa_nk_triggers.txt)
+# ---------------------------------------------------------------------------
+
+# Country scope, the victim (nd_loose_plot, once a device surfaces, before the foil roll): the carrier, an Armed
+# Vanguard organization or an Armed Criminal Network, saved as scope:te_pa_nk_plotter. Nothing with the rule off.
+te_pa_nk_plot_pick = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			te_pa_nk_has_carrier = yes
+		}
+		if = {
+			limit = { any_political_movement = { te_pa_nk_carrier_org = yes } }
+			random_political_movement = {
+				limit = { te_pa_nk_carrier_org = yes }
+				save_scope_as = te_pa_nk_plotter
+			}
+		}
+		else_if = {
+			limit = { has_variable_list = te_pa_cas }
+			random_in_list = {
+				variable = te_pa_cas
+				limit = {
+					has_tag = te_pa_ca
+					te_pa_nk_carrier_net = yes
+				}
+				save_scope_as = te_pa_nk_plotter
+			}
+		}
+	}
+}
+
+# Country scope, the victim, after the foil roll (var:nd_loose_seized): the carrier's ledger line, 475 when the device
+# went off, 476 when it was seized; the Year in Brief counts both as its kind 13, plot.
+te_pa_nk_plot_log = {
+	if = {
+		limit = { exists = scope:te_pa_nk_plotter }
+		save_scope_as = te_pa_home
+		scope:te_pa_nk_plotter = {
+			if = {
+				limit = { scope:te_pa_home = { var:nd_loose_seized ?= 1 } }
+				te_pa_ledger_firm = { VERB = 476 }
+			}
+			else = {
+				te_pa_ledger_firm = { VERB = 475 }
+			}
+		}
+	}
+}

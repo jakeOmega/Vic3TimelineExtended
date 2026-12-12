@@ -100,12 +100,15 @@ nd_loose_surface = {
 	# For good: the UN's physical-protection convention remembers who was
 	# targeted (un_lean_interests).
 	set_variable = { name = nd_loose_was_target value = 1 }
-	# Seized or detonated.
+	# Seized or detonated. Private Actors (te_pa_nk_effects.txt): the carrier first, whose watching raises the chance,
+	# and its ledger line after.
+	te_pa_nk_plot_pick = yes
 	set_variable = { name = nd_loose_seized value = 0 }
 	random = {
 		chance = nd_loose_foil_chance
 		set_variable = { name = nd_loose_seized value = 1 }
 	}
+	te_pa_nk_plot_log = yes
 	nd_loose_attribute = yes
 	# Gated lines, not a loc read: in debug_log, `.Var().GetValue` prints 0
 	# and ROOT does not resolve (scripting_best_practices.md § debug_log).

@@ -1146,6 +1146,14 @@ states, as a strategic strike does, though it destroys between a tenth and all
 of the share of buildings a missile's warhead would. Once a device surfaces
 anywhere, no other can for a year.
 
+With the Private Actors rule on, a plot needs someone to carry it: an Armed
+Vanguard organization or an Armed Criminal Network in the country struck. A
+country without one is never struck, and such an actor's page warns that it
+could carry a plot while warheads are loose. Your services seize the device 25%
+more often while its carrier is under the Domestic Investigation, or, a
+network, Located by a Task Force. The carrier's ledger records the plot, and the
+Year in Brief counts it.
+
 ### Tracing a stolen warhead
 
 A month later, "Where Did It Come From?" reports the result. Your own nuclear

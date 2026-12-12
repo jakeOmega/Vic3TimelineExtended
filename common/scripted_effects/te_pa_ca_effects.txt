@@ -303,6 +303,17 @@ te_pa_ca_row_copy = {
 		te_pa_gen_pv_row_copy = yes
 		# The policy-stance table's Policies line (te_pa_gen_ps_row_copy, generated from POLICY_STANCES).
 		te_pa_gen_ps_row_copy = yes
+		# Loose warheads (te_pa_nk_triggers.txt): the page's line while it could carry a plot.
+		if = {
+			limit = {
+				te_pa_nk_loose_now = yes
+				scope:te_pa_sync_firm = { te_pa_nk_carrier_net = yes }
+			}
+			set_variable = { name = te_pa_r_nk_plot value = 1 }
+		}
+		else = {
+			set_variable = { name = te_pa_r_nk_plot value = 0 }
+		}
 		set_variable = { name = te_pa_r_ca_type value = scope:te_pa_sync_firm.var:te_pa_ca_type }
 		# Phase 2's Regional Blocs: what the row, the page and the name read (te_rb_ca_row_copy, te_rb_effects.txt).
 		if = {
