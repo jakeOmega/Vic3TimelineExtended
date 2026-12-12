@@ -1897,7 +1897,7 @@ sr_site_assault_step = {
 		}
 		change_global_variable = { name = sr_site_bombard_$KEY$ add = 1 }
 		if = {
-			limit = { global_var:sr_site_bombard_$KEY$ >= sr_destroy_months }
+			limit = { global_var:sr_site_bombard_$KEY$ >= sr_destroy_months } # REVIEWED 2026-12-11 (tooltip_walk): kept set, as before the fold of the per-world effects: sr_cb_worlds_after_<body> steps each world of a body in turn, and a later world's sr_site_destroy releases that world alone (sr_site_by_key's chain by index runs one branch), never this one; the audit reads the chain as releasing any world
 			scope:sr_cb_destroyer_$KEY$ = { sr_site_destroy = { KEY = $KEY$ INDEX = $INDEX$ } }
 		}
 	}
