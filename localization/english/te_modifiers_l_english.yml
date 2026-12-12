@@ -501,6 +501,8 @@
  country_te_pb_principle_slots_add_desc:0 "Adds this many [concept_power_bloc_principle] slots to a [concept_power_bloc] this country leads, up to #v 8#! in all. The $rule_te_principle_slots_rule$ game rule's $setting_te_principle_slots_four$ setting turns these slots off."
  country_te_rb_bloc_relief_max_mult:0 "Relief from Cooperative Blocs"
  country_te_rb_bloc_relief_max_mult_desc:0 "The most of the Regional Diversity drag that regional blocs relieve when they cooperate with the government, each by its share of the country."
+ country_te_rb_culture_diversity_mult:0 "Regional Diversity from Other Cultures"
+ country_te_rb_culture_diversity_mult_desc:0 "How much less a state whose people are mostly not of the primary cultures adds to the country's Regional Diversity. Regions that govern, teach and judge in their own languages pull less against the center. Faith and the economy count in full."
  country_te_rb_diversity_weight_mult:0 "Regional Diversity Borne"
  country_te_rb_diversity_weight_mult_desc:0 "How much of the country's Regional Diversity weighs on its administration: fewer taxes collected in outlying states, a costlier bureaucracy and more radical movements."
  country_te_rc_pool_cap_share_add:0 "Members’ Research on the [concept_innovation] Cap"

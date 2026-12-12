@@ -204,5 +204,47 @@ class BreakdownTest(unittest.TestCase):
             self.assertIn(f"te_rb_dt{k}_how", loc)
 
 
+class MultilingualTest(unittest.TestCase):
+    """Multilingual Federalism weakens the culture term (owner, 2026-12-12): the figure, the law's tooltip and the
+    breakdown all show it, and the figure is read again within the month of the law changing."""
+
+    def test_the_culture_term_follows_the_law(self):
+        keep = rb_weights.value("div_cult_multilingual")
+        self.assertGreater(keep, 0)
+        self.assertLess(keep, 1)
+        now = top_level(VALUES)["te_rb_div_cult_w_now"]
+        self.assertIn("value = te_rb_div_cult_w", now)
+        self.assertIn("has_law = law_type:law_multilingual_federalism", now)
+        self.assertIn("multiply = te_rb_div_cult_multilingual", now)
+        body = top_level(EFFECTS)["te_rb_div_culture"]
+        self.assertIn("value = te_rb_div_cult_w_now", body)
+        self.assertNotIn("value = te_rb_div_cult_w }", body)
+        self.assertNotIn("add = te_rb_div_cult_w }", body)
+
+    def test_the_law_displays_its_cut(self):
+        laws = text(ROOT / "common/laws/extra_laws.txt")
+        body = re.search(r"^law_multilingual_federalism = \{(.*?)^\}", laws, re.S | re.M).group(1)
+        shown = float(re.search(r"country_te_rb_culture_diversity_mult = (-?[\d.]+)", body).group(1))
+        self.assertAlmostEqual(shown, rb_weights.value("div_cult_multilingual") - 1)
+        # no other law carries the line
+        self.assertEqual(laws.count("country_te_rb_culture_diversity_mult ="), 1)
+
+    def test_the_breakdown_names_the_law(self):
+        loc = "".join(text(p) for p in ROOT.joinpath("localization/english").glob("*.yml"))
+        line = re.search(r" te_rb_div_breakdown:0 \"(.*)\"", loc).group(1)
+        self.assertIn("Other cultures: #v [Country.MakeScope.Var('te_rb_dc_cul').GetValue|0]#![Country.GetCustom('te_rb_div_lang')]", line)
+        self.assertIn("te_rb_dc_lang", re.search(r" te_rb_div_lang_note:0 \"(.*)\"", loc).group(1))
+        store = top_level(EFFECTS)["te_rb_div_store"]
+        self.assertIn("name = te_rb_dc_lang value", store)
+        self.assertIn("name = te_rb_div_ml value = 1", store)
+
+    def test_a_change_of_law_is_read_within_the_month(self):
+        month = top_level(EFFECTS)["te_rb_country_month"]
+        self.assertLess(month.index("te_rb_div_reread = yes"), month.index("te_rb_drag_refresh = yes"))
+        reread = top_level(EFFECTS)["te_rb_div_reread"]
+        self.assertIn("te_rb_div_store = yes", reread)
+        self.assertIn("has_variable = te_rb_div_ml", reread)
+
+
 if __name__ == "__main__":
     unittest.main()

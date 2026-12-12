@@ -148,3 +148,21 @@ te_rb_dt3_how = {
 		localization_key = te_rb_dv_how_p0
 	}
 }
+
+# The breakdown's Other cultures line (te_rb_div_breakdown): what Multilingual Federalism took off the culture term
+# (te_rb_dc_lang, set by te_rb_div_store while the law holds), so the law's part shows where the figure is read.
+te_rb_div_lang = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_rb_dc_lang
+			var:te_rb_dc_lang > 0
+		}
+		localization_key = te_rb_div_lang_note
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_rb_div_lang_none
+	}
+}

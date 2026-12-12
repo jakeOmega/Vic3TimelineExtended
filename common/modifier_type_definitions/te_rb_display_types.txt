@@ -20,3 +20,12 @@ country_te_rb_bloc_relief_max_mult = {
 	decimals = 0
 	script_only = yes
 }
+
+# Multilingual Federalism: how much less a state's other cultures add to Regional Diversity (te_rb_div_cult_w_now,
+# 1 - te_rb_div_cult_multilingual; negative, so shown as a gain).
+country_te_rb_culture_diversity_mult = {
+	color = bad
+	percent = yes
+	decimals = 0
+	script_only = yes
+}
