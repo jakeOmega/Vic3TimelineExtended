@@ -42,6 +42,15 @@ te_pa_orgv_expr_value = {
 	max = te_pa_funds_room
 	min = 0
 }
+# Country scope, the player: the amount its last Expropriate took (var:te_pa_org_note_amt, set by
+# te_pa_orgv_do_expropriate), for the Treasury Robbed notice's text, which reads a country variable only through a script value.
+te_pa_org_note_amt_sv = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_org_note_amt }
+		value = var:te_pa_org_note_amt
+	}
+}
 
 # ---------------------------------------------------------------------------
 # Attack and Sabotage of infrastructure (§ 10.3, § 21.18)
