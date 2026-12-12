@@ -4315,8 +4315,8 @@ banking_display_bubble_monthly_add = {
 
 # ---------------------------------------------------------------------------
 # The intervention budget as it stands this moment, paused or not. A player's
-# gates (banking_possible_*, banking_policy_triggers.txt) and the Budget cell
-# read it.
+# gates (banking_possible_*, banking_policy_triggers.txt), the Budget cell and the
+# monthly overdraft check (banking_crash_check_overdrawn_interventions) read it.
 #
 # modifier:country_banking_intervention_max_add is the same figure, but the
 # engine works a country's modifier sums out again only once a day or two has

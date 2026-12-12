@@ -760,7 +760,8 @@ tool's own Disable or a law's lift clears it. `test_banking_tool_roster.OneCopyT
 3. **Copies already in a save.** On a save that holds a stacked tool (the 1957 Singapore save: Moral Suasion ×3),
    Disable it once and read the entry's modifiers: if a copy is left, one `remove_modifier` takes one copy, and such
    a save needs a monthly collapse of duplicates (the repair #1811 describes); if none is left, Disable already
-   repairs it.
+   repairs it. Since 2026-12-11 the overdraft check doesn't help a player here either: their count sees one copy, so
+   the extra ones are never lifted, and the Points Free tooltip says for good that its total is behind.
 
 ## The budget follows a press on a paused game (2026-12-11)
 

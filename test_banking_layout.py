@@ -1214,12 +1214,11 @@ class BudgetPointsTest(unittest.TestCase):
                 text = _read(os.path.join(folder, name))
                 if "country_banking_intervention_max_add" not in text:
                     continue
-                for m in re.finditer(r"(?m)^country_banking_intervention_max_add|"
-                                     r"^\t+country_banking_intervention_max_add = \+?([1-9]\d*)", text):
-                    if m.group(1) is None:
-                        continue
-                    owner = re.findall(r"(?m)^([\w:.]+) = \{", text[:m.start()])[-1]
-                    grants[owner] = m.group(1)
+                text = re.sub(r"#.*", "", text)
+                # Wherever the line sits, a one-line block included; an owner's lines add up.
+                for m in re.finditer(r"(?<![:\w])country_banking_intervention_max_add\s*=\s*\+?(\d[\d.]*)", text):
+                    owner = re.findall(r"(?m)^([\w:.]+)\s*=\s*\{", text[:m.start()])[-1]
+                    grants[owner] = f"{float(grants.get(owner, 0)) + float(m.group(1)):g}"
         self.assertGreaterEqual(len(grants), 9)
         self.assertEqual(listed, grants)
 

@@ -26,7 +26,7 @@ import re
 import unittest
 from pathlib import Path
 
-from test_banking_overdraft_shed import POINTS, Bank, Pulse, field, parsed, point_holders, tool_triggers
+from test_banking_overdraft_shed import POINTS, Bank, Index, Pulse, field, parsed, point_holders, tool_triggers
 from test_monetary_union_leader import substitute
 from test_banking_tool_roster import _switch_on_tools
 
@@ -142,13 +142,40 @@ class HeldTest(unittest.TestCase):
         # has_modifier sees one copy where the engine's sum has two, and a multiplier not at all.
         entry, own = held_rows()
         places = adds()
+        switch_on = {"banking_effect_" + tool: modifier for tool, modifier in _switch_on_tools().items()}
         self.assertGreaterEqual(len(places), len(entry) + len(own))
         for name, trail, fields, before in places:
             with self.subTest(modifier=name, where=trail[0]):
                 self.assertLessEqual(set(fields), {"days"})
-                if name in own:     # a tool's switch-on is test_banking_tool_roster.OneCopyTests'
+                if name in own:
                     self.assertEqual(before[-1], ("hidden_effect", "=", [
                         ("remove_modifier_if_exists_effect", "=", [("MODIFIER", "=", name)])]))
+                else:               # a tool goes on only by its own switch-on, which OneCopyTests holds to one copy
+                    self.assertEqual(switch_on.get(trail[0]), name)
+
+    def test_no_other_helper_is_handed_a_modifier_that_holds_points(self):
+        # adds() sees an add that names the modifier; one behind a helper's $NAME$ would pass it by.
+        names = "|".join(sorted(point_holders()))
+        handed = set()
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+                handed |= set(re.findall(rf"(\w+)\s*=\s*\{{[^{{}}]*\b[A-Z_]+\s*=\s*(?:{names})\b", text))
+        effects = Index("common/scripted_effects")
+
+        def can_add(name, seen):
+            """Does the helper, or one it calls, hold an add_modifier at all?"""
+            found, queue = False, [effects[name]]
+            seen.add(name)
+            while queue:
+                for key, _, val in queue.pop():
+                    found |= key == "add_modifier" or (key in effects and key not in seen and can_add(key, seen))
+                    if isinstance(val, list):
+                        queue.append(val)
+            return found
+
+        self.assertIn("banking_strip_tool", handed)
+        self.assertEqual({name for name in handed if name in effects and can_add(name, set())}, {CRASH_RESPONSE})
 
     def test_the_count_comes_to_the_engines_sum(self):
         s, rng = Paused(), random.Random(20261211)
