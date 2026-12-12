@@ -1455,7 +1455,7 @@ class CivilWarTest(unittest.TestCase):
     def test_a_release_clears_every_slice_6_record(self):
         effects = _strip(_raw(gss.ROOT / gss.EFFECTS_OUT))
         for site in gss.SITES:
-            release = _block(effects, f"sr_site_release_{site.key}")
+            release = gss.RELEASE.body_in(effects, site.key)
             for name in gss.slice6_vars(site):
                 with self.subTest(site=site.key, var=name):
                     self.assertIn(name, release)
@@ -1918,7 +1918,7 @@ class EarthBlockadeTest(unittest.TestCase):
         sites = _strip(_raw(gss.ROOT / gss.EFFECTS_OUT))
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                self.assertRegex(_block(sites, f"sr_mod_install_{site.key}"),
+                self.assertRegex(gss.INSTALL.body_in(sites, site.key),
                                  r"limit = \{ NOT = \{ sr_earth_blockaded = yes \} \}\s*"
                                  rf"set_global_variable = \{{ name = sr_site_contact_{site.key} ")
 
@@ -2139,7 +2139,7 @@ class LunarAtEarthTest(unittest.TestCase):
             with self.subTest(site=w.key):
                 self.assertIn(f"has_global_variable = sr_site_interdicted_{w.key} }} value = 4",
                               _block(self.display, f"sr_disp_def_status_{w.key}"))
-                self.assertIn(f"sr_site_interdicted_{w.key}", _block(self.sites, f"sr_site_release_{w.key}"))
+                self.assertIn(f"sr_site_interdicted_{w.key}", gss.RELEASE.body_in(self.sites, w.key))
 
     def test_a_lunar_world_is_blockaded_while_its_holder_s_earth_is(self):
         after = _block(self.generated, "sr_cb_worlds_after_earth")

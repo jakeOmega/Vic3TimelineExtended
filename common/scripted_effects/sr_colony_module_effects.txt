@@ -167,14 +167,14 @@ sr_mod_fab_build_lunar = {
 
 # Country scope: the module of shipment code CODE for the world KEY (index INDEX)
 # is paid for (local_var:sr_mq_head_cost_now) and installed at once through the
-# landing's own install (sr_mod_install_<key>; a full cap loses it, as a landing
+# landing's own install (sr_mod_install; a full cap loses it, as a landing
 # does), with no shipment slot: a lunar world's (sr_mod_fab_build_lunar) or one
 # built at an Orbital Yard on its world (sr_mod_fab_build).
 sr_mod_fab_install_now = {
 	change_variable = { name = sr_fab_stock subtract = local_var:sr_mq_head_cost_now }
 	set_local_variable = { name = sr_ms_type_now value = $CODE$ }
 	set_local_variable = { name = sr_ms_installed value = 0 }
-	sr_mod_install_$KEY$ = yes
+	sr_site_by_key = { DO = install KEY = $KEY$ }
 	# Lost on a full cap: the console's record, and the log.
 	if = {
 		limit = { local_var:sr_ms_installed = 0 }
@@ -439,7 +439,7 @@ sr_mod_activate_best_fabrication = {
 # Country scope, from the entry's pulse; once a year. A holder or top-three
 # space power (sr_ai_tends_colonies) with money to spare queues one module at
 # each colony with nothing on the way
-# (sr_mod_ai_plan_<key>: a Habitat when its people fill three quarters of its
+# (sr_mod_ai_plan: a Habitat when its people fill three quarters of its
 # room, else its next specialization level its crews can run; never the
 # placeholder Defences or Spaceport), and runs the dearest fabrication method
 # within its budget while anything is queued and the stock has room

@@ -358,7 +358,7 @@ class LossesTest(unittest.TestCase):
         # A destroyed world charges its own marines only: on the Moon and Mars its
         # holder's others there stay in service (review of #2020).
         destroy = _block(self.combat, "sr_site_destroy")
-        self.assertLess(destroy.index(DESTROYED_DEAD), destroy.index("sr_site_release_$KEY$"))
+        self.assertLess(destroy.index(DESTROYED_DEAD), destroy.index(gss.by_key_call("release", "$KEY$")))
         self.assertNotIn(GARRISON_DEAD, destroy)
         note = _block(self.pers, "sr_site_note_marines_dead")
         self.assertIn("value = $MARINES$", note)

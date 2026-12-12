@@ -2123,7 +2123,7 @@ sr_site_destroy = {
 	# release removes this world's alone (review of #2020). No .102 follows, so
 	# no notice figure (the destruction has its own, .103).
 	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_marines_value_$KEY$ NOTICE = no }
-	sr_site_release_$KEY$ = yes
+	sr_site_by_key = { DO = release KEY = $KEY$ }
 	set_global_variable = { name = sr_site_ruined_$KEY$ value = yes days = 9125 }
 	sr_sites_recompute_stage = yes
 	sr_sites_refresh_players = yes
