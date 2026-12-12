@@ -1813,554 +1813,567 @@ types te_pa_tab_types
 					text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_campaign_value'), '(CFixedPoint)0' ), 'te_pa_pol_campaign_on', 'te_pa_pol_campaign_off' )]"
 				}
 			}
-			te_pa_subheader = {
-				blockoverride "subheader_text" {
-					text = "te_pa_pol_law_sub"
-				}
-			}
+			### Quiet (the owner's brief of 2026-12-12: "Politics one line"): while
+			### nothing is under way (te_pa_pol_busy), the heading and one line.
 			te_pa_note = {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_law'), '(CFixedPoint)0' ) )]"
-				tooltip = "te_pa_pol_law_none_tt"
-				text = "te_pa_pol_law_none"
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_busy'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_pol_idle_tt"
+				text = "te_pa_pol_idle"
 			}
 			flowcontainer = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_law'), '(CFixedPoint)0' )]"
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_busy'), '(CFixedPoint)0' )]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 2
-
-				te_pa_linked_line = {
-					blockoverride "linked_text" {
-						tooltip = "te_pa_pol_law_tt"
-						text = "te_pa_pol_law"
-					}
-					blockoverride "linked_goto" {
-						te_pa_law_goto = {}
-					}
-				}
-				### For and against, a column each (236 + 8 + 236 = 480), each
-				### side's sum over its three largest firms.
-				flowcontainer = {
-					direction = horizontal
-					spacing = 8
-
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-
-						te_pa_cell = {
-							tooltip = "te_pa_pol_for_tt"
-							text = "te_pa_pol_for"
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_1'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_for_1"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_side_top_for_1').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_1').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_2'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_for_2"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_side_top_for_2').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_2').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_3'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_for_3"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_side_top_for_3').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_3').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-									}
-								}
-							}
-						}
-					}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-
-						te_pa_cell = {
-							tooltip = "te_pa_pol_against_tt"
-							text = "te_pa_pol_against"
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_1'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_against_1"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_side_top_against_1').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_1').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_2'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_against_2"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_side_top_against_2').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_2').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_3'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_against_3"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_side_top_against_3').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_3').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			### Task 5b: the petition for a law or a tariff under way (the
-			### country's record, te_pa_pt_*, from the month it is declared to
-			### its answer): who asks for what, when it is answered, and what
-			### the firms for and against it have spent, the three largest on
-			### each side, as the law's sides above. A petition for relief
-			### (Task 8, kind 4, te_pa_pol_pt_relief) opens the same record:
-			### it has its own hover and no sides, since no firm spends on it
-			### and no AI weighs them.
-			flowcontainer = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_pt'), '(CFixedPoint)0' )]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 2
 
 				te_pa_subheader = {
 					blockoverride "subheader_text" {
-						text = "te_pa_pol_pt_sub"
+						text = "te_pa_pol_law_sub"
 					}
 				}
-				te_pa_linked_line = {
-					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
-					blockoverride "linked_text" {
-						tooltip = "te_pa_pol_pt_tt"
-						text = "te_pa_pol_pt"
-					}
-					blockoverride "linked_goto" {
-						widget = {
-							size = { 20 20 }
-							visible = "[Country.MakeScope.Var('te_pa_pt_firm').IsSet]"
+				te_pa_note = {
+					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_law'), '(CFixedPoint)0' ) )]"
+					tooltip = "te_pa_pol_law_none_tt"
+					text = "te_pa_pol_law_none"
+				}
+				flowcontainer = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_law'), '(CFixedPoint)0' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
 
-							te_pa_firm_link = {
-								datacontext = "[Country.MakeScope.Var('te_pa_pt_firm').GetCompany]"
-blockoverride "link_own" {
-									visible = "[Country.IsLocalPlayer]"
+					te_pa_linked_line = {
+						blockoverride "linked_text" {
+							tooltip = "te_pa_pol_law_tt"
+							text = "te_pa_pol_law"
+						}
+						blockoverride "linked_goto" {
+							te_pa_law_goto = {}
+						}
+					}
+					### For and against, a column each (236 + 8 + 236 = 480), each
+					### side's sum over its three largest firms.
+					flowcontainer = {
+						direction = horizontal
+						spacing = 8
+
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							te_pa_cell = {
+								tooltip = "te_pa_pol_for_tt"
+								text = "te_pa_pol_for"
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_1'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_for_1"
 								}
-								blockoverride "link_foreign" {
-									visible = "[Not( Country.IsLocalPlayer )]"
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_side_top_for_1').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_1').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+										}
+									}
 								}
-								blockoverride "view_click" {
-									onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_2'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_for_2"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_side_top_for_2').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_2').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_for_3'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_for_3"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_side_top_for_3').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_side_top_for_3').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+										}
+									}
+								}
+							}
+						}
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							te_pa_cell = {
+								tooltip = "te_pa_pol_against_tt"
+								text = "te_pa_pol_against"
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_1'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_against_1"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_side_top_against_1').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_1').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_2'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_against_2"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_side_top_against_2').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_2').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_amt_against_3'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_against_3"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_side_top_against_3').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_side_top_against_3').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+										}
+									}
 								}
 							}
 						}
 					}
 				}
-				te_pa_linked_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' )]"
-					blockoverride "linked_text" {
-						tooltip = "te_pa_pol_pt_relief_tt"
-						text = "te_pa_pol_pt"
-					}
-					blockoverride "linked_goto" {
-						widget = {
-							size = { 20 20 }
-							visible = "[Country.MakeScope.Var('te_pa_pt_firm').IsSet]"
+				### Task 5b: the petition for a law or a tariff under way (the
+				### country's record, te_pa_pt_*, from the month it is declared to
+				### its answer): who asks for what, when it is answered, and what
+				### the firms for and against it have spent, the three largest on
+				### each side, as the law's sides above. A petition for relief
+				### (Task 8, kind 4, te_pa_pol_pt_relief) opens the same record:
+				### it has its own hover and no sides, since no firm spends on it
+				### and no AI weighs them.
+				flowcontainer = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_has_pt'), '(CFixedPoint)0' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
 
-							te_pa_firm_link = {
-								datacontext = "[Country.MakeScope.Var('te_pa_pt_firm').GetCompany]"
-blockoverride "link_own" {
-									visible = "[Country.IsLocalPlayer]"
-								}
-								blockoverride "link_foreign" {
-									visible = "[Not( Country.IsLocalPlayer )]"
-								}
-								blockoverride "view_click" {
-									onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+					te_pa_subheader = {
+						blockoverride "subheader_text" {
+							text = "te_pa_pol_pt_sub"
+						}
+					}
+					te_pa_linked_line = {
+						visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
+						blockoverride "linked_text" {
+							tooltip = "te_pa_pol_pt_tt"
+							text = "te_pa_pol_pt"
+						}
+						blockoverride "linked_goto" {
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_firm').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_firm').GetCompany]"
+	blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+									}
 								}
 							}
+						}
+					}
+					te_pa_linked_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' )]"
+						blockoverride "linked_text" {
+							tooltip = "te_pa_pol_pt_relief_tt"
+							text = "te_pa_pol_pt"
+						}
+						blockoverride "linked_goto" {
+							widget = {
+								size = { 20 20 }
+								visible = "[Country.MakeScope.Var('te_pa_pt_firm').IsSet]"
+
+								te_pa_firm_link = {
+									datacontext = "[Country.MakeScope.Var('te_pa_pt_firm').GetCompany]"
+	blockoverride "link_own" {
+										visible = "[Country.IsLocalPlayer]"
+									}
+									blockoverride "link_foreign" {
+										visible = "[Not( Country.IsLocalPlayer )]"
+									}
+									blockoverride "view_click" {
+										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+									}
+								}
+							}
+						}
+					}
+					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_months_value'), '(CFixedPoint)0' )]"
+						text = "te_pa_pol_pt_months"
+					}
+					flowcontainer = {
+						visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
+						direction = horizontal
+						spacing = 8
+
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							te_pa_cell = {
+								text = "te_pa_pol_pt_for"
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_1'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_pt_for_1"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_pt_top_for_1').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_1').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_2'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_pt_for_2"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_pt_top_for_2').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_2').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_3'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_pt_for_3"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_pt_top_for_3').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_3').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
+										}
+									}
+								}
+							}
+						}
+						flowcontainer = {
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							te_pa_cell = {
+								text = "te_pa_pol_pt_against"
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_1'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_pt_against_1"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_pt_top_against_1').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_1').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_2'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_pt_against_2"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_pt_top_against_2').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_2').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+										}
+									}
+								}
+							}
+							flowcontainer = {
+								visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_3'), '(CFixedPoint)0' )]"
+								direction = horizontal
+								ignoreinvisible = yes
+								spacing = 4
+
+								te_pa_cell = {
+									minimumsize = { 212 -1 }
+									maximumsize = { 212 -1 }
+									text = "te_pa_pol_pt_against_3"
+								}
+								widget = {
+									size = { 20 20 }
+									visible = "[Country.MakeScope.Var('te_pa_pt_top_against_3').IsSet]"
+
+									te_pa_firm_link = {
+										datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_3').GetCompany]"
+	blockoverride "link_own" {
+											visible = "[Country.IsLocalPlayer]"
+										}
+										blockoverride "link_foreign" {
+											visible = "[Not( Country.IsLocalPlayer )]"
+										}
+										blockoverride "view_click" {
+											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+				te_pa_subheader = {
+					blockoverride "subheader_text" {
+						text = "te_pa_pol_money_sub"
+					}
+				}
+				te_pa_note = {
+					visible = "[And( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_pol_view') ), IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') ) )]"
+					tooltip = "te_pa_pol_money_none_tt"
+					text = "te_pa_pol_money_none"
+				}
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+					datamodel = "[Country.MakeScope.GetList('te_pa_pol_view')]"
+
+					item = {
+						te_pa_line = {
+							datacontext = "[Scope.GetScriptContainer]"
+							tooltip = "te_pa_pol_row_tt"
+							text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_pv_cmp'), '(CFixedPoint)0' ), 'te_pa_pol_row_cmp', 'te_pa_pol_row_pat' )]"
+						}
+					}
+				}
+				### The third pass's laws track (L1): a row a movement the firms'
+				### money moves (the country list te_pa_mv_view, rebuilt with the
+				### groups' rows, te_pa_mv_view_refresh): the support it gives,
+				### signed, money for it and against it netted. A row's hover reads
+				### its container alone (gotcha #24).
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+					datamodel = "[Country.MakeScope.GetList('te_pa_mv_view')]"
+
+					item = {
+						te_pa_line = {
+							datacontext = "[Scope.GetScriptContainer]"
+							tooltip = "te_pa_pol_mv_row_tt"
+							text = "te_pa_pol_mv_row"
 						}
 					}
 				}
 				te_pa_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_months_value'), '(CFixedPoint)0' )]"
-					text = "te_pa_pol_pt_months"
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_secret_value'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_pol_secret_tt"
+					text = "te_pa_pol_secret"
 				}
-				flowcontainer = {
-					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_relief'), '(CFixedPoint)0' ) )]"
-					direction = horizontal
-					spacing = 8
-
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-
-						te_pa_cell = {
-							text = "te_pa_pol_pt_for"
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_1'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_pt_for_1"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_pt_top_for_1').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_1').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_2'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_pt_for_2"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_pt_top_for_2').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_2').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_for_3'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_pt_for_3"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_pt_top_for_3').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_for_3').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
-									}
-								}
-							}
-						}
-					}
-					flowcontainer = {
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-
-						te_pa_cell = {
-							text = "te_pa_pol_pt_against"
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_1'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_pt_against_1"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_pt_top_against_1').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_1').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_2'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_pt_against_2"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_pt_top_against_2').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_2').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
-									}
-								}
-							}
-						}
-						flowcontainer = {
-							visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_pt_amt_against_3'), '(CFixedPoint)0' )]"
-							direction = horizontal
-							ignoreinvisible = yes
-							spacing = 4
-
-							te_pa_cell = {
-								minimumsize = { 212 -1 }
-								maximumsize = { 212 -1 }
-								text = "te_pa_pol_pt_against_3"
-							}
-							widget = {
-								size = { 20 20 }
-								visible = "[Country.MakeScope.Var('te_pa_pt_top_against_3').IsSet]"
-
-								te_pa_firm_link = {
-									datacontext = "[Country.MakeScope.Var('te_pa_pt_top_against_3').GetCompany]"
-blockoverride "link_own" {
-										visible = "[Country.IsLocalPlayer]"
-									}
-									blockoverride "link_foreign" {
-										visible = "[Not( Country.IsLocalPlayer )]"
-									}
-									blockoverride "view_click" {
-										onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', Country.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			te_pa_subheader = {
-				blockoverride "subheader_text" {
-					text = "te_pa_pol_money_sub"
-				}
-			}
-			te_pa_note = {
-				visible = "[And( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_pol_view') ), IsDataModelEmpty( Country.MakeScope.GetList('te_pa_mv_view') ) )]"
-				tooltip = "te_pa_pol_money_none_tt"
-				text = "te_pa_pol_money_none"
-			}
-			flowcontainer = {
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 2
-				datamodel = "[Country.MakeScope.GetList('te_pa_pol_view')]"
-
-				item = {
-					te_pa_line = {
-						datacontext = "[Scope.GetScriptContainer]"
-						tooltip = "te_pa_pol_row_tt"
-						text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_pv_cmp'), '(CFixedPoint)0' ), 'te_pa_pol_row_cmp', 'te_pa_pol_row_pat' )]"
-					}
-				}
-			}
-			### The third pass's laws track (L1): a row a movement the firms'
-			### money moves (the country list te_pa_mv_view, rebuilt with the
-			### groups' rows, te_pa_mv_view_refresh): the support it gives,
-			### signed, money for it and against it netted. A row's hover reads
-			### its container alone (gotcha #24).
-			flowcontainer = {
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 2
-				datamodel = "[Country.MakeScope.GetList('te_pa_mv_view')]"
-
-				item = {
-					te_pa_line = {
-						datacontext = "[Scope.GetScriptContainer]"
-						tooltip = "te_pa_pol_mv_row_tt"
-						text = "te_pa_pol_mv_row"
-					}
-				}
-			}
-			te_pa_line = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_secret_value'), '(CFixedPoint)0' )]"
-				tooltip = "te_pa_pol_secret_tt"
-				text = "te_pa_pol_secret"
 			}
 		}
 	}
@@ -2434,172 +2447,186 @@ blockoverride "link_own" {
 					text = "te_pa_ab_header_right"
 				}
 			}
-			### U4 (the play-test notes of 2026-12-03): each list collapses, as the
-			### ledger does, and starts closed (te_pa_ab_here_open,
-			### te_pa_ab_out_open), since a host of many concessions, or a home of
-			### many firms abroad, lists dozens. Its header keeps the count; with
-			### none, the one line that says so shows open or closed.
-			te_pa_list_header = {
-				blockoverride "left_text" {
-					text = "te_pa_ab_here_sub"
-				}
-				blockoverride "right_text" {
-					section_header_right_text = {
-						text = "te_pa_ab_here_count"
-					}
-				}
-				blockoverride "onclick" {
-					onclick = "[GetVariableSystem.Toggle('te_pa_ab_here_open')]"
-				}
-				blockoverride "onclick_showmore" {
-					visible = "[Not( GetVariableSystem.Exists('te_pa_ab_here_open') )]"
-				}
-				blockoverride "onclick_showless" {
-					visible = "[GetVariableSystem.Exists('te_pa_ab_here_open')]"
-				}
-			}
+			### Quiet (the owner's brief of 2026-12-12: Abroad collapsed at 0 here,
+			### 0 abroad): while it has nothing to list (te_pa_ab_busy), the heading
+			### with its count and one line.
 			te_pa_note = {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_here_n'), '(CFixedPoint)0' ) )]"
-				tooltip = "te_pa_ab_here_none_tt"
-				text = "te_pa_ab_here_none"
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_busy'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_ab_idle_tt"
+				text = "te_pa_ab_idle"
 			}
 			flowcontainer = {
-				visible = "[GetVariableSystem.Exists('te_pa_ab_here_open')]"
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_busy'), '(CFixedPoint)0' )]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 4
-				datamodel = "[Country.MakeScope.GetList('te_pa_ab_here')]"
 
-				item = {
-					flowcontainer = {
-						datacontext = "[Scope.GetScriptContainer]"
-						direction = vertical
-						ignoreinvisible = yes
-						spacing = 2
-
-						te_pa_line = {
-							tooltip = "te_pa_ab_row_tt"
-							text = "te_pa_ab_here_row"
+				### U4 (the play-test notes of 2026-12-03): each list collapses, as the
+				### ledger does, and starts closed (te_pa_ab_here_open,
+				### te_pa_ab_out_open), since a host of many concessions, or a home of
+				### many firms abroad, lists dozens. Its header keeps the count; with
+				### none, the one line that says so shows open or closed.
+				te_pa_list_header = {
+					blockoverride "left_text" {
+						text = "te_pa_ab_here_sub"
+					}
+					blockoverride "right_text" {
+						section_header_right_text = {
+							text = "te_pa_ab_here_count"
 						}
-						te_pa_line = {
-							tooltip = "te_pa_ab_line2_tt"
-							text = "te_pa_ab_here_line2"
-						}
-						te_pa_links_row = {
-							blockoverride "links" {
-								te_pa_state_goto = {
-									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
-								}
-								widget = {
-									size = { 20 20 }
-									visible = "[ScriptContainer.HasVariable('te_pa_ab_firm')]"
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_pa_ab_here_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ab_here_open') )]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_pa_ab_here_open')]"
+					}
+				}
+				te_pa_note = {
+					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_here_n'), '(CFixedPoint)0' ) )]"
+					tooltip = "te_pa_ab_here_none_tt"
+					text = "te_pa_ab_here_none"
+				}
+				flowcontainer = {
+					visible = "[GetVariableSystem.Exists('te_pa_ab_here_open')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+					datamodel = "[Country.MakeScope.GetList('te_pa_ab_here')]"
 
-									te_pa_firm_link = {
-										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany]"
-blockoverride "link_own" {
-											visible = "[ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.IsLocalPlayer]"
-										}
-										blockoverride "link_foreign" {
-											visible = "[Not( ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.IsLocalPlayer )]"
-										}
-										blockoverride "view_click" {
-											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+
+							te_pa_line = {
+								tooltip = "te_pa_ab_row_tt"
+								text = "te_pa_ab_here_row"
+							}
+							te_pa_line = {
+								tooltip = "te_pa_ab_line2_tt"
+								text = "te_pa_ab_here_line2"
+							}
+							te_pa_links_row = {
+								blockoverride "links" {
+									te_pa_state_goto = {
+										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
+									}
+									widget = {
+										size = { 20 20 }
+										visible = "[ScriptContainer.HasVariable('te_pa_ab_firm')]"
+
+										te_pa_firm_link = {
+											datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany]"
+	blockoverride "link_own" {
+												visible = "[ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.IsLocalPlayer]"
+											}
+											blockoverride "link_foreign" {
+												visible = "[Not( ScriptContainer.MakeScope.Var('te_pa_ab_home').GetCountry.IsLocalPlayer )]"
+											}
+											blockoverride "view_click" {
+												onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+											}
 										}
 									}
 								}
 							}
-						}
-						widget = {
-							using = te_own_country_only
-							size = { 480 26 }
+							widget = {
+								using = te_own_country_only
+								size = { 480 26 }
 
-							te_pa_ab_inquire_button = {
-								visible = "[Not( GetMetaPlayer.IsObserver )]"
-							}
-							te_pa_ab_expel_button = {
-								visible = "[Not( GetMetaPlayer.IsObserver )]"
-							}
-						}
-					}
-				}
-			}
-			te_pa_line = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_bribes_n'), '(CFixedPoint)0' )]"
-				tooltip = "te_pa_ab_bribes_tt"
-				text = "te_pa_ab_bribes"
-			}
-			### Under its header, open or closed, a line names the most troubled
-			### concession and its Trouble (te_pa_ab_worst_*, stored with the
-			### rows), so the closed list still warns.
-			te_pa_list_header = {
-				blockoverride "left_text" {
-					text = "te_pa_ab_out_sub"
-				}
-				blockoverride "right_text" {
-					section_header_right_text = {
-						text = "te_pa_ab_out_count"
-					}
-				}
-				blockoverride "onclick" {
-					onclick = "[GetVariableSystem.Toggle('te_pa_ab_out_open')]"
-				}
-				blockoverride "onclick_showmore" {
-					visible = "[Not( GetVariableSystem.Exists('te_pa_ab_out_open') )]"
-				}
-				blockoverride "onclick_showless" {
-					visible = "[GetVariableSystem.Exists('te_pa_ab_out_open')]"
-				}
-			}
-			te_pa_note = {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_out_n'), '(CFixedPoint)0' ) )]"
-				tooltip = "te_pa_ab_out_none_tt"
-				text = "te_pa_ab_out_none"
-			}
-			te_pa_line = {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_worst_n'), '(CFixedPoint)0' )]"
-				tooltip = "te_pa_ab_out_worst_tt"
-				text = "te_pa_ab_out_worst"
-			}
-			flowcontainer = {
-				visible = "[GetVariableSystem.Exists('te_pa_ab_out_open')]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 2
-				datamodel = "[Country.MakeScope.GetList('te_pa_ab_out')]"
-
-				item = {
-					flowcontainer = {
-						datacontext = "[Scope.GetScriptContainer]"
-						direction = vertical
-						ignoreinvisible = yes
-
-						te_pa_line = {
-							tooltip = "te_pa_ab_row_tt"
-							text = "te_pa_ab_out_row"
-						}
-						te_pa_line = {
-							tooltip = "te_pa_ab_line2_tt"
-							text = "te_pa_ab_out_line2"
-						}
-						te_pa_links_row = {
-							blockoverride "links" {
-								te_pa_state_goto = {
-									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
+								te_pa_ab_inquire_button = {
+									visible = "[Not( GetMetaPlayer.IsObserver )]"
 								}
-								widget = {
-									size = { 20 20 }
-									visible = "[ScriptContainer.HasVariable('te_pa_ab_firm')]"
+								te_pa_ab_expel_button = {
+									visible = "[Not( GetMetaPlayer.IsObserver )]"
+								}
+							}
+						}
+					}
+				}
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_bribes_n'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_ab_bribes_tt"
+					text = "te_pa_ab_bribes"
+				}
+				### Under its header, open or closed, a line names the most troubled
+				### concession and its Trouble (te_pa_ab_worst_*, stored with the
+				### rows), so the closed list still warns.
+				te_pa_list_header = {
+					blockoverride "left_text" {
+						text = "te_pa_ab_out_sub"
+					}
+					blockoverride "right_text" {
+						section_header_right_text = {
+							text = "te_pa_ab_out_count"
+						}
+					}
+					blockoverride "onclick" {
+						onclick = "[GetVariableSystem.Toggle('te_pa_ab_out_open')]"
+					}
+					blockoverride "onclick_showmore" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ab_out_open') )]"
+					}
+					blockoverride "onclick_showless" {
+						visible = "[GetVariableSystem.Exists('te_pa_ab_out_open')]"
+					}
+				}
+				te_pa_note = {
+					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_out_n'), '(CFixedPoint)0' ) )]"
+					tooltip = "te_pa_ab_out_none_tt"
+					text = "te_pa_ab_out_none"
+				}
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ab_worst_n'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_ab_out_worst_tt"
+					text = "te_pa_ab_out_worst"
+				}
+				flowcontainer = {
+					visible = "[GetVariableSystem.Exists('te_pa_ab_out_open')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+					datamodel = "[Country.MakeScope.GetList('te_pa_ab_out')]"
 
-									te_pa_firm_link = {
-										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany]"
-blockoverride "link_own" {
-											visible = "[Country.IsLocalPlayer]"
-										}
-										blockoverride "link_foreign" {
-											visible = "[Not( Country.IsLocalPlayer )]"
-										}
-										blockoverride "view_click" {
-											onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_line = {
+								tooltip = "te_pa_ab_row_tt"
+								text = "te_pa_ab_out_row"
+							}
+							te_pa_line = {
+								tooltip = "te_pa_ab_line2_tt"
+								text = "te_pa_ab_out_line2"
+							}
+							te_pa_links_row = {
+								blockoverride "links" {
+									te_pa_state_goto = {
+										datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState]"
+									}
+									widget = {
+										size = { 20 20 }
+										visible = "[ScriptContainer.HasVariable('te_pa_ab_firm')]"
+
+										te_pa_firm_link = {
+											datacontext = "[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany]"
+	blockoverride "link_own" {
+												visible = "[Country.IsLocalPlayer]"
+											}
+											blockoverride "link_foreign" {
+												visible = "[Not( Country.IsLocalPlayer )]"
+											}
+											blockoverride "view_click" {
+												onclick = "[GetScriptedGui('te_pa_view_firm_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_view_src', ScriptContainer.MakeScope ).AddScope( 'te_pa_view_slot', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+											}
 										}
 									}
 								}
