@@ -189,6 +189,10 @@ CA_ROOTS = {
     "te_pa_pv_sum_bur@every_in_list#1": CA,
     "te_pa_pv_sum_exp@every_in_list#1": CA,
     "te_pa_pv_sum_legit@every_in_list#1": CA,
+    # the Domestic Investigation's AI choice (te_pa_di_effects.txt): whether the country has a criminal network at
+    # Organized or above, and that network saved as its pick (the country runs the investigation, not the network)
+    "te_pa_di_ai_quarter@any_in_list#1": CA,
+    "te_pa_di_ai_quarter@random_in_list#1": CA,
 }
 
 # The GUI types that draw a container actor (gui/te_pa_ca.gui, Task 2): the tab's section and its rows, the window's
@@ -369,6 +373,8 @@ REF_KINDS = {
     ("scope", "te_pa_l_actor"): "either",       # a ledger line's author (te_pa_ledger_firm, te_pa_ledger_add)
     ("var", "te_pa_l_actor"): "either",         # a ledger entry's author
     ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' a firm, te_pa_ma_rows' a movement, te_pa_ca_rows' a container)
+    ("scope", "te_pa_di_new"): "either",        # the Domestic Investigation's new actor (te_pa_di_effects.txt)
+    ("var", "te_pa_di_target"): "either",       # the actor under the Domestic Investigation, on its country
     # a container actor alone (te_pa_ca_effects.txt): the new one (te_pa_ca_make), the one ending (te_pa_ca_end), each
     # kept by the prune's rebuild (te_pa_ca_prune), and each a revolution's winner takes (te_pa_ca_cw_take)
     ("scope", "te_pa_ca_new"): "container",

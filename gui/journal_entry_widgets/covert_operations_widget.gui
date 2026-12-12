@@ -2160,6 +2160,68 @@ types covert_operations_widget_types
 					}
 				}
 			}
+
+			# The Private Actors' Domestic Investigation (te_pa_di_sguis.txt): not an
+			# operation, but each level of its priority above 1 fills a slot, so it
+			# is shown and stepped here as well as on its actor's page.
+			covert_panel = {
+				visible = "[JournalEntry.GetCountry.MakeScope.Var('te_pa_di_target').IsSet]"
+
+				covert_text = {
+					text = "je_iw_te_pa_di_line"
+					tooltip = "je_iw_te_pa_di_line_tt"
+				}
+				flowcontainer = {
+					direction = horizontal
+					parentanchor = hcenter
+					spacing = 8
+					ignoreinvisible = yes
+					margin_top = 4
+
+					button = {
+						using = default_button_action
+						size = { 150 28 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_pa_di_stop_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						tooltip = "je_iw_te_pa_di_stop_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 140
+							elide = right
+							using = covert_fontsize_row
+							text = "te_pa_di_stop_btn"
+						}
+					}
+					button_icon_minus_action = {
+						size = { 24 24 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_pa_di_down_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						tooltip = "je_iw_te_pa_di_down_tt"
+					}
+					textbox = {
+						text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]"
+						size = { 40 24 }
+						align = center|nobaseline
+						using = covert_fontsize_row
+						parentanchor = vcenter
+					}
+					button_icon_plus_action = {
+						size = { 24 24 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_pa_di_up_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+						tooltip = "je_iw_te_pa_di_up_tt"
+					}
+				}
+			}
 		}
 	}
 

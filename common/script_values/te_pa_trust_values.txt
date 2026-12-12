@@ -454,6 +454,8 @@ te_pa_expose_hook_value = {
 	add = te_pa_pv_ovs_over_inq_value
 	add = te_pa_press_own_term
 	add = te_pa_press_rival_term
+	# the Domestic Investigation (te_pa_di_values.txt)
+	add = te_pa_di_firm_term
 }
 
 # Company scope. A secret holding's yearly chance of exposure, before a captured regulator's cut: the base, the state,

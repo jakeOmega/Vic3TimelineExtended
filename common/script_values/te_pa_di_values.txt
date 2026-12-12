@@ -1,0 +1,129 @@
+﻿# Private Actors: the Domestic Investigation (the cross-system scoping doc, Covert actions proposal 1; effects in
+# te_pa_di_effects.txt, triggers in te_pa_di_triggers.txt; docs/systems/mod_systems/private_actors.md § The Domestic
+# Investigation). One standing investigation a country, on one of its own firms, organizations or criminal networks: it
+# adds te_pa_di_power to that actor's chance of exposure for as long as it runs. Priority 1 is free and needs no covert
+# agency; each level above it fills one covert operation slot (covert_operation_slots_used), which needs the Covert
+# Warfare entry. The figure is staged on the country (te_pa_di_power) by te_pa_di_refresh, its one writer, at the
+# month and on each click, and the actors' exposure values read it there.
+
+# The figure at priority 1 for a middling service, in points of the chance.
+te_pa_di_base = 10
+# Priority's multiplier, as a covert operation's effect (covert_op_mult_p2_pri*: 1, 1.65, 2).
+te_pa_di_pri_mult_2 = 1.65
+te_pa_di_pri_mult_3 = 2
+# The service's capacity: 0.5 + Intelligence Capacity / te_pa_di_ic_div, between 0.5 and 1.5. An 1836 country with
+# little literacy reads about 0.6; a late great power with a large service 1.5.
+te_pa_di_ic_div = 100
+te_pa_di_ic_min = 0.5
+te_pa_di_ic_max = 1.5
+# Tradecraft: each tier (Fledgling to Veteran, covert_tradecraft_tier) adds a tenth.
+te_pa_di_tc_per_tier = 0.1
+# The highest priority.
+te_pa_di_pri_max = 3
+
+# Country scope. Its priority, 0 with none running.
+te_pa_di_v_pri = { value = 0 if = { limit = { has_variable = te_pa_di_pri } value = var:te_pa_di_pri } }
+
+# Country scope. Priority's multiplier.
+te_pa_di_pri_mult = {
+	value = 1
+	if = {
+		limit = { var:te_pa_di_pri ?= 2 }
+		value = te_pa_di_pri_mult_2
+	}
+	else_if = {
+		limit = { var:te_pa_di_pri ?= 3 }
+		value = te_pa_di_pri_mult_3
+	}
+}
+
+# Country scope. The service's capacity (Intelligence Capacity, which a covert agency's Tradecraft bonus already lifts).
+te_pa_di_ic_factor = {
+	value = intelligence_capacity_total
+	divide = te_pa_di_ic_div
+	add = te_pa_di_ic_min
+	min = te_pa_di_ic_min
+	max = te_pa_di_ic_max
+}
+
+# Country scope. Tradecraft's factor: 1 with no covert agency.
+te_pa_di_tc_factor = {
+	value = covert_tradecraft_tier
+	multiply = te_pa_di_tc_per_tier
+	add = 1
+}
+
+# Country scope. What the investigation adds to its actor's chance of exposure, in whole points.
+te_pa_di_power_value = {
+	value = te_pa_di_base
+	multiply = te_pa_di_pri_mult
+	multiply = te_pa_di_ic_factor
+	multiply = te_pa_di_tc_factor
+	round = yes
+}
+
+# Country scope. The staged figure, 0 with none running.
+te_pa_di_v_power = { value = 0 if = { limit = { has_variable = te_pa_di_power } value = var:te_pa_di_power } }
+
+# Country scope. The covert operation slots it fills: its priority less 1 (Jake, 2026-12-11: priority 1 is free), and
+# none while the system is off. Read by covert_operation_slots_used.
+te_pa_di_slots_used = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_pa_di_target
+			var:te_pa_di_pri ?= 2
+		}
+		value = 1
+	}
+	else_if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_pa_di_target
+			var:te_pa_di_pri ?= 3
+		}
+		value = 2
+	}
+}
+
+# Company scope, a firm: the investigation's term in its exposure (te_pa_expose_hook_value).
+te_pa_di_firm_term = {
+	value = 0
+	if = {
+		limit = {
+			owner ?= { has_variable = te_pa_di_target }
+			# the target is a firm before the comparison (the reach analysis's kind rule)
+			owner.var:te_pa_di_target ?= {
+				te_pa_is_ma = no
+				te_pa_is_ca = no
+			}
+			this = owner.var:te_pa_di_target
+		}
+		owner = { add = te_pa_di_v_power }
+	}
+}
+
+# Political movement scope, an organization: the investigation's term in its exposure (te_pa_org_expose_value).
+te_pa_di_org_term = {
+	value = 0
+	if = {
+		limit = {
+			owner ?= { has_variable = te_pa_di_target }
+			this = owner.var:te_pa_di_target
+		}
+		owner = { add = te_pa_di_v_power }
+	}
+}
+
+# Script container scope, a criminal network: the investigation's term in its Exposure (te_crim_exposure_value).
+te_pa_di_crim_term = {
+	value = 0
+	if = {
+		limit = {
+			parent ?= { has_variable = te_pa_di_target }
+			this = parent.var:te_pa_di_target
+		}
+		parent = { add = te_pa_di_v_power }
+	}
+}
