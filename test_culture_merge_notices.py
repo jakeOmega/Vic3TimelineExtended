@@ -18,7 +18,8 @@ Files under test:
 * common/scripted_effects/te_culture_merge_effects.txt (te_cm_switch_part's marks, te_cm_tell_start, te_cm_tell_switch,
   te_cm_tell_complete, te_cm_ev_clear_part, te_cm_ev_note_part)
 * common/scripted_triggers/te_culture_merge_triggers.txt (te_cm_tied_to)
-* the generated te_cmg_<m>_involves, te_cmg_<m>_tell, te_cmg_dominance_all's marks and te_cmg_start_<m>'s call, the
+* the generated te_cmg_<m>_involves, the merge's tell (written in place at the end of its pass in te_cmg_dominance_all:
+  gen.tell_text), te_cmg_dominance_all's marks and te_cmg_start_<m>'s call, the
   custom locs te_cm_core_names and te_cm_core_switched and the loc te_cmg_<m>_core_names and te_cmg_<m>_core_switched
   (scripts/generators/gen_culture_merges.py)
 * events/te_culture_merge_events.txt (.2, .3, .4), common/messages/extra_messages.txt (the two notices) and their loc
@@ -43,7 +44,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 import culture_merges_config as cfg  # noqa: E402
 import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, call_body, slot_cultures, squash, text_of  # noqa: E402
+from test_culture_merge_census import block, call_body, in_place, slot_cultures, squash, text_of  # noqa: E402
 from test_culture_merge_entries import child, children, definitions  # noqa: E402
 
 EFFECTS = ROOT / "common/scripted_effects/te_culture_merge_effects.txt"
@@ -197,12 +198,14 @@ class Run:
 
 
 def census(merge, countries, switched=(), done=False):
-    """te_cmg_<m>_tell after a pass of te_cmg_dominance_all that switched `switched` and, if `done`, completed."""
+    """The merge's tell (gen.tell_text) after a pass of te_cmg_dominance_all that switched `switched` and, if `done`,
+    completed."""
     local_vars = {"te_cm_tl_any": 1 if switched else 0, "te_cm_tl_done": int(done)}
     for culture in joinable(merge):
         local_vars["te_cm_tl_%s" % culture] = int(culture in switched)
     run = Run(merge.key, countries, local_vars)
-    run.run(definitions(GEN_EFFECTS)["te_cmg_%s_tell" % merge.key].children)
+    nodes, _ = parse_text(gen.tell_text(merge), "te_cmg_%s_tell" % merge.key)
+    run.run(nodes)
     return run.sent
 
 
@@ -390,13 +393,14 @@ class GeneratedTest(unittest.TestCase):
             resets = ["set_local_variable = { name = te_cm_tl_any value = 0 }",
                       "set_local_variable = { name = te_cm_tl_done value = 0 }"]
             resets += ["set_local_variable = { name = te_cm_tl_%s value = 0 }" % c for c in joinable(merge)]
-            tell = "if = { limit = { local_var:te_cm_tl_any = 1 } te_cmg_%s_tell = yes }" % key
+            told = in_place(gen.tell_text(merge))
+            tell = "if = { limit = { local_var:te_cm_tl_any = 1 } %s }" % told
             last_switch = "te_cm_switch_part = { MERGE = %s CULTURE = %s RESULT = %s }" % (key, joinable(merge)[-1], merge.result)
             first_switch = "te_cm_census_dominance = { MERGE = %s CULTURE = %s }" % (key, joinable(merge)[0])
             for reset in resets:
                 self.assertLess(sec.index(reset), sec.index(first_switch), (key, reset))
             self.assertLess(sec.index(last_switch), sec.index(tell), key)
-            self.assertEqual(body.count("te_cmg_%s_tell = yes" % key), 1, key)
+            self.assertEqual(body.count(told), 1, key)
 
     def test_the_switch_marks_what_it_did_for_the_tell(self):
         body = squash(block(text_of(EFFECTS), "te_cm_switch_part"))
@@ -427,8 +431,10 @@ class GeneratedTest(unittest.TestCase):
 
     def test_only_the_census_sends_the_switch_and_completion_words(self):
         everything = "".join(text_of(p) for d in ("common", "events") for p in (ROOT / d).rglob("*.txt"))
+        flat = squash(everything)
         for merge in cfg.MERGES:
-            self.assertEqual(everything.count("te_cmg_%s_tell = yes" % merge.key), 1, merge.key)
+            self.assertEqual(flat.count(in_place(gen.tell_text(merge))), 1, merge.key)
+        self.assertNotRegex(everything, r"te_cmg_\w+_tell\b")
         for event in NEW_EVENTS:
             sites = [m.start() for m in re.finditer(r"id = %s\b" % re.escape(event), everything)]
             self.assertTrue(sites, event)
@@ -500,7 +506,7 @@ class HelperTest(unittest.TestCase):
         limit = "every_country = { limit = { is_ai = no NOT = { this = scope:te_cm_ev_starter } }"
         self.assertIn(limit, squash(block(text_of(EFFECTS), "te_cm_tell_start")))
         for merge in cfg.MERGES:
-            self.assertIn(limit, squash(block(text_of(GEN_EFFECTS), "te_cmg_%s_tell" % merge.key)), merge.key)
+            self.assertIn(limit, in_place(gen.tell_text(merge)), merge.key)
 
     def test_the_starter_is_this_scope_at_the_start_never_the_global_just_set(self):
         # The button's tooltip walks te_cmg_start_<m> every frame and writes nothing, so the global starter is unset there.

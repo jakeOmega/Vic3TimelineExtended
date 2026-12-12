@@ -77,7 +77,7 @@ class CrewTest(unittest.TestCase):
             k = site.key
             with self.subTest(site=k):
                 self.assertNotIn("artificial_intelligence", _block(self.values, f"sr_site_staffing_{k}"))
-                self.assertNotIn("artificial_intelligence", _block(self.effects, f"sr_mod_ai_plan_{k}"))
+                self.assertNotIn("artificial_intelligence", gss.AI_PLAN.body_in(self.effects, k))
         self.assertNotIn("sr_disp_agi", self.gui)
         self.assertNotIn("je_space_race_widget_settlers_agi", self.gui)
         self.assertNotRegex(self.display, r"(?m)^sr_disp_agi = ")
@@ -140,17 +140,18 @@ class HabitatRoomTest(unittest.TestCase):
     def test_a_cession_keeps_the_room(self):
         """Review Focus 1: the record only rises. It is written only to the
         live share, which never falls below it, and cleared only on release."""
+        per_world = gss.per_world_text(self.effects)
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
                 writes = re.findall(rf"set_global_variable = \{{ name = sr_site_hab_share_{k} value = (\S+) \}}",
-                                    self.effects)
+                                    per_world)
                 self.assertEqual(writes, [f"sr_site_hab_share_value_{k}"])
                 self.assertIn(f"name = sr_site_hab_share_{k} value = sr_site_hab_share_value_{k}",
-                              _block(self.effects, f"sr_site_monthly_{k}"))
+                              gss.MONTHLY.body_in(self.effects, k))
                 self.assertIn(f"remove_global_variable = sr_site_hab_share_{k}",
-                              _block(self.effects, f"sr_site_release_{k}"))
-                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_hab_share_{k}\b", self.effects)), 1)
+                              gss.RELEASE.body_in(self.effects, k))
+                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_hab_share_{k}\b", per_world)), 1)
 
     def test_the_marker_self_check_reads_the_habitat_room(self):
         check = _block(self.modules, "sr_marker_self_check")
@@ -220,17 +221,18 @@ class BaseRoomTest(unittest.TestCase):
     def test_a_cession_keeps_the_base_room(self):
         """The record only rises: written only to the live factor, which never
         falls below it, and cleared only on release."""
+        per_world = gss.per_world_text(self.effects)
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
                 writes = re.findall(rf"set_global_variable = \{{ name = sr_site_room_mult_{k} value = (\S+) \}}",
-                                    self.effects)
+                                    per_world)
                 self.assertEqual(writes, [f"sr_site_room_mult_value_{k}"])
                 self.assertIn(f"name = sr_site_room_mult_{k} value = sr_site_room_mult_value_{k}",
-                              _block(self.effects, f"sr_site_monthly_{k}"))
+                              gss.MONTHLY.body_in(self.effects, k))
                 self.assertIn(f"remove_global_variable = sr_site_room_mult_{k}",
-                              _block(self.effects, f"sr_site_release_{k}"))
-                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_room_mult_{k}\b", self.effects)), 1)
+                              gss.RELEASE.body_in(self.effects, k))
+                self.assertEqual(len(re.findall(rf"remove_global_variable = sr_site_room_mult_{k}\b", per_world)), 1)
 
 
 def _walk_text(*dirs, exts=(".txt", ".gui")):
@@ -288,7 +290,7 @@ class HabitatCapTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                install = _block(self.effects, f"sr_mod_install_{k}")
+                install = gss.INSTALL.body_in(self.effects, k)
                 for t in gss.generic_types(site):
                     if t == "terra":
                         continue
@@ -404,7 +406,7 @@ class ColonyAiTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                body = _block(self.effects, f"sr_mod_ai_plan_{k}")
+                body = gss.AI_PLAN.body_in(self.effects, k)
                 branches = self._branches(body)
                 self.assertTrue(branches)
                 for limit, _, t in branches:

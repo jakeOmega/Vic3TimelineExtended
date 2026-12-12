@@ -530,7 +530,7 @@ class SuccessorPreviewTest(unittest.TestCase):
                                   f"'te_tax_pk_{slot}_{key}_conflict', SelectLocalization( EqualTo_CFixedPoint( "
                                   f"{state}, '(CFixedPoint)3' ), 'te_tax_pk_{slot}_{key}_missed', ", review)
                     # One verb (takes effect) and the button's own word (Drop; GUI audit TAX-16).
-                    self.assertIn("held: conflict, will not take effect; drop it",
+                    self.assertIn("held: conflict, will not take effect. Drop it",
                                   table[f"te_tax_pk_{slot}_{key}_conflict"])
                     self.assertEqual(table["te_tax_pk_release"], "Drop")
                     self.assertIn("held: missed", table[f"te_tax_pk_{slot}_{key}_missed"])

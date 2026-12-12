@@ -1,9 +1,10 @@
 """Notice a load that stopped at the engine's hang point, so that the harness ends its own game then (#2193).
 
-Vanilla 1.15.2 stopped loading once vanilla and its mods defined about 8,190 scripted effects; 1.15.3 loaded 70,000
-without a hang (docs/guides/scripting_best_practices.md, "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a
-Hang; 1.15.2 Hung at 8,190"). The watch stays, since a load can hang for other reasons and a patch could bring a line
-back. That hang logged nothing more: `error.log` and `debug.log` both ended at the game-rules line (HANG_POINT), or
+A player's game stops loading once vanilla and its mods define about 8,190 scripted effects, on 1.15.2 and 1.15.3
+alike; the harness's own launches on 1.15.3 loaded 70,000 without a hang (docs/guides/scripting_best_practices.md,
+"The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)"). The
+watch stays, since a harness load can hang for other reasons and a patch could move the line. That hang logged
+nothing more: `error.log` and `debug.log` both ended at the game-rules line (HANG_POINT), or
 a few `Unknown effect` lines after it, where a healthy load writes the engine's post-load lines (LOADED: `Flag '…' is
 set but is never used`) about fifteen seconds later (2026-11-30, some twenty hung loads and as many healthy ones).
 Before this, a hung fresh-save run cost `start` its fixed 900 seconds (fixture.FIXTURE_LIMIT_S) and a hung load of a
@@ -50,8 +51,9 @@ POLL_S = 1.0                            # at most one look at the logs a second,
 LOGS = ("error.log", "debug.log")
 BUDGET = "python3 scripts/analysis/scripted_effect_budget.py"
 NEXT = ("count the scripted effects the run loaded: `%s` gives the mod's, and the harness adds 32 and one per setup "
-        "(vanilla 1.15.2 hung at a total of 8,190, while 1.15.3 loaded 70,000, so on 1.15.3 a total under that points "
-        "elsewhere); then the log-triage lessons, \"A load that stops right after the game-rules line\"" % BUDGET)
+        "(a player's launch hangs past a total of 8,189 on 1.15.2 and 1.15.3, while the harness's loaded 70,000 on "
+        "1.15.3, so a harness run's hang under that points elsewhere); then the log-triage lessons, \"A load that "
+        "stops right after the game-rules line\"" % BUDGET)
 
 
 class LoadWatch:

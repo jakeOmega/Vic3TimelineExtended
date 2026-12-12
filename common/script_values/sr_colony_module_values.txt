@@ -214,7 +214,7 @@ sr_marine_training_mult = {
 	multiply = sr_mod_train_marines_per_level
 	add = 1
 }
-# The AI's plan (sr_mod_ai_plan_<key>): an Administration from this autonomy
+# The AI's plan (sr_mod_ai_plan): an Administration from this autonomy
 # while the colony is still heading for sr_mod_ai_admin_settles_at or more (the
 # owner, 2026-10-31: from 25, a warning ahead of the demand at sr_aut_ask_level
 # 50, "still increasing"; until then from 50, with the demand at 75), and

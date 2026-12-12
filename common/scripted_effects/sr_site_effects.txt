@@ -19,7 +19,7 @@
 # discovery outcome at 1. Nothing adds or removes the modifier itself, and
 # has_modifier cannot see it: read the record. The record also counts the
 # colony in the panel (sr_disp_colony_<modifier>) and lets a country showing a
-# claim no one holds adopt it (sr_site_monthly_<key>).
+# claim no one holds adopt it (sr_site_monthly).
 sr_site_mark_held = {
 	if = {
 		limit = { NOT = { has_variable = $VAR$ } }

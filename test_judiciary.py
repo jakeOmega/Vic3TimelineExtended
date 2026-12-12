@@ -21,6 +21,7 @@ import os
 import re
 import unittest
 
+import gen_law_consistency
 from paradox_file_parser import ParadoxFileParser
 
 REPO = os.path.dirname(os.path.abspath(__file__))
@@ -665,7 +666,8 @@ class StancesTest(unittest.TestCase):
             self.assertEqual(block, dict(im.JUDICIARY_LISTS[name]), ideology)
 
     def test_religious_courts_fall_to_statutory(self):
-        block = _block(_read(CONSISTENCY), "te_fix_inconsistent_lawgroup_judiciary")
+        block = gen_law_consistency.group_section(_read(CONSISTENCY), "lawgroup_judiciary")
+        self.assertIsNotNone(block, "run gen_law_consistency.py")
         religious = block[block.index("law_type:law_religious_courts"):]
         self.assertLess(religious.index("law_type:law_statutory_courts"),
                         religious.index("law_type:law_executive_tribunals"))

@@ -106,8 +106,7 @@ EXEMPT_FILES: set[str] = set()
 # purpose.
 EXEMPT_DEFINITIONS = {
     "un_state_restore_all": "adds only what its mirror already records",
-    "te_debug_un_wipe_entry": "does what a revolution does: modifiers go, mirrors stay",
-    "te_debug_un_drop": "the wipe's helper",
+    "te_debug_un_drop": "the helper of te_debug_un.1 option w, the revolution wipe",
 }
 # Blocks whose effects are never run: an outcome's event_outcome_effect_desc and
 # a map mode's map_tooltip (both 1.15) only describe.
@@ -125,6 +124,14 @@ _TOKEN = re.compile(
     r"(?P<open>(?P<key>[A-Za-z0-9_:.@$\-]+)\s*\??=\s*\{)|(?P<anon>\{)|(?P<close>\})"
 )
 _TOP = re.compile(r"^([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*\{", re.M)
+
+
+def _debug_wipe():
+    """te_debug_un.1's option w, which does to our journal entry what a won
+    revolution does to the winner's (modifiers go, mirrors stay)."""
+    event = _block(_read(_path("events", "te_debug_un_events.txt")), "te_debug_un.1")
+    option = event[event.index("name = te_debug_un.1.w"):]
+    return option[:option.index("\n\t}\n")]
 
 
 def _blocks(text):
@@ -362,20 +369,16 @@ class RebuildTests(unittest.TestCase):
         """A declared modifier is not added, so has_modifier never sees it: a
         restore would stack it on the declaration, a reconcile would forget
         its mirror, and the heal would wait for it for ever."""
-        bodies = {name: _block(self.effects, name) for name in
-                  ("un_state_restore_all", "un_state_reconcile", "te_debug_un_wipe_entry")
-                  if name != "te_debug_un_wipe_entry"}
+        bodies = {name: _block(self.effects, name) for name in ("un_state_restore_all", "un_state_reconcile")}
         bodies["un_state_heal_needed"] = _block(self.triggers, "un_state_heal_needed")
-        bodies["te_debug_un_wipe_entry"] = _block(
-            _read(_path("common", "scripted_effects", "te_debug_un_effects.txt")), "te_debug_un_wipe_entry")
+        bodies["te_debug_un.1.w"] = _debug_wipe()
         for site, body in bodies.items():
             for name in DECLARED:
                 with self.subTest(site=site, modifier=name):
                     self.assertNotRegex(body, r"\b" + name + r"\b")
 
     def test_debug_wipe_strips_every_rebuilt_modifier(self):
-        body = _block(_read(_path("common", "scripted_effects", "te_debug_un_effects.txt")),
-                      "te_debug_un_wipe_entry")
+        body = _debug_wipe()
         for name in MIRRORED:
             with self.subTest(modifier=name):
                 self.assertRegex(body, r"(MODIFIER = |remove_modifier = )" + name + r"\b")

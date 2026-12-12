@@ -32,7 +32,7 @@ import gen_culture_merges as gen  # noqa: E402
 import test_add_journal_entry_guard as guard  # noqa: E402
 import test_journal_entry_shape as shape  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
-from test_culture_merge_census import block, call_body, squash, text_of, tier_of, vanilla  # noqa: E402
+from test_culture_merge_census import block, call_body, in_place, squash, text_of, tier_of, vanilla  # noqa: E402
 
 JE_FILE = ROOT / "common/journal_entries/te_culture_merges_generated.txt"
 BUTTONS = ROOT / "common/scripted_buttons/te_culture_merges_generated_buttons.txt"
@@ -1120,17 +1120,28 @@ class CensusTailTest(unittest.TestCase):
         cls.effects = text_of(GEN_EFFECTS)
 
     def settle(self, key):
-        """The merge's settle as its census runs it: the shared te_cmg_settle with MERGE filled in, or its own."""
-        return squash(call_body(self.effects, gen.settle_call(cfg.merge_by_key(key))))
+        """The merge's settle as its census runs it: the shared te_cmg_settle with MERGE filled in, or its own,
+        written in place at the end of the census (gen.settle_text; te_cmg_<m>_settle until 2026-12-11)."""
+        merge = cfg.merge_by_key(key)
+        call = gen.settle_call(merge)
+        if call is None:
+            return in_place(gen.settle_text(merge))
+        return squash(call_body(self.effects, call))
 
     def test_the_census_ends_in_the_settle_of_its_merge(self):
         for merge in cfg.MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
-            self.assertTrue(body.endswith(gen.settle_call(merge)), merge.key)
-            self.assertEqual(body.count("_settle"), 1)
-            # its own where a core part waits on a vanilla entry (the wait year names the entries), else the shared one
-            own = "te_cmg_%s_settle = yes" % merge.key
-            self.assertEqual(gen.settle_call(merge) == own, bool(gen.core_waits(merge)), merge.key)
+            self.assertTrue(body.endswith(in_place(gen.settle_text(merge))), merge.key)
+            # its own, in place, where a core part waits on a vanilla entry (the wait year names the entries), else a
+            # call of the shared one
+            call = gen.settle_call(merge)
+            self.assertEqual(call is None, bool(gen.core_waits(merge)), merge.key)
+            if call is None:
+                self.assertNotIn("_settle =", body, merge.key)
+            else:
+                self.assertTrue(body.endswith(call), merge.key)
+                self.assertEqual(body.count("_settle"), 1)
+        self.assertNotRegex(self.effects, r"(?m)^te_cmg_\w+_settle = \{")
 
     def test_late_joining_runs_for_the_starter_of_a_running_or_complete_merge(self):
         for merge in cfg.MERGES:
@@ -1252,7 +1263,13 @@ class CensusTailTest(unittest.TestCase):
         for merge in cfg.MERGES:
             for call in ("te_cmg_census_%s_country = yes" % merge.key, "te_cmg_%s_join_ready = yes" % merge.key,
                          gen.start_call(merge, cfg.MERGES)):
-                self.assertNotIn("je_te_cm_", call_body(self.effects, call), call)
+                body = squash(call_body(self.effects, call))
+                if call.startswith("te_cmg_census_"):
+                    # the census up to its settle, which holds the net and may be written in place (gen.settle_text)
+                    tail = in_place(gen.settle_text(merge))
+                    self.assertTrue(body.endswith(tail), merge.key)
+                    body = body[:len(body) - len(tail)]
+                self.assertNotIn("je_te_cm_", body, call)
 
 
 class ValuesAndBarsTest(unittest.TestCase):

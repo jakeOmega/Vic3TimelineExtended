@@ -355,7 +355,7 @@ class ColonyGrowthTest(unittest.TestCase):
                 factor = _top_level(values, f"sr_site_growth_{k}")
                 self.assertIn(f"value = {1 + gss.GROWTH_PER_MONTH}", factor)
                 self.assertIn(f"global_var:sr_site_holder_{k} = {{ add = modifier:{gss.GROWTH_MODIFIER} }}", factor)
-                self.assertIn(f"multiply = sr_site_growth_{k}", _top_level(effects, f"sr_site_monthly_{k}"))
+                self.assertIn(f"multiply = sr_site_growth_{k}", gss.MONTHLY.body_in(effects, k))
 
 
 class LocalizationTest(unittest.TestCase):

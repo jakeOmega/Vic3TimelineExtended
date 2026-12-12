@@ -22,7 +22,7 @@ CUSTOM_LOC = ROOT / "common/customizable_localization/covert_warfare_custom_loc.
 MESSAGES = ROOT / "common/messages/extra_messages.txt"
 ACTIONS = ROOT / "common/diplomatic_actions/covert_operations.txt"
 LOC_NOTIFICATIONS = ROOT / "localization/english/te_notifications_l_english.yml"
-DEBUG_EFFECTS = ROOT / "common/scripted_effects/te_debug_covert_effects.txt"
+DEBUG_EVENTS = ROOT / "events/te_debug_covert_events.txt"
 
 
 # Values slice 2 retires. None of them may survive anywhere in the mod.
@@ -47,6 +47,14 @@ def _top_level_block(body, header):
     """
     block = body[body.index(header):]
     return block[: block.index("\n}\n") + 3]
+
+
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
 
 
 def _tier_block(body, tier):
@@ -594,7 +602,7 @@ class PreLaunchTierNoteTests(unittest.TestCase):
 
 class DebugHarnessTests(unittest.TestCase):
     def test_the_seed_plants_a_severe_operation(self):
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_covert_seed_phases = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.2.a")
         planted = {int(m) for m in re.findall(r"CODE = (\d+)", block)}
         self.assertTrue(
             planted & TIER_CODES["severe"],

@@ -460,8 +460,9 @@ class AiTest(unittest.TestCase):
 
 
 class AiDefendTest(unittest.TestCase):
-    """§ 2.7: sr_fl_ai_defend_<loc> on the win test. B's 100 warships are bound
-    for Mars, where A holds a colony; A's free fleets at Earth can reach it."""
+    """§ 2.7: sr_fl_ai_defend_location (LOC, CODE) on the win test. B's 100
+    warships are bound for Mars, where A holds a colony; A's free fleets at
+    Earth can reach it."""
 
     def _defend(self, *ours, at_mars=0, earth_threat=False):
         w = _two(triggers={r"sr_fl_ai_threatened_mars": lambda t, n: True, r"sr_icpt_interdicts_at": lambda t, n: False,
@@ -478,7 +479,7 @@ class AiDefendTest(unittest.TestCase):
             w.fleet("A", len(ours) + 1, "mars", war=at_mars)
         with w._in("A"):
             w.locals = {}
-            w.run(_parse("sr_fl_ai_defend_mars = yes"))
+            w.run(_parse(f"sr_fl_ai_defend_location = {{ LOC = mars CODE = {CODE['mars']} }}"))
         return sorted(int(d["N"]) for t, d in w.dispatched)
 
     def test_the_strongest_alone_if_it_wins(self):
@@ -748,7 +749,7 @@ class FriendsTest(unittest.TestCase):
         w.fleet("A", 1, "earth", war=150)
         with w._in("A"):
             w.locals = {}
-            w.run(_parse("sr_fl_ai_defend_mars = yes"))
+            w.run(_parse(f"sr_fl_ai_defend_location = {{ LOC = mars CODE = {CODE['mars']} }}"))
         self.assertFalse([t for t in w.tags if "sr_fc_foe" in w.world[t]])
         return w
 
@@ -786,7 +787,7 @@ class FriendsTest(unittest.TestCase):
         w.fleet("C", 1, "mars", war=120)
         with w._in("A"):
             w.locals = {}
-            w.run(_parse("sr_fl_ai_defend_mars = yes"))
+            w.run(_parse(f"sr_fl_ai_defend_location = {{ LOC = mars CODE = {CODE['mars']} }}"))
         # C's 120 at Mars already beats B's 100: A sends nothing.
         self.assertEqual(w.dispatched, [])
 
@@ -1179,7 +1180,7 @@ class WiringTest(unittest.TestCase):
         at = self.block(self.combat, "sr_combat_at")
         for gone in ("sr_cb_hostile_r", "sr_cb_e1", "sr_cb_l1", "sr_cb_battle_record", "sr_cb_battery_gather", "sr_fleet_k"):
             self.assertNotIn(gone, at)
-        self.assertIn("sr_cb_def_losses_$LOC$ = yes", at)
+        self.assertIn("sr_cb_each_world_$LOC$ = { DO = losses }", at)
         self.assertIn("sr_cb_worlds_after_$LOC$ = yes", at)
 
     def test_the_step_is_bounded(self):

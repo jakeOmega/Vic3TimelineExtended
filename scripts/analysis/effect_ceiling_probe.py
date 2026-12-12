@@ -6,11 +6,13 @@
     python3 scripts/analysis/effect_ceiling_probe.py 8195 70000 --permission "<the owner's words, and when>" \\
             --out DIR [--flag <wave folder>/GAME_RUNNING]                # run the sessions itself, one a total
 
-Vanilla 1.15.2 never finished loading once vanilla and its mods defined 8,190 scripted effects; 1.15.3 loaded 70,000
-(docs/guides/scripting_best_practices.md, "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung
-at 8,190"). The line was a property of one game version, so after a vanilla patch, once the mod and vanilla together
-are past 8,190, one session at the current total plus a margin says whether the new version has one (the patch
-runbook, § 6b). This tool is that session. The 2026-12-01 re-measure (#2237) ran its method at five totals, 7,200,
+It measures the QA harness's launches only. A player's game never finishes loading once vanilla and its mods define
+more than about 8,189 scripted effects, on 1.15.2 and 1.15.3 alike, but the harness's launches on 1.15.3 load past
+that line: 70,000 here, and the mod at 8,290 on 2026-12-11 while the owner's own launches of the same build hung
+(docs/guides/scripting_best_practices.md, "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190
+Scripted Effects (1.15.2 and 1.15.3)"). So a total that loads here
+says nothing about a player's game; the patch runbook's § 6b checks the line by the owner's launch. This tool still
+finds where a harness launch stops, which bounds `game_qa`'s `effect_ceiling`. The 2026-12-01 re-measure (#2237) ran its method at five totals, 7,200,
 8,195, 16,390, 40,000 and 70,000, from two scratch scripts that this tool makes one (that night's sessions also ran a
 scope probe of the Private Actors effects, two setups more, so their base was two higher than this tool's).
 

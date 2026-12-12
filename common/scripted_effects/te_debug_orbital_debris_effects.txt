@@ -17,24 +17,6 @@ te_debug_debris_set_pools = {
 	}
 }
 
-# The world's step, then ours. Scope: country
-te_debug_debris_run_month = {
-	custom_tooltip = {
-		text = te_debug_debris_run_month_tt
-		te_debris_global_monthly = yes
-		te_debris_country_monthly = yes
-		te_debug_debris_log = yes
-	}
-}
-
-# Fire the ribbon strike event now. Scope: country
-te_debug_debris_ribbon_strike = {
-	custom_tooltip = {
-		text = te_debug_debris_ribbon_strike_tt
-		trigger_event = { id = te_orbital_debris.1 }
-	}
-}
-
 # Log the system's state. Scope: country
 te_debug_debris_log = {
 	debug_log = "TE_DEBRIS low=[GetGlobalVariable('orbital_debris_low').GetValue] high=[GetGlobalVariable('orbital_debris_high').GetValue] index=[THIS.ScriptValue('te_debris_index')|2] removal_world=[THIS.ScriptValue('te_debris_disp_removal_world')|3] removal_ours=[THIS.ScriptValue('te_debris_removal_country')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
