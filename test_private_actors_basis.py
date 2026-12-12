@@ -525,7 +525,9 @@ class LostBasisTest(unittest.TestCase):
             self.assertEqual(found, ["te_pa_abroad_effects.txt"], verb)
             self.assertIn(f"te_pa_cn_log_both = {{ N = $N$ VERB = {verb} KNOWN = 1 }}",
                           block(self.text, "te_pa_cn_basis_read"))
-        self.assertIn("te_pa_cn_log_both = { N = 1 VERB = 120 KNOWN = 1 }", block(self.text, "te_pa_cn_open"))
+        # an opening's line is te_pa_cn_open_log's: 120, or 122 for a holding kept at a colony's release
+        self.assertIn("te_pa_cn_open_log = { N = 1 }", block(self.text, "te_pa_cn_open"))
+        self.assertIn("te_pa_cn_log_both = { N = $N$ VERB = 120 KNOWN = 1 }", block(self.text, "te_pa_cn_open_log"))
 
     def test_the_home_is_told_of_a_loss(self):
         # P5: the notice on a loss alone, to a player home, never for a slot kept quietly (its home believes it closed)

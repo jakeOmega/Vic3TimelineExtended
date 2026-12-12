@@ -540,9 +540,11 @@ PA_LEDGER = {
     107: ("outcome", "dissolves its cartel, the term of its rescue"),
     108: ("outcome", "releases the regulator, the term of its rescue"),
     109: ("outcome", "is paid two years of its relief line at once, in a panic"),
-    # Task 9, concessions abroad (te_pa_abroad_effects.txt; 122 unused). A line written to both ledgers counts in each.
+    # Task 9, concessions abroad (te_pa_abroad_effects.txt). A line written to both ledgers counts in each.
     120: ("opportunistic", "opens a concession"),
     121: ("outcome", "no longer keeps a concession"),
+    # colonial step 3a (te_pa_ce_effects.txt): a holding kept as a concession at a colony's peaceful release
+    122: ("outcome", "keeps its property in a freed colony as a concession"),
     123: ("outcome", "contests a state with a firm of another country"),
     124: ("outcome", "is driven out of a concession by a rival"),
     125: ("outcome", "drives a rival out of a concession"),

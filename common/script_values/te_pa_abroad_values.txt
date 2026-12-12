@@ -283,6 +283,15 @@ te_pa_cn_spare_value = {
 
 te_pa_cn_start = 10
 te_pa_cn_max = 100
+# State scope (scope:te_pa_cn_firm): the strength a new concession starts at; a holding kept at a colony's release
+# (colonial step 3a, te_pa_ce_exit marks its firm te_pa_ce_exiting) starts at te_pa_ce_exit_str.
+te_pa_cn_open_start = {
+	value = te_pa_cn_start
+	if = {
+		limit = { scope:te_pa_cn_firm ?= { has_variable = te_pa_ce_exiting } }
+		value = te_pa_ce_exit_str
+	}
+}
 # Strength (second pass § 6.3): bought with the firm's Funds up to its ceiling (te_pa_cn_strength_step,
 # te_pa_strength_effects.txt); 5 a year lost unpaid. First guesses (the working is te_pa_strength_values.txt's header):
 # a point's base price and the base upkeep a quarter, in 1836 pounds; a point costs this fraction where the home
