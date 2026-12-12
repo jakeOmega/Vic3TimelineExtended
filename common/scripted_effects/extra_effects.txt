@@ -786,13 +786,16 @@ nuclear_first_strike = { # Scope is target state
 						# First use pays in infamy and the world's goodwill in
 						# proportion to the taboo, before the taboo falls
 						# (nuclear_taboo_values.txt). An answer pays neither.
+						# The price is the striker's (a taboo-breaker pays the
+						# taboo before its run), so the relations figure is read
+						# on the striker, not on each country it reaches.
 						change_infamy = nd_taboo_infamy_strategic
 						every_country = {
 							limit = {
 								NOT = { THIS = scope:attacking_country }
 								NOT = { THIS = scope:target_country }
 							}
-							change_relations = { country = scope:attacking_country value = nd_taboo_world_relations_strategic }
+							change_relations = { country = scope:attacking_country value = scope:attacking_country.nd_taboo_world_relations_strategic }
 						}
 						nd_taboo_note_use = { KIND = strategic RETALIATION = no }
 					}

@@ -2482,7 +2482,8 @@ nd_tactical_strike_resolve = {
 							NOT = { THIS = scope:attacking_country }
 							NOT = { THIS = scope:target_country }
 						}
-						change_relations = { country = scope:attacking_country value = nd_taboo_world_relations_tactical }
+						# Read on the striker: its price, not this country's.
+						change_relations = { country = scope:attacking_country value = scope:attacking_country.nd_taboo_world_relations_tactical }
 					}
 				}
 				nd_taboo_note_use = { KIND = tactical RETALIATION = no }
