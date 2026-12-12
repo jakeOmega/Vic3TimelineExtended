@@ -1,4 +1,4 @@
-# Private Actors Phase 3, step 1: the Criminal Network forms and shows, with no effects (spec
+﻿# Private Actors Phase 3, step 1: the Criminal Network forms and shows, with no effects (spec
 # docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md § 4 and its Appendix B, the design
 # agreed with the owner on 2026-12-11; plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md, Task 1;
 # docs/systems/mod_systems/private_actors.md § Criminal Networks).
