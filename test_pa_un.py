@@ -112,10 +112,6 @@ class LeanTest(unittest.TestCase):
             self.assertIn(f"name = te_pa_ps_ai_{r.id}", effects)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class SanctionsTest(unittest.TestCase):
     """The nukes and UN step 3: a sanctioned host troubles foreign concessions while the sanctions last, the verdict
     logs it (ledger 459, the brief's kind 12), and a member's firms with concessions in the target weigh against."""
@@ -156,3 +152,7 @@ class SanctionsTest(unittest.TestCase):
             self.assertIn(f"te_pa_un_cn_ours = {{ N = {n} }}", lean)
         ours = body("common/scripted_triggers/te_pa_nk_triggers.txt", "te_pa_un_cn_ours")
         self.assertIn("var:te_pa_c$N$_home ?= root", ours)
+
+
+if __name__ == "__main__":
+    unittest.main()
