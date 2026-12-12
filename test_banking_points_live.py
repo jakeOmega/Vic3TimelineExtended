@@ -9,11 +9,15 @@ unpaused (read in game, build 5d5748a40: three tools on, 5 points held, the budg
 
 The count restates what the modifiers say, and the engine would report nothing if the two parted. So:
 
-* ``banking_points_held`` lists every modifier that holds points, at its cost, in the scope it is put on;
+* every line of the budget under ``common/`` is in ``banking_points_held`` (a cost) or in the total's list (a
+  grant, ``test_banking_layout.BudgetPointsTest``), and each cost is counted at its figure, in the scope it is put on;
+* a modifier that holds points is put on once and unscaled, because ``has_modifier`` can't tell one copy from two;
 * over many sets of laws and tools it comes to the sum the engine reaches a day later;
 * every tool's gate asks it for that tool's own cost, and nothing in the gates reads the sum;
 * with the sum frozen, as it is on a paused game, a press closes the gates it no longer leaves room for, and a
-  lift opens them again.
+  lift opens them again;
+* the overdraft chain goes by the same figure, so it never lifts a tool the gates let a player buy;
+* the free figure's tooltip owns up to the engine's total under it while the two differ.
 """
 
 import itertools
@@ -23,14 +27,59 @@ import unittest
 from pathlib import Path
 
 from test_banking_overdraft_shed import POINTS, Bank, Pulse, field, parsed, point_holders, tool_triggers
+from test_monetary_union_leader import substitute
 from test_banking_tool_roster import _switch_on_tools
 
 ROOT = Path(__file__).resolve().parent
 VALUES = "common/script_values/extra_script_values.txt"
 GATES = "common/scripted_triggers/banking_policy_triggers.txt"
+CYCLE = "common/scripted_effects/banking_cycle_effects.txt"
+CRASH_RESPONSE = "apply_banking_crash_softening_option_effect"     # INTERVENTION = the modifier it puts on
 LAWS = ("law_unregulated_banking", "law_free_mutual_banking", "law_universal_banking_light_prudence",
         "law_prudential_narrow_banking", "law_directed_credit_development_banks", "law_state_owned_banking",
         "law_central_bank_independence")
+
+
+def cost_lines():
+    """{owner: cost} for every negative line of the budget under common/, whatever kind of thing carries it."""
+    out = {}
+    for path in sorted((ROOT / "common").rglob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        if POINTS not in text:
+            continue
+        text = re.sub(r"#.*", "", text)
+        for m in re.finditer(rf"(?<![:\w]){POINTS}\s*=\s*(-[\d.]+)", text):
+            owner = re.findall(r"(?m)^([\w:.]+)\s*=\s*\{", text[:m.start()])[-1]
+            out[owner] = out.get(owner, 0) - float(m.group(1))
+    return out
+
+
+def adds():
+    """(modifier, the blocks around it, the add's other fields, the statements before it) for every place common/
+    or events/ puts on a modifier that holds points, CRASH_RESPONSE's followed from each call."""
+    holders, out = set(point_holders()), []
+
+    def walk(body, trail):
+        for i, (key, _, val) in enumerate(body):
+            if key == "add_modifier":
+                fields = {k: v for k, _, v in val} if isinstance(val, list) else {"name": val}
+                name = fields.pop("name")
+                if name in holders:
+                    out.append((name, trail, fields, body[:i]))
+            elif key == CRASH_RESPONSE and isinstance(val, list):
+                walk(substitute(parsed(CYCLE)[key], {k: v for k, _, v in val}), trail + (key,))
+            elif isinstance(val, list):
+                walk(val, trail + (key,))
+
+    names = re.compile(r"\b(?:" + "|".join(sorted(holders)) + r")\b")
+    for folder in ("common", "events"):
+        for path in sorted((ROOT / folder).rglob("*.txt")):
+            text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+            if names.search(text) and ("add_modifier" in text or CRASH_RESPONSE in text):
+                for top, body in parsed(str(path.relative_to(ROOT))).items():
+                    if isinstance(body, list):
+                        walk(body, (top,))
+    return out
 
 
 def held_rows():
@@ -64,26 +113,6 @@ class Paused(Pulse):
     def pause(self, bank):
         self.opening = (bank.entry.copy(), bank.own.copy())
 
-    def value(self, body, scope, root, initial=0):
-        n, rest = initial, []
-        for item in body:
-            if item[0] != "je:je_banking_cycle":
-                rest.append(item)
-                continue
-            n, rest, self.in_entry = super().value(rest, scope, root, n), [], True
-            try:
-                n = super().value(item[2], scope, root, n)
-            finally:
-                self.in_entry = False
-        return super().value(rest, scope, root, n)
-
-    def test(self, key, op, val, scope, root):
-        if key == "has_journal_entry":
-            return val == "je_banking_cycle"
-        if key == "te_mon_mod_has":
-            return (scope.entry + scope.own)[field(val, "NAME")] > 0
-        return super().test(key, op, val, scope, root)
-
     def free(self, bank):
         return self.number("banking_points_free", bank, bank)
 
@@ -95,7 +124,8 @@ class Paused(Pulse):
 class HeldTest(unittest.TestCase):
     def test_every_modifier_that_holds_points_is_counted_at_its_cost(self):
         entry, own = held_rows()
-        self.assertEqual({**entry, **own}, point_holders())
+        self.assertEqual({**entry, **own}, cost_lines())
+        self.assertEqual(cost_lines(), point_holders())     # ...and every one of them is a static modifier
         self.assertEqual(set(entry) & set(own), set())
 
     def test_each_is_looked_for_where_it_is_put(self):
@@ -103,7 +133,22 @@ class HeldTest(unittest.TestCase):
         entry, own = held_rows()
         self.assertEqual(set(entry), set(tool_triggers().values()) & set(point_holders()))
         self.assertEqual(set(_switch_on_tools().values()) - set(entry), set())
-        self.assertTrue(all(name.startswith("banking_crash_intervention_") for name in own), own)
+        found = {False: set(), True: set()}
+        for name, trail, _, _ in adds():
+            found["je:je_banking_cycle" in trail].add(name)
+        self.assertEqual((found[True], found[False]), (set(entry), set(own)))
+
+    def test_each_is_put_on_once_and_unscaled(self):
+        # has_modifier sees one copy where the engine's sum has two, and a multiplier not at all.
+        entry, own = held_rows()
+        places = adds()
+        self.assertGreaterEqual(len(places), len(entry) + len(own))
+        for name, trail, fields, before in places:
+            with self.subTest(modifier=name, where=trail[0]):
+                self.assertLessEqual(set(fields), {"days"})
+                if name in own:     # a tool's switch-on is test_banking_tool_roster.OneCopyTests'
+                    self.assertEqual(before[-1], ("hidden_effect", "=", [
+                        ("remove_modifier_if_exists_effect", "=", [("MODIFIER", "=", name)])]))
 
     def test_the_count_comes_to_the_engines_sum(self):
         s, rng = Paused(), random.Random(20261211)
@@ -145,6 +190,22 @@ class GateTest(unittest.TestCase):
 
     def test_the_budget_cell_shows_the_gates_figure(self):
         self.assertEqual(parsed(VALUES)["banking_display_points_free"], [("value", "=", "banking_points_free")])
+        note = parsed("common/scripted_guis/banking_dashboard_scripted_gui.txt")["banking_dash_no_points_free"]
+        self.assertIn(("banking_display_points_free", "<=", "0"), field(note, "is_shown"))
+
+    def test_the_tooltip_owns_up_to_a_total_that_trails(self):
+        # GetValueWithBreakdownFor prints the engine's sum, so the note over it shows while the two differ.
+        entry = parsed("common/customizable_localization/banking_dash_custom_loc.txt")["banking_dash_budget_total_note"]
+        trails, agrees = [body for key, _, body in entry if key == "text"]
+        self.assertEqual(field(trails, "trigger"), [("OR", "=", [("banking_points_free", "<", "modifier:" + POINTS),
+                                                                ("banking_points_free", ">", "modifier:" + POINTS)])])
+        self.assertEqual(field(trails, "localization_key"), "banking_dash_budget_total_behind")
+        self.assertEqual(agrees, [("localization_key", "=", "banking_dash_empty")])
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in sorted((ROOT / "localization/english").rglob("*.yml")))
+        self.assertRegex(loc, r"(?m)^ banking_dash_budget_total_behind:")
+        tip = re.search(r'(?m)^ banking_dash_budget_free_tt:\d* "(.*)"', loc).group(1)
+        self.assertIn("[Country.GetCustom('banking_dash_budget_total_note')]"
+                      f"[Country.GetModifier.GetValueWithBreakdownFor('{POINTS}')]", tip)
 
 
 class PausedTest(unittest.TestCase):
@@ -176,6 +237,41 @@ class PausedTest(unittest.TestCase):
         del self.bank.entry["banking_bank_holiday"]
         self.assertTrue(self.s.opens(self.bank, 2))
         self.assertFalse(self.s.opens(self.bank, 3))
+
+
+class OverdraftTest(unittest.TestCase):
+    """The monthly overdraft check and the gates must not go by different figures (review of PR #2557)."""
+
+    def swapped(self, ai):
+        """Universal Banking with a National Bank, 5 points, holding 7. The Guarantee (4) is lifted and Reserve
+        Requirements (2) bought the day before the pulse: balanced, on a sum that still reads the overdraft."""
+        bank = Bank({"law_universal_banking_light_prudence"},
+                    ["banking_expand_deposit_guarantee", "banking_bail_in_regime"], ai=ai)
+        before = (bank.entry.copy(), bank.own.copy())
+        del bank.entry["banking_expand_deposit_guarantee"]
+        bank.entry["banking_reserve_requirements"] = 1
+        s = Pulse(stale_has_modifier=False)
+        self.assertEqual(s.budget(bank), 0)
+        s.pulse(bank, trailing=before)
+        return bank
+
+    def test_a_player_keeps_what_the_gates_let_them_buy(self):
+        bank = self.swapped(ai=False)
+        self.assertEqual(sorted(bank.entry), ["banking_bail_in_regime", "banking_reserve_requirements"])
+        self.assertEqual(bank.notices, [])
+
+    def test_the_model_can_show_the_fault(self):
+        # The same swap read off the sum, as the AI's chain does and a player's did: the new tool goes.
+        self.assertEqual(sorted(self.swapped(ai=True).entry), ["banking_bail_in_regime"])
+
+    def test_a_players_overdraft_is_still_worked_off(self):
+        bank = Bank({"law_unregulated_banking"}, ["banking_moral_suasion", "banking_reserve_requirements"])
+        s = Pulse(stale_has_modifier=False)
+        self.assertEqual(s.budget(bank), -1)
+        s.pulse(bank)
+        self.assertEqual((sorted(bank.entry), s.budget(bank)), (["banking_reserve_requirements"], 0))
+        s.pulse(bank)
+        self.assertEqual(sorted(bank.entry), ["banking_reserve_requirements"])
 
 
 if __name__ == "__main__":

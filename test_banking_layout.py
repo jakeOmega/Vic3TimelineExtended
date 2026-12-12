@@ -1207,15 +1207,18 @@ class BudgetPointsTest(unittest.TestCase):
             self.assertEqual(tracker, name + "_applied")
             listed[name] = "1"
         grants = {}
-        for sub in ("laws", "static_modifiers"):
-            folder = os.path.join(REPO, "common", sub)
-            for name in sorted(os.listdir(folder)):
+        # Every folder: a technology, a principle or a company could carry one, and a player's
+        # gates count only what the total lists (banking_points_free).
+        for folder, _, names in sorted(os.walk(os.path.join(REPO, "common"))):
+            for name in sorted(n for n in names if n.endswith(".txt")):
                 text = _read(os.path.join(folder, name))
+                if "country_banking_intervention_max_add" not in text:
+                    continue
                 for m in re.finditer(r"(?m)^country_banking_intervention_max_add|"
                                      r"^\t+country_banking_intervention_max_add = \+?([1-9]\d*)", text):
                     if m.group(1) is None:
                         continue
-                    owner = re.findall(r"(?m)^(\w+) = \{", text[:m.start()])[-1]
+                    owner = re.findall(r"(?m)^([\w:.]+) = \{", text[:m.start()])[-1]
                     grants[owner] = m.group(1)
         self.assertGreaterEqual(len(grants), 9)
         self.assertEqual(listed, grants)

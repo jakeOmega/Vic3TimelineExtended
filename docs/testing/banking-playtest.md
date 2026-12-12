@@ -781,10 +781,19 @@ technologies it needs, 8 points; run folder `runs/20261212T015617Z/`), all of it
 | The free figure's tooltip (run folder `runs/20261212T021445Z/`) | **OK.** "The total below does not include the latest changes yet" stands over the engine's total while the two differ, and is gone when they agree |
 | What the count costs, the Banking tab open, paused, load average 0.1 | 74.7 frames a second against 79.7 without the change (six readings each, the same steps and state): about 0.8 ms a frame, and nothing with the tab shut |
 
+The review of PR #2557 led to two more changes, and a last session checked them with the Command Economy's panel (run
+folder `runs/20261212T024930Z/`):
+
+| Check | Result |
+|---|---|
+| The same crash response (Nationalize, 4 points) twice in a week, by its effect | **OK.** One copy: the count and the engine's sum both read 4 free of 8 after each |
+| An overdraft of 5 points under Unregulated Banking, by the monthly check, which now goes by the count | **OK.** Nationalize went on 1 February and Moral Suasion on 1 March, the budget then read 0, and April lifted nothing |
+| Command Economy, paused: Central Distribution Upgrade (4), then Emergency Plan Revision (3), by their buttons | **OK.** "7 used, 1 free", every Enable gray but Coordination Protocol's (1 point). The engine's sum still read 8 |
+
 Left for a look:
 
-1. **The command and cooperative economies' own panels.** Their tools' gates and costs were read by script, not seen
-   on the panel. Under Command Economy, paused, switch Distribution Network Upgrade (4 points) on and off: the Budget
-   cell and the other Enable buttons should follow.
+1. **The cooperative economy's panel.** Its tools' gates and costs were read by script, not seen on the panel.
 2. **A law that changes the budget.** The day a new banking law is in force, the cell's "used" and "free" should add up
    to the new budget, with no day in between at the old one.
+3. **Two crash events at once.** Leave a crash event open past the next month until a second comes, and give both the
+   same answer: one response in the modifier list, for a year from the second answer.

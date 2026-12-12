@@ -784,6 +784,8 @@ The engine works a country's `modifier:` sums out again only as days pass. Nothi
 
 **So a button whose own press moves the sum it is gated on neither greys nor opens until the player unpauses**, and a paused player can overspend. Count what is on instead: a script value that adds the grants and subtracts each held modifier's cost behind `if = { limit = { has_modifier = x } subtract = N }`, stepping into the journal entry's scope once (`je:je_x = { if = { … } … }` works inside a script value) where the modifiers live there. `banking_points_free` (`extra_script_values.txt`) is the model:
 - The count restates figures the modifiers carry, and the engine says nothing if the two part, so hold it to them by test. `test_banking_points_live.py` checks every row's cost and scope, and the total against the sum over several hundred sets of laws and tools.
+- `has_modifier` is yes or no: two copies of a same-name modifier, or a scaled one, count as one unscaled copy. Remove the old copy before every add, timed ones included.
+- Every reader of the old sum must move with it, a monthly clean-up among them: the sum trails a press on a running game too, so one that still read it could undo what the gate had just allowed.
 - The AI (`is_ai = yes`) can keep the sum: it acts only on a running game, and the count costs a trigger a row.
 - `GetValueWithBreakdownFor` on screen still prints the engine's sum. Where it stands beside the counted figure, say that it trails (`banking_dash_budget_total_note`).
 - For a scaled cost, or one `has_modifier` can't see (a `scaling_modifiers_while_active` declaration), book the step in a short timed variable and add that to the gate, as `colonial_garrison_pending_levels` and `ch_influence_pending` do.
