@@ -1388,6 +1388,8 @@ CONDITIONS = {
     # Labor Peace held labor_held_years turns running (te_pa_labor_years, te_pa_workforce_effects.txt).
     "automatable_firm": "var:te_pa_g_f_automatable ?= 1",
     "labor_held": "has_variable = te_pa_labor_years var:te_pa_labor_years >= te_pa_gen_labor_held_years",
+    # colonial step 2b: based in a colony, as its last quarter read (te_pa_ce_firm_add)
+    "colonial_firm": "var:te_pa_ce_side ?= 3",
 }
 
 # ---------------------------------------------------------------------------
@@ -2001,7 +2003,44 @@ LAW_TABLE = {
             why="Political strength from wealth -25%: private campaign money counts for least.",
         ),
     },
+    # Colonial step 2b (the scoping doc's colonial point 2, the owner's go-ahead 2026-12-11): only a colonial firm (one
+    # based in a colony, te_pa_ce_side 3, the "colonial_firm" condition) takes a side, for the laws that keep the
+    # colonies worked for the metropole and its firms. Numbered after the trade policies (LAW_GROUPS_AFTER_TRADE).
+    "lawgroup_colonization": {
+        "law_no_colonial_affairs": row(
+            when("colonial_firm", -1),
+            why=(
+                "No colonial institution: the state stops running the colonies the firm works in. Opposed, not hard: "
+                "what it defends is its property, not the flag."
+            ),
+        ),
+        "law_internal_colonization": none(
+            "Settling the country's own unincorporated land: nothing for a firm based overseas."
+        ),
+        "law_frontier_colonization": none(
+            "Pushing into neighboring decentralized land: nothing for a firm based overseas."
+        ),
+        "law_colonial_resettlement": row(
+            when("colonial_firm", 1),
+            why="Settlers and colonial institutions: a larger, steadier market where the firm is based.",
+        ),
+        "law_colonial_exploitation": row(
+            when("colonial_firm", 2),
+            why="The colonies run for extraction: cheap land, labor and concessions for the firms based there.",
+        ),
+        "law_neocolonialism": row(
+            when("colonial_firm", 1),
+            why=(
+                "Independence on terms that keep foreign property (Investment effectiveness +0.25, the releases' "
+                "neocolonial terms): the owner's reading, a colonial firm accepts an exit that keeps its holdings."
+            ),
+        ),
+    },
 }
+
+# The law groups numbered after the trade policies, in LAW_TABLE's order, so a group added after the trade candidates
+# were numbered moves no number a save holds (each one needs a COMPATIBLE_VERSIONS entry for the numbering before it).
+LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 
 # ---------------------------------------------------------------------------
 # Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
@@ -2133,6 +2172,16 @@ CAN_ENACT_MIRROR = {
     "law_command_economy": "te_cred_leads_consortium = no",
     "law_factory_councils": "is_revolutionary = yes",
     "law_managed_fossil_phaseout": "rt_ministry_funded_for_phaseout = yes",
+    # colonial step 2b: the Colonization group's three gated laws, as vanilla writes them, but for the scope ROOT names
+    # there (the country enacting): in a scripted trigger ROOT is the caller's, so the country is reached as prev (the
+    # decentralized country's) and owner (the state's)
+    "law_no_colonial_affairs": "modifier:country_disallow_law_no_colonial_affairs_bool = no",
+    "law_internal_colonization": "OR = { is_country_type = colonial any_scope_state = { is_incorporated = no } }",
+    "law_frontier_colonization": (
+        "OR = { AND = { country_is_colonial_or_company = yes any_decentralized_country = { is_adjacent_to_country = "
+        "prev } } any_scope_state = { is_homeland_of_country_cultures = owner any_neighbouring_state = { owner = { "
+        "is_country_type = decentralized } } } }"
+    ),
 }
 
 # An AI country enacts a law only while the law's ai_will_do holds (vanilla's common/laws/readme.md: the AI may not
@@ -2174,6 +2223,31 @@ AI_WILL_DO_MIRROR = {
     "law_mercantilism": (
         "NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }"
     ),
+    # colonial step 2b: the Colonization group
+    "law_no_colonial_affairs": (
+        "has_law_or_variant = law_type:law_council_republic trigger_if = { limit = { c:RUS ?= this "
+        "has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_internal_colonization": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 "
+        "has_journal_entry = je_tp_pool_develop_frontier }"
+    ),
+    "law_frontier_colonization": (
+        "NOR = { has_law_or_variant = law_type:law_colonial_exploitation has_law_or_variant = "
+        "law_type:law_colonial_resettlement } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_resettlement": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_exploitation": (
+        "OR = { has_law_or_variant = law_type:law_colonial_resettlement navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_neocolonialism": "has_ruling_interest_group = ig_industrialists",
 }
 
 # ---------------------------------------------------------------------------
@@ -2193,6 +2267,7 @@ AI_WILL_DO_MIRROR = {
 # losing every pledge to an update that renumbers nothing would go against that.
 COMPATIBLE_VERSIONS = {
     77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
+    44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
 }
 
 # ---------------------------------------------------------------------------
