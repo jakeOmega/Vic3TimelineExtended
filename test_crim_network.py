@@ -60,7 +60,7 @@ CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = tuple(range(860, 926))
+LEDGER_CODES = tuple(range(860, 931))
 # Step 3b: the rare events' timed modifiers, added by an option (events/te_crim_events.txt) or the purge's on the
 # governing groups
 EVENT_TIMED = ("te_crim_street_patrols", "te_crim_vacuum_war", "te_crim_cover_up", "te_crim_judge_guard",

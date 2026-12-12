@@ -96,6 +96,21 @@ te_crim_pv_ex_open = 10
 te_crim_ai_pv_heat = 60
 te_crim_ai_pv_years = 10
 
+# Step 4c. The stall: with this many Bought Officials or more it stalls a reform that hurts it (te_crim_reform_hurts)
+# with one enactment setback, spending this many of them, at most once in this many months (an Entitled network's
+# second number)
+te_crim_stall_cbo = 15
+te_crim_stall_cost = 5
+te_crim_stall_months = 12
+te_crim_stall_months_ent = 6
+# Entitled's demand: once in this many years an Entitled network holding an Informal Truce asks that it be made
+# permanent; refused, its Grievance rises by this much and our Favor with it falls by this much; an AI government
+# concedes at this Heat or more
+te_crim_ent_ask_years = 10
+te_crim_ent_refuse_griev = 2
+te_crim_ent_refuse_favor = 20
+te_crim_ent_ai_heat = 60
+
 # ---------------------------------------------------------------------------
 # What they do
 # ---------------------------------------------------------------------------
@@ -279,3 +294,41 @@ te_crim_pvai_age = {
 		subtract = var:te_pa_crim_pvai_m
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 4c: the stall and Entitled's demand
+# ---------------------------------------------------------------------------
+
+# months since it last stalled a reform (te_crim_stall_m); a long time when it never has
+te_crim_stall_age = {
+	value = 999
+	if = {
+		limit = { has_variable = te_crim_stall_m }
+		value = te_history_month_index
+		subtract = var:te_crim_stall_m
+	}
+}
+# how long it waits between stalls: half as long once Entitled
+te_crim_stall_wait = {
+	value = te_crim_stall_months
+	if = {
+		limit = { te_crim_entitled = yes }
+		value = te_crim_stall_months_ent
+	}
+}
+# its Bought Officials after a stall
+te_crim_cbo_after_stall = {
+	value = te_pa_v_cbo
+	subtract = te_crim_stall_cost
+	min = 0
+}
+# months since its last demand (te_pa_crim_ent_m)
+te_crim_ent_age = {
+	value = 999
+	if = {
+		limit = { has_variable = te_pa_crim_ent_m }
+		value = te_history_month_index
+		subtract = var:te_pa_crim_ent_m
+	}
+}
+te_crim_ent_ask_months = { value = te_crim_ent_ask_years multiply = 12 }
