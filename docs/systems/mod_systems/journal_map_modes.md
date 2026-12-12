@@ -85,7 +85,7 @@ stands (below). Colors are named in `common/named_colors/te_journal_map_colors.t
 average has gone up, they want to see the regional differences"). Until then each curve was fixed and historical (life
 expectancy 25–80), so a color meant the same in 1850 and 1950, and a 1950 world sat in one corner of the palette. Now
 every map but two runs its colors from the world's low to its high: the fifth lowest and fifth highest of the states it
-paints (`TRIM` = 4 left out at each end, so one outlier doesn't flatten the rest), which `te_jmap_range_<map>`
+paints (`TRIM` = 4 left out at each end, so one outlier doesn't flatten the rest), which the map's range
 measures with `ordered_state` into `te_jmap_rng_<map>_lo` / `_hi`
 (`common/scripted_effects/te_journal_map_ranges_generated.txt`). Since the twelfth pass the measure first counts the
 states it will order and takes the trim from the count, and the Map Room's own ranges follow its options (§ The Map
@@ -508,7 +508,7 @@ which is what the Map Room showed before it had options.
   at each end (`TRIM_SHARE`), rounded down. The states left out take the colors' limits, as before. The Outliers
   buttons are greyed, with the reason, while the pick has no range (`te_jmap_pick_fitted`, generated: the categorical
   maps and the fixed scales); the setting is kept for the next pick that has one.
-- **A measure counts first.** `te_jmap_range_<map>` counts the states it will order (`te_jmap_n`: the map's `where`,
+- **A measure counts first.** A map's range counts the states it will order (`te_jmap_n`: the map's `where`,
   and for the Map Room's ranges `te_jmap_in_area`), works out the trim from the count and the option
   (`te_jmap_trim_count` into `te_jmap_k`), and has `te_jmap_measure_at` take the state at that place from each end.
   `position` takes no script value (`effects.log`: `position = int`), so `te_jmap_measure_at` is a ladder of literal
@@ -535,12 +535,16 @@ which is what the Map Room showed before it had options.
   `te_jmap_measure_*`: both ladders call their measure by a name built from an argument, and `script_argument_audit`
   reads such a call as reaching every effect its name's pattern matches). Five families hold 64 of
   the 78 ranges the Map Room reads (every class map among them); a map whose `where` fits none, and each entry's own
-  range, keep effects of their own, `te_jmap_range_<map>` and the rest. The generator's `range_call`, `measure_call`
-  and `rank_call` name the call that does each job for a map, and the tests run each map through it.
+  range, keep a measure of their own, `te_jmap_measure_<map>`. Their range and places have no effect since 2026-12-11:
+  an effect one call of the generator's reads is written at that call instead (the generator's In place), so
+  `te_jmap_refresh_range`'s branch for the pick measures the range, its Ranked ladder stores the places, and
+  `te_jmap_refresh_entry_ranges` holds the entries' two ranges. A family only one map uses is written in place too
+  (Net Migration's places). The generator's `range_call`, `measure_call` and `rank_call` name the call that does each
+  job for a map, `range_job` and `rank_job` what the dispatcher's branch holds, and the tests run each map through it.
 - **The Map Room only.** Seven maps are also drawn by their system's own entry, and two of those are fitted:
   Emissions and Grandeur. An entry's paint never reads the mark, so its page greys nothing. Its range is kept apart
-  too: `te_jmap_range_gw` and `te_jmap_range_gm` stay the entries', the whole world on the default trim whatever the
-  options, each month; the Map Room reads a twin of each (`te_jmap_range_gw_room`, `te_jmap_gw_room_factor`, the
+  too: Emissions' and Grandeur's own ranges (`te_jmap_refresh_entry_ranges`) stay the entries', the whole world on the
+  default trim whatever the options, each month; the Map Room reads a twin of each (`gw_room`, `te_jmap_gw_room_factor`, the
   generator's `_room_twin`), measured under the options, since a script value can't tell which page asks. A twin's
   range is the entry's until its own first measure, so a save from before paints the same. The parity test compares
   the two pages' ladders with the twin's name folded back. The other five entry maps are categorical. The options
@@ -614,7 +618,7 @@ Ranked.
   comfort draw (1.7) stay close to Linear. No text calls it by name: the tooltips say what it does.
 - **Ranked**: each state's place in line among the states the map measures (those it paints with a figure, in the
   Map Room's area), 0 to 1. A paint can't sort, so the place is stored on the state (`te_jmap_rank`) and the
-  factor's Ranked branch reads it, guarded. `te_jmap_rank_<map>` (generated, one per fitted pick) walks the states
+  factor's Ranked branch reads it, guarded. A map's rank (generated, one per fitted pick) walks the states
   lowest figure first (`ordered_state`, `min = 0`, `max = 5000`), keeping the place as a count: it steps only when
   the figure moves on from the state before, so **equal figures share a place** and each distinct figure is one
   even step. Peacetime Devastation is hundreds of states at exactly 0; an index would smear them across the
@@ -622,10 +626,10 @@ Ranked.
   ranked on each side of the midpoint, outward (0.5 down to 0 below, 0.5 up to 1 above, a state at the midpoint
   itself 0.5), so cream stays at replacement and not at the median state. Each map is ranked by its own figure:
   Current Comfort shares Base Comfort's range, not its order.
-- **One rank variable for every map.** `te_jmap_refresh_range` clears every stored place first
-  (`te_jmap_clear_ranks`, which walks nothing unless `te_jmap_ranks` says some are stored), measures the pick's
-  range, then, under Ranked, runs the pick's `te_jmap_rank_<map>` (`te_jmap_refresh_rank`). So no place outlives
-  the pick or the setting it was taken under, and a range's own effect stores none (the once-a-game range check
+- **One rank variable for every map.** `te_jmap_refresh_range` clears every stored place first (its first block,
+  which walks nothing unless `te_jmap_ranks` says some are stored), measures the pick's range, then, under Ranked,
+  stores the pick's places (its last block, a ladder on the pick). So no place outlives the pick or the setting it
+  was taken under, and a range stores none (the once-a-game range check
   measures GDP per capita whatever the pick). A state the map paints but the last measure didn't walk (made since)
   has no place and paints the low color, or the midpoint's on a three-color map, until the next.
 - **How old a Ranked map can be.** Places are taken where the range is: at a pick, at an option click and from the
