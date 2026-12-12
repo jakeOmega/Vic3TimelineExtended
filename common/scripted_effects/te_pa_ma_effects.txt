@@ -43,6 +43,8 @@ te_pa_ma_turn = {
 	save_scope_as = te_pa_firm
 	# The year's fade of Grievance, first, as the firm's turn has it.
 	te_pa_griev_fade_year = yes
+	# Colonial step 2: Development Investment's second fade for an independence organization (te_pa_ce_effects.txt).
+	te_pa_ce_turn = yes
 	# Health: its condition against its last turn's support, then this turn's support as the last. A variable set to
 	# 0 holds no value, so a support of 0 removes the field and the next turn reads no last support (condition 0).
 	# The chassis S3: a turn on which it turns to weakening is a ledger line (343), as a firm's failing is; the first

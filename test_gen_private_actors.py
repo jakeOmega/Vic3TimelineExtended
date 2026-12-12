@@ -24,7 +24,7 @@ COVERED = (
     "lawgroup_economic_system", "lawgroup_labor_rights", "lawgroup_childrens_rights",
     "lawgroup_labour_associations", "lawgroup_ministry_of_labor", "lawgroup_antitrust",
     "lawgroup_resource_transition", "lawgroup_automation_policy", "lawgroup_intellectual_property",
-    "lawgroup_financial_regulation", "lawgroup_electoral_finance",
+    "lawgroup_financial_regulation", "lawgroup_electoral_finance", "lawgroup_colonization",
 )
 SCRIPT_OUTPUTS = (gen.EFFECTS_OUT, gen.TRIGGERS_OUT, gen.VALUES_OUT, gen.CUSTOM_LOC_OUT, gen.STATIC_MODIFIERS_OUT,
                   gen.MODIFIER_TYPES_OUT)
@@ -817,14 +817,16 @@ class VersionTest(unittest.TestCase):
         import dataclasses
 
         plan = gen.build_plan(state())
-        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53})
-        self.assertEqual([law.key for law in plan.laws[53:]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56})
+        self.assertEqual([law.key for law in plan.laws[53:56]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
+        # colonial step 2b: the Colonization group after the trade candidates (cfg.LAW_GROUPS_AFTER_TRADE)
+        self.assertEqual({law.group for law in plan.laws[56:]}, {"lawgroup_colonization"})
         for version, count in cfg.COMPATIBLE_VERSIONS.items():
             with self.subTest(version=version):
                 self.assertTrue(0 < count < len(plan.laws))
                 self.assertNotEqual(version, plan.version())
                 self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count]).version(), version)
-        self.assertEqual(plan.compatible_versions(), [77877])
+        self.assertEqual(plan.compatible_versions(), [44548, 77877])
         # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
         # list changed under it), so a save stamped with one gets the full treatment
         bad = {
@@ -940,11 +942,16 @@ class TradePolicyTest(unittest.TestCase):
 
     def test_the_new_numbers_follow_the_old_and_none_moved(self):
         laws = self.plan.laws
-        table = [key for rows in cfg.LAW_TABLE.values() for key in rows if key in self.data.laws]
+        table = [key for group, rows in cfg.LAW_TABLE.items() if group not in cfg.LAW_GROUPS_AFTER_TRADE
+                 for key in rows if key in self.data.laws]
+        late = [key for group in cfg.LAW_GROUPS_AFTER_TRADE for key in cfg.LAW_TABLE[group] if key in self.data.laws]
         self.assertEqual([law.key for law in laws[:len(table)]], table)
         self.assertEqual([law.index for law in laws], list(range(1, len(laws) + 1)))
-        self.assertEqual([law.key for law in laws[len(table):]], self.candidates)
-        self.assertTrue(all(law.group == cfg.TRADE_POLICY_GROUP for law in laws[len(table):]))
+        trade = laws[len(table):len(table) + len(self.candidates)]
+        self.assertEqual([law.key for law in trade], self.candidates)
+        self.assertTrue(all(law.group == cfg.TRADE_POLICY_GROUP for law in trade))
+        # the groups added later follow the trade candidates, so no number a save holds moved
+        self.assertEqual([law.key for law in laws[len(table) + len(self.candidates):]], late)
         by_key = {law.key: law.index for law in laws}
         for key, n in self.PINNED.items():
             self.assertEqual(by_key[key], n, key)
@@ -1803,7 +1810,10 @@ class AuditsTest(unittest.TestCase):
               # The policy-stance table: each POLICY_STANCES row's in-force trigger (te_pa_gen_ps_on_<id>), the climate
               # policies' first, and the Favor values its yearly step reads beside (te_pa_favor_values.txt)
               "common/scripted_triggers/global_warming_triggers.txt",
-              "common/script_values/te_pa_favor_values.txt")
+              "common/script_values/te_pa_favor_values.txt",
+              # and the colonial programmes' rows (colonial step 2): their in-force triggers and the level scale
+              "common/scripted_triggers/te_pa_ce_triggers.txt",
+              "common/script_values/colonial_empire_values.txt")
 
     @classmethod
     def setUpClass(cls):

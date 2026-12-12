@@ -199,7 +199,7 @@ def _loc():
     is test_te_system_tab_bodies.py's to check)."""
     keys = {}
     for path in glob.glob(os.path.join(LOC_DIR, "**", "*.yml"), recursive=True):
-        for m in re.finditer(r'(?m)^ ([\w.\-]+):\d* "(.*)"\s*$', _read(path)):
+        for m in re.finditer(r'(?m)^ ([\w.\-]+):\d* "(.*)"\s*(?:#[^"\n]*)?$', _read(path)):
             keys[m.group(1)] = m.group(2)
     for key, value in list(keys.items()):
         m = _OURS.match(value)

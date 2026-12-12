@@ -40,3 +40,19 @@ te_pa_ce_home_has_colonies = {
 		var:colonial_empire_colony_count > 0
 	}
 }
+
+# Country scope. A colonial programme runs (colonial step 2: the policy-stance table's rows, private_actors_config.
+# POLICY_STANCES, whose stance is scaled by the level, colonial_<p>_strength). The levels are cleared when the entry
+# ends, and the entry is tested too, so a stale level never counts.
+te_pa_ce_invest_on = {
+	has_journal_entry = je_colonial_empire
+	colonial_invest_level_value >= 1
+}
+te_pa_ce_garrison_on = {
+	has_journal_entry = je_colonial_empire
+	colonial_garrison_level_value >= 1
+}
+te_pa_ce_assim_on = {
+	has_journal_entry = je_colonial_empire
+	colonial_assim_level_value >= 1
+}

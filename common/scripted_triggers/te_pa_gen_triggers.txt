@@ -9,6 +9,7 @@
 # te_pa_gen_ver_state, te_pa_gen_ver_old). False when VAR is unset or holds any other version.
 te_pa_gen_ver_compatible = {
 	OR = {
+		var:$VAR$ ?= 44548  # 56 laws numbered
 		var:$VAR$ ?= 77877  # 53 laws numbered
 	}
 }
@@ -418,6 +419,44 @@ te_pa_gen_law_open_law_mercantilism = {
 	OR = { has_law = law_type:law_isolationism has_law = law_type:law_canton_system has_law = law_type:law_sakoku }
 }
 
+te_pa_gen_law_open_law_no_colonial_affairs = {
+	NOT = { has_law = law_type:law_no_colonial_affairs }
+	any_law = { type = law_type:law_no_colonial_affairs law_is_available = yes }
+	modifier:country_disallow_law_no_colonial_affairs_bool = no
+}
+
+te_pa_gen_law_open_law_internal_colonization = {
+	NOT = { has_law = law_type:law_internal_colonization }
+	any_law = { type = law_type:law_internal_colonization law_is_available = yes }
+	has_technology_researched = colonization
+	OR = { is_country_type = colonial any_scope_state = { is_incorporated = no } }
+}
+
+te_pa_gen_law_open_law_frontier_colonization = {
+	NOT = { has_law = law_type:law_frontier_colonization }
+	any_law = { type = law_type:law_frontier_colonization law_is_available = yes }
+	has_technology_researched = colonization
+	OR = { AND = { country_is_colonial_or_company = yes any_decentralized_country = { is_adjacent_to_country = prev } } any_scope_state = { is_homeland_of_country_cultures = owner any_neighbouring_state = { owner = { is_country_type = decentralized } } } }
+}
+
+te_pa_gen_law_open_law_colonial_resettlement = {
+	NOT = { has_law = law_type:law_colonial_resettlement }
+	any_law = { type = law_type:law_colonial_resettlement law_is_available = yes }
+	has_technology_researched = colonization
+}
+
+te_pa_gen_law_open_law_colonial_exploitation = {
+	NOT = { has_law = law_type:law_colonial_exploitation }
+	any_law = { type = law_type:law_colonial_exploitation law_is_available = yes }
+	has_technology_researched = colonization
+}
+
+te_pa_gen_law_open_law_neocolonialism = {
+	NOT = { has_law = law_type:law_neocolonialism }
+	any_law = { type = law_type:law_neocolonialism law_is_available = yes }
+	has_technology_researched = decolonization
+}
+
 # Scope: a country. It is enacting a law of a covered group (any of the group's laws in the law table).
 
 te_pa_gen_enacting_lawgroup_economic_system = {
@@ -525,6 +564,17 @@ te_pa_gen_enacting_lawgroup_electoral_finance = {
 		is_enacting_law = law_type:law_unregulated_donations
 		is_enacting_law = law_type:law_donation_limits
 		is_enacting_law = law_type:law_publicly_funded_elections
+	}
+}
+
+te_pa_gen_enacting_lawgroup_colonization = {
+	OR = {
+		is_enacting_law = law_type:law_no_colonial_affairs
+		is_enacting_law = law_type:law_internal_colonization
+		is_enacting_law = law_type:law_frontier_colonization
+		is_enacting_law = law_type:law_colonial_resettlement
+		is_enacting_law = law_type:law_colonial_exploitation
+		is_enacting_law = law_type:law_neocolonialism
 	}
 }
 
@@ -9645,6 +9695,12 @@ te_pa_gen_law_n_in_force = {
 		AND = { var:$VAR$ ?= 54 has_law = law_type:law_free_trade }
 		AND = { var:$VAR$ ?= 55 has_law = law_type:law_protectionism }
 		AND = { var:$VAR$ ?= 56 has_law = law_type:law_mercantilism }
+		AND = { var:$VAR$ ?= 57 has_law = law_type:law_no_colonial_affairs }
+		AND = { var:$VAR$ ?= 58 has_law = law_type:law_internal_colonization }
+		AND = { var:$VAR$ ?= 59 has_law = law_type:law_frontier_colonization }
+		AND = { var:$VAR$ ?= 60 has_law = law_type:law_colonial_resettlement }
+		AND = { var:$VAR$ ?= 61 has_law = law_type:law_colonial_exploitation }
+		AND = { var:$VAR$ ?= 62 has_law = law_type:law_neocolonialism }
 	}
 }
 
@@ -9770,6 +9826,12 @@ te_pa_gen_law_n_open = {
 		AND = { var:$VAR$ ?= 54 te_pa_gen_law_open_law_free_trade = yes }
 		AND = { var:$VAR$ ?= 55 te_pa_gen_law_open_law_protectionism = yes }
 		AND = { var:$VAR$ ?= 56 te_pa_gen_law_open_law_mercantilism = yes }
+		AND = { var:$VAR$ ?= 57 te_pa_gen_law_open_law_no_colonial_affairs = yes }
+		AND = { var:$VAR$ ?= 58 te_pa_gen_law_open_law_internal_colonization = yes }
+		AND = { var:$VAR$ ?= 59 te_pa_gen_law_open_law_frontier_colonization = yes }
+		AND = { var:$VAR$ ?= 60 te_pa_gen_law_open_law_colonial_resettlement = yes }
+		AND = { var:$VAR$ ?= 61 te_pa_gen_law_open_law_colonial_exploitation = yes }
+		AND = { var:$VAR$ ?= 62 te_pa_gen_law_open_law_neocolonialism = yes }
 	}
 }
 
@@ -9832,6 +9894,36 @@ te_pa_gen_law_ai_will_law_mercantilism = {
 	NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }
 }
 
+# 57. law_no_colonial_affairs
+te_pa_gen_law_ai_will_law_no_colonial_affairs = {
+	has_law_or_variant = law_type:law_council_republic trigger_if = { limit = { c:RUS ?= this has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }
+}
+
+# 58. law_internal_colonization
+te_pa_gen_law_ai_will_law_internal_colonization = {
+	OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 has_journal_entry = je_tp_pool_develop_frontier }
+}
+
+# 59. law_frontier_colonization
+te_pa_gen_law_ai_will_law_frontier_colonization = {
+	NOR = { has_law_or_variant = law_type:law_colonial_exploitation has_law_or_variant = law_type:law_colonial_resettlement } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }
+}
+
+# 60. law_colonial_resettlement
+te_pa_gen_law_ai_will_law_colonial_resettlement = {
+	OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 has_journal_entry = je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }
+}
+
+# 61. law_colonial_exploitation
+te_pa_gen_law_ai_will_law_colonial_exploitation = {
+	OR = { has_law_or_variant = law_type:law_colonial_resettlement navy_size >= 50 has_journal_entry = je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }
+}
+
+# 62. law_neocolonialism
+te_pa_gen_law_ai_will_law_neocolonialism = {
+	has_ruling_interest_group = ig_industrialists
+}
+
 # Scope: a country. The law numbered by its variable VAR is one its ai_will_do rules out now
 # (te_pa_gen_law_ai_will_<law> false): an AI government stands aside from a petition for it
 # (te_pa_ai_withhold_law, reason 17). A law with no ai_will_do is never ruled out here.
@@ -9848,6 +9940,12 @@ te_pa_gen_law_n_ai_rules_out = {
 		AND = { var:$VAR$ ?= 19 te_pa_gen_law_ai_will_law_corporatized_unions = no }
 		AND = { var:$VAR$ ?= 20 te_pa_gen_law_ai_will_law_factory_councils = no }
 		AND = { var:$VAR$ ?= 56 te_pa_gen_law_ai_will_law_mercantilism = no }
+		AND = { var:$VAR$ ?= 57 te_pa_gen_law_ai_will_law_no_colonial_affairs = no }
+		AND = { var:$VAR$ ?= 58 te_pa_gen_law_ai_will_law_internal_colonization = no }
+		AND = { var:$VAR$ ?= 59 te_pa_gen_law_ai_will_law_frontier_colonization = no }
+		AND = { var:$VAR$ ?= 60 te_pa_gen_law_ai_will_law_colonial_resettlement = no }
+		AND = { var:$VAR$ ?= 61 te_pa_gen_law_ai_will_law_colonial_exploitation = no }
+		AND = { var:$VAR$ ?= 62 te_pa_gen_law_ai_will_law_neocolonialism = no }
 	}
 }
 
@@ -9911,6 +10009,7 @@ te_pa_gen_fv_lg_recent = {
 		AND = { var:te_pa_fv_g ?= 10 has_variable = te_pa_fv_lg_10 var:te_pa_fv_lg_10 > te_pa_fv_again_cut }
 		AND = { var:te_pa_fv_g ?= 11 has_variable = te_pa_fv_lg_11 var:te_pa_fv_lg_11 > te_pa_fv_again_cut }
 		AND = { var:te_pa_fv_g ?= 12 has_variable = te_pa_fv_lg_12 var:te_pa_fv_lg_12 > te_pa_fv_again_cut }
+		AND = { var:te_pa_fv_g ?= 13 has_variable = te_pa_fv_lg_13 var:te_pa_fv_lg_13 > te_pa_fv_again_cut }
 	}
 }
 
@@ -9990,6 +10089,10 @@ te_pa_gen_want_against = {
 		AND = { var:te_pa_want_law ?= 54 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } } }
 		AND = { var:te_pa_want_law ?= 55 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } } }
 		AND = { var:te_pa_want_law ?= 56 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_want_law ?= 57 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_no_colonial_affairs value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_want_law ?= 60 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_want_law ?= 61 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_want_law ?= 62 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } } }
 	}
 }
 
@@ -10048,6 +10151,10 @@ te_pa_gen_camp_against = {
 		AND = { var:te_pa_camp_law ?= 54 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } } }
 		AND = { var:te_pa_camp_law ?= 55 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } } }
 		AND = { var:te_pa_camp_law ?= 56 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 57 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_no_colonial_affairs value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 60 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 61 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } } }
+		AND = { var:te_pa_camp_law ?= 62 owner = { any_political_movement = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } } }
 	}
 }
 
@@ -10106,6 +10213,10 @@ te_pa_gen_pt_against = {
 		AND = { var:te_pa_pt_law ?= 54 any_political_movement = { law_enactment_stance = { law = law_type:law_free_trade value < neutral } $TEST$ = yes } }
 		AND = { var:te_pa_pt_law ?= 55 any_political_movement = { law_enactment_stance = { law = law_type:law_protectionism value < neutral } $TEST$ = yes } }
 		AND = { var:te_pa_pt_law ?= 56 any_political_movement = { law_enactment_stance = { law = law_type:law_mercantilism value < neutral } $TEST$ = yes } }
+		AND = { var:te_pa_pt_law ?= 57 any_political_movement = { law_enactment_stance = { law = law_type:law_no_colonial_affairs value < neutral } $TEST$ = yes } }
+		AND = { var:te_pa_pt_law ?= 60 any_political_movement = { law_enactment_stance = { law = law_type:law_colonial_resettlement value < neutral } $TEST$ = yes } }
+		AND = { var:te_pa_pt_law ?= 61 any_political_movement = { law_enactment_stance = { law = law_type:law_colonial_exploitation value < neutral } $TEST$ = yes } }
+		AND = { var:te_pa_pt_law ?= 62 any_political_movement = { law_enactment_stance = { law = law_type:law_neocolonialism value < neutral } $TEST$ = yes } }
 	}
 }
 
@@ -13553,7 +13664,7 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 148 owner = { NOT = { has_law = law_type:law_slave_trade } any_law = { type = law_type:law_slave_trade law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 149 owner = { NOT = { has_law = law_type:law_debt_slavery } any_law = { type = law_type:law_debt_slavery law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 150 owner = { NOT = { has_law = law_type:law_legacy_slavery } any_law = { type = law_type:law_legacy_slavery law_is_available = yes } } }
-		AND = { var:$VAR$ ?= 151 owner = { NOT = { has_law = law_type:law_colonial_exploitation } any_law = { type = law_type:law_colonial_exploitation law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 151 owner = { te_pa_gen_law_open_law_colonial_exploitation = yes } }
 		AND = { var:$VAR$ ?= 152 owner = { NOT = { has_law = law_type:law_colonial_slavery } any_law = { type = law_type:law_colonial_slavery law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 153 owner = { NOT = { has_law = law_type:law_strict_edo_system } any_law = { type = law_type:law_strict_edo_system law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 154 owner = { NOT = { has_law = law_type:law_lax_edo_system } any_law = { type = law_type:law_lax_edo_system law_is_available = yes } } }
@@ -13565,7 +13676,7 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 160 owner = { NOT = { has_law = law_type:law_hindu_caste_codified } any_law = { type = law_type:law_hindu_caste_codified law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 161 owner = { NOT = { has_law = law_type:law_total_separation } any_law = { type = law_type:law_total_separation law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 162 owner = { NOT = { has_law = law_type:law_no_womens_rights } any_law = { type = law_type:law_no_womens_rights law_is_available = yes } } }
-		AND = { var:$VAR$ ?= 163 owner = { NOT = { has_law = law_type:law_internal_colonization } any_law = { type = law_type:law_internal_colonization law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 163 owner = { te_pa_gen_law_open_law_internal_colonization = yes } }
 		AND = { var:$VAR$ ?= 164 owner = { NOT = { has_law = law_type:law_post-scarcity } any_law = { type = law_type:law_post-scarcity law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 165 owner = { NOT = { has_law = law_type:law_old_age_pension } any_law = { type = law_type:law_old_age_pension law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 166 owner = { NOT = { has_law = law_type:law_proportional_taxation } any_law = { type = law_type:law_proportional_taxation law_is_available = yes } } }
@@ -13602,7 +13713,7 @@ te_pa_gen_od_open = {
 		AND = { var:$VAR$ ?= 197 owner = { NOT = { has_law = law_type:law_ministry_of_international_aid } any_law = { type = law_type:law_ministry_of_international_aid law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 198 owner = { NOT = { has_law = law_type:law_humanitarian_regulations } any_law = { type = law_type:law_humanitarian_regulations law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 199 owner = { NOT = { has_law = law_type:law_no_ministry_of_war } any_law = { type = law_type:law_no_ministry_of_war law_is_available = yes } } }
-		AND = { var:$VAR$ ?= 200 owner = { NOT = { has_law = law_type:law_no_colonial_affairs } any_law = { type = law_type:law_no_colonial_affairs law_is_available = yes } } }
+		AND = { var:$VAR$ ?= 200 owner = { te_pa_gen_law_open_law_no_colonial_affairs = yes } }
 		AND = { var:$VAR$ ?= 201 owner = { NOT = { has_law = law_type:law_unrestricted_augmentation } any_law = { type = law_type:law_unrestricted_augmentation law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 202 owner = { NOT = { has_law = law_type:law_regulated_augmentation_market } any_law = { type = law_type:law_regulated_augmentation_market law_is_available = yes } } }
 		AND = { var:$VAR$ ?= 203 owner = { te_pa_gen_law_open_law_creative_commons = yes } }
@@ -14907,4 +15018,16 @@ te_pa_gen_ps_on_fossil_fuel_tariffs = {
 te_pa_gen_ps_on_aerosol_injection = {
 	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { gw_policy_aerosol_injection_active = yes } }
 	trigger_else = { owner ?= { gw_policy_aerosol_injection_active = yes } }
+}
+te_pa_gen_ps_on_colonial_investment = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_invest_on = yes } }
+	trigger_else = { owner ?= { te_pa_ce_invest_on = yes } }
+}
+te_pa_gen_ps_on_colonial_assimilation = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_assim_on = yes } }
+	trigger_else = { owner ?= { te_pa_ce_assim_on = yes } }
+}
+te_pa_gen_ps_on_colonial_garrison = {
+	trigger_if = { limit = { te_pa_is_ca = yes } parent ?= { te_pa_ce_garrison_on = yes } }
+	trigger_else = { owner ?= { te_pa_ce_garrison_on = yes } }
 }
