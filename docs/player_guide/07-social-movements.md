@@ -383,7 +383,11 @@ programs](11-influence.md#cultural-programs)); the organization's page shows
 who pays and how much. Bar Foreign Funding on that page ends it for ten years,
 but people see open cultural ties as above board: your legitimacy drops by 5,
 fading over two years, every Reform league organization gains 1 grievance, and
-relations with the hegemon fall by 10. From Militant up, its page names the two things
+relations with the hegemon fall by 10. Proscription or an Asset Freeze of an openly backed
+organization ends the backing at the same cost, without the ten-year bar.
+Against an organization marked foreign-backed after its secret funding was
+exposed, Proscription and an Asset Freeze cost half the usual approval, Favor,
+grievance and legitimacy. From Militant up, its page names the two things
 that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 

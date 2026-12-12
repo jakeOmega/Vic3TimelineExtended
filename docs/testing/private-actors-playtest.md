@@ -6691,3 +6691,19 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       years left as before.
 1271. **The AI.** In an observer game, the leading cultural power with a surplus begins the programme, and ends it
       once it loses first place.
+
+### The cross-system plan, foreign backing PR 4: the mark's costs, the AI host and the Year in Brief (items 1272 to 1276; 2026-12-12)
+
+1272. **A cheaper ban.** Expose a Fund a Foreign Organization against your own organization (or use the console to
+      mark it), then Proscribe it: the hover says it costs half; its group's approval, its Favor and the ban's
+      legitimacy each show half of an unmarked ban's.
+1273. **A cheaper freeze.** Impose an Asset Freeze on a marked organization: Grievance +0.5, half the Favor loss and
+      half the approval.
+1274. **Ending open backing by force.** Proscribe or freeze an organization with "Backed openly by <country>": the
+      line goes at once, and the cost matches Bar Foreign Funding's (legitimacy, Reform league grievance,
+      relations), with no ten-year bar.
+1275. **The AI host.** In an observer game, an AI with a Militant marked organization of a marginal group bans it;
+      one whose rival leads world culture with Sponsor Kindred Organizations bars that backing of a Militant
+      organization.
+1276. **The Year in Brief.** After a January in which a backing was exposed, caught or barred, the brief has a line
+      "Foreign backing of organizations found or barred: N".

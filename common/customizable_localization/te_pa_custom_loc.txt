@@ -7723,6 +7723,10 @@ te_pa_brief_line = {
 		trigger = { var:te_pa_br_k ?= 13 }
 		localization_key = te_pa_brief_line_plot
 	}
+	text = {
+		trigger = { var:te_pa_br_k ?= 14 }
+		localization_key = te_pa_brief_line_fb
+	}
 }
 te_pa_brief_lead = {
 	type = container

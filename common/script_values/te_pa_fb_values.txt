@@ -48,6 +48,10 @@ te_pa_fb_marked_until = {
 	add = te_history_month_index
 }
 
+# PR 4: what Proscription and an Asset Freeze cost against an organization marked foreign-backed, as a share of the
+# usual (its group's approval, its Favor and Grievance, a ban's legitimacy).
+te_pa_fb_marked_cut = 0.5
+
 # Political movement scope: the months it stays marked foreign-backed, 0 when not (the page's line).
 te_pa_fb_marked_left = {
 	value = 0

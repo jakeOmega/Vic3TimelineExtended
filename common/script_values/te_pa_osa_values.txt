@@ -253,7 +253,12 @@ te_pa_osa_ban_fv = {
 # what it did.
 te_pa_fv_by_orevoke = { value = te_pa_osa_revoke_fv multiply = -1 multiply = te_pa_gen_pv_rv_mult_recog }
 te_pa_osa_revoke_griev_now = { value = te_pa_osa_revoke_griev multiply = te_pa_gen_pv_rv_mult_recog }
-te_pa_fv_by_oban = { value = te_pa_osa_ban_fv multiply = -1 }
+te_pa_fv_by_oban = {
+	value = te_pa_osa_ban_fv
+	multiply = -1
+	# foreign backing PR 4: half against an organization marked foreign-backed (te_pa_fb_marked_now)
+	if = { limit = { te_pa_fb_marked_now = yes } multiply = te_pa_fb_marked_cut }
+}
 
 # Ban's legitimacy (§ 10.5), country scope: each ban in force for two years costs by the speech law in force, Outlawed
 # Dissent 0, Censorship 3, Right of Assembly 8, Protected Speech 15 (one refresh site, te_pa_osa_refresh: the modifier
@@ -283,7 +288,14 @@ te_pa_osa_bans_costing = {
 				te_pa_osa_v_banned > te_pa_osa_since_24
 				NOT = { has_variable = te_pa_org_ban_free }
 			}
-			add = 1
+			# foreign backing PR 4: a ban of an organization marked foreign-backed costs half
+			if = {
+				limit = { te_pa_fb_marked_now = yes }
+				add = te_pa_fb_marked_cut
+			}
+			else = {
+				add = 1
+			}
 		}
 	}
 }

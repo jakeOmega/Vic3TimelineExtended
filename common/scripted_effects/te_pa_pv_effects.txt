@@ -1278,6 +1278,35 @@ te_pa_pv_coerce_cost_org = {
 	}
 }
 
+# Country scope (ROOT), scope:te_pa_act_firm the organization: the Asset Freeze's cost (te_pa_pv_frz_imp_sgui, KIND
+# orgfrz). Foreign backing PR 4: against an organization marked foreign-backed (te_pa_fb_marked_now) half the usual
+# (Grievance, Favor and its group's approval); against an openly backed one the backing ends, at a cost at home
+# (te_pa_ob_end_by_force).
+te_pa_pv_coerce_cost_orgfrz = {
+	if = {
+		limit = { scope:te_pa_act_firm ?= { te_pa_fb_marked_now = yes } }
+		custom_tooltip = te_pa_fb_marked_cut_tt
+		scope:te_pa_act_firm ?= {
+			custom_tooltip = {
+				text = te_pa_pv_coerce_griev_cut_tt
+				te_pa_pv_griev_add = { BY = te_pa_fb_marked_cut }
+			}
+			custom_tooltip = {
+				text = te_pa_pv_coerce_ofv_tt
+				te_pa_favor_set = { BY = te_pa_fv_by_hostile_cut WHY = lost }
+			}
+		}
+		custom_tooltip = te_pa_pv_coerce_org_tt
+		hidden_effect = {
+			scope:te_pa_act_firm ?= { var:te_pa_ma_ig ?= { te_pa_sa_backers_apply = { SIZE = half } } }
+		}
+	}
+	else = {
+		te_pa_pv_coerce_cost_org = yes
+	}
+	scope:te_pa_act_firm ?= { te_pa_ob_end_by_force = yes }
+}
+
 # Country scope (ROOT), scope:te_pa_act_firm the actor: lift liability ID, at no cost (§ 5.5). Ledger VERB.
 te_pa_pv_lift = {
 	save_scope_as = te_pa_home

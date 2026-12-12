@@ -720,7 +720,11 @@ CONDITIONS = {
     "te_pa_v_stage = 2": lambda c: c["stage"] == 2,
     "te_pa_osa_can_ban = yes": lambda c: not c["banned"],
     "var:te_pa_ig_marginal ?= 1": lambda c: c["marginal"],
-    "scope:te_pa_home = { te_pa_osa_ban_free_now = yes }": lambda c: c["ban_free"],
+    # foreign backing PR 4: a ban also while the organization is marked foreign-backed (te_pa_fb_marked_now)
+    "OR = { scope:te_pa_home = { te_pa_osa_ban_free_now = yes } te_pa_fb_marked_now = yes }":
+        lambda c: c["ban_free"] or c["marked"],
+    # foreign backing PR 4: Bar Foreign Funding against a rival's or an enemy's open backing, from Militant up
+    "te_pa_ob_ai_bars = yes": lambda c: c["ob_bars"],
     # A2b's Call Off the Strike (§ 10.2): the Union at Militant, its strike or the Strike entry running, not asked in
     # the last year, its Favor enough (test_pa_org_pt.py holds the trigger's lines); asked while the entry runs
     "te_pa_ofv_can_calloff = yes": lambda c: c["arch"] == 1 and c["stage"] == 2 and c["calloff_ok"],
@@ -775,8 +779,11 @@ def model_action(c) -> str | None:
     recognizable = c["arch"] in (1, 3, 4) and not c["banned"] and not c["recog"]
     if recognizable and c["ig_gov"] and c["room"] and (c["stage"] == 1 or c["arch"] in (1, 3)):
         return "te_pa_osa_recognize"
-    if c["stage"] == 2 and not c["banned"] and not c["pledge"] and c["marginal"] and c["ban_free"]:
+    if (c["stage"] == 2 and not c["banned"] and not c["pledge"] and c["marginal"]
+            and (c["ban_free"] or c["marked"])):
         return "te_pa_osa_ban"
+    if c["ob_bars"] and not c["pledge"]:
+        return "te_pa_ob_bar"
     if c["arch"] == 1 and c["stage"] == 2 and c["calloff_ok"] and c["strike_je"]:
         return "te_pa_ofv_calloff"
     return None
@@ -789,7 +796,8 @@ CIRCUMSTANCE = {"hidden": False, "pledge": False, "terms_waited": True, "terms_v
                 "em": False, "sweep_running": False, "authority": 200, "police": True, "em_set": False, "armed_n": 1,
                 "case": False, "immune": False, "inquiry": False, "wrongs_most": False, "arch": 1, "banned": False,
                 "recog": False, "ig_gov": False, "marginal": False, "ban_free": False, "stage": 1,
-                "calloff_ok": False, "strike_je": False, "sweep_tech": True, "room": True, "dep": False}
+                "calloff_ok": False, "strike_je": False, "sweep_tech": True, "room": True, "dep": False,
+                "marked": False, "ob_bars": False}
 
 # Variations, each a key and the values it takes, over which the table is run for each stage.
 VARIED = {
@@ -799,6 +807,7 @@ VARIED = {
     3: {"inquiry": (False, True), "exposed": (False, True), "pledge": (False, True), "case": (False, True),
         "wrongs_most": (False, True), "terms_waited": (False, True), "dep": (False, True)},
     2: {"arch": (1, 2, 3, 4), "ig_gov": (False, True), "marginal": (False, True), "ban_free": (False, True),
+        "marked": (False, True), "ob_bars": (False, True),
         "pledge": (False, True), "banned": (False, True), "recog": (False, True), "calloff_ok": (False, True),
         "strike_je": (False, True), "room": (False, True)},
     1: {"arch": (1, 2, 4), "ig_gov": (False, True), "recog": (False, True), "banned": (False, True),
