@@ -762,7 +762,7 @@ class DebugLineTest(unittest.TestCase):
     string"): the self-checks and the console copy figures into fixed-name globals and name the body by code."""
 
     FILES = (("common", "scripted_effects", "sr_launch_window_effects.txt"),
-             ("common", "scripted_effects", "te_debug_launch_window_effects.txt"))
+             ("events", "te_debug_launch_windows_events.txt"))
 
     def test_no_parameter_inside_a_debug_line(self):
         for parts in self.FILES:
