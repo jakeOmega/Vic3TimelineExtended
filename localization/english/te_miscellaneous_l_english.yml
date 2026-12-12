@@ -12021,7 +12021,7 @@
  te_pa_brief_line_defy:0 "#b Times a region refused national law:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."
  te_pa_brief_line_fight:0 "#b Street fights:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."
  te_pa_brief_line_kill:0 "#b Attempts on a life:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_br_x')|0]#! of them successful."
- te_pa_brief_line_nuke:0 "#b Protests at our nuclear strikes and ultimatums:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."
+ te_pa_brief_line_nuke:0 "#b Protests at nuclear strikes and ultimatums:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."
  te_pa_brief_line_pol:0 "#b Spent on campaigns, patronage and movements:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!."
  te_pa_brief_line_rob:0 "#b Robbed from the treasury:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!."
  te_pa_brief_line_strike:0 "#b Strikes called:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."

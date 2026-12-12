@@ -6586,5 +6586,5 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1239. **An ultimatum.** Issue a public ultimatum, or make a private warning public: +1 Grievance, +5 outrage, the
       ledger's "protests its government's nuclear ultimatum", and the confirmation's hover says so. A private warning
       changes nothing.
-1240. **The brief.** The next January's Year in Brief has a "Protests at our nuclear strikes and ultimatums" line with
+1240. **The brief.** The next January's Year in Brief has a "Protests at nuclear strikes and ultimatums" line with
       the count.
