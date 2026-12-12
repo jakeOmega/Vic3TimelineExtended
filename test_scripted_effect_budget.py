@@ -185,6 +185,14 @@ class TheMod(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(budget.main(["--root", tmp, "--check"]), 0)
 
+    def test_an_empty_tree_is_an_error_not_a_pass(self):
+        import contextlib
+        import io
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(budget.main(["--root", tmp, "--check"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
