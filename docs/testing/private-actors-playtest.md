@@ -6707,3 +6707,12 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       organization.
 1276. **The Year in Brief.** After a January in which a backing was exposed, caught or barred, the brief has a line
       "Foreign backing of organizations found or barred: N".
+
+### The tab redesign, PR 1: one theme a column (items 1277 to 1279; 2026-12-12)
+
+1277. **The columns.** Full screen, column 1 reads the overview, the petition box (while one runs), What Our Firms
+      Want, the Year in Brief and Standing Orders; column 2 Firms, then Movements and Other Actors while each has a
+      row; column 3 Politics, Abroad and the Ledger. Side panel, the same order in one column.
+1278. **What Our Firms Want.** Hidden while no firm wants anything; its header and count appear once one does.
+1279. **Regional Diversity.** No card on the Private Actors tab; the National Politics tab's card still shows the
+      score, the outlying states, each law's figure, the relief and the drag.
