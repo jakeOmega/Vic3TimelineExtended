@@ -22,6 +22,7 @@ import os
 import re
 import unittest
 
+import gen_law_consistency
 import ideology_modifications
 from paradox_file_parser import ParadoxFileParser
 
@@ -197,14 +198,13 @@ class LawDefinitionTests(unittest.TestCase):
 
     def test_consistency_falls_back_to_punishment_focused(self):
         text = _read(CONSISTENCY)
-        start = text.index(f"te_fix_inconsistent_{GROUP} = {{")
-        block = text[start : text.index("\n}\n", start)]
+        block = gen_law_consistency.group_section(text, GROUP)
+        self.assertIsNotNone(block, "run gen_law_consistency.py")
         self.assertIn(f"has_law = law_type:{LAW}", block)
         for gate in GATE:
             with self.subTest(gate=gate):
                 self.assertIn(f"has_law = law_type:{gate}", block)
         self.assertIn("activate_law = law_type:law_punishment_focused_criminal_justice", block)
-        self.assertIn(f"te_fix_inconsistent_{GROUP} = yes", text)
 
     def test_loc(self):
         text = _read(LAW_LOC)

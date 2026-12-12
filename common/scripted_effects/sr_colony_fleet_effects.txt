@@ -269,7 +269,7 @@ sr_cf_arrive_slot = {
 }
 
 # Country scope: the world THIS founded on landing (sr_cf_arrive_<key>, after
-# sr_site_found_<key>). The first-colony charter, as the draw's trailer has
+# sr_site_found). The first-colony charter, as the draw's trailer has
 # it; the stage; every player's Solar System rows.
 sr_cf_after_found = {
 	if = {

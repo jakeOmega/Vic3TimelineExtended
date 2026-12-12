@@ -16,6 +16,7 @@ import os
 import re
 import unittest
 
+import gen_law_consistency
 import ideology_modifications as im
 from je_test_helpers import entry_text, old_block, outcome_part
 
@@ -370,7 +371,9 @@ class FourDestinationsTest(unittest.TestCase):
         ban = _top_level(_code(_read(OTHER_LAWS)), "law_ban_on_genetic_modification")
         self.assertEqual(_sub(ban, "disallowing_laws").split(), [self.CLADE])
         sweep = _read(os.path.join(REPO, "common", "scripted_effects", "extra_law_consistency_generated.txt"))
-        self.assertIn("te_fix_inconsistent_lawgroup_bodily_autonomy = {", sweep, "run gen_law_consistency.py")
+        step = gen_law_consistency.group_section(sweep, "lawgroup_bodily_autonomy")
+        self.assertIsNotNone(step, "run gen_law_consistency.py")
+        self.assertIn(f"has_law = law_type:{self.CLADE}", step)
 
     def test_the_developmental_ideologies_back_clade_citizenship(self):
         lists = {name: dict(stances) for name, stances in im.BODILY_AUTONOMY_LISTS.items()}

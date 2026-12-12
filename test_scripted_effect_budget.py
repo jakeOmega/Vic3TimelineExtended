@@ -1,16 +1,13 @@
 """The scripted-effect budget (scripts/analysis/scripted_effect_budget.py).
 
-Vanilla 1.15.2 hung while loading once vanilla and every loaded mod together defined about 8,190 scripted effects
-(measured 2026-11-30); vanilla 1.15.3 loaded 70,000 and hung at none (re-measured 2026-12-01, #2237). The budget is
-the edge of that measurement. These tests hold the counter to what the engine counts, the figures the budget rests on
-to their sources, the report to the measurement whether or not a hang was seen, and the mod to its budget.
+A player's game hangs while loading once vanilla and every loaded mod together define more than about 8,189 scripted
+effects: vanilla 1.15.2 (2026-11-30) and vanilla 1.15.3 (2026-12-11, the owner's launches) alike. The QA harness's
+launches load past it on 1.15.3, so only a player's launch shows it. These tests hold the counter to what the engine
+counts, the figures to their sources, the report to the line, and the mod to its budget.
 """
-import json
-import re
 import sys
 import unittest
 from pathlib import Path
-from unittest import mock
 
 REPO = Path(__file__).resolve().parent
 sys.path.insert(0, str(REPO / "scripts" / "analysis"))
@@ -77,27 +74,29 @@ class Families(unittest.TestCase):
 
 
 class Figures(unittest.TestCase):
-    def test_the_1_15_3_measurement(self):
-        """#2237's last comment: five sessions on 1.15.3 loaded totals up to 70,000 and none hung."""
-        self.assertEqual(budget.MEASURED_ON, "1.15.3")
-        self.assertEqual(budget.MEASURED_LOADS, 70000)
+    def test_the_line_a_players_game_hangs_at(self):
+        """1.15.2 (2026-11-30, dummies): 8,189 loaded, 8,190 hung. 1.15.3 (2026-12-11, the owner's launches): 8,184
+        loaded, 8,200 hung, which brackets the same line."""
+        self.assertEqual((budget.PLAYER_LOADS, budget.PLAYER_HANGS, budget.PLAYER_ON), (8189, 8190, "1.15.3"))
+        self.assertLessEqual(8184, budget.PLAYER_LOADS)
+        self.assertLess(budget.PLAYER_HANGS, 8200 + 1)
+
+    def test_the_harness_measurement_is_its_own(self):
+        """#2237: harness launches on 1.15.3 loaded up to 70,000 and none hung; game_qa refuses past it. It is not
+        the budget's line."""
+        self.assertEqual((budget.MEASURED_ON, budget.MEASURED_LOADS), ("1.15.3", 70000))
         self.assertIsNone(budget.MEASURED_HANGS)
+        self.assertGreater(budget.MEASURED_LOADS, budget.PLAYER_HANGS)
 
-    def test_the_1_15_2_line_is_kept_as_history(self):
-        """2026-11-30 on 1.15.2: a total of 8,189 loaded and 8,190 hung. 1.15.3 loads past it."""
+    def test_the_1_15_2_figures_are_kept(self):
         self.assertEqual((budget.LOADED_ON_1_15_2, budget.HUNG_ON_1_15_2), (8189, 8190))
-        self.assertGreater(budget.MEASURED_LOADS, budget.HUNG_ON_1_15_2)
 
-    def test_a_hang_once_measured_lies_past_what_loaded(self):
-        self.assertTrue(budget.MEASURED_HANGS is None or budget.MEASURED_HANGS > budget.MEASURED_LOADS)
+    def test_the_budget_is_the_line_less_vanilla_and_the_reserve(self):
+        self.assertEqual(budget.mod_budget(), budget.PLAYER_LOADS - budget.VANILLA_EFFECTS - budget.OTHER_MODS)
 
-    def test_the_budget_is_what_loads_less_everyone_elses_share(self):
-        self.assertEqual(
-            budget.mod_budget(),
-            budget.MEASURED_LOADS - budget.VANILLA_EFFECTS - budget.HARNESS_SLOTS_AND_FIXED
-            - budget.HARNESS_SETUPS - budget.OTHER_MODS)
-        self.assertGreater(budget.OTHER_MODS, 0)
-        self.assertGreater(budget.HARNESS_SETUPS, 0)
+    def test_the_reserve_is_the_owners(self):
+        """2026-11-30: about 500 left for other mods "seems reasonable for now"; #2200 set 450."""
+        self.assertEqual(budget.OTHER_MODS, 450)
 
     def test_the_harness_figure_is_what_its_overlay_writes(self):
         """The QA overlay's own effects (its spare setup slots, the pad and the revision line), and one more for
@@ -134,42 +133,29 @@ class Report(unittest.TestCase):
     def by_file(self, count):
         return {"many.txt": ["e%05d" % n for n in range(count)]}
 
-    def test_with_no_hang_measured_it_says_so_and_never_prints_none(self):
-        with mock.patch.object(budget, "MEASURED_HANGS", None):
-            text = budget.report(self.by_file(10))
-        self.assertIn("none was seen to hang", text)
-        self.assertIn(f"{budget.MEASURED_LOADS:,} loaded", text)
+    def test_it_gives_the_line_and_says_a_harness_load_proves_nothing(self):
+        text = budget.report(self.by_file(10))
+        self.assertIn(f"more than {budget.PLAYER_LOADS:,} scripted effects", text)
+        self.assertIn("harness load proves nothing", text)
         self.assertNotIn("None", text)
 
-    def test_with_a_hang_measured_it_gives_the_figure(self):
-        with mock.patch.object(budget, "MEASURED_HANGS", budget.MEASURED_LOADS + 1):
-            text = budget.report(self.by_file(10))
-        self.assertIn(f"{budget.MEASURED_LOADS + 1:,} hung while loading", text)
-        self.assertNotIn("none was seen to hang", text)
-
-    def test_past_the_1_15_2_line_it_says_the_mod_needs_1_15_3(self):
-        """The line appears once vanilla, the mod and the harness together pass 8,189, and not before."""
-        at_the_line = budget.LOADED_ON_1_15_2 - budget.with_harness(0)
-        self.assertNotIn("older than 1.15.3", budget.report(self.by_file(at_the_line)))
+    def test_past_the_line_it_says_a_players_game_will_not_load(self):
+        at_the_line = budget.PLAYER_LOADS - budget.VANILLA_EFFECTS
+        self.assertNotIn("will not finish loading", budget.report(self.by_file(at_the_line)))
         past = budget.report(self.by_file(at_the_line + 1))
-        self.assertIn("older than 1.15.3", past)
-        self.assertIn(f"together define {budget.HUNG_ON_1_15_2:,}", past)
+        self.assertIn("will not finish loading", past)
+        self.assertIn(f"define {budget.PLAYER_LOADS + 1:,}", past)
 
-    def test_the_fix_no_longer_says_the_game_hangs(self):
-        self.assertNotIn("game hangs", budget.FIX)
-        self.assertIn("measured", budget.FIX)
+    def test_the_fix_names_the_hang_and_how_to_free_room(self):
+        self.assertIn("never finishes loading", budget.FIX)
         self.assertIn("--families", budget.FIX)
+        self.assertIn("parameter", budget.FIX)
 
 
 class TheMod(unittest.TestCase):
-    def test_past_the_1_15_2_line_the_metadata_names_1_15_3_or_later(self):
-        """Vanilla 1.15.2 hung at a total of 8,190: a mod whose total passes it must not claim an older game."""
+    def test_vanilla_and_the_mod_load_in_a_players_game(self):
         count = budget.total(budget.count_tree(REPO))
-        if budget.with_harness(count) <= budget.LOADED_ON_1_15_2:
-            self.skipTest("vanilla, the mod and the harness are still under the 1.15.2 line")
-        meta = json.loads((REPO / ".metadata" / "metadata.json").read_text(encoding="utf-8-sig"))
-        version = tuple(int(part) for part in re.findall(r"\d+", meta["supported_game_version"])[:3])
-        self.assertGreaterEqual(version, (1, 15, 3), meta["supported_game_version"])
+        self.assertLessEqual(count + budget.VANILLA_EFFECTS, budget.PLAYER_LOADS, budget.FIX)
 
     def test_the_mod_is_within_its_budget(self):
         by_file = budget.count_tree(REPO)

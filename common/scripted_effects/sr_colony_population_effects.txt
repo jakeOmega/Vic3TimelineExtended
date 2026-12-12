@@ -6,7 +6,7 @@
 #
 # Each world's people are on its global record (sr_site_pop_<key>), so a
 # cession or an heir takes them along; growth runs in the world's monthly step
-# (sr_site_monthly_<key>). The holder's emigration programme (sr_emig_level:
+# (sr_site_monthly). The holder's emigration programme (sr_emig_level:
 # 0 Off, 1 Low, 2 Steady, 3 High) takes people from the Space Program's state
 # each month and shares them by its priorities (sr_emig_prio_<key>: 0 Closed,
 # 1 Low, unset Normal, 3 High) times each colony's free room. The per-world

@@ -38,6 +38,14 @@ def _top_level_block(body, header):
     return block[: block.index("\n}\n") + 3]
 
 
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
+
+
 def _type_block(gui, name):
     """One `type <name> = ... { ... }` inside the widget's types block: from the
     header to the next type or the end of the types block."""
@@ -172,7 +180,7 @@ class EffectTests(unittest.TestCase):
                 callers[path.name] = count
         self.assertEqual(
             callers,
-            {"covert_warfare_effects.txt": 1, "te_debug_covert_effects.txt": 2},
+            {"covert_warfare_effects.txt": 1, "te_debug_covert_effects.txt": 1, "te_debug_covert_events.txt": 1},
         )
         effects = _text(EFFECTS)
         for name in ("covert_ops_sync_all = {", "covert_refresh_funding_state = {", "covert_op_burn = {"):
@@ -287,15 +295,14 @@ class HarnessTests(unittest.TestCase):
         )
 
     def test_hostile_cultivate(self):
-        body = _text(DEBUG_EFFECTS)
-        block = _top_level_block(body, "te_debug_covert_hostile_cultivate = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.5.c")
         # Our own cultivate-assets pact against the target must not count.
         self.assertIn("is_initiator = yes", block)
         self.assertIn("set_variable = { name = iw_funding_level value = 1 }", block)
         self.assertIn("TYPE = cultivate_assets", block)
         self.assertIn("add_to_temporary_list = te_debug_covert_hostiles", block)
-        self.assertTrue(block.rstrip().endswith("te_debug_covert_refresh_net_intel = yes\n}"))
-        refresh = _top_level_block(body, "te_debug_covert_refresh_net_intel = {")
+        # The reports are refreshed last, after every plant.
+        refresh = block[block.rindex("TYPE = cultivate_assets"):]
         # Planting from the target's scope re-saves iw_net_operator.
         self.assertLess(
             refresh.index("save_scope_as = iw_net_operator"),

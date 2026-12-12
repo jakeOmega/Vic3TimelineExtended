@@ -318,7 +318,7 @@
  ship_mod_nuclear_supercarrier_propulsion_high: "Heavy Twin-Reactor Plant"
  ship_mod_nuclear_supercarrier_propulsion_high_desc: "Twin A6W reactors with electric-drive integration. Indefinite range, blistering top speed, full damage redundancy."
  ship_mod_nuclear_supercarrier_propulsion_light: "Single-Reactor Plant"
- ship_mod_nuclear_supercarrier_propulsion_light_desc: "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise; modest sprint."
+ ship_mod_nuclear_supercarrier_propulsion_light_desc: "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise, modest sprint."
  ship_mod_nuclear_supercarrier_propulsion_medium: "Twin-Reactor Plant"
  ship_mod_nuclear_supercarrier_propulsion_medium_desc: "Twin A4W reactors on independent shaft pairs. Survives a hit to one reactor and keeps moving."
  ship_mod_nuclear_supercarrier_range_high: "Permanent Strike Group"

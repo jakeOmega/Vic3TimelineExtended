@@ -4,7 +4,7 @@ Lessons learned from developing the Vic3TimelineExtended mod. Covers modifier va
 
 ## Placeholder-Parameterized Script Helpers (`$GOOD$`, `$TYPE$`, `$RANK$`)
 
-When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: it is a second name for one call (on vanilla 1.15.2 every scripted effect also counted against a load limit, which 1.15.3 does not have up to 70,000: "Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190").
+When several scripted effects, triggers, or script values are structurally identical and only the identifiers differ, prefer one shared helper parameterized with uppercase placeholders, called with literal arguments at unrolled call sites. Don't add a thin wrapper effect per identifier: it is a second name for one call, and every scripted effect counts against the line at which a player's game stops loading ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)").
 
 ### Repo examples
 
@@ -2320,7 +2320,7 @@ Rules that bite:
 11. **Use tags for status** (`add_tag = x_passed` / `remove_tag = x_voting`) rather than flag-valued variables. `has_tag` works in triggers, `tag = x` filters `every_container`, and GUI gets `ScriptContainer.HasTag('x')`.
 12. **Give a lock-holding instance a watchdog.** If a follow-up event's `trigger` fails (the owner left the organization or stopped existing), nothing closes the instance and the lock stays forever. Count months on the container and close it from a global pulse past the deadline.
 13. **Roll per container, choose afterwards.** `every_in_list = { random = { chance = <named script value> add_to_temporary_list = hits } }` then `random_in_list = { list = hits save_scope_as = x }` gives every container its own honest odds and an order-free pick (P(any) = 1 − Π(1 − cᵢ)); stopping at the first success hands the full odds to whichever tag was walked first. The `chance` must be a **named** script value in container scope (`chance = var:x` is not the proven form). `covert_ops_roll_detection_all` is the worked example; the harness `te_debug_covert.2` pins one container to 100 to exercise the pick. And note the old `random_list { 1 = { add = c } 99 = { } }` idiom is not a c % roll — its odds are (1 + c) / (100 + c).
-14. **A saved container scope does not survive a helper that re-saves the same name.** Anything that runs `covert_ops_sync_all` (e.g. `covert_refresh_funding_state`, and so every priority step) overwrites a caller's `scope:iw_op`, because `covert_op_refresh_detection` does `save_scope_as = iw_op` per container. A caller that needs its container across such a call must hold it under a distinct saved-scope name and re-save it before each use: `scope:iw_debug_op = { save_scope_as = iw_op }` in `te_debug_covert_max_priority`. Found when the slice-3 console harness's second step moved a different operation than its first.
+14. **A saved container scope does not survive a helper that re-saves the same name.** Anything that runs `covert_ops_sync_all` (e.g. `covert_refresh_funding_state`, and so every priority step) overwrites a caller's `scope:iw_op`, because `covert_op_refresh_detection` does `save_scope_as = iw_op` per container. A caller that needs its container across such a call must hold it under a distinct saved-scope name and re-save it before each use: `scope:iw_debug_op = { save_scope_as = iw_op }` in `te_debug_covert.2`'s option h. Found when the slice-3 console harness's second step moved a different operation than its first.
 15. **A timed variable on a container never expires.** `set_variable = { name = x days = N }` is accepted on a container, and `has_variable = x` is true afterwards, but the engine never counts the time down: the save stores the remaining days on the variable, and on a container that number stays at N for good, while on a country it falls. Nothing is logged. Use a month count instead: `set_variable = { name = x_months value = <named script value> }`, count it down from a global monthly pulse, and `remove_variable` it at 0. Found in a 1996 save where every UN resolution back to No. 1 still showed 1825 days on `un_res_cooldown`, which kept every topic that had ever been voted on (a charter reform, sanctions, peacekeeping, …) on cooldown for good (`un_resolution_cooldowns_tick` in `common/scripted_effects/un_vote_effects.txt` is the fix). The same bug meant a mandate's 60-day binding grace (`un_mnd_grace_months` now) never ran out. Vanilla uses no containers, so it gives no example either way. `container_timed_variable_audit` catches this; it is `--strict` in CI.
 16. **A container the engine removes with its parent leaves a dead entry on every list that held it, and rebuilding the list is the safe way to drop it.** A container parented on a state goes when the state object does (a split state merging after a conquest, rebels winning), with no effect of ours run. Whether `every_in_list` visits the dead entry, and whether `remove_list_variable` can name it, are unread, so a sweep that collects the dead and removes them by target may do nothing, and one that destroys what it collects may destroy a scope already gone. Rebuild instead: copy the entries that still carry the tag to a scratch variable list, clear the list, and copy them back (`te_pa_rec_prune` and `te_pa_rec_rows_sweep` in `common/scripted_effects/te_pa_rec_effects.txt`; the UN lobby's `un_lobby_campaigns_close` clears its list for the same reason). Use a variable list on the scope for the scratch copy, not a temporary list, when the rebuild can run twice in one pulse: a temporary list lives for the whole top-level effect. Filter every walk of such a list by the tag.
 
@@ -5648,7 +5648,7 @@ Caught in the phase-2 monetary harness: `te_debug_monetary.6.z` was never writte
 
 ## `activate_law` From Script Fires `on_law_activated` — and With It This Mod's Law-Consistency Sweep
 
-Vanilla's own comment on the hook (`00_code_on_actions.txt:5008-5022`) says it plainly: `on_law_activated` runs "when the law is activated for **any** reason… script can activate laws directly without going through the enactment process, thus bypassing… `on_law_enactment_ended`". So a script `activate_law` skips every `on_law_enactment_pass` hook (in this mod, `te_banking_law_change_cleanup` and its siblings) but runs every `on_law_activated` hook: the list in `extra_on_actions.txt` (`on_law_activated = {`) and `gm_law_activated_on_action` in `monument_events_on_actions.txt` — including **`te_fix_inconsistent_laws_from_law_scope`** (defined in `extra_on_actions.txt`), which calls the generated dispatcher `te_fix_inconsistent_laws` and through it the **38** per-lawgroup helpers in `extra_law_consistency_generated.txt`.
+Vanilla's own comment on the hook (`00_code_on_actions.txt:5008-5022`) says it plainly: `on_law_activated` runs "when the law is activated for **any** reason… script can activate laws directly without going through the enactment process, thus bypassing… `on_law_enactment_ended`". So a script `activate_law` skips every `on_law_enactment_pass` hook (in this mod, `te_banking_law_change_cleanup` and its siblings) but runs every `on_law_activated` hook: the list in `extra_on_actions.txt` (`on_law_activated = {`) and `gm_law_activated_on_action` in `monument_events_on_actions.txt` — including **`te_fix_inconsistent_laws_from_law_scope`** (defined in `extra_on_actions.txt`), which calls the generated `te_fix_inconsistent_laws` (`extra_law_consistency_generated.txt`), a step per law group.
 
 The consequence is that a cheat, a test harness or a scripted grant **cannot assume the law it just activated is the law the country ends up with**. The sweep bounces any law whose `disallowing_laws` / `unlocking_laws` are violated to the closest-progressiveness valid alternative, and it runs *between* your `activate_law` lines, not after the block. Phase 2's monetary harness hit exactly this: `activate_law = law_national_bank` on a `law_traditionalism` country was bounced to `law_no_national_bank`, which then bounced `law_fiat_currency` to `law_commodity_money`, and the "pin" silently produced a country with no policy dial at all. Two rules that came out of the fix:
 
@@ -6040,7 +6040,7 @@ Four more engine facts from the same runs:
 
 ## `$D$ = 1` Is Not a Trigger — Branch on a Literal `yes`/`no` Flag
 
-A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter; the setters' twelve were folded into their callers on 2026-12-01, when every scripted effect still counted against vanilla 1.15.2's load limit ("Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190"). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
+A numeric parameter substituted into a condition gives `2 = 1`, which has nothing on its left to look up and is not a trigger (§ A trigger's left side must name a value). Writing the argument into a variable first and testing that (`set_variable = { name = x value = $D$ }` … `limit = { var:x >= 4 }`) runs correctly but **previews wrongly**: a button or option tooltip evaluates every `limit` against the current state without running the effects above it, so the `var:` still holds the old value and the preview shows the wrong branch. Have the caller pass the branch as a literal flag and test it with `always = $FLAG$`, which reads the same in the preview and in the run. The caller passes the flags with the value, `nd_set_doctrine = { D = 4 OFFENSIVE = yes LEAVES_NFU = yes }` (`nuclear_deterrence_effects.txt`, which tabulates each value's flags above the setters). A wrapper per value would keep call sites shorter; the setters' twelve were folded into their callers on 2026-12-01, to stay under the load limit ("The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)"). Comparing a variable *to* a parameter (`var:nd_doctrine = $D$`) is fine.
 
 ## A Per-Mille Chance: Roll Twice Rather Than Pass a Fraction to `random`
 
@@ -6285,7 +6285,7 @@ From the demographics census (2026-10-09): 150 one-year cohorts a state, stepped
 - **A state's `modifier:state_birth_rate_mult` / `state_mortality_mult` read is only the state-wide part of a pop's rate.** The engine builds each pop's multiplier as 1 + one total, floored at 0 per pop. For births, the total adds `literacy_penalty` (−0.1 × the pop's literacy) and the starvation penalties, applied to the pop itself. For deaths, it adds the class's `state_<pop type>_mortality_mult` (child-labor laws), the workplace's `building_<pop type>_` and `building_group_<group>[_<pop type>]_mortality_mult` (which carry `working_conditions` by workplace group, 0.02–0.2 at the building's scale: below), and starvation. Expecting curve × (1 + state read) put births 5–9% high and deaths 6% low. Estimate per pop: `te_demog_pop_birth_mult` / `_death_mult` (`gen_demographics.py`, `engine_rate_terms`).
 - **A pop's birth and mortality total is linear to at least −0.9 and floors at 0.** Its births and deaths are the curve × max(0, 1 + total): the growth probe's steps from −0.9 to +1.0 kept deaths at 1.00–1.04 of that line, and the fast run's 12× put totals near +11 still on it. Below the measured range Q7's −3 stopped Qing's births without turning them negative, and the growth probe's controls at −5 (births and deaths both off) changed no country's population at all: deaths stop at 0. So a term can take the total to −1, where a plain pop's events reach 0; a mod-side floor above that (the census's −0.8 until 2026-10-20) is a precaution, not the engine's, and in the late game it held the engine's deaths at twice the census's target. The stretch from −0.9 to −1 is unmeasured; the census's self-check `rate_below_measured` watches it. Sources: `docs/testing/demographics-probe-results-2026-10-08.md` (Q7), `docs/testing/demographics-growth-probe-results-2026-10-09.md`.
 - **`severe_starvation_penalty` is applied × the pop's starvation value, as `starvation_penalty` is, not in full.** The value is clamp((0.4 − food security) × 2.5, 0, 1) (the defines' comment on `STARVATION_EFFECTS_SCALING_FACTOR`), so 0.5 to 1 under severe starvation; vanilla's static-modifier comment mentions the scaling only for the mild penalty. The save stores it per pop as `food_security={ starvation= }`. Script can't read it, but `food_security >= X` is a pop trigger: read it in 0.05 steps (`gen_demographics._starvation_buckets`). Taking severe flat put the census walk's famine deaths at 1.5–1.7× the engine's (the famine probe, 2026-10-11: `docs/testing/demographics-phase2-engine-rates-2026-10-10.md`, "The severe term").
-- **Devastation's and pollution's mortality are inside a state's `modifier:state_mortality_mult` read** (probe P1, owner, in game, 2026-10-10). The code modifiers `state_region_devastation` (+1.0 × the devastation share) and `state_region_pollution_health` (0.5 × the pollution impact, plus the mod's INJECTed 0.05, which sums) apply at state level: Alentejo's tooltip listed "State Region Devastation +11%" and Ministry of Health −2%, total +9%, against a logged read of +0.091; Yorkshire's "Pollution Impact +8%" and −14%, total −5%, against −0.046 (console option m, `te_debug_demog_shock_lines`). So a census or residual that reads the state total already sees them; no per-pop term is needed for either. The impact is not the region's `pollution_amount` (the save's `pollution=`, 0–255) over `POLLUTION_MAX`: Yorkshire at 49.4 showed +8%, where 0.55 × 49.4 / 255 gives +11% (2026-10-11). Read the line from the state total, not from the amount.
+- **Devastation's and pollution's mortality are inside a state's `modifier:state_mortality_mult` read** (probe P1, owner, in game, 2026-10-10). The code modifiers `state_region_devastation` (+1.0 × the devastation share) and `state_region_pollution_health` (0.5 × the pollution impact, plus the mod's INJECTed 0.05, which sums) apply at state level: Alentejo's tooltip listed "State Region Devastation +11%" and Ministry of Health −2%, total +9%, against a logged read of +0.091; Yorkshire's "Pollution Impact +8%" and −14%, total −5%, against −0.046 (console option m, `te_debug_demog.1`). So a census or residual that reads the state total already sees them; no per-pop term is needed for either. The impact is not the region's `pollution_amount` (the save's `pollution=`, 0–255) over `POLLUTION_MAX`: Yorkshire at 49.4 showed +8%, where 0.55 × 49.4 / 255 gives +11% (2026-10-11). Read the line from the state total, not from the amount.
 - **Pollution Health Effects Reduction does not weaken the mod's pollution damping** (owner, 2026-10-16). `INJECT:state_region_pollution_health` also carries `state_pollution_generation_mult = -0.9`, which `te_update_pollution_modifier` turns into each state's monthly Generation Multiplier Effect. A line inside the code-scaled health modifier is scaled by the pollution impact, but `state_pollution_reduction_health_mult` (Modern Sewerage, Environmental Sustainability III–V, the Green Movement boon) leaves this one at full strength. So the damping is −90% × impact whatever a state's health protections; don't discount it by them in a guide figure or a calculation.
 - **A building's modifier read shows `working_conditions`, at the building's scale** (corrected 2026-10-17). The code static modifier applies to each building × (1 + its `building_working_conditions_mult`): Workplace Safety's −0.2 a level, and vanilla's −0.1 amendment and personality trait. A Walloon mine read `modifier:building_group_bg_mining_laborers_mortality_mult` as 0.100 in January 1836, the table's 0.1 with no Workplace Safety (the self-check `working_conditions_read`). The growth probe's 1949 capital read 0 because France held Workplace Safety at five, which takes the table to 0. This bullet once read that 0 as "the read can't see the table", and the census walk added the table as constants on top of the group reads, counting it twice. Read the group keys, gated on the workplace's group and the group's descendants (`is_building_group` for each), and add nothing for the table. Production-method keys such as `building_laborers_mortality_mult` read too.
 
@@ -6714,14 +6714,14 @@ never ripens) and tie its line to the modifier's: Private Actors' law picks skip
 `test_gen_private_actors.py` holds equal to `legislative_efficiency`'s success line) and score the rest by side times
 chance (`te_pa_gen_try_chance`).
 
-## Vanilla 1.15.3 Loads 70,000 Scripted Effects Without a Hang; 1.15.2 Hung at 8,190
+## The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)
 
-On vanilla 1.15.2 every top-level definition under `common/scripted_effects/` was drawn from one fixed budget, shared
-by vanilla and every loaded mod, and past about 8,190 the game never finished loading. On 1.15.3 no such line was
-found up to 70,000, ten times what vanilla and the mod define. So scripted effects are no longer scarce. The old line
-still matters in two ways: past it the mod does not load on 1.15.2, and a patch could bring a line back. (Until
-2026-12-01 this section was "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects",
-the name that comments in script and generators written under the line still cite.)
+Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every
+loaded mod, and past about 8,190 a player's game never finishes loading. That held on 1.15.2 (2026-11-30) and holds on
+1.15.3 (2026-12-11). The QA harness's launches do not hit the line on 1.15.3: they loaded 70,000, which is why this
+section said from 2026-12-01 to 2026-12-11 that 1.15.3 had no line, and why the mod grew from 5,724 effects to 6,875
+in those ten days until the owner's game stopped loading. **A harness load proves nothing about this line**; only a
+player's launch shows it. Vanilla 1.15.3 has 1,383, so the mod and a player's other mods share about 6,800.
 
 **1.15.2: the line (2026-11-30).** The load stopped right after the log's game-rules line (`Duplicated key
 free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process was "Not
@@ -6742,7 +6742,7 @@ misses. What was ruled out along the way:
 CI and the offline audits could not see it: the merge that crossed the line (#2185) was green everywhere, and six
 hours went into its script before a file of dummies showed that any 68 effects would do the same.
 
-**1.15.3: no line up to 70,000 (2026-12-01, #2237).** Five harness sessions, each a fresh 1836 game as Great Britain
+**1.15.3 under the QA harness: no line up to 70,000 (2026-12-01, #2237).** Five harness sessions, each a fresh 1836 game as Great Britain
 with the deployed mod (`main` at `00608bd86`: vanilla 1,383 and the mod 5,731), the harness's overlay (32), three
 setups, and a throwaway mod of dummy effects that brought the total to the figure. Each dummy had a body of its own
 (`te_hang_probe_NNNNN = { set_global_variable = { name = te_hang_probe_ran value = N+1 } }`), and a setup called a
@@ -6761,37 +6761,56 @@ The dummies called sit on either side of the old line (1038 to 1045 bring the to
 are compiled and dispatch rightly. Eleven of the mod's own Private Actors effects, run on a firm and read back, gave
 the expected figures at every size; the throwaway mod's script value read 42 through the harness's `read`; and starts
 were no slower with more effects (the first is the slowest, as the first launch of an evening is). Nothing hung, so
-the harness's hung-load paths (`load_hung`, `stop --force` ending a hung load) are still unseen live.
+the harness's hung-load paths (`load_hung`, `stop --force` ending a hung load) are still unseen live. What the
+harness's launches do that a player's do not is not known: both of its launch forms pass `-gdpr-compliant` and
+`-debug_mode` and load its overlay mod (the fresh-save run adds `-handsoff -scripted_tests -run_until`, a session
+`-script_debugger` and a save), and the owner's launch with `-debug_mode` alone hung.
 
-**Writing script.** A family of effects that differ only in a key (one per site, culture, class or good) is still
-best written as one effect that takes the key as a parameter, `sr_site_sync = { KEY = titan }` rather than forty
-`sr_site_sync_<site>`, and a generator still writes the parameterized form: one body is easier to read, change and
-test than forty copies. That is the reason now, not the load. The same holds for a *wrapper*, an effect whose whole
-body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = { st_res_increase_rate_base =
-{ GOOD = grain } }`): its callers can make that call themselves. Keep one that another effect takes by name
+**1.15.3 in a player's game: the same line (2026-12-11).** The owner's game stopped loading the day #2535 merged. Their
+launch through the launcher, through the launcher with `-debug_mode` only, and of the bare executable without Steam
+all hung; two harness runs of the same build (mod only, and the owner's playset) loaded. The playset's other five mods
+define no scripted effects, so each total is vanilla's 1,383 and the mod's. Deploying earlier commits into the mod
+folder and having the owner launch each:
+
+| Deployed | Total | Owner's launch |
+|---|---:|---|
+| `main` before the Criminal Networks branch (`4f04578f3`) | under 8,184 | loaded |
+| #2535's sixth commit (`463bc91a5`) | 8,184 | loaded |
+| #2535 merged (`3152aca1d`) | 8,200 | hung |
+| `main` (`b5b67b7f0`), and `main` with the GUI, value, trigger and modifier files #2535 changed put back | 8,258 | hung |
+| `main` less two debug-only effect files (99 effects) | 8,159 | loaded |
+
+The hung log matched 1.15.2's: it stopped about six seconds after the game-rules line, after the template check's
+`Unknown effect N at common/scripted_effects/te_rb_effects.txt:167` lines (harmless: a healthy load logs them too),
+and never reached the `Duplicated event ID 'formation.17'` line a healthy load logs about four seconds later. Nothing
+else was logged; the process stayed up.
+
+**Writing script.** Count before adding: `python3 scripts/analysis/scripted_effect_budget.py` gives the mod's count
+and its budget, and preflight's `effect-count` fails past it. A family of effects that differ only in a key (one per
+site, culture, class or good) is one effect that takes the key as a parameter, `sr_site_sync = { KEY = titan }`
+rather than forty `sr_site_sync_<site>`, and a generator writes the parameterized form. A *wrapper*, an effect whose
+whole body is one call of another with fixed arguments (`st_res_increase_grain_rate_effect = { st_res_increase_rate_base
+= { GOOD = grain } }`), goes, and its callers make that call themselves. Keep one that another effect takes by name
 (`nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }`), and one reached through a name built from a parameter
-whose other values are real effects (`gm_state_offer_skins_$AXIS$`). The folds made under the 1.15.2 line stand: the
-Space Race's generated per-site effects from 1,492 to 892 (#2199, with a script that proved each converted body equal
-to the one it replaced for every site), and 101 wrappers and the solar colonies' 120 choice effects into two (#2204).
-The comments in script and generators that give the line as the reason for a shape record why it was made then.
+whose other values are real effects (`gm_state_offer_skins_$AXIS$`). A debug-only effect counts like any other. Scripted
+triggers and script values do not count. The folds so far: the Space Race's generated per-site effects from 1,492 to
+892 (#2199, with a script that proved each converted body equal to the one it replaced for every site), 101 wrappers
+and the solar colonies' 120 choice effects into two (#2204), and the 2026-12-11 cut from 6,879 to 6,089: the Space
+Race's sites and fleets folded by shape (−565), generated effects with one caller written in place by their generators
+(law consistency, journal map ranges, culture merges: −145), and debug effects moved into the one debug event that ran
+each (−80).
 
-**Game versions.** The line was a property of 1.15.2's engine, not of the script. Once vanilla, the mod and the
-harness together pass 8,190, the mod no longer loads on a game older than 1.15.3; `.metadata/metadata.json` names
-1.15.3, and `scripts/analysis/scripted_effect_budget.py` says so in its report from that point on. A later patch could
-bring a line back, so after each one, once the total is past 8,190, `docs/guides/vanilla_patch_runbook.md` § 6b asks
-for one probe session at the current total plus a margin before anything else is trusted.
+**Game versions.** A later patch could move the line. After each, `docs/guides/vanilla_patch_runbook.md` § 6b asks for
+the count to be checked again, and only a player's launch measures it: a harness session does not (above).
 
-**The tools.** `scripts/analysis/scripted_effect_budget.py` counts the mod against a budget that is now the edge of
-what was measured (70,000, less vanilla, the harness and a reserve for other mods); `--check` is preflight's
-`effect-count`, a guard against a generator that writes one effect per entity and runs away rather than a known
-limit, and `--families` lists the families whose bodies are identical apart from the key
-(`test_scripted_effect_budget.py` holds each figure to its source and re-counts vanilla wherever the game is
-installed). `scripts/analysis/effect_ceiling_probe.py` writes the throwaway mod for a total and prints one harness
-session a total, the method of the table above. The QA harness counts each run before it launches
-(`game_qa/effects.py`: refused `effect_ceiling` past 70,000) and ends a load that stops after the game-rules line by
-itself (`game_qa/loadwatch.py`: `load_hung` once neither log has grown for 120 s, #2193). A load that stops there on
-1.15.3 with fewer than 70,000 effects has another cause: the log-triage lessons, "A load that stops right after the
-game-rules line".
+**The tools.** `scripts/analysis/scripted_effect_budget.py` counts the mod against its budget, the line (8,189) less
+vanilla's effects and a reserve for a player's other mods; `--check` is preflight's `effect-count`, and `--families`
+lists the families whose bodies are identical apart from the key (`test_scripted_effect_budget.py` holds each figure
+to its source and re-counts vanilla wherever the game is installed). The QA harness counts each run before it
+launches (`game_qa/effects.py`: refused `effect_ceiling` past 70,000, the most a harness launch was seen to load, not a
+player's line) and ends a load that stops after the game-rules line by itself (`game_qa/loadwatch.py`: `load_hung` once
+neither log has grown for 120 s, #2193). `scripts/analysis/effect_ceiling_probe.py` writes a throwaway mod of dummy
+effects for a total; the line itself is found by deploying a build and having the owner launch it, as above.
 
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 

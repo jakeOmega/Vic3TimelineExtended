@@ -1,20 +1,6 @@
 ﻿# TEMPORARY PR 585 ENGINE PROBES. Remove before release; see docs/testing/tax-code-probes.md.
 # Inert until event te_debug_tax.1 explicitly arms a country. Disposable saves only.
 
-# Scope country. Arm is read-only economically, and does not reset an existing run.
-te_tp_arm = {
-	if = {
-		limit = { NOT = { has_variable = te_tp_armed } }
-		set_variable = { name = te_tp_armed value = 1 }
-		set_variable = { name = te_tp_version value = 0 }
-		set_variable = { name = te_tp_revision value = 0 }
-		set_variable = { name = te_tp_operative value = 0 }
-		set_variable = { name = te_tp_stage value = 0 }
-		set_variable = { name = te_tp_snapshot_seq value = 0 }
-	}
-	te_tp_snapshot = yes
-}
-
 # Scope country. Parameter CLAUSE is the explicit suffix of a probe amendment.
 # Idempotent per clause; preserves other clauses for the two-clause experiment.
 te_tp_add_clause = {
@@ -152,23 +138,6 @@ te_tp_snapshot = {
 	}
 }
 
-# Bounded records test storage, iteration, missing native inheritance and reload.
-# No timed variables on containers; the date is an absolute calendar-month index.
-te_tp_append_record = {
-	if = {
-		limit = { OR = { NOT = { has_variable_list = te_tp_records } NOT = { any_in_list = { variable = te_tp_records count >= 2 } } } }
-		save_scope_as = te_tp_owner
-		create_container = { tags = { te_tp_record } save_scope_as = te_tp_new }
-		scope:te_tp_new = {
-			set_variable = { name = te_tp_record_owner value = scope:te_tp_owner }
-			set_variable = { name = te_tp_record_month value = te_history_month_index }
-		}
-		add_to_variable_list = { name = te_tp_records target = scope:te_tp_new }
-		debug_log = "TE_TAX_PROBE record appended"
-	}
-	else = { debug_log = "TE_TAX_PROBE record rejected: capacity two" }
-	te_tp_inspect_records = yes
-}
 te_tp_inspect_records = {
 	set_variable = { name = te_tp_record_count value = 0 }
 	save_scope_as = te_tp_owner
@@ -259,32 +228,6 @@ te_tp_process_queue = {
 		}
 		else = { debug_log = "TE_TAX_PROBE stale expiry ignored" }
 		remove_variable = te_tp_expiry
-	}
-}
-te_tp_monthly = {
-	if = {
-		limit = { has_variable = te_tp_armed }
-		# A repeated event in the same month must not advance AI twice.
-		if = { limit = { NOT = { has_variable = te_tp_last_month } } set_variable = { name = te_tp_last_month value = -1 } }
-		if = {
-			limit = { var:te_tp_last_month < te_history_month_index }
-			set_variable = { name = te_tp_last_month value = te_history_month_index }
-			te_tp_process_queue = yes
-			if = {
-				limit = { is_ai = yes has_variable = te_tp_ai_step }
-				if = {
-					limit = { var:te_tp_ai_step = 1 }
-					te_tp_draft = yes
-					set_variable = { name = te_tp_ai_step value = 2 }
-				}
-				else_if = {
-					limit = { var:te_tp_ai_step = 2 te_tp_can_approve = yes }
-					te_tp_approve = yes
-					remove_variable = te_tp_ai_step
-				}
-			}
-			te_tp_snapshot = yes
-		}
 	}
 }
 

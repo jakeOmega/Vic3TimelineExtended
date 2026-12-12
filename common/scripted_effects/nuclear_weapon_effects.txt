@@ -666,7 +666,7 @@ nuclear_program_refresh_state_effect = {
 # its capital (gui_modding_guide.md gotcha #15): its flag, the estimate and its
 # public doctrine, our own row tinted. Our exact count is the overview's.
 # Called once a month for the world (nd_taboo_monthly_update), and by the
-# console harness (te_debug_nuclear_effects.txt).
+# console harness (te_debug_nuclear.1, events/te_debug_nuclear_events.txt).
 update_nuclear_powers_ranking = {
 	nd_lists_store_ensure = yes
 	global_var:nd_lists_store ?= {

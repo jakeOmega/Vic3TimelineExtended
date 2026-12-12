@@ -1084,3 +1084,17 @@ te_pa_pv_len_auth_value = {
 		value = te_crim_pv_len_auth_reform
 	}
 }
+
+# Container actor scope, a Criminal Network (its country parent): a Special Task Force's authority upkeep, less under
+# Intrusive Surveillance, more under Strong Privacy Rights (Phase 3 step 4b; weights in te_crim_pv_values.txt)
+te_pa_pv_stf_auth_value = {
+	value = te_crim_lb_stf_auth
+	if = {
+		limit = { parent ?= { has_law = law_type:law_intrusive_surveillance } }
+		value = te_crim_lb_stf_auth_intrusive
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_strong_privacy_rights } }
+		value = te_crim_lb_stf_auth_strong
+	}
+}

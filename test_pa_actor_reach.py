@@ -293,6 +293,10 @@ CA_ALLOW = {
     ("direct", "te_pa_pv_len_auth_value", "engine:has_law"):
         "Read inside parent ?= { }, the container's country, whose laws are the ones that halve the upkeep; on a firm "
         "or movement that has no Leniency the grant's upkeep is never summed.",
+    # Phase 3 step 4b: a Special Task Force's upkeep moves with the privacy law, read on the network's country
+    ("direct", "te_pa_pv_stf_auth_value", "engine:has_law"):
+        "Read inside parent ?= { }, the container's country, whose privacy law prices the task force; on a firm or "
+        "movement that has no Special Task Force the grant's upkeep is never summed.",
     ("databound", "te_pa_ledger_actor_fields", "var:te_crim_kind"):
         "Copied onto a ledger line (te_pa_l_crim_kind) only behind scope:te_pa_l_actor = { has_variable = "
         "te_crim_kind }: a network's kind, written by its country's te_crim_kind_check before its first line (860); on "
@@ -576,6 +580,12 @@ TEXT_ALLOW: dict = {
         "the Reform league's moves by stage: the Boycott of firms funding against its Demand, sabotage of firms",
     ("text", "text set", "concept_te_pa_press_desc"):
         "the Press is a firm's holding first; a Reform league keeps one too, as its last line says",
+    # #2459: the pledge and the resting level are concepts both kinds of actor link; each names the firm's rule where
+    # it differs from the organization's
+    ("text", "text set", "concept_te_pa_pledge_desc"):
+        "a firm speeds a pledged law at no cost; the pledge's terms are every actor's",
+    ("text", "text set", "concept_te_pa_rest_level_desc"):
+        "a firm's resting level moves with six factors; an organization's has its own paragraph",
     ("text", "text set", "te_pa_org_h_press_tt"):
         "the league's press pushes the exposure of each firm spending against its Demand while it is enacted",
 }

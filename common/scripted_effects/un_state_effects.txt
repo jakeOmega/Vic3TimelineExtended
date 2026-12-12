@@ -51,7 +51,7 @@
 # runs on every activation and again on the record a revolution's winner
 # inherits, by un_repair_after_civil_war when the revolutionaries won (from
 # #467's shared te_civil_war_on_won), and by the debug wipe
-# (te_debug_un_wipe_entry). A loyalist winner keeps its own record, so nothing
+# (te_debug_un.1 option w). A loyalist winner keeps its own record, so nothing
 # sets it there. Then:
 #   - `immediate` restores at once (un_state_restore_all), which works when
 #     it runs after the variable merge and je:je_united_nations resolves

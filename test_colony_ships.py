@@ -53,6 +53,21 @@ def _flat(text):
     return " ".join(text.split())
 
 
+def _branch(text, limit):
+    """The body of the branch whose limit is exactly `limit` (flattened text)."""
+    m = re.search(rf"limit = \{{ {re.escape(limit)} \}}", text)
+    assert m, f"no branch {limit}"
+    depth = 1
+    for i in range(m.end(), len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[m.end():i]
+    raise AssertionError(f"unbalanced branch {limit}")
+
+
 # ---- A small evaluator of the script these tests read ------------------------------
 # Triggers, script values and effects as the engine reads them, for the forms
 # the colony ships' script uses: enough to run a rule on a worked case rather
@@ -558,7 +573,8 @@ class LandingTest(Texts):
             loc = lc.key
             sites = [s for s in gss.SITES if gss.fleet_location(s) == loc]
             self.assertTrue(sites)
-            body = _flat(_block(self.fl_effects, f"sr_cf_found_any_{loc}"))
+            # the location's branch of the one effect (not an effect a location)
+            body = _branch(_flat(_block(self.fl_effects, "sr_fl_cf_found_here_at")), f"var:sr_fl_$N$_loc = {lc.code}")
             calls = re.findall(r"sr_fl_cf_found_site = \{ N = \$N\$ KEY = (\w+) INDEX = (\d+) \}", body)
             with self.subTest(loc=loc):
                 keys = [k for k, _ in calls]
@@ -570,10 +586,10 @@ class LandingTest(Texts):
 
     def test_a_found_spends_the_goal_and_clears_an_empty_fleet(self):
         found = _flat(_block(self.ship, "sr_fl_cf_found_site"))
-        self.assertLess(found.index("sr_site_found_$KEY$ = yes"), found.index("sr_cf_after_found = { INDEX = $INDEX$ }"))
+        self.assertLess(found.index(gss.by_key_call("found", "$KEY$")), found.index("sr_cf_after_found = { INDEX = $INDEX$ }"))
         # the goal read before the founding, which may move the stage
         self.assertLess(found.index("name = sr_cf_found_cost value = sr_cf_goal_$KEY$"),
-                        found.index("sr_site_found_$KEY$ = yes"))
+                        found.index(gss.by_key_call("found", "$KEY$")))
         self.assertIn("set_variable = { name = sr_fl_$N$_colony_strength value = { value = local_var:sr_cf_found_before "
                       "subtract = local_var:sr_cf_found_cost min = 0 } }", found)
         self.assertIn("limit = { sr_fl_$N$_strength < sr_fl_minimum_strength } sr_fl_clear_at = { N = $N$ }", found)
@@ -670,6 +686,15 @@ class SelfCheckTest(Texts):
 # ---- Rules run on worked cases (review of the colony ships PR) ---------------------
 
 SITE = {site.key: site for site in gss.SITES}
+# The founding effects, one a shape of world (gss.FOUND), each called with the
+# world's KEY; a caller with only the key reaches them through sr_site_by_key.
+FOUND_NAMES = sorted(gss.FOUND.shapes())
+FOUND_STUB = "|".join(FOUND_NAMES)
+
+
+def _founds(w):
+    """The worlds a World founded (its calls of FOUND's effects), in order."""
+    return [a["KEY"] for k, a in w.calls if k in FOUND_NAMES]
 LOC_CODE = {lc.key: lc.code for lc in gsf.LOCATIONS}
 
 
@@ -754,7 +779,7 @@ class FoundRuleTest(unittest.TestCase):
     after"); a fleet left with less than 1 is cleared alone or unloaded as an
     escort; a programme fleet's errand ends at any founding."""
 
-    STUB = r"sr_site_found_\w+|sr_cf_after_found|sr_cf_note_diverted|sr_fl_clear_at"
+    STUB = FOUND_STUB + r"|sr_cf_after_found|sr_cf_note_diverted|sr_fl_clear_at"
 
     def _found(self, vars, key, strength=0, landing=False):
         table = {"sr_fl_1_strength": strength, "sr_colonies_contested_enabled": True, "is_player": True,
@@ -766,7 +791,7 @@ class FoundRuleTest(unittest.TestCase):
 
     def test_its_own_world_ends_the_errand_and_keeps_the_rest(self):
         w = self._found(_fleet(1, "mars", strength=1000, site="valles_marineris"), "valles_marineris")
-        self.assertEqual(w.called("sr_site_found_valles_marineris"), [{}])
+        self.assertEqual(_founds(w), ["valles_marineris"])
         self.assertEqual(w.called("sr_cf_after_found"), [{"INDEX": str(SITE["valles_marineris"].index)}])
         self.assertEqual(w.vars["sr_fl_1_colony_strength"], 1000 - GOAL[1])
         self.assertNotIn("sr_fl_1_colony_site", w.vars)
@@ -834,7 +859,7 @@ class FoundRuleTest(unittest.TestCase):
         # the founding reads the check's goal before it founds, and apart from its own cost
         found = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_site"))
         self.assertLess(found.index("name = sr_cf_found_goal value = sr_cf_goal_$KEY$"),
-                        found.index("sr_site_found_$KEY$ = yes"))
+                        found.index(gss.by_key_call("found", "$KEY$")))
         check = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_cf_found_cost_check"))
         self.assertNotIn("sr_cf_found_cost ", check.replace("sr_cf_found_cost_logged", ""))
 
@@ -1222,7 +1247,7 @@ class LandRuleTest(unittest.TestCase):
 
     def _world(self, vars, free, player=True, enemy=False):
         free = set(free)
-        on_call = {f"sr_site_found_{k}": (lambda world, args, k=k: free.discard(k)) for k in SITE}
+        on_call = {name: (lambda world, args: free.discard(args["KEY"])) for name in FOUND_NAMES}
         over = _readings({"is_player": player, "is_ai": not player, "sr_fl_1_enemy_here": enemy,
                           "sr_colonies_contested_enabled": True},
                          sr_cf_targetable_=lambda name: name[len("sr_cf_targetable_"):] in free)
@@ -1230,7 +1255,7 @@ class LandRuleTest(unittest.TestCase):
                      stub=r"sr_cf_after_found|sr_fl_clear_at|sr_cf_note_diverted"), free
 
     def _founded(self, w):
-        return [k[len("sr_site_found_"):] for k, _a in w.calls if k.startswith("sr_site_found_")]
+        return _founds(w)
 
     def test_a_player_s_fleet_with_no_site_waits_for_found(self):
         for vars, free in ((_fleet(1, "mars", strength=900), {"olympus_mons"}),
@@ -1282,7 +1307,9 @@ class LandRuleTest(unittest.TestCase):
         w, _ = self._world(_fleet(1, "mars", strength=900, site="utopia_planitia"), {"valles_marineris"})
         del w.stub
         w.stub = re.compile(r"sr_cf_after_found|sr_fl_clear_at")
-        w.on_call["sr_site_found_valles_marineris"] = lambda world, args: None
+        name = gss.FOUND.name(SITE["valles_marineris"])
+        w.on_call[name] = lambda world, args, old=w.on_call[name]: (
+            None if args["KEY"] == "valles_marineris" else old(world, args))
         w.run("sr_fl_cf_land_at", N=1)
         self.assertEqual(self._founded(w), ["valles_marineris"])
         self.assertEqual(w.events.count(("event", "space_race_events.92")), 1)
@@ -1348,9 +1375,9 @@ class GoTakesInHandRuleTest(unittest.TestCase):
         free = {"shackleton"}
         land = World(w.vars, over=_readings({"is_player": True, "is_ai": False, "sr_colonies_contested_enabled": True},
                                             sr_cf_targetable_=lambda name: name[len("sr_cf_targetable_"):] in free),
-                     stub=r"sr_site_found_\w+|sr_cf_after_found|sr_fl_clear_at|sr_cf_note_diverted")
+                     stub=FOUND_STUB + r"|sr_cf_after_found|sr_fl_clear_at|sr_cf_note_diverted")
         land.run("sr_fl_cf_land_at", N=1)
-        self.assertEqual([k for k, _a in land.calls if k.startswith("sr_site_found_")], [])
+        self.assertEqual(_founds(land), [])
         self.assertEqual((land.events, land.vars["sr_fl_1_colony_strength"]), ([], 525))
         # nor is it in Ganymede's inbound record while it flies
         flying = World({**_fleet(1, strength=525), "sr_fl_1_dest": 1, "sr_fl_1_arrive": 40},
@@ -1664,7 +1691,7 @@ class AiEscortRuleTest(unittest.TestCase):
             world.run("sr_fl_cf_found_site", N=1, KEY="valles_marineris", INDEX=SITE["valles_marineris"].index)
         vars = _fleet(1, loc, strength=900, site=site, cf_held=3)
         w = World(vars, over=over, on_call={"sr_fl_cf_found_here_at": found},
-                  stub=r"sr_site_found_\w+|sr_cf_after_found|sr_cf_note_diverted|sr_fl_clear_at|sr_fl_dispatch")
+                  stub=FOUND_STUB + r"|sr_cf_after_found|sr_cf_note_diverted|sr_fl_clear_at|sr_fl_dispatch")
         return w.run("sr_fl_ai_cf_orders_at", N=1)
 
     def test_nothing_to_found_it_drops_its_colony_ships(self):
@@ -1680,7 +1707,7 @@ class AiEscortRuleTest(unittest.TestCase):
     def test_a_world_here_it_founds_then_drops_the_rest(self):
         w = self._run(free=("x",))
         self.assertEqual(len(w.called("sr_fl_cf_found_here_at")), 1)
-        self.assertEqual(len(w.called("sr_site_found_valles_marineris")), 1)
+        self.assertEqual(_founds(w).count("valles_marineris"), 1)
         self.assertNotIn("sr_fl_1_colony_strength", w.vars)
         self.assertEqual(w.called("sr_fl_clear_at"), [])
 
@@ -2152,7 +2179,7 @@ class FoundByHandRuleTest(unittest.TestCase):
         trailer stubbed and the slot's clear run as the engine's: a fleet left
         below the minimum strength clears every variable of the slot."""
         founded = []
-        on_call = {f"sr_site_found_{k}": (lambda w, a, k=k: founded.append(k)) for k in SITE}
+        on_call = {name: (lambda w, a: founded.append(a["KEY"])) for name in FOUND_NAMES}
         on_call["sr_fl_clear_at"] = lambda w, a: [w.vars.pop(v) for v in list(w.vars) if v.startswith(f"sr_fl_{a['N']}_")]
         table = {"scope:op": 1, "scope:pick": SITE[pick].index, "sr_colonies_contested_enabled": True,
                  "sr_fl_1_enemy_here": enemy, "sr_fl_minimum_strength": 0.05, "is_player": True,

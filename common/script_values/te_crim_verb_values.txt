@@ -93,7 +93,8 @@ te_crim_cbo_after_bribe = {
 # te_pa_conn_set's TO for Money Laundering
 te_crim_conn_after_launder = {
 	value = te_pa_v_conn
-	add = te_crim_launder_conn
+	# step 4b: Asset Forfeiture halves it, an Anti-Money-Laundering Mandate stops it (te_crim_lb_launder_f)
+	add = { value = te_crim_launder_conn multiply = te_crim_lb_launder_f }
 	max = 100
 }
 te_crim_intim_left = {

@@ -273,14 +273,16 @@ TERMS = {
     "funds": ("te_pa_rx_l_funds", ("te_pa_funds_rate", "te_pa_funds_cap_years")),
     "connections": ("te_pa_rx_l_conn", ("te_pa_conn_start", "te_pa_conn_decay_quarter", "te_pa_move_refuse_conn",
                                         "te_pa_stall_conn", "te_pa_speed_conn")),
-    "standing": ("te_pa_rx_l_stand", ("te_pa_stand_drift_quarter", "te_pa_stand_neutral", "te_pa_sa_cost_line")),
+    "standing": ("te_pa_rx_l_stand", ("te_pa_stand_drift_quarter", "te_pa_sa_cost_line")),
+    # #2459: the level Standing drifts toward, and what a granted law or tariff petition commits the government to
+    "rest_level": (None, ("te_pa_stand_neutral",)),
+    "pledge": (None, ("te_pa_pl_law_months", "te_pa_pl_tariff_months", "te_pa_pl_speed_months", "te_pa_favor_broken")),
     "boldness": ("te_pa_aw_bold", ("te_pa_bd_base_points", "te_pa_ld_quiet_line", "te_pa_ld_defy_line",
                                    "te_pa_ld_protector_line", "te_pa_relief_terms_bold")),
     "grievance": ("te_pa_aw_l_bd_griev", ("te_pa_griev_restrained_years", "te_pa_bd_griev_points", "te_pa_griev_fade")),
     "market_power": ("te_pa_aw_power", ("te_pa_reach_adv_lo", "te_pa_reach_adv_hi", "te_pa_cartel_power_points")),
     "posture": ("te_pa_how_sub_posture", ("te_pa_ceiling_posture",)),
-    "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn", "te_pa_pl_law_months",
-                        "te_pa_pl_tariff_months")),
+    "petition": (None, ("te_pa_move_gap", "te_pa_move_countdown", "te_pa_move_refuse_conn")),
     # the Concessions track's two (the coordinator, 2026-11-29: "the concessions branch would add two more")
     "basis": (None, ("te_pa_ceiling_cn_legal_rights", "te_pa_ceiling_cn_legal_cc", "te_pa_cn_t_no_basis")),
     "privilege": ("te_pa_aw_l_priv", ("te_pa_cn_priv_mult_base", "te_pa_cn_priv_mult_full", "te_pa_cn_priv_levels_full",
@@ -390,11 +392,20 @@ TERMS = {
     "pv_len": (None, ('te_crim_pv_len_heat', 'te_crim_pv_len_ex', 'te_crim_pv_len_stand', 'te_pa_gen_pv_len_up_auth',)),
     "pv_mus": (None, ('te_crim_pv_mus_unions', 'te_crim_pv_mus_heat', 'te_crim_pv_mus_inc', 'te_pa_gen_pv_mus_up_auth',)),
     "pv_dna": (None, ('te_crim_pv_dna_conn', 'te_crim_pv_dna_ex', 'te_pa_gen_pv_dna_up_auth',)),
+    # its liabilities (step 4b)
+    "pv_stf": (None, ('te_crim_lb_stf_ex', 'te_pa_gen_pv_stf_up_auth',)),
+    "pv_afo": (None, ('te_crim_lb_afo_inc', 'te_crim_lb_afo_launder', 'te_pa_gen_pv_afo_up_auth',)),
+    "pv_wit": (None, ('te_crim_lb_wit_pros', 'te_pa_gen_pv_wit_up_auth',)),
+    "pv_mcr": (None, ('te_crim_lb_mcr_cen', 'te_crim_lb_mcr_heat', 'te_crim_lb_mcr_turmoil', 'te_pa_gen_pv_mcr_up_auth',)),
+    "pv_aml": (None, ('te_crim_lb_aml_cpl', 'te_crim_lb_aml_inc', 'te_pa_gen_pv_aml_up_bur',)),
+    "pv_cus": (None, ('te_crim_lb_cus_cpl', 'te_crim_lb_cus_ports', 'te_pa_gen_pv_cus_up_auth',)),
+    "pv_csp": (None, ('te_crim_lb_csp_shield', 'te_pa_gen_pv_csp_up_auth',)),
+    "pv_acc": (None, ('te_crim_lb_acc_cbo', 'te_crim_lb_acc_ex', 'te_pa_gen_pv_acc_up_bur',)),
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
     # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
-    "militancy": (None, ("te_pa_org_up_readings", "te_pa_org_down_readings", "te_pa_org_down_margin",
-                         "te_pa_org_hold_months")),
+    # (the stage readings moved to concept_te_pa_org_stage, #2459)
+    "militancy": (None, ()),
     "open_body": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
                          "te_pa_ceiling_base", "te_pa_ceiling_org_recog")),
     "cells": (None, ("te_pa_orgv_rally_reach_div", "te_pa_orgv_rally_reach_min", "te_pa_orgv_rally_reach_max",
@@ -426,7 +437,7 @@ TERMS = {
     # know of and cannot reach, and the months an exposure Locates it for
     "unlocated": (None, ("te_pa_org_known_months",)),
 }
-TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
+TERM_NAMES = {"pledge": "Pledge", "rest_level": "Resting Level", "strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
               "hold": "Hold", "main_type": "Main Building Type", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
               "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
@@ -449,6 +460,9 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_trc": "Informal Truce", "pv_cor": "Protected Smuggling Corridor", "pv_inf": "Informant Network",
               "pv_mch": "Political Machine Deal", "pv_vic": "Tolerated Vice Districts", "pv_len": "Leniency for Cooperation",
               "pv_mus": "Hired Muscle", "pv_dna": "Deniable Asset",
+              "pv_stf": "Special Task Force", "pv_afo": "Asset Forfeiture", "pv_wit": "Witness Protection",
+              "pv_mcr": "Militarized Crackdown", "pv_aml": "Anti-Money-Laundering Mandate",
+              "pv_cus": "Customs Inspection Regime", "pv_csp": "Conspiracy Statute", "pv_acc": "Anti-Corruption Commission",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
               "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
@@ -456,13 +470,14 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
 TERM_FIGURES = {"strength": {"50", "0"}, "market_power": {"25"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
                                                                         "adm", "rsv", "fis", "veto", "rcv", "hrc", "trc",
-                                                                        "mch")},
+                                                                        "mch", "mcr", "csp")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
                                               "scr", "util", "lcd", "pol",
                                               "recog", "pat", "media", "thr", "fund",
                                               "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
                                               "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
-                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna")}}
+                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna",
+                                              "stf", "afo", "wit", "aml", "cus", "acc")}}
 # A fraction is a numeral in rules text (tooltip_style_guide.md rule 4): the seat's 25% less pressure for a law
 # (1 minus te_pa_pv_seat_law_mult) and the contract's 0.25% of GDP cap (te_pa_pv_proc_gdp_cap) are typed figures.
 TERM_FIGURES["pv_seat"] = {"1", "25"}

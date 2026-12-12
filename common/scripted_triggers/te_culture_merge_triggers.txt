@@ -49,7 +49,7 @@ te_cm_in_sphere = {
 
 # Country scope. $CULTURE$ = a culture that has just switched into a merge's result. Is this country tied to it: is it
 # one of the country's primary cultures, or does the country own a state that is one of its homelands? Such a human
-# country is told of the switch (te_cmg_<m>_tell, the notices in te_culture_merge_effects.txt). Read only for human
+# country is told of the switch (the merge's tell in te_cmg_dominance_all, the notices in te_culture_merge_effects.txt). Read only for human
 # countries, and only for a culture that switched in the census's pass.
 te_cm_tied_to = {
 	OR = {

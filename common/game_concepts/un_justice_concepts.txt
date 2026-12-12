@@ -8,3 +8,10 @@
 concept_un_world_court = {}
 concept_un_arms_embargo = {}
 concept_un_credentials = {}
+
+# The part of a country's record that counts its open resistance to the UN
+# (un_dos_defiance). Added by #2459.
+concept_un_defiance_record = {}
+# The weaker form a simple majority can pass when a veto blocks a binding
+# resolution. Added by #2459.
+concept_un_graduated_form = {}
