@@ -36,6 +36,6 @@
   - [ ] **4c. Petitions and Entitled's demand**, and the stall against reforms through Bought Officials, in two pull requests:
     - [x] **4c1. The stall and Entitled's demand** (a permanent truce, te_crim.4); ledger 926 to 930.
     - [ ] **4c2. Petitions** for its own privileges on the declared-move frame, from Organized, once in about ten years.
-- [ ] **5. The bloc links** (§ 4.4): wet states, local machine capture, allied crackdowns.
+- [x] **5. The bloc links** (§ 4.4): wet states, local machine capture, allied crackdowns.
 
 Tuning rests on the `crim_terms` self-check and an observer run: the 1836 laws come partly through scripted effects, so no offline model reproduces them yet.

@@ -2189,6 +2189,13 @@ holds an Informal Truce will, about once a decade, demand that the truce be
 made permanent. Concede, and you can no longer revoke it; only a raid breaks it.
 Refuse, and its Grievance rises and its Favor with you falls.
 
+Regional blocs change how a network fares in their states. Where a bloc defies
+you under Non-Compliance, its rackets and pipeline can grow larger. A bloc
+holding Local Police Control lets it buy more officials there, and a hostile or
+low-Standing bloc shields it, lowering its Exposure unless your task force has
+it located. A cooperative bloc of high Standing helps you instead: more
+Exposure, and harder raids.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods
