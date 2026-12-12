@@ -6457,3 +6457,28 @@ guess.
       firm based at home appears in neither.
 1199. **An old save.** Load a save from before this change with a law petition or pledge running: it keeps its law
       (the numbering only appended laws 57 to 62), and the ledger names the same law.
+
+### Phase 3 step 4a: a Criminal Network's eight privileges (items 1200 to 1208; 2026-12-11)
+
+Numbered from 1200 to leave 1198 and 1199 to the colonial programmes' second list (PR 2548).
+
+1200. **The Deals section.** A network's page shows Deals with eight tiles, each "Off" with its icon; hovering a tile
+      shows its era name and figures; the popup's grant button names its upkeep and the Favor it earns. No raw key.
+1201. **Grant and revoke.** Grant an Informal Truce: authority upkeep +50 on the country's breakdown, the tile reads
+      "Covert", the ledger reads it, the network's Heat hover has a line "Our deals with it" at −20, and Rackets'
+      ceiling hover a +10 line. Revoke: Grievance +3, Favor −30, the lines gone at its next turn.
+1202. **Gates.** Hired Muscle greys out on a Loose Ring with the Organized line in its tooltip; Deniable Asset greys out
+      without the Ministry of Intelligence. Grant each, then drop the stage or the law: at the network's next turn
+      each lapses with its ledger line (908, 909).
+1203. **Exposure.** Under Open Government (10%), with all eight held, within a few years at least one deal comes to
+      light: its tile reads exposed, the ledger names it, and Scandal (legitimacy −5) is on the country until the
+      date the modifier shows. An Informant Network's scandal ends sooner.
+1204. **Informant Network.** With an Armed or Underground organization up, grant it: that organization's Grievance rises
+      by 1 and its exposure hover shows the informants' line at +10 (+20 with the Ministry of Intelligence).
+1205. **Political Machine Deal and Hired Muscle.** The country's modifiers list the machine's legitimacy (about one point
+      per 10 Connections, at most 10) and Hired Muscle's Trade Unions' clout −10%; both are gone a month after revoking.
+1206. **Leniency's upkeep.** Under Rehabilitation-Focused Criminal Justice the Leniency tile's upkeep reads 25, not 50.
+1207. **The AI.** In an observer run, an AI country with an Organized network at Heat 60 or more grants it an Informal
+      Truce, and none again within ten years; `error.log` names no `te_crim_pv` or `te_pa_pv_*_trc` key.
+1208. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
+      read what they did when it went off, not a year less.

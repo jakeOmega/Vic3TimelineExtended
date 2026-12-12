@@ -86,6 +86,9 @@ NOT_MOVED = {
     # the directives' self-check (step 3 of the regional blocs' spending design): the month the first directive was
     # issued, read once two months on (te_rb_dir_selfcheck)
     "te_rb_sc_dir_m": "a self-check's mark: a record's date",
+    # a Criminal Network's rare events (step 3b): the month each last fired, on the country, a once-in-ten-years guard
+    # against repeats; counting the months the rule was off toward it only lets an event come back sooner after them
+    **{f"te_crim_ev{n}_at": "a rare event's guard against repeats" for n in (1, 2, 3)},
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror
@@ -172,9 +175,10 @@ def walk(node):
 
 def load(folder: str) -> dict:
     # te_rb_: Phase 2's Regional Blocs, a container type whose stamps (private_actors_config.CA_MONTH_STAMPS) its own
-    # files write
+    # files write; te_crim_: Phase 3's Criminal Networks, whose privileges' stamps (step 4a) its own files write too
     out = {}
-    for path in sorted([*(ROOT / folder).glob("te_pa_*.txt"), *(ROOT / folder).glob("te_rb_*.txt")]):
+    for path in sorted([*(ROOT / folder).glob("te_pa_*.txt"), *(ROOT / folder).glob("te_rb_*.txt"),
+                        *(ROOT / folder).glob("te_crim_*.txt")]):
         for key, (_op, value) in parse_path(path).items():
             out[key] = value
     return out

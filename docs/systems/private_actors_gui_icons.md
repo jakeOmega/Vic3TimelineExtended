@@ -162,6 +162,14 @@ eight privileges two rows since 2026-12-09 and its three liabilities one.
 | Appointed Governors (a bloc's) | `pv_apg` | awaiting paint: a governor's commission scroll sealed with the national crest, a quill laid across it | draws a copy of `private_actors_icons/posture_restrained.dds` |
 | Guard Federalization (a bloc's) | `pv_gfd` | awaiting paint: a state militia cap with a national cockade pinned over the regional badge | draws a copy of `private_actors_icons/ohold_arm.dds` |
 | Unfunded Mandates (a bloc's) | `pv_ufm` | awaiting paint: a stack of thick national decrees weighing down an open, nearly empty regional purse | draws a copy of `private_actors_icons/cur_funds.dds` |
+| Informal Truce (a criminal network's) | `pv_trc` | awaiting paint: a police officer's cap set face down on a café table beside two glasses of wine | draws a copy of `private_actors_icons/posture_tolerated.dds` |
+| Protected Smuggling Corridor (a criminal network's) | `pv_cor` | awaiting paint: a customs officer's stamp pressed on an unopened crate in a moonlit harbor | draws a copy of `private_actors_icons/goal_market.dds` |
+| Informant Network (a criminal network's) | `pv_inf` | awaiting paint: a folded note slipped under a police station door, a coin resting on it | draws a copy of `private_actors_icons/ohold_cell.dds` |
+| Political Machine Deal (a criminal network's) | `pv_mch` | awaiting paint: a ballot box with a fat envelope of banknotes tucked behind it | draws a copy of `private_actors_icons/goal_law.dds` |
+| Tolerated Vice Districts (a criminal network's) | `pv_vic` | awaiting paint: a red lantern hanging over a cobbled alley doorway, a tax receipt pinned beside it | draws a copy of `private_actors_icons/hold_town.dds` |
+| Leniency for Cooperation (a criminal network's) | `pv_len` | awaiting paint: a judge's gavel resting on a signed confession, a key beside it | draws a copy of `private_actors_icons/petition.dds` |
+| Hired Muscle (a criminal network's) | `pv_mus` | awaiting paint: a brass knuckle duster on a factory strike placard lying in the street | draws a copy of `private_actors_icons/ohold_arm.dds` |
+| Deniable Asset (a criminal network's) | `pv_dna` | awaiting paint: a sealed diplomatic pouch on a smuggler's coil of rope, no markings on it | draws a copy of `private_actors_icons/org_underground.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Public-Office Ban | `pv_pob` | awaiting paint: a dark wooden office door with a brass nameplate, a strip of red tape sealed across it | draws a copy of `private_actors_icons/posture_restrained.dds` |

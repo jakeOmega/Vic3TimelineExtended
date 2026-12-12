@@ -117,6 +117,8 @@ te_pa_org_expose_value = {
 	add = te_pa_osa_expose_support_term
 	# colonial step 2: the Military Garrison on an independence organization (te_pa_ce_values.txt)
 	add = te_pa_osa_expose_garrison_term
+	# a Criminal Network's Informant Network in its country (te_crim_pv_values.txt)
+	add = te_pa_osa_expose_crim_inf_term
 	min = 0
 	max = te_pa_org_expose_max
 	round = yes
@@ -781,3 +783,30 @@ te_pa_osa_chips_value = {
 }
 
 # The Favor a breach and a Revoke take, as positive figures for their hovers.
+
+# Phase 3 step 4a: a Criminal Network's Informant Network (te_crim_pv_values.txt holds its weights)
+# Political movement scope, an organization (te_pa_org_expose_value's term): its country's network holds an Informant
+# Network, more with a Ministry of Intelligence
+te_pa_osa_expose_crim_inf_term = {
+	value = 0
+	if = {
+		limit = { owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_inf } } }
+		value = te_crim_pv_inf_org
+		if = {
+			limit = { owner = { has_law = law_type:law_ministry_of_intelligence_and_security } }
+			add = te_crim_pv_inf_org_intel
+		}
+	}
+}
+# Country scope: the same for the organization tooltip's line (the player's country)
+te_crim_pv_inf_org_now = {
+	value = 0
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_inf } }
+		value = te_crim_pv_inf_org
+		if = {
+			limit = { has_law = law_type:law_ministry_of_intelligence_and_security }
+			add = te_crim_pv_inf_org_intel
+		}
+	}
+}

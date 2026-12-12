@@ -8958,6 +8958,17 @@ te_crim_courts_cowed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
 	country_legitimacy_base_add = -5
 }
+# Step 4a: a Criminal Network's privileges on its country, each untimed with one refresh site (te_crim_pv_mods_refresh,
+# monthly). A Political Machine Deal: legitimacy, x te_crim_pv_mch_m (a point for each tenth of its Connections, at
+# most 10). Hired Muscle: the Trade Unions' clout, while it holds.
+te_crim_pv_mch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 1
+}
+te_crim_pv_mus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+}
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
 # its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to
