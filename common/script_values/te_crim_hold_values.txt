@@ -141,10 +141,10 @@ te_pa_ct_cbo_enf_value = {
 	multiply = -1
 }
 
-te_pa_crk_ceiling_value = { value = te_pa_ct_crk_base_value add = te_pa_ct_crk_opp_value add = te_pa_ct_crk_enf_value add = te_pa_ct_crk_pv_value min = 0 max = 100 }
-te_pa_cpl_ceiling_value = { value = te_pa_ct_cpl_base_value add = te_pa_ct_cpl_opp_value add = te_pa_ct_cpl_enf_value add = te_pa_ct_cpl_pv_value min = 0 max = 100 }
-te_pa_cen_ceiling_value = { value = te_pa_ct_cen_base_value add = te_pa_ct_cen_stage_value add = te_pa_ct_cen_enf_value min = 0 max = 100 }
-te_pa_cbo_ceiling_value = { value = te_pa_ct_cbo_base_value add = te_pa_ct_cbo_law_value add = te_pa_ct_cbo_enf_value add = te_pa_ct_cbo_pv_value min = 0 max = 100 }
+te_pa_crk_ceiling_value = { value = te_pa_ct_crk_base_value add = te_pa_ct_crk_opp_value add = te_pa_ct_crk_enf_value add = te_pa_ct_crk_pv_value add = te_pa_ct_crk_bloc_value min = 0 max = 100 }
+te_pa_cpl_ceiling_value = { value = te_pa_ct_cpl_base_value add = te_pa_ct_cpl_opp_value add = te_pa_ct_cpl_enf_value add = te_pa_ct_cpl_pv_value add = te_pa_ct_cpl_bloc_value min = 0 max = 100 }
+te_pa_cen_ceiling_value = { value = te_pa_ct_cen_base_value add = te_pa_ct_cen_stage_value add = te_pa_ct_cen_enf_value add = te_pa_ct_cen_pv_value min = 0 max = 100 }
+te_pa_cbo_ceiling_value = { value = te_pa_ct_cbo_base_value add = te_pa_ct_cbo_law_value add = te_pa_ct_cbo_enf_value add = te_pa_ct_cbo_pv_value add = te_pa_ct_cbo_bloc_value min = 0 max = 100 }
 
 te_pa_crk_base_price = { value = te_pa_strength_base_price }
 te_pa_cpl_base_price = { value = te_pa_strength_base_price }
@@ -403,3 +403,48 @@ te_crim_st_pl_m = {
 		divide = 100
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 5: the regional blocs (spec § 4.4)
+# ---------------------------------------------------------------------------
+# At its quarter (te_crim_bloc_read) the network reads, over the states it works, the share of them (0 to 1):
+#   te_crim_bl_wet     under a bloc's Non-Compliance (te_rb_mr): "wet" states, where national bans and tariffs go
+#                      unenforced
+#   te_crim_bl_lpc     in a bloc holding Local Police Control: local machines it can buy cheaply
+#   te_crim_bl_shield  in a hostile bloc (Standing under te_crim_bl_shield_stand, or in Non-Compliance): local
+#                      officials look away
+#   te_crim_bl_ally    in a cooperative bloc of high Standing (te_crim_bl_ally_stand, cooperation at
+#                      te_rb_coop_giveback): local police join the state's work
+# Rackets' and the Pipeline's ceilings rise by the wet share, Bought Officials' by the Local Police Control share;
+# Exposure falls by the shielded share (unless a task force has it located) and rises by the allied share; a Raid hits
+# harder by the allied share.
+te_crim_bl_wet_crk = 15
+te_crim_bl_wet_cpl = 15
+te_crim_bl_lpc_cbo = 15
+te_crim_bl_shield_ex = 10
+te_crim_bl_ally_ex = 10
+te_crim_bl_ally_raid = 0.25
+te_crim_bl_shield_stand = 30
+te_crim_bl_ally_stand = 60
+
+te_crim_v_bl_wet = { value = 0 if = { limit = { has_variable = te_crim_bl_wet } value = var:te_crim_bl_wet } }
+te_crim_v_bl_lpc = { value = 0 if = { limit = { has_variable = te_crim_bl_lpc } value = var:te_crim_bl_lpc } }
+te_crim_v_bl_shield = { value = 0 if = { limit = { has_variable = te_crim_bl_shield } value = var:te_crim_bl_shield } }
+te_crim_v_bl_ally = { value = 0 if = { limit = { has_variable = te_crim_bl_ally } value = var:te_crim_bl_ally } }
+
+te_pa_ct_crk_bloc_value = { value = te_crim_v_bl_wet multiply = te_crim_bl_wet_crk }
+te_pa_ct_cpl_bloc_value = { value = te_crim_v_bl_wet multiply = te_crim_bl_wet_cpl }
+te_pa_ct_cbo_bloc_value = { value = te_crim_v_bl_lpc multiply = te_crim_bl_lpc_cbo }
+
+# Exposure's bloc term: the allied share up, the shielded share down (not while located)
+te_crim_ex_bloc_value = {
+	value = te_crim_v_bl_ally
+	multiply = te_crim_bl_ally_ex
+	if = {
+		limit = { te_crim_located = no }
+		subtract = { value = te_crim_v_bl_shield multiply = te_crim_bl_shield_ex }
+	}
+}
+# A raid's share, times this
+te_crim_raid_bloc_f = { value = te_crim_v_bl_ally multiply = te_crim_bl_ally_raid add = 1 }
+

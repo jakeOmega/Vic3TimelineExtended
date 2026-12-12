@@ -1252,7 +1252,7 @@ banking_bail_in_regime = {
 # Applied by minor_events_timelineextended.6 (banking crash event).
 # Two modifiers are added per option chosen:
 #   1. banking_crash_response_cost (decaying, multiplier = banking_event_expense_X) — the GDP-scaled treasury hit
-#   2. banking_crash_intervention_<flavor> (long_modifier_time, ~3y) — IP burden + lingering trade-off
+#   2. banking_crash_intervention_<flavor> (365 days, one copy) — IP burden + lingering trade-off
 # The IP-burden modifiers are auto-removed by banking_crash_check_overdrawn_interventions
 # in je_banking's monthly pulse when total IP goes negative.
 # ============================================================
@@ -2179,6 +2179,15 @@ decol_iw_foreign_arms_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
 	unit_offense_mult = 0.10
 	unit_defense_mult = 0.10
+}
+
+# Private Actors, colonial step 3b: the armed wings of the metropole's independence organizations fighting beside the
+# rebels, times their sum (0.5 to 1 each, at most 2; te_pa_ce_iw_wing_mult), refreshed with the rebels' other packages
+# (decol_iw_refresh_fighters). Half a backer's arms a unit.
+te_pa_ce_iw_wing_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_offense_mult = 0.05
+	unit_defense_mult = 0.05
 }
 
 # A pro-colonial great power's arms for the metropole (.79): the smaller package,
@@ -8968,6 +8977,16 @@ te_crim_pv_mch = {
 te_crim_pv_mus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
 	interest_group_ig_trade_unions_pol_str_mult = -0.1
+}
+# Phase 3 step 4b, a Criminal Network's liabilities, each from te_crim_state_pulse on the states it works: a Militarized
+# Crackdown's turmoil, and a Customs Inspection Regime's slower ports in each coastal one.
+te_crim_lb_mcr = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.1
+}
+te_crim_lb_cus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_port_throughput_add = -0.1
 }
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from

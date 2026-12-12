@@ -312,3 +312,197 @@ te_crim_pv_dna_revoke_sgui = {
 		te_crim_pv_cmd_revoke = { ID = dna VAR = te_pa_pv_dna VERB = 899 }
 	}
 }
+
+# Step 4b: impose and lift each liability (910 + i imposed, 918 + i lifted)
+
+te_crim_lb_stf_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_stf_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_stf_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = stf VAR = te_pa_pv_stf VERB = 910 }
+	}
+}
+
+te_crim_lb_stf_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_stf_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_stf_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = stf VAR = te_pa_pv_stf VERB = 918 }
+	}
+}
+
+te_crim_lb_afo_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_afo_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_afo_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = afo VAR = te_pa_pv_afo VERB = 911 }
+	}
+}
+
+te_crim_lb_afo_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_afo_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_afo_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = afo VAR = te_pa_pv_afo VERB = 919 }
+	}
+}
+
+te_crim_lb_wit_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_wit_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_wit_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = wit VAR = te_pa_pv_wit VERB = 912 }
+	}
+}
+
+te_crim_lb_wit_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_wit_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_wit_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = wit VAR = te_pa_pv_wit VERB = 920 }
+	}
+}
+
+te_crim_lb_mcr_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_mcr_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_mcr_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = mcr VAR = te_pa_pv_mcr VERB = 913 }
+	}
+}
+
+te_crim_lb_mcr_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_mcr_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_mcr_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = mcr VAR = te_pa_pv_mcr VERB = 921 }
+	}
+}
+
+te_crim_lb_aml_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_aml_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_aml_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = aml VAR = te_pa_pv_aml VERB = 914 }
+	}
+}
+
+te_crim_lb_aml_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_aml_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_aml_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = aml VAR = te_pa_pv_aml VERB = 922 }
+	}
+}
+
+te_crim_lb_cus_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_cus_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_cus_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = cus VAR = te_pa_pv_cus VERB = 915 }
+	}
+}
+
+te_crim_lb_cus_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_cus_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_cus_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = cus VAR = te_pa_pv_cus VERB = 923 }
+	}
+}
+
+te_crim_lb_csp_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_csp_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_csp_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = csp VAR = te_pa_pv_csp VERB = 916 }
+	}
+}
+
+te_crim_lb_csp_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_csp_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_csp_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = csp VAR = te_pa_pv_csp VERB = 924 }
+	}
+}
+
+te_crim_lb_acc_imp_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_acc_imp_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_acc_imp_does_tt
+		te_crim_lb_cmd_impose = { ID = acc VAR = te_pa_pv_acc VERB = 917 }
+	}
+}
+
+te_crim_lb_acc_lift_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_lb_can_acc_lift_row = yes }
+	effect = {
+		custom_tooltip = te_crim_lb_acc_lift_does_tt
+		te_crim_lb_cmd_lift = { ID = acc VAR = te_pa_pv_acc VERB = 925 }
+	}
+}

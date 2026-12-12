@@ -44,6 +44,7 @@ def loc() -> dict:
 
 CORE = "common/scripted_effects/te_pa_core_effects.txt"
 CE = "common/scripted_effects/te_pa_ce_effects.txt"
+OC = "common/scripted_effects/te_pa_orgv_c_effects.txt"
 
 
 class ImperialTest(unittest.TestCase):
@@ -248,6 +249,132 @@ class ProgrammesTest(unittest.TestCase):
         self.assertIn("te_pa_ce_invest_fade_now", ind)
         self.assertIn("te_pa_ce_garrison_expose", keys["te_pa_osa_expose_tt"])
         self.assertIn("te_pa_ps_sys_tail_level", keys["te_pa_gen_ps_sys_colonial_garrison"])
+
+
+class ExitTest(unittest.TestCase):
+    """Colonial step 3a, the neocolonial exit: at a peaceful release (decol_path_legacy) a firm's holdings in the
+    states the new country took are kept as concessions there, under Neocolonialism on the vanilla treaty."""
+
+    def test_called_from_the_peaceful_release_alone(self):
+        legacy = body("common/scripted_effects/decolonization.txt", "decol_path_legacy")
+        self.assertTrue(legacy.rstrip().endswith("te_pa_ce_exit = yes"))
+        self.assertNotIn("te_pa_ce_exit", body("common/scripted_effects/decolonization_war_effects.txt",
+                                                "decol_iw_aftermath_bloody"))
+
+    def test_gated_by_the_rule(self):
+        self.assertIn("te_pa_on = yes", body(CE, "te_pa_ce_exit"))
+
+    def test_the_four_holdings(self):
+        exit_ = body(CE, "te_pa_ce_exit")
+        holds = body("common/scripted_triggers/te_pa_ce_triggers.txt", "te_pa_ce_exit_holds")
+        for var in ("te_pa_hq_state", "te_pa_seat", "te_pa_found_state", "te_pa_town_state"):
+            self.assertIn(f"te_pa_ce_exit_at = {{ HOLD = {var} }}", exit_)
+            self.assertIn(f"var:{var} ?= {{ owner ?= scope:te_pa_ce_new }}", holds)
+        # the flag that sets the start and the line is taken off again, and the opening costs nothing
+        self.assertLess(exit_.index("set_variable = te_pa_ce_exiting"), exit_.index("te_pa_ce_exit_at"))
+        self.assertIn("remove_variable = te_pa_ce_exiting", exit_)
+        self.assertIn("name = te_pa_cn_open_paid value = 0", exit_)
+
+    def test_one_a_state_where_a_slot_is_free(self):
+        at = body(CE, "te_pa_ce_exit_at")
+        for test in ("owner ?= scope:te_pa_ce_new", "te_pa_cn_free_slot = yes",
+                     "NOT = { te_pa_cn_slot_of = { N = 1 } }", "NOT = { te_pa_cn_slot_of = { N = 2 } }"):
+            self.assertIn(test, at)
+        self.assertIn("te_pa_cn_open = yes", at)
+
+    def test_the_treaty_under_neocolonialism(self):
+        exit_ = body(CE, "te_pa_ce_exit")
+        treaty = exit_.index("impose_neocolonial_investment_trade_treaty")
+        self.assertLess(treaty, exit_.index("every_company"))  # signed before the openings read the basis
+        self.assertIn("has_law = law_type:law_neocolonialism", exit_)
+        self.assertIn("NOT = { te_pa_cn_rights_own = { HOST = scope:te_pa_ce_new HOME = scope:decolonizing_parent } }",
+                      exit_)
+        self.assertIn("FIRST = scope:decolonizing_parent", exit_)
+        self.assertIn("SECOND = scope:te_pa_ce_new", exit_)
+
+    def test_the_start_and_the_line(self):
+        self.assertIn("\nte_pa_ce_exit_str = 30\n", read("common/script_values/te_pa_ce_values.txt"))
+        start = body("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_open_start")
+        self.assertIn("has_variable = te_pa_ce_exiting", start)
+        self.assertIn("value = te_pa_ce_exit_str", start)
+        abroad = "common/scripted_effects/te_pa_abroad_effects.txt"
+        self.assertIn("value = te_pa_cn_open_start }", body(abroad, "te_pa_cn_write_new"))
+        log = body(abroad, "te_pa_cn_open_log")
+        self.assertIn("VERB = 122", log)
+        self.assertIn("VERB = 120", log)
+        self.assertIn("te_pa_ledger_verb_122", read("common/customizable_localization/te_pa_custom_loc.txt"))
+        keys = loc()
+        self.assertIn("as a concession", keys["te_pa_ledger_verb_122"])
+        self.assertIn("$law_neocolonialism$", keys["te_pa_ce_line_firm_tt"])
+
+
+class WarTest(unittest.TestCase):
+    """Colonial step 3b: an Armed independence organization makes a declaration more likely, its colony the likeliest
+    to rise, and fights beside its people's rebels; it is defeated with them or stands down when they go free."""
+
+    def test_the_pool_and_its_cap(self):
+        pool = read("common/on_actions/extra_on_actions.txt")
+        at = pool.index("add = te_pa_ce_iw_pool_add")
+        self.assertLess(pool.rindex("decol_iw_bar_below_40 = yes", 0, at), at)
+        self.assertLess(at, pool.index("trigger_event = { id = decolonization_events.70 }", at))
+        value = body("common/script_values/te_pa_ce_values.txt", "te_pa_ce_iw_pool_add")
+        self.assertIn("te_pa_on = yes", value)
+        self.assertIn("max = te_pa_ce_iw_pool_cap", value)
+        self.assertEqual((constant("te_pa_ce_iw_pool_each"), constant("te_pa_ce_iw_pool_cap")), (10, 20))
+
+    def test_the_homeland_rises_first(self):
+        read_ = body("common/scripted_effects/te_pa_orgv_c_effects.txt", "te_pa_orgv_c_colony_read")
+        self.assertIn("set_variable = { name = te_pa_ce_armed_home days = 400 }", read_)
+        self.assertLess(read_.index("te_pa_v_stage >= 4"), read_.index("te_pa_ce_armed_home"))
+        order = body("common/script_values/decolonization_war_values.txt", "decol_iw_rise_order")
+        self.assertIn("has_variable = te_pa_ce_armed_home", order)
+        self.assertIn("add = te_pa_ce_iw_rise_add", order)
+
+    def test_joining(self):
+        month = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_month")
+        self.assertLess(month.index("te_pa_orgv_c_iw_month = yes"), month.index("te_pa_org_in_uprising = yes"))
+        self.assertEqual(month.count("NOT = { has_variable = te_pa_ce_iw_rebels }"), 2)
+        join = body(OC, "te_pa_orgv_c_iw_join")
+        for test in ("country_has_primary_culture = scope:te_pa_org_mv.culture", "is_country_alive = yes",
+                     "name = te_pa_org_cw value = 1", "VERB = 446", "change_variable = { name = te_pa_ce_iw_wing"):
+            self.assertIn(test, join)
+        gate = body(OC, "te_pa_orgv_c_iw_month")
+        self.assertIn("var:te_pa_ce_side ?= 1", gate)
+        self.assertIn("te_pa_v_stage >= 4", gate)
+        self.assertIn("te_pa_ce_iw_rebels", cfg.ORG_RECORD_LASTING)
+
+    def test_the_ends(self):
+        gate = body(OC, "te_pa_orgv_c_iw_month")
+        free = gate.index("te_pa_orgv_c_iw_stand_down = yes")
+        self.assertLess(gate.index("var:te_pa_ce_iw_rebels ?= { is_country_alive = yes }"), free)
+        self.assertLess(free, gate.index("te_pa_org_uprising_lost = yes"))
+        self.assertIn("var:decol_iw_metropole ?= scope:te_pa_home",
+                      body("common/scripted_triggers/te_pa_ce_triggers.txt", "te_pa_ce_iw_fighting"))
+        down = body(OC, "te_pa_orgv_c_iw_stand_down")
+        for test in ("te_pa_org_stage_set = { TO = 1 WHY = 4 }", "te_pa_org_h_zero = { H = arm }",
+                     "name = te_pa_griev value = 0", "VERB = 448", "remove_variable = te_pa_org_cw"):
+            self.assertIn(test, down)
+        lost = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_uprising_lost")
+        self.assertIn("VERB = 447", lost)
+        self.assertIn("VERB = 367", lost)
+
+    def test_the_wing_modifier(self):
+        war = "common/scripted_effects/decolonization_war_effects.txt"
+        refresh = body(war, "decol_iw_refresh_fighters")
+        self.assertIn("multiplier = te_pa_ce_iw_wing_mult", refresh)
+        self.assertIn("te_pa_on = yes", refresh)
+        clear = body(war, "decol_iw_clear_slot")
+        self.assertIn("remove_modifier = te_pa_ce_iw_wing_modifier", clear)
+        self.assertIn("remove_variable = te_pa_ce_iw_wing", clear)
+        self.assertIn("max = te_pa_ce_iw_wing_cap", body("common/script_values/te_pa_ce_values.txt",
+                                                           "te_pa_ce_iw_wing_mult"))
+        mod = body("common/static_modifiers/extra_modifiers.txt", "te_pa_ce_iw_wing_modifier")
+        self.assertIn("unit_offense_mult = 0.05", mod)
+        keys = loc()
+        for k in ("te_pa_ce_iw_wing_modifier", "te_pa_ce_iw_wing_modifier_desc", "te_pa_ledger_verb_446",
+                  "te_pa_ledger_verb_447", "te_pa_ledger_verb_448"):
+            self.assertIn(k, keys)
+        self.assertIn("declaration of independence more likely", keys["colonial_independence_orgs_tt"])
 
 
 if __name__ == "__main__":

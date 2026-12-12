@@ -52,6 +52,38 @@ te_crim_pv_mus_unions = 10
 te_crim_pv_dna_conn = 3
 te_crim_pv_dna_ex = 5
 
+# Step 4b, its liabilities. Special Task Force: its Exposure this much higher; its authority upkeep, less under
+# Intrusive Surveillance and more under Strong Privacy Rights (te_pa_pv_stf_auth_value)
+te_crim_lb_stf_ex = 15
+te_crim_lb_stf_auth = 50
+te_crim_lb_stf_auth_intrusive = 25
+te_crim_lb_stf_auth_strong = 75
+# Asset Forfeiture: its income this share of itself, Money Laundering's Connections this share
+te_crim_lb_afo_inc = 0.75
+te_crim_lb_afo_launder = 0.5
+# Witness Protection: Prosecute's share this many times itself (and no Intimidate)
+te_crim_lb_wit_pros = 1.25
+# Militarized Crackdown: its Enforcers' ceiling this much lower, its Heat's target this much higher (the turmoil in its
+# states is the modifier te_crim_lb_mcr's)
+te_crim_lb_mcr_cen = 25
+te_crim_lb_mcr_heat = 10
+# the turmoil, in percent, as te_crim_lb_mcr states it (state_turmoil_effects_mult = 0.1)
+te_crim_lb_mcr_turmoil = 10
+# Anti-Money-Laundering Mandate: its Pipeline's ceiling this much lower, its income this share (and Money Laundering
+# earns no Connections)
+te_crim_lb_aml_cpl = 10
+te_crim_lb_aml_inc = 0.85
+# Customs Inspection Regime: its Pipeline's ceiling this much lower (the ports in its coastal states are the modifier
+# te_crim_lb_cus's)
+te_crim_lb_cus_cpl = 25
+# the ports' throughput, in percent, as te_crim_lb_cus states it (building_port_throughput_add = -0.1)
+te_crim_lb_cus_ports = 10
+# Conspiracy Statute: the share of Prosecute's shield (Bought Officials, Connections) that still holds
+te_crim_lb_csp_shield = 0.5
+# Anti-Corruption Commission: its Bought Officials' ceiling this much lower, its Exposure this much higher
+te_crim_lb_acc_cbo = 20
+te_crim_lb_acc_ex = 5
+
 # The chance a year (percent) that each covert privilege comes to light, by the Right to Information law: State Secrets,
 # Informal Secrecy (or none), Freedom of Information, Open Government
 te_crim_pv_ex_secrets = 2
@@ -63,6 +95,21 @@ te_crim_pv_ex_open = 10
 # an organization of its country holds an armed wing; once in this many years at most
 te_crim_ai_pv_heat = 60
 te_crim_ai_pv_years = 10
+
+# Step 4c. The stall: with this many Bought Officials or more it stalls a reform that hurts it (te_crim_reform_hurts)
+# with one enactment setback, spending this many of them, at most once in this many months (an Entitled network's
+# second number)
+te_crim_stall_cbo = 15
+te_crim_stall_cost = 5
+te_crim_stall_months = 12
+te_crim_stall_months_ent = 6
+# Entitled's demand: once in this many years an Entitled network holding an Informal Truce asks that it be made
+# permanent; refused, its Grievance rises by this much and our Favor with it falls by this much; an AI government
+# concedes at this Heat or more
+te_crim_ent_ask_years = 10
+te_crim_ent_refuse_griev = 2
+te_crim_ent_refuse_favor = 20
+te_crim_ent_ai_heat = 60
 
 # ---------------------------------------------------------------------------
 # What they do
@@ -76,6 +123,8 @@ te_crim_ht_pv_value = {
 	if = { limit = { has_variable = te_pa_pv_vic } subtract = te_crim_pv_vic_heat }
 	if = { limit = { has_variable = te_pa_pv_len } subtract = te_crim_pv_len_heat }
 	if = { limit = { has_variable = te_pa_pv_mus } add = te_crim_pv_mus_heat }
+	# step 4b: a Militarized Crackdown raises it
+	if = { limit = { has_variable = te_pa_pv_mcr } add = te_crim_lb_mcr_heat }
 }
 # Exposure's privilege term (te_crim_ex_pv): Leniency raises it, an Informant Network and a Deniable Asset lower it
 te_crim_ex_pv_value = {
@@ -83,6 +132,9 @@ te_crim_ex_pv_value = {
 	if = { limit = { has_variable = te_pa_pv_len } add = te_crim_pv_len_ex }
 	if = { limit = { has_variable = te_pa_pv_inf } subtract = te_crim_pv_inf_ex }
 	if = { limit = { has_variable = te_pa_pv_dna } subtract = te_crim_pv_dna_ex }
+	# step 4b: a Special Task Force and an Anti-Corruption Commission raise it
+	if = { limit = { has_variable = te_pa_pv_stf } add = te_crim_lb_stf_ex }
+	if = { limit = { has_variable = te_pa_pv_acc } add = te_crim_lb_acc_ex }
 }
 # The holdings' privilege terms (te_pa_ct_<h>_pv, beside their other ceiling terms)
 te_pa_ct_crk_pv_value = {
@@ -92,16 +144,42 @@ te_pa_ct_crk_pv_value = {
 te_pa_ct_cpl_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_cor } add = te_crim_pv_cor_cpl }
+	if = { limit = { has_variable = te_pa_pv_aml } subtract = te_crim_lb_aml_cpl }
+	if = { limit = { has_variable = te_pa_pv_cus } subtract = te_crim_lb_cus_cpl }
+}
+# step 4b: the Enforcers' term, a Militarized Crackdown's
+te_pa_ct_cen_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_mcr } subtract = te_crim_lb_mcr_cen }
 }
 te_pa_ct_cbo_pv_value = {
 	value = 0
 	if = { limit = { has_variable = te_pa_pv_mch } add = te_crim_pv_mch_cbo }
+	if = { limit = { has_variable = te_pa_pv_acc } subtract = te_crim_lb_acc_cbo }
 }
 # Its income's factor (te_crim_income_year): Vice Districts take part of it, Hired Muscle adds to it
 te_crim_pv_inc_factor = {
 	value = 1
 	if = { limit = { has_variable = te_pa_pv_vic } multiply = te_crim_pv_vic_inc }
 	if = { limit = { has_variable = te_pa_pv_mus } multiply = te_crim_pv_mus_inc }
+	# step 4b: Asset Forfeiture and an Anti-Money-Laundering Mandate take part of it
+	if = { limit = { has_variable = te_pa_pv_afo } multiply = te_crim_lb_afo_inc }
+	if = { limit = { has_variable = te_pa_pv_aml } multiply = te_crim_lb_aml_inc }
+}
+# Step 4b: the share of Money Laundering's Connections it keeps (Asset Forfeiture halves it, the Mandate stops it)
+te_crim_lb_launder_f = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_afo } multiply = te_crim_lb_afo_launder }
+	if = { limit = { has_variable = te_pa_pv_aml } value = 0 }
+}
+# Step 4b: Prosecute's factor (Witness Protection) and the share of its shield that holds (a Conspiracy Statute)
+te_crim_lb_pros_f = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_wit } multiply = te_crim_lb_wit_pros }
+}
+te_crim_lb_shield_f = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_csp } value = te_crim_lb_csp_shield }
 }
 # Standing after Leniency's year (te_crim_pv_turn)
 te_crim_pv_len_stand_after = {
@@ -216,3 +294,41 @@ te_crim_pvai_age = {
 		subtract = var:te_pa_crim_pvai_m
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 4c: the stall and Entitled's demand
+# ---------------------------------------------------------------------------
+
+# months since it last stalled a reform (te_crim_stall_m); a long time when it never has
+te_crim_stall_age = {
+	value = 999
+	if = {
+		limit = { has_variable = te_crim_stall_m }
+		value = te_history_month_index
+		subtract = var:te_crim_stall_m
+	}
+}
+# how long it waits between stalls: half as long once Entitled
+te_crim_stall_wait = {
+	value = te_crim_stall_months
+	if = {
+		limit = { te_crim_entitled = yes }
+		value = te_crim_stall_months_ent
+	}
+}
+# its Bought Officials after a stall
+te_crim_cbo_after_stall = {
+	value = te_pa_v_cbo
+	subtract = te_crim_stall_cost
+	min = 0
+}
+# months since its last demand (te_pa_crim_ent_m)
+te_crim_ent_age = {
+	value = 999
+	if = {
+		limit = { has_variable = te_pa_crim_ent_m }
+		value = te_history_month_index
+		subtract = var:te_pa_crim_ent_m
+	}
+}
+te_crim_ent_ask_months = { value = te_crim_ent_ask_years multiply = 12 }

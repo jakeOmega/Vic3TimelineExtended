@@ -12,6 +12,9 @@
 #            the network gains Connections, and the administration rots).
 # te_crim.3  A Judge Killed: the network has assassinated a judge (te_crim_assassinate, 883). Reopen the case under
 #            guard (a new Task Force and its guard's authority) or let it rest (legitimacy).
+# te_crim.4  A Truce for Good (step 4c): an Entitled network holding an Informal Truce demands it be made permanent
+#            (te_crim_ent_check, 927). Concede (the Truce can no longer be revoked; a raid breaks it) or refuse (its
+#            Grievance, our Favor with it). The country holds one demand at a time (te_crim_ent_ask).
 
 te_crim.1 = {
 	type = country_event
@@ -169,6 +172,50 @@ te_crim.3 = {
 		name = te_crim.3.b
 		default_option = yes
 		add_modifier = { name = te_crim_courts_cowed months = 60 }
+		ai_chance = { base = 1 }
+	}
+}
+
+te_crim.4 = {
+	type = country_event
+	placement = root
+
+	title = te_crim.4.t
+	desc = te_crim.4.d
+	flavor = te_crim.4.f
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_pa_on = yes
+		var:te_crim_ent_ask ?= { te_crim_is_net = yes }
+	}
+
+	immediate = {
+		save_scope_as = te_pa_home
+		var:te_crim_ent_ask = { save_scope_as = te_crim_ev_net }
+	}
+
+	after = {
+		te_pa_drop = { VAR = te_crim_ent_ask }
+	}
+
+	option = { # Make the truce permanent
+		name = te_crim.4.a
+		scope:te_crim_ev_net = { te_crim_ent_concede = yes }
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Refuse
+		name = te_crim.4.b
+		default_option = yes
+		scope:te_crim_ev_net = { te_crim_ent_refuse = yes }
 		ai_chance = { base = 1 }
 	}
 }

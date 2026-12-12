@@ -410,6 +410,8 @@ NOT_ON_COUNTRY = {
     "te_rb_dir_dev_states": "states", "te_rb_dir_com_states": "states", "te_rb_dir_gar_states": "states",
     # Criminal Networks (step 2): its rackets, turf war and smuggling on the states it works (te_crim_state_pulse)
     "te_crim_racket": "states", "te_crim_turf": "states", "te_crim_smuggling": "states",
+    # step 4b: a Militarized Crackdown's turmoil and a Customs Inspection Regime's slower ports on the states it works
+    "te_crim_lb_mcr": "states", "te_crim_lb_cus": "states",
     "te_pa_pv_patron": "interest groups",
     "te_pa_pv_rsv_clout": "interest groups",
     "te_pa_pv_seat_calm": "political movements",

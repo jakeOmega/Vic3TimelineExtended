@@ -136,3 +136,47 @@ te_pa_ce_invest_fade_level = {
 	multiply = 100
 	divide = colonial_programme_max_level
 }
+
+# Colonial step 3a, the neocolonial exit (te_pa_ce_exit): the strength a holding kept as a concession starts at, where
+# a concession opened abroad starts at te_pa_cn_start (10). The property was the firm's already, so it starts at
+# three times that, below the ceiling a basis gives (40, plus the investment treaty's term under Neocolonialism).
+te_pa_ce_exit_str = 30
+
+# Colonial step 3b. The Declaration of Independence pool (decolonization_events.70, extra_on_actions.txt): each Armed
+# independence organization (te_pa_ce_ind_armed, counted at the quarter) adds te_pa_ce_iw_pool_each to the option's
+# weight of 20 (40 below bar 20), at most te_pa_ce_iw_pool_cap: two Armed organizations double the chance of a
+# declaration at the bar's mid range. Country scope.
+te_pa_ce_iw_pool_each = 10
+te_pa_ce_iw_pool_cap = 20
+te_pa_ce_iw_pool_add = {
+	value = 0
+	if = {
+		limit = {
+			te_pa_on = yes
+			has_variable = te_pa_ce_ind_armed
+		}
+		add = var:te_pa_ce_ind_armed
+		multiply = te_pa_ce_iw_pool_each
+		max = te_pa_ce_iw_pool_cap
+	}
+}
+# Which colony rises first (decol_iw_rise_order: its severely unaccepted share × 1,000): one in the homeland of an
+# Armed independence organization (te_pa_ce_armed_home, its quarter's mark) counts as 30 points more of that share.
+te_pa_ce_iw_rise_add = 300
+# Political movement scope: what an organization brings to its people's war, 0.5 plus half its armed wing's strength
+# over 100 (0.5 to 1). The rebels' te_pa_ce_iw_wing_modifier takes the sum, at most te_pa_ce_iw_wing_cap.
+te_pa_ce_iw_wing_part = {
+	value = te_pa_v_arm
+	divide = 200
+	add = 0.5
+}
+te_pa_ce_iw_wing_cap = 2
+# Country scope, the rebels: the modifier's multiplier.
+te_pa_ce_iw_wing_mult = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_ce_iw_wing }
+		value = var:te_pa_ce_iw_wing
+	}
+	max = te_pa_ce_iw_wing_cap
+}

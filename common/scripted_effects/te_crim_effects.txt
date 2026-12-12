@@ -507,6 +507,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_opp TO = te_pa_r_ct_crk_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_enf TO = te_pa_r_ct_crk_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_pv TO = te_pa_r_ct_crk_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_bloc TO = te_pa_r_ct_crk_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl TO = te_pa_r_cpl }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_ceil TO = te_pa_r_cpl_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_dy TO = te_pa_r_cpl_dy }
@@ -515,6 +516,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_opp TO = te_pa_r_ct_cpl_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_enf TO = te_pa_r_ct_cpl_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_pv TO = te_pa_r_ct_cpl_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_bloc TO = te_pa_r_ct_cpl_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen TO = te_pa_r_cen }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_ceil TO = te_pa_r_cen_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_dy TO = te_pa_r_cen_dy }
@@ -522,6 +524,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_base TO = te_pa_r_ct_cen_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_stage TO = te_pa_r_ct_cen_stage }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_enf TO = te_pa_r_ct_cen_enf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_pv TO = te_pa_r_ct_cen_pv }
 	if = {
 		limit = { scope:te_pa_sync_firm = { var:te_crim_cbo_known ?= 1 } }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo TO = te_pa_r_cbo }
@@ -532,6 +535,7 @@ te_crim_ca_row_copy = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_law TO = te_pa_r_ct_cbo_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_enf TO = te_pa_r_ct_cbo_enf }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_pv TO = te_pa_r_ct_cbo_pv }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_bloc TO = te_pa_r_ct_cbo_bloc }
 	}
 	else = {
 		te_pa_drop = { VAR = te_pa_r_cbo }
@@ -542,6 +546,7 @@ te_crim_ca_row_copy = {
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_law }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_enf }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_pv }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_bloc }
 	}
 	# step 3a: Exposure and its terms, the search, the Task Force and the actions' waits and strength
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex TO = te_pa_r_crim_ex }
@@ -553,6 +558,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_cbo TO = te_pa_r_crim_ex_cbo }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_conn TO = te_pa_r_crim_ex_conn }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_pv TO = te_pa_r_crim_ex_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_bloc TO = te_pa_r_crim_ex_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_prog TO = te_pa_r_crim_ex_prog }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_cbo_known TO = te_pa_r_crim_cbo_known }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_tf_lf TO = te_pa_r_crim_tf_left }
@@ -649,6 +655,8 @@ te_crim_turn = {
 	te_crim_aim_pick = yes
 	# step 4a: its privileges' year (Leniency's Standing, a Deniable Asset's Connections) and the covert rolls
 	te_crim_pv_turn = yes
+	# step 4c: Entitled's demand
+	te_crim_ent_check = yes
 	te_crim_verb = yes
 	te_crim_declared = yes
 }
@@ -758,6 +766,8 @@ te_crim_aim_try = {
 # Container actor scope, a network, te_pa_ca_quarter_one's mark (scope:te_pa_home its country), after its income: its
 # holdings' steps, then its buying as a bloc's (the reserve, its aim's holding first, each holding's trend).
 te_crim_quarter = {
+	# step 5: the regional blocs it works in, before the ceilings read them
+	te_crim_bloc_read = yes
 	te_pa_strength_quarter_start = yes
 	te_crim_h_quarter = { H = crk FLOOR = te_crim_h_floor }
 	te_crim_h_quarter = { H = cpl FLOOR = te_crim_h_seed }
@@ -771,6 +781,12 @@ te_crim_quarter = {
 	te_pa_strength_trend = { H = cbo }
 	te_crim_tf_check = yes
 	te_crim_ai_quarter = yes
+	# step 4c: a reform that hurts it, stalled through its Bought Officials (here, as a cartel firm's is from its
+	# quarter, since a law can start and end between two turns)
+	if = {
+		limit = { te_crim_can_stall = yes }
+		te_crim_stall = yes
+	}
 	te_crim_act_stage = yes
 }
 
@@ -830,23 +846,27 @@ te_pa_ct_terms_crk = {
 	te_pa_ct_do_$DO$ = { H = crk T = opp }
 	te_pa_ct_do_$DO$ = { H = crk T = enf }
 	te_pa_ct_do_$DO$ = { H = crk T = pv }
+	te_pa_ct_do_$DO$ = { H = crk T = bloc }
 }
 te_pa_ct_terms_cpl = {
 	te_pa_ct_do_$DO$ = { H = cpl T = base }
 	te_pa_ct_do_$DO$ = { H = cpl T = opp }
 	te_pa_ct_do_$DO$ = { H = cpl T = enf }
 	te_pa_ct_do_$DO$ = { H = cpl T = pv }
+	te_pa_ct_do_$DO$ = { H = cpl T = bloc }
 }
 te_pa_ct_terms_cen = {
 	te_pa_ct_do_$DO$ = { H = cen T = base }
 	te_pa_ct_do_$DO$ = { H = cen T = stage }
 	te_pa_ct_do_$DO$ = { H = cen T = enf }
+	te_pa_ct_do_$DO$ = { H = cen T = pv }
 }
 te_pa_ct_terms_cbo = {
 	te_pa_ct_do_$DO$ = { H = cbo T = base }
 	te_pa_ct_do_$DO$ = { H = cbo T = law }
 	te_pa_ct_do_$DO$ = { H = cbo T = enf }
 	te_pa_ct_do_$DO$ = { H = cbo T = pv }
+	te_pa_ct_do_$DO$ = { H = cbo T = bloc }
 }
 
 # ---------------------------------------------------------------------------
@@ -862,6 +882,8 @@ te_crim_state_pulse = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_racket }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_turf }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_smuggling }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_lb_mcr }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_lb_cus }
 	te_pa_drop = { VAR = te_crim_rk_m }
 	te_pa_drop = { VAR = te_crim_tx_m }
 	te_pa_drop = { VAR = te_crim_tf_m }
@@ -902,6 +924,19 @@ te_crim_state_pulse = {
 			limit = { var:te_crim_pl_m > te_crim_mod_min }
 			add_modifier = { name = te_crim_smuggling multiplier = var:te_crim_pl_m }
 		}
+		# step 4b: a Militarized Crackdown's turmoil in each state it works, a Customs Inspection Regime's slower ports in
+		# each coastal one
+		if = {
+			limit = { owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mcr } } }
+			add_modifier = { name = te_crim_lb_mcr }
+		}
+		if = {
+			limit = {
+				is_coastal = yes
+				owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_cus } }
+			}
+			add_modifier = { name = te_crim_lb_cus }
+		}
 	}
 }
 
@@ -929,6 +964,7 @@ te_crim_teardown = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
 	te_pa_drop = { VAR = te_crim_mch_m }
+	te_pa_drop = { VAR = te_crim_ent_ask }
 }
 
 # ---------------------------------------------------------------------------
@@ -950,6 +986,7 @@ te_crim_exposure_write = {
 	set_variable = { name = te_crim_ex_cbo value = te_crim_ex_cbo_value }
 	set_variable = { name = te_crim_ex_conn value = te_crim_ex_conn_value }
 	set_variable = { name = te_crim_ex_pv value = te_crim_ex_pv_value }
+	set_variable = { name = te_crim_ex_bloc value = te_crim_ex_bloc_value }
 	set_variable = { name = te_crim_ex value = te_crim_exposure_value }
 	if = {
 		limit = { te_pa_v_cbo > 0 }
@@ -1030,6 +1067,14 @@ te_crim_sa_pros = {
 	te_crim_cut_h = { H = crk }
 	te_crim_cut_h = { H = cpl }
 	te_crim_cut_h = { H = cen }
+	# step 4b: under a Conspiracy Statute it takes its known Bought Officials too
+	if = {
+		limit = {
+			has_variable = te_pa_pv_csp
+			var:te_crim_cbo_known ?= 1
+		}
+		te_crim_cut_h = { H = cbo }
+	}
 	if = {
 		limit = {
 			scope:te_pa_home = {
@@ -1096,6 +1141,13 @@ te_crim_sa_raid = {
 	change_variable = { name = te_pa_griev add = te_crim_raid_griev }
 	set_variable = { name = te_crim_raid_m value = te_history_month_index }
 	te_pa_ledger_firm = { VERB = 875 }
+	# step 4c: a raid breaks a permanent truce (930), the Truce with it (892)
+	if = {
+		limit = { has_variable = te_crim_trc_perm }
+		remove_variable = te_crim_trc_perm
+		te_pa_ledger_firm = { VERB = 930 }
+		te_crim_pv_end = { ID = trc VAR = te_pa_pv_trc VERB = 892 }
+	}
 	scope:te_pa_home = { add_modifier = { name = te_crim_raid months = 6 } }
 	te_crim_act_stage = yes
 	te_pa_row_sync = yes
@@ -1430,6 +1482,11 @@ te_crim_pv_lapse_all = {
 # Network scope, at its turn (scope:te_pa_home its country): Leniency costs it Standing, a Deniable Asset brings it
 # Connections; then each covert privilege rolls for exposure.
 te_crim_pv_turn = {
+	# step 4b: Burden's Grievance (§ 5.3), as a bloc's turn adds it (te_rb_lb_turn)
+	if = {
+		limit = { te_pa_pv_burden_griev_value > 0 }
+		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
+	}
 	if = {
 		limit = { has_variable = te_pa_pv_len }
 		te_pa_stand_set = { TO = te_crim_pv_len_stand_after }
@@ -1504,4 +1561,229 @@ te_crim_resume = {
 	te_pa_month_shift = { VAR = te_crim_purge_m }
 	te_pa_month_shift = { VAR = te_crim_intim_m }
 	te_pa_month_shift = { VAR = te_crim_assn_m }
+	te_pa_month_shift = { VAR = te_crim_stall_m }
+}
+
+# ---------------------------------------------------------------------------
+# Step 4b: its liabilities (private_actors_config.PV_GRANTS kind "crim", side "liability"), imposed only
+# ---------------------------------------------------------------------------
+# A liability held is its variable on the network, the month it was imposed (te_pa_pv_<id>, in CA_MONTH_STAMPS). Its
+# weight goes on Burden, whose Grievance comes at the network's turn (te_crim_pv_turn). What each does is read where it
+# acts (te_crim_pv_values.txt): Exposure, Heat, a holding's ceiling, income, Money Laundering, Prosecute, Intimidate, and
+# its states (te_crim_state_pulse). Ledger: 910 + i imposed, 918 + i lifted, i by stf, afo, wit, mcr, aml, cus, csp, acc.
+
+# Country scope (scope:te_pa_row the network's row; a scripted GUI's click): impose liability ID (its variable VAR, its
+# line VERB): its Grievance +1 and Favor's hostile action, as a bloc's (te_rb_lb_cmd_impose).
+te_crim_lb_cmd_impose = {
+	te_crim_act_save = yes
+	scope:te_crim_act = {
+		custom_tooltip = {
+			text = te_crim_lb_$ID$_set_tt
+			te_crim_lb_set = { VAR = $VAR$ VERB = $VERB$ }
+		}
+		custom_tooltip = {
+			text = te_pa_pv_coerce_griev_tt
+			te_pa_pv_griev_add = { BY = 1 }
+		}
+		custom_tooltip = {
+			text = te_crim_lb_coerce_fv_tt
+			te_pa_favor_set = { BY = te_pa_fv_by_hostile WHY = lost }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Network scope: a liability imposed. Its stamp this month, its line, its row.
+te_crim_lb_set = {
+	set_variable = { name = $VAR$ value = te_history_month_index }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_row_sync = yes
+}
+
+# Country scope (scope:te_pa_row the network's row): lift liability ID, at no cost (§ 5.5).
+te_crim_lb_cmd_lift = {
+	te_crim_act_save = yes
+	scope:te_crim_act = {
+		te_crim_pv_end = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# ---------------------------------------------------------------------------
+# Step 4c: the stall and Entitled's demand
+# ---------------------------------------------------------------------------
+# Against reforms that hurt it (te_crim_reform_hurts) a network uses the firms' stall (te_pa_do_stall): it spends
+# te_crim_stall_cost of its Bought Officials for one enactment setback, at most once in te_crim_stall_months (half that
+# once Entitled), and the country's te_pa_stall_law/_month keep a law to one setback a year from firms and network
+# together. Its line (926) names the law, and the state sees it only once its Bought Officials are known.
+# An Entitled network (te_crim_entitled) holding an Informal Truce demands, once in te_crim_ent_ask_years, that the Truce
+# be made permanent (927; stamp te_pa_crim_ent_m): a player's government answers te_crim.4, an AI's concedes at Heat
+# te_crim_ent_ai_heat or more. Conceded (928): te_crim_trc_perm, and the Truce cannot be revoked; a raid breaks it
+# (930). Refused (929): Grievance +te_crim_ent_refuse_griev, Favor -te_crim_ent_refuse_favor.
+# Ledger: 926 stalls <law>, 927 demands a permanent truce, 928 wins it, 929 is refused it, 930 a raid breaks it.
+
+# Network scope (scope:te_pa_home its country): the stall.
+te_crim_stall = {
+	set_variable = { name = te_pa_cbo value = te_crim_cbo_after_stall }
+	set_variable = { name = te_crim_stall_m value = te_history_month_index }
+	scope:te_pa_home = {
+		set_variable = { name = te_pa_stall_law value = te_pa_gen_enacting_law_index }
+		set_variable = { name = te_pa_stall_law_month value = te_history_month_index }
+		add_enactment_setback = 1
+	}
+	save_scope_as = te_pa_l_actor
+	if = {
+		limit = { var:te_crim_cbo_known ?= 1 }
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 926 KNOWN = 1 } }
+	}
+	else = {
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 926 KNOWN = 0 } }
+	}
+	if = {
+		limit = { exists = scope:te_pa_l_new }
+		scope:te_pa_l_new = {
+			set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_stall_law }
+		}
+	}
+}
+
+# Network scope (scope:te_pa_home its country), its turn. A player's country holds one demand at a time
+# (te_crim_ent_ask); with one waiting the network asks at a later turn.
+te_crim_ent_check = {
+	if = {
+		limit = {
+			te_crim_ent_asks = yes
+			OR = {
+				scope:te_pa_home = { is_ai = yes }
+				scope:te_pa_home = { NOT = { has_variable = te_crim_ent_ask } }
+			}
+		}
+		set_variable = { name = te_pa_crim_ent_m value = te_history_month_index }
+		te_pa_ledger_firm = { VERB = 927 }
+		if = {
+			limit = { scope:te_pa_home = { is_ai = yes } }
+			if = {
+				limit = { te_crim_v_heat >= te_crim_ent_ai_heat }
+				te_crim_ent_concede = yes
+			}
+			else = {
+				te_crim_ent_refuse = yes
+			}
+		}
+		else = {
+			save_scope_as = te_crim_ent_net
+			scope:te_pa_home = {
+				set_variable = { name = te_crim_ent_ask value = scope:te_crim_ent_net }
+				trigger_event = { id = te_crim.4 }
+			}
+		}
+	}
+}
+
+# Network scope: its demand conceded. The Truce is made permanent (928).
+te_crim_ent_concede = {
+	custom_tooltip = {
+		text = te_crim_ent_concede_tt
+		set_variable = { name = te_crim_trc_perm value = 1 }
+	}
+	te_pa_ledger_firm = { VERB = 928 }
+	te_pa_row_sync = yes
+}
+
+# Network scope: its demand refused. Its Grievance and our Favor with it (929).
+te_crim_ent_refuse = {
+	custom_tooltip = {
+		text = te_crim_ent_refuse_tt
+		te_pa_pv_griev_add = { BY = te_crim_ent_refuse_griev }
+		te_pa_favor_set = { BY = te_pa_fv_by_crim_ent_refuse WHY = lost }
+	}
+	te_pa_ledger_firm = { VERB = 929 }
+	te_pa_row_sync = yes
+}
+
+# ---------------------------------------------------------------------------
+# Step 5: the regional blocs (spec § 4.4; te_crim_hold_values.txt § Step 5)
+# ---------------------------------------------------------------------------
+# Each quarter the network reads, over the states it works (te_crim_in), the share under a bloc's Non-Compliance
+# (te_rb_mr, "wet"), in a bloc holding Local Police Control (te_pa_pv_lpc), in a hostile bloc (Standing under
+# te_crim_bl_shield_stand, or in Non-Compliance: te_rb_mr_on) and in an allied one (Standing te_crim_bl_ally_stand or
+# more, cooperating at te_rb_coop_giveback). A state in a bloc that is both counts as hostile only. The shares are
+# te_crim_bl_wet, _lpc, _shield and _ally on the network; the ceilings, Exposure and the Raid read them.
+
+# Network scope (scope:te_pa_home its country), its quarter.
+te_crim_bloc_read = {
+	set_local_variable = { name = te_crim_bl_n_wet value = 0 }
+	set_local_variable = { name = te_crim_bl_n_lpc value = 0 }
+	set_local_variable = { name = te_crim_bl_n_shield value = 0 }
+	set_local_variable = { name = te_crim_bl_n_ally value = 0 }
+	scope:te_pa_home = {
+		every_scope_state = {
+			limit = {
+				has_variable = te_crim_in
+				var:te_rb_mr ?= 1
+			}
+			change_local_variable = { name = te_crim_bl_n_wet add = 1 }
+		}
+		te_rb_each = { DO = te_crim_bloc_one }
+	}
+	te_crim_bl_set = { V = wet }
+	te_crim_bl_set = { V = lpc }
+	te_crim_bl_set = { V = shield }
+	te_crim_bl_set = { V = ally }
+}
+
+# Country scope (scope:te_pa_home), bloc slot N: its states the network works, counted by what the bloc is.
+te_crim_bloc_one = {
+	var:te_rb_b$N$ = {
+		if = {
+			limit = { has_variable = te_pa_pv_lpc }
+			every_in_list = {
+				variable = te_rb_states
+				limit = { has_variable = te_crim_in }
+				change_local_variable = { name = te_crim_bl_n_lpc add = 1 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					te_pa_v_stand < te_crim_bl_shield_stand
+					te_rb_mr_on = yes
+				}
+			}
+			every_in_list = {
+				variable = te_rb_states
+				limit = { has_variable = te_crim_in }
+				change_local_variable = { name = te_crim_bl_n_shield add = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				te_pa_v_stand >= te_crim_bl_ally_stand
+				has_variable = te_rb_coop
+				var:te_rb_coop >= te_rb_coop_giveback
+			}
+			every_in_list = {
+				variable = te_rb_states
+				limit = { has_variable = te_crim_in }
+				change_local_variable = { name = te_crim_bl_n_ally add = 1 }
+			}
+		}
+	}
+}
+
+# Network scope: share V (te_crim_bl_V) from its count over the states it works, 0 to 1.
+te_crim_bl_set = {
+	set_variable = { name = te_crim_bl_$V$ value = local_var:te_crim_bl_n_$V$ }
+	if = {
+		limit = { var:te_crim_states_n ?= 0 }
+		set_variable = { name = te_crim_bl_$V$ value = 0 }
+	}
+	else_if = {
+		limit = { has_variable = te_crim_states_n }
+		change_variable = { name = te_crim_bl_$V$ divide = var:te_crim_states_n }
+		clamp_variable = { name = te_crim_bl_$V$ min = 0 max = 1 }
+	}
+	else = {
+		set_variable = { name = te_crim_bl_$V$ value = 0 }
+	}
 }

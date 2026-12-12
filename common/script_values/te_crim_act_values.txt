@@ -117,6 +117,8 @@ te_crim_exposure_value = {
 	add = te_crim_ex_conn_value
 	# step 4a: its privileges (te_crim_pv_values.txt)
 	add = te_crim_ex_pv_value
+	# step 5: the regional blocs it works in (te_crim_hold_values.txt)
+	add = te_crim_ex_bloc_value
 	min = 0
 	max = 100
 }
@@ -250,12 +252,14 @@ te_crim_pros_share = {
 	else = {
 		multiply = 0.5
 	}
+	# step 4b: a Conspiracy Statute halves the shield (te_crim_lb_shield_f), Witness Protection raises the share
 	multiply = {
 		value = 1
-		subtract = { value = te_pa_v_cbo divide = te_crim_pros_cbo_div }
-		subtract = { value = te_pa_v_conn divide = te_crim_pros_conn_div }
+		subtract = { value = te_pa_v_cbo divide = te_crim_pros_cbo_div multiply = te_crim_lb_shield_f }
+		subtract = { value = te_pa_v_conn divide = te_crim_pros_conn_div multiply = te_crim_lb_shield_f }
 		min = 0
 	}
+	multiply = te_crim_lb_pros_f
 	min = te_crim_pros_min
 	max = 0.9
 }
@@ -274,6 +278,8 @@ te_crim_raid_share = {
 		limit = { parent ?= { has_law = law_type:law_militarized_police } }
 		multiply = te_crim_raid_militarized
 	}
+	# step 5: allied blocs' police join the raid
+	multiply = te_crim_raid_bloc_f
 	max = 0.9
 }
 # and of its Enforcers, more under a National Guard

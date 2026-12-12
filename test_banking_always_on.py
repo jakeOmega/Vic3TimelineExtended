@@ -263,6 +263,8 @@ ENTRY_OBJECT_READERS = {
     # it, which since 2026-11-07 is every holder, the cycle started or not
     ("common/scripted_triggers/un_economy_triggers.txt", "un_dev_fund_pays_into_pool"),
     ("common/script_values/te_banking_entry_values.txt", "te_banking_entry_missing_count"),
+    # the points its modifiers hold
+    ("common/script_values/extra_script_values.txt", "banking_points_held"),
     # the self-check names the countries te_banking_entry_missing_count counts
     ("events/te_debug_banking_events.txt", "te_debug_banking.1"),
 }

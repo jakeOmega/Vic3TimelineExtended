@@ -316,6 +316,23 @@ decol_iw_refresh_fighters = {
 			set_variable = { name = decol_iw_arms_weight value = decol_iw_arms_weight_sum }
 		}
 	}
+	# Private Actors, colonial step 3b: the armed wings of the independence organizations fighting beside them
+	# (te_pa_orgv_c_iw_join; te_pa_ce_values.txt). Rule off: none.
+	if = {
+		limit = { has_modifier = te_pa_ce_iw_wing_modifier }
+		remove_modifier = te_pa_ce_iw_wing_modifier
+	}
+	if = {
+		limit = {
+			te_pa_on = yes
+			te_pa_ce_iw_wing_mult > 0
+		}
+		add_modifier = {
+			name = te_pa_ce_iw_wing_modifier
+			months = 2
+			multiplier = te_pa_ce_iw_wing_mult
+		}
+	}
 	if = {
 		limit = { var:decol_iw_arms_weight > 0 }
 		te_set_sqrt = { IN = var:decol_iw_arms_weight OUT = decol_iw_arms_mult }
@@ -802,6 +819,11 @@ decol_iw_clear_slot = {
 			limit = { has_modifier = decol_iw_foreign_arms_modifier }
 			remove_modifier = decol_iw_foreign_arms_modifier
 		}
+		if = {
+			limit = { has_modifier = te_pa_ce_iw_wing_modifier }
+			remove_modifier = te_pa_ce_iw_wing_modifier
+		}
+		remove_variable = te_pa_ce_iw_wing
 		remove_variable = decol_iw_metropole
 		remove_variable = decol_iw_settlers
 		remove_variable = decol_iw_conceded

@@ -3700,6 +3700,10 @@
    "outcome",
    "no longer keeps a concession"
   ],
+  "122": [
+   "outcome",
+   "keeps its property in a freed colony as a concession"
+  ],
   "123": [
    "outcome",
    "contests a state with a firm of another country"
@@ -4379,6 +4383,18 @@
   "445": [
    "routine",
    "leads a tax strike in the capital"
+  ],
+  "446": [
+   "outcome",
+   "joins its people's war of independence"
+  ],
+  "447": [
+   "outcome",
+   "is defeated with its people's war of independence"
+  ],
+  "448": [
+   "outcome",
+   "stands down: its people have won their independence"
   ],
   "450": [
    "routine",
@@ -5391,6 +5407,90 @@
   "909": [
    "outcome",
    "loses its Hired Muscle contract below the Organized stage"
+  ],
+  "910": [
+   "state",
+   "is put under a Special Task Force by its government"
+  ],
+  "911": [
+   "state",
+   "is put under Asset Forfeiture by its government"
+  ],
+  "912": [
+   "state",
+   "is put under Witness Protection by its government"
+  ],
+  "913": [
+   "state",
+   "is put under a Militarized Crackdown by its government"
+  ],
+  "914": [
+   "state",
+   "is put under an Anti-Money-Laundering Mandate by its government"
+  ],
+  "915": [
+   "state",
+   "is put under a Customs Inspection Regime by its government"
+  ],
+  "916": [
+   "state",
+   "is put under a Conspiracy Statute by its government"
+  ],
+  "917": [
+   "state",
+   "is put under an Anti-Corruption Commission by its government"
+  ],
+  "918": [
+   "state",
+   "has a Special Task Force lifted by its government"
+  ],
+  "919": [
+   "state",
+   "has Asset Forfeiture lifted by its government"
+  ],
+  "920": [
+   "state",
+   "has Witness Protection lifted by its government"
+  ],
+  "921": [
+   "state",
+   "has a Militarized Crackdown lifted by its government"
+  ],
+  "922": [
+   "state",
+   "has an Anti-Money-Laundering Mandate lifted by its government"
+  ],
+  "923": [
+   "state",
+   "has a Customs Inspection Regime lifted by its government"
+  ],
+  "924": [
+   "state",
+   "has a Conspiracy Statute lifted by its government"
+  ],
+  "925": [
+   "state",
+   "has an Anti-Corruption Commission lifted by its government"
+  ],
+  "926": [
+   "routine",
+   "stalls a reform through its Bought Officials"
+  ],
+  "927": [
+   "state",
+   "demands its Informal Truce be made permanent"
+  ],
+  "928": [
+   "outcome",
+   "wins a permanent truce"
+  ],
+  "929": [
+   "outcome",
+   "is refused a permanent truce"
+  ],
+  "930": [
+   "state",
+   "has its permanent truce broken by a raid"
   ]
  }
 }

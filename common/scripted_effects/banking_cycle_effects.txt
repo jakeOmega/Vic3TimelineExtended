@@ -1470,6 +1470,13 @@ apply_banking_crash_softening_option_effect = {
 		days = 180
 		is_decaying = yes
 	}
+	# One copy: a same-name add_modifier stacks, and a second crash inside the year, or two
+	# crash events open at once, can be answered the same way. The response starts its year
+	# again instead. Two copies would hold twice the points, and a player's count
+	# (banking_points_held) sees one.
+	hidden_effect = {
+		remove_modifier_if_exists_effect = { MODIFIER = $INTERVENTION$ }
+	}
 	add_modifier = {
 		name = $INTERVENTION$
 		days = 365
@@ -1555,8 +1562,12 @@ banking_crash_check_overdrawn_interventions = {
 		limit = { has_variable = banking_overdraft_wait }
 		remove_variable = banking_overdraft_wait
 	}
+	# banking_points_free: the figure the Budget cell shows a player and the gates ask, the
+	# engine's sum for the AI. On the sum, which trails a press by a day or two, a player who
+	# lifted one tool and bought another just before the pulse could lose the second to an
+	# overdraft already paid off.
 	else_if = {
-		limit = { modifier:country_banking_intervention_max_add < 0 }
+		limit = { banking_points_free < 0 }
 		# --- Family interventions (shed first) ---
 		if = {
 			limit = { has_modifier = banking_crash_intervention_capital_controls }

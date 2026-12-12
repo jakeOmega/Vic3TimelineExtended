@@ -166,7 +166,7 @@ banking_possible_cb_open_market_ops = {
 	modifier:country_can_use_open_market_ops_bool = yes
 	custom_tooltip = {
 		text = BANKING_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 	custom_tooltip = {
 		text = banking_button_locked_by_law_tt
@@ -201,7 +201,7 @@ banking_possible_cb_moral_suasion = {
 	banking_tool_not_pending = { MODIFIER = banking_moral_suasion }
 	custom_tooltip = {
 		text = BANKING_POINTS_1
-		modifier:country_banking_intervention_max_add >= 1
+		banking_points_free >= 1
 	}
 }
 
@@ -211,7 +211,7 @@ banking_possible_cb_countercyclical_buffer = {
 	modifier:country_can_use_countercyclical_buffer_bool = yes
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -220,7 +220,7 @@ banking_possible_cb_raise_margin_requirements = {
 	banking_tool_not_pending = { MODIFIER = banking_raise_margin_requirements }
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -230,7 +230,7 @@ banking_possible_cb_expand_deposit_guarantee = {
 	modifier:country_can_use_deposit_guarantee_bool = yes
 	custom_tooltip = {
 		text = BANKING_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 }
 
@@ -252,7 +252,7 @@ banking_possible_cb_directed_credit_infrastructure = {
 	banking_tool_not_pending = { MODIFIER = banking_directed_credit_infrastructure }
 	custom_tooltip = {
 		text = BANKING_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 	custom_tooltip = {
 		text = banking_button_locked_by_law_tt
@@ -269,7 +269,7 @@ banking_possible_cb_directed_credit_heavy_industry = {
 	banking_tool_not_pending = { MODIFIER = banking_directed_credit_heavy_industry }
 	custom_tooltip = {
 		text = BANKING_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 	custom_tooltip = {
 		text = banking_button_locked_by_law_tt
@@ -286,7 +286,7 @@ banking_possible_cb_directed_credit_agriculture = {
 	banking_tool_not_pending = { MODIFIER = banking_directed_credit_agriculture }
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 	custom_tooltip = {
 		text = banking_button_locked_by_law_tt
@@ -303,7 +303,7 @@ banking_possible_cb_directed_credit_armaments = {
 	banking_tool_not_pending = { MODIFIER = banking_directed_credit_armaments }
 	custom_tooltip = {
 		text = BANKING_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 	custom_tooltip = {
 		text = banking_button_locked_by_law_tt
@@ -321,7 +321,7 @@ banking_possible_cb_directed_credit_electrification = {
 	modifier:country_can_use_directed_credit_electrification_bool = yes
 	custom_tooltip = {
 		text = BANKING_POINTS_1
-		modifier:country_banking_intervention_max_add >= 1
+		banking_points_free >= 1
 	}
 	custom_tooltip = {
 		text = banking_button_locked_by_law_tt
@@ -338,7 +338,7 @@ banking_possible_cb_export_credit_facility = {
 	banking_tool_not_pending = { MODIFIER = banking_export_credit_facility }
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 	modifier:country_can_use_export_credit_bool = yes
 	custom_tooltip = {
@@ -352,7 +352,7 @@ banking_possible_cb_capital_controls_outflow = {
 	banking_tool_not_pending = { MODIFIER = banking_capital_controls_out }
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 	custom_tooltip = {
 		text = banking_button_locked_capital_controls_tt
@@ -374,7 +374,7 @@ banking_possible_cb_emergency_liquidity_program = {
 	modifier:country_can_use_emergency_liquidity_bool = yes
 	custom_tooltip = {
 		text = BANKING_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 	# te_banking_cycle_running first: a dormant entry's greyed button reads
 	# this every frame, and banking_cycle_is_recession reads the cycle's
@@ -391,7 +391,7 @@ banking_possible_cb_asset_relief_program = {
 	banking_tool_not_pending = { MODIFIER = banking_asset_relief_program }
 	custom_tooltip = {
 		text = BANKING_POINTS_5
-		modifier:country_banking_intervention_max_add >= 5
+		banking_points_free >= 5
 	}
 	modifier:country_can_use_asset_relief_bool = yes
 	custom_tooltip = {
@@ -409,7 +409,7 @@ banking_possible_cb_reserve_requirements = {
 	banking_tool_not_pending = { MODIFIER = banking_reserve_requirements }
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -421,7 +421,7 @@ banking_possible_cb_bank_holiday = {
 	banking_tool_not_pending = { MODIFIER = banking_bank_holiday }
 	custom_tooltip = {
 		text = BANKING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 	# te_banking_cycle_running first: a dormant entry's greyed button reads
 	# this every frame, and banking_cycle_is_recession reads the cycle's
@@ -454,7 +454,7 @@ banking_possible_cb_bail_in_regime = {
 	modifier:country_can_use_bail_in_bool = yes
 	custom_tooltip = {
 		text = BANKING_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 	custom_tooltip = {
 		text = banking_bail_in_excludes_asset_relief_tt
@@ -467,7 +467,7 @@ banking_possible_ce_plan_revision = {
 	banking_tool_not_pending = { MODIFIER = planning_plan_revision }
 	custom_tooltip = {
 		text = PLANNING_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 }
 
@@ -476,7 +476,7 @@ banking_possible_ce_target_reduction = {
 	banking_tool_not_pending = { MODIFIER = planning_target_reduction }
 	custom_tooltip = {
 		text = PLANNING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -485,7 +485,7 @@ banking_possible_ce_consolidation_order = {
 	banking_tool_not_pending = { MODIFIER = planning_consolidation_order }
 	custom_tooltip = {
 		text = PLANNING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -494,7 +494,7 @@ banking_possible_ce_emergency_allocation = {
 	banking_tool_not_pending = { MODIFIER = planning_emergency_allocation }
 	custom_tooltip = {
 		text = PLANNING_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 }
 
@@ -503,7 +503,7 @@ banking_possible_ce_strategic_stockpile = {
 	banking_tool_not_pending = { MODIFIER = planning_strategic_stockpile }
 	custom_tooltip = {
 		text = PLANNING_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -512,7 +512,7 @@ banking_possible_ce_distribution_upgrade = {
 	banking_tool_not_pending = { MODIFIER = planning_distribution_upgrade }
 	custom_tooltip = {
 		text = PLANNING_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 }
 
@@ -521,7 +521,7 @@ banking_possible_ce_admin_campaign = {
 	banking_tool_not_pending = { MODIFIER = planning_admin_campaign }
 	custom_tooltip = {
 		text = PLANNING_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 }
 
@@ -530,7 +530,7 @@ banking_possible_ce_coordination_protocol = {
 	banking_tool_not_pending = { MODIFIER = planning_coordination_protocol }
 	custom_tooltip = {
 		text = PLANNING_POINTS_1
-		modifier:country_banking_intervention_max_add >= 1
+		banking_points_free >= 1
 	}
 }
 
@@ -552,7 +552,7 @@ banking_possible_cw_dividend_restraint = {
 	banking_tool_not_pending = { MODIFIER = cooperative_dividend_restraint }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -561,7 +561,7 @@ banking_possible_cw_mutual_aid_fund = {
 	banking_tool_not_pending = { MODIFIER = cooperative_mutual_aid }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 }
 
@@ -570,7 +570,7 @@ banking_possible_cw_capital_plan = {
 	banking_tool_not_pending = { MODIFIER = cooperative_capital_plan }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_4
-		modifier:country_banking_intervention_max_add >= 4
+		banking_points_free >= 4
 	}
 }
 
@@ -579,7 +579,7 @@ banking_possible_cw_credit_expansion = {
 	banking_tool_not_pending = { MODIFIER = cooperative_credit_expansion }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 }
 
@@ -588,7 +588,7 @@ banking_possible_cw_council_directive = {
 	banking_tool_not_pending = { MODIFIER = cooperative_council_directive }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_1
-		modifier:country_banking_intervention_max_add >= 1
+		banking_points_free >= 1
 	}
 }
 
@@ -597,7 +597,7 @@ banking_possible_cw_consumption_ceiling = {
 	banking_tool_not_pending = { MODIFIER = cooperative_consumption_ceiling }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_2
-		modifier:country_banking_intervention_max_add >= 2
+		banking_points_free >= 2
 	}
 }
 
@@ -606,7 +606,7 @@ banking_possible_cw_solidarity_campaign = {
 	banking_tool_not_pending = { MODIFIER = cooperative_solidarity_campaign }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_1
-		modifier:country_banking_intervention_max_add >= 1
+		banking_points_free >= 1
 	}
 }
 
@@ -615,7 +615,7 @@ banking_possible_cw_worker_buyout = {
 	banking_tool_not_pending = { MODIFIER = cooperative_worker_buyout }
 	custom_tooltip = {
 		text = COUNCIL_POINTS_3
-		modifier:country_banking_intervention_max_add >= 3
+		banking_points_free >= 3
 	}
 }
 
@@ -1300,7 +1300,7 @@ banking_possible_cb_restrict_inflows = {
 	banking_tool_not_pending = { MODIFIER = banking_restrict_inflows }
 	banking_external_eligible_restrict_inflows = yes
 	hidden_trigger = { banking_tool_restrict_inflows_active = no }
-	custom_tooltip = { text = BANKING_POINTS_2 modifier:country_banking_intervention_max_add >= 2 }
+	custom_tooltip = { text = BANKING_POINTS_2 banking_points_free >= 2 }
 }
 banking_ai_core_cb_restrict_inflows = {
 	te_mon_fx_term_rate > 0
@@ -1316,7 +1316,7 @@ banking_possible_cb_sterilize_inflows = {
 	banking_tool_not_pending = { MODIFIER = banking_sterilize_inflows }
 	banking_external_eligible_sterilize_inflows = yes
 	hidden_trigger = { banking_tool_sterilize_inflows_active = no }
-	custom_tooltip = { text = BANKING_POINTS_2 modifier:country_banking_intervention_max_add >= 2 }
+	custom_tooltip = { text = BANKING_POINTS_2 banking_points_free >= 2 }
 	custom_tooltip = {
 		text = banking_external_tt_treasury_pays
 		gold_reserves >= banking_external_sterilization_cost
@@ -1354,7 +1354,7 @@ banking_possible_cb_foreign_borrowing_limits = {
 	banking_tool_not_pending = { MODIFIER = banking_foreign_borrowing_limits }
 	banking_external_eligible_foreign_borrowing_limits = yes
 	hidden_trigger = { banking_tool_foreign_borrowing_limits_active = no }
-	custom_tooltip = { text = BANKING_POINTS_2 modifier:country_banking_intervention_max_add >= 2 }
+	custom_tooltip = { text = BANKING_POINTS_2 banking_points_free >= 2 }
 }
 banking_ai_core_cb_foreign_borrowing_limits = {
 	te_mon_fx_index_display < 95
@@ -1373,7 +1373,7 @@ banking_possible_cb_fx_surrender = {
 	banking_tool_not_pending = { MODIFIER = banking_fx_surrender }
 	banking_external_eligible_fx_surrender = yes
 	hidden_trigger = { banking_tool_fx_surrender_active = no }
-	custom_tooltip = { text = BANKING_POINTS_2 modifier:country_banking_intervention_max_add >= 2 }
+	custom_tooltip = { text = BANKING_POINTS_2 banking_points_free >= 2 }
 	custom_tooltip = {
 		text = banking_external_tt_exports
 		banking_external_export_share > 0
@@ -1416,7 +1416,7 @@ banking_possible_cb_emergency_import_financing = {
 	banking_tool_not_pending = { MODIFIER = banking_emergency_import_financing }
 	banking_external_eligible_emergency_import_financing = yes
 	hidden_trigger = { banking_tool_emergency_import_financing_active = no }
-	custom_tooltip = { text = BANKING_POINTS_3 modifier:country_banking_intervention_max_add >= 3 }
+	custom_tooltip = { text = BANKING_POINTS_3 banking_points_free >= 3 }
 	custom_tooltip = {
 		text = banking_external_tt_crisis
 		te_mon_in_financial_crisis = yes

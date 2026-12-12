@@ -6482,3 +6482,74 @@ Numbered from 1200 to leave 1198 and 1199 to the colonial programmes' second lis
       Truce, and none again within ten years; `error.log` names no `te_crim_pv` or `te_pa_pv_*_trc` key.
 1208. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
       read what they did when it went off, not a year less.
+
+### The colonial hooks, step 3a: the neocolonial exit (items 1209 to 1211; 2026-12-12)
+
+1209. **A release under Neocolonialism.** With Private Actors on, as an empire under Neocolonialism with a firm
+      headquartered in a colony, release that colony from the Colonial Empire panel. The new country signs a
+      neocolonial treaty with you (investment rights and trade privileges, 25 years); your ledger and the new
+      country's read "keeps its property in <state> as a concession when the colony goes free", and the Abroad
+      section shows the concession at strength 30 with basis Investment rights.
+1210. **Without Neocolonialism.** The same release under Colonial Exploitation: the concession opens with no basis
+      (no treaty is signed) and wears down over the following years; the firm's home holding ends at its next quarter.
+1211. **A war of independence lost.** Lose a war of independence: no concession opens and no treaty is signed.
+
+### Phase 3 step 4b: a Criminal Network's eight liabilities (items 1212 to 1218; 2026-12-12)
+
+Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550).
+
+1212. **Imposing.** On a network's page, impose a Special Task Force: the Liabilities row's tile turns on, the ledger
+      reads 910, Grievance rises by 1 and Favor falls; its upkeep reads 50 authority (25 under Intrusive Surveillance,
+      75 under Strong Privacy Rights), and its Exposure hover lists "Its privileges and liabilities" at +15.
+1213. **Burden.** With three liabilities imposed, the card's Burden reads their weight, and at the network's next turn
+      its Grievance rises by the Burden line shown on the Grievance hover. Lifting one writes 918 to 925.
+1214. **Exclusions.** With an Informal Truce granted, Militarized Crackdown greys out with its tooltip naming the truce;
+      with a Protected Smuggling Corridor, Customs Inspection Regime greys out; and the reverse for both.
+1215. **State modifiers.** Impose a Militarized Crackdown and a Customs Inspection Regime: within a month each state the
+      network works carries "Militarized Crackdown" (turmoil effects +10%), and its coastal ones "Customs Inspection
+      Regime" (port throughput −10%); both go a month after lifting.
+1216. **Ceilings.** The Holdings hovers show the crackdown on Enforcers (−25), customs (−25) and the mandate (−10) on the
+      Pipeline, and the commission (−20) on Bought Officials.
+1217. **Prosecution.** With Witness Protection and a Conspiracy Statute imposed, Prosecute's tooltip shows a larger cut
+      than without, and the network does not intimidate the task force; with the statute and known Bought Officials, a
+      prosecution cuts them too.
+1218. **Income.** Asset Forfeiture and the Anti-Money-Laundering Mandate together bring the income line to about
+      0.64 of itself; a network lying low earns no Connections from laundering under the mandate, half under forfeiture.
+
+### Phase 3 step 4c1: a Criminal Network's stall and Entitled's demand (items 1219 to 1222; 2026-12-12)
+
+1219. **The stall.** With a network holding 15 or more Bought Officials, start enacting Dedicated Police (from Local
+      Police): within a quarter the enactment takes a setback, and the network's Bought Officials fall by 5. While its
+      officials are unknown the ledger shows no line; once known, the line reads "stalls <law> through officials it has
+      bought". No second setback from it within a year.
+1220. **Entitled's demand.** Grant an Informal Truce and a Political Machine Deal (Entrenchment 4): at the network's next
+      turn "A Truce for Good" opens. Refuse: its Grievance +2 and Favor −20 on its page.
+1221. **A permanent truce.** Concede instead: the Truce's Revoke greys out with its tooltip naming the permanent truce;
+      the ledger reads "wins a permanent truce". Raid the network: the ledger reads "has its permanent truce broken by a
+      raid" and the Truce ends.
+1222. **No second demand.** After refusing, no new demand comes for ten years; `error.log` names no `te_crim.4` key.
+
+### Phase 3 step 5: a Criminal Network and the regional blocs (items 1223 to 1226; 2026-12-12)
+
+1223. **Wet states.** With a network working a state in a bloc that begins Non-Compliance, at the network's next quarter
+      the Rackets and Pipeline ceiling hovers show "States under a regional bloc's Non-Compliance" above 0; after
+      Federal Enforcement ends it, the line returns to 0 at the next quarter.
+1224. **Local Police Control.** Grant Local Police Control to a bloc holding one of the network's states: the Bought
+      Officials ceiling hover (once they are known) shows the regional blocs' line above 0.
+1225. **Shield and allies.** A bloc of Standing under 30 holding one of its states lowers the Exposure hover's regional
+      blocs line below 0; open a task force and at the next turn it reads 0 or above. A cooperative bloc of Standing
+      60 or more raises it above 0, and the Raid button's cut grows.
+1226. **No blocs.** In a country with no regional blocs all four lines read 0 and
+      `error.log` names no `te_crim_bl` or `te_rb_b` key.
+
+### The colonial hooks, step 3b: the war of independence (items 1227 to 1230; 2026-12-12)
+
+1227. **The pool.** With Private Actors on, an empire under bar 40 with an Armed independence organization: the Colonial
+      Empire bar's Private actors hover says an Armed one makes a declaration more likely; over an observer run such
+      empires see declarations about twice as often (two Armed organizations at most count).
+1228. **The pick.** With two colonies that could declare, the one in the Armed organization's homeland declares first.
+1229. **Joining.** Fight the declaration: within a month the organization's ledger reads "joins its people's war of
+      independence", its page shows In the Uprising, and the rebels carry Armed Wings at Our Side (+2.5% to +5% offense
+      and defense for one organization).
+1230. **The end.** Win the war: the organization is driven underground (line 447). Lose it, or let the talks end
+      it: the organization stands down to Moderate with no armed wing and Grievance 0 (line 448).

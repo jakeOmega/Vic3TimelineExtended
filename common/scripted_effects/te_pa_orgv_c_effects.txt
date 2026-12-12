@@ -63,6 +63,20 @@ te_pa_orgv_c_colony_read = {
 			}
 		}
 		set_variable = { name = te_pa_ce_col_people value = 1 }
+		# Colonial step 3b: an Armed one's colonies rise first (decol_iw_rise_order reads the mark, which lapses a
+		# little after its next turn unless written again).
+		if = {
+			limit = { te_pa_v_stage >= 4 }
+			owner = {
+				every_scope_state = {
+					limit = {
+						te_jmap_ce_colony = yes
+						state_region = { is_homeland = scope:te_pa_orgv_mv.culture }
+					}
+					set_variable = { name = te_pa_ce_armed_home days = 400 }
+				}
+			}
+		}
 	}
 	else = {
 		remove_variable = te_pa_ce_col_people
@@ -660,4 +674,86 @@ te_pa_orgv_c_teardown = {
 		te_pa_drop = { VAR = te_pa_st_disobey_by }
 		te_pa_drop = { VAR = te_pa_st_parallel_by }
 	}
+}
+
+# ---------------------------------------------------------------------------
+# Colonial step 3b: an Armed independence organization and the war of independence (te_pa_ce_effects.txt's
+# header has the rest of the colonial hooks)
+# ---------------------------------------------------------------------------
+# On the organization (ORG_RECORD_LASTING, mirrored, as te_pa_org_cw is):
+#   te_pa_ce_iw_rebels   the rebels whose war it joined, while it fights beside them (with te_pa_org_cw 1, which freezes
+#                        its stage and pauses its upkeep and buying, as in its movement's uprising)
+# On the rebels: te_pa_ce_iw_wing, the joined organizations' armed wings (te_pa_ce_iw_wing_part each), which their
+# te_pa_ce_iw_wing_modifier reads at decol_iw_refresh_fighters (its one refresh site); decol_iw_clear_slot drops both.
+
+# Political movement scope, te_pa_org_month (scope:te_pa_org_mv, scope:te_pa_home). A joined organization whose war has
+# ended leaves it: its people free (the rebels live, no longer at war with us: a war lost, the accords, a war never
+# begun) it stands down (te_pa_orgv_c_iw_stand_down); the rebels gone (annexed back) it is defeated with them
+# (te_pa_org_uprising_lost). An Armed independence organization not yet in a war joins the first of its country's
+# wars of independence whose rebels are its people (te_pa_orgv_c_iw_join).
+te_pa_orgv_c_iw_month = {
+	if = {
+		limit = {
+			has_variable = te_pa_ce_iw_rebels
+			NOT = { te_pa_ce_iw_fighting = yes }
+		}
+		if = {
+			limit = { var:te_pa_ce_iw_rebels ?= { is_country_alive = yes } }
+			te_pa_orgv_c_iw_stand_down = yes
+		}
+		else = {
+			te_pa_org_uprising_lost = yes
+		}
+		te_pa_row_sync = yes
+	}
+	else_if = {
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			NOT = { var:te_pa_org_cw ?= 1 }
+			var:te_pa_ce_side ?= 1
+			te_pa_v_stage >= 4
+		}
+		te_pa_orgv_c_iw_join = { N = 1 }
+		te_pa_orgv_c_iw_join = { N = 2 }
+		te_pa_orgv_c_iw_join = { N = 3 }
+	}
+}
+
+# Political movement scope, as above: record N's rebels, alive, of its people, and it not joined yet.
+te_pa_orgv_c_iw_join = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			scope:te_pa_home = {
+				var:decol_iw_rebels_$N$ ?= {
+					is_country_alive = yes
+					country_has_primary_culture = scope:te_pa_org_mv.culture
+				}
+			}
+		}
+		set_variable = { name = te_pa_ce_iw_rebels value = scope:te_pa_home.var:decol_iw_rebels_$N$ }
+		set_variable = { name = te_pa_org_cw value = 1 }
+		save_scope_value_as = { name = te_pa_ce_iw_w value = te_pa_ce_iw_wing_part }
+		var:te_pa_ce_iw_rebels = {
+			if = {
+				limit = { NOT = { has_variable = te_pa_ce_iw_wing } }
+				set_variable = { name = te_pa_ce_iw_wing value = 0 }
+			}
+			change_variable = { name = te_pa_ce_iw_wing add = scope:te_pa_ce_iw_w }
+		}
+		te_pa_ledger_firm = { VERB = 446 }
+		te_pa_row_sync = yes
+	}
+}
+
+# Political movement scope: its people won their freedom. It stands down: Moderate (a reason that moves a frozen
+# stage, as taking power does), its armed wing ended, its Grievance 0; ledger 448. Its next turn reads whether a colony
+# of its people is still ours (te_pa_orgv_c_colony_read); if none is, it is no independence organization.
+te_pa_orgv_c_iw_stand_down = {
+	remove_variable = te_pa_ce_iw_rebels
+	remove_variable = te_pa_org_cw
+	te_pa_org_stage_set = { TO = 1 WHY = 4 }
+	te_pa_org_h_zero = { H = arm }
+	set_variable = { name = te_pa_griev value = 0 }
+	te_pa_ledger_firm = { VERB = 448 }
 }

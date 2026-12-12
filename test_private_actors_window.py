@@ -392,6 +392,15 @@ TERMS = {
     "pv_len": (None, ('te_crim_pv_len_heat', 'te_crim_pv_len_ex', 'te_crim_pv_len_stand', 'te_pa_gen_pv_len_up_auth',)),
     "pv_mus": (None, ('te_crim_pv_mus_unions', 'te_crim_pv_mus_heat', 'te_crim_pv_mus_inc', 'te_pa_gen_pv_mus_up_auth',)),
     "pv_dna": (None, ('te_crim_pv_dna_conn', 'te_crim_pv_dna_ex', 'te_pa_gen_pv_dna_up_auth',)),
+    # its liabilities (step 4b)
+    "pv_stf": (None, ('te_crim_lb_stf_ex', 'te_pa_gen_pv_stf_up_auth',)),
+    "pv_afo": (None, ('te_crim_lb_afo_inc', 'te_crim_lb_afo_launder', 'te_pa_gen_pv_afo_up_auth',)),
+    "pv_wit": (None, ('te_crim_lb_wit_pros', 'te_pa_gen_pv_wit_up_auth',)),
+    "pv_mcr": (None, ('te_crim_lb_mcr_cen', 'te_crim_lb_mcr_heat', 'te_crim_lb_mcr_turmoil', 'te_pa_gen_pv_mcr_up_auth',)),
+    "pv_aml": (None, ('te_crim_lb_aml_cpl', 'te_crim_lb_aml_inc', 'te_pa_gen_pv_aml_up_bur',)),
+    "pv_cus": (None, ('te_crim_lb_cus_cpl', 'te_crim_lb_cus_ports', 'te_pa_gen_pv_cus_up_auth',)),
+    "pv_csp": (None, ('te_crim_lb_csp_shield', 'te_pa_gen_pv_csp_up_auth',)),
+    "pv_acc": (None, ('te_crim_lb_acc_cbo', 'te_crim_lb_acc_ex', 'te_pa_gen_pv_acc_up_bur',)),
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
     # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
@@ -451,6 +460,9 @@ TERM_NAMES = {"pledge": "Pledge", "rest_level": "Resting Level", "strength": "Ho
               "pv_trc": "Informal Truce", "pv_cor": "Protected Smuggling Corridor", "pv_inf": "Informant Network",
               "pv_mch": "Political Machine Deal", "pv_vic": "Tolerated Vice Districts", "pv_len": "Leniency for Cooperation",
               "pv_mus": "Hired Muscle", "pv_dna": "Deniable Asset",
+              "pv_stf": "Special Task Force", "pv_afo": "Asset Forfeiture", "pv_wit": "Witness Protection",
+              "pv_mcr": "Militarized Crackdown", "pv_aml": "Anti-Money-Laundering Mandate",
+              "pv_cus": "Customs Inspection Regime", "pv_csp": "Conspiracy Statute", "pv_acc": "Anti-Corruption Commission",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
               "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
@@ -458,13 +470,14 @@ TERM_NAMES = {"pledge": "Pledge", "rest_level": "Resting Level", "strength": "Ho
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
 TERM_FIGURES = {"strength": {"50", "0"}, "market_power": {"25"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
                                                                         "adm", "rsv", "fis", "veto", "rcv", "hrc", "trc",
-                                                                        "mch")},
+                                                                        "mch", "mcr", "csp")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
                                               "scr", "util", "lcd", "pol",
                                               "recog", "pat", "media", "thr", "fund",
                                               "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
                                               "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
-                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna")}}
+                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna",
+                                              "stf", "afo", "wit", "aml", "cus", "acc")}}
 # A fraction is a numeral in rules text (tooltip_style_guide.md rule 4): the seat's 25% less pressure for a law
 # (1 minus te_pa_pv_seat_law_mult) and the contract's 0.25% of GDP cap (te_pa_pv_proc_gdp_cap) are typed figures.
 TERM_FIGURES["pv_seat"] = {"1", "25"}

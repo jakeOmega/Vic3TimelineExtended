@@ -128,6 +128,8 @@ te_crim_can_purge = {
 # Step 3b. Network scope, its turn: Intimidate (te_crim_intimidate) is open to an Organized or Armed network at
 # te_crim_intim_heat while a Task Force has more than te_crim_intim_cut months to run, once in te_crim_intim_months_wait.
 te_crim_can_intim = {
+	# step 4b: never under Witness Protection
+	NOT = { has_variable = te_pa_pv_wit }
 	te_crim_v_stage >= 2
 	te_crim_v_heat >= te_crim_intim_heat
 	te_crim_tf_left > te_crim_intim_cut
@@ -171,10 +173,12 @@ te_crim_pv_dna_law = {
 # Country scope (scope:te_pa_row the network's row): each button's conditions, a line each.
 te_crim_pv_can_trc_row = {
 	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_mcr TT = te_crim_pv_trc_no_mcr_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_trc TT = te_crim_pv_no_trc_tt }
 }
 te_crim_pv_can_cor_row = {
 	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cus TT = te_crim_pv_cor_no_cus_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_cor TT = te_crim_pv_no_cor_tt }
 }
 te_crim_pv_can_inf_row = {
@@ -212,6 +216,8 @@ te_crim_pv_can_dna_row = {
 te_crim_pv_can_untrc_row = {
 	te_crim_act_ours = yes
 	te_pa_pv_row_holds = { VAR = te_pa_pv_trc TT = te_crim_pv_has_trc_tt }
+	# step 4c: a truce made permanent at its demand is not revoked; a raid breaks it
+	te_pa_pv_row_lacks = { VAR = te_crim_trc_perm TT = te_crim_pv_trc_perm_tt }
 }
 te_crim_pv_can_uncor_row = {
 	te_crim_act_ours = yes
@@ -273,3 +279,129 @@ te_crim_pv_ai_inf_fits = {
 	}
 }
 
+# Step 4b: whether liability ID may be imposed (imp) or lifted (lift), each test its own tooltip
+te_crim_lb_can_stf_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_stf TT = te_crim_lb_no_stf_tt }
+}
+te_crim_lb_can_afo_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_afo TT = te_crim_lb_no_afo_tt }
+}
+te_crim_lb_can_wit_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_wit TT = te_crim_lb_no_wit_tt }
+}
+te_crim_lb_can_mcr_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_trc TT = te_crim_lb_mcr_no_trc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_mcr TT = te_crim_lb_no_mcr_tt }
+}
+te_crim_lb_can_aml_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_aml TT = te_crim_lb_no_aml_tt }
+}
+te_crim_lb_can_cus_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cor TT = te_crim_lb_cus_no_cor_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cus TT = te_crim_lb_no_cus_tt }
+}
+te_crim_lb_can_csp_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_csp TT = te_crim_lb_no_csp_tt }
+}
+te_crim_lb_can_acc_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_acc TT = te_crim_lb_no_acc_tt }
+}
+te_crim_lb_can_stf_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_stf TT = te_crim_lb_has_stf_tt }
+}
+te_crim_lb_can_afo_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_afo TT = te_crim_lb_has_afo_tt }
+}
+te_crim_lb_can_wit_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_wit TT = te_crim_lb_has_wit_tt }
+}
+te_crim_lb_can_mcr_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_mcr TT = te_crim_lb_has_mcr_tt }
+}
+te_crim_lb_can_aml_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_aml TT = te_crim_lb_has_aml_tt }
+}
+te_crim_lb_can_cus_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_cus TT = te_crim_lb_has_cus_tt }
+}
+te_crim_lb_can_csp_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_csp TT = te_crim_lb_has_csp_tt }
+}
+te_crim_lb_can_acc_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_acc TT = te_crim_lb_has_acc_tt }
+}
+
+# ---------------------------------------------------------------------------
+# Step 4c: the stall and Entitled's demand
+# ---------------------------------------------------------------------------
+
+# Network scope: Entitled, its privileges' Entrenchment at the line every actor shares (te_pa_pv_line).
+te_crim_entitled = {
+	te_pa_gen_pv_entr_value >= te_pa_pv_line
+}
+
+# Country scope: the law being enacted would make the network's life harder: more Enforcement (a stronger police law
+# than the one in force, a national guard where there is no secret police, a secret police, Intrusive Surveillance, the
+# Ministry of Intelligence), faster exposure (Freedom of Information, Open Government) or less Opportunity (Free Trade).
+te_crim_reform_hurts = {
+	OR = {
+		is_enacting_law = law_type:law_militarized_police
+		AND = {
+			is_enacting_law = law_type:law_dedicated_police
+			NOT = { has_law = law_type:law_militarized_police }
+		}
+		AND = {
+			is_enacting_law = law_type:law_national_guard
+			te_crim_secret_police = no
+		}
+		is_enacting_law = law_type:law_secret_police
+		is_enacting_law = law_type:law_shinsengumi
+		is_enacting_law = law_type:law_third_section
+		is_enacting_law = law_type:law_okhrana
+		is_enacting_law = law_type:law_extraordinary_commission
+		is_enacting_law = law_type:law_intrusive_surveillance
+		is_enacting_law = law_type:law_ministry_of_intelligence_and_security
+		is_enacting_law = law_type:law_freedom_of_information
+		is_enacting_law = law_type:law_open_government
+		is_enacting_law = law_type:law_free_trade
+	}
+}
+
+# Network scope (scope:te_pa_home its country), its quarter: it stalls the reform through its Bought Officials. Enough
+# of them, its wait over, and the setback open on the frame firms share (one firm or network setback a law a year,
+# vanilla's guard).
+te_crim_can_stall = {
+	te_pa_v_cbo >= te_crim_stall_cbo
+	te_crim_stall_age >= te_crim_stall_wait
+	scope:te_pa_home = {
+		enacting_any_law = yes
+		te_crim_reform_hurts = yes
+		te_pa_law_setback_open = yes
+		enactment_setback_count < max_setbacks_minus_one
+	}
+}
+
+# Network scope, its turn: it demands that its Informal Truce be made permanent. Entitled, holding a Truce not yet
+# permanent, its last demand te_crim_ent_ask_years or more ago.
+te_crim_ent_asks = {
+	te_crim_entitled = yes
+	has_variable = te_pa_pv_trc
+	NOT = { has_variable = te_crim_trc_perm }
+	te_crim_ent_age >= te_crim_ent_ask_months
+}

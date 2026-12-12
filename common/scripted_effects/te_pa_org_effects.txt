@@ -640,8 +640,14 @@ te_pa_org_monthly = {
 # that has begun keeps reading so in the months after the join (te_pa_org_selfcheck_war).
 te_pa_org_month = {
 	save_scope_as = te_pa_org_mv
+	# Colonial step 3b: an Armed independence organization joins its people's war of independence, and leaves it at
+	# its end (te_pa_ce_effects.txt); while it fights there its uprising is that war, not a civil war.
+	te_pa_orgv_c_iw_month = yes
 	if = {
-		limit = { te_pa_org_in_uprising = yes }
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			te_pa_org_in_uprising = yes
+		}
 		if = {
 			limit = { NOT = { var:te_pa_org_cw ?= 1 } }
 			set_variable = { name = te_pa_org_cw value = 1 }
@@ -654,7 +660,10 @@ te_pa_org_month = {
 		}
 	}
 	else_if = {
-		limit = { var:te_pa_org_cw ?= 1 }
+		limit = {
+			NOT = { has_variable = te_pa_ce_iw_rebels }
+			var:te_pa_org_cw ?= 1
+		}
 		if = {
 			limit = { te_pa_org_cw_linked = yes }
 			te_pa_org_selfcheck_war = { OK = no }
@@ -685,7 +694,15 @@ te_pa_org_uprising_lost = {
 	change_variable = { name = te_pa_griev add = te_pa_org_defeat_griev }
 	set_variable = { name = te_pa_org_defeat_month value = te_history_month_index }
 	set_variable = { name = te_pa_org_free_ban_until value = { value = te_history_month_index add = te_pa_org_free_ban_months } }
-	te_pa_ledger_firm = { VERB = 367 }
+	# colonial step 3b: defeated with its people's war of independence (te_pa_orgv_c_iw_month), its own line
+	if = {
+		limit = { has_variable = te_pa_ce_iw_rebels }
+		remove_variable = te_pa_ce_iw_rebels
+		te_pa_ledger_firm = { VERB = 447 }
+	}
+	else = {
+		te_pa_ledger_firm = { VERB = 367 }
+	}
 }
 
 # Country scope, a revolution's winner (te_pa_repair_after_civil_war, after te_pa_gen_ma_cw_restore has copied the

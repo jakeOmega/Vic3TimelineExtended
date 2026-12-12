@@ -7231,7 +7231,8 @@ def _pv_section(g, pick) -> list:
         off += _pv_hand_rows(g, pick.year_rows, b, kind="te_pa_pv_brow")
         # a bloc's hover is its own: the frame's links the firms' concepts of Entrenchment and Burden (TextTest)
         off += _pv_row("te_pa_pvg_l_ages", "te_pa_pvg_liab_ages_v",
-                       "te_rb_pvg_liab_ages_tt" if g.kind == "bloc" else "te_pa_pvg_liab_ages_tt", kind="te_pa_pv_brow",
+                       {"bloc": "te_rb_pvg_liab_ages_tt", "crim": "te_crim_pvg_liab_ages_tt"}.get(
+                           g.kind, "te_pa_pvg_liab_ages_tt"), kind="te_pa_pv_brow",
                        indent=b)
         off += _pv_hand_rows(g, pick.age_rows, b, kind="te_pa_pv_brow")
         off += [f"{j}\t}}", f"{j}}}"]
@@ -7269,10 +7270,12 @@ def _pv_section(g, pick) -> list:
                                        kind="te_pa_pv_mrow")
                 off += _pv_row("te_pa_pvg_l_burden", f"te_pa_pvgen_w{g.weight}_burden_v", "te_pa_pvg_burden_tt",
                                kind="te_pa_pv_mrow", indent=m)
-                if firm or g.kind == "bloc":
-                    # Burden's Grievance: a firm's at its turn (te_pa_pv_turn), a bloc's at its own (te_rb_turn)
+                if firm or g.kind in ("bloc", "crim"):
+                    # Burden's Grievance: a firm's at its turn (te_pa_pv_turn), a bloc's and a network's at their own
+                    # (te_rb_turn, te_crim_turn)
                     off += _pv_row("te_pa_pvg_l_bgriev", f"te_pa_pvgen_w{g.weight}_bgriev_v",
-                                   "te_rb_pvg_bgriev_tt" if g.kind == "bloc" else "te_pa_pvg_bgriev_tt",
+                                   {"bloc": "te_rb_pvg_bgriev_tt", "crim": "te_crim_pvg_bgriev_tt"}.get(
+                                       g.kind, "te_pa_pvg_bgriev_tt"),
                                    kind="te_pa_pv_mrow", indent=m)
                 else:
                     off += _pv_row("te_pa_pvg_l_bmil", f"te_pa_pvgen_w{g.weight}_bmil_v", "te_pa_pvg_bmil_tt",
@@ -7575,7 +7578,7 @@ def pv_picker_loc_entries() -> dict:
     priv = {g.weight for g in cfg.PV_GRANTS if g.side == "privilege"}
     firm_priv = {g.weight for g in cfg.PV_GRANTS if g.side == "privilege" and g.kind == "firm"}
     liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability"}
-    firm_liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability" and g.kind in ("firm", "bloc")}
+    firm_liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability" and g.kind in ("firm", "bloc", "crim")}
     org_liab = {g.weight for g in cfg.PV_GRANTS if g.side == "liability" and g.kind == "org"}
     for w in (1, 2):
         if w in priv:

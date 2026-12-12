@@ -615,6 +615,10 @@ minor_events_timelineextended.6 = {
 			days = 180
 			is_decaying = yes
 		}
+		# One copy, as in apply_banking_crash_softening_option_effect.
+		hidden_effect = {
+			remove_modifier_if_exists_effect = { MODIFIER = banking_crash_intervention_capital_controls }
+		}
 		add_modifier = {
 			name = banking_crash_intervention_capital_controls
 			days = 365
