@@ -1803,7 +1803,9 @@ trade policy), a host on poor terms with its country, a rival, a host firm
 protecting its own market, native resistance on a frontier, and a minority's
 National organization in its homeland once Militant, more for a year after it
 boycotts or sabotages the concession (see [The National
-organization](07-social-movements.md#the-national-organization)). Above 50 it
+organization](07-social-movements.md#the-national-organization)). UN sanctions
+on the host add 20 while they last, or 10 for the voluntary measures a veto
+leaves. Above 50 it
 wears the concession down. A firm whose concessions are in trouble takes
 Security of Its Assets Abroad as its goal and answers: a forceful executive
 hires armed men, who may cause an incident that gives your country infamy with

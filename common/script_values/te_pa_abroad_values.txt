@@ -834,6 +834,10 @@ te_pa_cn_t_native = 15
 te_pa_cn_t_nat = 30
 # A declared expulsion hangs over it.
 te_pa_cn_t_expel = 20
+# The host under a UN sanctions regime (un_sanctions_regime_on), or the voluntary measures a vetoed one leaves (the
+# nukes and UN step 3; private_actors.md § Nuclear Weapons and the UN).
+te_pa_cn_t_sanctions = 20
+te_pa_cn_t_sanctions_vol = 10
 # It stands on no legal basis (second pass § 6.5, "When the basis ends": its firm petitions for protection).
 te_pa_cn_t_no_basis = 30
 # How long nationalization's trouble lasts (te_pa_cn_nat_until), in months, and in years for its tooltip.
@@ -865,6 +869,11 @@ te_pa_cn_trouble_value = {
 	if = { limit = { var:te_pa_cn_w_kind ?= 2 } add = te_pa_cn_t_native }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_nat } } add = te_pa_cn_t_nat }
 	if = { limit = { te_pa_cn_expel_on = yes } add = te_pa_cn_t_expel }
+	if = { limit = { scope:te_pa_cn_host = { un_sanctions_regime_on = yes } } add = te_pa_cn_t_sanctions }
+	else_if = {
+		limit = { scope:te_pa_cn_host = { has_modifier = un_sanctions_voluntary_target_modifier } }
+		add = te_pa_cn_t_sanctions_vol
+	}
 	# Second pass § 6.5: no legal basis this quarter (te_pa_cn_basis_read wrote it before the strength step).
 	if = { limit = { var:te_pa_cn_w_basis ?= 0 } add = te_pa_cn_t_no_basis }
 	if = { limit = { te_pa_cn_w_open = { VAR = te_pa_cn_w_bribe } } subtract = te_pa_cn_bribe_cut }

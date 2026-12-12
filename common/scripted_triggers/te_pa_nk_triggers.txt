@@ -68,3 +68,18 @@ te_pa_un_any_stance = {
 		}
 	}
 }
+
+# State scope, a concession slot (N 1 or 2): it stands, and its home is ROOT (a UN member weighing sanctions on the
+# state's owner, te_pa_un_cn_lean).
+te_pa_un_cn_ours = {
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	var:te_pa_c$N$_home ?= root
+}
+
+# State scope, a concession slot: it stands under a foreign home (te_pa_un_sanction_hit).
+te_pa_un_cn_foreign = {
+	has_variable = te_pa_c$N$_str
+	var:te_pa_c$N$_str > 0
+	NOT = { var:te_pa_c$N$_home ?= owner }
+}

@@ -1713,6 +1713,9 @@ un_vote.2 = {
 								text = un_standing_sanctioned_tt
 								un_standing_loss = { AMOUNT = un_standing_sanctioned_loss REASON = 24 }
 							}
+							# Private Actors (the nukes and UN step 3): foreign concessions here are troubled.
+							te_pa_un_sanction_hit_tt = yes
+							hidden_effect = { te_pa_un_sanction_hit = yes }
 						}
 						else = {
 							custom_tooltip = {
@@ -1746,6 +1749,8 @@ un_vote.2 = {
 								text = un_standing_sanctioned_partial_tt
 								un_standing_loss = { AMOUNT = un_standing_sanctioned_partial_loss REASON = 25 }
 							}
+							te_pa_un_sanction_hit_tt = yes
+							hidden_effect = { te_pa_un_sanction_hit = yes }
 						}
 					}
 					if = {
@@ -2666,6 +2671,7 @@ un_vote.8 = {
 					custom_tooltip = un_vote.8.embargo_voters_tt
 				}
 				custom_tooltip = un_standing_sanctioned_tt
+				te_pa_un_sanction_hit_tt = yes
 				if = {
 					limit = { un_vote_relations_reachable = { WHO = scope:un_vote_proposer } }
 					change_relations = { country = scope:un_vote_proposer value = -30 }
@@ -2680,6 +2686,7 @@ un_vote.8 = {
 					is_decaying = yes
 				}
 				custom_tooltip = un_standing_sanctioned_partial_tt
+				te_pa_un_sanction_hit_tt = yes
 				if = {
 					limit = { un_vote_relations_reachable = { WHO = scope:un_vote_proposer } }
 					change_relations = { country = scope:un_vote_proposer value = -10 }

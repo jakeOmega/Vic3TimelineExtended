@@ -22,5 +22,33 @@ un_lean_domestic = {
 	if = {
 		limit = { te_pa_on = yes }
 		add = te_pa_gen_un_lean
+		# Sanctions (the nukes and UN step 3): our firms with a concession in the target are against, 5 a concession, 20
+		# at most.
+		if = {
+			limit = {
+				scope:un_resolution ?= { has_tag = un_topic_sanctions }
+				exists = scope:un_vote_target
+			}
+			subtract = te_pa_un_cn_lean
+		}
 	}
+}
+
+# A member's scope (ROOT, as every un_lean_* term's), scope:un_vote_target the country to be sanctioned: what its firms'
+# concessions there weigh against sanctions, 5 a concession, at most 20.
+te_pa_un_cn_lean_each = 5
+te_pa_un_cn_lean_max = 20
+te_pa_un_cn_lean = {
+	value = 0
+	scope:un_vote_target = {
+		every_scope_state = {
+			limit = { te_pa_un_cn_ours = { N = 1 } }
+			add = te_pa_un_cn_lean_each
+		}
+		every_scope_state = {
+			limit = { te_pa_un_cn_ours = { N = 2 } }
+			add = te_pa_un_cn_lean_each
+		}
+	}
+	max = te_pa_un_cn_lean_max
 }

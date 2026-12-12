@@ -65,3 +65,44 @@ te_pa_un_vote_one = {
 	}
 	te_pa_row_sync = yes
 }
+
+# Country scope, the country a sanctions resolution has just hit (un_vote.2: a regime, or the voluntary measures a veto
+# leaves). Each foreign concession in its states logs the hit to its home and to the host (ledger 459); the Trouble
+# itself is a standing term in te_pa_cn_trouble_value while the sanctions last.
+te_pa_un_sanction_hit = {
+	if = {
+		limit = { te_pa_on = yes }
+		every_scope_state = {
+			limit = {
+				OR = {
+					te_pa_un_cn_foreign = { N = 1 }
+					te_pa_un_cn_foreign = { N = 2 }
+				}
+			}
+			if = {
+				limit = { te_pa_un_cn_foreign = { N = 1 } }
+				te_pa_cn_log_both = { N = 1 VERB = 459 KNOWN = 1 }
+			}
+			if = {
+				limit = { te_pa_un_cn_foreign = { N = 2 } }
+				te_pa_cn_log_both = { N = 2 VERB = 459 KNOWN = 1 }
+			}
+		}
+	}
+}
+
+# Country scope, the sanctioned country's notice: its foreign firms' concessions face more Trouble while sanctions last.
+te_pa_un_sanction_hit_tt = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			any_scope_state = {
+				OR = {
+					te_pa_un_cn_foreign = { N = 1 }
+					te_pa_un_cn_foreign = { N = 2 }
+				}
+			}
+		}
+		custom_tooltip = te_pa_un_sanction_hit_tt
+	}
+}
