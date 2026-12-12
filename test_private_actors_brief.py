@@ -128,10 +128,13 @@ class BriefHooksTest(unittest.TestCase):
 
 
 class BriefPanelTest(unittest.TestCase):
-    def test_both_layouts_draw_it_above_the_ledger(self):
+    def test_both_layouts_draw_it_under_the_overview(self):
+        # the owner's brief of 2026-12-12: the tab's narrative anchor, in column 1 after the overview, the petition
+        # box and What Our Firms Want, before Standing Orders
         tab = _read("gui", "te_pa_tab.gui")
         self.assertEqual(tab.count("te_pa_brief_panel = {}\n"), 2)
-        self.assertEqual(len(re.findall(r"te_pa_brief_panel = \{\}\s*te_pa_ledger_panel = \{\}", tab)), 2)
+        self.assertEqual(len(re.findall(r"te_pa_wants_panel = \{\}\s*te_pa_brief_panel = \{\}\s*te_pa_orders_panel = \{\}",
+                                        tab)), 2)
         panel = _body(re.sub(r"(?m)^\t+type ", "type ", tab), "type te_pa_brief_panel = flowcontainer")
         self.assertIn("GetList('te_pa_brief')", panel)
         # a description: no control, no player read (the tab is public)

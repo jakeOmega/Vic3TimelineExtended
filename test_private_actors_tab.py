@@ -203,10 +203,12 @@ class StructureTest(unittest.TestCase):
         # it, P2 of the 2026-12-03 play-test notes' What Our Firms Want under that, the chassis S3's movement actors
         # between them and the firms (shown only while one exists), and Phase 1's container actors after the
         # movement actors (shown only while one exists, none on main)
-        self.assertEqual(re.findall(r"^\t+(te_pa_\w+_panel) = \{\}", content, re.M),
-                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel", "te_pa_wants_panel",
-                          "te_pa_ma_roster_panel", "te_pa_ca_roster_panel", "te_pa_roster_panel",
-                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_brief_panel", "te_pa_ledger_panel"])
+        # the owner's brief of 2026-12-12: column 1's what is happening and our rules, column 2's the actors (the
+        # firms first), column 3's where they act
+        self.assertEqual(re.findall(r"^\t+(te_\w+_(?:panel|card)) = \{\}", content, re.M),
+                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_wants_panel", "te_pa_brief_panel",
+                          "te_pa_orders_panel", "te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
+                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -214,15 +216,15 @@ class StructureTest(unittest.TestCase):
     def test_the_columns(self):
         columns = assert_wide_matches_narrow(self, "te_pa_wide_sections",
                                              layout=("te_pa_tab_body", "te_pa_tab_layout"))
-        # in the tab's order, the roster a column of its own, Politics (Task 5a) and Abroad (Task 9) above the ledger,
-        # the chassis S3's movement actors at the foot of column 1 and Phase 1's container actors under them; none
-        # but theirs hides while the tab is open (each shows only while an actor of its kind exists)
-        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_orders_panel",
-                                    "te_pa_wants_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
-                                    "te_rb_div_card"],
-                                   ["te_pa_roster_panel"],
-                                   ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_brief_panel",
-                                    "te_pa_ledger_panel"]])
+        # one theme a column (the owner's brief of 2026-12-12): what is happening and our rules; the actors, the
+        # firms then the movement actors and the container actors (each shown only while one exists); where they
+        # act, Politics (Task 5a) and Abroad (Task 9) above the ledger. Regional Diversity is the National Politics
+        # tab's (te_np_card_diversity), not this tab's.
+        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_wants_panel",
+                                    "te_pa_brief_panel", "te_pa_orders_panel"],
+                                   ["te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel"],
+                                   ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
+        self.assertNotIn("te_rb_div_card", self.gui)
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
 
     def test_the_registry(self):

@@ -102,13 +102,12 @@ class ContainerGuiTest(unittest.TestCase):
 
     def test_the_tab_mounts_it_after_the_movement_actors(self):
         body = gui_type("te_pa_tab_body")
+        # column 2, the actors (the owner's brief of 2026-12-12): the firms, the movement actors, the container actors
+        self.assertLess(body.index("te_pa_roster_panel = {}"), body.index("te_pa_ma_roster_panel = {}"))
         self.assertLess(body.index("te_pa_ma_roster_panel = {}"), body.index("te_pa_ca_roster_panel = {}"))
-        self.assertLess(body.index("te_pa_ca_roster_panel = {}"), body.index("te_pa_roster_panel = {}"))
         wide = gui_type("te_pa_wide_sections")
-        column = _block_from(wide, wide.index("{", wide.index('blockoverride "column_1"')))
-        # Regional Blocs slice b: the Regional Diversity card right after it
-        self.assertTrue(column.rstrip("}").rstrip().endswith("te_pa_ca_roster_panel = {}\n\t\t\tte_rb_div_card = {}")
-                        or re.search(r"te_pa_ca_roster_panel = \{\}\s*te_rb_div_card = \{\}\s*$", column.rstrip("}")))
+        column = _block_from(wide, wide.index("{", wide.index('blockoverride "column_2"')))
+        self.assertTrue(re.search(r"te_pa_ma_roster_panel = \{\}\s*te_pa_ca_roster_panel = \{\}\s*$", column.rstrip("}")))
 
     def test_the_ledger_draws_a_container_s_line_by_its_kind(self):
         panel = gui_type("te_pa_ledger_panel")

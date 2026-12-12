@@ -10,8 +10,10 @@
 ### the "?" in the tab's header opens. House style:
 ### docs/guides/gui_style_guide.md. System:
 ### docs/systems/mod_systems/private_actors.md § The Tab. What Our Firms
-### Want (P2 of the play-test notes of 2026-12-03) follows Standing Orders,
-### collapsed, our own country only.
+### Want (P2 of the play-test notes of 2026-12-03) follows the petition box,
+### collapsed, our own country only, and only while a firm wants something.
+### One theme a column (the owner's brief of 2026-12-12): te_pa_tab_layout
+### and te_pa_wide_sections at the foot of this file.
 ###
 ### DATA. No journal entry: every read is the shown country's, Country, which
 ### the mount supplies (the window's, the player; National Info's, any
@@ -2632,7 +2634,10 @@ blockoverride "link_own" {
 		ignoreinvisible = yes
 		spacing = 4
 
+		### The header and the list show only while a firm wants something (the
+		### owner's brief of 2026-12-12: a section at 0 fragments the column).
 		section_header_button = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' )]"
 			tooltip = "te_pa_fw_header_tt"
 
 			blockoverride "layout" {
@@ -2659,12 +2664,8 @@ blockoverride "link_own" {
 		}
 
 		te_pa_panel = {
-			visible = "[GetVariableSystem.Exists('te_pa_fw_open')]"
+			visible = "[And( GetVariableSystem.Exists('te_pa_fw_open'), GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]"
 
-			te_pa_note = {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]"
-				text = "te_pa_fw_none"
-			}
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes
@@ -3018,21 +3019,22 @@ blockoverride "link_own" {
 		}
 		blockoverride "tab_content" {
 			block "te_pa_tab_layout" {
+				### Column 1's, what is happening and our rules: the overview, the
+				### petition box, What Our Firms Want (while a firm wants something),
+				### the Year in Brief and Standing Orders.
 				te_pa_overview_panel = {}
 				te_pa_petition_panel = {}
-				te_pa_orders_panel = {}
-				### P2 of the play-test notes of 2026-12-03: What Our Firms Want.
 				te_pa_wants_panel = {}
-				### The chassis S3: the movement actors' section, shown only while one exists.
-				te_pa_ma_roster_panel = {}
-				### Phase 1's container host: the container actors' section, shown only while one exists.
-				te_pa_ca_roster_panel = {}
-				### Regional Blocs slice b: the Regional Diversity card, shown once the country reads the figure.
-				te_rb_div_card = {}
+				te_pa_brief_panel = {}
+				te_pa_orders_panel = {}
+				### Column 2's, the actors: the firms, then the movement actors'
+				### section and the container actors', each shown only while one exists.
 				te_pa_roster_panel = {}
+				te_pa_ma_roster_panel = {}
+				te_pa_ca_roster_panel = {}
+				### Column 3's, where they act: Politics, Abroad and the ledger.
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
-				te_pa_brief_panel = {}
 				te_pa_ledger_panel = {}
 			}
 		}
@@ -3040,39 +3042,40 @@ blockoverride "link_own" {
 	}
 
 	### The tab full screen (spec docs/superpowers/specs/2026-11-02-te-window-wide-mode-design.md
-	### § 7), te_pa_tab_layout's override in the window's full-screen frame: the
-	### overview, the roster, then the ledger, one to a column of a fixed 520
-	### (te_ui_columns_three), in the tab's order; the petition box (the second
-	### pass) under the overview in column 1. The roster is the long one
-	### and has its column; Task 5a's Politics, then Task 9's Abroad, sit in
-	### column 3 above the ledger. The tab's gate stays on the frame's parent, and none
-	### of the three hides while the tab is open, so the three columns always
+	### § 7), te_pa_tab_layout's override in the window's full-screen frame, one
+	### theme a column of a fixed 520 (te_ui_columns_three; the owner's brief of
+	### 2026-12-12): column 1 what is happening and our rules (the overview, the
+	### petition box, What Our Firms Want, the Year in Brief, Standing Orders),
+	### column 2 the actors (the firms, the movement actors, the container
+	### actors), column 3 where they act (Politics, Abroad, the ledger). The
+	### tab's gate stays on the frame's parent, and the overview, the roster and
+	### Politics never hide while the tab is open, so the three columns always
 	### draw.
 	type te_pa_wide_sections = te_ui_columns_three {
+		### Column 1: what is happening and our rules.
 		blockoverride "column_1" {
 			te_pa_overview_panel = {}
 			te_pa_petition_panel = {}
-			te_pa_orders_panel = {}
-			### P2 of the play-test notes of 2026-12-03: What Our Firms Want.
+			### P2 of the play-test notes of 2026-12-03: What Our Firms Want,
+			### shown only while a firm wants something.
 			te_pa_wants_panel = {}
-			### The chassis S3: the movement actors' section at the foot of
-			### column 1, shown only while one exists.
-			te_pa_ma_roster_panel = {}
-			### Phase 1's container host: the container actors' section under
-			### it, shown only while one exists.
-			te_pa_ca_roster_panel = {}
-			### Regional Blocs slice b: the Regional Diversity card.
-			te_rb_div_card = {}
+			te_pa_brief_panel = {}
+			te_pa_orders_panel = {}
 		}
 
+		### Column 2: the actors. The firms, then the chassis S3's movement
+		### actors and Phase 1's container actors, each shown only while one
+		### exists.
 		blockoverride "column_2" {
 			te_pa_roster_panel = {}
+			te_pa_ma_roster_panel = {}
+			te_pa_ca_roster_panel = {}
 		}
 
+		### Column 3: where they act.
 		blockoverride "column_3" {
 			te_pa_politics_panel = {}
 			te_pa_abroad_panel = {}
-			te_pa_brief_panel = {}
 			te_pa_ledger_panel = {}
 		}
 	}

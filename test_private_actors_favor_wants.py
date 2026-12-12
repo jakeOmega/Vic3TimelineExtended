@@ -384,7 +384,9 @@ class BlockTest(unittest.TestCase):
         self.assertIn("GetVariableSystem.Toggle('te_pa_fw_open')", panel)
         self.assertIn("size = { 520 38 }", panel)
         inner = panel[panel.index("te_pa_panel = {"):]
-        self.assertIn("visible = \"[GetVariableSystem.Exists('te_pa_fw_open')]\"", inner[:200])
+        self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_fw_open'), "
+                      "GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]\"",
+                      inner[:300])
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", inner)
         self.assertIn("ScriptValue('te_pa_fw_n'), '(CFixedPoint)0'", inner)
         # the header's count describes, so it is stored once a month rather than walked every frame
@@ -392,8 +394,12 @@ class BlockTest(unittest.TestCase):
         self.assertNotIn("te_pa_fw_firms_n", pa_gui(ROOT))
         self.assertIn("set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }",
                       flat(block(FX, "te_pa_fv_monthly")))
-        # the note that says there is none shows only open, as the list
-        self.assertIn('text = "te_pa_fw_none"', inner)
+        # the whole section hides while no firm wants anything (the owner's brief of 2026-12-12: a section at 0
+        # fragments the column), so it has no note that there is none
+        header = panel[panel.index("section_header_button = {"):panel.index("te_pa_panel = {")]
+        self.assertIn("visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, "
+                      "'(CFixedPoint)0' )]\"", header)
+        self.assertNotIn("te_pa_fw_none", panel)
 
     def test_a_firms_line_keeps_a_slot_for_a_request(self):
         line = gui_type("te_pa_fw_firm_line")
@@ -421,12 +427,14 @@ class BlockTest(unittest.TestCase):
                 self.assertIn(f"te_pa_fw_{want}_tt", self.loc)
         self.assertEqual(values["te_pa_fw_n"], "value = 0 var:te_pa_r_firm ?= { add = te_pa_fw_firm_n }")
 
-    def test_the_layouts_place_it_under_standing_orders(self):
+    def test_the_layouts_place_it_under_the_petition_box(self):
+        # the owner's brief of 2026-12-12: with the petition box, ahead of the Year in Brief and Standing Orders
         for name in ("te_pa_tab_body", "te_pa_wide_sections"):
             body = gui_type(name)
             with self.subTest(layout=name):
-                self.assertLess(body.index("te_pa_orders_panel = {}"), body.index("te_pa_wants_panel = {}"))
-                self.assertLess(body.index("te_pa_wants_panel = {}"), body.index("te_pa_ma_roster_panel = {}"))
+                self.assertLess(body.index("te_pa_petition_panel = {}"), body.index("te_pa_wants_panel = {}"))
+                self.assertLess(body.index("te_pa_wants_panel = {}"), body.index("te_pa_brief_panel = {}"))
+                self.assertLess(body.index("te_pa_wants_panel = {}"), body.index("te_pa_orders_panel = {}"))
 
     def test_the_favors_card_shows_its_own_firms_wants(self):
         card = gui_type("te_pa_page_favors")
@@ -471,7 +479,7 @@ class BlockTest(unittest.TestCase):
             with self.subTest(verb=code_):
                 self.assertIn(f"var:te_pa_l_verb ?= {code_} }}", read(CUSTOM))
                 self.assertIn(f"te_pa_ledger_verb_{code_}", self.loc)
-        for key in ("te_pa_fw_header", "te_pa_fw_header_tt", "te_pa_fw_none", "te_pa_fw_card_head",
+        for key in ("te_pa_fw_header", "te_pa_fw_header_tt", "te_pa_fw_card_head",
                     "te_pa_fw_card_head_tt"):
             self.assertIn(key, self.loc)
 
