@@ -25342,7 +25342,7 @@ te_jmap_class_spacers_share_factor = {
 }
 
 # ---- The Map Room's options (the generator's header): what a range counts and leaves out ----
-# The states with a figure the range being measured counted (te_jmap_n, set by te_jmap_range_<map>).
+# The states with a figure the range being measured counted (te_jmap_n, set by the map's range).
 te_jmap_states = {
 	value = 0
 	if = {
@@ -25413,7 +25413,7 @@ te_jmap_shown_cut = {
 		value = global_var:te_jmap_shown_k
 	}
 }
-# ---- The Scale option's Ranked setting: what te_jmap_rank_<map>'s walk reads and writes ----
+# ---- The Scale option's Ranked setting: what a map's rank walk reads and writes ----
 # The place the walk has reached (te_jmap_i: the number of distinct figures so far, less one on a map
 # ranked from its lowest, where the first place is 0) and the figure of the state before
 # (te_jmap_prev). Read through these, never as bare globals: a tooltip that walked an option's effect

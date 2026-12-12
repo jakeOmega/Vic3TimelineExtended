@@ -316,7 +316,7 @@ and a BROKEN there means no measure moves births here either.
 8. **A save from step 3a, under Full**: the state subtab's Causes of Death section says it waits for the census until
    each state's next step (the gate now needs `te_dg_in_mat`), then shows the Family policy factor.
 9. **`debug.log`**: no error from `te_demog_tfr_policy`, `te_demog_ms_birth_limit_part`, `te_demog_srb_add`,
-   `te_demog_newborn_split`, `te_demog_f_maternal_laws` or `te_debug_demog_family_line`.
+   `te_demog_newborn_split`, `te_demog_f_maternal_laws` or `te_debug_demog.1`'s option x.
 
 ## Phase 2 step 2: the workforce, pensions and health costs
 

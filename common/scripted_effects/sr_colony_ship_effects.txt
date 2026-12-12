@@ -199,7 +199,7 @@ sr_fl_cf_land_at = {
 # world's goal in colony ship strength (sr_cf_goal_<key>, the Moon Landing's
 # discount included; § 14, the owner: "If it has more, the remainder is left
 # over"): the claim, the founding event, the charter and the stage
-# (sr_site_found_<key>, sr_cf_after_found). The callers checked the fleet can
+# (sr_site_found, sr_cf_after_found). The callers checked the fleet can
 # pay. The goal is read before the founding, since a founding can move the
 # stage. A programme fleet that founds another world than its own tells a
 # player once (.92), with what it has left. A fleet left with less than 1 and
@@ -236,7 +236,7 @@ sr_fl_cf_found_site = {
 			}
 		}
 	}
-	sr_site_found_$KEY$ = yes
+	sr_site_by_key = { DO = found KEY = $KEY$ }
 	sr_cf_after_found = { INDEX = $INDEX$ }
 	set_variable = {
 		name = sr_fl_$N$_colony_strength

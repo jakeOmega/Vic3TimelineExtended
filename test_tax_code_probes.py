@@ -171,8 +171,11 @@ class TaxProbeSafetyTest(unittest.TestCase):
         # system. Written inline: the te_tax_code_full trigger is defined later.
         body = _txt_block(read("events/te_debug_tax_events.txt"), "te_debug_tax.1")
         immediate = re.search(r"immediate = \{(.*)\}\s*$", body, re.S).group(1)
-        guard = re.search(r"if = \{\s*limit = \{(.*?)\}\s*te_tp_arm = yes\s*\}", immediate, re.S)
-        self.assertIsNotNone(guard, "te_tp_arm must sit inside the guarded if")
+        # The arm (written inline: an if that sets te_tp_armed once, then a snapshot) is the guarded if's body.
+        guard = re.search(r"if = \{\s*limit = \{(.*?)\}\s*(?:#[^\n]*\s*)*if = \{\s*limit = \{ NOT = \{ has_variable = "
+                          r"te_tp_armed \} \}\s*set_variable = \{ name = te_tp_armed value = 1 \}.*?\}\s*te_tp_snapshot = yes\s*\}",
+                          immediate, re.S)
+        self.assertIsNotNone(guard, "the arm must sit inside the guarded if")
         self.assertIn("NOT = { has_game_rule = te_tax_code_enabled }", guard.group(1))
         self.assertIn("NOT = { has_game_rule = te_tax_code_enabled_customs }", guard.group(1))
         refusal = re.search(r"else = \{(.*)\}", immediate, re.S)
@@ -183,7 +186,7 @@ class TaxProbeSafetyTest(unittest.TestCase):
     def test_normal_entry_points_never_arm_a_country(self):
         hooks = read("common/on_actions/te_debug_tax_on_actions.txt")
         self.assertNotIn("id = te_debug_tax.1 ", hooks)
-        self.assertNotIn("te_tp_arm =", hooks)
+        self.assertNotIn("te_tp_arm", hooks.replace("has_variable = te_tp_armed", ""))
         effects = read("common/scripted_effects/te_debug_tax_effects.txt")
         for name in ("te_tp_draft", "te_tp_approve"):
             body = _txt_block(effects, name)

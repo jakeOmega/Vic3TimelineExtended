@@ -38,6 +38,14 @@ def _top_level_block(body, header):
     return block[: block.index("\n}\n") + 3]
 
 
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
+
+
 def _all_loc():
     return "".join(p.read_text(encoding="utf-8-sig") for p in LOC_DIR.rglob("*.yml"))
 
@@ -319,7 +327,7 @@ class HarnessTests(unittest.TestCase):
         setter = _top_level_block(body, "te_debug_covert_set_net_strength = {")
         self.assertIn("covert_nets_sync = yes", setter)  # ensures nets exist first
         self.assertIn("covert_ops_sync_all = yes", setter)  # re-stages detection
-        tick = _top_level_block(body, "te_debug_covert_tick_nets = {")
+        tick = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.2.j")
         self.assertIn("covert_nets_sync = yes", tick)
 
     def test_harness_options_have_loc(self):
@@ -416,11 +424,11 @@ class CounterintelligenceTests(unittest.TestCase):
         self.assertIn("factor = 0.2", option)
 
     def test_harness_plants_networks_through_the_shipping_create(self):
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_covert_hostile_networks = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_covert.2.k")
         self.assertIn("covert_net_create = { TARGET = scope:te_debug_covert_victim }", block)
         self.assertIn("covert_net_clamp = yes", block)
         self.assertIn("covert_ops_sync_all = yes", block)
-        self.assertIn("te_debug_covert_hostile_networks = { VALUE = 100 }", _text(DEBUG_EVENTS))
+        self.assertIn("set_variable = { name = iw_net_strength value = 100 }", block)
 
 
 if __name__ == "__main__":

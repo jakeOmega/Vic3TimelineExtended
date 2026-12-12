@@ -27,20 +27,49 @@ te_debug_space_race.1 = { # REVIEWED 2026-09-18: console-only test event (`event
 	option = {
 		name = te_debug_space_race.1.a
 		default_option = yes
-		te_debug_sr_set_progress = yes
+		te_debug_sr_set_progress_base = { MILESTONE = suborbital         FRACTION = 0.9 }
+		te_debug_sr_set_progress_base = { MILESTONE = orbital            FRACTION = 0.9 }
+		te_debug_sr_set_progress_base = { MILESTONE = moon_landing       FRACTION = 0.9 }
+		te_debug_sr_set_progress_base = { MILESTONE = probe              FRACTION = 0.9 }
+		te_debug_sr_set_progress_base = { MILESTONE = mars_landing       FRACTION = 0.9 }
+		te_debug_sr_set_progress_base = { MILESTONE = interstellar_probe FRACTION = 0.9 }
+		te_debug_sr_set_progress_base = { MILESTONE = solar_colonization FRACTION = 0.9 }
+		sr_refresh_milestone_statuses = yes
 	}
 
 	# All the way, so completion, the reward split and the next entry unlocking
 	# can be watched on the next monthly tick.
 	option = {
 		name = te_debug_space_race.1.b
-		te_debug_sr_finish_now = yes
+		te_debug_sr_set_progress_base = { MILESTONE = suborbital         FRACTION = 1 }
+		te_debug_sr_set_progress_base = { MILESTONE = orbital            FRACTION = 1 }
+		te_debug_sr_set_progress_base = { MILESTONE = moon_landing       FRACTION = 1 }
+		te_debug_sr_set_progress_base = { MILESTONE = probe              FRACTION = 1 }
+		te_debug_sr_set_progress_base = { MILESTONE = mars_landing       FRACTION = 1 }
+		te_debug_sr_set_progress_base = { MILESTONE = interstellar_probe FRACTION = 1 }
+		te_debug_sr_set_progress_base = { MILESTONE = solar_colonization FRACTION = 1 }
+		sr_refresh_milestone_statuses = yes
 	}
 
 	# A real setback on every running milestone, safety review included.
 	option = {
 		name = te_debug_space_race.1.c
-		te_debug_sr_force_setback = yes
+		# One real setback on every running milestone, down the same path the monthly
+		# pulse takes: flag, progress loss (two months, a minor setback's default
+		# answer), safety review on the journal entry.
+		# No event fires (option j does that). Ends on sr_refresh_milestone_statuses so the panel
+		# redraws at once. Scope: country.
+		te_debug_sr_flag_setback_base = { MILESTONE = suborbital         }
+		te_debug_sr_flag_setback_base = { MILESTONE = orbital            }
+		te_debug_sr_flag_setback_base = { MILESTONE = moon_landing       }
+		te_debug_sr_flag_setback_base = { MILESTONE = probe              }
+		te_debug_sr_flag_setback_base = { MILESTONE = mars_landing       }
+		te_debug_sr_flag_setback_base = { MILESTONE = interstellar_probe }
+		te_debug_sr_flag_setback_base = { MILESTONE = solar_colonization }
+		sr_record_event_pace = yes
+		sr_setback_lose_months = { MONTHS = 2 }
+		sr_temporary_safety_review_effect = yes
+		sr_refresh_milestone_statuses = yes
 	}
 
 	# A real setback event on the most advanced running milestone, through the
@@ -49,38 +78,126 @@ te_debug_space_race.1 = { # REVIEWED 2026-09-18: console-only test event (`event
 	option = {
 		name = te_debug_space_race.1.j
 		trigger = { sr_has_running_milestone = yes }
-		te_debug_sr_fire_setback = yes
+		if = {
+			limit = { has_variable = sr_active_solar_colonization }
+			te_debug_sr_fire_setback_base = { MILESTONE = solar_colonization }
+		}
+		else_if = {
+			limit = { has_variable = sr_active_interstellar_probe }
+			te_debug_sr_fire_setback_base = { MILESTONE = interstellar_probe }
+		}
+		else_if = {
+			limit = { has_variable = sr_active_mars_landing }
+			te_debug_sr_fire_setback_base = { MILESTONE = mars_landing }
+		}
+		else_if = {
+			limit = { has_variable = sr_active_probe }
+			te_debug_sr_fire_setback_base = { MILESTONE = probe }
+		}
+		else_if = {
+			limit = { has_variable = sr_active_moon_landing }
+			te_debug_sr_fire_setback_base = { MILESTONE = moon_landing }
+		}
+		else_if = {
+			limit = { has_variable = sr_active_orbital }
+			te_debug_sr_fire_setback_base = { MILESTONE = orbital }
+		}
+		else_if = {
+			limit = { has_variable = sr_active_suborbital }
+			te_debug_sr_fire_setback_base = { MILESTONE = suborbital }
+		}
 	}
 
 	# Two other powers report the same milestone within the notification delay.
 	option = {
 		name = te_debug_space_race.1.k
-		te_debug_sr_mock_notices = yes
+		# The two most prestigious other powers each "complete" Suborbital Flight, down
+		# the real notification path, inside one 14-day window. Every recognized country
+		# (us included) should get TWO popups, each naming its own achiever — the case a
+		# single shared receiver variable used to get wrong. Touches no milestone state:
+		# only the notification. Scope: country (the player).
+		ordered_country = {
+			limit = {
+				NOT = { THIS = ROOT }
+				is_country_type = recognized
+			}
+			order_by = prestige
+			position = 0
+			sr_notify_milestone_achievement = { MILESTONE = suborbital }
+		}
+		ordered_country = {
+			limit = {
+				NOT = { THIS = ROOT }
+				is_country_type = recognized
+			}
+			order_by = prestige
+			position = 1
+			sr_notify_milestone_achievement = { MILESTONE = suborbital }
+		}
 	}
 
 	# Populate "Who else is racing".
 	option = {
 		name = te_debug_space_race.1.g
-		te_debug_sr_seed_rivals = yes
+		# Put a programme in the top two other prestige powers — the rivals list only
+		# counts countries that would actually tick, which is the same
+		# sr_ai_should_participate test the monthly pulse uses.
+		#
+		# These flags are NOT backed by a journal entry, so
+		# sr_cleanup_inactive_space_race_milestones wipes them on the next monthly tick.
+		# Pause the game, run this, and open the panel. Scope: country (the player).
+		every_country = {
+			limit = {
+				NOT = { THIS = ROOT }
+				is_country_type = recognized
+				global_country_ranking <= 3
+			}
+			te_debug_sr_mirror_base = { MILESTONE = suborbital         }
+			te_debug_sr_mirror_base = { MILESTONE = orbital            }
+			te_debug_sr_mirror_base = { MILESTONE = moon_landing       }
+			te_debug_sr_mirror_base = { MILESTONE = probe              }
+			te_debug_sr_mirror_base = { MILESTONE = mars_landing       }
+			te_debug_sr_mirror_base = { MILESTONE = interstellar_probe }
+			te_debug_sr_mirror_base = { MILESTONE = solar_colonization }
+		}
 	}
 
 	# Take "the first" off the table for every milestone we have not won.
 	option = {
 		name = te_debug_space_race.1.h
-		te_debug_sr_claim_firsts = yes
+		te_debug_sr_claim_first_base = { MILESTONE = suborbital         }
+		te_debug_sr_claim_first_base = { MILESTONE = orbital            }
+		te_debug_sr_claim_first_base = { MILESTONE = moon_landing       }
+		te_debug_sr_claim_first_base = { MILESTONE = probe              }
+		te_debug_sr_claim_first_base = { MILESTONE = moon_base          }
+		te_debug_sr_claim_first_base = { MILESTONE = mars_landing       }
+		te_debug_sr_claim_first_base = { MILESTONE = interstellar_probe }
 	}
 
 	# Give it back.
 	option = {
 		name = te_debug_space_race.1.i
-		te_debug_sr_reset_globals = yes
+		te_debug_sr_release_first_base = { MILESTONE = suborbital         }
+		te_debug_sr_release_first_base = { MILESTONE = orbital            }
+		te_debug_sr_release_first_base = { MILESTONE = moon_landing       }
+		te_debug_sr_release_first_base = { MILESTONE = probe              }
+		te_debug_sr_release_first_base = { MILESTONE = moon_base          }
+		te_debug_sr_release_first_base = { MILESTONE = mars_landing       }
+		te_debug_sr_release_first_base = { MILESTONE = interstellar_probe }
 	}
 
 	# No programme, to try the Found a Space Program decision.
 	option = {
 		name = te_debug_space_race.1.l
 		trigger = { sr_has_space_program = yes }
-		te_debug_sr_remove_program = yes
+		# Remove our Space Program, so the Found a Space Program decision
+		# (te_decision_found_space_program) can be tried in a save that already has
+		# one. Every running milestone fails, as a real loss does (space_race_events.76).
+		# Scope: country.
+		every_scope_state = {
+			limit = { has_building = building_space_program }
+			remove_building = building_space_program
+		}
 	}
 
 	option = {

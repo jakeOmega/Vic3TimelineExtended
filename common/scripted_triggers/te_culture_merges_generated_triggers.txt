@@ -313,7 +313,8 @@ te_cmg_german_core_switched = {
 # Country scope. Does the german merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_german_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_german_involves = {
 	OR = {
 		country_has_primary_culture = cu:north_german
@@ -672,7 +673,8 @@ te_cmg_italian_core_switched = {
 # Country scope. Does the italian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_italian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_italian_involves = {
 	OR = {
 		country_has_primary_culture = cu:north_italian
@@ -1077,7 +1079,8 @@ te_cmg_scandinavian_core_switched = {
 # Country scope. Does the scandinavian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_scandinavian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_scandinavian_involves = {
 	OR = {
 		country_has_primary_culture = cu:swedish
@@ -1475,7 +1478,8 @@ te_cmg_east_slavic_core_switched = {
 # Country scope. Does the east_slavic merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_east_slavic_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_east_slavic_involves = {
 	OR = {
 		country_has_primary_culture = cu:russian
@@ -1982,7 +1986,8 @@ te_cmg_yugoslav_core_switched = {
 # Country scope. Does the yugoslav merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_yugoslav_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_yugoslav_involves = {
 	OR = {
 		country_has_primary_culture = cu:serb
@@ -2355,7 +2360,8 @@ te_cmg_czechoslovak_core_switched = {
 # Country scope. Does the czechoslovak merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_czechoslovak_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_czechoslovak_involves = {
 	OR = {
 		country_has_primary_culture = cu:czech
@@ -2634,7 +2640,8 @@ te_cmg_hungarian_core_switched = {
 # Country scope. Does the hungarian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_hungarian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_hungarian_involves = {
 	OR = {
 		country_has_primary_culture = cu:hungarian
@@ -2895,7 +2902,8 @@ te_cmg_dutch_core_switched = {
 # Country scope. Does the dutch merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_dutch_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_dutch_involves = {
 	OR = {
 		country_has_primary_culture = cu:dutch
@@ -3156,7 +3164,8 @@ te_cmg_finnish_core_switched = {
 # Country scope. Does the finnish merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_finnish_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_finnish_involves = {
 	OR = {
 		country_has_primary_culture = cu:finnish
@@ -3517,7 +3526,8 @@ te_cmg_french_core_switched = {
 # Country scope. Does the french merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_french_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_french_involves = {
 	OR = {
 		country_has_primary_culture = cu:french
@@ -3806,7 +3816,8 @@ te_cmg_british_core_switched = {
 # Country scope. Does the british merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_british_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_british_involves = {
 	OR = {
 		country_has_primary_culture = cu:british
@@ -4201,7 +4212,8 @@ te_cmg_american_core_switched = {
 # Country scope. Does the american merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_american_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_american_involves = {
 	OR = {
 		country_has_primary_culture = cu:yankee
@@ -4861,7 +4873,8 @@ te_cmg_anglophone_core_switched = {
 # Country scope. Does the anglophone merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_anglophone_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_anglophone_involves = {
 	OR = {
 		country_has_primary_culture = cu:british
@@ -5373,7 +5386,8 @@ te_cmg_brazilian_core_switched = {
 # Country scope. Does the brazilian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_brazilian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_brazilian_involves = {
 	OR = {
 		country_has_primary_culture = cu:brazilian
@@ -5856,7 +5870,8 @@ te_cmg_platine_core_switched = {
 # Country scope. Does the platine merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_platine_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_platine_involves = {
 	OR = {
 		country_has_primary_culture = cu:platinean
@@ -6291,7 +6306,8 @@ te_cmg_andean_core_switched = {
 # Country scope. Does the andean merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_andean_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_andean_involves = {
 	OR = {
 		country_has_primary_culture = cu:north_andean
@@ -6671,7 +6687,8 @@ te_cmg_gran_colombian_core_switched = {
 # Country scope. Does the gran_colombian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_gran_colombian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_gran_colombian_involves = {
 	OR = {
 		country_has_primary_culture = cu:colombian
@@ -7062,7 +7079,8 @@ te_cmg_chinese_core_switched = {
 # Country scope. Does the chinese merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_chinese_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_chinese_involves = {
 	OR = {
 		country_has_primary_culture = cu:han
@@ -7356,7 +7374,8 @@ te_cmg_japanese_core_switched = {
 # Country scope. Does the japanese merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_japanese_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_japanese_involves = {
 	OR = {
 		country_has_primary_culture = cu:japanese
@@ -7945,7 +7964,8 @@ te_cmg_arab_core_switched = {
 # Country scope. Does the arab merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_arab_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_arab_involves = {
 	OR = {
 		country_has_primary_culture = cu:maghrebi
@@ -8424,7 +8444,8 @@ te_cmg_persian_core_switched = {
 # Country scope. Does the persian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_persian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_persian_involves = {
 	OR = {
 		country_has_primary_culture = cu:persian
@@ -8773,7 +8794,8 @@ te_cmg_oghuz_turkic_core_switched = {
 # Country scope. Does the oghuz_turkic merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_oghuz_turkic_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_oghuz_turkic_involves = {
 	OR = {
 		country_has_primary_culture = cu:turkish
@@ -9201,7 +9223,8 @@ te_cmg_hindustani_core_switched = {
 # Country scope. Does the hindustani merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_hindustani_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_hindustani_involves = {
 	OR = {
 		country_has_primary_culture = cu:hindustani
@@ -9625,7 +9648,8 @@ te_cmg_dravidian_core_switched = {
 # Country scope. Does the dravidian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_dravidian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_dravidian_involves = {
 	OR = {
 		country_has_primary_culture = cu:tamil
@@ -10098,7 +10122,8 @@ te_cmg_indonesian_core_switched = {
 # Country scope. Does the indonesian merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_indonesian_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_indonesian_involves = {
 	OR = {
 		country_has_primary_culture = cu:javan
@@ -10508,7 +10533,8 @@ te_cmg_filipino_core_switched = {
 # Country scope. Does the filipino merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_filipino_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_filipino_involves = {
 	OR = {
 		country_has_primary_culture = cu:filipino
@@ -10871,7 +10897,8 @@ te_cmg_nguni_core_switched = {
 # Country scope. Does the nguni merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_nguni_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_nguni_involves = {
 	OR = {
 		country_has_primary_culture = cu:nguni
@@ -11627,7 +11654,8 @@ te_cmg_latin_core_switched = {
 # Country scope. Does the latin merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_latin_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_latin_involves = {
 	OR = {
 		country_has_primary_culture = cu:french
@@ -12219,7 +12247,8 @@ te_cmg_pan_slavic_core_switched = {
 # Country scope. Does the pan_slavic merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_pan_slavic_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_pan_slavic_involves = {
 	OR = {
 		country_has_primary_culture = cu:cm_east_slavic
@@ -12922,7 +12951,8 @@ te_cmg_pan_turkic_core_switched = {
 # Country scope. Does the pan_turkic merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_pan_turkic_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_pan_turkic_involves = {
 	OR = {
 		country_has_primary_culture = cu:cm_oghuz_turkic
@@ -13319,7 +13349,8 @@ te_cmg_pan_malay_core_switched = {
 # Country scope. Does the pan_malay merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_pan_malay_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_pan_malay_involves = {
 	OR = {
 		country_has_primary_culture = cu:cm_indonesian
@@ -13900,7 +13931,8 @@ te_cmg_east_african_core_switched = {
 # Country scope. Does the east_african merge reach this country? One of its primary cultures is a culture of the merge (a
 # core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
 # core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
-# te_cmg_east_african_tell). Read only when the merge starts, a culture switches or the merge completes, for human countries.
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
 te_cmg_east_african_involves = {
 	OR = {
 		country_has_primary_culture = cu:swahili

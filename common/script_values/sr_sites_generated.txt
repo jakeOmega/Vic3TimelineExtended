@@ -94,6 +94,49 @@ sr_total_global_colonies = {
 }
 sr_sites_world_count = { value = 40 }
 
+# Each world's index (gen_solar_sites.SITES), for sr_site_by_key: a call that has only
+# the key reaches its world's shaped effect through the family's chain by index.
+sr_site_index_valles_marineris = { value = 1 }
+sr_site_index_olympus_mons = { value = 2 }
+sr_site_index_hellas_planitia = { value = 3 }
+sr_site_index_utopia_planitia = { value = 4 }
+sr_site_index_arcadia_planitia = { value = 5 }
+sr_site_index_ceres = { value = 6 }
+sr_site_index_vesta = { value = 7 }
+sr_site_index_psyche = { value = 8 }
+sr_site_index_pallas = { value = 9 }
+sr_site_index_hygiea = { value = 10 }
+sr_site_index_io = { value = 11 }
+sr_site_index_europa = { value = 12 }
+sr_site_index_ganymede = { value = 13 }
+sr_site_index_callisto = { value = 14 }
+sr_site_index_himalia = { value = 15 }
+sr_site_index_amalthea = { value = 16 }
+sr_site_index_venus = { value = 17 }
+sr_site_index_mercury = { value = 18 }
+sr_site_index_titan = { value = 19 }
+sr_site_index_enceladus = { value = 20 }
+sr_site_index_rhea = { value = 21 }
+sr_site_index_mimas = { value = 22 }
+sr_site_index_iapetus = { value = 23 }
+sr_site_index_titania = { value = 24 }
+sr_site_index_oberon = { value = 25 }
+sr_site_index_miranda = { value = 26 }
+sr_site_index_ariel = { value = 27 }
+sr_site_index_triton = { value = 28 }
+sr_site_index_proteus = { value = 29 }
+sr_site_index_pluto = { value = 30 }
+sr_site_index_eris = { value = 31 }
+sr_site_index_makemake = { value = 32 }
+sr_site_index_haumea = { value = 33 }
+sr_site_index_sedna = { value = 34 }
+sr_site_index_shackleton = { value = 35 }
+sr_site_index_peary = { value = 36 }
+sr_site_index_tranquility = { value = 37 }
+sr_site_index_marius_hills = { value = 38 }
+sr_site_index_daedalus = { value = 39 }
+sr_site_index_imbrium = { value = 40 }
+
 # Cede Colony's AI: what the article's input world is worth, 30 plus 10 a
 # stage, 8 a module level past the first and 1 a 1,000 of its people, at most 170
 # (colony management design § 3; design § 11.2 and slice 4 design § 7 before it).
