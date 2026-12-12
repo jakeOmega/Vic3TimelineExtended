@@ -6748,3 +6748,11 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1289. **No firm yet.** A country with movements but no firm shows the movement line under the "no firm" note.
 1290. **Other actors.** The debug container host's line counts its actors; National Info shows both lines with
       their hovers.
+
+### The tab redesign, PR 5: the quiet third column (items 1291 to 1293; 2026-12-12)
+
+1291. **Politics, idle.** Early in a game with no law being enacted, no petition and no firm money in politics, the
+      section is its heading and one line; enacting a law brings the full section back that month.
+1292. **Abroad, idle.** With no concession either way, the section is its heading ("0 here, 0 abroad") and one line;
+      the first concession brings the two lists back after the quarter's refresh.
+1293. **National Info.** Another country's quiet sections read the same, with their hovers.

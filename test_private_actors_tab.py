@@ -624,5 +624,61 @@ class OverviewActorsTest(unittest.TestCase):
                 self.assertLess(len(text), 500)
 
 
+class QuietColumnTest(unittest.TestCase):
+    """The third column stays short while nothing happens there (the owner's brief of 2026-12-12: Abroad collapsed at
+    "0 here, 0 abroad", and Politics one line): each section keeps its heading, and below it shows either one line
+    or everything it shows today, on a value that counts what it would list."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(pa_gui())
+        cls.loc = _all_loc()
+        cls.politics = _read(os.path.join(REPO, "common", "script_values", "te_pa_politics_values.txt"))
+        cls.abroad = _read(os.path.join(REPO, "common", "script_values", "te_pa_abroad_values.txt"))
+
+    def test_each_section_shows_one_line_or_its_body(self):
+        for panel, value, note in (("te_pa_politics_panel", "te_pa_pol_busy", "te_pa_pol_idle"),
+                                   ("te_pa_abroad_panel", "te_pa_ab_busy", "te_pa_ab_idle")):
+            with self.subTest(panel=panel):
+                body = _type_body(self.gui, panel)
+                busy = f"GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('{value}'), '(CFixedPoint)0' )"
+                head_end = body.index("te_pa_heading = {")
+                head_end = head_end + len(_block_from(body, body.index("{", head_end)))
+                rest = body[head_end:]
+                # the line first, then the body, each on the other's side of the one value
+                line = _block_from(rest, rest.index("{", rest.index("te_pa_note = {")))
+                self.assertIn(f'visible = "[Not( {busy} )]"', line)
+                self.assertIn(f'text = "{note}"', line)
+                self.assertIn(f'tooltip = "{note}_tt"', line)
+                wrap = _block_from(rest, rest.index("{", rest.index("flowcontainer = {")))
+                self.assertIn(f'visible = "[{busy}]"', wrap[:200])
+                self.assertLess(rest.index("te_pa_note = {"), rest.index("flowcontainer = {"))
+                # the body holds everything else the panel draws
+                self.assertEqual(rest.count("te_pa_subheader = {") + rest.count("te_pa_list_header = {"),
+                                 wrap.count("te_pa_subheader = {") + wrap.count("te_pa_list_header = {"))
+
+    def test_the_values_count_what_the_sections_list(self):
+        pol = _txt_block(self.politics, "te_pa_pol_busy")
+        for part in ("te_pa_pol_has_law", "te_pa_pol_has_pt", "te_pa_pol_secret_value > 0",
+                     "variable = te_pa_pol_view", "variable = te_pa_mv_view"):
+            with self.subTest(part=part):
+                self.assertIn(part, pol)
+        ab = _txt_block(self.abroad, "te_pa_ab_busy")
+        for part in ("te_pa_ab_here_n", "te_pa_ab_out_n", "te_pa_ab_bribes_n"):
+            with self.subTest(part=part):
+                self.assertIn(part, ab)
+        # the heading's count stays, so a closed Abroad still says "0 here, 0 abroad"
+        self.assertIn('text = "te_pa_ab_header_right"', _type_body(self.gui, "te_pa_abroad_panel"))
+
+    def test_the_lines_are_plain_and_neutral(self):
+        for key in ("te_pa_pol_idle", "te_pa_pol_idle_tt", "te_pa_ab_idle", "te_pa_ab_idle_tt"):
+            with self.subTest(key=key):
+                text = self.loc[key]
+                self.assertNotRegex(text, r"(?i)\b(we|our|us)\b")
+                self.assertNotIn("—", text)
+                self.assertNotIn("GetPlayer", text)
+                self.assertLess(len(text), 500)
+
+
 if __name__ == "__main__":
     unittest.main()

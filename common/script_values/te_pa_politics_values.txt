@@ -1533,3 +1533,20 @@ te_pa_pje_firm_begun_value = { value = 0 if = { limit = { has_variable = te_pa_p
 te_pa_pje_firm_ext_value = { value = 0 if = { limit = { has_variable = te_pa_pl_ext } value = 1 } }
 te_pa_pje_org_begun_value = { value = 0 if = { limit = { te_pa_org_pl_enacting = yes } value = 1 } }
 te_pa_pje_org_ext_value = { value = 0 if = { limit = { has_variable = te_pa_org_pl_ext } value = 1 } }
+
+# Country scope: anything for the Politics section to show (the owner's brief of 2026-12-12: "Politics one line" while
+# nothing is under way): a law being enacted, a petition, a row of campaign money or patronage, a movement the firms'
+# money moves, or secret money at risk. 0 shows the section's heading and one line (te_pa_pol_idle).
+te_pa_pol_busy = {
+	value = te_pa_pol_has_law
+	add = te_pa_pol_has_pt
+	if = { limit = { te_pa_pol_secret_value > 0 } add = 1 }
+	if = {
+		limit = { has_variable_list = te_pa_pol_view }
+		every_in_list = { variable = te_pa_pol_view add = 1 }
+	}
+	if = {
+		limit = { has_variable_list = te_pa_mv_view }
+		every_in_list = { variable = te_pa_mv_view add = 1 }
+	}
+}

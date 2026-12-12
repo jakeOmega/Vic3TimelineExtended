@@ -747,7 +747,9 @@ The tab is the sixth on the Timeline Extended window's second strip, after
 Global Warming. With the game rule off the tab is not shown. Full screen it
 reads in three columns: what is happening and your standing rules at the left,
 the actors in the middle, and where they act (Politics, Abroad and the Ledger)
-at the right.
+at the right. While no law, petition or firm money is in play, Politics shows
+its heading and one line; while no concession is held either way, Abroad
+shows its heading with its "0 here, 0 abroad" and one line.
 
 The overview counts your firms, how many are prospering and failing, the firm
 with the most Market Power and its Market Power, and the goal most of your
