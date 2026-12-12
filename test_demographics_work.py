@@ -816,10 +816,14 @@ class TestWorkTermSelfChecks(unittest.TestCase):
     def test_the_console_options(self):
         events = _text(DEBUG_EVENTS)
         console = _block(events, "te_debug_demog.1")
-        for option, effect in (("te_debug_demog.1.r", "te_debug_demog_wf_lines"),
-                               ("te_debug_demog.1.s", "te_debug_demog_pension_term_end")):
+        for option, does in (("te_debug_demog.1.r", ('debug_log = "TE_DEMOG_WF ', 'debug_log = "TE_DEMOG_PENSION pos=')),
+                             ("te_debug_demog.1.s", ("remove_variable = te_dg_pension_since",
+                                                     'debug_log = "TE_DEMOG_PENSION term ended by the console'))):
             self.assertIn(f"name = {option}", console)
-            self.assertIn(f"{effect} = yes", console)
+            at = console.index(f"name = {option}\n")
+            body = console[at:console.index("\n\t}\n", at)]
+            for piece in does:
+                self.assertIn(piece, body, option)
 
 
 class TestPanelGates(unittest.TestCase):

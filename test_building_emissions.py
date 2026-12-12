@@ -455,9 +455,11 @@ class DirectAirCaptureTest(unittest.TestCase):
         self.assertNotIn("gw_restore_carbon_removal_policy_effect", str(je["on_monthly_pulse"]))
         active = load("common/scripted_triggers/global_warming_triggers.txt")["gw_policy_carbon_removal_active"]
         self.assertEqual(active, {"has_journal_entry": "je_global_warming", "has_variable": flag})
-        debug = parsed("common/scripted_effects/te_debug_gw_effects.txt")
-        self.assertEqual(body(body(debug, "te_debug_gw_adopt_all"), "gw_effect_carbon_removal"), "yes")
-        self.assertEqual(body(body(debug, "te_debug_gw_repeal_all"), "gw_effect_remove_carbon_removal"), "yes")
+        # The console's adopt-all and repeal-all options (te_debug_gw.1 j and k) go through the same effects.
+        options = {gen.unwrap(o["name"]): o for o in map(gen.unwrap, body(
+            parsed("events/te_debug_gw_events.txt"), "te_debug_gw.1")["option"])}
+        self.assertEqual(body(options["te_debug_gw.1.j"], "gw_effect_carbon_removal"), "yes")
+        self.assertEqual(body(options["te_debug_gw.1.k"], "gw_effect_remove_carbon_removal"), "yes")
 
 
 class DisplayBoundaryTest(unittest.TestCase):

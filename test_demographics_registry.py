@@ -1299,7 +1299,7 @@ class TestCohortScript(unittest.TestCase):
         self.check_step(*self.step_both(war_dead=300.0, kills=200.0, migration=-6000.0))
 
     def test_console_replay_is_the_step_with_its_lines_between(self):
-        """te_debug_demog.1 option a (te_debug_demog_replay) runs the step's two halves apart and logs
+        """te_debug_demog.1 option a (its capital = { } block) runs the step's two halves apart and logs
         between them. It must leave the state as te_demog_step does; log the head with the flows the
         sweep then used, and the ring before the sweep rewrote te_dg_people and te_dg_scale; and remove
         its te_dg_dbg_ copies. A wrong local name in its copies reads an unset local and fails here."""
@@ -1308,7 +1308,7 @@ class TestCohortScript(unittest.TestCase):
                 flows = dict(eb=1200.0, ed=900.0, crisis=0.05, fjob_share=0.3, migration=migration, war=400.0,
                              kills=30.0)
                 ref, _ring, _figures, pop = self.step_both(flows=flows)
-                eng, *_ = self.step_both(flows=flows, entry="te_debug_demog_replay", engine=_ConsoleEngine)
+                eng, *_ = self.step_both(flows=flows, entry="te_debug_demog.1.a", engine=_ConsoleEngine)
                 self.assertEqual(set(eng.vars), set(ref.vars), "the console's copies are all removed")
                 for name, want in ref.vars.items():
                     self.close(eng.vars[name], want, what=name)
@@ -1597,11 +1597,11 @@ class TestCohortScript(unittest.TestCase):
         self.assertGreater(capped, 0, "the test must reach the cap")
 
     def test_the_replay_logs_the_scaled_rates(self):
-        """te_debug_demog_replay logs the locals after te_demog_step_begin, so the scales are in the head's tfr
+        """te_debug_demog.1 option a logs the locals after te_demog_step_begin, so the scales are in the head's tfr
         and multipliers and the harness's replay needs no new field."""
         body = _block(_text(EFFECTS), "te_demog_step_begin")
         self.assertLess(body.index("te_demog_prepare = yes"), body.index("te_demog_on_top_scales = yes"))
-        self.assertIn("te_demog_step_begin = yes", _block(_text(CONSOLE_EFFECTS), "te_debug_demog_replay"))
+        self.assertIn("te_demog_step_begin = yes", _console_option("te_debug_demog.1.a"))
 
     # -- phase 2 step 1: the figures (demographics_model.work_figures) ---------------------------
 
@@ -2699,7 +2699,7 @@ class TestRatesScript(unittest.TestCase):
         self.assertEqual(callers, ["te_demog_effects.txt", "te_demog_fast_effects.txt"])
         self.assertIn("te_demog_rates_refresh = yes", _block(_text(EFFECTS), "te_demog_state_yearly"))
         self.assertIn("te_demog_rates_refresh = yes", _block(_text(FAST_EFFECTS), "te_demog_state_clock_step"))
-        self.assertNotIn("te_demog_rates_refresh", _text(CONSOLE_EFFECTS))
+        self.assertNotIn("te_demog_rates_refresh", _text(CONSOLE_EFFECTS) + _text(CONSOLE_EVENTS))
 
     def test_the_refresh_comes_after_the_census_and_before_fast_mode(self):
         body = _block(_text(FAST_EFFECTS), "te_demog_state_clock_step")
@@ -6235,11 +6235,22 @@ class TestHistory(unittest.TestCase):
 # -- the console (te_debug_demog.1, Task 15) -------------------------------------------------------
 
 CONSOLE_EFFECTS = ROOT / "common" / "scripted_effects" / "te_debug_demog_effects.txt"
+CONSOLE_EVENTS = ROOT / "events" / "te_debug_demog_events.txt"
+
+
+def _braced(text, end):
+    """The body of the block whose `{` ends at `end`, by brace counting."""
+    depth, i = 1, end
+    while depth:
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        i += 1
+    return text[end:i - 1]
 
 
 def _console_blocks():
-    """te_debug_demog_effects.txt's effects as _raw_blocks gives them, each debug_log string swapped
-    for a token (_parse_script splits on spaces and `=`): (blocks, {token: the string})."""
+    """te_debug_demog_effects.txt's effects as _raw_blocks gives them, and each option of te_debug_demog.1 under its
+    name (te_debug_demog.1.a: most options hold their script themselves), each debug_log string swapped for a token
+    (_parse_script splits on spaces and `=`): (blocks, {token: the string})."""
     strings = {}
 
     def token(m):
@@ -6247,15 +6258,34 @@ def _console_blocks():
         strings[key] = m.group(1)
         return f"debug_log = {key}"
 
-    text = re.sub(r"#[^\n]*", "", re.sub(r'debug_log = "([^"]*)"', token, _text(CONSOLE_EFFECTS)))
-    blocks = {}
-    for m in re.finditer(r"^([\w.]+) = \{", text, re.M):
-        depth, i = 1, m.end()
-        while depth:
-            depth += {"{": 1, "}": -1}.get(text[i], 0)
-            i += 1
-        blocks[m.group(1)] = text[m.end():i - 1]
+    def clean(path):
+        return re.sub(r"#[^\n]*", "", re.sub(r'debug_log = "([^"]*)"', token, _text(path)))
+
+    text = clean(CONSOLE_EFFECTS)
+    blocks = {m.group(1): _braced(text, m.end()) for m in re.finditer(r"^([\w.]+) = \{", text, re.M)}
+    events = clean(CONSOLE_EVENTS)
+    console = _braced(events, re.search(r"^te_debug_demog\.1 = \{", events, re.M).end())
+    for m in re.finditer(r"^\toption = \{", console, re.M):
+        body = _braced(console, m.end())
+        blocks[re.search(r"name = ([\w.]+)", body).group(1)] = body
     return blocks, strings
+
+
+def _console_option(name):
+    """The text of te_debug_demog.1's option `name` (te_debug_demog.1.a), comments and debug_log strings kept."""
+    text = _text(CONSOLE_EVENTS)
+    at = text.index(f"\t\tname = {name}\n")
+    start = text.rindex("\n\toption = {", 0, at) + 1
+    return text[start:text.index("\n\t}\n", at) + 4]
+
+
+def _console_click_body(name):
+    """What te_debug_demog.1's option `name` runs on a click, comments left out: its click guard's body after the
+    marker's removal. The option sets te_dg_dbg_click, then reads and removes it, so the tooltip's pass runs none of it."""
+    option = re.sub(r"#[^\n]*", "", _console_option(name))
+    guard = re.search(r"if = \{\s*limit = \{ has_variable = te_dg_dbg_click \}\s*remove_variable = te_dg_dbg_click\n", option)
+    assert guard, f"{name} has no click guard"
+    return _braced(option, guard.start() + len("if = {"))[guard.end() - guard.start() - len("if = {"):]
 
 
 class _ConsoleEngine(_Engine):
@@ -6267,6 +6297,10 @@ class _ConsoleEngine(_Engine):
         super().__init__(*args, **kwargs)
         blocks, self.strings = _console_blocks()
         self.effects.update(blocks)
+        # option a's step is its capital = { } block, run as the capital: the click guard and the scope change are the
+        # game's (the step's own script is the same either way)
+        option_a = blocks["te_debug_demog.1.a"]
+        self.effects["te_debug_demog.1.a"] = _braced(option_a, re.search(r"\bcapital = \{", option_a).end())
         self.effects["te_demog_debug_log_ring_before"] = "debug_log = RING_BEFORE"
         self.effects["te_demog_debug_log_ring_after"] = "debug_log = RING_AFTER"
         # the step's own once-a-game self-check (issue #1029) reads a global variable the interpreter doesn't know
@@ -6323,7 +6357,7 @@ class TestConsole(unittest.TestCase):
     def test_the_benchmark_leaves_a_census_behind(self):
         """Its timed passes step every census a second time in one year; after the last BENCH line it
         seeds every state with a census again, and nothing follows the seed loop."""
-        body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_benchmark")
+        body = _console_click_body("te_debug_demog.1.d")
         last_pass = body.index("TE_DEMOG_BENCH pass=3 end")
         reseed = body.index('debug_log = "TE_DEMOG_BENCH reseed"')
         self.assertGreater(reseed, last_pass)
@@ -6336,7 +6370,7 @@ class TestConsole(unittest.TestCase):
         """The walk is where Full adds work (the absorbed sums, phase 2 step 4), so option d times three passes of it
         before the step's, and its start line says whether the absorbed sums ran (full=1): run it under Display
         only, switch the rule to Full mid-game, and run it again (owner, 2026-10-11)."""
-        body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_benchmark")
+        body = _console_click_body("te_debug_demog.1.d")
         start = re.search(r'debug_log = "TE_DEMOG_BENCH start[^"]*"', body).group(0)
         self.assertIn("full=[THIS.Var('te_dg_dbg_full').GetValue|0]", start)
         self.assertIn("te_demog_effects_run = yes", body[:body.index(start)])
@@ -6393,13 +6427,7 @@ class TestConsole(unittest.TestCase):
         self.assertEqual(v["te_dg_dbg_war"], 1.0)
 
     def test_option_m_logs_the_shock_terms_click_only(self):
-        console = _text(DEBUG_EVENTS)
-        call = "te_debug_demog_shock_lines = yes"
-        self.assertEqual(console.count(call), 1)
-        guard = console[console.rindex("limit = { has_variable = te_dg_dbg_click }", 0, console.index(call)):
-                        console.index(call)]
-        self.assertIn("remove_variable = te_dg_dbg_click", guard)
-        body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_shock_lines")
+        body = _console_click_body("te_debug_demog.1.m")
         for read in ("modifier:state_mortality_mult", "modifier:state_birth_rate_mult", "value = devastation",
                      "value = turmoil", "value = state_region.pollution_amount", "debug_log_scopes = yes"):
             self.assertIn(read, body)
@@ -6407,13 +6435,8 @@ class TestConsole(unittest.TestCase):
             self.assertIn(f"remove_variable = {name}", body)
 
     def test_option_n_logs_the_rates_click_only(self):
-        console = _text(DEBUG_EVENTS)
-        call = "te_debug_demog_rate_lines = yes"
-        self.assertEqual(console.count(call), 1)
-        guard = console[console.rindex("limit = { has_variable = te_dg_dbg_click }", 0, console.index(call)):
-                        console.index(call)]
-        self.assertIn("remove_variable = te_dg_dbg_click", guard)
-        body = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_rate_lines")
+        option = _console_option("te_debug_demog.1.n")
+        body = _console_click_body("te_debug_demog.1.n")
         copies = set(re.findall(r"(?:set_variable = \{ name = |TO = )(te_dg_dbg_\w+)", body))
         self.assertTrue(copies)
         for var in copies:
@@ -6435,8 +6458,7 @@ class TestConsole(unittest.TestCase):
                            ("clamp_d", "te_dg_ed_clamp_d"), ("sp_d", "te_dg_sp_d"), ("ss_d", "te_dg_ss_d")):
             self.assertIn(f"{field}=[THIS.Var('te_dg_dbg_", line, field)
             self.assertIn(var, body, var)
-        self.assertIn("te_demog_cohorts_run = yes", console[console.rindex("option = {", 0, console.index(call)):
-                                                              console.index(call)])
+        self.assertIn("te_demog_cohorts_run = yes", option.split("custom_tooltip = {")[0], "the option's trigger")
 
 
     def test_option_q_probes_what_an_owner_change_carries(self):
@@ -6444,12 +6466,7 @@ class TestConsole(unittest.TestCase):
         do they survive the hook? Option q stamps a state alone in its region, gives it to a neighbour, and logs it
         before, in the hook and a day after (te_debug_demog.4)."""
         console = _text(DEBUG_EVENTS)
-        call = "te_debug_demog_probe_owner_start = yes"
-        self.assertEqual(console.count(call), 1)
-        guard = console[console.rindex("limit = { has_variable = te_dg_dbg_click }", 0, console.index(call)):
-                        console.index(call)]
-        self.assertIn("remove_variable = te_dg_dbg_click", guard)
-        start = re.sub(r"#[^\n]*", "", _block(_text(CONSOLE_EFFECTS), "te_debug_demog_probe_owner_start"))
+        start = _console_click_body("te_debug_demog.1.q")
         for piece in ("set_variable = te_probe_owner_var", "set_global_variable = te_probe_owner_on",
                       "set_state_owner = scope:te_probe_owner_to", "trigger_event = { id = te_debug_demog.4 days = 1 }",
                       "TE_DEMOG_PROBE_OWNER before"):
@@ -6477,14 +6494,9 @@ class TestConsole(unittest.TestCase):
         """The late-marriage plan, Task 9 (review C2): Primogeniture's farm births would ride a script-only type on a
         state modifier with a multiplier; the probe adds one at 0.62 and logs the state's sum before and a day after."""
         console = _text(DEBUG_EVENTS)
-        call = "te_debug_demog_probe_start = yes"
-        self.assertEqual(console.count(call), 1)
-        guard = console[console.rindex("limit = { has_variable = te_dg_dbg_click }", 0, console.index(call)):
-                        console.index(call)]
-        self.assertIn("remove_variable = te_dg_dbg_click", guard)
         self.assertRegex(_block(_text(DEBUG_MODIFIERS), "te_debug_demog_scaled_probe"),
                          r"state_demog_absorbed_birth_rate_mult = 0\.1\b")
-        start = _block(_text(CONSOLE_EFFECTS), "te_debug_demog_probe_start")
+        start = _console_click_body("te_debug_demog.1.o")
         self.assertIn("add_modifier = { name = te_debug_demog_scaled_probe multiplier = 0.62 }", start)
         self.assertIn("owner = { trigger_event = { id = te_debug_demog.202 days = 7 } }", start)
         after = _block(console, "te_debug_demog.2")
@@ -6991,13 +7003,7 @@ class TestModifierTypes(unittest.TestCase):
 
     def test_option_p_sets_up_call_3s_carriers(self):
         console = _text(DEBUG_EVENTS)
-        call = "te_debug_demog_call3_setup = yes"
-        self.assertEqual(console.count(call), 1)
-        guard = console[console.rindex("limit = { has_variable = te_dg_dbg_click }", 0, console.index(call)):
-                        console.index(call)]
-        self.assertIn("remove_variable = te_dg_dbg_click", guard)
-        setup = _block(_text(ROOT / "common" / "scripted_effects" / "te_debug_demog_effects.txt"),
-                       "te_debug_demog_call3_setup")
+        setup = _console_click_body("te_debug_demog.1.p")
         for line in ("activate_law = law_type:law_punishment_focused_criminal_justice",
                      "type = amendment_community_service",
                      "add_modifier = { name = modifier_woman_soldiers multiplier = 0.5 days = 60 }",

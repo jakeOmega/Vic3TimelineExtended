@@ -124,7 +124,7 @@ sr_cleanup_inactive_space_race_milestones = {
 # raised. The first helper of an option does it; the rest then see the markers
 # even after the safety review has cleared the flags. te_debug_space_race.1
 # option j fires a setback through the real dispatcher;
-# te_debug_sr_force_setback saves the markers itself.
+# option c (every running milestone at once) saves the markers itself.
 
 # Apply a temporary safety review to the failed milestone's journal entry.
 sr_temporary_safety_review_effect = {

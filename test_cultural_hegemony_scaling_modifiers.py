@@ -22,6 +22,7 @@ JE = ROOT / "common/journal_entries/je_cultural_hegemony.txt"
 VALUES = ROOT / "common/script_values/cultural_hegemony_script_values.txt"
 EFFECTS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
 DEBUG_EFFECTS = ROOT / "common/scripted_effects/te_debug_ch_effects.txt"
+DEBUG_EVENTS = ROOT / "events/te_debug_ch_events.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/cultural_hegemony_triggers.txt"
 BUTTONS = ROOT / "common/scripted_buttons/cultural_hegemony_buttons.txt"
 SGUIS = ROOT / "common/scripted_guis/cultural_hegemony_sguis.txt"
@@ -61,6 +62,14 @@ def _top_level_block(body, header):
     unindented closing brace (nested braces are always tab-indented)."""
     block = body[body.index("\n" + header) + 1:]
     return block[: block.index("\n}\n") + 3]
+
+
+def _option_block(body, name):
+    """The event option named `name`: its `option = {` line through its closing
+    brace, one tab in (nested braces are always indented deeper)."""
+    at = body.index("\t\tname = %s\n" % name)
+    start = body.rindex("\n\toption = {", 0, at) + 1
+    return body[start: body.index("\n\t}\n", at) + 4]
 
 
 def _entry():
@@ -260,7 +269,7 @@ class ReaderTests(unittest.TestCase):
                 self.assertEqual(_text(path).count("ch_trails_hegemon = yes"), count)
 
     def test_the_debug_harness_sets_the_variable(self):
-        block = _top_level_block(_text(DEBUG_EFFECTS), "te_debug_ch_stage_follower_events = {")
+        block = _option_block(_text(DEBUG_EVENTS), "te_debug_ch.1.i")  # stages the follower events
         self.assertIn("set_variable = { name = ch_benchmark_applied value = 1 }", block)
 
 
@@ -268,7 +277,7 @@ class RefreshGoneTests(unittest.TestCase):
     MODIFIER_OP = re.compile(r"\b(add_modifier|remove_modifier|has_modifier)\b[^\n]*\b(%s)\b" % "|".join(KEYS))
 
     def test_no_add_remove_or_test_outside_a_preview(self):
-        for path in (JE, TRIGGERS, BUTTONS, SGUIS, DEBUG_EFFECTS, EVENTS):
+        for path in (JE, TRIGGERS, BUTTONS, SGUIS, DEBUG_EFFECTS, DEBUG_EVENTS, EVENTS):
             with self.subTest(path=path.name):
                 self.assertEqual(self.MODIFIER_OP.findall(_text(path)), [])
         # The effects file only previews (show_as_tooltip) the programmes it starts.

@@ -56,7 +56,13 @@ te_debug_orbital_debris.1 = { # REVIEWED 2026-10-16: console-only test event (`e
 		if = {
 			limit = { has_variable = te_dbg_click }
 			remove_variable = te_dbg_click
-			te_debug_debris_run_month = yes
+			# The world's step, then ours. Scope: country
+			custom_tooltip = {
+				text = te_debug_debris_run_month_tt
+				te_debris_global_monthly = yes
+				te_debris_country_monthly = yes
+				te_debug_debris_log = yes
+			}
 		}
 	}
 
@@ -66,7 +72,11 @@ te_debug_orbital_debris.1 = { # REVIEWED 2026-10-16: console-only test event (`e
 		trigger = {
 			any_scope_building = { is_building_type = building_space_elevator }
 		}
-		te_debug_debris_ribbon_strike = yes
+		# Fire the ribbon strike event now. Scope: country
+		custom_tooltip = {
+			text = te_debug_debris_ribbon_strike_tt
+			trigger_event = { id = te_orbital_debris.1 }
+		}
 	}
 
 	# Our Space Program on the best removal method we have.

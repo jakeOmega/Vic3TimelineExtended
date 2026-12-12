@@ -4,7 +4,8 @@
 # ============================================================================
 # Console only, apart from the census log's two hooks in te_demog_effects.txt, which
 # run only while global_var:te_demog_census_log is set (te_demog_census_log_on).
-# Every line goes to debug.log; the lines and what reads them:
+# Most options hold their script in the event itself, and this file the helpers and self-checks. Every line goes
+# to debug.log; the lines and what reads them:
 #   TE_DEMOG_REPLAY head/before/after  option a: one step of the capital's census.
 #                       demographics_harness.py replay steps the model from the
 #                       before lines and compares the after lines; format_replay
@@ -46,76 +47,6 @@
 # (te_debug_demog_values.txt); a signed count is printed from its absolute value
 # with the sign written by the line, so each such line has two variants.
 # ============================================================================
-
-# ---- a: replay ----------------------------------------------------------------
-# THIS = the capital, with a census and the rule on (the option checks both). The
-# step's two halves run apart: te_demog_step_begin sets the year's rates and takes
-# the flows (removing te_dg_war_in and te_dg_kills_in), the head line prints those,
-# then the ring before, the sweep (te_demog_step_run), the ring after. The ring lines
-# read te_dg_people and te_dg_scale, which the sweep rewrites, so the before lines
-# must come first. A step reads the ring as last year's; te_dg_year goes back to last
-# year first, so the census reads as a state about to step does. Run twice in one
-# year, the second step ages this year's newborns as if they were 300 (both here and
-# in the model, so the replay still matches): use a save you can throw away, or
-# re-seed afterwards (option c). Each run also drifts the census's medicine, public health and the practices one
-# more step (te_demog_medicine_drift and te_demog_practices_step in te_demog_step_begin), a year's
-# spread and drift on top of the yearly ones.
-te_debug_demog_replay = {
-	set_variable = { name = te_dg_year value = { value = te_demog_year subtract = 1 } }
-	te_demog_step_begin = yes
-	set_variable = { name = te_dg_dbg_war value = local_var:te_dg_war }
-	set_variable = { name = te_dg_dbg_kills value = local_var:te_dg_kills }
-	set_variable = { name = te_dg_dbg_mig value = local_var:te_dg_mig }
-	set_variable = { name = te_dg_dbg_tfr value = local_var:te_dg_tfr }
-	set_variable = { name = te_dg_dbg_mmr value = local_var:te_dg_mmr }
-	set_variable = { name = te_dg_dbg_m_inf value = local_var:te_dg_m_inf }
-	set_variable = { name = te_dg_dbg_inf_ad value = local_var:te_dg_inf_ad }
-	set_variable = { name = te_dg_dbg_m_ext value = local_var:te_dg_m_ext }
-	set_variable = { name = te_dg_dbg_m_chr value = local_var:te_dg_m_chr }
-	set_variable = { name = te_dg_dbg_m_work_f value = local_var:te_dg_m_work_f }
-	set_variable = { name = te_dg_dbg_m_work_m value = local_var:te_dg_m_work_m }
-	set_variable = { name = te_dg_dbg_pf0 value = local_var:te_dg_pf0 }
-	set_variable = { name = te_dg_dbg_pf1 value = local_var:te_dg_pf1 }
-	set_variable = { name = te_dg_dbg_pf2 value = local_var:te_dg_pf2 }
-	set_variable = { name = te_dg_dbg_pf3 value = local_var:te_dg_pf3 }
-	set_variable = { name = te_dg_dbg_pf4 value = local_var:te_dg_pf4 }
-	set_variable = { name = te_dg_dbg_pm0 value = local_var:te_dg_pm0 }
-	set_variable = { name = te_dg_dbg_pm1 value = local_var:te_dg_pm1 }
-	set_variable = { name = te_dg_dbg_pm2 value = local_var:te_dg_pm2 }
-	set_variable = { name = te_dg_dbg_pm3 value = local_var:te_dg_pm3 }
-	set_variable = { name = te_dg_dbg_pm4 value = local_var:te_dg_pm4 }
-	if = {
-		limit = { var:te_dg_dbg_mig < 0 }
-		debug_log = "TE_DEMOG_REPLAY head state=capital year=[THIS.ScriptValue('te_demog_year')|0] pop_last=[THIS.ScriptValue('te_debug_demog_pop_last_g1')|0]_[THIS.ScriptValue('te_debug_demog_pop_last_g2')|0]_[THIS.ScriptValue('te_debug_demog_pop_last_g3')|0] pop=[THIS.ScriptValue('te_debug_demog_pop_g1')|0]_[THIS.ScriptValue('te_debug_demog_pop_g2')|0]_[THIS.ScriptValue('te_debug_demog_pop_g3')|0] war=[THIS.ScriptValue('te_debug_demog_war_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_g3')|0] kills=[THIS.ScriptValue('te_debug_demog_kills_g1')|0]_[THIS.ScriptValue('te_debug_demog_kills_g2')|0]_[THIS.ScriptValue('te_debug_demog_kills_g3')|0] mig=-[THIS.ScriptValue('te_debug_demog_mig_g1')|0]_[THIS.ScriptValue('te_debug_demog_mig_g2')|0]_[THIS.ScriptValue('te_debug_demog_mig_g3')|0] tfr=[THIS.Var('te_dg_dbg_tfr').GetValue|5] mmr=[THIS.Var('te_dg_dbg_mmr').GetValue|5] m_inf=[THIS.Var('te_dg_dbg_m_inf').GetValue|5] m_ext=[THIS.Var('te_dg_dbg_m_ext').GetValue|5] m_chr=[THIS.Var('te_dg_dbg_m_chr').GetValue|5] m_work_f=[THIS.Var('te_dg_dbg_m_work_f').GetValue|5] m_work_m=[THIS.Var('te_dg_dbg_m_work_m').GetValue|5] inf_ad=[THIS.Var('te_dg_dbg_inf_ad').GetValue|5] profile=[THIS.Var('te_dg_dbg_pf0').GetValue|5],[THIS.Var('te_dg_dbg_pf1').GetValue|5],[THIS.Var('te_dg_dbg_pf2').GetValue|5],[THIS.Var('te_dg_dbg_pf3').GetValue|5],[THIS.Var('te_dg_dbg_pf4').GetValue|5],[THIS.Var('te_dg_dbg_pm0').GetValue|5],[THIS.Var('te_dg_dbg_pm1').GetValue|5],[THIS.Var('te_dg_dbg_pm2').GetValue|5],[THIS.Var('te_dg_dbg_pm3').GetValue|5],[THIS.Var('te_dg_dbg_pm4').GetValue|5]"
-	}
-	else = {
-		debug_log = "TE_DEMOG_REPLAY head state=capital year=[THIS.ScriptValue('te_demog_year')|0] pop_last=[THIS.ScriptValue('te_debug_demog_pop_last_g1')|0]_[THIS.ScriptValue('te_debug_demog_pop_last_g2')|0]_[THIS.ScriptValue('te_debug_demog_pop_last_g3')|0] pop=[THIS.ScriptValue('te_debug_demog_pop_g1')|0]_[THIS.ScriptValue('te_debug_demog_pop_g2')|0]_[THIS.ScriptValue('te_debug_demog_pop_g3')|0] war=[THIS.ScriptValue('te_debug_demog_war_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_g3')|0] kills=[THIS.ScriptValue('te_debug_demog_kills_g1')|0]_[THIS.ScriptValue('te_debug_demog_kills_g2')|0]_[THIS.ScriptValue('te_debug_demog_kills_g3')|0] mig=[THIS.ScriptValue('te_debug_demog_mig_g1')|0]_[THIS.ScriptValue('te_debug_demog_mig_g2')|0]_[THIS.ScriptValue('te_debug_demog_mig_g3')|0] tfr=[THIS.Var('te_dg_dbg_tfr').GetValue|5] mmr=[THIS.Var('te_dg_dbg_mmr').GetValue|5] m_inf=[THIS.Var('te_dg_dbg_m_inf').GetValue|5] m_ext=[THIS.Var('te_dg_dbg_m_ext').GetValue|5] m_chr=[THIS.Var('te_dg_dbg_m_chr').GetValue|5] m_work_f=[THIS.Var('te_dg_dbg_m_work_f').GetValue|5] m_work_m=[THIS.Var('te_dg_dbg_m_work_m').GetValue|5] inf_ad=[THIS.Var('te_dg_dbg_inf_ad').GetValue|5] profile=[THIS.Var('te_dg_dbg_pf0').GetValue|5],[THIS.Var('te_dg_dbg_pf1').GetValue|5],[THIS.Var('te_dg_dbg_pf2').GetValue|5],[THIS.Var('te_dg_dbg_pf3').GetValue|5],[THIS.Var('te_dg_dbg_pf4').GetValue|5],[THIS.Var('te_dg_dbg_pm0').GetValue|5],[THIS.Var('te_dg_dbg_pm1').GetValue|5],[THIS.Var('te_dg_dbg_pm2').GetValue|5],[THIS.Var('te_dg_dbg_pm3').GetValue|5],[THIS.Var('te_dg_dbg_pm4').GetValue|5]"
-	}
-	te_demog_debug_log_ring_before = yes
-	te_demog_step_run = yes
-	te_demog_debug_log_ring_after = yes
-	remove_variable = te_dg_dbg_war
-	remove_variable = te_dg_dbg_kills
-	remove_variable = te_dg_dbg_mig
-	remove_variable = te_dg_dbg_tfr
-	remove_variable = te_dg_dbg_mmr
-	remove_variable = te_dg_dbg_m_inf
-	remove_variable = te_dg_dbg_inf_ad
-	remove_variable = te_dg_dbg_m_ext
-	remove_variable = te_dg_dbg_m_chr
-	remove_variable = te_dg_dbg_m_work_f
-	remove_variable = te_dg_dbg_m_work_m
-	remove_variable = te_dg_dbg_pf0
-	remove_variable = te_dg_dbg_pf1
-	remove_variable = te_dg_dbg_pf2
-	remove_variable = te_dg_dbg_pf3
-	remove_variable = te_dg_dbg_pf4
-	remove_variable = te_dg_dbg_pm0
-	remove_variable = te_dg_dbg_pm1
-	remove_variable = te_dg_dbg_pm2
-	remove_variable = te_dg_dbg_pm3
-	remove_variable = te_dg_dbg_pm4
-}
 
 # ---- b: the census log -----------------------------------------------------------
 # THIS = ROOT = a country, from the end of te_demog_country_census, which has just
@@ -230,84 +161,7 @@ te_debug_demog_pulse_line = {
 	}
 }
 
-# ---- c_world: re-seed every late-game census -------------------------------------
-# THIS = ROOT = the player. Every state of the world whose late game has started (te_dg_elig) starts its census
-# again at its own equilibrium, as option c does for ours: the walks first, then a seed off the state's pulse (so
-# it seeds again at its next one and steps a year after that), then our census at once. Other countries take their
-# figures at their own yearly census: te_demog_country_census writes its bands and lists to ROOT
-# (te_demog_add_bands_to_root, root = { }), so it runs for ROOT alone. The repair for the late sweep's lost births
-# (fixed 2026-10-16): until then a late state under a TFR of 2 recorded none, so its ring holds too few young
-# people, and once the census steers births again it would carry that gap forward for decades. A seed leaves the
-# births and deaths terms as they were, so a frozen term stays until the state's first step.
-te_debug_demog_reseed_late = {
-	set_local_variable = { name = te_dg_dbg_n value = 0 }
-	every_state = {
-		limit = {
-			te_demog_has_census = yes
-			has_variable = te_dg_elig
-		}
-		te_demog_walks = yes
-		te_demog_seed_off_pulse = yes
-		change_local_variable = { name = te_dg_dbg_n add = 1 }
-	}
-	te_demog_country_census = yes
-	set_variable = { name = te_dg_dbg_states value = local_var:te_dg_dbg_n }
-	debug_log = "TE_DEMOG_RESEED_LATE states=[THIS.Var('te_dg_dbg_states').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-	remove_variable = te_dg_dbg_states
-}
-
 # ---- d: benchmark ----------------------------------------------------------------
-# THIS = ROOT = the player. The cohort step in every state of the world with a census,
-# three passes; debug.log's timestamps (whole seconds) around each pass time it (spec
-# §14 Q9's late-game re-run). Each state's census year goes back a year first, so every
-# pass is a second step in the same year and leaves the census wrong (this year's newborns
-# folded into the over-300 pool); after the timed passes, untimed, every state with a census
-# is seeded again from its population now, so the save stays playable.
-te_debug_demog_benchmark = {
-	set_local_variable = { name = te_dg_dbg_n value = 0 }
-	every_state = {
-		limit = { te_demog_has_census = yes }
-		change_local_variable = { name = te_dg_dbg_n add = 1 }
-	}
-	set_variable = { name = te_dg_dbg_states value = local_var:te_dg_dbg_n }
-	# full=1: the walk sums what the census absorbs (Full); 0 under Display only. The rule can be switched
-	# mid-game, so the same save times both (owner, 2026-10-11).
-	set_variable = { name = te_dg_dbg_full value = 0 }
-	if = {
-		limit = { te_demog_effects_run = yes }
-		set_variable = { name = te_dg_dbg_full value = 1 }
-	}
-	debug_log = "TE_DEMOG_BENCH start states=[THIS.Var('te_dg_dbg_states').GetValue|0] full=[THIS.Var('te_dg_dbg_full').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-	remove_variable = te_dg_dbg_full
-	debug_log = "TE_DEMOG_BENCH walk=1 begin"
-	te_debug_demog_bench_walk = yes
-	debug_log = "TE_DEMOG_BENCH walk=1 end"
-	debug_log = "TE_DEMOG_BENCH walk=2 begin"
-	te_debug_demog_bench_walk = yes
-	debug_log = "TE_DEMOG_BENCH walk=2 end"
-	debug_log = "TE_DEMOG_BENCH walk=3 begin"
-	te_debug_demog_bench_walk = yes
-	debug_log = "TE_DEMOG_BENCH walk=3 end"
-	debug_log = "TE_DEMOG_BENCH pass=1 begin"
-	te_debug_demog_bench_pass = yes
-	debug_log = "TE_DEMOG_BENCH pass=1 end"
-	debug_log = "TE_DEMOG_BENCH pass=2 begin"
-	te_debug_demog_bench_pass = yes
-	debug_log = "TE_DEMOG_BENCH pass=2 end"
-	debug_log = "TE_DEMOG_BENCH pass=3 begin"
-	te_debug_demog_bench_pass = yes
-	debug_log = "TE_DEMOG_BENCH pass=3 end states=[THIS.Var('te_dg_dbg_states').GetValue|0]"
-	remove_variable = te_dg_dbg_states
-	# a valid census again: this year's walks have already run (the seed reads them)
-	debug_log = "TE_DEMOG_BENCH reseed"
-	every_state = {
-		limit = { te_demog_has_census = yes }
-		# the seed leaves te_dg_inflow_years as it was, which the passes' flows may have bumped;
-		# off the states' pulses, so each seeds again at its next one
-		te_demog_seed_off_pulse = yes
-	}
-}
-
 # One walk pass of the benchmark: every state with a census walks its pops and buildings again. The
 # walk only recomputes stored figures from today's pops, so repeating it changes nothing.
 te_debug_demog_bench_walk = {
@@ -323,41 +177,6 @@ te_debug_demog_bench_pass = {
 		limit = { te_demog_has_census = yes }
 		set_variable = { name = te_dg_year value = { value = te_demog_year subtract = 1 } }
 		te_demog_step = yes
-	}
-}
-
-# ---- e: war dead -----------------------------------------------------------------
-# THIS = ROOT = the player (spec §14 Q4). A country line: its wars, its dead in all of
-# them at the last monthly pulse (te_dg_war_seen) and this year's so far (te_dg_war_year);
-# then a line per war with its dead in that war (num_country_dead, read in the war and
-# copied to the player) and all sides' dead, the war named by debug_log_scopes; then a line
-# per state holding dead its next step will take (te_dg_war_in), the state named the same
-# way. The next monthly pulse adds the war lines' dead less war_seen to war_year; the
-# country's yearly pulse reads war_year for the war shock, then clears it.
-te_debug_demog_war_dead = {
-	set_local_variable = { name = te_dg_dbg_n value = 0 }
-	every_scope_war = {
-		change_local_variable = { name = te_dg_dbg_n add = 1 }
-	}
-	set_variable = { name = te_dg_dbg_wars value = local_var:te_dg_dbg_n }
-	debug_log = "TE_DEMOG_WARDEAD country wars=[THIS.Var('te_dg_dbg_wars').GetValue|0] war_seen=[THIS.ScriptValue('te_debug_demog_war_seen_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_seen_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_seen_g3')|0] war_year=[THIS.ScriptValue('te_debug_demog_war_year_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_year_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_year_g3')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-	remove_variable = te_dg_dbg_wars
-	every_scope_war = {
-		set_local_variable = { name = te_dg_dbg_dead value = te_demog_war_dead_root }
-		set_local_variable = { name = te_dg_dbg_all value = num_dead }
-		root = {
-			set_variable = { name = te_dg_dbg_dead value = local_var:te_dg_dbg_dead }
-			set_variable = { name = te_dg_dbg_all value = local_var:te_dg_dbg_all }
-			debug_log = "TE_DEMOG_WARDEAD war dead=[THIS.ScriptValue('te_debug_demog_dead_g1')|0]_[THIS.ScriptValue('te_debug_demog_dead_g2')|0]_[THIS.ScriptValue('te_debug_demog_dead_g3')|0] all_sides=[THIS.Var('te_dg_dbg_all').GetValue|0] war_seen=[THIS.ScriptValue('te_debug_demog_war_seen_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_seen_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_seen_g3')|0] war_year=[THIS.ScriptValue('te_debug_demog_war_year_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_year_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_year_g3')|0]"
-			remove_variable = te_dg_dbg_dead
-			remove_variable = te_dg_dbg_all
-		}
-		debug_log_scopes = yes
-	}
-	every_scope_state = {
-		limit = { has_variable = te_dg_war_in }
-		debug_log = "TE_DEMOG_WARDEAD state war_in=[THIS.ScriptValue('te_debug_demog_war_in_g1')|0]_[THIS.ScriptValue('te_debug_demog_war_in_g2')|0]_[THIS.ScriptValue('te_debug_demog_war_in_g3')|0] soldiers=[THIS.Var('te_dg_soldiers').GetValue|0] people=[THIS.ScriptValue('te_debug_demog_pop_g1')|0]_[THIS.ScriptValue('te_debug_demog_pop_g2')|0]_[THIS.ScriptValue('te_debug_demog_pop_g3')|0]"
-		debug_log_scopes = yes
 	}
 }
 
@@ -393,27 +212,6 @@ te_debug_demog_skew_lines = {
 }
 
 # ---- l: the census's modifier types (mortality, stage 1; fertility, stage 2) ------
-# THIS = ROOT = the player. One TE_DEMOG_MODS line for the capital and one for a state we
-# own that is not incorporated, if any (docs/superpowers/specs/2026-10-09-demographics-
-# modifier-types-design.md, engine checks a-c). Treatment and the techs' and laws' lines read the
-# same in both states; access and the per-level lines are each line times its level in the
-# capital and 0 in the other state, both times the state's Impact of Institutions (impact=, #889).
-# Contraception and fertility control read the same in both, as does the spread of medicine's
-# rate (diff=, the Causes of Death plan).
-te_debug_demog_modifier_reads = {
-	capital = { te_debug_demog_mods_line = yes }
-	if = {
-		limit = { any_scope_state = { is_incorporated = no } }
-		random_scope_state = {
-			limit = { is_incorporated = no }
-			te_debug_demog_mods_line = yes
-		}
-	}
-	else = {
-		debug_log = "TE_DEMOG_MODS no unincorporated state"
-	}
-}
-
 # THIS = a state: its TE_DEMOG_MODS line.
 te_debug_demog_mods_line = {
 	debug_log = "TE_DEMOG_MODS capital=[THIS.ScriptValue('te_debug_demog_is_capital')|0] incorporated=[THIS.ScriptValue('te_debug_demog_incorporated')|0] health=[THIS.ScriptValue('te_debug_demog_level_health')|0] workplace_safety=[THIS.ScriptValue('te_debug_demog_level_workplace')|0] consumer_protection=[THIS.ScriptValue('te_debug_demog_level_consumer')|0] access=[THIS.ScriptValue('te_debug_demog_mod_access')|3] treat_inf=[THIS.ScriptValue('te_debug_demog_mod_treat_inf')|3] treat_mat=[THIS.ScriptValue('te_debug_demog_mod_treat_mat')|3] treat_chr=[THIS.ScriptValue('te_debug_demog_mod_treat_chr')|3] ext=[THIS.ScriptValue('te_debug_demog_mod_ext')|3] work=[THIS.ScriptValue('te_debug_demog_mod_work')|3] chr=[THIS.ScriptValue('te_debug_demog_mod_chr')|3] mult_inf=[THIS.ScriptValue('te_debug_demog_mult_infection')|4] mult_mat=[THIS.ScriptValue('te_debug_demog_mult_maternal')|2] mult_chr=[THIS.ScriptValue('te_debug_demog_mult_chronic')|4] mult_ext=[THIS.ScriptValue('te_debug_demog_mult_external')|4] mult_work=[THIS.ScriptValue('te_debug_demog_mult_work')|4] contra=[THIS.ScriptValue('te_debug_demog_mod_contra')|3] fmeans=[THIS.ScriptValue('te_debug_demog_mod_fmeans')|3] means=[THIS.ScriptValue('te_debug_demog_means')|3] date=[TimeKeeper.GetCurrentDate.GetString] impact=[THIS.ScriptValue('te_demog_institution_impact')|3] diff=[THIS.ScriptValue('te_demog_medical_diffusion')|3] lm=[THIS.ScriptValue('te_debug_demog_pr_lm')|3] bs=[THIS.ScriptValue('te_debug_demog_pr_bs')|3] lm_target=[THIS.ScriptValue('te_debug_demog_pr_target_lm')|3] bs_target=[THIS.ScriptValue('te_debug_demog_pr_target_bs')|3] absorbed_b=[THIS.ScriptValue('te_debug_demog_line_absorbed_b')|3] fl_line=[THIS.ScriptValue('te_demog_fl_line_shown')|3] hegemon=[THIS.ScriptValue('te_demog_hegemon_used')|3]"
@@ -421,121 +219,7 @@ te_debug_demog_mods_line = {
 	debug_log = "TE_DEMOG_WORK wa_share=[THIS.ScriptValue('te_debug_demog_work_wa_share')|3] at_work=[THIS.ScriptValue('te_debug_demog_work_at_work')|3] wf_target=[THIS.ScriptValue('te_debug_demog_work_wf_target')|3] wf_engine=[THIS.ScriptValue('te_debug_demog_work_wf_engine')|3] wbase=[THIS.ScriptValue('te_debug_demog_work_wbase')|3] low_share=[THIS.ScriptValue('te_debug_demog_work_low_share')|3] pensioners=[THIS.ScriptValue('te_debug_demog_work_pensioners')|3] need=[THIS.ScriptValue('te_debug_demog_work_need')|3] old_age=[THIS.ScriptValue('te_debug_demog_work_old_age')|1] pension_age=[THIS.ScriptValue('te_demog_pension_age')|0] pension_var=[THIS.ScriptValue('te_debug_demog_pension_var')|0] pension_kind=[THIS.ScriptValue('te_demog_pension_kind')|0] child_work=[THIS.ScriptValue('te_demog_child_work')|2] fws=[THIS.ScriptValue('te_demog_women_worker_share')|2] fam_mig=[THIS.ScriptValue('te_demog_family_transport')|2] ww_mod=[THIS.ScriptValue('te_demog_line_working_adults')|3] pair=[THIS.ScriptValue('te_demog_line_working_adults_applied')|3] wa_mod=[THIS.ScriptValue('te_debug_demog_working_ratio_mod')|3] womens=[THIS.ScriptValue('te_debug_demog_womens_mod')|3] replaced=[THIS.ScriptValue('te_debug_demog_replaced_mod')|3] part_m=[THIS.ScriptValue('te_debug_demog_part_m_mod')|3] part=[THIS.ScriptValue('te_debug_demog_part_mod')|3] cap=[THIS.ScriptValue('te_debug_demog_cap_mod')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
-# ---- m: the shock terms (phase 2 step 4, probe P1) ------------------------------
-# Every state in the world with devastation, or in a state region with pollution: its
-# mortality and birth reads beside devastation and turmoil (0-1 shares) and its region's
-# pollution, then the scope (state names don't render in debug_log). Run it with fast mode
-# off and before phase 2, so no term of the census's own is in the reads. Hover a logged
-# state's mortality in game: if the tooltip's total is the logged mort, devastation's and
-# pollution's lines are in modifier:state_mortality_mult.
-te_debug_demog_shock_lines = {
-	every_state = {
-		limit = {
-			OR = {
-				devastation > 0.01
-				state_region = { pollution_amount > 10 }
-			}
-		}
-		set_variable = { name = te_dg_dbg_read_d value = modifier:state_mortality_mult }
-		set_variable = { name = te_dg_dbg_read_b value = modifier:state_birth_rate_mult }
-		set_variable = { name = te_dg_dbg_dev value = devastation }
-		set_variable = { name = te_dg_dbg_turmoil value = turmoil }
-		set_variable = { name = te_dg_dbg_poll value = state_region.pollution_amount }
-		debug_log = "TE_DEMOG_SHOCK: mort=[THIS.Var('te_dg_dbg_read_d').GetValue|3]; birth=[THIS.Var('te_dg_dbg_read_b').GetValue|3]; devastation=[THIS.Var('te_dg_dbg_dev').GetValue|3]; turmoil=[THIS.Var('te_dg_dbg_turmoil').GetValue|3]; pollution=[THIS.Var('te_dg_dbg_poll').GetValue|1]; date=[TimeKeeper.GetCurrentDate.GetString]"
-		debug_log_scopes = yes
-		remove_variable = te_dg_dbg_read_d
-		remove_variable = te_dg_dbg_read_b
-		remove_variable = te_dg_dbg_dev
-		remove_variable = te_dg_dbg_turmoil
-		remove_variable = te_dg_dbg_poll
-	}
-}
-
 # ---- n: the census's rates (phase 2 step 4, probe P3) -----------------------------
-# THIS = the capital: its census terms, the terms in force, the on-top scales of its last step and
-# the target they were measured against (bz = eb / eb_target - 1, clamped; dz the same), the
-# model's rates, the engine's expected events over the last window (under Full the trapezoid's, the
-# mean of the engine's rate at the window's two ends; sr_b, sr_d are the rate per head stored for the
-# next window's start, a month x 100,000, te_demog_window_events), today's people, the reads and
-# the absorbed lines' share M took out (rep_b, rep_d), the target over the bare curve (tb_b, tb_d) and the
-# state-level lines on top (os_b, os_d), the moved lines' on-top family the census adds (q_b, q_d) and Private Health
-# Insurance's wealth line it applies (w): M = tb - 1 - rep - os x (1 - tb) + q x tb, before the clamp. Every variable is copied through a guard: a capital that hasn't stepped under Full has
-# none of them.
-te_debug_demog_rate_lines = {
-	te_debug_demog_rate_copy = { FROM = te_dg_mb TO = te_dg_dbg_mb }
-	te_debug_demog_rate_copy = { FROM = te_dg_md TO = te_dg_dbg_md }
-	te_debug_demog_rate_copy = { FROM = te_dg_bz TO = te_dg_dbg_bz }
-	te_debug_demog_rate_copy = { FROM = te_dg_dz TO = te_dg_dbg_dz }
-	te_debug_demog_rate_copy = { FROM = te_dg_cbr_model TO = te_dg_dbg_cbrm }
-	te_debug_demog_rate_copy = { FROM = te_dg_cdr_model TO = te_dg_dbg_cdrm }
-	te_debug_demog_rate_copy = { FROM = te_dg_eb TO = te_dg_dbg_eb }
-	te_debug_demog_rate_copy = { FROM = te_dg_ed TO = te_dg_dbg_ed }
-	te_debug_demog_rate_copy = { FROM = te_dg_rate_clamped TO = te_dg_dbg_cl }
-	te_debug_demog_rate_copy = { FROM = te_dg_eb_target TO = te_dg_dbg_ebt }
-	te_debug_demog_rate_copy = { FROM = te_dg_ed_target TO = te_dg_dbg_edt }
-	te_debug_demog_rate_copy = { FROM = te_dg_rep_b TO = te_dg_dbg_repb }
-	te_debug_demog_rate_copy = { FROM = te_dg_rep_d TO = te_dg_dbg_repd }
-	te_debug_demog_rate_copy = { FROM = te_dg_tb_b TO = te_dg_dbg_tbb }
-	te_debug_demog_rate_copy = { FROM = te_dg_tb_d TO = te_dg_dbg_tbd }
-	te_debug_demog_rate_copy = { FROM = te_dg_os_b TO = te_dg_dbg_osb }
-	te_debug_demog_rate_copy = { FROM = te_dg_os_d TO = te_dg_dbg_osd }
-	te_debug_demog_rate_copy = { FROM = te_dg_q_b TO = te_dg_dbg_qb }
-	te_debug_demog_rate_copy = { FROM = te_dg_q_d TO = te_dg_dbg_qd }
-	te_debug_demog_rate_copy = { FROM = te_dg_w TO = te_dg_dbg_w }
-	te_debug_demog_rate_copy = { FROM = te_dg_sr_b TO = te_dg_dbg_srb }
-	te_debug_demog_rate_copy = { FROM = te_dg_sr_d TO = te_dg_dbg_srd }
-	# the Causes of Death section's split of the window's deaths and the start's parts (te_demog_on_top_split)
-	te_debug_demog_rate_copy = { FROM = te_dg_ed_state TO = te_dg_dbg_eds }
-	te_debug_demog_rate_copy = { FROM = te_dg_ed_sev TO = te_dg_dbg_edsev }
-	te_debug_demog_rate_copy = { FROM = te_dg_sev_share TO = te_dg_dbg_sev }
-	te_debug_demog_rate_copy = { FROM = te_dg_ed_clamp_d TO = te_dg_dbg_cld }
-	te_debug_demog_rate_copy = { FROM = te_dg_sp_d TO = te_dg_dbg_spd }
-	te_debug_demog_rate_copy = { FROM = te_dg_ss_d TO = te_dg_dbg_ssd }
-	set_variable = { name = te_dg_dbg_people value = state_population }
-	set_variable = { name = te_dg_dbg_ab value = te_demog_rate_births_applied }
-	set_variable = { name = te_dg_dbg_ad value = te_demog_rate_deaths_applied }
-	set_variable = { name = te_dg_dbg_fb value = te_demog_fast_births_applied }
-	set_variable = { name = te_dg_dbg_fd value = te_demog_fast_deaths_applied }
-	set_variable = { name = te_dg_dbg_read_b value = modifier:state_birth_rate_mult }
-	set_variable = { name = te_dg_dbg_read_d value = modifier:state_mortality_mult }
-	debug_log = "TE_DEMOG_RATES: mb=[THIS.Var('te_dg_dbg_mb').GetValue|4]; md=[THIS.Var('te_dg_dbg_md').GetValue|4]; applied_b=[THIS.Var('te_dg_dbg_ab').GetValue|4]; applied_d=[THIS.Var('te_dg_dbg_ad').GetValue|4]; fast_b=[THIS.Var('te_dg_dbg_fb').GetValue|4]; fast_d=[THIS.Var('te_dg_dbg_fd').GetValue|4]; read_b=[THIS.Var('te_dg_dbg_read_b').GetValue|4]; read_d=[THIS.Var('te_dg_dbg_read_d').GetValue|4]; bz=[THIS.Var('te_dg_dbg_bz').GetValue|4]; dz=[THIS.Var('te_dg_dbg_dz').GetValue|4]; cbr_model=[THIS.Var('te_dg_dbg_cbrm').GetValue|3]; cdr_model=[THIS.Var('te_dg_dbg_cdrm').GetValue|3]; eb=[THIS.Var('te_dg_dbg_eb').GetValue|0]; ed=[THIS.Var('te_dg_dbg_ed').GetValue|0]; eb_target=[THIS.Var('te_dg_dbg_ebt').GetValue|0]; ed_target=[THIS.Var('te_dg_dbg_edt').GetValue|0]; people=[THIS.Var('te_dg_dbg_people').GetValue|0]; rep_b=[THIS.Var('te_dg_dbg_repb').GetValue|4]; rep_d=[THIS.Var('te_dg_dbg_repd').GetValue|4]; tb_b=[THIS.Var('te_dg_dbg_tbb').GetValue|4]; tb_d=[THIS.Var('te_dg_dbg_tbd').GetValue|4]; os_b=[THIS.Var('te_dg_dbg_osb').GetValue|4]; os_d=[THIS.Var('te_dg_dbg_osd').GetValue|4]; q_b=[THIS.Var('te_dg_dbg_qb').GetValue|4]; q_d=[THIS.Var('te_dg_dbg_qd').GetValue|4]; w=[THIS.Var('te_dg_dbg_w').GetValue|5]; sr_b=[THIS.Var('te_dg_dbg_srb').GetValue|2]; sr_d=[THIS.Var('te_dg_dbg_srd').GetValue|2]; clamped=[THIS.Var('te_dg_dbg_cl').GetValue|0]; ed_state=[THIS.Var('te_dg_dbg_eds').GetValue|0]; ed_sev=[THIS.Var('te_dg_dbg_edsev').GetValue|0]; sev=[THIS.Var('te_dg_dbg_sev').GetValue|3]; clamp_d=[THIS.Var('te_dg_dbg_cld').GetValue|0]; sp_d=[THIS.Var('te_dg_dbg_spd').GetValue|2]; ss_d=[THIS.Var('te_dg_dbg_ssd').GetValue|2]; date=[TimeKeeper.GetCurrentDate.GetString]"
-	remove_variable = te_dg_dbg_mb
-	remove_variable = te_dg_dbg_md
-	remove_variable = te_dg_dbg_bz
-	remove_variable = te_dg_dbg_dz
-	remove_variable = te_dg_dbg_cbrm
-	remove_variable = te_dg_dbg_cdrm
-	remove_variable = te_dg_dbg_eb
-	remove_variable = te_dg_dbg_ed
-	remove_variable = te_dg_dbg_cl
-	remove_variable = te_dg_dbg_ebt
-	remove_variable = te_dg_dbg_edt
-	remove_variable = te_dg_dbg_repb
-	remove_variable = te_dg_dbg_repd
-	remove_variable = te_dg_dbg_tbb
-	remove_variable = te_dg_dbg_tbd
-	remove_variable = te_dg_dbg_osb
-	remove_variable = te_dg_dbg_osd
-	remove_variable = te_dg_dbg_qb
-	remove_variable = te_dg_dbg_qd
-	remove_variable = te_dg_dbg_w
-	remove_variable = te_dg_dbg_srb
-	remove_variable = te_dg_dbg_srd
-	remove_variable = te_dg_dbg_eds
-	remove_variable = te_dg_dbg_edsev
-	remove_variable = te_dg_dbg_sev
-	remove_variable = te_dg_dbg_cld
-	remove_variable = te_dg_dbg_spd
-	remove_variable = te_dg_dbg_ssd
-	remove_variable = te_dg_dbg_people
-	remove_variable = te_dg_dbg_ab
-	remove_variable = te_dg_dbg_ad
-	remove_variable = te_dg_dbg_fb
-	remove_variable = te_dg_dbg_fd
-	remove_variable = te_dg_dbg_read_b
-	remove_variable = te_dg_dbg_read_d
-}
-
 # THIS = the capital: $TO$ = $FROM$, or 0 when the census never wrote it (option n).
 te_debug_demog_rate_copy = {
 	set_variable = { name = $TO$ value = 0 }
@@ -545,78 +229,7 @@ te_debug_demog_rate_copy = {
 	}
 }
 
-# ---- o: the engine-scaling probe (the late-marriage plan, Task 9) ----------------------------
-# THIS = the capital: log its absorbed births sum, add te_debug_demog_scaled_probe (+0.1 on the type) at multiplier
-# 0.62, and log the sum again a week later (te_debug_demog.2), when the engine has summed it. after - before reads
-# 0.062 if the engine scales the type by the multiplier, 0.1 if it doesn't, 0 if it doesn't sum it at all.
-# The multiplier is a literal on purpose: option o runs from a country event, so ROOT is the country and a var:
-# multiplier would resolve against it (scripting_best_practices.md, add_modifier's multiplier resolves against ROOT).
-te_debug_demog_probe_start = {
-	debug_log = "TE_DEMOG_PROBE before absorbed_b=[THIS.ScriptValue('te_debug_demog_line_absorbed_b')|5] date=[TimeKeeper.GetCurrentDate.GetString]"
-	debug_log_scopes = yes
-	add_modifier = { name = te_debug_demog_scaled_probe multiplier = 0.62 }
-	# the week waits on the owner: a delayed state event never runs (te_debug_demog_events.txt, .202)
-	owner = { trigger_event = { id = te_debug_demog.202 days = 7 } }
-}
-
 # ---- q: the owner-change probe (the late-marriage plan, Stop B's I1; owner, 2026-10-12) --------
-# THIS = the player's country. Does on_state_owner_change's ROOT still hold the old state's variables, is it the same
-# state object, and do the variables outlive the hook? Picks one of our states that is the only state in its region (not
-# the capital) and has a foreign neighbour, stamps it (te_probe_owner_var) and its region (te_probe_owner_region), logs
-# it, and gives it to that neighbour's owner. The hook (te_on_state_owner_change, only while global_var:
-# te_probe_owner_on is set) logs what ROOT holds; te_debug_demog.4 logs the region's state a day later and clears the
-# flags. Throwaway games only: the state really changes hands.
-te_debug_demog_probe_owner_start = {
-	if = {
-		limit = {
-			any_scope_state = {
-				NOT = { is_capital = yes }
-				state_region = {
-					NOT = {
-						any_scope_state = { NOT = { owner = ROOT } }
-					}
-				}
-				any_neighbouring_state = {
-					exists = owner
-					NOT = { owner = ROOT }
-				}
-			}
-		}
-		random_scope_state = {
-			limit = {
-				NOT = { is_capital = yes }
-				state_region = {
-					NOT = {
-						any_scope_state = { NOT = { owner = ROOT } }
-					}
-				}
-				any_neighbouring_state = {
-					exists = owner
-					NOT = { owner = ROOT }
-				}
-			}
-			random_neighbouring_state = {
-				limit = {
-					exists = owner
-					NOT = { owner = ROOT }
-				}
-				owner = { save_scope_as = te_probe_owner_to }
-			}
-			set_variable = te_probe_owner_var
-			state_region = { set_variable = te_probe_owner_region }
-			set_global_variable = { name = te_probe_owner_to value = scope:te_probe_owner_to }
-			set_global_variable = te_probe_owner_on
-			debug_log = "TE_DEMOG_PROBE_OWNER before name=[THIS.GetState.GetNameNoFormatting] id=[THIS.GetState.GetID] owner=[THIS.GetState.GetOwner.GetTagName] var=[THIS.ScriptValue('te_debug_demog_probe_owner_var')|0] year=[THIS.ScriptValue('te_debug_demog_probe_owner_year')|0] lm=[THIS.ScriptValue('te_debug_demog_probe_owner_lm')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
-			debug_log_scopes = yes
-			set_state_owner = scope:te_probe_owner_to
-		}
-		trigger_event = { id = te_debug_demog.4 days = 1 }
-	}
-	else = {
-		debug_log = "TE_DEMOG_PROBE_OWNER none: no state of ours is alone in its region with a foreign neighbour"
-	}
-}
-
 # THIS = ROOT = the state in on_state_owner_change, under its new owner (te_on_state_owner_change, only while
 # global_var:te_probe_owner_on is set): what it holds of the state the probe stamped.
 te_debug_demog_probe_owner_hook = {
@@ -761,39 +374,6 @@ te_debug_demog_wf_selfchecks = {
 	}
 }
 
-# ---- p: call 3's carriers (phase 2 step 1; spec §1.7, plan D12) ------------------------------------------------------
-# THIS = ROOT = the player. The carrier kinds no test can read, set up in one go: Community Service (an amendment, on
-# Punishment-Focused Criminal Justice, its only allowed law), Woman Soldiers at x0.5 for 60 days (a country modifier)
-# and Trade Unions pushed past loyal (its Solidarity or Bourse du Travail trait; halved while the group is marginal,
-# doubled while it is powerful). Logs the capital now, then a day and a month later (te_debug_demog.3). The amendment and
-# the trait also arm the self-checks workforce_amendment_type and workforce_ig_trait_type (te_debug_demog_wf_selfchecks)
-# under Display only or Full. A runtime activate_law can fail with no log line (scripting_best_practices.md): a
-# TE_DEMOG_CALL3 line says so, and then the amendment can't attach.
-te_debug_demog_call3_setup = {
-	capital = { te_debug_demog_mods_line = yes }
-	if = {
-		limit = { NOT = { has_law = law_type:law_punishment_focused_criminal_justice } }
-		activate_law = law_type:law_punishment_focused_criminal_justice
-	}
-	if = {
-		limit = { NOT = { has_law = law_type:law_punishment_focused_criminal_justice } }
-		debug_log = "TE_DEMOG_CALL3 Punishment-Focused Criminal Justice didn't take, so Community Service can't attach: enact it, then run p again date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	active_law:lawgroup_criminal_justice ?= {
-		add_amendment = {
-			type = amendment_community_service
-			sponsor = PREV.ig:ig_intelligentsia
-			cooldown = 60
-		}
-	}
-	add_modifier = { name = modifier_woman_soldiers multiplier = 0.5 days = 60 }
-	ig:ig_trade_unions ?= {
-		add_modifier = { name = te_demog_debug_ig_loyal days = 60 }
-	}
-	trigger_event = { id = te_debug_demog.3 days = 1 }
-	trigger_event = { id = te_debug_demog.3 days = 31 }
-}
-
 # ---- The measures' self-check (phase 2 step 3a; owner process, 2026-10-12) -----------------------------------------
 # The Family Policy measures put the census's script-only state types on a country static modifier
 # (te_demog_measure_modifiers.txt), which assumes a state's modifier: read takes a script-only type from its country's
@@ -826,20 +406,6 @@ te_debug_demog_ms_selfcheck_start = {
 			owner = { trigger_event = { id = te_debug_demog.210 days = 7 } }
 		}
 	}
-}
-
-# ---- x: family policy in the census (phase 2 step 3b) -------------------------------------------------------------
-# THIS = ROOT = the player. One TE_DEMOG_FAMILY line for the capital: the six Family Policy types it reads (desired=
-# should be the owner's measures' desired lines, measures=, plus Pro-Natalist Policy's 0.05), the policy term and its
-# Birth Limit part, the agrarian share and the urban relief it reads, the sex ratio's add in force (0 before
-# Microprocessor), and the census's stored policy term (st_policy=, the tooltips' figure) and urban share left, desired, means, children per woman with its planned and unplanned parts,
-# the maternal input and rate, and men per 100 women (each -1 before a census step under this build).
-te_debug_demog_family_reads = {
-	capital = { te_debug_demog_family_line = yes }
-}
-
-te_debug_demog_family_line = {
-	debug_log = "TE_DEMOG_FAMILY desired=[THIS.ScriptValue('te_debug_demog_mod_desired')|3] measures=[THIS.ScriptValue('te_debug_demog_ms_desired_owner')|3] urban_relief=[THIS.ScriptValue('te_debug_demog_mod_urban_relief')|3] means_lit=[THIS.ScriptValue('te_debug_demog_mod_means_lit')|3] maternal=[THIS.ScriptValue('te_debug_demog_mod_maternal')|3] bl_relief=[THIS.ScriptValue('te_debug_demog_mod_bl_relief')|3] srb=[THIS.ScriptValue('te_debug_demog_mod_srb')|1] policy=[THIS.ScriptValue('te_demog_tfr_policy')|3] st_policy=[THIS.ScriptValue('te_debug_demog_fam_policy')|3] st_urban_left=[THIS.ScriptValue('te_debug_demog_fam_urban_left')|3] bl_part=[THIS.ScriptValue('te_demog_ms_birth_limit_part')|2] agr=[THIS.ScriptValue('te_demog_agr_share')|3] urban_left=[THIS.ScriptValue('te_demog_urban_relief_left')|3] srb_add=[THIS.ScriptValue('te_demog_srb_add')|1] means_live=[THIS.ScriptValue('te_debug_demog_means')|3] st_desired=[THIS.ScriptValue('te_debug_demog_fam_desired')|3] st_means=[THIS.ScriptValue('te_debug_demog_fam_means')|3] st_tfr=[THIS.ScriptValue('te_debug_demog_fam_tfr')|3] planned=[THIS.ScriptValue('te_debug_demog_fam_planned')|3] unplanned=[THIS.ScriptValue('te_debug_demog_fam_unplanned')|3] in_mat=[THIS.ScriptValue('te_debug_demog_fam_in_mat')|3] mmr=[THIS.ScriptValue('te_debug_demog_fam_mmr')|0] sex_balance=[THIS.ScriptValue('te_debug_demog_fam_sex_balance')|1] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # ---- Calibration step 3's self-checks (owner, 2026-10-12; docs/superpowers/archive/specs/2026-10-12-demographics-calibration-
@@ -1126,26 +692,6 @@ te_debug_demog_wf_pull_unmark = {
 		limit = { has_variable = te_dg_wfp_pred }
 		remove_variable = te_dg_wfp_pred
 	}
-}
-
-# ---- r: the workforce term and the pension setting (phase 2 step 2) -------------------------------------------
-# THIS = ROOT = the player: the capital's term (TE_DEMOG_WF) and the country's setting and bills (TE_DEMOG_PENSION).
-te_debug_demog_wf_lines = {
-	capital ?= {
-		debug_log = "TE_DEMOG_WF w=[THIS.ScriptValue('te_debug_demog_wf_w_read')|3] w_target=[THIS.ScriptValue('te_demog_wf_term_target')|3] applied=[THIS.ScriptValue('te_demog_census_workforce_applied')|3] rem=[THIS.ScriptValue('te_debug_demog_wf_rem_read')|3] pair=[THIS.ScriptValue('te_demog_line_working_adults_applied')|3] wa_mod=[THIS.ScriptValue('te_debug_demog_working_ratio_mod')|3] set=[THIS.ScriptValue('te_demog_wf_set')|3] engine=[THIS.ScriptValue('te_debug_demog_wf_engine_read')|3] census_target=[THIS.ScriptValue('te_demog_wf_engine_target')|3] lead=[THIS.ScriptValue('te_demog_wf_lead_shown')|3] pull_b=[THIS.ScriptValue('te_demog_wf_pull_b')|4] pull_share=[THIS.ScriptValue('te_demog_wf_pull_share')|4] wa_share=[THIS.ScriptValue('te_debug_demog_work_wa_share')|3] at_work=[THIS.ScriptValue('te_debug_demog_work_at_work')|3] fws_wk=[THIS.ScriptValue('te_debug_demog_fws_wk_read')|3] fws=[THIS.ScriptValue('te_demog_women_worker_share')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	debug_log = "TE_DEMOG_PENSION pos=[THIS.ScriptValue('te_demog_pension_pos')|0] age=[THIS.ScriptValue('te_debug_demog_country_pension_age')|0] term_left=[THIS.ScriptValue('te_demog_pension_term_left')|0] link_target=[THIS.ScriptValue('te_demog_pension_link_target')|1] pensioners=[THIS.ScriptValue('te_debug_demog_country_pensioners')|3] b=[THIS.ScriptValue('te_demog_pension_b')|3] bill=[THIS.ScriptValue('te_debug_demog_pension_bill_read')|0] bill_share=[THIS.ScriptValue('te_demog_pension_bill_share')|3] need=[THIS.ScriptValue('te_debug_demog_country_need')|3] health_term=[THIS.ScriptValue('te_debug_demog_health_term_read')|3] health_now=[THIS.ScriptValue('te_debug_demog_health_term_now')|3] unemployment=[THIS.ScriptValue('te_demog_country_unemployment')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
-}
-
-# ---- s: the pension term ends now (phase 2 step 2) -------------------------------------------------------------
-# THIS = ROOT = the player: the five-year term's year goes, so another position can be chosen at once (a play-test of
-# the buttons and of a change reaching the bill and the workforce at the next census). The position stays.
-te_debug_demog_pension_term_end = {
-	if = {
-		limit = { has_variable = te_dg_pension_since }
-		remove_variable = te_dg_pension_since
-	}
-	debug_log = "TE_DEMOG_PENSION term ended by the console pos=[THIS.ScriptValue('te_demog_pension_pos')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # ---- The census log's work line (phase 2 step 2; option b) ------------------------------------------------------
@@ -1581,37 +1127,6 @@ te_debug_demog_harvest_tags_selfcheck = {
 		}
 		debug_log_scopes = yes
 	}
-}
-
-# ---- t: phase 2 step 4's figures (the consequences design §4) -------------------------------------------------------
-# THIS = ROOT = the player. The capital's pool, conscription term, youth bulge and sex-balance terms (TE_DEMOG_CONSEQ),
-# and the country's (TE_DEMOG_CONSEQ_COUNTRY): what the panel shows and what the four modifiers carry.
-te_debug_demog_consequence_lines = {
-	capital = {
-		debug_log = "TE_DEMOG_CONSEQ fam=[THIS.ScriptValue('te_debug_demog_cq_fam')|0] faw=[THIS.ScriptValue('te_debug_demog_cq_faw')|0] people=[THIS.ScriptValue('te_debug_demog_cq_people')|0] share=[THIS.ScriptValue('te_demog_fam_share')|4] men_share=[THIS.ScriptValue('te_demog_fam_men_share')|3] term=[THIS.ScriptValue('te_demog_conscription_term')|3] mc=[THIS.ScriptValue('te_debug_demog_cq_mc')|3] consc_mod=[THIS.ScriptValue('te_debug_demog_cq_consc_mod')|3] youth=[THIS.ScriptValue('te_demog_youth_share')|3] unemp=[THIS.ScriptValue('te_demog_unemployment')|3] y_now=[THIS.ScriptValue('te_demog_youth_bulge_now')|3] yb=[THIS.ScriptValue('te_debug_demog_cq_yb')|3] sex=[THIS.ScriptValue('te_debug_demog_cq_sex')|1] sxb=[THIS.ScriptValue('te_debug_demog_cq_sxb')|1] tfr_sex=[THIS.ScriptValue('te_demog_tfr_sex')|3] women_add=[THIS.ScriptValue('te_demog_sex_women_add')|3] fewer=[THIS.ScriptValue('te_demog_sex_fewer_men')|3] more=[THIS.ScriptValue('te_demog_sex_more_men')|3] radicals_mod=[THIS.ScriptValue('te_debug_demog_cq_radicals_mod')|3] turmoil_mod=[THIS.ScriptValue('te_debug_demog_cq_turmoil_mod')|3] feminist_mod=[THIS.ScriptValue('te_debug_demog_cq_feminist_mod')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	debug_log = "TE_DEMOG_CONSEQ_COUNTRY fam_share=[THIS.ScriptValue('te_debug_demog_cq_c_share')|4] fam_men=[THIS.ScriptValue('te_debug_demog_cq_c_men')|3] term=[THIS.ScriptValue('te_demog_country_conscription')|3] youth=[THIS.ScriptValue('te_demog_country_youth_share')|3] yb_states=[THIS.ScriptValue('te_debug_demog_cq_c_yb_n')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-}
-
-# ---- Phase 3, the late game (docs/superpowers/archive/specs/2026-10-11-demographics-late-game-design.md) -------------------------
-# Option u: the capital's late figures (TE_DEMOG_LATE) and the country's (TE_DEMOG_LATE_COUNTRY). THIS = the country.
-te_debug_demog_late_lines = {
-	capital = { te_debug_demog_late_line = yes }
-	debug_log = "TE_DEMOG_LATE_COUNTRY market_w=[THIS.ScriptValue('te_debug_demog_late_country_w')|1] elig=[THIS.ScriptValue('te_debug_demog_late_elig')|3] pub=[THIS.ScriptValue('te_debug_demog_late_pub')|3] l100=[THIS.ScriptValue('te_debug_demog_late_l100')|3] l100t=[THIS.ScriptValue('te_debug_demog_late_l100t')|3] l100u=[THIS.ScriptValue('te_debug_demog_late_l100u')|3] gap=[THIS.ScriptValue('te_demog_lx_gap')|3] old_age=[THIS.ScriptValue('te_debug_demog_late_old_age')|1] old_age_c=[THIS.ScriptValue('te_debug_demog_late_old_age_c')|1] age=[THIS.ScriptValue('te_debug_demog_late_age')|1] bio=[THIS.ScriptValue('te_debug_demog_late_bio')|1] mab=[THIS.ScriptValue('te_debug_demog_late_mab')|1] health_lx=[THIS.ScriptValue('te_demog_health_lx_term')|3] politics_x=[THIS.ScriptValue('te_demog_lx_gap_politics_x')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
-}
-
-# THIS = a state (the capital): every late variable it holds, -1 where it has none (te_debug_demog_values.txt).
-te_debug_demog_late_line = {
-	debug_log = "TE_DEMOG_LATE rate=[THIS.ScriptValue('te_demog_lx_rate')|3] pull=[THIS.ScriptValue('te_demog_lx_pull')|3] carrier=[THIS.ScriptValue('te_demog_lx_carrier_on')|0] elig=[THIS.ScriptValue('te_debug_demog_late_elig')|3] cover=[THIS.ScriptValue('te_debug_demog_late_cover')|3] sbar=[THIS.ScriptValue('te_debug_demog_late_sbar')|3] pub=[THIS.ScriptValue('te_debug_demog_late_pub')|3] public_now=[THIS.ScriptValue('te_demog_lx_public')|3] threshold=[THIS.ScriptValue('te_demog_lx_threshold')|1] banned=[THIS.ScriptValue('te_demog_lx_banned')|0] hs_cover=[THIS.ScriptValue('te_demog_lx_cover')|2] floor=[THIS.ScriptValue('te_demog_lx_floor')|2] reach=[THIS.ScriptValue('te_demog_lx_market_reach')|0] ecto_levels=[THIS.ScriptValue('te_demog_lx_ecto_levels')|0] l100=[THIS.ScriptValue('te_debug_demog_late_l100')|3] l100t=[THIS.ScriptValue('te_debug_demog_late_l100t')|3] l100u=[THIS.ScriptValue('te_debug_demog_late_l100u')|3] old_age=[THIS.ScriptValue('te_debug_demog_late_old_age')|1] old_age_c=[THIS.ScriptValue('te_debug_demog_late_old_age_c')|1] rho=[THIS.ScriptValue('te_debug_demog_late_rho')|3] slope=[THIS.ScriptValue('te_debug_demog_late_slope')|5] mbar=[THIS.ScriptValue('te_debug_demog_late_mbar')|3] wealth_w=[THIS.ScriptValue('te_debug_demog_late_w')|5] age=[THIS.ScriptValue('te_debug_demog_late_age')|1] bio=[THIS.ScriptValue('te_debug_demog_late_bio')|1] mab=[THIS.ScriptValue('te_debug_demog_late_mab')|1] b50=[THIS.ScriptValue('te_debug_demog_late_b50')|3] s5=[THIS.ScriptValue('te_debug_demog_late_s5')|3] d5=[THIS.ScriptValue('te_debug_demog_late_d5')|2] ps=[THIS.ScriptValue('te_debug_demog_late_ps')|3] pd=[THIS.ScriptValue('te_debug_demog_late_pd')|2] date=[TimeKeeper.GetCurrentDate.GetString]"
-}
-
-# Option v: the ageing ladder at once, for a play-test of the late game in an evening (THIS = the country).
-te_debug_demog_late_ladder = {
-	add_technology_researched = mrna_therapeutics
-	add_technology_researched = personalized_medicine
-	add_technology_researched = genetic_engineering
-	add_technology_researched = biological_immortality
-	debug_log = "TE_DEMOG_LATE ladder researched for [THIS.GetName] date=[TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # ---- Phase 3's self-checks (te_demog_fl_effects.txt; owner, 2026-10-12: a once-a-game line in place of an in-game gate)
