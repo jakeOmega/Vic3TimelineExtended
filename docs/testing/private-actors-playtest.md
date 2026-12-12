@@ -6599,3 +6599,12 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1243. **The lean.** The chamber's position hover for your lean has an "our private actors at home" term on a topic your actors
       care about (up to ±20), and the Recorded Ballot's reasons count it. With the rule off the term is absent or 0.
 1244. **The brief.** The next January's Year in Brief has a "Reactions to the government's votes at the United Nations" line with the count.
+
+### The cross-system plan, nukes step 3: UN sanctions and concessions (items 1245 to 1247; 2026-12-12)
+
+1245. **Trouble.** With Private Actors on, have a firm hold a concession in a country the UN then sanctions: its
+      Trouble rises by 20 at the next quarter (10 if a veto left only voluntary measures), and falls back once the
+      sanctions are lifted. Both countries' ledgers read "has its concession in <state> troubled by UN sanctions".
+1246. **The lean.** Before the vote, the chamber's "our private actors at home" term for the firm's country reads −5 for
+      each such concession, at most −20. The target's notice says foreign concessions in its states face more Trouble.
+1247. **The brief.** The next January's Year in Brief has a "Concessions troubled by UN sanctions" line with the count.
