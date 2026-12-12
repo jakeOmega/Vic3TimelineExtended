@@ -24457,3 +24457,147 @@ te_pa_gen_pv_name_dna = {
 		localization_key = te_pa_pv_name_dna_1
 	}
 }
+
+# Country scope. The stf grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_stf = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_stf_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_stf_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_stf_1
+	}
+}
+
+# Country scope. The afo grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_afo = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_afo_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_afo_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_afo_1
+	}
+}
+
+# Country scope. The wit grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_wit = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_wit_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_wit_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_wit_1
+	}
+}
+
+# Country scope. The mcr grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_mcr = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_mcr_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_mcr_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_mcr_1
+	}
+}
+
+# Country scope. The aml grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_aml = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_aml_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_aml_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_aml_1
+	}
+}
+
+# Country scope. The cus grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_cus = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_cus_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_cus_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_cus_1
+	}
+}
+
+# Country scope. The csp grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_csp = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_csp_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_csp_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_csp_1
+	}
+}
+
+# Country scope. The acc grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_acc = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_acc_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_acc_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_acc_1
+	}
+}

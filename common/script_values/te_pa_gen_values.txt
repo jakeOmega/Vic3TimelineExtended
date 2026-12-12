@@ -45392,6 +45392,246 @@ te_pa_gen_pv_rvg_dna = { value = te_pa_gen_pv_dna_rv_griev multiply = te_pa_gen_
 te_pa_gen_pv_rvf_dna = { value = te_pa_gen_pv_dna_rv_favor multiply = te_pa_gen_pv_rv_mult_dna }
 te_pa_gen_pv_rva_dna = { value = te_pa_gen_pv_dna_rv_appr multiply = te_pa_gen_pv_rv_mult_dna round = yes min = te_pa_pv_appr_most_neg }
 
+# stf: Special Task Force: a standing unit with wiretaps on the network. Its Exposure +15; upkeep 50
+# authority, 25 under Intrusive Surveillance and 75 under Strong Privacy Rights.
+te_pa_gen_pv_stf_weight = 1
+te_pa_gen_pv_stf_up_auth = { value = te_pa_pv_stf_auth_value }
+te_pa_gen_pv_age_stf = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_stf } value = te_history_month_index subtract = var:te_pa_pv_stf min = 0 }
+}
+te_pa_gen_pv_tf_stf = {
+	value = te_pa_gen_pv_age_stf
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_stf = {
+	value = te_pa_gen_pv_age_stf
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_stf = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_stf = { value = 0 if = { limit = { has_variable = te_pa_pv_stf } value = 1 } }
+te_pa_gen_pv_years_stf = { value = te_pa_gen_pv_age_stf divide = 12 floor = yes }
+te_pa_gen_pv_upk_stf_auth = { value = te_pa_gen_pv_stf_up_auth min = 0 }
+
+# afo: Asset Forfeiture: the state seizes what crime buys. Its income x0.75, and Money Laundering earns half
+# the Connections.
+te_pa_gen_pv_afo_weight = 1
+te_pa_gen_pv_afo_up_auth = 25
+te_pa_gen_pv_age_afo = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_afo } value = te_history_month_index subtract = var:te_pa_pv_afo min = 0 }
+}
+te_pa_gen_pv_tf_afo = {
+	value = te_pa_gen_pv_age_afo
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_afo = {
+	value = te_pa_gen_pv_age_afo
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_afo = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_afo = { value = 0 if = { limit = { has_variable = te_pa_pv_afo } value = 1 } }
+te_pa_gen_pv_years_afo = { value = te_pa_gen_pv_age_afo divide = 12 floor = yes }
+te_pa_gen_pv_upk_afo_auth = { value = te_pa_gen_pv_afo_up_auth min = 0 }
+
+# wit: Witness Protection: the state hides those who testify. No Intimidate, and Prosecute takes x1.25.
+te_pa_gen_pv_wit_weight = 1
+te_pa_gen_pv_wit_up_auth = 25
+te_pa_gen_pv_age_wit = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_wit } value = te_history_month_index subtract = var:te_pa_pv_wit min = 0 }
+}
+te_pa_gen_pv_tf_wit = {
+	value = te_pa_gen_pv_age_wit
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_wit = {
+	value = te_pa_gen_pv_age_wit
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_wit = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_wit = { value = 0 if = { limit = { has_variable = te_pa_pv_wit } value = 1 } }
+te_pa_gen_pv_years_wit = { value = te_pa_gen_pv_age_wit divide = 12 floor = yes }
+te_pa_gen_pv_upk_wit_auth = { value = te_pa_gen_pv_wit_up_auth min = 0 }
+
+# mcr: Militarized Crackdown: troops on the streets. Its Enforcers' ceiling -25, its Heat's target +10,
+# turmoil hits its states 10% harder; never beside an Informal Truce.
+te_pa_gen_pv_mcr_weight = 2
+te_pa_gen_pv_mcr_up_auth = 100
+te_pa_gen_pv_age_mcr = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_mcr } value = te_history_month_index subtract = var:te_pa_pv_mcr min = 0 }
+}
+te_pa_gen_pv_tf_mcr = {
+	value = te_pa_gen_pv_age_mcr
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_mcr = {
+	value = te_pa_gen_pv_age_mcr
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_mcr = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_mcr = { value = 0 if = { limit = { has_variable = te_pa_pv_mcr } value = 1 } }
+te_pa_gen_pv_years_mcr = { value = te_pa_gen_pv_age_mcr divide = 12 floor = yes }
+te_pa_gen_pv_upk_mcr_auth = { value = te_pa_gen_pv_mcr_up_auth min = 0 }
+
+# aml: Anti-Money-Laundering Mandate: banks must report where money comes from. Its Pipeline's ceiling -10,
+# its income x0.85, and Money Laundering earns no Connections.
+te_pa_gen_pv_aml_weight = 1
+te_pa_gen_pv_aml_bur_share = 0.5
+te_pa_gen_pv_aml_up_bur = { value = te_pa_gen_pv_aml_bur_share multiply = te_pa_pv_bur_scale_value }
+te_pa_gen_pv_age_aml = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_aml } value = te_history_month_index subtract = var:te_pa_pv_aml min = 0 }
+}
+te_pa_gen_pv_tf_aml = {
+	value = te_pa_gen_pv_age_aml
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_aml = {
+	value = te_pa_gen_pv_age_aml
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_aml = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_aml = { value = 0 if = { limit = { has_variable = te_pa_pv_aml } value = 1 } }
+te_pa_gen_pv_years_aml = { value = te_pa_gen_pv_age_aml divide = 12 floor = yes }
+te_pa_gen_pv_upk_aml_bur = { value = te_pa_gen_pv_aml_up_bur min = 0 }
+
+# cus: Customs Inspection Regime: every cargo searched. Its Pipeline's ceiling -25, and the ports in its
+# coastal states work 10% slower; never beside a Protected Smuggling Corridor.
+te_pa_gen_pv_cus_weight = 1
+te_pa_gen_pv_cus_up_auth = 25
+te_pa_gen_pv_age_cus = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_cus } value = te_history_month_index subtract = var:te_pa_pv_cus min = 0 }
+}
+te_pa_gen_pv_tf_cus = {
+	value = te_pa_gen_pv_age_cus
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_cus = {
+	value = te_pa_gen_pv_age_cus
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_cus = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_cus = { value = 0 if = { limit = { has_variable = te_pa_pv_cus } value = 1 } }
+te_pa_gen_pv_years_cus = { value = te_pa_gen_pv_age_cus divide = 12 floor = yes }
+te_pa_gen_pv_upk_cus_auth = { value = te_pa_gen_pv_cus_up_auth min = 0 }
+
+# csp: Conspiracy Statute: membership itself is a crime. Prosecute also takes its known Bought Officials, and
+# its Bought Officials and Connections shield it half as much.
+te_pa_gen_pv_csp_weight = 2
+te_pa_gen_pv_csp_up_auth = 50
+te_pa_gen_pv_age_csp = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_csp } value = te_history_month_index subtract = var:te_pa_pv_csp min = 0 }
+}
+te_pa_gen_pv_tf_csp = {
+	value = te_pa_gen_pv_age_csp
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_csp = {
+	value = te_pa_gen_pv_age_csp
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_csp = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_csp = { value = 0 if = { limit = { has_variable = te_pa_pv_csp } value = 1 } }
+te_pa_gen_pv_years_csp = { value = te_pa_gen_pv_age_csp divide = 12 floor = yes }
+te_pa_gen_pv_upk_csp_auth = { value = te_pa_gen_pv_csp_up_auth min = 0 }
+
+# acc: Anti-Corruption Commission: a standing Purge. Its Bought Officials' ceiling -20 and its Exposure +5.
+te_pa_gen_pv_acc_weight = 1
+te_pa_gen_pv_acc_bur_share = 1.0
+te_pa_gen_pv_acc_up_bur = { value = te_pa_gen_pv_acc_bur_share multiply = te_pa_pv_bur_scale_value }
+te_pa_gen_pv_age_acc = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_acc } value = te_history_month_index subtract = var:te_pa_pv_acc min = 0 }
+}
+te_pa_gen_pv_tf_acc = {
+	value = te_pa_gen_pv_age_acc
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_entr_rise
+	add = 1
+}
+te_pa_gen_pv_tfr_acc = {
+	value = te_pa_gen_pv_age_acc
+	divide = te_pa_pv_tenure_months
+	max = 1
+	multiply = te_pa_pv_tf_revoke_rise
+	add = 1
+}
+te_pa_gen_pv_law_acc = {
+	value = 1
+	min = te_pa_pv_law_floor
+}
+te_pa_gen_pv_has_acc = { value = 0 if = { limit = { has_variable = te_pa_pv_acc } value = 1 } }
+te_pa_gen_pv_years_acc = { value = te_pa_gen_pv_age_acc divide = 12 floor = yes }
+te_pa_gen_pv_upk_acc_bur = { value = te_pa_gen_pv_acc_up_bur min = 0 }
+
 # Actor scope. Entrenchment (§ 5.2): the sum over its privileges of weight x tenure factor.
 te_pa_gen_pv_entr_value = {
 	value = 0
@@ -45476,6 +45716,17 @@ te_pa_gen_pv_burden_value = {
 		if = { limit = { has_variable = te_pa_pv_apg } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_gfd } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_ufm } add = 1 }
+	}
+	else_if = {
+		limit = { te_crim_is_net = yes }
+		if = { limit = { has_variable = te_pa_pv_stf } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_afo } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_wit } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_mcr } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_aml } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_cus } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_csp } add = 2 }
+		if = { limit = { has_variable = te_pa_pv_acc } add = 1 }
 	}
 }
 # Actor scope. The privileges it holds (Favor's drift and the row read it), and the grants of either side.
@@ -45644,6 +45895,14 @@ te_pa_gen_pv_held_n = {
 		if = { limit = { has_variable = te_pa_pv_len } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_mus } add = 1 }
 		if = { limit = { has_variable = te_pa_pv_dna } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_stf } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_afo } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_wit } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_mcr } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_aml } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_cus } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_csp } add = 1 }
+		if = { limit = { has_variable = te_pa_pv_acc } add = 1 }
 	}
 }
 # Actor scope. Its grants' upkeep on the auth axis (§ 5.1), each by its laws' factor.
@@ -45704,6 +45963,12 @@ te_pa_gen_pv_up_auth_value = {
 		if = { limit = { has_variable = te_pa_pv_len } add = te_pa_gen_pv_upk_len_auth }
 		if = { limit = { has_variable = te_pa_pv_mus } add = te_pa_gen_pv_upk_mus_auth }
 		if = { limit = { has_variable = te_pa_pv_dna } add = te_pa_gen_pv_upk_dna_auth }
+		if = { limit = { has_variable = te_pa_pv_stf } add = te_pa_gen_pv_upk_stf_auth }
+		if = { limit = { has_variable = te_pa_pv_afo } add = te_pa_gen_pv_upk_afo_auth }
+		if = { limit = { has_variable = te_pa_pv_wit } add = te_pa_gen_pv_upk_wit_auth }
+		if = { limit = { has_variable = te_pa_pv_mcr } add = te_pa_gen_pv_upk_mcr_auth }
+		if = { limit = { has_variable = te_pa_pv_cus } add = te_pa_gen_pv_upk_cus_auth }
+		if = { limit = { has_variable = te_pa_pv_csp } add = te_pa_gen_pv_upk_csp_auth }
 	}
 }
 # Actor scope. Its grants' upkeep on the bur axis (§ 5.1), each by its laws' factor.
@@ -45733,6 +45998,11 @@ te_pa_gen_pv_up_bur_value = {
 		if = { limit = { has_variable = te_pa_pv_rcv } add = te_pa_gen_pv_upk_rcv_bur }
 		if = { limit = { has_variable = te_pa_pv_sez } add = te_pa_gen_pv_upk_sez_bur }
 		if = { limit = { has_variable = te_pa_pv_ufm } add = te_pa_gen_pv_upk_ufm_bur }
+	}
+	else_if = {
+		limit = { te_crim_is_net = yes }
+		if = { limit = { has_variable = te_pa_pv_aml } add = te_pa_gen_pv_upk_aml_bur }
+		if = { limit = { has_variable = te_pa_pv_acc } add = te_pa_gen_pv_upk_acc_bur }
 	}
 }
 # Actor scope. Its grants' upkeep on the exp axis (§ 5.1), each by its laws' factor.
@@ -46606,6 +46876,22 @@ te_pa_gen_pvr_rvf15_dna = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_
 te_pa_gen_pvr_rva15_dna = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_rva15_dna } }
 te_pa_gen_pvr_part15_dna = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_part15_dna } }
 te_pa_gen_pvr_gfv_dna = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pvp_gfv_dna } }
+te_pa_gen_pvr_upk_stf_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_stf_auth } }
+te_pa_gen_pvr_base_stf_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_stf_up_auth } }
+te_pa_gen_pvr_upk_afo_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_afo_auth } }
+te_pa_gen_pvr_base_afo_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_afo_up_auth } }
+te_pa_gen_pvr_upk_wit_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_wit_auth } }
+te_pa_gen_pvr_base_wit_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_wit_up_auth } }
+te_pa_gen_pvr_upk_mcr_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_mcr_auth } }
+te_pa_gen_pvr_base_mcr_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_mcr_up_auth } }
+te_pa_gen_pvr_upk_aml_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_aml_bur } }
+te_pa_gen_pvr_base_aml_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_aml_up_bur } }
+te_pa_gen_pvr_upk_cus_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_cus_auth } }
+te_pa_gen_pvr_base_cus_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_cus_up_auth } }
+te_pa_gen_pvr_upk_csp_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_csp_auth } }
+te_pa_gen_pvr_base_csp_auth = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_csp_up_auth } }
+te_pa_gen_pvr_upk_acc_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_upk_acc_bur } }
+te_pa_gen_pvr_base_acc_bur = { value = 0 var:te_pa_r_firm ?= { add = te_pa_gen_pv_acc_up_bur } }
 
 # Scope: a state. The type number of each firm holding the state card lists (te_pa_gen_effects.txt's applies
 # read the same variables), 0 with none: the state panel's modifier rows compare a modifier's name with

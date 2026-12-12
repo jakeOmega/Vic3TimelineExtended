@@ -189,6 +189,9 @@ decol_path_legacy = {
 			change_relations = { country = scope:decolonized_new_country value = -25 }
 		}
 	}
+	# Private Actors, colonial step 3a: the parent's firms keep their holdings in the states the new country took as
+	# concessions there, under Neocolonialism on the neocolonial treaty (te_pa_ce_effects.txt; nothing with the rule off).
+	te_pa_ce_exit = yes
 }
 
 # apply_decolonization_path's liberation contagion. Scope: the new country.

@@ -505,6 +505,8 @@ MA_MONTH_STAMPS: tuple = (
 # Smuggling Corridor, Informant Network, Political Machine Deal, Tolerated Vice Districts, Leniency for Cooperation,
 # Hired Muscle, Deniable Asset. Its ledger: 884 + i granted, 892 + i revoked, 900 + i exposed.
 CRIM_PRIVILEGES: tuple = ("trc", "cor", "inf", "mch", "vic", "len", "mus", "dna")
+# its liabilities (step 4b), imposed only: each its month, no Favor month
+CRIM_LIABILITIES: tuple = ("stf", "afo", "wit", "mcr", "aml", "cus", "csp", "acc")
 # The container host (Phase 1 of docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md;
 # private_actors.md § The Container Host): the month stamps a container actor's type keeps of its own, beyond the shared
 # modules' (MA_MONTH_STAMPS, which te_pa_ca_resume moves on a container actor too). The generated
@@ -524,7 +526,9 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
                           # Phase 3's Criminal Network (step 4a): its privileges, each its month and its Favor's month,
                           # and an AI government's last grant to it
                           *(f"te_pa_pv_{g}{s}" for g in CRIM_PRIVILEGES for s in ("", "_fv_month")),
-                          "te_pa_crim_pvai_m")
+                          "te_pa_crim_pvai_m",
+                          # its liabilities' months (step 4b, imposed only)
+                          *(f"te_pa_pv_{g}" for g in CRIM_LIABILITIES))
 # (its own waits from steps 3a and 3b, te_crim_*, are moved by te_crim_resume, which te_pa_ca_resume calls)
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
@@ -2967,6 +2971,39 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_dna_1", "te_pa_pv_name_dna_2", "te_pa_pv_name_dna_3"),
             why="Deniable Asset: its smugglers run errands abroad for the intelligence service. Connections +3 a year, "
                 "its Exposure -5; only under the Ministry of Intelligence, and it lapses when the Ministry goes"),
+    # its liabilities (step 4b): enforcement regimes, imposed only, as a bloc's (a network has no board to sign
+    # anything); what each does is read where it acts (te_crim_pv_values.txt)
+    PvGrant("stf", "crim", "liability", "te_pa_pv_stf", 1, upkeep=(("auth", "te_pa_pv_stf_auth_value"),),
+            modes=("coerced",),
+            names=("te_pa_pv_name_stf_1", "te_pa_pv_name_stf_2", "te_pa_pv_name_stf_3"),
+            why="Special Task Force: a standing unit with wiretaps on the network. Its Exposure +15; upkeep 50 "
+                "authority, 25 under Intrusive Surveillance and 75 under Strong Privacy Rights"),
+    PvGrant("afo", "crim", "liability", "te_pa_pv_afo", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_afo_1", "te_pa_pv_name_afo_2", "te_pa_pv_name_afo_3"),
+            why="Asset Forfeiture: the state seizes what crime buys. Its income x0.75, and Money Laundering earns half "
+                "the Connections"),
+    PvGrant("wit", "crim", "liability", "te_pa_pv_wit", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_wit_1", "te_pa_pv_name_wit_2", "te_pa_pv_name_wit_3"),
+            why="Witness Protection: the state hides those who testify. No Intimidate, and Prosecute takes x1.25"),
+    PvGrant("mcr", "crim", "liability", "te_pa_pv_mcr", 2, upkeep=(("auth", 100),), modes=("coerced",),
+            names=("te_pa_pv_name_mcr_1", "te_pa_pv_name_mcr_2", "te_pa_pv_name_mcr_3"),
+            why="Militarized Crackdown: troops on the streets. Its Enforcers' ceiling -25, its Heat's target +10, "
+                "turmoil hits its states 10% harder; never beside an Informal Truce"),
+    PvGrant("aml", "crim", "liability", "te_pa_pv_aml", 1, upkeep=(("bur", 0.5),), modes=("coerced",),
+            names=("te_pa_pv_name_aml_1", "te_pa_pv_name_aml_2", "te_pa_pv_name_aml_3"),
+            why="Anti-Money-Laundering Mandate: banks must report where money comes from. Its Pipeline's ceiling -10, "
+                "its income x0.85, and Money Laundering earns no Connections"),
+    PvGrant("cus", "crim", "liability", "te_pa_pv_cus", 1, upkeep=(("auth", 25),), modes=("coerced",),
+            names=("te_pa_pv_name_cus_1", "te_pa_pv_name_cus_2", "te_pa_pv_name_cus_3"),
+            why="Customs Inspection Regime: every cargo searched. Its Pipeline's ceiling -25, and the ports in its "
+                "coastal states work 10% slower; never beside a Protected Smuggling Corridor"),
+    PvGrant("csp", "crim", "liability", "te_pa_pv_csp", 2, upkeep=(("auth", 50),), modes=("coerced",),
+            names=("te_pa_pv_name_csp_1", "te_pa_pv_name_csp_2", "te_pa_pv_name_csp_3"),
+            why="Conspiracy Statute: membership itself is a crime. Prosecute also takes its known Bought Officials, "
+                "and its Bought Officials and Connections shield it half as much"),
+    PvGrant("acc", "crim", "liability", "te_pa_pv_acc", 1, upkeep=(("bur", 1.0),), modes=("coerced",),
+            names=("te_pa_pv_name_acc_1", "te_pa_pv_name_acc_2", "te_pa_pv_name_acc_3"),
+            why="Anti-Corruption Commission: a standing Purge. Its Bought Officials' ceiling -20 and its Exposure +5"),
 )
 # The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
 # page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
@@ -3236,6 +3273,39 @@ PV_PICKER: tuple = (
            (("grant", "te_crim_pv_dna_grant_sgui", "te_crim_pv_dna_grant_btn", "te_crim_pv_dna_grant_btn_tt"),
             ("revoke", "te_crim_pv_dna_revoke_sgui", "te_crim_pv_dna_revoke_btn", "te_crim_pv_dna_revoke_btn_tt")),
            year_rows=(("conn", False), ("ex", False))),
+    # a Criminal Network's liabilities (Phase 3, step 4b)
+    PvPick("stf", _ICONS + "private_actors_icons/pv_stf.dds",
+           (("imp", "te_crim_lb_stf_imp_sgui", "te_crim_lb_stf_imp_btn", "te_crim_lb_stf_imp_btn_tt"),
+            ("lift", "te_crim_lb_stf_lift_sgui", "te_crim_lb_stf_lift_btn", "te_crim_lb_stf_lift_btn_tt")),
+           year_rows=(("ex", False),), imp_appr=False),
+    PvPick("afo", _ICONS + "private_actors_icons/pv_afo.dds",
+           (("imp", "te_crim_lb_afo_imp_sgui", "te_crim_lb_afo_imp_btn", "te_crim_lb_afo_imp_btn_tt"),
+            ("lift", "te_crim_lb_afo_lift_sgui", "te_crim_lb_afo_lift_btn", "te_crim_lb_afo_lift_btn_tt")),
+           year_rows=(("income", True), ("launder", True)), imp_appr=False),
+    PvPick("wit", _ICONS + "private_actors_icons/pv_wit.dds",
+           (("imp", "te_crim_lb_wit_imp_sgui", "te_crim_lb_wit_imp_btn", "te_crim_lb_wit_imp_btn_tt"),
+            ("lift", "te_crim_lb_wit_lift_sgui", "te_crim_lb_wit_lift_btn", "te_crim_lb_wit_lift_btn_tt")),
+           year_rows=(("intim", True), ("pros", True)), imp_appr=False),
+    PvPick("mcr", _ICONS + "private_actors_icons/pv_mcr.dds",
+           (("imp", "te_crim_lb_mcr_imp_sgui", "te_crim_lb_mcr_imp_btn", "te_crim_lb_mcr_imp_btn_tt"),
+            ("lift", "te_crim_lb_mcr_lift_sgui", "te_crim_lb_mcr_lift_btn", "te_crim_lb_mcr_lift_btn_tt")),
+           year_rows=(("ceil", False), ("heat", True), ("turmoil", True)), imp_appr=False),
+    PvPick("aml", _ICONS + "private_actors_icons/pv_aml.dds",
+           (("imp", "te_crim_lb_aml_imp_sgui", "te_crim_lb_aml_imp_btn", "te_crim_lb_aml_imp_btn_tt"),
+            ("lift", "te_crim_lb_aml_lift_sgui", "te_crim_lb_aml_lift_btn", "te_crim_lb_aml_lift_btn_tt")),
+           year_rows=(("ceil", False), ("income", True), ("launder", True)), imp_appr=False),
+    PvPick("cus", _ICONS + "private_actors_icons/pv_cus.dds",
+           (("imp", "te_crim_lb_cus_imp_sgui", "te_crim_lb_cus_imp_btn", "te_crim_lb_cus_imp_btn_tt"),
+            ("lift", "te_crim_lb_cus_lift_sgui", "te_crim_lb_cus_lift_btn", "te_crim_lb_cus_lift_btn_tt")),
+           year_rows=(("ceil", False), ("ports", True)), imp_appr=False),
+    PvPick("csp", _ICONS + "private_actors_icons/pv_csp.dds",
+           (("imp", "te_crim_lb_csp_imp_sgui", "te_crim_lb_csp_imp_btn", "te_crim_lb_csp_imp_btn_tt"),
+            ("lift", "te_crim_lb_csp_lift_sgui", "te_crim_lb_csp_lift_btn", "te_crim_lb_csp_lift_btn_tt")),
+           year_rows=(("pros", True), ("shield", True)), imp_appr=False),
+    PvPick("acc", _ICONS + "private_actors_icons/pv_acc.dds",
+           (("imp", "te_crim_lb_acc_imp_sgui", "te_crim_lb_acc_imp_btn", "te_crim_lb_acc_imp_btn_tt"),
+            ("lift", "te_crim_lb_acc_lift_sgui", "te_crim_lb_acc_lift_btn", "te_crim_lb_acc_lift_btn_tt")),
+           year_rows=(("ceil", False), ("ex", False)), imp_appr=False),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.

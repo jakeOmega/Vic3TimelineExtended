@@ -36,6 +36,12 @@ loc line. The engine ignores anything after the closing quote on a loc line:
 
     my_loc_key:0 "... [concept_X] ..." # REVIEWED 2026-05-09: rationale
 
+A third kind of flag, **plural** (#2461), catches `[concept_X]s` where the
+concept's English name ends in a letter that takes `-es` or `-ies` (`y` after a
+consonant, `s`, `x`, `z`, `ch`, `sh`): the link renders the name, so
+`[concept_sr_free_colony]s` read "Free Colonys". The fix is the
+`[Concept('concept_X','<plural>')]` form, which shows its second argument.
+
 `python3 concept_reference_audit.py --strict` is the CI mode (the committed
 `vanilla_parsed/` snapshot stands in for the game). It exits 1 when any flag
 lacks that comment: #1257 shipped `je_space_race_widget_mod_mine_tt` linking
@@ -57,8 +63,12 @@ class ConceptFlag:
     file: str
     line: int
     exemption: dict | None = None
-    # "concept" (game_concepts) or "glossary" (1.15 glossary entries).
+    # "concept" (game_concepts), "glossary" (1.15 glossary entries) or
+    # "plural" (`[concept_X]s` on a name that doesn't take a bare -s).
     kind: str = "concept"
+    # For a "plural" flag: the rendered name and the suggested plural.
+    name: str = ""
+    plural: str = ""
 
 
 @dataclass
@@ -87,6 +97,58 @@ _PATTERN_GLOSSARY_PLAIN = re.compile(r"\[(glossary_[A-Za-z0-9_]+)\]")
 _PATTERN_GLOSSARY_FN = re.compile(
     r"(?<![A-Za-z0-9_.])Glossary\(\s*['\"]([A-Za-z0-9_]+)['\"]"
 )
+# A plain link pluralized by a bare `s` (#2461): `[concept_foo]s`.
+_LOC_REF = re.compile(r"\$([A-Za-z0-9_.]+)\$")
+_PATTERN_PLAIN_PLURAL = re.compile(r"\[(concept_[A-Za-z0-9_]+)\]s(?![A-Za-z])")
+
+
+def english_plural(name: str) -> str | None:
+    """The plural of `name` when a bare `s` would misspell it, else None.
+
+    `Colony` -> `Colonies`, `Liability` -> `Liabilities`, `Tax` -> `Taxes`;
+    `Day` (vowel before the y) and `Fleet` return None.
+    """
+    if "$" in name:  # an unexpanded reference: the rendered word is unknown
+        return None
+    word = re.sub(r"[^A-Za-z]+$", "", name)
+    low = word.lower()
+    if not low:
+        return None
+    if low.endswith("y") and len(low) > 1 and low[-2] not in "aeiou":
+        return word[:-1] + "ies"
+    if low.endswith(("s", "x", "z", "ch", "sh")):
+        return word + "es"
+    return None
+
+
+def _concept_names(ms, loc_root: str) -> dict[str, str]:
+    """English display name of each concept: the server's merged loc where
+    `ms` has it, overlaid by the mod's own loc files (which is where every
+    mod concept is named). A `$key$` in a name is expanded from the same loc,
+    so `concept_te_pa_org_kind_reform:0 "$te_pa_org_arch_4$"` reads as the
+    name it renders."""
+    loc = {k: v for k, v in (getattr(ms, "localization", None) or {}).items()
+           if isinstance(k, str) and isinstance(v, str)}
+    for root, _dirs, files in os.walk(loc_root):
+        for fname in files:
+            if not fname.endswith(".yml"):
+                continue
+            try:
+                with open(os.path.join(root, fname), encoding="utf-8-sig", errors="replace") as fh:
+                    for raw in fh:
+                        parsed = _parse_loc_line(raw)
+                        if parsed:
+                            loc[parsed[0]] = parsed[1]
+            except OSError:
+                pass
+
+    def expand(text: str, depth: int = 0) -> str:
+        if depth > 5:
+            return text
+        return _LOC_REF.sub(lambda m: expand(loc.get(m.group(1), m.group(0)), depth + 1), text)
+
+    return {k: expand(v) for k, v in loc.items()
+            if k.startswith("concept_") and not k.endswith("_desc")}
 
 
 def _parse_loc_line(raw: str) -> tuple[str, str, str] | None:
@@ -144,6 +206,8 @@ def audit(ms, mod_path: str | None = None) -> AuditResult:
             registered_concepts=len(registered),
         )
 
+    names = _concept_names(ms, loc_root)
+
     for root, _dirs, files in os.walk(loc_root):
         for fname in sorted(files):
             if not fname.endswith(".yml"):
@@ -167,9 +231,20 @@ def audit(ms, mod_path: str | None = None) -> AuditResult:
                             for name in _PATTERN_GLOSSARY_PLAIN.findall(value)
                             + _PATTERN_GLOSSARY_FN.findall(value)
                         ]
-                        if not per_line_refs:
+                        plural_refs = _PATTERN_PLAIN_PLURAL.findall(value)
+                        if not per_line_refs and not plural_refs:
                             continue
                         exemption = parse_reviewed(trailing)
+                        for concept in dict.fromkeys(plural_refs):
+                            name = names.get(concept, "")
+                            plural = english_plural(name) if name else None
+                            if plural is None:
+                                continue
+                            flags.append(ConceptFlag(
+                                loc_key=loc_key, concept=concept, file=rel_p,
+                                line=i, exemption=exemption, kind="plural",
+                                name=name, plural=plural,
+                            ))
                         seen_in_line: set[tuple[str, str]] = set()
                         for concept, kind in per_line_refs:
                             refs_checked += 1
@@ -234,6 +309,11 @@ def render_report(result: AuditResult) -> str:
         "`glossary_X` / `glossary_X_desc` loc. A glossary entry is never",
         "linked through `Concept()`, which looks up game concepts only.",
         "",
+        "A **plural** flag is `[concept_X]s` on a concept whose English name",
+        "doesn't take a bare `s` (\"Free Colonys\"): the link renders the name",
+        "and the `s` follows it. Write `[Concept('concept_X','<plural>')]`,",
+        "which shows its second argument, with the plural the flag names.",
+        "",
         "Suppress an intentional unregistered reference with a trailing",
         "comment on the loc line:",
         "`my_loc_key:0 \"... [concept_X] ...\" # REVIEWED YYYY-MM-DD: rationale`",
@@ -255,6 +335,11 @@ def render_report(result: AuditResult) -> str:
             what = "" if kind == "concept" else f"{kind}, "
             out.append(f"### `{concept}` ({what}{len(entries)})")
             out.append("")
+            if kind == "plural":
+                first = entries[0]
+                out.append(f"Renders \"{first.name}s\"; write "
+                           f"`[Concept('{concept}','{first.plural}')]`.")
+                out.append("")
             for f in entries:
                 out.append(f"- `{f.file}:{f.line}` — referenced by `{f.loc_key}`")
             out.append("")

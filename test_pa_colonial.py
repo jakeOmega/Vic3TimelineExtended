@@ -250,5 +250,62 @@ class ProgrammesTest(unittest.TestCase):
         self.assertIn("te_pa_ps_sys_tail_level", keys["te_pa_gen_ps_sys_colonial_garrison"])
 
 
+class ExitTest(unittest.TestCase):
+    """Colonial step 3a, the neocolonial exit: at a peaceful release (decol_path_legacy) a firm's holdings in the
+    states the new country took are kept as concessions there, under Neocolonialism on the vanilla treaty."""
+
+    def test_called_from_the_peaceful_release_alone(self):
+        legacy = body("common/scripted_effects/decolonization.txt", "decol_path_legacy")
+        self.assertTrue(legacy.rstrip().endswith("te_pa_ce_exit = yes"))
+        self.assertNotIn("te_pa_ce_exit", body("common/scripted_effects/decolonization_war_effects.txt",
+                                                "decol_iw_aftermath_bloody"))
+
+    def test_gated_by_the_rule(self):
+        self.assertIn("te_pa_on = yes", body(CE, "te_pa_ce_exit"))
+
+    def test_the_four_holdings(self):
+        exit_ = body(CE, "te_pa_ce_exit")
+        holds = body("common/scripted_triggers/te_pa_ce_triggers.txt", "te_pa_ce_exit_holds")
+        for var in ("te_pa_hq_state", "te_pa_seat", "te_pa_found_state", "te_pa_town_state"):
+            self.assertIn(f"te_pa_ce_exit_at = {{ HOLD = {var} }}", exit_)
+            self.assertIn(f"var:{var} ?= {{ owner ?= scope:te_pa_ce_new }}", holds)
+        # the flag that sets the start and the line is taken off again, and the opening costs nothing
+        self.assertLess(exit_.index("set_variable = te_pa_ce_exiting"), exit_.index("te_pa_ce_exit_at"))
+        self.assertIn("remove_variable = te_pa_ce_exiting", exit_)
+        self.assertIn("name = te_pa_cn_open_paid value = 0", exit_)
+
+    def test_one_a_state_where_a_slot_is_free(self):
+        at = body(CE, "te_pa_ce_exit_at")
+        for test in ("owner ?= scope:te_pa_ce_new", "te_pa_cn_free_slot = yes",
+                     "NOT = { te_pa_cn_slot_of = { N = 1 } }", "NOT = { te_pa_cn_slot_of = { N = 2 } }"):
+            self.assertIn(test, at)
+        self.assertIn("te_pa_cn_open = yes", at)
+
+    def test_the_treaty_under_neocolonialism(self):
+        exit_ = body(CE, "te_pa_ce_exit")
+        treaty = exit_.index("impose_neocolonial_investment_trade_treaty")
+        self.assertLess(treaty, exit_.index("every_company"))  # signed before the openings read the basis
+        self.assertIn("has_law = law_type:law_neocolonialism", exit_)
+        self.assertIn("NOT = { te_pa_cn_rights_own = { HOST = scope:te_pa_ce_new HOME = scope:decolonizing_parent } }",
+                      exit_)
+        self.assertIn("FIRST = scope:decolonizing_parent", exit_)
+        self.assertIn("SECOND = scope:te_pa_ce_new", exit_)
+
+    def test_the_start_and_the_line(self):
+        self.assertIn("\nte_pa_ce_exit_str = 30\n", read("common/script_values/te_pa_ce_values.txt"))
+        start = body("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_open_start")
+        self.assertIn("has_variable = te_pa_ce_exiting", start)
+        self.assertIn("value = te_pa_ce_exit_str", start)
+        abroad = "common/scripted_effects/te_pa_abroad_effects.txt"
+        self.assertIn("value = te_pa_cn_open_start }", body(abroad, "te_pa_cn_write_new"))
+        log = body(abroad, "te_pa_cn_open_log")
+        self.assertIn("VERB = 122", log)
+        self.assertIn("VERB = 120", log)
+        self.assertIn("te_pa_ledger_verb_122", read("common/customizable_localization/te_pa_custom_loc.txt"))
+        keys = loc()
+        self.assertIn("as a concession", keys["te_pa_ledger_verb_122"])
+        self.assertIn("$law_neocolonialism$", keys["te_pa_ce_line_firm_tt"])
+
+
 if __name__ == "__main__":
     unittest.main()

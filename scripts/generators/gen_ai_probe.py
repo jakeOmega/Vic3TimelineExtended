@@ -540,9 +540,11 @@ PA_LEDGER = {
     107: ("outcome", "dissolves its cartel, the term of its rescue"),
     108: ("outcome", "releases the regulator, the term of its rescue"),
     109: ("outcome", "is paid two years of its relief line at once, in a panic"),
-    # Task 9, concessions abroad (te_pa_abroad_effects.txt; 122 unused). A line written to both ledgers counts in each.
+    # Task 9, concessions abroad (te_pa_abroad_effects.txt). A line written to both ledgers counts in each.
     120: ("opportunistic", "opens a concession"),
     121: ("outcome", "no longer keeps a concession"),
+    # colonial step 3a (te_pa_ce_effects.txt): a holding kept as a concession at a colony's peaceful release
+    122: ("outcome", "keeps its property in a freed colony as a concession"),
     123: ("outcome", "contests a state with a firm of another country"),
     124: ("outcome", "is driven out of a concession by a rival"),
     125: ("outcome", "drives a rival out of a concession"),
@@ -1017,6 +1019,23 @@ PA_LEDGER = {
     907: ("outcome", "is exposed in a scandal over a Deniable Asset deal"),
     908: ("outcome", "loses its Deniable Asset deal with the Ministry of Intelligence"),
     909: ("outcome", "loses its Hired Muscle contract below the Organized stage"),
+    # step 4b: its liabilities imposed (910-917) and lifted (918-925)
+    910: ("state", "is put under a Special Task Force by its government"),
+    911: ("state", "is put under Asset Forfeiture by its government"),
+    912: ("state", "is put under Witness Protection by its government"),
+    913: ("state", "is put under a Militarized Crackdown by its government"),
+    914: ("state", "is put under an Anti-Money-Laundering Mandate by its government"),
+    915: ("state", "is put under a Customs Inspection Regime by its government"),
+    916: ("state", "is put under a Conspiracy Statute by its government"),
+    917: ("state", "is put under an Anti-Corruption Commission by its government"),
+    918: ("state", "has a Special Task Force lifted by its government"),
+    919: ("state", "has Asset Forfeiture lifted by its government"),
+    920: ("state", "has Witness Protection lifted by its government"),
+    921: ("state", "has a Militarized Crackdown lifted by its government"),
+    922: ("state", "has an Anti-Money-Laundering Mandate lifted by its government"),
+    923: ("state", "has a Customs Inspection Regime lifted by its government"),
+    924: ("state", "has a Conspiracy Statute lifted by its government"),
+    925: ("state", "has an Anti-Corruption Commission lifted by its government"),
 }
 # The counters Z2 prints (te_aip_n_pa_<name>), flows since the country's last report: one a tier, the lines of a code
 # PA_LEDGER lacks, and the secret lines (KNOWN 0) among all of them.

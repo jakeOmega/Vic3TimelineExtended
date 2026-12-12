@@ -293,6 +293,10 @@ CA_ALLOW = {
     ("direct", "te_pa_pv_len_auth_value", "engine:has_law"):
         "Read inside parent ?= { }, the container's country, whose laws are the ones that halve the upkeep; on a firm "
         "or movement that has no Leniency the grant's upkeep is never summed.",
+    # Phase 3 step 4b: a Special Task Force's upkeep moves with the privacy law, read on the network's country
+    ("direct", "te_pa_pv_stf_auth_value", "engine:has_law"):
+        "Read inside parent ?= { }, the container's country, whose privacy law prices the task force; on a firm or "
+        "movement that has no Special Task Force the grant's upkeep is never summed.",
     ("databound", "te_pa_ledger_actor_fields", "var:te_crim_kind"):
         "Copied onto a ledger line (te_pa_l_crim_kind) only behind scope:te_pa_l_actor = { has_variable = "
         "te_crim_kind }: a network's kind, written by its country's te_crim_kind_check before its first line (860); on "
@@ -760,6 +764,9 @@ WALKS = {
     "te_pa_ch_monthly": {"any_company": ["own", "own"], "every_company": ["own", "own"]},  # #2490: the charter type found
     "te_pa_ch_sc_clean": {"any_company": ["own"]},
     "te_pa_cn_host_presses": {"any_company": ["own"]},
+    # colonial step 3a: at a peaceful release the metropole's firms keep their holdings in the freed states as
+    # concessions (the firm's own abroad module)
+    "te_pa_ce_exit": {"any_company": ["own"], "every_company": ["own"]},
     "te_pa_do_hire_away": {"ordered_company": ["own"]},
     "te_pa_do_press_war": {"ordered_company": ["own"]},
     "te_pa_do_stir_town": {"ordered_company": ["own"]},

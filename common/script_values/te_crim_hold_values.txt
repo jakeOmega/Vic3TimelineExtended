@@ -143,7 +143,7 @@ te_pa_ct_cbo_enf_value = {
 
 te_pa_crk_ceiling_value = { value = te_pa_ct_crk_base_value add = te_pa_ct_crk_opp_value add = te_pa_ct_crk_enf_value add = te_pa_ct_crk_pv_value min = 0 max = 100 }
 te_pa_cpl_ceiling_value = { value = te_pa_ct_cpl_base_value add = te_pa_ct_cpl_opp_value add = te_pa_ct_cpl_enf_value add = te_pa_ct_cpl_pv_value min = 0 max = 100 }
-te_pa_cen_ceiling_value = { value = te_pa_ct_cen_base_value add = te_pa_ct_cen_stage_value add = te_pa_ct_cen_enf_value min = 0 max = 100 }
+te_pa_cen_ceiling_value = { value = te_pa_ct_cen_base_value add = te_pa_ct_cen_stage_value add = te_pa_ct_cen_enf_value add = te_pa_ct_cen_pv_value min = 0 max = 100 }
 te_pa_cbo_ceiling_value = { value = te_pa_ct_cbo_base_value add = te_pa_ct_cbo_law_value add = te_pa_ct_cbo_enf_value add = te_pa_ct_cbo_pv_value min = 0 max = 100 }
 
 te_pa_crk_base_price = { value = te_pa_strength_base_price }

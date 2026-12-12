@@ -128,6 +128,8 @@ te_crim_can_purge = {
 # Step 3b. Network scope, its turn: Intimidate (te_crim_intimidate) is open to an Organized or Armed network at
 # te_crim_intim_heat while a Task Force has more than te_crim_intim_cut months to run, once in te_crim_intim_months_wait.
 te_crim_can_intim = {
+	# step 4b: never under Witness Protection
+	NOT = { has_variable = te_pa_pv_wit }
 	te_crim_v_stage >= 2
 	te_crim_v_heat >= te_crim_intim_heat
 	te_crim_tf_left > te_crim_intim_cut
@@ -171,10 +173,12 @@ te_crim_pv_dna_law = {
 # Country scope (scope:te_pa_row the network's row): each button's conditions, a line each.
 te_crim_pv_can_trc_row = {
 	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_mcr TT = te_crim_pv_trc_no_mcr_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_trc TT = te_crim_pv_no_trc_tt }
 }
 te_crim_pv_can_cor_row = {
 	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cus TT = te_crim_pv_cor_no_cus_tt }
 	te_pa_pv_row_lacks = { VAR = te_pa_pv_cor TT = te_crim_pv_no_cor_tt }
 }
 te_crim_pv_can_inf_row = {
@@ -273,3 +277,70 @@ te_crim_pv_ai_inf_fits = {
 	}
 }
 
+# Step 4b: whether liability ID may be imposed (imp) or lifted (lift), each test its own tooltip
+te_crim_lb_can_stf_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_stf TT = te_crim_lb_no_stf_tt }
+}
+te_crim_lb_can_afo_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_afo TT = te_crim_lb_no_afo_tt }
+}
+te_crim_lb_can_wit_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_wit TT = te_crim_lb_no_wit_tt }
+}
+te_crim_lb_can_mcr_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_trc TT = te_crim_lb_mcr_no_trc_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_mcr TT = te_crim_lb_no_mcr_tt }
+}
+te_crim_lb_can_aml_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_aml TT = te_crim_lb_no_aml_tt }
+}
+te_crim_lb_can_cus_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cor TT = te_crim_lb_cus_no_cor_tt }
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cus TT = te_crim_lb_no_cus_tt }
+}
+te_crim_lb_can_csp_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_csp TT = te_crim_lb_no_csp_tt }
+}
+te_crim_lb_can_acc_imp_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_acc TT = te_crim_lb_no_acc_tt }
+}
+te_crim_lb_can_stf_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_stf TT = te_crim_lb_has_stf_tt }
+}
+te_crim_lb_can_afo_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_afo TT = te_crim_lb_has_afo_tt }
+}
+te_crim_lb_can_wit_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_wit TT = te_crim_lb_has_wit_tt }
+}
+te_crim_lb_can_mcr_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_mcr TT = te_crim_lb_has_mcr_tt }
+}
+te_crim_lb_can_aml_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_aml TT = te_crim_lb_has_aml_tt }
+}
+te_crim_lb_can_cus_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_cus TT = te_crim_lb_has_cus_tt }
+}
+te_crim_lb_can_csp_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_csp TT = te_crim_lb_has_csp_tt }
+}
+te_crim_lb_can_acc_lift_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_acc TT = te_crim_lb_has_acc_tt }
+}

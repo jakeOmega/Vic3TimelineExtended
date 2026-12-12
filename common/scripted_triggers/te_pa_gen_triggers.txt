@@ -14977,6 +14977,14 @@ te_pa_gen_pv_holds_any = {
 		has_variable = te_pa_pv_len
 		has_variable = te_pa_pv_mus
 		has_variable = te_pa_pv_dna
+		has_variable = te_pa_pv_stf
+		has_variable = te_pa_pv_afo
+		has_variable = te_pa_pv_wit
+		has_variable = te_pa_pv_mcr
+		has_variable = te_pa_pv_aml
+		has_variable = te_pa_pv_cus
+		has_variable = te_pa_pv_csp
+		has_variable = te_pa_pv_acc
 	}
 }
 
