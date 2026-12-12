@@ -744,13 +744,17 @@ reaches Market Power 40, once each time it crosses the line.
 ### The Private Actors tab
 
 The tab is the sixth on the Timeline Extended window's second strip, after
-Global Warming. With the game rule off the tab is not shown.
+Global Warming. With the game rule off the tab is not shown. Full screen it
+reads in three columns: what is happening and your standing rules at the left,
+the actors in the middle, and where they act (Politics, Abroad and the Ledger)
+at the right.
 
 The overview counts your firms, how many are prospering and failing, the firm
 with the most Market Power and its Market Power, and the goal most of your
 firms pursue, and totals the research your firms funded over the last year. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
-actions](#petitions-and-the-states-actions)). Under it, Standing Orders holds
+actions](#petitions-and-the-states-actions)). Under it come What Our Firms Want,
+while a firm wants something, the Year in Brief, and Standing Orders, which holds
 the two policies that act on your firms each month without a click (also under
 that heading). Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
@@ -827,7 +831,7 @@ A secret holding is not listed. The lines are brought up to date each quarter.
 What the card lists, a foundation, a company town, a concession, a trading post
 or an organization's local, is left out of the state's modifier icons.
 
-The Year in Brief, above the Ledger, sums up the last year each January: how
+The Year in Brief, under the overview, sums up the last year each January: how
 many attacks and sabotage, attempts on a life, street fights, strikes, boycotts,
 tax refusals and parallel administrations the country's actors began, the
 treasury robbed, the money they spent on campaigns, patronage and movements,
@@ -1347,8 +1351,8 @@ actors for and against it. An AI government also weighs its actors' sides
 when it chooses climate policy (see
 [How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 
-The **What Our Firms Want** section of the Private Actors tab, under Standing
-Orders, lists each firm that wants one of these now: the law it is for, the
+The **What Our Firms Want** section of the Private Actors tab, under the
+overview and shown only while a firm wants something, lists each firm that wants one of these now: the law it is for, the
 legal basis it asks, the investment rights its concession lacks, the good it
 exports and the technology it seeks. Each line's tooltip names the action and
 what it pays, and a firm's Favors card shows the same lines. A firm's Ask button
@@ -1949,9 +1953,9 @@ industry, towns and slaves, where a state's people are mostly not of the
 country's primary cultures, and, at half that weight, where they mostly do not
 follow its state religion. Each state gets its own score and the country's is
 their average, the larger states counting for more; hover the score for what
-each kind of difference adds. It shows on the Private Actors tab, with the
-three states most unlike the rest and what sets each apart, and on the
-National Politics tab with what it does to you under each state-power law.
+each kind of difference adds. It shows on the National Politics tab, with the
+three states most unlike the rest and what sets each apart, what it does to you
+under each state-power law, and any relief your cooperative blocs give.
 Under Multilingual Federalism a state of other cultures adds half as much, since
 its people are governed, taught and judged in their own language; the
 breakdown shows what the law takes off, and the score is read again within a
