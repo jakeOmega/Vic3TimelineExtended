@@ -314,8 +314,317 @@ types te_pa_movement_types
 		}
 	}
 
+	### One movement actor in the roster's expanded view (the owner's brief of
+	### 2026-12-12: one Compact/Expanded switch for every kind of actor,
+	### te_pa_roster_view, set at the top of the actors' column), as the firm's
+	### card is: an item of te_pa_ma_rows, its row container the datacontext,
+	### 480 by 142 in a fixedgridbox (te_pa_ma_roster_panel). Inside 4 to 476:
+	###   y 4    the head beside the movement's icon (36): its name (270,
+	###          shrinking toward 12), the posture's icon (16), Favor (86),
+	###          the petition mark (18) and the arrow (24).
+	###   y 32   the headline strip, how dangerous it is: an organization's
+	###          stage, militancy, support and Grievance (104 + 98 + 104 + 100,
+	###          8 between, each shrinking toward 14); a bare movement's
+	###          condition and dues in the first two.
+	###   y 58   an organization's aim this year (its concept's link).
+	###   y 82   its resources: Funds as the money, Connections and Standing
+	###          over slim bars (te_pa_rx_currency, the firm card's cell).
+	###   y 116  an organization's holdings, a chip each with its strength.
+	### Every key it reaches is the movement's own (the reach test's text set):
+	### no concept of the firms' and nothing that says "firm".
+	type te_pa_ma_row_expanded = widget {
+		size = { 480 142 }
+
+		background = {
+			using = entry_bg_simple
+		}
+
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			position = { 4 4 }
+			size = { 36 36 }
+
+			button = {
+				size = { 36 36 }
+				parentanchor = center
+				texture = "[PoliticalMovement.GetTexture]"
+				onclick = "[InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )]"
+
+				tooltipwidget = {
+					FancyTooltip_PoliticalMovement = {}
+				}
+			}
+		}
+		widget = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			position = { 46 4 }
+			size = { 270 26 }
+
+			textbox = {
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
+				size = { 270 26 }
+				fontsize_min = 12
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+			textbox = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
+				size = { 270 26 }
+				fontsize_min = 12
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				tooltip = "te_pa_org_page_name_tt"
+				text = "te_pa_org_row_name"
+			}
+		}
+		te_pa_rx_posture = {
+			position = { 320 4 }
+			blockoverride "rx_posture_tt" {
+				tooltip = "te_pa_ma_row_posture_tt"
+			}
+		}
+		widget = {
+			position = { 340 4 }
+			size = { 86 26 }
+			tooltip = "te_pa_ma_row_fv_tt"
+
+			textbox = {
+				size = { 86 26 }
+				fontsize_min = 13
+				elide = right
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_ma_page_fv"
+			}
+		}
+		widget = {
+			position = { 430 4 }
+			size = { 18 26 }
+			visible = "[Country.MakeScope.Var('te_pa_move_org').IsSet]"
+
+			icon = {
+				visible = "[EqualTo_string( Country.MakeScope.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting, ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting )]"
+				size = { 18 18 }
+				parentanchor = center
+				texture = "gfx/interface/icons/private_actors_icons/petition.dds"
+				tooltip = "te_pa_ma_row_petition_tt"
+			}
+		}
+		widget = {
+			position = { 452 5 }
+			size = { 24 24 }
+			using = te_own_country_only
+
+			te_pa_ma_open_button = {
+				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			}
+		}
+
+		### The headline strip.
+		flowcontainer = {
+			position = { 46 32 }
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			textbox = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+				size = { 104 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_org_stage_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_org_stage_c')]"
+			}
+			textbox = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+				size = { 98 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_org_mil_tt"
+				text = "te_pa_org_row_mil"
+			}
+			textbox = {
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
+				size = { 104 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ma_row_cond_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
+			}
+			textbox = {
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
+				size = { 98 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ma_row_cond_tt"
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_inc_dues'), '(CFixedPoint)999' ), 'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small' )]"
+			}
+			textbox = {
+				size = { 104 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ma_page_support_tt"
+				text = "te_pa_ma_page_support"
+			}
+			textbox = {
+				size = { 100 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ma_page_griev_tt"
+				text = "te_pa_ma_page_griev"
+			}
+		}
+
+		### An organization's aim this year.
+		textbox = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_ogoal')]"
+			position = { 4 58 }
+			size = { 472 22 }
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "te_pa_ma_rx_aim"
+		}
+
+		### Its resources: Funds as the money, then Connections and Standing.
+		widget = {
+			position = { 4 82 }
+			size = { 472 30 }
+
+			te_pa_rx_currency = {
+				position = { 0 0 }
+				blockoverride "cur_tooltip" {
+					tooltip = "te_pa_ma_row_funds_tt"
+				}
+				blockoverride "cur_label" {
+					text = "te_pa_ma_page_funds"
+				}
+				blockoverride "cur_bar" {}
+			}
+			te_pa_rx_currency = {
+				position = { 158 0 }
+				blockoverride "cur_tooltip" {
+					tooltip = "te_pa_ma_row_conn_tt"
+				}
+				blockoverride "cur_label" {
+					text = "te_pa_ma_page_conn"
+				}
+				blockoverride "cur_values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
+					max = 100
+				}
+			}
+			te_pa_rx_currency = {
+				position = { 316 0 }
+				blockoverride "cur_tooltip" {
+					tooltip = "te_pa_ma_row_stand_tt"
+				}
+				blockoverride "cur_label" {
+					text = "te_pa_ma_page_stand"
+				}
+				blockoverride "cur_values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+					max = 100
+				}
+			}
+		}
+
+		### An organization's holdings, a chip each with its strength, the
+		### compact row's hovers; nothing while it holds none.
+		flowcontainer = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			position = { 4 116 }
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			te_pa_rx_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_org_row_h_org_tt"
+				blockoverride "chip_icon" {
+					texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+				}
+				blockoverride "chip_name" {
+					text = "[ScriptContainer.GetCustom('te_pa_org_h_org_c')]"
+				}
+				blockoverride "chip_figures" {
+					textbox = {
+						using = te_pa_rx_chip_figure
+						raw_text = "#v [ScriptContainer.GetVariableValue('te_pa_r_org')|0]#!"
+					}
+				}
+			}
+			te_pa_rx_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_org_row_h_cell_tt"
+				blockoverride "chip_icon" {
+					texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
+				}
+				blockoverride "chip_name" {
+					text = "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]"
+				}
+				blockoverride "chip_figures" {
+					textbox = {
+						using = te_pa_rx_chip_figure
+						raw_text = "#v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#!"
+					}
+				}
+			}
+			te_pa_rx_chip = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_org_row_h_arm_tt"
+				blockoverride "chip_icon" {
+					texture = "gfx/interface/icons/private_actors_icons/ohold_arm.dds"
+				}
+				blockoverride "chip_name" {
+					text = "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]"
+				}
+				blockoverride "chip_figures" {
+					textbox = {
+						using = te_pa_rx_chip_figure
+						raw_text = "#v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#!"
+					}
+				}
+			}
+			te_pa_rx_chip = {
+				visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)4' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_org_row_h_press_tt"
+				blockoverride "chip_icon" {
+					texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
+				}
+				blockoverride "chip_name" {
+					text = "te_pa_org_h_press"
+				}
+				blockoverride "chip_figures" {
+					textbox = {
+						using = te_pa_rx_chip_figure
+						raw_text = "#v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!"
+					}
+				}
+			}
+		}
+	}
+
 	### The tab's movement section: "Movements" and the count, then a row a
-	### movement actor. Shown only while the country's te_pa_ma_rows holds a
+	### movement actor, or a card a movement actor while the roster's one
+	### switch (the Firms heading's, te_pa_roster_view) is Expanded. Shown only while the country's te_pa_ma_rows holds a
 	### row; placed after Standing Orders and before the firms (te_pa_tab_layout),
 	### and at the foot of column 1 full screen (te_pa_wide_sections). One
 	### movement of a type a country, but up to 15 of them in a country (the
@@ -340,31 +649,72 @@ types te_pa_movement_types
 					text = "te_pa_ma_roster_count"
 				}
 			}
+			### Compact (te_pa_roster_view unset or compact), the one-line row.
 			flowcontainer = {
+				visible = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 6
-				margin_top = 4
-				datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
 
-				item = {
-					te_pa_ma_row = {
-						datacontext = "[Scope.GetScriptContainer]"
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 4
+					datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_ma_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
+				flowcontainer = {
+					visible = "[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 6
+					datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_ma_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
 					}
 				}
 			}
-			# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
+			### Expanded, a card a movement in fixed rows (142 and 6 between),
+			### so the cards scrolled out of view are skipped (gotcha #54).
 			flowcontainer = {
-				visible = "[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]"
+				visible = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 6
-				margin_top = 6
-				datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
+				margin_top = 4
 
-				item = {
-					te_pa_ma_row = {
-						datacontext = "[Scope.GetScriptContainer]"
+				fixedgridbox = {
+					addcolumn = 480
+					addrow = 148
+					max_update_rate = 10
+					datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_ma_row_expanded = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				fixedgridbox = {
+					visible = "[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]"
+					addcolumn = 480
+					addrow = 148
+					max_update_rate = 10
+					datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ma_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_ma_row_expanded = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
 					}
 				}
 			}

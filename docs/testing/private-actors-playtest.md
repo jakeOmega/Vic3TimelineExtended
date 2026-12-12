@@ -6727,3 +6727,15 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       elides); its aim over its holdings' icons, each hover the holding's strength.
 1282. **A bare movement's row** (the debug host): its condition over its dues in the wide cell.
 1283. **National Info.** Another country's rows draw with every hover and no line that speaks as "we".
+
+### The tab redesign, PR 3: the expanded cards and one switch (items 1284 to 1287; 2026-12-12)
+
+1284. **One switch.** Expanded at the Firms heading turns the Movements section to cards too, and Compact turns both
+      back; the choice holds while the game runs.
+1285. **A firm's card.** The name on one line of 270 beside the posture's icon (its word on the hover) and Favor;
+      Market Power, Boldness and Grievance ("None" at 0) on the strip under it; the goal and its reason on two lines,
+      or the goal alone while it has none; Funds in money with no bar, Connections and Standing over slim bars; no
+      "No Holdings" line for a firm without holdings.
+1286. **An organization's card.** The same head; stage, militancy, support and Grievance; "Aim:" with its concept
+      link; its holdings as chips with their strength. A bare movement shows its condition and dues in the strip.
+1287. **National Info.** Another country's cards draw with every hover and no line that speaks as "we".

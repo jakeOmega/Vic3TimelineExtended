@@ -129,8 +129,8 @@ class PrivateActorsIconsTest(unittest.TestCase):
 
     def test_the_marks(self):
         # the firm's compact and expanded rows and its list row in the window, and an organization's tab row and list
-        # row (2026-12-11)
-        self.assertEqual(self.gui.count(f'texture = "{PA}petition.dds"'), 5)
+        # row (2026-12-11), and an organization's expanded card (2026-12-12)
+        self.assertEqual(self.gui.count(f'texture = "{PA}petition.dds"'), 6)
         # Reach's largest part: vanilla's tick, the goal list's "the one that counts", not a trend arrow
         power = _type_body(self.gui, "te_pa_page_power")
         self.assertEqual(power.count('texture = "gfx/interface/icons/generic_icons/green_checkmark.dds"'), 3)

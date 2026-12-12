@@ -710,9 +710,9 @@ HOLDINGS = ("cartel", "reg", "press", "town", "lab", "found")
 # Every label that names a term, by its key, and the terms it prints as their concepts (gui_style_guide.md rule 3).
 TERM_SURFACES = {
     "te_pa_ov_top_cap": ("market_power",),
-    "te_pa_roster_view_compact_tt": ("funds", "connections", "standing"),
-    "te_pa_roster_view_expanded_tt": ("market_power", "boldness", "funds", "connections", "standing", "strength",
-                                      "ceiling"),
+    "te_pa_roster_view_compact_tt": ("posture", "favor"),
+    "te_pa_roster_view_expanded_tt": ("posture", "favor", "market_power", "boldness", "grievance", "funds",
+                                      "connections", "standing", "strength", "ceiling"),
     "te_pa_row_bar_funds_tt": ("funds",),
     "te_pa_row_bar_conn_tt": ("connections",),
     "te_pa_row_bar_stand_tt": ("standing",),
@@ -2586,25 +2586,28 @@ class RosterViewTest(unittest.TestCase):
         cn = next(c for c in chips if 'tooltip = "te_pa_chip_concession_tt"' in c)
         self.assertIn('text = "te_pa_aw_holding_cn"', cn)
         self.assertIn("raw_text = \"#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#!\"", cn)
-        # a firm with none reads No Holdings, on the row's own count
-        self.assertIn("ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)0' ) )]\"", self.row)
-        self.assertIn('text = "te_pa_rx_no_holdings"', self.row)
-        self.assertEqual(self.loc["te_pa_rx_no_holdings"], "No Holdings")
+        # a firm with none prints nothing there (the owner's brief of 2026-12-12: no filler)
+        self.assertNotIn("te_pa_rx_no_holdings", self.row)
+        self.assertNotIn("te_pa_rx_no_holdings", self.loc)
 
     def test_the_currencies_and_the_figures(self):
-        """The three currencies, each its label and figure over a bar of 152 (the compact's 40); Standing also where
-        it drifts to while that is read and a point or more away; Market Power and Boldness on the head, or "Not read
-        yet" before the firm's first turn on this build, as the page says over Market Power's parts."""
+        """The three currencies, each its label and figure (the owner's brief of 2026-12-12: "Funds absolute,
+        Connections and Standing slim"): Funds the money itself with no bar, Connections and Standing each over a slim
+        bar of 0 to 100; Standing also where it drifts to while that is read and a point or more away. The headline
+        strip: Market Power and Boldness, or "Not read yet" before the firm's first turn on this build, as the page
+        says over Market Power's parts, then Grievance through the page's loc line, which tests 0 alone."""
         cells = _instances(self.row, "te_pa_rx_currency")
         self.assertEqual(len(cells), 3)
-        for cell, (label, field, top) in zip(cells, (("funds", "te_pa_r_funds_fill", "1"),
-                                                      ("conn", "te_pa_r_conn", "100"),
-                                                      ("stand", "te_pa_r_stand", "100"))):
+        for cell, label in zip(cells, ("funds", "conn", "stand")):
             with self.subTest(currency=label):
-                # the label is its concept's link (TermLinkTest): te_pa_rx_l_<label> is the concept's name
+                # the label is its concept's link (TermLinkTest)
                 self.assertIn(f'text = "te_pa_link_{label}"', cell)
+        self.assertIn('blockoverride "cur_bar" {}', cells[0])
+        self.assertNotIn("value =", cells[0])
+        for cell, field in zip(cells[1:], ("te_pa_r_conn", "te_pa_r_stand")):
+            with self.subTest(bar=field):
                 self.assertIn(f"value = \"[FixedPointToFloat( ScriptContainer.GetVariableValue('{field}') )]\"", cell)
-                self.assertIn(f"max = {top}", cell)
+                self.assertIn("max = 100", cell)
         self.assertIn("'te_pa_rx_funds', 'te_pa_rx_funds_small'", cells[0])
         self.assertIn("ScriptValue('te_pa_page_stand_drifts')", cells[2])
         self.assertIn("'te_pa_rx_stand_drift', 'te_pa_rx_stand'", cells[2])
@@ -2615,36 +2618,43 @@ class RosterViewTest(unittest.TestCase):
                      "te_pa_page_stand_gap >= 1", "te_pa_page_stand_gap <= -1"):
             self.assertIn(line, drifts)
         cur = _type_body(self.gui, "te_pa_rx_currency")
-        # the bar 16 thick under its 22 of label, 2 between (the owner, 2026-11-29: "I'd use the empty space to make
-        # the bars thicker actually"; 8 before)
-        self.assertIn("size = { 152 40 }", cur)
-        self.assertIn("position = { 0 24 }\n\t\t\tsize = { 152 16 }", cur)
-        self.assertEqual(22 + 2 + 16, 40)
-        self.assertGreaterEqual(152, 2 * 40)
+        # the bar 6 thick under its 22 of label, 2 between
+        self.assertIn("size = { 150 30 }", cur)
+        self.assertIn("position = { 0 24 }\n\t\t\t\tsize = { 150 6 }", cur)
+        self.assertIn('block "cur_bar" {', cur)
+        self.assertEqual(22 + 2 + 6, 30)
         # Market Power and Boldness, read; else Not read yet
         read = "GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )"
         self.assertIn(f'visible = "[{read}]"', self.row)
         self.assertIn(f'visible = "[Not( {read} )]"', self.row)
         self.assertIn('text = "te_pa_aw_not_read"', self.row)
-        for label, hover in (("te_pa_link_power", "te_pa_det_share_tt"), ("te_pa_link_bold", "te_pa_det_bold_tt")):
+        for label, hover in (("te_pa_link_power", "te_pa_det_share_tt"), ("te_pa_link_bold", "te_pa_det_bold_tt"),
+                             ("te_pa_link_griev", "te_pa_det_griev_tt")):
             self.assertIn(f'text = "{label}"', self.row)
             self.assertIn(f'tooltip = "{hover}"', self.row)
         self.assertIn("ScriptValue('te_pa_row_power_points')|0]", self.row)
         self.assertIn("GetVariableValue('te_pa_r_ladder_bold')|0]", self.row)
+        self.assertIn('text = "te_pa_rx_griev"', self.row)
+        self.assertIn("'te_pa_det_griev_none', 'te_pa_det_griev_n'", self.loc["te_pa_rx_griev"])
 
     def test_the_goal_and_its_reading(self):
-        """The goal's concept link under the name, and the reading behind it on its own two lines: the reason's
-        keyword (a concept link) and its sentence, the compact goal cell's hover (te_pa_row_goal_why), each cell
-        with that hover and no hover on the words' textboxes (the keyword's shape)."""
-        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", self.row)
-        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_why')]\"", self.row)
-        for word in ("te_pa_row_goal_short", "te_pa_row_goal_why"):
-            at = self.row.index(f"GetCustom('{word}')")
-            cell = _block_from(self.row, self.row.index("{", self.row.rindex("widget = {", 0, at)))
-            with self.subTest(cell=word):
-                self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', _head(cell))
-                for box in _instances(cell, "textbox"):
-                    self.assertNotIn("tooltip", box)
+        """The intent on two lines: the goal's concept link and the reading behind it (the reason's keyword, a concept
+        link, and its sentence), the compact goal cell's hover (te_pa_row_goal_kw_tt) on the cell and no hover on the
+        words' textboxes; the goal alone while it holds none, so an idle firm prints no filler."""
+        intent = self.loc["te_pa_rx_intent"]
+        self.assertIn("[ScriptContainer.GetCustom('te_pa_row_goal_short')]", intent)
+        self.assertIn("[ScriptContainer.GetCustom('te_pa_row_goal_why')]", intent)
+        at = self.row.index('text = "te_pa_rx_intent"')
+        cell = _block_from(self.row, self.row.index("{", self.row.rindex("widget = {", 0, at)))
+        self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', _head(cell))
+        boxes = _instances(cell, "textbox")
+        self.assertEqual(len(boxes), 2)
+        for box in boxes:
+            self.assertNotIn("tooltip", box)
+        goal = "GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' )"
+        self.assertIn(f'visible = "[{goal}]"', boxes[0])
+        self.assertIn(f'visible = "[Not( {goal} )]"', boxes[1])
+        self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", boxes[1])
 
     def test_the_width_budget(self):
         """Every cell fits its longest text in the 480 of both layouts (the window's column and the full screen's
@@ -2654,31 +2664,39 @@ class RosterViewTest(unittest.TestCase):
         budget.setUpClass()
         per = UNITS["row"] * 1.1
         row = self.row
-        # the head: the icon 36 at 4, the name 290 at 46, Favor 86 at 340 (the third pass), the mark 18 at 430, the
-        # arrow 24 at 452; under the name the goal 156 at 46 and Market Power and Boldness 146 + 8 + 110 at 208
-        for x, w in ((4, 36), (46, 290), (340, 86), (430, 18), (452, 24)):
-            self.assertRegex(row, rf"position = \{{ {x} [34] \}}\s*size = \{{ {w} ")
-        self.assertLessEqual(46 + 290, 340)
+        # the head: the icon 36 at 4, the name 270 at 46, the posture's icon 16 at 320, Favor 86 at 340, the mark 18
+        # at 430, the arrow 24 at 452 (the owner's brief of 2026-12-12: icon, name, posture, Favor, arrow)
+        for x, w in ((4, 36), (46, 270), (340, 86), (430, 18), (452, 24)):
+            self.assertRegex(row, rf"position = \{{ {x} [45] \}}\s*size = \{{ {w} ")
+        self.assertIn("position = { 320 4 }", row)
+        self.assertIn("size = { 16 26 }", _type_body(self.gui, "te_pa_rx_posture"))
+        self.assertLessEqual(46 + 270, 320)
+        self.assertLessEqual(320 + 16, 340)
         self.assertLessEqual(340 + 86, 430)
         self.assertLessEqual(len("Favor 100") * per, 86)
         self.assertLessEqual(452 + 24, 476)
-        self.assertIn("position = { 46 26 }\n\t\t\tsize = { 156 22 }", row)
-        self.assertIn("position = { 208 26 }\n\t\t\tsize = { 264 22 }", row)
-        self.assertEqual(146 + 8 + 110, 264)
-        self.assertLessEqual(208 + 264, 476)
-        self.assertIn("size = { 146 22 }", row)
-        self.assertIn("size = { 110 22 }", row)
-        for g in GOALS:
-            budget.fits(f"te_pa_goal_link_short_{g}", 156, "row")
-        budget.fits("te_pa_goal_0", 156, "row")
-        budget.fits("te_pa_link_power", 114, "row")
-        budget.fits("te_pa_link_bold", 76, "row")
-        self.assertLessEqual(3 * per, 30)                 # a figure to 100
-        budget.fits("te_pa_aw_not_read", 264, "row")
-        # the name: one line of 290, at 17 down to 12 before it elides; most names fit at 17 (and every one at 12),
+        # the headline strip at 46, 32: Market Power 142, Boldness 142, Grievance 130, 8 between; Not read yet 292
+        self.assertIn("position = { 46 32 }", row)
+        self.assertIn("size = { 142 22 }", _type_body(self.gui, "te_pa_rx_headline"))
+        self.assertIn("size = { 130 22 }", row)
+        self.assertIn("size = { 292 22 }", row)
+        self.assertEqual(142 + 8 + 142, 292)
+        self.assertLessEqual(46 + 142 + 8 + 142 + 8 + 130, 476)
+        head = _type_body(self.gui, "te_pa_rx_headline")
+        self.assertIn("max_width = 114", head)
+        self.assertIn("max_width = 40", head)
+        for label in ("power", "bold", "griev"):
+            budget.fits(f"te_pa_link_{label}", 114, "row")
+        # each label beside its figure: "Market Power 100", "Boldness 100", "Grievance 12.5"
+        for label, figure, w in (("Market Power", "100", 142), ("Boldness", "100", 142), ("Grievance", "12.5", 130)):
+            self.assertLessEqual((len(label) + len(figure)) * per, w)
+        self.assertLessEqual(len("None") * per, 40)       # Grievance's figure at 0
+        self.assertLessEqual(4 * per, 40)                 # a figure to 100.0
+        budget.fits("te_pa_aw_not_read", 292, "row")
+        # the name: one line of 270, at 17 down to 12 before it elides; most names fit at 17 (and every one at 12),
         # and the whole name is on its hover
         self.assertIn("fontsize_min = 12", row)
-        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per * 12 / 17, 290)
+        self.assertLessEqual(len("United Eastern Thrace Paper Producers") * per * 12 / 17, 270)
         # the reading: two lines of 472 for every reason, with any good the game names and any law of 30 letters or
         # fewer; the few longer laws (the two labor ministries, two banking laws, the guilds) may take a third line
         # on a law reason, which elides, the whole reading on the cell's hover
@@ -2702,18 +2720,18 @@ class RosterViewTest(unittest.TestCase):
                     with self.subTest(code=code, name=name):
                         self.fail(lines)
         self.assertIn("maximumsize = { 472 44 }", row)
-        reading = _block_from(row, row.index("{", row.rindex("textbox = {", 0, row.index("te_pa_row_goal_why"))))
+        reading = _block_from(row, row.index("{", row.rindex("textbox = {", 0, row.index("te_pa_rx_intent"))))
         self.assertIn("elide = right", reading)
         self.assertIn("ScriptContainer.GetCustom('te_pa_row_goal_why')", self.loc["te_pa_row_goal_kw_tt"])
-        # the currencies: three cells of 152 with 8 between; each label and figure side by side within its cell
-        self.assertEqual(3 * 152 + 2 * 8, 472)
-        for x in (0, 160, 320):
+        # the currencies: three cells of 150 with 8 between; each label and figure side by side within its cell
+        self.assertLessEqual(3 * 150 + 2 * 8, 472)
+        for x in (0, 158, 316):
             self.assertIn(f"position = {{ {x} 0 }}", row)
         cur = _type_body(self.gui, "te_pa_rx_currency")
-        self.assertIn("max_width = 108", cur)
+        self.assertIn("max_width = 104", cur)
         self.assertIn("max_width = 76", cur)
         for label in ("funds", "conn", "stand"):
-            budget.fits(f"te_pa_link_{label}", 108, "row")
+            budget.fits(f"te_pa_link_{label}", 104, "row")
         budget.fits("te_pa_rx_funds", 76, "row", "999.9M")
         budget.fits("te_pa_rx_funds_small", 76, "row", "999")
         budget.fits("te_pa_rx_conn", 76, "row", "100")
@@ -2721,7 +2739,7 @@ class RosterViewTest(unittest.TestCase):
         self.assertLessEqual(len("100 → 99") * per, 76)
         for label, figure in (("Funds", "£999.9M"), ("Connections", "100"), ("Standing", "100 → 99")):
             with self.subTest(cell=label):
-                self.assertLessEqual((len(label) + len(figure)) * per, 152)
+                self.assertLessEqual((len(label) + len(figure)) * per, 150)
         # the holdings: three lines of chips in the 472, each chip its icon 20, 3, its name, 3, its figure
         chips_type = _type_body(self.gui, "te_pa_rx_chip")
         self.assertIn("size = { 20 20 }", chips_type)
@@ -2747,10 +2765,11 @@ class RosterViewTest(unittest.TestCase):
         # the lines: three of 22 with 2 between in the region of 70, from 138 to the row's 2 under them
         self.assertIn("position = { 4 138 }\n\t\t\tsize = { 472 70 }", row)
         self.assertEqual(138 + 3 * 22 + 2 * 2 + 2, ROW_H)
-        # the card's four parts, 2 apart: the head, the reading, the currencies with their thicker bars, the holdings
-        self.assertIn("position = { 4 50 }\n\t\t\tsize = { 472 44 }", row)
-        self.assertIn("position = { 4 96 }\n\t\t\tsize = { 472 40 }", row)
-        self.assertEqual(4 + 44 + 2 + 44 + 2 + 40 + 2 + 70 + 2, ROW_H)
+        # the card's five parts: the head (26), the headline strip (22), the intent (44), the resources (30), the
+        # holdings (70)
+        self.assertIn("position = { 4 58 }\n\t\t\tsize = { 472 44 }", row)
+        self.assertIn("position = { 4 104 }\n\t\t\tsize = { 472 30 }", row)
+        self.assertEqual(4 + 26 + 2 + 22 + 4 + 44 + 2 + 30 + 4 + 70 + 2, ROW_H)
         # the heading: "Firms" at the left, the count in its slot of 92 at 204, the buttons 88 + 4 + 88 at 300
         head = _type_body(self.gui, "te_pa_roster_heading")
         self.assertIn("position = { 204 0 }", head)

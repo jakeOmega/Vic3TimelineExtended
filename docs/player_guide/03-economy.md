@@ -762,11 +762,14 @@ your posture toward it over its Favor, its Market Power, its goal (hover for the
 reason behind it) over an icon for each holding you know of, a mark while it has
 a petition under way, and an arrow that opens its page in the Private Actors
 window. Two
-buttons beside the count switch the list between this Compact view and an
-Expanded one, a card per firm with its Market Power and Boldness, the reason
-behind its goal in a sentence, longer bars with their figures (Standing also
-with the level it drifts to), and each holding by name with its strength over
-its ceiling, in red while it stands above its ceiling or went unpaid. On the
+buttons beside the count switch the firms and the movements together between
+this Compact view and an Expanded one, a card per actor: your posture and its
+Favor beside its name; a firm's Market Power, Boldness and Grievance; its goal
+and the reason behind it in a sentence; its Funds in money and its Connections
+and Standing with their figures (Standing also with the level it drifts to);
+and each holding by name with its strength over its ceiling, in red while it
+stands above its ceiling or went unpaid. A firm with no goal or no holdings
+shows nothing in their place. On the
 tab and in the window, hover a term where a label names it (Funds, Connections,
 Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
 strength and ceiling, a concession's Trouble, legal basis and subsidy) for

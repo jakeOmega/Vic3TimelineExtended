@@ -339,7 +339,10 @@ environmentalists, form a Reform league (see [The Reform
 league](#the-reform-league)). Each has a row in the Movements
 section of the Private Actors tab, laid out as a firm's row: its name with
 Banned, Recognized or a pledge under it, your posture toward it over its Favor,
-its stage over its militancy, and its aim over an icon for each holding. It also
+its stage over its militancy, and its aim over an icon for each holding. In the
+tab's Expanded view it gets a card as a firm does: posture and Favor beside its
+name, its stage, militancy, support and Grievance, its aim, its currencies, and
+each holding with its strength. It also
 has a page in the Private Actors window, laid
 out as a firm's (see [Private actors](03-economy.md#private-actors)): who it is,
 its currencies and its holdings at the left; its petition, your requests and
