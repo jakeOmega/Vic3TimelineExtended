@@ -402,7 +402,7 @@ class OverviewTest(unittest.TestCase):
         loc = _loc()
         self.assertIn("colonial_empire_disp_supporter_share", loc["je_colonial_empire_ov_legend_support"])
         self.assertIn("does not offset", loc["je_colonial_empire_ov_legend_support_tt"])
-        self.assertIn("two thirds", loc["je_colonial_empire_ov_legend_condemn_tt"])
+        self.assertIn("67%", loc["je_colonial_empire_ov_legend_condemn_tt"])
         self.assertNotIn("je_colonial_empire_ov_legend_note", loc)
         self.assertIn('tooltip = "je_colonial_empire_ov_pie_tt"', self.body)
         self.assertNotIn("colonial_empire_pressure_sgui", self.body)
@@ -843,7 +843,7 @@ class HowItWorksTest(unittest.TestCase):
     def test_the_pressure_lines_are_brief(self):
         """The weighting explanation lives in How it Works; a great power's row
         gives its own weight, reading only its container and the player."""
-        self.assertIn("quarter", self.loc["je_colonial_empire_how_pressure"])
+        self.assertIn("25%", self.loc["je_colonial_empire_how_pressure"])
         tt = self.loc["je_colonial_empire_gp_row_tt"]
         self.assertIn("colonial_gp_row_disp_weight", tt)
         self.assertIn("colonial_gp_row_disp_factor", tt)
