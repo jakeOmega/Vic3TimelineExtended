@@ -6718,10 +6718,11 @@ chance (`te_pa_gen_try_chance`).
 
 Every top-level definition under `common/scripted_effects/` is drawn from one fixed budget, shared by vanilla and every
 loaded mod, and past about 8,190 a player's game never finishes loading. That held on 1.15.2 (2026-11-30) and holds on
-1.15.3 (2026-12-11). The QA harness's launches do not hit the line on 1.15.3: they loaded 70,000, which is why this
-section said from 2026-12-01 to 2026-12-11 that 1.15.3 had no line, and why the mod grew from 5,724 effects to 6,875
-in those ten days until the owner's game stopped loading. **A harness load proves nothing about this line**; only a
-player's launch shows it. Vanilla 1.15.3 has 1,383, so the mod and a player's other mods share about 6,800.
+1.15.3 (2026-12-11). QA-harness launches past the line are inconsistent: they loaded 70,000 on 2026-12-01, which is
+why this section said from then to 2026-12-11 that 1.15.3 had no line and why the mod grew from 5,724 effects to 6,875
+in those ten days, and they loaded the mod at 8,290 the day the owner's launches of it hung, but one hung at 8,199 on
+2026-12-12 (#2554). **A harness load past the line proves nothing**; only a player's launch shows whether a build
+loads, and the budget keeps every build under the line. Vanilla 1.15.3 has 1,383, so the mod and a player's other mods share about 6,800.
 
 **1.15.2: the line (2026-11-30).** The load stopped right after the log's game-rules line (`Duplicated key
 free_construction will not be created from file: common/game_rules/00_game_rules.txt`), the process was "Not
@@ -6760,15 +6761,18 @@ The dummies called sit on either side of the old line (1038 to 1045 bring the to
 9240) and of 2^16 (58384 to 58390), and include the last: every one ran its own body, so effects past the old line
 are compiled and dispatch rightly. Eleven of the mod's own Private Actors effects, run on a firm and read back, gave
 the expected figures at every size; the throwaway mod's script value read 42 through the harness's `read`; and starts
-were no slower with more effects (the first is the slowest, as the first launch of an evening is). Nothing hung, so
-the harness's hung-load paths (`load_hung`, `stop --force` ending a hung load) are still unseen live. What the
-harness's launches do that a player's do not is not known: both of its launch forms pass `-gdpr-compliant` and
-`-debug_mode` and load its overlay mod (the fresh-save run adds `-handsoff -scripted_tests -run_until`, a session
-`-script_debugger` and a save), and the owner's launch with `-debug_mode` alone hung.
+were no slower with more effects (the first is the slowest, as the first launch of an evening is). Nothing hung.
+
+**1.15.3 under the QA harness, later: sometimes loads, sometimes hangs (2026-12-11, 2026-12-12, #2554).** Two harness
+runs of `main` at 8,290 (with the overlay's 32) loaded, the day the owner's launches of that build hung. The next day a
+harness fresh-save run hung at 8,199 (the stopgap build below, eight setups, `--capture`), the first live `load_hung`:
+both logs ended at an `Unknown effect` line 122 s after the game-rules line, and the harness ended the game itself. What
+decides it past the line is not known. Every hang so far, a player's or the harness's, logged an `Unknown effect`
+lookup last, but healthy loads log those lines too.
 
 **1.15.3 in a player's game: the same line (2026-12-11).** The owner's game stopped loading the day #2535 merged. Their
 launch through the launcher, through the launcher with `-debug_mode` only, and of the bare executable without Steam
-all hung; two harness runs of the same build (mod only, and the owner's playset) loaded. The playset's other five mods
+all hung; two harness runs of the same build (mod only, and the owner's playset) loaded (above). The playset's other five mods
 define no scripted effects, so each total is vanilla's 1,383 and the mod's. Deploying earlier commits into the mod
 folder and having the owner launch each:
 
