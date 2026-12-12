@@ -6925,3 +6925,7 @@ name in its body is not "the value so far": it calls the value again, which call
 EXCEPTION_STACK_OVERFLOW, with nothing in `error.log` and no parse error at load. The same holds for a chain (`a`
 reads `b` reads `a`). To test the value being built, compute it as its own script value (`te_np_fric_mood_raw`) and
 read that. `test_script_value_recursion.py` fails on any such cycle in `common/script_values/`.
+
+## Read a political movement's ideology with `has_core_ideology`, not `has_ideology`
+
+The engine docs list `political_movement` among `has_ideology`'s scopes, but the `od_movement_ideology` self-check, which read a movement's ideology with `has_ideology`, came back BROKEN in every fresh 1836 game (#2560). Vanilla reads the ideology a movement's `on_created` sets (`set_core_ideology`) with `has_core_ideology` everywhere it asks, in `political_movements`, laws, technologies and script values. Use that; keep `has_ideology` for characters and interest groups.

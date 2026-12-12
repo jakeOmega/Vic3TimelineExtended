@@ -41963,7 +41963,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_socialist }
 		if = {
-			limit = { has_ideology = ideology:ideology_state_socialist_movement }
+			limit = { has_core_ideology = ideology:ideology_state_socialist_movement }
 			if = { limit = { te_pa_gen_odb_state_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_state_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_labor_rights >= 4000 } value = te_pa_gen_odb_state_socialist_movement_labor_rights }
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_welfare >= 4000 } value = te_pa_gen_odb_state_socialist_movement_welfare }
@@ -41977,7 +41977,7 @@ te_pa_gen_od_best = {
 			else_if = { limit = { te_pa_gen_odb_state_socialist_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_state_socialist_movement_distribution_of_power }
 		}
 		else_if = {
-			limit = { has_ideology = ideology:ideology_revolutionary_socialist_movement }
+			limit = { has_core_ideology = ideology:ideology_revolutionary_socialist_movement }
 			if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_labour_associations >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_labour_associations }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_automation_policy >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_automation_policy }
 			else_if = { limit = { te_pa_gen_odb_revolutionary_socialist_movement_economic_system >= 4000 } value = te_pa_gen_odb_revolutionary_socialist_movement_economic_system }
@@ -42046,7 +42046,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_fascist }
 		if = {
-			limit = { has_ideology = ideology:ideology_integralist_movement }
+			limit = { has_core_ideology = ideology:ideology_integralist_movement }
 			if = { limit = { te_pa_gen_odb_integralist_movement_citizenship_narrow >= 3000 } value = te_pa_gen_odb_integralist_movement_citizenship_narrow }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_minority_rights_narrow >= 3000 } value = te_pa_gen_odb_integralist_movement_minority_rights_narrow }
 			else_if = { limit = { te_pa_gen_odb_integralist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_integralist_movement_distribution_of_power }
@@ -42092,7 +42092,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_pro_slavery }
 		if = {
-			limit = { has_ideology = ideology:ideology_pro_slavery_colonial_movement }
+			limit = { has_core_ideology = ideology:ideology_pro_slavery_colonial_movement }
 			if = { limit = { te_pa_gen_odb_pro_slavery_colonial_movement_slavery >= 4000 } value = te_pa_gen_odb_pro_slavery_colonial_movement_slavery }
 			else_if = { limit = { te_pa_gen_odb_pro_slavery_colonial_movement_colonization >= 4000 } value = te_pa_gen_odb_pro_slavery_colonial_movement_colonization }
 			else_if = { limit = { te_pa_gen_odb_pro_slavery_colonial_movement_slavery >= 3000 } value = te_pa_gen_odb_pro_slavery_colonial_movement_slavery }
@@ -42105,7 +42105,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_royalist_absolutist }
 		if = {
-			limit = { has_ideology = ideology:ideology_tsarist_movement }
+			limit = { has_core_ideology = ideology:ideology_tsarist_movement }
 			if = { limit = { te_pa_gen_odb_tsarist_movement_governance_principles >= 4000 } value = te_pa_gen_odb_tsarist_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_tsarist_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_tsarist_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_tsarist_movement_church_and_state >= 4000 } value = te_pa_gen_odb_tsarist_movement_church_and_state }
@@ -42150,7 +42150,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_carlist }
 		if = {
-			limit = { has_ideology = ideology:ideology_carlist_movement_2 }
+			limit = { has_core_ideology = ideology:ideology_carlist_movement_2 }
 			if = { limit = { te_pa_gen_odb_carlist_movement_2_governance_principles >= 4000 } value = te_pa_gen_odb_carlist_movement_2_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_distribution_of_power >= 4000 } value = te_pa_gen_odb_carlist_movement_2_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_carlist_movement_2_church_and_state >= 4000 } value = te_pa_gen_odb_carlist_movement_2_church_and_state }
@@ -42171,7 +42171,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_miguelist }
 		if = {
-			limit = { has_ideology = ideology:ideology_miguelist_movement_2 }
+			limit = { has_core_ideology = ideology:ideology_miguelist_movement_2 }
 			if = { limit = { te_pa_gen_odb_miguelist_movement_2_governance_principles >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_distribution_of_power >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_miguelist_movement_2_church_and_state >= 4000 } value = te_pa_gen_odb_miguelist_movement_2_church_and_state }
@@ -42210,17 +42210,17 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_cultural_minority }
 		if = {
-			limit = { has_ideology = ideology:ideology_pluralist_movement_2 }
+			limit = { has_core_ideology = ideology:ideology_pluralist_movement_2 }
 			if = { limit = { te_pa_gen_odb_pluralist_movement_2_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_2_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_2_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_2_citizenship_widen }
 		}
 		else_if = {
-			limit = { has_ideology = ideology:ideology_pluralist_movement_3 }
+			limit = { has_core_ideology = ideology:ideology_pluralist_movement_3 }
 			if = { limit = { te_pa_gen_odb_pluralist_movement_3_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_3_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_3_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_3_citizenship_widen }
 		}
 		else_if = {
-			limit = { has_ideology = ideology:ideology_pluralist_movement_4 }
+			limit = { has_core_ideology = ideology:ideology_pluralist_movement_4 }
 			if = { limit = { te_pa_gen_odb_pluralist_movement_4_minority_rights_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_4_minority_rights_widen }
 			else_if = { limit = { te_pa_gen_odb_pluralist_movement_4_citizenship_widen >= 3000 } value = te_pa_gen_odb_pluralist_movement_4_citizenship_widen }
 		}
@@ -42321,7 +42321,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_royalist_constitutional }
 		if = {
-			limit = { has_ideology = ideology:ideology_tsarist_constitutional_movement }
+			limit = { has_core_ideology = ideology:ideology_tsarist_constitutional_movement }
 			if = { limit = { te_pa_gen_odb_tsarist_constitutional_movement_governance_principles >= 4000 } value = te_pa_gen_odb_tsarist_constitutional_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_tsarist_constitutional_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_tsarist_constitutional_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_tsarist_constitutional_movement_governance_principles >= 3000 } value = te_pa_gen_odb_tsarist_constitutional_movement_governance_principles }
@@ -42335,7 +42335,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_liberal }
 		if = {
-			limit = { has_ideology = ideology:ideology_liberal_republican_movement }
+			limit = { has_core_ideology = ideology:ideology_liberal_republican_movement }
 			if = { limit = { te_pa_gen_odb_liberal_republican_movement_distribution_of_power >= 4000 } value = te_pa_gen_odb_liberal_republican_movement_distribution_of_power }
 			else_if = { limit = { te_pa_gen_odb_liberal_republican_movement_governance_principles >= 4000 } value = te_pa_gen_odb_liberal_republican_movement_governance_principles }
 			else_if = { limit = { te_pa_gen_odb_liberal_republican_movement_free_speech >= 4000 } value = te_pa_gen_odb_liberal_republican_movement_free_speech }
@@ -42433,7 +42433,7 @@ te_pa_gen_od_best = {
 	else_if = {
 		limit = { is_political_movement_type = movement_modernizer }
 		if = {
-			limit = { has_ideology = ideology:ideology_modernizer_movement_2 }
+			limit = { has_core_ideology = ideology:ideology_modernizer_movement_2 }
 			if = { limit = { te_pa_gen_odb_modernizer_movement_2_education_system >= 4000 } value = te_pa_gen_odb_modernizer_movement_2_education_system }
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_childrens_rights >= 4000 } value = te_pa_gen_odb_modernizer_movement_2_childrens_rights }
 			else_if = { limit = { te_pa_gen_odb_modernizer_movement_2_ministry_of_science >= 4000 } value = te_pa_gen_odb_modernizer_movement_2_ministry_of_science }
@@ -42733,7 +42733,7 @@ te_pa_gen_od_far = {
 	if = {
 		limit = { is_political_movement_type = movement_fascist }
 		if = {
-			limit = { has_ideology = ideology:ideology_integralist_movement }
+			limit = { has_core_ideology = ideology:ideology_integralist_movement }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_integralist_movement_citizenship_narrow }
 			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_integralist_movement_minority_rights_narrow }
 		}
@@ -42750,17 +42750,17 @@ te_pa_gen_od_far = {
 	else_if = {
 		limit = { is_political_movement_type = movement_cultural_minority }
 		if = {
-			limit = { has_ideology = ideology:ideology_pluralist_movement_2 }
+			limit = { has_core_ideology = ideology:ideology_pluralist_movement_2 }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_2_minority_rights_widen }
 			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_2_citizenship_widen }
 		}
 		else_if = {
-			limit = { has_ideology = ideology:ideology_pluralist_movement_3 }
+			limit = { has_core_ideology = ideology:ideology_pluralist_movement_3 }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_3_minority_rights_widen }
 			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
 		}
 		else_if = {
-			limit = { has_ideology = ideology:ideology_pluralist_movement_4 }
+			limit = { has_core_ideology = ideology:ideology_pluralist_movement_4 }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_4_minority_rights_widen }
 			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 } } value = te_pa_gen_odf_pluralist_movement_4_citizenship_widen }
 		}
