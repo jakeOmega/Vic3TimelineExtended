@@ -675,6 +675,15 @@ from what the firm faces:
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under No IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
 
+A firm's goods are those of its main building type: the type on its company's
+list, company buildings aside, that it owns the most levels of anywhere. Its
+output is the good that type makes, and its two inputs are the ones that type
+uses most. A firm moves to another type only once it owns 25% more levels of
+that type than of its current one, and a firm that owns none of them takes a
+fixed type for its company. A goal keeps the goods it was chosen for until the
+firm changes goal. The firm's page in the Private Actors window shows its main
+building type and output.
+
 The executive's temperament weighs each pressure by 0.5 to 1.5: a bold
 executive leans toward Dominance and a technical lead, and one with strong
 views on workers, kindly or harsh, toward labor peace. So does how the firm is
@@ -817,6 +826,15 @@ for another country's firm.
 A secret holding is not listed. The lines are brought up to date each quarter.
 What the card lists, a foundation, a company town, a concession, a trading post
 or an organization's local, is left out of the state's modifier icons.
+
+The Year in Brief, above the Ledger, sums up the last year each January: how
+many attacks and sabotage, attempts on a life, street fights, strikes, boycotts,
+tax refusals and parallel administrations the country's actors began, the
+treasury robbed, the money they spent on campaigns, patronage and movements,
+and how often a region refused national law. Each line names the actor that did
+the most of it and how much, and counts apart what was done by authors still
+unknown. The tax line adds an estimate of the revenue lost to tax refusals,
+parallel administrations and attacks on tax offices.
 
 The Ledger, collapsed until you open it, lists the last 20 things your firms
 did, newest first: a new goal and why, a new executive, a firm failing or
@@ -1157,7 +1175,7 @@ unanswered waits five years before asking for the same thing again.
 
 | Petition | Who asks | Granted |
 |---|---|---|
-| A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
+| A monopoly charter | A firm with a cartel, at strength 80 under Guilds and Chartered Monopolies, or at any strength while Favored | The company gets the monopoly on its main building type, which it keeps if the firm later moves to another type; its cartel is legal and no longer ends when its Market Power falls, and its Connections rise 15; the Petty Bourgeoisie lose 2 approval for five years. If its cartel has ended by then, or a law now bans cartels or forbids monopolies, nothing is granted or paid |
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a proven cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law in force within five years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
@@ -1294,18 +1312,21 @@ Close the Press, Send Troops, Break the Town) 5, never below 0. Stand aside
 changes nothing.
 
 **Policies in force.** Some of your government's choices outside the laws
-matter to private actors: for now, the eleven climate policies (see
-[Climate policies](15-climate.md#climate-policies)). Each actor takes a side on such a
+matter to private actors: the eleven climate policies (see
+[Climate policies](15-climate.md#climate-policies)) and the three colonial
+programs (see [The three colonial
+programs](12-decolonization.md#the-three-colonial-programs)). Each actor takes a side on such a
 policy, from −2 to +2: an Environmental Movement organization supports most of
 them and opposes Aerosol Injection, and fossil-fuel firms oppose the Carbon Tax,
-Fossil-Fuel Divestment, Emission Standards and Fossil-Fuel Tariffs. Each year a
+Fossil-Fuel Divestment, Emission Standards and Fossil-Fuel Tariffs. A colonial
+program counts a third of its side for each level it runs at. Each year a
 policy is in force, each point of support earns the actor 0.25 Favor while it
 is below its resting level, and each point of opposition adds 0.05 Grievance;
 at most 4 points of each count, so the whole set weighs no more than a
 Favored or Restrained posture. Firms, organizations and regional blocs all use
 the same rule. The actor's page shows a **Policies** line whose tooltip lists
-each policy it takes a side on, and each climate policy's tooltip names the
-actors for and against it. An AI government also weighs its actors' sides
+each policy it takes a side on, and each climate policy's and colonial
+program's tooltip names the actors for and against it. An AI government also weighs its actors' sides
 when it chooses climate policy (see
 [How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 
@@ -1998,6 +2019,18 @@ page you can set its posture and act:
 - **Enforce Federal Law** ends a Non-Compliance at once, at 100 authority for a
   year (up to 175 against a strong State Guard) and 2 Grievance.
 
+**Directives.** Under The Capital's Directive you can place one directive on
+each of your blocs. It is a decree at the bloc's seat, so it holds its
+authority for as long as it stands, as any decree does; it moves when the seat
+moves and lapses if the seat is lost. Withdraw it to free the authority.
+
+| Directive | Authority | What it does |
+|---|---|---|
+| Federal Patronage | 50 | Favor rests 10 higher and drifts up to it; Grievance fades 10% a year instead of 5%; Leverage −5 |
+| Development Priority | 75 | +10% construction in its states; its public building counts 1.5 times for Favor; Regional Development presses half as hard. Every other bloc that pays in more than it gets back gains 0.25 Grievance a year |
+| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolution or Feudal Contracts, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
+| Federal Garrison | 100 | State Guard ceiling −30; turmoil weighs 25% less in its states; a running Non-Compliance costs half the taxes; 0.5 Grievance a year. Only while the bloc has 30 Leverage or more, or defies you |
+
 **A bloc's privileges.** You can grant your own blocs privileges from the grant
 picker, as you would a firm, at an authority cost each month (Block Grants is
 paid in money instead):
@@ -2075,9 +2108,65 @@ A network operates in up to five of your states, those with the most people,
 towns and unemployment, and is named after its seat and what it lives off: a
 Smuggling Ring where tariffs and coasts lead, a Syndicate where cities and
 unemployment do, a Cartel where bans do. Its page shows why it exists,
-each term on hover, and where it operates. For now a network only forms and
-shows; it does nothing to your country yet. The lasting cures are structural:
+each term on hover, and where it operates, and its map button opens the Map
+Room's Illicit Activity map. The lasting cures are structural:
 lift a ban, lower high tariffs, or invest in policing and the courts.
+
+A network spends its income on four holdings, each up to a ceiling that
+Opportunity raises and Enforcement lowers. Rackets cut tax capacity in the
+states it works by up to 10%. A Smuggling Pipeline lowers the import tariff in
+its coastal states by up to 15 points. Enforcers appear only once it is armed.
+Bought Officials stay hidden: you see them only as Unexplained Leakage, up to 5%
+less bureaucracy, and they grow faster under Local Police or Private Policing.
+The State Card lists its rackets in each state as Unlocated.
+
+Its **Heat**, from 0 to 100, is how much violence it uses. Heat rises with
+Enforcers, Militarized Police, punishing criminal justice and turf wars when its
+Standing is low, and it makes turmoil hit harder in its states. A network starts
+as a Loose Ring, grows Organized as its holdings and Standing grow, and arms
+itself only when it is strong and its Heat is high. Each year it picks an aim:
+expanding its market, capturing enforcement, extortion, or lying low when Heat
+runs high.
+
+The network's page has a section, The State Against It, with your posture
+toward it and four actions. **Open a Task Force** locates its holdings for
+three years (four under Intrusive Surveillance), at an authority cost that
+rises with privacy rights. Prosecute works only on located holdings and
+cuts each by up to 40%. It hits harder under punishing criminal justice and
+independent courts, and the network's Bought Officials and Connections shield
+it. A Raid cuts located holdings by half but unlocated ones by only 15%, and
+a raid on a located Organized or Armed network breaks it down a stage.
+Militarized Police hit harder but raise its Heat. An Anti-Corruption Purge
+cuts its Bought Officials, deeply once they are known, at a cost in approval
+with your governing interest groups. Each year its Exposure adds to the search
+for its Bought Officials. Exposure rises with a Ministry of Intelligence, weak
+privacy rights, a secret police, an open task force and its Heat. Open
+government speeds the search. Punishing criminal justice also raises
+Opportunity a little, since prisons recruit, while rehabilitation lowers it.
+
+Each year the network also acts on its aim. Expanding its market, it smuggles in
+a surge of contraband for extra income and Heat. Capturing enforcement, it
+quietly buys more officials. Extorting, it skims 2% of the funds of every firm
+headquartered in its states. Lying low, it launders its takings into
+Connections and cools its Heat. An Organized network at high Heat intimidates a
+task force's investigators and cuts six months off it. An Armed one at higher
+Heat may murder the judge on its case, ending the task force. Three rare events
+follow its worst moments: a power vacuum after a raid breaks it, a report
+naming its bought officials once they are found, and the murdered judge. Each
+asks you to pay now or let it cost you later.
+
+You can also strike quiet deals with a network, on the Deals section of its
+page. There are eight, each paid for in authority, each earning the network's
+Favor and costing Grievance and Favor to revoke. An Informal Truce cools its
+Heat and its turf wars but lets its rackets grow. A Protected Smuggling Corridor
+widens its pipeline. An Informant Network makes every other organization easier
+to expose. A Political Machine Deal turns its Connections into legitimacy for
+you. Tolerated Vice Districts and Leniency for Cooperation cool its Heat in
+other ways. Hired Muscle, for an Organized network, cuts the Trade Unions'
+clout. A Deniable Asset, under a Ministry of Intelligence, has its smugglers
+work abroad for you. Every deal is covert. Each year each one may come to
+light, more often the more open your government's information is, and a deal
+that does costs you legitimacy for up to five years.
 
 ## Tariffs for all goods at once
 

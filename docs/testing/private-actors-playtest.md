@@ -154,6 +154,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `pv_movement_sum` (the privileges spec's U2) | the first organization's quarter at which its movement holds State Media Access's modifier and Rally's and none of the system's others that move its attraction, with a sibling movement of its country holding none (`te_pa_debug_pv_movement_sum`, from `te_pa_osa_quarter`, before the quarter refreshes either) | the movement's `political_movement_pop_attraction_mult` less the sibling's (`own`) is the sum of the two, 0.1 × (`media` + `rally`), within 0.005: two of the frame's modifiers on one movement add up | `own` is 0.1 × the larger rung alone: the engine keeps one copy of the key; `BROKEN ... unread` after five quarters that matched neither: the reading does not see a movement's own modifiers, so read a movement's growth in game instead (item 874) | hold each movement to one of the frame's modifiers at a time, the larger counting |
 | `org_pan_religious_forms` (E, § 7.5) | the first pan-religious movement in a game, at its creation (`te_prm_selfcheck_forms`, from its `on_created`) | its faith is 10% or more of its country's pops (`home=1`) and of two other countries' or more (`abroad`, their count): the selection's walk over every country (`any_country = { count >= 2 … }` with the religion as `root`) reads as written | a movement formed for a faith below 10% of its country or of fewer than two other countries (`home=0` or `abroad` 0 or 1): the walk does not read the religion as `root` | tighten the creation trigger to the state religion's neighbors (the design's § 18 E) |
 | `rb_ring_fill` (Phase 2 a) | the first refresh whose capital anchors bloc 1 (`te_rb_self_checks`) | the capital reads ring 0 and each land neighbour of the same owner ring 0 or 1: `any_neighbouring_state` gives the rings | BROKEN: a neighbour reads no ring, or a higher one | build the rings from the generated adjacency (`scripts/analysis/demographics_state_adjacency.json`) as a literal table |
+| `rb_dir_authority` (directives, 2026-12-11) | the first refresh two months or more after a directive was issued from script (`te_rb_dir_selfcheck`) | Authority in use rose by half the directive's cost or more: `add_decree` from script is charged as a decree | BROKEN: it rose by less (read the logged rise and cost; freed Authority meanwhile can also cause it) | charge each directive held with a permanent `country_authority_cost_add` modifier of its cost |
 | `rb_no_orphans` (Phase 2 a) | the first refresh after 1840 that holds a bloc | every state with a slot names a live bloc of its owner, and every bloc holds a state | BROKEN: a state names a dead or empty slot (the prune or a conquest left it) | clear every state's slot at the start of each refresh (`te_rb_state_clear` on all), so the assignment starts clean |
 | `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
 | `rb_inputs_ready` (Phase 2, 2026-12-10) | the world's first country refresh of its blocs | OK always, with `waited=N`: the months the first refresh waited for the census's people and class counts (`te_rb_inputs_ready`). `waited` above 0 confirms the cause of the 1836 seats on ties | none: a wait is the guard working | if `waited` grows past a few months, the census walk is not running at the start; read `te_demog_events.1` |
@@ -6299,10 +6300,10 @@ observer run.
 
 ### A regional bloc's public money, what it does (items 1155 to 1158; 2026-12-11)
 
-1157. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
+1155. **Fiscal Balance.** The Regional Leverage hover lists "Fiscal balance" and the terms still add up to the meter. In
       the 1836 USA the bloc seated in New York reads a negative term and the bloc seated in Ohio a positive one (offline:
       about −6 and +9). A bloc under 5% of GDP reads 0, and its Fiscal Balance hover says so.
-1158. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
+1156. **Favor from building.** Build two Universities in one bloc's states; at the country's next yearly refresh the
       ledger shows "welcomes new public building in its states" with the percent, the bloc's Favor rises by that much
       (at most 15), and the card's Recent Building hover shows it under Last year.
 1157. **Cuts and neglect.** Downsize a bloc's Government Administrations by a third: the next refresh writes "resents
@@ -6310,3 +6311,174 @@ observer run.
       (+0.5 Grievance a year) once the country's recent building reaches 10%.
 1158. **The aims.** A net contributor's Fiscal Share pressure on the aim hover rises with how far its ratio is under 1;
       a bloc pressing Regional Development sees its pressure fall as its recent building nears 20%.
+
+### Phase 3 step 2: the network's holdings, Heat and stage (items 1159 to 1165; 2026-12-11)
+
+Plan step 2 (`private_actors.md` § Criminal Networks, "Holdings", "Effects", "Stage, Heat and aim"). Sizes are first
+guesses until an observer run.
+
+1159. **Holdings grow.** A network a few years old: its page's Holdings show Rackets above 5 and at least one of the
+      Pipeline or Bought Officials (hidden) growing; each line's hover gives the ceiling's three terms, adding up to
+      the ceiling. Report a network's four figures and its Funds after five years.
+1160. **The state modifiers.** A state it works: its modifiers list Criminal Rackets (tax capacity down), and once
+      Heat is above 0 Turf War; a coastal one Smuggling. A state it stops working loses them within a month.
+1161. **Unexplained Leakage.** The country's modifiers list Unexplained Leakage (bureaucracy down) once the network
+      buys officials, with no network named in it; the page shows "Bought Officials: hidden until exposed".
+1162. **The stage ladder.** Over an observer run, at least one network grows Organized (ledger "grows organized")
+      and some reach Armed only with Heat (Militarized Police or Enforcers); the How It Operates hovers give capacity's
+      and Heat's terms. Report how many networks sit at each stage in 1860 and 1900.
+1163. **Aims.** A network's aim changes when its country's terms shift (a ban lifted, Militarized Police enacted), with
+      a ledger line ("turns to ..."), and its aim's holding grows first.
+1164. **The State Card.** A state it works shows a line "The <seat> <kind>" with the cell chip, "Rackets (Unlocated)",
+      a strength and bar, and the hover's three figures matching the state's modifiers.
+1165. **Rule off.** Switch the Private Actors rule off: within a month the three state modifiers and Unexplained
+      Leakage are gone.
+
+### The character buttons and the Year in Brief (items 1166 to 1170; 2026-12-11)
+
+1166. **The character buttons.** On a firm's page an arrow follows "Executive: …", and on an organization's page one
+      follows "Voice: …"; each opens that character's panel and closes the Private Actors window. With no executive
+      or voice the arrow is gone, and on another country's firm's read-only page it still opens the character.
+1167. **The first brief.** Start a game with the rule on: the tab's Year in Brief, above the Ledger, reads "The first
+      brief is drawn up in January" until the first January's pulse, then one line a kind that happened (or "None of
+      the deeds the brief counts took place"), under a line naming the months covered (12 after the first).
+1168. **Leaders and unknown authors.** With an armed organization attacking or a union striking, the line names it
+      with its own organization name ("The most, N, by the …", or "All by …" when it did every one), and a line with a
+      secret deed adds "N by authors still unknown". A firm that leads Spent on Campaigns names the firm, in money.
+1169. **Revenue lost.** With a Tax Refusal or Parallel Administration standing on a state through a January, the tax
+      line gives a figure of about a month's tax on that state's GDP share times 15% or 25% for each month it stood,
+      and no `error.log` line names `te_pa_brief` or `te_pa_br_`.
+1170. **Rollover.** At the next January the old lines go and the new year's take their place, in the same order
+      (attacks, attempts on a life, street fights, tax, strikes, boycotts, robbery, politics, regional refusals).
+
+### A regional bloc's directives (items 1171 to 1175; 2026-12-11)
+
+1171. **Issue and withdraw.** On your own bloc's page, The Capital's Directive card: Patronage is enabled with 50
+      authority free, issues a decree at the bloc's seat (the state's decree list shows Federal Patronage), the ledger
+      reads "is placed under Federal Patronage", the line reads "Directive: Federal Patronage", and the Budget's
+      authority in use rises by about the decree's cost. Withdraw frees it and writes "sees the capital's directive
+      withdrawn". The other three buttons are then disabled while one is held.
+1172. **Its effects show.** Under Development Priority the bloc's states show the Regional Development Priority
+      modifier on the Regional Bloc tile (not among the state's icons) with +10% construction; under a Regional
+      Commissioner the Regional Leverage hover's "The capital's directive" row reads −15, the Regional Administration
+      ceiling hover −20 under "Its grants and the capital's directive", and the states +5% tax capacity.
+1173. **It lapses.** Issue a Federal Garrison on a bloc at 30 Leverage or more, then let its Leverage fall below 30 with
+      no Non-Compliance: within a week the decree is gone, and at the bloc's next quarter the ledger reads "sees the
+      capital's directive lapse". Grant Appointed Governors to a bloc under a Regional Commissioner: the same.
+1174. **It follows the seat.** Under a directive, let the bloc's seat move (723): the old seat loses the decree and the
+      new one holds it, with no lapse line. Lose the seat in a war: it lapses.
+1175. **The AI uses it.** Observer run to 1860 with the rule on: some AI countries' blocs hold directives (the decree
+      lens), mostly Garrisons during Non-Compliance and Patronage on aggrieved blocs, and they end once the reason
+      is gone (no Garrison outlives its Non-Compliance by more than a quarter).
+
+### Phase 3 step 3a: the state against a network (items 1176 to 1181; 2026-12-11)
+
+1176. **The section.** A network's page shows The State Against It: Exposure with its terms on hover, "Unlocated: no
+      task force", "Search for officials: N of 100", and the three posture and four action buttons, which another
+      country's network does not show. `error.log` names no `te_crim_` or `te_pa_ca_crim_` key.
+1177. **Task Force.** Press Open a Task Force: the ledger reads "has a task force opened against it", the line reads
+      "Located: task force, 36 months left", the country's modifiers list Criminal Task Force, the State Card reads
+      "Rackets (Located)", and Prosecute is no longer grayed. After 36 months the ledger reads "is no longer under a
+      task force".
+1178. **Prosecute and Raid.** Each button's hover gives the share it would take; pressing it cuts the holdings by
+      that share, writes its ledger line and grays the button with its wait. A raid on a Located Organized network
+      reads "falls back to a loose ring".
+1179. **Purge and the search.** Purge a network whose officials are unknown: Unexplained Leakage shrinks and the
+      search moves 50. Once the search reaches 100 (or under Open Government and a Ministry of Intelligence within a
+      few years) the ledger reads "is found to have bought officials" and Holdings show them.
+1180. **The AI.** In an observer run to 1880, AI governments open task forces and prosecute; report how many of each
+      the ledgers show, and whether any network is raided over and over.
+1181. **Criminal justice.** Enact Rehabilitation-Focused Criminal Justice: Why It Exists shows "Criminal justice: -5"
+      at the next refresh.
+
+### The colonial hooks, step 1 (items 1182 to 1184; 2026-12-11)
+
+1182. **The bar's lines.** As an empire with colonies (Britain or France about 1900) and Private Actors on, hover the
+      Colonial Empire's stability bar: it lists Independence organizations and The colonial interest with their counts,
+      and the panel's Why Stability Is Moving has a Private actors row whose figure is their sum.
+1183. **The actors' lines.** A National organization whose people live in one of the colonies shows "Colonial Empire:
+      −0.xx stability a month" on its page once Militant; a reactionary or cultural majority organization shows a
+      positive line; a firm headquartered or seated in a colony shows one on its summary and details while it holds
+      Favor. The figures match the bar's within a quarter.
+1184. **Off and on.** Switch Private Actors off: at the next month both bar lines read 0. Back on: they return at the
+      next quarter.
+
+### Phase 3 step 3b: the network's own moves and its rare events (items 1185 to 1190; 2026-12-11)
+
+1185. **The verbs.** Over ten years with a network, its ledger shows a line a year for its aim: "smuggles in a surge of
+      contraband" (Expand the Market), "skims money from firms in its states" (Extort and Infiltrate). Bribes and
+      laundering write no line the player sees; the debug ledger (or the AI probe's secret count) shows 879 and 881.
+1186. **Skim Firms.** A firm headquartered in one of the network's states loses about 2% of its Funds in the year the
+      network skims, and its Funds tally counts it as other spending; a firm elsewhere loses nothing.
+1187. **Intimidate.** With a task force open on an Organized network at Heat 40 or more, the ledger reads "intimidates
+      the task force's investigators" and the task force's months left drop by 6.
+1188. **A Judge Killed.** With `set_variable` on an Armed, Located network (Heat 60, Enforcers), at its next turn the
+      ledger reads "murders a judge", the Criminal Task Force modifier is gone, and te_crim.3 opens a day later with
+      its picture. Reopen: a new task force opens and Court Under Guard is on the country. Let it rest: Cowed Courts.
+1189. **The Ring Exposed and Power Vacuum.** `event te_crim.2` and `event te_crim.1` on a country with a network: both
+      pictures show, the seat's name reads in Power Vacuum, and each option's tooltip gives its figures. Burying the
+      report hides the Bought Officials again and the search reads 0 of 100.
+1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
+
+### A firm's main building type (items 1191 to 1194; issue #2490, 2026-12-11)
+
+`private_actors.md` § The Firm Record, "The main building type". The margin (`te_pa_main_margin`, 1.25) is a first
+guess.
+
+1191. **The page.** A firm's page shows "Main Building Type: <type>, making <good>" under its share; the hover names
+      the same, and the concept's hover gives the margin as 25%.
+1192. **Airbus.** A late game where Airbus owns more Aerospace Industry levels than Motor Industry: after its turn, its
+      page reads Aerospace Industry, making Aeroplanes, and its Reach and Standing hovers read that good's tariff and
+      price. A firm with no levels of its types yet (a newly founded one) reads its company's fixed
+      type, Motor Industry for Airbus.
+1193. **The goal keeps its goods.** A firm on Cheaper Inputs whose main type moves (build it another type's levels
+      until it has a quarter more) keeps its goal's two inputs on its row until it changes goal; its page's main
+      type moves at once.
+1194. **The charter keeps its type.** Grant a firm a monopoly charter, then let its main type move: the company keeps
+      the monopoly it was granted (the company's panel), and a law that forbids monopolies takes that one.
+
+### The colonial hooks, step 2 (items 1195 to 1197; 2026-12-11)
+
+1195. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
+      Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
+      Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
+      otherwise, and independence organizations against it, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
+1196. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
+      Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
+      Investment at +0.67 at level 1. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
+      and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
+1197. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
+      Garrison stance turns from negative to positive (±1 × level / 3) within a quarter.
+
+### The colonial hooks, step 2b (items 1198 to 1199; 2026-12-12)
+
+1198. **The law tooltip.** As an empire with a firm headquartered in a colony, hover Colonial Exploitation and No
+      Colonial Affairs in the law panel: the Firms block names that firm for the first and against the second; a
+      firm based at home appears in neither.
+1199. **An old save.** Load a save from before this change with a law petition or pledge running: it keeps its law
+      (the numbering only appended laws 57 to 62), and the ledger names the same law.
+
+### Phase 3 step 4a: a Criminal Network's eight privileges (items 1200 to 1208; 2026-12-11)
+
+Numbered from 1200 to leave 1198 and 1199 to the colonial programmes' second list (PR 2548).
+
+1200. **The Deals section.** A network's page shows Deals with eight tiles, each "Off" with its icon; hovering a tile
+      shows its era name and figures; the popup's grant button names its upkeep and the Favor it earns. No raw key.
+1201. **Grant and revoke.** Grant an Informal Truce: authority upkeep +50 on the country's breakdown, the tile reads
+      "Covert", the ledger reads it, the network's Heat hover has a line "Our deals with it" at −20, and Rackets'
+      ceiling hover a +10 line. Revoke: Grievance +3, Favor −30, the lines gone at its next turn.
+1202. **Gates.** Hired Muscle greys out on a Loose Ring with the Organized line in its tooltip; Deniable Asset greys out
+      without the Ministry of Intelligence. Grant each, then drop the stage or the law: at the network's next turn
+      each lapses with its ledger line (908, 909).
+1203. **Exposure.** Under Open Government (10%), with all eight held, within a few years at least one deal comes to
+      light: its tile reads exposed, the ledger names it, and Scandal (legitimacy −5) is on the country until the
+      date the modifier shows. An Informant Network's scandal ends sooner.
+1204. **Informant Network.** With an Armed or Underground organization up, grant it: that organization's Grievance rises
+      by 1 and its exposure hover shows the informants' line at +10 (+20 with the Ministry of Intelligence).
+1205. **Political Machine Deal and Hired Muscle.** The country's modifiers list the machine's legitimacy (about one point
+      per 10 Connections, at most 10) and Hired Muscle's Trade Unions' clout −10%; both are gone a month after revoking.
+1206. **Leniency's upkeep.** Under Rehabilitation-Focused Criminal Justice the Leniency tile's upkeep reads 25, not 50.
+1207. **The AI.** In an observer run, an AI country with an Organized network at Heat 60 or more grants it an Informal
+      Truce, and none again within ten years; `error.log` names no `te_crim_pv` or `te_pa_pv_*_trc` key.
+1208. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
+      read what they did when it went off, not a year less.

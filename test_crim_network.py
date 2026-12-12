@@ -32,15 +32,37 @@ ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common/scripted_effects/te_crim_effects.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/te_crim_triggers.txt"
 VALUES = ROOT / "common/script_values/te_crim_values.txt"
+HOLD_VALUES = ROOT / "common/script_values/te_crim_hold_values.txt"
+PV_VALUES = ROOT / "common/script_values/te_crim_pv_values.txt"
+ACT_VALUES = ROOT / "common/script_values/te_crim_act_values.txt"
+VERB_VALUES = ROOT / "common/script_values/te_crim_verb_values.txt"
+CRIM_EVENTS = ROOT / "events/te_crim_events.txt"
+SGUIS = ROOT / "common/scripted_guis/te_crim_sguis.txt"
 GOODS = ROOT / "common/script_values/te_crim_goods_generated.txt"
-CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, GOODS)
+CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, PV_VALUES, ACT_VALUES, VERB_VALUES, SGUIS, GOODS, CRIM_EVENTS)
+HOLDINGS = ("crk", "cpl", "cen", "cbo")
+MODIFIERS = {"te_crim_racket": "te_crim_state_pulse", "te_crim_turf": "te_crim_state_pulse",
+             "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_mods_refresh",
+             # step 4a: a Political Machine Deal's legitimacy, scaled by the network's Connections
+             "te_crim_pv_mch": "te_crim_pv_mods_refresh"}
+# Step 4a: Hired Muscle's flat modifier, re-added by the same refresh while the deal holds
+FLAT = {"te_crim_pv_mus": "te_crim_pv_mods_refresh"}
+# Step 3a's timed modifiers, what the state's actions cost it: each added by its action with a literal duration
+TIMED = {"te_crim_task_force": "te_crim_sa_tf", "te_crim_prosecution": "te_crim_sa_pros", "te_crim_raid": "te_crim_sa_raid",
+         "te_crim_purge_ig": "te_crim_sa_purge"}
+ACTIONS = ("tf", "pros", "raid", "purge")
+POSTURES = ("favored", "tolerated", "restrained")
 CA_EFFECTS = ROOT / "common/scripted_effects/te_pa_ca_effects.txt"
 CA_TRIGGERS = ROOT / "common/scripted_triggers/te_pa_ca_triggers.txt"
 CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = (860, 861, 862, 863)
+LEDGER_CODES = tuple(range(860, 910))
+# Step 3b: the rare events' timed modifiers, added by an option (events/te_crim_events.txt) or the purge's on the
+# governing groups
+EVENT_TIMED = ("te_crim_street_patrols", "te_crim_vacuum_war", "te_crim_cover_up", "te_crim_judge_guard",
+               "te_crim_courts_cowed")
 
 
 def text(path):
@@ -178,10 +200,82 @@ class IdentityBarTest(unittest.TestCase):
             self.assertIsNone(self.PATTERN.search(src), f"{path.name} reads a culture or a religion")
 
 
-class NoEffectYetTest(unittest.TestCase):
-    def test_no_modifier(self):
+class ModifierTest(unittest.TestCase):
+    """Step 2's four modifiers: each added from one refresh site, removed there first, defined, named and placed in
+    the Nation tab's registry."""
+
+    def test_one_refresh_site_each(self):
+        effects = top_level(EFFECTS)
+        for name, site in MODIFIERS.items():
+            with self.subTest(modifier=name):
+                adders = [k for k, body in effects.items() if re.search(rf"add_modifier = {{ name = {name} multiplier", body)]
+                self.assertEqual(adders, [site])
+                body = effects[site]
+                self.assertLess(body.index(f"MODIFIER = {name} }}"), body.index(f"name = {name} "))
         for path in CRIM_FILES:
-            self.assertNotRegex(bare(text(path)), r"\badd_modifier\b", path.name)
+            for m in re.finditer(r"add_modifier = \{ name = (\w+)", bare(text(path))):
+                self.assertIn(m.group(1), {**MODIFIERS, **FLAT, **TIMED, **dict.fromkeys(EVENT_TIMED)})
+
+    def test_defined_named_and_registered(self):
+        statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        keys = loc_keys()
+        tab = text(ROOT / "scripts/generators/gen_nation_tab.py")
+        for name in MODIFIERS:
+            with self.subTest(modifier=name):
+                self.assertRegex(statics, rf"\n{name} = \{{")
+                self.assertIn(name, keys)
+                self.assertIn(f"{name}_desc", keys)
+                self.assertIn(f'"{name}"', tab)
+
+    def test_off_with_the_rule(self):
+        pulse = top_level(EFFECTS)["te_crim_state_pulse"]
+        self.assertIn("te_pa_on = yes", pulse)
+        self.assertIn("te_crim_teardown = yes", top_level(CORE)["te_pa_teardown"])
+        self.assertIn("te_crim_state_pulse = yes", text(ROOT / "common/scripted_effects/te_pa_trust_effects.txt"))
+
+
+class HoldingsTest(unittest.TestCase):
+    """Step 2's holdings on the strength module, as a bloc's: each with the module's values, its ceiling terms (the
+    effect's and the values' agree), its secrecy, its step and its buying."""
+
+    def test_strength_module_pieces(self):
+        values = top_level(HOLD_VALUES)
+        effects = top_level(EFFECTS)
+        triggers = top_level(TRIGGERS)
+        for h in HOLDINGS:
+            with self.subTest(holding=h):
+                for v in (f"te_pa_v_{h}", f"te_pa_{h}_ceiling_value", f"te_pa_{h}_base_price", f"te_pa_{h}_base_upkeep",
+                          f"te_pa_{h}_in_conn", f"te_pa_{h}_price_value", f"te_pa_{h}_upkeep_value",
+                          f"te_pa_{h}_unpaid_quarter"):
+                    self.assertRegex(bare(text(HOLD_VALUES)), rf"(?m)^{v} =")
+                terms = re.findall(rf"H = {h} T = (\w+)", effects[f"te_pa_ct_terms_{h}"])
+                # step 4a adds the privileges' term (pv) to the three, in te_crim_pv_values.txt
+                self.assertEqual(len(terms), 4 if h != "cen" else 3)
+                for t in terms:
+                    self.assertIn(f"te_pa_ct_{h}_{t}_value", {**values, **top_level(PV_VALUES)})
+                    self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])
+                self.assertIn(f"te_pa_st_hidden_{h}", triggers)
+                self.assertRegex(effects["te_crim_quarter"], rf"te_crim_h_quarter = {{ H = {h} ")
+                self.assertIn(f"H = {h} ", effects["te_crim_buy"])
+        self.assertIn("always = no", triggers["te_pa_st_hidden_crk"])
+        self.assertIn("te_crim_cbo_known", triggers["te_pa_st_hidden_cbo"])
+
+    def test_enforcers_only_when_armed(self):
+        values = top_level(HOLD_VALUES)
+        self.assertIn("te_crim_v_stage < 3", values["te_pa_ct_cen_stage_value"])
+
+    def test_hidden_officials_stay_off_the_row(self):
+        body = top_level(EFFECTS)["te_crim_ca_row_copy"]
+        known = body.index("te_crim_cbo_known ?= 1")
+        self.assertNotIn("TO = te_pa_r_cbo ", body[:known])
+
+    def test_turn_and_quarter_marks(self):
+        ca = text(CA_EFFECTS)
+        turn = top_level(CA_EFFECTS)["te_pa_ca_turn"]
+        quarter = top_level(CA_EFFECTS)["te_pa_ca_quarter_one"]
+        self.assertIn("te_crim_turn = yes", turn)
+        self.assertIn("te_crim_quarter = yes", quarter)
+        self.assertTrue(ca)
 
 
 class LedgerTest(unittest.TestCase):
@@ -193,7 +287,8 @@ class LedgerTest(unittest.TestCase):
                     self.assertEqual(path.name, EFFECTS.name, f"{code} in {path.name}")
 
     def test_each_code_written_rendered_and_tiered(self):
-        src = bare(text(EFFECTS))
+        # step 4a's grant and revoke buttons pass their codes (884-899) from te_crim_sguis.txt
+        src = bare(text(EFFECTS)) + bare(text(SGUIS))
         loc = bare(text(CUSTOM_LOC))
         keys = loc_keys()
         probe = text(ROOT / "scripts/generators/gen_ai_probe.py")
@@ -204,7 +299,7 @@ class LedgerTest(unittest.TestCase):
             self.assertRegex(probe, rf"\n\s+{code}: \(")
 
     def test_line_carries_the_flavor(self):
-        body = top_level(ROOT / "common/scripted_effects/te_pa_ledger_effects.txt")["te_pa_ledger_add"]
+        body = top_level(ROOT / "common/scripted_effects/te_pa_ledger_effects.txt")["te_pa_ledger_actor_fields"]
         self.assertIn("te_pa_l_crim_kind", body)
 
 
@@ -221,7 +316,8 @@ class PageTest(unittest.TestCase):
     def test_page_keys(self):
         gui = text(ROOT / "gui/te_pa_ca.gui")
         keys = loc_keys()
-        for type_name in ("te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"):
+        for type_name in ("te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states", "te_pa_ca_page_crim_ring",
+                          "te_pa_ca_page_crim_holdings"):
             self.assertIn(f"type {type_name} = flowcontainer", gui)
             self.assertIn(f"{type_name} = {{", gui)
         for key in re.findall(r'"(te_pa_ca_(?:page_)?crim_[a-z_]+)"', gui):
@@ -245,6 +341,138 @@ class GeneratedTest(unittest.TestCase):
         result = subprocess.run([sys.executable, str(ROOT / "scripts/generators/gen_crim_goods.py"), "--check"],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+
+class ActionsTest(unittest.TestCase):
+    """Step 3a: the state against the network. Exposure at its turn, the Task Force's end and an AI government's use
+    at its quarter; the posture and the four actions as buttons (te_crim_sguis.txt) on the page's actions section, each
+    checked by a trigger that names its reason and doing what its action effect does; their timed costs."""
+
+    def test_turn_and_quarter(self):
+        effects = top_level(EFFECTS)
+        turn = effects["te_crim_turn"]
+        self.assertLess(turn.index("te_crim_heat_write"), turn.index("te_crim_exposure_write"))
+        quarter = effects["te_crim_quarter"]
+        self.assertIn("te_crim_tf_check = yes", quarter)
+        self.assertIn("te_crim_ai_quarter = yes", quarter)
+        self.assertIn("is_ai = yes", effects["te_crim_ai_quarter"])
+
+    def test_buttons(self):
+        sguis = top_level(SGUIS)
+        triggers = top_level(TRIGGERS)
+        effects = top_level(EFFECTS)
+        gui = text(ROOT / "gui/te_pa_ca.gui")
+        keys = loc_keys()
+        for a in ACTIONS:
+            with self.subTest(action=a):
+                body = sguis[f"te_crim_sa_{a}_sgui"]
+                self.assertIn("ai_is_valid = { always = no }", body)
+                self.assertIn(f"te_crim_can_{a} = yes", body)
+                self.assertIn(f"te_crim_sa_{a} = yes", body)
+                self.assertIn("te_crim_act_ours = yes", triggers[f"te_crim_can_{a}"])
+                self.assertIn(f"te_crim_sa_{a}", effects)
+                self.assertIn("te_pa_row_sync = yes", effects[f"te_crim_sa_{a}"])
+                self.assertIn(f"GetScriptedGui('te_crim_sa_{a}_sgui')", gui)
+                for key in (f"te_crim_{a}_btn", f"te_crim_{a}_btn_tt", f"te_crim_{a}_does_tt"):
+                    self.assertIn(key, keys)
+        for p in POSTURES:
+            with self.subTest(posture=p):
+                self.assertIn(f"te_crim_posture_{p}_sgui", sguis)
+                self.assertIn(f"GetScriptedGui('te_crim_posture_{p}_sgui')", gui)
+                self.assertIn(f"te_crim_posture_{p}_does_tt", keys)
+        for name in re.findall(r"text = (te_crim_\w+_tt)", bare(text(TRIGGERS))):
+            self.assertIn(name, keys)
+
+    def test_timed_costs(self):
+        effects = top_level(EFFECTS)
+        statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        keys = loc_keys()
+        for name, site in TIMED.items():
+            with self.subTest(modifier=name):
+                self.assertRegex(effects[site], rf"add_modifier = {{ name = {name} months = \d+")
+                self.assertRegex(statics, rf"\n{name} = \{{")
+                self.assertIn(name, keys)
+                self.assertIn(f"{name}_desc", keys)
+
+    def test_justice_term_in_opportunity(self):
+        terms = top_level(EFFECTS)["te_crim_terms"]
+        self.assertIn("add = var:te_crim_o_justice", terms)
+        self.assertIn("te_pa_r_crim_o_justice", text(ROOT / "localization/english/te_miscellaneous_l_english.yml"))
+
+
+class MovesTest(unittest.TestCase):
+    """Step 3b: the network's own moves. A verb a year by its aim and a declared move at its turn, after its aim;
+    the secret verbs written with KNOWN 0; the three rare events fired from their causes, guarded, each with a
+    picture, a default option and their modifiers named and defined."""
+
+    def test_turn_order(self):
+        turn = top_level(EFFECTS)["te_crim_turn"]
+        self.assertLess(turn.index("te_crim_aim_pick"), turn.index("te_crim_verb"))
+        self.assertLess(turn.index("te_crim_verb"), turn.index("te_crim_declared"))
+
+    def test_secret_verbs(self):
+        effects = top_level(EFFECTS)
+        verb = effects["te_crim_verb"]
+        for code in (879, 881):
+            self.assertIn(f"te_crim_ledger_secret = {{ VERB = {code} }}", verb)
+        self.assertIn("KNOWN = 0", effects["te_crim_ledger_secret"])
+        self.assertIn("USE = secret", verb)
+
+    def test_skim_reads_the_headquarters(self):
+        skim = top_level(EFFECTS)["te_crim_skim"]
+        self.assertIn("te_pa_hq_state", skim)
+        self.assertIn("has_variable = te_crim_in", skim)
+
+    def test_events_fired_and_guarded(self):
+        effects = top_level(EFFECTS)
+        self.assertIn("te_crim_ev_fire = { N = 1 }", effects["te_crim_sa_raid"])
+        self.assertIn("te_crim_ev_fire = { N = 2 }", effects["te_crim_found_check"])
+        self.assertIn("te_crim_ev_fire = { N = 3 }", effects["te_crim_assassinate"])
+        self.assertIn("te_crim_ev_ready", effects["te_crim_ev_fire"])
+        src = text(CRIM_EVENTS)
+        statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")
+        keys = loc_keys()
+        for n in (1, 2, 3):
+            with self.subTest(event=n):
+                body = src[src.index(f"te_crim.{n} = {{"):]
+                body = body[: body.index("\nte_crim.", 1)] if f"te_crim.{n + 1} = {{" in body else body
+                self.assertIn("event_image", body)
+                self.assertIn("te_pa_on = yes", body)
+                self.assertEqual(body.count("default_option = yes"), 1)
+                for suffix in ("t", "d", "f", "a", "b"):
+                    self.assertIn(f"te_crim.{n}.{suffix}", keys)
+        for name in re.findall(r"add_modifier = \{ name = (te_crim_\w+)", src):
+            self.assertRegex(statics, rf"\n{name} = \{{")
+            self.assertIn(name, keys)
+            self.assertIn(f"{name}_desc", keys)
+
+
+class MapRoomTest(unittest.TestCase):
+    """Step 3c: the Map Room's Illicit Activity map (104) reads only the marks the state pulse puts on a state its
+    owner's network works, and the network's page opens it."""
+
+    def test_pulse_marks_the_seat_and_located(self):
+        pulse = top_level(EFFECTS)["te_crim_state_pulse"]
+        for var in ("te_crim_seat_m", "te_crim_loc_m"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", pulse)
+            self.assertIn(f"set_variable = {{ name = {var} value = 1 }}", pulse)
+
+    def test_map_reads_the_marks(self):
+        room = text(ROOT / "common/journal_entries/te_journal_maps.txt")
+        self.assertRegex(room, r"te_jmap_selector = 104\s+has_variable = te_crim_rk_m\s*\}")
+        self.assertRegex(room, r"te_jmap_selector = 104\s+te_jmap_in_area = yes\s+has_variable = te_crim_loc_m")
+        # never its Bought Officials (spec § 4's map: secrecy holds on the map)
+        self.assertNotIn("cbo", room[room.index("te_jmap_selector = 104"):])
+        picks = text(ROOT / "scripts/generators/gen_journal_map_picks.py")
+        self.assertIn('dict(key="illicit_activity", sel=104, gate="te_pa_on = yes")', picks)
+
+    def test_page_map_button(self):
+        page = text(ROOT / "gui/te_pa_ca.gui")
+        widgets = text(ROOT / "gui/te_map_widgets.gui")
+        self.assertIn("te_jmap_crim_map_button = {}", page)
+        self.assertIn("te_jmap_pick_illicit_activity_sgui", widgets)
+        self.assertIn("te_jmap_crim_button_tt", loc_keys())
 
 
 if __name__ == "__main__":

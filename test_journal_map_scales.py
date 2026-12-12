@@ -222,8 +222,12 @@ class ScalesTest(unittest.TestCase):
         # and the Concessions map's fade by strength (pa_ours, pa_foreign: a concession's strength already runs 0 to
         # 100, so 5 to 100 is its whole range wherever it is; the owner's F5 choice, 2026-12-07), and One Firm's by the
         # same strength (fp, 2026-12-07).
+        # 2026-12-11: Extreme Heat, on a fixed curve so that early warming reads as mild (the owner's pick), and the
+        # paleness of Regional Diversity's and the organizations' locals' categories (div, lc), as Ownership's is; and
+        # the criminal networks' rackets (crim), a strength on a two-color map, as the locals' is.
         self.assertEqual({s["name"] for s in FIXED},
-                         {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp"})
+                         {"net", "cause", "own", "city_top", "city_rest", "pa_ours", "pa_foreign", "fp", "heat", "div",
+                          "lc", "crim"})
 
     def test_each_fixed_tree_follows_its_knots(self):
         for scale in FIXED:
@@ -292,8 +296,9 @@ class ScalesTest(unittest.TestCase):
                                                delta=1e-3)
         mids = {s["name"] for s in FITTED if s["world"]["kind"] == "mid"}
         # and the first tier's four (#1976)
+        # and the climate's two changes since 1836 (2026-12-11)
         self.assertEqual(mids, {"wc", "tfr", "natural", "sex", "mig", "comfort_base", "comfort", "growth",
-                                "sol_wealth", "sol_expected", "infra", "loyal"})
+                                "sol_wealth", "sol_expected", "infra", "loyal", "farm_change", "comfort_change"})
 
     def test_a_figure_is_read_only_once_it_exists(self):
         # issue #1418: a has_variable in the same AND doesn't stop the read, so the read sits inside the guard's if
@@ -608,7 +613,8 @@ class OptionsTest(unittest.TestCase):
         fitted = {s["sel"] for s in ROOM}
         # 36 until the class maps (#1975): every pop type's people and share, 30 maps where four shares were; and the
         # first tier's ten (#1976) and the second tier's five (#1977)
-        self.assertEqual(len(fitted), 36 - 4 + 2 * len(gen.classes.CLASSES) + 10 + 5)
+        # and five of 2026-12-11's: the two Harshness maps, the two changes since 1836 and Cultural Distance
+        self.assertEqual(len(fitted), 36 - 4 + 2 * len(gen.classes.CLASSES) + 10 + 5 + 5)
         for sel in range(0, 100):
             self.assertEqual(self.value("te_jmap_pick_fitted", sel=sel), 1 if sel in fitted else 0, sel)
         # the categorical maps and the fixed scales: nothing to trim
@@ -969,8 +975,8 @@ class ScaleTest(unittest.TestCase):
         # on each side by the distance from the midpoint, straight within min_half of it, and the midpoint at
         # exactly 0.5, which map_color's split and the neutral color rest on
         self.assertEqual(sorted(s["name"] for s in MIDS),
-                         ["comfort", "comfort_base", "growth", "infra", "loyal", "mig", "natural", "sex", "sol_expected",
-                          "sol_wealth", "tfr", "wc"])
+                         ["comfort", "comfort_base", "comfort_change", "farm_change", "growth", "infra", "loyal", "mig",
+                          "natural", "sex", "sol_expected", "sol_wealth", "tfr", "wc"])
         for scale in MIDS:
             w = scale["world"]
             mid, h = w["mid"], w["min_half"]
@@ -1065,7 +1071,8 @@ class ScaleTest(unittest.TestCase):
         self.assertEqual(doublings, {"wc": (2.3, 2.3), "tfr": (1.1, 3.1), "natural": (3.0, 3.2), "sex": (2.0, 2.6),
                                      "mig": (3.6, 3.6), "comfort_base": (1.7, 4.7), "comfort": (1.7, 4.7),
                                      "growth": (4.0, 4.3), "sol_wealth": (2.3, 2.3), "sol_expected": (2.3, 2.3),
-                                     "infra": (2.6, 3.6), "loyal": (3.3, 3.3)})
+                                     "infra": (2.6, 3.6), "loyal": (3.3, 3.3), "farm_change": (3.6, 3.6),
+                                     "comfort_change": (3.3, 3.3)})
         self.assertGreaterEqual(min(min(pair) for pair in doublings.values()), 1)
 
 

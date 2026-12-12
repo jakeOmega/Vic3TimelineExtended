@@ -732,9 +732,18 @@ types te_pa_window_types
 				tooltip = "te_pa_ord_exempt_btn_tt"
 			}
 		}
-		te_pa_line = {
-			tooltip = "te_pa_row_exec_tt"
-			text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
+		### The character, its panel a click away (the owner, 2026-12-11).
+		te_pa_linked_line = {
+			blockoverride "linked_text" {
+				tooltip = "te_pa_row_exec_tt"
+				text = "[SelectLocalization( ScriptContainer.HasVariable('te_pa_r_exec'), 'te_pa_row_exec', 'te_pa_row_exec_none' )]"
+			}
+			blockoverride "linked_goto" {
+				te_pa_character_goto = {
+					visible = "[And( ScriptContainer.HasVariable('te_pa_r_exec'), Character.IsValid )]"
+					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_exec').GetCharacter]"
+				}
+			}
 		}
 		### Where it is: the headquarters' state once a turn has found it
 		### (te_pa_r_hq_state, te_pa_read_seat), and the works' state beside it
@@ -1061,6 +1070,14 @@ types te_pa_window_types
 			tooltip = "te_pa_ps_line_tt"
 			blockoverride "sum_text" {
 				text = "te_pa_ps_line"
+			}
+		}
+		### The colonial hooks (te_pa_ce_effects.txt): its part of the Colonial Empire's bar.
+		te_pa_sum_line = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ce_side'), '(CFixedPoint)3' )]"
+			tooltip = "te_pa_ce_line_firm_tt"
+			blockoverride "sum_text" {
+				text = "te_pa_ce_line"
 			}
 		}
 	}
@@ -1837,6 +1854,12 @@ types te_pa_window_types
 			tooltip = "te_pa_det_share_tt"
 			text = "te_pa_det_share"
 		}
+		### Issue #2490: its main building type and the good it makes (te_pa_r_main, te_pa_r_main_good, its row's).
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_main'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_det_main_tt"
+			text = "te_pa_det_main"
+		}
 		te_pa_note = {
 			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ) )]"
 			tooltip = "te_pa_aw_not_read_tt"
@@ -2533,6 +2556,11 @@ types te_pa_window_types
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ps_n'), '(CFixedPoint)0' )]"
 				tooltip = "te_pa_ps_line_tt"
 				text = "te_pa_ps_line"
+			}
+			te_pa_line = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ce_side'), '(CFixedPoint)3' )]"
+				tooltip = "te_pa_ce_line_firm_tt"
+				text = "te_pa_ce_line"
 			}
 			te_pa_line = {
 				tooltip = "te_pa_det_money_tt"

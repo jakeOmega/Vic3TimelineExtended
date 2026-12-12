@@ -40,9 +40,32 @@
 # Administration's income where one stands.
 te_pa_orgv_c_turn = {
 	te_pa_orgv_c_auton_read = yes
+	te_pa_orgv_c_colony_read = yes
 	if = {
 		limit = { te_pa_orgv_c_parallel_on = yes }
 		te_pa_orgv_c_parallel_pay = yes
+	}
+}
+
+# The colonial hooks (te_pa_ce_effects.txt): a people's organization whose people's homeland takes in a colony of its
+# country (te_jmap_ce_colony: the Colonial Empire entry counted it this month or last) is an independence organization,
+# marked for the quarter's reading (te_pa_ce_is_independence) until its next turn. Its people are read only as the
+# test's value, as Autonomy's are.
+te_pa_orgv_c_colony_read = {
+	if = {
+		limit = {
+			te_pa_gen_org_people = 1
+			owner = {
+				any_scope_state = {
+					te_jmap_ce_colony = yes
+					state_region = { is_homeland = scope:te_pa_orgv_mv.culture }
+				}
+			}
+		}
+		set_variable = { name = te_pa_ce_col_people value = 1 }
+	}
+	else = {
+		remove_variable = te_pa_ce_col_people
 	}
 }
 
@@ -305,6 +328,8 @@ te_pa_orgv_mark_disobey = {
 	else = {
 		add_modifier = { name = te_pa_org_disobey days = 365 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_disobey BASE = 0.15 }
 }
 
 # ---------------------------------------------------------------------------
@@ -371,6 +396,8 @@ te_pa_orgv_mark_parallel = {
 	else = {
 		add_modifier = { name = te_pa_org_parallel days = 730 multiplier = 0.25 }
 	}
+	# the share of the state's taxes it withholds, for the Year in Brief's revenue lost (te_pa_brief_month)
+	te_pa_brief_tax_mark = { VAR = te_pa_st_br_parallel BASE = 0.25 }
 }
 # At its turn while it stands: half a year's dues into its Funds, where the state is still its country's and still
 # carries its mark (the quarter drops it otherwise). The mark is the state's owner field (te_pa_st_parallel_by), which

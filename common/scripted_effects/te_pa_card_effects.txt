@@ -100,6 +100,8 @@ te_pa_cards_refresh = {
 	# Holding requests step 5: its organizations' locals in its own states, a line each (kind 9), which are also the
 	# organization page's rows (te_pa_k_lc_lines, below).
 	te_pa_k_lc_lines = yes
+	# Criminal Networks step 2: its network's rackets in the states it works, a line each (kind 10, te_pa_k_crim_lines).
+	te_pa_k_crim_lines = yes
 	# § 7 fact 4's self-check: the first state given lines, read a month on.
 	if = {
 		limit = {
@@ -458,6 +460,51 @@ te_pa_k_lc_mv = {
 	}
 }
 
+
+# Country scope (scope:te_pa_k_c), Criminal Networks step 2: its network's rackets, a line in each state it works
+# (kind 10), Unlocated until exposed (step 3), never a secret holding (the Bought Officials stay off the card). Its
+# strength is the network's Rackets times the state's share (te_crim_st_rk_m); its name's pieces are the ledger's
+# (te_pa_l_ca_type 3, te_pa_l_ca_key its seat, te_pa_l_crim_kind its kind), so te_pa_ca_name names the network.
+te_pa_k_crim_lines = {
+	var:te_crim_net_actor ?= {
+		save_scope_as = te_pa_k_crim
+		if = {
+			limit = { has_variable_list = te_crim_states }
+			every_in_list = {
+				variable = te_crim_states
+				limit = {
+					owner ?= scope:te_pa_k_c
+					has_variable = te_crim_in
+				}
+				clear_saved_scope = te_pa_k_line_firm
+				clear_saved_scope = te_pa_k_hq
+				scope:te_pa_k_c = { save_scope_as = te_pa_k_line_home }
+				# its three modifiers' figures here, as the state pulse applies them (te_crim_line_*), staged on the
+				# state for the line to copy
+				set_variable = { name = te_crim_k_tax value = te_crim_line_tax }
+				set_variable = { name = te_crim_k_turmoil value = te_crim_line_turmoil }
+				set_variable = { name = te_crim_k_tariff value = te_crim_line_tariff }
+				te_pa_k_add = { KIND = 10 STR = te_crim_st_rk_pts V1 = 0 V2 = 0 TROUBLE = 0 HEAD = 1 }
+				scope:te_pa_k_new ?= {
+					set_variable = { name = te_pa_l_ca_type value = 3 }
+					te_pa_copy_from = { FIRM = te_pa_k_crim FROM = te_pa_seat TO = te_pa_l_ca_key }
+					te_pa_copy_from = { FIRM = te_pa_k_crim FROM = te_crim_kind TO = te_pa_l_crim_kind }
+					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_tax TO = te_pa_k_crim_tax }
+					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_turmoil TO = te_pa_k_crim_turmoil }
+					te_pa_copy_from = { FIRM = te_pa_k_st FROM = te_crim_k_tariff TO = te_pa_k_crim_tariff }
+					# step 3a: Located while a Task Force runs (te_pa_k_name's kind-10 branch)
+					if = {
+						limit = { scope:te_pa_k_crim = { te_crim_located = yes } }
+						set_variable = { name = te_pa_l_crim_loc value = 1 }
+					}
+				}
+				te_pa_drop = { VAR = te_crim_k_tax }
+				te_pa_drop = { VAR = te_crim_k_turmoil }
+				te_pa_drop = { VAR = te_crim_k_tariff }
+			}
+		}
+	}
+}
 
 # State scope (scope:te_pa_k_c the country making its cards; scope:te_pa_k_line_firm and scope:te_pa_k_line_home the
 # line's firm and home, each when it has one). A line of KIND on this state's list: its strength, its two figures and

@@ -124,6 +124,19 @@ te_pa_v_out_tariff = {
 	}
 }
 te_pa_v_out_tariff_level = { value = 0 if = { limit = { has_variable = te_pa_g_out_tariff } value = var:te_pa_g_out_tariff } }
+# Issue #2490: the same for its main output now (slot main: what its main type in force makes), which Reach reads. The
+# out slot is its goals' output, which a Protected Market under way keeps to the main type it was set with.
+te_pa_v_main_tariff = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_g_main_tariff
+			var:te_pa_g_main_tariff > 0
+			owner = { te_pa_tariffs_bite = yes }
+		}
+		value = var:te_pa_g_main_tariff
+	}
+}
 
 # ---------------------------------------------------------------------------
 # 1. Cheaper inputs: the home market's price of its inputs above base (te_pa_g_in1_pricier, _in2_). The second

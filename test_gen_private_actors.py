@@ -24,7 +24,7 @@ COVERED = (
     "lawgroup_economic_system", "lawgroup_labor_rights", "lawgroup_childrens_rights",
     "lawgroup_labour_associations", "lawgroup_ministry_of_labor", "lawgroup_antitrust",
     "lawgroup_resource_transition", "lawgroup_automation_policy", "lawgroup_intellectual_property",
-    "lawgroup_financial_regulation", "lawgroup_electoral_finance",
+    "lawgroup_financial_regulation", "lawgroup_electoral_finance", "lawgroup_colonization",
 )
 SCRIPT_OUTPUTS = (gen.EFFECTS_OUT, gen.TRIGGERS_OUT, gen.VALUES_OUT, gen.CUSTOM_LOC_OUT, gen.STATIC_MODIFIERS_OUT,
                   gen.MODIFIER_TYPES_OUT)
@@ -153,15 +153,53 @@ class CoverageTest(unittest.TestCase):
         self.assertIn("infrastructure", rail.features)
 
     def test_inputs_leave_out_local_own_and_listed_goods(self):
-        for s in self.plan.sectors:
-            made = set()
-            for b in s.buildings:
-                made |= set(gen.read_building(self.data, b).outputs)
-            for good in s.inputs:
-                with self.subTest(company=s.company, good=good):
+        # Issue #2490: a firm's inputs are its main type's, so a good the main type makes is left out, though another
+        # type on the company's list may make it (US Steel's steel mill takes iron and coal its mines make).
+        for building, reading in self.plan.mains.items():
+            made = set(gen.read_building(self.data, building).outputs)
+            for good in reading.inputs:
+                with self.subTest(building=building, good=good):
                     self.assertFalse(self.data.is_local(good))
                     self.assertNotIn(good, made)
                     self.assertNotIn(good, cfg.INPUTS_LEFT_OUT)
+        for s in self.plan.sectors:
+            with self.subTest(company=s.company):
+                if s.main in self.plan.mains:
+                    self.assertEqual(s.inputs, self.plan.mains[s.main].inputs)
+
+    def test_main_type_is_a_plain_building_the_type_lists(self):
+        # Issue #2490: a firm's main type is one of its company's primary building types, never a flagship; the
+        # candidates are those that make a good, the static main first
+        for s in self.plan.sectors:
+            with self.subTest(company=s.company):
+                self.assertIn(s.main, s.buildings)
+                for b in s.candidates:
+                    self.assertIn(b, s.buildings)
+                    self.assertFalse(self.data.is_flagship(b))
+                    self.assertTrue(self.plan.mains[b].good)
+                if s.candidates:
+                    self.assertEqual(s.candidates[0], s.main)
+                    self.assertEqual(s.output, self.plan.mains[s.main].good)
+                    self.assertEqual(s.output_local, self.plan.mains[s.main].local)
+
+    def test_main_input_overrides_name_goods_the_type_takes(self):
+        # Each override names goods some method of its building type takes, and the type is some firm's candidate
+        # main type, so an override is never dead or invented
+        candidates = {b for s in self.plan.sectors for b in s.candidates}
+        for building, goods in cfg.MAIN_INPUT_OVERRIDES.items():
+            with self.subTest(building=building):
+                self.assertIn(building, candidates)
+                self.assertEqual(self.plan.mains[building].inputs, tuple(goods))
+                bodies = [gen._body(self.data.pms, pm) for g in self.data.method_groups(building)
+                          for pm in self.data.methods(g)]
+                for good in goods:
+                    self.assertTrue(any(gen._has_key_deep(b.get("building_modifiers"), f"goods_input_{good}_add")
+                                        for b in bodies), f"no method of {building} takes {good}")
+
+    def test_main_report_lists_every_type(self):
+        report = gen.main_report(self.plan)
+        for s in self.plan.sectors:
+            self.assertIn(s.company, report)
 
     def test_every_feature_marks_some_type(self):
         for name in cfg.FEATURES:
@@ -680,18 +718,20 @@ class StandingReadingsTest(unittest.TestCase):
                 self.assertIn(f"is_company_type = company_type:{s.company} }} var:te_pa_seat ?= "
                               f"{{ add = te_pa_gen_seat_levels_{s.company} }}", own)
         price = block(self.values, "te_pa_gen_out_price_now")
-        outputs = {s.output: s.output_local for s in self.plan.sectors if s.output}
+        # Issue #2490: the price read is the run-time main output's, so every good a candidate main type makes has one
+        outputs = {m.good: m.local for m in self.plan.mains.values() if m.good}
+        self.assertTrue({s.output for s in self.plan.sectors if s.output} <= set(outputs))
         for good, local in outputs.items():
             n = self.plan.good_index(good)
             with self.subTest(good=good):
                 if local:
-                    branch = price[price.index(f"var:te_pa_g_out_good ?= {n} }}"):]
+                    branch = price[price.index(f"var:te_pa_g_main_good ?= {n} }}"):]
                     branch = branch[:branch.index("\n\t}\n")]
                     self.assertIn(f"sg:{good} ?= {{", branch)
                     self.assertIn("var:te_pa_seat ?= {", branch)
                     self.assertIn("state_goods_pricier", branch)
                 else:
-                    self.assertIn(f"var:te_pa_g_out_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}", price)
+                    self.assertIn(f"var:te_pa_g_main_good ?= {n} }} add = te_pa_gen_firm_price_{good} }}", price)
                     self.assertIn(f"\nte_pa_gen_firm_price_{good} = ", self.values)
         self.assertTrue(any(outputs.values()), "a local output (electricity) is read at its seat")
 
@@ -777,14 +817,16 @@ class VersionTest(unittest.TestCase):
         import dataclasses
 
         plan = gen.build_plan(state())
-        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53})
-        self.assertEqual([law.key for law in plan.laws[53:]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
+        self.assertEqual(cfg.COMPATIBLE_VERSIONS, {77877: 53, 44548: 56})
+        self.assertEqual([law.key for law in plan.laws[53:56]], ["law_free_trade", "law_protectionism", "law_mercantilism"])
+        # colonial step 2b: the Colonization group after the trade candidates (cfg.LAW_GROUPS_AFTER_TRADE)
+        self.assertEqual({law.group for law in plan.laws[56:]}, {"lawgroup_colonization"})
         for version, count in cfg.COMPATIBLE_VERSIONS.items():
             with self.subTest(version=version):
                 self.assertTrue(0 < count < len(plan.laws))
                 self.assertNotEqual(version, plan.version())
                 self.assertEqual(dataclasses.replace(plan, laws=plan.laws[:count]).version(), version)
-        self.assertEqual(plan.compatible_versions(), [77877])
+        self.assertEqual(plan.compatible_versions(), [44548, 77877])
         # the generator writes no entry that is not (a wrong count, an unknown version, the present one, or another
         # list changed under it), so a save stamped with one gets the full treatment
         bad = {
@@ -900,11 +942,16 @@ class TradePolicyTest(unittest.TestCase):
 
     def test_the_new_numbers_follow_the_old_and_none_moved(self):
         laws = self.plan.laws
-        table = [key for rows in cfg.LAW_TABLE.values() for key in rows if key in self.data.laws]
+        table = [key for group, rows in cfg.LAW_TABLE.items() if group not in cfg.LAW_GROUPS_AFTER_TRADE
+                 for key in rows if key in self.data.laws]
+        late = [key for group in cfg.LAW_GROUPS_AFTER_TRADE for key in cfg.LAW_TABLE[group] if key in self.data.laws]
         self.assertEqual([law.key for law in laws[:len(table)]], table)
         self.assertEqual([law.index for law in laws], list(range(1, len(laws) + 1)))
-        self.assertEqual([law.key for law in laws[len(table):]], self.candidates)
-        self.assertTrue(all(law.group == cfg.TRADE_POLICY_GROUP for law in laws[len(table):]))
+        trade = laws[len(table):len(table) + len(self.candidates)]
+        self.assertEqual([law.key for law in trade], self.candidates)
+        self.assertTrue(all(law.group == cfg.TRADE_POLICY_GROUP for law in trade))
+        # the groups added later follow the trade candidates, so no number a save holds moved
+        self.assertEqual([law.key for law in laws[len(table) + len(self.candidates):]], late)
         by_key = {law.key: law.index for law in laws}
         for key, n in self.PINNED.items():
             self.assertEqual(by_key[key], n, key)
@@ -1598,6 +1645,7 @@ class SyntheticTypeTest(unittest.TestCase):
             "\ufeffl_english:\n" + shorts, encoding="utf-8")
         cls.result = gen.regenerate(root=root)
         cls.effects = (root / gen.EFFECTS_OUT).read_text(encoding="utf-8-sig")
+        cls.triggers = (root / gen.TRIGGERS_OUT).read_text(encoding="utf-8-sig")
         cls.plan = gen.build_plan(gen.load_state(root))
         cls.sector = next(s for s in cls.plan.sectors if s.company == "company_te_pa_test")
 
@@ -1609,10 +1657,15 @@ class SyntheticTypeTest(unittest.TestCase):
         self.assertEqual(sorted(self.result["changed_files"]), sorted(str(p) for p in OUTPUTS))
 
     def test_inputs_ranked_by_value(self):
-        # dye 10 x 40 = 400 beats fabric 10 x 20 = 200 and tools 1 x 40; grain is the farm's own output,
-        # electricity is local and construction is the upkeep (INPUTS_LEFT_OUT), so none of them counts.
-        self.assertEqual(self.sector.inputs, ("dye", "fabric"))
+        # Issue #2490: the inputs are the main type's (the mill's): grain 50 x 20 = 1,000, then dye 10 x 40 = 400,
+        # beat fabric 10 x 20 = 200 and tools 1 x 40. Grain counts though the farm makes it, since the mill does not;
+        # electricity is local and construction is the upkeep (INPUTS_LEFT_OUT), so neither counts.
+        self.assertEqual(self.sector.inputs, ("grain", "dye"))
         self.assertEqual(self.sector.output, "clothes")  # 1.0 of the mill and 1.0 of the farm: clothes' 900 beats 400
+        self.assertEqual(self.sector.main, "building_te_pa_test_mill")
+        self.assertEqual(self.sector.candidates, ("building_te_pa_test_mill", "building_te_pa_test_farm"))
+        self.assertEqual(self.plan.mains["building_te_pa_test_farm"].good, "grain")
+        self.assertEqual(self.plan.mains["building_te_pa_test_farm"].inputs, ())
 
     def test_jobs_take_the_default_method_and_average(self):
         # mill: 4,000 + 1,000 by its base method and 500 by the default (not the first) staff method; farm 2,000
@@ -1631,18 +1684,64 @@ class SyntheticTypeTest(unittest.TestCase):
         self.assertIn('add = "country_has_building_type_levels(bt:building_te_pa_test_mill)"', text)
         self.assertIn('add = "country_has_building_type_levels(bt:building_te_pa_test_farm)"', text)
         self.assertIn("set_variable = { name = te_pa_g_jobs value = 3750 }", text)
-        dye, fabric, clothes = (self.plan.good_index(g) for g in ("dye", "fabric", "clothes"))
-        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = in1 GOOD = dye IDX = {dye} }}", text)
-        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = in2 GOOD = fabric IDX = {fabric} }}", text)
-        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = out GOOD = clothes IDX = {clothes} }}", text)
+        grain, dye, clothes = (self.plan.good_index(g) for g in ("grain", "dye", "clothes"))
+        mill, farm = (self.plan.building_index(b) for b in ("building_te_pa_test_mill", "building_te_pa_test_farm"))
+        # Issue #2490: each slot is read by a ladder on the main type, the static one (the mill) its else
+        main = text[text.index(f"limit = {{ var:te_pa_main ?= {farm} }}"):text.index("te_pa_gen_main_slots = yes")]
+        self.assertIn(f"set_variable = {{ name = te_pa_g_main value = {farm} }}", main)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = main GOOD = grain IDX = {grain} }}", main)
+        mill_main = main[main.index("else = {"):]
+        self.assertIn(f"set_variable = {{ name = te_pa_g_main value = {mill} }}", mill_main)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = main GOOD = clothes IDX = {clothes} }}", mill_main)
+        inputs = text[text.index(f"limit = {{ var:te_pa_g_in_main ?= {farm} }}"):]
+        inputs = inputs[:inputs.index("limit = { var:te_pa_g_out_main")]
+        self.assertIn("building_te_pa_test_farm: no inputs read", inputs)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = in1 GOOD = grain IDX = {grain} }}", inputs)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = in2 GOOD = dye IDX = {dye} }}", inputs)
+        out = text[text.index(f"limit = {{ var:te_pa_g_out_main ?= {farm} }}"):]
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = out GOOD = grain IDX = {grain} }}", out)
+        self.assertIn(f"te_pa_gen_read_good = {{ SLOT = out GOOD = clothes IDX = {clothes} }}", out)
         for feature in self.sector.features:
             self.assertIn(f"set_variable = {{ name = te_pa_g_f_{feature} value = 1 }}", text)
         self.assertNotIn("te_pa_g_f_fossil value = 1", text)
         self.assertIn(f"te_pa_gen_tech_check = {{ TECH = mechanical_tools N = {self.plan.tech_index('mechanical_tools')}"
                       f" R = {self.plan.research_index('mechanical_tools')} }}", text)
-        main = self.plan.building_index(self.sector.expand[0])
-        self.assertIn(f"set_variable = {{ name = te_pa_g_main value = {main} }}", text)
         self.assertIn(f"set_variable = {{ name = te_pa_g_tech_count value = {len(self.sector.techs)} }}", text)
+
+    def test_main_pick_counts_each_candidate(self):
+        # Issue #2490: the headquarters' levels of each candidate, worldwide; the static main (the mill) is the one in
+        # force while te_pa_main is unset
+        pick = block(self.effects, "te_pa_gen_main_pick")
+        pick = pick[pick.index("is_company_type = company_type:company_te_pa_test"):]
+        mill, farm = (self.plan.building_index(b) for b in ("building_te_pa_test_mill", "building_te_pa_test_farm"))
+        self.assertLess(pick.index('"num_building_assets_of_type(building_te_pa_test_mill)"'),
+                        pick.index('"num_building_assets_of_type(building_te_pa_test_farm)"'))
+        self.assertIn(f"set_variable = {{ name = te_pa_mp_pick value = {mill} }}", pick)
+        self.assertIn(f"set_variable = {{ name = te_pa_mp_pick value = {farm} }}", pick)
+        self.assertIn(f"OR = {{ var:te_pa_main ?= {mill} NOT = {{ has_variable = te_pa_main }} }}", pick)
+        self.assertIn(f"limit = {{ var:te_pa_main ?= {farm} }} set_variable = {{ name = te_pa_mp_cur", pick)
+
+    def test_the_charter_keeps_the_type_it_was_granted_on(self):
+        # Issue #2490: the grant, the test and the removal read te_pa_ch_bt, the main type the charter was granted on
+        mill, farm = (self.plan.building_index(b) for b in ("building_te_pa_test_mill", "building_te_pa_test_farm"))
+        for name in ("te_pa_gen_charter_grant", "te_pa_gen_charter_remove"):
+            with self.subTest(block=name):
+                text = block(self.effects, name)
+                text = text[text.index("is_company_type = company_type:company_te_pa_test"):]
+                text = text[:text.index("else_if") if "else_if" in text else len(text)]
+                farm_at = text.index(f"limit = {{ var:te_pa_ch_bt ?= {farm} }}")
+                self.assertLess(farm_at, text.index("bt:building_te_pa_test_farm"))
+                self.assertLess(text.index("else = {"), text.index("bt:building_te_pa_test_mill"))
+        held = block(self.triggers, "te_pa_gen_charter_held")
+        self.assertIn(f"is_company_type = company_type:company_te_pa_test NOT = {{ var:te_pa_ch_bt ?= {farm} }}\n"
+                      "\t\t\tcompany_has_building_type_monopoly = bt:building_te_pa_test_mill", held)
+        self.assertIn(f"is_company_type = company_type:company_te_pa_test var:te_pa_ch_bt ?= {farm}\n"
+                      "\t\t\tcompany_has_building_type_monopoly = bt:building_te_pa_test_farm", held)
+        find = block(self.effects, "te_pa_gen_charter_find")
+        self.assertIn("limit = { company_has_building_type_monopoly = bt:building_te_pa_test_farm }"
+                      f" set_variable = {{ name = te_pa_ch_bt value = {farm} }}", find)
+        self.assertIn("limit = { company_has_building_type_monopoly = bt:building_te_pa_test_mill }"
+                      f" set_variable = {{ name = te_pa_ch_bt value = {mill} }}", find)
 
     def test_the_cache_names_its_technologies(self):
         cache = block(self.effects, "te_pa_gen_tech_cache")
@@ -1708,10 +1807,18 @@ class AuditsTest(unittest.TestCase):
               # (slice c3a) a bloc's grant kind's gate (te_rb_is_bloc) and the buttons that set its grants' months
               "common/scripted_triggers/te_rb_triggers.txt",
               "common/scripted_guis/te_rb_sguis.txt",
+              # Phase 3's Criminal Network (step 4a): its grant kind's gate (te_crim_is_net) and the buttons and effects
+              # that set its grants' months
+              "common/scripted_triggers/te_crim_triggers.txt",
+              "common/scripted_guis/te_crim_sguis.txt",
+              "common/scripted_effects/te_crim_effects.txt",
               # The policy-stance table: each POLICY_STANCES row's in-force trigger (te_pa_gen_ps_on_<id>), the climate
               # policies' first, and the Favor values its yearly step reads beside (te_pa_favor_values.txt)
               "common/scripted_triggers/global_warming_triggers.txt",
-              "common/script_values/te_pa_favor_values.txt")
+              "common/script_values/te_pa_favor_values.txt",
+              # and the colonial programmes' rows (colonial step 2): their in-force triggers and the level scale
+              "common/scripted_triggers/te_pa_ce_triggers.txt",
+              "common/script_values/colonial_empire_values.txt")
 
     @classmethod
     def setUpClass(cls):

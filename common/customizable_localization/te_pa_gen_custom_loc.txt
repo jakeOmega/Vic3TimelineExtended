@@ -2,11 +2,12 @@
 # Private Actors, the firms' sectors: docs/superpowers/specs/2026-11-28-actors-firms-design.md
 # (§ 5.1, § 8.1, § 10.1). Hand-set inputs: scripts/generators/private_actors_config.py.
 
-# A good's, a law's, an interest group's, a technology's or a political movement's name from the index a firm's
-# readings carry, read from a script container that holds a copy, or from a country
+# A good's, a law's, an interest group's, a technology's, a political movement's or a building type's name from
+# the index a firm's readings carry, read from a script container that holds a copy, or from a country
 # (private_actors_config.NAME_LOCS): [ScriptContainer.GetCustom('<key>')], [Country.GetCustom('<key>')]. Goods,
-# interest groups, technologies (every researchable one) and movement types are numbered by key from 1, laws
-# in the law table's order from 1; a name key is the good's, law's, group's, technology's or movement's own.
+# interest groups, technologies (every researchable one), movement types and the sectors' building types are
+# numbered by key from 1, laws in the law table's order from 1; a name key is the good's, law's, group's,
+# technology's, movement's or building type's own (a building type only where it may be a firm's main type).
 
 # good from var:te_pa_r_reason_good
 te_pa_row_reason_good = {
@@ -514,6 +515,30 @@ te_pa_row_reason_law = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_r_reason_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_reason_law ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -745,6 +770,30 @@ te_pa_row_enacting_law = {
 	text = {
 		trigger = { var:te_pa_r_enacting_law ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_enacting_law ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -1257,6 +1306,30 @@ te_pa_ledger_law = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_l_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_l_law ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -1654,6 +1727,30 @@ te_pa_pv_law_1 = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_pv_s1 ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s1 ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -1885,6 +1982,30 @@ te_pa_pv_law_2 = {
 	text = {
 		trigger = { var:te_pa_pv_s2 ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s2 ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -2120,6 +2241,30 @@ te_pa_pv_law_3 = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_pv_s3 ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pv_s3 ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -2353,6 +2498,30 @@ te_pa_pol_side_law = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_side_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_side_law ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -2584,6 +2753,30 @@ te_pa_row_move_law = {
 	text = {
 		trigger = { var:te_pa_r_move_law ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_move_law ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -3096,6 +3289,30 @@ te_pa_pt_law_name = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_pt_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pt_law ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -3604,6 +3821,30 @@ te_pa_row_pl_law = {
 	text = {
 		trigger = { var:te_pa_r_pl_law ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_pl_law ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -5601,6 +5842,30 @@ te_pa_row_camp_law = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_r_camp_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_camp_law ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -6661,6 +6926,30 @@ te_pa_fw_law_name = {
 	text = {
 		trigger = { var:te_pa_r_fw_law ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_law ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -9914,6 +10203,660 @@ te_pa_rs_last_tech_name = {
 	}
 }
 
+# building from var:te_pa_r_main
+te_pa_row_main_name = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_main ?= 1 }
+		localization_key = building_advanced_material_fabricator
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 2 }
+		localization_key = building_aerospace_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 5 }
+		localization_key = building_airport
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 16 }
+		localization_key = building_antimatter_engine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 21 }
+		localization_key = building_arms_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 23 }
+		localization_key = building_art_academy
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 24 }
+		localization_key = building_artillery_foundry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 27 }
+		localization_key = building_automotive_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 32 }
+		localization_key = building_banana_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 35 }
+		localization_key = building_bauxite_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 59 }
+		localization_key = building_chemical_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 61 }
+		localization_key = building_chromium_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 62 }
+		localization_key = building_coal_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 66 }
+		localization_key = building_coffee_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 68 }
+		localization_key = building_construction_sector
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 69 }
+		localization_key = building_copper_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 71 }
+		localization_key = building_cotton_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 81 }
+		localization_key = building_dye_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 87 }
+		localization_key = building_electrics_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 88 }
+		localization_key = building_electrics_industry_appliances
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 89 }
+		localization_key = building_electrics_industry_radio
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 90 }
+		localization_key = building_electronic_components_and_semiconductor_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 99 }
+		localization_key = building_explosives_factory
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 106 }
+		localization_key = building_fishing_wharf
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 108 }
+		localization_key = building_food_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 113 }
+		localization_key = building_furniture_manufactory
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 154 }
+		localization_key = building_glassworks
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 155 }
+		localization_key = building_gold_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 159 }
+		localization_key = building_graphite_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 168 }
+		localization_key = building_highway
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 173 }
+		localization_key = building_hydro_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 180 }
+		localization_key = building_industrial_mineral_salt_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 186 }
+		localization_key = building_iron_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 205 }
+		localization_key = building_lead_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 208 }
+		localization_key = building_lithium_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 209 }
+		localization_key = building_livestock_ranch
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 212 }
+		localization_key = building_logging_camp
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 214 }
+		localization_key = building_maize_farm
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 216 }
+		localization_key = building_manganese_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 228 }
+		localization_key = building_millet_farm
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 229 }
+		localization_key = building_mind_upload_nexus
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 238 }
+		localization_key = building_motor_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 240 }
+		localization_key = building_munition_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 242 }
+		localization_key = building_nanofabrication_center
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 245 }
+		localization_key = building_network_infrastructure
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 248 }
+		localization_key = building_nickel_cobalt_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 256 }
+		localization_key = building_nuclear_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 258 }
+		localization_key = building_ocean_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 262 }
+		localization_key = building_oil_rig
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 266 }
+		localization_key = building_opium_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 271 }
+		localization_key = building_paper_mill
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 281 }
+		localization_key = building_phosphate_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 283 }
+		localization_key = building_platinum_group_metals_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 284 }
+		localization_key = building_port
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 286 }
+		localization_key = building_potash_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 287 }
+		localization_key = building_power_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 288 }
+		localization_key = building_precious_minor_base_metal_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 292 }
+		localization_key = building_railway
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 295 }
+		localization_key = building_rare_earth_metals_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 300 }
+		localization_key = building_renewable_energy_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 302 }
+		localization_key = building_rice_farm
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 304 }
+		localization_key = building_robotics_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 313 }
+		localization_key = building_rubber_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 314 }
+		localization_key = building_rye_farm
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 331 }
+		localization_key = building_shipyard
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 336 }
+		localization_key = building_silk_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 339 }
+		localization_key = building_software_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 341 }
+		localization_key = building_space_elevator
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 342 }
+		localization_key = building_space_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 343 }
+		localization_key = building_space_resort
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 345 }
+		localization_key = building_specialty_alloy_metal_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 348 }
+		localization_key = building_steel_mill
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 353 }
+		localization_key = building_sugar_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 354 }
+		localization_key = building_sulfur_mine
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 357 }
+		localization_key = building_synthetics_plant
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 358 }
+		localization_key = building_synthetics_plant_biomass
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 359 }
+		localization_key = building_synthetics_plant_drinks
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 360 }
+		localization_key = building_synthetics_plant_fruit
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 361 }
+		localization_key = building_synthetics_plant_meat
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 362 }
+		localization_key = building_synthetics_plant_oil
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 363 }
+		localization_key = building_synthetics_plant_opium
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 364 }
+		localization_key = building_synthetics_plant_rubber
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 365 }
+		localization_key = building_synthetics_plant_silk
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 366 }
+		localization_key = building_synthetics_plant_sugar
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 369 }
+		localization_key = building_tea_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 372 }
+		localization_key = building_textile_mill
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 375 }
+		localization_key = building_tobacco_plantation
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 378 }
+		localization_key = building_tooling_workshop
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 379 }
+		localization_key = building_tourism_industry
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 394 }
+		localization_key = building_vineyard
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 399 }
+		localization_key = building_whaling_station
+	}
+	text = {
+		trigger = { var:te_pa_r_main ?= 400 }
+		localization_key = building_wheat_farm
+	}
+	text = {
+		localization_key = te_pa_building_unknown
+	}
+}
+
+# good from var:te_pa_r_main_good
+te_pa_row_main_good = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 1 }
+		localization_key = advanced_materials
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 2 }
+		localization_key = aeroplanes
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 3 }
+		localization_key = ammunition
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 4 }
+		localization_key = artillery
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 5 }
+		localization_key = automobiles
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 6 }
+		localization_key = clippers
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 7 }
+		localization_key = clothes
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 8 }
+		localization_key = coal
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 9 }
+		localization_key = coffee
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 10 }
+		localization_key = construction
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 11 }
+		localization_key = consumer_appliances
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 12 }
+		localization_key = copper
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 13 }
+		localization_key = digital_access
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 14 }
+		localization_key = digital_assets
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 15 }
+		localization_key = dye
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 16 }
+		localization_key = electricity
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 17 }
+		localization_key = electronic_components
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 18 }
+		localization_key = engines
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 19 }
+		localization_key = explosives
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 20 }
+		localization_key = fabric
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 21 }
+		localization_key = fertilizer
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 22 }
+		localization_key = fine_art
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 23 }
+		localization_key = fish
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 24 }
+		localization_key = fruit
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 25 }
+		localization_key = furniture
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 26 }
+		localization_key = glass
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 27 }
+		localization_key = gold
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 28 }
+		localization_key = grain
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 29 }
+		localization_key = grid_power
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 30 }
+		localization_key = groceries
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 31 }
+		localization_key = hardwood
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 32 }
+		localization_key = iron
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 33 }
+		localization_key = ironclads
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 34 }
+		localization_key = launch_capacity
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 35 }
+		localization_key = lead
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 36 }
+		localization_key = liquor
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 37 }
+		localization_key = luxury_clothes
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 38 }
+		localization_key = luxury_furniture
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 39 }
+		localization_key = magnetic_drive_ships
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 40 }
+		localization_key = manowars
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 41 }
+		localization_key = meat
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 42 }
+		localization_key = merchant_marine
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 43 }
+		localization_key = motor_ships
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 44 }
+		localization_key = oil
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 45 }
+		localization_key = opium
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 46 }
+		localization_key = paper
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 47 }
+		localization_key = porcelain
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 48 }
+		localization_key = radios
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 49 }
+		localization_key = robotics
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 50 }
+		localization_key = rubber
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 51 }
+		localization_key = services
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 52 }
+		localization_key = silk
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 53 }
+		localization_key = small_arms
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 54 }
+		localization_key = steamers
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 55 }
+		localization_key = steel
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 56 }
+		localization_key = sugar
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 57 }
+		localization_key = sulfur
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 58 }
+		localization_key = tanks
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 59 }
+		localization_key = tea
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 60 }
+		localization_key = tech_metals
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 61 }
+		localization_key = telephones
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 62 }
+		localization_key = tobacco
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 63 }
+		localization_key = tools
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 64 }
+		localization_key = tourism
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 65 }
+		localization_key = transportation
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 66 }
+		localization_key = wine
+	}
+	text = {
+		trigger = { var:te_pa_r_main_good ?= 67 }
+		localization_key = wood
+	}
+	text = {
+		localization_key = te_pa_good_unknown
+	}
+}
+
 # law from var:te_pa_pje_flaw_1
 te_pa_pje_law_1 = {
 	type = country
@@ -10141,6 +11084,30 @@ te_pa_pje_law_1 = {
 	text = {
 		trigger = { var:te_pa_pje_flaw_1 ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_1 ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -10376,6 +11343,30 @@ te_pa_pje_law_2 = {
 		localization_key = law_mercantilism
 	}
 	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_2 ?= 62 }
+		localization_key = law_neocolonialism
+	}
+	text = {
 		localization_key = te_pa_law_unknown
 	}
 }
@@ -10607,6 +11598,30 @@ te_pa_pje_law_3 = {
 	text = {
 		trigger = { var:te_pa_pje_flaw_3 ?= 56 }
 		localization_key = law_mercantilism
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 57 }
+		localization_key = law_no_colonial_affairs
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 58 }
+		localization_key = law_internal_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 59 }
+		localization_key = law_frontier_colonization
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 60 }
+		localization_key = law_colonial_resettlement
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 61 }
+		localization_key = law_colonial_exploitation
+	}
+	text = {
+		trigger = { var:te_pa_pje_flaw_3 ?= 62 }
+		localization_key = law_neocolonialism
 	}
 	text = {
 		localization_key = te_pa_law_unknown
@@ -23296,5 +24311,149 @@ te_pa_gen_pv_name_ufm = {
 	}
 	text = {
 		localization_key = te_pa_pv_name_ufm_1
+	}
+}
+
+# Country scope. The trc grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_trc = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_trc_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_trc_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_trc_1
+	}
+}
+
+# Country scope. The cor grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_cor = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_cor_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_cor_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_cor_1
+	}
+}
+
+# Country scope. The inf grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_inf = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_inf_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_inf_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_inf_1
+	}
+}
+
+# Country scope. The mch grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_mch = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_mch_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_mch_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_mch_1
+	}
+}
+
+# Country scope. The vic grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_vic = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_vic_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_vic_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_vic_1
+	}
+}
+
+# Country scope. The len grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_len = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_len_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_len_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_len_1
+	}
+}
+
+# Country scope. The mus grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_mus = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_mus_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_mus_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_mus_1
+	}
+}
+
+# Country scope. The dna grant's name in the country's era (§ 6.3: the second name from corporate_management,
+# the third from computer_networks).
+te_pa_gen_pv_name_dna = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_technology_researched = computer_networks }
+		localization_key = te_pa_pv_name_dna_3
+	}
+	text = {
+		trigger = { has_technology_researched = corporate_management }
+		localization_key = te_pa_pv_name_dna_2
+	}
+	text = {
+		localization_key = te_pa_pv_name_dna_1
 	}
 }

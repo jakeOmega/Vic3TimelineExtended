@@ -2194,6 +2194,28 @@ types colonial_empire_widget_types
 						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_support')|=+2]"
 					}
 				}
+				# Private actors: the independence organizations, the imperial
+				# organizations and the colonial firms (te_pa_ce_effects.txt). Read live, O(1).
+				colonial_empire_pillar_row = {
+					tooltip = "je_colonial_empire_drift_actors_tt"
+					blockoverride "row_label" {
+						text = "je_colonial_empire_drift_actors"
+					}
+					blockoverride "row_bar" {
+						double_direction_progressbar = {
+							size = { 190 14 }
+							blockoverride "value_left" {
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_actors_neg') )]"
+							}
+							blockoverride "value_right" {
+								value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('colonial_empire_disp_pillar_actors_pos') )]"
+							}
+						}
+					}
+					blockoverride "row_value" {
+						text = "[Country.MakeScope.ScriptValue('colonial_stability_drift_actors')|=+2]"
+					}
+				}
 				# The three that iterate read this month's snapshot, through the guarded
 				# colonial_empire_disp_d_* values.
 				colonial_empire_pillar_row = {

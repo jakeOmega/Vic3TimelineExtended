@@ -78,7 +78,7 @@ RETIRED_KEYS = ["je_colonial_empire_status_summary", "je_colonial_empire_ov_pie_
                 "je_colonial_empire_pressure_quiet_tt", "je_colonial_empire_ov_legend_note",
                 "je_colonial_empire_ov_held", "je_colonial_empire_cost_invest",
                 "je_colonial_empire_cost_garrison", "je_colonial_empire_cost_assimilation"]
-# The ten drift groups, the monthly limit and the total, and where each reads.
+# The eleven drift groups, the monthly limit and the total, and where each reads.
 # The three that iterate read the snapshot through guarded values.
 TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("laws", "ScriptValue('colonial_stability_drift_laws')"),
@@ -87,14 +87,15 @@ TABLE = [("base", "ScriptValue('colonial_stability_drift_base')"),
          ("policies", "ScriptValue('colonial_stability_drift_policies')"),
          ("domestic", "ScriptValue('colonial_stability_drift_domestic')"),
          ("support", "ScriptValue('colonial_stability_drift_support')"),
+         ("actors", "ScriptValue('colonial_stability_drift_actors')"),
          ("overreach", "ScriptValue('colonial_empire_disp_d_overreach')"),
          ("gp", "ScriptValue('colonial_empire_disp_d_gp')"),
          ("acceptance", "ScriptValue('colonial_empire_disp_d_acceptance')"),
          ("cap", "ScriptValue('colonial_stability_drift_cap_display')"),
          ("total", "ScriptValue('colonial_stability_drift_total_display')")]
-# The nine terms drawn as pillar bars; the base decline is a constant, and the
+# The ten terms drawn as pillar bars; the base decline is a constant, and the
 # monthly limit and the total are sums, so those three rows have no bar.
-PILLARS = ["laws", "igs", "rank", "policies", "domestic", "support", "overreach", "gp", "acceptance"]
+PILLARS = ["laws", "igs", "rank", "policies", "domestic", "support", "actors", "overreach", "gp", "acceptance"]
 READY = "GetScriptedGui('colonial_empire_display_ready').IsShown"
 
 
@@ -198,7 +199,7 @@ def _loc():
     is test_te_system_tab_bodies.py's to check)."""
     keys = {}
     for path in glob.glob(os.path.join(LOC_DIR, "**", "*.yml"), recursive=True):
-        for m in re.finditer(r'(?m)^ ([\w.\-]+):\d* "(.*)"\s*$', _read(path)):
+        for m in re.finditer(r'(?m)^ ([\w.\-]+):\d* "(.*)"\s*(?:#[^"\n]*)?$', _read(path)):
             keys[m.group(1)] = m.group(2)
     for key, value in list(keys.items()):
         m = _OURS.match(value)
@@ -453,7 +454,7 @@ class DisplayScriptTest(unittest.TestCase):
     def test_display_values_guard_every_variable(self):
         values = _read(VALUES)
         names = re.findall(r"(?m)^(colonial_empire_disp_\w+) = \{", values)
-        self.assertEqual(len(names), 46)
+        self.assertEqual(len(names), 48)
         panel = _read(GUI) + "\n".join(v for k, v in _loc().items() if k.startswith("je_colonial_empire_"))
         for name in names:
             with self.subTest(value=name):
@@ -2044,7 +2045,7 @@ class PrivateTest(unittest.TestCase):
         ("te_ce_sec_holdings", "te_ce_war_row = {", 3),
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_territories"', 1),   # the count
         ("te_ce_sec_holdings", 'text = "je_colonial_empire_holdings_subjects"', 1),
-        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 12),
+        ("te_ce_sec_stability", "colonial_empire_pillar_row = {", 13),
         ("te_ce_sec_pressure", "te_ce_escalation_row = {", 2),
         ("te_ce_sec_programmes", "colonial_empire_policy_row = {", 3),
         ("te_ce_sec_stance", "te_ce_stance_line = {", 4),

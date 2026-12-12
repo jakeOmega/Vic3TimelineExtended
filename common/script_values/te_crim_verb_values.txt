@@ -1,0 +1,140 @@
+﻿# Private Actors Phase 3 step 3b: a Criminal Network's own moves (te_crim_effects.txt; private_actors.md § Criminal
+# Networks). Network scope unless a value says otherwise.
+#
+# Its verb, one a year at its turn (te_crim_verb), by its aim: Expand the Market a Contraband Surge, Capture Enforcement
+# Bribe Officials, Extort and Infiltrate Skim Firms, Lay Low Money Laundering. Its declared moves (te_crim_declared),
+# at most one a year: Intimidate a Task Force's investigators, Assassinate a judge.
+
+# ---------------------------------------------------------------------------
+# The verbs
+# ---------------------------------------------------------------------------
+
+# Contraband Surge (878): extra income, a share of its year's; Heat and its Pipeline rise
+te_crim_surge_share = 0.25
+te_crim_surge_heat = 5
+te_crim_surge_cpl = 3
+# Bribe Officials (879, secret): Funds spent, a share of its year's income, for points of Bought Officials
+te_crim_bribe_share = 0.25
+te_crim_bribe_cbo = 4
+# Skim Firms (880): each firm with its headquarters in a state it works loses this share of its Funds to it
+te_crim_skim_share = 0.02
+# Money Laundering (881, secret): Funds spent, a share of its year's income, for Connections; Heat falls
+te_crim_launder_share = 0.25
+te_crim_launder_conn = 5
+te_crim_launder_heat = 5
+
+# ---------------------------------------------------------------------------
+# The declared moves
+# ---------------------------------------------------------------------------
+
+# Intimidate (882): from Organized, at this Heat, while a Task Force runs; the Task Force loses these months, Heat
+# rises; again after te_crim_intim_months_wait
+te_crim_intim_heat = 40
+te_crim_intim_cut = 6
+te_crim_intim_add_heat = 5
+te_crim_intim_months_wait = 24
+# Assassinate (883): Armed, at this Heat, while Located, with Enforcers; the Task Force ends and a prosecution must
+# wait again; Heat rises; once a decade
+te_crim_assn_heat = 60
+te_crim_assn_add_heat = 15
+te_crim_assn_months_wait = 120
+
+# The three rare events' guard (te_crim_ev_ready, country scope): months between two of a kind
+te_crim_ev_months_wait = 120
+# Power Vacuum (te_crim.1): policing the streets cools its Heat by this; letting its rivals fight leaves it this share
+# of its Rackets and costs it te_crim_vacuum_stand Standing
+te_crim_vacuum_heat = 10
+te_crim_vacuum_keep = 0.8
+te_crim_vacuum_stand = 10
+# The Ring Exposed (te_crim.2): a trial leaves it this share of its Bought Officials; a buried report gives it
+# te_crim_burial_conn Connections
+te_crim_ring_keep = 0.5
+te_crim_burial_conn = 5
+
+# ---------------------------------------------------------------------------
+# What they come to
+# ---------------------------------------------------------------------------
+
+te_crim_surge_amt = {
+	value = te_crim_income_year
+	multiply = te_crim_surge_share
+}
+te_crim_bribe_amt = {
+	value = te_crim_income_year
+	multiply = te_crim_bribe_share
+}
+te_crim_launder_amt = {
+	value = te_crim_income_year
+	multiply = te_crim_launder_share
+}
+# Company scope, a firm it skims: what it loses
+te_crim_skim_take = {
+	value = te_pa_v_funds
+	multiply = te_crim_skim_share
+}
+# What the year's skimming came to (te_crim_skim_sum, written by te_crim_skim)
+te_crim_skim_got = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_skim_sum }
+		value = var:te_crim_skim_sum
+	}
+}
+te_crim_cpl_after_surge = {
+	value = te_pa_v_cpl
+	add = te_crim_surge_cpl
+	max = 100
+}
+te_crim_cbo_after_bribe = {
+	value = te_pa_v_cbo
+	add = te_crim_bribe_cbo
+	max = 100
+}
+# te_pa_conn_set's TO for Money Laundering
+te_crim_conn_after_launder = {
+	value = te_pa_v_conn
+	add = te_crim_launder_conn
+	max = 100
+}
+te_crim_intim_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_intim_m }
+		value = var:te_crim_intim_m
+		add = te_crim_intim_months_wait
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_crim_assn_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_assn_m }
+		value = var:te_crim_assn_m
+		add = te_crim_assn_months_wait
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+te_crim_stand_after_vacuum = {
+	value = te_pa_v_stand
+	subtract = te_crim_vacuum_stand
+	min = 0
+}
+# te_pa_conn_set's TO for a buried report (te_crim.2)
+te_crim_conn_after_burial = {
+	value = te_pa_v_conn
+	add = te_crim_burial_conn
+	max = 100
+}
+# For the events' tooltips: what a choice takes, in percent
+te_crim_vacuum_loss_pct = {
+	value = 1
+	subtract = te_crim_vacuum_keep
+	multiply = 100
+}
+te_crim_ring_loss_pct = {
+	value = 1
+	subtract = te_crim_ring_keep
+	multiply = 100
+}

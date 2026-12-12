@@ -427,6 +427,8 @@ LC_CEILING_TERMS: tuple = ("body", "rivals")
 # mirror, never copied, and a field the mirror lacks is removed from the record it restores, so the record comes back
 # as it was.
 MA_MIRROR_FIELDS: tuple = (
+    # the colonial hooks: its people's homeland takes in a colony, as its last turn found it (te_pa_orgv_c_colony_read)
+    "te_pa_ce_col_people",
     # the marker, the record's kind and the turn's countdown; the month the record was made (never shifted)
     "te_pa_init", "te_pa_kind", "te_pa_turn_in", "te_pa_ma_born",
     # turns taken, its age in quarters
@@ -499,6 +501,10 @@ MA_MONTH_STAMPS: tuple = (
     # the privileges spec: each of its grants' months, so tenure pauses while it waits
     *ORG_RECORD_PV,
 )
+# Phase 3's Criminal Network's privileges (step 4a; PV_GRANTS kind "crim"), in their order: Informal Truce, Protected
+# Smuggling Corridor, Informant Network, Political Machine Deal, Tolerated Vice Districts, Leniency for Cooperation,
+# Hired Muscle, Deniable Asset. Its ledger: 884 + i granted, 892 + i revoked, 900 + i exposed.
+CRIM_PRIVILEGES: tuple = ("trc", "cor", "inf", "mch", "vic", "len", "mus", "dna")
 # The container host (Phase 1 of docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md;
 # private_actors.md § The Container Host): the month stamps a container actor's type keeps of its own, beyond the shared
 # modules' (MA_MONTH_STAMPS, which te_pa_ca_resume moves on a container actor too). The generated
@@ -514,7 +520,12 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
                           # month
                           *(f"te_pa_pv_{g}" for g in ("icp", "rcl", "cgr", "rcv", "rap", "apg", "gfd", "ufm")),
                           # its last demand for a permanent fiscal settlement while Entitled (slice c3c)
-                          "te_pa_rb_ent_m")
+                          "te_pa_rb_ent_m",
+                          # Phase 3's Criminal Network (step 4a): its privileges, each its month and its Favor's month,
+                          # and an AI government's last grant to it
+                          *(f"te_pa_pv_{g}{s}" for g in CRIM_PRIVILEGES for s in ("", "_fv_month")),
+                          "te_pa_crim_pvai_m")
+# (its own waits from steps 3a and 3b, te_crim_*, are moved by te_crim_resume, which te_pa_ca_resume calls)
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a
 # spend's sum and whether it was made (te_pa_spend_funds leaves both for its caller, so neither is a temporary), and the
@@ -525,6 +536,12 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
 # and temperaments of 0 until its first turn. A new voice writes no ledger line (344 is kept reserved: the soak of
 # 2026-12-02 found its lines crowding the firms' out of the ledger's 20), so no last voice is kept to compare with.
 MA_DERIVED_FIELDS: tuple = (
+    # the colonial hooks' side and share of the Colonial Empire's bar, written at every quarter (te_pa_ce_org_add)
+    "te_pa_ce_term", "te_pa_ce_side",
+    # the Year in Brief (te_pa_brief_effects.txt): an author's part of each kind this period, and the period it was
+    # listed in; dropped and begun afresh at its first deed of each period (te_pa_brief_add), so nothing needs keeping
+    "te_pa_br_seen", "te_pa_br_ord",
+    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy")),
     "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
     "te_pa_exec",
     "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
@@ -1189,6 +1206,20 @@ INPUT_MAKER_OVERRIDES = {
     "hardwood": "building_logging_camp",
 }
 
+# Issue #2490: a firm's two inputs, those Cheaper Inputs reads, are its main building type's (the base methods' two
+# largest by value: gen_private_actors.main_reading). Where a type's base method is the 1836 one and nobody runs it
+# past the first decades, its inputs mislead for most of a game, so the type's two are named here: the inputs of the
+# methods most of its levels run (the wood of the first tooling workshops, the hardwood of muskets and of the first
+# aeroplanes). Each good must be one the type's methods take; test_gen_private_actors.py holds them to it.
+MAIN_INPUT_OVERRIDES = {
+    "building_tooling_workshop": ("steel", "rubber"),
+    "building_shipyard": ("steel", "engines"),
+    "building_construction_sector": ("steel", "glass"),
+    "building_arms_industry": ("steel", "tools"),
+    "building_artillery_foundry": ("steel", "tools"),
+    "building_aerospace_industry": ("engines", "tech_metals"),
+}
+
 # ---------------------------------------------------------------------------
 # Company types that are not firms
 # ---------------------------------------------------------------------------
@@ -1357,6 +1388,8 @@ CONDITIONS = {
     # Labor Peace held labor_held_years turns running (te_pa_labor_years, te_pa_workforce_effects.txt).
     "automatable_firm": "var:te_pa_g_f_automatable ?= 1",
     "labor_held": "has_variable = te_pa_labor_years var:te_pa_labor_years >= te_pa_gen_labor_held_years",
+    # colonial step 2b: based in a colony, as its last quarter read (te_pa_ce_firm_add)
+    "colonial_firm": "var:te_pa_ce_side ?= 3",
 }
 
 # ---------------------------------------------------------------------------
@@ -1970,7 +2003,44 @@ LAW_TABLE = {
             why="Political strength from wealth -25%: private campaign money counts for least.",
         ),
     },
+    # Colonial step 2b (the scoping doc's colonial point 2, the owner's go-ahead 2026-12-11): only a colonial firm (one
+    # based in a colony, te_pa_ce_side 3, the "colonial_firm" condition) takes a side, for the laws that keep the
+    # colonies worked for the metropole and its firms. Numbered after the trade policies (LAW_GROUPS_AFTER_TRADE).
+    "lawgroup_colonization": {
+        "law_no_colonial_affairs": row(
+            when("colonial_firm", -1),
+            why=(
+                "No colonial institution: the state stops running the colonies the firm works in. Opposed, not hard: "
+                "what it defends is its property, not the flag."
+            ),
+        ),
+        "law_internal_colonization": none(
+            "Settling the country's own unincorporated land: nothing for a firm based overseas."
+        ),
+        "law_frontier_colonization": none(
+            "Pushing into neighboring decentralized land: nothing for a firm based overseas."
+        ),
+        "law_colonial_resettlement": row(
+            when("colonial_firm", 1),
+            why="Settlers and colonial institutions: a larger, steadier market where the firm is based.",
+        ),
+        "law_colonial_exploitation": row(
+            when("colonial_firm", 2),
+            why="The colonies run for extraction: cheap land, labor and concessions for the firms based there.",
+        ),
+        "law_neocolonialism": row(
+            when("colonial_firm", 1),
+            why=(
+                "Independence on terms that keep foreign property (Investment effectiveness +0.25, the releases' "
+                "neocolonial terms): the owner's reading, a colonial firm accepts an exit that keeps its holdings."
+            ),
+        ),
+    },
 }
+
+# The law groups numbered after the trade policies, in LAW_TABLE's order, so a group added after the trade candidates
+# were numbered moves no number a save holds (each one needs a COMPATIBLE_VERSIONS entry for the numbering before it).
+LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 
 # ---------------------------------------------------------------------------
 # Issue #2188: the laws that, enacted, would outlaw a cartel a firm holds or take its monopoly charter (§ 6.4's stall),
@@ -2102,6 +2172,16 @@ CAN_ENACT_MIRROR = {
     "law_command_economy": "te_cred_leads_consortium = no",
     "law_factory_councils": "is_revolutionary = yes",
     "law_managed_fossil_phaseout": "rt_ministry_funded_for_phaseout = yes",
+    # colonial step 2b: the Colonization group's three gated laws, as vanilla writes them, but for the scope ROOT names
+    # there (the country enacting): in a scripted trigger ROOT is the caller's, so the country is reached as prev (the
+    # decentralized country's) and owner (the state's)
+    "law_no_colonial_affairs": "modifier:country_disallow_law_no_colonial_affairs_bool = no",
+    "law_internal_colonization": "OR = { is_country_type = colonial any_scope_state = { is_incorporated = no } }",
+    "law_frontier_colonization": (
+        "OR = { AND = { country_is_colonial_or_company = yes any_decentralized_country = { is_adjacent_to_country = "
+        "prev } } any_scope_state = { is_homeland_of_country_cultures = owner any_neighbouring_state = { owner = { "
+        "is_country_type = decentralized } } } }"
+    ),
 }
 
 # An AI country enacts a law only while the law's ai_will_do holds (vanilla's common/laws/readme.md: the AI may not
@@ -2143,6 +2223,31 @@ AI_WILL_DO_MIRROR = {
     "law_mercantilism": (
         "NOR = { has_law_or_variant = law_type:law_protectionism has_law_or_variant = law_type:law_free_trade }"
     ),
+    # colonial step 2b: the Colonization group
+    "law_no_colonial_affairs": (
+        "has_law_or_variant = law_type:law_council_republic trigger_if = { limit = { c:RUS ?= this "
+        "has_law_or_variant = law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_internal_colonization": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 "
+        "has_journal_entry = je_tp_pool_develop_frontier }"
+    ),
+    "law_frontier_colonization": (
+        "NOR = { has_law_or_variant = law_type:law_colonial_exploitation has_law_or_variant = "
+        "law_type:law_colonial_resettlement } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_resettlement": (
+        "OR = { has_law_or_variant = law_type:law_colonial_exploitation navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_colonial_exploitation": (
+        "OR = { has_law_or_variant = law_type:law_colonial_resettlement navy_size >= 50 has_journal_entry = "
+        "je_taming_the_north } trigger_if = { limit = { c:RUS ?= this has_law_or_variant = "
+        "law_type:law_internal_colonization } has_journal_entry = je_social_revolution }"
+    ),
+    "law_neocolonialism": "has_ruling_interest_group = ig_industrialists",
 }
 
 # ---------------------------------------------------------------------------
@@ -2162,6 +2267,7 @@ AI_WILL_DO_MIRROR = {
 # losing every pledge to an update that renumbers nothing would go against that.
 COMPATIBLE_VERSIONS = {
     77877: 53,  # laws 54 to 56 (Free Trade, Protectionism, Mercantilism) appended on 2026-11-29; 1 to 53 unchanged
+    44548: 56,  # laws 57 to 62 (the Colonization group, LAW_GROUPS_AFTER_TRADE) appended on 2026-12-11; 1 to 56 unchanged
 }
 
 # ---------------------------------------------------------------------------
@@ -2382,8 +2488,9 @@ IDEOLOGY_BUSINESS = {
 class NameLoc:
     key: str        # the customizable localization's key
     kind: str       # "good", "law", "ig" (an interest group type, numbered by key from 1), "tech" (a
-                    # researchable technology, numbered by key from 1: Plan.research) or "movement" (a political
-                    # movement type, numbered by key from 1: Plan.movements)
+                    # researchable technology, numbered by key from 1: Plan.research), "movement" (a political
+                    # movement type, numbered by key from 1: Plan.movements) or "building" (a sector building type,
+                    # numbered by key from 1: Plan.buildings, te_pa_g_main's numbering)
     variable: str   # the variable holding the index
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
@@ -2452,6 +2559,9 @@ NAME_LOCS = (
     # F6 of the 2026-12-07 play-test feedback: the technology a firm's last research grant went to, from its row (its
     # laboratory's card, its page's research hover)
     NameLoc("te_pa_rs_last_tech_name", "tech", "te_pa_r_rs_last_tech"),
+    # Issue #2490: the firm's main building type and the good it makes, from its row (its page's Market Power section)
+    NameLoc("te_pa_row_main_name", "building", "te_pa_r_main"),
+    NameLoc("te_pa_row_main_good", "good", "te_pa_r_main_good"),
     # The law pledges' journal entries (the owner, 2026-12-11; te_pa_pledge_je_effects.txt): the law a firm's pledge
     # names, copied onto the country for the entry's slot (te_pa_pje_flaw_<N>), one key a slot
     *(NameLoc(f"te_pa_pje_law_{n}", "law", f"te_pa_pje_flaw_{n}", "country") for n in range(1, PLEDGE_JE_SLOTS + 1)),
@@ -2812,6 +2922,51 @@ PV_GRANTS: tuple = (
             names=("te_pa_pv_name_ufm_1", "te_pa_pv_name_ufm_2", "te_pa_pv_name_ufm_3"),
             why="Unfunded Mandates: national programs the region must pay for. Its income halved, and the country "
                 "gets half an institution level's bureaucracy back"),
+    # Phase 3's Criminal Network (plan docs/superpowers/plans/2026-12-11-pa-criminal-networks.md step 4a; the agreed
+    # design, spec Appendix B item 6): its privileges, informal toleration on its script container (te_crim_effects.txt
+    # § Step 4a). Each is covert for as long as it holds (te_crim_pv_covert_law): a roll at its turn, at a chance the
+    # Right to Information law sets, exposes it as a scandal (an Informant Network's lighter). A network has no interest
+    # group of its own, so revoking one costs no approval.
+    PvGrant("trc", "crim", "privilege", "te_pa_pv_trc", 2, upkeep=(("auth", 50),), revoke=(3, -30, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_trc_1", "te_pa_pv_name_trc_2", "te_pa_pv_name_trc_3"),
+            why="Informal Truce: the police look the other way. Heat's target -20 and the turf war in its states halved, "
+                "its Rackets' ceiling +10, so more tax lost"),
+    PvGrant("cor", "crim", "privilege", "te_pa_pv_cor", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_cor_1", "te_pa_pv_name_cor_2", "te_pa_pv_name_cor_3"),
+            why="Protected Smuggling Corridor: goods through embargoes and wars. Its Pipeline's ceiling +20"),
+    PvGrant("inf", "crim", "privilege", "te_pa_pv_inf", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_inf_1", "te_pa_pv_name_inf_2", "te_pa_pv_name_inf_3"),
+            why="Informant Network: its people inform on armed organizations, for leniency. Every organization's chance "
+                "of exposure +10, +20 with a Ministry of Intelligence; the network's Exposure -10; each organization "
+                "with an armed wing or a network Grievance +1 when made; its scandal half as long"),
+    PvGrant("mch", "crim", "privilege", "te_pa_pv_mch", 2, upkeep=(("auth", 25),), revoke=(3, -30, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_mch_1", "te_pa_pv_name_mch_2", "te_pa_pv_name_mch_3"),
+            why="Political Machine Deal: its fixers bring out the vote for the government. Legitimacy up to +10 by its "
+                "Connections, its Bought Officials' ceiling +15"),
+    PvGrant("vic", "crim", "privilege", "te_pa_pv_vic", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_vic_1", "te_pa_pv_name_vic_2", "te_pa_pv_name_vic_3"),
+            why="Tolerated Vice Districts: rackets taxed as semi-legal trade. Heat's target -10, the Rackets' tax loss "
+                "in its states halved, its income -20%"),
+    PvGrant("len", "crim", "privilege", "te_pa_pv_len", 1, upkeep=(("auth", "te_pa_pv_len_auth_value"),),
+            revoke=(2, -20, 0), pays_favor=True, covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_len_1", "te_pa_pv_name_len_2", "te_pa_pv_name_len_3"),
+            why="Leniency for Cooperation: plea deals. Heat's target -10, its Exposure +15, its Standing -3 a year; "
+                "half the upkeep under Rehabilitation or Restorative Justice"),
+    PvGrant("mus", "crim", "privilege", "te_pa_pv_mus", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_mus_1", "te_pa_pv_name_mus_2", "te_pa_pv_name_mus_3"),
+            why="Hired Muscle: the state hires its toughs to break strikes. The Trade Unions' clout -10%, Heat's "
+                "target +10, its income +10%; only from the Organized stage"),
+    PvGrant("dna", "crim", "privilege", "te_pa_pv_dna", 1, upkeep=(("auth", 25),), revoke=(2, -20, 0), pays_favor=True,
+            covert_law="te_crim_pv_covert_law",
+            names=("te_pa_pv_name_dna_1", "te_pa_pv_name_dna_2", "te_pa_pv_name_dna_3"),
+            why="Deniable Asset: its smugglers run errands abroad for the intelligence service. Connections +3 a year, "
+                "its Exposure -5; only under the Ministry of Intelligence, and it lapses when the Ministry goes"),
 )
 # The grant picker (docs/superpowers/specs/2026-12-08-pa-grant-picker-design.md): how each grant shows on the actor's
 # page, one row a grant in PV_GRANTS' order (test_pa_privileges.py's PickerTableTest). gen_private_actors.py writes from
@@ -3048,6 +3203,39 @@ PV_PICKER: tuple = (
            (("imp", "te_rb_lb_ufm_imp_sgui", "te_rb_lb_ufm_imp_btn", "te_rb_lb_ufm_imp_btn_tt"),
             ("lift", "te_rb_lb_ufm_lift_sgui", "te_rb_lb_ufm_lift_btn", "te_rb_lb_ufm_lift_btn_tt")),
            year_rows=(("income", True),), imp_appr=False),
+    # a Criminal Network's privileges (Phase 3, step 4a)
+    PvPick("trc", _ICONS + "private_actors_icons/pv_trc.dds",
+           (("grant", "te_crim_pv_trc_grant_sgui", "te_crim_pv_trc_grant_btn", "te_crim_pv_trc_grant_btn_tt"),
+            ("revoke", "te_crim_pv_trc_revoke_sgui", "te_crim_pv_trc_revoke_btn", "te_crim_pv_trc_revoke_btn_tt")),
+           year_rows=(("heat", True), ("turf", True), ("ceil", False))),
+    PvPick("cor", _ICONS + "private_actors_icons/pv_cor.dds",
+           (("grant", "te_crim_pv_cor_grant_sgui", "te_crim_pv_cor_grant_btn", "te_crim_pv_cor_grant_btn_tt"),
+            ("revoke", "te_crim_pv_cor_revoke_sgui", "te_crim_pv_cor_revoke_btn", "te_crim_pv_cor_revoke_btn_tt")),
+           year_rows=(("ceil", False),)),
+    PvPick("inf", _ICONS + "private_actors_icons/pv_inf.dds",
+           (("grant", "te_crim_pv_inf_grant_sgui", "te_crim_pv_inf_grant_btn", "te_crim_pv_inf_grant_btn_tt"),
+            ("revoke", "te_crim_pv_inf_revoke_sgui", "te_crim_pv_inf_revoke_btn", "te_crim_pv_inf_revoke_btn_tt")),
+           now_rows=(("griev", True),), year_rows=(("orgs", True), ("ex", False))),
+    PvPick("mch", _ICONS + "private_actors_icons/pv_mch.dds",
+           (("grant", "te_crim_pv_mch_grant_sgui", "te_crim_pv_mch_grant_btn", "te_crim_pv_mch_grant_btn_tt"),
+            ("revoke", "te_crim_pv_mch_revoke_sgui", "te_crim_pv_mch_revoke_btn", "te_crim_pv_mch_revoke_btn_tt")),
+           year_rows=(("legit", True), ("ceil", False))),
+    PvPick("vic", _ICONS + "private_actors_icons/pv_vic.dds",
+           (("grant", "te_crim_pv_vic_grant_sgui", "te_crim_pv_vic_grant_btn", "te_crim_pv_vic_grant_btn_tt"),
+            ("revoke", "te_crim_pv_vic_revoke_sgui", "te_crim_pv_vic_revoke_btn", "te_crim_pv_vic_revoke_btn_tt")),
+           year_rows=(("heat", False), ("tax", True), ("income", False))),
+    PvPick("len", _ICONS + "private_actors_icons/pv_len.dds",
+           (("grant", "te_crim_pv_len_grant_sgui", "te_crim_pv_len_grant_btn", "te_crim_pv_len_grant_btn_tt"),
+            ("revoke", "te_crim_pv_len_revoke_sgui", "te_crim_pv_len_revoke_btn", "te_crim_pv_len_revoke_btn_tt")),
+           year_rows=(("heat", False), ("ex", False), ("stand", False))),
+    PvPick("mus", _ICONS + "private_actors_icons/pv_mus.dds",
+           (("grant", "te_crim_pv_mus_grant_sgui", "te_crim_pv_mus_grant_btn", "te_crim_pv_mus_grant_btn_tt"),
+            ("revoke", "te_crim_pv_mus_revoke_sgui", "te_crim_pv_mus_revoke_btn", "te_crim_pv_mus_revoke_btn_tt")),
+           year_rows=(("unions", True), ("heat", False), ("income", False))),
+    PvPick("dna", _ICONS + "private_actors_icons/pv_dna.dds",
+           (("grant", "te_crim_pv_dna_grant_sgui", "te_crim_pv_dna_grant_btn", "te_crim_pv_dna_grant_btn_tt"),
+            ("revoke", "te_crim_pv_dna_revoke_sgui", "te_crim_pv_dna_revoke_btn", "te_crim_pv_dna_revoke_btn_tt")),
+           year_rows=(("conn", False), ("ex", False))),
 )
 
 # The upkeep axes and their country modifiers (§ 5.1): one untimed modifier each, its multiplier the country's sum.
@@ -3071,6 +3259,9 @@ PV_AXES: tuple = ("auth", "bur", "exp", "legit")
 #   ("org", <movement type>, w)         an organization of that political movement type
 #   ("archetype", <ORG_ARCHETYPE_N key>, w)  every organization of that archetype
 #   ("ca", <te_pa_ca_type number>, w)   a container actor of that type (2: a regional bloc)
+#   ("flag", <PS_FLAGS key>, w)         an actor a standing reading marks (PS_FLAGS: its kind, its test, its label),
+#                                       for a side that is not a fixed kind (the colonial hooks: a firm based in a
+#                                       colony, an independence organization, both read off te_pa_ce_side)
 # A new system adds rows, not code: gen_private_actors writes the stance values, the yearly totals, the row's fields,
 # the page's hover lines and the system-side tooltip line (te_pa_gen_ps_sys_<id>, which the policy's own tooltip
 # splices in as $te_pa_gen_ps_sys_<id>$; test_pa_policy_stances.py checks each row has its splice).
@@ -3097,7 +3288,14 @@ class PolicyStance:
     why: str         # what the signs rest on
     # loc keys that splice in $te_pa_gen_ps_sys_<id>$, the system side's line (the policy's adopt and repeal hovers)
     splices: tuple
+    # A policy that runs at a level, not on or off: a script value of the country, 0 to 1, that the stance is
+    # multiplied by while in force (the colonial programmes: their level / 3). Empty: the whole stance.
+    scale: str = ""
 
+
+# The colonial hooks (the scoping doc's colonial points 1, 2 and 5; the owner's go-ahead, 2026-12-11): an organization
+# whose type's ideologies or leaders approve one of these laws is the imperial side (te_pa_gen_org_imperial)
+CE_IMPERIAL_LAWS: tuple = ("law_colonial_exploitation", "law_colonial_resettlement")
 
 _ENV = "movement_environmental"
 # Who a term names, in the system side's line (te_pa_gen_ps_sys_<id>): a firm feature's and an archetype's and a
@@ -3106,6 +3304,21 @@ PS_FIRM_LABELS = {"fossil": "fossil-fuel firms"}
 PS_ARCHETYPE_LABELS = {"union": "unions", "vanguard": "vanguards", "national": "national organizations",
                        "reform": "reform leagues"}
 PS_CA_LABELS = {2: "regional blocs", 3: "criminal networks"}
+# The "flag" terms: (the actor kind the test runs in, the actor-scope test, the plural the system side's line names).
+# Each reads a field the actor's quarter writes, so the stance holds wherever it is read (the turn, the row's sync, the
+# AI's sum) without a saved scope. The colonial hooks' (the scoping doc's colonial points 2 and 3, step 2): the side
+# te_pa_ce_firm_add / te_pa_ce_org_add wrote (1 an independence organization, 3 a colonial firm), and for the
+# Garrison's mixed stance whether an Underground or Armed independence organization stands in the firm's country
+# (te_pa_ce_ind_hid_n, the country's count at its last quarter).
+_CE_THREAT = "owner ?= { has_variable = te_pa_ce_ind_hid_n var:te_pa_ce_ind_hid_n > 0 }"
+PS_FLAGS = {
+    "independence": ("org", "var:te_pa_ce_side ?= 1", "independence organizations"),
+    "colonial_firm": ("firm", "var:te_pa_ce_side ?= 3", "colonial firms"),
+    "colonial_firm_threatened": ("firm", f"var:te_pa_ce_side ?= 3 {_CE_THREAT}",
+                                 "colonial firms while an independence organization is Underground or Armed"),
+    "colonial_firm_safe": ("firm", f"var:te_pa_ce_side ?= 3 NOT = {{ {_CE_THREAT} }}",
+                           "colonial firms while no independence organization is Underground or Armed"),
+}
 POLICY_STANCES: tuple = (
     PolicyStance("carbon_tax", "global_warming", "gw_policy_carbon_tax_active = yes", "GW_CARBON_TAX_ROW",
                  (("org", _ENV, 2), ("firm", "fossil", -2)),
@@ -3153,4 +3366,26 @@ POLICY_STANCES: tuple = (
                  "GW_AEROSOL_INJECTION_ROW", (("org", _ENV, -2),),
                  "Geoengineering that masks warming while emissions go on: the movement calls it a license to pollute.",
                  splices=("GW_AEROSOL_INJECTION_DESC", "GW_REMOVE_AEROSOL_INJECTION_DESC")),
+    # The colonial programmes (the scoping doc's colonial points 2 and 3, the owner's go-ahead 2026-12-11), each at
+    # its level / 3 (colonial_<p>_strength): standing policy toward the actors with a stake in the colonies. The
+    # programmes' other two hooks are not stances: the Garrison's Exposure (te_pa_osa_expose_garrison_term) and the
+    # Investment's faster Grievance fade (te_pa_ce_turn), both on independence organizations.
+    PolicyStance("colonial_investment", "colonial_empire", "te_pa_ce_invest_on = yes", "je_colonial_empire_row_invest",
+                 (("flag", "colonial_firm", 2),),
+                 "Public money for roads, ports and offices in the colonies: contracts and a richer market for the "
+                 "firms based there.",
+                 splices=("je_colonial_empire_tt_invest",), scale="colonial_invest_strength"),
+    PolicyStance("colonial_assimilation", "colonial_empire", "te_pa_ce_assim_on = yes",
+                 "je_colonial_empire_row_assimilation", (("flag", "independence", -2),),
+                 "Schools, language and offices made the metropole's: an attack on the people an independence "
+                 "organization speaks for. The firms are neutral.",
+                 splices=("je_colonial_empire_tt_assimilation",), scale="colonial_assim_strength"),
+    PolicyStance("colonial_garrison", "colonial_empire", "te_pa_ce_garrison_on = yes", "je_colonial_empire_row_garrison",
+                 (("flag", "colonial_firm_threatened", 1), ("flag", "colonial_firm_safe", -1),
+                  ("flag", "independence", -1)),
+                 "Troops in the colonies: protection the colonial firms want while an independence organization has "
+                 "gone underground or armed, and martial law, levies and infamy they would rather do without when "
+                 "none has. An independence organization resents the occupation (the owner, 2026-12-11), beside the "
+                 "Exposure it adds.",
+                 splices=("je_colonial_empire_tt_garrison",), scale="colonial_garrison_strength"),
 )

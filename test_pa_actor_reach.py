@@ -281,19 +281,33 @@ _CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind sco
                 "700, its 701, its posture's 14 to 16) the guard is false and none of the organization's fields is read. "
                 "The reach does not read a variable guard on another scope.")
 CA_ALLOW = {
+    # Phase 3 step 3b: a network's Skim Firms walks its country's companies by design (te_crim_skim), each firm
+    # filtered on its own record (te_pa_init, te_pa_hq_state), never compared with the network
+    ("walker", "te_crim_skim", "every_company"):
+        "Skim Firms takes from the firms headquartered in the network's states: the walk is its country's companies, "
+        "each read on its own fields; the network is reached only as scope:te_crim_skimmer to credit the sum.",
     # Phase 3's Criminal Networks (te_crim_effects.txt): three of the network's own fields, written by its country's
     # store (te_crim_store, at country scope inside the network's scope) and read guarded on the chassis's paths
-    ("databound", "te_pa_ledger_add", "var:te_crim_kind"):
+    # Phase 3 step 4a: Leniency for Cooperation's upkeep halves under a reforming criminal-justice law, read on the
+    # actor's country (parent ?=, the container's country, as every container grant's upkeep is)
+    ("direct", "te_pa_pv_len_auth_value", "engine:has_law"):
+        "Read inside parent ?= { }, the container's country, whose laws are the ones that halve the upkeep; on a firm "
+        "or movement that has no Leniency the grant's upkeep is never summed.",
+    ("databound", "te_pa_ledger_actor_fields", "var:te_crim_kind"):
         "Copied onto a ledger line (te_pa_l_crim_kind) only behind scope:te_pa_l_actor = { has_variable = "
         "te_crim_kind }: a network's kind, written by its country's te_crim_kind_check before its first line (860); on "
         "any other container the guard is false.",
     ("databound", "te_crim_income_year", "var:te_crim_opp_n"):
         "Read behind has_variable = te_crim_opp_n, written by its country's te_crim_store each refresh; at the making "
         "(te_pa_ca_make's starting Funds, before the store) it is unset and the income reads 0.",
+    ("databound", "te_crim_v_enf", "var:te_crim_enf_n"):
+        "Step 2's aim and ceilings read the network's Enforcement through te_crim_v_enf, which reads it behind "
+        "has_variable (0 while unset); its country's te_crim_store writes it each refresh, before the network's first "
+        "turn or quarter.",
     ("databound", "te_pa_ca_seat", "var:te_crim_seat"):
         "Read only for type 3 and behind var:te_crim_seat ?= { has_variable = te_crim_in }, written by its country's "
         "te_crim_seat_check; at the making it is unset and the seat falls back to the capital until the store.",
-    ("databound", "te_pa_ledger_add", "var:te_pa_org_name"): _CA_ORG_LINE,
+    ("databound", "te_pa_ledger_actor_fields", "var:te_pa_org_name"): _CA_ORG_LINE,
     ("databound", "te_pa_org_ledger_fields", "var:te_pa_org_wing"): _CA_ORG_LINE,
     ("direct", "te_pa_org_ledger_fields", "link:culture"): _CA_ORG_LINE,
     ("direct", "te_pa_org_ledger_fields", "link:religion"): _CA_ORG_LINE,
@@ -322,6 +336,8 @@ CA_ALLOW = {
 # ("text", "text set", loc key) -> why its wording may stand where a container actor's is read. The keys its path writes
 # (700, 701, the posture's 14 to 16 and their labels) say nothing of firms.
 CA_TEXT_ALLOW: dict = {
+    ("text", "text set", "te_pa_ledger_verb_880"):
+        "a Criminal Network's Skim Firms (step 3b) names the firms it skims, which are what the line is about",
     ("text", "text set", "te_pa_ca_count_tt"):
         "the Other Actors header's hover (te_pa_ca_roster_panel, te_pa_ca_actor_list) says what they are by what they "
         "are not: private actors that are neither firms nor political movements",
@@ -358,6 +374,8 @@ REF_KINDS = {
     # Phase 2's Regional Blocs (slice c2): the bloc a state action acts on, and the bloc an Interstate Compact compares
     # with its country's others (te_rb_effects.txt)
     ("scope", "te_rb_act"): "container",
+    # the network that skims (te_crim_skim, step 3b)
+    ("scope", "te_crim_skimmer"): "container",
     ("scope", "te_rb_cmp_me"): "container",
     # slice c3c: an Entitled bloc's demand, the bloc saved and held on its country for te_pa.6
     ("scope", "te_rb_ent_bloc"): "container",
@@ -573,7 +591,10 @@ TEXT_ALLOW: dict = {
 #   own        in a module that is the firm's own (the trust, technology, the workforce, relief, abroad, rivals, the
 #              generated law tooltip): stays a company walk
 #   org        an organization's own verb walks the firms it presses (organizations A2a): no movement sibling
+#   brief      the Year in Brief's list of this year's authors (te_pa_br_who), every kind of actor on it: no sibling
 WALKS = {
+    "te_pa_brief_roll_one": {"any_in_list:te_pa_br_who": ["brief"], "ordered_in_list:te_pa_br_who": ["brief"],
+                             "every_in_list:te_pa_br_who": ["brief"]},
     # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root
     # in MA_ROOTS, test_each_s2_walk_has_its_movement_sibling). te_pa_monthly's first walk, the record walk, gets S4's
     # attach walk beside it rather than a sibling; its second, the turn's countdown, has S2's.
@@ -730,7 +751,7 @@ WALKS = {
     "te_pa_ch_fv_paying_value": {"every_company": ["own"]},
     "te_pa_ch_fv_unpaid_value": {"every_company": ["own"]},
     "te_pa_ch_keep_all": {"any_company": ["own"], "every_company": ["own"]},
-    "te_pa_ch_monthly": {"any_company": ["own", "own"], "every_company": ["own"]},
+    "te_pa_ch_monthly": {"any_company": ["own", "own"], "every_company": ["own", "own"]},  # #2490: the charter type found
     "te_pa_ch_sc_clean": {"any_company": ["own"]},
     "te_pa_cn_host_presses": {"any_company": ["own"]},
     "te_pa_do_hire_away": {"ordered_company": ["own"]},

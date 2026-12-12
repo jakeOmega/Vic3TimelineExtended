@@ -25,7 +25,10 @@
 # the Spacers' people and share (2026-11-24, journal_map_classes.py); 90 nuclear reach (the viewer's, by the leg that
 # carries its weapons; 2026-11-26); 91 grid flows (what each power grid station sends or receives; 2026-11-27); 92
 # concessions (Private Actors' concessions abroad, for the viewer, and its firms' holdings at home; 2026-11-28); 93
-# one firm's holdings (the firm chosen on its page in the Private Actors window; 2026-12-07); 0 none. 6
+# one firm's holdings (the firm chosen on its page in the Private Actors window; 2026-12-07); 94 regional blocs
+# (2026-12-10); the climate maps (2026-12-11): 95 building harshness, 96 farming harshness, 97 extreme heat, 98 farming
+# change and 99 comfort change since 1836; 100 regional diversity, 101 cultural distance, 102 organizations' locals,
+# 103 bloc status (2026-12-11); 104 illicit activity (criminal networks, 2026-12-11); 0 none. 6
 # was the scope probe until the fourth session. A global variable (te_jmap_set_selector), since a state's map_color reaches neither the
 # entry nor a country (the scope probe painted blue, 2026-11-05): one player's pick is every player's in multiplayer.
 # Root-free, so the Map Room's state roots and the pick buttons' country roots read the same number.
@@ -743,6 +746,320 @@ te_jmap_unacc_share = {
 }
 
 # ---------------------------------------------------------------------------
+# The climate maps (2026-12-11): Harshness, Extreme Heat and what the climate's change since 1836 has done
+# ---------------------------------------------------------------------------
+# 95 Building Harshness, 96 Farming Harshness and 97 Extreme Heat read the variables Local Climate's refresh stores
+# (te_climate_works_applied, te_climate_farm_applied, te_climate_stress_applied; local_climate_effects.txt), as the
+# state tile does. 98 Farming Change and 99 Comfort Change read the two the same refresh stores beside them.
+
+# Farming Change (98): what the climate's change since 1836 does to the state's farm output, percent, a cost above 0 and
+# a gain below: the state's own part (te_climate_farm_change: frost now against 1836's, plus the heat warming added) and
+# its owner's Climate Dislocation (gw_disp_dislocation_farms_pct, -15% farms a degree of gap), which every state of a
+# country shares. 0 for a state the refresh hasn't reached.
+te_jmap_farm_change = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_farm_change }
+		value = var:te_climate_farm_change
+		if = {
+			limit = { exists = owner }
+			add = owner.gw_disp_dislocation_farms_pct
+		}
+	}
+}
+# The hover's two parts, signed as the total's effect is (negative a cost): its owner's Dislocation, and the state's own.
+te_jmap_farm_change_dislocation = {
+	value = 0
+	if = {
+		limit = { exists = owner }
+		value = owner.gw_disp_dislocation_farms_pct
+		multiply = -1
+	}
+}
+te_jmap_farm_change_local = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_farm_change }
+		value = var:te_climate_farm_change
+		multiply = -1
+	}
+}
+# Comfort Change (99): Local Climate's comfort penalty before any relief now, less 1836's, percent of migration
+# attraction: a cost above 0, a gain below (te_climate_comfort_change).
+te_jmap_comfort_change = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_comfort_change }
+		value = var:te_climate_comfort_change
+	}
+}
+# The hovers' signed forms, as te_climate_effect_now is signed (negative a cost): what the change does to migration
+# attraction and to farm output.
+te_jmap_comfort_change_effect = {
+	value = te_jmap_comfort_change
+	multiply = -1
+}
+te_jmap_farm_change_effect = {
+	value = te_jmap_farm_change
+	multiply = -1
+}
+# Comfort Change's hover: 1836's comfort, signed as the effect (te_climate_comfort_1836, stored once by the refresh).
+te_jmap_comfort_1836_effect = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_comfort_1836 }
+		value = var:te_climate_comfort_1836
+		multiply = -1
+	}
+}
+# Extreme Heat's hover: the farm output its points cut, percent.
+te_jmap_heat_farm = {
+	value = 0
+	if = {
+		limit = { has_variable = te_climate_stress_applied }
+		value = var:te_climate_stress_applied
+		multiply = te_climate_stress_farm_per_point
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Regional Diversity (100), Cultural Distance (101), Organizations' Locals (102) and Bloc Status (103), 2026-12-11
+# ---------------------------------------------------------------------------
+# Regional Diversity: the state's divergence from its country's profile, 0 to 1.5 (te_rb_dv, stored yearly by the
+# Regional Blocs refresh, te_rb_effects.txt), and its largest term's family (te_rb_dv_ax: 1 farming, 2 industry,
+# 3 towns, 4 slaves, each signed by whether the state has more or less than the nation; 5 culture, 6 faith), 0 where
+# none is stored.
+te_jmap_div_axis = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_dv_ax }
+		value = var:te_rb_dv_ax
+		if = {
+			limit = { var:te_rb_dv_ax < 0 }
+			multiply = -1
+		}
+	}
+}
+te_jmap_div_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_dv }
+		value = var:te_rb_dv
+	}
+}
+# The hover's figure on the panel's scale: the national figure is the weighted mean of these x 100.
+te_jmap_div_points = {
+	value = te_jmap_div_value
+	multiply = 100
+}
+# The outlier drag the state carries for it (te_rb_outlier's multiplier), 0 where it carries none.
+te_jmap_div_drag = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_out_m }
+		value = var:te_rb_out_m
+	}
+}
+
+# Cultural Distance: the state's people of no primary culture, each weighted by how distinct their culture is from the
+# primary ones (0 to 1: heritage, language and religion, Cultural Friction's distance), over its people, at the yearly
+# walk; 0 to 1, 0 for a state the walk hasn't read. Friction's own values (te_fric_values.txt), since nothing outside
+# its files reads a te_fr_ variable.
+te_jmap_fric_share = {
+	value = te_fric_state_share
+}
+# The hover's figures: the share as a percentage, and the newcomers' mean acceptance, 0 to 100.
+te_jmap_fric_pct = {
+	value = te_fric_state_share
+	multiply = 100
+}
+te_jmap_fric_acc = {
+	value = te_fric_state_acc
+}
+
+# Organizations' Locals: the strongest local of the Union here (movement_labor's, the Union's one type), and of the
+# Reform leagues (every other type private_actors_config.LC_ARCHETYPES hosts; test_journal_map_modes.py holds the list to
+# te_pa_gen_lc_held_by), 0 to 100, where the local stands in its holder's own state (te_pa_lc_at_home); and the number of
+# Reform leagues' locals. Locals are never secret (te_pa_st_hidden_lc).
+te_jmap_lc_union_str = {
+	value = 0
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_labor } }
+		value = var:te_pa_st_lc_movement_labor_str
+	}
+}
+te_jmap_lc_reform_str = {
+	value = 0
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_anti_slavery } }
+		min = var:te_pa_st_lc_movement_anti_slavery_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_royalist_constitutional } }
+		min = var:te_pa_st_lc_movement_royalist_constitutional_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_liberal } }
+		min = var:te_pa_st_lc_movement_liberal_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_radical } }
+		min = var:te_pa_st_lc_movement_radical_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_positivist } }
+		min = var:te_pa_st_lc_movement_positivist_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_utilitarian } }
+		min = var:te_pa_st_lc_movement_utilitarian_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_land_reform } }
+		min = var:te_pa_st_lc_movement_land_reform_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_feminist } }
+		min = var:te_pa_st_lc_movement_feminist_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_modernizer } }
+		min = var:te_pa_st_lc_movement_modernizer_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_corporatist } }
+		min = var:te_pa_st_lc_movement_corporatist_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_environmental } }
+		min = var:te_pa_st_lc_movement_environmental_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_civil_rights } }
+		min = var:te_pa_st_lc_movement_civil_rights_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_anti_war } }
+		min = var:te_pa_st_lc_movement_anti_war_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_transhumanist } }
+		min = var:te_pa_st_lc_movement_transhumanist_str
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_technocratic } }
+		min = var:te_pa_st_lc_movement_technocratic_str
+	}
+}
+te_jmap_lc_reform_n = {
+	value = 0
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_anti_slavery } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_royalist_constitutional } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_liberal } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_radical } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_positivist } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_utilitarian } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_land_reform } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_feminist } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_modernizer } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_corporatist } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_environmental } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_civil_rights } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_anti_war } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_transhumanist } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_technocratic } }
+		add = 1
+	}
+}
+# The paint's lead: 1 the Union, 2 a Reform league (the stronger of the two kinds), 0 none; and the stripe, the other kind
+# where the state holds both.
+te_jmap_lc_lead = {
+	value = 0
+	if = {
+		limit = { te_jmap_lc_union_str > 0 }
+		value = 1
+	}
+	if = {
+		limit = {
+			te_jmap_lc_reform_str > 0
+			te_jmap_lc_reform_str > te_jmap_lc_union_str
+		}
+		value = 2
+	}
+}
+te_jmap_lc_strength = {
+	value = te_jmap_lc_union_str
+	min = te_jmap_lc_reform_str
+}
+
+# Bloc Status: what the state's bloc membership puts on it, each a mark te_rb_state_pulse sets monthly: 1 Non-Compliance
+# (te_rb_mr), 2 a Revenue Clawback (te_rb_rcl), 3 a fiscal compact (te_rb_fc), 4 Fiscal Autonomy (te_rb_fis), 5 a
+# Special Economic Zone (te_rb_sez), 6 a member with none of these (te_rb_slot); 0 in no bloc. The lead is the first in
+# that order, the stripe the second.
+te_jmap_rbs_lead = {
+	value = 0
+	if = {
+		limit = { has_variable = te_rb_slot }
+		if = { limit = { var:te_rb_slot > 0 } value = 6 }
+	}
+	if = { limit = { var:te_rb_sez ?= 1 } value = 5 }
+	if = { limit = { var:te_rb_fis ?= 1 } value = 4 }
+	if = { limit = { var:te_rb_fc ?= 1 } value = 3 }
+	if = { limit = { var:te_rb_rcl ?= 1 } value = 2 }
+	if = { limit = { var:te_rb_mr ?= 1 } value = 1 }
+}
+te_jmap_rbs_second = {
+	value = 0
+	if = { limit = { var:te_rb_sez ?= 1 te_jmap_rbs_lead < 5 } value = 5 }
+	if = { limit = { var:te_rb_fis ?= 1 te_jmap_rbs_lead < 4 } value = 4 }
+	if = { limit = { var:te_rb_fc ?= 1 te_jmap_rbs_lead < 3 } value = 3 }
+	if = { limit = { var:te_rb_rcl ?= 1 te_jmap_rbs_lead < 2 } value = 2 }
+}
+
+# ---------------------------------------------------------------------------
 # Hover figures (map_tooltip's loc, state scope)
 # ---------------------------------------------------------------------------
 # Base Comfort's figure as what it does to migration attraction, signed as te_climate_effect_now is (negative a cost,
@@ -753,5 +1070,47 @@ te_jmap_comfort_base_effect = {
 		limit = { has_variable = te_climate_base_penalty }
 		value = var:te_climate_base_penalty
 		multiply = -1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Illicit Activity (104), 2026-12-11, Private Actors Phase 3 step 3c: the criminal networks
+# ---------------------------------------------------------------------------
+# Each reads only the marks te_crim_state_pulse puts on a state its owner's network works, monthly (te_crim_effects.txt):
+# te_crim_rk_m its rackets' strength over 100, te_crim_tf_m its turf war's, te_crim_pl_m its smuggling's, te_crim_seat_m
+# its seat, te_crim_loc_m a task force has it located. Its rackets in points, 0 to 100 (the paint's paleness and the
+# hover), 0 where no network works it.
+te_jmap_crim_rackets = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_rk_m }
+		value = var:te_crim_rk_m
+		multiply = 100
+	}
+}
+# The hover's other figures, as percents of the modifiers they scale: tax capacity -10%, turmoil's effects +25% and the
+# import tariff -15% at full strength (te_crim_racket, te_crim_turf, te_crim_smuggling)
+te_jmap_crim_tax_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_rk_m }
+		value = var:te_crim_rk_m
+		multiply = 10
+	}
+}
+te_jmap_crim_turf_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_tf_m }
+		value = var:te_crim_tf_m
+		multiply = 25
+	}
+}
+te_jmap_crim_smuggling_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_crim_pl_m }
+		value = var:te_crim_pl_m
+		multiply = 15
 	}
 }

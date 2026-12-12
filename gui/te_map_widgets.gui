@@ -94,7 +94,26 @@ types te_map_widgets
 			tooltip = "te_jmap_gw_button_tt"
 			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
 			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
-			onclick = "[GetScriptedGui('te_jmap_pick_emissions_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_extreme_heat_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+
+	### The state panel's Local Climate tile (te_state_panel_widgets.gui): Farming Harshness, the climate's cost to a
+	### state's farms, in the Map Room's Climate group (2026-12-11). Every country holds the Map Room, so no gate; it
+	### sits in the tile's top right corner, level with its caption, rather than a header's.
+	type te_jmap_climate_map_button = widget {
+		size = { 29 29 }
+		parentanchor = top|right
+		position = { -8 8 }
+		visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+		te_map_button = {
+			datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+			tooltip = "te_jmap_climate_button_tt"
+			onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+			onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			onclick = "[GetScriptedGui('te_jmap_pick_farming_harshness_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 			onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
 		}
 	}
@@ -282,6 +301,29 @@ types te_map_widgets
 				onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
 				onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				onclick = "[GetScriptedGui('te_jmap_pick_regional_blocs_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+				onclick = "[GetVariableSystem.Clear('te_popup')]"
+			}
+		}
+	}
+
+	### A Criminal Network's page head (te_pa_ca_page_header, gui/te_pa_ca.gui; step 3c): opens the Map Room on the
+	### Illicit Activity map, as te_jmap_rb_map_button opens a bloc's. Shown only on a network's page (its row's type 3).
+	type te_jmap_crim_map_button = widget {
+		size = { 29 29 }
+		parentanchor = right|vcenter
+		using = te_own_country_only
+
+		widget = {
+			size = { 29 29 }
+			visible = "[Not( GetMetaPlayer.IsObserver )]"
+
+			te_map_button = {
+				datacontext = "[GetPlayerJournalEntry('je_te_map_room')]"
+				tooltip = "te_jmap_crim_button_tt"
+				onclick = "[GetVariableSystem.Clear('te_je_see_through')]"
+				onclick = "[GetScriptedGui('te_jmap_note_viewer_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onclick = "[GetScriptedGui('te_jmap_pick_illicit_activity_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				onclick = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
 				onclick = "[GetVariableSystem.Clear('te_popup')]"
 			}

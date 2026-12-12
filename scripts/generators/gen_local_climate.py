@@ -31,6 +31,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 CSV = os.path.join(REPO, "scripts", "generators", "data", "local_climate.csv")
 OUT = os.path.join(REPO, "common", "script_values", "local_climate_generated.txt")
 STATE_REGIONS = os.path.join(REPO, "map_data", "state_regions")
+
+sys.path.insert(0, os.path.join(REPO, "scripts", "analysis"))
+import local_climate_calibration as calibration  # noqa: E402  (the comfort model, for 1836's comfort)
 SEAS = "99_seas.txt"
 
 FIELDS = ("state ref_place summer_mean_c summer_humidity winter_mean_c aridity malaria latitude hot_day_c heat_index "
@@ -262,6 +265,19 @@ def render(rows):
             lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ state_region = s:{r.state} }} "
                          f"value = {value} }}")
         lines.append("}")
+    # The Map Room's Comfort Change (2026-12-11): each region's comfort penalty before any relief at a felt anomaly of 0,
+    # 1836's, from the calibration model, which test_local_climate_comfort.py holds to local_climate_values.txt. The
+    # refresh reads it once a state and stores it (te_climate_comfort_1836), since it never changes.
+    c = calibration.load_constants()
+    no_relief = {kind: [] for kind in set(calibration.TERM_RELIEF.values())}
+    lines += ["", "# State scope: Local Climate's comfort penalty before any relief at a felt anomaly of 0 (1836), percent "
+              "of migration", "# attraction, from scripts/analysis/local_climate_calibration.py's terms(); 0 for a "
+              "region with no row.", "te_climate_comfort_raw_1836 = {", "\tvalue = 0"]
+    for i, r in enumerate(rows):
+        penalty = round(calibration.terms(r, 1, c, no_relief, warming=0.0)["penalty"], 3)
+        lines.append(f"\t{'if' if i == 0 else 'else_if'} = {{ limit = {{ state_region = s:{r.state} }} "
+                     f"value = {penalty:g} }}")
+    lines.append("}")
     return "\n".join(lines) + "\n"
 
 

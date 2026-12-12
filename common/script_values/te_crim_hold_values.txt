@@ -1,0 +1,405 @@
+﻿# Private Actors Phase 3, step 2: a Criminal Network's holdings, stage, Heat and aim (plan docs/superpowers/plans/
+# 2026-12-11-pa-criminal-networks.md step 2; spec docs/superpowers/specs/2026-12-09-pa-subnational-criminal-
+# corruption-design.md § 4.2 and Appendix B; docs/systems/mod_systems/private_actors.md § Criminal Networks). The
+# effects are te_crim_effects.txt's (§ Step 2).
+#
+# Container actor scope, the network, unless said: its country is parent. Every reading is 0 while unset.
+
+# ---------------------------------------------------------------------------
+# Weights
+# ---------------------------------------------------------------------------
+
+# A holding whose ceiling is above 0 is held at this at least (Rackets alone: the network's floored holding), and an
+# unpaid holding loses this a year.
+te_crim_h_floor = 5
+# the point the other holdings are held at while open, since the strength module's buying starts from a held point
+te_crim_h_seed = 1
+te_crim_h_decay_year = 5
+# Each ceiling's base (the Enforcers' only at the Armed stage)
+te_crim_h_base_crk = 35
+te_crim_h_base_cpl = 15
+te_crim_h_base_cen = 50
+te_crim_h_base_cbo = 20
+# What a point of Opportunity adds to the Rackets' ceiling, and of the trade, ban, convention and coast terms to the
+# Pipeline's; what a point of Enforcement takes off each
+te_crim_h_opp_crk = 0.4
+te_crim_h_opp_cpl = 0.6
+te_crim_h_enf = 0.3
+# Bought Officials: the Policing law's room for them (Local Police, Private Policing, No Police), and what a point of
+# the courts' and internal security's Enforcement takes off
+te_crim_h_law_local = 15
+te_crim_h_law_private = 10
+te_crim_h_law_none = 5
+te_crim_h_courts = 1
+
+# The stage ladder (capacity 0-100): Organized from cap_org, Armed from cap_arm with Heat at heat_arm; falls below the
+# lower marks
+te_crim_cap_org = 30
+te_crim_cap_org_off = 20
+te_crim_cap_arm = 45
+te_crim_cap_arm_off = 35
+te_crim_heat_arm = 35
+te_crim_heat_arm_off = 20
+# Capacity: the mean of its Rackets, Pipeline and Bought Officials, and its Standing
+te_crim_cap_w_hold = 0.7
+te_crim_cap_w_stand = 0.3
+
+# Heat's target: Enforcers' share, Militarized Police, a punishing justice law, turf war under low Standing, the Armed
+# stage; Lay Low halves it. Heat moves heat_step of the way to it a year.
+te_crim_ht_w_cen = 0.4
+te_crim_ht_police = 15
+te_crim_ht_justice = 5
+te_crim_ht_stand_line = 30
+te_crim_ht_w_turf = 0.5
+te_crim_ht_armed = 10
+te_crim_ht_lay_low = 0.5
+te_crim_heat_step = 0.34
+
+# The aims: the held aim's bonus; Lay Low's score is Heat above heat_low_from, times heat_low_w
+te_crim_aim_held = 10
+te_crim_heat_low_from = 30
+te_crim_heat_low_w = 1.5
+
+# Income: the year's base times (inc_base + (Rackets + Pipeline) / inc_div)
+te_crim_inc_base = 0.75
+te_crim_inc_div = 200
+
+# The modifiers' units (te_crim_racket, te_crim_turf, te_crim_smuggling, te_crim_leakage in extra_modifiers.txt):
+# a figure above this is applied
+te_crim_mod_min = 0.005
+
+# ---------------------------------------------------------------------------
+# The holdings: Rackets (crk), the Smuggling Pipeline (cpl), Enforcers (cen), Bought Officials (cbo). The strength
+# module's step and buying run on them as on a bloc's (te_pa_strength_effects.txt), paid in Funds.
+# ---------------------------------------------------------------------------
+
+te_pa_v_crk = { value = 0 if = { limit = { has_variable = te_pa_crk } value = var:te_pa_crk } }
+te_pa_v_cpl = { value = 0 if = { limit = { has_variable = te_pa_cpl } value = var:te_pa_cpl } }
+te_pa_v_cen = { value = 0 if = { limit = { has_variable = te_pa_cen } value = var:te_pa_cen } }
+te_pa_v_cbo = { value = 0 if = { limit = { has_variable = te_pa_cbo } value = var:te_pa_cbo } }
+
+te_crim_v_opp = { value = 0 if = { limit = { has_variable = te_crim_opp_n } value = var:te_crim_opp_n } }
+te_crim_v_enf = { value = 0 if = { limit = { has_variable = te_crim_enf_n } value = var:te_crim_enf_n } }
+te_crim_v_stage = { value = 1 if = { limit = { has_variable = te_crim_stage } value = var:te_crim_stage } }
+te_crim_v_heat = { value = 0 if = { limit = { has_variable = te_crim_heat } value = var:te_crim_heat } }
+
+# Its country's stored term T (te_crim_terms), 0 while unset.
+te_crim_home_o_trade = { value = 0 if = { limit = { parent ?= { has_variable = te_crim_o_trade } } value = parent.var:te_crim_o_trade } }
+te_crim_home_o_ban = { value = 0 if = { limit = { parent ?= { has_variable = te_crim_o_ban } } value = parent.var:te_crim_o_ban } }
+te_crim_home_o_un = { value = 0 if = { limit = { parent ?= { has_variable = te_crim_o_un } } value = parent.var:te_crim_o_un } }
+te_crim_home_o_coast = { value = 0 if = { limit = { parent ?= { has_variable = te_crim_o_coast } } value = parent.var:te_crim_o_coast } }
+te_crim_home_e_courts = { value = 0 if = { limit = { parent ?= { has_variable = te_crim_e_courts } } value = parent.var:te_crim_e_courts } }
+te_crim_home_e_security = { value = 0 if = { limit = { parent ?= { has_variable = te_crim_e_security } } value = parent.var:te_crim_e_security } }
+
+# Each holding's ceiling terms (te_pa_ct_terms_<h>, te_crim_effects.txt), in the hover's order; they add up to the
+# ceiling.
+te_pa_ct_crk_base_value = { value = te_crim_h_base_crk }
+te_pa_ct_crk_opp_value = { value = te_crim_v_opp multiply = te_crim_h_opp_crk }
+te_pa_ct_crk_enf_value = { value = te_crim_v_enf multiply = te_crim_h_enf multiply = -1 }
+
+te_pa_ct_cpl_base_value = { value = te_crim_h_base_cpl }
+te_pa_ct_cpl_opp_value = {
+	value = te_crim_home_o_trade
+	add = te_crim_home_o_ban
+	add = te_crim_home_o_un
+	add = te_crim_home_o_coast
+	multiply = te_crim_h_opp_cpl
+}
+te_pa_ct_cpl_enf_value = { value = te_crim_v_enf multiply = te_crim_h_enf multiply = -1 }
+
+# Enforcers: open only at the Armed stage; below it the stage term takes the base back, and Enforcement reads 0
+te_pa_ct_cen_base_value = { value = te_crim_h_base_cen }
+te_pa_ct_cen_stage_value = {
+	value = 0
+	if = { limit = { te_crim_v_stage < 3 } value = te_crim_h_base_cen multiply = -1 }
+}
+te_pa_ct_cen_enf_value = {
+	value = 0
+	if = { limit = { te_crim_v_stage >= 3 } value = te_crim_v_enf multiply = te_crim_h_enf multiply = -1 }
+}
+
+te_pa_ct_cbo_base_value = { value = te_crim_h_base_cbo }
+te_pa_ct_cbo_law_value = {
+	value = 0
+	if = {
+		limit = { parent ?= { has_law = law_type:law_local_police } }
+		value = te_crim_h_law_local
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_private_policing } }
+		value = te_crim_h_law_private
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_no_police } }
+		value = te_crim_h_law_none
+	}
+}
+te_pa_ct_cbo_enf_value = {
+	value = te_crim_home_e_courts
+	add = te_crim_home_e_security
+	multiply = te_crim_h_courts
+	multiply = -1
+}
+
+te_pa_crk_ceiling_value = { value = te_pa_ct_crk_base_value add = te_pa_ct_crk_opp_value add = te_pa_ct_crk_enf_value add = te_pa_ct_crk_pv_value min = 0 max = 100 }
+te_pa_cpl_ceiling_value = { value = te_pa_ct_cpl_base_value add = te_pa_ct_cpl_opp_value add = te_pa_ct_cpl_enf_value add = te_pa_ct_cpl_pv_value min = 0 max = 100 }
+te_pa_cen_ceiling_value = { value = te_pa_ct_cen_base_value add = te_pa_ct_cen_stage_value add = te_pa_ct_cen_enf_value min = 0 max = 100 }
+te_pa_cbo_ceiling_value = { value = te_pa_ct_cbo_base_value add = te_pa_ct_cbo_law_value add = te_pa_ct_cbo_enf_value add = te_pa_ct_cbo_pv_value min = 0 max = 100 }
+
+te_pa_crk_base_price = { value = te_pa_strength_base_price }
+te_pa_cpl_base_price = { value = te_pa_strength_base_price }
+te_pa_cen_base_price = { value = te_pa_strength_base_price }
+te_pa_cbo_base_price = { value = te_pa_strength_base_price }
+te_pa_crk_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_cpl_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_cen_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_cbo_base_upkeep = { value = te_pa_strength_base_upkeep }
+te_pa_crk_in_conn = 0
+te_pa_cpl_in_conn = 0
+te_pa_cen_in_conn = 0
+te_pa_cbo_in_conn = 0
+
+# te_pa_st_s staged (te_pa_strength_effects.txt): the next point's price and the quarter's upkeep, in pounds of the
+# day, on the firms' curve; the loss a quarter unpaid.
+te_pa_crk_price_value = { value = te_pa_crk_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_cpl_price_value = { value = te_pa_cpl_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_cen_price_value = { value = te_pa_cen_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_cbo_price_value = { value = te_pa_cbo_base_price multiply = te_pa_point_factor multiply = te_pa_world_factor_value }
+te_pa_crk_upkeep_value = { value = te_pa_crk_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_cpl_upkeep_value = { value = te_pa_cpl_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_cen_upkeep_value = { value = te_pa_cen_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_cbo_upkeep_value = { value = te_pa_cbo_base_upkeep multiply = te_pa_upkeep_factor multiply = te_pa_world_factor_value }
+te_pa_crk_unpaid_quarter = { value = te_crim_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_cpl_unpaid_quarter = { value = te_crim_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_cen_unpaid_quarter = { value = te_crim_h_decay_year divide = te_pa_quarters_a_year }
+te_pa_cbo_unpaid_quarter = { value = te_crim_h_decay_year divide = te_pa_quarters_a_year }
+
+# Its holdings' upkeep a quarter, and the reserve its buying keeps: a year's of it, as a bloc's.
+te_crim_upk_sum = {
+	value = 0
+	if = { limit = { te_pa_v_crk > 0 has_variable = te_pa_crk_upk } add = var:te_pa_crk_upk }
+	if = { limit = { te_pa_v_cpl > 0 has_variable = te_pa_cpl_upk } add = var:te_pa_cpl_upk }
+	if = { limit = { te_pa_v_cen > 0 has_variable = te_pa_cen_upk } add = var:te_pa_cen_upk }
+	if = { limit = { te_pa_v_cbo > 0 has_variable = te_pa_cbo_upk } add = var:te_pa_cbo_upk }
+}
+te_crim_reserve_value = { value = te_crim_upk_sum multiply = te_pa_quarters_a_year multiply = te_pa_buy_reserve_years }
+
+# Its income's factor from its Rackets and Pipeline (te_crim_income_year)
+te_crim_inc_factor = {
+	value = te_pa_v_crk
+	add = te_pa_v_cpl
+	divide = te_crim_inc_div
+	add = te_crim_inc_base
+}
+
+# ---------------------------------------------------------------------------
+# Capacity and the stage ladder (te_crim_stage_check at its turn): 1 Loose Ring, 2 Organized, 3 Armed
+# ---------------------------------------------------------------------------
+
+te_crim_cap_hold_value = {
+	value = te_pa_v_crk
+	add = te_pa_v_cpl
+	add = te_pa_v_cbo
+	divide = 3
+	multiply = te_crim_cap_w_hold
+}
+te_crim_cap_stand_value = { value = te_pa_v_stand multiply = te_crim_cap_w_stand }
+te_crim_cap_value = { value = te_crim_cap_hold_value add = te_crim_cap_stand_value min = 0 max = 100 }
+
+# The stage its capacity and Heat give, from the stage it holds (the lower marks hold a stage it has)
+te_crim_stage_now = {
+	value = te_crim_v_stage
+	# up
+	if = {
+		limit = {
+			te_crim_v_stage < 2
+			te_crim_cap_value >= te_crim_cap_org
+		}
+		value = 2
+	}
+	if = {
+		limit = {
+			te_crim_v_stage = 2
+			te_crim_cap_value >= te_crim_cap_arm
+			te_crim_v_heat >= te_crim_heat_arm
+		}
+		value = 3
+	}
+	# down
+	if = {
+		limit = {
+			te_crim_v_stage = 3
+			OR = {
+				te_crim_cap_value < te_crim_cap_arm_off
+				te_crim_v_heat < te_crim_heat_arm_off
+			}
+		}
+		value = 2
+	}
+	if = {
+		limit = {
+			te_crim_v_stage = 2
+			te_crim_cap_value < te_crim_cap_org_off
+		}
+		value = 1
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Heat (0-100), at its turn: its target's terms (te_crim_ht_<t>, stored for the hover), then a step toward it
+# ---------------------------------------------------------------------------
+
+te_crim_ht_cen_value = { value = te_pa_v_cen multiply = te_crim_ht_w_cen }
+te_crim_ht_police_value = {
+	value = 0
+	if = { limit = { parent ?= { has_law = law_type:law_militarized_police } } value = te_crim_ht_police }
+}
+te_crim_ht_justice_value = {
+	value = 0
+	if = {
+		limit = {
+			parent ?= {
+				OR = {
+					has_law = law_type:law_punishment_focused_criminal_justice
+					has_law = law_type:law_penal_labor_camps
+				}
+			}
+		}
+		value = te_crim_ht_justice
+	}
+}
+te_crim_ht_turf_value = {
+	value = 0
+	if = {
+		limit = { te_pa_v_stand < te_crim_ht_stand_line }
+		value = te_crim_ht_stand_line
+		subtract = te_pa_v_stand
+		multiply = te_crim_ht_w_turf
+	}
+}
+te_crim_ht_armed_value = {
+	value = 0
+	if = { limit = { te_crim_v_stage >= 3 } value = te_crim_ht_armed }
+}
+# Lay Low (aim 4) takes back half the sum: negative, so the terms add up to the target
+te_crim_ht_low_value = {
+	value = 0
+	if = {
+		limit = { var:te_crim_aim ?= 4 }
+		value = te_crim_ht_cen_value
+		add = te_crim_ht_police_value
+		add = te_crim_ht_justice_value
+		add = te_crim_ht_turf_value
+		add = te_crim_ht_armed_value
+		multiply = te_crim_ht_lay_low
+		multiply = -1
+	}
+}
+te_crim_heat_target = {
+	value = te_crim_ht_cen_value
+	add = te_crim_ht_police_value
+	add = te_crim_ht_justice_value
+	add = te_crim_ht_turf_value
+	add = te_crim_ht_armed_value
+	add = te_crim_ht_low_value
+	# step 4a: its privileges (te_crim_pv_values.txt)
+	add = te_crim_ht_pv_value
+	min = 0
+	max = 100
+}
+te_crim_heat_next = {
+	value = te_crim_heat_target
+	subtract = te_crim_v_heat
+	multiply = te_crim_heat_step
+	add = te_crim_v_heat
+	min = 0
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# Aims (te_crim_aim_pick at its turn): 1 Expand the Market, 2 Capture Enforcement, 3 Extort and Infiltrate, 4 Lay Low;
+# each one's score, the held aim's with te_crim_aim_held
+# ---------------------------------------------------------------------------
+
+te_crim_aim_s1 = {
+	value = te_crim_home_o_trade
+	add = te_crim_home_o_ban
+	add = te_crim_home_o_un
+	add = te_crim_home_o_coast
+	if = { limit = { var:te_crim_aim ?= 1 } add = te_crim_aim_held }
+}
+te_crim_aim_s2 = {
+	value = te_crim_v_enf
+	if = { limit = { var:te_crim_aim ?= 2 } add = te_crim_aim_held }
+}
+te_crim_aim_s3 = {
+	value = 0
+	if = { limit = { parent ?= { has_variable = te_crim_o_urb } } add = parent.var:te_crim_o_urb }
+	if = { limit = { parent ?= { has_variable = te_crim_o_unemp } } add = parent.var:te_crim_o_unemp }
+	if = { limit = { var:te_crim_aim ?= 3 } add = te_crim_aim_held }
+}
+te_crim_aim_s4 = {
+	value = te_crim_v_heat
+	subtract = te_crim_heat_low_from
+	multiply = te_crim_heat_low_w
+	min = 0
+	if = { limit = { var:te_crim_aim ?= 4 } add = te_crim_aim_held }
+}
+
+# ---------------------------------------------------------------------------
+# The modifiers' multipliers
+# ---------------------------------------------------------------------------
+
+# State scope, a state it works (te_crim_in): its rackets' strength over 100 (the network's times the state's share,
+# te_crim_rk_f), and the turf war's (Heat over 100 times the same share). Read by te_crim_state_pulse and the State
+# Card's line.
+te_crim_st_rk_m = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_crim_in
+			has_variable = te_crim_rk_f
+			owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_crk } }
+		}
+		value = owner.var:te_crim_net_actor.var:te_pa_crk
+		multiply = var:te_crim_rk_f
+		divide = 100
+	}
+}
+te_crim_st_turf_m = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_crim_in
+			has_variable = te_crim_rk_f
+			owner ?= { var:te_crim_net_actor ?= { has_variable = te_crim_heat } }
+		}
+		value = owner.var:te_crim_net_actor.var:te_crim_heat
+		multiply = var:te_crim_rk_f
+		divide = 100
+		# step 4a: an Informal Truce halves it (te_crim_st_turf_f)
+		multiply = te_crim_st_turf_f
+	}
+}
+# The same in points (0-100), for the State Card's line (te_pa_k_crim_lines)
+te_crim_st_rk_pts = { value = te_crim_st_rk_m multiply = 100 }
+# The State Card's figures (te_pa_k_crim_lines, state scope): its modifiers' fields at the multipliers the state
+# pulse applies, as fractions (the line's hover shows them as percents)
+te_crim_line_tax = { value = te_crim_st_tax_m multiply = 0.10 }
+# step 4a: the rackets' tax loss, the rackets' strength times what Tolerated Vice Districts leave of it (te_crim_st_tax_f)
+te_crim_st_tax_m = { value = te_crim_st_rk_m multiply = te_crim_st_tax_f }
+te_crim_line_turmoil = { value = te_crim_st_turf_m multiply = 0.25 }
+te_crim_line_tariff = { value = te_crim_st_pl_m multiply = 0.15 }
+# A coastal state it works: its Pipeline's strength over 100
+te_crim_st_pl_m = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_crim_in
+			is_coastal = yes
+			owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_cpl } }
+		}
+		value = owner.var:te_crim_net_actor.var:te_pa_cpl
+		divide = 100
+	}
+}

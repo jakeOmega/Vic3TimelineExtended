@@ -205,7 +205,7 @@ class GoalConceptTest(unittest.TestCase):
                 desc = self.loc[f"{concept}_desc"]
                 words = len(self.rendered(desc).split())
                 self.assertGreaterEqual(words, 40, "the rule, enough to plan around (loc_style_guide.md)")
-                self.assertLessEqual(len(self.rendered(desc)), 500, "long_tooltip_audit's limit, names rendered")
+                self.assertLessEqual(words, CONCEPT_MAX_WORDS, "the loc guide's ceiling, names rendered")
                 self.assertNotIn("\u2014", desc)
                 # every concept it links exists, and it links the keyword of each of its own reasons (the codes
                 # whose tens digit is the goal's)
@@ -303,6 +303,8 @@ TERMS = {
     # P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts in its market, a concept of
     # its own since Market Power's rule and Hold's together came to more than 500 characters; it states no figure
     "hold": (None, ()),
+    # issue #2490: the firm's main building type, read from the levels it owns, and the margin that moves it
+    "main_type": (None, ("te_pa_main_margin_more",)),
     # F6 of the 2026-12-07 play-test feedback (the owner: "In vanilla companies do not do any research. The concept says
     # that the company does pay for its research. But what is that research?")
     "firm_research": (None, ("te_pa_research_lab_share", "te_pa_gen_research_lab_extra")),
@@ -379,6 +381,15 @@ TERMS = {
     "pv_apg": (None, ("te_rb_lb_apg_ceil", "te_rb_lb_apg_lev", "te_pa_gen_pv_apg_up_auth")),
     "pv_gfd": (None, ("te_rb_lb_gfd_ceil", "te_pa_gen_pv_gfd_up_auth")),
     "pv_ufm": (None, ("te_rb_lb_ufm_income", "te_pa_gen_pv_ufm_up_auth", "te_pa_gen_pv_ufm_up_bur")),
+    # a Criminal Network's privileges (Phase 3, step 4a)
+    "pv_trc": (None, ('te_crim_pv_trc_heat', 'te_crim_pv_trc_turf', 'te_crim_pv_trc_crk', 'te_pa_gen_pv_trc_up_auth',)),
+    "pv_cor": (None, ('te_crim_pv_cor_cpl', 'te_pa_gen_pv_cor_up_auth',)),
+    "pv_inf": (None, ('te_crim_pv_inf_org', 'te_crim_pv_inf_org_intel', 'te_crim_pv_inf_ex', 'te_crim_pv_inf_griev', 'te_pa_gen_pv_inf_up_auth',)),
+    "pv_mch": (None, ('te_crim_pv_mch_conn_div', 'te_crim_pv_mch_legit', 'te_crim_pv_mch_cbo', 'te_pa_gen_pv_mch_up_auth',)),
+    "pv_vic": (None, ('te_crim_pv_vic_heat', 'te_crim_pv_vic_tax', 'te_crim_pv_vic_inc', 'te_pa_gen_pv_vic_up_auth',)),
+    "pv_len": (None, ('te_crim_pv_len_heat', 'te_crim_pv_len_ex', 'te_crim_pv_len_stand', 'te_pa_gen_pv_len_up_auth',)),
+    "pv_mus": (None, ('te_crim_pv_mus_unions', 'te_crim_pv_mus_heat', 'te_crim_pv_mus_inc', 'te_pa_gen_pv_mus_up_auth',)),
+    "pv_dna": (None, ('te_crim_pv_dna_conn', 'te_crim_pv_dna_ex', 'te_pa_gen_pv_dna_up_auth',)),
     # Issue #2453 (the owner's play-test note of 2026-12-08: a term only named, never explained, is as helpful as "we
     # give the firm a sproink"): an organization's militancy and holdings, named generically (its page names them by
     # kind), and a firm's four holdings beside its cartel and town, named from te_pa_holding_<h>
@@ -417,7 +428,7 @@ TERMS = {
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
-              "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
+              "hold": "Hold", "main_type": "Main Building Type", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
               "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_rsg": "Regulatory Autonomy", "pv_ext": "Overseas Charter", "pv_tax": "Tax Exemption",
@@ -435,25 +446,33 @@ TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": 
               "pv_rcv": "Federal Receivership", "pv_hrc": "Home Rule Charter", "pv_sez": "Special Economic Zone",
               "pv_min": "Regional Affairs Ministry", "pv_rap": "Reapportionment", "pv_apg": "Appointed Governors",
               "pv_gfd": "Guard Federalization", "pv_ufm": "Unfunded Mandates",
+              "pv_trc": "Informal Truce", "pv_cor": "Protected Smuggling Corridor", "pv_inf": "Informant Network",
+              "pv_mch": "Political Machine Deal", "pv_vic": "Tolerated Vice Districts", "pv_len": "Leniency for Cooperation",
+              "pv_mus": "Hired Muscle", "pv_dna": "Deniable Asset",
               "militancy": "Militancy", "open_body": "Open Body", "cells": "Secret Network", "armed_wing": "Armed Wing",
               "unlocated": "Unlocated"}
 # A figure a text may still write: the scale every term runs on, and the point price's curve (one point at 50
 # costs five times one at 0), which no single named value states.
 # A grant's weight, which its concept states as a figure (test_pa_privileges.py holds it to the table's).
-TERM_FIGURES = {"strength": {"50", "0"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
-                                                                        "adm", "rsv", "fis", "veto", "rcv", "hrc")},
+TERM_FIGURES = {"strength": {"50", "0"}, "market_power": {"25"}, **{f"pv_{g}": {"2"} for g in ("charter", "champ", "ext", "ban", "excl", "dep",
+                                                                        "adm", "rsv", "fis", "veto", "rcv", "hrc", "trc",
+                                                                        "mch")},
                 **{f"pv_{g}": {"1"} for g in ("seat", "proc", "rsg", "tax", "llc", "oversight", "gold", "ip", "levy",
                                               "scr", "util", "lcd", "pol",
                                               "recog", "pat", "media", "thr", "fund",
                                               "pob", "asm", "frz", "inj", "neu", "blk", "rco", "lpc",
                                               "icp", "rcl", "cgr", "sez", "min", "rap", "apg", "gfd",
-                                              "ufm")}}
-# A term may run past the 500 characters a hover usually keeps when it lays its effects out as a list for two kinds of
-# actor (tooltip_style_guide.md § "A concept's layout"). Twelve of the others sit at 495 to 499 characters, packed to
-# fit, which is the clipped style that guide asks writers to leave; their rewrite is #1539's wave. Favor and Privilege
-# came to 565 and 577 with the grant-pays-Favor change (#2455, #2458), over the 500 on main itself; the owner, 2026-12-08,
-# had them given room here rather than clipped, until the cap is decided (#2459).
-TERM_ROOM = {"pv_entr": 650, "pv_entitled": 650, "favor": 600, "pv_privilege": 600}
+                                              "ufm", "cor", "inf", "vic", "len", "mus", "dna")}}
+# A fraction is a numeral in rules text (tooltip_style_guide.md rule 4): the seat's 25% less pressure for a law
+# (1 minus te_pa_pv_seat_law_mult) and the contract's 0.25% of GDP cap (te_pa_pv_proc_gdp_cap) are typed figures.
+TERM_FIGURES["pv_seat"] = {"1", "25"}
+TERM_FIGURES["pv_proc"] = {"1", "0", "25"}
+# A Private Actors concept runs to at most 120 words, the top of loc_style_guide.md's 40 to 120 for a concept, counted
+# as a hover prints it (names rendered). It replaced a 500-character cap copied from long_tooltip_audit, which reads
+# GUI-referenced keys and not concepts: that cap left a dozen terms packed to 495 to 499 characters, the clipped style
+# tooltip_style_guide.md asks writers to leave, and a concept laid out as rule 11 asks (meaning, formula, a list of
+# effects, the threshold) needs more room than that (owner, 2026-12-11, #2459).
+CONCEPT_MAX_WORDS = 120
 SCRIPT_VALUES_DIR = os.path.join(REPO, "common", "script_values")
 VANILLA_CONCEPTS = os.path.join(REPO, "vanilla_parsed", "common", "game_concepts.json")
 
@@ -502,7 +521,7 @@ class OrgConceptTest(unittest.TestCase):
         desc = self.loc[f"{concept}_desc"]
         words = len(self.rendered(desc).split())
         self.assertGreaterEqual(words, 40, "the rule, enough to plan around (loc_style_guide.md)")
-        self.assertLessEqual(len(self.rendered(desc)), 500, "long_tooltip_audit's limit, names rendered")
+        self.assertLessEqual(words, CONCEPT_MAX_WORDS, "the loc guide's ceiling, names rendered")
         self.assertNotIn("\u2014", desc)
         for linked in re.findall(r"\[(concept_\w+)\]|\[Concept\('(\w+)'", desc):
             name = linked[0] or linked[1]
@@ -637,8 +656,8 @@ class TermConceptTest(_TermTexts, unittest.TestCase):
                 desc = self.loc[f"{concept}_desc"]
                 shown = self.rendered(desc)
                 self.assertGreaterEqual(len(shown.split()), 40, "the rule, enough to act on")
-                room = TERM_ROOM.get(term, 499)
-                self.assertLessEqual(len(shown), room, f"long_tooltip_audit's limit, names rendered: {len(shown)}")
+                words = len(shown.split())
+                self.assertLessEqual(words, CONCEPT_MAX_WORDS, f"the loc guide's ceiling, names rendered: {words}")
                 self.assertNotIn("—", desc)
                 self.assertNotRegex(shown, r"(?i)\b(we|our|us)\b")
                 # every figure a named value states is read live, and the text writes none of its own
@@ -2891,7 +2910,8 @@ class SummaryTest(unittest.TestCase):
         for line in ("quiet", "defy", "protector"):
             self.assertIn(f"te_pa_ld_{line}_line", self.summary)
         lines = _blocks(self.summary, "te_pa_sum_line = {")
-        self.assertEqual(len(lines), 4)        # Market Power, Boldness before it is read, Grievance, Policies
+        self.assertEqual(len(lines), 5)        # Market Power, Boldness before it is read, Grievance, Policies,
+        # the Colonial Empire
         self.assertNotIn("progressbar", "".join(lines))
 
     def test_a_firm_with_no_cartel_says_so(self):

@@ -210,6 +210,7 @@ zero, a red Colonial Stability Falling alert shows at the top of the screen.
 | Programs | Whatever your running colonial programs are worth. |
 | War and Turmoil | −0.5 while at war, a further −0.5 for each war of independence (−0.25 once its accords are signed), −1 during a revolution, and a penalty that grows with national turmoil. |
 | Overlord support | Up to +0.5 from your overlord's Support Colonial Empire, and −0.2 for each subject's empire you support (see [Freeing colonial subjects](#freeing-colonial-subjects)). |
+| Private actors | Under the Private Actors rule: National organizations whose people's homeland takes in one of your colonies drain it by stage (Militant 0.1, Underground 0.2, Armed 0.4 a month at full strength, half that when weak), at most 1 together; organizations whose cause backs the empire and firms based in a colony add to it, by strength and Market Power, at most 0.5 together. Each one's page shows its part (see [The National organization](07-social-movements.md#the-national-organization)). |
 | Imperial Overreach | A penalty once your colonial states outnumber your other states by more than 1.5 to 1. |
 | Great Power pressure | Condemnation and support from great powers (see below). |
 | Colonial Acceptance | −0.4 for each colony with a severely unaccepted population, +0.5 for each overseas state where everyone is well accepted. |
@@ -338,6 +339,24 @@ Assimilation minority-rights law strengthen assimilation, and Universal
 Citizenship weakens it. The program you run longest also decides how the empire
 ends (see [How a colonial empire ends](#how-a-colonial-empire-ends)); a month at
 a lower level counts as a third of a month for each level.
+
+Under the Private Actors rule the programs are also your standing policy
+toward the actors with a stake in the colonies, at a third of the effect for
+each level:
+
+| Program | The actors' side, per level as a third of it |
+|---|---|
+| Development Investment | Firms based in a colony support it (+2). An independence organization's Grievance fades faster, about 1.7% more a year for each level. |
+| Military Garrison | Colonial firms support it (+1) while an independence organization is Underground or Armed and oppose it (−1) otherwise. Independence organizations resent it (−1), and each level adds 5 to an independence organization's chance of Exposure. |
+| Cultural Assimilation | Independence organizations oppose it (−2), so it slowly adds to their Grievance. Firms don't care. |
+
+Firms based in a colony also take sides on the Colonization laws, as other
+firms do on economic laws: for Colonial Exploitation (+2), Colonial
+Resettlement and Neocolonialism (+1), and against No Colonial Affairs (−1).
+They can petition and spend campaign money for them.
+
+Each program's tooltip names who is for and against it, and the actor's page
+shows its side on its Policies line (see [Favor](03-economy.md#favor)).
 
 Six era 9 technologies each make one program worth +0.25 a month more at level
 3: Globalization and Digital Telecommunications strengthen investment, Terrorism

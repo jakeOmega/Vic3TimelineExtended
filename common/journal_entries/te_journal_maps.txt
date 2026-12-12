@@ -1713,6 +1713,339 @@ je_te_map_room = {
 			}
 			value = "te_jmap_none"
 		}
+		# The climate maps (2026-12-11; the proposal's maps 1 to 4). Each reads what Local Climate's yearly refresh stores
+		# (local_climate_effects.txt), as the state tile does; a state the refresh hasn't reached is the "no data" grey below.
+		# 95. Building Harshness: the cut to construction and infrastructure; a state under the refresh's 0.5% gate pale.
+		else_if = {
+			limit = {
+				te_jmap_selector = 95
+				has_variable = te_climate_works_applied
+				var:te_climate_works_applied > 0.5
+			}
+			lerp = {
+				min_color = "te_jmap_works_low"
+				max_color = "te_jmap_works_high"
+				factor = te_jmap_works_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 95
+				has_variable = te_climate_works_applied
+			}
+			value = "te_jmap_none"
+		}
+		# 96. Farming Harshness: the cut to farms and plantations, as 95.
+		else_if = {
+			limit = {
+				te_jmap_selector = 96
+				has_variable = te_climate_farm_applied
+				var:te_climate_farm_applied > 0.5
+			}
+			lerp = {
+				min_color = "te_jmap_farm_low"
+				max_color = "te_jmap_farm_high"
+				factor = te_jmap_farm_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 96
+				has_variable = te_climate_farm_applied
+			}
+			value = "te_jmap_none"
+		}
+		# 97. Extreme Heat: the heat-stress points, on a fixed curve from the 0.35 the modifier starts at; under it pale.
+		else_if = {
+			limit = {
+				te_jmap_selector = 97
+				has_variable = te_climate_stress_applied
+				var:te_climate_stress_applied > 0.35
+			}
+			lerp = {
+				min_color = "te_jmap_heat_low"
+				max_color = "te_jmap_heat_high"
+				factor = te_jmap_heat_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 97
+				has_variable = te_climate_stress_applied
+			}
+			value = "te_jmap_none"
+		}
+		# 98. Farming Change: what the climate's change since 1836 does to farm output (the state's frost and heat, and its
+		# owner's Climate Dislocation), diverging at none on Comfort's colors: a gain green, a cost red.
+		else_if = {
+			limit = {
+				te_jmap_selector = 98
+				has_variable = te_climate_farm_change
+				te_jmap_farm_change_factor < 0.5
+			}
+			lerp = {
+				min_color = "te_jmap_comfort_low"
+				max_color = "te_jmap_comfort_mid"
+				factor = te_jmap_farm_change_factor_lower
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 98
+				has_variable = te_climate_farm_change
+			}
+			lerp = {
+				min_color = "te_jmap_comfort_mid"
+				max_color = "te_jmap_comfort_high"
+				factor = te_jmap_farm_change_factor_upper
+			}
+		}
+		# 99. Comfort Change: Comfort before relief now less 1836's, as 98.
+		else_if = {
+			limit = {
+				te_jmap_selector = 99
+				has_variable = te_climate_comfort_change
+				te_jmap_comfort_change_factor < 0.5
+			}
+			lerp = {
+				min_color = "te_jmap_comfort_low"
+				max_color = "te_jmap_comfort_mid"
+				factor = te_jmap_comfort_change_factor_lower
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 99
+				has_variable = te_climate_comfort_change
+			}
+			lerp = {
+				min_color = "te_jmap_comfort_mid"
+				max_color = "te_jmap_comfort_high"
+				factor = te_jmap_comfort_change_factor_upper
+			}
+		}
+		# 100. Regional Diversity (Private Actors' Regional Blocs, te_rb_effects.txt): each state in its largest term's color
+		# (te_jmap_div_axis: farming, industry, towns, slaves, culture, faith), pale where it sits close to its country's
+		# profile and full where it diverges (te_jmap_div_factor). A state with no figure (a country under four incorporated
+		# states) te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+				te_jmap_div_axis = 1
+			}
+			lerp = {
+				min_color = "te_jmap_div_agr_pale"
+				max_color = "te_jmap_div_agr"
+				factor = te_jmap_div_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+				te_jmap_div_axis = 2
+			}
+			lerp = {
+				min_color = "te_jmap_div_ind_pale"
+				max_color = "te_jmap_div_ind"
+				factor = te_jmap_div_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+				te_jmap_div_axis = 3
+			}
+			lerp = {
+				min_color = "te_jmap_div_urb_pale"
+				max_color = "te_jmap_div_urb"
+				factor = te_jmap_div_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+				te_jmap_div_axis = 4
+			}
+			lerp = {
+				min_color = "te_jmap_div_slv_pale"
+				max_color = "te_jmap_div_slv"
+				factor = te_jmap_div_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+				te_jmap_div_axis = 5
+			}
+			lerp = {
+				min_color = "te_jmap_div_cul_pale"
+				max_color = "te_jmap_div_cul"
+				factor = te_jmap_div_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+				te_jmap_div_axis = 6
+			}
+			lerp = {
+				min_color = "te_jmap_div_rel_pale"
+				max_color = "te_jmap_div_rel"
+				factor = te_jmap_div_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+			}
+			value = "te_jmap_none"
+		}
+		# 101. Cultural Distance (Cultural Friction, te_fric_effects.txt): the state's people of no primary culture, weighted
+		# by how distinct their culture is, over its people (the yearly walk's); a state with nobody of another culture pale.
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				te_fric_state_read = yes
+				te_jmap_fric_share > 0
+			}
+			lerp = {
+				min_color = "te_jmap_fric_low"
+				max_color = "te_jmap_fric_high"
+				factor = te_jmap_fric_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				te_fric_state_read = yes
+			}
+			value = "te_jmap_none"
+		}
+		# An unincorporated state, which friction never counts, pale; an incorporated one the walk hasn't read yet grey.
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				is_incorporated = no
+			}
+			value = "te_jmap_none"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+			}
+			value = "te_jmap_no_data"
+		}
+		# 102. Organizations' Locals (Private Actors): the Union's red or the Reform leagues' teal, whichever kind's strongest
+		# local here is the stronger (te_jmap_lc_lead), faded by that local's strength; a state holding both kinds stripes the
+		# other (map_color_second). A local counts where it stands in its holder's own state, as its modifier does. Its stage
+		# (Militant) isn't on the state, so the map doesn't show it.
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+				te_jmap_lc_lead = 1
+			}
+			lerp = {
+				min_color = "te_jmap_lc_union_pale"
+				max_color = "te_jmap_lc_union"
+				factor = te_jmap_lc_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+				te_jmap_lc_lead = 2
+			}
+			lerp = {
+				min_color = "te_jmap_lc_reform_pale"
+				max_color = "te_jmap_lc_reform"
+				factor = te_jmap_lc_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+			}
+			value = "te_jmap_none"
+		}
+		# 103. Bloc Status (Regional Blocs): what the state's bloc puts on it, the first of Non-Compliance, a Revenue Clawback,
+		# a fiscal compact, Fiscal Autonomy and a Special Economic Zone (te_jmap_rbs_lead), the next striped
+		# (map_color_second); a member with none of these pale blue, a state in no bloc te_jmap_none. Regional Blocs keeps
+		# its own map of the blocs' colors (94).
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 1
+			}
+			value = "te_jmap_rbs_mr"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 2
+			}
+			value = "te_jmap_rbs_rcl"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 3
+			}
+			value = "te_jmap_rbs_fc"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 4
+			}
+			value = "te_jmap_rbs_fis"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 5
+			}
+			value = "te_jmap_rbs_sez"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 6
+			}
+			value = "te_jmap_rbs_member"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+			}
+			value = "te_jmap_none"
+		}
+		# 104. Illicit Activity (Private Actors Phase 3, step 3c; spec § 4's map): each state a country's criminal network
+		# works, plum by its rackets' strength (te_jmap_crim_factor, pale at none, full at 50); a state a task force has
+		# located stripes orange (map_color_second). Reads only the state's marks, set monthly by te_crim_state_pulse, so
+		# its Bought Officials never show. Every other state te_jmap_none.
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+				has_variable = te_crim_rk_m
+			}
+			lerp = {
+				min_color = "te_jmap_crim_pale"
+				max_color = "te_jmap_crim"
+				factor = te_jmap_crim_factor
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+			}
+			value = "te_jmap_none"
+		}
 		# The first tier of the owner's new maps (2026-11-23, #1976): living standards, the economy and politics.
 		# 74. Standard of Living: the yearly walk's people-weighted mean (te_dg_sol), whatever the Demographics rule.
 		else_if = {
@@ -2638,6 +2971,11 @@ je_te_map_room = {
 					te_jmap_selector = 76
 					te_jmap_selector = 78
 					te_jmap_selector = 87
+					te_jmap_selector = 95
+					te_jmap_selector = 96
+					te_jmap_selector = 97
+					te_jmap_selector = 98
+					te_jmap_selector = 99
 				}
 			}
 			value = "te_jmap_no_data"
@@ -2649,7 +2987,10 @@ je_te_map_room = {
 	# hub. 34, Company Headquarters: gold where a company keeps a regional headquarters (owner, 2026-11-08), over the
 	# grey of a state with no headquarters of its own too. 90, Nuclear Reach: the submarines' bluish green over the
 	# bombers' orange on a coast both legs reach (2026-11-26). 93, One Firm: the full color of the second kind a state
-	# holds (te_jmap_fp_second), over the first's (2026-12-07). No other map stripes, and a state no branch takes has none
+	# holds (te_jmap_fp_second), over the first's (2026-12-07). 94, Regional Blocs: white on a bloc's anchor. 102,
+	# Organizations' Locals: the other kind's color where a state holds both (2026-12-11). 103, Bloc Status: the second
+	# status's color (te_jmap_rbs_second, 2026-12-11). 104, Illicit Activity: orange on a state a task force has
+	# located (2026-12-11). No other map stripes, and a state no branch takes has none
 	# (Trade Capacity striped its Trade Centers while it painted the owner's trade, until 2026-11-11). A state outside
 	# the Map Room's area has none either (te_jmap_in_area, in every branch: a first branch of its own would have to
 	# name a color to stripe with). Under the Color option's Greyscale (2026-11-14) a fitted map stripes every state
@@ -2739,6 +3080,67 @@ je_te_map_room = {
 				has_variable = te_rb_col
 			}
 			value = "te_jmap_rb_anchor"
+		}
+		# 102. Organizations' Locals: a state holding both kinds stripes the other kind's full color.
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+				te_jmap_in_area = yes
+				te_jmap_lc_lead = 1
+				te_jmap_lc_reform_str > 0
+			}
+			value = "te_jmap_lc_reform"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+				te_jmap_in_area = yes
+				te_jmap_lc_lead = 2
+				te_jmap_lc_union_str > 0
+			}
+			value = "te_jmap_lc_union"
+		}
+		# 103. Bloc Status: the second status a state carries, in its color.
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_in_area = yes
+				te_jmap_rbs_second = 2
+			}
+			value = "te_jmap_rbs_rcl"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_in_area = yes
+				te_jmap_rbs_second = 3
+			}
+			value = "te_jmap_rbs_fc"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_in_area = yes
+				te_jmap_rbs_second = 4
+			}
+			value = "te_jmap_rbs_fis"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_in_area = yes
+				te_jmap_rbs_second = 5
+			}
+			value = "te_jmap_rbs_sez"
+		}
+		# 104. Illicit Activity: a state a task force has located, orange.
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+				te_jmap_in_area = yes
+				has_variable = te_crim_loc_m
+			}
+			value = "te_jmap_crim_located"
 		}
 		else_if = {
 			limit = {
@@ -3797,6 +4199,257 @@ je_te_map_room = {
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_rb_none
 		}
+		# The climate maps (2026-12-11), in the paint's order: the figure the refresh stored, and the farm output and comfort
+		# change maps their parts; a state with none of a figure says so. A state the refresh hasn't reached joins the no-figure
+		# branch below.
+		else_if = {
+			limit = {
+				te_jmap_selector = 95
+				has_variable = te_climate_works_applied
+				var:te_climate_works_applied > 0.5
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_works
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 95
+				has_variable = te_climate_works_applied
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_works_none
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 96
+				has_variable = te_climate_farm_applied
+				var:te_climate_farm_applied > 0.5
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_farm
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 96
+				has_variable = te_climate_farm_applied
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_farm_none
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 97
+				has_variable = te_climate_stress_applied
+				var:te_climate_stress_applied > 0.35
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_heat
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 97
+				has_variable = te_climate_stress_applied
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_heat_none
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 98
+				has_variable = te_climate_farm_change
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_farm_change
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 99
+				has_variable = te_climate_comfort_change
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_comfort_change
+		}
+		# 100. Regional Diversity: the figure, what sets the state most apart (te_rb_dv_ax, the Regional Blocs card's words) and
+		# the Outlier Region drag it carries, if any.
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+				has_variable = te_rb_dv
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_div
+			if = {
+				limit = { var:te_rb_dv_ax ?= 1 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_p1
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= -1 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_n1
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= 2 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_p2
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= -2 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_n2
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= 3 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_p3
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= -3 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_n3
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= 4 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_p4
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= -4 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_n4
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= 5 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_p5
+			}
+			else_if = {
+				limit = { var:te_rb_dv_ax ?= 6 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_how_p6
+			}
+			if = {
+				limit = { te_jmap_div_drag > 0 }
+				custom_tooltip_no_bullet = te_jmap_tt_div_drag
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 100
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_div_none
+		}
+		# 101. Cultural Distance: the weighted share and the newcomers' acceptance; an unincorporated state, which Cultural
+		# Friction doesn't count, says so.
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				te_fric_state_read = yes
+				te_jmap_fric_share > 0
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fric
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				te_fric_state_read = yes
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fric_none
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+				is_incorporated = no
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_fric_uninc
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 101
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_no_census
+		}
+		# 102. Organizations' Locals: the Union's local and the Reform leagues' strongest, each where it stands.
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+				te_jmap_lc_lead > 0
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_lc_head
+			if = {
+				limit = { te_jmap_lc_union_str > 0 }
+				custom_tooltip_no_bullet = te_jmap_tt_lc_union
+			}
+			if = {
+				limit = { te_jmap_lc_reform_str > 0 }
+				custom_tooltip_no_bullet = te_jmap_tt_lc_reform
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 102
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_lc_none
+		}
+		# 103. Bloc Status: the state's bloc, then a line for each status on it, in the paint's order.
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead = 6
+				has_variable = te_rb_anchor_st
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rbs_member
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+				te_jmap_rbs_lead > 0
+				has_variable = te_rb_anchor_st
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rbs_head
+			if = {
+				limit = { var:te_rb_mr ?= 1 }
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_mr
+			}
+			if = {
+				limit = { var:te_rb_rcl ?= 1 }
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_rcl
+			}
+			if = {
+				limit = { var:te_rb_fc ?= 1 }
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_fc
+			}
+			if = {
+				limit = { var:te_rb_fis ?= 1 }
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_fis
+			}
+			if = {
+				limit = { var:te_rb_sez ?= 1 }
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_sez
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 103
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_rb_none
+		}
+		# 104. Illicit Activity: the state, its rackets and their cut to its taxes, then its turf war and smuggling where
+		# it carries them, its seat, and whether a task force has located it.
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+				has_variable = te_crim_rk_m
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_crim
+			custom_tooltip_no_bullet = te_jmap_tt_crim_tax
+			if = {
+				limit = { te_jmap_crim_turf_pct >= 0.5 }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_turf
+			}
+			if = {
+				limit = { te_jmap_crim_smuggling_pct >= 0.5 }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_smuggling
+			}
+			if = {
+				limit = { has_variable = te_crim_seat_m }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_seat
+			}
+			if = {
+				limit = { has_variable = te_crim_loc_m }
+				custom_tooltip_no_bullet = te_jmap_tt_crim_located
+			}
+			else = {
+				custom_tooltip_no_bullet = te_jmap_tt_crim_unlocated
+			}
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 104
+			}
+			custom_tooltip_no_bullet = te_jmap_tt_crim_none
+		}
 		# The first tier (#1976), in the paint's order.
 		else_if = {
 			limit = {
@@ -4446,7 +5099,8 @@ je_te_map_room = {
 			custom_tooltip_no_bullet = te_jmap_tt_no_census
 		}
 		# END GENERATED by scripts/generators/gen_journal_map_classes.py (the class maps; edit its table, not these lines): map_tooltip
-		# The tourism and climate maps before their refresh first runs (a new game's first month, an older save's), and
+		# The tourism and climate maps (the 2026-12-11 climate maps too) before their refresh first runs (a new game's first
+		# month, an older save's), and
 		# Unemployment for a state its store found nobody in (#1976).
 		else_if = {
 			limit = {
@@ -4455,6 +5109,11 @@ je_te_map_room = {
 					te_jmap_selector = 27
 					te_jmap_selector = 28
 					te_jmap_selector = 78
+					te_jmap_selector = 95
+					te_jmap_selector = 96
+					te_jmap_selector = 97
+					te_jmap_selector = 98
+					te_jmap_selector = 99
 				}
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_no_figure

@@ -495,6 +495,23 @@ types te_pa_grant_types
 						}
 					}
 				}
+				### a Criminal Network's (Phase 3, step 4a): its row on te_pa_ca_rows, focused as its page is
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					item = {
+						flowcontainer = {
+							datacontext = "[Scope.GetScriptContainer]"
+							visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', Concatenate( Select_CString( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' ), 'te_pa_crim:', 'te_pa_ca:' ), ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState.GetNameNoFormatting ) )]"
+							direction = vertical
+							ignoreinvisible = yes
+
+							te_pa_pv_popup_crim = {}
+						}
+					}
+				}
 			}
 		}
 		blockoverride "popup_footer" {

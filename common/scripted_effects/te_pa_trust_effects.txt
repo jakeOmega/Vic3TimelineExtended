@@ -1015,6 +1015,9 @@ te_pa_state_monthly = {
 	# Regional Blocs slice b: the outlier and member-relief modifiers' one refresh site (te_rb_effects.txt), removed
 	# with the rule off.
 	te_rb_state_pulse = yes
+	# Criminal Networks step 2: the rackets', turf war's and smuggling's state modifiers (te_crim_effects.txt), removed
+	# with the rule off.
+	te_crim_state_pulse = yes
 	# Task 9: the concessions here and a trading post's colony growth (te_pa_abroad_effects.txt).
 	if = {
 		limit = { te_pa_on = yes }
@@ -1339,11 +1342,13 @@ te_pa_answer_suit_refuse = {
 # state's Grant a Charter, te_pa_sa_charter): the engine's own monopoly on its main building type (the generated
 # te_pa_gen_charter_grant: add_company_monopoly), the cartel open and permanent (te_pa_charter: lawful under any law
 # that allows a cartel at all, and never ended by its share, so proven: nothing is left to prove), and the firm's
-# Connections up. The charter_monopoly self-check reads the monopoly back.
+# Connections up. The charter_monopoly self-check reads the monopoly back. Issue #2490: the type is kept (te_pa_ch_bt,
+# its main type in force when granted), so the charter stays on it when the firm's main type moves.
 te_pa_charter_grant = {
 	custom_tooltip = {
 		text = te_pa_charter_grant_tt
 		set_variable = { name = te_pa_charter value = te_history_month_index }
+		set_variable = { name = te_pa_ch_bt value = te_pa_v_g_main }
 		if = {
 			limit = { NOT = { var:te_pa_cartel_proven ?= 1 } }
 			set_variable = { name = te_pa_cartel_proven value = 1 }
@@ -1426,6 +1431,15 @@ te_pa_save_largest_cartel = {
 #   the law, so a monopoly granted at the choice may still be stripped once), the monopoly granted again where it is
 #   gone. charter_grandfathered (te_pa_debug_effects.txt's table) reads that monopoly before the grant.
 te_pa_ch_monthly = {
+	# Issue #2490: a charter granted before its building type was kept (te_pa_ch_bt) is found on the monopoly it holds,
+	# before anything this month grants, reads or removes it.
+	every_company = {
+		limit = {
+			has_variable = te_pa_charter
+			NOT = { has_variable = te_pa_ch_bt }
+		}
+		te_pa_gen_charter_find = yes
+	}
 	if = {
 		limit = { te_pa_gen_forbids_monopoly = yes }
 		if = {
@@ -1684,6 +1698,7 @@ te_pa_ch_keep_all = {
 te_pa_charter_end = {
 	te_pa_gen_charter_remove = yes
 	te_pa_drop = { VAR = te_pa_charter }
+	te_pa_drop = { VAR = te_pa_ch_bt }
 	te_pa_drop = { VAR = te_pa_ch_until }
 	te_pa_ledger_firm = { VERB = $VERB$ }
 	if = {
@@ -1797,6 +1812,7 @@ te_pa_trust_clear = {
 	te_pa_drop = { VAR = te_pa_expose_push }
 	# Task 4b: the petitions' and the state's actions' marks (te_pa_actions_effects.txt).
 	te_pa_drop = { VAR = te_pa_charter }
+	te_pa_drop = { VAR = te_pa_ch_bt }
 	te_pa_drop = { VAR = te_pa_charter_again }
 	te_pa_drop = { VAR = te_pa_suit_again }
 	# Issue #2202: a grandfathered charter's end month, and the month grandfathering last earned Favor.

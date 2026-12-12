@@ -6930,7 +6930,7 @@ cultural_hegemony_effect = {
 	goods_trade_advantage_fine_art_mult = 0.01
 	country_loyalists_from_legitimacy_mult = 0.01
 	country_leverage_generation_mult = 0.01
-	country_diplomatic_reputation_add = 0.1  # REVIEWED 2026-05-06: Multiplied by cultural hegemony score - need 10% of global cultural influence to get to +1
+	country_diplomatic_reputation_add = 0.1  # multiplied by the cultural hegemony score: 10% of global cultural influence gives +1
 	country_infamy_decay_mult = 0.01  # REVIEWED 2026-05-13 (issue #18): structural — soft-power package, not contrition; no generation_mult pairing
 	state_assimilation_mult = 0.05
 }
@@ -8890,6 +8890,85 @@ fossil_fuel_tariffs_modifier = {
 	country_oil_export_tariffs_rate_add = 0.10
 	country_authority_cost_add = 100
 }
+# A state a Criminal Network works (step 2; te_crim_state_pulse): its rackets skim the taxes, x the state's rackets'
+# strength over 100 (te_crim_st_rk_m).
+te_crim_racket = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tax_capacity_mult = -0.10
+}
+# Its turf war: turmoil hits harder, x Heat over 100 times the state's share (te_crim_st_turf_m).
+te_crim_turf = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+}
+# A coastal state it works: smuggled imports dodge the tariff, x its Pipeline over 100 (te_crim_st_pl_m).
+te_crim_smuggling = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_tariff_import_add = -0.15
+}
+# Its Bought Officials (te_crim_mods_refresh, country): the administration leaks, x their strength over 100. Named for
+# what the country sees, since the holding is hidden until exposed.
+te_crim_leakage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.05
+}
+# Step 3a: what the state's actions against a Criminal Network cost it (te_crim_sa_*, each timed). A Task Force's
+# authority for as long as it runs (36 months, 48 under Intrusive Surveillance; x te_crim_tf_price by the privacy law)
+te_crim_task_force = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 15
+}
+# A prosecution's, for a year
+te_crim_prosecution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+# A raid's, for six months
+te_crim_raid = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 50
+}
+# An Anti-Corruption Purge on each governing interest group, for a year
+te_crim_purge_ig = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	interest_group_approval_add = -2
+}
+# Step 3b, the rare events (events/te_crim_events.txt). Power Vacuum: police on the streets for a year
+te_crim_street_patrols = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 25
+}
+# Power Vacuum: rivals fight over what the network held, in its seat, for two years
+te_crim_vacuum_war = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.25
+}
+# The Ring Exposed, a buried report: the rot spreads, for five years
+te_crim_cover_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_bureaucracy_mult = -0.03
+}
+# A Judge Killed, the case reopened: the court under guard, for a year
+te_crim_judge_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_authority_cost_add = 25
+}
+# A Judge Killed, the case let rest: the courts seen to bow, for five years
+te_crim_courts_cowed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -5
+}
+# Step 4a: a Criminal Network's privileges on its country, each untimed with one refresh site (te_crim_pv_mods_refresh,
+# monthly). A Political Machine Deal: legitimacy, x te_crim_pv_mch_m (a point for each tenth of its Connections, at
+# most 10). Hired Muscle: the Trade Unions' clout, while it holds.
+te_crim_pv_mch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 1
+}
+te_crim_pv_mus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+}
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
 # its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to
@@ -8965,6 +9044,20 @@ te_rb_lb_rcl_states = {
 te_rb_pv_sez_states = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
 	state_construction_mult = 0.1
+}
+# A member state of a Regional Bloc under a directive (step 3; te_rb_state_pulse): Development Priority (figure
+# te_rb_dir_dev_build), a Regional Commissioner (te_rb_dir_com_tax), a Federal Garrison (te_rb_dir_gar_calm).
+te_rb_dir_dev_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+}
+te_rb_dir_com_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_tax_capacity_mult = 0.05
+}
+te_rb_dir_gar_states = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_turmoil_effects_mult = -0.25
 }
 # The country audited a Regional Bloc's accounts (slice c2; te_rb_sa_audit, six months). Figure: te_rb_audit_auth.
 te_rb_audit = {

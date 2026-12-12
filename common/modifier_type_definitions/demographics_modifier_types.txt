@@ -98,7 +98,7 @@ state_male_labor_participation_add = {
 state_labor_participation_add = {
 	color = good
 	percent = yes
-	decimals = 1
+	decimals = 2
 	script_only = yes
 }
 state_work_capacity_mult = {
@@ -355,30 +355,30 @@ state_backup_work_mortality_mult = {
 state_death_cause_inf_mult = {
 	color = neutral
 	percent = yes
-	decimals = 0
+	decimals = 1
 	script_only = yes
 }
 state_death_cause_chr_mult = {
 	color = neutral
 	percent = yes
-	decimals = 0
+	decimals = 1
 	script_only = yes
 }
 state_death_cause_ext_mult = {
 	color = neutral
 	percent = yes
-	decimals = 0
+	decimals = 1
 	script_only = yes
 }
 state_death_cause_work_mult = {
 	color = neutral
 	percent = yes
-	decimals = 0
+	decimals = 1
 	script_only = yes
 }
 state_death_cause_war_mult = {
 	color = neutral
 	percent = yes
-	decimals = 0
+	decimals = 1
 	script_only = yes
 }

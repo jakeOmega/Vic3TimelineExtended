@@ -395,7 +395,20 @@ types te_pa_ca_types
 			}
 			te_pa_ca_page_rb_actions = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}			te_pa_ca_page_crim_why = {
+			}
+			te_pa_ca_page_rb_directive = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_crim_why = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			}
+			te_pa_ca_page_crim_ring = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			}
+			te_pa_ca_page_crim_holdings = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			}
+			te_pa_ca_page_crim_actions = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 			}
 		}
@@ -429,6 +442,9 @@ types te_pa_ca_types
 			te_pa_ca_page_rb_grants = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
+			te_pa_ca_page_crim_grants = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			}
 			te_pa_ca_page_recent = {}
 		}
 	}
@@ -458,6 +474,31 @@ types te_pa_ca_types
 			text = "te_pa_pv_card_om"
 		}
 		te_pa_pv_grid_bloc = {}
+		te_pa_note = {
+			using = te_own_country_only
+			text = "te_pa_pvg_card_hint"
+		}
+	}
+
+	### A Criminal Network's privileges (Phase 3, step 4a): its Entrenchment
+	### and the chance a covert deal comes to light, then its grants as a
+	### grid (te_pa_pv_grid_crim, generated), each tile opening the picker's
+	### popup on it (te_pa_pv_popup_crim, te_pa_grants.gui).
+	type te_pa_ca_page_crim_grants = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_pv_card_sub"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_crim_pv_card_eb_tt"
+			text = "te_crim_pv_card_eb"
+		}
+		te_pa_pv_grid_crim = {}
 		te_pa_note = {
 			using = te_own_country_only
 			text = "te_pa_pvg_card_hint"
@@ -495,6 +536,14 @@ types te_pa_ca_types
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 
 				te_jmap_rb_map_button = {}
+			}
+			### A Criminal Network's states on the Map Room's Illicit Activity map (te_map_widgets.gui; step 3c).
+			widget = {
+				size = { 29 29 }
+				parentanchor = right|vcenter
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+
+				te_jmap_crim_map_button = {}
 			}
 		}
 		te_pa_line = {
@@ -677,6 +726,201 @@ types te_pa_ca_types
 		te_pa_line = {
 			tooltip = "te_pa_ca_crim_net_tt"
 			text = "te_pa_ca_crim_net"
+		}
+	}
+
+	### A Criminal Network's capacity, Heat and aim (its row the datacontext; step 2): its stage
+	### on the ladder (Loose Ring, Organized, Armed) with capacity's terms and the marks on hover,
+	### Heat with its target's terms, and the aim with the four scores.
+	type te_pa_ca_page_crim_ring = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_ring_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_stage_tt"
+			text = "te_pa_ca_crim_stage"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_heat_tt"
+			text = "te_pa_ca_crim_heat"
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_aim_tt"
+			text = "te_pa_ca_crim_aim"
+		}
+	}
+
+	### A Criminal Network's fight with the state (its row the datacontext; step 3a): Exposure with
+	### its terms, the Task Force that locates its holdings, the search for its Bought Officials,
+	### then the posture and the four actions (te_crim_sguis.txt) for its own country's player.
+	type te_pa_ca_page_crim_actions = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_act_head"
+			}
+		}
+		te_pa_line = {
+			tooltip = "te_pa_ca_crim_ex_tt"
+			text = "te_pa_ca_crim_ex"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_crim_tf_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_tf_on_tt"
+			text = "te_pa_ca_crim_tf_on"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_crim_tf_left'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ca_crim_tf_off_tt"
+			text = "te_pa_ca_crim_tf_off"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_crim_cbo_known'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_found_tt"
+			text = "te_pa_ca_crim_found"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_crim_cbo_known'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ca_crim_search_tt"
+			text = "te_pa_ca_crim_search"
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 480 98 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				spacing = 6
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_posture_favored_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_posture_favored_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_posture_favored_btn"
+						}
+					}
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_posture_tolerated_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_posture_tolerated_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_posture_tolerated_btn"
+						}
+					}
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_posture_restrained_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_posture_restrained_btn_tt"
+						blockoverride "action_text" {
+							text = "te_pa_posture_restrained_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_sa_tf_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_tf_btn_tt"
+						blockoverride "action_text" {
+							text = "te_crim_tf_btn"
+						}
+					}
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_sa_pros_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_pros_btn_tt"
+						blockoverride "action_text" {
+							text = "te_crim_pros_btn"
+						}
+					}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_sa_raid_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_raid_btn_tt"
+						blockoverride "action_text" {
+							text = "te_crim_raid_btn"
+						}
+					}
+					te_rb_act_button = {
+						datacontext = "[GetScriptedGui('te_crim_sa_purge_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+						tooltip = "te_crim_purge_btn_tt"
+						blockoverride "action_text" {
+							text = "te_crim_purge_btn"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### A Criminal Network's holdings (its row the datacontext; step 2): each held one's strength
+	### over its ceiling and trend, its ceiling's terms on hover; Bought Officials as hidden until
+	### exposed (the row carries their figures only once te_crim_cbo_known).
+	type te_pa_ca_page_crim_holdings = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_crim_hold_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_crk'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_crk_tt"
+			text = "te_pa_ca_crim_h_crk"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cpl'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_cpl_tt"
+			text = "te_pa_ca_crim_h_cpl"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cen'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_cen_tt"
+			text = "te_pa_ca_crim_h_cen"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cbo'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_crim_h_cbo_tt"
+			text = "te_pa_ca_crim_h_cbo"
+		}
+		te_pa_note = {
+			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_cbo') )]"
+			tooltip = "te_pa_ca_crim_h_cbo_hidden_tt"
+			text = "te_pa_ca_crim_h_cbo_hidden"
 		}
 	}
 
@@ -1078,6 +1322,97 @@ types te_pa_ca_types
 					tooltip = "te_rb_enforce_btn_tt"
 					blockoverride "action_text" {
 						text = "te_rb_enforce_btn"
+					}
+				}
+				}
+			}
+		}
+	}
+
+	### A Regional Bloc's directive (step 3; its row the datacontext): the one its seat holds
+	### (te_pa_r_rb_dir, custom loc te_rb_dir_name) or none, what each does on its line's hover,
+	### and the buttons that issue one as a decree at the seat or withdraw it (te_rb_sguis.txt).
+	type te_pa_ca_page_rb_directive = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_dir_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_dir_tt"
+			text = "te_pa_ca_rb_dir"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_dir'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ca_rb_dir_none_tt"
+			text = "te_pa_ca_rb_dir_none"
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 480 62 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				spacing = 6
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_pat_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_pat_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_pat_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_dev_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_dev_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_dev_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_com_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_com_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_com_btn"
+					}
+				}
+				}
+				flowcontainer = {
+					direction = horizontal
+					spacing = 6
+
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_gar_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_gar_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_gar_btn"
+					}
+				}
+				te_rb_act_button = {
+					datacontext = "[GetScriptedGui('te_rb_dir_withdraw_sgui')]"
+					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+					tooltip = "te_rb_dir_withdraw_btn_tt"
+					blockoverride "action_text" {
+						text = "te_rb_dir_withdraw_btn"
 					}
 				}
 				}

@@ -441,7 +441,7 @@ class CompetitorTest(unittest.TestCase):
     def test_it_widens_the_main_building_type_and_skips_flagships(self):
         main = {}
         for s in self.plan.sectors:
-            main.setdefault(s.expand[0], []).append(s.company)
+            main.setdefault(s.main, []).append(s.company)
         same_main = [(a, t) for group in main.values() for a in group for t in group if a != t]
         self.assertTrue(same_main)
         for a, t in same_main:

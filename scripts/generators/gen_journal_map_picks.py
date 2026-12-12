@@ -117,6 +117,22 @@ MAPS = [
     dict(key="firm_holdings", sel=93, gate="te_pa_on = yes", ready="te_jmap_fp_ready = 1"),
     # Private Actors Phase 2's Regional Blocs (2026-12-10, plan Task a3): each state in its bloc's color
     dict(key="regional_blocs", sel=94, gate="te_pa_on = yes"),
+    # Local Climate's Harshness and Extreme Heat, and what the climate's change since 1836 has done to farms and to
+    # comfort (2026-12-11; the owner: two maps, not a switch); the heat and the change only while warming runs
+    dict(key="building_harshness", sel=95),
+    dict(key="farming_harshness", sel=96),
+    dict(key="extreme_heat", sel=97, gate="has_game_rule = global_warming_enabled"),
+    dict(key="farming_change", sel=98, gate="has_game_rule = global_warming_enabled"),
+    dict(key="comfort_change", sel=99, gate="has_game_rule = global_warming_enabled"),
+    # Regional Diversity's divergence, Cultural Friction's weighted newcomers, the organizations' locals and what a
+    # regional bloc puts on its states (2026-12-11), each while its system runs
+    dict(key="regional_diversity", sel=100, gate="te_pa_on = yes"),
+    dict(key="cultural_distance", sel=101, gate="te_fric_on = yes"),
+    dict(key="org_locals", sel=102, gate="te_pa_on = yes"),
+    dict(key="bloc_status", sel=103, gate="te_pa_on = yes"),
+    # Private Actors Phase 3's Illicit Activity (2026-12-11, step 3c): each state a criminal network works, by its
+    # rackets, a located one striped
+    dict(key="illicit_activity", sel=104, gate="te_pa_on = yes"),
 ]
 # The class maps (#1975): two per pop type, its people and its share of the people, from journal_map_classes.py. The
 # Count/Share switch (te_jmap_class_mode) shows one of a class's two buttons, so `mode` joins the pick's is_shown.
@@ -172,12 +188,16 @@ GROUPS = [
                ["concessions", "firm_holdings"],
                ["power_grids", "grid_flows"]]),
     dict(key="politics", name="Politics",
-         note="turmoil, the loyalists against the radicals, and the people short of full acceptance; then the "
-              "political models the world follows, the United Nations and the colonial empires, each while its "
-              "system's rule is on; and each country's Regional Blocs, while Private Actors runs",
+         note="turmoil, the loyalists against the radicals, and the people short of full acceptance; the "
+              "newcomers' cultural distance, the organizations' locals and the criminal networks' rackets; then the "
+              "political models the world "
+              "follows, the United Nations and the colonial empires, each while its system's rule is on; and each "
+              "country's Regional Blocs, what they put on their states and how far each state stands from its "
+              "country, while Private Actors runs",
          rows=[["turmoil", "radicals_loyalists", "discrimination"],
+               ["cultural_distance", "org_locals", "illicit_activity"],
                ["political_models", "united_nations", "colonies"],
-               ["regional_blocs"]]),
+               ["regional_blocs", "bloc_status", "regional_diversity"]]),
     dict(key="military", name="Military and Security",
          note="where the soldiers are, the men of fighting age and the war dead, on one row since the census shares a "
               "country's war dead out to its states by their soldiers; then devastation, the nuclear powers and the "
@@ -185,12 +205,17 @@ GROUPS = [
          rows=[["armed_forces", "fighting_age_men", "war_dead"],
                ["devastation", "nuclear", "nuclear_reach"],
                ["networks"]]),
+    dict(key="climate", name="Climate",
+         note="Local Climate's comfort before and after technology's relief and its change since 1836; what the "
+              "climate costs building and farming, and the farms' change since 1836; extreme heat and the "
+              "emissions, while warming runs (2026-12-11)",
+         rows=[["base_comfort", "current_comfort", "comfort_change"],
+               ["building_harshness", "farming_harshness", "farming_change"],
+               ["extreme_heat", "emissions"]]),
     dict(key="land", name="Land and Environment",
-         note="the climate's comfort before and after technology's relief, and tourism's base appeal; then the "
-              "regions' pollution beside the emissions, and the ocean basins and the monuments' grandeur, each "
-              "system's map while its rule is on",
-         rows=[["base_comfort", "current_comfort", "tourism_appeal"],
-               ["pollution", "emissions"],
+         note="tourism's base appeal and the regions' pollution; then the ocean basins and the monuments' grandeur, "
+              "each system's map while its rule is on",
+         rows=[["tourism_appeal", "pollution"],
                ["ocean_basins", "grandeur"]]),
 ]
 

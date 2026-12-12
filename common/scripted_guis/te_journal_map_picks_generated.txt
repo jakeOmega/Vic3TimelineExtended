@@ -907,9 +907,11 @@ te_jmap_pick_grid_flows_sgui = {
 	}
 }
 
-# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; then the political
-# models the world follows, the United Nations and the colonial empires, each while its system's rule is on; and each
-# country's Regional Blocs, while Private Actors runs.
+# Politics: turmoil, the loyalists against the radicals, and the people short of full acceptance; the newcomers'
+# cultural distance, the organizations' locals and the criminal networks' rackets; then the political models the world
+# follows, the United Nations and the colonial empires, each while its system's rule is on; and each country's
+# Regional Blocs, what they put on their states and how far each state stands from its country, while Private Actors
+# runs.
 
 te_jmap_pick_turmoil_sgui = {
 	scope = country
@@ -938,6 +940,45 @@ te_jmap_pick_discrimination_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 87 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 87 }
+	}
+}
+
+te_jmap_pick_cultural_distance_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_fric_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 101 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 101 }
+	}
+}
+
+te_jmap_pick_org_locals_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 102 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 102 }
+	}
+}
+
+te_jmap_pick_illicit_activity_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 104 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 104 }
 	}
 }
 
@@ -990,6 +1031,32 @@ te_jmap_pick_regional_blocs_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 94 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 94 }
+	}
+}
+
+te_jmap_pick_bloc_status_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 103 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 103 }
+	}
+}
+
+te_jmap_pick_regional_diversity_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		te_pa_on = yes
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 100 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 100 }
 	}
 }
 
@@ -1082,9 +1149,9 @@ te_jmap_pick_networks_sgui = {
 	}
 }
 
-# Land and Environment: the climate's comfort before and after technology's relief, and tourism's base appeal; then
-# the regions' pollution beside the emissions, and the ocean basins and the monuments' grandeur, each system's map
-# while its rule is on.
+# Climate: Local Climate's comfort before and after technology's relief and its change since 1836; what the climate
+# costs building and farming, and the farms' change since 1836; extreme heat and the emissions, while warming runs
+# (2026-12-11).
 
 te_jmap_pick_base_comfort_sgui = {
 	scope = country
@@ -1106,6 +1173,81 @@ te_jmap_pick_current_comfort_sgui = {
 	}
 }
 
+te_jmap_pick_comfort_change_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		has_game_rule = global_warming_enabled
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 99 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 99 }
+	}
+}
+
+te_jmap_pick_building_harshness_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 95 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 95 }
+	}
+}
+
+te_jmap_pick_farming_harshness_sgui = {
+	scope = country
+	is_shown = { is_player = yes }
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 96 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 96 }
+	}
+}
+
+te_jmap_pick_farming_change_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		has_game_rule = global_warming_enabled
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 98 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 98 }
+	}
+}
+
+te_jmap_pick_extreme_heat_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		has_game_rule = global_warming_enabled
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 97 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 97 }
+	}
+}
+
+te_jmap_pick_emissions_sgui = {
+	scope = country
+	is_shown = {
+		is_player = yes
+		has_game_rule = global_warming_enabled
+	}
+	ai_is_valid = { always = no }
+	is_valid = { NOT = { te_jmap_selector = 18 } }
+	effect = {
+		te_jmap_set_selector = { SEL = 18 }
+	}
+}
+
+# Land and Environment: tourism's base appeal and the regions' pollution; then the ocean basins and the monuments'
+# grandeur, each system's map while its rule is on.
+
 te_jmap_pick_tourism_appeal_sgui = {
 	scope = country
 	is_shown = { is_player = yes }
@@ -1123,19 +1265,6 @@ te_jmap_pick_pollution_sgui = {
 	is_valid = { NOT = { te_jmap_selector = 84 } }
 	effect = {
 		te_jmap_set_selector = { SEL = 84 }
-	}
-}
-
-te_jmap_pick_emissions_sgui = {
-	scope = country
-	is_shown = {
-		is_player = yes
-		has_game_rule = global_warming_enabled
-	}
-	ai_is_valid = { always = no }
-	is_valid = { NOT = { te_jmap_selector = 18 } }
-	effect = {
-		te_jmap_set_selector = { SEL = 18 }
 	}
 }
 

@@ -1651,7 +1651,7 @@ types te_state_panel_widget_types
 				icon = {
 					size = { 26 26 }
 					parentanchor = center
-					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ) ) ) )]"
+					visible = "[And( Not( ScriptContainer.HasVariable('te_pa_k_firm') ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)2' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)7' ) ), And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)10' ) ) ) ) ) )]"
 					texture = "gfx/interface/icons/private_actors_icons/hold_concession.dds"
 				}
 				### An organization's local (9): the organization's chip, as on
@@ -1661,6 +1661,14 @@ types te_state_panel_widget_types
 					parentanchor = center
 					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)9' )]"
 					texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+				}
+				### A criminal network's rackets (10): the cell's chip, as for
+				### an Unlocated holding.
+				icon = {
+					size = { 26 26 }
+					parentanchor = center
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_k_kind'), '(CFixedPoint)10' )]"
+					texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
 				}
 			}
 			widget = {
@@ -2408,7 +2416,7 @@ types te_state_panel_widget_types
 
 			item = {
 				flowcontainer = {
-					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_sez_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard'))))))))))]"
+					visible = "[Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dev_board')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_com_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_dev_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_dir_gar_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_fiscal_compact')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_lb_rcl_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_member_relief')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_noncompliance')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_outlier')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_fis_states')), Or(EqualTo_string(TimedModifier.GetName, Localize('te_rb_pv_sez_states')), EqualTo_string(TimedModifier.GetName, Localize('te_rb_state_guard')))))))))))))]"
 					spacing = 4
 					tooltip = "[TimedModifier.GetTooltip]"
 
@@ -2825,6 +2833,9 @@ types te_state_panel_widget_types
 				blockoverride "rows" {
 					te_state_climate_tile = {}
 				}
+
+				### Farming Harshness in the Map Room (te_map_widgets.gui).
+				te_jmap_climate_map_button = {}
 			}
 
 			### MIGRATION CROWDING: under Local Climate, as both move the

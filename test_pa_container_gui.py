@@ -35,7 +35,9 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
          "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings",
-         "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_why", "te_pa_ca_page_crim_states"}
+         "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_grants", "te_pa_ca_page_crim_why",
+         "te_pa_ca_page_crim_states", "te_pa_ca_page_crim_ring", "te_pa_ca_page_crim_holdings",
+         "te_pa_ca_page_crim_actions"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
 IS_MA = "ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value')"
 # The focus key: the actor's seat's name (a row's te_pa_r_seat), and on a ledger line the seat it stored
@@ -215,10 +217,11 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertIn("te_pa_r_fv_rest", read)
         # no grants card, the firm's or the movement's, and no grant tile (the open button's clearing of the picker's
         # flag, te_pa_pv_pick, as the firm's and the movement's do, draws nothing), but a Regional Bloc's card and its
-        # kind's grid (slice c3a)
+        # kind's grid (slice c3a), and a Criminal Network's (step 4a)
         drawn = set(re.findall(r"\b(te_pa_\w+) = \{", self.ca_bare))
         self.assertEqual({d for d in drawn if "grant" in d or d.startswith("te_pa_pv_")},
-                         {"te_pa_ca_page_rb_grants", "te_pa_pv_grid_bloc"})
+                         {"te_pa_ca_page_rb_grants", "te_pa_pv_grid_bloc", "te_pa_ca_page_crim_grants",
+                          "te_pa_pv_grid_crim"})
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_fv_rest')", gui_type("te_pa_ca_page_currencies"))
         self.assertNotIn("te_pa_favor_rest", gui_type("te_pa_ca_page_currencies"))
 
@@ -236,17 +239,21 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )"), 1)
         self.assertEqual(self.ca_bare.count(f"GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS_LINE} )"), 1)
         # a firm's and a movement's key are their vanilla names: no other kind's key carries the prefix, but the grant
-        # picker's mount of a bloc's popup (slice c3a), which reads it in the one form
+        # picker's mounts of a bloc's popup (slice c3a) and a Criminal Network's (step 4a), which read it in the one form
         rest = _no_comments(pa_gui()).replace(self.ca_bare, "").replace(mount, "")
         popup = f"visible = \"[GetVariableSystem.HasValue( 'te_pa_actor_focus', {FOCUS} )]\""
-        self.assertEqual(rest.count(popup), 1)
+        self.assertEqual(rest.count(popup), 2)
         self.assertNotIn("'te_pa_ca:'", rest.replace(popup, ""))
 
     def test_the_page_is_read_only(self):
-        """Read-only but for a Regional Bloc's posture and actions (slice c2, te_pa_ca_page_rb_actions), each a
-        scripted GUI of te_rb_sguis.txt with the row as its one saved scope, under the own-country guard."""
+        """Read-only but for a Regional Bloc's posture and actions (slice c2, te_pa_ca_page_rb_actions) and its
+        directive (step 3, te_pa_ca_page_rb_directive), each a scripted GUI of te_rb_sguis.txt, and a Criminal
+        Network's (step 3a, te_pa_ca_page_crim_actions), each of te_crim_sguis.txt; each with the row as its one saved
+        scope, under the own-country guard."""
         actions = gui_type("te_pa_ca_page_rb_actions")
-        rest = self.ca_bare.replace(actions, "")
+        directive = gui_type("te_pa_ca_page_rb_directive")
+        crim = gui_type("te_pa_ca_page_crim_actions")
+        rest = self.ca_bare.replace(actions, "").replace(directive, "").replace(crim, "")
         clicks = re.findall(r'onclick = "\[(.*?)\]"', rest)
         self.assertTrue(clicks)
         for click in clicks:
@@ -255,8 +262,13 @@ class ContainerGuiTest(unittest.TestCase):
         for needle in ("GetScriptedGui", "Execute", "PostCommand", "OpenPanel", "InformationPanelBar"):
             self.assertNotIn(needle, rest)
         self.assertIn("using = te_own_country_only", actions)
+        self.assertIn("using = te_own_country_only", directive)
         sguis = re.findall(r"GetScriptedGui\('(\w+)'\)", actions)
         self.assertEqual(len(sguis), 6)
+        sguis += re.findall(r"GetScriptedGui\('(\w+)'\)", directive)
+        self.assertEqual(len(sguis), 11)
+        self.assertIn("using = te_own_country_only", crim)
+        self.assertEqual(len(re.findall(r"GetScriptedGui\('te_crim_\w+_sgui'\)", crim)), 7)
         own = (ROOT / "common" / "scripted_guis" / "te_rb_sguis.txt").read_text(encoding="utf-8-sig")
         for name in sguis:
             with self.subTest(sgui=name):

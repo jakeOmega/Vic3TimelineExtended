@@ -755,8 +755,8 @@ class CulturalHegemonyEarlyUnlockTest(EntryNetShape, unittest.TestCase):
         unlocked = braced(self.triggers, r"^ch_entry_unlocked = \{")
         self.assertEqual(words(braced(unlocked, r"trigger_if = \{")),
                          "limit = { te_cultural_hegemony_early = yes } custom_tooltip = { text = "
-                         "ch_unlock_any_telegraph_tt any_country = { OR = { has_technology_researched = "
-                         "electric_telegraph has_technology_researched = mass_media } } }")
+                         "ch_unlock_any_telegraph_tt any_country = { has_technology_researched = "
+                         "electric_telegraph } }")
 
     def test_outreach_comes_with_the_telegraph_the_media_campaign_waits_for_mass_media(self):
         exposition = words(braced(self.triggers, r"^ch_possible_world_exposition = \{"))

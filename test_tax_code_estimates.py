@@ -406,8 +406,8 @@ class EstimatePanelTest(unittest.TestCase):
         # The assumptions are one concept, written once (GUI audit TAX-19); each
         # hover links it and keeps only what is its own.
         concept = self.loc["concept_tax_static_estimate_desc"]
-        self.assertIn("Receipts are counted where the law collects them; "
-                      "part of a tax may pass on through prices and wages.", concept)
+        self.assertIn("Receipts are counted where the law collects them. "
+                      "Part of a tax may pass on through prices and wages.", concept)
         self.assertIn("bringing in or removing rural assessment or head tax moves some of the other's payers", concept)
         self.assertRegex(raw("common/game_concepts/extra_concepts.txt"), r"(?m)^concept_tax_static_estimate = \{")
         for key in ("te_tax_est_header_tt", "te_tax_pol_est_tt", "te_tax_est_static", "te_tax_pol_est_note"):

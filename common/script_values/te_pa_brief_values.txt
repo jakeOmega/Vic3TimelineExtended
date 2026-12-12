@@ -1,0 +1,72 @@
+﻿# Private Actors: the Year in Brief's values (te_pa_brief_effects.txt; private_actors.md § The Year in Brief).
+
+# The month index (te_history_month_index) of next January: the brief's next roll.
+te_pa_brief_next_january = {
+	value = year
+	add = 1
+	multiply = 12
+	add = 1
+}
+
+# State scope: the share of its taxes the actors' timed tax marks withhold, each mark's figure (te_pa_brief_tax_mark)
+# while its modifier stands.
+te_pa_brief_state_withheld = {
+	value = 0
+	if = {
+		limit = {
+			has_modifier = te_pa_org_disobey
+			has_variable = te_pa_st_br_disobey
+		}
+		add = var:te_pa_st_br_disobey
+	}
+	if = {
+		limit = {
+			has_modifier = te_pa_org_parallel
+			has_variable = te_pa_st_br_parallel
+		}
+		add = var:te_pa_st_br_parallel
+	}
+	if = {
+		limit = {
+			has_modifier = te_pa_org_attacked
+			has_variable = te_pa_st_br_attacked
+		}
+		add = var:te_pa_st_br_attacked
+	}
+}
+
+# State scope: what it collects for each pound it would collect with no tax collection modifier, 1 plus the sum of
+# them all (the marks' among them), never under a quarter, so the estimate stays finite where other cuts pile up.
+te_pa_brief_state_collected = {
+	value = 1
+	add = modifier:state_tax_collection_mult
+	min = 0.25
+}
+
+# Country scope: the months the brief on show covers (te_pa_br_months, written at its roll), for the tab's heading.
+te_pa_brief_country_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_br_months }
+		value = var:te_pa_br_months
+	}
+}
+
+# Country scope: 1 once a brief has been drawn up, so the tab says when the first comes before then.
+te_pa_brief_rolled_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_br_rolled }
+		value = 1
+	}
+}
+
+# An actor's scope, the roll's ranking of this year's authors of one kind: its part (te_pa_br_ord, copied from its
+# te_pa_br_<K>_a just before).
+te_pa_brief_order_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_br_ord }
+		value = var:te_pa_br_ord
+	}
+}

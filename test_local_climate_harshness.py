@@ -288,7 +288,9 @@ class Modifier(unittest.TestCase):
     def test_monthly_pass_catches_up_on_drift(self):
         from test_local_climate_comfort import squash, top_block
         body = squash(top_block(ON_ACTIONS.read_text(encoding="utf-8-sig"), "local_climate_first_on_action") or "")
+        # an older save's state gains the Map Room's change-since-1836 stores (2026-12-11) within a month too
         self.assertEqual(body, f"trigger = {{ OR = {{ NOT = {{ has_variable = {WARMING_APPLIED} }} "
+                               "NOT = { has_variable = te_climate_farm_change } "
                                "te_climate_warming_drift >= te_climate_refresh_step } } "
                                f"effect = {{ {EFFECT} = yes }}")
 

@@ -47,3 +47,229 @@ te_crim_state_open = {
 	var:te_crim_so > 0
 	NOT = { has_variable = te_crim_pick }
 }
+
+# Step 2: a network's holdings for the strength module's te_pa_st_hidden. Only its Bought Officials are secret, until
+# exposed (te_crim_cbo_known, step 3's exposure); their upkeep and points are paid as a secret spend.
+te_pa_st_hidden_crk = { always = no }
+te_pa_st_hidden_cpl = { always = no }
+te_pa_st_hidden_cen = { always = no }
+te_pa_st_hidden_cbo = { NOT = { var:te_crim_cbo_known ?= 1 } }
+
+# ---------------------------------------------------------------------------
+# Step 3a: the state against the network (te_crim_act_values.txt; te_crim_sguis.txt's buttons)
+# ---------------------------------------------------------------------------
+
+# Network scope: a Task Force has its holdings Located (te_crim_tf_m, for te_crim_tf_len months).
+te_crim_located = {
+	has_variable = te_crim_tf_m
+	te_crim_tf_left > 0
+}
+
+# Country scope, a scripted GUI's (scope:te_pa_row): the row's actor is this country's network.
+te_crim_act_ours = {
+	custom_tooltip = {
+		text = te_crim_act_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				te_crim_is_net = yes
+				parent = root
+			}
+		}
+	}
+}
+
+te_crim_can_posture = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_pa_posture_not_held_$NAME$_tt
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= { NOT = { var:te_pa_posture ?= $POSTURE$ } }
+		}
+	}
+}
+
+te_crim_can_tf = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_tf_open_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_located = no } }
+	}
+}
+
+te_crim_can_pros = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_pros_located_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_located = yes } }
+	}
+	custom_tooltip = {
+		text = te_crim_pros_wait_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_pros_left <= 0 } }
+	}
+}
+
+te_crim_can_raid = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_raid_wait_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_raid_left <= 0 } }
+	}
+}
+
+te_crim_can_purge = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_purge_wait_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_purge_left <= 0 } }
+	}
+}
+
+# Step 3b. Network scope, its turn: Intimidate (te_crim_intimidate) is open to an Organized or Armed network at
+# te_crim_intim_heat while a Task Force has more than te_crim_intim_cut months to run, once in te_crim_intim_months_wait.
+te_crim_can_intim = {
+	te_crim_v_stage >= 2
+	te_crim_v_heat >= te_crim_intim_heat
+	te_crim_tf_left > te_crim_intim_cut
+	te_crim_intim_left <= 0
+}
+
+# Network scope, its turn: Assassinate (te_crim_assassinate) is open to an Armed network with Enforcers at
+# te_crim_assn_heat while it is Located, once in te_crim_assn_months_wait.
+te_crim_can_assn = {
+	te_crim_v_stage >= 3
+	te_pa_v_cen > 0
+	te_crim_v_heat >= te_crim_assn_heat
+	te_crim_located = yes
+	te_crim_assn_left <= 0
+}
+
+# Country scope: rare event te_crim.N may fire (none of its kind in the last te_crim_ev_months_wait months).
+te_crim_ev_ready = {
+	OR = {
+		NOT = { has_variable = te_crim_ev$N$_at }
+		te_history_month_index >= var:te_crim_ev$N$_at
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Step 4a: its privileges (te_crim_effects.txt § Step 4a)
+# ---------------------------------------------------------------------------
+
+# Country scope: a network's privileges are covert wherever they are held, informal toleration no law records
+# (PvGrant.covert_law; te_pa_gen_pv_cov_<id>). The chance one comes to light is the Right to Information law's
+# (te_crim_pv_expose_chance).
+te_crim_pv_covert_law = {
+	always = yes
+}
+
+# Country scope: a Deniable Asset needs an intelligence service to run it.
+te_crim_pv_dna_law = {
+	has_law = law_type:law_ministry_of_intelligence_and_security
+}
+
+# Country scope (scope:te_pa_row the network's row): each button's conditions, a line each.
+te_crim_pv_can_trc_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_trc TT = te_crim_pv_no_trc_tt }
+}
+te_crim_pv_can_cor_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_cor TT = te_crim_pv_no_cor_tt }
+}
+te_crim_pv_can_inf_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_inf TT = te_crim_pv_no_inf_tt }
+}
+te_crim_pv_can_mch_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_mch TT = te_crim_pv_no_mch_tt }
+}
+te_crim_pv_can_vic_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_vic TT = te_crim_pv_no_vic_tt }
+}
+te_crim_pv_can_len_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_len TT = te_crim_pv_no_len_tt }
+}
+te_crim_pv_can_mus_row = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_pv_mus_organized_tt
+		scope:te_pa_row = { var:te_pa_r_firm ?= { te_crim_v_stage >= 2 } }
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_mus TT = te_crim_pv_no_mus_tt }
+}
+te_crim_pv_can_dna_row = {
+	te_crim_act_ours = yes
+	custom_tooltip = {
+		text = te_crim_pv_dna_law_tt
+		te_crim_pv_dna_law = yes
+	}
+	te_pa_pv_row_lacks = { VAR = te_pa_pv_dna TT = te_crim_pv_no_dna_tt }
+}
+te_crim_pv_can_untrc_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_trc TT = te_crim_pv_has_trc_tt }
+}
+te_crim_pv_can_uncor_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_cor TT = te_crim_pv_has_cor_tt }
+}
+te_crim_pv_can_uninf_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_inf TT = te_crim_pv_has_inf_tt }
+}
+te_crim_pv_can_unmch_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_mch TT = te_crim_pv_has_mch_tt }
+}
+te_crim_pv_can_unvic_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_vic TT = te_crim_pv_has_vic_tt }
+}
+te_crim_pv_can_unlen_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_len TT = te_crim_pv_has_len_tt }
+}
+te_crim_pv_can_unmus_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_mus TT = te_crim_pv_has_mus_tt }
+}
+te_crim_pv_can_undna_row = {
+	te_crim_act_ours = yes
+	te_pa_pv_row_holds = { VAR = te_pa_pv_dna TT = te_crim_pv_has_dna_tt }
+}
+
+# Network scope, an AI government's quarter (scope:te_pa_home its country): it grants a privilege at most once in
+# te_crim_ai_pv_years, and never to the Entitled line (te_pa_pv_ai_room).
+te_crim_pv_ai_may = {
+	OR = {
+		NOT = { has_variable = te_pa_crim_pvai_m }
+		te_crim_pvai_age >= te_crim_ai_pv_months
+	}
+}
+# An Informal Truce: an Organized network at te_crim_ai_pv_heat Heat or more, which its government lacks the authority
+# to fight (te_crim_ai_auth, the Task Force's line).
+te_crim_pv_ai_truce_fits = {
+	te_crim_pv_ai_may = yes
+	te_crim_v_stage >= 2
+	te_crim_v_heat >= te_crim_ai_pv_heat
+	NOT = { has_variable = te_pa_pv_trc }
+	te_pa_pv_ai_room = { W = 2 }
+	scope:te_pa_home = { authority <= te_crim_ai_auth }
+}
+# An Informant Network: an organization of its country holds an armed wing.
+te_crim_pv_ai_inf_fits = {
+	te_crim_pv_ai_may = yes
+	NOT = { has_variable = te_pa_pv_inf }
+	te_pa_pv_ai_room = { W = 1 }
+	scope:te_pa_home = {
+		any_political_movement = {
+			te_pa_is_ma = yes
+			te_pa_v_arm > 0
+		}
+	}
+}
+

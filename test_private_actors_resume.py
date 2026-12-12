@@ -51,6 +51,11 @@ NOT_MOVED = {
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",
+    # the Year in Brief's calendar (te_pa_brief_effects.txt): its period's first month, the span the brief on show
+    # covers, and the next roll. A brief due while the rule was off is drawn up at the first pulse after it, over the
+    # whole span, months off and all, and the next falls in January again: no wait to keep
+    "te_pa_br_from": "a date in the record", "te_pa_br_months": "a span, not a stamp",
+    "te_pa_br_next": "a calendar date, January",
     "te_pa_pr_quiet_since": "a date in the record",
     # the rule's own marks: the month it went off, for the gap
     "te_pa_off_month": "the rule's mark",
@@ -78,6 +83,12 @@ NOT_MOVED = {
     # F6 of the 2026-12-07 play-test feedback: the month of a firm's last research grant, which its row copies for the
     # card and the country's total reads: a date in the record
     "te_pa_rs_last_month": "a date in the record",
+    # the directives' self-check (step 3 of the regional blocs' spending design): the month the first directive was
+    # issued, read once two months on (te_rb_dir_selfcheck)
+    "te_rb_sc_dir_m": "a self-check's mark: a record's date",
+    # a Criminal Network's rare events (step 3b): the month each last fired, on the country, a once-in-ten-years guard
+    # against repeats; counting the months the rule was off toward it only lets an event come back sooner after them
+    **{f"te_crim_ev{n}_at": "a rare event's guard against repeats" for n in (1, 2, 3)},
     **{name: "dropped by the teardown" for name in DROPPED_BY_TEARDOWN},
 }
 # A self-check's arming month (te_pa_sc_*): a once-a-game reading, not a wait. The movement host's mirror
@@ -164,9 +175,10 @@ def walk(node):
 
 def load(folder: str) -> dict:
     # te_rb_: Phase 2's Regional Blocs, a container type whose stamps (private_actors_config.CA_MONTH_STAMPS) its own
-    # files write
+    # files write; te_crim_: Phase 3's Criminal Networks, whose privileges' stamps (step 4a) its own files write too
     out = {}
-    for path in sorted([*(ROOT / folder).glob("te_pa_*.txt"), *(ROOT / folder).glob("te_rb_*.txt")]):
+    for path in sorted([*(ROOT / folder).glob("te_pa_*.txt"), *(ROOT / folder).glob("te_rb_*.txt"),
+                        *(ROOT / folder).glob("te_crim_*.txt")]):
         for key, (_op, value) in parse_path(path).items():
             out[key] = value
     return out
