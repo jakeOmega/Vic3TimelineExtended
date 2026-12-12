@@ -4554,7 +4554,7 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
                 head = "else" if last else ("if" if i == 0 else "else_if")
                 lines.append(f"\t\t{head} = {{")
                 if not last:
-                    lines.append(f"\t\t\tlimit = {{ has_ideology = ideology:{ideology} }}")
+                    lines.append(f"\t\t\tlimit = {{ has_core_ideology = ideology:{ideology} }}")
                 lines += [f"\t\t\t{line}" for line in cascade]
                 lines.append("\t\t}")
         lines.append("\t}")
@@ -4575,11 +4575,11 @@ def render_org_demand_best(plan: Plan) -> tuple[str, str]:
     several = [m for m in cfg.MA_HOSTED if len((plan.od_ideologies or {}).get(m, ())) > 1]
     trig = _comment(
         "Scope: a political movement, an organization of a hosted type with more than one ideology it may hold. It "
-        "holds one of them (has_ideology on a movement), the od_movement_ideology self-check's reading: where none "
+        "holds one of them as its core ideology (has_core_ideology), the od_movement_ideology self-check's reading: where none "
         "reads true, te_pa_gen_od_best reads the type's own ideology.")
     trig += ["te_pa_gen_od_ideology_read = {", "\tOR = {"]
     for movement in several:
-        tests = " ".join(f"has_ideology = ideology:{i}" for i in plan.od_ideologies[movement])
+        tests = " ".join(f"has_core_ideology = ideology:{i}" for i in plan.od_ideologies[movement])
         trig.append(f"\t\tAND = {{ is_political_movement_type = {movement} OR = {{ {tests} }} }}")
     trig += ["\t}", "}"]
     trig_several = _comment(
@@ -4674,7 +4674,7 @@ def _od_far_blocks(plan: Plan, laws: dict) -> list:
                 head = "else" if last else ("if" if i == 0 else "else_if")
                 lines.append(f"\t\t{head} = {{")
                 if not last:
-                    lines.append(f"\t\t\tlimit = {{ has_ideology = ideology:{ideology} }}")
+                    lines.append(f"\t\t\tlimit = {{ has_core_ideology = ideology:{ideology} }}")
                 lines += [f"\t\t\t{line}" for line in cascade]
                 lines.append("\t\t}")
         lines.append("\t}")

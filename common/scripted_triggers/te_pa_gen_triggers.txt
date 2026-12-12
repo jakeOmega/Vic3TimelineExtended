@@ -14270,20 +14270,20 @@ te_pa_gen_od_ig_below = {
 }
 
 # Scope: a political movement, an organization of a hosted type with more than one ideology it may hold. It
-# holds one of them (has_ideology on a movement), the od_movement_ideology self-check's reading: where none
-# reads true, te_pa_gen_od_best reads the type's own ideology.
+# holds one of them as its core ideology (has_core_ideology), the od_movement_ideology self-check's reading:
+# where none reads true, te_pa_gen_od_best reads the type's own ideology.
 te_pa_gen_od_ideology_read = {
 	OR = {
-		AND = { is_political_movement_type = movement_socialist OR = { has_ideology = ideology:ideology_state_socialist_movement has_ideology = ideology:ideology_revolutionary_socialist_movement has_ideology = ideology:ideology_socialist_movement } }
-		AND = { is_political_movement_type = movement_fascist OR = { has_ideology = ideology:ideology_integralist_movement has_ideology = ideology:ideology_fascist_movement } }
-		AND = { is_political_movement_type = movement_pro_slavery OR = { has_ideology = ideology:ideology_pro_slavery_colonial_movement has_ideology = ideology:ideology_pro_slavery_movement } }
-		AND = { is_political_movement_type = movement_royalist_absolutist OR = { has_ideology = ideology:ideology_tsarist_movement has_ideology = ideology:ideology_absolutist_movement } }
-		AND = { is_political_movement_type = movement_carlist OR = { has_ideology = ideology:ideology_carlist_movement_2 has_ideology = ideology:ideology_carlist_movement } }
-		AND = { is_political_movement_type = movement_miguelist OR = { has_ideology = ideology:ideology_miguelist_movement_2 has_ideology = ideology:ideology_miguelist_movement } }
-		AND = { is_political_movement_type = movement_cultural_minority OR = { has_ideology = ideology:ideology_pluralist_movement_2 has_ideology = ideology:ideology_pluralist_movement_3 has_ideology = ideology:ideology_pluralist_movement_4 has_ideology = ideology:ideology_pluralist_movement_1 } }
-		AND = { is_political_movement_type = movement_royalist_constitutional OR = { has_ideology = ideology:ideology_tsarist_constitutional_movement has_ideology = ideology:ideology_royalist_movement } }
-		AND = { is_political_movement_type = movement_liberal OR = { has_ideology = ideology:ideology_liberal_republican_movement has_ideology = ideology:ideology_liberal_movement } }
-		AND = { is_political_movement_type = movement_modernizer OR = { has_ideology = ideology:ideology_modernizer_movement_2 has_ideology = ideology:ideology_modernizer_movement_1 } }
+		AND = { is_political_movement_type = movement_socialist OR = { has_core_ideology = ideology:ideology_state_socialist_movement has_core_ideology = ideology:ideology_revolutionary_socialist_movement has_core_ideology = ideology:ideology_socialist_movement } }
+		AND = { is_political_movement_type = movement_fascist OR = { has_core_ideology = ideology:ideology_integralist_movement has_core_ideology = ideology:ideology_fascist_movement } }
+		AND = { is_political_movement_type = movement_pro_slavery OR = { has_core_ideology = ideology:ideology_pro_slavery_colonial_movement has_core_ideology = ideology:ideology_pro_slavery_movement } }
+		AND = { is_political_movement_type = movement_royalist_absolutist OR = { has_core_ideology = ideology:ideology_tsarist_movement has_core_ideology = ideology:ideology_absolutist_movement } }
+		AND = { is_political_movement_type = movement_carlist OR = { has_core_ideology = ideology:ideology_carlist_movement_2 has_core_ideology = ideology:ideology_carlist_movement } }
+		AND = { is_political_movement_type = movement_miguelist OR = { has_core_ideology = ideology:ideology_miguelist_movement_2 has_core_ideology = ideology:ideology_miguelist_movement } }
+		AND = { is_political_movement_type = movement_cultural_minority OR = { has_core_ideology = ideology:ideology_pluralist_movement_2 has_core_ideology = ideology:ideology_pluralist_movement_3 has_core_ideology = ideology:ideology_pluralist_movement_4 has_core_ideology = ideology:ideology_pluralist_movement_1 } }
+		AND = { is_political_movement_type = movement_royalist_constitutional OR = { has_core_ideology = ideology:ideology_tsarist_constitutional_movement has_core_ideology = ideology:ideology_royalist_movement } }
+		AND = { is_political_movement_type = movement_liberal OR = { has_core_ideology = ideology:ideology_liberal_republican_movement has_core_ideology = ideology:ideology_liberal_movement } }
+		AND = { is_political_movement_type = movement_modernizer OR = { has_core_ideology = ideology:ideology_modernizer_movement_2 has_core_ideology = ideology:ideology_modernizer_movement_1 } }
 	}
 }
 

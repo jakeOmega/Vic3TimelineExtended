@@ -143,10 +143,11 @@ te_pa_orgv_turn = {
 
 # The od_movement_ideology self-check (the follow-up of 2026-12-04), once a game, at the first turn of an organization
 # whose type may hold more than one ideology (te_pa_gen_od_ideology_several: the cultural minority's four pluralist
-# ideologies, the socialist's, ...). te_pa_gen_od_best picks the Demand by the ideology the movement holds, read with
-# has_ideology on the movement, which no script here had read before. OK: one of its type's ideologies reads true and
-# the labor ideology, which no such type holds, does not. BROKEN otherwise: te_pa_gen_od_best then reads each such
-# type's own ideology (its last branch), the cultural minority's first pluralist ideology among them.
+# ideologies, the socialist's, ...). te_pa_gen_od_best picks the Demand by the movement's core ideology, read with
+# has_core_ideology, vanilla's trigger for it (has_ideology, read here before #2560, came back BROKEN in every 1836
+# game). OK: one of its type's ideologies reads true and the labor ideology, which no such type holds, does not.
+# BROKEN otherwise, its two cases on lines of their own: te_pa_gen_od_best then reads each such type's own ideology
+# (its last branch), the cultural minority's first pluralist ideology among them.
 te_pa_orgv_od_selfcheck = {
 	if = {
 		limit = {
@@ -157,12 +158,16 @@ te_pa_orgv_od_selfcheck = {
 		if = {
 			limit = {
 				te_pa_gen_od_ideology_read = yes
-				NOT = { has_ideology = ideology:ideology_labor_movement }
+				NOT = { has_core_ideology = ideology:ideology_labor_movement }
 			}
-			debug_log = "TE_SELF_CHECK OK od_movement_ideology (has_ideology on a political movement reads true for one of its type's ideologies and false for the labor ideology; the Demand's fallback reads the ideology the movement holds) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK OK od_movement_ideology (has_core_ideology on a political movement reads true for one of its type's ideologies and false for the labor ideology; the Demand's fallback reads the ideology the movement holds) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else_if = {
+			limit = { has_core_ideology = ideology:ideology_labor_movement }
+			debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology case=labor (has_core_ideology on a political movement read true for the labor ideology, which its type does not hold: the trigger does not tell ideologies apart. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology (has_ideology on a political movement read false for every ideology its type may hold, or true for the labor ideology. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology case=none (has_core_ideology on a political movement read false for every ideology its type may hold. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

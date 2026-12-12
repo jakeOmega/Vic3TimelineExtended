@@ -17,7 +17,7 @@ ideology rates highest above the law in force (te_pa_gen_od_best). Pinned here:
   movement most desires Universal Suffrage for a labor law, and an organization content with its cause asks nothing;
 - the turn writes the fallback only where the first choice left no Demand, and the page says when there is none;
 - Recognize's and Terms' cost, and the AI's count of it, read the Demand, not the movement's raw most desired law;
-- the self-check on has_ideology in a movement, and the play-test items.
+- the self-check on has_core_ideology in a movement, and the play-test items.
 
 Run: .venv/bin/python -m pytest test_pa_od_best.py -q
 """
@@ -151,7 +151,7 @@ def _parsed(rel: str, name: str):
 class Best:
     """te_pa_gen_od_best and the te_pa_gen_odb_* values it reads, evaluated for an organization of the type holding
     the ideologies, in a country with the laws in force and the laws available (law_is_available). Its forms: value,
-    if / else_if / else, modulo, is_political_movement_type, has_ideology, a value compared with >=, owner, has_law,
+    if / else_if / else, modulo, is_political_movement_type, has_core_ideology, a value compared with >=, owner, has_law,
     has_journal_entry (the entries running), NOT of one trigger, OR, any_law with type and law_is_available, and
     te_pa_gen_law_open_<law> (the firms' open test: not in force and available; its tech and mirror gates are
     te_pa_gen_od_open's own tests')."""
@@ -198,7 +198,7 @@ class Best:
         for key, op, v in items(node):
             if key == "is_political_movement_type":
                 ok = v == self.movement
-            elif key == "has_ideology":
+            elif key == "has_core_ideology":
                 ok = v.removeprefix("ideology:") in self.held
             elif key.startswith("te_pa_gen_odb_") and op == ">=":
                 ok = self.value(key) >= float(v)
@@ -510,7 +510,7 @@ class SelfCheckTest(unittest.TestCase):
     def test_the_self_check_can_fail(self):
         body = one_line(ORGV_EFFECTS, "te_pa_orgv_od_selfcheck")
         self.assertIn("NOT = { has_global_variable = te_pa_sc_od_ideology } te_pa_gen_od_ideology_several = yes", body)
-        self.assertIn("te_pa_gen_od_ideology_read = yes NOT = { has_ideology = ideology:ideology_labor_movement }", body)
+        self.assertIn("te_pa_gen_od_ideology_read = yes NOT = { has_core_ideology = ideology:ideology_labor_movement }", body)
         self.assertIn("TE_SELF_CHECK OK od_movement_ideology", body)
         self.assertIn("TE_SELF_CHECK BROKEN od_movement_ideology", body)
         # the labor ideology, its false read, is held by no type the check reads
@@ -521,7 +521,7 @@ class SelfCheckTest(unittest.TestCase):
         pop = one_line(GEN_TRIGGERS, "te_pa_gen_od_ideology_several")
         for movement in several:
             with self.subTest(movement=movement):
-                tests = " ".join(f"has_ideology = ideology:{i}" for i in options(movement))
+                tests = " ".join(f"has_core_ideology = ideology:{i}" for i in options(movement))
                 self.assertIn(f"AND = {{ is_political_movement_type = {movement} OR = {{ {tests} }} }}", read)
                 self.assertIn(f"is_political_movement_type = {movement}", pop)
 
