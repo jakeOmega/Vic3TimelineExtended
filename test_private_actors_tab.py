@@ -522,7 +522,8 @@ class StructureTest(unittest.TestCase):
         # and the third pass's Favor: its card's readers (te_pa_fv_row_*); the third pass's laws track: the petition
         # box's reader, te_pa_campaign_values.txt
         # (organizations A1b: the row's chips and the page's actions, te_pa_osa_values.txt)
-        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa"):
+        # (the tab redesign's PR 4: the overview's movement and container lines, te_pa_ov_*, beside the rows' values)
+        for name in ("window", "trust", "tech", "protect", "core", "actions", "favor", "campaign", "osa", "ma", "ca"):
             path = os.path.join(REPO, "common", "script_values", f"te_pa_{name}_values.txt")
             values |= set(re.findall(r"(?m)^(te_pa_\w+) = ", _read(path)))
         # the customizable localizations the row's cells call (te_pa_row_goal_short, te_pa_reason_keyword)
@@ -559,3 +560,68 @@ class StructureTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class OverviewActorsTest(unittest.TestCase):
+    """The overview covers every kind of actor (the owner's brief of 2026-12-12): under the firms' boxes and lines, a
+    line for the movements (their organizations' furthest stage and highest militancy, read from the rows' copies, so
+    it never disagrees with the rows under Movements) and one for the other actors, each only while the country has
+    one, and shown with no firm too."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.gui = _no_comments(pa_gui())
+        cls.loc = _all_loc()
+        cls.panel = _type_body(cls.gui, "te_pa_overview_panel")
+        cls.values = _read(os.path.join(REPO, "common", "script_values", "te_pa_ma_values.txt"))
+        cls.custom = _read(os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt"))
+
+    def test_the_lines_sit_outside_the_firms_gate(self):
+        firms = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )"
+        gated = _block_from(self.panel, self.panel.index("{", self.panel.index(f'visible = "[{firms}]"') - 60))
+        for count, text, hover in (("te_pa_ov_ma_n", "[Country.GetCustom('te_pa_ov_ma_line')]", "te_pa_ov_ma_tt"),
+                                   ("te_pa_ov_ca_n", "te_pa_ov_ca", "te_pa_ov_ca_tt")):
+            with self.subTest(line=hover):
+                at = self.panel.index(f'tooltip = "{hover}"')
+                line = self.panel[self.panel.rindex("te_pa_line = {", 0, at):]
+                line = _block_from(line, line.index("{"))
+                self.assertIn(f"visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('{count}'), "
+                              "'(CFixedPoint)0' )]\"", line)
+                self.assertIn(f'text = "{text}"', line)
+                self.assertNotIn(hover, gated)
+
+    def test_the_movement_line_reads_the_rows(self):
+        for name, order in (("te_pa_ov_org_stage", "te_pa_ov_row_stage_order"),
+                            ("te_pa_ov_org_mil", "te_pa_ov_row_mil_order")):
+            with self.subTest(value=name):
+                body = _txt_block(self.values, name)
+                self.assertIn("variable = te_pa_ma_rows", body)
+                self.assertIn(f"order_by = {order}", body)
+                self.assertIn("position = 0", body)
+                self.assertIn("te_pa_ov_orgs > 0", body)
+        self.assertIn("var:te_pa_r_stage", _txt_block(self.values, "te_pa_ov_row_stage_order"))
+        self.assertIn("var:te_pa_r_mil", _txt_block(self.values, "te_pa_ov_row_mil_order"))
+        self.assertIn("limit = { has_variable = te_pa_r_stage }", _txt_block(self.values, "te_pa_ov_orgs"))
+        # the line: its organizations while it has one, else the count of its movements
+        line = _txt_block(self.custom, "te_pa_ov_ma_line")
+        self.assertIn("te_pa_ov_orgs > 0", line)
+        self.assertLess(line.index("te_pa_ov_ma_orgs"), line.index("te_pa_ov_ma_plain"))
+        # the stage's word as the rows print it, furthest first
+        stage = _txt_block(self.custom, "te_pa_ov_ma_stage")
+        keys = re.findall(r"localization_key = (te_pa_org_stage_\d)", stage)
+        self.assertEqual(keys, ["te_pa_org_stage_4", "te_pa_org_stage_3", "te_pa_org_stage_2", "te_pa_org_stage_1"])
+        self.assertIn("[Country.GetCustom('te_pa_ov_ma_stage')]", self.loc["te_pa_ov_ma_orgs"])
+        self.assertIn("te_pa_ov_org_mil", self.loc["te_pa_ov_ma_orgs"])
+        self.assertIn("te_pa_ov_ma_n", self.loc["te_pa_ov_ma_plain"])
+
+    def test_the_texts_are_plain_and_neutral(self):
+        """National Info shows another country's overview: no "we", "our" or "us", no "firm" in a movement's line,
+        and each hover under the long-tooltip audit's 500."""
+        for key in ("te_pa_ov_ma_orgs", "te_pa_ov_ma_plain", "te_pa_ov_ma_tt", "te_pa_ov_ca", "te_pa_ov_ca_tt"):
+            with self.subTest(key=key):
+                text = self.loc[key]
+                self.assertNotRegex(text, r"(?i)\b(we|our|us)\b")
+                self.assertNotRegex(text, r"(?i)\bfirms?\b")
+                self.assertNotIn("—", text)
+                self.assertNotIn("GetPlayer", text)
+                self.assertLess(len(text), 500)

@@ -3005,6 +3005,39 @@ te_pa_cartel_pool_line = {
 		localization_key = te_pa_cartel_pool_none
 	}
 }
+# The overview's movement line: its organizations, the furthest stage and the highest militancy among them, or the
+# count of its movements while none is an organization (a bare movement, the debug host).
+te_pa_ov_ma_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_ov_orgs > 0 }
+		localization_key = te_pa_ov_ma_orgs
+	}
+	text = {
+		localization_key = te_pa_ov_ma_plain
+	}
+}
+# The furthest stage, its word as the rows print it.
+te_pa_ov_ma_stage = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_pa_ov_org_stage >= 4 }
+		localization_key = te_pa_org_stage_4
+	}
+	text = {
+		trigger = { te_pa_ov_org_stage >= 3 }
+		localization_key = te_pa_org_stage_3
+	}
+	text = {
+		trigger = { te_pa_ov_org_stage >= 2 }
+		localization_key = te_pa_org_stage_2
+	}
+	text = {
+		localization_key = te_pa_org_stage_1
+	}
+}
 # The country's firms together, the overview's line.
 te_pa_ov_kb_line = {
 	type = country

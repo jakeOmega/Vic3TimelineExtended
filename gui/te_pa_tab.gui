@@ -187,6 +187,8 @@ types te_pa_tab_types
 	### (rule 4), then a line for what the firms keep back from the investment
 	### pool. Each box's hover says what it counts. With no firm yet (the
 	### rule just switched on, before the month's pulse) one line says so.
+	### Under them a line for the movements and one for the other actors,
+	### each while the country has one.
 	type te_pa_overview_panel = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -302,6 +304,21 @@ types te_pa_tab_types
 						tooltip = "te_pa_ov_rs_tt"
 						text = "te_pa_ov_rs"
 					}
+				}
+				### The other kinds of actor (the owner's brief of 2026-12-12:
+				### one overview for every actor): the movements, their
+				### organizations' furthest stage and highest militancy, and the
+				### container actors, each line only while the country has one,
+				### shown with no firm too.
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_ov_ma_tt"
+					text = "[Country.GetCustom('te_pa_ov_ma_line')]"
+				}
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ca_n'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_ov_ca_tt"
+					text = "te_pa_ov_ca"
 				}
 			}
 		}

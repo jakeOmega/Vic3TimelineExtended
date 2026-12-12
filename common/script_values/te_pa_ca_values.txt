@@ -90,6 +90,19 @@ te_pa_ca_cycle_value = {
 # The tab
 # ---------------------------------------------------------------------------
 
+# Country scope: the overview's line for the container actors (te_pa_ov_ca), named te_pa_ov_* so the firm-side
+# overview calls no container actor's own definition (test_pa_actor_reach.py).
+te_pa_ov_ca_n = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		every_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row }
+			add = 1
+		}
+	}
+}
 # Country scope: how many container actors the country has (its te_pa_ca_rows), the count beside the section's
 # heading.
 te_pa_ca_tab_n = {
