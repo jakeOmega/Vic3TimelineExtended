@@ -26,6 +26,10 @@ sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
 import private_actors_config as cfg  # noqa: E402
 
+# The rows of policies in force; a UN vote's row (topic) is never in force, so it has no trigger, splices or row field
+STANDING = tuple(r for r in cfg.POLICY_STANCES if r.active)
+VOTES = tuple(r for r in cfg.POLICY_STANCES if r.topic)
+
 LOC_DIR = ROOT / "localization" / "english"
 LOC_LINE = re.compile(r'^ ([\w.]+):\d* "(.*)"', re.M)
 
@@ -58,13 +62,16 @@ class TableTest(unittest.TestCase):
 
     def test_active_triggers_exist(self):
         names = scripted_triggers()
-        for row in cfg.POLICY_STANCES:
+        for row in STANDING:
             trigger = row.active.split("=")[0].strip()
             self.assertIn(trigger, names, f"{row.id}: {trigger} is no scripted trigger")
 
     def test_names_and_splices(self):
         keys = loc()
-        for row in cfg.POLICY_STANCES:
+        for row in VOTES:
+            self.assertIn(row.name, keys, f"{row.id}: no loc key {row.name}")
+            self.assertIn(f"te_pa_gen_ps_un_tt_{row.id}", keys)
+        for row in STANDING:
             self.assertIn(row.name, keys, f"{row.id}: no loc key {row.name}")
             self.assertTrue(row.splices, f"{row.id}: no system-side hover lists its line")
             for key in row.splices:
@@ -81,7 +88,12 @@ class GeneratedTest(unittest.TestCase):
         values = read("common/script_values/te_pa_gen_values.txt")
         triggers = read("common/scripted_triggers/te_pa_gen_triggers.txt")
         effects = read("common/scripted_effects/te_pa_gen_effects.txt")
-        for row in cfg.POLICY_STANCES:
+        for row in VOTES:
+            self.assertEqual(values.count(f"\nte_pa_gen_ps_s_{row.id} = {{"), 1, row.id)
+            self.assertNotIn(f"\nte_pa_gen_ps_{row.id} = {{", values)
+            self.assertIn(f"has_tag = {row.topic} }} }} add = te_pa_gen_ps_s_{row.id}", values)
+            self.assertIn(f"custom_tooltip = te_pa_gen_ps_un_tt_{row.id}", effects)
+        for row in STANDING:
             self.assertEqual(values.count(f"\nte_pa_gen_ps_s_{row.id} = {{"), 1, row.id)
             self.assertEqual(values.count(f"\nte_pa_gen_ps_{row.id} = {{"), 1, row.id)
             self.assertEqual(triggers.count(f"\nte_pa_gen_ps_on_{row.id} = {{"), 1, row.id)
@@ -89,7 +101,7 @@ class GeneratedTest(unittest.TestCase):
 
     def test_in_force_reads_the_home_country_by_kind(self):
         triggers = read("common/scripted_triggers/te_pa_gen_triggers.txt")
-        for row in cfg.POLICY_STANCES:
+        for row in STANDING:
             body = triggers.split(f"\nte_pa_gen_ps_on_{row.id} = {{", 1)[1].split("\n}", 1)[0]
             # a container actor has no owner link: its parent is its country
             self.assertIn(f"limit = {{ te_pa_is_ca = yes }} parent ?= {{ {row.active} }}", body)

@@ -549,7 +549,7 @@ MA_DERIVED_FIELDS: tuple = (
     # the Year in Brief (te_pa_brief_effects.txt): an author's part of each kind this period, and the period it was
     # listed in; dropped and begun afresh at its first deed of each period (te_pa_brief_add), so nothing needs keeping
     "te_pa_br_seen", "te_pa_br_ord",
-    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy", "nuke")),
+    *(f"te_pa_br_{k}_a" for k in ("attack", "kill", "fight", "tax", "strike", "boycott", "rob", "pol", "defy", "nuke", "un")),
     "te_pa_cond", "te_pa_ma_sup_last", "te_pa_cycle", "te_pa_ma_ig", "te_pa_ig_gov", "te_pa_ig_marginal",
     "te_pa_exec",
     "te_pa_bold_t", "te_pa_force", "te_pa_patern", "te_pa_attach", "te_pa_seat", "te_pa_seat_fallback",
@@ -3349,6 +3349,12 @@ NUMBERS.update({
     "ps_griev_per_point": 0.05,
     # The points of support, and separately of opposition, counted at most.
     "ps_points_cap": 4,
+    # A UN vote's row (topic): the Favor a point of stance earns when the government votes the actor's way, and the
+    # Grievance a point adds when it votes against it (once, at the vote; a veto counts as against); and the lean the
+    # member's quarterly sum (-1..1) is worth (un_lean_domestic, beside un_lean_interests' 15 to 50 a reason).
+    "un_fv_per_point": 3,
+    "un_griev_per_point": 0.25,
+    "un_lean_scale": 20,
 })
 
 
@@ -3365,6 +3371,11 @@ class PolicyStance:
     # A policy that runs at a level, not on or off: a script value of the country, 0 to 1, that the stance is
     # multiplied by while in force (the colonial programmes: their level / 3). Empty: the whole stance.
     scale: str = ""
+    # A UN vote's row (the UN step): the resolution's topic tag. Such a row has no `active` and no `splices`: it is
+    # never in force, so it adds nothing to the yearly step; its stance moves the actors once, when their country
+    # votes (te_pa_un_vote), feeds the member's lean (un_lean_domestic, from the quarter's AI sum) and is named on
+    # the ballot's hover (te_pa_gen_un_tt_<id>).
+    topic: str = ""
 
 
 # The colonial hooks (the scoping doc's colonial points 1, 2 and 5; the owner's go-ahead, 2026-12-11): an organization
@@ -3497,4 +3508,31 @@ POLICY_STANCES: tuple = (
                  (("org", _AW, 2),),
                  "A party to the UN's Treaty on the Prohibition of Nuclear Weapons: the movement's cause made law.",
                  splices=("je_un_terms_nuclear_ban",)),
+    # The UN votes (the scoping doc's UN points 1 and 2; the owner, 2026-12-11: a vote moves actors once, at the vote).
+    # Each resolution topic an actor kind cares about: how its government votes earns Favor from those for it and
+    # Grievance from those against, and the actors' weighted stance pushes the member's lean (domestic pressure).
+    # Sanctions are firm by firm (their concessions in the target), not a stance, and come with their own hook.
+    *(PolicyStance(f"un_{t}", "un", "", f"te_pa_un_name_{t}", terms, why, splices=(), topic=f"un_topic_{t}")
+      for t, terms, why in (
+          ("ceasefire", (("org", _AW, 2),), "A ceasefire: what the movement asks of every war."),
+          ("arms_embargo", (("org", _AW, 2), ("firm", "military", -1)),
+           "An arms embargo: fewer guns in a war, and lost orders for the arms makers."),
+          ("military_mandate", (("org", _AW, -2), ("firm", "military", 1)),
+           "Authorizing a war: the movement's opposite, and orders for the arms makers."),
+          ("npt", (("org", _AW, 2),), "The Non-Proliferation Treaty: fewer bombs in the world."),
+          ("nuclear_ban", (("org", _AW, 2),), "The ban on nuclear weapons: the movement's cause."),
+          ("physical_protection", (("org", _AW, 1),), "Securing nuclear material: welcome, a modest step."),
+          ("human_rights", (("org", "movement_civil_rights", 2), ("org", "movement_minority_rights", 1)),
+           "A declaration of rights: the civil-rights cause, and protection for minorities."),
+          ("credentials", (("org", "movement_civil_rights", 1),),
+           "Refusing a regime's credentials: a stand for legitimate government."),
+          ("cultural_diversity", (("org", "movement_minority_rights", 2), ("archetype", "national", 1)),
+           "Protecting cultures from a hegemon's pull: the minorities' and the peoples' cause."),
+          ("refugee", (("org", "movement_minority_rights", 1),), "Shelter for refugees: welcome to the rights leagues."),
+          ("referendum", (("archetype", "national", 2),), "A vote on self-determination: what a people's cause asks."),
+          ("decolonization", (("flag", "independence", 2), ("flag", "colonial_firm", -2)),
+           "Ending empire: the independence organizations' cause, and a threat to the colonial firms."),
+          ("climate", (("org", _ENV, 2), ("firm", "fossil", -2)),
+           "A climate accord: the movement's cause, and a cost to coal and oil."),
+      )),
 )

@@ -293,6 +293,9 @@ un_vote_cast_yes = {
 				ig:ig_industrialists = { add_modifier = { name = ig_approval_negative_modifier days = short_modifier_time is_decaying = yes } }
 			}
 		}
+		# Private actors (te_pa_un_effects.txt): our firms and organizations
+		# with a side on the topic gain Favor or Grievance, once.
+		te_pa_un_vote = { YES = yes }
 	}
 	else = {
 		custom_tooltip = UN_VOTE_BALLOT_ALREADY_CAST_TT
@@ -370,6 +373,9 @@ un_vote_cast_no = {
 			ig:ig_intelligentsia = { add_modifier = { name = ig_approval_negative_modifier days = short_modifier_time is_decaying = yes } }
 		}
 
+		# Private actors (te_pa_un_effects.txt): our firms and organizations
+		# with a side on the topic gain Favor or Grievance, once.
+		te_pa_un_vote = { YES = no }
 	}
 	else = {
 		custom_tooltip = UN_VOTE_BALLOT_ALREADY_CAST_TT
@@ -478,6 +484,9 @@ un_vote_cast_veto = {
 			ig:ig_intelligentsia = { add_modifier = { name = ig_approval_negative_modifier days = short_modifier_time is_decaying = yes } }
 		}
 
+		# Private actors (te_pa_un_effects.txt): our firms and organizations
+		# with a side on the topic gain Favor or Grievance, once; a veto counts as against.
+		te_pa_un_vote = { YES = no }
 	}
 	else = {
 		custom_tooltip = UN_VOTE_BALLOT_ALREADY_CAST_TT

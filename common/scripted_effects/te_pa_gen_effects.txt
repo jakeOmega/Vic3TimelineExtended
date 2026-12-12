@@ -152428,6 +152428,19 @@ te_pa_gen_ps_ai_start = {
 	set_variable = { name = te_pa_ps_ai_acc_nuclear_freeze value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_nuclear_disarmament value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_nuclear_ban value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_ceasefire value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_arms_embargo value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_military_mandate value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_npt value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_nuclear_ban value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_physical_protection value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_human_rights value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_credentials value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_cultural_diversity value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_refugee value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_referendum value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_decolonization value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_un_climate value = 0 }
 }
 te_pa_gen_ps_ai_add = {
 	save_scope_value_as = { name = te_pa_ps_w value = te_pa_ps_weight }
@@ -152536,6 +152549,71 @@ te_pa_gen_ps_ai_add = {
 		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_ban multiply = scope:te_pa_ps_w divide = 2 } }
 		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_ban add = scope:te_pa_ps_ai_v } }
 	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_ceasefire > 0 te_pa_gen_ps_s_un_ceasefire < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_ceasefire multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_ceasefire add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_arms_embargo > 0 te_pa_gen_ps_s_un_arms_embargo < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_arms_embargo multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_arms_embargo add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_military_mandate > 0 te_pa_gen_ps_s_un_military_mandate < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_military_mandate multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_military_mandate add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_npt > 0 te_pa_gen_ps_s_un_npt < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_npt multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_npt add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_nuclear_ban > 0 te_pa_gen_ps_s_un_nuclear_ban < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_nuclear_ban multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_nuclear_ban add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_physical_protection > 0 te_pa_gen_ps_s_un_physical_protection < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_physical_protection multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_physical_protection add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_human_rights > 0 te_pa_gen_ps_s_un_human_rights < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_human_rights multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_human_rights add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_credentials > 0 te_pa_gen_ps_s_un_credentials < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_credentials multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_credentials add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_cultural_diversity > 0 te_pa_gen_ps_s_un_cultural_diversity < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_cultural_diversity multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_cultural_diversity add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_refugee > 0 te_pa_gen_ps_s_un_refugee < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_refugee multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_refugee add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_referendum > 0 te_pa_gen_ps_s_un_referendum < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_referendum multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_referendum add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_decolonization > 0 te_pa_gen_ps_s_un_decolonization < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_decolonization multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_decolonization add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_un_climate > 0 te_pa_gen_ps_s_un_climate < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_un_climate multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_un_climate add = scope:te_pa_ps_ai_v } }
+	}
 }
 te_pa_gen_ps_ai_end = {
 	set_variable = { name = te_pa_ps_ai_carbon_tax value = { value = var:te_pa_ps_ai_acc_carbon_tax min = -1 max = 1 } }
@@ -152580,6 +152658,32 @@ te_pa_gen_ps_ai_end = {
 	remove_variable = te_pa_ps_ai_acc_nuclear_disarmament
 	set_variable = { name = te_pa_ps_ai_nuclear_ban value = { value = var:te_pa_ps_ai_acc_nuclear_ban min = -1 max = 1 } }
 	remove_variable = te_pa_ps_ai_acc_nuclear_ban
+	set_variable = { name = te_pa_ps_ai_un_ceasefire value = { value = var:te_pa_ps_ai_acc_un_ceasefire min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_ceasefire
+	set_variable = { name = te_pa_ps_ai_un_arms_embargo value = { value = var:te_pa_ps_ai_acc_un_arms_embargo min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_arms_embargo
+	set_variable = { name = te_pa_ps_ai_un_military_mandate value = { value = var:te_pa_ps_ai_acc_un_military_mandate min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_military_mandate
+	set_variable = { name = te_pa_ps_ai_un_npt value = { value = var:te_pa_ps_ai_acc_un_npt min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_npt
+	set_variable = { name = te_pa_ps_ai_un_nuclear_ban value = { value = var:te_pa_ps_ai_acc_un_nuclear_ban min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_nuclear_ban
+	set_variable = { name = te_pa_ps_ai_un_physical_protection value = { value = var:te_pa_ps_ai_acc_un_physical_protection min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_physical_protection
+	set_variable = { name = te_pa_ps_ai_un_human_rights value = { value = var:te_pa_ps_ai_acc_un_human_rights min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_human_rights
+	set_variable = { name = te_pa_ps_ai_un_credentials value = { value = var:te_pa_ps_ai_acc_un_credentials min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_credentials
+	set_variable = { name = te_pa_ps_ai_un_cultural_diversity value = { value = var:te_pa_ps_ai_acc_un_cultural_diversity min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_cultural_diversity
+	set_variable = { name = te_pa_ps_ai_un_refugee value = { value = var:te_pa_ps_ai_acc_un_refugee min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_refugee
+	set_variable = { name = te_pa_ps_ai_un_referendum value = { value = var:te_pa_ps_ai_acc_un_referendum min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_referendum
+	set_variable = { name = te_pa_ps_ai_un_decolonization value = { value = var:te_pa_ps_ai_acc_un_decolonization min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_decolonization
+	set_variable = { name = te_pa_ps_ai_un_climate value = { value = var:te_pa_ps_ai_acc_un_climate min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_un_climate
 }
 te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_carbon_tax
@@ -152603,4 +152707,35 @@ te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_nuclear_freeze
 	remove_variable = te_pa_ps_ai_nuclear_disarmament
 	remove_variable = te_pa_ps_ai_nuclear_ban
+	remove_variable = te_pa_ps_ai_un_ceasefire
+	remove_variable = te_pa_ps_ai_un_arms_embargo
+	remove_variable = te_pa_ps_ai_un_military_mandate
+	remove_variable = te_pa_ps_ai_un_npt
+	remove_variable = te_pa_ps_ai_un_nuclear_ban
+	remove_variable = te_pa_ps_ai_un_physical_protection
+	remove_variable = te_pa_ps_ai_un_human_rights
+	remove_variable = te_pa_ps_ai_un_credentials
+	remove_variable = te_pa_ps_ai_un_cultural_diversity
+	remove_variable = te_pa_ps_ai_un_refugee
+	remove_variable = te_pa_ps_ai_un_referendum
+	remove_variable = te_pa_ps_ai_un_decolonization
+	remove_variable = te_pa_ps_ai_un_climate
+}
+
+# The UN votes' rows (POLICY_STANCES with a topic). Country scope, scope:un_resolution the resolution: the
+# line naming who is for and against its topic (te_pa_gen_ps_un_tt_<id>), for the ballot's hover.
+te_pa_gen_un_vote_tt = {
+	if = { limit = { scope:un_resolution ?= { has_tag = un_topic_ceasefire } } custom_tooltip = te_pa_gen_ps_un_tt_un_ceasefire }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_arms_embargo } } custom_tooltip = te_pa_gen_ps_un_tt_un_arms_embargo }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_military_mandate } } custom_tooltip = te_pa_gen_ps_un_tt_un_military_mandate }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_npt } } custom_tooltip = te_pa_gen_ps_un_tt_un_npt }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_nuclear_ban } } custom_tooltip = te_pa_gen_ps_un_tt_un_nuclear_ban }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_physical_protection } } custom_tooltip = te_pa_gen_ps_un_tt_un_physical_protection }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_human_rights } } custom_tooltip = te_pa_gen_ps_un_tt_un_human_rights }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_credentials } } custom_tooltip = te_pa_gen_ps_un_tt_un_credentials }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_cultural_diversity } } custom_tooltip = te_pa_gen_ps_un_tt_un_cultural_diversity }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_refugee } } custom_tooltip = te_pa_gen_ps_un_tt_un_refugee }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_referendum } } custom_tooltip = te_pa_gen_ps_un_tt_un_referendum }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_decolonization } } custom_tooltip = te_pa_gen_ps_un_tt_un_decolonization }
+	else_if = { limit = { scope:un_resolution ?= { has_tag = un_topic_climate } } custom_tooltip = te_pa_gen_ps_un_tt_un_climate }
 }

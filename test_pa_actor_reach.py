@@ -775,6 +775,10 @@ WALKS = {
     # colonial step 3a: at a peaceful release the metropole's firms keep their holdings in the freed states as
     # concessions (the firm's own abroad module)
     "te_pa_ce_exit": {"any_company": ["own"], "every_company": ["own"]},
+    # nukes step 2: a UN ballot moves the voter's firms and organizations once (te_pa_un_effects.txt); the walk over
+    # organizations sits beside it in the same definition
+    "te_pa_un_vote": {"every_company": ["own"]},
+    "te_pa_un_any_stance": {"any_company": ["own"]},
     "te_pa_do_hire_away": {"ordered_company": ["own"]},
     "te_pa_do_press_war": {"ordered_company": ["own"]},
     "te_pa_do_stir_town": {"ordered_company": ["own"]},

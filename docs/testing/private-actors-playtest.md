@@ -6588,3 +6588,14 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
       changes nothing.
 1240. **The brief.** The next January's Year in Brief has a "Protests at nuclear strikes and ultimatums" line with
       the count.
+
+### The cross-system plan, nukes step 2: UN ballots and domestic pressure (items 1241 to 1244; 2026-12-12)
+
+1241. **A ballot.** With Private Actors on and an Anti-War organization, vote for a ceasefire resolution: the ballot's
+      hover has a "Private actors:" line naming it as for, and it gains 6 Favor with the ledger line for a vote it
+      wanted. Vote against an arms embargo instead: it gains 0.5 Grievance and the line for a vote it opposed.
+1242. **Firms.** A fossil-fuel firm gains Grievance when you vote for a climate resolution; a colonial firm when you
+      vote for decolonization. A veto counts as a vote against.
+1243. **The lean.** The chamber's position hover for your lean has an "our private actors at home" term on a topic your actors
+      care about (up to ±20), and the Recorded Ballot's reasons count it. With the rule off the term is absent or 0.
+1244. **The brief.** The next January's Year in Brief has a "Reactions to the government's votes at the United Nations" line with the count.
