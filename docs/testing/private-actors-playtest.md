@@ -6541,3 +6541,15 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
       60 or more raises it above 0, and the Raid button's cut grows.
 1226. **No blocs.** In a country with no regional blocs all four lines read 0 and
       `error.log` names no `te_crim_bl` or `te_rb_b` key.
+
+### The colonial hooks, step 3b: the war of independence (items 1227 to 1230; 2026-12-12)
+
+1227. **The pool.** With Private Actors on, an empire under bar 40 with an Armed independence organization: the Colonial
+      Empire bar's Private actors hover says an Armed one makes a declaration more likely; over an observer run such
+      empires see declarations about twice as often (two Armed organizations at most count).
+1228. **The pick.** With two colonies that could declare, the one in the Armed organization's homeland declares first.
+1229. **Joining.** Fight the declaration: within a month the organization's ledger reads "joins its people's war of
+      independence", its page shows In the Uprising, and the rebels carry Armed Wings at Our Side (+2.5% to +5% offense
+      and defense for one organization).
+1230. **The end.** Win the war: the organization is driven underground (line 447). Lose it, or let the talks end
+      it: the organization stands down to Moderate with no armed wing and Grievance 0 (line 448).

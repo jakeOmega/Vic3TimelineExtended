@@ -67,3 +67,12 @@ te_pa_ce_exit_holds = {
 		var:te_pa_town_state ?= { owner ?= scope:te_pa_ce_new }
 	}
 }
+
+# Political movement scope (scope:te_pa_home its country): the war of independence it joined runs, its record open
+# (decol_iw_open_slot marks the rebels with their metropole until decol_iw_clear_slot) and the rebels alive.
+te_pa_ce_iw_fighting = {
+	var:te_pa_ce_iw_rebels ?= {
+		is_country_alive = yes
+		var:decol_iw_metropole ?= scope:te_pa_home
+	}
+}

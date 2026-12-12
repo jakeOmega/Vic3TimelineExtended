@@ -596,7 +596,9 @@ stability](12-decolonization.md#what-moves-colonial-stability)). Its page shows
 how much. Your colonial programs work on it too: the Military Garrison makes it
 easier to expose, the Garrison and Cultural Assimilation both add to its
 Grievance, and Development Investment makes its Grievance fade faster (see [The three colonial
-programs](12-decolonization.md#the-three-colonial-programs)).
+programs](12-decolonization.md#the-three-colonial-programs)). Once Armed it makes
+its colony more likely to declare independence, and fights beside the rebels in
+the war (see [Wars of independence](12-decolonization.md#wars-of-independence)).
 
 Its acts land in its states: its people's homeland states for a culture's
 organization, and the three incorporated states with the most turmoil for a

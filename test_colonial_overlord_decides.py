@@ -243,7 +243,8 @@ class DeclarationTests(unittest.TestCase):
         pool = _norm(_read("common", "on_actions", "extra_on_actions.txt"))
         self.assertIn("colonial_empire_no_offer_pending = yes NOT = { has_variable = decol_overlord_asked } "
                       "any_scope_state = { decol_iw_can_declare = yes } } modifier = { if = { limit = { "
-                      "decol_iw_bar_crumbling = yes } add = 20 } } trigger_event = { id = decolonization_events.70 }",
+                      "decol_iw_bar_crumbling = yes } add = 20 } add = te_pa_ce_iw_pool_add } "
+                      "trigger_event = { id = decolonization_events.70 }",
                       pool)
 
     def test_an_answer_acts_only_while_it_means_something(self):

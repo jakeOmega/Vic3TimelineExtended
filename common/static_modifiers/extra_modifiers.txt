@@ -2181,6 +2181,15 @@ decol_iw_foreign_arms_modifier = {
 	unit_defense_mult = 0.10
 }
 
+# Private Actors, colonial step 3b: the armed wings of the metropole's independence organizations fighting beside the
+# rebels, times their sum (0.5 to 1 each, at most 2; te_pa_ce_iw_wing_mult), refreshed with the rebels' other packages
+# (decol_iw_refresh_fighters). Half a backer's arms a unit.
+te_pa_ce_iw_wing_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	unit_offense_mult = 0.05
+	unit_defense_mult = 0.05
+}
+
 # A pro-colonial great power's arms for the metropole (.79): the smaller package,
 # on the same curve, each backer's fading over two years
 # (decol_iw_refresh_allied_arms; decol_iw_allied_arms_unit restates the values).
