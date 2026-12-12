@@ -25,6 +25,8 @@ concept_banking_mandate = {}
 concept_banking_bank_gold = {}
 concept_banking_gold_flow = {}
 concept_banking_borrowed_gold = {}
+# Foreign gold drawn in by a high rate, which leaves first (added by #2459).
+concept_banking_hot_money = {}
 concept_banking_peg_confidence = {}
 concept_banking_exchange_rate = {}
 concept_banking_monetary_anchor = {}
@@ -83,6 +85,8 @@ concept_solar_colonization = {}
 # Space Race panel terms (gui/journal_entry_widgets/space_race_widget.gui)
 concept_sr_approach = {}
 concept_sr_funding = {}
+# One step of the program's funding (#2459: the levels' cost and pace, once spelled out in the approach, funding and help texts).
+concept_sr_funding_level = {}
 concept_sr_setback_risk = {}
 concept_sr_estimate = {}
 # Solar colonization's terms (the colony sections of space_race_widget.gui),
@@ -111,6 +115,8 @@ concept_sr_launch_window = {}
 # it and the window hovers link.
 concept_sr_propellant_depots = {}
 concept_sr_module = {}
+# The people who run a module (#2459: moved out of the module concept; the autonomy build text links it).
+concept_sr_crew = {}
 # The colonies an Orbital Yard builds modules for: its world, and a giant planet's
 # moons (the owner, 2026-11-25; gen_solar_sites.yard_mates).
 concept_sr_yard_reach = {}
@@ -124,6 +130,8 @@ concept_sr_free_colony = {}
 concept_sr_blockade = {}
 concept_sr_integrity = {}
 concept_sr_marines = {}
+# The marines landed at a colony to meet its demand for self-government (#2459: moved out of the marines concept).
+concept_sr_garrison = {}
 # Our people on the Moon or on Mars, at our colonies there that no one occupies
 # (sr_world_people_<moon|mars>): what marines on a shared world hold together. The
 # owner, 2026-12-04: a concept so the label "Our Lunar Population" needs no
@@ -262,6 +270,10 @@ concept_power_grid = {
 concept_seabed_claim = {
 	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
 }
+# How a country's claim to a basin is counted when the pools are divided (#2459: moved out of the licence concept).
+concept_seabed_claim_weight = {
+	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
+}
 # How the seabed pools are divided: Open, Regulated or Scramble (te_seabed_widgets.gui's Regime cell).
 concept_seabed_regime = {
 	texture = "gfx/interface/icons/building_icons/building_ocean_mine.dds"
@@ -313,6 +325,8 @@ concept_covert_funding = {}
 concept_operation_slots = {}
 concept_funding_stealth = {}
 concept_operation_phase = {}
+# A country the covert system treats as a friend (cordial plus a tie, or amicable); #2459 added it.
+concept_covert_friend = {}
 
 # Institutions
 concept_ministry_system = {}
@@ -454,6 +468,8 @@ concept_te_pa_investment_reduction = {}
 concept_te_pa_cartel_control = {}
 concept_te_pa_connections = {}
 concept_te_pa_standing = {}
+# Issue #2459 (tooltip style, rule 6): the level Standing drifts toward and what moves it (te_pa_stand_neutral_now).
+concept_te_pa_rest_level = {}
 concept_te_pa_boldness = {}
 concept_te_pa_grievance = {}
 concept_te_pa_market_power = {}
@@ -469,6 +485,9 @@ concept_te_pa_main_type = {}
 concept_te_pa_firm_research = {}
 concept_te_pa_posture = {}
 concept_te_pa_petition = {}
+# Issue #2459 (tooltip style, rule 6): what granting a law or tariff petition commits the government to, spelled out inline
+# in the petition concept and the pledge tooltips (te_pa_pl_* in te_pa_politics_values.txt).
+concept_te_pa_pledge = {}
 # The Concessions track's two, the same way: Legal Basis (no plain label names it alone, so its name is its own) and
 # Subsidy, the concession payment (named from te_pa_aw_l_priv, which the labels that name it print as
 # te_pa_link_privilege; the key keeps its old name, the privileges spec § 13).
@@ -557,6 +576,9 @@ concept_te_pa_pv_ban = {}
 # te_pa_holding_<h>, which the pages print as te_pa_link_<h>; an organization's holdings are named by kind on its page,
 # so their concepts take the generic name and are linked from the holding's hover.
 concept_te_pa_militancy = {}
+# Issue #2459 (tooltip style, rule 6): the ladder Moderate, Militant, Underground, Armed and what moves an organization along
+# it (te_pa_org_stage_read, te_pa_org_values.txt).
+concept_te_pa_org_stage = {}
 concept_te_pa_open_body = {}
 concept_te_pa_cells = {}
 concept_te_pa_armed_wing = {}
