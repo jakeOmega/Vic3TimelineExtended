@@ -350,6 +350,11 @@ each level:
 | Military Garrison | Colonial firms support it (+1) while an independence organization is Underground or Armed and oppose it (−1) otherwise. Independence organizations resent it (−1), and each level adds 5 to an independence organization's chance of Exposure. |
 | Cultural Assimilation | Independence organizations oppose it (−2), so it slowly adds to their Grievance. Firms don't care. |
 
+Firms based in a colony also take sides on the Colonization laws, as other
+firms do on economic laws: for Colonial Exploitation (+2), Colonial
+Resettlement and Neocolonialism (+1), and against No Colonial Affairs (−1).
+They can petition and spend campaign money for them.
+
 Each program's tooltip names who is for and against it, and the actor's page
 shows its side on its Policies line (see [Favor](03-economy.md#favor)).
 
