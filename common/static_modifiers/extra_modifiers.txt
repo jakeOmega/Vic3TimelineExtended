@@ -1252,7 +1252,7 @@ banking_bail_in_regime = {
 # Applied by minor_events_timelineextended.6 (banking crash event).
 # Two modifiers are added per option chosen:
 #   1. banking_crash_response_cost (decaying, multiplier = banking_event_expense_X) — the GDP-scaled treasury hit
-#   2. banking_crash_intervention_<flavor> (long_modifier_time, ~3y) — IP burden + lingering trade-off
+#   2. banking_crash_intervention_<flavor> (365 days, one copy) — IP burden + lingering trade-off
 # The IP-burden modifiers are auto-removed by banking_crash_check_overdrawn_interventions
 # in je_banking's monthly pulse when total IP goes negative.
 # ============================================================

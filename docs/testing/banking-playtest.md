@@ -760,4 +760,41 @@ tool's own Disable or a law's lift clears it. `test_banking_tool_roster.OneCopyT
 3. **Copies already in a save.** On a save that holds a stacked tool (the 1957 Singapore save: Moral Suasion ×3),
    Disable it once and read the entry's modifiers: if a copy is left, one `remove_modifier` takes one copy, and such
    a save needs a monthly collapse of duplicates (the repair #1811 describes); if none is left, Disable already
-   repairs it.
+   repairs it. Since 2026-12-11 the overdraft check doesn't help a player here either: their count sees one copy, so
+   the extra ones are never lifted, and the Points Free tooltip says for good that its total is behind.
+
+## The budget follows a press on a paused game (2026-12-11)
+
+The Budget cell and the Enable buttons stood still while the game was paused, whatever the player switched: the engine
+works out a country's modifier sums only as days pass. A player's gates and the cell now count what is on
+(`banking_points_free`; `banking_cycle.md`, "The budget follows a press on a paused game").
+
+**Run with the QA harness on 2026-12-11** (1.15.3, a fresh 1836 save, Great Britain given Prudential Banking and the
+technologies it needs, 8 points; run folder `runs/20261212T015617Z/`), all of it paused:
+
+| Check | Result |
+|---|---|
+| Enable Raise Reserve Requirements by its button with 2 points free | **OK.** "8 used, 0 free" at once, the line "No intervention points free" over the rows, every Enable gray; its tooltip's red line asks for the points. The engine's sum still read 2 |
+| Disable Mutual Aid Fund Deployment (4) by its button | **OK.** "4 used, 4 free" at once, and every tool the law allows at 4 points or less opens, with the engine's sum still at 2 |
+| A crash event's intervention, added on the country | **OK.** 2 points held at once |
+| The count against the engine's sum once days had passed | **OK**, four times out of four (0, 6, 6 and 2 points free) |
+| France and the United States, AI | **OK.** Their count is the engine's sum (5 and 3) |
+| The free figure's tooltip (run folder `runs/20261212T021445Z/`) | **OK.** "The total below does not include the latest changes yet" stands over the engine's total while the two differ, and is gone when they agree |
+| What the count costs, the Banking tab open, paused, load average 0.1 | 74.7 frames a second against 79.7 without the change (six readings each, the same steps and state): about 0.8 ms a frame, and nothing with the tab shut |
+
+The review of PR #2557 led to two more changes, and a last session checked them with the Command Economy's panel (run
+folder `runs/20261212T024930Z/`):
+
+| Check | Result |
+|---|---|
+| The same crash response (Nationalize, 4 points) twice in a week, by its effect | **OK.** One copy: the count and the engine's sum both read 4 free of 8 after each |
+| An overdraft of 5 points under Unregulated Banking, by the monthly check, which now goes by the count | **OK.** Nationalize went on 1 February and Moral Suasion on 1 March, the budget then read 0, and April lifted nothing |
+| Command Economy, paused: Central Distribution Upgrade (4), then Emergency Plan Revision (3), by their buttons | **OK.** "7 used, 1 free", every Enable gray but Coordination Protocol's (1 point). The engine's sum still read 8 |
+
+Left for a look:
+
+1. **The cooperative economy's panel.** Its tools' gates and costs were read by script, not seen on the panel.
+2. **A law that changes the budget.** The day a new banking law is in force, the cell's "used" and "free" should add up
+   to the new budget, with no day in between at the old one.
+3. **Two crash events at once.** Leave a crash event open past the next month until a second comes, and give both the
+   same answer: one response in the modifier list, for a year from the second answer.

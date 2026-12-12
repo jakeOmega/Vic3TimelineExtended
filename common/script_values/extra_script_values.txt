@@ -4313,8 +4313,103 @@ banking_display_bubble_monthly_add = {
 	value = modifier:country_bubble_pressure_monthly_add
 }
 
+# ---------------------------------------------------------------------------
+# The intervention budget as it stands this moment, paused or not. A player's
+# gates (banking_possible_*, banking_policy_triggers.txt), the Budget cell and the
+# monthly overdraft check (banking_crash_check_overdrawn_interventions) read it.
+#
+# modifier:country_banking_intervention_max_add is the same figure, but the
+# engine works a country's modifier sums out again only once a day or two has
+# passed. On a paused game it stands still, so switching tools on and off moved
+# no points and greyed no button until the player unpaused (2026-12-11, read in
+# game). has_modifier sees a switch as soon as its effect ends. So for a player
+# the points are counted: every grant (banking_display_points_total) less every
+# cost a modifier in force holds (banking_points_held).
+#
+# The AI keeps the engine's sum: it presses its buttons on a running game's
+# tick, and the count reads some sixty triggers for each button it weighs.
+# test_banking_points_live.py holds the count to the modifiers' own costs, and
+# to the engine's sum over many sets of laws and tools.
+# ---------------------------------------------------------------------------
+banking_points_free = {
+	value = 0
+	if = {
+		limit = { is_ai = yes }
+		add = modifier:country_banking_intervention_max_add
+	}
+	else = {
+		add = banking_display_points_total
+		subtract = banking_points_held
+	}
+}
+
+# What the interventions in force hold. A new modifier with a negative
+# country_banking_intervention_max_add needs its row: a tool's under the journal
+# entry, a crash intervention's on the country.
+banking_points_held = {
+	value = 0
+	if = {
+		limit = { has_journal_entry = je_banking_cycle }
+		je:je_banking_cycle = {
+			# the market economy's tools
+			if = { limit = { has_modifier = banking_open_market_ops } add = 4 }
+			if = { limit = { has_modifier = banking_countercyclical_capital_buffer } add = 2 }
+			if = { limit = { has_modifier = banking_expand_deposit_guarantee } add = 4 }
+			if = { limit = { has_modifier = banking_directed_credit_infrastructure } add = 3 }
+			if = { limit = { has_modifier = banking_emergency_liquidity_program } add = 4 }
+			if = { limit = { has_modifier = banking_moral_suasion } add = 1 }
+			if = { limit = { has_modifier = banking_raise_margin_requirements } add = 2 }
+			if = { limit = { has_modifier = banking_capital_controls_out } add = 2 }
+			if = { limit = { has_modifier = banking_export_credit_facility } add = 2 }
+			if = { limit = { has_modifier = banking_asset_relief_program } add = 5 }
+			if = { limit = { has_modifier = banking_directed_credit_heavy_industry } add = 4 }
+			if = { limit = { has_modifier = banking_directed_credit_agriculture } add = 2 }
+			if = { limit = { has_modifier = banking_directed_credit_armaments } add = 3 }
+			if = { limit = { has_modifier = banking_directed_credit_electrification } add = 1 }
+			if = { limit = { has_modifier = banking_reserve_requirements } add = 2 }
+			if = { limit = { has_modifier = banking_bank_holiday } add = 2 }
+			if = { limit = { has_modifier = banking_bail_in_regime } add = 3 }
+			if = { limit = { has_modifier = banking_restrict_inflows } add = 2 }
+			if = { limit = { has_modifier = banking_sterilize_inflows } add = 2 }
+			if = { limit = { has_modifier = banking_foreign_borrowing_limits } add = 2 }
+			if = { limit = { has_modifier = banking_fx_surrender } add = 2 }
+			if = { limit = { has_modifier = banking_emergency_import_financing } add = 3 }
+			# the command economy's
+			if = { limit = { has_modifier = planning_plan_revision } add = 3 }
+			if = { limit = { has_modifier = planning_emergency_allocation } add = 3 }
+			if = { limit = { has_modifier = planning_target_reduction } add = 2 }
+			if = { limit = { has_modifier = planning_strategic_stockpile } add = 2 }
+			if = { limit = { has_modifier = planning_distribution_upgrade } add = 4 }
+			if = { limit = { has_modifier = planning_admin_campaign } add = 3 }
+			if = { limit = { has_modifier = planning_coordination_protocol } add = 1 }
+			if = { limit = { has_modifier = planning_consolidation_order } add = 2 }
+			# the cooperative economy's
+			if = { limit = { has_modifier = cooperative_dividend_restraint } add = 2 }
+			if = { limit = { has_modifier = cooperative_mutual_aid } add = 4 }
+			if = { limit = { has_modifier = cooperative_capital_plan } add = 4 }
+			if = { limit = { has_modifier = cooperative_solidarity_campaign } add = 1 }
+			if = { limit = { has_modifier = cooperative_credit_expansion } add = 3 }
+			if = { limit = { has_modifier = cooperative_consumption_ceiling } add = 2 }
+			if = { limit = { has_modifier = cooperative_council_directive } add = 1 }
+			if = { limit = { has_modifier = cooperative_worker_buyout } add = 3 }
+		}
+	}
+	# the crash events' interventions
+	if = { limit = { has_modifier = banking_crash_intervention_suspend_convertibility } add = 1 }
+	if = { limit = { has_modifier = banking_crash_intervention_mutual_clearing } add = 2 }
+	if = { limit = { has_modifier = banking_crash_intervention_correspondent_liquidity } add = 2 }
+	if = { limit = { has_modifier = banking_crash_intervention_deposit_guarantee } add = 3 }
+	if = { limit = { has_modifier = banking_crash_intervention_dev_bank_lending } add = 2 }
+	if = { limit = { has_modifier = banking_crash_intervention_open_market } add = 3 }
+	if = { limit = { has_modifier = banking_crash_intervention_nationalize } add = 4 }
+	if = { limit = { has_modifier = banking_crash_intervention_discount_window } add = 2 }
+	if = { limit = { has_modifier = banking_crash_intervention_swap_lines } add = 2 }
+	if = { limit = { has_modifier = banking_crash_intervention_keynesian_stimulus } add = 3 }
+	if = { limit = { has_modifier = banking_crash_intervention_capital_controls } add = 2 }
+}
+
 banking_display_points_free = {
-	value = modifier:country_banking_intervention_max_add
+	value = banking_points_free
 }
 
 # The intervention budget before any tool holds a point: every grant of
@@ -4322,7 +4417,9 @@ banking_display_points_free = {
 # union's and a common currency's issuer's. Every negative one is a tool's cost (the policy, planning,
 # cooperative and crash-intervention modifiers), so what the tools hold is
 # this less what is free; while the budget is overdrawn, free is negative and
-# used is more than the total. The overview's budget cell shows both.
+# used is more than the total. The overview's budget cell shows both, and a
+# player's gates count from it (banking_points_free), so a grant left out here
+# is a point the player can't spend.
 # test_banking_layout holds this list to every positive grant in common/.
 banking_display_points_total = {
 	value = 0

@@ -24,14 +24,14 @@
 # ONE COPY OF A TOOL (#1811). Both of a tool's enable buttons, the dashboard's
 # scripted GUI and the AI's scripted button, hide while the tool is on, yet a
 # 1957 save held three copies of Moral Suasion, holding 3 points where one holds
-# 1: a same-name add_modifier stacks. A second press can pass the button's gate
-# before the first one shows. The points line reads
+# 1: a same-name add_modifier stacks. A second press could pass the button's gate
+# before the first one showed. The points line read
 # modifier:country_banking_intervention_max_add, which takes in a new copy's
-# cost only after the effect has ended, days later for some sums
-# (scripting_best_practices.md, "A gate that reads back the cost a declaration
-# carries passes again until the cost lands"); the dashboard's is_valid never
-# asked whether the tool was on; and a click lands on a button drawn a frame
-# before. So every enable effect of the 38 tools calls
+# cost only once a day or two has passed (since 2026-12-11 a player's gates count
+# what is on instead, banking_points_free, which sees the copy as soon as the
+# press's effect ends; the AI's still read the sum); the dashboard's is_valid
+# never asked whether the tool was on; and a click lands on a button drawn a
+# frame before. So every enable effect of the 38 tools calls
 # banking_tool_before_switch_on first, and every disable effect, with
 # banking_strip_tool (a law's lift), calls banking_tool_clear_pending.
 #
