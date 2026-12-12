@@ -17,6 +17,7 @@ from concept_reference_audit import (
     ConceptFlag,
     _parse_loc_line,
     audit,
+    english_plural,
     render_report,
     strict_exit_code,
 )
@@ -133,6 +134,63 @@ class GlossaryLinkTests(unittest.TestCase):
         import vanilla_parsed
         data = vanilla_parsed.load().data
         self.assertIn("glossary_zaibatsu", data["Glossary"])
+
+
+class PluralLinkTests(unittest.TestCase):
+    """#2461: `[concept_X]s` on a name ending in y/s/x/z/ch/sh misspells the
+    plural ("Free Colonys"); the Concept() form with the plural is the fix."""
+
+    def _audit(self, loc: str) -> AuditResult:
+        ms = SimpleNamespace(mod_parsers={"Game Concepts": SimpleNamespace(data={
+            "concept_sr_free_colony": {}, "concept_fleet": {}, "concept_tax": {}, "concept_day": {},
+            "concept_ref": {}, "concept_ref_y": {},
+        })})
+        names = (' concept_sr_free_colony:0 "Free Colony"\n concept_fleet:0 "Fleet"\n'
+                 ' concept_tax:0 "Tax"\n concept_day:0 "Day"\n'
+                 ' concept_ref:0 "$league$"\n league:0 "Reform league"\n'
+                 ' concept_ref_y:0 "$party$"\n party:0 "Party"\n')
+        with tempfile.TemporaryDirectory() as td:
+            loc_dir = os.path.join(td, "localization", "english")
+            os.makedirs(loc_dir)
+            with open(os.path.join(loc_dir, "a_l_english.yml"), "w", encoding="utf-8-sig") as fh:
+                fh.write("l_english:\n" + names + loc)
+            return audit(ms, mod_path=td)
+
+    def test_english_plural(self):
+        self.assertEqual(english_plural("Free Colony"), "Free Colonies")
+        self.assertEqual(english_plural("Liability"), "Liabilities")
+        self.assertEqual(english_plural("Tax"), "Taxes")
+        self.assertEqual(english_plural("Branch"), "Branches")
+        self.assertIsNone(english_plural("Day"))
+        self.assertIsNone(english_plural("Fleet"))
+        self.assertIsNone(english_plural("$unresolved$"))
+
+    def test_name_built_from_a_loc_reference_is_expanded(self):
+        result = self._audit(' k:0 "[concept_ref]s and [concept_ref_y]s"\n')
+        self.assertEqual([(f.concept, f.plural) for f in result.flags],
+                         [("concept_ref_y", "Parties")])
+
+    def test_bad_plurals_flag_and_good_ones_pass(self):
+        result = self._audit(
+            ' k:0 "[concept_sr_free_colony]s, [concept_tax]s, [concept_fleet]s,'
+            ' [concept_day]s and [concept_tax]"\n'
+        )
+        self.assertEqual(
+            [(f.concept, f.kind, f.plural) for f in result.flags],
+            [("concept_sr_free_colony", "plural", "Free Colonies"),
+             ("concept_tax", "plural", "Taxes")],
+        )
+        report = render_report(result)
+        self.assertIn("### `concept_sr_free_colony` (plural, 1)", report)
+        self.assertIn("[Concept('concept_sr_free_colony','Free Colonies')]", report)
+        self.assertEqual(strict_exit_code(result), 1)
+
+    def test_concept_form_and_reviewed_comment_pass(self):
+        result = self._audit(
+            " k:0 \"[Concept('concept_sr_free_colony','Free Colonies')]\"\n"
+            ' j:0 "[concept_tax]s" # REVIEWED 2026-12-11: why\n'
+        )
+        self.assertEqual(strict_exit_code(result), 0)
 
 
 class RenderReportTests(unittest.TestCase):
