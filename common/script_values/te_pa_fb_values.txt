@@ -95,7 +95,7 @@ te_pa_ub_drain_year = {
 	min = 0
 }
 # A quarter's, never more than its Funds hold (not below 0).
-te_pa_ub_drain_quarter = {
+te_pa_ub_drain_quarter_value = {
 	value = te_pa_ub_drain_year
 	divide = 4
 	max = te_pa_v_funds

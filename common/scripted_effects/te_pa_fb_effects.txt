@@ -114,8 +114,8 @@ te_pa_fb_quarter = {
 		limit = { te_pa_ub_current = yes }
 		set_variable = { name = te_pa_ub_year value = te_pa_ub_drain_year }
 		if = {
-			limit = { te_pa_ub_drain_quarter > 0 }
-			te_pa_spend_funds = { AMOUNT = te_pa_ub_drain_quarter USE = other }
+			limit = { te_pa_ub_drain_quarter_value > 0 }
+			te_pa_spend_funds = { AMOUNT = te_pa_ub_drain_quarter_value USE = other }
 		}
 		if = {
 			limit = { te_pa_org_floored_org = yes }

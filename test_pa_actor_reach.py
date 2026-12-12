@@ -212,6 +212,12 @@ CA_GUI_ROOTS = (
 
 # (kind, definition, what) -> why it may stand.
 ALLOW = {
+    ("databound", "te_pa_copy_from", "var:te_pa_fb_known"):
+        "Foreign backing: the organization's own field, written by a covert operation abroad (te_pa_fb_op_month, as "
+        "te_pa_$K$_known, and te_pa_fb_exposed, both in the operator's scope), never by a firm; the row copy reads it "
+        "on the organization alone.",
+    ("databound", "te_pa_copy_from", "var:te_pa_ub_known"):
+        "Foreign backing PR 2: the same for an undermining (te_pa_fb_op_month with K ub, te_pa_ub_exposed).",
     ("databound", "te_pa_ofv_back_spend", "var:te_pa_ofv_click"):
         "A2b's click-only marker (tooltip_walk_variable_audit): te_pa_ofv_back_spend and te_pa_ofv_gov each write it and "
         "remove it in the same body, on the organization; they read as bound alone only through te_pa_campaign_spend's "

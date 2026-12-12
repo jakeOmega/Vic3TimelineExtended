@@ -198,10 +198,10 @@ class UndermineTest(unittest.TestCase):
     def test_the_quarter_drains_and_presses(self):
         q = body(FB_E, "te_pa_fb_quarter")
         self.assertIn("limit = { te_pa_ub_current = yes }", q)
-        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_ub_drain_quarter USE = other }", q)
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_ub_drain_quarter_value USE = other }", q)
         self.assertIn("te_pa_rv_set = { H = org TO = te_pa_ub_rv_after WHY = in }", q)
         self.assertIn("te_pa_rv_set = { H = cell TO = te_pa_ub_rv_after WHY = in }", q)
-        drain = body(FB_V, "te_pa_ub_drain_quarter")
+        drain = body(FB_V, "te_pa_ub_drain_quarter_value")
         self.assertIn("max = te_pa_v_funds", drain)
         self.assertRegex(read(FB_V), r"(?m)^te_pa_ub_rv_pts = 5$")
 

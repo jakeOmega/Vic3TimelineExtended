@@ -885,7 +885,11 @@ class OrderByTest(unittest.TestCase):
         for path in te_pa_files(*self.SCRIPT_DIRS, generated=True):
             for match in re.finditer(r"\border_by\s*=\s*([^\s{}]+)", path.read_text(encoding="utf-8-sig")):
                 seen += 1
-                if match.group(1) not in defined | engine:
+                # a name built from a parameter: every name a call builds must be defined (foreign backing's K, fb or
+                # ub, te_pa_fb_effects.txt)
+                names = [match.group(1).replace("$K$", k) for k in ("fb", "ub")] if "$K$" in match.group(1) \
+                    else [match.group(1)]
+                if any(name not in defined | engine for name in names):
                     unknown.append(f"{path.name}: {match.group(1)}")
         self.assertGreater(seen, 100)
         self.assertEqual(unknown, [], "order_by names no script value or engine trigger")
