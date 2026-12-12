@@ -758,9 +758,10 @@ while a firm wants something, the Year in Brief, and Standing Orders, which hold
 the two policies that act on your firms each month without a click (also under
 that heading). Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
-its goal over the keyword for its reason, Funds, Connections, Standing and Favor as
-short bars, an icon for each holding you know of, a mark while it has a petition
-under way, and an arrow that opens its page in the Private Actors window. Two
+your posture toward it over its Favor, its Market Power, its goal (hover for the
+reason behind it) over an icon for each holding you know of, a mark while it has
+a petition under way, and an arrow that opens its page in the Private Actors
+window. Two
 buttons beside the count switch the list between this Compact view and an
 Expanded one, a card per firm with its Market Power and Boldness, the reason
 behind its goal in a sentence, longer bars with their figures (Standing also

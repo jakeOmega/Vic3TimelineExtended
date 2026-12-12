@@ -630,21 +630,21 @@ types te_pa_tab_types
 	}
 
 	### The row's chips, one a holding, each shown while the firm holds it, so
-	### nothing shows while it holds none. Two rows in the row's fixed slot of
-	### 70 (the second pass's one line): the four domestic holdings that act on
-	### the market and the state, then the three that act on people and
-	### abroad, at 16 with 2 between, left-aligned, so nothing beside them
-	### moves (rule 8). A task that builds a holding not listed here adds one
-	### chip to a row with room (four at most).
+	### nothing shows while it holds none. One line under the goal (the owner's
+	### brief of 2026-12-12): the four domestic holdings that act on the market
+	### and the state, then the three that act on people and abroad, at 16 with
+	### 1 between, left-aligned, so nothing beside them moves (rule 8): all
+	### seven are 118 of the goal cell's 138. A task that builds a holding not
+	### listed here widens the cell first.
 	type te_pa_holding_chips = flowcontainer {
-		direction = vertical
+		direction = horizontal
 		ignoreinvisible = yes
-		spacing = 2
+		spacing = 1
 
 		flowcontainer = {
 			direction = horizontal
 			ignoreinvisible = yes
-			spacing = 2
+			spacing = 1
 
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cartel'), '(CFixedPoint)0' )]"
@@ -683,7 +683,7 @@ types te_pa_tab_types
 		flowcontainer = {
 			direction = horizontal
 			ignoreinvisible = yes
-			spacing = 2
+			spacing = 1
 
 			te_pa_holding_chip = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_lab'), '(CFixedPoint)0' )]"
@@ -728,14 +728,19 @@ types te_pa_tab_types
 	}
 
 	### One firm: an item of te_pa_rows, its row container the datacontext.
-	### One line (the second pass, spec § 6.6; the owner approved the sketch):
-	### the company's icon (vanilla's company tooltip, a click to its panel),
-	### its name (two lines at most), its goal over its reason's keyword (a
-	### game concept; the figure behind it on the cell's hover), the three
-	### currencies as short bars, its holdings as chips, the petition mark
-	### while its petition is under way, and the arrow to its page in the
-	### window. Icon 28, 4, name 130, 4, goal 150, 4, bars 40, 4, chips 70, 2,
-	### mark 18, 2, arrow 24: 480. The window is the detail: no Show Details,
+	### One line (the second pass, spec § 6.6), laid out since the owner's
+	### brief of 2026-12-12 around three questions in order: who they are, where
+	### we stand with them, how big they are and what they are doing. The
+	### company's icon (vanilla's company tooltip, a click to its panel); its
+	### name on one line, shrinking toward 12 before it elides, the whole name
+	### on its hover; the posture in force (its icon and word) over its Favor;
+	### its Market Power; its goal over its holdings as chips; the petition mark
+	### while its petition is under way; and the arrow to its page in the
+	### window. The currencies' bars left the row with the brief: Funds, Connections
+	### and Standing are what a firm acts with, and the window gives them in
+	### full. Icon 28, 4, name 124, 4, posture 84, 4, power 44, 4, goal 138, 2,
+	### mark 18, 2, arrow 24: 480, the posture's column the organizations'
+	### (te_pa_ma_row). The window is the detail: no Show Details,
 	### nothing under the row.
 	type te_pa_firm_row = widget {
 		size = { 480 44 }
@@ -760,17 +765,19 @@ types te_pa_tab_types
 				}
 			}
 		}
+		### The name on one line, shrinking toward 12 before it elides (the
+		### expanded card's way: a multiline autoresized box elided after the
+		### first line in game, "Hudson's Bay ..."), the whole name on its hover.
 		widget = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			position = { 32 0 }
-			size = { 130 44 }
+			size = { 124 44 }
+			tooltip = "te_pa_aw_switch_tt"
 
 			textbox = {
-				parentanchor = left|vcenter
-				autoresize = yes
-				multiline = yes
+				size = { 124 44 }
+				fontsize_min = 12
 				elide = right
-				maximumsize = { 130 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
@@ -778,102 +785,79 @@ types te_pa_tab_types
 			}
 		}
 
-		### The goal over its reason's keyword, each a concept link: the
-		### goal's (te_pa_row_goal_short: concept_te_pa_goal_<g> under its
-		### short name, 2026-11-29) and the reason's (te_pa_reason_keyword).
-		### Each word's hover is its concept, as the keyword's has been; the
-		### cell's own, around them, gives the goal, the keyword and the
-		### reading behind it (te_pa_reason_text).
+		### Where we stand: the posture in force (its icon 16 and word) over its
+		### Favor (its label the concept's link), each with the page's hover.
+		te_pa_row_stand_cell = {
+			position = { 160 0 }
+			blockoverride "stand_posture_tt" {
+				tooltip = "te_pa_row_posture_tt"
+			}
+			blockoverride "stand_fv" {
+				tooltip = "te_pa_row_fv_tt"
+				text = "te_pa_rx_fv_cell"
+			}
+		}
+
+		### How big: its Market Power, the power icon and the figure, the page's
+		### hover; a dash before its first turn on this build
+		### (te_pa_page_power_read).
 		widget = {
-			position = { 166 0 }
-			size = { 150 44 }
+			position = { 248 0 }
+			size = { 44 44 }
+			tooltip = "te_pa_det_share_tt"
+
+			icon = {
+				size = { 18 18 }
+				parentanchor = left|vcenter
+				texture = "gfx/interface/icons/private_actors_icons/power.dds"
+			}
+			textbox = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )]"
+				position = { 20 0 }
+				size = { 24 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_power_points')|0]"
+			}
+			textbox = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ) )]"
+				position = { 20 0 }
+				size = { 24 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				raw_text = "–"
+			}
+		}
+
+		### What it is doing: the goal's concept link (te_pa_row_goal_short:
+		### concept_te_pa_goal_<g> under its short name, 2026-11-29) over its
+		### holdings, a chip each in one row (te_pa_holding_chips). The word's
+		### hover is its concept and each chip's its holding; the cell's own,
+		### around them, gives the goal, its reason's keyword and the reading
+		### behind it (te_pa_row_goal_kw_tt), which the row no longer prints.
+		widget = {
+			position = { 296 0 }
+			size = { 138 44 }
 			tooltip = "te_pa_row_goal_kw_tt"
 
 			flowcontainer = {
 				direction = vertical
 				ignoreinvisible = yes
+				spacing = 2
 				parentanchor = left|vcenter
 
+				### "Protected Market", the longest goal, is about 110 at 17;
+				### it shrinks toward 14 before it elides.
 				textbox = {
-					autoresize = yes
-					max_width = 150
+					size = { 138 22 }
+					fontsize_min = 14
 					elide = right
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					text = "[ScriptContainer.GetCustom('te_pa_row_goal_short')]"
 				}
-				textbox = {
-					visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' )]"
-					autoresize = yes
-					max_width = 150
-					elide = right
-					align = left|nobaseline
-					using = te_pa_fontsize_row
-					default_format = "#lore"
-					text = "[ScriptContainer.GetCustom('te_pa_reason_keyword')]"
-				}
-			}
-		}
-
-		### The currencies as short bars (rule 5), Funds, Connections, Standing
-		### and Favor top to bottom; each figure and what it means on its hover.
-		### Funds' bar is te_pa_r_funds_fill, 0 to 1 (its cap); the others 0 to
-		### 100.
-		widget = {
-			position = { 320 0 }
-			size = { 40 44 }
-
-			flowcontainer = {
-				direction = vertical
-				spacing = 1
-				parentanchor = vcenter
-
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_row_bar_funds_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
-						max = 1
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_row_bar_conn_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
-						max = 100
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_row_bar_stand_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
-						max = 100
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_row_bar_fv_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
-						max = 100
-					}
-				}
-			}
-		}
-
-		### Its holdings, a chip each, in two rows (te_pa_holding_chips).
-		widget = {
-			position = { 364 0 }
-			size = { 70 44 }
-
-			te_pa_holding_chips = {
-				parentanchor = left|vcenter
+				te_pa_holding_chips = {}
 			}
 		}
 
@@ -907,6 +891,63 @@ types te_pa_tab_types
 			te_pa_firm_open_button = {
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			}
+		}
+	}
+
+	### A compact row's "where we stand" cell (the owner's brief of 2026-12-12),
+	### the firm's and the organization's alike, 84 by 44, a row container
+	### the datacontext: the posture in force (te_pa_r_posture: its icon 16, as
+	### the page's header draws it, and its word) over its Favor (te_pa_r_fv).
+	### The instance gives the position and each line's text and hover, the
+	### page's of its kind (a movement actor's name no concept of the firms').
+	type te_pa_row_stand_cell = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		parentanchor = vcenter
+		minimumsize = { 84 -1 }
+		maximumsize = { 84 -1 }
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 2
+			block "stand_posture_tt" {}
+
+			icon = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+				size = { 16 16 }
+				parentanchor = vcenter
+				texture = "gfx/interface/icons/private_actors_icons/posture_favored.dds"
+			}
+			icon = {
+				visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+				size = { 16 16 }
+				parentanchor = vcenter
+				texture = "gfx/interface/icons/private_actors_icons/posture_tolerated.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+				size = { 16 16 }
+				parentanchor = vcenter
+				texture = "gfx/interface/icons/private_actors_icons/posture_restrained.dds"
+			}
+			textbox = {
+				size = { 66 20 }
+				fontsize_min = 12
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "[ScriptContainer.GetCustom('te_pa_posture_name')]"
+			}
+		}
+		textbox = {
+			size = { 84 20 }
+			fontsize_min = 14
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "stand_fv" {}
 		}
 	}
 

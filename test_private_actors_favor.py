@@ -1071,7 +1071,8 @@ class SurfacesTest(unittest.TestCase):
         self.assertEqual(self.loc["te_pa_fv_gov_btn"], "Back the Groups in Government")
 
     def test_the_row_bar_and_the_meter(self):
-        self.assertIn('tooltip = "te_pa_row_bar_fv_tt"', self.gui)
+        # the compact row's Favor since the owner's brief of 2026-12-12: its posture's cell, the figure, not a bar
+        self.assertIn('tooltip = "te_pa_row_fv_tt"', self.gui)
         self.assertIn("ScriptContainer.GetVariableValue('te_pa_r_fv')", self.gui)
         self.assertIn('text = "te_pa_row_fv"', self.gui)
         self.assertIn('text = "te_pa_rx_fv_cell"', self.gui)

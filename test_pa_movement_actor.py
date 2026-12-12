@@ -841,45 +841,47 @@ class MovementGuiTest(unittest.TestCase):
         row = gui_type("te_pa_ma_row")
         self.assertIn("'te_pa_ma_row_dues', 'te_pa_ma_row_dues_small'", row)
         self.assertIn("te_pa_ma_cond_name", row)
-        # icon 28, 4, name 146, 4, condition 116, 4, bars 40, 4, chips 88, 2, petition mark 18, 2, arrow 24
-        # (organizations A1b's review, 2026-12-02: the condition cell took 4 from the name's for the chips; the
-        # petition mark, 2026-12-11, took 18 from the condition's, so the mark sits at 436 as the firm's row's does)
-        self.assertEqual(28 + 4 + 146 + 4 + 116 + 4 + 40 + 4 + 88 + 2 + 18 + 2 + 24, 480)
-        for at in ("position = { 32 0 }", "position = { 182 0 }", "position = { 302 0 }", "position = { 346 0 }",
+        # the owner's brief of 2026-12-12, on the firm's grid: icon 28, 4, name 124, 4, standing 84, 4, stage 92, 4,
+        # aim 90, 2, petition mark 18, 2, arrow 24; a bare movement's condition takes the stage's and the aim's 186
+        self.assertEqual(28 + 4 + 124 + 4 + 84 + 4 + 92 + 4 + 90 + 2 + 18 + 2 + 24, 480)
+        for at in ("position = { 32 0 }", "position = { 160 0 }", "position = { 248 0 }", "position = { 344 0 }",
                    "position = { 436 0 }", "position = { 456 0 }"):
             self.assertIn(at, row)
-        self.assertIn("size = { 146 44 }", row)
-        self.assertIn("size = { 116 44 }", row)
-        self.assertIn("size = { 88 44 }", row)
-        # the condition and dues of a movement's row, and an organization's stage and militancy (A2b's layout)
-        self.assertEqual(row.count("max_width = 116"), 4)
+        self.assertNotIn("te_pa_row_bar", row)
+        self.assertIn("size = { 186 44 }", row)
+        self.assertEqual(row.count("max_width = 186"), 2)
+        # the cells that shrink before they elide, measured in the game's EBGaramond-Medium at 17 (2026-12-02):
+        # "Trades Confederation" 146.4 and "Workers' Defense Corps" the longest name (toward 12 in 124), "In the
+        # Uprising" 103.2 (toward 14 in 92), the aims to "Defend Its Own" (toward 13 in 90)
+        self.assertEqual(row.count("size = { 124 22 }"), 2)
+        self.assertIn("size = { 92 22 }\n\t\t\t\tfontsize_min = 14", row)
+        self.assertIn("size = { 90 22 }\n\t\t\t\tfontsize_min = 13", row)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
-        # An organization's row (A2b, play-test item 468), measured in the game's EBGaramond at 17 (2026-12-02), each
-        # pinned by its text, so a longer one needs measuring again (this budget's 8.5 a character and 10% asks more):
-        # its chips in the 88 slot a word a line, "Recognized," the widest at 82.0 (Actionable Secrecy's "Recognized,
-        # Unlocated" the longest text, two words on two lines as "Recognized, Pledge");
         longest = max((budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_")
                        and not k.endswith("_tt")), key=len)
         self.assertEqual(longest, "Recognized, Unlocated")
-        chips = {budget.shown(k) for k in budget.loc if k.startswith("te_pa_org_chips_") and not k.endswith("_tt")}
-        self.assertEqual(max((w for c in chips for w in c.split()), key=len), "Recognized,")
-        # its stage in the 134 condition's cell, "In the Uprising" the widest at 103.2 (110.0 in bold);
         stages = [budget.shown(k) for k in ("te_pa_org_stage_1", "te_pa_org_stage_2", "te_pa_org_stage_3",
                                             "te_pa_org_stage_4", "te_pa_org_stage_cw")]
         self.assertEqual(max(stages, key=len), "In the Uprising")
-        # and its own name in two lines of 146: the longest, "Workers' Defense Corps", wraps after "Workers' Defense"
-        # (116.7), and the widest on one line, "Trades Confederation", is 146.4, so it may take two
         names = [budget.shown(f"te_pa_oname_{n}") for n in range(1, 9)]
         self.assertEqual(max(names, key=len), "Workers' Defense Corps")
+        aims = [budget.shown(f"te_pa_org_goal_{n}") for n in range(301, 309)]
+        self.assertEqual(max(aims, key=len), "Defend Its Own")
         self.assertIn("text = \"te_pa_org_row_name\"", row)
-        self.assertIn("maximumsize = { 146 44 }", row)
-        self.assertIn("maximumsize = { 88 44 }", row)
-        for key, width, font, number in (("te_pa_ma_row_dues", 134, "row", "999.9K"),
-                                          ("te_pa_ma_row_dues_small", 134, "row", "999"),
-                                          ("te_pa_ma_cond_weakening", 88, "row", "99"),
-                                          ("te_pa_org_row_mil", 134, "row", "100"),
+        # where we stand, in the firm's cell, with the movement's own hovers (no concept of the firms')
+        self.assertIn('tooltip = "te_pa_ma_row_posture_tt"', row)
+        self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', row)
+        self.assertIn('text = "te_pa_ma_page_fv"', row)
+        # its aim and its holdings, each with the page's hover
+        self.assertIn("ScriptContainer.GetCustom('te_pa_org_goal_link')", row)
+        chips = gui_type("te_pa_org_row_chips")
+        for h in ("org", "cell", "arm", "press"):
+            self.assertIn(f'tooltip = "te_pa_org_row_h_{h}_tt"', chips)
+        for key, width, font, number in (("te_pa_ma_row_dues", 186, "row", "999.9K"),
+                                          ("te_pa_ma_row_dues_small", 186, "row", "999"),
+                                          ("te_pa_ma_cond_weakening", 186, "row", "99"),
                                           ("te_pa_ma_roster_header", 130, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),

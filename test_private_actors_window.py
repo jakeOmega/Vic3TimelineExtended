@@ -157,8 +157,11 @@ class KeywordTest(unittest.TestCase):
         self.assertEqual(ours, {f"concept_te_pa_reason_{k}" for k in KEYWORDS})
 
     def test_the_row_shows_the_keyword_and_the_reading_on_hover(self):
+        # the row prints the goal alone since the owner's brief of 2026-12-12; the keyword is on its cell's hover and
+        # the expanded card
         row = _type_body(pa_gui(), "te_pa_firm_row")
-        self.assertIn("ScriptContainer.GetCustom('te_pa_reason_keyword')", row)
+        self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', row)
+        self.assertIn("ScriptContainer.GetCustom('te_pa_reason_keyword')", self.loc["te_pa_row_goal_held_tt"])
         # the figure behind the keyword is on the cell's hover: the reason's sentence, which reads the row's figure,
         # while the firm holds a goal (te_pa_row_goal_why), a plain line while it holds none
         held = self.loc["te_pa_row_goal_held_tt"]
@@ -170,10 +173,7 @@ class KeywordTest(unittest.TestCase):
         self.assertIn(("has_variable = te_pa_r_goal", "te_pa_row_goal_held_tt"), why)
         self.assertNotIn("[", self.loc["te_pa_row_goal_none_tt"])
         self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', row)
-        # the keyword's line is hidden while the firm holds no goal
-        self.assertRegex(row, r"visible = \"\[GreaterThan_CFixedPoint\( ScriptContainer\.GetVariableValue\('te_pa_r_goal'\), "
-                              r"'\(CFixedPoint\)0' \)\]\"\s*(?:\w+ = [^\n]+\s*)*text = \"\[ScriptContainer\.GetCustom"
-                              r"\('te_pa_reason_keyword'\)\]\"")
+        self.assertNotIn("te_pa_reason_keyword", row)
 
 
 class GoalConceptTest(unittest.TestCase):
@@ -250,7 +250,7 @@ class GoalConceptTest(unittest.TestCase):
         """The goal's link sits in a cell whose own hover gives the reading, as the keyword's does: no hover on the
         word's textbox, the cell's on the widget around it."""
         row = _type_body(self.gui, "te_pa_firm_row")
-        at = row.rindex("widget = {", 0, row.index("position = { 166 0 }"))
+        at = row.rindex("widget = {", 0, row.index("position = { 296 0 }"))
         cell = _block_from(row, row.index("{", at))
         self.assertIn('tooltip = "te_pa_row_goal_kw_tt"', cell)
         for m in re.finditer(r"textbox = \{", cell):
@@ -1039,12 +1039,18 @@ class RowTest(unittest.TestCase):
         self.assertIn('tooltip = "te_pa_row_petition_tt"', self.row)
         self.assertNotIn("[", self.loc["te_pa_row_petition_tt"])   # a row's hover can't reach Country: no figures
 
-    def test_it_keeps_the_chips_and_the_three_bars(self):
+    def test_it_keeps_the_chips_and_drops_the_bars(self):
+        """The owner's brief of 2026-12-12: the currencies are what a firm acts with, not where we stand with it, so
+        the compact row drops their bars for its posture, Favor and Market Power; the expanded card keeps them."""
         self.assertIn("te_pa_holding_chips = {", self.row)
         for field in ("te_pa_r_funds_fill", "te_pa_r_conn", "te_pa_r_stand"):
-            self.assertIn(f"ScriptContainer.GetVariableValue('{field}')", self.row)
+            self.assertNotIn(f"ScriptContainer.GetVariableValue('{field}')", self.row)
+        self.assertIn('text = "te_pa_rx_fv_cell"', self.row)
+        self.assertIn('tooltip = "te_pa_row_fv_tt"', self.row)
+        self.assertIn('tooltip = "te_pa_row_posture_tt"', self.row)
+        card = _type_body(self.gui, "te_pa_firm_row_expanded")
         for key in ("te_pa_row_bar_funds_tt", "te_pa_row_bar_conn_tt", "te_pa_row_bar_stand_tt"):
-            self.assertIn(f'"{key}"', self.row)
+            self.assertIn(f'"{key}"', card)
             self.assertIn(key, self.loc)
 
 

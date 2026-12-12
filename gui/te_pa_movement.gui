@@ -4,8 +4,8 @@
 ### and its line in the tab's ledger. No firm type draws a movement, and no
 ### movement type reads a company. What they share with the firms' types is
 ### mostly in gui/te_pa_widgets.gui, which lists the library; a few pieces
-### stay with the firms' own: te_pa_row_bar and te_pa_box_button
-### (gui/te_pa_tab.gui), te_pa_ord_row and te_pa_page_goal_row
+### stay with the firms' own: te_pa_row_stand_cell, te_pa_holding_chip and
+### te_pa_box_button (gui/te_pa_tab.gui), te_pa_ord_row and te_pa_page_goal_row
 ### (gui/te_pa_window.gui), te_pa_holding_card (gui/te_pa_cards.gui). System:
 ### docs/systems/mod_systems/private_actors.md § The Movement Host,
 ### § Organizations.
@@ -60,27 +60,24 @@ types te_pa_movement_types
 	}
 
 	### One movement actor on the tab: an item of te_pa_ma_rows, its row
-	### container the datacontext. One line, on the firm's row's grid: the
-	### movement's icon (vanilla's tooltip, a click to its panel), its name
-	### (two lines at most), its condition over its dues (the year's to its
-	### last turn; the reading behind both on the cell's hover), the four
-	### currencies as short bars, and the arrow to its page in the window.
-	### Icon 28, 4, name 146, 4, condition 116, 4, bars 40, 4, chips 88, 2,
-	### petition mark 18, 2, arrow 24: 480 (the mark, while its organization's
-	### petition is under way, sits where the firm's row has its own, at 436).
-	### Every movement's name wraps in two lines at 146.
-	### An organization's row (A2b, play-test item 468; the owner, 2026-12-02:
-	### "We can reformat if you think it'll look better"): its own name over up
-	### to two lines in the name's cell, without the country's adjective (the
-	### list is the country's; the full name and its movement are on the
-	### hover, the movement on the icon's); its stage over its militancy in
-	### the condition's cell, where "In the Uprising" (103.2 in the game's
-	### EBGaramond-Medium at 17) and "Underground" in bold (97.6) fit the 116
-	### that the slot's 88 did not; and in the slot its chips, wrapped a word
-	### a line ("Recognized," is 82.0), or else its movement's condition, whose
-	### hover gives the dues. The bars sit at 302, 18 left of the firms' column at 320:
-	### the mark needs its 18 and the chips their 88 (Show outstanding
-	### petitions, 2026-12-11).
+	### container the datacontext. One line on the firm's row's grid, laid out
+	### since the owner's brief of 2026-12-12 as the firm's is (who, where we
+	### stand, how dangerous, what it is doing): the movement's icon (vanilla's
+	### tooltip, a click to its panel); its name on one line, shrinking toward
+	### 12 before it elides, and under it an organization's standing chips
+	### (Banned, Recognized, Pledge, Unlocated; A1b) while it carries one; the
+	### posture in force over its Favor (te_pa_row_stand_cell, the firm's); an
+	### organization's stage over its militancy (a bare movement's condition
+	### over its dues); an organization's aim over its holdings as chips; the
+	### petition mark; and the arrow to its page in the window. Icon 28, 4,
+	### name 124, 4, standing 84, 4, stage 92, 4, aim 90, 2, mark 18, 2, arrow
+	### 24: 480, the standing column the firms' (te_pa_firm_row). A bare
+	### movement's condition takes the stage's and the aim's 186. Measured in
+	### the game's EBGaramond-Medium at 17 (2026-12-02): "Trades Confederation"
+	### 146.4 and "Workers' Defense Corps" the longest name, so the name shrinks
+	### toward 12; "In the Uprising" 103.2, so the stage shrinks toward 14; the
+	### aims to "Defend Its Own", so the aim shrinks toward 13. The currencies'
+	### bars left the row with the brief: the window gives them in full.
 	type te_pa_ma_row = widget {
 		size = { 480 44 }
 
@@ -104,49 +101,74 @@ types te_pa_movement_types
 				}
 			}
 		}
-		widget = {
+		### The name on one line (a multiline autoresized box elided after its
+		### first line in game, "Cultural Supremac ..."), and an organization's
+		### chips under it in #lore while it carries one, their hover the rules.
+		flowcontainer = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 			position = { 32 0 }
-			size = { 146 44 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
 
 			textbox = {
 				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
-				parentanchor = left|vcenter
-				autoresize = yes
-				multiline = yes
+				size = { 124 22 }
+				fontsize_min = 12
 				elide = right
-				maximumsize = { 146 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
-			### Organizations A1a (§ 16), laid out in A2b: an organization's own
-			### name, two lines at most ("Workers' Defense Corps", the longest,
-			### wraps after "Workers' Defense", 116.7). Its hover is the page's,
-			### the name with the article alone: a hover on an item of the
-			### country's list sees the item's own context, not the Country
-			### (gui_modding_guide.md gotcha #24), and the row's own hover,
-			### which put the adjective first, drew "The  Labor Assembly" and
-			### failed each time it drew (2026-12-08, in game).
+			### Organizations A1a (§ 16): an organization's own name. Its hover
+			### is the page's, the name with the article alone: a hover on an
+			### item of the country's list sees the item's own context, not the
+			### Country (gui_modding_guide.md gotcha #24), and the row's own
+			### hover, which put the adjective first, drew "The  Labor Assembly"
+			### and failed each time it drew (2026-12-08, in game).
 			textbox = {
 				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
-				parentanchor = left|vcenter
-				autoresize = yes
-				multiline = yes
+				size = { 124 22 }
+				fontsize_min = 12
 				elide = right
-				maximumsize = { 146 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
 				tooltip = "te_pa_org_page_name_tt"
 				text = "te_pa_org_row_name"
 			}
+			textbox = {
+				visible = "[And( ScriptContainer.HasVariable('te_pa_r_stage'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
+				size = { 124 20 }
+				fontsize_min = 12
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				tooltip = "te_pa_org_chips_tt"
+				text = "[ScriptContainer.GetCustom('te_pa_org_chips_c')]"
+			}
 		}
+
+		### Where we stand: the posture in force over its Favor, as a firm's row.
+		te_pa_row_stand_cell = {
+			position = { 160 0 }
+			blockoverride "stand_posture_tt" {
+				tooltip = "te_pa_ma_row_posture_tt"
+			}
+			blockoverride "stand_fv" {
+				tooltip = "te_pa_ma_row_fv_tt"
+				text = "te_pa_ma_page_fv"
+			}
+		}
+
+		### A bare movement actor (no organization): its condition over its dues
+		### (the year's to its last turn), the reading behind both on hover.
 		widget = {
 			visible = "[Not( ScriptContainer.HasVariable('te_pa_r_stage') )]"
-			position = { 182 0 }
-			size = { 116 44 }
+			position = { 248 0 }
+			size = { 186 44 }
 			tooltip = "te_pa_ma_row_cond_tt"
 
 			flowcontainer = {
@@ -156,15 +178,16 @@ types te_pa_movement_types
 
 				textbox = {
 					autoresize = yes
-					max_width = 116
+					max_width = 186
+					elide = right
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
 				}
 				textbox = {
-					visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
 					autoresize = yes
-					max_width = 116
+					max_width = 186
+					elide = right
 					align = left|nobaseline
 					using = te_pa_fontsize_row
 					default_format = "#lore"
@@ -172,20 +195,21 @@ types te_pa_movement_types
 				}
 			}
 		}
-		### Organizations A1a (§ 16), in the condition's cell since A2b: its
-		### stage (Banking's ladder, so a worse stage never looks calmer; In
-		### the Uprising, red, in its place while its movement's uprising runs)
-		### over its militancy, the terms on hover.
+		### How dangerous: an organization's stage (Banking's ladder, so a worse
+		### stage never looks calmer; In the Uprising, red, in its place while
+		### its movement's uprising runs) over its militancy, the terms on
+		### hover. "In the Uprising" is 103.2 at 17, so the stage shrinks
+		### toward 14 before it elides.
 		flowcontainer = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
-			position = { 182 0 }
+			position = { 248 0 }
 			direction = vertical
 			ignoreinvisible = yes
 			parentanchor = vcenter
 
 			textbox = {
-				autoresize = yes
-				max_width = 116
+				size = { 92 22 }
+				fontsize_min = 14
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
@@ -193,8 +217,8 @@ types te_pa_movement_types
 				text = "[ScriptContainer.GetCustom('te_pa_org_stage_c')]"
 			}
 			textbox = {
-				autoresize = yes
-				max_width = 116
+				size = { 92 22 }
+				fontsize_min = 14
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
@@ -202,85 +226,30 @@ types te_pa_movement_types
 				text = "te_pa_org_row_mil"
 			}
 		}
-		widget = {
-			position = { 302 0 }
-			size = { 40 44 }
 
-			flowcontainer = {
-				direction = vertical
-				spacing = 1
-				parentanchor = vcenter
-
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ma_row_funds_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
-						max = 1
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ma_row_conn_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
-						max = 100
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ma_row_stand_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
-						max = 100
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ma_row_fv_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
-						max = 100
-					}
-				}
-			}
-		}
-		### Organizations A1b (§ 16), in the slot a firm's holdings take since
-		### A2b: an organization's chips (Banned, Recognized, Pledge), a word a
-		### line, while it carries one; else its movement's condition, whose
-		### hover gives the dues (its page gives them too).
-		widget = {
+		### What it is doing: an organization's aim this year (its concept's
+		### link, te_pa_org_goal_link, the page's) over its holdings, an icon
+		### each while its strength is above 0 (te_pa_org_row_chips), each with
+		### the page's hover.
+		flowcontainer = {
 			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
-			position = { 346 0 }
-			size = { 88 44 }
+			position = { 344 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+			parentanchor = vcenter
 
 			textbox = {
-				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' )]"
-				parentanchor = left|vcenter
-				autoresize = yes
-				multiline = yes
+				size = { 90 22 }
+				fontsize_min = 13
 				elide = right
-				maximumsize = { 88 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				tooltip = "te_pa_org_chips_tt"
-				text = "[ScriptContainer.GetCustom('te_pa_org_chips_c')]"
+				text = "[ScriptContainer.GetCustom('te_pa_org_goal_link')]"
 			}
-			textbox = {
-				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
-				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 88
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				tooltip = "te_pa_ma_row_cond_tt"
-				text = "[ScriptContainer.GetCustom('te_pa_ma_cond_name')]"
-			}
+			te_pa_org_row_chips = {}
 		}
+
 		### The petition mark, while this organization's petition is under
 		### way: the country's move read live (te_pa_move_org against the
 		### row's movement, by name, the window's focus key), never the row's
@@ -310,6 +279,38 @@ types te_pa_movement_types
 			te_pa_ma_open_button = {
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 			}
+		}
+	}
+
+	### An organization's holdings on its row, one 16 icon a holding while
+	### its strength is above 0, as the firm's chips: the open body, the
+	### network, the armed wing and, for a Reform league, the press, with the
+	### page's hovers (te_pa_org_h_<h>_tt). 4 at 16 with 1 between: 67 of the
+	### aim cell's 90.
+	type te_pa_org_row_chips = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 1
+
+		te_pa_holding_chip = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_org'), '(CFixedPoint)0' )]"
+			texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
+			tooltip = "te_pa_org_row_h_org_tt"
+		}
+		te_pa_holding_chip = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_cell'), '(CFixedPoint)0' )]"
+			texture = "gfx/interface/icons/private_actors_icons/ohold_cell.dds"
+			tooltip = "te_pa_org_row_h_cell_tt"
+		}
+		te_pa_holding_chip = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_arm'), '(CFixedPoint)0' )]"
+			texture = "gfx/interface/icons/private_actors_icons/ohold_arm.dds"
+			tooltip = "te_pa_org_row_h_arm_tt"
+		}
+		te_pa_holding_chip = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)4' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_press'), '(CFixedPoint)0' ) )]"
+			texture = "gfx/interface/icons/private_actors_icons/hold_press.dds"
+			tooltip = "te_pa_org_row_h_press_tt"
 		}
 	}
 

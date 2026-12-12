@@ -337,7 +337,10 @@ a faith spread across borders, form a National organization (see
 movements, from the abolitionists and liberals to the feminists and
 environmentalists, form a Reform league (see [The Reform
 league](#the-reform-league)). Each has a row in the Movements
-section of the Private Actors tab and a page in the Private Actors window, laid
+section of the Private Actors tab, laid out as a firm's row: its name with
+Banned, Recognized or a pledge under it, your posture toward it over its Favor,
+its stage over its militancy, and its aim over an icon for each holding. It also
+has a page in the Private Actors window, laid
 out as a firm's (see [Private actors](03-economy.md#private-actors)): who it is,
 its currencies and its holdings at the left; its petition, your requests and
 actions, its Political Ties, its aims and its militancy term by term in the
