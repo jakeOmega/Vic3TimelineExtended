@@ -945,9 +945,12 @@ class NavyMeasureTest(unittest.TestCase):
 
     def test_concept_names_power_projection(self):
         """Review M1: the licence concept described the weight with \"navy\" and
-        \"incorporated coastal states\"."""
+        \"incorporated coastal states\". The weight now has its own concept,
+        concept_seabed_claim_weight (#2459), which the licence concept links."""
         loc = read("localization/english/te_concepts_l_english.yml")
-        line = re.search(r"^ concept_seabed_licence_desc:0 \"(.*)\"$", loc, re.M).group(1)
+        licence = re.search(r"^ concept_seabed_licence_desc:0 \"(.*)\"$", loc, re.M).group(1)
+        self.assertIn("[concept_seabed_claim_weight]", licence)
+        line = re.search(r"^ concept_seabed_claim_weight_desc:0 \"(.*)\"$", loc, re.M).group(1)
         self.assertIn("naval power projection", line)
         self.assertNotIn("our navy", line)
         self.assertNotIn("incorporated coastal states", line)
