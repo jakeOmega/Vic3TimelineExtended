@@ -64,7 +64,7 @@ sr_combat_at = {
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { is_country_alive = yes }
-		sr_cb_clear_$LOC$ = yes
+		sr_cb_clear = { LOC = $LOC$ }
 		if = {
 			limit = { has_variable = sr_fl_at_$LOC$ }
 			sr_fl_each_slot = { DO = gather }
@@ -75,7 +75,7 @@ sr_combat_at = {
 		}
 	}
 	# 1. Each world's closing-in strength.
-	sr_cb_world_sums_$LOC$ = yes
+	sr_cb_each_world_$LOC$ = { DO = sum }
 	# 2. The hostiles stationed against each power.
 	every_in_global_list = {
 		variable = sr_fleet_powers
@@ -87,7 +87,7 @@ sr_combat_at = {
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { has_variable = sr_cb_present }
-		sr_cb_def_losses_$LOC$ = yes
+		sr_cb_each_world_$LOC$ = { DO = losses }
 		set_variable = { name = sr_cb_lost value = sr_cb_ld_total_$LOC$ }
 		if = {
 			limit = { var:sr_cb_lost > 0 }
@@ -118,9 +118,9 @@ sr_combat_at = {
 	every_in_global_list = {
 		variable = sr_fleet_powers
 		limit = { has_variable = sr_cb_present }
-		sr_cb_clear_$LOC$ = yes
+		sr_cb_clear = { LOC = $LOC$ }
 	}
-	sr_cb_world_clear_$LOC$ = yes
+	sr_cb_each_world_$LOC$ = { DO = clear_sum }
 	sr_loc_rebuild = yes
 }
 
@@ -1851,7 +1851,7 @@ sr_cb_battlestation_month = {
 # They are no fleet: no strength, so no losses, and they don't hold orbit (a
 # blockade of Earth stands while they fire on it).
 
-# ---- A world's month (global scope; KEY, INDEX; generated sr_cb_worlds_after_<loc>) --------------
+# ---- A world's month (global scope; KEY, INDEX, SHARE; generated sr_cb_worlds_after_<loc>) -------
 # Integrity falls by 100 x k x the defence fire aimed at it / its hardness; at
 # 0, the closing-in power with the most marines above its garrison and militia,
 # and no hostile fleet stationed against it, seizes it (§ 9.1); a power
@@ -1923,7 +1923,7 @@ sr_site_assault_step = {
 			position = 0
 			save_temporary_scope_as = sr_cb_seizer_$KEY$
 		}
-		scope:sr_cb_seizer_$KEY$ = { sr_site_seize = { KEY = $KEY$ INDEX = $INDEX$ } }
+		scope:sr_cb_seizer_$KEY$ = { sr_site_seize = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ } }
 	}
 }
 
@@ -2011,21 +2011,22 @@ sr_site_seize = {
 		sr_site_liberate = { KEY = $KEY$ INDEX = $INDEX$ }
 	}
 	else = {
-		sr_site_occupy = { KEY = $KEY$ INDEX = $INDEX$ }
+		sr_site_occupy = { KEY = $KEY$ INDEX = $INDEX$ SHARE = $SHARE$ }
 	}
 }
 
 # THIS occupies the world KEY: its landed marines are the garrison, the
 # holder's are lost (on the Moon and Mars, all its marines there, which
-# defended it: sr_site_lose_shared_marines_<key>, generated, before the
-# occupier is set); the world gives its modifiers to no one (the sync), and
-# counts in war support (§ 10).
+# defended it: sr_site_lose_shared_marines_<SHARE>, generated, before the
+# occupier is set; SHARE none where no other colony defends the world, else
+# its key); the world gives its modifiers to no one (the sync), and counts in
+# war support (§ 10).
 sr_site_occupy = {
 	# The battalions that defended it die (sr_site_shared_marines_<key>: on the
 	# Moon and Mars, its holder's there too, all of which the fall removes), and
 	# their owner keeps the figure for its notice (.102, sr_occ_dead).
 	sr_site_note_marines_dead = { KEY = $KEY$ MARINES = sr_site_shared_marines_$KEY$ NOTICE = yes }
-	sr_site_lose_shared_marines_$KEY$ = yes
+	sr_site_lose_shared_marines_$SHARE$ = { KEY = $KEY$ }
 	set_global_variable = { name = sr_site_occupier_$KEY$ value = this }
 	set_global_variable = { name = sr_site_marines_$KEY$ value = local_var:sr_cb_landed }
 	if = { limit = { has_global_variable = sr_site_bombard_$KEY$ } remove_global_variable = sr_site_bombard_$KEY$ }
@@ -2505,7 +2506,7 @@ sr_fl_ws_refresh = {
 # location where it holds colonies and an enemy fleet is present or on its way
 # gets its strongest available fleet, stationed, if that fleet arrives within
 # six months or before the first hostile landing, and can come home again or
-# dock there (sr_fl_ai_defend_<loc>, generated). Every order passes the same
+# dock there (sr_fl_ai_defend_location, generated). Every order passes the same
 # sr_fl_<n>_may_depart_<loc> a player's does.
 sr_fl_ai_defend = {
 	if = {

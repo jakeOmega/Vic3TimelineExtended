@@ -29,7 +29,12 @@ common/scripted_effects/sr_fleet_effects.txt and sr_fleet_combat_effects.txt):
 - ``common/scripted_effects/sr_fleets_generated.txt``: the slot dispatchers
   (``sr_fl_each_slot``, ``sr_fl_by_op``, ``sr_fl_by_local``), the per-slot
   helpers that enumerate roles or locations, the location records, the
-  combat step's per-location passes and the console's helpers.
+  combat step's per-location passes and the console's helpers. A block whose
+  body is the same at every location or world but for its key (and code or
+  index) is one effect taking them as arguments (sr_cb_clear_world = { KEY },
+  sr_fl_ai_defend_location = { LOC CODE }, sr_fc_sums = { CODE }), as
+  gen_solar_sites' "Parameterized per-world effects" are: the game stops
+  loading past about 8,190 scripted effects.
 - ``common/scripted_triggers/sr_fleets_generated.txt``: per slot (exists,
   refitting, docked, may depart for each location, the panel's checks) and per
   location (we hold a colony, a Spaceport, a propellant port there).
@@ -228,6 +233,17 @@ LUNAR = tuple(worlds_at("earth"))
 CLOSE_IN_LOCATIONS = tuple(lc for lc in LOCATIONS if worlds_at(lc.key))
 # ... and where it may interdict: never at Earth.
 INTERDICT_LOCATIONS = tuple(lc for lc in LOCATIONS[1:] if worlds_at(lc.key))
+# sr_combat_at's steps at each world of a location (sr_cb_each_world_<loc>'s DO).
+CB_WORLD_STEPS = ("clear", "sum", "losses", "clear_sum")
+# A world's SHARE (sr_site_assault_step, sr_site_seize, sr_site_occupy): the
+# sr_site_lose_shared_marines_<share> its fall runs, _none where no other colony
+# defends it, else its own key (the Moon's and Mars's name their neighbours).
+MARINES_ALONE = "none"
+assert all(s.key != MARINES_ALONE for s in gss.SITES)
+
+
+def marine_share(site: gss.Site) -> str:
+    return site.key if gss.world_mates(site) else MARINES_ALONE
 
 
 def var(n: int | str, name: str) -> str:
@@ -1209,7 +1225,7 @@ def render_triggers() -> str:
                 *[f"\t\tAND = {{ {held(s)} has_global_variable = sr_site_resisting_{s.key} "
                   f"sr_site_hold_months_{s.key} < sr_hold_ai_reinforce_months }}" for s in ws], "\t}", "}"]
 
-    out += ["# The AI's defence keeps its fleets at Earth home (sr_fl_ai_defend_<loc>): a",
+    out += ["# The AI's defence keeps its fleets at Earth home (sr_fl_ai_defend_location): a",
             "# fleet of a power at war with it is at Earth or on its way there (review of",
             "# #2069: sending every free fleet could leave Earth to the enemy).",
             "sr_fl_ai_earth_threatened = {",
@@ -2250,40 +2266,61 @@ def render_combat() -> list[str]:
                        for w in gss.SITES if w.location != "earth"], 2)
         out += ["\t}"]
     out += ["}", ""]
+    # One effect a step at every world (KEY), and one a location that walks
+    # its worlds through a step (DO), not one effect a location and step: the
+    # game never finishes loading past about 8,190 scripted effects (see
+    # gen_solar_sites, "Parameterized per-world effects").
+    out += ["# A power's combat records at the location LOC cleared (country scope, the power):",
+            "# its own, then each world's there.",
+            "sr_cb_clear = {"]
+    out += [f"\tif = {{ limit = {{ has_variable = sr_cb_{v} }} remove_variable = sr_cb_{v} }}" for v in CB_VARS]
+    out += ["\tsr_cb_each_world_$LOC$ = { DO = clear }",
+            "}",
+            "# The worlds at each location, in table order, through one of sr_combat_at's",
+            "# steps: sr_cb_each_world_<loc> = { DO = <do> } calls sr_cb_<do>_world = { KEY = <key> },",
+            "# DO one of " + ", ".join(CB_WORLD_STEPS) + "."]
+    for lc in LOCATIONS:
+        out += [f"sr_cb_each_world_{lc.key} = {{",
+                *[f"\tsr_cb_$DO$_world = {{ KEY = {w.key} }}" for w in worlds_at(lc.key)],
+                "}"]
+    out += ["# A power's records of the world KEY cleared (country scope, the power).",
+            "sr_cb_clear_world = {"]
+    out += [f"\tif = {{ limit = {{ has_variable = sr_cb_{v}_$KEY$ }} remove_variable = sr_cb_{v}_$KEY$ }}"
+            for v in CB_WORLD_VARS]
+    out += ["}",
+            "# The world KEY's closing-in strength (global sr_cb_c_<key>), set and cleared.",
+            "sr_cb_sum_world = {",
+            "\tset_global_variable = { name = sr_cb_c_$KEY$ value = sr_cb_closing_$KEY$ }",
+            "}",
+            "sr_cb_clear_sum_world = {",
+            "\tif = { limit = { has_global_variable = sr_cb_c_$KEY$ } remove_global_variable = sr_cb_c_$KEY$ }",
+            "}",
+            "# The power's losses to the world KEY's Defences, by its share of the strength",
+            "# closing in on it (on the Moon and Mars, on any colony of its holder's",
+            "# there, whose Defences are shared: sr_cb_c_shared_<key>).",
+            "sr_cb_losses_world = {",
+            "\tif = {",
+            "\t\tlimit = { has_variable = sr_cb_s3_$KEY$ has_global_variable = sr_cb_c_$KEY$ global_var:sr_cb_c_$KEY$ > 0 }",
+            "\t\tset_variable = { name = sr_cb_ld_$KEY$ value = { value = sr_site_def_fire_$KEY$ multiply = sr_fleet_k "
+            "multiply = var:sr_cb_s3_$KEY$ divide = sr_cb_c_shared_$KEY$ } }",
+            "\t}",
+            "}",
+            "",
+            "# Each world's month at a location (sr_site_assault_step's SHARE: the world's",
+            "# sr_site_lose_shared_marines_<share>, below)."]
     for lc in LOCATIONS:
         k = lc.key
-        ws = worlds_at(k)
-        out += [f"# --- {lc.name} ---", f"sr_cb_clear_{k} = {{"]
-        out += [f"\tif = {{ limit = {{ has_variable = sr_cb_{v} }} remove_variable = sr_cb_{v} }}" for v in CB_VARS]
-        for w in ws:
-            out += [f"\tif = {{ limit = {{ has_variable = sr_cb_{v}_{w.key} }} remove_variable = sr_cb_{v}_{w.key} }}"
-                    for v in CB_WORLD_VARS]
-        out += ["}", f"sr_cb_world_sums_{k} = {{"]
-        out += [f"\tset_global_variable = {{ name = sr_cb_c_{w.key} value = sr_cb_closing_{w.key} }}" for w in ws]
-        out += ["}", f"sr_cb_world_clear_{k} = {{"]
-        out += [f"\tif = {{ limit = {{ has_global_variable = sr_cb_c_{w.key} }} remove_global_variable = sr_cb_c_{w.key} }}"
-                for w in ws]
-        out += ["}",
-                "# The power's losses to each world's Defences, by its share of the strength",
-                "# closing in on it (on the Moon and Mars, on any colony of its holder's",
-                "# there, whose Defences are shared: sr_cb_c_shared_<key>).",
-                f"sr_cb_def_losses_{k} = {{"]
-        for w in ws:
-            out += ["\tif = {",
-                    f"\t\tlimit = {{ has_variable = sr_cb_s3_{w.key} has_global_variable = sr_cb_c_{w.key} global_var:sr_cb_c_{w.key} > 0 }}",
-                    f"\t\tset_variable = {{ name = sr_cb_ld_{w.key} value = {{ value = sr_site_def_fire_{w.key} multiply = sr_fleet_k "
-                    f"multiply = var:sr_cb_s3_{w.key} divide = sr_cb_c_shared_{w.key} }} }}",
-                    "\t}"]
-        out += ["}", f"sr_cb_worlds_after_{k} = {{"]
-        for w in ws:
-            out.append(f"\tsr_site_assault_step = {{ KEY = {w.key} INDEX = {w.index} }}")
+        out += [f"sr_cb_worlds_after_{k} = {{"]
+        for w in worlds_at(k):
+            out.append(f"\tsr_site_assault_step = {{ KEY = {w.key} INDEX = {w.index} SHARE = {marine_share(w)} }}")
             if lc.code == EARTH:
                 # Lunar colonization § 8.2: blockaded while its holder's Earth is
                 # (the generic step's stand-off test never holds at Earth).
                 out.append(f"\tsr_site_lunar_blockade_step = {{ KEY = {w.key} }}")
             else:
                 out.append(f"\tsr_site_blockade_step = {{ KEY = {w.key} LOC = {k} }}")
-        out += ["}", ""]
+        out += ["}"]
+    out += [""]
     # The same at every world but for its index: one parameterized effect
     # (gen_solar_sites, "Parameterized per-world effects"), called from
     # sr_site_seize (sr_fleet_combat_effects.txt) with the world's INDEX.
@@ -2299,14 +2336,20 @@ def render_combat() -> list[str]:
                 "\t\tchange_local_variable = { name = sr_cb_pay subtract = local_var:sr_cb_take }",
                 "\t}"]
     out.append("}")
-    out += ["", "# The holder's marines that defended the world as it falls to an occupier",
-            "# (sr_site_occupy, before the occupier is set): its own and, on the Moon and Mars,",
-            "# those at the holder's other colonies there, which defend it (owner, 2026-11-24)."]
+    out += ["", "# The holder's marines that defended the world KEY as it falls to an occupier",
+            "# (sr_site_occupy, before the occupier is set, as sr_site_lose_shared_marines_<share>,",
+            "# its SHARE): its own and, on the Moon and Mars, those at the holder's other colonies",
+            "# there, which defend it (owner, 2026-11-24). One effect, _none, for every world no",
+            "# other colony defends; one a world where the body names its neighbours."]
+    own = "\tif = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }"
+    out += [f"sr_site_lose_shared_marines_{MARINES_ALONE} = {{", own, "}"]
     for w in gss.SITES:
+        if not gss.world_mates(w):
+            continue
         out += [f"sr_site_lose_shared_marines_{w.key} = {{",
-                *[f"\tif = {{ limit = {{ has_global_variable = sr_site_marines_{t.key} sr_site_shares = {{ A = {w.key} B = {t.key} }} }} "
+                *[f"\tif = {{ limit = {{ has_global_variable = sr_site_marines_{t.key} sr_site_shares = {{ A = $KEY$ B = {t.key} }} }} "
                   f"remove_global_variable = sr_site_marines_{t.key} }}" for t in gss.world_mates(w)],
-                f"\tif = {{ limit = {{ has_global_variable = sr_site_marines_{w.key} }} remove_global_variable = sr_site_marines_{w.key} }}",
+                own,
                 "}"]
     return out
 
@@ -2516,7 +2559,8 @@ def render_ai_defend() -> list[str]:
     here = ("OR = { AND = { has_variable = sr_fl_$N$_loc var:sr_fl_$N$_loc = local_var:sr_fl_code } "
             "AND = { NOT = { has_variable = sr_fl_$N$_loc } has_variable = sr_fl_$N$_dest var:sr_fl_$N$_dest = local_var:sr_fl_code } }")
     out = ["# ===== The AI's defence (6b; sr_fl_ai_defend; its win test, 2026-11-25 design § 2.7) =====",
-           "sr_fl_ai_defend_all = {", *[f"\tsr_fl_ai_defend_{lc.key} = yes" for lc in LOCATIONS[1:]], "}",
+           "sr_fl_ai_defend_all = {",
+           *[f"\tsr_fl_ai_defend_location = {{ LOC = {lc.key} CODE = {lc.code} }}" for lc in LOCATIONS[1:]], "}",
            "# Slot N's strength and fire, at the location in local_var:sr_fl_code or on its",
            "# way there: a hostile's (sr_fl_ts, _tf) and ours (sr_fl_os, _of).",
            "sr_fl_ai_threat_at = {",
@@ -2531,127 +2575,133 @@ def render_ai_defend() -> list[str]:
            "\t\tchange_local_variable = { name = sr_fl_os add = sr_fl_$N$_strength }",
            f"\t\tchange_local_variable = {{ name = sr_fl_of add = {fire} }}",
            "\t}", "}"]
-    for lc in LOCATIONS[1:]:
-        k = lc.key
-        out += [f"sr_fl_ai_defend_{k} = {{",
-                "\tif = {",
-                f"\t\tlimit = {{ sr_fl_ai_threatened_{k} = yes }}",
-                "\t\tsave_temporary_scope_as = sr_icpt_victim",
-                f"\t\tset_local_variable = {{ name = sr_fl_code value = {lc.code} }}",
-                *[f"\t\tset_local_variable = {{ name = sr_fl_{v} value = 0 }}" for v in ("ts", "tf", "os", "of")],
-                "\t\tevery_in_global_list = {",
-                "\t\t\tvariable = sr_fleet_powers",
-                f"\t\t\tlimit = {{ is_country_alive = yes OR = {{ has_war_with = scope:sr_icpt_victim sr_icpt_interdicts_at = {{ LOC = {k} }} }} }}",
-                "\t\t\tset_local_variable = { name = sr_fc_ts0 value = local_var:sr_fl_ts }",
-                "\t\t\tsr_fl_each_slot = { DO = ai_threat }",
-                "\t\t\tsr_fc_mark_foe = yes",
-                "\t\t}",
-                "\t\tsr_fl_each_slot = { DO = ai_guard }",
-                "\t\tevery_in_global_list = {",
-                "\t\t\tvariable = sr_fleet_powers",
-                f"\t\t\tlimit = {{ sr_fl_friend_of = {{ WHO = sr_icpt_victim }} NOT = {{ sr_icpt_interdicts_at = {{ LOC = {k} }} }} }}",
-                "\t\t\tsr_fl_each_slot = { DO = ai_guard }",
-                "\t\t}",
-                "\t\tsr_fc_clear_foes = yes",
-                "\t\tset_local_variable = { name = sr_fl_need value = { value = local_var:sr_fl_ts multiply = local_var:sr_fl_tf "
-                "multiply = sr_fl_ai_engage_margin } }",
-                "\t\tset_local_variable = { name = sr_fl_have value = { value = local_var:sr_fl_os multiply = local_var:sr_fl_of } }",
-                "\t\tif = {",
-                "\t\t\tlimit = { OR = { local_var:sr_fl_os <= 0 local_var:sr_fl_have < local_var:sr_fl_need } }",
-                *[f"\t\t\tset_local_variable = {{ name = sr_fl_{v} value = 0 }}" for v in ("best", "bf", "n", "all_s", "all_f", "cnt",
-                                                                                              "earth_threat")],
-                "\t\t\tif = { limit = { sr_fl_ai_earth_threatened = yes } set_local_variable = { name = sr_fl_earth_threat value = 1 } }",
-                *[f"\t\t\tset_local_variable = {{ name = sr_fl_el_{n} value = 0 }}" for n in range(1, SLOTS + 1)]]
-        for n in range(1, SLOTS + 1):
-            out += ["\t\t\tif = {",
-                    f"\t\t\t\tlimit = {{ {_defend_eligible(n, k)} }}",
-                    f"\t\t\t\tset_local_variable = {{ name = sr_fl_el_{n} value = 1 }}",
-                    f"\t\t\t\tchange_local_variable = {{ name = sr_fl_all_s add = {var(n, 'strength')} }}",
-                    f"\t\t\t\tchange_local_variable = {{ name = sr_fl_all_f add = {fire.replace('$N$', str(n))} }}",
-                    "\t\t\t\tchange_local_variable = { name = sr_fl_cnt add = 1 }",
-                    "\t\t\t\tif = {",
-                    f"\t\t\t\t\tlimit = {{ {var(n, 'strength')} > local_var:sr_fl_best }}",
-                    f"\t\t\t\t\tset_local_variable = {{ name = sr_fl_best value = {var(n, 'strength')} }}",
-                    f"\t\t\t\t\tset_local_variable = {{ name = sr_fl_bf value = {fire.replace('$N$', str(n))} }}",
-                    f"\t\t\t\t\tset_local_variable = {{ name = sr_fl_n value = {n} }}",
-                    "\t\t\t\t}",
-                    "\t\t\t}"]
-        out += ["\t\t\tset_local_variable = { name = sr_fl_win1 value = { value = local_var:sr_fl_os add = local_var:sr_fl_best "
-                "multiply = { value = local_var:sr_fl_of add = local_var:sr_fl_bf } } }",
-                "\t\t\tset_local_variable = { name = sr_fl_win_all value = { value = local_var:sr_fl_os add = local_var:sr_fl_all_s "
-                "multiply = { value = local_var:sr_fl_of add = local_var:sr_fl_all_f } } }",
-                "\t\t\tif = {",
-                "\t\t\t\tlimit = { local_var:sr_fl_n > 0 local_var:sr_fl_win1 >= local_var:sr_fl_need }"]
-        out += _chain([(f"local_var:sr_fl_n = {n} {var(n, f'may_depart_{k}')} = yes",
-                        [f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {lc.code} }}"]) for n in range(1, SLOTS + 1)], 4)
-        # Strongest first, each pass the strongest eligible fleet not yet picked
-        # (sr_fl_el_<n> 1 eligible, 2 picked), until ours with those picked wins.
-        pick = ["\t\t\t\t\tset_local_variable = { name = sr_fl_best value = 0 }",
-                "\t\t\t\t\tset_local_variable = { name = sr_fl_bf value = 0 }",
-                "\t\t\t\t\tset_local_variable = { name = sr_fl_n value = 0 }"]
-        for n in range(1, SLOTS + 1):
-            pick += [f"\t\t\t\t\tif = {{ limit = {{ local_var:sr_fl_el_{n} = 1 {var(n, 'strength')} > local_var:sr_fl_best }} "
-                     f"set_local_variable = {{ name = sr_fl_best value = {var(n, 'strength')} }} "
-                     f"set_local_variable = {{ name = sr_fl_bf value = {fire.replace('$N$', str(n))} }} "
-                     f"set_local_variable = {{ name = sr_fl_n value = {n} }} }}"]
-        pick += ["\t\t\t\t\tchange_local_variable = { name = sr_fl_os add = local_var:sr_fl_best }",
-                 "\t\t\t\t\tchange_local_variable = { name = sr_fl_of add = local_var:sr_fl_bf }",
-                 *[f"\t\t\t\t\tif = {{ limit = {{ local_var:sr_fl_n = {n} }} set_local_variable = {{ name = sr_fl_el_{n} value = 2 }} }}"
-                   for n in range(1, SLOTS + 1)]]
-        out += ["\t\t\t}",
-                "\t\t\telse_if = {",
-                "\t\t\t\tlimit = { local_var:sr_fl_cnt > 1 local_var:sr_fl_win_all >= local_var:sr_fl_need }",
-                "\t\t\t\tset_local_variable = { name = sr_fl_n value = 1 }",
-                "\t\t\t\twhile = {",
-                "\t\t\t\t\tlimit = { local_var:sr_fl_n > 0 local_var:sr_fl_have < local_var:sr_fl_need }",
-                *pick,
-                "\t\t\t\t\tset_local_variable = { name = sr_fl_have value = { value = local_var:sr_fl_os multiply = local_var:sr_fl_of } }",
-                "\t\t\t\t}"]
-        for n in range(1, SLOTS + 1):
-            out += [f"\t\t\t\tif = {{ limit = {{ local_var:sr_fl_el_{n} = 2 {var(n, f'may_depart_{k}')} = yes }} "
-                    f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {lc.code} }} }}"]
-        out += ["\t\t\t}", "\t\t}", "\t}", "}"]
+    # One effect for every location LOC (its code CODE), from sr_fl_ai_defend_all.
+    k, code = "$LOC$", "$CODE$"
+    out += ["sr_fl_ai_defend_location = {",
+            "\tif = {",
+            f"\t\tlimit = {{ sr_fl_ai_threatened_{k} = yes }}",
+            "\t\tsave_temporary_scope_as = sr_icpt_victim",
+            f"\t\tset_local_variable = {{ name = sr_fl_code value = {code} }}",
+            *[f"\t\tset_local_variable = {{ name = sr_fl_{v} value = 0 }}" for v in ("ts", "tf", "os", "of")],
+            "\t\tevery_in_global_list = {",
+            "\t\t\tvariable = sr_fleet_powers",
+            f"\t\t\tlimit = {{ is_country_alive = yes OR = {{ has_war_with = scope:sr_icpt_victim sr_icpt_interdicts_at = {{ LOC = {k} }} }} }}",
+            "\t\t\tset_local_variable = { name = sr_fc_ts0 value = local_var:sr_fl_ts }",
+            "\t\t\tsr_fl_each_slot = { DO = ai_threat }",
+            "\t\t\tsr_fc_mark_foe = yes",
+            "\t\t}",
+            "\t\tsr_fl_each_slot = { DO = ai_guard }",
+            "\t\tevery_in_global_list = {",
+            "\t\t\tvariable = sr_fleet_powers",
+            f"\t\t\tlimit = {{ sr_fl_friend_of = {{ WHO = sr_icpt_victim }} NOT = {{ sr_icpt_interdicts_at = {{ LOC = {k} }} }} }}",
+            "\t\t\tsr_fl_each_slot = { DO = ai_guard }",
+            "\t\t}",
+            "\t\tsr_fc_clear_foes = yes",
+            "\t\tset_local_variable = { name = sr_fl_need value = { value = local_var:sr_fl_ts multiply = local_var:sr_fl_tf "
+            "multiply = sr_fl_ai_engage_margin } }",
+            "\t\tset_local_variable = { name = sr_fl_have value = { value = local_var:sr_fl_os multiply = local_var:sr_fl_of } }",
+            "\t\tif = {",
+            "\t\t\tlimit = { OR = { local_var:sr_fl_os <= 0 local_var:sr_fl_have < local_var:sr_fl_need } }",
+            *[f"\t\t\tset_local_variable = {{ name = sr_fl_{v} value = 0 }}" for v in ("best", "bf", "n", "all_s", "all_f", "cnt",
+                                                                                          "earth_threat")],
+            "\t\t\tif = { limit = { sr_fl_ai_earth_threatened = yes } set_local_variable = { name = sr_fl_earth_threat value = 1 } }",
+            *[f"\t\t\tset_local_variable = {{ name = sr_fl_el_{n} value = 0 }}" for n in range(1, SLOTS + 1)]]
+    for n in range(1, SLOTS + 1):
+        out += ["\t\t\tif = {",
+                f"\t\t\t\tlimit = {{ {_defend_eligible(n, k)} }}",
+                f"\t\t\t\tset_local_variable = {{ name = sr_fl_el_{n} value = 1 }}",
+                f"\t\t\t\tchange_local_variable = {{ name = sr_fl_all_s add = {var(n, 'strength')} }}",
+                f"\t\t\t\tchange_local_variable = {{ name = sr_fl_all_f add = {fire.replace('$N$', str(n))} }}",
+                "\t\t\t\tchange_local_variable = { name = sr_fl_cnt add = 1 }",
+                "\t\t\t\tif = {",
+                f"\t\t\t\t\tlimit = {{ {var(n, 'strength')} > local_var:sr_fl_best }}",
+                f"\t\t\t\t\tset_local_variable = {{ name = sr_fl_best value = {var(n, 'strength')} }}",
+                f"\t\t\t\t\tset_local_variable = {{ name = sr_fl_bf value = {fire.replace('$N$', str(n))} }}",
+                f"\t\t\t\t\tset_local_variable = {{ name = sr_fl_n value = {n} }}",
+                "\t\t\t\t}",
+                "\t\t\t}"]
+    out += ["\t\t\tset_local_variable = { name = sr_fl_win1 value = { value = local_var:sr_fl_os add = local_var:sr_fl_best "
+            "multiply = { value = local_var:sr_fl_of add = local_var:sr_fl_bf } } }",
+            "\t\t\tset_local_variable = { name = sr_fl_win_all value = { value = local_var:sr_fl_os add = local_var:sr_fl_all_s "
+            "multiply = { value = local_var:sr_fl_of add = local_var:sr_fl_all_f } } }",
+            "\t\t\tif = {",
+            "\t\t\t\tlimit = { local_var:sr_fl_n > 0 local_var:sr_fl_win1 >= local_var:sr_fl_need }"]
+    out += _chain([(f"local_var:sr_fl_n = {n} {var(n, f'may_depart_{k}')} = yes",
+                    [f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {code} }}"]) for n in range(1, SLOTS + 1)], 4)
+    # Strongest first, each pass the strongest eligible fleet not yet picked
+    # (sr_fl_el_<n> 1 eligible, 2 picked), until ours with those picked wins.
+    pick = ["\t\t\t\t\tset_local_variable = { name = sr_fl_best value = 0 }",
+            "\t\t\t\t\tset_local_variable = { name = sr_fl_bf value = 0 }",
+            "\t\t\t\t\tset_local_variable = { name = sr_fl_n value = 0 }"]
+    for n in range(1, SLOTS + 1):
+        pick += [f"\t\t\t\t\tif = {{ limit = {{ local_var:sr_fl_el_{n} = 1 {var(n, 'strength')} > local_var:sr_fl_best }} "
+                 f"set_local_variable = {{ name = sr_fl_best value = {var(n, 'strength')} }} "
+                 f"set_local_variable = {{ name = sr_fl_bf value = {fire.replace('$N$', str(n))} }} "
+                 f"set_local_variable = {{ name = sr_fl_n value = {n} }} }}"]
+    pick += ["\t\t\t\t\tchange_local_variable = { name = sr_fl_os add = local_var:sr_fl_best }",
+             "\t\t\t\t\tchange_local_variable = { name = sr_fl_of add = local_var:sr_fl_bf }",
+             *[f"\t\t\t\t\tif = {{ limit = {{ local_var:sr_fl_n = {n} }} set_local_variable = {{ name = sr_fl_el_{n} value = 2 }} }}"
+               for n in range(1, SLOTS + 1)]]
+    out += ["\t\t\t}",
+            "\t\t\telse_if = {",
+            "\t\t\t\tlimit = { local_var:sr_fl_cnt > 1 local_var:sr_fl_win_all >= local_var:sr_fl_need }",
+            "\t\t\t\tset_local_variable = { name = sr_fl_n value = 1 }",
+            "\t\t\t\twhile = {",
+            "\t\t\t\t\tlimit = { local_var:sr_fl_n > 0 local_var:sr_fl_have < local_var:sr_fl_need }",
+            *pick,
+            "\t\t\t\t\tset_local_variable = { name = sr_fl_have value = { value = local_var:sr_fl_os multiply = local_var:sr_fl_of } }",
+            "\t\t\t\t}"]
+    for n in range(1, SLOTS + 1):
+        out += [f"\t\t\t\tif = {{ limit = {{ local_var:sr_fl_el_{n} = 2 {var(n, f'may_depart_{k}')} = yes }} "
+                f"sr_fl_dispatch = {{ N = {n} LOC = {k} CODE = {code} }} }}"]
+    out += ["\t\t\t}", "\t\t}", "\t}", "}"]
     return out
+
+
+def fc_sums_call(lc: glw.Location) -> str:
+    """The call of a location's forecast sums (render_forecast)."""
+    return "sr_fc_sums_earth = yes" if lc.code == EARTH else f"sr_fc_sums = {{ CODE = {lc.code} }}"
 
 
 def render_forecast() -> list[str]:
     """The battle forecast (2026-11-25 design § 5.4): at each location, the
-    square law's sums for the country reading it (sr_fc_sums_<loc>, into the
+    square law's sums for the country reading it (sr_fc_sums_earth, sr_fc_sums, into the
     AI defence's locals: theirs sr_fl_ts and _tf, every power at war with us
     there and on its way; ours sr_fl_os and _of, ours and our friends', who
     must be at war with one of those that brings fleets there; at
     Earth each side's Orbital Battlestations), and slot N's forecast at every
     location but its own, with it added to ours (sr_fl_fc_slot_at, from the
     destination button), kept for the destination popup."""
-    out = ["# ===== The battle forecast (2026-11-25 design § 5.4) ====="]
-    for lc in LOCATIONS:
-        k = lc.key
-        out += [f"sr_fc_sums_{k} = {{",
+    out = ["# ===== The battle forecast (2026-11-25 design § 5.4) =====",
+           "# sr_fc_sums_earth at Earth, with the Orbital Battlestations; sr_fc_sums = { CODE }",
+           "# at every other location, by its code."]
+    for at_earth, name, code in ((True, "sr_fc_sums_earth", EARTH), (False, "sr_fc_sums", "$CODE$")):
+        out += [f"{name} = {{",
                 "\tsave_temporary_scope_as = sr_fc_side",
-                f"\tset_local_variable = {{ name = sr_fl_code value = {lc.code} }}",
+                f"\tset_local_variable = {{ name = sr_fl_code value = {code} }}",
                 *[f"\tset_local_variable = {{ name = sr_fl_{v} value = 0 }}" for v in ("ts", "tf", "os", "of")],
                 "\tevery_in_global_list = {",
                 "\t\tvariable = sr_fleet_powers",
                 "\t\tlimit = { is_country_alive = yes has_war_with = scope:sr_fc_side }",
                 "\t\tset_local_variable = { name = sr_fc_ts0 value = local_var:sr_fl_ts }",
                 "\t\tsr_fl_each_slot = { DO = ai_threat }",
-                *(["\t\tsr_fc_bs_add = { SIDE = t }"] if lc.code == EARTH else []),
+                *(["\t\tsr_fc_bs_add = { SIDE = t }"] if at_earth else []),
                 "\t\tsr_fc_mark_foe = yes",
                 "\t}",
                 "\tsr_fl_each_slot = { DO = ai_guard }",
-                *(["\tsr_fc_bs_add = { SIDE = o }"] if lc.code == EARTH else []),
+                *(["\tsr_fc_bs_add = { SIDE = o }"] if at_earth else []),
                 "\tevery_in_global_list = {",
                 "\t\tvariable = sr_fleet_powers",
                 "\t\tlimit = { sr_fl_friend_of = { WHO = sr_fc_side } }",
                 "\t\tsr_fl_each_slot = { DO = ai_guard }",
-                *(["\t\tsr_fc_bs_add = { SIDE = o }"] if lc.code == EARTH else []),
+                *(["\t\tsr_fc_bs_add = { SIDE = o }"] if at_earth else []),
                 "\t}",
                 "\tsr_fc_clear_foes = yes",
                 "}"]
     out += ["# A location's sums and verdict (sr_fc_judge) by its code, for the alerts",
             "# (space_race_events.100 and .111): local_var:sr_fc_at the location's code.",
             "sr_fc_at_code = {"]
-    out += _chain([(f"local_var:sr_fc_at = {lc.code}", [f"sr_fc_sums_{lc.key} = yes"]) for lc in LOCATIONS], 1)
+    out += _chain([(f"local_var:sr_fc_at = {lc.code}", [fc_sums_call(lc)]) for lc in LOCATIONS], 1)
     out += ["\tsr_fc_judge = yes", "}"]
     fire = "{ value = sr_fl_$N$_fire_fleets multiply = sr_fleet_quality multiply = sr_fleet_readiness }"
     out += ["# Slot N's forecast at each location but where it is, with it on our side.",
@@ -2664,7 +2714,7 @@ def render_forecast() -> list[str]:
         k = lc.key
         out += ["\t\tif = {",
                 f"\t\t\tlimit = {{ NOT = {{ var:sr_fl_$N$_loc = {lc.code} }} }}",
-                f"\t\t\tsr_fc_sums_{k} = yes",
+                f"\t\t\t{fc_sums_call(lc)}",
                 "\t\t\tchange_local_variable = { name = sr_fl_os add = local_var:sr_fc_own_s }",
                 "\t\t\tchange_local_variable = { name = sr_fl_of add = local_var:sr_fc_own_f }",
                 "\t\t\tsr_fc_judge = yes",
@@ -2838,16 +2888,18 @@ def render_colony_effects() -> list[str]:
             "# first, else the first there it may found and can afford (§ 14), in table",
             "# order. The caller has checked sr_fl_<n>_can_found.",
             "sr_fl_cf_found_here_at = {"]
-    out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", [f"sr_cf_found_any_{lc.key} = {{ N = $N$ }}"])
-                   for lc in CLOSE_IN_LOCATIONS])
-    out.append("}")
-    for lc in CLOSE_IN_LOCATIONS:
-        ws = worlds_at(lc.key)
-        found = lambda w: [f"sr_fl_cf_found_site = {{ N = $N$ KEY = {w.key} INDEX = {w.index} }}"]  # noqa: E731
-        ok = lambda w: f"sr_cf_targetable_{w.key} = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_{w.key}"  # noqa: E731
+    found = lambda w: [f"sr_fl_cf_found_site = {{ N = $N$ KEY = {w.key} INDEX = {w.index} }}"]  # noqa: E731
+    ok = lambda w: f"sr_cf_targetable_{w.key} = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_{w.key}"  # noqa: E731
+
+    def found_any(ws: list[gss.Site]) -> list[str]:
+        """The location's worlds, the programme's own first (written into its
+        branch, not one effect a location)."""
         cases = [(f"sr_fl_$N$_colony_site_value = {w.index} {ok(w)}", found(w)) for w in ws]
         cases += [(ok(w), found(w)) for w in ws]
-        out += [f"sr_cf_found_any_{lc.key} = {{", *_chain(cases), "}"]
+        return _chain(cases, 0)
+
+    out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", found_any(worlds_at(lc.key))) for lc in CLOSE_IN_LOCATIONS])
+    out.append("}")
     out += ["",
             "# Found (Stage 3, § 3.4; sr_fleet_found_on_sgui): slot N founds the world whose",
             "# index is scope:pick, one chain over the worlds (sr_cf_found_from_fleet_by_index",
