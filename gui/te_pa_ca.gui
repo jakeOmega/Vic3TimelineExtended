@@ -882,6 +882,7 @@ types te_pa_ca_types
 				}
 			}
 		}
+		te_pa_di_box = {}
 	}
 
 	### A Criminal Network's holdings (its row the datacontext; step 2): each held one's strength

@@ -3043,6 +3043,7 @@ types te_pa_window_types
 			tooltip = "te_pa_det_relief_tt"
 			text = "te_pa_det_relief"
 		}
+		te_pa_di_box = {}
 		flowcontainer = {
 			using = te_own_country_only
 			direction = vertical

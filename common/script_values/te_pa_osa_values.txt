@@ -119,6 +119,8 @@ te_pa_org_expose_value = {
 	add = te_pa_osa_expose_garrison_term
 	# a Criminal Network's Informant Network in its country (te_crim_pv_values.txt)
 	add = te_pa_osa_expose_crim_inf_term
+	# the Domestic Investigation (te_pa_di_values.txt)
+	add = te_pa_di_org_term
 	min = 0
 	max = te_pa_org_expose_max
 	round = yes

@@ -1204,6 +1204,21 @@ enough that moving against it costs no approval and wins loyalists in its seat.
 So it pays to act while a firm's Standing is low, or after an exposure has cut
 it.
 
+#### Domestic investigation
+
+Your intelligence service can keep one standing Domestic Investigation on one
+of your own firms, organizations or criminal networks: the Investigate button
+on its page. While it runs, that actor's chance of exposure is higher (for a
+criminal network, its Exposure): 10 points at priority 1, times 1.65 at
+priority 2 and 2 at priority 3, scaled by your Intelligence Capacity (half to
+one and a half times) and by your agency's Tradecraft (a tenth more for each
+tier). It adds to an Inquiry's, lasts until you call it off and costs nothing at
+priority 1, even before you have a covert agency. Each level above 1 fills one
+of your covert operation slots and needs the Covert Warfare journal entry,
+where it shows under your operations. Investigate on another actor moves it
+there. An AI government keeps its investigation on its most dangerous armed or
+underground organization, or on an organized criminal network.
+
 Antitrust Enforcement and Laissez-Faire forbid monopolies: while either is in
 force no firm petitions for a charter and you can't grant one. When one comes
 into force while your firms hold charters, an event asks what becomes of all of

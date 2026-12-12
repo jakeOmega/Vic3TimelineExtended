@@ -1,0 +1,122 @@
+﻿# Private Actors: the Domestic Investigation's triggers (te_pa_di_values.txt has the figures, te_pa_di_effects.txt the
+# effects). Nothing here reads a culture, a religion or a homeland.
+
+# An actor's scope: one the investigation can watch: a firm (a record that is neither a movement actor nor a container
+# actor), an organization, or a criminal network.
+te_pa_di_kind_ok = {
+	OR = {
+		AND = {
+			has_variable = te_pa_init
+			te_pa_is_ma = no
+			te_pa_is_ca = no
+		}
+		te_pa_osa_is_org = yes
+		te_crim_is_net = yes
+	}
+}
+
+# An actor's scope, scope:te_pa_home its country: the actor is one of the country's own (a firm or organization it
+# owns, a network whose container it is).
+te_pa_di_actor_ours = {
+	OR = {
+		AND = {
+			te_crim_is_net = yes
+			parent ?= scope:te_pa_home
+		}
+		AND = {
+			te_pa_is_ca = no
+			owner ?= scope:te_pa_home
+		}
+	}
+}
+
+# Country scope. An investigation is running.
+te_pa_di_running = {
+	has_variable = te_pa_di_target
+}
+
+# Country scope, scope:te_pa_row a row: the row's actor is the one under investigation.
+te_pa_di_row_is_target = {
+	has_variable = te_pa_di_target
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= { this = root.var:te_pa_di_target }
+	}
+}
+
+# Country scope. Covert operation slots are in play: the Covert Warfare entry is running.
+te_pa_di_agency_on = {
+	has_journal_entry = je_covert_warfare
+}
+
+# Country scope (a scripted GUI's, scope:te_pa_row the row): the button that puts the row's actor under investigation.
+# Each condition its own custom_tooltip, so a grayed button says which fails.
+te_pa_di_can_open_row = {
+	custom_tooltip = {
+		text = te_pa_di_ours_tt
+		exists = scope:te_pa_row
+		scope:te_pa_row = {
+			var:te_pa_r_firm ?= {
+				te_pa_di_kind_ok = yes
+				OR = {
+					AND = {
+						te_crim_is_net = yes
+						parent = root
+					}
+					AND = {
+						te_pa_is_ca = no
+						owner = root
+					}
+				}
+			}
+		}
+	}
+}
+
+# Country scope. The priority can go up: below the top, a free covert operation slot (which needs the Covert Warfare
+# entry), and the step to 3 an Established agency, as a covert operation's (covert_possible_priority_up).
+te_pa_di_can_up = {
+	te_pa_di_running = yes
+	custom_tooltip = {
+		text = te_pa_di_not_max_tt
+		te_pa_di_v_pri < te_pa_di_pri_max
+	}
+	custom_tooltip = {
+		text = te_pa_di_agency_tt
+		te_pa_di_agency_on = yes
+	}
+	custom_tooltip = {
+		text = iw_priority_needs_free_slot_tt
+		covert_operations_available_slots >= 1
+	}
+	trigger_if = {
+		limit = { te_pa_di_v_pri >= 2 }
+		custom_tooltip = {
+			text = iw_priority_3_needs_tradecraft_tt
+			covert_tradecraft_unlocks_priority_3 = yes
+		}
+	}
+}
+
+# Country scope. The priority can go down: above 1.
+te_pa_di_can_down = {
+	te_pa_di_running = yes
+	custom_tooltip = {
+		text = te_pa_di_not_min_tt
+		te_pa_di_v_pri >= 2
+	}
+}
+
+# An actor's scope: worth an AI government's investigation (te_pa_di_ai_quarter): an organization gone underground or
+# armed, or a criminal network at Organized or above.
+te_pa_di_ai_worth = {
+	OR = {
+		AND = {
+			te_pa_osa_live = yes
+			te_pa_osa_hidden_stage = yes
+		}
+		AND = {
+			te_crim_is_net = yes
+			te_crim_v_stage >= 2
+		}
+	}
+}
