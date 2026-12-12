@@ -90,7 +90,9 @@ sr_combat_at = {
 		sr_cb_each_world_$LOC$ = { DO = losses }
 		set_variable = { name = sr_cb_lost value = sr_cb_ld_total_$LOC$ }
 		if = {
-			limit = { var:sr_cb_lost > 0 }
+			# has_variable is always true here when this runs; a tooltip walk (a debug
+			# option that runs the month) writes nothing, so it keeps the read off then.
+			limit = { has_variable = sr_cb_lost var:sr_cb_lost > 0 }
 			sr_fl_each_slot = { DO = apply_losses }
 			if = {
 				limit = { local_var:sr_cb_code = 1 }
