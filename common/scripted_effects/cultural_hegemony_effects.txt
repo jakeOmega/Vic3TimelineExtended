@@ -285,7 +285,7 @@ ch_board_refresh_capitals = {
 #
 #   ch_tier        0 negligible, 1 minor, 2 moderate, 3 significant,
 #                  4 major, 5 hegemon
-#   ch_prog_count  how many of the four cultural programmes are running
+#   ch_prog_count  how many of the five cultural programmes are running
 #
 # Called from ch_monthly_country_update (the monthly on-action, which runs for
 # every country from game start) AND from the tail of every ch_effect_<button>,
@@ -334,6 +334,10 @@ ch_set_display_state = {
 	}
 	if = {
 		limit = { ch_active_cultural_protectionism = yes }
+		change_variable = { name = ch_prog_count add = 1 }
+	}
+	if = {
+		limit = { ch_active_sponsor_orgs = yes }
 		change_variable = { name = ch_prog_count add = 1 }
 	}
 }
@@ -409,6 +413,27 @@ ch_effect_disable_world_exposition = {
 	custom_tooltip = {
 		text = ch_policy_outreach_end_tt
 		hidden_effect = { remove_variable = ch_world_exposition_on }
+	}
+	hidden_effect = {
+		ch_set_display_state = yes
+	}
+}
+
+ch_effect_sponsor_orgs = {
+	custom_tooltip = ch_policy_sponsor_orgs_does_tt
+	show_as_tooltip = {
+		add_modifier = { name = ch_sponsor_orgs_cost multiplier = ch_program_funding_cost_mult }
+	}
+	hidden_effect = {
+		set_variable = { name = ch_sponsor_orgs_on value = yes }
+		ch_set_display_state = yes
+	}
+}
+
+ch_effect_disable_sponsor_orgs = {
+	custom_tooltip = {
+		text = ch_policy_sponsor_orgs_end_tt
+		hidden_effect = { remove_variable = ch_sponsor_orgs_on }
 	}
 	hidden_effect = {
 		ch_set_display_state = yes
@@ -1651,6 +1676,7 @@ ch_shut_down_programmes = {
 	remove_variable = ch_cultural_institutes_on
 	remove_variable = ch_global_media_campaign_on
 	remove_variable = ch_cultural_protectionism_on
+	remove_variable = ch_sponsor_orgs_on
 }
 
 # ---- MODEL-CHANGE EVENTS ----

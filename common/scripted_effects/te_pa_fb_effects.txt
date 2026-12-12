@@ -90,7 +90,8 @@ te_pa_fb_pick = {
 	}
 }
 
-# Political movement scope, an organization's quarter (te_pa_ma_quarter_one, before its militancy is written): a
+# Political movement scope, an organization's quarter (te_pa_ma_quarter_one, before its militancy is written). Open
+# backing (PR 3) is read here too, below. Covert funding: a
 # current backing pays its quarter into Funds, as other income (te_pa_income), and the page's yearly figure is kept; a
 # lapsed one is let go (the militancy term reads te_pa_fb_current, so it is 0 at once). A current undermining (PR 2)
 # drains its quarter from Funds (never below 0) and lays rivals' pressure on its floored holding, the open body while
@@ -137,6 +138,18 @@ te_pa_fb_quarter = {
 		te_pa_drop = { VAR = te_pa_ub_month }
 		te_pa_drop = { VAR = te_pa_ub_year }
 		te_pa_drop = { VAR = te_pa_ub_known }
+	}
+	# PR 3: open backing by the cultural hegemon (te_pa_ob_eligible), read afresh each quarter; never secret.
+	if = {
+		limit = { te_pa_ob_eligible = yes }
+		te_pa_income = { AMOUNT = te_pa_ob_funds_quarter_value SRC = other }
+		set_variable = { name = te_pa_ob_by value = global_var:ch_rank_1 }
+		set_variable = { name = te_pa_ob_year value = te_pa_ob_funds_year_value }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_ob_by }
+		te_pa_drop = { VAR = te_pa_ob_by }
+		te_pa_drop = { VAR = te_pa_ob_year }
 	}
 }
 
@@ -262,5 +275,63 @@ te_pa_fb_let_go = {
 			}
 			remove_variable = iw_fb_org
 		}
+	}
+}
+
+# Political movement scope (PR 3), the state's action Bar Foreign Funding on the organization's page
+# (te_pa_osa_obar_sgui, scope:te_pa_home its country): the cultural hegemon's open backing ends, and stays barred ten
+# years (te_pa_ob_barred, a mirrored month stamp). The backlash at home, larger than against exposed covert money,
+# since people see open cultural ties as above board: legitimacy -5 fading over two years (te_pa_ob_bar_backlash),
+# Grievance +1 on every Reform league organization of the country, and relations with the hegemon -10. Ledger 494.
+te_pa_ob_bar = {
+	save_scope_as = te_pa_act_firm
+	custom_tooltip = {
+		text = te_pa_ob_bar_does_tt
+		set_variable = { name = te_pa_ob_barred value = te_pa_ob_barred_until }
+	}
+	scope:te_pa_home = {
+		add_modifier = {
+			name = te_pa_ob_bar_backlash
+			days = 730
+			is_decaying = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_ob_bar_reform_tt
+		scope:te_pa_home = {
+			every_political_movement = {
+				limit = {
+					te_pa_gen_org_built = yes
+					te_pa_gen_org_arch = 4
+				}
+				if = {
+					limit = { NOT = { has_variable = te_pa_griev } }
+					set_variable = { name = te_pa_griev value = 0 }
+				}
+				change_variable = { name = te_pa_griev add = te_pa_ob_bar_griev }
+			}
+		}
+	}
+	if = {
+		limit = { has_variable = te_pa_ob_by }
+		var:te_pa_ob_by = { save_scope_as = te_pa_ob_hegemon }
+		scope:te_pa_ob_hegemon = {
+			change_relations = {
+				country = scope:te_pa_home
+				value = te_pa_ob_bar_relations
+			}
+		}
+	}
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 494 }
+		scope:te_pa_l_new ?= {
+			if = {
+				limit = { exists = scope:te_pa_ob_hegemon }
+				set_variable = { name = te_pa_l_country value = scope:te_pa_ob_hegemon }
+			}
+		}
+		te_pa_drop = { VAR = te_pa_ob_by }
+		te_pa_drop = { VAR = te_pa_ob_year }
+		te_pa_row_sync = yes
 	}
 }

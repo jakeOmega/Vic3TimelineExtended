@@ -663,7 +663,9 @@ class StateActionsTest(unittest.TestCase):
                                  "te_pa_org_disobey", "te_pa_org_parallel",
                                  # organizations B2: an attack on civilians' unrest in its state and, where let be, the
                                  # groups' approval and the patron's blame (te_pa_orgv_b2_effects.txt)
-                                 "te_pa_org_unrest", "te_pa_org_deed_ig_cost", "te_pa_org_patron_blame"})
+                                 "te_pa_org_unrest", "te_pa_org_deed_ig_cost", "te_pa_org_patron_blame",
+                                 # foreign backing PR 3: barring a hegemon's open backing (te_pa_fb_effects.txt)
+                                 "te_pa_ob_bar_backlash"})
         guarded = 0
         for name, body in bodies.items():
             for m in re.finditer(r"\bremove_modifier = (\S+)", body):

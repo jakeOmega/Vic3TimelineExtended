@@ -1487,6 +1487,8 @@ te_pa_osa_teardown = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_regicide_shock }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_sweep_legit }
 	remove_modifier_if_exists_effect = { MODIFIER = te_pa_osa_terms_legit }
+	# foreign backing PR 3: barring a hegemon's open backing (te_pa_ob_bar)
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_ob_bar_backlash }
 	# slice B2: Protect's authority, and the attack on civilians' costs (te_pa_org_deed_teardown)
 	remove_modifier = te_pa_osa_protect_auth
 	te_pa_org_deed_teardown = yes

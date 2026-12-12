@@ -187,7 +187,7 @@ country that trails a leading cultural power running Technocracy.
 ### Cultural programs
 
 Every program needs the Ministry of Culture Established law (unlocked by Mass
-Propaganda). If you repeal it, funding drops to zero and all four programs stop
+Propaganda). If you repeal it, funding drops to zero and all five programs stop
 at the next monthly update.
 
 | Program | Controls | Effect | Cost |
@@ -197,9 +197,10 @@ at the next monthly update.
 | Cultural Institutes | Fund / End | +10% pull. | 150 influence. |
 | Global Media Campaign | Launch / End | +15% pull, +5% prestige. Needs Mass Media. | 200 influence. |
 | Cultural Protectionism | Enact / End | +10% pull, +100 authority. | −5% society research speed, −10% mass migration attraction. |
+| Sponsor Kindred Organizations | Begin / End | While you rank first in culture, each organization abroad whose movement your political model raises gets money from you every quarter, in each country under your benchmark: 0.0125% of that country's GDP a year per step of its Foreign Cultural Benchmark, up to three. The backing is public. Needs the Private Actors rule. | The weekly cost of one funding step. |
 
 The funding cap is one step per level of the Ministry of Culture institution,
-plus one each from Mass Media and Television; the panel shows it. The four
+plus one each from Mass Media and Television; the panel shows it. The five
 programs run until you end them. Cultural Institutes and Global Media Campaign
 need their influence available to start. Global Media Campaign and Cultural
 Protectionism exclude each other: while one runs, the other's button is grayed
@@ -227,7 +228,9 @@ runs into deficit. An AI raises funding at a share of 10% or
 more, or below 5%, but only while it is out of default and its weekly surplus
 covers one more step; below 2% it is more likely to cut funding. Small
 countries under the benchmark enact Cultural Protectionism and end media
-campaigns, and drop protectionism once their share passes 10%.
+campaigns, and drop protectionism once their share passes 10%. The leading
+cultural power sponsors kindred organizations while its weekly surplus covers
+the cost, and stops once it loses first place or goes into default.
 
 ## The Covert Warfare journal entry
 
