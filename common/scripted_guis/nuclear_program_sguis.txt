@@ -271,6 +271,19 @@ nd_taboo_exists_sgui = {
 	effect = { }
 }
 
+# The taboo section's Taboo-breaker row: a run of the country's own first uses
+# is live and prices them above the score (nd_taboo_breaker_priced;
+# nuclear_taboo_values.txt, THE TABOO-BREAKER).
+nd_taboo_breaker_sgui = {
+	scope = country
+	is_shown = {
+		nd_taboo_breaker_priced = yes
+	}
+	is_valid = { always = no }
+	ai_is_valid = { always = no }
+	effect = { }
+}
+
 # The target, part by part, from the snapshots the world's monthly step wrote.
 # The lines add up to the target line.
 nd_taboo_breakdown_sgui = {

@@ -618,6 +618,21 @@ types nuclear_program_widget_types
 					}
 				}
 
+				### Within a year of our own first use: the taboo the two rows
+				### above are priced at, and the days left (nd_taboo_price_value).
+				nuclear_program_row = {
+					visible = "[GetScriptedGui('nd_taboo_breaker_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+					blockoverride "row_label" {
+						text = "je_nuclear_program_widget_taboo_breaker_label"
+					}
+					blockoverride "row_value" {
+						text = "je_nuclear_program_widget_taboo_breaker_value"
+					}
+					blockoverride "row_tooltip" {
+						tooltip = "je_nuclear_program_widget_taboo_breaker_tt"
+					}
+				}
+
 				nuclear_program_row = {
 					blockoverride "row_label" {
 						text = "je_nuclear_program_widget_taboo_threat_label"

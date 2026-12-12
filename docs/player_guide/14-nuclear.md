@@ -1283,6 +1283,18 @@ cost rows show today's figures, and a strike's confirmation repeats them before
 you launch. The taboo also moves the pressure a threat puts on its target (see
 [Crisis stages, danger and pressure](#crisis-stages-danger-and-pressure)).
 
+A first use knocks the taboo down at once, but it doesn't make your next one
+cheaper. It makes you a **taboo-breaker** for a year: your first uses cost the
+infamy and relations of the taboo as it stood before your first one, or of
+today's taboo if that is higher. Each further first use starts the year again. A
+salvo counts as one use, so several warheads fired together still cost less than
+the same warheads launched one at a time (see [Salvos and the Strike
+section](#salvos-and-the-strike-section)). While the taboo you are judged by is
+above today's, a Taboo-breaker row in the taboo section shows it and the days
+left, and a strike's confirmation names it. An answer to a strike neither makes
+you a taboo-breaker nor extends the year. Other countries pay the taboo they
+find, so a country that strikes after you pays the lower figure.
+
 Above a taboo of 40, holding warheads is a burden in itself. Your burden, a
 percentage the Burden of our arsenal row shows on hover, grows with the taboo,
 from nothing at 40 to full at 100, and with your arsenal, from about a fifth of
@@ -1450,7 +1462,10 @@ are in [The United Nations](10-united-nations.md).
 The nuclear taboo feeds every one of these decisions: in a world that treats the
 bomb as ordinary the AI builds more, threatens more and strikes first more
 readily, and in one that holds it in horror it trims and gives up its arsenal.
-It retaliates at any taboo.
+It retaliates at any taboo. After a first use of its own, it decides whether to
+strike first again, and how often to threaten, by the taboo it is judged by as
+a [taboo-breaker](#what-the-nuclear-taboo-costs), so its own use doesn't loosen
+its restraint.
 
 - It funds its program toward a target stockpile that grows with rank, innovation, war and a rival that seems to hold more, and shrinks as the taboo rises: about a third larger at 0 than at 40, and half the size at 100. A war and a rival that seems bigger can carry it past that target, but never past twice it (at most 50 warheads): there it stops funding warheads until its arsenal falls below, but keeps funding a project. From a taboo of 70, an AI at peace that faces no plausible attacker is far slower to fund a program.
 - From its first device it chooses what its funding builds at each posture review. It builds range first when its bombers reach none of the countries it must deter (its rivals, war enemies, crisis opponent and armed antagonistic countries), and warheads while it holds fewer than half the stockpile it wants, unless an arsenal ceiling holds its warheads, when it builds delivery instead. It goes to sea when fewer than three of its warheads would survive its main rival or that rival's precision weapons threaten its silos, and builds range when some of those countries are out of bomber reach. Range is submarines when every such country out of reach has a coast and submarines are open to it, otherwise ICBMs. An AI whose enemies are all within bomber reach builds warheads.

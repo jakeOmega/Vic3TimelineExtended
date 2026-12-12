@@ -641,7 +641,7 @@ nuclear_crisis.4 = {
 			modifier = {
 				trigger = {
 					nd_doctrine_warfighting = yes
-					nd_taboo_value < 25
+					nd_taboo_price_value < 25
 				}
 				add = 6
 			}
@@ -659,34 +659,35 @@ nuclear_crisis.4 = {
 			# The nuclear taboo, as the strike actions weigh it
 			# (nd_taboo_ai_use_factor: x2 at 0, x1 at 35, x0.62 at 70) in
 			# literal rungs, since an ai_chance factor takes only a number.
+			# At our price, as there (a taboo-breaker's own uses don't loosen it).
 			# Above 70 nd_ai_nuclear_use_justified allows survival alone.
 			modifier = {
-				trigger = { nd_taboo_value < 10 }
+				trigger = { nd_taboo_price_value < 10 }
 				factor = 1.8
 			}
 			modifier = {
 				trigger = {
-					nd_taboo_value >= 10
-					nd_taboo_value < 20
+					nd_taboo_price_value >= 10
+					nd_taboo_price_value < 20
 				}
 				factor = 1.6
 			}
 			modifier = {
 				trigger = {
-					nd_taboo_value >= 20
-					nd_taboo_value < 35
+					nd_taboo_price_value >= 20
+					nd_taboo_price_value < 35
 				}
 				factor = 1.25
 			}
 			modifier = {
 				trigger = {
-					nd_taboo_value >= 35
-					nd_taboo_value < 50
+					nd_taboo_price_value >= 35
+					nd_taboo_price_value < 50
 				}
 				factor = 0.92
 			}
 			modifier = {
-				trigger = { nd_taboo_value >= 50 }
+				trigger = { nd_taboo_price_value >= 50 }
 				factor = 0.75
 			}
 			# An insurgency is a poor nuclear target: a fifth as likely. The

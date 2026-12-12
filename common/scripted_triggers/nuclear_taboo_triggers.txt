@@ -13,6 +13,25 @@ nd_taboo_is_former_nuclear_state = {
 	nd_is_armed = no
 }
 
+# The country is in a run as the taboo-breaker: a first use of its own within
+# nd_taboo_breaker_days (nd_taboo_breaker_note_use; nuclear_taboo_values.txt,
+# THE TABOO-BREAKER). Read on the stamped date, not a timer.
+# Scope: country
+nd_taboo_breaker_live = {
+	has_variable = nd_taboo_breaker_price
+	has_variable = nd_taboo_breaker_last_use
+	var:nd_taboo_breaker_last_use > nd_taboo_breaker_cutoff
+}
+
+# A live run whose price is above the score: the run is what this country's
+# use costs now (nd_taboo_price_value). The strike previews and the panel's
+# Taboo-breaker row show the price only then.
+# Scope: country
+nd_taboo_breaker_priced = {
+	nd_taboo_breaker_live = yes
+	var:nd_taboo_breaker_price > nd_taboo_value
+}
+
 # ---- EXITS (spec §5) — country scope --------------------------------------------
 
 nd_taboo_is_dismantling = {

@@ -158,6 +158,7 @@ nd_taboo_tpnw_steps = 5	# ... by a fifth of the arsenal at ratification: nothing
 nd_taboo_ledger_verdict_passed = 3
 nd_taboo_shock_verdict_passed = 2
 nd_taboo_ledger_verdict_failed = -3
+nd_taboo_breaker_days = 365	# a taboo-breaker's run: its first uses are priced at the taboo before the run until this many days pass without one
 
 # ---- READING THE SCORE ---------------------------------------------------------
 
@@ -268,17 +269,68 @@ nd_taboo_pledge_count_value = {
 	}
 }
 
+# ---- THE TABOO-BREAKER (owner, 2026-12-12) ----------------------------------------
+# A first use knocks the taboo down at once, and a use pays by the taboo, so
+# each of a country's own strikes made its next one cheaper: at 50, four single
+# strikes took the score to 0, and every warhead after them cost no infamy and
+# no goodwill. Now a first use opens a run (nd_taboo_breaker_note_use, from
+# nd_taboo_note_use_scaled before the shock): the country's first uses are
+# priced at the taboo as it stood before the run's first use, or at the score
+# if that is higher, until nd_taboo_breaker_days pass without another first
+# use. Each first use restarts the year. An answer to a strike neither opens
+# nor extends a run, and costs no infamy as before. Another country's uses are
+# priced at the score it finds: the run is the breaker's alone.
+#
+# The run is two stamps, both set with the year as their timer: the price
+# (var:nd_taboo_breaker_price) and the day of the last first use
+# (var:nd_taboo_breaker_last_use, game_date, a day count). The rule reads the
+# date as well as the timer, since a revolution's winner inherits the
+# variables and maybe not their timers (scripting_best_practices.md, the
+# covert funding hold).
+
+# The last day a stamp from before it has run out.
+nd_taboo_breaker_cutoff = {
+	value = game_date
+	subtract = nd_taboo_breaker_days
+}
+
+# The taboo this country's nuclear use is priced at: the score, or through a
+# run the score before the run began, whichever is higher.
+# Scope: country
+nd_taboo_price_value = {
+	value = nd_taboo_value
+	if = {
+		limit = { nd_taboo_breaker_priced = yes }
+		value = var:nd_taboo_breaker_price
+	}
+}
+
+# Days left in the run (365 on the day of a first use), 0 outside one.
+# Scope: country
+nd_taboo_breaker_days_left = {
+	value = 0
+	if = {
+		limit = { nd_taboo_breaker_live = yes }
+		value = var:nd_taboo_breaker_last_use
+		subtract = nd_taboo_breaker_cutoff
+	}
+}
+
 # ---- WHAT IT COSTS (spec §4) ---------------------------------------------------
 # The fixed numbers these replace (25, 10 and 5 infamy) are their value at a
 # taboo of 25 (50 for a threat); at 0 a nuclear act costs no infamy at all.
+# A use is priced at nd_taboo_price_value, so these four are country-scoped:
+# the striker's. A threat pays by the score itself.
 
+# Scope: country (the striker)
 nd_taboo_infamy_strategic = {
-	value = nd_taboo_value
+	value = nd_taboo_price_value
 	multiply = nd_taboo_infamy_strategic_per_point
 }
 
+# Scope: country (the striker)
 nd_taboo_infamy_tactical = {
-	value = nd_taboo_value
+	value = nd_taboo_price_value
 	multiply = nd_taboo_infamy_tactical_per_point
 }
 
@@ -288,9 +340,11 @@ nd_taboo_infamy_threat = {
 	multiply = nd_taboo_infamy_threat_per_point
 }
 
-# Every country but the victim, after a first use. Negative.
+# Every country but the victim, after a first use. Negative. Scope: country
+# (the striker): a site inside every_country reads it as
+# scope:attacking_country.nd_taboo_world_relations_<kind>.
 nd_taboo_world_relations_strategic = {
-	value = nd_taboo_value
+	value = nd_taboo_price_value
 	multiply = nd_taboo_world_relations_per_point
 	round = yes
 }
@@ -966,19 +1020,22 @@ nd_disp_taboo_step_down_warheads = {
 # surprised when the AI uses them against you."
 
 # How readily the AI considers a strike (the actions' evaluation_chance): x2 at
-# taboo 0, x1 at 35, x0.3 at 100, linear between.
+# taboo 0, x1 at 35, x0.3 at 100, linear between. Read at its own price
+# (nd_taboo_price_value), so a taboo-breaker's own strikes don't loosen it:
+# the crisis openings and backing, which weigh a threat by it, too.
+# Scope: country
 nd_taboo_ai_use_factor = {
 	value = 1
 	if = {
-		limit = { nd_taboo_value < nd_taboo_ai_use_pivot }
+		limit = { nd_taboo_price_value < nd_taboo_ai_use_pivot }
 		value = nd_taboo_ai_use_pivot
-		subtract = nd_taboo_value
+		subtract = nd_taboo_price_value
 		divide = nd_taboo_ai_use_pivot
 		multiply = nd_taboo_ai_use_boost
 		add = 1
 	}
 	else = {
-		value = nd_taboo_value
+		value = nd_taboo_price_value
 		subtract = nd_taboo_ai_use_pivot
 		divide = nd_taboo_ai_use_span_high
 		multiply = nd_taboo_ai_use_cut

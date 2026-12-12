@@ -93,7 +93,9 @@ class TestTabooInThreats(unittest.TestCase):
         factors = [float(f) for f in re.findall(r"factor = ([\d.]+)", chance)]
         # The taboo rungs, falling from x1.8 below 10 to x0.75 from 50.
         self.assertEqual(factors[:5], [1.8, 1.6, 1.25, 0.92, 0.75])
-        self.assertIn("nd_taboo_value < 25", chance)
+        # At the AI's own price, so a run of its own first uses doesn't loosen it.
+        self.assertIn("nd_taboo_price_value < 25", chance)
+        self.assertNotIn("nd_taboo_value", chance)
         # An insurgency is a fifth as likely, and the justification still zeroes last.
         self.assertRegex(chance, r"is_revolutionary = yes\s*is_secessionist = yes\s*\}\s*\}\s*\}\s*factor = 0\.2")
         self.assertRegex(chance, r"nd_ai_nuclear_use_justified = \{ ENEMY = scope:nd_target \} \} \}\s*factor = 0\s*\}\s*$")

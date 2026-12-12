@@ -325,7 +325,8 @@ class TestCosts(unittest.TestCase):
             body = block(text, name)
             self.assertNotRegex(body, r"change_infamy = (25|10)\b", name)
             pay = body.index(f"change_infamy = nd_taboo_infamy_{kind}")
-            relations = body.index(f"value = nd_taboo_world_relations_{kind}")
+            # Read on the striker: its price, not each onlooker's.
+            relations = body.index(f"value = scope:attacking_country.nd_taboo_world_relations_{kind}")
             shock = body.index(f"nd_taboo_note_use = {{ KIND = {kind} RETALIATION = no }}")
             self.assertLess(pay, shock, name)
             self.assertLess(relations, shock, name)
@@ -706,10 +707,10 @@ class TestAI(unittest.TestCase):
 
     def test_use_is_gated_by_the_taboo(self):
         body = block(self.dtrig, "nd_ai_nuclear_use_justified")
-        self.assertRegex(body, r"OR = \{\s*nd_taboo_value < nd_taboo_ai_survival_only_line\s*"
+        self.assertRegex(body, r"OR = \{\s*nd_taboo_price_value < nd_taboo_ai_survival_only_line\s*"
                                r"nd_enemy_threatens_existence = \{ ENEMY = \$ENEMY\$ \}\s*\}")
         self.assertRegex(body, r"ruler_is_cautious = no\s*nd_enemy_threatens_existence = \{ ENEMY = \$ENEMY\$ \}"
-                               r"\s*nd_taboo_value < nd_taboo_ai_loosen_line")
+                               r"\s*nd_taboo_price_value < nd_taboo_ai_loosen_line")
         text = strip_comments(read(NUKE_ACTIONS))
         self.assertEqual(text.count("multiply = nd_taboo_ai_use_factor"), 2)
 
@@ -808,7 +809,7 @@ class TestAnswerableEnemy(unittest.TestCase):
 
     def test_the_restraint_and_its_ways_out(self):
         self.assertEqual(squash(block(self.dtrig, "nd_ai_answer_restrains")),
-                         "nd_taboo_value >= nd_taboo_ai_answerable_line"
+                         "nd_taboo_price_value >= nd_taboo_ai_answerable_line"
                          " NOT = { nd_was_struck_by = { ENEMY = $ENEMY$ } }"
                          " nd_faces_retaliation_from = { ENEMY = $ENEMY$ }")
         self.assertEqual(squash(block(self.dtrig, "nd_ai_last_resort_against")),
@@ -884,7 +885,7 @@ class TestPanel(unittest.TestCase):
         self.gui = read(PROGRAM_GUI)
 
     def test_handlers_are_display_only_and_drawn(self):
-        for name in ("nd_taboo_exists_sgui", "nd_taboo_breakdown_sgui"):
+        for name in ("nd_taboo_exists_sgui", "nd_taboo_breakdown_sgui", "nd_taboo_breaker_sgui"):
             body = block(self.sguis, name)
             self.assertIn("is_valid = { always = no }", body, name)
             self.assertIn("ai_is_valid = { always = no }", body, name)
@@ -924,6 +925,123 @@ class TestPanel(unittest.TestCase):
         self.assertTrue(drawn)
         for key in drawn:
             self.assertIn(key, keys, key)
+
+
+
+
+class TestTabooBreaker(unittest.TestCase):
+    """A country's own first uses don't make its next one cheaper (owner, 2026-12-12).
+
+    A first use was charged at the taboo and then knocked it down at once, so
+    single strikes one after another got cheaper until the taboo hit 0 and
+    every warhead after was free. A first use now opens a run: for a year from
+    its last first use, the country pays the taboo before the run began
+    (nd_taboo_price_value). Each rule below is one the engine would let slip
+    without a word.
+    """
+
+    def setUp(self):
+        self.values = strip_comments(read(TABOO_VALUES))
+        self.taboo = strip_comments(read(TABOO_EFFECTS))
+        self.trig = strip_comments(read(TABOO_TRIGGERS))
+
+    def test_the_run_is_a_rolling_year_read_on_the_date(self):
+        self.assertEqual(constant(self.values, "nd_taboo_breaker_days"), 365)
+        self.assertEqual(squash(block(self.values, "nd_taboo_breaker_cutoff")),
+                         "value = game_date subtract = nd_taboo_breaker_days")
+        self.assertEqual(squash(block(self.trig, "nd_taboo_breaker_live")),
+                         "has_variable = nd_taboo_breaker_price has_variable = nd_taboo_breaker_last_use"
+                         " var:nd_taboo_breaker_last_use > nd_taboo_breaker_cutoff")
+        self.assertEqual(squash(block(self.trig, "nd_taboo_breaker_priced")),
+                         "nd_taboo_breaker_live = yes var:nd_taboo_breaker_price > nd_taboo_value")
+
+    def test_the_price_is_the_higher_of_the_score_and_the_run(self):
+        self.assertEqual(squash(block(self.values, "nd_taboo_price_value")),
+                         "value = nd_taboo_value if = { limit = { nd_taboo_breaker_priced = yes }"
+                         " value = var:nd_taboo_breaker_price }")
+
+    def test_use_costs_read_the_price_and_threats_the_score(self):
+        for name in ("nd_taboo_infamy_strategic", "nd_taboo_infamy_tactical",
+                     "nd_taboo_world_relations_strategic"):
+            body = block(self.values, name)
+            self.assertIn("value = nd_taboo_price_value", body, name)
+            self.assertNotIn("nd_taboo_value", body, name)
+        self.assertIn("value = nd_taboo_world_relations_strategic",
+                      block(self.values, "nd_taboo_world_relations_tactical"))
+        self.assertIn("value = nd_taboo_value", block(self.values, "nd_taboo_infamy_threat"))
+
+    def test_a_first_use_stamps_the_run_before_the_shock(self):
+        body = block(self.taboo, "nd_taboo_note_use_scaled")
+        first_use = body.index("multiply = nd_taboo_clock_keep_first_use")
+        answer = body.index("multiply = nd_taboo_clock_keep_retaliation")
+        mark = body.index("nd_taboo_breaker_note_use = yes")
+        self.assertEqual(body.count("nd_taboo_breaker_note_use"), 1)
+        self.assertLess(answer, first_use)
+        self.assertLess(first_use, mark)
+        self.assertLess(mark, body.index("nd_taboo_shock = { POINTS = global_var:nd_tb_use_shock }"))
+
+    def test_the_stamp_takes_the_price_first_and_no_timer(self):
+        body = squash(block(self.taboo, "nd_taboo_breaker_note_use"))
+        price = body.index("set_variable = { name = nd_taboo_breaker_price value = nd_taboo_price_value }")
+        date = body.index("set_variable = { name = nd_taboo_breaker_last_use value = game_date }")
+        self.assertLess(price, date)
+        # The rule reads the date: a timer would drop a stamp a later use
+        # meant to keep, unless removed first.
+        self.assertNotRegex(body, r"\b(days|months|years) =")
+
+    def test_the_monthly_half_drops_a_lapsed_run(self):
+        body = squash(block(self.taboo, "nd_taboo_country_monthly"))
+        self.assertIn("if = { limit = { has_variable = nd_taboo_breaker_last_use"
+                      " var:nd_taboo_breaker_last_use <= nd_taboo_breaker_cutoff }"
+                      " remove_variable = nd_taboo_breaker_last_use }", body)
+        self.assertIn("if = { limit = { has_variable = nd_taboo_breaker_price"
+                      " NOT = { has_variable = nd_taboo_breaker_last_use } }"
+                      " remove_variable = nd_taboo_breaker_price }", body)
+
+    def test_world_relations_are_read_on_the_striker(self):
+        # Inside every_country the scope is the onlooker, whose own run would
+        # set the price. Every read outside the script values goes through a
+        # scope link, or a value stored on the striker (the salvo's).
+        bare = re.compile(r"value = (nd_taboo_world_relations_\w+|nd_salvo_world_relations)\b")
+        for path in script_files():
+            if path.name in ("nuclear_taboo_values.txt", "nuclear_deterrence_values.txt"):
+                continue
+            text = strip_comments(read(path))
+            for m in bare.finditer(text):
+                line = text[text.rfind("\n", 0, m.start()) + 1:text.find("\n", m.end())]
+                self.assertNotIn("change_relations", line, f"{path.name}: {line.strip()}")
+
+    def test_previews_name_the_run_price(self):
+        sites = ((strip_comments(read(NUKE_ACTIONS)), "nd_taboo_tt_strike_first_use"),
+                 (strip_comments(read(NUKE_ACTIONS)), "nd_taboo_tt_tactical_first_use"),
+                 (strip_comments(read(ROOT / "events/nuclear_weapon_events.txt")), "nd_taboo_tt_strike_first_use"))
+        for text, key in sites:
+            self.assertIn(f"if = {{ limit = {{ nd_taboo_breaker_priced = yes }} custom_tooltip = {key}_breaker }}"
+                          f" else = {{ custom_tooltip = {key} }}", squash(text), key)
+        for key in ("nd_taboo_tt_strike_first_use_breaker", "nd_taboo_tt_tactical_first_use_breaker"):
+            text = loc_value(key)
+            self.assertIn("ScriptValue('nd_taboo_price_value')", text, key)
+            self.assertIn("[concept_taboo_breaker]", text, key)
+
+    def test_ai_use_decisions_read_the_price(self):
+        self.assertNotIn("nd_taboo_value", block(self.values, "nd_taboo_ai_use_factor"))
+        self.assertIn("nd_taboo_price_value", block(self.values, "nd_taboo_ai_use_factor"))
+        dtrig = strip_comments(read(DETERRENCE_TRIGGERS))
+        for name in ("nd_ai_nuclear_use_justified", "nd_ai_answer_restrains"):
+            body = block(dtrig, name)
+            self.assertNotIn("nd_taboo_value", body, name)
+            self.assertIn("nd_taboo_price_value", body, name)
+
+    def test_panel_row_and_concept(self):
+        gui = read(PROGRAM_GUI)
+        row = gui[gui.index("nd_taboo_breaker_sgui"):]
+        row = row[:row.index("je_nuclear_program_widget_taboo_breaker_tt")]
+        self.assertIn("je_nuclear_program_widget_taboo_breaker_value", row)
+        self.assertIn("nd_taboo_breaker_priced = yes", block(strip_comments(read(PROGRAM_SGUIS)), "nd_taboo_breaker_sgui"))
+        for key in ("je_nuclear_program_widget_taboo_breaker_value", "je_nuclear_program_widget_taboo_breaker_tt"):
+            self.assertIn("ScriptValue('nd_taboo_breaker_days_left')", loc_value(key), key)
+        self.assertIn("concept_taboo_breaker = {}", read(ROOT / "common/game_concepts/extra_concepts.txt"))
+        self.assertIn("within the past year", loc_value("concept_taboo_breaker_desc"))
 
 
 WAR_SUPPORT = ROOT / "common/script_values/zz_te_war_support_injections.txt"
