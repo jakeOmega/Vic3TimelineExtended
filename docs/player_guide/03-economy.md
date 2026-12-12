@@ -1949,6 +1949,10 @@ their average, the larger states counting for more; hover the score for what
 each kind of difference adds. It shows on the Private Actors tab, with the
 three states most unlike the rest and what sets each apart, and on the
 National Politics tab with what it does to you under each state-power law.
+Under Multilingual Federalism a state of other cultures adds half as much, since
+its people are governed, taught and judged in their own language; the
+breakdown shows what the law takes off, and the score is read again within a
+month of enacting or repealing it.
 
 50 is the neutral point. Below it your regions are alike and you gain
 **Regional Cohesion**: at 0, bureaucracy rises by 10% and movements grow 10%

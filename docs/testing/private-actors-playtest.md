@@ -6599,3 +6599,17 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1243. **The lean.** The chamber's position hover for your lean has an "our private actors at home" term on a topic your actors
       care about (up to ±20), and the Recorded Ballot's reasons count it. With the rule off the term is absent or 0.
 1244. **The brief.** The next January's Year in Brief has a "Reactions to the government's votes at the United Nations" line with the count.
+
+### Multilingual Federalism weakens the culture term (items 1245 to 1247; 2026-12-12)
+
+The owner, 2026-12-12: the law was too weak, so a state of other cultures adds half as much to Regional Diversity under
+it (`div_cult_multilingual` 0.5). The faith term and the economic profile are untouched.
+
+1245. **The law's tooltip.** Multilingual Federalism's tooltip lists "Regional Diversity from Other Cultures −50%", in
+      green, beside its other lines; no other law shows it.
+1246. **The figure moves within the month.** In a country with incorporated states of other cultures (Austria in
+      1836), enact Multilingual Federalism by console: by the next month's tick the card's Other cultures term is
+      halved and its line reads "(N less under Multilingual Federalism)", the score falls by N and the drag follows.
+      Repeal it: within the month the term returns and the note is gone.
+1247. **Outlying states.** A state that was over 50 mostly through the culture term (0.4 of it) can drop out of the
+      outlying states, and the three most unlike states' hovers show a culture line of 20, not 40.

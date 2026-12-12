@@ -269,6 +269,17 @@ te_rb_dv_rel_share = {
 	value = "religion_percent_state(scope:te_rb_dv_rel)"
 }
 
+# Country scope, te_rb_div_culture (on the state's owner): the culture term a state adds, te_rb_div_cult_w, of which
+# Multilingual Federalism keeps te_rb_div_cult_multilingual (owner, 2026-12-12: its regions run in their own
+# languages, so other cultures weigh less; the faith term and the profile are untouched).
+te_rb_div_cult_w_now = {
+	value = te_rb_div_cult_w
+	if = {
+		limit = { has_law = law_type:law_multilingual_federalism }
+		multiply = te_rb_div_cult_multilingual
+	}
+}
+
 # State scope, te_rb_state_pulse: the outlier modifier's multiplier, (its divergence - te_rb_outlier_min) /
 # te_rb_outlier_min x what its owner bears (te_rb_bear: the law's factor x (1 - relief)); 0 at or under the line.
 te_rb_out_now = {
