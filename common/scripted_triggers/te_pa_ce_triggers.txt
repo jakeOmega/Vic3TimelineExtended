@@ -56,3 +56,14 @@ te_pa_ce_assim_on = {
 	has_journal_entry = je_colonial_empire
 	colonial_assim_level_value >= 1
 }
+
+# Scope: a company, a firm of scope:decolonizing_parent (colonial step 3a, te_pa_ce_exit). Its headquarters, its seat,
+# its foundation or its company town is in a state scope:te_pa_ce_new took at its release.
+te_pa_ce_exit_holds = {
+	OR = {
+		var:te_pa_hq_state ?= { owner ?= scope:te_pa_ce_new }
+		var:te_pa_seat ?= { owner ?= scope:te_pa_ce_new }
+		var:te_pa_found_state ?= { owner ?= scope:te_pa_ce_new }
+		var:te_pa_town_state ?= { owner ?= scope:te_pa_ce_new }
+	}
+}

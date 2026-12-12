@@ -137,3 +137,84 @@ te_pa_ce_turn = {
 		te_pa_griev_tidy = yes
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Colonial step 3a: the neocolonial exit
+# ---------------------------------------------------------------------------
+
+# Country scope, a country formed by a peaceful release (decol_path_legacy: a release, a Round Table, a war that never
+# began; never one won by arms, decol_iw_aftermath_bloody), scope:decolonizing_parent the country it left. Its firms
+# keep their property: each firm of the parent with a record whose headquarters, seat, foundation or company town lay
+# in a state the new country took keeps it as a concession in that state (te_pa_cn_open, at te_pa_ce_exit_str, paid
+# for by nobody; line 122 in both ledgers), one a state, where the state has a slot free and the firm's home holds no
+# concession of its type there already. The holding at home ends at its firm's next quarter, as any whose state left
+# the country does. A concession lives on a legal basis, read each quarter: under Neocolonialism the release signs the
+# vanilla neocolonial treaty (investment rights and trade privileges, 25 years, as decolonization_events.3.c does for a
+# subject made independent) unless the new country grants the parent investment rights already, so they stand on
+# basis 2; without it they stand only on a basis the parent holds otherwise (a bloc, the open world) and else wear
+# down, as any concession whose basis has ended.
+te_pa_ce_exit = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			exists = scope:decolonizing_parent
+			NOT = { this = scope:decolonizing_parent }
+		}
+		hidden_effect = {
+			save_scope_as = te_pa_ce_new
+			if = {
+				limit = {
+					scope:decolonizing_parent = {
+						has_law = law_type:law_neocolonialism
+						any_company = {
+							has_variable = te_pa_init
+							te_pa_ce_exit_holds = yes
+						}
+					}
+					NOT = { te_pa_cn_rights_own = { HOST = scope:te_pa_ce_new HOME = scope:decolonizing_parent } }
+				}
+				scope:decolonizing_parent = {
+					impose_neocolonial_investment_trade_treaty = {
+						FIRST = scope:decolonizing_parent
+						SECOND = scope:te_pa_ce_new
+						YEARS = 25
+					}
+				}
+			}
+			scope:decolonizing_parent = {
+				save_scope_as = te_pa_home
+				every_company = {
+					limit = {
+						has_variable = te_pa_init
+						te_pa_ce_exit_holds = yes
+					}
+					save_scope_as = te_pa_cn_firm
+					set_variable = te_pa_ce_exiting
+					set_variable = { name = te_pa_cn_open_paid value = 0 }
+					te_pa_ce_exit_at = { HOLD = te_pa_hq_state }
+					te_pa_ce_exit_at = { HOLD = te_pa_seat }
+					te_pa_ce_exit_at = { HOLD = te_pa_found_state }
+					te_pa_ce_exit_at = { HOLD = te_pa_town_state }
+					remove_variable = te_pa_cn_open_paid
+					remove_variable = te_pa_ce_exiting
+				}
+			}
+		}
+	}
+}
+
+# Company scope (scope:te_pa_cn_firm, scope:te_pa_home, scope:te_pa_ce_new): its holding HOLD, a state variable, kept
+# as a concession where it lies in the new country, a slot is free and its home holds none of its type there.
+te_pa_ce_exit_at = {
+	var:$HOLD$ ?= {
+		if = {
+			limit = {
+				owner ?= scope:te_pa_ce_new
+				te_pa_cn_free_slot = yes
+				NOT = { te_pa_cn_slot_of = { N = 1 } }
+				NOT = { te_pa_cn_slot_of = { N = 2 } }
+			}
+			te_pa_cn_open = yes
+		}
+	}
+}

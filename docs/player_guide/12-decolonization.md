@@ -355,6 +355,15 @@ firms do on economic laws: for Colonial Exploitation (+2), Colonial
 Resettlement and Neocolonialism (+1), and against No Colonial Affairs (−1).
 They can petition and spend campaign money for them.
 
+When you let a colony go peacefully (a release, a Round Table or a war that
+never began, but not a war of independence you lose), each of your firms keeps
+its property there: a headquarters, seat, foundation or company town in a state
+the new country takes becomes a concession abroad at strength 30, one a state.
+Under Neocolonialism the new country also grants you investment rights and
+trade privileges for 25 years, so the concessions stand on that treaty.
+Otherwise they wear down unless you hold another legal basis there (see
+[Concessions abroad](03-economy.md#concessions-abroad)).
+
 Each program's tooltip names who is for and against it, and the actor's page
 shows its side on its Policies line (see [Favor](03-economy.md#favor)).
 

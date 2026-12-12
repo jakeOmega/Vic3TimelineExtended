@@ -6483,6 +6483,17 @@ Numbered from 1200 to leave 1198 and 1199 to the colonial programmes' second lis
 1208. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
       read what they did when it went off, not a year less.
 
+### The colonial hooks, step 3a: the neocolonial exit (items 1209 to 1211; 2026-12-12)
+
+1209. **A release under Neocolonialism.** With Private Actors on, as an empire under Neocolonialism with a firm
+      headquartered in a colony, release that colony from the Colonial Empire panel. The new country signs a
+      neocolonial treaty with you (investment rights and trade privileges, 25 years); your ledger and the new
+      country's read "keeps its property in <state> as a concession when the colony goes free", and the Abroad
+      section shows the concession at strength 30 with basis Investment rights.
+1210. **Without Neocolonialism.** The same release under Colonial Exploitation: the concession opens with no basis
+      (no treaty is signed) and wears down over the following years; the firm's home holding ends at its next quarter.
+1211. **A war of independence lost.** Lose a war of independence: no concession opens and no treaty is signed.
+
 ### Phase 3 step 4b: a Criminal Network's eight liabilities (items 1212 to 1218; 2026-12-12)
 
 Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550).

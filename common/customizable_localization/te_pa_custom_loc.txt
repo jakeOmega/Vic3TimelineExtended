@@ -416,6 +416,10 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_120
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 122 }
+		localization_key = te_pa_ledger_verb_122
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 121 }
 		localization_key = te_pa_ledger_verb_121
 	}
