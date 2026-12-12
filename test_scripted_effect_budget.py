@@ -93,11 +93,10 @@ class Figures(unittest.TestCase):
 
     def test_the_budget_is_the_line_less_vanilla_and_the_reserve(self):
         self.assertEqual(budget.mod_budget(), budget.PLAYER_LOADS - budget.VANILLA_EFFECTS - budget.OTHER_MODS)
-        self.assertEqual(budget.mod_budget(budget.OTHER_MODS_TARGET),
-                         budget.PLAYER_LOADS - budget.VANILLA_EFFECTS - budget.OTHER_MODS_TARGET)
-        self.assertGreater(budget.OTHER_MODS, 0)
-        self.assertLessEqual(budget.OTHER_MODS, budget.OTHER_MODS_TARGET)
-        self.assertEqual(budget.OTHER_MODS_TARGET, 450)
+
+    def test_the_reserve_is_the_owners(self):
+        """2026-11-30: about 500 left for other mods "seems reasonable for now"; #2200 set 450."""
+        self.assertEqual(budget.OTHER_MODS, 450)
 
     def test_the_harness_figure_is_what_its_overlay_writes(self):
         """The QA overlay's own effects (its spare setup slots, the pad and the revision line), and one more for
@@ -139,11 +138,6 @@ class Report(unittest.TestCase):
         self.assertIn(f"more than {budget.PLAYER_LOADS:,} scripted effects", text)
         self.assertIn("harness load proves nothing", text)
         self.assertNotIn("None", text)
-
-    def test_short_of_the_target_reserve_it_says_how_far(self):
-        target = budget.mod_budget(budget.OTHER_MODS_TARGET)
-        self.assertNotIn("reserve's target", budget.report(self.by_file(target)))
-        self.assertIn("needs 1 fewer effects", budget.report(self.by_file(target + 1)))
 
     def test_past_the_line_it_says_a_players_game_will_not_load(self):
         at_the_line = budget.PLAYER_LOADS - budget.VANILLA_EFFECTS

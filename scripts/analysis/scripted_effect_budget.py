@@ -13,8 +13,8 @@ The QA harness does not see the line on 1.15.3: its launches loaded 70,000 on 20
 That re-measure is why this budget stood at 68,117 for ten days while the mod grew from 5,724 to 6,875 effects.
 
 The budget is the line less vanilla's effects and a reserve for a player's other mods. `--check` fails past it, in
-preflight and CI, so a merge cannot hang the game again. OTHER_MODS is the reserve the check keeps now; it rises to
-OTHER_MODS_TARGET (the owner's figure) as effects are cut.
+preflight and CI, so a merge cannot hang the game again. The 2026-12-11 cut took the mod from 6,879 effects to 6,089
+to restore that reserve.
 
 Fold a family of effects that differ only in a key into one parameterized effect: a parameterized effect counts once,
 however many argument sets call it. `--families` lists the families whose bodies are already identical.
@@ -61,9 +61,9 @@ HUNG_ON_1_15_2 = 8190
 HARNESS_SLOTS_AND_FIXED = 32   # game_qa's overlay: its spare setup slots, te_qa_pad and te_qa_loaded (the test holds
                                # this to game_qa.overlay)
 HARNESS_SETUPS = 18            # setups named at `start`, one effect each
-OTHER_MODS_TARGET = 450        # the reserve for a player's other mods (the owner, 2026-11-30: about 500 left for
-                               # other mods "seems reasonable for now"; 2026-12-11: "let's try for the full cut")
-OTHER_MODS = 100               # the reserve the check keeps until the cuts reach OTHER_MODS_TARGET (issue #ISSUE)
+OTHER_MODS = 450               # other mods in a player's playset, and any miscount of the figures above (the owner,
+                               # 2026-11-30: about 500 left for other mods "seems reasonable for now"; 2026-12-11,
+                               # after the line was found again: "Let's try for the full cut")
 
 _STRING = re.compile(r'"[^"\n]*"')
 _COMMENT = re.compile(r"#[^\n]*")
@@ -72,10 +72,10 @@ _TOKEN = re.compile(r"[{}]|(?:^|(?<=[\s}]))((?:[A-Z_]+:)?[A-Za-z_][A-Za-z0-9_.\-
 _EXTENDS = ("REPLACE:", "INJECT:", "TRY_REPLACE:", "TRY_INJECT:")
 
 
-def mod_budget(reserve: int | None = None) -> int:
+def mod_budget() -> int:
     """The most scripted effects the mod may define: the most a player's game loads, less vanilla's and the reserve
-    for other mods (OTHER_MODS unless given)."""
-    return PLAYER_LOADS - VANILLA_EFFECTS - (OTHER_MODS if reserve is None else reserve)
+    for other mods."""
+    return PLAYER_LOADS - VANILLA_EFFECTS - OTHER_MODS
 
 
 def strip(text: str) -> str:
@@ -163,10 +163,6 @@ def report(by_file: dict[str, list[str]], top: int = 10) -> str:
         f"effects (seen on {PLAYER_ON}; QA-harness launches load past it, so a harness load proves nothing). Vanilla "
         f"{VANILLA_VERSION} has {VANILLA_EFFECTS:,}, and {OTHER_MODS} are kept for a player's other mods.",
     ]
-    target = mod_budget(OTHER_MODS_TARGET)
-    if count > target:
-        lines.append(f"The reserve's target is {OTHER_MODS_TARGET}: the mod needs {count - target:,} fewer effects "
-                     f"to reach it ({target:,}).")
     together = count + VANILLA_EFFECTS
     if together > PLAYER_LOADS:
         lines.append(f"Vanilla and the mod alone define {together:,}, past the {PLAYER_LOADS:,} that load: a "

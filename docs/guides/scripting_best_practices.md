@@ -6795,8 +6795,10 @@ whole body is one call of another with fixed arguments (`st_res_increase_grain_r
 whose other values are real effects (`gm_state_offer_skins_$AXIS$`). A debug-only effect counts like any other. Scripted
 triggers and script values do not count. The folds so far: the Space Race's generated per-site effects from 1,492 to
 892 (#2199, with a script that proved each converted body equal to the one it replaced for every site), 101 wrappers
-and the solar colonies' 120 choice effects into two (#2204), and the 2026-12-11 cut (the scripted-effect budget's
-history in `scripts/analysis/scripted_effect_budget.py`).
+and the solar colonies' 120 choice effects into two (#2204), and the 2026-12-11 cut from 6,879 to 6,089: the Space
+Race's sites and fleets folded by shape (−565), generated effects with one caller written in place by their generators
+(law consistency, journal map ranges, culture merges: −145), and debug effects moved into the one debug event that ran
+each (−80).
 
 **Game versions.** A later patch could move the line. After each, `docs/guides/vanilla_patch_runbook.md` § 6b asks for
 the count to be checked again, and only a player's launch measures it: a harness session does not (above).
