@@ -280,16 +280,36 @@ te_pa_fb_let_go = {
 
 # Political movement scope (PR 3), the state's action Bar Foreign Funding on the organization's page
 # (te_pa_osa_obar_sgui, scope:te_pa_home its country): the cultural hegemon's open backing ends, and stays barred ten
-# years (te_pa_ob_barred, a mirrored month stamp). The backlash at home, larger than against exposed covert money,
-# since people see open cultural ties as above board: legitimacy -5 fading over two years (te_pa_ob_bar_backlash),
-# Grievance +1 on every Reform league organization of the country, and relations with the hegemon -10. Ledger 494.
+# years (te_pa_ob_barred, a mirrored month stamp), at te_pa_ob_backlash's cost. Ledger 494.
 te_pa_ob_bar = {
 	save_scope_as = te_pa_act_firm
 	custom_tooltip = {
 		text = te_pa_ob_bar_does_tt
 		set_variable = { name = te_pa_ob_barred value = te_pa_ob_barred_until }
 	}
+	te_pa_ob_backlash = yes
+	hidden_effect = {
+		te_pa_ledger_firm = { VERB = 494 }
+		scope:te_pa_l_new ?= {
+			if = {
+				limit = { exists = scope:te_pa_ob_hegemon }
+				set_variable = { name = te_pa_l_country value = scope:te_pa_ob_hegemon }
+			}
+		}
+		te_pa_drop = { VAR = te_pa_ob_by }
+		te_pa_drop = { VAR = te_pa_ob_year }
+		te_pa_row_sync = yes
+	}
+}
+
+# Political movement scope, scope:te_pa_home its country: what ending the hegemon's open backing costs at home, larger
+# than acting against exposed covert money, since people see open cultural ties as above board: legitimacy -5 fading
+# over two years (te_pa_ob_bar_backlash), Grievance +1 on every Reform league organization of the country, and
+# relations with the hegemon -10 (saved as scope:te_pa_ob_hegemon). From Bar Foreign Funding (te_pa_ob_bar) and, PR 4,
+# from Proscription and an Asset Freeze of an openly backed organization (te_pa_ob_end_by_force).
+te_pa_ob_backlash = {
 	scope:te_pa_home = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_pa_ob_bar_backlash }
 		add_modifier = {
 			name = te_pa_ob_bar_backlash
 			days = 730
@@ -315,23 +335,29 @@ te_pa_ob_bar = {
 	if = {
 		limit = { has_variable = te_pa_ob_by }
 		var:te_pa_ob_by = { save_scope_as = te_pa_ob_hegemon }
-		scope:te_pa_ob_hegemon = {
-			change_relations = {
-				country = scope:te_pa_home
-				value = te_pa_ob_bar_relations
+		custom_tooltip = {
+			text = te_pa_ob_bar_relations_tt
+			scope:te_pa_ob_hegemon = {
+				change_relations = {
+					country = scope:te_pa_home
+					value = te_pa_ob_bar_relations
+				}
 			}
 		}
 	}
-	hidden_effect = {
-		te_pa_ledger_firm = { VERB = 494 }
-		scope:te_pa_l_new ?= {
-			if = {
-				limit = { exists = scope:te_pa_ob_hegemon }
-				set_variable = { name = te_pa_l_country value = scope:te_pa_ob_hegemon }
-			}
+}
+
+# Political movement scope (PR 4), scope:te_pa_home its country: Proscription (te_pa_osa_ban) or an Asset Freeze
+# (te_pa_pv_coerce_cost_orgfrz) of an openly backed organization ends the backing (eligibility would at the quarter)
+# at te_pa_ob_backlash's cost, without the ten-year bar.
+te_pa_ob_end_by_force = {
+	if = {
+		limit = { te_pa_ob_backed_now = yes }
+		custom_tooltip = te_pa_ob_forced_tt
+		te_pa_ob_backlash = yes
+		hidden_effect = {
+			te_pa_drop = { VAR = te_pa_ob_by }
+			te_pa_drop = { VAR = te_pa_ob_year }
 		}
-		te_pa_drop = { VAR = te_pa_ob_by }
-		te_pa_drop = { VAR = te_pa_ob_year }
-		te_pa_row_sync = yes
 	}
 }

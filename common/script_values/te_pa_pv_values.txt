@@ -1061,6 +1061,9 @@ te_pa_pv_asm_ceiling = 10
 # costs, by this factor (te_pa_org_price_value, te_pa_cell_price_value, te_pa_arm_price_value).
 te_pa_pv_frz_dues_mult = 0.5
 te_pa_pv_frz_price_mult = 1.5
+# Foreign backing PR 4: an Asset Freeze's Favor loss against an organization marked foreign-backed, half the usual
+# (te_pa_pv_coerce_cost_orgfrz; te_pa_fb_marked_cut).
+te_pa_fv_by_hostile_cut = { value = te_pa_favor_hostile multiply = -1 multiply = te_pa_fb_marked_cut }
 # The Political Neutrality Covenant, imposed: Standing's anchor this much lower (te_pa_org_stand_neutral).
 te_pa_pv_neu_stand = 10
 

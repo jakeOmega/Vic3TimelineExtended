@@ -28,6 +28,7 @@
 # 11    un       reactions to our UN votes               457 458                                  count
 # 12    sanct    concessions troubled by UN sanctions    459                                      count
 # 13    plot     loose-warhead plots carried by actors   475 476                                  count
+# 14    fb       foreign backing found or barred        477 478 479 449 494                      count
 #
 # A kind's tallies on the country: te_pa_br_<K>_n (count, or money for a money kind), _u (the part whose author was
 # unknown), _x (its extra figure); on an actor, te_pa_br_<K>_a (its known part), and te_pa_br_seen, the period it was
@@ -159,6 +160,18 @@ te_pa_brief_note = {
 		}
 		te_pa_brief_count = { K = plot }
 	}
+	else_if = {
+		limit = {
+			OR = {
+				local_var:te_pa_br_v = 477
+				local_var:te_pa_br_v = 478
+				local_var:te_pa_br_v = 479
+				local_var:te_pa_br_v = 449
+				local_var:te_pa_br_v = 494
+			}
+		}
+		te_pa_brief_count = { K = fb }
+	}
 }
 
 # Country scope: the brief's period begun, the first time the country counts anything: from this month, its roll
@@ -246,6 +259,7 @@ te_pa_brief_actor_reset = {
 	te_pa_drop = { VAR = te_pa_br_un_a }
 	te_pa_drop = { VAR = te_pa_br_sanct_a }
 	te_pa_drop = { VAR = te_pa_br_plot_a }
+	te_pa_drop = { VAR = te_pa_br_fb_a }
 	te_pa_drop = { VAR = te_pa_br_ord }
 }
 
@@ -335,6 +349,7 @@ te_pa_brief_roll = {
 	te_pa_brief_roll_one = { K = un CODE = 11 }
 	te_pa_brief_roll_one = { K = sanct CODE = 12 }
 	te_pa_brief_roll_one = { K = plot CODE = 13 }
+	te_pa_brief_roll_one = { K = fb CODE = 14 }
 	if = {
 		limit = { has_variable_list = te_pa_br_who }
 		clear_variable_list = te_pa_br_who

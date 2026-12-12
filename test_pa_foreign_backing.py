@@ -12,7 +12,7 @@ here, the Private Actors side:
 - the record's fields classed for the mirror.
 
 PR 2 adds Undermine (code 19); PR 3 the hegemon's open backing (the programme Sponsor Kindred Organizations) and the
-host's Bar Foreign Funding.
+host's Bar Foreign Funding; PR 4 what the foreign-backed mark costs, the AI host and the Year in Brief.
 
 Run: .venv/bin/python -m pytest test_pa_foreign_backing.py -q
 """
@@ -293,10 +293,12 @@ class OpenBackingTest(unittest.TestCase):
     def test_bar(self):
         e = body(FB_E, "te_pa_ob_bar")
         for clause in ("set_variable = { name = te_pa_ob_barred value = te_pa_ob_barred_until }",
-                       "name = te_pa_ob_bar_backlash", "te_pa_gen_org_arch = 4",
-                       "value = te_pa_ob_bar_relations", "te_pa_ledger_firm = { VERB = 494 }",
+                       "te_pa_ob_backlash = yes", "te_pa_ledger_firm = { VERB = 494 }",
                        "te_pa_drop = { VAR = te_pa_ob_by }", "te_pa_row_sync = yes"):
             self.assertIn(clause, e)
+        b = body(FB_E, "te_pa_ob_backlash")
+        for clause in ("name = te_pa_ob_bar_backlash", "te_pa_gen_org_arch = 4", "value = te_pa_ob_bar_relations"):
+            self.assertIn(clause, b)
         self.assertRegex(read(FB_V), r"(?m)^te_pa_ob_bar_years = 10$")
         self.assertIn("IS = te_pa_ob_backed_now",
                       body("common/scripted_triggers/te_pa_osa_triggers.txt", "te_pa_osa_obar_row"))
@@ -319,6 +321,59 @@ class OpenBackingTest(unittest.TestCase):
             self.assertIn(f, cfg.MA_DERIVED_FIELDS)
         self.assertIn("te_pa_ob_barred", cfg.MA_MIRROR_FIELDS)
         self.assertIn("te_pa_ob_barred", cfg.MA_MONTH_STAMPS)
+
+
+class MarkCostTest(unittest.TestCase):
+    """PR 4: what the foreign-backed mark costs, the open backing ended by force, the AI host, the Year in Brief."""
+
+    def test_the_mark(self):
+        t = body(FB_T, "te_pa_fb_marked_now")
+        self.assertIn("var:te_pa_fb_marked > te_history_month_index", t)
+        self.assertRegex(read(FB_V), r"(?m)^te_pa_fb_marked_cut = 0.5$")
+
+    def test_a_ban_costs_half(self):
+        e = body("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_ban")
+        half = e.split("text = te_pa_osa_ban_cost_tt", 1)[1]
+        self.assertIn("te_pa_fb_marked_now = yes", half.split("multiplier = 0.5", 1)[0])
+        self.assertIn("te_pa_ob_end_by_force = yes", e)
+        values = read("common/script_values/te_pa_osa_values.txt")
+        self.assertIn("multiply = te_pa_fb_marked_cut", body("common/script_values/te_pa_osa_values.txt",
+                                                             "te_pa_fv_by_oban"))
+        self.assertIn("add = te_pa_fb_marked_cut", values.split("\nte_pa_osa_bans_costing = {", 1)[1].split("\n}", 1)[0])
+
+    def test_a_freeze_costs_half(self):
+        sg = read("common/scripted_guis/te_pa_sguis.txt")
+        self.assertIn("te_pa_pv_impose_coerced = { ID = frz VAR = te_pa_pv_frz VERB = 604 KIND = orgfrz }", sg)
+        e = body("common/scripted_effects/te_pa_pv_effects.txt", "te_pa_pv_coerce_cost_orgfrz")
+        for clause in ("te_pa_fb_marked_now = yes", "te_pa_pv_griev_add = { BY = te_pa_fb_marked_cut }",
+                       "BY = te_pa_fv_by_hostile_cut", "SIZE = half", "te_pa_pv_coerce_cost_org = yes",
+                       "te_pa_ob_end_by_force = yes"):
+            self.assertIn(clause, e)
+
+    def test_open_backing_ended_by_force(self):
+        e = body(FB_E, "te_pa_ob_end_by_force")
+        self.assertIn("te_pa_ob_backlash = yes", e)
+        self.assertNotIn("te_pa_ob_barred", e)
+        self.assertIn("te_pa_ob_backlash = yes", body(FB_E, "te_pa_ob_bar"))
+        b = body(FB_E, "te_pa_ob_backlash")
+        self.assertLess(b.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_ob_bar_backlash }"),
+                        b.index("name = te_pa_ob_bar_backlash"))
+
+    def test_the_ai_host(self):
+        e = body("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_open")
+        ban = e.split("te_pa_osa_ban = yes", 1)[0]
+        self.assertIn("te_pa_fb_marked_now = yes", ban)
+        self.assertIn("te_pa_ob_ai_bars = yes", e)
+        t = body(FB_T, "te_pa_ob_ai_bars")
+        self.assertIn("type = rivalry", t)
+        self.assertIn("has_war_with = scope:te_pa_home", t)
+
+    def test_the_brief(self):
+        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note")
+        self.assertIn("te_pa_brief_count = { K = fb }", note)
+        self.assertIn("te_pa_brief_roll_one = { K = fb CODE = 14 }",
+                      read("common/scripted_effects/te_pa_brief_effects.txt"))
+        self.assertNotIn("our", loc()["te_pa_brief_line_fb"].lower().split())
 
 
 if __name__ == "__main__":
