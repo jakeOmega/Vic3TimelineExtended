@@ -114,3 +114,45 @@ class LeanTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SanctionsTest(unittest.TestCase):
+    """The nukes and UN step 3: a sanctioned host troubles foreign concessions while the sanctions last, the verdict
+    logs it (ledger 459, the brief's kind 12), and a member's firms with concessions in the target weigh against."""
+
+    def test_trouble_terms(self):
+        trouble = body("common/script_values/te_pa_abroad_values.txt", "te_pa_cn_trouble_value")
+        self.assertIn("un_sanctions_regime_on = yes } } add = te_pa_cn_t_sanctions", trouble)
+        self.assertIn("un_sanctions_voluntary_target_modifier", trouble)
+        concept = loc()["concept_te_pa_trouble_desc"]
+        self.assertIn("te_pa_cn_t_sanctions'", concept)
+
+    def test_verdict_hooks(self):
+        events = read("events/un_vote_events.txt")
+        self.assertEqual(events.count("hidden_effect = { te_pa_un_sanction_hit = yes }"), 2)
+        self.assertEqual(events.count("te_pa_un_sanction_hit_tt = yes"), 4)
+        hit = body("common/scripted_effects/te_pa_un_effects.txt", "te_pa_un_sanction_hit")
+        self.assertIn("te_pa_on = yes", hit)
+        for n in (1, 2):
+            self.assertIn(f"te_pa_cn_log_both = {{ N = {n} VERB = 459 KNOWN = 1 }}", hit)
+
+    def test_ledger_and_brief(self):
+        keys = loc()
+        self.assertIn("te_pa_ledger_verb_459", keys)
+        self.assertIn("te_pa_brief_line_sanct", keys)
+        custom = read("common/customizable_localization/te_pa_custom_loc.txt")
+        self.assertIn("var:te_pa_l_verb ?= 459 }\n\t\tlocalization_key = te_pa_ledger_verb_459", custom)
+        brief = read("common/scripted_effects/te_pa_brief_effects.txt")
+        self.assertIn("te_pa_brief_roll_one = { K = sanct CODE = 12 }", brief)
+        self.assertIn("local_var:te_pa_br_v = 459 }\n\t\tte_pa_brief_count = { K = sanct }", brief)
+
+    def test_lean(self):
+        domestic = body("common/script_values/te_pa_un_values.txt", "un_lean_domestic")
+        self.assertIn("has_tag = un_topic_sanctions", domestic)
+        self.assertIn("subtract = te_pa_un_cn_lean", domestic)
+        lean = body("common/script_values/te_pa_un_values.txt", "te_pa_un_cn_lean")
+        self.assertIn("max = te_pa_un_cn_lean_max", lean)
+        for n in (1, 2):
+            self.assertIn(f"te_pa_un_cn_ours = {{ N = {n} }}", lean)
+        ours = body("common/scripted_triggers/te_pa_nk_triggers.txt", "te_pa_un_cn_ours")
+        self.assertIn("var:te_pa_c$N$_home ?= root", ours)

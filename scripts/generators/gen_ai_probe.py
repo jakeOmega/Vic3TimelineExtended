@@ -766,6 +766,8 @@ PA_LEDGER = {
     # the UN votes (te_pa_un_effects.txt): a firm's or an organization's reaction to its government's vote
     457: ("outcome", "welcomes its government's vote at the United Nations"),
     458: ("outcome", "resents its government's vote at the United Nations"),
+    # UN sanctions on a host (te_pa_un_sanction_hit): a concession in the sanctioned country troubled, as 134 is
+    459: ("state", "has a concession troubled by UN sanctions"),
     # P2 of the 2026-12-03 play-test notes (te_pa_favor_effects.txt § P2): Favor's three more routes, outcomes as the
     # Favor track's earns (200-205) are
     460: ("outcome", "counts a market opened to its output in its government's favor"),
