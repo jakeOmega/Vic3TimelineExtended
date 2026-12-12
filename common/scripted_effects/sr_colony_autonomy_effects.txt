@@ -74,7 +74,7 @@ sr_aut_ask = {
 # names the first world, and every other that breaks away while it is open adds
 # to sr_freed_count, so none leaves unheard.
 sr_aut_break_away = {
-	sr_site_set_free_$KEY$ = yes
+	sr_site_by_key = { DO = set_free KEY = $KEY$ }
 	if = {
 		limit = { is_player = yes }
 		if = {
@@ -315,7 +315,7 @@ sr_site_let_go_at = {
 			}
 			sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ }
 		}
-		sr_site_set_free_$KEY$ = yes
+		sr_site_by_key = { DO = set_free KEY = $KEY$ }
 		set_variable = { name = sr_free_ties_$KEY$ value = sr_free_ties_amicable }
 	}
 }
@@ -327,7 +327,7 @@ sr_site_abandon_home_at = {
 		limit = { global_var:sr_site_holder_$KEY$ ?= this }
 		set_local_variable = { name = sr_evac_people value = sr_site_pop_value_$KEY$ }
 		sr_colony_evacuate = yes
-		sr_site_release_$KEY$ = yes
+		sr_site_by_key = { DO = release KEY = $KEY$ }
 	}
 }
 
@@ -338,7 +338,7 @@ sr_site_abandon_free_at = {
 			global_var:sr_site_holder_$KEY$ ?= this
 			sr_site_pop_value_$KEY$ >= sr_free_colony_minimum
 		}
-		sr_site_set_free_$KEY$ = yes
+		sr_site_by_key = { DO = set_free KEY = $KEY$ }
 		set_variable = { name = sr_free_ties_$KEY$ value = sr_free_ties_amicable }
 	}
 }
@@ -350,7 +350,7 @@ sr_site_rejoin_at = {
 			has_global_variable = sr_site_free_$KEY$
 			sr_site_can_hold = yes
 		}
-		sr_site_rejoin_$KEY$ = yes
+		sr_site_by_key = { DO = rejoin KEY = $KEY$ }
 	}
 }
 

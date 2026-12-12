@@ -192,9 +192,9 @@ class RecordTest(unittest.TestCase):
 
     def test_every_world_has_its_blocks(self):
         for site in gss.SITES:
-            for kind in ("mirror_on", "unmirror", "release", "monthly"):
-                with self.subTest(site=site.key, kind=kind):
-                    self.assertRegex(self.effects, rf"(?m)^sr_site_{kind}_{site.key} = \{{")
+            for family in (gss.MIRROR_ON, gss.UNMIRROR, gss.RELEASE, gss.MONTHLY):
+                with self.subTest(site=site.key, family=family.name(site)):
+                    self.assertTrue(family.body_in(self.effects, site).strip())
         # The projection and the transfer are the same at every world: one each.
         for name in ("sr_site_sync", "sr_site_transfer"):
             with self.subTest(effect=name):
@@ -258,10 +258,10 @@ class RecordTest(unittest.TestCase):
             own = set(gss.spec_modifiers(site))
             for d in site.discoveries:
                 own |= set(gss.discovery_modifiers(d))
-            for kind in ("mirror_on", "unmirror"):
-                body = _block(self.effects, f"sr_site_{kind}_{site.key}")
+            for family in (gss.MIRROR_ON, gss.UNMIRROR):
+                body = family.body_in(self.effects, site)
                 named = set(re.findall(r"VAR = (\w+)_held", body))
-                with self.subTest(site=site.key, kind=kind):
+                with self.subTest(site=site.key, family=family.name(site)):
                     self.assertEqual(named, own)
                     self.assertIn("set_variable = { name = sr_colony_count value = sr_sites_held_count }", body)
 
@@ -269,8 +269,8 @@ class RecordTest(unittest.TestCase):
         for site in gss.SITES:
             body = gss.effect_body(self.effects, gss.sync_call(site.key))
             with self.subTest(site=site.key):
-                self.assertLess(body.index(f"sr_site_unmirror_{site.key} = yes"),
-                                body.index(f"sr_site_mirror_on_{site.key} = yes"))
+                self.assertLess(body.index(gss.by_key_call("unmirror", site.key)),
+                                body.index(gss.by_key_call("mirror_on", site.key)))
                 self.assertIn("is_country_alive = yes", body)
 
     def test_the_shared_helpers_remove_only_what_is_there(self):
@@ -284,18 +284,18 @@ class RecordTest(unittest.TestCase):
 
     def test_the_dead_holder_passes_to_the_capital_region_s_owner(self):
         for site in gss.SITES:
-            body = _block(self.effects, f"sr_site_monthly_{site.key}")
+            body = gss.MONTHLY.body_in(self.effects, site.key)
             with self.subTest(site=site.key):
                 self.assertIn(f"set_global_variable = {{ name = sr_site_region_{site.key} value = capital.state_region }}", body)
                 self.assertIn("sr_site_can_hold = yes", body)
                 self.assertIn("order_by = state_population", body)
                 self.assertIn(gss.transfer_call(site, "heir"), body)
-                self.assertIn(f"sr_site_release_{site.key} = yes", body)
+                self.assertIn(gss.by_key_call("release", site.key), body)
         hold = _block(_raw("common", "scripted_triggers", "sr_site_triggers.txt"), "sr_site_can_hold")
         self.assertIn("NOT = { is_country_type = decentralized }", hold)
 
     def test_every_transfer_cause_has_both_sides(self):
-        causes = set(re.findall(r"sr_site_transfer = \{ KEY = \w+ INDEX = \d+ CAUSE = (\w+) \}", self.effects))
+        causes = set(re.findall(r"sr_site_transfer = \{ KEY = [\w$]+ INDEX = [\w$]+ CAUSE = (\w+) \}", self.effects))
         self.assertEqual(causes, {"treaty", "heir", "quiet"})
         for cause in causes:
             for side in ("gained", "lost"):
@@ -388,13 +388,13 @@ class FirstLunarColonyTest(unittest.TestCase):
         call = "sr_lunar_colony_founded = yes"
         for site in gss.SITES:
             k = site.key
-            found = _block(self.effects, f"sr_site_found_{k}")
+            found = gss.FOUND.body_in(self.effects, k)
             with self.subTest(site=k):
                 self.assertEqual(found.count(call), 1 if site in gss.LUNAR else 0)
                 if site in gss.LUNAR:
                     self.assertLess(found.index(gss.sync_call(k)), found.index(call))
-                for other in ("release", "monthly"):
-                    self.assertNotIn(call, _block(self.effects, f"sr_site_{other}_{k}"))
+                for other in (gss.RELEASE, gss.MONTHLY):
+                    self.assertNotIn(call, other.body_in(self.effects, k))
                 for other in (gss.transfer_call(site, "heir"), gss.sync_call(k)):
                     self.assertNotIn(call, gss.effect_body(self.effects, other))
         # Every lunar draw branch, the released ones under later stages too.
@@ -787,9 +787,8 @@ class FleetTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                for kind in ("found", "arrive"):
-                    prefix = "sr_site" if kind == "found" else "sr_cf"
-                    self.assertRegex(self.effects, rf"(?m)^{prefix}_{kind}_{k} = \{{")
+                for family in (gss.FOUND, gss.ARRIVE):
+                    self.assertTrue(family.body_in(self.effects, site).strip())
                 # Its dispatch, founding at once and inbound record: one effect a shape,
                 # called with its key.
                 for call in (gss.cf_dispatch_call(site), gss.cf_found_now_call(site), gss.note_inbound_call(k)):
@@ -802,7 +801,7 @@ class FleetTest(unittest.TestCase):
 
     def test_the_founding_names_this_and_opens_the_entry_before_the_event(self):
         for site in gss.SITES:
-            body = _block(self.effects, f"sr_site_found_{site.key}")
+            body = gss.FOUND.body_in(self.effects, site.key)
             with self.subTest(site=site.key):
                 claim = f"set_global_variable = {{ name = sr_colony_{site.key} value = yes }}"
                 holder = f"set_global_variable = {{ name = sr_site_holder_{site.key} value = this }}"
@@ -814,8 +813,8 @@ class FleetTest(unittest.TestCase):
 
     def test_a_landing_takes_its_world_then_its_body_s_others_then_is_lost(self):
         for site in gss.SITES:
-            body = _block(self.effects, f"sr_cf_arrive_{site.key}")
-            founded = re.findall(r"sr_site_found_(\w+) = yes", body)
+            body = gss.ARRIVE.body_in(self.effects, site.key)
+            founded = re.findall(r"sr_site_by_key = \{ DO = found KEY = (\w+) \}", body)
             with self.subTest(site=site.key):
                 self.assertEqual(founded[0], site.key)
                 others = [s.key for s in gss.body_group(site) if s is not site]
@@ -896,9 +895,9 @@ class FleetTest(unittest.TestCase):
                     now = gss.effect_body(self.effects, gss.cf_found_now_call(site))
                     self.assertLess(now.index(f"set_variable = {{ name = sr_goal_before_colony value = sr_cf_cost_{k} }}"),
                                     now.index("sr_cf_spend = yes"))
-                    self.assertLess(now.index("sr_cf_spend = yes"), now.index(f"sr_site_found_{k} = yes"))
+                    self.assertLess(now.index("sr_cf_spend = yes"), now.index(gss.by_key_call("found", k)))
                     # the double claim it can't make: the self-check before the claim
-                    found = _block(_raw(str(gss.EFFECTS_OUT)), f"sr_site_found_{k}")
+                    found = gss.FOUND.body_in(_raw(str(gss.EFFECTS_OUT)), k)
                     guard = f"has_global_variable = sr_site_holder_{k}"
                     self.assertIn(guard, found)
                     self.assertIn(f"TE_SELF_CHECK BROKEN lunar_double_claim {k}", found)
@@ -1098,7 +1097,8 @@ class MoonStageTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = sr_colony_imbrium_massdriver_held }", _block(check, "limit"))
         # the record the declaration's gate reads, which the generated code writes (#1404)
         generated = _raw("common", "scripted_effects", "sr_sites_generated.txt")
-        self.assertIn("sr_site_mark_held = { VAR = sr_colony_imbrium_massdriver_held }", generated)
+        self.assertIn("sr_site_mark_held = { VAR = sr_colony_imbrium_massdriver_held }",
+                      gss.MIRROR_ON.body_in(generated, "imbrium"))
         self.assertNotIn("_mult", _block(check, "limit"))
         # the only specialization that fabricates
         fabricating = [m for s in gss.SITES for m in gss.spec_modifiers(s)
@@ -1185,10 +1185,10 @@ class PopulationTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                self.assertIn(f"remove_global_variable = sr_site_pop_{k}", _block(self.effects, f"sr_site_release_{k}"))
-                self.assertIn(f"remove_variable = sr_emig_prio_{k}", _block(self.effects, f"sr_site_unmirror_{k}"))
+                self.assertIn(f"remove_global_variable = sr_site_pop_{k}", gss.RELEASE.body_in(self.effects, k))
+                self.assertIn(f"remove_variable = sr_emig_prio_{k}", gss.UNMIRROR.body_in(self.effects, k))
                 self.assertNotIn("sr_site_pop_", gss.effect_body(self.effects, gss.transfer_call(site, "heir")))
-                monthly = _block(self.effects, f"sr_site_monthly_{k}")
+                monthly = gss.MONTHLY.body_in(self.effects, k)
                 growth = monthly[monthly.index("# 5.") if "# 5." in monthly else monthly.index("sr_colonies_contested_enabled"):]
                 self.assertIn("sr_colonies_contested_enabled = yes", growth)
                 self.assertIn(f"multiply = sr_site_growth_{k}", growth)
@@ -1367,7 +1367,7 @@ class ModulesTest(unittest.TestCase):
         # value is the multiplier (test_sr_solar_scaling_modifiers).
         for site in gss.SITES:
             k = site.key
-            body = _block(self.effects, f"sr_site_mirror_on_{k}")
+            body = gss.MIRROR_ON.body_in(self.effects, k)
             for slot, modifier in zip(("a", "b"), gss.spec_modifiers(site)):
                 with self.subTest(site=k, slot=slot):
                     self.assertRegex(body, rf"if = \{{\s*limit = \{{ sr_site_lvl_{slot}_value_{k} >= 1 \}}\s*"
@@ -1388,8 +1388,8 @@ class ModulesTest(unittest.TestCase):
     def test_release_clears_the_modules_and_the_unmirror_the_queue(self):
         for site in gss.SITES:
             k = site.key
-            release = _block(self.effects, f"sr_site_release_{k}")
-            unmirror = _block(self.effects, f"sr_site_unmirror_{k}")
+            release = gss.RELEASE.body_in(self.effects, k)
+            unmirror = gss.UNMIRROR.body_in(self.effects, k)
             with self.subTest(site=k):
                 for var in gss.module_vars(site):
                     self.assertIn(f"remove_global_variable = {var}", release)
@@ -1428,7 +1428,7 @@ class ModulesTest(unittest.TestCase):
     def test_a_landing_installs_within_its_cap_and_syncs(self):
         for site in gss.SITES:
             k = site.key
-            body = _block(self.effects, f"sr_mod_install_{k}")
+            body = gss.INSTALL.body_in(self.effects, k)
             with self.subTest(site=k):
                 self.assertIn(f"has_global_variable = sr_colony_{k}", body)
                 for t in ("a", "b"):
@@ -1449,7 +1449,8 @@ class ModulesTest(unittest.TestCase):
         self.assertLess(month.index("sr_mq_recount = yes"), month.index("while"))
         head = _block(self.effects, "sr_mod_fab_head")
         # The head leaves the queue before it is built, and is built only for a world THIS holds.
-        self.assertLess(head.index("sr_mq_remove_1 = yes"), head.index("sr_mod_fab_build"))
+        self.assertLess(head.index(gss.mq_remove_lines(1, "")[0]), head.index("sr_mod_fab_build"))
+        self.assertIn("\n".join(gss.mq_remove_lines(1, "\t")), head)
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertIn(f"local_var:sr_mq_head_site = {site.index} global_var:sr_site_holder_{site.key} ?= this",
@@ -1467,7 +1468,7 @@ class ModulesTest(unittest.TestCase):
         self.assertEqual(re.findall(r"NOT = \{ has_variable = sr_mq_(\d+)_site \}", append),
                          [str(n) for n in range(1, q + 1)])
         for n in range(1, q + 1):
-            remove = _block(self.effects, f"sr_mq_remove_{n}")
+            remove = self._removal(n)
             with self.subTest(place=n):
                 moves = re.findall(r"name = sr_mq_(\d+)_site value = var:sr_mq_(\d+)_site", remove)
                 self.assertEqual(moves, [(str(m), str(m + 1)) for m in range(n, q)])
@@ -1477,7 +1478,7 @@ class ModulesTest(unittest.TestCase):
         self.assertIn(f"sr_mq_has_room = {{ NOT = {{ has_variable = sr_mq_{q}_site }} }}", self.triggers)
         # The head's price, read before it leaves the queue (colony management design § 5).
         self.assertIn("sr_mod_fab_stock_value >= sr_mq_head_cost", _block(loop, "limit"))
-        self.assertLess(head.index("name = sr_mq_head_cost_now value = sr_mq_head_cost"), head.index("sr_mq_remove_1 = yes"))
+        self.assertLess(head.index("name = sr_mq_head_cost_now value = sr_mq_head_cost"), head.index(gss.mq_remove_lines(1, "")[0]))
         build = _block(self.modules, "sr_mod_fab_build")
         for line in ("change_variable = { name = sr_fab_stock subtract = local_var:sr_mq_head_cost_now }",
                      "sr_ms_count_add = { VAR = sr_site_ship_$TYPE$_$KEY$ }", "sr_ms_store_new = yes"):
@@ -1496,7 +1497,7 @@ class ModulesTest(unittest.TestCase):
         self.assertTrue(drop.rstrip().endswith("sr_mq_recount = yes"))
         for site in gss.SITES:
             with self.subTest(site=site.key):
-                self.assertIn(f"sr_mq_drop_site = {{ INDEX = {site.index} }}", _block(self.effects, f"sr_site_unmirror_{site.key}"))
+                self.assertIn(f"sr_mq_drop_site = {{ INDEX = {site.index} }}", gss.UNMIRROR.body_in(self.effects, site.key))
                 for t in ("a", "b", *gss.generic_types(site)):
                     self.assertIn("sr_mq_has_room = yes", _block(self.triggers, f"sr_mod_can_queue_{t}_{site.key}"))
         self.assertIn("sr_mq_recount = yes", _block(self.effects, "sr_mq_remove_from_scope"))
@@ -1505,16 +1506,23 @@ class ModulesTest(unittest.TestCase):
             self.assertIn(f"GetCustom('sr_mq_{n}_world_name')", rows)
             self.assertIn(f"GetCustom('sr_mq_{n}_module_name')", rows)
 
-    def _play(self, effect, state):
-        """Plays the generated queue effect `effect` on `state` (variable -> value): its
-        variable writes and its calls of other sr_mq_ effects, in order. Every guard is
-        taken to hold, so `state` must be a full queue."""
+    def _removal(self, n):
+        """What removing the queue's entry at place n runs (gss.mq_remove_lines), each
+        sr_mq_pull it calls put in."""
+        return "\n".join(gss.effect_body(self.effects, line.strip()) if line.strip().startswith("sr_mq_pull") else line
+                         for line in gss.mq_remove_lines(n, "\t"))
+
+    def _play(self, script, state):
+        """Plays the generated queue script `script` (a call, or calls, of sr_mq_
+        effects) on `state` (variable -> value): their variable writes and their
+        calls of other sr_mq_ effects, in order. Every guard is taken to hold, so
+        `state` must be a full queue."""
         local = {}
         step = re.compile(r"set_(local_)?variable = \{ name = (\w+) value = (local_)?var:(\w+) \}"
-                          r"|(sr_mq_\w+) = yes")
-        for m in step.finditer(_block(self.effects, effect)):
+                          r"|(sr_mq_\w+ = (?:yes|\{[^{}]*\}))")
+        for m in step.finditer(script):
             if m.group(5):
-                self._play(m.group(5), state)
+                self._play(gss.effect_body(self.effects, m.group(5)), state)
             else:
                 (local if m.group(1) else state)[m.group(2)] = (local if m.group(3) else state)[m.group(4)]
 
@@ -1525,25 +1533,26 @@ class ModulesTest(unittest.TestCase):
             full[f"sr_mq_{n}_site"], full[f"sr_mq_{n}_type"] = 100 + n, 200 + n
         for n in range(2, q + 1):
             with self.subTest(place=n):
-                swap = _block(self.effects, f"sr_mq_swap_{n}")
+                swap = gss.effect_body(self.effects, gss.mq_swap_call(n))
                 self.assertIn(f"has_variable = sr_mq_{n - 1}_site has_variable = sr_mq_{n}_site", _block(swap, "limit"))
                 state = dict(full)
-                self._play(f"sr_mq_swap_{n}", state)
+                self._play(gss.mq_swap_call(n), state)
                 order = list(range(1, q + 1))
                 order[n - 2], order[n - 1] = n, n - 1
                 self.assertEqual(state, {**{f"sr_mq_{p}_site": 100 + m for p, m in enumerate(order, 1)},
                                          **{f"sr_mq_{p}_type": 200 + m for p, m in enumerate(order, 1)}})
                 state = dict(full)
-                self._play(f"sr_mq_to_top_{n}", state)
+                self._play(gss.mq_to_top_calls(n), state)
                 order = [n, *range(1, n), *range(n + 1, q + 1)]
                 self.assertEqual(state, {**{f"sr_mq_{p}_site": 100 + m for p, m in enumerate(order, 1)},
                                          **{f"sr_mq_{p}_type": 200 + m for p, m in enumerate(order, 1)}})
         # The scripted GUI's op is the place, or the place + QUEUE_TOP_OP to the top; place 1 has no move.
         self.assertGreaterEqual(gss.QUEUE_TOP_OP, q)
         dispatch = _block(self.effects, "sr_mq_move_up_from_scope")
-        self.assertEqual(re.findall(r"scope:op = (\d+) \}\s*(sr_mq_\w+) = yes", dispatch),
-                         [(str(n), f"sr_mq_swap_{n}") for n in range(2, q + 1)]
-                         + [(str(n + gss.QUEUE_TOP_OP), f"sr_mq_to_top_{n}") for n in range(2, q + 1)])
+        moves = re.findall(r"scope:op = (\d+) \}\s*((?:sr_mq_swap = \{[^{}]*\}\s*)+)", dispatch)
+        self.assertEqual([(op, calls.strip()) for op, calls in moves],
+                         [(str(n), gss.mq_swap_call(n)) for n in range(2, q + 1)]
+                         + [(str(n + gss.QUEUE_TOP_OP), gss.mq_to_top_calls(n)) for n in range(2, q + 1)])
         self.assertNotIn("sr_mq_recount", dispatch)
         movable = _block(self.triggers, "sr_mq_scope_place_movable")
         self.assertEqual(re.findall(r"scope:op = (\d+) has_variable = sr_mq_(\d+)_site", movable),
@@ -1574,7 +1583,7 @@ class ModulesTest(unittest.TestCase):
         design § 9)."""
         for site in gss.SITES:
             k = site.key
-            body = _block(self.effects, f"sr_mod_ai_plan_{k}")
+            body = gss.AI_PLAN.body_in(self.effects, k)
             with self.subTest(site=k):
                 queued = re.findall(r"sr_mod_queue = \{ KEY = \w+ TYPE = (\w+) ", body)
                 terra = {"terra"} if gss.terraformable(site) else set()
@@ -1911,13 +1920,13 @@ class ModulesTest(unittest.TestCase):
         now = _block(self.modules[self.modules.index("\nsr_mod_fab_install_now = {"):], "sr_mod_fab_install_now")
         self.assertIn("change_variable = { name = sr_fab_stock subtract = local_var:sr_mq_head_cost_now }", now)
         self.assertIn("set_local_variable = { name = sr_ms_type_now value = $CODE$ }", now)
-        self.assertLess(now.index("name = sr_ms_installed value = 0"), now.index("sr_mod_install_$KEY$ = yes"))
+        self.assertLess(now.index("name = sr_ms_installed value = 0"), now.index(gss.by_key_call("install", "$KEY$")))
         self.assertNotIn("sr_ms_store_new", now)
         self.assertIn("sr_mod_fab_build = { KEY = $KEY$ TYPE = $TYPE$ CODE = $CODE$ INDEX = $INDEX$ }",
                       build[build.index("else = {"):])
         # The install a landing runs: the world's own blockade and occupation lose it.
         for site in gss.LUNAR:
-            install = _block(self.effects, f"sr_mod_install_{site.key}")
+            install = gss.INSTALL.body_in(self.effects, site.key)
             self.assertIn(f"NOT = {{ has_global_variable = sr_site_blockaded_{site.key} }}", install)
             self.assertIn(gss.sync_call(site.key), install)
 
@@ -1966,7 +1975,9 @@ class ModulesTest(unittest.TestCase):
         # The first entry from place 2 on that can go now and that the stock can
         # pay for moves to the top (review of #1847: an unpaid one would hold a paid
         # head back), so a Mercury module never waits behind a Mars one.
-        moves = re.findall(r"limit = \{ (OR = \{ .*?) \}\s*sr_mq_to_top_(\d+) = yes", promote)
+        moves = [(test, n) for test, calls, n in re.findall(
+            r"limit = \{ (OR = \{ .*?) \}\s*(sr_mq_swap = \{ N = (\d+) [^\n]*)", promote)
+            if calls.strip() == gss.mq_to_top_calls(int(n))]
         self.assertEqual([int(n) for _, n in moves], list(range(2, gss.QUEUE_SLOTS + 1)))
         for test, n in moves:
             with self.subTest(place=n):
@@ -2073,7 +2084,9 @@ class ModulesTest(unittest.TestCase):
         # ahead of a head that isn't one, in queue order and only once the stock covers it.
         promote = _block(self.effects, "sr_mq_promote_yard")
         self.assertIn("NOT = { sr_mq_head_yard_ready = yes }", _block(promote, "limit"))
-        moves = re.findall(r"limit = \{ (OR = \{ .*?) \}\s*sr_mq_to_top_(\d+) = yes", promote)
+        moves = [(test, n) for test, calls, n in re.findall(
+            r"limit = \{ (OR = \{ .*?) \}\s*(sr_mq_swap = \{ N = (\d+) [^\n]*)", promote)
+            if calls.strip() == gss.mq_to_top_calls(int(n))]
         self.assertEqual([int(n) for _, n in moves], list(range(2, gss.QUEUE_SLOTS + 1)))
         for test, n in moves:
             self.assertEqual(test.strip(), gss.yard_ready_test(f"var:sr_mq_{n}_site", f"var:sr_mq_{n}_type"))
@@ -2225,8 +2238,9 @@ class FreeColoniesTest(unittest.TestCase):
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
-                for name in (f"sr_site_set_free_{k}", f"sr_site_rejoin_{k}"):
-                    self.assertRegex(self.effects, rf"(?m)^{name} = \{{")
+                for family in (gss.SET_FREE, gss.REJOIN):
+                    self.assertIn(f"sr_site_free_{k}", family.body_in(self.effects, site))
+                    self.assertIn(family.call(site), _block(self.effects, f"sr_site_{family.do}_by_index"))
                 # One effect each for every world (its autonomy step its own on the Moon and Mars).
                 for call in (gss.free_or_release_call(k), gss.clear_ties_call(k), gss.free_step_call(site),
                              gss.aut_step_call(site)):
@@ -2242,7 +2256,7 @@ class FreeColoniesTest(unittest.TestCase):
 
     def test_a_release_clears_the_whole_slice_5_record(self):
         for site in gss.SITES:
-            release = _block(self.effects, f"sr_site_release_{site.key}")
+            release = gss.RELEASE.body_in(self.effects, site.key)
             with self.subTest(site=site.key):
                 for var in gss.slice5_vars(site):
                     self.assertIn(f"remove_global_variable = {var}", release)
@@ -2251,7 +2265,7 @@ class FreeColoniesTest(unittest.TestCase):
     def test_a_free_colony_keeps_its_people_and_modules(self):
         for site in gss.SITES:
             k = site.key
-            free = _block(self.effects, f"sr_site_set_free_{k}")
+            free = gss.SET_FREE.body_in(self.effects, k)
             with self.subTest(site=k):
                 self.assertIn(f"set_global_variable = {{ name = sr_site_free_{k} value = yes }}", free)
                 self.assertIn(f"remove_global_variable = sr_site_holder_{k}", free)
@@ -2264,13 +2278,13 @@ class FreeColoniesTest(unittest.TestCase):
     def test_the_monthly_step_spares_a_free_colony_and_grows_it_only_supplied(self):
         for site in gss.SITES:
             k = site.key
-            monthly = _block(self.effects, f"sr_site_monthly_{k}")
+            monthly = gss.MONTHLY.body_in(self.effects, k)
             with self.subTest(site=k):
                 # The adopt-or-release branch skips a free colony, which would be released after the grace.
                 adopt = monthly[monthly.index("random_country"):]
                 limit = monthly[:monthly.index("random_country")]
                 self.assertIn(f"NOT = {{ has_global_variable = sr_site_free_{k} }}", limit[limit.rindex("else_if"):])
-                self.assertIn(f"sr_site_release_{k} = yes", adopt)
+                self.assertIn(gss.by_key_call("release", k), adopt)
                 # No heir: free or released, never straight to a release.
                 self.assertIn(gss.free_or_release_call(k), monthly)
                 # Growth needs a supplier at a free colony.
@@ -2398,7 +2412,7 @@ class FreeColoniesTest(unittest.TestCase):
         self.assertEqual(at, sorted(at), "the spike must come before the colony is set to its level")
         # The same cooldown the demand sets.
         self.assertIn("set_global_variable = { name = sr_site_aut_asked_valles_marineris value = yes days = 1825 }",
-                      _block(self.effects, "sr_site_aut_step_valles_marineris"))
+                      gss.AUT_STEP.body_in(self.effects, "valles_marineris"))
         # The button: held, chartered, not occupied, no question open; never the AI.
         sgui = _block(_strip(_raw("common", "scripted_guis", "sr_colony_sguis.txt")), "sr_colony_revoke_sgui")
         self.assertIn("always = no", _block(sgui, "ai_is_valid"))
@@ -2520,7 +2534,7 @@ class FreeColoniesTest(unittest.TestCase):
         for gone in ("sr_cov_incite_autonomy = {", "sr_cov_sabotage_colony = {"):
             self.assertNotIn(gone, self.effects)
         pick = _block(self.effects, "sr_cov_sabotage_pick")
-        monthly = {site.key: gss.effect_body(self.effects, f"sr_site_monthly_{site.key} = yes") for site in gss.SITES}
+        monthly = {site.key: gss.MONTHLY.body_in(self.effects, site) for site in gss.SITES}
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
