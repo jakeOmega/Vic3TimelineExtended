@@ -6420,27 +6420,57 @@ guesses until an observer run.
       report hides the Bought Officials again and the search reads 0 of 100.
 1190. **The guard.** A second raid that breaks the network within ten years fires no second Power Vacuum.
 
-### Phase 3 step 4a: a Criminal Network's eight privileges (items 1194 to 1202; 2026-12-11)
+### A firm's main building type (items 1191 to 1194; issue #2490, 2026-12-11)
 
-Numbered from 1194 to leave 1191 to 1193 to the colonial programmes' list (PR 2547).
+`private_actors.md` § The Firm Record, "The main building type". The margin (`te_pa_main_margin`, 1.25) is a first
+guess.
 
-1194. **The Deals section.** A network's page shows Deals with eight tiles, each "Off" with its icon; hovering a tile
+1191. **The page.** A firm's page shows "Main Building Type: <type>, making <good>" under its share; the hover names
+      the same, and the concept's hover gives the margin as 25%.
+1192. **Airbus.** A late game where Airbus owns more Aerospace Industry levels than Motor Industry: after its turn, its
+      page reads Aerospace Industry, making Aeroplanes, and its Reach and Standing hovers read that good's tariff and
+      price. A firm with no levels of its types yet (a newly founded one) reads its company's fixed
+      type, Motor Industry for Airbus.
+1193. **The goal keeps its goods.** A firm on Cheaper Inputs whose main type moves (build it another type's levels
+      until it has a quarter more) keeps its goal's two inputs on its row until it changes goal; its page's main
+      type moves at once.
+1194. **The charter keeps its type.** Grant a firm a monopoly charter, then let its main type move: the company keeps
+      the monopoly it was granted (the company's panel), and a law that forbids monopolies takes that one.
+
+### The colonial hooks, step 2 (items 1195 to 1197; 2026-12-11)
+
+1195. **The programmes' tooltips.** With colonies and Private Actors on, hover each programme row in the Colonial
+      Empire panel: Investment names colonial firms for it; Assimilation names independence organizations against it;
+      Garrison names colonial firms for it while an independence organization is Underground or Armed and against it
+      otherwise, and independence organizations against it, then says each level adds 5 to their chance of Exposure. Investment's adds the faster Grievance fade.
+1196. **The actors' side.** Raise Assimilation to 2: at the next turn of a Militant independence organization its
+      Policies line shows the programme at about −1.33 and its Grievance rises. A colonial firm's Policies line shows
+      Investment at +0.67 at level 1. The organization's Colonial Empire hover gives the Garrison's Exposure (5 a level)
+      and Investment's fade at the levels running now, and its Exposure hover's figure moves by 5 a Garrison level.
+1197. **The Garrison's switch.** In a country whose independence organization goes Underground, a colonial firm's
+      Garrison stance turns from negative to positive (±1 × level / 3) within a quarter.
+
+### Phase 3 step 4a: a Criminal Network's eight privileges (items 1200 to 1208; 2026-12-11)
+
+Numbered from 1200 to leave 1198 and 1199 to the colonial programmes' second list (PR 2548).
+
+1200. **The Deals section.** A network's page shows Deals with eight tiles, each "Off" with its icon; hovering a tile
       shows its era name and figures; the popup's grant button names its upkeep and the Favor it earns. No raw key.
-1195. **Grant and revoke.** Grant an Informal Truce: authority upkeep +50 on the country's breakdown, the tile reads
+1201. **Grant and revoke.** Grant an Informal Truce: authority upkeep +50 on the country's breakdown, the tile reads
       "Covert", the ledger reads it, the network's Heat hover has a line "Our deals with it" at −20, and Rackets'
       ceiling hover a +10 line. Revoke: Grievance +3, Favor −30, the lines gone at its next turn.
-1196. **Gates.** Hired Muscle greys out on a Loose Ring with the Organized line in its tooltip; Deniable Asset greys out
+1202. **Gates.** Hired Muscle greys out on a Loose Ring with the Organized line in its tooltip; Deniable Asset greys out
       without the Ministry of Intelligence. Grant each, then drop the stage or the law: at the network's next turn
       each lapses with its ledger line (908, 909).
-1197. **Exposure.** Under Open Government (10%), with all eight held, within a few years at least one deal comes to
+1203. **Exposure.** Under Open Government (10%), with all eight held, within a few years at least one deal comes to
       light: its tile reads exposed, the ledger names it, and Scandal (legitimacy −5) is on the country until the
       date the modifier shows. An Informant Network's scandal ends sooner.
-1198. **Informant Network.** With an Armed or Underground organization up, grant it: that organization's Grievance rises
+1204. **Informant Network.** With an Armed or Underground organization up, grant it: that organization's Grievance rises
       by 1 and its exposure hover shows the informants' line at +10 (+20 with the Ministry of Intelligence).
-1199. **Political Machine Deal and Hired Muscle.** The country's modifiers list the machine's legitimacy (about one point
+1205. **Political Machine Deal and Hired Muscle.** The country's modifiers list the machine's legitimacy (about one point
       per 10 Connections, at most 10) and Hired Muscle's Trade Unions' clout −10%; both are gone a month after revoking.
-1200. **Leniency's upkeep.** Under Rehabilitation-Focused Criminal Justice the Leniency tile's upkeep reads 25, not 50.
-1201. **The AI.** In an observer run, an AI country with an Organized network at Heat 60 or more grants it an Informal
+1206. **Leniency's upkeep.** Under Rehabilitation-Focused Criminal Justice the Leniency tile's upkeep reads 25, not 50.
+1207. **The AI.** In an observer run, an AI country with an Organized network at Heat 60 or more grants it an Informal
       Truce, and none again within ten years; `error.log` names no `te_crim_pv` or `te_pa_pv_*_trc` key.
-1202. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
+1208. **Across a rule-off.** Open a task force, switch Private Actors off for a year and back on: the page's months left
       read what they did when it went off, not a year less.

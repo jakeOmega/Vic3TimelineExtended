@@ -141,6 +141,23 @@ te_pa_sn_price_cheap_pts = 5
 # attention going to the favored rival. A first guess.
 te_pa_favored_rival_conn = 2
 
+# Issue #2490: a firm's main building type is the candidate (a building type of its company type's, a flagship aside,
+# that makes a good) its headquarters owns the most levels of, and it changes only when another's levels are more than
+# this times its own (te_pa_read_main): a clear lead, so a firm whose holdings are close to even keeps one main type
+# rather than trading it back and forth each turn. A first guess.
+te_pa_main_margin = 1.25
+# The same as the share more than its own that another must have, for the concept to print (0.25: 25%).
+te_pa_main_margin_more = { value = te_pa_main_margin subtract = 1 }
+# Company scope, inside te_pa_read_main: the levels another candidate must pass to become its main type.
+te_pa_main_bar = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_mp_cur }
+		value = var:te_pa_mp_cur
+		multiply = te_pa_main_margin
+	}
+}
+
 # Company scope, with scope:te_pa_fr_firm the firm whose rivals are looked for: its main building type's number.
 te_pa_fr_g_main = {
 	value = 0
@@ -396,9 +413,10 @@ te_pa_hold_value = {
 }
 
 # Company scope. Reach's protection part: the import tariff on its main output a third a level, as the system reads it
-# (te_pa_v_out_tariff: 0 where the trade policy lets none collect), all of it under a closed trade policy.
+# (te_pa_v_main_tariff: 0 where the trade policy lets none collect; its main output now, issue #2490), all of it under a
+# closed trade policy.
 te_pa_reach_tariff_value = {
-	value = te_pa_v_out_tariff
+	value = te_pa_v_main_tariff
 	multiply = te_pa_reach_tariff_step
 	if = {
 		limit = { owner = { has_law_or_variant = law_type:law_isolationism } }

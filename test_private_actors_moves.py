@@ -373,13 +373,20 @@ class KindTest(unittest.TestCase):
                 self.assertIn(str(code), keyed("te_pa_move_kind_now", "var:te_pa_move_kind"))
 
     def test_every_firm_type_has_its_charter(self):
+        # Issue #2490: a type with more than one candidate main type grants by the one it was granted on (te_pa_ch_bt)
         gen = block("common/scripted_effects/te_pa_gen_effects.txt", "te_pa_gen_charter_grant")
-        types = re.findall(r"is_company_type = company_type:(\w+)", gen)
-        grants = re.findall(r"add_company_monopoly = bt:(building_\w+)", gen)
-        self.assertGreater(len(types), 300)
-        self.assertEqual(len(types), len(grants))
+        grants = {}
+        for part in re.split(r"(?=limit = \{ is_company_type = company_type:)", gen)[1:]:
+            company = re.match(r"limit = \{ is_company_type = company_type:([\w-]+) \}", part).group(1)
+            grants[company] = sorted(re.findall(r"add_company_monopoly = bt:(building_\w+)", part))
+        self.assertGreater(len(grants), 300)
+        self.assertTrue(all(grants.values()))
         held = block("common/scripted_triggers/te_pa_gen_triggers.txt", "te_pa_gen_charter_held")
-        self.assertEqual(re.findall(r"company_has_building_type_monopoly = bt:(building_\w+)", held), grants)
+        tested = {}
+        for company, building in re.findall(r"is_company_type = company_type:([\w-]+)[^\n]*\n\s*"
+                                            r"company_has_building_type_monopoly = bt:(building_\w+)", held):
+            tested.setdefault(company, []).append(building)
+        self.assertEqual({c: sorted(b) for c, b in tested.items()}, grants)
 
     def test_the_ai_answers_with_its_reason(self):
         answer = block(MOVES_EFFECTS, "te_pa_move_ai_answer")

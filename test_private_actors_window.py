@@ -303,6 +303,8 @@ TERMS = {
     # P1 of the 2026-12-03 play-test notes and issue #2289: Hold, the levels a firm counts in its market, a concept of
     # its own since Market Power's rule and Hold's together came to more than 500 characters; it states no figure
     "hold": (None, ()),
+    # issue #2490: the firm's main building type, read from the levels it owns, and the margin that moves it
+    "main_type": (None, ("te_pa_main_margin_more",)),
     # F6 of the 2026-12-07 play-test feedback (the owner: "In vanilla companies do not do any research. The concept says
     # that the company does pay for its research. But what is that research?")
     "firm_research": (None, ("te_pa_research_lab_share", "te_pa_gen_research_lab_extra")),
@@ -426,7 +428,7 @@ TERMS = {
 }
 TERM_NAMES = {"strength": "Holding Strength", "ceiling": "Ceiling", "petition": "Petition", "basis": "Legal Basis",
               "reach": "Reach", "investment_reduction": "Investment Reduction", "cartel_control": "Cartel Control",
-              "hold": "Hold", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
+              "hold": "Hold", "main_type": "Main Building Type", "firm_research": "Firm Research", "pv_privilege": "Privilege", "pv_liability": "Liability",
               "pv_entr": "Entrenchment", "pv_tenure": "Tenure", "pv_negotiated": "Negotiated", "pv_imposed": "Imposed", "pv_entitled": "Entitled", "pv_burden": "Burden", "pv_charter": "Monopoly Charter",
               "pv_champ": "National Champion", "pv_seat": "Council Seat", "pv_proc": "Procurement Contract",
               "pv_rsg": "Regulatory Autonomy", "pv_ext": "Overseas Charter", "pv_tax": "Tax Exemption",
