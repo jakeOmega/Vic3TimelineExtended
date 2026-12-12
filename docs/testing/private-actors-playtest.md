@@ -6528,3 +6528,16 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
       the ledger reads "wins a permanent truce". Raid the network: the ledger reads "has its permanent truce broken by a
       raid" and the Truce ends.
 1222. **No second demand.** After refusing, no new demand comes for ten years; `error.log` names no `te_crim.4` key.
+
+### Phase 3 step 5: a Criminal Network and the regional blocs (items 1223 to 1226; 2026-12-12)
+
+1223. **Wet states.** With a network working a state in a bloc that begins Non-Compliance, at the network's next quarter
+      the Rackets and Pipeline ceiling hovers show "States under a regional bloc's Non-Compliance" above 0; after
+      Federal Enforcement ends it, the line returns to 0 at the next quarter.
+1224. **Local Police Control.** Grant Local Police Control to a bloc holding one of the network's states: the Bought
+      Officials ceiling hover (once they are known) shows the regional blocs' line above 0.
+1225. **Shield and allies.** A bloc of Standing under 30 holding one of its states lowers the Exposure hover's regional
+      blocs line below 0; open a task force and at the next turn it reads 0 or above. A cooperative bloc of Standing
+      60 or more raises it above 0, and the Raid button's cut grows.
+1226. **No blocs.** In a country with no regional blocs all four lines read 0 and
+      `error.log` names no `te_crim_bl` or `te_rb_b` key.
