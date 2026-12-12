@@ -239,7 +239,7 @@ class HandTypedFiguresTest(unittest.TestCase):
         for key in ("te_antarctic_station_upkeep_desc", "te_decision_open_antarctic_station_desc",
                     "te_antarctic_station_upkeep_tt"):
             with self.subTest(key=key):
-                self.assertIn("a tenth of a percent", LOC[key])
+                self.assertIn("0.1%", LOC[key])
                 self.assertRegex(LOC[key], rf"{floor:,.0f} a week")
         mods = _strip(_read("common", "static_modifiers", "te_global_commons_un_modifiers.txt"))
         regime = _block(mods, "un_regime_antarctic_station_modifier")

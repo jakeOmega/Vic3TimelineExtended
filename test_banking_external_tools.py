@@ -865,7 +865,7 @@ class NonModifierTooltipTest(unittest.TestCase):
                       % (*costs, fatigue_cap), t('banking_nonmod_emergency_import_financing_tt'))
         for key in ('banking_nonmod_sterilize_inflows_tt', 'banking_nonmod_sterilize_float_tt',
                     'banking_nonmod_emergency_import_financing_tt'):
-            self.assertIn('weekly government expense, a quarter of it a week', t(key))
+            self.assertIn("weekly government expense, 25% of the month's", t(key))
 
         holiday = s.effects['banking_effect_cb_bank_holiday']
         cooldown = next(val for key, _, val in holiday

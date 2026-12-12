@@ -7967,7 +7967,7 @@ class SitesFinalReviewTests(unittest.TestCase):
             self.assertNotIn("levels make one", L[key], key)
         # How It Works reads nothing (test_grand_monuments_layout), so it states the figure.
         self.assertEqual(squash(strip_comments(block(read(VALUES), "gm_level_grandeur_1836"))), "value = 5")
-        self.assertIn("(5 in 1836, and a tenth as much in a world ten times richer)", L["gm_je_how_grandeur"])
+        self.assertIn("5 in 1836, and 10% of that in a world ten times richer", L["gm_je_how_grandeur"])
         # A floor, so the wealth factor never divides by zero.
         self.assertIn("min = 0.00001", squash(block(read(VALUES), "gm_world_rate_now")))
 
