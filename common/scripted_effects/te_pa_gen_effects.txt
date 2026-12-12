@@ -150936,6 +150936,13 @@ te_pa_gen_ca_stamps_shift = {
 		}
 		change_variable = { name = te_pa_pv_acc add = scope:te_pa_home.var:te_pa_ma_gap }
 	}
+	if = {
+		limit = {
+			has_variable = te_pa_crim_ent_m
+			scope:te_pa_home = { has_variable = te_pa_ma_gap }
+		}
+		change_variable = { name = te_pa_crim_ent_m add = scope:te_pa_home.var:te_pa_ma_gap }
+	}
 }
 
 # Scope: a political movement, an organization, at its founding (te_pa_org_found). Its name's part, drawn once

@@ -530,7 +530,9 @@ CA_MONTH_STAMPS: tuple = ("te_pa_rb_mr_m", "te_pa_rb_fc_m", "te_pa_rb_audit_m", 
                           *(f"te_pa_pv_{g}{s}" for g in CRIM_PRIVILEGES for s in ("", "_fv_month")),
                           "te_pa_crim_pvai_m",
                           # its liabilities' months (step 4b, imposed only)
-                          *(f"te_pa_pv_{g}" for g in CRIM_LIABILITIES))
+                          *(f"te_pa_pv_{g}" for g in CRIM_LIABILITIES),
+                          # its last demand for a permanent truce while Entitled (step 4c)
+                          "te_pa_crim_ent_m")
 # (its own waits from steps 3a and 3b, te_crim_*, are moved by te_crim_resume, which te_pa_ca_resume calls)
 # The fields a turn, a quarter or a sync writes afresh before any reader needs them, so the mirror leaves them out:
 # the turn's readings (§ 7.2), the row and its Funds bar, the quarter's own income and Standing's anchor in force, a

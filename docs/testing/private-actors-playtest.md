@@ -6516,14 +6516,27 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1218. **Income.** Asset Forfeiture and the Anti-Money-Laundering Mandate together bring the income line to about
       0.64 of itself; a network lying low earns no Connections from laundering under the mandate, half under forfeiture.
 
-### The colonial hooks, step 3b: the war of independence (items 1219 to 1222; 2026-12-12)
+### Phase 3 step 4c1: a Criminal Network's stall and Entitled's demand (items 1219 to 1222; 2026-12-12)
 
-1219. **The pool.** With Private Actors on, an empire under bar 40 with an Armed independence organization: the Colonial
+1219. **The stall.** With a network holding 15 or more Bought Officials, start enacting Dedicated Police (from Local
+      Police): within a quarter the enactment takes a setback, and the network's Bought Officials fall by 5. While its
+      officials are unknown the ledger shows no line; once known, the line reads "stalls <law> through officials it has
+      bought". No second setback from it within a year.
+1220. **Entitled's demand.** Grant an Informal Truce and a Political Machine Deal (Entrenchment 4): at the network's next
+      turn "A Truce for Good" opens. Refuse: its Grievance +2 and Favor −20 on its page.
+1221. **A permanent truce.** Concede instead: the Truce's Revoke greys out with its tooltip naming the permanent truce;
+      the ledger reads "wins a permanent truce". Raid the network: the ledger reads "has its permanent truce broken by a
+      raid" and the Truce ends.
+1222. **No second demand.** After refusing, no new demand comes for ten years; `error.log` names no `te_crim.4` key.
+
+### The colonial hooks, step 3b: the war of independence (items 1223 to 1226; 2026-12-12)
+
+1223. **The pool.** With Private Actors on, an empire under bar 40 with an Armed independence organization: the Colonial
       Empire bar's Private actors hover says an Armed one makes a declaration more likely; over an observer run such
       empires see declarations about twice as often (two Armed organizations at most count).
-1220. **The pick.** With two colonies that could declare, the one in the Armed organization's homeland declares first.
-1221. **Joining.** Fight the declaration: within a month the organization's ledger reads "joins its people's war of
+1224. **The pick.** With two colonies that could declare, the one in the Armed organization's homeland declares first.
+1225. **Joining.** Fight the declaration: within a month the organization's ledger reads "joins its people's war of
       independence", its page shows In the Uprising, and the rebels carry Armed Wings at Our Side (+2.5% to +5% offense
       and defense for one organization).
-1222. **The end.** Win the war: the organization is driven underground (line 447). Lose it, or let the talks end
+1226. **The end.** Win the war: the organization is driven underground (line 447). Lose it, or let the talks end
       it: the organization stands down to Moderate with no armed wing and Grievance 0 (line 448).

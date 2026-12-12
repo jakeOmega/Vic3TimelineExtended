@@ -650,6 +650,8 @@ te_crim_turn = {
 	te_crim_aim_pick = yes
 	# step 4a: its privileges' year (Leniency's Standing, a Deniable Asset's Connections) and the covert rolls
 	te_crim_pv_turn = yes
+	# step 4c: Entitled's demand
+	te_crim_ent_check = yes
 	te_crim_verb = yes
 	te_crim_declared = yes
 }
@@ -772,6 +774,12 @@ te_crim_quarter = {
 	te_pa_strength_trend = { H = cbo }
 	te_crim_tf_check = yes
 	te_crim_ai_quarter = yes
+	# step 4c: a reform that hurts it, stalled through its Bought Officials (here, as a cartel firm's is from its
+	# quarter, since a law can start and end between two turns)
+	if = {
+		limit = { te_crim_can_stall = yes }
+		te_crim_stall = yes
+	}
 	te_crim_act_stage = yes
 }
 
@@ -946,6 +954,7 @@ te_crim_teardown = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
 	te_pa_drop = { VAR = te_crim_mch_m }
+	te_pa_drop = { VAR = te_crim_ent_ask }
 }
 
 # ---------------------------------------------------------------------------
@@ -1121,6 +1130,13 @@ te_crim_sa_raid = {
 	change_variable = { name = te_pa_griev add = te_crim_raid_griev }
 	set_variable = { name = te_crim_raid_m value = te_history_month_index }
 	te_pa_ledger_firm = { VERB = 875 }
+	# step 4c: a raid breaks a permanent truce (930), the Truce with it (892)
+	if = {
+		limit = { has_variable = te_crim_trc_perm }
+		remove_variable = te_crim_trc_perm
+		te_pa_ledger_firm = { VERB = 930 }
+		te_crim_pv_end = { ID = trc VAR = te_pa_pv_trc VERB = 892 }
+	}
 	scope:te_pa_home = { add_modifier = { name = te_crim_raid months = 6 } }
 	te_crim_act_stage = yes
 	te_pa_row_sync = yes
@@ -1534,6 +1550,7 @@ te_crim_resume = {
 	te_pa_month_shift = { VAR = te_crim_purge_m }
 	te_pa_month_shift = { VAR = te_crim_intim_m }
 	te_pa_month_shift = { VAR = te_crim_assn_m }
+	te_pa_month_shift = { VAR = te_crim_stall_m }
 }
 
 # ---------------------------------------------------------------------------
@@ -1579,4 +1596,96 @@ te_crim_lb_cmd_lift = {
 		te_crim_pv_end = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
 	}
 	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# ---------------------------------------------------------------------------
+# Step 4c: the stall and Entitled's demand
+# ---------------------------------------------------------------------------
+# Against reforms that hurt it (te_crim_reform_hurts) a network uses the firms' stall (te_pa_do_stall): it spends
+# te_crim_stall_cost of its Bought Officials for one enactment setback, at most once in te_crim_stall_months (half that
+# once Entitled), and the country's te_pa_stall_law/_month keep a law to one setback a year from firms and network
+# together. Its line (926) names the law, and the state sees it only once its Bought Officials are known.
+# An Entitled network (te_crim_entitled) holding an Informal Truce demands, once in te_crim_ent_ask_years, that the Truce
+# be made permanent (927; stamp te_pa_crim_ent_m): a player's government answers te_crim.4, an AI's concedes at Heat
+# te_crim_ent_ai_heat or more. Conceded (928): te_crim_trc_perm, and the Truce cannot be revoked; a raid breaks it
+# (930). Refused (929): Grievance +te_crim_ent_refuse_griev, Favor -te_crim_ent_refuse_favor.
+# Ledger: 926 stalls <law>, 927 demands a permanent truce, 928 wins it, 929 is refused it, 930 a raid breaks it.
+
+# Network scope (scope:te_pa_home its country): the stall.
+te_crim_stall = {
+	set_variable = { name = te_pa_cbo value = te_crim_cbo_after_stall }
+	set_variable = { name = te_crim_stall_m value = te_history_month_index }
+	scope:te_pa_home = {
+		set_variable = { name = te_pa_stall_law value = te_pa_gen_enacting_law_index }
+		set_variable = { name = te_pa_stall_law_month value = te_history_month_index }
+		add_enactment_setback = 1
+	}
+	save_scope_as = te_pa_l_actor
+	if = {
+		limit = { var:te_crim_cbo_known ?= 1 }
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 926 KNOWN = 1 } }
+	}
+	else = {
+		scope:te_pa_home = { te_pa_ledger_add = { VERB = 926 KNOWN = 0 } }
+	}
+	if = {
+		limit = { exists = scope:te_pa_l_new }
+		scope:te_pa_l_new = {
+			set_variable = { name = te_pa_l_law value = scope:te_pa_home.var:te_pa_stall_law }
+		}
+	}
+}
+
+# Network scope (scope:te_pa_home its country), its turn. A player's country holds one demand at a time
+# (te_crim_ent_ask); with one waiting the network asks at a later turn.
+te_crim_ent_check = {
+	if = {
+		limit = {
+			te_crim_ent_asks = yes
+			OR = {
+				scope:te_pa_home = { is_ai = yes }
+				scope:te_pa_home = { NOT = { has_variable = te_crim_ent_ask } }
+			}
+		}
+		set_variable = { name = te_pa_crim_ent_m value = te_history_month_index }
+		te_pa_ledger_firm = { VERB = 927 }
+		if = {
+			limit = { scope:te_pa_home = { is_ai = yes } }
+			if = {
+				limit = { te_crim_v_heat >= te_crim_ent_ai_heat }
+				te_crim_ent_concede = yes
+			}
+			else = {
+				te_crim_ent_refuse = yes
+			}
+		}
+		else = {
+			save_scope_as = te_crim_ent_net
+			scope:te_pa_home = {
+				set_variable = { name = te_crim_ent_ask value = scope:te_crim_ent_net }
+				trigger_event = { id = te_crim.4 }
+			}
+		}
+	}
+}
+
+# Network scope: its demand conceded. The Truce is made permanent (928).
+te_crim_ent_concede = {
+	custom_tooltip = {
+		text = te_crim_ent_concede_tt
+		set_variable = { name = te_crim_trc_perm value = 1 }
+	}
+	te_pa_ledger_firm = { VERB = 928 }
+	te_pa_row_sync = yes
+}
+
+# Network scope: its demand refused. Its Grievance and our Favor with it (929).
+te_crim_ent_refuse = {
+	custom_tooltip = {
+		text = te_crim_ent_refuse_tt
+		te_pa_pv_griev_add = { BY = te_crim_ent_refuse_griev }
+		te_pa_favor_set = { BY = te_pa_fv_by_crim_ent_refuse WHY = lost }
+	}
+	te_pa_ledger_firm = { VERB = 929 }
+	te_pa_row_sync = yes
 }

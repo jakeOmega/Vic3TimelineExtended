@@ -2181,6 +2181,14 @@ coastal states. A Militarized Crackdown shrinks its Enforcers but raises its Hea
 and the turmoil in its states. A crackdown can't sit beside an Informal Truce,
 nor customs beside a Smuggling Corridor.
 
+A network fights reforms that hurt it, such as stronger policing, a secret
+police, open government or free trade. With enough Bought Officials it spends
+some of them to stall the law with a setback, once a year, or twice a year once
+it is Entitled. A network whose deals with you have made it Entitled and that
+holds an Informal Truce will, about once a decade, demand that the truce be
+made permanent. Concede, and you can no longer revoke it; only a raid breaks it.
+Refuse, and its Grievance rises and its Favor with you falls.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

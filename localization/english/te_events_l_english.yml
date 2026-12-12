@@ -5709,6 +5709,11 @@
  te_crim.3.d:0 "The judge hearing the case against the criminal network was shot on the steps of the courthouse this morning. The task force's witnesses have stopped answering their doors, and its files are with a court that now has no one willing to sit. The network has made its point, and everyone in the profession has heard it."
  te_crim.3.f:0 "\"He knew what they would do. He sat anyway.\""
  te_crim.3.t:0 "A Judge Killed"
+ te_crim.4.a:0 "Make the truce permanent. The quiet is worth it."
+ te_crim.4.b:0 "The state does not sign treaties with gangs."
+ te_crim.4.d:0 "The men who keep the peace in the network's streets have sent word through the usual go-betweens. The truce has held, they say, and the government has gained from it as much as they have. Now they want it to hold for good: no more talk of revoking it whenever a new minister wants headlines. If the government will not promise that, they can't promise the quiet either."
+ te_crim.4.f:0 "\"Tell the minister we are reasonable men. Tell the minister also that we have long memories.\""
+ te_crim.4.t:0 "A Truce for Good"
 
 #
 # TE_CULTURE_MERGE
