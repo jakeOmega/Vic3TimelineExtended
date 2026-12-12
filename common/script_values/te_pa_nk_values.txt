@@ -1,0 +1,31 @@
+﻿# Private Actors: the nuclear hooks' values (te_pa_nk_effects.txt; docs/systems/mod_systems/private_actors.md § Nuclear
+# Weapons and the UN). A nuclear act of its government's moves the Anti-War Movement's organization once, through the
+# currencies it already has: Grievance (within the violence's window of twelve months, te_pa_orgv_griev_violence, 3 at
+# most with bloodshed and Send Troops) and outrage (held to 30, fading 1.5 a month). The sizes are bloodshed's and Send
+# Troops' (te_pa_orgv_values.txt), first guesses to read against a game.
+
+# A first use: bloodshed's.
+te_pa_nk_use_griev = 2
+te_pa_nk_use_outrage = 10
+# An answer to a strike on us: half.
+te_pa_nk_retal_griev = 1
+te_pa_nk_retal_outrage = 5
+# A public ultimatum, or a private warning made public.
+te_pa_nk_threat_griev = 1
+te_pa_nk_threat_outrage = 5
+
+te_pa_nk_use_outrage_after = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_nk_use_outrage
+	max = te_pa_org_outrage_max
+}
+te_pa_nk_retal_outrage_after = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_nk_retal_outrage
+	max = te_pa_org_outrage_max
+}
+te_pa_nk_threat_outrage_after = {
+	value = te_pa_ml_outrage_value
+	add = te_pa_nk_threat_outrage
+	max = te_pa_org_outrage_max
+}

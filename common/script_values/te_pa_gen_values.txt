@@ -49483,6 +49483,119 @@ te_pa_gen_ps_colonial_garrison = {
 	}
 }
 
+# nuclear_programme (nuclear): Money for warheads: the movement's oldest target, and procurement for the arms
+# makers.
+te_pa_gen_ps_s_nuclear_programme = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = no te_pa_is_ca = no }
+		if = { limit = { var:te_pa_g_f_military ?= 1 } add = 1 }
+	}
+	else_if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = -1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_programme = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_programme = yes } add = te_pa_gen_ps_s_nuclear_programme }
+}
+
+# nuclear_arsenal (nuclear): Holding the bomb at all: the movement asks for none.
+te_pa_gen_ps_s_nuclear_arsenal = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = -1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_arsenal = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_arsenal = yes } add = te_pa_gen_ps_s_nuclear_arsenal }
+}
+
+# nuclear_high_alert (nuclear): Forces ready to fire within minutes: the danger of an accident the movement
+# campaigns against.
+te_pa_gen_ps_s_nuclear_high_alert = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = -2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_high_alert = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_high_alert = yes } add = te_pa_gen_ps_s_nuclear_high_alert }
+}
+
+# nuclear_no_first_use (nuclear): A pledge never to strike first: welcome, though the warheads stay.
+te_pa_gen_ps_s_nuclear_no_first_use = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 1 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_no_first_use = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_no_first_use = yes } add = te_pa_gen_ps_s_nuclear_no_first_use }
+}
+
+# nuclear_freeze (nuclear): A programme frozen by treaty or held at a ceiling: what the movement asks of every
+# government.
+te_pa_gen_ps_s_nuclear_freeze = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_freeze = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_freeze = yes } add = te_pa_gen_ps_s_nuclear_freeze }
+}
+
+# nuclear_disarmament (nuclear): Warheads taken apart, or given up for good: the movement's goal reached.
+te_pa_gen_ps_s_nuclear_disarmament = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_disarmament = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_disarmament = yes } add = te_pa_gen_ps_s_nuclear_disarmament }
+}
+
+# nuclear_ban (nuclear): A party to the UN's Treaty on the Prohibition of Nuclear Weapons: the movement's
+# cause made law.
+te_pa_gen_ps_s_nuclear_ban = {
+	value = 0
+	if = {
+		limit = { te_pa_is_ma = yes }
+		if = { limit = { is_political_movement_type = movement_anti_war } add = 2 }
+	}
+	min = -2
+	max = 2
+}
+te_pa_gen_ps_nuclear_ban = {
+	value = 0
+	if = { limit = { te_pa_gen_ps_on_nuclear_ban = yes } add = te_pa_gen_ps_s_nuclear_ban }
+}
+
 te_pa_gen_ps_for = {
 	value = 0
 	if = { limit = { te_pa_gen_ps_carbon_tax > 0 } add = te_pa_gen_ps_carbon_tax }
@@ -49499,6 +49612,13 @@ te_pa_gen_ps_for = {
 	if = { limit = { te_pa_gen_ps_colonial_investment > 0 } add = te_pa_gen_ps_colonial_investment }
 	if = { limit = { te_pa_gen_ps_colonial_assimilation > 0 } add = te_pa_gen_ps_colonial_assimilation }
 	if = { limit = { te_pa_gen_ps_colonial_garrison > 0 } add = te_pa_gen_ps_colonial_garrison }
+	if = { limit = { te_pa_gen_ps_nuclear_programme > 0 } add = te_pa_gen_ps_nuclear_programme }
+	if = { limit = { te_pa_gen_ps_nuclear_arsenal > 0 } add = te_pa_gen_ps_nuclear_arsenal }
+	if = { limit = { te_pa_gen_ps_nuclear_high_alert > 0 } add = te_pa_gen_ps_nuclear_high_alert }
+	if = { limit = { te_pa_gen_ps_nuclear_no_first_use > 0 } add = te_pa_gen_ps_nuclear_no_first_use }
+	if = { limit = { te_pa_gen_ps_nuclear_freeze > 0 } add = te_pa_gen_ps_nuclear_freeze }
+	if = { limit = { te_pa_gen_ps_nuclear_disarmament > 0 } add = te_pa_gen_ps_nuclear_disarmament }
+	if = { limit = { te_pa_gen_ps_nuclear_ban > 0 } add = te_pa_gen_ps_nuclear_ban }
 	max = 4
 }
 te_pa_gen_ps_against = {
@@ -49517,6 +49637,13 @@ te_pa_gen_ps_against = {
 	if = { limit = { te_pa_gen_ps_colonial_investment < 0 } subtract = te_pa_gen_ps_colonial_investment }
 	if = { limit = { te_pa_gen_ps_colonial_assimilation < 0 } subtract = te_pa_gen_ps_colonial_assimilation }
 	if = { limit = { te_pa_gen_ps_colonial_garrison < 0 } subtract = te_pa_gen_ps_colonial_garrison }
+	if = { limit = { te_pa_gen_ps_nuclear_programme < 0 } subtract = te_pa_gen_ps_nuclear_programme }
+	if = { limit = { te_pa_gen_ps_nuclear_arsenal < 0 } subtract = te_pa_gen_ps_nuclear_arsenal }
+	if = { limit = { te_pa_gen_ps_nuclear_high_alert < 0 } subtract = te_pa_gen_ps_nuclear_high_alert }
+	if = { limit = { te_pa_gen_ps_nuclear_no_first_use < 0 } subtract = te_pa_gen_ps_nuclear_no_first_use }
+	if = { limit = { te_pa_gen_ps_nuclear_freeze < 0 } subtract = te_pa_gen_ps_nuclear_freeze }
+	if = { limit = { te_pa_gen_ps_nuclear_disarmament < 0 } subtract = te_pa_gen_ps_nuclear_disarmament }
+	if = { limit = { te_pa_gen_ps_nuclear_ban < 0 } subtract = te_pa_gen_ps_nuclear_ban }
 	max = 4
 }
 te_pa_gen_ps_n = {
@@ -49535,6 +49662,13 @@ te_pa_gen_ps_n = {
 	if = { limit = { OR = { te_pa_gen_ps_colonial_investment > 0 te_pa_gen_ps_colonial_investment < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_colonial_assimilation > 0 te_pa_gen_ps_colonial_assimilation < 0 } } add = 1 }
 	if = { limit = { OR = { te_pa_gen_ps_colonial_garrison > 0 te_pa_gen_ps_colonial_garrison < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_programme > 0 te_pa_gen_ps_nuclear_programme < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_arsenal > 0 te_pa_gen_ps_nuclear_arsenal < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_high_alert > 0 te_pa_gen_ps_nuclear_high_alert < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_no_first_use > 0 te_pa_gen_ps_nuclear_no_first_use < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_freeze > 0 te_pa_gen_ps_nuclear_freeze < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_disarmament > 0 te_pa_gen_ps_nuclear_disarmament < 0 } } add = 1 }
+	if = { limit = { OR = { te_pa_gen_ps_nuclear_ban > 0 te_pa_gen_ps_nuclear_ban < 0 } } add = 1 }
 }
 te_pa_gen_ps_fv_value = {
 	value = te_pa_gen_ps_for

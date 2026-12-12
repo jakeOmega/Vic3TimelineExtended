@@ -507,6 +507,22 @@ the arsenal itself, its own row in the group's table, comes from [the nuclear
 taboo's burden](#what-the-nuclear-taboo-costs) and counts at once, whatever
 your doctrine's tenure.
 
+### Private actors and the bomb
+
+Under the Private Actors rule, an Anti-War Movement organization takes sides on
+your nuclear choices as standing policy (see [Favor](03-economy.md#favor),
+"Policies in force"). It opposes a funded weapons program (−1), holding warheads
+at all (−1) and High Alert (−2); it supports No First Use (+1), a frozen program
+or an arsenal ceiling (+2), disarmament (+2) and membership of the UN's Treaty on
+the Prohibition of Nuclear Weapons (+2). Arms firms support the program's
+funding (+1). Each choice's tooltip names who is for and against it.
+
+Two acts also move the organization once, through its Grievance and outrage: a
+nuclear strike (+2 Grievance and +10 outrage, half that for an answer to a strike
+on you) and a public ultimatum (+1 and +5). A private warning stays secret and
+moves nobody. The strike's and the ultimatum's tooltips say so, the
+organization's ledger records it, and the Year in Brief counts the protests.
+
 ### The nuclear umbrella and nuclear guarantees
 
 Your direct subjects are under your **nuclear umbrella** while you hold Nuclear

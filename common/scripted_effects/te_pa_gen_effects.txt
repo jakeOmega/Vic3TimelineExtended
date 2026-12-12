@@ -152366,6 +152366,13 @@ te_pa_gen_ps_row_copy = {
 		save_scope_value_as = { name = te_pa_r_ps_colonial_investment_now value = te_pa_gen_ps_colonial_investment }
 		save_scope_value_as = { name = te_pa_r_ps_colonial_assimilation_now value = te_pa_gen_ps_colonial_assimilation }
 		save_scope_value_as = { name = te_pa_r_ps_colonial_garrison_now value = te_pa_gen_ps_colonial_garrison }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_programme_now value = te_pa_gen_ps_nuclear_programme }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_arsenal_now value = te_pa_gen_ps_nuclear_arsenal }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_high_alert_now value = te_pa_gen_ps_nuclear_high_alert }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_no_first_use_now value = te_pa_gen_ps_nuclear_no_first_use }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_freeze_now value = te_pa_gen_ps_nuclear_freeze }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_disarmament_now value = te_pa_gen_ps_nuclear_disarmament }
+		save_scope_value_as = { name = te_pa_r_ps_nuclear_ban_now value = te_pa_gen_ps_nuclear_ban }
 	}
 	set_variable = { name = te_pa_r_ps_n value = scope:te_pa_r_ps_n_now }
 	set_variable = { name = te_pa_r_ps_for value = scope:te_pa_r_ps_for_now }
@@ -152386,6 +152393,13 @@ te_pa_gen_ps_row_copy = {
 	set_variable = { name = te_pa_r_ps_colonial_investment value = scope:te_pa_r_ps_colonial_investment_now }
 	set_variable = { name = te_pa_r_ps_colonial_assimilation value = scope:te_pa_r_ps_colonial_assimilation_now }
 	set_variable = { name = te_pa_r_ps_colonial_garrison value = scope:te_pa_r_ps_colonial_garrison_now }
+	set_variable = { name = te_pa_r_ps_nuclear_programme value = scope:te_pa_r_ps_nuclear_programme_now }
+	set_variable = { name = te_pa_r_ps_nuclear_arsenal value = scope:te_pa_r_ps_nuclear_arsenal_now }
+	set_variable = { name = te_pa_r_ps_nuclear_high_alert value = scope:te_pa_r_ps_nuclear_high_alert_now }
+	set_variable = { name = te_pa_r_ps_nuclear_no_first_use value = scope:te_pa_r_ps_nuclear_no_first_use_now }
+	set_variable = { name = te_pa_r_ps_nuclear_freeze value = scope:te_pa_r_ps_nuclear_freeze_now }
+	set_variable = { name = te_pa_r_ps_nuclear_disarmament value = scope:te_pa_r_ps_nuclear_disarmament_now }
+	set_variable = { name = te_pa_r_ps_nuclear_ban value = scope:te_pa_r_ps_nuclear_ban_now }
 }
 
 # The policy-stance table (POLICY_STANCES), for the AI. Country scope: te_pa_gen_ps_ai_start zeroes the
@@ -152407,6 +152421,13 @@ te_pa_gen_ps_ai_start = {
 	set_variable = { name = te_pa_ps_ai_acc_colonial_investment value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_colonial_assimilation value = 0 }
 	set_variable = { name = te_pa_ps_ai_acc_colonial_garrison value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_programme value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_arsenal value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_high_alert value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_no_first_use value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_freeze value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_disarmament value = 0 }
+	set_variable = { name = te_pa_ps_ai_acc_nuclear_ban value = 0 }
 }
 te_pa_gen_ps_ai_add = {
 	save_scope_value_as = { name = te_pa_ps_w value = te_pa_ps_weight }
@@ -152480,6 +152501,41 @@ te_pa_gen_ps_ai_add = {
 		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_colonial_garrison multiply = scope:te_pa_ps_w divide = 2 } }
 		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_colonial_garrison add = scope:te_pa_ps_ai_v } }
 	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_programme > 0 te_pa_gen_ps_s_nuclear_programme < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_programme multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_programme add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_arsenal > 0 te_pa_gen_ps_s_nuclear_arsenal < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_arsenal multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_arsenal add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_high_alert > 0 te_pa_gen_ps_s_nuclear_high_alert < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_high_alert multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_high_alert add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_no_first_use > 0 te_pa_gen_ps_s_nuclear_no_first_use < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_no_first_use multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_no_first_use add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_freeze > 0 te_pa_gen_ps_s_nuclear_freeze < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_freeze multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_freeze add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_disarmament > 0 te_pa_gen_ps_s_nuclear_disarmament < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_disarmament multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_disarmament add = scope:te_pa_ps_ai_v } }
+	}
+	if = {
+		limit = { OR = { te_pa_gen_ps_s_nuclear_ban > 0 te_pa_gen_ps_s_nuclear_ban < 0 } }
+		save_scope_value_as = { name = te_pa_ps_ai_v value = { value = te_pa_gen_ps_s_nuclear_ban multiply = scope:te_pa_ps_w divide = 2 } }
+		scope:te_pa_home = { change_variable = { name = te_pa_ps_ai_acc_nuclear_ban add = scope:te_pa_ps_ai_v } }
+	}
 }
 te_pa_gen_ps_ai_end = {
 	set_variable = { name = te_pa_ps_ai_carbon_tax value = { value = var:te_pa_ps_ai_acc_carbon_tax min = -1 max = 1 } }
@@ -152510,6 +152566,20 @@ te_pa_gen_ps_ai_end = {
 	remove_variable = te_pa_ps_ai_acc_colonial_assimilation
 	set_variable = { name = te_pa_ps_ai_colonial_garrison value = { value = var:te_pa_ps_ai_acc_colonial_garrison min = -1 max = 1 } }
 	remove_variable = te_pa_ps_ai_acc_colonial_garrison
+	set_variable = { name = te_pa_ps_ai_nuclear_programme value = { value = var:te_pa_ps_ai_acc_nuclear_programme min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_programme
+	set_variable = { name = te_pa_ps_ai_nuclear_arsenal value = { value = var:te_pa_ps_ai_acc_nuclear_arsenal min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_arsenal
+	set_variable = { name = te_pa_ps_ai_nuclear_high_alert value = { value = var:te_pa_ps_ai_acc_nuclear_high_alert min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_high_alert
+	set_variable = { name = te_pa_ps_ai_nuclear_no_first_use value = { value = var:te_pa_ps_ai_acc_nuclear_no_first_use min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_no_first_use
+	set_variable = { name = te_pa_ps_ai_nuclear_freeze value = { value = var:te_pa_ps_ai_acc_nuclear_freeze min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_freeze
+	set_variable = { name = te_pa_ps_ai_nuclear_disarmament value = { value = var:te_pa_ps_ai_acc_nuclear_disarmament min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_disarmament
+	set_variable = { name = te_pa_ps_ai_nuclear_ban value = { value = var:te_pa_ps_ai_acc_nuclear_ban min = -1 max = 1 } }
+	remove_variable = te_pa_ps_ai_acc_nuclear_ban
 }
 te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_carbon_tax
@@ -152526,4 +152596,11 @@ te_pa_gen_ps_ai_clear = {
 	remove_variable = te_pa_ps_ai_colonial_investment
 	remove_variable = te_pa_ps_ai_colonial_assimilation
 	remove_variable = te_pa_ps_ai_colonial_garrison
+	remove_variable = te_pa_ps_ai_nuclear_programme
+	remove_variable = te_pa_ps_ai_nuclear_arsenal
+	remove_variable = te_pa_ps_ai_nuclear_high_alert
+	remove_variable = te_pa_ps_ai_nuclear_no_first_use
+	remove_variable = te_pa_ps_ai_nuclear_freeze
+	remove_variable = te_pa_ps_ai_nuclear_disarmament
+	remove_variable = te_pa_ps_ai_nuclear_ban
 }

@@ -24,6 +24,7 @@
 #  7    rob      the treasury robbed                    418                                      money
 #  8    pol      money given in politics                43 44 183 184                            money
 #  9    defy     national law refused by a region       800                                      count
+# 10    nuke     protests at our nuclear acts            454-456                                  count
 #
 # A kind's tallies on the country: te_pa_br_<K>_n (count, or money for a money kind), _u (the part whose author was
 # unknown), _x (its extra figure); on an actor, te_pa_br_<K>_a (its known part), and te_pa_br_seen, the period it was
@@ -126,6 +127,13 @@ te_pa_brief_note = {
 		limit = { local_var:te_pa_br_v = 800 }
 		te_pa_brief_count = { K = defy }
 	}
+	else_if = {
+		limit = {
+			local_var:te_pa_br_v >= 454
+			local_var:te_pa_br_v <= 456
+		}
+		te_pa_brief_count = { K = nuke }
+	}
 }
 
 # Country scope: the brief's period begun, the first time the country counts anything: from this month, its roll
@@ -209,6 +217,7 @@ te_pa_brief_actor_reset = {
 	te_pa_drop = { VAR = te_pa_br_rob_a }
 	te_pa_drop = { VAR = te_pa_br_pol_a }
 	te_pa_drop = { VAR = te_pa_br_defy_a }
+	te_pa_drop = { VAR = te_pa_br_nuke_a }
 	te_pa_drop = { VAR = te_pa_br_ord }
 }
 
@@ -294,6 +303,7 @@ te_pa_brief_roll = {
 	te_pa_brief_roll_one = { K = rob CODE = 7 }
 	te_pa_brief_roll_one = { K = pol CODE = 8 }
 	te_pa_brief_roll_one = { K = defy CODE = 9 }
+	te_pa_brief_roll_one = { K = nuke CODE = 10 }
 	if = {
 		limit = { has_variable_list = te_pa_br_who }
 		clear_variable_list = te_pa_br_who

@@ -1818,7 +1818,11 @@ class AuditsTest(unittest.TestCase):
               "common/script_values/te_pa_favor_values.txt",
               # and the colonial programmes' rows (colonial step 2): their in-force triggers and the level scale
               "common/scripted_triggers/te_pa_ce_triggers.txt",
-              "common/script_values/colonial_empire_values.txt")
+              "common/script_values/colonial_empire_values.txt",
+              # and the nuclear rows (the nukes step): their in-force triggers and the nuclear tests they read
+              "common/scripted_triggers/te_pa_nk_triggers.txt",
+              "common/scripted_triggers/nuclear_deterrence_triggers.txt",
+              "common/scripted_triggers/nuclear_taboo_triggers.txt")
 
     @classmethod
     def setUpClass(cls):

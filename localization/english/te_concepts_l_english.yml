@@ -2396,7 +2396,7 @@
  nuclear_program_pause:0 "Nuclear Program Freeze"
  nuclear_program_pause_article_short_desc:0 "[SOURCE_COUNTRY.GetNameNoFormatting] will freeze its nuclear weapons program"
  nuclear_program_pause_desc:0 "An agreement under which a country stops investing in its [concept_nuclear_program]. Weapons it has already built, and progress it has already made, are kept."
- nuclear_program_pause_effects_desc:0 "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress.\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\n• The freeze lasts as long as the treaty.\n• Can be enforced as a war goal."
+ nuclear_program_pause_effects_desc:0 "• The frozen country's [concept_nuclear_program] funding is set to zero and cannot be raised, so the program makes no progress.\n• Its existing [concept_nuclear_stockpile] and program progress are kept.\n• The freeze lasts as long as the treaty.\n• Can be enforced as a war goal.$te_pa_gen_ps_sys_nuclear_freeze$"
  nuclear_safety_review:0 "Nuclear Safety Review"
  nuclear_safety_review_desc:0 "A thorough review of nuclear research protocols following an incident has improved scientific rigor and knowledge-sharing practices."
  nuclear_security_assistance:0 "Nuclear Security Assistance"

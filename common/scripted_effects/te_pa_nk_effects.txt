@@ -1,0 +1,39 @@
+﻿# Private Actors: the nuclear hooks (docs/systems/mod_systems/private_actors.md § Nuclear Weapons and the UN; the
+# cross-system scoping doc's nukes point 2, the owner's go-ahead of 2026-12-11). The standing half is the policy-stance
+# table's nuclear rows (private_actors_config.POLICY_STANCES, their tests in te_pa_nk_triggers.txt); this is the
+# one-off half: a nuclear act of the government's moves its Anti-War Movement organization once, no event.
+#
+# Callers (each once an act):
+#   nd_record_nuclear_use (once a launch, the striker's scope): K use, VERB 454, or K retal, VERB 455, when the victim
+#     struck us first (nd_was_struck_by), inside its hidden_effect; te_pa_nk_shock_tt = { K = use } before it.
+#   nd_crisis_open with PUBLIC = yes (an ultimatum), inside its click-only fence, and nd_crisis_act_go_public (a
+#     private warning made public): K threat, VERB 456; te_pa_nk_shock_tt = { K = threat } in the preview and the act.
+# A private warning stays secret, so the organization does not hear of it.
+
+# Country scope, the government that acted. K: use, retal or threat (te_pa_nk_<K>_griev, _outrage_after); VERB its
+# ledger code, a literal (454, 455, 456). Each Anti-War organization of the country (te_pa_nk_reacts): Grievance by
+# the violence's window, outrage, a ledger line (which the Year in Brief counts), its row synced.
+te_pa_nk_shock = {
+	if = {
+		limit = { te_pa_on = yes }
+		save_scope_as = te_pa_home
+		every_political_movement = {
+			limit = { te_pa_nk_reacts = yes }
+			te_pa_orgv_griev_violence = { BY = te_pa_nk_$K$_griev }
+			te_pa_orgv_outrage = { TO = te_pa_nk_$K$_outrage_after }
+			te_pa_ledger_firm = { VERB = $VERB$ }
+			te_pa_row_sync = yes
+		}
+	}
+}
+
+# Country scope: the system side's line, in the act's own hover, while an organization would react.
+te_pa_nk_shock_tt = {
+	if = {
+		limit = {
+			te_pa_on = yes
+			any_political_movement = { te_pa_nk_reacts = yes }
+		}
+		custom_tooltip = te_pa_nk_$K$_tt
+	}
+}
