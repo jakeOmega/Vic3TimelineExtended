@@ -141,10 +141,10 @@ te_pa_ct_cbo_enf_value = {
 	multiply = -1
 }
 
-te_pa_crk_ceiling_value = { value = te_pa_ct_crk_base_value add = te_pa_ct_crk_opp_value add = te_pa_ct_crk_enf_value min = 0 max = 100 }
-te_pa_cpl_ceiling_value = { value = te_pa_ct_cpl_base_value add = te_pa_ct_cpl_opp_value add = te_pa_ct_cpl_enf_value min = 0 max = 100 }
+te_pa_crk_ceiling_value = { value = te_pa_ct_crk_base_value add = te_pa_ct_crk_opp_value add = te_pa_ct_crk_enf_value add = te_pa_ct_crk_pv_value min = 0 max = 100 }
+te_pa_cpl_ceiling_value = { value = te_pa_ct_cpl_base_value add = te_pa_ct_cpl_opp_value add = te_pa_ct_cpl_enf_value add = te_pa_ct_cpl_pv_value min = 0 max = 100 }
 te_pa_cen_ceiling_value = { value = te_pa_ct_cen_base_value add = te_pa_ct_cen_stage_value add = te_pa_ct_cen_enf_value min = 0 max = 100 }
-te_pa_cbo_ceiling_value = { value = te_pa_ct_cbo_base_value add = te_pa_ct_cbo_law_value add = te_pa_ct_cbo_enf_value min = 0 max = 100 }
+te_pa_cbo_ceiling_value = { value = te_pa_ct_cbo_base_value add = te_pa_ct_cbo_law_value add = te_pa_ct_cbo_enf_value add = te_pa_ct_cbo_pv_value min = 0 max = 100 }
 
 te_pa_crk_base_price = { value = te_pa_strength_base_price }
 te_pa_cpl_base_price = { value = te_pa_strength_base_price }
@@ -302,6 +302,8 @@ te_crim_heat_target = {
 	add = te_crim_ht_turf_value
 	add = te_crim_ht_armed_value
 	add = te_crim_ht_low_value
+	# step 4a: its privileges (te_crim_pv_values.txt)
+	add = te_crim_ht_pv_value
 	min = 0
 	max = 100
 }
@@ -375,13 +377,17 @@ te_crim_st_turf_m = {
 		value = owner.var:te_crim_net_actor.var:te_crim_heat
 		multiply = var:te_crim_rk_f
 		divide = 100
+		# step 4a: an Informal Truce halves it (te_crim_st_turf_f)
+		multiply = te_crim_st_turf_f
 	}
 }
 # The same in points (0-100), for the State Card's line (te_pa_k_crim_lines)
 te_crim_st_rk_pts = { value = te_crim_st_rk_m multiply = 100 }
 # The State Card's figures (te_pa_k_crim_lines, state scope): its modifiers' fields at the multipliers the state
 # pulse applies, as fractions (the line's hover shows them as percents)
-te_crim_line_tax = { value = te_crim_st_rk_m multiply = 0.10 }
+te_crim_line_tax = { value = te_crim_st_tax_m multiply = 0.10 }
+# step 4a: the rackets' tax loss, the rackets' strength times what Tolerated Vice Districts leave of it (te_crim_st_tax_f)
+te_crim_st_tax_m = { value = te_crim_st_rk_m multiply = te_crim_st_tax_f }
 te_crim_line_turmoil = { value = te_crim_st_turf_m multiply = 0.25 }
 te_crim_line_tariff = { value = te_crim_st_pl_m multiply = 0.15 }
 # A coastal state it works: its Pipeline's strength over 100

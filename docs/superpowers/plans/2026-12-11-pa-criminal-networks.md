@@ -31,6 +31,9 @@
   - [x] **3b. The network's verbs and events.** Bribe Officials, Skim Firms, Contraband Surge, Money Laundering, the declared Intimidate and Assassinate; the three rare events (Power Vacuum, The Ring Exposed, A Judge Killed); ledger 878 to 883.
   - [x] **3c. The Map Room view**, moved out of 3b as its own pull request: Illicit Activity (selector 104, the spec's name), plum by the rackets, a located network's states striped orange, from marks the state pulse sets; a map button on the network's page.
 - [ ] **4. Grants and petitions.** The eight privileges and eight liabilities on the grants chassis; petitions for its own privileges from Organized, once in about ten years; stall against reforms.
+  - [x] **4a. The eight privileges**, all covert, with their exposure by Right to Information, the AI's Truce and Informant Network; ledger 884 to 909.
+  - [ ] **4b. The eight liabilities**, imposed only; ledger from 910.
+  - [ ] **4c. Petitions and Entitled's demand**, and the stall against reforms through Bought Officials.
 - [ ] **5. The bloc links** (§ 4.4): wet states, local machine capture, allied crackdowns.
 
 Tuning rests on the `crim_terms` self-check and an observer run: the 1836 laws come partly through scripted effects, so no offline model reproduces them yet.

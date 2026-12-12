@@ -115,6 +115,8 @@ te_crim_exposure_value = {
 	add = te_crim_ex_heat_value
 	add = te_crim_ex_cbo_value
 	add = te_crim_ex_conn_value
+	# step 4a: its privileges (te_crim_pv_values.txt)
+	add = te_crim_ex_pv_value
 	min = 0
 	max = 100
 }

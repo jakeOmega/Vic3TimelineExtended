@@ -1,0 +1,218 @@
+﻿# Private Actors Phase 3, step 4a: a Criminal Network's privileges (plan docs/superpowers/plans/2026-12-11-pa-criminal-
+# networks.md step 4; spec docs/superpowers/specs/2026-12-09-pa-subnational-criminal-corruption-design.md Appendix B
+# item 6; private_actors_config.PV_GRANTS kind "crim"; docs/systems/mod_systems/private_actors.md § Criminal Networks).
+# The effects are te_crim_effects.txt's (§ Step 4a). Each privilege is a variable on the network, te_pa_pv_<id>, the
+# month it began; what each does is read where it acts.
+#
+# Container actor scope, the network, unless said: its country is parent.
+
+# ---------------------------------------------------------------------------
+# Weights
+# ---------------------------------------------------------------------------
+
+# Informal Truce: Heat's target this much lower, its turf war's turmoil this share of itself, its Rackets' ceiling this
+# much higher (the tax it costs)
+te_crim_pv_trc_heat = 20
+te_crim_pv_trc_turf = 0.5
+te_crim_pv_trc_crk = 10
+# Protected Smuggling Corridor: its Pipeline's ceiling this much higher
+te_crim_pv_cor_cpl = 20
+# Informant Network: every organization's chance of exposure this much higher, this much more with a Ministry of
+# Intelligence; the network's own Exposure this much lower; the Grievance of each organization with an armed wing or a
+# network when it is made; its scandal this many months (the frame's is te_pa_pv_scandal_months)
+te_crim_pv_inf_org = 10
+te_crim_pv_inf_org_intel = 10
+te_crim_pv_inf_ex = 10
+te_crim_pv_inf_griev = 1
+te_crim_pv_inf_scandal_months = 30
+# Political Machine Deal: legitimacy, a point for each te_crim_pv_mch_conn_div of its Connections, at most mch_legit;
+# its Bought Officials' ceiling this much higher
+te_crim_pv_mch_conn_div = 10
+te_crim_pv_mch_legit = 10
+te_crim_pv_mch_cbo = 15
+# Tolerated Vice Districts: Heat's target this much lower, the Rackets' tax loss this share of itself, its income this
+# share of itself
+te_crim_pv_vic_heat = 10
+te_crim_pv_vic_tax = 0.5
+te_crim_pv_vic_inc = 0.8
+# Leniency for Cooperation: Heat's target this much lower, its Exposure this much higher, its Standing this much lower
+# a year; its authority upkeep, half under Rehabilitation-Focused or Restorative Justice (te_pa_pv_len_auth_value)
+te_crim_pv_len_heat = 10
+te_crim_pv_len_ex = 15
+te_crim_pv_len_stand = 3
+te_crim_pv_len_auth = 50
+te_crim_pv_len_auth_reform = 25
+# Hired Muscle: Heat's target this much higher, its income this share of itself (the Trade Unions' clout is the
+# modifier te_crim_pv_mus's)
+te_crim_pv_mus_heat = 10
+te_crim_pv_mus_inc = 1.1
+# the Trade Unions' clout cut, in percent, as te_crim_pv_mus states it (interest_group_ig_trade_unions_pol_str_mult = -0.1)
+te_crim_pv_mus_unions = 10
+# Deniable Asset: Connections this much higher a year, its Exposure this much lower
+te_crim_pv_dna_conn = 3
+te_crim_pv_dna_ex = 5
+
+# The chance a year (percent) that each covert privilege comes to light, by the Right to Information law: State Secrets,
+# Informal Secrecy (or none), Freedom of Information, Open Government
+te_crim_pv_ex_secrets = 2
+te_crim_pv_ex_informal = 4
+te_crim_pv_ex_foi = 7
+te_crim_pv_ex_open = 10
+
+# An AI government grants an Informal Truce to an Organized network at this Heat or more, and an Informant Network while
+# an organization of its country holds an armed wing; once in this many years at most
+te_crim_ai_pv_heat = 60
+te_crim_ai_pv_years = 10
+
+# ---------------------------------------------------------------------------
+# What they do
+# ---------------------------------------------------------------------------
+
+# Heat's privilege term (te_crim_ht_pv, beside its other terms): a Truce, Vice Districts and Leniency lower the target,
+# Hired Muscle raises it
+te_crim_ht_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_trc } subtract = te_crim_pv_trc_heat }
+	if = { limit = { has_variable = te_pa_pv_vic } subtract = te_crim_pv_vic_heat }
+	if = { limit = { has_variable = te_pa_pv_len } subtract = te_crim_pv_len_heat }
+	if = { limit = { has_variable = te_pa_pv_mus } add = te_crim_pv_mus_heat }
+}
+# Exposure's privilege term (te_crim_ex_pv): Leniency raises it, an Informant Network and a Deniable Asset lower it
+te_crim_ex_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_len } add = te_crim_pv_len_ex }
+	if = { limit = { has_variable = te_pa_pv_inf } subtract = te_crim_pv_inf_ex }
+	if = { limit = { has_variable = te_pa_pv_dna } subtract = te_crim_pv_dna_ex }
+}
+# The holdings' privilege terms (te_pa_ct_<h>_pv, beside their other ceiling terms)
+te_pa_ct_crk_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_trc } add = te_crim_pv_trc_crk }
+}
+te_pa_ct_cpl_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_cor } add = te_crim_pv_cor_cpl }
+}
+te_pa_ct_cbo_pv_value = {
+	value = 0
+	if = { limit = { has_variable = te_pa_pv_mch } add = te_crim_pv_mch_cbo }
+}
+# Its income's factor (te_crim_income_year): Vice Districts take part of it, Hired Muscle adds to it
+te_crim_pv_inc_factor = {
+	value = 1
+	if = { limit = { has_variable = te_pa_pv_vic } multiply = te_crim_pv_vic_inc }
+	if = { limit = { has_variable = te_pa_pv_mus } multiply = te_crim_pv_mus_inc }
+}
+# Standing after Leniency's year (te_crim_pv_turn)
+te_crim_pv_len_stand_after = {
+	value = te_pa_v_stand
+	subtract = te_crim_pv_len_stand
+	min = 0
+}
+# Connections after a Deniable Asset's year (te_crim_pv_turn)
+te_crim_pv_dna_conn_after = {
+	value = te_pa_v_conn
+	add = te_crim_pv_dna_conn
+	max = 100
+}
+
+# State scope, a state its owner's network works: the share of the rackets' tax loss and of the turf war's turmoil that
+# applies (Tolerated Vice Districts and an Informal Truce)
+te_crim_st_tax_f = {
+	value = 1
+	if = {
+		limit = { owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_vic } } }
+		value = te_crim_pv_vic_tax
+	}
+}
+te_crim_st_turf_f = {
+	value = 1
+	if = {
+		limit = { owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_trc } } }
+		value = te_crim_pv_trc_turf
+	}
+}
+
+# Country scope (the modifier's multiplier, te_crim_pv_mods_refresh): Political Machine Deal's legitimacy, by its
+# network's Connections
+te_crim_pv_mch_m = {
+	value = 0
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mch } }
+		value = var:te_crim_net_actor.te_pa_v_conn
+		divide = te_crim_pv_mch_conn_div
+		max = te_crim_pv_mch_legit
+		min = 0
+	}
+}
+
+
+# ---------------------------------------------------------------------------
+# Covert: the yearly chance of exposure and the scandal
+# ---------------------------------------------------------------------------
+
+# The chance a year (percent) a covert privilege comes to light, by its country's Right to Information law
+te_crim_pv_expose_chance = {
+	value = te_crim_pv_ex_informal
+	if = {
+		limit = { parent ?= { has_law = law_type:law_open_government } }
+		value = te_crim_pv_ex_open
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_freedom_of_information } }
+		value = te_crim_pv_ex_foi
+	}
+	else_if = {
+		limit = { parent ?= { has_law = law_type:law_state_secrets } }
+		value = te_crim_pv_ex_secrets
+	}
+}
+# Country scope: the same, for the player's page
+te_crim_pv_expose_now = {
+	value = te_crim_pv_ex_informal
+	if = {
+		limit = { has_law = law_type:law_open_government }
+		value = te_crim_pv_ex_open
+	}
+	else_if = {
+		limit = { has_law = law_type:law_freedom_of_information }
+		value = te_crim_pv_ex_foi
+	}
+	else_if = {
+		limit = { has_law = law_type:law_state_secrets }
+		value = te_crim_pv_ex_secrets
+	}
+}
+# The month the country's scandal ends after an exposure: te_pa_pv_scandal_months from now (an Informant Network's
+# te_crim_pv_inf_scandal_months), or the scandal's own end where that is later
+te_crim_pv_scandal_until_full = {
+	value = te_history_month_index
+	add = te_pa_pv_scandal_months
+	if = {
+		limit = { parent ?= { has_variable = te_pa_pv_scandal_until } }
+		min = parent.var:te_pa_pv_scandal_until
+	}
+}
+te_crim_pv_scandal_until_half = {
+	value = te_history_month_index
+	add = te_crim_pv_inf_scandal_months
+	if = {
+		limit = { parent ?= { has_variable = te_pa_pv_scandal_until } }
+		min = parent.var:te_pa_pv_scandal_until
+	}
+}
+
+# ---------------------------------------------------------------------------
+# An AI government's grants
+# ---------------------------------------------------------------------------
+
+te_crim_ai_pv_months = { value = te_crim_ai_pv_years multiply = 12 }
+# months since an AI government last granted it a privilege (te_pa_crim_pvai_m)
+te_crim_pvai_age = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_crim_pvai_m }
+		value = te_history_month_index
+		subtract = var:te_pa_crim_pvai_m
+	}
+}

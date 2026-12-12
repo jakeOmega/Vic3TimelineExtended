@@ -110,3 +110,205 @@ te_crim_sa_purge_sgui = {
 		}
 	}
 }
+
+# ---------------------------------------------------------------------------
+# Step 4a: its privileges, on the grant picker's popup (gui/te_pa_grants_generated.gui, te_pa_pv_popup_crim): grant
+# (884 + i) and revoke (892 + i), i by trc, cor, inf, mch, vic, len, mus, dna. The effect's does line comes first, then
+# what te_crim_pv_cmd_grant or te_crim_pv_cmd_revoke writes (the grant's set line, or the revocation's cost).
+# ---------------------------------------------------------------------------
+
+te_crim_pv_trc_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_trc_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_trc_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = trc VAR = te_pa_pv_trc VERB = 884 }
+	}
+}
+
+te_crim_pv_trc_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_untrc_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_trc_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = trc VAR = te_pa_pv_trc VERB = 892 }
+	}
+}
+
+te_crim_pv_cor_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_cor_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_cor_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = cor VAR = te_pa_pv_cor VERB = 885 }
+	}
+}
+
+te_crim_pv_cor_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_uncor_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_cor_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = cor VAR = te_pa_pv_cor VERB = 893 }
+	}
+}
+
+te_crim_pv_inf_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_inf_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_inf_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = inf VAR = te_pa_pv_inf VERB = 886 }
+		hidden_effect = {
+			te_crim_act_save = yes
+			scope:te_crim_act = { te_crim_pv_inf_made = yes }
+		}
+	}
+}
+
+te_crim_pv_inf_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_uninf_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_inf_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = inf VAR = te_pa_pv_inf VERB = 894 }
+	}
+}
+
+te_crim_pv_mch_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_mch_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_mch_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = mch VAR = te_pa_pv_mch VERB = 887 }
+	}
+}
+
+te_crim_pv_mch_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_unmch_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_mch_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = mch VAR = te_pa_pv_mch VERB = 895 }
+	}
+}
+
+te_crim_pv_vic_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_vic_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_vic_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = vic VAR = te_pa_pv_vic VERB = 888 }
+	}
+}
+
+te_crim_pv_vic_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_unvic_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_vic_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = vic VAR = te_pa_pv_vic VERB = 896 }
+	}
+}
+
+te_crim_pv_len_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_len_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_len_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = len VAR = te_pa_pv_len VERB = 889 }
+	}
+}
+
+te_crim_pv_len_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_unlen_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_len_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = len VAR = te_pa_pv_len VERB = 897 }
+	}
+}
+
+te_crim_pv_mus_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_mus_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_mus_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = mus VAR = te_pa_pv_mus VERB = 890 }
+	}
+}
+
+te_crim_pv_mus_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_unmus_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_mus_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = mus VAR = te_pa_pv_mus VERB = 898 }
+	}
+}
+
+te_crim_pv_dna_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_dna_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_dna_grant_does_tt
+		te_crim_pv_cmd_grant = { ID = dna VAR = te_pa_pv_dna VERB = 891 }
+	}
+}
+
+te_crim_pv_dna_revoke_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_crim_pv_can_undna_row = yes }
+	effect = {
+		custom_tooltip = te_crim_pv_dna_revoke_does_tt
+		te_crim_pv_cmd_revoke = { ID = dna VAR = te_pa_pv_dna VERB = 899 }
+	}
+}
