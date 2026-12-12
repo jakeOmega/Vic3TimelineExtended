@@ -938,6 +938,19 @@ te_pa_org_row_copy = {
 		te_pa_drop = { VAR = te_pa_r_ub_by }
 		set_variable = { name = te_pa_r_ub_year value = 0 }
 	}
+	# PR 3: the cultural hegemon's open backing (te_pa_ob_by, te_pa_ob_year: set while it reaches the organization) and
+	# the months its government has barred foreign funding of it.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ob_year TO = te_pa_r_ob_year }
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable = te_pa_ob_by } }
+		set_variable = { name = te_pa_r_ob_by value = scope:te_pa_sync_firm.var:te_pa_ob_by }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_ob_by }
+		set_variable = { name = te_pa_r_ob_year value = 0 }
+	}
+	scope:te_pa_sync_firm = { save_scope_value_as = { name = te_pa_r_ob_barred_now value = te_pa_ob_barred_left } }
+	set_variable = { name = te_pa_r_ob_barred value = scope:te_pa_r_ob_barred_now }
 	# The Byzantium feedback's F7.2: the two terms that raise it most, for the page's sentence.
 	te_pa_org_row_top_terms = yes
 	# Its aims' breakdown (the owner, 2026-12-08: "Movements should probably get a aim breakdown similar to the goal

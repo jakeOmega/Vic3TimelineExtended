@@ -472,6 +472,7 @@ MA_MIRROR_FIELDS: tuple = (
     # foreign backing (private_actors.md § Foreign Backing): the month until which it counts as foreign-backed, ten
     # years from its backing's exposure (a month stamp)
     "te_pa_fb_marked",
+    "te_pa_ob_barred",
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -507,6 +508,7 @@ MA_MONTH_STAMPS: tuple = (
     *ORG_RECORD_PV,
     # foreign backing: the mark's end
     "te_pa_fb_marked",
+    "te_pa_ob_barred",
 )
 # Phase 3's Criminal Network's privileges (step 4a; PV_GRANTS kind "crim"), in their order: Informal Truce, Protected
 # Smuggling Corridor, Informant Network, Political Machine Deal, Tolerated Vice Districts, Leniency for Cooperation,
@@ -623,6 +625,8 @@ MA_DERIVED_FIELDS: tuple = (
     "te_pa_fb_by", "te_pa_fb_mult", "te_pa_fb_month", "te_pa_fb_year", "te_pa_fb_known",
     # PR 2: an Undermine a Foreign Organization operation's record, written and dropped the same way
     "te_pa_ub_by", "te_pa_ub_mult", "te_pa_ub_month", "te_pa_ub_year", "te_pa_ub_known",
+    # PR 3: the cultural hegemon's open backing, read afresh at each quarter (te_pa_fb_quarter)
+    "te_pa_ob_by", "te_pa_ob_year",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).

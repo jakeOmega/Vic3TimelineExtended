@@ -377,7 +377,13 @@ operations](11-influence.md#the-covert-operations)). A foreign government can al
 your organizations with Undermine a Foreign Organization: it drains the
 organization's Funds, presses its open body (its network once underground) and
 makes its secrets easier for you to uncover, and its page shows the losses as unexplained until
-the operation is caught. From Militant up, its page names the two things
+the operation is caught. The world's leading cultural power can back an organization openly, with
+its Sponsor Kindred Organizations program (see [Cultural
+programs](11-influence.md#cultural-programs)); the organization's page shows
+who pays and how much. Bar Foreign Funding on that page ends it for ten years,
+but people see open cultural ties as above board: your legitimacy drops by 5,
+fading over two years, every Reform league organization gains 1 grievance, and
+relations with the hegemon fall by 10. From Militant up, its page names the two things
 that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 

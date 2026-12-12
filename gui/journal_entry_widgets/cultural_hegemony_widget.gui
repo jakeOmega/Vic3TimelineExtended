@@ -1913,6 +1913,36 @@ types cultural_hegemony_widget_types
 					}
 				}
 			}
+			### Sponsor Kindred Organizations (Private Actors' foreign backing) — ops 10 / 11
+			ch_programme_row = {
+				blockoverride "programme_label" {
+					text = "je_ch_widget_prog_sponsor_orgs"
+					tooltip = "je_ch_prog_sponsor_orgs_tt"
+				}
+				blockoverride "programme_status" { text = "je_ch_widget_prog_sponsor_orgs_status" }
+				blockoverride "programme_controls" {
+					widget = {
+						size = { 112 28 }
+						parentanchor = vcenter
+						using = te_own_country_only
+
+						ch_action_button = {
+							visible = "[Not(GetScriptedGui('ch_active_sponsor_orgs_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ))]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ) )]"
+							text = "ch_policy_sponsor_orgs_on"
+						}
+						ch_action_button = {
+							visible = "[GetScriptedGui('ch_active_sponsor_orgs_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ) )]"
+							text = "ch_policy_sponsor_orgs_off"
+						}
+					}
+				}
+			}
 		}
 	}
 

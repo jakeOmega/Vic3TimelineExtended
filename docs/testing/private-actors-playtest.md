@@ -6672,3 +6672,22 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       organization's outrage is 10 higher and its Grievance 1 higher, and the drain stops by the next quarter.
 1265. **The AI.** In an observer game, an overlord with an independence organization in its subject, or a rival of a
       country whose movement its model stands against, launches it now and then.
+
+### The cross-system plan, foreign backing PR 3: the hegemon's open backing and Bar Foreign Funding (items 1266 to 1271; 2026-12-12)
+
+1266. **The programme.** With the Private Actors rule on and the Ministry of Culture, the Cultural Hegemony panel shows
+      a fifth row, "Sponsor Kindred Organizations", with Begin and End; its hover counts the organizations backed. With
+      the rule off it can't begin, and a running one stops costing money.
+1267. **Open backing.** As the leading cultural power running it, at a trailing country's next quarter each of its
+      organizations whose movement your political model raises gains Funds (about 0.0125% of that country's GDP a
+      year per benchmark step); its page reads "Backed openly by <country>: <amount> a year". Lose first place or end
+      the programme, and the line goes at the next quarter.
+1268. **Not for the banned.** An organization under Proscription or Asset Freeze shows no open backing.
+1269. **Bar Foreign Funding.** As the host, the button sits after Prosecute while the line shows. Pressing it: the line
+      goes, the page notes the bar's years left, legitimacy is 5 lower and fades over two years, each Reform league
+      organization's Grievance is 1 higher, relations with the hegemon drop by 10, and the ledger names the hegemon.
+      No open backing returns for ten years.
+1270. **Rule off and on.** Switch Private Actors off and on: the backlash modifier is gone, and the bar has as many
+      years left as before.
+1271. **The AI.** In an observer game, the leading cultural power with a surplus begins the programme, and ends it
+      once it loses first place.
