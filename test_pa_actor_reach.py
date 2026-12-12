@@ -754,6 +754,9 @@ WALKS = {
     "te_pa_ch_monthly": {"any_company": ["own", "own"], "every_company": ["own", "own"]},  # #2490: the charter type found
     "te_pa_ch_sc_clean": {"any_company": ["own"]},
     "te_pa_cn_host_presses": {"any_company": ["own"]},
+    # colonial step 3a: at a peaceful release the metropole's firms keep their holdings in the freed states as
+    # concessions (the firm's own abroad module)
+    "te_pa_ce_exit": {"any_company": ["own"], "every_company": ["own"]},
     "te_pa_do_hire_away": {"ordered_company": ["own"]},
     "te_pa_do_press_war": {"ordered_company": ["own"]},
     "te_pa_do_stir_town": {"ordered_company": ["own"]},
