@@ -507,6 +507,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_opp TO = te_pa_r_ct_crk_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_enf TO = te_pa_r_ct_crk_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_pv TO = te_pa_r_ct_crk_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_crk_bloc TO = te_pa_r_ct_crk_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl TO = te_pa_r_cpl }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_ceil TO = te_pa_r_cpl_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cpl_dy TO = te_pa_r_cpl_dy }
@@ -515,6 +516,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_opp TO = te_pa_r_ct_cpl_opp }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_enf TO = te_pa_r_ct_cpl_enf }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_pv TO = te_pa_r_ct_cpl_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cpl_bloc TO = te_pa_r_ct_cpl_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen TO = te_pa_r_cen }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_ceil TO = te_pa_r_cen_ceil }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cen_dy TO = te_pa_r_cen_dy }
@@ -533,6 +535,7 @@ te_crim_ca_row_copy = {
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_law TO = te_pa_r_ct_cbo_law }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_enf TO = te_pa_r_ct_cbo_enf }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_pv TO = te_pa_r_ct_cbo_pv }
+		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cbo_bloc TO = te_pa_r_ct_cbo_bloc }
 	}
 	else = {
 		te_pa_drop = { VAR = te_pa_r_cbo }
@@ -543,6 +546,7 @@ te_crim_ca_row_copy = {
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_law }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_enf }
 		te_pa_drop = { VAR = te_pa_r_ct_cbo_pv }
+		te_pa_drop = { VAR = te_pa_r_ct_cbo_bloc }
 	}
 	# step 3a: Exposure and its terms, the search, the Task Force and the actions' waits and strength
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex TO = te_pa_r_crim_ex }
@@ -554,6 +558,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_cbo TO = te_pa_r_crim_ex_cbo }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_conn TO = te_pa_r_crim_ex_conn }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_pv TO = te_pa_r_crim_ex_pv }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_bloc TO = te_pa_r_crim_ex_bloc }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_ex_prog TO = te_pa_r_crim_ex_prog }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_cbo_known TO = te_pa_r_crim_cbo_known }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_crim_tf_lf TO = te_pa_r_crim_tf_left }
@@ -761,6 +766,8 @@ te_crim_aim_try = {
 # Container actor scope, a network, te_pa_ca_quarter_one's mark (scope:te_pa_home its country), after its income: its
 # holdings' steps, then its buying as a bloc's (the reserve, its aim's holding first, each holding's trend).
 te_crim_quarter = {
+	# step 5: the regional blocs it works in, before the ceilings read them
+	te_crim_bloc_read = yes
 	te_pa_strength_quarter_start = yes
 	te_crim_h_quarter = { H = crk FLOOR = te_crim_h_floor }
 	te_crim_h_quarter = { H = cpl FLOOR = te_crim_h_seed }
@@ -839,12 +846,14 @@ te_pa_ct_terms_crk = {
 	te_pa_ct_do_$DO$ = { H = crk T = opp }
 	te_pa_ct_do_$DO$ = { H = crk T = enf }
 	te_pa_ct_do_$DO$ = { H = crk T = pv }
+	te_pa_ct_do_$DO$ = { H = crk T = bloc }
 }
 te_pa_ct_terms_cpl = {
 	te_pa_ct_do_$DO$ = { H = cpl T = base }
 	te_pa_ct_do_$DO$ = { H = cpl T = opp }
 	te_pa_ct_do_$DO$ = { H = cpl T = enf }
 	te_pa_ct_do_$DO$ = { H = cpl T = pv }
+	te_pa_ct_do_$DO$ = { H = cpl T = bloc }
 }
 te_pa_ct_terms_cen = {
 	te_pa_ct_do_$DO$ = { H = cen T = base }
@@ -857,6 +866,7 @@ te_pa_ct_terms_cbo = {
 	te_pa_ct_do_$DO$ = { H = cbo T = law }
 	te_pa_ct_do_$DO$ = { H = cbo T = enf }
 	te_pa_ct_do_$DO$ = { H = cbo T = pv }
+	te_pa_ct_do_$DO$ = { H = cbo T = bloc }
 }
 
 # ---------------------------------------------------------------------------
@@ -976,6 +986,7 @@ te_crim_exposure_write = {
 	set_variable = { name = te_crim_ex_cbo value = te_crim_ex_cbo_value }
 	set_variable = { name = te_crim_ex_conn value = te_crim_ex_conn_value }
 	set_variable = { name = te_crim_ex_pv value = te_crim_ex_pv_value }
+	set_variable = { name = te_crim_ex_bloc value = te_crim_ex_bloc_value }
 	set_variable = { name = te_crim_ex value = te_crim_exposure_value }
 	if = {
 		limit = { te_pa_v_cbo > 0 }
@@ -1688,4 +1699,91 @@ te_crim_ent_refuse = {
 	}
 	te_pa_ledger_firm = { VERB = 929 }
 	te_pa_row_sync = yes
+}
+
+# ---------------------------------------------------------------------------
+# Step 5: the regional blocs (spec § 4.4; te_crim_hold_values.txt § Step 5)
+# ---------------------------------------------------------------------------
+# Each quarter the network reads, over the states it works (te_crim_in), the share under a bloc's Non-Compliance
+# (te_rb_mr, "wet"), in a bloc holding Local Police Control (te_pa_pv_lpc), in a hostile bloc (Standing under
+# te_crim_bl_shield_stand, or in Non-Compliance: te_rb_mr_on) and in an allied one (Standing te_crim_bl_ally_stand or
+# more, cooperating at te_rb_coop_giveback). A state in a bloc that is both counts as hostile only. The shares are
+# te_crim_bl_wet, _lpc, _shield and _ally on the network; the ceilings, Exposure and the Raid read them.
+
+# Network scope (scope:te_pa_home its country), its quarter.
+te_crim_bloc_read = {
+	set_local_variable = { name = te_crim_bl_n_wet value = 0 }
+	set_local_variable = { name = te_crim_bl_n_lpc value = 0 }
+	set_local_variable = { name = te_crim_bl_n_shield value = 0 }
+	set_local_variable = { name = te_crim_bl_n_ally value = 0 }
+	scope:te_pa_home = {
+		every_scope_state = {
+			limit = {
+				has_variable = te_crim_in
+				var:te_rb_mr ?= 1
+			}
+			change_local_variable = { name = te_crim_bl_n_wet add = 1 }
+		}
+		te_rb_each = { DO = te_crim_bloc_one }
+	}
+	te_crim_bl_set = { V = wet }
+	te_crim_bl_set = { V = lpc }
+	te_crim_bl_set = { V = shield }
+	te_crim_bl_set = { V = ally }
+}
+
+# Country scope (scope:te_pa_home), bloc slot N: its states the network works, counted by what the bloc is.
+te_crim_bloc_one = {
+	var:te_rb_b$N$ = {
+		if = {
+			limit = { has_variable = te_pa_pv_lpc }
+			every_in_list = {
+				variable = te_rb_states
+				limit = { has_variable = te_crim_in }
+				change_local_variable = { name = te_crim_bl_n_lpc add = 1 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					te_pa_v_stand < te_crim_bl_shield_stand
+					te_rb_mr_on = yes
+				}
+			}
+			every_in_list = {
+				variable = te_rb_states
+				limit = { has_variable = te_crim_in }
+				change_local_variable = { name = te_crim_bl_n_shield add = 1 }
+			}
+		}
+		else_if = {
+			limit = {
+				te_pa_v_stand >= te_crim_bl_ally_stand
+				has_variable = te_rb_coop
+				var:te_rb_coop >= te_rb_coop_giveback
+			}
+			every_in_list = {
+				variable = te_rb_states
+				limit = { has_variable = te_crim_in }
+				change_local_variable = { name = te_crim_bl_n_ally add = 1 }
+			}
+		}
+	}
+}
+
+# Network scope: share V (te_crim_bl_V) from its count over the states it works, 0 to 1.
+te_crim_bl_set = {
+	set_variable = { name = te_crim_bl_$V$ value = local_var:te_crim_bl_n_$V$ }
+	if = {
+		limit = { var:te_crim_states_n ?= 0 }
+		set_variable = { name = te_crim_bl_$V$ value = 0 }
+	}
+	else_if = {
+		limit = { has_variable = te_crim_states_n }
+		change_variable = { name = te_crim_bl_$V$ divide = var:te_crim_states_n }
+		clamp_variable = { name = te_crim_bl_$V$ min = 0 max = 1 }
+	}
+	else = {
+		set_variable = { name = te_crim_bl_$V$ value = 0 }
+	}
 }
