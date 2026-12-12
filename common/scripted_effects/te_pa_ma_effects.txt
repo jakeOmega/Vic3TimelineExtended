@@ -209,6 +209,11 @@ te_pa_ma_quarter_one = {
 			change_variable = { name = te_pa_griev add = 1 }
 		}
 	}
+	# Foreign backing (private_actors.md § Foreign Backing): money from a backer abroad, before militancy reads it.
+	if = {
+		limit = { te_pa_gen_org_built = yes }
+		te_pa_fb_quarter = yes
+	}
 	# Organizations A1a (§ 5, § 21.1): a built type's militancy, stage and holdings' steps, after its dues and before
 	# the strength module's buying (te_pa_org_quarter).
 	if = {
@@ -480,6 +485,7 @@ te_pa_ma_suspend = {
 	if = {
 		limit = { te_pa_gen_org_built = yes }
 		te_pa_org_suspend = yes
+		te_pa_fb_let_go = yes
 	}
 	if = {
 		limit = {

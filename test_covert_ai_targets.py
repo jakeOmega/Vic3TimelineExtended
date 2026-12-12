@@ -57,6 +57,8 @@ EXEMPT = {
     "incite_autonomy",
     "sabotage_colony",
     "survey_defences",
+    # Its payoff is an organization there we would back, not the target's size.
+    "fund_org",
 }
 WARTIME = {"infrastructure_sabotage", "comms_disruption"}
 
@@ -87,6 +89,7 @@ BREAK_WHEN = {
     "incite_autonomy": [NO_SPACE_STAKE, "influence < 0"],
     "sabotage_colony": [HOSTILITY_GONE, NO_SPACE_STAKE, "influence < 0"],
     "survey_defences": ["sr_fleet_power = no", HOSTILITY_GONE, "influence < 0"],
+    "fund_org": [HOSTILITY_GONE, "influence < 0"],
 }
 # Never by choice: requirement_to_maintain ends them when their purpose goes.
 NEVER_BREAK = {

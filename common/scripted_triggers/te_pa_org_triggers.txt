@@ -276,3 +276,13 @@ te_pa_org_friction_kind = {
 te_pa_org_warming_kind = {
 	is_political_movement_type = movement_environmental
 }
+
+# Foreign backing (private_actors.md § Foreign Backing; te_pa_fb_*.txt): here because the militancy term reads it.
+# Political movement scope. Its backing is current: an operation wrote it within the last two months (the monthly
+# write, with a month's slack for the order of the pulses).
+te_pa_fb_current = {
+	has_variable = te_pa_fb_by
+	has_variable = te_pa_fb_month
+	var:te_pa_fb_month >= te_pa_fb_stale_month
+}
+

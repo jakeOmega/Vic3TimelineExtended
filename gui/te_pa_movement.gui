@@ -822,6 +822,25 @@ types te_pa_movement_types
 			tooltip = "te_pa_org_cw_tt"
 			text = "te_pa_org_page_cw"
 		}
+		### Foreign backing (private_actors.md § Foreign Backing): money from a
+		### covert backer abroad, as its government sees it: unexplained while
+		### it doesn't know who pays, the backer named once it does; and the
+		### mark an exposed backing leaves for ten years.
+		te_pa_line = {
+			visible = "[And( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_fb_year'), '(CFixedPoint)0' ), Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_fb_known'), '(CFixedPoint)0' ) ) )]"
+			tooltip = "te_pa_org_fb_hidden_tt"
+			text = "te_pa_org_page_fb_hidden"
+		}
+		te_pa_line = {
+			visible = "[And( ScriptContainer.MakeScope.Var('te_pa_r_fb_by').IsSet, GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_fb_known'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_org_fb_known_tt"
+			text = "te_pa_org_page_fb_known"
+		}
+		te_pa_note = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_fb_marked'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_org_fb_marked_tt"
+			text = "te_pa_org_page_fb_marked"
+		}
 	}
 
 	### An organization's holding's line: its icon 22 ("holding_icon"), 6,
@@ -1452,6 +1471,22 @@ types te_pa_movement_types
 				}
 				blockoverride "bar_value" {
 					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_warming')|+=0]"
+				}
+			}
+			te_pa_page_signed_row = {
+				visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_foreign'), '(CFixedPoint)0' ) )]"
+				tooltip = "te_pa_org_mil_tt"
+				blockoverride "bar_label" {
+					text = "te_pa_org_l_ml_foreign"
+				}
+				blockoverride "bar_left" {
+					value = "[FixedPointToFloat( Min_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_foreign'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_right" {
+					value = "[FixedPointToFloat( Max_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ml_foreign'), '(CFixedPoint)0' ) )]"
+				}
+				blockoverride "bar_value" {
+					text = "[ScriptContainer.GetVariableValue('te_pa_r_ml_foreign')|+=0]"
 				}
 			}
 		}

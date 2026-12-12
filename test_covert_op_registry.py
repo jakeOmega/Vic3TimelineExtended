@@ -55,6 +55,7 @@ OPS = (
     ("incite_autonomy", 15, "ideological", "severe", None),
     ("sabotage_colony", 16, "military", "severe", None),
     ("survey_defences", 17, "military", "moderate", None),
+    ("fund_org", 18, "ideological", "moderate", None),
 )
 
 # Operations that work FOR their target, not against it: Counterintelligence
@@ -81,7 +82,9 @@ PLACEHOLDER_ICON = {}
 # race's sr_cov_* hooks); surveying colony defences gives the operator's fleets
 # an edge and its panel the target's figures (sr_cov_survey_defences). Every
 # other marker-less type (cultivate assets) acts on nothing but its network.
-ACTS_WITHOUT_MODIFIER = {"secure_material", "incite_autonomy", "sabotage_colony", "survey_defences"}
+# Funding a foreign organization pays into one organization in the target
+# (te_pa_fb_op_month, private_actors.md § Foreign Backing).
+ACTS_WITHOUT_MODIFIER = {"secure_material", "incite_autonomy", "sabotage_colony", "survey_defences", "fund_org"}
 # Of those, the ones that act through the target's colonies: once a month the
 # space race totals them into the target's own figures (owner, 2026-12-04: the
 # target sees the effect, not who runs it), so the pulse applies neither.

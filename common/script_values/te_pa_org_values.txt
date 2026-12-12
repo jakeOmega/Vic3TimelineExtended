@@ -412,6 +412,22 @@ te_pa_ml_warming_value = {
 	min = 0
 }
 
+# foreign: money from a covert backer abroad (Fund a Foreign Organization, private_actors.md § Foreign Backing): 3 x the
+# operation's effect multiplier (1, 1.65 or 2 establishing; 2, 3.3 or 4 fully operational), at most 12, while the
+# backing is current (te_pa_fb_current). Whether the government knows who pays does not change it.
+te_pa_ml_foreign_pts = 3
+te_pa_ml_foreign_max = 12
+te_pa_ml_foreign_value = {
+	value = 0
+	if = {
+		limit = { te_pa_fb_current = yes }
+		value = var:te_pa_fb_mult
+		multiply = te_pa_ml_foreign_pts
+	}
+	max = te_pa_ml_foreign_max
+	min = 0
+}
+
 # The terms as written at the last quarter, summed before the clamp (the hover's sum), and militancy itself, held to 0
 # to 100.
 te_pa_org_mil_raw = {
@@ -439,6 +455,7 @@ te_pa_org_mil_raw = {
 	if = { limit = { has_variable = te_pa_ml_defeat } add = var:te_pa_ml_defeat }
 	if = { limit = { has_variable = te_pa_ml_convict } add = var:te_pa_ml_convict }
 	if = { limit = { has_variable = te_pa_ml_warming } add = var:te_pa_ml_warming }
+	if = { limit = { has_variable = te_pa_ml_foreign } add = var:te_pa_ml_foreign }
 }
 te_pa_org_mil_value = {
 	value = te_pa_org_mil_raw
@@ -911,3 +928,12 @@ te_pa_org_upk_sum = {
 	# Holding requests step 4: its locals' upkeep, summed at its quarter's walk (te_pa_lc_effects.txt).
 	add = te_pa_v_lc_upk_sum
 }
+
+# Foreign backing (private_actors.md § Foreign Backing; te_pa_fb_*.txt): here because the militancy term reads it.
+# The month before which a backing written by the monthly pulse counts as lapsed: two months back, so a quarter that
+# runs before the month's write still reads it current.
+te_pa_fb_stale_month = {
+	value = te_history_month_index
+	subtract = 2
+}
+

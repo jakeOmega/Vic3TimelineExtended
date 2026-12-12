@@ -369,7 +369,11 @@ people hold it back and radicals drive it on, up to 35 points either way, and
 [cultural friction](#cultural-friction) drives a cultural majority or fascist
 organization, up to 21 points. Global warming drives the Environmental
 organization: 6 points per degree of felt warming once it reaches 0.5 °C, up
-to 24 (see [Climate and pollution](15-climate.md)). From Militant up, its page names the two things
+to 24 (see [Climate and pollution](15-climate.md)). Money from a foreign
+government's Fund a Foreign Organization operation drives it too, up to 12
+points; until counterintelligence catches the operation, its page shows the
+money only as unexplained income (see [The covert
+operations](11-influence.md#the-covert-operations)). From Militant up, its page names the two things
 that drive it most. The terms are listed in [Organization
 details](18-appendix-social-movements.md#organization-details).
 

@@ -170,6 +170,8 @@ Militancy rises with:
   for each point of your country's friction, at most 21.
 - Global warming, for the Environmental organization: 6 points for each degree
   of felt warming from 0.5 °C, at most 24.
+- Money from abroad: 3 points for each step of a foreign Fund a Foreign
+  Organization operation's strength, at most 12.
 - Burden, the weight of the liabilities you impose on it: a ban weighs 2,
   which adds 8 (3, 8, 18 and 30 at a Burden of 1 to 4).
 

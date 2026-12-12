@@ -6633,3 +6633,23 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1253. **The record.** After a plot, the carrier's ledger reads "sets off a stolen nuclear device" or "has its stolen
       nuclear device seized by the security services", and the next Year in Brief counts it under "Loose-warhead plots
       carried by private actors".
+
+### The cross-system plan, foreign backing PR 1: Fund a Foreign Organization (items 1254 to 1259; 2026-12-12)
+
+1254. **Launch from the lens.** With Private Actors and Covert Warfare on and the covert entry open, "Covert: Fund a
+      Foreign Organization" on a country that holds an organization launches; the Covert tab's row reads "Funding:
+      the organization of the <movement>" (the best-aligned one: a movement your political model raises abroad
+      first). A country with no organization greys the action with its reason.
+1255. **Another Organization.** On the row, Another Organization names the next organization there and the operation
+      is Preparatory again; pressed until each has had its turn, it comes back to the first. Greyed with one
+      organization there.
+1256. **The money.** Once Establishing, the funded organization's Funds take money from abroad at its next quarter
+      (about 0.025% of its country's GDP a year at priority 1), its militancy hover shows "Money from abroad" (+3 at
+      priority 1 establishing, at most +12), and its page (played as the host) reads "Unexplained income".
+1257. **Caught and watched.** As the host, catch the operation and let it run: the organization's page names the backer
+      ("Funded by <country>") and its ledger reads "is found to be funded by <country>".
+1258. **Exposed.** Burn the operation (or let the host expose it): the host's ledger reads "is exposed as funded by
+      <country>", the page notes "Exposed as foreign-backed, for 120 more months", and the money and the militancy term
+      are gone by the next quarter.
+1259. **The AI.** In an observer game with both rules on, an AI at war with or rivaling a country that holds an
+      aligned organization launches the operation now and then; the target's organization shows the unexplained income.
