@@ -558,6 +558,8 @@ def env_of(r: dict) -> dict:
            "te_pa_org_friction_kind": r["fric_kind"], "owner.has_variable:te_fr_xe": r["xe"] is not None,
            # global warming hook 2: the Environmental organization, and the world's felt warming (none in the readings)
            "te_pa_org_warming_kind": r.get("warm_kind", False), "temperature_anomaly_display": r.get("temp", 0.0),
+           # foreign backing: a current backer abroad and its operation's multiplier (none in the readings)
+           "te_pa_fb_current": r.get("fb", False), "var:te_pa_fb_mult": r.get("fb_mult", 0.0),
            "var:te_pa_bold_t": r["bold"], "var:te_pa_force": r["force"], "var:te_pa_griev": r["griev"],
            "var:te_pa_ig_gov": 1 if r["gov"] else 0, "var:te_pa_ig_marginal": 1 if r["marginal"] else 0,
            # a share of power (te_pa_org_has_voice): its group governs, or it holds Guaranteed Representation (2026-12-09)
@@ -646,6 +648,17 @@ class MilitancyTest(unittest.TestCase):
                 self.assertAlmostEqual(Eval(values, env_of(r)).num("te_pa_ml_warming_value"), want, places=6)
         kinds = re.sub(r"\s+", " ", block(ORG_TRIGGERS, "te_pa_org_warming_kind"))
         self.assertIn("is_political_movement_type = movement_environmental", kinds)
+
+    def test_money_from_abroad_radicalizes_a_backed_organization(self):
+        """Foreign backing (PR 1): 3 x the backing operation's effect multiplier while current, at most 12; none
+        unbacked."""
+        cases = ((True, 1.0, 3), (True, 1.65, 4.95), (True, 3.3, 9.9), (True, 4.0, 12), (False, 4.0, 0))
+        values = parse(ORG_VALUES)
+        for fb, mult, want in cases:
+            r = reading()
+            r["fb"], r["fb_mult"] = fb, mult
+            with self.subTest(fb=fb, mult=mult):
+                self.assertAlmostEqual(Eval(values, env_of(r)).num("te_pa_ml_foreign_value"), want, places=6)
 
     def test_hardship_adds_its_easings_before_it_is_held_to_ten(self):
         """A2a's review: the hardship term adds its sources and its easings, then is held to 0 to 10, so an easing on

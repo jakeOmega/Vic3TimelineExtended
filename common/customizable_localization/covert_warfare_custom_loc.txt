@@ -202,6 +202,10 @@ covert_last_exposed_type_name = {
 		localization_key = iw_op_name_survey_defences
 	}
 	text = {
+		trigger = { var:iw_last_exposed_type = 18 }
+		localization_key = iw_op_name_fund_org
+	}
+	text = {
 		localization_key = iw_op_name_unknown
 	}
 }
@@ -285,6 +289,10 @@ covert_last_exposed_type_desc = {
 	text = {
 		trigger = { var:iw_last_exposed_type = 17 }
 		localization_key = iw_op_exposed_desc_survey_defences
+	}
+	text = {
+		trigger = { var:iw_last_exposed_type = 18 }
+		localization_key = iw_op_exposed_desc_fund_org
 	}
 	text = {
 		localization_key = iw_op_exposed_desc_unknown
@@ -371,6 +379,10 @@ covert_burned_type_name = {
 		localization_key = iw_op_name_survey_defences
 	}
 	text = {
+		trigger = { var:iw_burned_type_code = 18 }
+		localization_key = iw_op_name_fund_org
+	}
+	text = {
 		localization_key = iw_op_name_unknown
 	}
 }
@@ -454,6 +466,10 @@ covert_caught_type_name = {
 	text = {
 		trigger = { var:iw_caught_type_code = 17 }
 		localization_key = iw_op_name_survey_defences
+	}
+	text = {
+		trigger = { var:iw_caught_type_code = 18 }
+		localization_key = iw_op_name_fund_org
 	}
 	text = {
 		localization_key = iw_op_name_unknown

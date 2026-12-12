@@ -3487,3 +3487,189 @@ covert_survey_defences_action = {
 		}
 	}
 }
+
+# Fund a Foreign Organization (Private Actors' foreign backing, private_actors.md § Foreign Backing): money for one
+# organization in the target, named on the container (iw_fb_org). From the diplomacy lens it funds the best-aligned
+# organization (te_pa_fb_score); the Fund button on an organization's row in another country's Private Actors tab
+# starts the same operation on that organization (te_pa_fb_launch). Each month, once established, the backing is
+# written on the organization (te_pa_fb_op_month): Funds and a militancy term at its quarter. Off with the Private
+# Actors rule.
+covert_fund_org_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/covert_fund_org_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = yes
+	should_notify_third_parties = no
+
+	accept_effect = {
+		custom_tooltip = {
+			text = covert_fund_org_extra_tt
+		}
+		covert_op_launch_summary = yes
+		if = {
+			limit = { covert_is_friend = { TARGET = scope:target_country } }
+			custom_tooltip = {
+				text = covert_friend_target_warning_tt
+			}
+		}
+		covert_op_start = { TYPE = fund_org DEFENSE_MOD = country_covert_defense_ideological_add CODE = 18 }
+		hidden_effect = {
+			scope:target_country = { save_scope_as = te_pa_fb_host }
+			if = {
+				limit = { exists = scope:iw_new_op }
+				scope:iw_new_op = { te_pa_fb_pick = yes }
+			}
+		}
+	}
+
+	potential = {
+		te_covert_warfare_on = yes
+		te_pa_on = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = iw_target_has_fundable_org_tt
+			scope:target_country = { te_pa_fb_has_fundable = yes }
+		}
+		custom_tooltip = {
+			text = iw_funding_not_zero_tt
+			has_variable = iw_funding_level
+			var:iw_funding_level >= 1
+		}
+		custom_tooltip = {
+			text = covert_op_capacity_fund_org_tt
+			covert_ops_type_below_cap = { TYPE = covert_fund_org_action }
+		}
+		custom_tooltip = {
+			text = iw_has_available_slot_tt
+			covert_operations_available_slots >= 1
+		}
+		custom_tooltip = {
+			text = iw_no_duplicate_target_tt
+			NOT = { has_diplomatic_pact = { who = scope:target_country type = covert_fund_org_action } }
+		}
+		custom_tooltip = {
+			text = iw_target_not_decentralized_tt
+			scope:target_country = { covert_action_valid_target = yes }
+		}
+		custom_tooltip = {
+			text = iw_no_truce_tt
+			NOT = { has_truce_with = scope:target_country }
+		}
+		# A covert-operations concession in a nuclear crisis (dispute 9,
+		# nd_crisis_concede_covert_ops).
+		custom_tooltip = {
+			text = nd_tt_covert_conceded
+			NOT = { var:nd_crisis_covert_bar ?= scope:target_country }
+		}
+		# Allowed during war: no has_war guard
+		custom_tooltip = {
+			text = iw_no_intel_sharing_tt
+			NOT = {
+				any_scope_treaty = {
+					binds = scope:target_country
+					any_scope_article = { has_type = intelligence_sharing_pact }
+				}
+			}
+		}
+	}
+
+	pact = {
+		cost = 50 # influence, moderate tier (INFLUENCE, file header)
+		is_two_sided_pact = no
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		show_in_outliner = yes
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = iw_funding_not_zero_tt
+					has_variable = iw_funding_level
+					var:iw_funding_level >= 1
+				}
+			}
+		}
+
+		# The Private Actors rule switched off: nothing left to fund.
+		requirement_to_maintain = {
+			trigger = {
+				te_pa_on = yes
+			}
+		}
+
+		# Allowed during war: do not auto-break when war starts
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = iw_no_truce_tt
+					NOT = { has_truce_with = scope:target_country }
+				}
+			}
+		}
+		manual_break_effect = { covert_op_end = { TYPE = fund_org } }
+		auto_break_effect = { covert_op_end = { TYPE = fund_org } }
+	}
+
+	ai = {
+		evaluation_chance = {
+			value = 0.02
+			if = {
+				limit = { ruler_is_aggressive = yes }
+				add = 0.02
+			}
+			if = {
+				limit = { ruler_is_cautious = yes }
+				multiply = 0.5
+			}
+		}
+
+		# Against a rival or an enemy at war with us that holds an organization
+		# we would back (te_pa_fb_score at least 1: one our political model
+		# raises abroad, or a militant one there).
+		will_propose = {
+			OR = {
+				has_diplomatic_pact = { who = scope:target_country type = rivalry }
+				has_war_with = scope:target_country
+			}
+			NOT = { covert_is_friend = { TARGET = scope:target_country } }
+			scope:target_country = { te_pa_fb_has_aligned = yes }
+			covert_operations_available_slots >= 1
+			has_variable = iw_funding_level
+			var:iw_funding_level >= 1
+			in_default = no
+			# Its influence, with some to spare
+			covert_ai_can_spare_influence = { TYPE = covert_fund_org_action }
+			# A service that outspends ours by two levels only in a month we
+			# dare (covert_ai_dares_target: a weight, not a test)
+			covert_ai_dares_target = { TARGET = scope:target_country }
+		}
+
+		# Kept until fully operational, then until the hostility is gone (and
+		# we are not at war with the target) or influence runs into deficit
+		will_break = {
+			covert_ai_op_settled = { TYPE = fund_org TARGET = scope:target_country }
+			OR = {
+				AND = {
+					NOT = { has_war_with = scope:target_country }
+					covert_ai_hostility_gone = { TARGET = scope:target_country }
+				}
+				influence < 0
+			}
+		}
+
+		propose_score = {
+			value = 5
+			if = {
+				limit = { has_war_with = scope:target_country }
+				add = 5
+			}
+		}
+	}
+}

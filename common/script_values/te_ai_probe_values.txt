@@ -3232,7 +3232,7 @@ te_aip_pa_tier_of = {
 	else_if = { limit = { te_aip_pa_verb_now >= 470 te_aip_pa_verb_now <= 471 } value = 1 }
 	else_if = { limit = { te_aip_pa_verb_now = 472 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 473 te_aip_pa_verb_now <= 474 } value = 1 }
-	else_if = { limit = { te_aip_pa_verb_now >= 475 te_aip_pa_verb_now <= 476 } value = 7 }
+	else_if = { limit = { te_aip_pa_verb_now >= 475 te_aip_pa_verb_now <= 478 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 480 te_aip_pa_verb_now <= 482 } value = 6 }
 	else_if = { limit = { te_aip_pa_verb_now >= 483 te_aip_pa_verb_now <= 484 } value = 7 }
 	else_if = { limit = { te_aip_pa_verb_now >= 485 te_aip_pa_verb_now <= 488 } value = 6 }

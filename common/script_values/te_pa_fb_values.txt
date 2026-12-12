@@ -1,0 +1,60 @@
+﻿# Foreign backing (private_actors.md § Foreign Backing): Fund a Foreign Organization's sizes. te_pa_fb_triggers.txt
+# says what each reader is.
+
+# Its share of the host's GDP a year at an effect multiplier of 1 (0.025%): a movement of a tenth's support pays about
+# that in dues (te_pa_ma_dues_share 0.0025 x 0.1).
+te_pa_fb_gdp_share = 0.00025
+
+# Political movement scope, a current backing: the Funds it brings a year, the host's GDP x te_pa_fb_gdp_share x the
+# operation's effect multiplier as last written (te_pa_fb_mult; 1 to 4).
+te_pa_fb_funds_year = {
+	value = 0
+	if = {
+		limit = { te_pa_fb_current = yes }
+		value = te_pa_ma_home_gdp
+		multiply = te_pa_fb_gdp_share
+		multiply = var:te_pa_fb_mult
+	}
+	min = 0
+}
+te_pa_fb_funds_quarter = {
+	value = te_pa_fb_funds_year
+	divide = 4
+}
+
+# Political movement scope, root the backer: the lens's and the AI's pick among a target's organizations (the design's
+# "best-aligned"). +3 its movement is one the backer's political model raises abroad; +1 a stage above Moderate while
+# its country and the backer are at war or rivals. Below 1 it is never picked; the player may still fund any
+# organization from its row.
+te_pa_fb_score = {
+	value = 0
+	if = {
+		limit = { te_pa_fb_model_match = yes }
+		add = 3
+	}
+	if = {
+		limit = { te_pa_fb_owner_hostile = yes }
+		add = te_pa_v_stage
+		subtract = 1
+	}
+	min = 0
+}
+
+# The month a backing exposed now stops marking its organization foreign-backed: ten years on.
+te_pa_fb_marked_years = 10
+te_pa_fb_marked_until = {
+	value = te_pa_fb_marked_years
+	multiply = 12
+	add = te_history_month_index
+}
+
+# Political movement scope: the months it stays marked foreign-backed, 0 when not (the page's line).
+te_pa_fb_marked_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_pa_fb_marked }
+		value = var:te_pa_fb_marked
+		subtract = te_history_month_index
+	}
+	min = 0
+}

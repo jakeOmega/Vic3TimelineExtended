@@ -52,6 +52,8 @@ UNGATED = {
     "incite_autonomy",
     "sabotage_colony",
     "survey_defences",
+    # Organizations exist from the start: the Private Actors rule is its gate.
+    "fund_org",
     # Defence shouldn't wait on technology the attacker may not need
     # (spec § C, my call 9).
     "counterintel_support",

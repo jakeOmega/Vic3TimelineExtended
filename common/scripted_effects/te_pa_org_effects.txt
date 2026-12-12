@@ -176,6 +176,7 @@ te_pa_org_mil_write = {
 	set_variable = { name = te_pa_ml_defeat value = te_pa_ml_defeat_value }
 	set_variable = { name = te_pa_ml_convict value = te_pa_ml_convict_value }
 	set_variable = { name = te_pa_ml_warming value = te_pa_ml_warming_value }
+	set_variable = { name = te_pa_ml_foreign value = te_pa_ml_foreign_value }
 	set_variable = { name = te_pa_mil value = te_pa_org_mil_value }
 }
 
@@ -911,6 +912,21 @@ te_pa_org_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_defeat TO = te_pa_r_ml_defeat }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_convict TO = te_pa_r_ml_convict }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_warming TO = te_pa_r_ml_warming }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ml_foreign TO = te_pa_r_ml_foreign }
+	# Foreign backing (§ Foreign Backing): its Funds from abroad a year, whether its government knows who pays and who,
+	# and the months it stays marked foreign-backed.
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fb_year TO = te_pa_r_fb_year }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fb_known TO = te_pa_r_fb_known }
+	if = {
+		limit = { scope:te_pa_sync_firm = { te_pa_fb_current = yes } }
+		set_variable = { name = te_pa_r_fb_by value = scope:te_pa_sync_firm.var:te_pa_fb_by }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_r_fb_by }
+		set_variable = { name = te_pa_r_fb_year value = 0 }
+	}
+	scope:te_pa_sync_firm = { save_scope_value_as = { name = te_pa_r_fb_marked_now value = te_pa_fb_marked_left } }
+	set_variable = { name = te_pa_r_fb_marked value = scope:te_pa_r_fb_marked_now }
 	# The Byzantium feedback's F7.2: the two terms that raise it most, for the page's sentence.
 	te_pa_org_row_top_terms = yes
 	# Its aims' breakdown (the owner, 2026-12-08: "Movements should probably get a aim breakdown similar to the goal
@@ -1040,6 +1056,7 @@ te_pa_org_row_top_terms = {
 	te_pa_org_row_top_one = { V = te_pa_r_ml_defeat CODE = 21 }
 	te_pa_org_row_top_one = { V = te_pa_r_ml_convict CODE = 22 }
 	te_pa_org_row_top_one = { V = te_pa_r_ml_warming CODE = 23 }
+	te_pa_org_row_top_one = { V = te_pa_r_ml_foreign CODE = 24 }
 	remove_variable = te_pa_r_ml_top1_v
 	remove_variable = te_pa_r_ml_top2_v
 }

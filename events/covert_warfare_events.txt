@@ -276,6 +276,13 @@ covert_warfare.1 = {
 				exists = scope:detected_by_country
 				has_variable = iw_burned_type_code
 			}
+			# Before the burn destroys the container: the organization a Fund a
+			# Foreign Organization operation named is marked foreign-backed
+			# (Private Actors' foreign backing, te_pa_fb_effects.txt).
+			if = {
+				limit = { var:iw_burned_type_code ?= 18 }
+				te_pa_fb_exposed = { TARGET = scope:detected_by_country }
+			}
 			if = {
 				limit = { var:iw_burned_type_code = 0 }
 				covert_op_burn = { TYPE = election_interference ACTION = covert_election_interference_action TARGET = scope:detected_by_country CODE = 0 }
@@ -349,6 +356,10 @@ covert_warfare.1 = {
 			else_if = {
 				limit = { var:iw_burned_type_code = 17 }
 				covert_op_burn = { TYPE = survey_defences ACTION = covert_survey_defences_action TARGET = scope:detected_by_country CODE = 17 }
+			}
+			else_if = {
+				limit = { var:iw_burned_type_code = 18 }
+				covert_op_burn = { TYPE = fund_org ACTION = covert_fund_org_action TARGET = scope:detected_by_country CODE = 18 }
 			}
 
 			# The defender's public turns on the interest groups friendly to

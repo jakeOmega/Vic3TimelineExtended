@@ -125,6 +125,7 @@ is_covert_operation_pact = {
 		is_diplomatic_action_type = covert_incite_autonomy_action
 		is_diplomatic_action_type = covert_sabotage_colony_action
 		is_diplomatic_action_type = covert_survey_defences_action
+		is_diplomatic_action_type = covert_fund_org_action
 	}
 }
 
@@ -470,6 +471,8 @@ covert_code_tier_moderate = {
 		var:$VAR$ = 6
 		# Surveying colony defences: reading a rival's guns, not firing on them.
 		var:$VAR$ = 17
+		# Funding a foreign organization: money for a movement, not a blow at the state.
+		var:$VAR$ = 18
 	}
 }
 

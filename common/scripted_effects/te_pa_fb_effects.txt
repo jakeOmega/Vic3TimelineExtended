@@ -1,0 +1,185 @@
+﻿# Foreign backing (private_actors.md § Foreign Backing; design https://claude.ai/artifact/Dpa8iPpaUoiAAmLrBsvC1C, PR 1):
+# Fund a Foreign Organization. The record on the organization (a political movement):
+#   te_pa_fb_by     the country funding it (written each month by the operation)
+#   te_pa_fb_mult   the operation's effect multiplier, 1 to 4 (covert_op_effect_mult)
+#   te_pa_fb_month  the month it was last written; current while within two months (te_pa_fb_current)
+#   te_pa_fb_year   the Funds it brought, a year at the last quarter's rate (the page's line)
+#   te_pa_fb_known  1 while its government knows who pays (the operation caught and watched, or exposed)
+#   te_pa_fb_marked the month until which it counts as foreign-backed: ten years from its backing's exposure (a month
+#                   stamp, mirrored)
+# Ledger (the host's): 477 is exposed as funded by <country>; 478 is found to be funded by <country>, which lets it run.
+
+# Container scope (an established iw_op_fund_org operation), ROOT its operator (covert_ops_apply_all_phase_effects).
+# Picks again where its organization is gone, then writes the month's backing on it.
+te_pa_fb_op_month = {
+	if = {
+		limit = {
+			NOT = {
+				var:iw_fb_org ?= {
+					te_pa_fb_fundable = yes
+					owner = prev.var:iw_target
+				}
+			}
+		}
+		te_pa_drop = { VAR = iw_fb_org }
+		var:iw_target ?= { save_scope_as = te_pa_fb_host }
+		te_pa_fb_pick = yes
+	}
+	if = {
+		limit = { has_variable = iw_fb_org }
+		save_scope_value_as = { name = te_pa_fb_m value = covert_op_effect_mult }
+		save_scope_as = te_pa_fb_this
+		var:iw_fb_org = {
+			if = {
+				limit = {
+					scope:te_pa_fb_this = { var:iw_known ?= 1 }
+					NOT = { var:te_pa_fb_known ?= 1 }
+				}
+				set_variable = { name = te_pa_fb_known value = 1 }
+				owner = { save_scope_as = te_pa_home }
+				save_scope_as = te_pa_l_actor
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 478 KNOWN = 1 } }
+				scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_country value = root } }
+			}
+			set_variable = { name = te_pa_fb_by value = root }
+			set_variable = { name = te_pa_fb_mult value = scope:te_pa_fb_m }
+			set_variable = { name = te_pa_fb_month value = te_history_month_index }
+		}
+	}
+}
+
+# Container scope (a new or month's iw_op_fund_org operation), scope:te_pa_fb_host its target: names its organization
+# (iw_fb_org): the one the player chose from its row (scope:te_pa_fb_chosen) where it still may be funded, else the
+# best-aligned (te_pa_fb_score, the target's fundable organizations; none, and the operation waits with no
+# organization, its row saying so).
+te_pa_fb_pick = {
+	if = {
+		limit = {
+			exists = scope:te_pa_fb_chosen
+			scope:te_pa_fb_chosen = {
+				te_pa_fb_fundable = yes
+				owner = scope:te_pa_fb_host
+			}
+		}
+		set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }
+	}
+	else = {
+		scope:te_pa_fb_host ?= {
+			ordered_political_movement = {
+				limit = { te_pa_fb_fundable = yes }
+				order_by = te_pa_fb_score
+				save_scope_as = te_pa_fb_best
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_fb_best }
+			set_variable = { name = iw_fb_org value = scope:te_pa_fb_best }
+		}
+	}
+}
+
+# Political movement scope, an organization's quarter (te_pa_ma_quarter_one, before its militancy is written): a
+# current backing pays its quarter into Funds, as other income (te_pa_income), and the page's yearly figure is kept; a
+# lapsed one is let go (the militancy term reads te_pa_fb_current, so it is 0 at once).
+te_pa_fb_quarter = {
+	if = {
+		limit = { te_pa_fb_current = yes }
+		te_pa_income = { AMOUNT = te_pa_fb_funds_quarter SRC = other }
+		set_variable = { name = te_pa_fb_year value = te_pa_fb_funds_year }
+	}
+	else_if = {
+		limit = { has_variable = te_pa_fb_by }
+		te_pa_drop = { VAR = te_pa_fb_by }
+		te_pa_drop = { VAR = te_pa_fb_mult }
+		te_pa_drop = { VAR = te_pa_fb_month }
+		te_pa_drop = { VAR = te_pa_fb_year }
+		te_pa_drop = { VAR = te_pa_fb_known }
+	}
+}
+
+# Country scope, the operator, in covert_warfare.1's after (the burn of code 18), before covert_op_burn destroys the
+# container: its operation against TARGET exposed. The organization it named is marked foreign-backed for ten years
+# (te_pa_fb_marked), its government knows who paid, and its country's ledger says so (477). The backing itself lapses
+# with the operation (te_pa_fb_quarter).
+te_pa_fb_exposed = {
+	save_scope_as = te_pa_fb_backer
+	if = {
+		limit = { has_variable_list = iw_ops }
+		every_in_list = {
+			variable = iw_ops
+			limit = {
+				has_tag = iw_op_fund_org
+				var:iw_target ?= $TARGET$
+				has_variable = iw_fb_org
+			}
+			var:iw_fb_org ?= {
+				set_variable = { name = te_pa_fb_known value = 1 }
+				set_variable = { name = te_pa_fb_marked value = te_pa_fb_marked_until }
+				owner = { save_scope_as = te_pa_home }
+				save_scope_as = te_pa_l_actor
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = 477 KNOWN = 1 } }
+				scope:te_pa_l_new ?= { set_variable = { name = te_pa_l_country value = scope:te_pa_fb_backer } }
+				te_pa_row_sync = yes
+			}
+		}
+	}
+}
+
+# Country scope (the player), te_pa_fb_next_sgui, scope:te_pa_fb_op its Fund a Foreign Organization operation: Another
+# Organization on the operation's row in the Covert tab. Funds the next organization in its target that may be funded,
+# best-aligned first, each in turn (iw_fb_seen, the ones passed over; emptied once every one has had its turn). The
+# operation starts over: money reaches a new organization only once a new network of cutouts is built (iw_duration 0),
+# so switching never moves a fully operational backing at once. The old organization's backing lapses at once.
+te_pa_fb_next = {
+	custom_tooltip = te_pa_fb_next_effect_tt
+	hidden_effect = {
+		scope:te_pa_fb_op ?= {
+			save_scope_as = te_pa_fb_cyc
+			var:iw_target ?= { save_scope_as = te_pa_fb_host }
+			if = {
+				limit = { has_variable = iw_fb_org }
+				add_to_variable_list = { name = iw_fb_seen target = var:iw_fb_org }
+				var:iw_fb_org ?= {
+					if = {
+						limit = { var:te_pa_fb_by ?= root }
+						te_pa_drop = { VAR = te_pa_fb_month }
+					}
+				}
+				remove_variable = iw_fb_org
+			}
+			scope:te_pa_fb_host ?= {
+				ordered_political_movement = {
+					limit = {
+						te_pa_fb_fundable = yes
+						NOT = { scope:te_pa_fb_cyc = { is_target_in_variable_list = { name = iw_fb_seen target = prev } } }
+					}
+					order_by = te_pa_fb_score
+					save_scope_as = te_pa_fb_chosen
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_fb_chosen } }
+				clear_variable_list = iw_fb_seen
+			}
+			te_pa_fb_pick = yes
+			set_variable = { name = iw_duration value = 0 }
+			covert_op_refresh_phase = yes
+		}
+	}
+}
+
+# Political movement scope, its suspend (te_pa_ma_suspend, saved as scope:te_pa_ma_gone): no operation abroad keeps
+# naming it; each picks again at its next month (te_pa_fb_op_month).
+te_pa_fb_let_go = {
+	every_country = {
+		limit = { has_variable_list = iw_ops }
+		every_in_list = {
+			variable = iw_ops
+			limit = {
+				has_tag = iw_op_fund_org
+				var:iw_fb_org ?= scope:te_pa_ma_gone
+			}
+			remove_variable = iw_fb_org
+		}
+	}
+}

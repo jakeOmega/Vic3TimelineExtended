@@ -1,4 +1,4 @@
-"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
+﻿"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
 
 ``gen_private_actors.py`` reads every company type's building types and production methods and writes each
 firm's **sector** as generated script (docs/superpowers/specs/2026-11-28-actors-firms-design.md § 5.1; the
@@ -406,7 +406,7 @@ ORG_RECORD_STATE_FLAGS: tuple = ("te_pa_org_ban_free", "te_pa_org_ai_supp")
 ORG_MIL_TERMS: tuple = (
     "base", "temper", "voice_ideo", "griev", "lockout", "activism", "loyalty", "friction", "enacting", "repress",
     "outrage", "hardship", "share", "demand", "recog", "burden", "grant", "deal", "favor", "posture", "defeat",
-    "convict", "warming",
+    "convict", "warming", "foreign",
 )
 # An organization's holdings' ceiling terms (the play-test notes' U3), in the order of their lists te_pa_ct_terms_<h>
 # in common/scripted_effects/te_pa_strength_effects.txt § Ceiling terms: the strength step writes each on the record
@@ -469,6 +469,9 @@ MA_MIRROR_FIELDS: tuple = (
     # the standing orders' exemption the government set on its page (playtest notes P6, the second step), so it waits
     # with a disbanded organization and passes to a revolution's winner
     "te_pa_ord_exempt",
+    # foreign backing (private_actors.md § Foreign Backing): the month until which it counts as foreign-backed, ten
+    # years from its backing's exposure (a month stamp)
+    "te_pa_fb_marked",
 )
 # The month stamps among the lasting set: each moves on by the months the record waited, at its attach (the months
 # since the mirror was written) and at the rule's return (te_pa_off_gap, te_pa_resume's movement walk), so a wait or a
@@ -502,6 +505,8 @@ MA_MONTH_STAMPS: tuple = (
     "te_pa_press_again",
     # the privileges spec: each of its grants' months, so tenure pauses while it waits
     *ORG_RECORD_PV,
+    # foreign backing: the mark's end
+    "te_pa_fb_marked",
 )
 # Phase 3's Criminal Network's privileges (step 4a; PV_GRANTS kind "crim"), in their order: Informal Truce, Protected
 # Smuggling Corridor, Informant Network, Political Machine Deal, Tolerated Vice Districts, Leniency for Cooperation,
@@ -611,6 +616,11 @@ MA_DERIVED_FIELDS: tuple = (
     # each). Not mirrored: the tally fades on its country while a record waits, so te_pa_ma_suspend drops all four and
     # a re-formed organization starts with none (its patronage stays in its country's te_pa_pom_<group>)
     "te_pa_pu_ig_*", "te_pa_cmx_a", "te_pa_cmx_sh_a", "te_pa_cmx_why_a",
+    # foreign backing (§ Foreign Backing): the backer, its multiplier and month, written each month by the operation
+    # abroad (te_pa_fb_op_month), and the year's Funds and whether its government knows, kept while the backing is
+    # current and dropped when it lapses (te_pa_fb_quarter); a re-formed organization starts unbacked, and the
+    # operation names it again at its next month
+    "te_pa_fb_by", "te_pa_fb_mult", "te_pa_fb_month", "te_pa_fb_year", "te_pa_fb_known",
 )
 # Temporaries the definition that writes one removes before it ends (test_pa_actor_reach.py checks the removal is
 # in the same definition).

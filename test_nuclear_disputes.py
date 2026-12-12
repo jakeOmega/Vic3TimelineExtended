@@ -351,8 +351,8 @@ class TestCovert(unittest.TestCase):
         cls.actions = strip_comments(read(COVERT_ACTIONS))
         cls.types = hostile_covert_types()
 
-    def test_seventeen_hostile_types(self):
-        self.assertEqual(len(self.types), 17)
+    def test_eighteen_hostile_types(self):
+        self.assertEqual(len(self.types), 18)
 
     def test_dispute_reads_the_issuers_records(self):
         body = squash(block(self.triggers, "nd_dispute_covert_ops_by"))
