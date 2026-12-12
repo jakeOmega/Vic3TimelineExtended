@@ -558,9 +558,6 @@ class StructureTest(unittest.TestCase):
                 self.assertTrue(key in self.loc, f"{key} has no loc")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class OverviewActorsTest(unittest.TestCase):
     """The overview covers every kind of actor (the owner's brief of 2026-12-12): under the firms' boxes and lines, a
@@ -625,3 +622,7 @@ class OverviewActorsTest(unittest.TestCase):
                 self.assertNotIn("—", text)
                 self.assertNotIn("GetPlayer", text)
                 self.assertLess(len(text), 500)
+
+
+if __name__ == "__main__":
+    unittest.main()
