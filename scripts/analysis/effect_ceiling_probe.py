@@ -7,8 +7,9 @@
             --out DIR [--flag <wave folder>/GAME_RUNNING]                # run the sessions itself, one a total
 
 It measures the QA harness's launches only. A player's game never finishes loading once vanilla and its mods define
-more than about 8,189 scripted effects, on 1.15.2 and 1.15.3 alike, but the harness's launches on 1.15.3 load past
-that line: 70,000 here, and the mod at 8,290 on 2026-12-11 while the owner's own launches of the same build hung
+more than about 8,189 scripted effects, on 1.15.2 and 1.15.3 alike, and the harness's launches on 1.15.3 past that
+line sometimes load and sometimes hang (#2554): 70,000 loaded here, and the mod at 8,290 on 2026-12-11 while the
+owner's own launches of the same build hung, but a harness run hung at 8,199 on 2026-12-12
 (docs/guides/scripting_best_practices.md, "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190
 Scripted Effects (1.15.2 and 1.15.3)"). So a total that loads here
 says nothing about a player's game; the patch runbook's § 6b checks the line by the owner's launch. This tool still

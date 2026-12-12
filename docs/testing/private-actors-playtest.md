@@ -6553,3 +6553,20 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
       and defense for one organization).
 1230. **The end.** Win the war: the organization is driven underground (line 447). Lose it, or let the talks end
       it: the organization stands down to Moderate with no armed wing and Grievance 0 (line 448).
+
+### The cross-system plan, covert step: the Domestic Investigation (items 1231 to 1235; 2026-12-12)
+
+1231. **Investigate.** On one of your firms' pages press Investigate: the page reads "Under our Domestic Investigation
+      at priority 1", the hover's figure is 10 × your capacity × Tradecraft factors, and no ledger line is written.
+      Press Investigate on an organization's page: the firm's line goes and the organization's comes, at the same
+      priority.
+1232. **Exposure.** On an organization under investigation, the Chance of Exposure hover's total rises by the page's
+      figure (within the cap); on a criminal network, the Exposure hover shows an "Our Domestic Investigation" line
+      after its next yearly turn.
+1233. **Slots.** With the Covert Warfare entry running and a free slot, Raise Priority: the Covert tab's Operation Slots
+      count rises by one and the investigation's row there shows priority 2. Without a free slot the button is grayed
+      and says why; the step to 3 needs an Established agency. Lower Priority frees the slot at once.
+1234. **No agency.** Before the Covert Warfare entry opens, Investigate works at priority 1 and Raise Priority is grayed
+      ("Our Covert Warfare journal entry is running").
+1235. **AI.** In an observer run, an AI country with an Armed or Underground organization, or an Organized criminal
+      network, shows an investigation on it (`te_pa_di_target` on the country) within a quarter.

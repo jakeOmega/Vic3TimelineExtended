@@ -586,7 +586,8 @@ covert_operations_active = {
 }
 
 # Slots in use (2026-10-31): an operation fills one slot for each level of
-# its priority, so raising one competes with launching another. One slot per
+# its priority, so raising one competes with launching another. A Private
+# Actors Domestic Investigation fills its priority less 1 (te_pa_di_slots_used). One slot per
 # pact (a pact counts before the sync gives it a container), plus each
 # container's priority above 1 (missing reads as 1). Not capped at
 # covert_ops_max_slot_cap: an agency that has lost slots can fill more than it
@@ -594,6 +595,8 @@ covert_operations_active = {
 # Scope: country
 covert_operation_slots_used = {
 	value = covert_operations_active
+	# The Private Actors' Domestic Investigation: its priority less 1 (te_pa_di_values.txt).
+	add = te_pa_di_slots_used
 	if = {
 		limit = { has_variable_list = iw_ops }
 		every_in_list = {

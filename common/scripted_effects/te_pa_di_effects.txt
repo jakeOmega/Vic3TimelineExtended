@@ -1,0 +1,134 @@
+﻿# Private Actors: the Domestic Investigation (the cross-system scoping doc, Covert actions proposal 1; docs/systems/
+# mod_systems/private_actors.md § The Domestic Investigation). One standing investigation a country, on one of its own
+# firms, organizations or criminal networks, set from the actor's page and stepped there or in the Covert tab. The
+# country holds it: te_pa_di_target (the actor), te_pa_di_pri (1 to 3) and te_pa_di_power (what it adds to the actor's
+# chance of exposure, staged by te_pa_di_refresh, its one writer). No actor's own variables are written: each actor's
+# exposure value reads its country's (te_pa_di_firm_term, te_pa_di_org_term, te_pa_di_crim_term). It writes no ledger
+# line, since the actors' ledgers show to other countries and the investigation is the service's secret; the page's
+# line and the Covert tab show it to its own government.
+
+# Country scope. Stage the figure, or clear it with none running.
+te_pa_di_refresh = {
+	if = {
+		limit = { te_pa_di_running = yes }
+		set_variable = { name = te_pa_di_power value = te_pa_di_power_value }
+	}
+	else = {
+		te_pa_drop = { VAR = te_pa_di_power }
+	}
+}
+
+# Country scope, scope:te_pa_di_new the actor: put it under investigation. One runs at a time, so one already running
+# on another actor moves here, at its priority.
+te_pa_di_open = {
+	set_variable = { name = te_pa_di_target value = scope:te_pa_di_new }
+	if = {
+		limit = { NOT = { has_variable = te_pa_di_pri } }
+		set_variable = { name = te_pa_di_pri value = 1 }
+	}
+	te_pa_di_refresh = yes
+}
+
+# Country scope. Call it off.
+te_pa_di_close = {
+	te_pa_drop = { VAR = te_pa_di_target }
+	te_pa_drop = { VAR = te_pa_di_pri }
+	te_pa_di_refresh = yes
+}
+
+# Country scope. A step of priority (te_pa_di_can_up / _down hold the gates).
+te_pa_di_up = {
+	change_variable = { name = te_pa_di_pri add = 1 }
+	clamp_variable = { name = te_pa_di_pri min = 1 max = te_pa_di_pri_max }
+	te_pa_di_refresh = yes
+}
+te_pa_di_down = {
+	change_variable = { name = te_pa_di_pri add = -1 }
+	clamp_variable = { name = te_pa_di_pri min = 1 max = te_pa_di_pri_max }
+	te_pa_di_refresh = yes
+}
+
+# Country scope, the system's month (te_pa_core_effects.txt): an actor gone or no longer ours ends it; without the
+# Covert Warfare entry it runs at priority 1, the free level; then the figure is staged afresh, so a change in
+# Intelligence Capacity or Tradecraft shows within the month.
+te_pa_di_month = {
+	if = {
+		limit = { te_pa_di_running = yes }
+		save_scope_as = te_pa_home
+		if = {
+			limit = {
+				NOT = {
+					var:te_pa_di_target ?= {
+						te_pa_di_kind_ok = yes
+						te_pa_di_actor_ours = yes
+					}
+				}
+			}
+			te_pa_di_close = yes
+		}
+		else_if = {
+			limit = {
+				te_pa_di_v_pri >= 2
+				te_pa_di_agency_on = no
+			}
+			set_variable = { name = te_pa_di_pri value = 1 }
+		}
+	}
+	te_pa_di_refresh = yes
+}
+
+# Country scope, the system's quarter: an AI government keeps its free investigation on the most dangerous actor it
+# has: an Armed organization, then a criminal network at Organized or above, then an Underground organization. It
+# calls off one on an actor that has become none of these, and never raises priority (the slots are its operations').
+te_pa_di_ai_quarter = {
+	if = {
+		limit = { is_ai = yes }
+		save_scope_as = te_pa_home
+		if = {
+			limit = {
+				te_pa_di_running = yes
+				NOT = { var:te_pa_di_target ?= { te_pa_di_ai_worth = yes } }
+			}
+			te_pa_di_close = yes
+		}
+		if = {
+			limit = { te_pa_di_running = no }
+			clear_saved_scope = te_pa_di_new
+			if = {
+				limit = {
+					te_pa_gen_ma_any_hosted = yes
+					any_political_movement = { te_pa_osa_live = yes te_pa_osa_armed = yes }
+				}
+				random_political_movement = {
+					limit = { te_pa_osa_live = yes te_pa_osa_armed = yes }
+					save_scope_as = te_pa_di_new
+				}
+			}
+			else_if = {
+				limit = {
+					has_variable_list = te_pa_cas
+					any_in_list = { variable = te_pa_cas has_tag = te_pa_ca te_crim_is_net = yes te_crim_v_stage >= 2 }
+				}
+				random_in_list = {
+					variable = te_pa_cas
+					limit = { has_tag = te_pa_ca te_crim_is_net = yes te_crim_v_stage >= 2 }
+					save_scope_as = te_pa_di_new
+				}
+			}
+			else_if = {
+				limit = {
+					te_pa_gen_ma_any_hosted = yes
+					any_political_movement = { te_pa_osa_live = yes te_pa_osa_hidden_stage = yes }
+				}
+				random_political_movement = {
+					limit = { te_pa_osa_live = yes te_pa_osa_hidden_stage = yes }
+					save_scope_as = te_pa_di_new
+				}
+			}
+			if = {
+				limit = { exists = scope:te_pa_di_new }
+				te_pa_di_open = yes
+			}
+		}
+	}
+}

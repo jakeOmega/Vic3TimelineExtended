@@ -3,9 +3,9 @@ before anything is launched (#2193 part 1).
 
 A player's game never finishes loading once vanilla and its loaded mods together define more than about 8,189
 top-level scripted effects, on 1.15.2 (2026-11-30) and 1.15.3 (2026-12-11) alike. The harness's own launches on
-1.15.3 do not hit that line: they loaded every total tried, up to 70,000, and hung at none (2026-12-01, #2237;
-docs/guides/scripting_best_practices.md, "The Game Hangs on Load Once Vanilla and Its Mods Define About 8,190
-Scripted Effects (1.15.2 and 1.15.3)"). So this refusal guards the harness's launches, not a player's: it stands at
+1.15.3 past that line are inconsistent: they loaded every total tried up to 70,000 (2026-12-01, #2237) and the mod at
+8,290 (2026-12-11), and hung at 8,199 (2026-12-12, #2554; docs/guides/scripting_best_practices.md, "The Game Hangs on
+Load Once Vanilla and Its Mods Define About 8,190 Scripted Effects (1.15.2 and 1.15.3)"). So this refusal guards the harness's launches, not a player's: it stands at
 the edge of what a harness launch was seen to load (`MEASURED_LOADS`), where nothing is known, and a run that large
 is likelier a generator gone wrong than a mod meant to be so. A run that loads under it proves nothing about a
 player's game; the budget script's `--check` holds the mod under the player's line. The counter and the figures are `scripts/analysis/scripted_effect_budget.py`'s, loaded from the

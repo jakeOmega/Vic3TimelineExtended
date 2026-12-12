@@ -272,6 +272,9 @@ te_pa_monthly = {
 		# The QoL pass: the government's standing orders, suits brought and Restrained firms kept under oversight
 		# (te_pa_actions_effects.txt), before the pressure's month so a suit an order brings is counted from it.
 		te_pa_orders_month = yes
+		# The cross-system plan's covert step: the Domestic Investigation's month, its actor checked and its figure staged
+		# (te_pa_di_effects.txt).
+		te_pa_di_month = yes
 		# Task 4b: the cartel suits' pressure, an AI government's level for each and the authority they cost
 		# (te_pa_actions_effects.txt): last of the steps that can open or close a case (the walk's verdicts, the
 		# quarter's suits, a petition granted when the moves settle), so an AI government presses a suit from the
@@ -1107,6 +1110,8 @@ te_pa_quarter = {
 	# quarter, and vanilla's suppression paired with each one's posture (te_pa_osa_effects.txt).
 	te_pa_osa_selfcheck_suppress_read = yes
 	te_pa_org_ai_quarter = yes
+	# The Domestic Investigation: an AI government's choice of actor (te_pa_di_effects.txt).
+	te_pa_di_ai_quarter = yes
 	# The third pass's Favor: an AI government's request, one a quarter (te_pa_favor_effects.txt).
 	te_pa_fv_ai_quarter = yes
 	# Task 5a: the sides ranked, the patronage modifiers' refresh, the Politics section, an AI government's press.

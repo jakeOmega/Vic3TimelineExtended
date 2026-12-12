@@ -7717,3 +7717,21 @@ te_pa_brief_tt = {
 		localization_key = te_pa_brief_row_tt
 	}
 }
+
+# Country scope: the actor under the Domestic Investigation (te_pa_di_target, te_pa_di_effects.txt), for the Covert
+# tab's line and the move's warning.
+te_pa_di_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_di_target ?= { te_crim_is_net = yes } }
+		localization_key = te_pa_di_name_crim
+	}
+	text = {
+		trigger = { var:te_pa_di_target ?= { te_pa_is_ma = yes } }
+		localization_key = te_pa_di_name_org
+	}
+	text = {
+		localization_key = te_pa_di_name_firm
+	}
+}

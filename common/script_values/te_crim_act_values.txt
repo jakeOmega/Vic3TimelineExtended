@@ -119,6 +119,8 @@ te_crim_exposure_value = {
 	add = te_crim_ex_pv_value
 	# step 5: the regional blocs it works in (te_crim_hold_values.txt)
 	add = te_crim_ex_bloc_value
+	# the Domestic Investigation (te_pa_di_values.txt)
+	add = te_pa_di_crim_term
 	min = 0
 	max = 100
 }

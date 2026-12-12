@@ -323,6 +323,12 @@ ten. You can run one operation of each type at first, and one
 more of each type with Mainframe Computers, with Cyber Warfare and with a
 [Veteran](#tradecraft) agency.
 
+Under the Private Actors rule, a Domestic Investigation of one of your own
+firms, organizations or criminal networks also fills slots: none at priority 1,
+one for each level above it. It shows under your operations, where you can
+raise or lower its priority or call it off (see [Domestic
+investigation](03-economy.md#domestic-investigation)).
+
 ### Covert funding levels
 
 The Level stepper in the Funding section sets what the agency spends. Every
