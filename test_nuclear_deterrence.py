@@ -4762,7 +4762,7 @@ class TestDecisionHovers(unittest.TestCase):
         # What a first use books (nuclear_first_strike, nd_record_nuclear_use).
         strike = squash(block(strip_comments(read(EXTRA_EFFECTS)), "nuclear_first_strike"))
         self.assertIn("change_infamy = nd_taboo_infamy_strategic", strike)
-        self.assertIn("value = nd_taboo_world_relations_strategic", strike)
+        self.assertIn("value = scope:attacking_country.nd_taboo_world_relations_strategic", strike)
         record = squash(block(strip_comments(read(EFFECTS)), "nd_record_nuclear_use"))
         self.assertIn("nd_doctrine_nfu = yes NOT = { nd_was_struck_by = { ENEMY = $VICTIM$ } } } "
                       "nd_break_pledge_effects = { CREDIBILITY = 30 INFAMY = 10 }", record)

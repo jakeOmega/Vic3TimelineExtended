@@ -2763,8 +2763,9 @@ nd_ai_nuclear_use_justified = {
 			NOT = { has_variable = nd_first_use_cooldown }
 			# The nuclear taboo (nuclear_taboo_values.txt): at 70 or more,
 			# first use only for national survival, whatever the doctrine.
+			# Read at our price, so a run of our own uses doesn't loosen it.
 			OR = {
-				nd_taboo_value < nd_taboo_ai_survival_only_line
+				nd_taboo_price_value < nd_taboo_ai_survival_only_line
 				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
 			}
 			# ...and from 30, against an enemy that could answer in kind,
@@ -2809,7 +2810,7 @@ nd_ai_nuclear_use_justified = {
 			OR = {
 				ruler_is_cautious = no
 				nd_enemy_threatens_existence = { ENEMY = $ENEMY$ }
-				nd_taboo_value < nd_taboo_ai_loosen_line
+				nd_taboo_price_value < nd_taboo_ai_loosen_line
 			}
 		}
 	}
@@ -2828,7 +2829,7 @@ nd_ai_nuclear_use_justified = {
 
 # Past the line, a first use $ENEMY$ could answer.
 nd_ai_answer_restrains = {
-	nd_taboo_value >= nd_taboo_ai_answerable_line
+	nd_taboo_price_value >= nd_taboo_ai_answerable_line
 	NOT = { nd_was_struck_by = { ENEMY = $ENEMY$ } }
 	nd_faces_retaliation_from = { ENEMY = $ENEMY$ }
 }

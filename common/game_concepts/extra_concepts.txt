@@ -66,6 +66,8 @@ concept_nuclear_stockpile = {}
 # Nuclear Weapons panel (je_nuclear_program): the terms its overview and How
 # Nuclear Weapons Work name.
 concept_nuclear_taboo = {}
+# A country priced at the taboo before its own run of first uses (owner, 2026-12-12).
+concept_taboo_breaker = {}
 concept_nuclear_doctrine = {}
 concept_nuclear_readiness = {}
 concept_launch_authority = {}

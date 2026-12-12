@@ -250,6 +250,13 @@ From a taboo of 30 the AI strikes an enemy able to answer first only to disarm i
 142. **A disarming salvo.** Console the taboo to 40 and an armed AI at war with a one-warhead power under Central Authorization, with no ICBMs, submarines or missile defense: within a week its `nd_ai_disarmable` list (save file, or a debug event's `[GetVariableList…]`) names the enemy. If it strikes, the salvo is Forces with 2 or 3 warheads, not Leadership and not a single city strike. Give the enemy a second warhead or radar and missile defense: it drops off the list the next week.
 143. **Existential Deterrence while winning.** As a player under Existential Deterrence, at war with an enemy that holds an annexation goal against you: both strike actions are allowed while the war is even, and greyed on "Our nuclear doctrine permits using them against this enemy now" once the enemy is losing to you (a quarter of its land occupied, say). The doctrine choice's tooltip reads "...means to annex or subjugate us and is not losing the war...".
 
+## The taboo-breaker (2026-12-12)
+
+144. **A second single strike costs the first one's price.** At war with a country that has no arsenal, with the taboo at 40 or more, strike one city with the strategic action and note the infamy and the relations hit. The taboo section now shows a Taboo-breaker row: "judged at" the taboo before the strike, and 365 days left. The strategic action's confirmation for a second city says "We are a Taboo-Breaker...", names the old taboo and the lower one, and gives the same infamy as the first strike. Launch it: infamy rises by that figure, not by the lower taboo's.
+145. **Relations follow the striker's price.** After the second strike, an uninvolved country's relations with you fell by the same amount for both strikes (0.4 × the old taboo), not less the second time. `debug.log` holds one `TE_TABOO: a first use opens or extends a run as the taboo-breaker` line per strike, naming you and the price.
+146. **The year rolls and then ends.** Advance eleven months: the row counts down from 365. Strike again: the count goes back to 365 and the price is unchanged. Then advance a year and a day with no strike: the row is gone and the confirmation's figures follow the current taboo.
+147. **An answer is not a run.** As a country struck first, answer with a strategic strike: no infamy, no Taboo-breaker row. A third country that strikes after you pays the taboo it finds, which is lower than yours.
+
 ## Self-checks
 
 | Line | What it tests | If BROKEN |

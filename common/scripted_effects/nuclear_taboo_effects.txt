@@ -197,8 +197,10 @@ nd_taboo_shock = {
 # construction, the first-strike effects ask nd_was_struck_by — never a role
 # read from a scope the strike effects swap (scripting_best_practices.md § A
 # Shared Script Value Must Not Read a Scope Named for a Role Its Callers
-# Swap). A first use halves the tradition of non-use; an answer counts half
-# and cuts it by a quarter. Scope: any.
+# Swap). A first use halves the tradition of non-use and opens or extends the
+# striker's run as the taboo-breaker; an answer counts half and cuts the
+# tradition by a quarter. Scope: any for an answer; a first use's is the
+# striker (country), whose run it stamps.
 nd_taboo_note_use = {
 	nd_taboo_note_use_scaled = { KIND = $KIND$ RETALIATION = $RETALIATION$ SCALE = 1 }
 }
@@ -222,6 +224,9 @@ nd_taboo_note_use_scaled = {
 		}
 		else = {
 			change_global_variable = { name = nd_taboo_quiet_years multiply = nd_taboo_clock_keep_first_use }
+			# Before the shock below: the run's price is the score as the
+			# use found it (THE TABOO-BREAKER, nuclear_taboo_values.txt).
+			nd_taboo_breaker_note_use = yes
 		}
 		# Only once the sets above have run: a strike option's tooltip walks
 		# this writing nothing (tooltip_walk_variable_audit).
@@ -238,6 +243,19 @@ nd_taboo_note_use_scaled = {
 		remove_global_variable = nd_tb_use_ledger
 		debug_log = "TE_TABOO: a nuclear weapon was used; score now [SCOPE.ScriptValue('nd_disp_taboo')|1]"
 	}
+}
+
+# A first use by this country (nd_taboo_note_use_scaled, before the shock):
+# open a run as the taboo-breaker at the price the use was charged, or extend
+# the run it is in at that run's price (nd_taboo_price_value is the higher of
+# the two). No timers: nd_taboo_breaker_live reads the date, and
+# nd_taboo_country_monthly drops a lapsed run's stamps. The price is set
+# first, while the old date still says whether a run is live.
+# Scope: country (the striker)
+nd_taboo_breaker_note_use = {
+	set_variable = { name = nd_taboo_breaker_price value = nd_taboo_price_value }
+	set_variable = { name = nd_taboo_breaker_last_use value = game_date }
+	debug_log = "TE_TABOO: a first use opens or extends a run as the taboo-breaker; country=[THIS.GetCountry.GetNameNoFormatting]; price=[THIS.ScriptValue('nd_taboo_price_value')|1]"
 }
 
 # Console only (te_debug_nuclear.3). Births the taboo if it is not yet, then
@@ -846,6 +864,23 @@ nd_taboo_country_monthly = {
 		}
 		nd_taboo_refresh_held = yes
 		nd_taboo_record_history = yes
+	}
+	# ---- a run as the taboo-breaker that has lapsed: its stamps go
+	# (nd_taboo_breaker_note_use). Outside the birth guard, which they
+	# don't need ----
+	if = {
+		limit = {
+			has_variable = nd_taboo_breaker_last_use
+			var:nd_taboo_breaker_last_use <= nd_taboo_breaker_cutoff
+		}
+		remove_variable = nd_taboo_breaker_last_use
+	}
+	if = {
+		limit = {
+			has_variable = nd_taboo_breaker_price
+			NOT = { has_variable = nd_taboo_breaker_last_use }
+		}
+		remove_variable = nd_taboo_breaker_price
 	}
 }
 
