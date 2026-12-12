@@ -46,7 +46,9 @@ MODIFIERS = {"te_crim_racket": "te_crim_state_pulse", "te_crim_turf": "te_crim_s
              # step 4a: a Political Machine Deal's legitimacy, scaled by the network's Connections
              "te_crim_pv_mch": "te_crim_pv_mods_refresh"}
 # Step 4a: Hired Muscle's flat modifier, re-added by the same refresh while the deal holds
-FLAT = {"te_crim_pv_mus": "te_crim_pv_mods_refresh"}
+FLAT = {"te_crim_pv_mus": "te_crim_pv_mods_refresh",
+        # step 4b: a Militarized Crackdown's and a Customs Inspection Regime's, on the states it works
+        "te_crim_lb_mcr": "te_crim_state_pulse", "te_crim_lb_cus": "te_crim_state_pulse"}
 # Step 3a's timed modifiers, what the state's actions cost it: each added by its action with a literal duration
 TIMED = {"te_crim_task_force": "te_crim_sa_tf", "te_crim_prosecution": "te_crim_sa_pros", "te_crim_raid": "te_crim_sa_raid",
          "te_crim_purge_ig": "te_crim_sa_purge"}
@@ -58,7 +60,7 @@ CA_VALUES = ROOT / "common/script_values/te_pa_ca_values.txt"
 CORE = ROOT / "common/scripted_effects/te_pa_core_effects.txt"
 ON_ACTIONS = ROOT / "common/on_actions/extra_on_actions.txt"
 CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
-LEDGER_CODES = tuple(range(860, 910))
+LEDGER_CODES = tuple(range(860, 926))
 # Step 3b: the rare events' timed modifiers, added by an option (events/te_crim_events.txt) or the purge's on the
 # governing groups
 EVENT_TIMED = ("te_crim_street_patrols", "te_crim_vacuum_war", "te_crim_cover_up", "te_crim_judge_guard",
@@ -249,8 +251,8 @@ class HoldingsTest(unittest.TestCase):
                           f"te_pa_{h}_unpaid_quarter"):
                     self.assertRegex(bare(text(HOLD_VALUES)), rf"(?m)^{v} =")
                 terms = re.findall(rf"H = {h} T = (\w+)", effects[f"te_pa_ct_terms_{h}"])
-                # step 4a adds the privileges' term (pv) to the three, in te_crim_pv_values.txt
-                self.assertEqual(len(terms), 4 if h != "cen" else 3)
+                # step 4a adds the grants' term (pv) to the three, in te_crim_pv_values.txt (the Enforcers' from 4b)
+                self.assertEqual(len(terms), 4)
                 for t in terms:
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", {**values, **top_level(PV_VALUES)})
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])
@@ -287,7 +289,7 @@ class LedgerTest(unittest.TestCase):
                     self.assertEqual(path.name, EFFECTS.name, f"{code} in {path.name}")
 
     def test_each_code_written_rendered_and_tiered(self):
-        # step 4a's grant and revoke buttons pass their codes (884-899) from te_crim_sguis.txt
+        # step 4a's grant and revoke buttons pass their codes (884-899) from te_crim_sguis.txt, as step 4b's (910-925)
         src = bare(text(EFFECTS)) + bare(text(SGUIS))
         loc = bare(text(CUSTOM_LOC))
         keys = loc_keys()

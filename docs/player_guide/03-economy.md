@@ -2168,6 +2168,19 @@ work abroad for you. Every deal is covert. Each year each one may come to
 light, more often the more open your government's information is, and a deal
 that does costs you legitimacy for up to five years.
 
+The same section lists eight liabilities you can impose instead, each paid for
+in authority or bureaucracy. Each one raises its Grievance and costs its Favor
+when imposed, and the more it carries, the more Grievance it gathers each year.
+A Special Task Force and an Anti-Corruption Commission raise its Exposure, the
+commission also shrinking its Bought Officials. Asset Forfeiture and an
+Anti-Money-Laundering Mandate cut its income and what it earns from laundering.
+Witness Protection makes prosecutions bite harder and stops its intimidation, and
+a Conspiracy Statute halves the shield its officials and Connections give it. A
+Customs Inspection Regime narrows its pipeline but slows the ports in its
+coastal states. A Militarized Crackdown shrinks its Enforcers but raises its Heat
+and the turmoil in its states. A crackdown can't sit beside an Informal Truce,
+nor customs beside a Smuggling Corridor.
+
 ## Tariffs for all goods at once
 
 On your own market, the Trade tab of the Market panel opens with two All Goods

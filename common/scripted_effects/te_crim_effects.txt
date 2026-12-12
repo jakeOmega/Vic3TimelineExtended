@@ -522,6 +522,7 @@ te_crim_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_base TO = te_pa_r_ct_cen_base }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_stage TO = te_pa_r_ct_cen_stage }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_enf TO = te_pa_r_ct_cen_enf }
+	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_ct_cen_pv TO = te_pa_r_ct_cen_pv }
 	if = {
 		limit = { scope:te_pa_sync_firm = { var:te_crim_cbo_known ?= 1 } }
 		te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_cbo TO = te_pa_r_cbo }
@@ -841,6 +842,7 @@ te_pa_ct_terms_cen = {
 	te_pa_ct_do_$DO$ = { H = cen T = base }
 	te_pa_ct_do_$DO$ = { H = cen T = stage }
 	te_pa_ct_do_$DO$ = { H = cen T = enf }
+	te_pa_ct_do_$DO$ = { H = cen T = pv }
 }
 te_pa_ct_terms_cbo = {
 	te_pa_ct_do_$DO$ = { H = cbo T = base }
@@ -862,6 +864,8 @@ te_crim_state_pulse = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_racket }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_turf }
 	remove_modifier_if_exists_effect = { MODIFIER = te_crim_smuggling }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_lb_mcr }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_lb_cus }
 	te_pa_drop = { VAR = te_crim_rk_m }
 	te_pa_drop = { VAR = te_crim_tx_m }
 	te_pa_drop = { VAR = te_crim_tf_m }
@@ -901,6 +905,19 @@ te_crim_state_pulse = {
 		if = {
 			limit = { var:te_crim_pl_m > te_crim_mod_min }
 			add_modifier = { name = te_crim_smuggling multiplier = var:te_crim_pl_m }
+		}
+		# step 4b: a Militarized Crackdown's turmoil in each state it works, a Customs Inspection Regime's slower ports in
+		# each coastal one
+		if = {
+			limit = { owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mcr } } }
+			add_modifier = { name = te_crim_lb_mcr }
+		}
+		if = {
+			limit = {
+				is_coastal = yes
+				owner ?= { var:te_crim_net_actor ?= { has_variable = te_pa_pv_cus } }
+			}
+			add_modifier = { name = te_crim_lb_cus }
 		}
 	}
 }
@@ -1030,6 +1047,14 @@ te_crim_sa_pros = {
 	te_crim_cut_h = { H = crk }
 	te_crim_cut_h = { H = cpl }
 	te_crim_cut_h = { H = cen }
+	# step 4b: under a Conspiracy Statute it takes its known Bought Officials too
+	if = {
+		limit = {
+			has_variable = te_pa_pv_csp
+			var:te_crim_cbo_known ?= 1
+		}
+		te_crim_cut_h = { H = cbo }
+	}
 	if = {
 		limit = {
 			scope:te_pa_home = {
@@ -1430,6 +1455,11 @@ te_crim_pv_lapse_all = {
 # Network scope, at its turn (scope:te_pa_home its country): Leniency costs it Standing, a Deniable Asset brings it
 # Connections; then each covert privilege rolls for exposure.
 te_crim_pv_turn = {
+	# step 4b: Burden's Grievance (§ 5.3), as a bloc's turn adds it (te_rb_lb_turn)
+	if = {
+		limit = { te_pa_pv_burden_griev_value > 0 }
+		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
+	}
 	if = {
 		limit = { has_variable = te_pa_pv_len }
 		te_pa_stand_set = { TO = te_crim_pv_len_stand_after }
@@ -1504,4 +1534,49 @@ te_crim_resume = {
 	te_pa_month_shift = { VAR = te_crim_purge_m }
 	te_pa_month_shift = { VAR = te_crim_intim_m }
 	te_pa_month_shift = { VAR = te_crim_assn_m }
+}
+
+# ---------------------------------------------------------------------------
+# Step 4b: its liabilities (private_actors_config.PV_GRANTS kind "crim", side "liability"), imposed only
+# ---------------------------------------------------------------------------
+# A liability held is its variable on the network, the month it was imposed (te_pa_pv_<id>, in CA_MONTH_STAMPS). Its
+# weight goes on Burden, whose Grievance comes at the network's turn (te_crim_pv_turn). What each does is read where it
+# acts (te_crim_pv_values.txt): Exposure, Heat, a holding's ceiling, income, Money Laundering, Prosecute, Intimidate, and
+# its states (te_crim_state_pulse). Ledger: 910 + i imposed, 918 + i lifted, i by stf, afo, wit, mcr, aml, cus, csp, acc.
+
+# Country scope (scope:te_pa_row the network's row; a scripted GUI's click): impose liability ID (its variable VAR, its
+# line VERB): its Grievance +1 and Favor's hostile action, as a bloc's (te_rb_lb_cmd_impose).
+te_crim_lb_cmd_impose = {
+	te_crim_act_save = yes
+	scope:te_crim_act = {
+		custom_tooltip = {
+			text = te_crim_lb_$ID$_set_tt
+			te_crim_lb_set = { VAR = $VAR$ VERB = $VERB$ }
+		}
+		custom_tooltip = {
+			text = te_pa_pv_coerce_griev_tt
+			te_pa_pv_griev_add = { BY = 1 }
+		}
+		custom_tooltip = {
+			text = te_crim_lb_coerce_fv_tt
+			te_pa_favor_set = { BY = te_pa_fv_by_hostile WHY = lost }
+		}
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
+}
+
+# Network scope: a liability imposed. Its stamp this month, its line, its row.
+te_crim_lb_set = {
+	set_variable = { name = $VAR$ value = te_history_month_index }
+	te_pa_ledger_firm = { VERB = $VERB$ }
+	te_pa_row_sync = yes
+}
+
+# Country scope (scope:te_pa_row the network's row): lift liability ID, at no cost (§ 5.5).
+te_crim_lb_cmd_lift = {
+	te_crim_act_save = yes
+	scope:te_crim_act = {
+		te_crim_pv_end = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
+	}
+	hidden_effect = { te_pa_pv_refresh = yes }
 }
