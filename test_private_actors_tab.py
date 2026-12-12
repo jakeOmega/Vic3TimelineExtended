@@ -116,40 +116,50 @@ class WidthTest(_Budget, unittest.TestCase):
                 self.fits(f"te_pa_goal_link_short_{g}", column, "overview")
 
     def test_the_firms_line(self):
-        """The second pass's one line (spec § 6.6): icon 28, 4, the name 130 (two lines), 4, the goal and its
-        keyword 150, 4, the four bars 40, 4, the chips 70 (two rows: four and three at 16, 2 between), 2, the
-        petition mark 18, 2, the arrow 24: 480, each slot at its place."""
+        """The owner's brief of 2026-12-12: icon 28, 4, the name 124 (one line, shrinking toward 12), 4, the posture
+        over Favor 84, 4, Market Power 44, 4, the goal over the chips 138, 2, the petition mark 18, 2, the arrow 24:
+        480, each slot at its place. No currency bars: the window gives them in full."""
         row = _type_body(self.gui, "te_pa_firm_row")
         self.assertIn("size = { 480 44 }", row)
-        slots = [(0, 28), (32, 130), (166, 150), (320, 40), (364, 70), (436, 18), (456, 24)]
+        slots = [(0, 28), (32, 124), (160, 84), (248, 44), (296, 138), (436, 18), (456, 24)]
         for (x, w), (nx, _) in zip(slots, slots[1:] + [(480, 0)]):
             self.assertIn(f"position = {{ {x} 0 }}", row)
             self.assertLessEqual(x + w, nx)
         self.assertEqual(slots[-1][0] + slots[-1][1], 480)
-        self.assertIn("maximumsize = { 130 44 }", row)
-        self.assertIn("size = { 150 44 }", row)
-        self.assertIn("size = { 40 44 }", row)
-        self.assertIn("size = { 70 44 }", row)
+        self.assertIn("size = { 124 44 }", row)
+        self.assertIn("fontsize_min = 12", row)
+        self.assertIn("size = { 138 44 }", row)
+        self.assertNotIn("te_pa_row_bar", row)
+        self.assertNotIn("te_pa_r_funds_fill", row)
+        # where we stand: the posture's cell, the organizations' too, at the same place on their row
+        self.assertIn("te_pa_row_stand_cell = {", row)
+        self.assertEqual(self.gui.count("te_pa_row_stand_cell = {\n\t\t\tposition = { 160 0 }"), 2)
+        cell = _type_body(self.gui, "te_pa_row_stand_cell")
+        self.assertIn("maximumsize = { 84 -1 }", cell)
+        for posture in ("favored", "tolerated", "restrained"):
+            self.assertIn(f"posture_{posture}.dds", cell)
+        self.assertIn("te_pa_posture_name", cell)
+        # Market Power, the figure and its hover, a dash before the firm's first reading
+        self.assertIn("te_pa_row_power_points", row)
+        self.assertIn('tooltip = "te_pa_det_share_tt"', row)
+        self.assertIn("te_pa_page_power_read", row)
+        # the chips in one line under the goal: all seven at 16, 1 between, inside the cell
         chip = _type_body(self.gui, "te_pa_holding_chip")
         self.assertIn("size = { 16 16 }", chip)
         chips = _type_body(self.gui, "te_pa_holding_chips")
-        self.assertIn("spacing = 2", chips)
-        self.assertLessEqual(4 * 16 + 3 * 2, 70)
-        self.assertLessEqual(2 * 16 + 2, 44)
+        self.assertIn("spacing = 1", chips)
+        self.assertNotIn("direction = vertical", chips)
         self.assertEqual(chips.count("te_pa_holding_chip = {"), 7)
-        bar = _type_body(self.gui, "te_pa_row_bar")
-        # four bars since the third pass's Favor: a slot of 10, the bar 7 inside, 1 between
-        self.assertIn("size = { 40 10 }", bar)
-        self.assertIn("size = { 40 7 }", bar)
-        self.assertLessEqual(4 * 10 + 3 * 1, 44)
+        self.assertLessEqual(7 * 16 + 6 * 1, 138)
+        self.assertLessEqual(22 + 2 + 16, 44)
 
     def test_the_goal_and_its_keyword(self):
-        """Two lines in a 150 cell: the goal's short name (its concept's link), then the reason's keyword (a concept,
-        one or two words)."""
+        """The goal's short name (its concept's link) in a 138 cell, shrinking toward 14 (138 at 14 is 167 at the
+        row's 17); the reason's keyword (a concept, one or two words) on the cell's hover and the expanded card."""
         for g in GOALS:
             with self.subTest(goal=g):
-                self.fits(f"te_pa_goal_link_short_{g}", 150, "row")
-        self.fits("te_pa_goal_0", 150, "row")
+                self.fits(f"te_pa_goal_link_short_{g}", 167, "row")
+        self.fits("te_pa_goal_0", 167, "row")
         for m in re.finditer(r"(?m)^(concept_te_pa_reason_\w+) = \{", _read(CONCEPTS)):
             with self.subTest(keyword=m.group(1)):
                 self.fits(m.group(1), 150, "row")

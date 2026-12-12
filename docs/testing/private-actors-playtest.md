@@ -6716,3 +6716,14 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1278. **What Our Firms Want.** Hidden while no firm wants anything; its header and count appear once one does.
 1279. **Regional Diversity.** No card on the Private Actors tab; the National Politics tab's card still shows the
       score, the outlying states, each law's figure, the relief and the drag.
+
+### The tab redesign, PR 2: the compact rows (items 1280 to 1283; 2026-12-12)
+
+1280. **A firm's row.** Its name reads in full on one line (Hudson's Bay Company shrinks rather than elides); the
+      posture's icon and word over "Favor N"; the power icon and Market Power (a dash before its first turn); the
+      goal over one line of holding icons; no currency bars. Each hover reads, the goal cell's with the reason.
+1281. **An organization's row.** Its name on one line with Banned, Recognized or Pledge under it while one stands;
+      posture over Favor in the same column as the firms'; stage over militancy ("In the Uprising" shrinks, not
+      elides); its aim over its holdings' icons, each hover the holding's strength.
+1282. **A bare movement's row** (the debug host): its condition over its dues in the wide cell.
+1283. **National Info.** Another country's rows draw with every hover and no line that speaks as "we".
