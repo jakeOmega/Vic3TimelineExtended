@@ -963,24 +963,24 @@ types te_pa_tab_types
 	### row, so a secret holding has no chip here either.
 	### ----------------------------------------------------------------------
 
-	### A currency on the expanded row: its label at the left and its figure at
-	### the right (label 108, figure 76, the widest pair 150: "Standing" and
-	### "100 → 99"), over a bar of 152, nearly four times the compact row's 40,
-	### and 16 thick, twice its first 8 (the owner, 2026-11-29, of the card's
-	### spare room: "I'd use the empty space to make the bars thicker
-	### actually"). The instance gives the hover (the compact bar's) and the
-	### blocks.
+	### A currency on the expanded card (the owner's brief of 2026-12-12): its
+	### label at the left and its figure at the right (label 104, figure 76:
+	### "Standing" and "100 → 99"), over a slim bar of 150 by 6 ("cur_bar"),
+	### since Connections and Standing are scales of 0 to 100. Funds puts its
+	### own figure, the money itself, in place of a bar of its share of a cap
+	### (a small firm at its cap read as rich), so it overrides "cur_bar" with
+	### nothing. The instance gives the hover and the blocks.
 	type te_pa_rx_currency = widget {
-		size = { 152 40 }
+		size = { 150 30 }
 		block "cur_tooltip" {}
 
 		widget = {
-			size = { 152 22 }
+			size = { 150 22 }
 
 			textbox = {
 				parentanchor = left|vcenter
 				autoresize = yes
-				max_width = 108
+				max_width = 104
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				block "cur_label" {}
@@ -994,17 +994,47 @@ types te_pa_tab_types
 				block "cur_figure" {}
 			}
 		}
-		widget = {
-			position = { 0 24 }
-			size = { 152 16 }
+		block "cur_bar" {
+			widget = {
+				position = { 0 24 }
+				size = { 150 6 }
 
-			gold_progressbar_horizontal = {
-				size = { 100% 100% }
-				blockoverride "values" {
-					min = 0
-					block "cur_values" {}
+				gold_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "values" {
+						min = 0
+						block "cur_values" {}
+					}
 				}
 			}
+		}
+	}
+
+	### A headline figure on the expanded card: its label (a concept's link)
+	### at the left and its figure at the right, its hover the page's. The
+	### instance gives the size, the hover, the label and the figure.
+	type te_pa_rx_headline = widget {
+		block "hl_size" {
+			size = { 142 22 }
+		}
+		block "hl_tooltip" {}
+
+		textbox = {
+			parentanchor = left|vcenter
+			autoresize = yes
+			max_width = 114
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			block "hl_label" {}
+		}
+		textbox = {
+			parentanchor = right|vcenter
+			autoresize = yes
+			max_width = 40
+			align = right|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#v"
+			block "hl_figure" {}
 		}
 	}
 
@@ -1287,26 +1317,26 @@ types te_pa_tab_types
 
 	### One firm in the expanded view: an item of te_pa_rows, its row container
 	### the datacontext, 480 by 210 in a fixedgridbox (te_pa_roster_panel), so
-	### the rows scrolled out of view are skipped (gotcha #54). Inside 4 to 476:
-	###   y 4    the head, two lines beside the company's icon (36, vanilla's
-	###          company tooltip and a click to its panel): the name on one line
-	###          (380, shrinking toward 12 before it elides, the whole name on
-	###          its hover), the petition mark (18, read live) and the arrow
-	###          (24) at the right; under the name the goal's concept link
-	###          (156) and Market Power and Boldness (146 + 8 + 110, the page's
-	###          hovers), or "Not read yet" before its first turn on this build.
-	###   y 50   the reading behind the goal, two lines of 472: the reason's
-	###          keyword (a concept link) and its sentence, te_pa_row_goal_why,
-	###          the reading the compact row's goal cell gives on hover.
-	###   y 96   Funds, Connections and Standing (te_pa_rx_currency, 152 a cell
-	###          with 8 between), each hover the compact bar's; Standing also
-	###          where it drifts to while that is read and a point or more away
-	###          (te_pa_page_stand_drifts).
-	###   y 138  the holdings (te_pa_rx_chips), three lines of 22 with 2 between,
-	###          or "No Holdings".
-	### The four parts stand 2 apart and 2 from the card's foot (4 before the
-	### bars doubled), so the card keeps its 210: 4 + 44 + 2 + 44 + 2 + 40 + 2 +
-	### 70 + 2.
+	### the rows scrolled out of view are skipped (gotcha #54). Laid out by the
+	### owner's brief of 2026-12-12, the actionable figures without filler.
+	### Inside 4 to 476:
+	###   y 4    the head beside the company's icon (36, vanilla's company
+	###          tooltip and a click to its panel): the name (270, shrinking
+	###          toward 12 before it elides, the whole name on its hover), the
+	###          posture's icon (16, its word on the hover), Favor (86), the
+	###          petition mark (18, read live) and the arrow (24).
+	###   y 32   the headline strip, how big it is: Market Power, Boldness and
+	###          Grievance (142 + 8 + 142 + 8 + 130), the page's hovers; Market
+	###          Power and Boldness read "Not read yet" before its first turn.
+	###   y 58   its intent, two lines of 472: the goal's concept link and the
+	###          reading behind it (te_pa_rx_intent: the reason's keyword and its
+	###          sentence); the goal alone while it holds none, so no filler.
+	###   y 104  its resources (te_pa_rx_currency, 150 a cell with 8 between):
+	###          Funds as the money itself, Connections and Standing each over a
+	###          slim bar; Standing also where it drifts to while that is read
+	###          and a point or more away (te_pa_page_stand_drifts).
+	###   y 138  the holdings (te_pa_rx_chips), three lines of 22 with 2
+	###          between; nothing while it holds none.
 	type te_pa_firm_row_expanded = widget {
 		size = { 480 210 }
 
@@ -1317,11 +1347,11 @@ types te_pa_tab_types
 		widget = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			position = { 4 4 }
-			size = { 36 44 }
+			size = { 36 36 }
 
 			button = {
 				size = { 36 36 }
-				parentanchor = left|vcenter
+				parentanchor = center
 				texture = "[Company.GetCompanyType.GetIcon]"
 				onclick = "[InformationPanelBar.OpenCompanyPanel( Company.Self )]"
 
@@ -1330,17 +1360,17 @@ types te_pa_tab_types
 				}
 			}
 		}
-		### The name on one line: it shrinks toward 12 before it elides, as the
+		### The name on one line, 270: it shrinks toward 12 before it elides, as the
 		### overview's Market Power box's does, with the whole name on its
 		### hover, as the window's list gives it.
 		widget = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			position = { 46 4 }
-			size = { 290 22 }
+			size = { 270 26 }
 			tooltip = "te_pa_aw_switch_tt"
 
 			textbox = {
-				size = { 290 22 }
+				size = { 270 26 }
 				fontsize_min = 12
 				elide = right
 				align = left|nobaseline
@@ -1349,17 +1379,23 @@ types te_pa_tab_types
 				raw_text = "[Company.GetNameNoFormatting]"
 			}
 		}
-		### The third pass's Favor: what the government has in hand with the
-		### firm, its label the concept's link, the year's changes on its hover.
+		### Where the state stands: the posture's icon, then Favor, each with
+		### the compact row's hover.
+		te_pa_rx_posture = {
+			position = { 320 4 }
+			blockoverride "rx_posture_tt" {
+				tooltip = "te_pa_row_posture_tt"
+			}
+		}
 		widget = {
 			position = { 340 4 }
-			size = { 86 22 }
+			size = { 86 26 }
 			tooltip = "te_pa_row_fv_tt"
 
 			textbox = {
-				parentanchor = right|vcenter
-				autoresize = yes
-				max_width = 86
+				size = { 86 26 }
+				fontsize_min = 14
+				elide = right
 				align = right|nobaseline
 				using = te_pa_fontsize_row
 				text = "te_pa_rx_fv_cell"
@@ -1369,7 +1405,7 @@ types te_pa_tab_types
 		### live, the outer test first.
 		widget = {
 			position = { 430 4 }
-			size = { 18 22 }
+			size = { 18 26 }
 			visible = "[Country.MakeScope.Var('te_pa_move_firm').IsSet]"
 
 			icon = {
@@ -1383,7 +1419,7 @@ types te_pa_tab_types
 		### The arrow to the firm's page, under the own-country guard, as the
 		### compact row's.
 		widget = {
-			position = { 452 3 }
+			position = { 452 5 }
 			size = { 24 24 }
 			using = te_own_country_only
 
@@ -1391,121 +1427,109 @@ types te_pa_tab_types
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			}
 		}
-		### The goal's concept link (te_pa_row_goal_short), its cell's hover the
-		### compact goal cell's, no hover on the word's textbox.
-		widget = {
-			position = { 46 26 }
-			size = { 156 22 }
-			tooltip = "te_pa_row_goal_kw_tt"
 
-			textbox = {
-				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 156
-				elide = right
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				text = "[ScriptContainer.GetCustom('te_pa_row_goal_short')]"
-			}
-		}
-		### Market Power and Boldness, the figures the overview's boxes sum up,
-		### each a label and its figure with the page's hover; "Not read yet"
-		### in their place before the firm's first turn on this build, as the
-		### page says it over Market Power's parts (te_pa_page_power_read).
-		widget = {
-			position = { 208 26 }
-			size = { 264 22 }
+		### The headline strip: Market Power and Boldness ("Not read yet" in
+		### their place before the firm's first turn on this build, as the page
+		### says it over Market Power's parts, te_pa_page_power_read), then
+		### Grievance.
+		flowcontainer = {
+			position = { 46 32 }
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
 
-			flowcontainer = {
+			te_pa_rx_headline = {
 				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )]"
-				direction = horizontal
-				spacing = 8
-
-				widget = {
-					size = { 146 22 }
+				blockoverride "hl_tooltip" {
 					tooltip = "te_pa_det_share_tt"
-
-					textbox = {
-						parentanchor = left|vcenter
-						autoresize = yes
-						max_width = 114
-						align = left|nobaseline
-						using = te_pa_fontsize_row
-						text = "te_pa_link_power"
-					}
-					textbox = {
-						parentanchor = right|vcenter
-						autoresize = yes
-						max_width = 30
-						align = right|nobaseline
-						using = te_pa_fontsize_row
-						default_format = "#v"
-						raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_power_points')|0]"
-					}
 				}
-				widget = {
-					size = { 110 22 }
-					tooltip = "te_pa_det_bold_tt"
-
-					textbox = {
-						parentanchor = left|vcenter
-						autoresize = yes
-						max_width = 76
-						align = left|nobaseline
-						using = te_pa_fontsize_row
-						text = "te_pa_link_bold"
-					}
-					textbox = {
-						parentanchor = right|vcenter
-						autoresize = yes
-						max_width = 30
-						align = right|nobaseline
-						using = te_pa_fontsize_row
-						default_format = "#v"
-						raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]"
-					}
+				blockoverride "hl_label" {
+					text = "te_pa_link_power"
+				}
+				blockoverride "hl_figure" {
+					raw_text = "[ScriptContainer.MakeScope.ScriptValue('te_pa_row_power_points')|0]"
 				}
 			}
-			textbox = {
+			te_pa_rx_headline = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' )]"
+				blockoverride "hl_tooltip" {
+					tooltip = "te_pa_det_bold_tt"
+				}
+				blockoverride "hl_label" {
+					text = "te_pa_link_bold"
+				}
+				blockoverride "hl_figure" {
+					raw_text = "[ScriptContainer.GetVariableValue('te_pa_r_ladder_bold')|0]"
+				}
+			}
+			widget = {
 				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_power_read'), '(CFixedPoint)0' ) )]"
-				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 264
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				default_format = "#lore"
+				size = { 292 22 }
 				tooltip = "te_pa_aw_not_read_tt"
-				text = "te_pa_aw_not_read"
+
+				textbox = {
+					parentanchor = left|vcenter
+					autoresize = yes
+					max_width = 292
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#lore"
+					text = "te_pa_aw_not_read"
+				}
+			}
+			te_pa_rx_headline = {
+				blockoverride "hl_size" {
+					size = { 130 22 }
+				}
+				blockoverride "hl_tooltip" {
+					tooltip = "te_pa_det_griev_tt"
+				}
+				blockoverride "hl_label" {
+					text = "te_pa_link_griev"
+				}
+				blockoverride "hl_figure" {
+					text = "te_pa_rx_griev"
+				}
 			}
 		}
-		### The reading behind the goal: the reason's keyword and its sentence
-		### ("Input Prices: Iron costs 34% more than its base price."), or a
-		### plain line while it holds no goal. Two lines of 472 hold every
-		### reason with any good the game names and any law of 30 letters or
-		### fewer; a law reason naming one of the five longer laws (the labor
-		### ministries, two banking laws, the guilds) may elide on its third
-		### line, the whole reading on the cell's hover.
+
+		### Its intent: the goal's concept link and the reading behind it (the
+		### reason's keyword and its sentence, "A Friendly Law: Hostile Law:
+		### ..."), or the goal alone ("No Pressing Aim") while it holds none, so
+		### an idle firm prints no filler. Two lines of 472 hold every reason
+		### with any good the game names and any law of 30 letters or fewer; a
+		### longer one elides on its second line, the whole on the cell's hover.
 		widget = {
-			position = { 4 50 }
+			position = { 4 58 }
 			size = { 472 44 }
 			tooltip = "te_pa_row_goal_kw_tt"
 
 			textbox = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' )]"
 				autoresize = yes
 				multiline = yes
 				elide = right
 				maximumsize = { 472 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				text = "[ScriptContainer.GetCustom('te_pa_row_goal_why')]"
+				text = "te_pa_rx_intent"
+			}
+			textbox = {
+				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_goal'), '(CFixedPoint)0' ) )]"
+				autoresize = yes
+				max_width = 472
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "[ScriptContainer.GetCustom('te_pa_row_goal_short')]"
 			}
 		}
-		### The three currencies (rule 5): Funds (its bar te_pa_r_funds_fill, 0
-		### to its cap; the money abbreviated from 1,000, gotcha #50), then
-		### Connections and Standing, 0 to 100.
+
+		### Its resources (rule 5): Funds as the money (abbreviated from 1,000,
+		### gotcha #50), with no bar; Connections and Standing, 0 to 100, each
+		### over its slim bar.
 		widget = {
-			position = { 4 96 }
-			size = { 472 40 }
+			position = { 4 104 }
+			size = { 472 30 }
 
 			te_pa_rx_currency = {
 				position = { 0 0 }
@@ -1518,13 +1542,10 @@ types te_pa_tab_types
 				blockoverride "cur_figure" {
 					text = "[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_funds'), '(CFixedPoint)999' ), 'te_pa_rx_funds', 'te_pa_rx_funds_small' )]"
 				}
-				blockoverride "cur_values" {
-					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
-					max = 1
-				}
+				blockoverride "cur_bar" {}
 			}
 			te_pa_rx_currency = {
-				position = { 160 0 }
+				position = { 158 0 }
 				blockoverride "cur_tooltip" {
 					tooltip = "te_pa_row_bar_conn_tt"
 				}
@@ -1540,7 +1561,7 @@ types te_pa_tab_types
 				}
 			}
 			te_pa_rx_currency = {
-				position = { 320 0 }
+				position = { 316 0 }
 				blockoverride "cur_tooltip" {
 					tooltip = "te_pa_row_bar_stand_tt"
 				}
@@ -1556,22 +1577,42 @@ types te_pa_tab_types
 				}
 			}
 		}
-		### The holdings, a chip each, or No Holdings on the row's own count.
+
+		### The holdings, a labeled chip each; nothing while it holds none.
 		widget = {
 			position = { 4 138 }
 			size = { 472 70 }
 
-			textbox = {
-				visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count'), '(CFixedPoint)0' ) )]"
-				autoresize = yes
-				max_width = 472
-				align = left|nobaseline
-				using = te_pa_fontsize_row
-				default_format = "#lore"
-				tooltip = "te_pa_det_holdings_none_tt"
-				text = "te_pa_rx_no_holdings"
-			}
 			te_pa_rx_chips = {}
+		}
+	}
+
+	### The posture's icon on an expanded card's head, 16 by 26, a row
+	### container the datacontext: te_pa_r_posture as the compact row's
+	### standing cell reads it. The icon alone, so the name has 270 (the
+	### compact row prints the word); the word is on the hover. The instance
+	### gives the position and the hover ("rx_posture_tt": its kind's own).
+	type te_pa_rx_posture = widget {
+		size = { 16 26 }
+		block "rx_posture_tt" {}
+
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' )]"
+			size = { 16 16 }
+			parentanchor = center
+			texture = "gfx/interface/icons/private_actors_icons/posture_favored.dds"
+		}
+		icon = {
+			visible = "[And( Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)1' ) ), Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' ) ) )]"
+			size = { 16 16 }
+			parentanchor = center
+			texture = "gfx/interface/icons/private_actors_icons/posture_tolerated.dds"
+		}
+		icon = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_posture'), '(CFixedPoint)-1' )]"
+			size = { 16 16 }
+			parentanchor = center
+			texture = "gfx/interface/icons/private_actors_icons/posture_restrained.dds"
 		}
 	}
 
