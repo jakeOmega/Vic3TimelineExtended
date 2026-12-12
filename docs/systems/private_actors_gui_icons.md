@@ -170,6 +170,14 @@ eight privileges two rows since 2026-12-09 and its three liabilities one.
 | Leniency for Cooperation (a criminal network's) | `pv_len` | awaiting paint: a judge's gavel resting on a signed confession, a key beside it | draws a copy of `private_actors_icons/petition.dds` |
 | Hired Muscle (a criminal network's) | `pv_mus` | awaiting paint: a brass knuckle duster on a factory strike placard lying in the street | draws a copy of `private_actors_icons/ohold_arm.dds` |
 | Deniable Asset (a criminal network's) | `pv_dna` | awaiting paint: a sealed diplomatic pouch on a smuggler's coil of rope, no markings on it | draws a copy of `private_actors_icons/org_underground.dds` |
+| Special Task Force (a criminal network's liability) | `pv_stf` | awaiting paint: a reel-to-reel wiretap recorder with headphones on a plain desk under a lamp | draws a copy of `private_actors_icons/posture_restrained.dds` |
+| Asset Forfeiture (a criminal network's liability) | `pv_afo` | awaiting paint: a stack of banknotes and a gold watch in an evidence tray tagged with a seizure label | draws a copy of `private_actors_icons/cur_funds.dds` |
+| Witness Protection (a criminal network's liability) | `pv_wit` | awaiting paint: an empty witness chair behind a pane of glass, a folded new identity card on its seat | draws a copy of `private_actors_icons/org_deed.dds` |
+| Militarized Crackdown (a criminal network's liability) | `pv_mcr` | awaiting paint: an armored police vehicle at the mouth of a narrow tenement street at dusk | draws a copy of `private_actors_icons/org_armed.dds` |
+| Anti-Money-Laundering Mandate (a criminal network's liability) | `pv_aml` | awaiting paint: a bank ledger with one column of entries circled in red ink beside a rubber stamp | draws a copy of `private_actors_icons/hold_regulator.dds` |
+| Customs Inspection Regime (a criminal network's liability) | `pv_cus` | awaiting paint: an opened shipping crate on a dock, its straw packing pulled out, a customs officer's lantern beside it | draws a copy of `private_actors_icons/hold_post.dds` |
+| Conspiracy Statute (a criminal network's liability) | `pv_csp` | awaiting paint: a thick bound statute book with a length of chain coiled across its cover | draws a copy of `private_actors_icons/org_pt_pending.dds` |
+| Anti-Corruption Commission (a criminal network's liability) | `pv_acc` | awaiting paint: a magnifying glass over a row of official seals on a sheet of documents | draws a copy of `private_actors_icons/posture_restrained.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
 | Public-Office Ban | `pv_pob` | awaiting paint: a dark wooden office door with a brass nameplate, a strip of red tape sealed across it | draws a copy of `private_actors_icons/posture_restrained.dds` |

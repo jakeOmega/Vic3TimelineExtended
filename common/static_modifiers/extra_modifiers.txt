@@ -8969,6 +8969,16 @@ te_crim_pv_mus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
 	interest_group_ig_trade_unions_pol_str_mult = -0.1
 }
+# Phase 3 step 4b, a Criminal Network's liabilities, each from te_crim_state_pulse on the states it works: a Militarized
+# Crackdown's turmoil, and a Customs Inspection Regime's slower ports in each coastal one.
+te_crim_lb_mcr = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.1
+}
+te_crim_lb_cus = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_port_throughput_add = -0.1
+}
 
 # Regional Blocs, slice b (te_rb_effects.txt; private_actors.md § Regional Blocs): unit values, each re-applied from
 # its one refresh site with the multiplier. The drag (country, te_rb_drag_refresh, x te_rb_drag while above 0, up to
