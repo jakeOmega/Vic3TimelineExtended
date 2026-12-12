@@ -132,7 +132,7 @@ crisis_resolution = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -247,7 +247,7 @@ extend_influence = {
 		country_treaty_leverage_generation_add = 500
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -368,7 +368,7 @@ education_aid = {
 		country_institution_cost_institution_schools_mult = 0.1
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -502,7 +502,7 @@ healthcare_aid = {
 		state_standard_of_living_add = 1
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -629,7 +629,7 @@ security_aid = {
 		country_colonial_stability_drift_add = 0.1
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -757,7 +757,7 @@ development_assistance = {
 		country_colonial_stability_drift_add = 0.1
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -863,7 +863,7 @@ science_aid = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -986,7 +986,7 @@ science_aid_2 = {
 	max_target_involvement = 1000
 	target_involvement_applies_to = target_country
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -1154,7 +1154,7 @@ suppress_subject_liberty = {  # REVIEWED 2026-11-03 (involvement): the overlord 
 		country_colonial_stability_drift_add = 0.1
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -1622,7 +1622,7 @@ nuclear_program_aid = {
 		country_nuclear_program_progress_mult = 1.0
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
@@ -2253,7 +2253,7 @@ join_united_nations = {  # REVIEWED 2026-11-03 (involvement): an imposed obligat
 		country_un_membership_obligation_bool = yes
 	}
 
-	flags = { show_in_lens }
+	flags = { show_in_lens can_be_renegotiated }
 
 	usage_limit = once_per_side
 
