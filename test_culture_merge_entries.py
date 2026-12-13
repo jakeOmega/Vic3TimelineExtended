@@ -611,7 +611,12 @@ class StatusTextTest(unittest.TestCase):
                 head.append("je_te_cm_%s_status_paused" % key)
             # A complete merge carried on (owner, 2026-12-12): a part this country brought in still converting, then
             # one it could bring in. Before "elsewhere", which every country but the starter meets in a complete merge.
-            head += ["je_te_cm_%s_status_late" % key, "je_te_cm_%s_status_running" % key,
+            # A running merge whose conversion has stopped says why before the running row (2026-12-13): a core culture
+            # out of reach, the gap too wide, the gap closed but not yet counted, then the shared row.
+            stalled = ["je_te_cm_%s_status_stalled_hold_%s" % (key, c) for p in merge.core for c in p.cultures]
+            stalled += ["je_te_cm_%s_status_stalled_sol_wide" % key, "je_te_cm_%s_status_stalled_sol_close" % key,
+                        "te_cm_status_stalled"]
+            head += ["je_te_cm_%s_status_late" % key] + stalled + ["je_te_cm_%s_status_running" % key,
                      "je_te_cm_%s_status_carry_driving" % key, "je_te_cm_%s_status_carry_open" % key,
                      "te_cm_status_elsewhere", "te_cm_status_not_candidate", "te_cm_status_unmeasured"]
             self.assertEqual(descs[:len(head)], head, key)
@@ -702,6 +707,52 @@ class StatusTextTest(unittest.TestCase):
             self.assertIn("ScriptValue('te_cm_sol_gap_close')|0]", text)
             # The figures cover only the cultures measured, so a line with a small gap can still be unmet.
             self.assertIn("once every core culture is held and accepted", text)
+
+    def test_a_stalled_running_merge_says_why(self):
+        # Oghuz Turkic read "The merge is running" for forty years while its gap kept every pop where it was
+        # (2026-12-13). The stalled rows are the starter's while the merge runs, and the shared one is exactly the
+        # yearly conversion's starter-side gate, failed.
+        effects = squash(GEN_EFFECTS.read_text(encoding="utf-8-sig"))
+        for merge in cfg.MERGES:
+            key = merge.key
+            gate = gen.running_gate_lines(key)
+            self.assertEqual(gate, ["te_cmg_%s_core_ok = yes" % key, "var:te_cm_sol_ok_%s ?= 1" % key])
+            self.assertIn("te_cm_in_sphere = yes scope:te_cm_starter = { %s }" % " ".join(gate), effects, key)
+            rows = dict(self.rows(key)[1])
+            prefix = "te_cmg_%s_is_starter = yes global_var:te_cm_state_%s ?= 1 NOT = { has_variable = te_cm_done_%s }" % (
+                key, key, key)
+            stalled = {d: t for d, t in rows.items() if "_status_stalled" in d}
+            self.assertEqual(len(stalled), sum(len(p.cultures) for p in merge.core) + 3, key)
+            for desc, trigger in stalled.items():
+                self.assertTrue(trigger.startswith(prefix + " "), desc)
+            self.assertEqual(rows["te_cm_status_stalled"], "%s NOT = { AND = { %s } }" % (prefix, " ".join(gate)))
+            shut = "NOT = { var:te_cm_sol_ok_%s ?= 1 }" % key
+            figure = "has_variable = te_cm_sol_gap_%s" % key
+            self.assertEqual(rows["je_te_cm_%s_status_stalled_sol_wide" % key],
+                             "%s %s %s var:te_cm_sol_gap_%s >= te_cm_sol_gap_open" % (prefix, shut, figure, key))
+            # Under the open value, the next census opens the gate only once every core slot is met (R25).
+            self.assertEqual(rows["je_te_cm_%s_status_stalled_sol_close" % key],
+                             "%s te_cmg_%s_core_ok = yes %s %s" % (prefix, key, shut, figure))
+            for part in merge.core:
+                for culture in part.cultures:
+                    held = "te_cm_held_%s_%s" % (key, culture)
+                    hold = rows["je_te_cm_%s_status_stalled_hold_%s" % (key, culture)]
+                    # Only while the slot is unmet, as in the idle row, so a slot met by its other culture shows nothing.
+                    self.assertTrue(hold.startswith(prefix + " NOT = { "), culture)
+                    self.assertTrue(hold.endswith("has_variable = %s var:%s < te_cm_hold_open" % (held, held)), culture)
+                    text = self.loc["je_te_cm_%s_status_stalled_hold_%s" % (key, culture)]
+                    self.assertIn("$%s$ pops are out of reach" % culture, text)
+                    self.assertIn("Var('%s').GetValue|%%0]" % held, text)
+            # The gap row names both ends, their figures and the gap, and what reopens it.
+            var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
+            wide = self.loc["je_te_cm_%s_status_stalled_sol_wide" % key]
+            for name, accessor in (("best", ".GetCulture.GetName"), ("worst", ".GetCulture.GetName"), ("hi", ".GetValue|1"),
+                                   ("lo", ".GetValue|1"), ("gap", ".GetValue|1")):
+                self.assertIn(var % (name, accessor), wide, key)
+            self.assertIn("ScriptValue('te_cm_sol_gap_open')|0]", wide)
+            self.assertIn("Raising the worst-off culture's standard of living narrows it.", wide)
+            for desc in stalled:
+                self.assertTrue(self.loc[desc].startswith("The merge is stalled"), desc)
 
     def test_running_shows_the_lowest_share_and_the_starters_speed(self):
         # R28: the starter's Culture Merge Speed total, beside the lowest core dominance.

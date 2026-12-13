@@ -2300,8 +2300,8 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
                         out.line("scope:te_cm_starter = { is_country_alive = yes }")
                         out.line("te_cm_in_sphere = yes")
                         with out.block("scope:te_cm_starter"):
-                            out.line("te_cmg_%s_core_ok = yes" % key)
-                            out.line("var:te_cm_sol_ok_%s ?= 1" % key)
+                            for line in running_gate_lines(key):
+                                out.line(line)
                         if standing_gate(merge):
                             out.line("scope:te_cm_starter = { %s }" % _gate_ok(merge))
                     for culture in _joinable_slot_cultures(merge):
@@ -3091,11 +3091,70 @@ def _negated(lines: list[str]) -> list[str]:
     return ["NOT = {"] + ["\t" + line for line in lines] + ["}"]
 
 
+def running_gate_lines(key: str) -> list[str]:
+    """The starter-side conditions a running merge converts under (the whole-merge stall): every core slot met, and the
+    standard-of-living gap open. The yearly conversion and the entry's stalled rows both read these."""
+    return ["te_cmg_%s_core_ok = yes" % key, "var:te_cm_sol_ok_%s ?= 1" % key]
+
+
+def _stalled_rows(merge: cfg.Merge, tiers: dict, not_done: list[str], sv: str) -> list[Row]:
+    """A running merge's starter whose conversion has stopped, and why (2026-12-13: Oghuz Turkic showed "The merge is
+    running" for forty years while its gap kept every pop where it was). Each reads the variables the yearly conversion
+    reads, from the last census: a core culture out of reach, the gap too wide, the gap closed but not yet counted, then
+    the shared row for anything else (an absorbed result no longer accepted)."""
+    key = merge.key
+    base = "je_te_cm_%s_status_stalled_" % key
+    stalled = ["te_cmg_%s_is_starter = yes" % key, "global_var:te_cm_state_%s ?= 1" % key] + not_done
+    rows = []
+    for part in merge.core:
+        unmet = _negated(_lines(lambda s, part=part: _write_routes(s, _slot_routes(merge, part, tiers))))
+        for culture in part.cultures:
+            held = "te_cm_held_%s_%s" % (key, culture)
+            free = ["te_cmg_%s_%s_available = yes" % (key, culture), "NOT = { has_global_variable = te_cm_switched_%s }" % culture]
+            rows.append(
+                Row(
+                    base + "hold_%s" % culture,
+                    stalled + unmet + free + ["has_variable = %s" % held, "var:%s < te_cm_hold_open" % held],
+                    "The merge is stalled: no constituent culture converts while $%s$ pops are out of reach. Our sphere holds "
+                    "only [ROOT.GetCountry.MakeScope.Var('%s').GetValue|%%0] of them in their homeland, and %s is needed."
+                    % (culture, held, sv.format("te_cm_hold_open", "%0")),
+                )
+            )
+    sol_shut = _negated(["var:te_cm_sol_ok_%s ?= 1" % key])
+    var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
+    rows.append(
+        Row(
+            base + "sol_wide",
+            stalled + sol_shut + ["has_variable = te_cm_sol_gap_%s" % key, "var:te_cm_sol_gap_%s >= te_cm_sol_gap_open" % key],
+            "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their "
+            "homelands are too far apart. %s pops are the best off, at %s, and %s pops the worst off, at %s. Conversion "
+            "resumes once a yearly census finds the gap, now %s, under %s. Raising the worst-off culture's standard of "
+            "living narrows it."
+            % (var % ("best", ".GetCulture.GetName"), var % ("hi", ".GetValue|1"), var % ("worst", ".GetCulture.GetName"),
+               var % ("lo", ".GetValue|1"), var % ("gap", ".GetValue|1"), sv.format("te_cm_sol_gap_open", "0")),
+        )
+    )
+    # Under the open value with the gate shut: the next census opens it, as long as every core slot is met (R25).
+    rows.append(
+        Row(
+            base + "sol_close",
+            stalled + ["te_cmg_%s_core_ok = yes" % key] + sol_shut + ["has_variable = te_cm_sol_gap_%s" % key],
+            "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the "
+            "best and the worst off is %s, under %s. Conversion resumes at the next yearly census."
+            % (var % ("gap", ".GetValue|1"), sv.format("te_cm_sol_gap_open", "0")),
+        )
+    )
+    rows.append(Row("te_cm_status_stalled", stalled + ["NOT = {", "\tAND = {"]
+                    + ["\t\t" + line for line in running_gate_lines(key)] + ["\t}", "}"]))
+    return rows
+
+
 def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) -> list[Row]:
     """The rows of the status text in order; the first whose trigger holds is shown.
 
     Complete (every part that joined has switched), complete for its core with a late part still
-    converting (after a paused row for a standing gate that fails), running, then a complete merge carried on (a part
+    converting (after a paused row for a standing gate that fails), a running merge whose conversion has stopped (a core
+    culture out of reach, the standard-of-living gap, else the shared row), running, then a complete merge carried on (a part
     this country brought in still converting, or one it could bring in), running under another country, then an
     idle merge's first failing condition: no longer a candidate, not yet measured, a component merge, the merge's
     own gate, each core slot (busy in another merge, not
@@ -3148,6 +3207,10 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
             "converting: in its homeland %s holds %s of the pops, and at %s every remaining pop of that culture switches. %s."
             % (result, result, sv.format("te_cmg_%s_lowest_dom_all" % key, "%0"), sv.format("te_cm_switch_share", "%0"), speed),
         ),
+    ]
+    # A running merge whose conversion has stopped says why, before the running row would report it as under way.
+    rows += _stalled_rows(merge, tiers, not_done, sv)
+    rows += [
         Row(
             base + "running",
             ["te_cmg_%s_is_starter = yes" % key] + not_done,
