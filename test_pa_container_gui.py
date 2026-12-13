@@ -32,7 +32,7 @@ WINDOW_VALUES = ROOT / "common" / "script_values" / "te_pa_window_values.txt"
 
 TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_row_expanded", "te_pa_ca_roster_panel",
          "te_pa_ca_crim_roster_panel", "te_pa_ca_switch_row",
-         "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
+         "te_pa_ca_actor_list", "te_pa_ca_crim_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
          "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings",
@@ -84,7 +84,14 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertFalse(re.findall(r"(?m)^\ttype (te_pa_ca_\w+) = ", rest))
 
     def test_each_section_shows_only_while_a_container_actor_exists(self):
-        self.assertIn(f'visible = "[{CA_EMPTY}]"', gui_type("te_pa_ca_actor_list"))
+        # the window's lists, each only while the country has one of its type, each drawing its own type's rows
+        # (the polish brief of 2026-12-12: Regional Blocs, then Criminal Networks, after Organizations)
+        for name, count, kind in (("te_pa_ca_actor_list", "te_pa_ov_rb_n", 2),
+                                  ("te_pa_ca_crim_actor_list", "te_pa_ov_crim_n", 3)):
+            body = gui_type(name)
+            self.assertIn(f"visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('{count}'), "
+                          f"'(CFixedPoint)0' )]\"", body)
+            self.assertIn(f"ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint){kind}' )", body)
         # the polish brief of 2026-12-12: Regional Blocs and Criminal Networks, each only while the country has one of
         # its type, each list drawing the rows of its own type alone, in both views, under its own fold
         for name, count, kind, fold in (("te_pa_ca_roster_panel", "te_pa_ov_rb_n", 2, "te_pa_ca_roster_closed"),
@@ -139,8 +146,10 @@ class ContainerGuiTest(unittest.TestCase):
 
     def test_the_window_mounts_its_list_and_page(self):
         popup = gui_type("te_pa_actor_popup_body")
+        # the polish brief of 2026-12-12: Firms, then Organizations, then Regional Blocs and Criminal Networks
+        self.assertLess(popup.index('text = "te_pa_roster_header"'), popup.index("te_pa_ma_actor_list = {}"))
         self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index("te_pa_ca_actor_list = {}"))
-        self.assertLess(popup.index("te_pa_ca_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
+        self.assertLess(popup.index("te_pa_ca_actor_list = {}"), popup.index("te_pa_ca_crim_actor_list = {}"))
         pages = popup[popup.index("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\""):]
         mount = _block_from(pages, pages.index("{", pages.index("item = {")))
         self.assertIn(f'visible = "[GetVariableSystem.HasValue( \'te_pa_actor_focus\', {FOCUS} )]"', mount)

@@ -2887,8 +2887,8 @@ class ScrollBoxTest(unittest.TestCase):
 
 SUMMARY_LINES = (
     # (what, its text key, its hover key): the owner's five, in the owner's order (2026-12-02: "1. Favors 2. (known)
-    # Cartel strength ... 3. Market power 4. Boldness 5. Grievance")
-    ("favor", "te_pa_row_fv", "te_pa_row_fv_tt"),
+    # Cartel strength ... 3. Market power 4. Boldness 5. Grievance"), less Favor since the polish brief of 2026-12-12
+    # ("Remove Favor from the top summary/header"; its home is the currencies)
     ("cartel", "te_pa_sum_cartel", "te_pa_sum_cartel_tt"),
     ("power", "te_pa_sum_power", "te_pa_det_share_tt"),
     ("bold", "te_pa_sum_bold", "te_pa_det_bold_tt"),
@@ -2922,7 +2922,7 @@ class SummaryTest(unittest.TestCase):
         for key in ("te_pa_row_fv_tt", "te_pa_det_share_tt", "te_pa_det_bold_tt", "te_pa_det_griev_tt"):
             self.assertGreaterEqual(self.gui.count(f'"{key}"'), 2, key)
 
-    def test_the_five_lines_in_the_owners_order(self):
+    def test_the_lines_in_the_owners_order(self):
         at = [self.summary.index(text) for _, text, _ in SUMMARY_LINES]
         self.assertEqual(at, sorted(at))
         for what, text, tip in SUMMARY_LINES:
@@ -2932,18 +2932,19 @@ class SummaryTest(unittest.TestCase):
                 self.assertIn(tip, self.summary)
 
     def test_each_hover_is_its_sections(self):
-        """Favor's meter is its section's; the cartel's hover is its card's name hover with a pointer to the card;
-        Market Power's, Boldness's and Grievance's are their sections' own."""
+        """The cartel's hover is its card's name hover with a pointer to the card; Market Power's, Boldness's and
+        Grievance's are their sections' own. Favor is not in the summary (the polish brief of 2026-12-12)."""
         self.assertIn("$te_pa_chip_cartel_tt$", self.loc["te_pa_sum_cartel_tt"])
         self.assertIn("$te_pa_sum_cartel_card$", self.loc["te_pa_sum_cartel_tt"])
         self.assertIn("Holdings", self.loc["te_pa_sum_cartel_card"])
-        self.assertIn("te_pa_page_meter = {", self.summary)
-        self.assertIn("cur_favor.dds", self.summary)
+        self.assertNotIn("te_pa_page_meter = {", self.summary)
+        self.assertNotIn("cur_favor.dds", self.summary)
+        self.assertNotIn("te_pa_row_fv", self.summary)
         cards = _type_body(self.gui, "te_pa_card_cartel")
         self.assertIn("te_pa_chip_cartel_tt", cards)
 
     def test_meters_where_the_sections_have_them(self):
-        """A bar for Favor, the cartel (its ceiling a line) and Boldness (the ladder's three lines); Market Power and
+        """A bar for the cartel (its ceiling a line) and Boldness (the ladder's three lines); Market Power and
         Grievance are a figure alone, as their sections give them."""
         self.assertEqual(self.summary.count("gold_progressbar_horizontal = {"), 2)      # the cartel's and Boldness's
         self.assertIn("te_pa_r_cartel_ceil", self.summary)
@@ -3041,13 +3042,15 @@ class SummaryTest(unittest.TestCase):
                 self.assertNotRegex(_loc_closure(self.loc, {key}), r"(?<![\w.])(Country|JournalEntry)\.")
 
     def test_an_organizations_page_in_kind(self):
-        """An organization's page already heads with its Grievance, militancy and stage; its Favor joins its head, the
-        same meter its currencies end with. The cartel, Market Power and Boldness are a firm's."""
+        """An organization's page heads with its Grievance, militancy and stage; its Favor is in its currencies alone
+        (the polish brief of 2026-12-12: no Favor in the header), and so is a bloc's. The cartel, Market Power and
+        Boldness are a firm's."""
         head = _type_body(self.gui, "te_pa_ma_page_header")
-        self.assertIn("te_pa_page_meter = {", head)
-        self.assertIn('text = "te_pa_ma_page_fv"', head)
-        self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', head)
-        self.assertLess(head.index("te_pa_ma_page_griev"), head.index("te_pa_ma_page_fv"))
+        self.assertIn("te_pa_ma_page_griev", head)
+        for name in ("te_pa_ma_page_header", "te_pa_ca_page_header"):
+            with self.subTest(header=name):
+                self.assertNotIn("te_pa_page_meter = {", _type_body(self.gui, name))
+                self.assertNotIn("cur_favor.dds", _type_body(self.gui, name))
 
 
 

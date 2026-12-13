@@ -6808,3 +6808,13 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1310. **Movement link.** Under that header, "Movement: <name>" opens the movement's own panel; the Organization
       section no longer repeats the name.
 1311. **Ledger and demands.** The ledger's lines and What Our Actors Want name the organization the same way.
+
+### The polish brief, PR 6: the window's order and no Favor in the headers (items 1312 to 1315; 2026-12-13)
+
+1312. **Order.** The window's left list reads Firms, then Organizations ("Organizations" and its count on one line),
+      then Regional Blocs, then Criminal Networks, each heading only while the country has one of its kind.
+1313. **Blocs and networks apart.** A criminal network is listed under Criminal Networks alone, a bloc under Regional
+      Blocs alone, and each still opens its own page.
+1314. **Firm summary.** A firm page's summary starts with its cartel line; Favor is in its currencies only.
+1315. **Organization and bloc headers.** Neither header shows a Favor meter; the organization's Requests heading still
+      reads "Favor: X", and each page's currencies show Favor in full.
