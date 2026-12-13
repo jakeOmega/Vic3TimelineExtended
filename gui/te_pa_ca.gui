@@ -457,7 +457,10 @@ types te_pa_ca_types
 	### list draws every row and shows only a bloc's (type 2): a country holds
 	### at most five blocs and one network, so both views are short
 	### flowcontainers (gotcha #54 is for lists of hundreds) with no Show
-	### All. Shown only while the country has a bloc (te_pa_ov_rb_n).
+	### All: the tab's five-row cap (the owner, 2026-12-13) holds by itself,
+	### since the blocs live in five slots, te_rb_b1 to te_rb_b5. A type that
+	### can hold more than five needs a list of its own and the firms' Show
+	### All (N). Shown only while the country has a bloc (te_pa_ov_rb_n).
 	type te_pa_ca_roster_panel = flowcontainer {
 		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
 		direction = vertical

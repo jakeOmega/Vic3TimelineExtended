@@ -6870,3 +6870,10 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1333. **Self-check.** `debug.log` carries `TE_SELF_CHECK OK pa_rows_sort` once a game (see Self-checks).
 1334. **A new actor.** A firm or bloc that appears mid-month joins the end of its roster and takes its place at the
       next month.
+
+### Five rows a section (final polish, PR D)
+
+1335. **Firms capped.** With six or more firms, Compact and Expanded each show five, with **Show All (N)** under them,
+      N the firm count; it opens the rest and reads Show Fewer. With five or fewer there is no button.
+1336. **Organizations.** The same with six or more organizations, the button reading **Show All (N)**.
+1337. **Fold.** Folding a section hides its Show All too; unfolding brings back the state it had.

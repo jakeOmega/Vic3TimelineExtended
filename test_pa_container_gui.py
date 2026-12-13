@@ -340,6 +340,21 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertNotIn("te_pa_ca_name", self.loc["te_pa_ca_ledger_row_unknown"])
 
 
+class RosterCapTest(unittest.TestCase):
+    """The owner, 2026-12-13: every actor section on the tab shows five rows at most, the rest under Show All (N).
+    The blocs' and the networks' sections draw every row with no Show All, so this holds only while a country can
+    hold no more than five of either."""
+
+    def test_a_country_holds_five_blocs_at_most(self):
+        effects = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_rb_b5", effects)
+        script = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "common").rglob("*.txt"))
+        self.assertNotIn("te_rb_b6", script)
+        self.assertIn("te_rb_b1 to te_rb_b5", (ROOT / "gui/te_pa_ca.gui").read_text(encoding="utf-8-sig"))
+        for name in ("te_pa_ca_roster_panel", "te_pa_ca_crim_roster_panel"):
+            self.assertNotIn("all_open", gui_type(name))
+
+
 class ContainerWidthTest(_Budget, unittest.TestCase):
     """Each fixed cell fits its longest text (style guide rule 3), with the tab's budget: 8.5 units a character at 17,
     10 at 20, and a tenth's margin."""

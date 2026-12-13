@@ -782,6 +782,7 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( "
                       "GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]\"", roster)
         self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_ma_all_open')]\"", roster)
+        self.assertIn("'te_pa_ma_roster_show_all'", roster)
         popup = gui_type("te_pa_actor_popup_body")
         self.assertIn("te_pa_ma_actor_list = {}", popup)
         # under the firms (the polish brief of 2026-12-12: Firms, Organizations, Regional Blocs)
