@@ -4345,7 +4345,7 @@
  },
  "UN_PROPOSE_COURT_REFERRAL_DESC": {
   "en": "Ask the General Assembly to send one of our [Concept('concept_claim', 'claims')] to the [concept_un_world_court]. The state must be one we claim, other than its holder's capital. A represented member must hold it, and that member must be neither our overlord, our subject nor at war with us. The case we name is the one with the best odds for us. This is a #bold binding#! resolution, and a simple majority carries it. The referral needs no case against the holder's record. If it carries, the court rules about a month after the vote. If the court finds for us, the holder must cede the state or defy the court. A holder that defies the court opens the way to a military mandate. If the court finds for the holder, our claim on the region is withdrawn. For 20 years after that, a [concept_war_goal] we add there costs extra [concept_infamy]. A [concept_un_veto] leaves a [concept_un_graduated_form], an advisory opinion, and nothing changes hands. Requires Charter Reform I, and an International Standing of 20 or more.",
-  "es": "Pide a la Asamblea General que remita una de nuestras [Concept('concept_claim', 'reclamaciones')] al [concept_un_world_court|l]. El estado debe ser uno que reclamemos, distinto de la capital de quien lo posee. Debe poseerlo un miembro representado, que no sea ni nuestro soberano, ni nuestro súbdito, ni esté en guerra con nosotros. El caso que nombramos es el que mejores probabilidades nos da. Es una resolución #bold vinculante#!, y la aprueba una mayoría simple. La remisión no necesita un caso contra el historial de quien lo posee. Si se aprueba, el tribunal dicta sentencia aproximadamente un mes después de la votación. Si el tribunal falla a nuestro favor, quien posee el estado debe cederlo o desafiar al tribunal. Quien desafía al tribunal abre el camino a un mandato militar. Si el tribunal falla a favor de quien lo posee, se retira nuestra reclamación sobre la región. Durante los 20 años siguientes, un [concept_war_goal|l] que añadamos allí cuesta [concept_infamy|l] adicional. Un [concept_un_veto|l] deja una [concept_un_graduated_form|l], una opinión consultiva, y nada cambia de manos. Requiere la Reforma de la Carta I y una Posición internacional de 20 o más."
+  "es": "Pide a la Asamblea General que remita una de nuestras [Concept('concept_claim', 'reclamaciones')] al [concept_un_world_court]. El estado debe ser uno que reclamemos, distinto de la capital de quien lo posee. Debe poseerlo un miembro representado, que no sea ni nuestro soberano, ni nuestro súbdito, ni esté en guerra con nosotros. El caso que nombramos es el que mejores probabilidades nos da. Es una resolución #bold vinculante#!, y la aprueba una mayoría simple. La remisión no necesita un caso contra el historial de quien lo posee. Si se aprueba, el tribunal dicta sentencia aproximadamente un mes después de la votación. Si el tribunal falla a nuestro favor, quien posee el estado debe cederlo o desafiar al tribunal. Quien desafía al tribunal abre el camino a un mandato militar. Si el tribunal falla a favor de quien lo posee, se retira nuestra reclamación sobre la región. Durante los 20 años siguientes, un [concept_war_goal|l] que añadamos allí cuesta [concept_infamy|l] adicional. Un [concept_un_veto|l] deja una [concept_un_graduated_form|l], una opinión consultiva, y nada cambia de manos. Requiere la Reforma de la Carta I y una Posición internacional de 20 o más."
  },
  "UN_PROPOSE_COURT_REFERRAL_TT": {
   "en": "#bold A General Assembly vote has been called#! on referring our claim to the World Court. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year, and the court rules about a month later.",
@@ -30189,7 +30189,7 @@
  },
  "te_crim_kind_3": {
   "en": "Cartel",
-  "es": "Cartel"
+  "es": "Cártel"
  },
  "te_crim_lb_acc_imp_btn": {
   "en": "Impose [GetPlayer.GetCustom('te_pa_gen_pv_name_acc')]",
@@ -36981,7 +36981,7 @@
  },
  "te_jmap_pick_building_harshness_colors": {
   "en": "$te_jmap_color_text_own$ From pale stone at the low end to deep umber at the high. A state the climate cuts by less than 0.5% is pale.",
-  "es": "$te_jmap_color_text_own$ De piedra pálida en el extremo bajo a sombra intenso en el alto. Un estado al que el clima recorta menos del 0,5% es pálido."
+  "es": "$te_jmap_color_text_own$ De piedra pálida en el extremo bajo a pardo oscuro en el alto. Un estado al que el clima recorta menos del 0,5% es pálido."
  },
  "te_jmap_pick_city_rank": {
   "en": "City Rank",
@@ -40161,7 +40161,7 @@
  },
  "te_pa_aw_bd_favor_tt": {
   "en": "#b [concept_te_pa_favor]#!\\nBoldness falls by 10% of the Favor we hold with the firm, at most #v -10#!. A firm we have done business with is calmer.",
-  "es": "#b [concept_te_pa_favor]#!\\nLa osadía baja un 10% del Favor que tenemos con la empresa, como máximo #v -10#!. Una empresa con la que hemos hecho negocios está más tranquila."
+  "es": "#b [concept_te_pa_favor]#!\\nLa audacia baja un 10% del Favor que tenemos con la empresa, como máximo #v -10#!. Una empresa con la que hemos hecho negocios está más tranquila."
  },
  "te_pa_aw_bd_funds_tt": {
   "en": "#b Funds#!\\nUp with its Funds against the country's treasury.",
@@ -40981,7 +40981,7 @@
  },
  "te_pa_aw_sn_cartel_tt": {
   "en": "#b Cartel#!\\nThe public pays the cartel's prices, proven or not. Therefore, the [concept_te_pa_rest_level] falls by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_stand_cartel_part')|%0]#! of the cartel's strength, 20 points at full strength.\\nCartel: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!",
-  "es": "#b Cartel#!\\nEl público paga los precios del cartel, probado o no. Por eso, el [concept_te_pa_rest_level|l] cae #v [ScriptContainer.MakeScope.ScriptValue('te_pa_stand_cartel_part')|%0]#! de la fuerza del cartel, 20 puntos a plena fuerza.\\nCartel: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!"
+  "es": "#b Cártel#!\\nEl público paga los precios del cártel, probado o no. Por eso, el [concept_te_pa_rest_level|l] cae #v [ScriptContainer.MakeScope.ScriptValue('te_pa_stand_cartel_part')|%0]#! de la fuerza del cártel, 20 puntos a plena fuerza.\\nCartel: #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!"
  },
  "te_pa_aw_sn_climate_tt": {
   "en": "#b Political Climate#!\\nThe [concept_clout] of the country's [Concept('concept_interest_group','$concept_interest_groups|q$')] friendly to business, the $ig_industrialists$, the $ig_petty_bourgeoisie$ and any group led by a market liberal, less that of those hostile to it, the $ig_trade_unions$ and any group led by a socialist. Each tenth of clout is 2 points, up to 10 either way, and a [concept_marginalized] group counts for nothing.",
@@ -41601,7 +41601,7 @@
  },
  "te_pa_ca_page_crim_head_tt": {
   "en": "#b The Underworld#!\\nA country has at most one criminal network. It works in the states where crime pays best: big cities, idle hands, a coast for smugglers, and states that a Regional Bloc keeps out of national enforcement. It has stood for #v [ScriptContainer.GetVariableValue('te_pa_r_crim_since')|0]#! years.\\n\\nIts name follows where its money comes from. High tariffs and a long coast make a #b Smuggling Ring#!. Cities and unemployment make a #b Syndicate#!. Banned goods make a #b Cartel#!.\\n\\nFor now it only shows where crime has taken root. Its operations come later.",
-  "es": "#b El inframundo#!\\nUn país tiene como máximo una red criminal. Opera en los estados donde el crimen más rinde: grandes ciudades, manos ociosas, una costa para los contrabandistas y estados que un bloque regional mantiene al margen de la persecución nacional. Existe desde hace #v [ScriptContainer.GetVariableValue('te_pa_r_crim_since')|0]#! años.\\n\\nSu nombre depende de dónde procede su dinero. Los aranceles altos y una costa larga forman una #b Banda de contrabando#!. Las ciudades y el desempleo forman un #b Sindicato del crimen#!. Los bienes prohibidos forman un #b Cartel#!.\\n\\nPor ahora solo muestra dónde ha echado raíces el crimen. Sus operaciones llegarán más adelante."
+  "es": "#b El inframundo#!\\nUn país tiene como máximo una red criminal. Opera en los estados donde el crimen más rinde: grandes ciudades, manos ociosas, una costa para los contrabandistas y estados que un bloque regional mantiene al margen de la persecución nacional. Existe desde hace #v [ScriptContainer.GetVariableValue('te_pa_r_crim_since')|0]#! años.\\n\\nSu nombre depende de dónde procede su dinero. Los aranceles altos y una costa larga forman una #b Banda de contrabando#!. Las ciudades y el desempleo forman un #b Sindicato del crimen#!. Los bienes prohibidos forman un #b Cártel#!.\\n\\nPor ahora solo muestra dónde ha echado raíces el crimen. Sus operaciones llegarán más adelante."
  },
  "te_pa_ca_page_funds": {
   "en": "Funds: @money!#v $te_pa_fig_r_funds$#!",
@@ -50765,7 +50765,7 @@
  },
  "te_pa_pv_line_len_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nIts members trade testimony for lighter sentences. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! lower, its Exposure #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! higher, and its Standing falls #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! a year. Its upkeep is half under Rehabilitation-Focused or Restorative Justice. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! authority. Weight 1.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Favor.",
-  "es": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nSus miembros cambian testimonios por condenas más leves. La meta de su Violencia es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! menor, su Exposición #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! mayor y su Reputación cae #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! al año. Su mantenimiento se reduce a la mitad bajo Enfoque en la rehabilitación o Justicia restaurativa. Su mantenimiento es de #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! de autoridad. Peso 1.\\nRevocarlo ahora cuesta #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! de Agravio y #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! de Favor."
+  "es": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nSus miembros cambian testimonios por condenas más leves. La meta de su Violencia es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! menor, su Exposición #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! mayor y su Reputación cae #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! al año. Su mantenimiento se reduce a la mitad bajo Justicia penal centrada en la rehabilitación o Justicia restaurativa. Su mantenimiento es de #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! de autoridad. Peso 1.\\nRevocarlo ahora cuesta #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! de Agravio y #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! de Favor."
  },
  "te_pa_pv_line_levy_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]#!\\nEach quarter the treasury takes half of a quarter's rents at the firm's rate, #v [ScriptContainer.GetVariableValue('te_pa_r_levy_take')|0]#! at the last. Imposed against its will. Weight 1. Lifting it costs nothing.",
@@ -55681,7 +55681,7 @@
  },
  "te_rb_dir_com_effects": {
   "en": "A federal officer sits over the bloc. Its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! and its [concept_te_pa_rb_admin] ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, its states' tax capacity rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, and it cannot begin Non-Compliance. Under Federal System, Devolution or Feudal Contracts its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! a year. Not for a bloc under Appointed Governors.",
-  "es": "Un funcionario federal se sitúa sobre el bloque. Su [concept_te_pa_rb_leverage|l] baja #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! y el techo de su [concept_te_pa_rb_admin|l] #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, la capacidad tributaria de sus estados sube #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, y no puede iniciar un Incumplimiento. Con Sistema federal, Devolución o Contratos feudales, su Agravio sube #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! al año. No para un bloque con Gobernadores designados."
+  "es": "Un funcionario federal se sitúa sobre el bloque. Su [concept_te_pa_rb_leverage|l] baja #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! y el techo de su [concept_te_pa_rb_admin|l] #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, la capacidad tributaria de sus estados sube #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, y no puede iniciar un Incumplimiento. Con Sistema federal, Administración descentralizada o Vasallaje tradicional, su Agravio sube #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! al año. No para un bloque con Gobernadores designados."
  },
  "te_rb_dir_com_states": {
   "en": "Regional Commissioner",
@@ -56589,7 +56589,7 @@
  },
  "te_rb_pv_not_lobby_tt": {
   "en": "The country's state-power law is Federal, Devolution or Feudal Contracts: a unitary country's provincial lobby may hold only the Regional Veto",
-  "es": "La ley de poder estatal del país es Federal, Devolución o Contratos feudales: el grupo de presión provincial de un país unitario solo puede tener el Veto regional"
+  "es": "La ley de poder estatal del país es Sistema federal, Administración descentralizada o Vasallaje tradicional: el grupo de presión provincial de un país unitario solo puede tener el Veto regional"
  },
  "te_rb_pv_rco_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]",

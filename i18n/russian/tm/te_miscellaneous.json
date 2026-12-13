@@ -4077,7 +4077,7 @@
  },
  "TE_STATE_RB_TT": {
   "en": "#bold Regional Bloc#!\\nThe regional bloc this state belongs to. Below it, what the blocs and Regional Diversity do here, such as a Development Board, a State Guard, a Special Economic Zone or an outlier's drag. Hover one for its effects. The state's modifier icons leave these out. The bloc's own page is in the Private Actors window.",
-  "ru": "#bold Региональный блок#!\\nРегиональный блок, к которому относится эта область. Ниже — что блоки и Региональное разнообразие делают здесь, например Совет по развитию, Региональная гвардия, Особая экономическая зона или торможение от выбивающейся области. Наведите курсор на строку, чтобы увидеть эффекты. Значки модификаторов области их не показывают. Страница самого блока находится в окне «Частные акторы»."
+  "ru": "#bold Региональный блок#!\\nРегиональный блок, к которому относится эта область. Ниже — что блоки и Региональное разнообразие делают здесь, например Совет по развитию, Региональная гвардия, Особая экономическая зона или торможение от нетипичного региона. Наведите курсор на строку, чтобы увидеть эффекты. Значки модификаторов области их не показывают. Страница самого блока находится в окне «Частные акторы»."
  },
  "TE_STATE_SEABED_BASIN_STATUS": {
   "en": "Ocean Basin: $TE_STATE_SEABED_ROW_BASIN_VALUE$",
@@ -8793,7 +8793,7 @@
  },
  "concept_te_pa_pv_adm": {
   "en": "Delegated Administration",
-  "ru": "Делегированное управление"
+  "ru": "Делегированное администрирование"
  },
  "concept_te_pa_pv_afo": {
   "en": "Asset Forfeiture",
@@ -39621,11 +39621,11 @@
  },
  "te_np_fric_high_tt": {
   "en": "At friction 1 or more, nativist unrest can break out against newcomers who are not accepted, even without a discriminatory law.",
-  "ru": "При трении 1 или больше против неприятых пришельцев могут вспыхнуть нативистские волнения, даже без дискриминационного закона."
+  "ru": "При трении 1 или больше против непринятых приезжих могут вспыхнуть нативистские волнения, даже без дискриминационного закона."
  },
  "te_np_fric_line_1_tt": {
   "en": "At 1 or more, nativist unrest can break out against newcomers.",
-  "ru": "При значении 1 или больше против пришельцев могут вспыхнуть нативистские волнения."
+  "ru": "При значении 1 или больше против приезжих могут вспыхнуть нативистские волнения."
  },
  "te_np_fric_mil_row": {
   "en": "Organization Militancy: #v [Country.MakeScope.ScriptValue('te_np_fric_militancy')|=-0]#!",
@@ -39665,11 +39665,11 @@
  },
  "te_np_fric_t_stock": {
   "en": "Unsettled Newcomers",
-  "ru": "Неосевшие пришельцы"
+  "ru": "Неосевшие приезжие"
  },
  "te_np_fric_t_stock_tt": {
   "en": "Unsettled Newcomers: #v [Country.MakeScope.ScriptValue('te_fric_show_s')|0]#! per 1,000 people\\nNewcomer Acceptance: #v [Country.MakeScope.ScriptValue('te_fric_show_acc')|0]#!\\nHigher [concept_acceptance] settles newcomers faster. Each 100 per 1,000 adds 0.3.",
-  "ru": "Неосевшие пришельцы: #v [Country.MakeScope.ScriptValue('te_fric_show_s')|0]#! на 1 000 человек\\nПринятие пришельцев: #v [Country.MakeScope.ScriptValue('te_fric_show_acc')|0]#!\\nЧем выше [concept_acceptance|l], тем быстрее пришельцы оседают. Каждые 100 на 1 000 добавляют 0,3."
+  "ru": "Неосевшие приезжие: #v [Country.MakeScope.ScriptValue('te_fric_show_s')|0]#! на 1 000 человек\\nПринятие приезжих: #v [Country.MakeScope.ScriptValue('te_fric_show_acc')|0]#!\\nЧем выше [concept_acceptance|l], тем быстрее приезжие оседают. Каждые 100 на 1 000 добавляют 0,3."
  },
  "te_np_fric_t_surprise": {
   "en": "Above Usual",
@@ -39709,7 +39709,7 @@
  },
  "te_np_how_fric": {
   "en": "Hover [concept_cultural_friction] for how newcomers are weighed. The figure updates once a year. It rises with arrivals, with arrivals above the usual level, and with newcomers not yet settled in. A falling standard of living raises it. Support for the cultural majority and fascist movements rises with it in every incorporated state.",
-  "ru": "Наведите курсор на [concept_cultural_friction|l], чтобы узнать, как учитываются пришельцы. Значение обновляется раз в год. Оно растёт с прибытиями, с прибытиями выше обычного уровня и с пришельцами, которые ещё не осели. Падение уровня жизни повышает его. Вместе с ним в каждой включённой области растёт поддержка культурного большинства и фашистских движений."
+  "ru": "Наведите курсор на [concept_cultural_friction|l], чтобы узнать, как учитываются приезжие. Значение обновляется раз в год. Оно растёт с прибытиями, с прибытиями выше обычного уровня и с приезжими, которые ещё не осели. Падение уровня жизни повышает его. Вместе с ним в каждой включённой области растёт поддержка культурного большинства и фашистских движений."
  },
  "te_np_how_header": {
   "en": "How National Politics Works",
@@ -46489,7 +46489,7 @@
  },
  "te_pa_ledger_verb_773": {
   "en": "is put under Reapportionment by the government",
-  "ru": "подпадает по решению правительства под перераспределение мест"
+  "ru": "подпадает по решению правительства под перераспределение мандатов"
  },
  "te_pa_ledger_verb_774": {
   "en": "is put under Appointed Governors by the government",
@@ -46505,7 +46505,7 @@
  },
  "te_pa_ledger_verb_777": {
   "en": "has its Reapportionment lifted",
-  "ru": "видит отмену перераспределения мест"
+  "ru": "видит отмену перераспределения мандатов"
  },
  "te_pa_ledger_verb_778": {
   "en": "has its Appointed Governors lifted",
@@ -49973,7 +49973,7 @@
  },
  "te_pa_pv_adm_grant_does_tt": {
   "en": "We grant the organization [concept_te_pa_pv_adm], so it runs public services for its members. Its [Concept('concept_te_pa_open_body','open body')]'s [Concept('concept_te_pa_ceiling','ceiling')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_ceiling')|0]#! higher, its [concept_te_pa_connections] grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_conn_year')|0]#! a year faster, its [concept_te_pa_standing] rests #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#! higher and its [Concept('concept_te_pa_militancy','militancy')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#! lower. It gives back #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_back_value')|0]#! bureaucracy for an organization of middling size. The governing groups that oppose its demand resent it. Making it earns the organization's Favor #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_adm')|0]#!, once in #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years for the same grant.",
-  "ru": "Мы даём организации [Concept('concept_te_pa_pv_adm','делегированное управление')], и она предоставляет своим членам государственные услуги. [Concept('concept_te_pa_ceiling','Потолок')] её [Concept('concept_te_pa_open_body','открытой части')] выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_ceiling')|0]#!, её [Concept('concept_te_pa_connections','Связи')] растут быстрее на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_conn_year')|0]#! в год, уровень покоя её [Concept('concept_te_pa_standing','Репутации')] выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#!, а её [Concept('concept_te_pa_militancy','воинственность')] ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!. Для организации среднего размера оно возвращает #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_back_value')|0]#! бюрократии. Правящие группы, выступающие против её требования, возмущены. Это приносит Расположение организации: #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_adm')|0]#!, не чаще раза в #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! г. за одно и то же пожалование."
+  "ru": "Мы даём организации [Concept('concept_te_pa_pv_adm','делегированное администрирование')], и она предоставляет своим членам государственные услуги. [Concept('concept_te_pa_ceiling','Потолок')] её [Concept('concept_te_pa_open_body','открытой части')] выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_ceiling')|0]#!, её [Concept('concept_te_pa_connections','Связи')] растут быстрее на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_conn_year')|0]#! в год, уровень покоя её [Concept('concept_te_pa_standing','Репутации')] выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_stand')|0]#!, а её [Concept('concept_te_pa_militancy','воинственность')] ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!. Для организации среднего размера оно возвращает #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_back_value')|0]#! бюрократии. Правящие группы, выступающие против её требования, возмущены. Это приносит Расположение организации: #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_adm')|0]#!, не чаще раза в #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! г. за одно и то же пожалование."
  },
  "te_pa_pv_adm_revoke_btn": {
   "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_adm')]",
@@ -50705,7 +50705,7 @@
  },
  "te_pa_pv_line_len_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nIts members trade testimony for lighter sentences. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! lower, its Exposure #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! higher, and its Standing falls #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! a year. Its upkeep is half under Rehabilitation-Focused or Restorative Justice. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! authority. Weight 1.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Favor.",
-  "ru": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nЕё члены обменивают показания на смягчение приговоров. Целевой Накал ниже на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#!, Разоблачённость выше на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#!, а Репутация падает на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! в год. Содержание вдвое меньше при реабилитационном подходе или Восстановительном правосудии. Её содержание — #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! авторитета. Вес 1.\\nОтзыв сейчас стоит #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Недовольства и #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Расположения."
+  "ru": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nЕё члены обменивают показания на смягчение приговоров. Целевой Накал ниже на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#!, Разоблачённость выше на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#!, а Репутация падает на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! в год. Содержание вдвое меньше при «Уголовном правосудии, ориентированном на реабилитацию» или «Восстановительном правосудии». Её содержание — #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! авторитета. Вес 1.\\nОтзыв сейчас стоит #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Недовольства и #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Расположения."
  },
  "te_pa_pv_line_levy_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]#!\\nEach quarter the treasury takes half of a quarter's rents at the firm's rate, #v [ScriptContainer.GetVariableValue('te_pa_r_levy_take')|0]#! at the last. Imposed against its will. Weight 1. Lifting it costs nothing.",
@@ -50921,7 +50921,7 @@
  },
  "te_pa_pv_name_adm_2": {
   "en": "Delegated Administration",
-  "ru": "Делегированное управление"
+  "ru": "Делегированное администрирование"
  },
  "te_pa_pv_name_adm_3": {
   "en": "Devolved Service Delivery",
@@ -55621,7 +55621,7 @@
  },
  "te_rb_dir_com_effects": {
   "en": "A federal officer sits over the bloc. Its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! and its [concept_te_pa_rb_admin] ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, its states' tax capacity rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, and it cannot begin Non-Compliance. Under Federal System, Devolution or Feudal Contracts its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! a year. Not for a bloc under Appointed Governors.",
-  "ru": "Над блоком стоит федеральный чиновник. Его [concept_te_pa_rb_leverage|l] падают на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#!, потолок его [concept_te_pa_rb_admin|l] — на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, налоговая ёмкость его областей растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, и он не может начать Неисполнение. При Федеративной системе, Деволюции или Феодальных договорах его Недовольство растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! в год. Не для блока при Назначаемых губернаторах."
+  "ru": "Над блоком стоит федеральный чиновник. Его [concept_te_pa_rb_leverage|l] падают на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#!, потолок его [concept_te_pa_rb_admin|l] — на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, налоговая ёмкость его областей растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, и он не может начать Неисполнение. При Федеративной системе, Делегированном управлении или Традиционном вассалитете его Недовольство растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! в год. Не для блока при Назначаемых губернаторах."
  },
  "te_rb_dir_com_states": {
   "en": "Regional Commissioner",
@@ -56529,7 +56529,7 @@
  },
  "te_rb_pv_not_lobby_tt": {
   "en": "The country's state-power law is Federal, Devolution or Feudal Contracts: a unitary country's provincial lobby may hold only the Regional Veto",
-  "ru": "Закон о государственной власти в стране — Федеративная система, Деволюция или Феодальные договоры: провинциальное лобби унитарной страны может иметь лишь Региональное вето"
+  "ru": "Закон о государственной власти в стране — Федеративная система, Делегированное управление или Традиционный вассалитет: провинциальное лобби унитарной страны может иметь лишь Региональное вето"
  },
  "te_rb_pv_rco_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]",
