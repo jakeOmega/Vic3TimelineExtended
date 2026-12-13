@@ -36,7 +36,7 @@ TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_row_expanded", "te_pa
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
          "te_pa_ca_page_rb_fx", "te_pa_ca_page_rb_money", "te_pa_ca_page_rb_lev", "te_pa_ca_page_rb_holdings",
-         "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_grants", "te_pa_ca_page_crim_why",
+         "te_pa_ca_page_rb_posture", "te_pa_ca_rb_state_row", "te_pa_ca_page_rb_actions", "te_pa_ca_page_rb_directive", "te_pa_ca_page_rb_grants", "te_pa_ca_page_crim_grants", "te_pa_ca_page_crim_why",
          "te_pa_ca_page_crim_states", "te_pa_ca_page_crim_ring", "te_pa_ca_page_crim_holdings",
          "te_pa_ca_page_crim_actions"}
 CA_EMPTY = "Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )"
@@ -264,14 +264,22 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertNotIn("'te_pa_ca:'", rest.replace(popup, ""))
 
     def test_the_page_is_read_only(self):
-        """Read-only but for a Regional Bloc's posture and actions (slice c2, te_pa_ca_page_rb_actions) and its
+        """Read-only but for a Regional Bloc's posture (te_pa_ca_page_rb_posture, under the header since the polish
+        brief of 2026-12-12) and actions (slice c2, te_pa_ca_page_rb_actions) and its
         directive (step 3, te_pa_ca_page_rb_directive), each a scripted GUI of te_rb_sguis.txt, and a Criminal
         Network's (step 3a, te_pa_ca_page_crim_actions), each of te_crim_sguis.txt; each with the row as its one saved
         scope, under the own-country guard."""
-        actions = gui_type("te_pa_ca_page_rb_actions")
+        actions = gui_type("te_pa_ca_page_rb_posture") + gui_type("te_pa_ca_page_rb_actions")
         directive = gui_type("te_pa_ca_page_rb_directive")
         crim = gui_type("te_pa_ca_page_crim_actions")
-        rest = self.ca_bare.replace(actions, "").replace(directive, "").replace(crim, "")
+        # a bloc's States table's rows open the state, as the Demographics States table's do: no scripted GUI
+        state_row = gui_type("te_pa_ca_rb_state_row")
+        self.assertEqual(re.findall(r'onclick = "\[(.*?)\]"', state_row),
+                         ["InformationPanelBar.OpenStatePanel( State.AccessSelf )"])
+        self.assertNotIn("GetScriptedGui", state_row)
+        rest = (self.ca_bare.replace(gui_type("te_pa_ca_page_rb_posture"), "")
+                .replace(gui_type("te_pa_ca_page_rb_actions"), "").replace(directive, "").replace(crim, "")
+                .replace(state_row, ""))
         clicks = re.findall(r'onclick = "\[(.*?)\]"', rest)
         self.assertTrue(clicks)
         for click in clicks:

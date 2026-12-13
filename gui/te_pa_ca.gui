@@ -726,17 +726,10 @@ types te_pa_ca_types
 		}
 	}
 
-	### A container actor's page (its row container the datacontext), as
-	### te_pa_ma_page is a movement actor's, column for column: three columns
-	### of 480, 30 between. The first: who it is, its posture and Grievance,
-	### its currencies. The second, empty in Phase 1, takes a type's petition,
-	### requests and the state's actions (Phase 2 and 3), as the others'
-	### pages hold theirs there. The third: its recent ledger lines (no grants
-	### card: the row holds no grant's field, the header's NO GRANTS). The second and
-	### third start level with its posture's line (margin_top 54, as the
-	### others': its header's name cell 44, its spacing 4, the rule 2 and the
-	### spacing 4 again). Every figure is the row's copy (te_pa_ca_row_copy);
-	### every hover reads the row or a ledger line.
+	### A container actor's page in three columns (the owner's polish brief of 2026-12-12 for a Regional Bloc): the
+	### header and the posture, Currencies, Holdings and What It Does to Us; then Defiance and the Capital and the
+	### directive, Leverage and aim, Public Money, Politics, What Holds It Together and its States; then Privileges and
+	### Liabilities and Recent. A Criminal Network keeps its own sections in the first two.
 	type te_pa_ca_page = flowcontainer {
 		direction = horizontal
 		ignoreinvisible = yes
@@ -749,23 +742,14 @@ types te_pa_ca_types
 			minimumsize = { 480 -1 }
 
 			te_pa_ca_page_header = {}
+			te_pa_ca_page_rb_posture = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 			te_pa_ca_page_currencies = {}
-			te_pa_ca_page_rb_fx = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}
-			te_pa_ca_page_rb_money = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}
-			te_pa_ca_page_rb_lev = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}
 			te_pa_ca_page_rb_holdings = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
-			te_pa_ca_page_rb_actions = {
-				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
-			}
-			te_pa_ca_page_rb_directive = {
+			te_pa_ca_page_rb_fx = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
 			te_pa_ca_page_crim_why = {
@@ -788,6 +772,18 @@ types te_pa_ca_types
 			margin_top = 54
 			minimumsize = { 480 -1 }
 
+			te_pa_ca_page_rb_actions = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_rb_directive = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_rb_lev = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
+			te_pa_ca_page_rb_money = {
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			}
 			te_pa_ca_page_rb_politics = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 			}
@@ -1019,11 +1015,19 @@ types te_pa_ca_types
 			tooltip = "te_pa_ca_rb_traits_tt"
 			text = "te_pa_ca_rb_traits"
 		}
+		### A bloc of one state has no pull or hold to show (both read 0): "Single-state bloc" instead.
 		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_states_n'), '(CFixedPoint)1' ) )]"
+			tooltip = "te_pa_ca_rb_single_tt"
+			text = "te_pa_ca_rb_single"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_states_n'), '(CFixedPoint)1' )]"
 			tooltip = "te_pa_ca_rb_pull_tt"
 			text = "te_pa_ca_rb_pull"
 		}
 		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_states_n'), '(CFixedPoint)1' )]"
 			tooltip = "te_pa_ca_rb_hold_most_tt"
 			text = "te_pa_ca_rb_hold_most"
 		}
@@ -1318,36 +1322,171 @@ types te_pa_ca_types
 		}
 	}
 
-	### A Regional Bloc's states (its row the datacontext), heaviest first, as the bloc's last
-	### refresh stored them (te_pa_r_rb_states, te_rb_ca_row_copy): each state's name, an
-	### asterisk on an unincorporated one (it counts at half weight), the anchor's line marked.
-	### A click opens the state.
+	### A Regional Bloc's states as a table (its row the datacontext; the polish brief of 2026-12-12, after the
+	### Demographics States table): heaviest first (te_pa_r_rb_states), the anchor marked, a row each that opens the
+	### state, highlights it on the map and has its menu on a right click. Fixed cells, 4 + 176 + 60 + 100 + 60 + 60 and
+	### four 4 px gaps = 476 inside the 480 row: its share of the bloc's weight (te_rb_w_pct, te_rb_means), what it
+	### pays the capital (its taxes less the government's spending there, a week, read live), its pull to the bloc
+	### (te_rb_pull, the assignment's score) and its turmoil (te_rb_turm, stored each month by te_rb_ca_row_copy).
+	### The section folds (te_pa_ca_rb_states_closed); the money note it replaces is gone.
 	type te_pa_ca_page_rb_states = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
 
 		te_pa_heading = {
+			blockoverride "heading_toggle" {
+				te_pa_expand_toggle = {
+					onclick = "[GetVariableSystem.Toggle('te_pa_ca_rb_states_closed')]"
+					tooltip = "te_pa_roster_fold_tt"
+					blockoverride "toggle_closed" {
+						visible = "[GetVariableSystem.Exists('te_pa_ca_rb_states_closed')]"
+					}
+					blockoverride "toggle_open" {
+						visible = "[Not( GetVariableSystem.Exists('te_pa_ca_rb_states_closed') )]"
+					}
+				}
+			}
 			blockoverride "heading_text" {
 				text = "te_pa_ca_rb_states_head"
 			}
 		}
 		flowcontainer = {
-			datamodel = "[ScriptContainer.MakeScope.GetList('te_pa_r_rb_states')]"
+			visible = "[Not( GetVariableSystem.Exists('te_pa_ca_rb_states_closed') )]"
 			direction = vertical
 			ignoreinvisible = yes
+			spacing = 2
 
-			item = {
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+				margin_left = 4
+
 				textbox = {
-					datacontext = "[Scope.GetState]"
 					autoresize = yes
-					minimumsize = { 480 -1 }
-					maximumsize = { 480 -1 }
+					minimumsize = { 176 -1 }
+					maximumsize = { 176 -1 }
 					align = left|nobaseline
 					using = te_pa_fontsize_row
-					tooltip = "te_pa_ca_rb_state_tt"
-					text = "te_pa_ca_rb_state_line"
+					tooltip = "te_pa_ca_rb_st_h_state_tt"
+					text = "te_pa_ca_rb_st_h_state"
 				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 60 -1 }
+					maximumsize = { 60 -1 }
+					align = right|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ca_rb_st_h_weight_tt"
+					text = "te_pa_ca_rb_st_h_weight"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 100 -1 }
+					maximumsize = { 100 -1 }
+					align = right|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ca_rb_st_h_net_tt"
+					text = "te_pa_ca_rb_st_h_net"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 60 -1 }
+					maximumsize = { 60 -1 }
+					align = right|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ca_rb_st_h_pull_tt"
+					text = "te_pa_ca_rb_st_h_pull"
+				}
+				textbox = {
+					autoresize = yes
+					minimumsize = { 60 -1 }
+					maximumsize = { 60 -1 }
+					align = right|nobaseline
+					using = te_pa_fontsize_row
+					tooltip = "te_pa_ca_rb_st_h_turm_tt"
+					text = "te_pa_ca_rb_st_h_turm"
+				}
+			}
+			flowcontainer = {
+				datamodel = "[ScriptContainer.MakeScope.GetList('te_pa_r_rb_states')]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				item = {
+					te_pa_ca_rb_state_row = {
+						datacontext = "[Scope.GetState]"
+					}
+				}
+			}
+		}
+	}
+
+	### One state of a bloc's States table (datacontext State), as te_demog_state_row: a button that opens the state,
+	### highlights it on the map and opens its menu on a right click; hidden once the engine has destroyed it.
+	type te_pa_ca_rb_state_row = button {
+		using = default_button
+		size = { 480 26 }
+		visible = "[State.IsValid]"
+		tooltip = "te_pa_ca_rb_state_tt"
+		onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
+		onrightclick = "[RightClickMenuManager.ShowForState(State.AccessSelf)]"
+		onmousehierarchyenter = "[AccessHighlightManager.HighlightState(State.Self)]"
+		onmousehierarchyleave = "[AccessHighlightManager.RemoveHighlight]"
+
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 4
+			position = { 4 0 }
+			parentanchor = vcenter
+
+			textbox = {
+				autoresize = yes
+				minimumsize = { 176 -1 }
+				maximumsize = { 176 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				fontsize_min = 12
+				elide = right
+				text = "te_pa_ca_rb_state_line"
+			}
+			textbox = {
+				autoresize = yes
+				minimumsize = { 60 -1 }
+				maximumsize = { 60 -1 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				text = "[State.MakeScope.Var('te_rb_w_pct').GetValue|%0]"
+			}
+			textbox = {
+				autoresize = yes
+				minimumsize = { 100 -1 }
+				maximumsize = { 100 -1 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_ca_rb_st_net"
+			}
+			textbox = {
+				autoresize = yes
+				minimumsize = { 60 -1 }
+				maximumsize = { 60 -1 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				text = "[State.MakeScope.Var('te_rb_pull').GetValue|1]"
+			}
+			textbox = {
+				autoresize = yes
+				minimumsize = { 60 -1 }
+				maximumsize = { 60 -1 }
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#v"
+				text = "[State.MakeScope.Var('te_rb_turm').GetValue|%0]"
 			}
 		}
 	}
@@ -1443,9 +1582,6 @@ types te_pa_ca_types
 		te_pa_line = {
 			tooltip = "te_pa_ca_rb_pm_b_tt"
 			text = "te_pa_ca_rb_pm_b"
-		}
-		te_pa_note = {
-			text = "te_pa_ca_rb_pm_note"
 		}
 	}
 
@@ -1549,58 +1685,20 @@ types te_pa_ca_types
 		}
 	}
 
-	### A Regional Bloc's verbs and the state's answers (its row the datacontext; slice c2): its
-	### Non-Compliance, fiscal compact and Interstate Compact while they hold, then, for the
-	### player's own country, the posture (Favor, Tolerate, Restrain: 3 x 156 + 2 x 6 = 480)
-	### and the three actions (te_rb_sguis.txt): Audit Regional Accounts, Negotiate a Fiscal
-	### Compact, Federal Enforcement.
-	type te_pa_ca_page_rb_actions = flowcontainer {
+	### A Regional Bloc's posture (its row the datacontext; the polish brief of 2026-12-12 put it under the header): for
+	### the player's own country, Favor, Tolerate and Restrain (3 x 156 + 2 x 6 = 480; te_rb_sguis.txt).
+	type te_pa_ca_page_rb_posture = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
-		spacing = 4
 
-		te_pa_heading = {
-			blockoverride "heading_text" {
-				text = "te_pa_ca_rb_act_head"
-			}
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_ca_rb_mr_tt"
-			text = "te_pa_ca_rb_mr"
-		}
-		te_pa_line = {
-			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' ) )]"
-			tooltip = "te_pa_ca_rb_mr_risk_tt"
-			text = "te_pa_ca_rb_mr_risk"
-		}
-		te_pa_line = {
-			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left'), '(CFixedPoint)0' )]"
-			tooltip = "te_pa_ca_rb_fc_tt"
-			text = "te_pa_ca_rb_fc"
-		}
-		te_pa_line = {
-			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_fc_perm')]"
-			tooltip = "te_pa_ca_rb_fc_perm_tt"
-			text = "te_pa_ca_rb_fc_perm"
-		}
-		te_pa_line = {
-			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_cmp')]"
-			tooltip = "te_pa_ca_rb_cmp_tt"
-			text = "te_pa_ca_rb_cmp"
-		}
 		widget = {
 			using = te_own_country_only
-			size = { 480 64 }
+			size = { 480 28 }
 
 			flowcontainer = {
 				visible = "[Not( GetMetaPlayer.IsObserver )]"
-				direction = vertical
-				spacing = 8
-
-				flowcontainer = {
-					direction = horizontal
-					spacing = 6
+				direction = horizontal
+				spacing = 6
 
 				button = {
 					using = default_button_action
@@ -1653,7 +1751,58 @@ types te_pa_ca_types
 						text = "te_pa_posture_restrained_btn"
 					}
 				}
-				}
+			}
+		}
+	}
+
+	### A Regional Bloc's verbs and the state's answers (its row the datacontext; slice c2): its
+	### Non-Compliance, fiscal compact and Interstate Compact while they hold, then, for the
+	### player's own country, the three actions (te_rb_sguis.txt): Audit Regional Accounts, Negotiate a Fiscal
+	### Compact, Federal Enforcement.
+	type te_pa_ca_page_rb_actions = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_pa_heading = {
+			blockoverride "heading_text" {
+				text = "te_pa_ca_rb_act_head"
+			}
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_mr_tt"
+			text = "te_pa_ca_rb_mr"
+		}
+		te_pa_line = {
+			visible = "[Not( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_mr_left'), '(CFixedPoint)0' ) )]"
+			tooltip = "te_pa_ca_rb_mr_risk_tt"
+			text = "te_pa_ca_rb_mr_risk"
+		}
+		te_pa_line = {
+			visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left'), '(CFixedPoint)0' )]"
+			tooltip = "te_pa_ca_rb_fc_tt"
+			text = "te_pa_ca_rb_fc"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_fc_perm')]"
+			tooltip = "te_pa_ca_rb_fc_perm_tt"
+			text = "te_pa_ca_rb_fc_perm"
+		}
+		te_pa_line = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_rb_cmp')]"
+			tooltip = "te_pa_ca_rb_cmp_tt"
+			text = "te_pa_ca_rb_cmp"
+		}
+		widget = {
+			using = te_own_country_only
+			size = { 480 28 }
+
+			flowcontainer = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				direction = vertical
+				spacing = 8
+
 				flowcontainer = {
 					direction = horizontal
 					spacing = 6
