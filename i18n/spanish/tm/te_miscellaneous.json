@@ -42199,6 +42199,14 @@
   "en": "#b Defining Traits#!\\nWhere the bloc's people differ most from the country's in the work they do: its farming, industry and towns, and its slaves where slavery is legal.",
   "es": "#b Rasgos distintivos#!\\nEn qué se diferencia la población del bloque de la del país por el trabajo que hace: su agricultura, su industria y sus ciudades, y sus esclavos donde la esclavitud es legal."
  },
+ "te_pa_ca_rb_under_floor": {
+  "en": "#R At risk of dissolving:#! #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! of the country's weight, under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!",
+  "es": "#R En riesgo de disolverse:#! #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! del peso del país, por debajo del #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!"
+ },
+ "te_pa_ca_rb_under_floor_tt": {
+  "en": "#b At Risk of Dissolving#!\\nThe bloc holds #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! of the country's weight across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. A bloc under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!, or with only one state, dissolves if it is still under at the next yearly redraw, and its states join their neighbors. A country's last bloc never dissolves this way.",
+  "es": "#b En riesgo de disolverse#!\\nEl bloque tiene el #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! del peso del país repartido en #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! estados. Un bloque por debajo del #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!, o con un solo estado, se disuelve si sigue por debajo en la próxima redistribución anual, y sus estados se unen a los vecinos. El último bloque de un país nunca se disuelve así."
+ },
  "te_pa_ca_rb_uninc_tt": {
   "en": "Unincorporated: it counts for half its weight and never anchors a bloc.",
   "es": "Sin incorporar: cuenta por la mitad de su peso y nunca es ancla de un bloque."
@@ -42256,8 +42264,8 @@
   "es": "Peso: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#!"
  },
  "te_pa_ca_rx_weight_tt": {
-  "en": "#b Weight#!\\nThe bloc's share of the country's weight, its people and its economy together: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. The blocs are listed by it.",
-  "es": "#b Peso#!\\nLa parte del peso del país que corresponde al bloque, su población y su economía juntas: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! repartido en #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! estados. Los bloques se ordenan según él."
+  "en": "#b Weight#!\\nThe bloc's share of the country's weight, its people and its economy together: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. The blocs are listed by it.\\n\\nA bloc dissolves if it is under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! at two yearly redraws in a row, and its states join their neighbors. A bloc with only one state counts as under. A new bloc forms only if it would hold #v [ScriptContainer.MakeScope.ScriptValue('te_rb_form_min')|%0]#! or more.",
+  "es": "#b Peso#!\\nLa parte del peso del país que corresponde al bloque, su población y su economía juntas: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! repartido en #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! estados. Los bloques se ordenan según él.\\n\\nUn bloque se disuelve si queda por debajo del #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! en dos redistribuciones anuales seguidas, y sus estados se unen a los vecinos. Un bloque con un solo estado cuenta como por debajo. Un bloque nuevo solo se forma si tendría el #v [ScriptContainer.MakeScope.ScriptValue('te_rb_form_min')|%0]#! o más."
  },
  "te_pa_ca_spending_tt": {
   "en": "#b Spending#!\\nWhat the actor spent from its Funds over the year to its last turn, by use.",

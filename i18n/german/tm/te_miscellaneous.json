@@ -42447,6 +42447,14 @@
   "en": "#b Defining Traits#!\\nWhere the bloc's people differ most from the country's in the work they do: its farming, industry and towns, and its slaves where slavery is legal.",
   "de": "#b Prägende Merkmale#!\\nWorin sich die Bevölkerung des Blocks in ihrer Arbeit am stärksten von der des Landes unterscheidet: Landwirtschaft, Industrie und Städte sowie Sklaven, wo Sklaverei erlaubt ist."
  },
+ "te_pa_ca_rb_under_floor": {
+  "en": "#R At risk of dissolving:#! #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! of the country's weight, under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!",
+  "de": "#R Droht sich aufzulösen:#! #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! des Gewichts des Landes, unter #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!"
+ },
+ "te_pa_ca_rb_under_floor_tt": {
+  "en": "#b At Risk of Dissolving#!\\nThe bloc holds #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! of the country's weight across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. A bloc under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!, or with only one state, dissolves if it is still under at the next yearly redraw, and its states join their neighbors. A country's last bloc never dissolves this way.",
+  "de": "#b Droht sich aufzulösen#!\\nDer Block hält #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! des Gewichts des Landes über #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! Staaten. Ein Block unter #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! oder mit nur einem Staat löst sich auf, wenn er bei der nächsten jährlichen Neuordnung noch darunter liegt, und seine Staaten schließen sich ihren Nachbarn an. Der letzte Block eines Landes löst sich so nie auf."
+ },
  "te_pa_ca_rb_uninc_tt": {
   "en": "Unincorporated: it counts for half its weight and never anchors a bloc.",
   "de": "Nicht eingegliedert: Er zählt mit halbem Gewicht und ist nie Ankerstaat eines Blocks."
@@ -42504,8 +42512,8 @@
   "de": "Gewicht: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#!"
  },
  "te_pa_ca_rx_weight_tt": {
-  "en": "#b Weight#!\\nThe bloc's share of the country's weight, its people and its economy together: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. The blocs are listed by it.",
-  "de": "#b Gewicht#!\\nDer Anteil des Blocks am Gewicht des Landes, an Bevölkerung und Wirtschaft zusammen: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! über #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! Staaten. Die Blöcke sind danach geordnet."
+  "en": "#b Weight#!\\nThe bloc's share of the country's weight, its people and its economy together: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. The blocs are listed by it.\\n\\nA bloc dissolves if it is under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! at two yearly redraws in a row, and its states join their neighbors. A bloc with only one state counts as under. A new bloc forms only if it would hold #v [ScriptContainer.MakeScope.ScriptValue('te_rb_form_min')|%0]#! or more.",
+  "de": "#b Gewicht#!\\nDer Anteil des Blocks am Gewicht des Landes, an Bevölkerung und Wirtschaft zusammen: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! über #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! Staaten. Die Blöcke sind danach geordnet.\\n\\nEin Block löst sich auf, wenn er bei zwei jährlichen Neuordnungen hintereinander unter #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! liegt, und seine Staaten schließen sich ihren Nachbarn an. Ein Block mit nur einem Staat gilt als darunter. Ein neuer Block entsteht nur, wenn er mindestens #v [ScriptContainer.MakeScope.ScriptValue('te_rb_form_min')|%0]#! halten würde."
  },
  "te_pa_ca_spending_tt": {
   "en": "#b Spending#!\\nWhat the actor spent from its Funds over the year to its last turn, by use.",
