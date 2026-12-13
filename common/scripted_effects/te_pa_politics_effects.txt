@@ -1892,7 +1892,7 @@ te_pa_press_end = {
 
 # Company scope. Its owner's secret move is exposed after its press denied it (§ 8.5): the press is discredited
 # (verb 47), and ends at 0. Called from each exposure's costs, after the Standing it halved is paid.
-te_pa_press_discredit = {
+te_pa_do_discredit_press = {
 	if = {
 		limit = { te_pa_v_press > 0 }
 		# Issue #2160: a press discredited wages no press war for a year (te_pa_rivals_triggers.txt).
@@ -1973,7 +1973,7 @@ te_pa_expose_cm = {
 	te_pa_gen_cms_take = yes
 	# The third pass's laws track: and what it bought for or against each movement, off that movement's total.
 	te_pa_gen_cmv_take = yes
-	te_pa_press_discredit = yes
+	te_pa_do_discredit_press = yes
 	te_pa_taint_found = yes
 	te_pa_drop = { VAR = te_pa_cm_secret }
 	scope:te_pa_home = { te_pa_pol_refresh = yes }

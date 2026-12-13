@@ -135,7 +135,7 @@ te_rb_refresh = {
 	te_rb_div_store = yes
 	te_rb_each = { DO = te_rb_repin }
 	te_rb_each = { DO = te_rb_means }
-	te_rb_each = { DO = te_rb_floor }
+	te_rb_each = { DO = te_rb_floor_one }
 	te_rb_cap_trim = yes
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_anchor_rings }
@@ -449,7 +449,7 @@ te_rb_means = {
 
 # Country scope: bloc N under the floor (te_rb_floor of the country's weight, or one state) counts the refresh; at
 # te_rb_floor_checks running it dissolves into its neighbors (724), unless it is the country's last.
-te_rb_floor = {
+te_rb_floor_one = {
 	var:te_rb_b$N$ = {
 		if = {
 			limit = {

@@ -38,7 +38,7 @@ te_pa_rv_cost_floor = 1000
 # A first guess (the design): one attack a year a firm, whatever the kind.
 te_pa_rv_again_months = 12
 # A first guess (mine): a press discredited within this many months wages no war of words (te_pa_press_disc_month,
-# stamped by te_pa_press_discredit).
+# stamped by te_pa_do_discredit_press).
 te_pa_rv_disc_months = 12
 # First guesses (the design): Stir Up Its Town exposed, the attacker loses these Connections (with the exposure's own
 # costs, te_pa_exposure_costs: 15 Standing, halved by its press), and its target gains these (the state's sympathy).

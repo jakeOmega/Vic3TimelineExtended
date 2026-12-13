@@ -820,7 +820,7 @@ te_pa_expose_reg = {
 # Standing (halved by its press, § 8.5), the foundation's taint, and its press discredited (Task 5a).
 te_pa_exposure_costs = {
 	te_pa_stand_set = { TO = te_pa_stand_after_exposure }
-	te_pa_press_discredit = yes
+	te_pa_do_discredit_press = yes
 	te_pa_taint_found = yes
 }
 

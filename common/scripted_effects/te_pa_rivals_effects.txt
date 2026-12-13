@@ -13,7 +13,7 @@
 #   te_pa_rv_<h>_in_acc/_y, te_pa_rv_<h>_fade_acc/_y   the year's pressure taken and faded, moved at its turn
 #   te_pa_rv_<h>_cut_shown, _p_shown, _by_shown   the row's copies as the state knows them (te_pa_rv_row_prep)
 # On the attacker: te_pa_rv_again (the month it may attack again: one attack a year whatever the kind).
-# On a press's firm: te_pa_press_disc_month (the month its press was last discredited, te_pa_press_discredit).
+# On a press's firm: te_pa_press_disc_month (the month its press was last discredited, te_pa_do_discredit_press).
 # The Watch line's te_pa_watch_rv (1 while a pressed holding nears its ceiling) and te_pa_watch_rv_h, _gap.
 #
 # Ledger verbs (the rivals' 230-244), each a predicate after the firm's name, in its home's ledger:

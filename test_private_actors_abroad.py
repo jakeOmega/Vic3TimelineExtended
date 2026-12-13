@@ -361,7 +361,7 @@ class TiesTest(unittest.TestCase):
         trigger = block(text("common/scripted_triggers/te_pa_relief_triggers.txt"), "te_pa_retrench_has_concession")
         self.assertNotIn("always = no", trigger)
         self.assertIn("te_pa_v_cn_paid_n > 0", trigger)
-        effect = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_retrench_concession")
+        effect = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_retrench_cut_concession")
         self.assertIn("te_pa_cn_cut_weakest = yes", effect)
         upkeep = block(text(VALUES), "te_pa_cn_upkeep_value")
         self.assertIn("te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession }", upkeep)

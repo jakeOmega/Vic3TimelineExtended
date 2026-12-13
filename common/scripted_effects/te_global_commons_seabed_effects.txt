@@ -910,7 +910,7 @@ te_seabed_yearly_pass = {
 			}
 		}
 		set_global_variable = { name = te_seabed_relations_year value = te_history_current_year }
-		te_seabed_unilateral_relations = yes
+		te_seabed_apply_unilateral_relations = yes
 	}
 	# 10. The world's figures for the panels and the next year's cap check.
 	te_seabed_world_totals = { B = pacific }
@@ -3250,7 +3250,7 @@ te_seabed_refresh_policy_cost = {
 # No scope. Unilateral claimants sharing a home basin lose relations, half
 # from each side of the pair (§ 2.5: an assertive claim). Under the Regulated
 # regime the UN hook adds a party's defection costs on top.
-te_seabed_unilateral_relations = {
+te_seabed_apply_unilateral_relations = {
 	every_country = {
 		limit = {
 			has_variable = te_seabed_shared
