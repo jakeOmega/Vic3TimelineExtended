@@ -1035,8 +1035,10 @@ ICONS: dict[str, dict[str, dict]] = {
         # Round 1's glass dome cut out as a birdcage on all four seeds: the air runs out of a tank instead.
         "covert_sabotage_colony_action": {"subject": "a black-gloved hand turning a big red valve wheel on top of a tall dented silver oxygen tank standing on a round grey moon rock", "seed": 2},
         "covert_survey_defences_action": {"subject": "a small brass spy camera on a tripod aimed at a squat grey domed fortress with two gun turrets, standing on a round grey moon rock", "seed": 1},
-        "covert_fund_org_action": {"subject": "a plain brown envelope stuffed with banknotes passed between two gloved hands, a small red protest banner behind", "seed": 1},
-        "covert_undermine_org_action": {"subject": "a black-gloved hand cutting the strings of a small red protest banner with silver scissors, a few coins spilling from a torn purse below", "seed": 1},
+        # Fund and Undermine a Foreign Organization: their DDS were byte copies of Financial Subversion's and
+        # Destabilization's under an accepted seed (#2590); git rm the four copies before write.
+        "covert_fund_org_action": {"subject": "a plain brown envelope stuffed with banknotes passed between two gloved hands, a small red protest banner behind", "seed": None},
+        "covert_undermine_org_action": {"subject": "a black-gloved hand cutting the strings of a small red protest banner with silver scissors, a few coins spilling from a torn purse below", "seed": None},
         # Not a covert operation: no glove. FLUX will not break things, so the strike is a burst.
         "te_asat_strike_action": {"subject": "a slim grey interceptor missile on a bright orange flame trail striking a small gold-foil satellite with blue solar panel wings, a burst of orange fire and flying metal shards where they meet", "seed": 3},
         # Global Commons, on vanilla's Raise Payments until now.
@@ -1399,6 +1401,12 @@ ICONS: dict[str, dict[str, dict]] = {
         # Demographics (#894), on Emergency Relief's icon until now.
         # Round 1's bags read as luggage: nothing said medicine.
         "decree_medical_outreach": {"subject": "a black leather doctor's bag with a silver stethoscope draped over it and a big red map pin stuck upright into its top", "seed": 2},
+        # Regional Blocs' four directives (te_rb_decrees.txt), on other decrees' icons until painted
+        # (owner, 2026-12-12).
+        "decree_te_rb_patronage": {"subject": "a rolled parchment map of a province tied with a gold ribbon, a small gilded key threaded on the ribbon", "seed": None},
+        "decree_te_rb_development": {"subject": "a builder's steel trowel standing upright in a small neat stack of red bricks, a plain blue rolled blueprint lying beside them", "seed": None},
+        "decree_te_rb_commissioner": {"subject": "a closed black leather official's briefcase with brass clasps, a brass seal stamp standing beside it", "seed": None},
+        "decree_te_rb_garrison": {"subject": "a soldier's plain steel helmet resting on top of a small wall of stacked sandbags", "seed": None},
     },
     # The four mod-added laws still on another law's icon.
     "law": {
@@ -2739,6 +2747,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_polyisoprene_rubber": {"subject": "a thick coil of rubber hose beside a squat chemical flask", "seed": 3},
         "pm_styrene_butadiene_rubber": {"subject": "a stack of three thick rubber tires beside a tall chemical flask", "seed": 1},
         "pm_ammonium_nitrate_explosives": {"subject": "a tied sack of fertilizer granules beside a big spiky starburst explosion shape", "seed": 1},
+        "pm_plastic_explosives": {"subject": "a block of pale putty-like plastic explosive wrapped in olive film, with a detonator stuck in its top", "seed": None},
+        "pm_emulsion_explosives": {"subject": "a thick hose pumping glossy pink emulsion explosive into a drilled hole in a grey rock face", "seed": None},
         "pm_catalytic_cracking": {"subject": "a tall refinery cracking tower joined by thick pipes to a round reactor sphere on legs", "seed": 2},
         "pm_centralized_traffic_control": {"subject": "a railway signal post with three big round lamps beside a short stretch of track", "seed": 1},
         "pm_electrified_rotary_drilling_rigs": {"subject": "a tall lattice oil derrick with a boxy electric motor and a thick cable at its foot", "seed": 2},
