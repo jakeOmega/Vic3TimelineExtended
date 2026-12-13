@@ -97,6 +97,9 @@ te_rb_seed_min_ring = 2
 # a seed (or a challenger) must weigh at least this share of its country: the 1836 Russian Dobrudja, 0.02%, seeded a bloc that held nothing but itself and Sakhalin (owner, 2026-12-11)
 te_rb_seed_min_share = 0.01
 
+# a bloc seeded this refresh forms only if its first assignment gives it this share of its country's weight; else it ends unannounced and its seat waits seed_wait (owner, 2026-12-13: above the floor, so a new bloc never forms straight into dissolving)
+te_rb_form_min = 0.05
+
 # a member at this times the anchor's weight challenges it
 te_rb_anchor_ratio = 1.25
 
@@ -181,8 +184,8 @@ te_rb_coop_giveback = 0.5
 # the share of an institution level's bureaucracy a fully cooperative bloc gives back
 te_rb_giveback_share = 0.15
 
-# a bloc under this share of its country's weight (or holding one state) is under the floor
-te_rb_floor = 0.06
+# a bloc under this share of its country's weight (or holding one state) is under the floor (6% until the owner's hysteresis of 2026-12-13: dissolve under 4%, form only at 5%, form_min)
+te_rb_floor = 0.04
 
 # refreshes running under the floor before a bloc dissolves
 te_rb_floor_checks = 2
