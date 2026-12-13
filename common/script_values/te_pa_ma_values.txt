@@ -147,7 +147,7 @@ te_pa_ma_tab_n = {
 	}
 }
 
-# The overview's movement line (te_pa_ov_ma_line; the owner's brief of 2026-12-12: one overview for every kind of
+# The overview's Organizations box (te_pa_ov_org_*, a line until the final polish of 2026-12-13; the owner's brief of 2026-12-12: one overview for every kind of
 # actor). It reads the rows' copies (te_pa_r_stage, te_pa_r_mil, as the rows under Movements print them), so the line
 # never disagrees with its rows. Named te_pa_ov_*, so the firm-side overview calls no movement actor's own definition
 # (test_pa_actor_reach.py). An organization's row has te_pa_r_stage; a bare movement's has none.

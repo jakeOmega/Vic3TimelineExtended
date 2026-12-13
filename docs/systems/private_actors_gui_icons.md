@@ -34,6 +34,8 @@ The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` blo
 | Market Power | `ov_largest` | one tall brick office tower over two low grey buildings | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` |
 | Common Goal | `ov_goal` | an archery target of tan straw, one arrow in its red center | `gfx/interface/icons/generic_icons/mandate.dds` |
 
+Since the final polish of 2026-12-13 the four boxes are one an actor type: Firms (`ov_firms`, with Prospering and Failing), Firm Power & Goal (`ov_largest`), Organizations (`ohold_org`, a placeholder) and Regional Blocs (`pv_seat`, a placeholder). `ov_condition` and `ov_goal` are drawn nowhere now; the art pass can reuse or drop them, and should give the last two boxes icons of their own.
+
 ## A firm's holdings: chips, cards and the state card
 
 One icon a holding, drawn in three places: its chip on the roster's row (`te_pa_holding_chips`, 16 px, in two rows), its
