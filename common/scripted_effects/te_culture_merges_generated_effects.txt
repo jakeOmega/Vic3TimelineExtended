@@ -6413,10 +6413,10 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_german ?= 2 }
-		te_cm_release_part = { MERGE = german CULTURE = north_german INDEX = 1 }
-		te_cm_release_part = { MERGE = german CULTURE = south_german INDEX = 1 }
-		te_cm_release_part = { MERGE = german CULTURE = alemannic INDEX = 1 }
-		te_cm_release_part = { MERGE = german CULTURE = east_german INDEX = 1 }
+		te_cm_release_part = { MERGE = german CULTURE = north_german INDEX = 1 PART = german_north_german }
+		te_cm_release_part = { MERGE = german CULTURE = south_german INDEX = 1 PART = german_south_german }
+		te_cm_release_part = { MERGE = german CULTURE = alemannic INDEX = 1 PART = german_alemannic }
+		te_cm_release_part = { MERGE = german CULTURE = east_german INDEX = 1 PART = german_east_german }
 	}
 	if = {
 		limit = {
@@ -6446,9 +6446,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_italian ?= 2 }
-		te_cm_release_part = { MERGE = italian CULTURE = north_italian INDEX = 2 }
-		te_cm_release_part = { MERGE = italian CULTURE = south_italian INDEX = 2 }
-		te_cm_release_part = { MERGE = italian CULTURE = corsican INDEX = 2 }
+		te_cm_release_part = { MERGE = italian CULTURE = north_italian INDEX = 2 PART = italian_north_italian }
+		te_cm_release_part = { MERGE = italian CULTURE = south_italian INDEX = 2 PART = italian_south_italian }
+		te_cm_release_part = { MERGE = italian CULTURE = corsican INDEX = 2 PART = italian_corsican }
 	}
 	if = {
 		limit = {
@@ -6478,10 +6478,10 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_scandinavian ?= 2 }
-		te_cm_release_part = { MERGE = scandinavian CULTURE = swedish INDEX = 3 }
-		te_cm_release_part = { MERGE = scandinavian CULTURE = danish INDEX = 3 }
-		te_cm_release_part = { MERGE = scandinavian CULTURE = norwegian INDEX = 3 }
-		te_cm_release_part = { MERGE = scandinavian CULTURE = icelandic INDEX = 3 }
+		te_cm_release_part = { MERGE = scandinavian CULTURE = swedish INDEX = 3 PART = scandinavian_swedish }
+		te_cm_release_part = { MERGE = scandinavian CULTURE = danish INDEX = 3 PART = scandinavian_danish }
+		te_cm_release_part = { MERGE = scandinavian CULTURE = norwegian INDEX = 3 PART = scandinavian_norwegian }
+		te_cm_release_part = { MERGE = scandinavian CULTURE = icelandic INDEX = 3 PART = scandinavian_icelandic }
 	}
 	if = {
 		limit = {
@@ -6511,9 +6511,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_east_slavic ?= 2 }
-		te_cm_release_part = { MERGE = east_slavic CULTURE = russian INDEX = 4 }
-		te_cm_release_part = { MERGE = east_slavic CULTURE = ukrainian INDEX = 4 }
-		te_cm_release_part = { MERGE = east_slavic CULTURE = byelorussian INDEX = 4 }
+		te_cm_release_part = { MERGE = east_slavic CULTURE = russian INDEX = 4 PART = east_slavic_russian }
+		te_cm_release_part = { MERGE = east_slavic CULTURE = ukrainian INDEX = 4 PART = east_slavic_ukrainian }
+		te_cm_release_part = { MERGE = east_slavic CULTURE = byelorussian INDEX = 4 PART = east_slavic_byelorussian }
 	}
 	if = {
 		limit = {
@@ -6543,11 +6543,11 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_yugoslav ?= 2 }
-		te_cm_release_part = { MERGE = yugoslav CULTURE = serb INDEX = 5 }
-		te_cm_release_part = { MERGE = yugoslav CULTURE = croat INDEX = 5 }
-		te_cm_release_part = { MERGE = yugoslav CULTURE = bosniak INDEX = 5 }
-		te_cm_release_part = { MERGE = yugoslav CULTURE = slovene INDEX = 5 }
-		te_cm_release_part = { MERGE = yugoslav CULTURE = bulgarian INDEX = 5 }
+		te_cm_release_part = { MERGE = yugoslav CULTURE = serb INDEX = 5 PART = yugoslav_serb }
+		te_cm_release_part = { MERGE = yugoslav CULTURE = croat INDEX = 5 PART = yugoslav_croat }
+		te_cm_release_part = { MERGE = yugoslav CULTURE = bosniak INDEX = 5 PART = yugoslav_bosniak }
+		te_cm_release_part = { MERGE = yugoslav CULTURE = slovene INDEX = 5 PART = yugoslav_slovene }
+		te_cm_release_part = { MERGE = yugoslav CULTURE = bulgarian INDEX = 5 PART = yugoslav_bulgarian }
 	}
 	if = {
 		limit = {
@@ -6577,9 +6577,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_czechoslovak ?= 2 }
-		te_cm_release_part = { MERGE = czechoslovak CULTURE = czech INDEX = 6 }
-		te_cm_release_part = { MERGE = czechoslovak CULTURE = slovak INDEX = 6 }
-		te_cm_release_part = { MERGE = czechoslovak CULTURE = sorb INDEX = 6 }
+		te_cm_release_part = { MERGE = czechoslovak CULTURE = czech INDEX = 6 PART = czechoslovak_czech }
+		te_cm_release_part = { MERGE = czechoslovak CULTURE = slovak INDEX = 6 PART = czechoslovak_slovak }
+		te_cm_release_part = { MERGE = czechoslovak CULTURE = sorb INDEX = 6 PART = czechoslovak_sorb }
 	}
 	if = {
 		limit = {
@@ -6609,7 +6609,7 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_hungarian ?= 2 }
-		te_cm_release_part = { MERGE = hungarian CULTURE = szekely INDEX = 7 }
+		te_cm_release_part = { MERGE = hungarian CULTURE = szekely INDEX = 7 PART = hungarian_szekely }
 	}
 	if = {
 		limit = {
@@ -6639,7 +6639,7 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_dutch ?= 2 }
-		te_cm_release_part = { MERGE = dutch CULTURE = flemish INDEX = 8 }
+		te_cm_release_part = { MERGE = dutch CULTURE = flemish INDEX = 8 PART = dutch_flemish }
 	}
 	if = {
 		limit = {
@@ -6669,7 +6669,7 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_finnish ?= 2 }
-		te_cm_release_part = { MERGE = finnish CULTURE = karelian INDEX = 9 }
+		te_cm_release_part = { MERGE = finnish CULTURE = karelian INDEX = 9 PART = finnish_karelian }
 	}
 	if = {
 		limit = {
@@ -6699,9 +6699,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_french ?= 2 }
-		te_cm_release_part = { MERGE = french CULTURE = occitan INDEX = 10 }
-		te_cm_release_part = { MERGE = french CULTURE = wallonian INDEX = 10 }
-		te_cm_release_part = { MERGE = french CULTURE = catalan INDEX = 10 }
+		te_cm_release_part = { MERGE = french CULTURE = occitan INDEX = 10 PART = french_occitan }
+		te_cm_release_part = { MERGE = french CULTURE = wallonian INDEX = 10 PART = french_wallonian }
+		te_cm_release_part = { MERGE = french CULTURE = catalan INDEX = 10 PART = french_catalan }
 	}
 	if = {
 		limit = {
@@ -6731,7 +6731,7 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_british ?= 2 }
-		te_cm_release_part = { MERGE = british CULTURE = scottish INDEX = 11 }
+		te_cm_release_part = { MERGE = british CULTURE = scottish INDEX = 11 PART = british_scottish }
 	}
 	if = {
 		limit = {
@@ -6761,9 +6761,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_american ?= 2 }
-		te_cm_release_part = { MERGE = american CULTURE = yankee INDEX = 12 }
-		te_cm_release_part = { MERGE = american CULTURE = dixie INDEX = 12 }
-		te_cm_release_part = { MERGE = american CULTURE = afro_american INDEX = 12 }
+		te_cm_release_part = { MERGE = american CULTURE = yankee INDEX = 12 PART = american_yankee }
+		te_cm_release_part = { MERGE = american CULTURE = dixie INDEX = 12 PART = american_dixie }
+		te_cm_release_part = { MERGE = american CULTURE = afro_american INDEX = 12 PART = american_afro_american }
 	}
 	if = {
 		limit = {
@@ -6793,14 +6793,14 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_anglophone ?= 2 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = british INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = yankee INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = cm_american INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = anglo_canadian INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = australian INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = scottish INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = dixie INDEX = 13 }
-		te_cm_release_part = { MERGE = anglophone CULTURE = afro_american INDEX = 13 }
+		te_cm_release_part = { MERGE = anglophone CULTURE = british INDEX = 13 PART = anglophone_british }
+		te_cm_release_part = { MERGE = anglophone CULTURE = yankee INDEX = 13 PART = anglophone_yankee }
+		te_cm_release_part = { MERGE = anglophone CULTURE = cm_american INDEX = 13 PART = anglophone_cm_american }
+		te_cm_release_part = { MERGE = anglophone CULTURE = anglo_canadian INDEX = 13 PART = anglophone_anglo_canadian }
+		te_cm_release_part = { MERGE = anglophone CULTURE = australian INDEX = 13 PART = anglophone_australian }
+		te_cm_release_part = { MERGE = anglophone CULTURE = scottish INDEX = 13 PART = anglophone_scottish }
+		te_cm_release_part = { MERGE = anglophone CULTURE = dixie INDEX = 13 PART = anglophone_dixie }
+		te_cm_release_part = { MERGE = anglophone CULTURE = afro_american INDEX = 13 PART = anglophone_afro_american }
 	}
 	if = {
 		limit = {
@@ -6830,11 +6830,11 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_brazilian ?= 2 }
-		te_cm_release_part = { MERGE = brazilian CULTURE = nordestino INDEX = 14 }
-		te_cm_release_part = { MERGE = brazilian CULTURE = paulista INDEX = 14 }
-		te_cm_release_part = { MERGE = brazilian CULTURE = amazonic INDEX = 14 }
-		te_cm_release_part = { MERGE = brazilian CULTURE = sulista INDEX = 14 }
-		te_cm_release_part = { MERGE = brazilian CULTURE = afro_brazilian INDEX = 14 }
+		te_cm_release_part = { MERGE = brazilian CULTURE = nordestino INDEX = 14 PART = brazilian_nordestino }
+		te_cm_release_part = { MERGE = brazilian CULTURE = paulista INDEX = 14 PART = brazilian_paulista }
+		te_cm_release_part = { MERGE = brazilian CULTURE = amazonic INDEX = 14 PART = brazilian_amazonic }
+		te_cm_release_part = { MERGE = brazilian CULTURE = sulista INDEX = 14 PART = brazilian_sulista }
+		te_cm_release_part = { MERGE = brazilian CULTURE = afro_brazilian INDEX = 14 PART = brazilian_afro_brazilian }
 	}
 	if = {
 		limit = {
@@ -6864,10 +6864,10 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_platine ?= 2 }
-		te_cm_release_part = { MERGE = platine CULTURE = platinean INDEX = 15 }
-		te_cm_release_part = { MERGE = platine CULTURE = argentine INDEX = 15 }
-		te_cm_release_part = { MERGE = platine CULTURE = uruguayan INDEX = 15 }
-		te_cm_release_part = { MERGE = platine CULTURE = paraguayan INDEX = 15 }
+		te_cm_release_part = { MERGE = platine CULTURE = platinean INDEX = 15 PART = platine_platinean }
+		te_cm_release_part = { MERGE = platine CULTURE = argentine INDEX = 15 PART = platine_argentine }
+		te_cm_release_part = { MERGE = platine CULTURE = uruguayan INDEX = 15 PART = platine_uruguayan }
+		te_cm_release_part = { MERGE = platine CULTURE = paraguayan INDEX = 15 PART = platine_paraguayan }
 	}
 	if = {
 		limit = {
@@ -6897,10 +6897,10 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_andean ?= 2 }
-		te_cm_release_part = { MERGE = andean CULTURE = north_andean INDEX = 16 }
-		te_cm_release_part = { MERGE = andean CULTURE = south_andean INDEX = 16 }
-		te_cm_release_part = { MERGE = andean CULTURE = peruvian INDEX = 16 }
-		te_cm_release_part = { MERGE = andean CULTURE = bolivian INDEX = 16 }
+		te_cm_release_part = { MERGE = andean CULTURE = north_andean INDEX = 16 PART = andean_north_andean }
+		te_cm_release_part = { MERGE = andean CULTURE = south_andean INDEX = 16 PART = andean_south_andean }
+		te_cm_release_part = { MERGE = andean CULTURE = peruvian INDEX = 16 PART = andean_peruvian }
+		te_cm_release_part = { MERGE = andean CULTURE = bolivian INDEX = 16 PART = andean_bolivian }
 	}
 	if = {
 		limit = {
@@ -6930,9 +6930,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_gran_colombian ?= 2 }
-		te_cm_release_part = { MERGE = gran_colombian CULTURE = colombian INDEX = 17 }
-		te_cm_release_part = { MERGE = gran_colombian CULTURE = venezuelan INDEX = 17 }
-		te_cm_release_part = { MERGE = gran_colombian CULTURE = ecuadorian INDEX = 17 }
+		te_cm_release_part = { MERGE = gran_colombian CULTURE = colombian INDEX = 17 PART = gran_colombian_colombian }
+		te_cm_release_part = { MERGE = gran_colombian CULTURE = venezuelan INDEX = 17 PART = gran_colombian_venezuelan }
+		te_cm_release_part = { MERGE = gran_colombian CULTURE = ecuadorian INDEX = 17 PART = gran_colombian_ecuadorian }
 	}
 	if = {
 		limit = {
@@ -6962,9 +6962,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_chinese ?= 2 }
-		te_cm_release_part = { MERGE = chinese CULTURE = yue INDEX = 18 }
-		te_cm_release_part = { MERGE = chinese CULTURE = min INDEX = 18 }
-		te_cm_release_part = { MERGE = chinese CULTURE = hakka INDEX = 18 }
+		te_cm_release_part = { MERGE = chinese CULTURE = yue INDEX = 18 PART = chinese_yue }
+		te_cm_release_part = { MERGE = chinese CULTURE = min INDEX = 18 PART = chinese_min }
+		te_cm_release_part = { MERGE = chinese CULTURE = hakka INDEX = 18 PART = chinese_hakka }
 	}
 	if = {
 		limit = {
@@ -6994,7 +6994,7 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_japanese ?= 2 }
-		te_cm_release_part = { MERGE = japanese CULTURE = ryukyuan INDEX = 19 }
+		te_cm_release_part = { MERGE = japanese CULTURE = ryukyuan INDEX = 19 PART = japanese_ryukyuan }
 	}
 	if = {
 		limit = {
@@ -7024,14 +7024,14 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_arab ?= 2 }
-		te_cm_release_part = { MERGE = arab CULTURE = maghrebi INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = misri INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = mashriqi INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = bedouin INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = yemenite INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = sudanese INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = haratin INDEX = 20 }
-		te_cm_release_part = { MERGE = arab CULTURE = bidan INDEX = 20 }
+		te_cm_release_part = { MERGE = arab CULTURE = maghrebi INDEX = 20 PART = arab_maghrebi }
+		te_cm_release_part = { MERGE = arab CULTURE = misri INDEX = 20 PART = arab_misri }
+		te_cm_release_part = { MERGE = arab CULTURE = mashriqi INDEX = 20 PART = arab_mashriqi }
+		te_cm_release_part = { MERGE = arab CULTURE = bedouin INDEX = 20 PART = arab_bedouin }
+		te_cm_release_part = { MERGE = arab CULTURE = yemenite INDEX = 20 PART = arab_yemenite }
+		te_cm_release_part = { MERGE = arab CULTURE = sudanese INDEX = 20 PART = arab_sudanese }
+		te_cm_release_part = { MERGE = arab CULTURE = haratin INDEX = 20 PART = arab_haratin }
+		te_cm_release_part = { MERGE = arab CULTURE = bidan INDEX = 20 PART = arab_bidan }
 	}
 	if = {
 		limit = {
@@ -7061,11 +7061,11 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_persian ?= 2 }
-		te_cm_release_part = { MERGE = persian CULTURE = luri INDEX = 21 }
-		te_cm_release_part = { MERGE = persian CULTURE = tajik INDEX = 21 }
-		te_cm_release_part = { MERGE = persian CULTURE = hazara INDEX = 21 }
-		te_cm_release_part = { MERGE = persian CULTURE = mazanderani INDEX = 21 }
-		te_cm_release_part = { MERGE = persian CULTURE = baluchi INDEX = 21 }
+		te_cm_release_part = { MERGE = persian CULTURE = luri INDEX = 21 PART = persian_luri }
+		te_cm_release_part = { MERGE = persian CULTURE = tajik INDEX = 21 PART = persian_tajik }
+		te_cm_release_part = { MERGE = persian CULTURE = hazara INDEX = 21 PART = persian_hazara }
+		te_cm_release_part = { MERGE = persian CULTURE = mazanderani INDEX = 21 PART = persian_mazanderani }
+		te_cm_release_part = { MERGE = persian CULTURE = baluchi INDEX = 21 PART = persian_baluchi }
 	}
 	if = {
 		limit = {
@@ -7095,9 +7095,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_oghuz_turkic ?= 2 }
-		te_cm_release_part = { MERGE = oghuz_turkic CULTURE = turkish INDEX = 22 }
-		te_cm_release_part = { MERGE = oghuz_turkic CULTURE = azerbaijani INDEX = 22 }
-		te_cm_release_part = { MERGE = oghuz_turkic CULTURE = turkmen INDEX = 22 }
+		te_cm_release_part = { MERGE = oghuz_turkic CULTURE = turkish INDEX = 22 PART = oghuz_turkic_turkish }
+		te_cm_release_part = { MERGE = oghuz_turkic CULTURE = azerbaijani INDEX = 22 PART = oghuz_turkic_azerbaijani }
+		te_cm_release_part = { MERGE = oghuz_turkic CULTURE = turkmen INDEX = 22 PART = oghuz_turkic_turkmen }
 	}
 	if = {
 		limit = {
@@ -7127,10 +7127,10 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_hindustani ?= 2 }
-		te_cm_release_part = { MERGE = hindustani CULTURE = avadhi INDEX = 23 }
-		te_cm_release_part = { MERGE = hindustani CULTURE = bundeli INDEX = 23 }
-		te_cm_release_part = { MERGE = hindustani CULTURE = chhattisgarhi INDEX = 23 }
-		te_cm_release_part = { MERGE = hindustani CULTURE = bageli INDEX = 23 }
+		te_cm_release_part = { MERGE = hindustani CULTURE = avadhi INDEX = 23 PART = hindustani_avadhi }
+		te_cm_release_part = { MERGE = hindustani CULTURE = bundeli INDEX = 23 PART = hindustani_bundeli }
+		te_cm_release_part = { MERGE = hindustani CULTURE = chhattisgarhi INDEX = 23 PART = hindustani_chhattisgarhi }
+		te_cm_release_part = { MERGE = hindustani CULTURE = bageli INDEX = 23 PART = hindustani_bageli }
 	}
 	if = {
 		limit = {
@@ -7160,10 +7160,10 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_dravidian ?= 2 }
-		te_cm_release_part = { MERGE = dravidian CULTURE = tamil INDEX = 24 }
-		te_cm_release_part = { MERGE = dravidian CULTURE = kannada INDEX = 24 }
-		te_cm_release_part = { MERGE = dravidian CULTURE = malayalam INDEX = 24 }
-		te_cm_release_part = { MERGE = dravidian CULTURE = telegu INDEX = 24 }
+		te_cm_release_part = { MERGE = dravidian CULTURE = tamil INDEX = 24 PART = dravidian_tamil }
+		te_cm_release_part = { MERGE = dravidian CULTURE = kannada INDEX = 24 PART = dravidian_kannada }
+		te_cm_release_part = { MERGE = dravidian CULTURE = malayalam INDEX = 24 PART = dravidian_malayalam }
+		te_cm_release_part = { MERGE = dravidian CULTURE = telegu INDEX = 24 PART = dravidian_telegu }
 	}
 	if = {
 		limit = {
@@ -7193,11 +7193,11 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_indonesian ?= 2 }
-		te_cm_release_part = { MERGE = indonesian CULTURE = javan INDEX = 25 }
-		te_cm_release_part = { MERGE = indonesian CULTURE = malay INDEX = 25 }
-		te_cm_release_part = { MERGE = indonesian CULTURE = sumatran INDEX = 25 }
-		te_cm_release_part = { MERGE = indonesian CULTURE = bornean INDEX = 25 }
-		te_cm_release_part = { MERGE = indonesian CULTURE = balinese INDEX = 25 }
+		te_cm_release_part = { MERGE = indonesian CULTURE = javan INDEX = 25 PART = indonesian_javan }
+		te_cm_release_part = { MERGE = indonesian CULTURE = malay INDEX = 25 PART = indonesian_malay }
+		te_cm_release_part = { MERGE = indonesian CULTURE = sumatran INDEX = 25 PART = indonesian_sumatran }
+		te_cm_release_part = { MERGE = indonesian CULTURE = bornean INDEX = 25 PART = indonesian_bornean }
+		te_cm_release_part = { MERGE = indonesian CULTURE = balinese INDEX = 25 PART = indonesian_balinese }
 	}
 	if = {
 		limit = {
@@ -7227,9 +7227,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_filipino ?= 2 }
-		te_cm_release_part = { MERGE = filipino CULTURE = visayan INDEX = 26 }
-		te_cm_release_part = { MERGE = filipino CULTURE = tagalog INDEX = 26 }
-		te_cm_release_part = { MERGE = filipino CULTURE = ilocano INDEX = 26 }
+		te_cm_release_part = { MERGE = filipino CULTURE = visayan INDEX = 26 PART = filipino_visayan }
+		te_cm_release_part = { MERGE = filipino CULTURE = tagalog INDEX = 26 PART = filipino_tagalog }
+		te_cm_release_part = { MERGE = filipino CULTURE = ilocano INDEX = 26 PART = filipino_ilocano }
 	}
 	if = {
 		limit = {
@@ -7259,9 +7259,9 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_nguni ?= 2 }
-		te_cm_release_part = { MERGE = nguni CULTURE = nguni INDEX = 27 }
-		te_cm_release_part = { MERGE = nguni CULTURE = zulu INDEX = 27 }
-		te_cm_release_part = { MERGE = nguni CULTURE = xhosa INDEX = 27 }
+		te_cm_release_part = { MERGE = nguni CULTURE = nguni INDEX = 27 PART = nguni_nguni }
+		te_cm_release_part = { MERGE = nguni CULTURE = zulu INDEX = 27 PART = nguni_zulu }
+		te_cm_release_part = { MERGE = nguni CULTURE = xhosa INDEX = 27 PART = nguni_xhosa }
 	}
 	if = {
 		limit = {
@@ -7291,16 +7291,16 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_latin ?= 2 }
-		te_cm_release_part = { MERGE = latin CULTURE = french INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = cm_italian INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = spanish INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = portuguese INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = romanian INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = platinean INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = cm_platine INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = argentine INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = uruguayan INDEX = 28 }
-		te_cm_release_part = { MERGE = latin CULTURE = chilean INDEX = 28 }
+		te_cm_release_part = { MERGE = latin CULTURE = french INDEX = 28 PART = latin_french }
+		te_cm_release_part = { MERGE = latin CULTURE = cm_italian INDEX = 28 PART = latin_cm_italian }
+		te_cm_release_part = { MERGE = latin CULTURE = spanish INDEX = 28 PART = latin_spanish }
+		te_cm_release_part = { MERGE = latin CULTURE = portuguese INDEX = 28 PART = latin_portuguese }
+		te_cm_release_part = { MERGE = latin CULTURE = romanian INDEX = 28 PART = latin_romanian }
+		te_cm_release_part = { MERGE = latin CULTURE = platinean INDEX = 28 PART = latin_platinean }
+		te_cm_release_part = { MERGE = latin CULTURE = cm_platine INDEX = 28 PART = latin_cm_platine }
+		te_cm_release_part = { MERGE = latin CULTURE = argentine INDEX = 28 PART = latin_argentine }
+		te_cm_release_part = { MERGE = latin CULTURE = uruguayan INDEX = 28 PART = latin_uruguayan }
+		te_cm_release_part = { MERGE = latin CULTURE = chilean INDEX = 28 PART = latin_chilean }
 	}
 	if = {
 		limit = {
@@ -7330,12 +7330,12 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_pan_slavic ?= 2 }
-		te_cm_release_part = { MERGE = pan_slavic CULTURE = cm_east_slavic INDEX = 29 }
-		te_cm_release_part = { MERGE = pan_slavic CULTURE = cm_czechoslovak INDEX = 29 }
-		te_cm_release_part = { MERGE = pan_slavic CULTURE = cm_yugoslav INDEX = 29 }
-		te_cm_release_part = { MERGE = pan_slavic CULTURE = polish INDEX = 29 }
-		te_cm_release_part = { MERGE = pan_slavic CULTURE = slovene INDEX = 29 }
-		te_cm_release_part = { MERGE = pan_slavic CULTURE = bulgarian INDEX = 29 }
+		te_cm_release_part = { MERGE = pan_slavic CULTURE = cm_east_slavic INDEX = 29 PART = pan_slavic_cm_east_slavic }
+		te_cm_release_part = { MERGE = pan_slavic CULTURE = cm_czechoslovak INDEX = 29 PART = pan_slavic_cm_czechoslovak }
+		te_cm_release_part = { MERGE = pan_slavic CULTURE = cm_yugoslav INDEX = 29 PART = pan_slavic_cm_yugoslav }
+		te_cm_release_part = { MERGE = pan_slavic CULTURE = polish INDEX = 29 PART = pan_slavic_polish }
+		te_cm_release_part = { MERGE = pan_slavic CULTURE = slovene INDEX = 29 PART = pan_slavic_slovene }
+		te_cm_release_part = { MERGE = pan_slavic CULTURE = bulgarian INDEX = 29 PART = pan_slavic_bulgarian }
 	}
 	if = {
 		limit = {
@@ -7365,15 +7365,15 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_pan_turkic ?= 2 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = cm_oghuz_turkic INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = uzbek INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = kazak INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = tatar INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = kirgiz INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = bashkir INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = crimean_tatar INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = caucasian_turk INDEX = 30 }
-		te_cm_release_part = { MERGE = pan_turkic CULTURE = uighur INDEX = 30 }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = cm_oghuz_turkic INDEX = 30 PART = pan_turkic_cm_oghuz_turkic }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = uzbek INDEX = 30 PART = pan_turkic_uzbek }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = kazak INDEX = 30 PART = pan_turkic_kazak }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = tatar INDEX = 30 PART = pan_turkic_tatar }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = kirgiz INDEX = 30 PART = pan_turkic_kirgiz }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = bashkir INDEX = 30 PART = pan_turkic_bashkir }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = crimean_tatar INDEX = 30 PART = pan_turkic_crimean_tatar }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = caucasian_turk INDEX = 30 PART = pan_turkic_caucasian_turk }
+		te_cm_release_part = { MERGE = pan_turkic CULTURE = uighur INDEX = 30 PART = pan_turkic_uighur }
 	}
 	if = {
 		limit = {
@@ -7403,8 +7403,8 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_pan_malay ?= 2 }
-		te_cm_release_part = { MERGE = pan_malay CULTURE = cm_indonesian INDEX = 31 }
-		te_cm_release_part = { MERGE = pan_malay CULTURE = filipino INDEX = 31 }
+		te_cm_release_part = { MERGE = pan_malay CULTURE = cm_indonesian INDEX = 31 PART = pan_malay_cm_indonesian }
+		te_cm_release_part = { MERGE = pan_malay CULTURE = filipino INDEX = 31 PART = pan_malay_filipino }
 	}
 	if = {
 		limit = {
@@ -7434,13 +7434,13 @@ te_cmg_release_lost_starters = {
 	}
 	if = {
 		limit = { global_var:te_cm_state_east_african ?= 2 }
-		te_cm_release_part = { MERGE = east_african CULTURE = swahili INDEX = 32 }
-		te_cm_release_part = { MERGE = east_african CULTURE = nyamwezi INDEX = 32 }
-		te_cm_release_part = { MERGE = east_african CULTURE = sukuma INDEX = 32 }
-		te_cm_release_part = { MERGE = east_african CULTURE = yao INDEX = 32 }
-		te_cm_release_part = { MERGE = east_african CULTURE = makua INDEX = 32 }
-		te_cm_release_part = { MERGE = east_african CULTURE = lacustrine_bantu INDEX = 32 }
-		te_cm_release_part = { MERGE = east_african CULTURE = kikuyu INDEX = 32 }
+		te_cm_release_part = { MERGE = east_african CULTURE = swahili INDEX = 32 PART = east_african_swahili }
+		te_cm_release_part = { MERGE = east_african CULTURE = nyamwezi INDEX = 32 PART = east_african_nyamwezi }
+		te_cm_release_part = { MERGE = east_african CULTURE = sukuma INDEX = 32 PART = east_african_sukuma }
+		te_cm_release_part = { MERGE = east_african CULTURE = yao INDEX = 32 PART = east_african_yao }
+		te_cm_release_part = { MERGE = east_african CULTURE = makua INDEX = 32 PART = east_african_makua }
+		te_cm_release_part = { MERGE = east_african CULTURE = lacustrine_bantu INDEX = 32 PART = east_african_lacustrine_bantu }
+		te_cm_release_part = { MERGE = east_african CULTURE = kikuyu INDEX = 32 PART = east_african_kikuyu }
 	}
 }
 

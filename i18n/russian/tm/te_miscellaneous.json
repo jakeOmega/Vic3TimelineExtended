@@ -29903,6 +29903,10 @@
   "en": "The core cultures' standards of living have not been compared yet. The next yearly census will compare them.",
   "ru": "Уровни жизни основных культур ещё не сравнивались. Следующая ежегодная перепись населения их сравнит."
  },
+ "te_cm_status_stalled": {
+  "en": "The merge is stalled: no constituent culture converts until every core culture is held and accepted in its homeland again and the core cultures' standards of living are close enough.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока каждая основная культура вновь не будет удерживаться и приниматься в своей исторической родине, а уровень жизни основных культур не сблизится достаточно."
+ },
  "te_cm_status_unmeasured": {
   "en": "The yearly census has not measured the constituent cultures yet. The first figures arrive with the next one.",
   "ru": "Ежегодная перепись населения ещё не измерила составляющие культуры. Первые данные придут со следующей."

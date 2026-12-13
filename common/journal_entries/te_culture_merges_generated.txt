@@ -76,6 +76,82 @@ je_te_cm_german = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_german_status_stalled_hold_north_german
+				trigger = {
+					te_cmg_german_is_starter = yes
+					global_var:te_cm_state_german ?= 1
+					NOT = { has_variable = te_cm_done_german }
+					NOT = {
+						OR = {
+							te_cmg_german_north_german_measured = yes
+							te_cmg_german_north_german_switched_in = yes
+						}
+					}
+					te_cmg_german_north_german_available = yes
+					NOT = { has_global_variable = te_cm_switched_north_german }
+					has_variable = te_cm_held_german_north_german
+					var:te_cm_held_german_north_german < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_german_status_stalled_hold_south_german
+				trigger = {
+					te_cmg_german_is_starter = yes
+					global_var:te_cm_state_german ?= 1
+					NOT = { has_variable = te_cm_done_german }
+					NOT = {
+						OR = {
+							te_cmg_german_south_german_measured = yes
+							te_cmg_german_south_german_switched_in = yes
+						}
+					}
+					te_cmg_german_south_german_available = yes
+					NOT = { has_global_variable = te_cm_switched_south_german }
+					has_variable = te_cm_held_german_south_german
+					var:te_cm_held_german_south_german < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_german_status_stalled_sol_wide
+				trigger = {
+					te_cmg_german_is_starter = yes
+					global_var:te_cm_state_german ?= 1
+					NOT = { has_variable = te_cm_done_german }
+					NOT = {
+						var:te_cm_sol_ok_german ?= 1
+					}
+					has_variable = te_cm_sol_gap_german
+					var:te_cm_sol_gap_german >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_german_status_stalled_sol_close
+				trigger = {
+					te_cmg_german_is_starter = yes
+					global_var:te_cm_state_german ?= 1
+					NOT = { has_variable = te_cm_done_german }
+					te_cmg_german_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_german ?= 1
+					}
+					has_variable = te_cm_sol_gap_german
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_german_is_starter = yes
+					global_var:te_cm_state_german ?= 1
+					NOT = { has_variable = te_cm_done_german }
+					NOT = {
+						AND = {
+							te_cmg_german_core_ok = yes
+							var:te_cm_sol_ok_german ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_german_status_running
 				trigger = {
 					te_cmg_german_is_starter = yes
@@ -385,6 +461,82 @@ je_te_cm_italian = {
 					te_cmg_italian_is_starter = yes
 					global_var:te_cm_state_italian ?= 2
 					NOT = { has_variable = te_cm_done_italian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_italian_status_stalled_hold_north_italian
+				trigger = {
+					te_cmg_italian_is_starter = yes
+					global_var:te_cm_state_italian ?= 1
+					NOT = { has_variable = te_cm_done_italian }
+					NOT = {
+						OR = {
+							te_cmg_italian_north_italian_measured = yes
+							te_cmg_italian_north_italian_switched_in = yes
+						}
+					}
+					te_cmg_italian_north_italian_available = yes
+					NOT = { has_global_variable = te_cm_switched_north_italian }
+					has_variable = te_cm_held_italian_north_italian
+					var:te_cm_held_italian_north_italian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_italian_status_stalled_hold_south_italian
+				trigger = {
+					te_cmg_italian_is_starter = yes
+					global_var:te_cm_state_italian ?= 1
+					NOT = { has_variable = te_cm_done_italian }
+					NOT = {
+						OR = {
+							te_cmg_italian_south_italian_measured = yes
+							te_cmg_italian_south_italian_switched_in = yes
+						}
+					}
+					te_cmg_italian_south_italian_available = yes
+					NOT = { has_global_variable = te_cm_switched_south_italian }
+					has_variable = te_cm_held_italian_south_italian
+					var:te_cm_held_italian_south_italian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_italian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_italian_is_starter = yes
+					global_var:te_cm_state_italian ?= 1
+					NOT = { has_variable = te_cm_done_italian }
+					NOT = {
+						var:te_cm_sol_ok_italian ?= 1
+					}
+					has_variable = te_cm_sol_gap_italian
+					var:te_cm_sol_gap_italian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_italian_status_stalled_sol_close
+				trigger = {
+					te_cmg_italian_is_starter = yes
+					global_var:te_cm_state_italian ?= 1
+					NOT = { has_variable = te_cm_done_italian }
+					te_cmg_italian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_italian ?= 1
+					}
+					has_variable = te_cm_sol_gap_italian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_italian_is_starter = yes
+					global_var:te_cm_state_italian ?= 1
+					NOT = { has_variable = te_cm_done_italian }
+					NOT = {
+						AND = {
+							te_cmg_italian_core_ok = yes
+							var:te_cm_sol_ok_italian ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -703,6 +855,100 @@ je_te_cm_scandinavian = {
 					te_cmg_scandinavian_is_starter = yes
 					global_var:te_cm_state_scandinavian ?= 2
 					NOT = { has_variable = te_cm_done_scandinavian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_stalled_hold_swedish
+				trigger = {
+					te_cmg_scandinavian_is_starter = yes
+					global_var:te_cm_state_scandinavian ?= 1
+					NOT = { has_variable = te_cm_done_scandinavian }
+					NOT = {
+						OR = {
+							te_cmg_scandinavian_swedish_measured = yes
+							te_cmg_scandinavian_swedish_switched_in = yes
+						}
+					}
+					te_cmg_scandinavian_swedish_available = yes
+					NOT = { has_global_variable = te_cm_switched_swedish }
+					has_variable = te_cm_held_scandinavian_swedish
+					var:te_cm_held_scandinavian_swedish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_stalled_hold_danish
+				trigger = {
+					te_cmg_scandinavian_is_starter = yes
+					global_var:te_cm_state_scandinavian ?= 1
+					NOT = { has_variable = te_cm_done_scandinavian }
+					NOT = {
+						OR = {
+							te_cmg_scandinavian_danish_measured = yes
+							te_cmg_scandinavian_danish_switched_in = yes
+						}
+					}
+					te_cmg_scandinavian_danish_available = yes
+					NOT = { has_global_variable = te_cm_switched_danish }
+					has_variable = te_cm_held_scandinavian_danish
+					var:te_cm_held_scandinavian_danish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_stalled_hold_norwegian
+				trigger = {
+					te_cmg_scandinavian_is_starter = yes
+					global_var:te_cm_state_scandinavian ?= 1
+					NOT = { has_variable = te_cm_done_scandinavian }
+					NOT = {
+						OR = {
+							te_cmg_scandinavian_norwegian_measured = yes
+							te_cmg_scandinavian_norwegian_switched_in = yes
+						}
+					}
+					te_cmg_scandinavian_norwegian_available = yes
+					NOT = { has_global_variable = te_cm_switched_norwegian }
+					has_variable = te_cm_held_scandinavian_norwegian
+					var:te_cm_held_scandinavian_norwegian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_scandinavian_is_starter = yes
+					global_var:te_cm_state_scandinavian ?= 1
+					NOT = { has_variable = te_cm_done_scandinavian }
+					NOT = {
+						var:te_cm_sol_ok_scandinavian ?= 1
+					}
+					has_variable = te_cm_sol_gap_scandinavian
+					var:te_cm_sol_gap_scandinavian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_stalled_sol_close
+				trigger = {
+					te_cmg_scandinavian_is_starter = yes
+					global_var:te_cm_state_scandinavian ?= 1
+					NOT = { has_variable = te_cm_done_scandinavian }
+					te_cmg_scandinavian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_scandinavian ?= 1
+					}
+					has_variable = te_cm_sol_gap_scandinavian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_scandinavian_is_starter = yes
+					global_var:te_cm_state_scandinavian ?= 1
+					NOT = { has_variable = te_cm_done_scandinavian }
+					NOT = {
+						AND = {
+							te_cmg_scandinavian_core_ok = yes
+							var:te_cm_sol_ok_scandinavian ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -1059,6 +1305,100 @@ je_te_cm_east_slavic = {
 					te_cmg_east_slavic_is_starter = yes
 					global_var:te_cm_state_east_slavic ?= 2
 					NOT = { has_variable = te_cm_done_east_slavic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_stalled_hold_russian
+				trigger = {
+					te_cmg_east_slavic_is_starter = yes
+					global_var:te_cm_state_east_slavic ?= 1
+					NOT = { has_variable = te_cm_done_east_slavic }
+					NOT = {
+						OR = {
+							te_cmg_east_slavic_russian_measured = yes
+							te_cmg_east_slavic_russian_switched_in = yes
+						}
+					}
+					te_cmg_east_slavic_russian_available = yes
+					NOT = { has_global_variable = te_cm_switched_russian }
+					has_variable = te_cm_held_east_slavic_russian
+					var:te_cm_held_east_slavic_russian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_stalled_hold_ukrainian
+				trigger = {
+					te_cmg_east_slavic_is_starter = yes
+					global_var:te_cm_state_east_slavic ?= 1
+					NOT = { has_variable = te_cm_done_east_slavic }
+					NOT = {
+						OR = {
+							te_cmg_east_slavic_ukrainian_measured = yes
+							te_cmg_east_slavic_ukrainian_switched_in = yes
+						}
+					}
+					te_cmg_east_slavic_ukrainian_available = yes
+					NOT = { has_global_variable = te_cm_switched_ukrainian }
+					has_variable = te_cm_held_east_slavic_ukrainian
+					var:te_cm_held_east_slavic_ukrainian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_stalled_hold_byelorussian
+				trigger = {
+					te_cmg_east_slavic_is_starter = yes
+					global_var:te_cm_state_east_slavic ?= 1
+					NOT = { has_variable = te_cm_done_east_slavic }
+					NOT = {
+						OR = {
+							te_cmg_east_slavic_byelorussian_measured = yes
+							te_cmg_east_slavic_byelorussian_switched_in = yes
+						}
+					}
+					te_cmg_east_slavic_byelorussian_available = yes
+					NOT = { has_global_variable = te_cm_switched_byelorussian }
+					has_variable = te_cm_held_east_slavic_byelorussian
+					var:te_cm_held_east_slavic_byelorussian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_stalled_sol_wide
+				trigger = {
+					te_cmg_east_slavic_is_starter = yes
+					global_var:te_cm_state_east_slavic ?= 1
+					NOT = { has_variable = te_cm_done_east_slavic }
+					NOT = {
+						var:te_cm_sol_ok_east_slavic ?= 1
+					}
+					has_variable = te_cm_sol_gap_east_slavic
+					var:te_cm_sol_gap_east_slavic >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_stalled_sol_close
+				trigger = {
+					te_cmg_east_slavic_is_starter = yes
+					global_var:te_cm_state_east_slavic ?= 1
+					NOT = { has_variable = te_cm_done_east_slavic }
+					te_cmg_east_slavic_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_east_slavic ?= 1
+					}
+					has_variable = te_cm_sol_gap_east_slavic
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_east_slavic_is_starter = yes
+					global_var:te_cm_state_east_slavic ?= 1
+					NOT = { has_variable = te_cm_done_east_slavic }
+					NOT = {
+						AND = {
+							te_cmg_east_slavic_core_ok = yes
+							var:te_cm_sol_ok_east_slavic ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -1430,6 +1770,100 @@ je_te_cm_yugoslav = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_stalled_hold_serb
+				trigger = {
+					te_cmg_yugoslav_is_starter = yes
+					global_var:te_cm_state_yugoslav ?= 1
+					NOT = { has_variable = te_cm_done_yugoslav }
+					NOT = {
+						OR = {
+							te_cmg_yugoslav_serb_measured = yes
+							te_cmg_yugoslav_serb_switched_in = yes
+						}
+					}
+					te_cmg_yugoslav_serb_available = yes
+					NOT = { has_global_variable = te_cm_switched_serb }
+					has_variable = te_cm_held_yugoslav_serb
+					var:te_cm_held_yugoslav_serb < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_stalled_hold_croat
+				trigger = {
+					te_cmg_yugoslav_is_starter = yes
+					global_var:te_cm_state_yugoslav ?= 1
+					NOT = { has_variable = te_cm_done_yugoslav }
+					NOT = {
+						OR = {
+							te_cmg_yugoslav_croat_measured = yes
+							te_cmg_yugoslav_croat_switched_in = yes
+						}
+					}
+					te_cmg_yugoslav_croat_available = yes
+					NOT = { has_global_variable = te_cm_switched_croat }
+					has_variable = te_cm_held_yugoslav_croat
+					var:te_cm_held_yugoslav_croat < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_stalled_hold_bosniak
+				trigger = {
+					te_cmg_yugoslav_is_starter = yes
+					global_var:te_cm_state_yugoslav ?= 1
+					NOT = { has_variable = te_cm_done_yugoslav }
+					NOT = {
+						OR = {
+							te_cmg_yugoslav_bosniak_measured = yes
+							te_cmg_yugoslav_bosniak_switched_in = yes
+						}
+					}
+					te_cmg_yugoslav_bosniak_available = yes
+					NOT = { has_global_variable = te_cm_switched_bosniak }
+					has_variable = te_cm_held_yugoslav_bosniak
+					var:te_cm_held_yugoslav_bosniak < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_stalled_sol_wide
+				trigger = {
+					te_cmg_yugoslav_is_starter = yes
+					global_var:te_cm_state_yugoslav ?= 1
+					NOT = { has_variable = te_cm_done_yugoslav }
+					NOT = {
+						var:te_cm_sol_ok_yugoslav ?= 1
+					}
+					has_variable = te_cm_sol_gap_yugoslav
+					var:te_cm_sol_gap_yugoslav >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_stalled_sol_close
+				trigger = {
+					te_cmg_yugoslav_is_starter = yes
+					global_var:te_cm_state_yugoslav ?= 1
+					NOT = { has_variable = te_cm_done_yugoslav }
+					te_cmg_yugoslav_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_yugoslav ?= 1
+					}
+					has_variable = te_cm_sol_gap_yugoslav
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_yugoslav_is_starter = yes
+					global_var:te_cm_state_yugoslav ?= 1
+					NOT = { has_variable = te_cm_done_yugoslav }
+					NOT = {
+						AND = {
+							te_cmg_yugoslav_core_ok = yes
+							var:te_cm_sol_ok_yugoslav ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_yugoslav_status_running
 				trigger = {
 					te_cmg_yugoslav_is_starter = yes
@@ -1792,6 +2226,82 @@ je_te_cm_czechoslovak = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_czechoslovak_status_stalled_hold_czech
+				trigger = {
+					te_cmg_czechoslovak_is_starter = yes
+					global_var:te_cm_state_czechoslovak ?= 1
+					NOT = { has_variable = te_cm_done_czechoslovak }
+					NOT = {
+						OR = {
+							te_cmg_czechoslovak_czech_measured = yes
+							te_cmg_czechoslovak_czech_switched_in = yes
+						}
+					}
+					te_cmg_czechoslovak_czech_available = yes
+					NOT = { has_global_variable = te_cm_switched_czech }
+					has_variable = te_cm_held_czechoslovak_czech
+					var:te_cm_held_czechoslovak_czech < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_czechoslovak_status_stalled_hold_slovak
+				trigger = {
+					te_cmg_czechoslovak_is_starter = yes
+					global_var:te_cm_state_czechoslovak ?= 1
+					NOT = { has_variable = te_cm_done_czechoslovak }
+					NOT = {
+						OR = {
+							te_cmg_czechoslovak_slovak_measured = yes
+							te_cmg_czechoslovak_slovak_switched_in = yes
+						}
+					}
+					te_cmg_czechoslovak_slovak_available = yes
+					NOT = { has_global_variable = te_cm_switched_slovak }
+					has_variable = te_cm_held_czechoslovak_slovak
+					var:te_cm_held_czechoslovak_slovak < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_czechoslovak_status_stalled_sol_wide
+				trigger = {
+					te_cmg_czechoslovak_is_starter = yes
+					global_var:te_cm_state_czechoslovak ?= 1
+					NOT = { has_variable = te_cm_done_czechoslovak }
+					NOT = {
+						var:te_cm_sol_ok_czechoslovak ?= 1
+					}
+					has_variable = te_cm_sol_gap_czechoslovak
+					var:te_cm_sol_gap_czechoslovak >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_czechoslovak_status_stalled_sol_close
+				trigger = {
+					te_cmg_czechoslovak_is_starter = yes
+					global_var:te_cm_state_czechoslovak ?= 1
+					NOT = { has_variable = te_cm_done_czechoslovak }
+					te_cmg_czechoslovak_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_czechoslovak ?= 1
+					}
+					has_variable = te_cm_sol_gap_czechoslovak
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_czechoslovak_is_starter = yes
+					global_var:te_cm_state_czechoslovak ?= 1
+					NOT = { has_variable = te_cm_done_czechoslovak }
+					NOT = {
+						AND = {
+							te_cmg_czechoslovak_core_ok = yes
+							var:te_cm_sol_ok_czechoslovak ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_czechoslovak_status_running
 				trigger = {
 					te_cmg_czechoslovak_is_starter = yes
@@ -2110,6 +2620,79 @@ je_te_cm_hungarian = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_hungarian_status_stalled_hold_hungarian
+				trigger = {
+					te_cmg_hungarian_is_starter = yes
+					global_var:te_cm_state_hungarian ?= 1
+					NOT = { has_variable = te_cm_done_hungarian }
+					NOT = {
+						te_cmg_hungarian_hungarian_measured = yes
+					}
+					te_cmg_hungarian_hungarian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hungarian }
+					has_variable = te_cm_held_hungarian_hungarian
+					var:te_cm_held_hungarian_hungarian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hungarian_status_stalled_hold_szekely
+				trigger = {
+					te_cmg_hungarian_is_starter = yes
+					global_var:te_cm_state_hungarian ?= 1
+					NOT = { has_variable = te_cm_done_hungarian }
+					NOT = {
+						OR = {
+							te_cmg_hungarian_szekely_measured = yes
+							te_cmg_hungarian_szekely_switched_in = yes
+						}
+					}
+					te_cmg_hungarian_szekely_available = yes
+					NOT = { has_global_variable = te_cm_switched_szekely }
+					has_variable = te_cm_held_hungarian_szekely
+					var:te_cm_held_hungarian_szekely < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hungarian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_hungarian_is_starter = yes
+					global_var:te_cm_state_hungarian ?= 1
+					NOT = { has_variable = te_cm_done_hungarian }
+					NOT = {
+						var:te_cm_sol_ok_hungarian ?= 1
+					}
+					has_variable = te_cm_sol_gap_hungarian
+					var:te_cm_sol_gap_hungarian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hungarian_status_stalled_sol_close
+				trigger = {
+					te_cmg_hungarian_is_starter = yes
+					global_var:te_cm_state_hungarian ?= 1
+					NOT = { has_variable = te_cm_done_hungarian }
+					te_cmg_hungarian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_hungarian ?= 1
+					}
+					has_variable = te_cm_sol_gap_hungarian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_hungarian_is_starter = yes
+					global_var:te_cm_state_hungarian ?= 1
+					NOT = { has_variable = te_cm_done_hungarian }
+					NOT = {
+						AND = {
+							te_cmg_hungarian_core_ok = yes
+							var:te_cm_sol_ok_hungarian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_hungarian_status_running
 				trigger = {
 					te_cmg_hungarian_is_starter = yes
@@ -2405,6 +2988,79 @@ je_te_cm_dutch = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_dutch_status_stalled_hold_dutch
+				trigger = {
+					te_cmg_dutch_is_starter = yes
+					global_var:te_cm_state_dutch ?= 1
+					NOT = { has_variable = te_cm_done_dutch }
+					NOT = {
+						te_cmg_dutch_dutch_measured = yes
+					}
+					te_cmg_dutch_dutch_available = yes
+					NOT = { has_global_variable = te_cm_switched_dutch }
+					has_variable = te_cm_held_dutch_dutch
+					var:te_cm_held_dutch_dutch < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dutch_status_stalled_hold_flemish
+				trigger = {
+					te_cmg_dutch_is_starter = yes
+					global_var:te_cm_state_dutch ?= 1
+					NOT = { has_variable = te_cm_done_dutch }
+					NOT = {
+						OR = {
+							te_cmg_dutch_flemish_measured = yes
+							te_cmg_dutch_flemish_switched_in = yes
+						}
+					}
+					te_cmg_dutch_flemish_available = yes
+					NOT = { has_global_variable = te_cm_switched_flemish }
+					has_variable = te_cm_held_dutch_flemish
+					var:te_cm_held_dutch_flemish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dutch_status_stalled_sol_wide
+				trigger = {
+					te_cmg_dutch_is_starter = yes
+					global_var:te_cm_state_dutch ?= 1
+					NOT = { has_variable = te_cm_done_dutch }
+					NOT = {
+						var:te_cm_sol_ok_dutch ?= 1
+					}
+					has_variable = te_cm_sol_gap_dutch
+					var:te_cm_sol_gap_dutch >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dutch_status_stalled_sol_close
+				trigger = {
+					te_cmg_dutch_is_starter = yes
+					global_var:te_cm_state_dutch ?= 1
+					NOT = { has_variable = te_cm_done_dutch }
+					te_cmg_dutch_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_dutch ?= 1
+					}
+					has_variable = te_cm_sol_gap_dutch
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_dutch_is_starter = yes
+					global_var:te_cm_state_dutch ?= 1
+					NOT = { has_variable = te_cm_done_dutch }
+					NOT = {
+						AND = {
+							te_cmg_dutch_core_ok = yes
+							var:te_cm_sol_ok_dutch ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_dutch_status_running
 				trigger = {
 					te_cmg_dutch_is_starter = yes
@@ -2697,6 +3353,79 @@ je_te_cm_finnish = {
 					te_cmg_finnish_is_starter = yes
 					global_var:te_cm_state_finnish ?= 2
 					NOT = { has_variable = te_cm_done_finnish }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_finnish_status_stalled_hold_finnish
+				trigger = {
+					te_cmg_finnish_is_starter = yes
+					global_var:te_cm_state_finnish ?= 1
+					NOT = { has_variable = te_cm_done_finnish }
+					NOT = {
+						te_cmg_finnish_finnish_measured = yes
+					}
+					te_cmg_finnish_finnish_available = yes
+					NOT = { has_global_variable = te_cm_switched_finnish }
+					has_variable = te_cm_held_finnish_finnish
+					var:te_cm_held_finnish_finnish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_finnish_status_stalled_hold_karelian
+				trigger = {
+					te_cmg_finnish_is_starter = yes
+					global_var:te_cm_state_finnish ?= 1
+					NOT = { has_variable = te_cm_done_finnish }
+					NOT = {
+						OR = {
+							te_cmg_finnish_karelian_measured = yes
+							te_cmg_finnish_karelian_switched_in = yes
+						}
+					}
+					te_cmg_finnish_karelian_available = yes
+					NOT = { has_global_variable = te_cm_switched_karelian }
+					has_variable = te_cm_held_finnish_karelian
+					var:te_cm_held_finnish_karelian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_finnish_status_stalled_sol_wide
+				trigger = {
+					te_cmg_finnish_is_starter = yes
+					global_var:te_cm_state_finnish ?= 1
+					NOT = { has_variable = te_cm_done_finnish }
+					NOT = {
+						var:te_cm_sol_ok_finnish ?= 1
+					}
+					has_variable = te_cm_sol_gap_finnish
+					var:te_cm_sol_gap_finnish >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_finnish_status_stalled_sol_close
+				trigger = {
+					te_cmg_finnish_is_starter = yes
+					global_var:te_cm_state_finnish ?= 1
+					NOT = { has_variable = te_cm_done_finnish }
+					te_cmg_finnish_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_finnish ?= 1
+					}
+					has_variable = te_cm_sol_gap_finnish
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_finnish_is_starter = yes
+					global_var:te_cm_state_finnish ?= 1
+					NOT = { has_variable = te_cm_done_finnish }
+					NOT = {
+						AND = {
+							te_cmg_finnish_core_ok = yes
+							var:te_cm_sol_ok_finnish ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -3007,6 +3736,79 @@ je_te_cm_french = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_french_status_stalled_hold_french
+				trigger = {
+					te_cmg_french_is_starter = yes
+					global_var:te_cm_state_french ?= 1
+					NOT = { has_variable = te_cm_done_french }
+					NOT = {
+						te_cmg_french_french_measured = yes
+					}
+					te_cmg_french_french_available = yes
+					NOT = { has_global_variable = te_cm_switched_french }
+					has_variable = te_cm_held_french_french
+					var:te_cm_held_french_french < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_french_status_stalled_hold_occitan
+				trigger = {
+					te_cmg_french_is_starter = yes
+					global_var:te_cm_state_french ?= 1
+					NOT = { has_variable = te_cm_done_french }
+					NOT = {
+						OR = {
+							te_cmg_french_occitan_measured = yes
+							te_cmg_french_occitan_switched_in = yes
+						}
+					}
+					te_cmg_french_occitan_available = yes
+					NOT = { has_global_variable = te_cm_switched_occitan }
+					has_variable = te_cm_held_french_occitan
+					var:te_cm_held_french_occitan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_french_status_stalled_sol_wide
+				trigger = {
+					te_cmg_french_is_starter = yes
+					global_var:te_cm_state_french ?= 1
+					NOT = { has_variable = te_cm_done_french }
+					NOT = {
+						var:te_cm_sol_ok_french ?= 1
+					}
+					has_variable = te_cm_sol_gap_french
+					var:te_cm_sol_gap_french >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_french_status_stalled_sol_close
+				trigger = {
+					te_cmg_french_is_starter = yes
+					global_var:te_cm_state_french ?= 1
+					NOT = { has_variable = te_cm_done_french }
+					te_cmg_french_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_french ?= 1
+					}
+					has_variable = te_cm_sol_gap_french
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_french_is_starter = yes
+					global_var:te_cm_state_french ?= 1
+					NOT = { has_variable = te_cm_done_french }
+					NOT = {
+						AND = {
+							te_cmg_french_core_ok = yes
+							var:te_cm_sol_ok_french ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_french_status_running
 				trigger = {
 					te_cmg_french_is_starter = yes
@@ -3313,6 +4115,79 @@ je_te_cm_british = {
 					te_cmg_british_is_starter = yes
 					global_var:te_cm_state_british ?= 2
 					NOT = { has_variable = te_cm_done_british }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_british_status_stalled_hold_british
+				trigger = {
+					te_cmg_british_is_starter = yes
+					global_var:te_cm_state_british ?= 1
+					NOT = { has_variable = te_cm_done_british }
+					NOT = {
+						te_cmg_british_british_measured = yes
+					}
+					te_cmg_british_british_available = yes
+					NOT = { has_global_variable = te_cm_switched_british }
+					has_variable = te_cm_held_british_british
+					var:te_cm_held_british_british < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_british_status_stalled_hold_scottish
+				trigger = {
+					te_cmg_british_is_starter = yes
+					global_var:te_cm_state_british ?= 1
+					NOT = { has_variable = te_cm_done_british }
+					NOT = {
+						OR = {
+							te_cmg_british_scottish_measured = yes
+							te_cmg_british_scottish_switched_in = yes
+						}
+					}
+					te_cmg_british_scottish_available = yes
+					NOT = { has_global_variable = te_cm_switched_scottish }
+					has_variable = te_cm_held_british_scottish
+					var:te_cm_held_british_scottish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_british_status_stalled_sol_wide
+				trigger = {
+					te_cmg_british_is_starter = yes
+					global_var:te_cm_state_british ?= 1
+					NOT = { has_variable = te_cm_done_british }
+					NOT = {
+						var:te_cm_sol_ok_british ?= 1
+					}
+					has_variable = te_cm_sol_gap_british
+					var:te_cm_sol_gap_british >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_british_status_stalled_sol_close
+				trigger = {
+					te_cmg_british_is_starter = yes
+					global_var:te_cm_state_british ?= 1
+					NOT = { has_variable = te_cm_done_british }
+					te_cmg_british_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_british ?= 1
+					}
+					has_variable = te_cm_sol_gap_british
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_british_is_starter = yes
+					global_var:te_cm_state_british ?= 1
+					NOT = { has_variable = te_cm_done_british }
+					NOT = {
+						AND = {
+							te_cmg_british_core_ok = yes
+							var:te_cm_sol_ok_british ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -3631,6 +4506,82 @@ je_te_cm_american = {
 					te_cmg_american_is_starter = yes
 					global_var:te_cm_state_american ?= 2
 					NOT = { has_variable = te_cm_done_american }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_american_status_stalled_hold_yankee
+				trigger = {
+					te_cmg_american_is_starter = yes
+					global_var:te_cm_state_american ?= 1
+					NOT = { has_variable = te_cm_done_american }
+					NOT = {
+						OR = {
+							te_cmg_american_yankee_measured = yes
+							te_cmg_american_yankee_switched_in = yes
+						}
+					}
+					te_cmg_american_yankee_available = yes
+					NOT = { has_global_variable = te_cm_switched_yankee }
+					has_variable = te_cm_held_american_yankee
+					var:te_cm_held_american_yankee < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_american_status_stalled_hold_dixie
+				trigger = {
+					te_cmg_american_is_starter = yes
+					global_var:te_cm_state_american ?= 1
+					NOT = { has_variable = te_cm_done_american }
+					NOT = {
+						OR = {
+							te_cmg_american_dixie_measured = yes
+							te_cmg_american_dixie_switched_in = yes
+						}
+					}
+					te_cmg_american_dixie_available = yes
+					NOT = { has_global_variable = te_cm_switched_dixie }
+					has_variable = te_cm_held_american_dixie
+					var:te_cm_held_american_dixie < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_american_status_stalled_sol_wide
+				trigger = {
+					te_cmg_american_is_starter = yes
+					global_var:te_cm_state_american ?= 1
+					NOT = { has_variable = te_cm_done_american }
+					NOT = {
+						var:te_cm_sol_ok_american ?= 1
+					}
+					has_variable = te_cm_sol_gap_american
+					var:te_cm_sol_gap_american >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_american_status_stalled_sol_close
+				trigger = {
+					te_cmg_american_is_starter = yes
+					global_var:te_cm_state_american ?= 1
+					NOT = { has_variable = te_cm_done_american }
+					te_cmg_american_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_american ?= 1
+					}
+					has_variable = te_cm_sol_gap_american
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_american_is_starter = yes
+					global_var:te_cm_state_american ?= 1
+					NOT = { has_variable = te_cm_done_american }
+					NOT = {
+						AND = {
+							te_cmg_american_core_ok = yes
+							var:te_cm_sol_ok_american ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -3973,6 +4924,119 @@ je_te_cm_anglophone = {
 					te_cmg_anglophone_is_starter = yes
 					global_var:te_cm_state_anglophone ?= 2
 					NOT = { has_variable = te_cm_done_anglophone }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_stalled_hold_british
+				trigger = {
+					te_cmg_anglophone_is_starter = yes
+					global_var:te_cm_state_anglophone ?= 1
+					NOT = { has_variable = te_cm_done_anglophone }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_anglophone_british_measured = yes
+								te_cmg_anglophone_british_years_met = yes
+							}
+							te_cmg_anglophone_british_switched_in = yes
+						}
+					}
+					te_cmg_anglophone_british_available = yes
+					NOT = { has_global_variable = te_cm_switched_british }
+					has_variable = te_cm_held_anglophone_british
+					var:te_cm_held_anglophone_british < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_stalled_hold_yankee
+				trigger = {
+					te_cmg_anglophone_is_starter = yes
+					global_var:te_cm_state_anglophone ?= 1
+					NOT = { has_variable = te_cm_done_anglophone }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_anglophone_yankee_measured = yes
+								te_cmg_anglophone_yankee_years_met = yes
+							}
+							te_cmg_anglophone_yankee_switched_in = yes
+							AND = {
+								te_cmg_anglophone_cm_american_measured = yes
+								te_cmg_anglophone_cm_american_years_met = yes
+							}
+							te_cmg_anglophone_cm_american_switched_in = yes
+						}
+					}
+					te_cmg_anglophone_yankee_available = yes
+					NOT = { has_global_variable = te_cm_switched_yankee }
+					has_variable = te_cm_held_anglophone_yankee
+					var:te_cm_held_anglophone_yankee < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_stalled_hold_cm_american
+				trigger = {
+					te_cmg_anglophone_is_starter = yes
+					global_var:te_cm_state_anglophone ?= 1
+					NOT = { has_variable = te_cm_done_anglophone }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_anglophone_yankee_measured = yes
+								te_cmg_anglophone_yankee_years_met = yes
+							}
+							te_cmg_anglophone_yankee_switched_in = yes
+							AND = {
+								te_cmg_anglophone_cm_american_measured = yes
+								te_cmg_anglophone_cm_american_years_met = yes
+							}
+							te_cmg_anglophone_cm_american_switched_in = yes
+						}
+					}
+					te_cmg_anglophone_cm_american_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_american }
+					has_variable = te_cm_held_anglophone_cm_american
+					var:te_cm_held_anglophone_cm_american < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_stalled_sol_wide
+				trigger = {
+					te_cmg_anglophone_is_starter = yes
+					global_var:te_cm_state_anglophone ?= 1
+					NOT = { has_variable = te_cm_done_anglophone }
+					NOT = {
+						var:te_cm_sol_ok_anglophone ?= 1
+					}
+					has_variable = te_cm_sol_gap_anglophone
+					var:te_cm_sol_gap_anglophone >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_stalled_sol_close
+				trigger = {
+					te_cmg_anglophone_is_starter = yes
+					global_var:te_cm_state_anglophone ?= 1
+					NOT = { has_variable = te_cm_done_anglophone }
+					te_cmg_anglophone_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_anglophone ?= 1
+					}
+					has_variable = te_cm_sol_gap_anglophone
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_anglophone_is_starter = yes
+					global_var:te_cm_state_anglophone ?= 1
+					NOT = { has_variable = te_cm_done_anglophone }
+					NOT = {
+						AND = {
+							te_cmg_anglophone_core_ok = yes
+							var:te_cm_sol_ok_anglophone ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -4435,6 +5499,133 @@ je_te_cm_brazilian = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_hold_brazilian
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						te_cmg_brazilian_brazilian_measured = yes
+					}
+					te_cmg_brazilian_brazilian_available = yes
+					NOT = { has_global_variable = te_cm_switched_brazilian }
+					has_variable = te_cm_held_brazilian_brazilian
+					var:te_cm_held_brazilian_brazilian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_hold_nordestino
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						OR = {
+							te_cmg_brazilian_nordestino_measured = yes
+							te_cmg_brazilian_nordestino_switched_in = yes
+						}
+					}
+					te_cmg_brazilian_nordestino_available = yes
+					NOT = { has_global_variable = te_cm_switched_nordestino }
+					has_variable = te_cm_held_brazilian_nordestino
+					var:te_cm_held_brazilian_nordestino < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_hold_paulista
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						OR = {
+							te_cmg_brazilian_paulista_measured = yes
+							te_cmg_brazilian_paulista_switched_in = yes
+						}
+					}
+					te_cmg_brazilian_paulista_available = yes
+					NOT = { has_global_variable = te_cm_switched_paulista }
+					has_variable = te_cm_held_brazilian_paulista
+					var:te_cm_held_brazilian_paulista < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_hold_amazonic
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						OR = {
+							te_cmg_brazilian_amazonic_measured = yes
+							te_cmg_brazilian_amazonic_switched_in = yes
+						}
+					}
+					te_cmg_brazilian_amazonic_available = yes
+					NOT = { has_global_variable = te_cm_switched_amazonic }
+					has_variable = te_cm_held_brazilian_amazonic
+					var:te_cm_held_brazilian_amazonic < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_hold_sulista
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						OR = {
+							te_cmg_brazilian_sulista_measured = yes
+							te_cmg_brazilian_sulista_switched_in = yes
+						}
+					}
+					te_cmg_brazilian_sulista_available = yes
+					NOT = { has_global_variable = te_cm_switched_sulista }
+					has_variable = te_cm_held_brazilian_sulista
+					var:te_cm_held_brazilian_sulista < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						var:te_cm_sol_ok_brazilian ?= 1
+					}
+					has_variable = te_cm_sol_gap_brazilian
+					var:te_cm_sol_gap_brazilian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_stalled_sol_close
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					te_cmg_brazilian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_brazilian ?= 1
+					}
+					has_variable = te_cm_sol_gap_brazilian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_brazilian_is_starter = yes
+					global_var:te_cm_state_brazilian ?= 1
+					NOT = { has_variable = te_cm_done_brazilian }
+					NOT = {
+						AND = {
+							te_cmg_brazilian_core_ok = yes
+							var:te_cm_sol_ok_brazilian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_brazilian_status_running
 				trigger = {
 					te_cmg_brazilian_is_starter = yes
@@ -4869,6 +6060,118 @@ je_te_cm_platine = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_platine_status_stalled_hold_platinean
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					NOT = {
+						OR = {
+							te_cmg_platine_platinean_measured = yes
+							te_cmg_platine_platinean_switched_in = yes
+						}
+					}
+					te_cmg_platine_platinean_available = yes
+					NOT = { has_global_variable = te_cm_switched_platinean }
+					has_variable = te_cm_held_platine_platinean
+					var:te_cm_held_platine_platinean < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_stalled_hold_argentine
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					NOT = {
+						OR = {
+							te_cmg_platine_argentine_measured = yes
+							te_cmg_platine_argentine_switched_in = yes
+						}
+					}
+					te_cmg_platine_argentine_available = yes
+					NOT = { has_global_variable = te_cm_switched_argentine }
+					has_variable = te_cm_held_platine_argentine
+					var:te_cm_held_platine_argentine < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_stalled_hold_uruguayan
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					NOT = {
+						OR = {
+							te_cmg_platine_uruguayan_measured = yes
+							te_cmg_platine_uruguayan_switched_in = yes
+						}
+					}
+					te_cmg_platine_uruguayan_available = yes
+					NOT = { has_global_variable = te_cm_switched_uruguayan }
+					has_variable = te_cm_held_platine_uruguayan
+					var:te_cm_held_platine_uruguayan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_stalled_hold_paraguayan
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					NOT = {
+						OR = {
+							te_cmg_platine_paraguayan_measured = yes
+							te_cmg_platine_paraguayan_switched_in = yes
+						}
+					}
+					te_cmg_platine_paraguayan_available = yes
+					NOT = { has_global_variable = te_cm_switched_paraguayan }
+					has_variable = te_cm_held_platine_paraguayan
+					var:te_cm_held_platine_paraguayan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_stalled_sol_wide
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					NOT = {
+						var:te_cm_sol_ok_platine ?= 1
+					}
+					has_variable = te_cm_sol_gap_platine
+					var:te_cm_sol_gap_platine >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_stalled_sol_close
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					te_cmg_platine_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_platine ?= 1
+					}
+					has_variable = te_cm_sol_gap_platine
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_platine_is_starter = yes
+					global_var:te_cm_state_platine ?= 1
+					NOT = { has_variable = te_cm_done_platine }
+					NOT = {
+						AND = {
+							te_cmg_platine_core_ok = yes
+							var:te_cm_sol_ok_platine ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_platine_status_running
 				trigger = {
 					te_cmg_platine_is_starter = yes
@@ -5280,6 +6583,118 @@ je_te_cm_andean = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_andean_status_stalled_hold_north_andean
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					NOT = {
+						OR = {
+							te_cmg_andean_north_andean_measured = yes
+							te_cmg_andean_north_andean_switched_in = yes
+						}
+					}
+					te_cmg_andean_north_andean_available = yes
+					NOT = { has_global_variable = te_cm_switched_north_andean }
+					has_variable = te_cm_held_andean_north_andean
+					var:te_cm_held_andean_north_andean < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_stalled_hold_south_andean
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					NOT = {
+						OR = {
+							te_cmg_andean_south_andean_measured = yes
+							te_cmg_andean_south_andean_switched_in = yes
+						}
+					}
+					te_cmg_andean_south_andean_available = yes
+					NOT = { has_global_variable = te_cm_switched_south_andean }
+					has_variable = te_cm_held_andean_south_andean
+					var:te_cm_held_andean_south_andean < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_stalled_hold_peruvian
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					NOT = {
+						OR = {
+							te_cmg_andean_peruvian_measured = yes
+							te_cmg_andean_peruvian_switched_in = yes
+						}
+					}
+					te_cmg_andean_peruvian_available = yes
+					NOT = { has_global_variable = te_cm_switched_peruvian }
+					has_variable = te_cm_held_andean_peruvian
+					var:te_cm_held_andean_peruvian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_stalled_hold_bolivian
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					NOT = {
+						OR = {
+							te_cmg_andean_bolivian_measured = yes
+							te_cmg_andean_bolivian_switched_in = yes
+						}
+					}
+					te_cmg_andean_bolivian_available = yes
+					NOT = { has_global_variable = te_cm_switched_bolivian }
+					has_variable = te_cm_held_andean_bolivian
+					var:te_cm_held_andean_bolivian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_stalled_sol_wide
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					NOT = {
+						var:te_cm_sol_ok_andean ?= 1
+					}
+					has_variable = te_cm_sol_gap_andean
+					var:te_cm_sol_gap_andean >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_stalled_sol_close
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					te_cmg_andean_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_andean ?= 1
+					}
+					has_variable = te_cm_sol_gap_andean
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_andean_is_starter = yes
+					global_var:te_cm_state_andean ?= 1
+					NOT = { has_variable = te_cm_done_andean }
+					NOT = {
+						AND = {
+							te_cmg_andean_core_ok = yes
+							var:te_cm_sol_ok_andean ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_andean_status_running
 				trigger = {
 					te_cmg_andean_is_starter = yes
@@ -5680,6 +7095,100 @@ je_te_cm_gran_colombian = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_stalled_hold_colombian
+				trigger = {
+					te_cmg_gran_colombian_is_starter = yes
+					global_var:te_cm_state_gran_colombian ?= 1
+					NOT = { has_variable = te_cm_done_gran_colombian }
+					NOT = {
+						OR = {
+							te_cmg_gran_colombian_colombian_measured = yes
+							te_cmg_gran_colombian_colombian_switched_in = yes
+						}
+					}
+					te_cmg_gran_colombian_colombian_available = yes
+					NOT = { has_global_variable = te_cm_switched_colombian }
+					has_variable = te_cm_held_gran_colombian_colombian
+					var:te_cm_held_gran_colombian_colombian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_stalled_hold_venezuelan
+				trigger = {
+					te_cmg_gran_colombian_is_starter = yes
+					global_var:te_cm_state_gran_colombian ?= 1
+					NOT = { has_variable = te_cm_done_gran_colombian }
+					NOT = {
+						OR = {
+							te_cmg_gran_colombian_venezuelan_measured = yes
+							te_cmg_gran_colombian_venezuelan_switched_in = yes
+						}
+					}
+					te_cmg_gran_colombian_venezuelan_available = yes
+					NOT = { has_global_variable = te_cm_switched_venezuelan }
+					has_variable = te_cm_held_gran_colombian_venezuelan
+					var:te_cm_held_gran_colombian_venezuelan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_stalled_hold_ecuadorian
+				trigger = {
+					te_cmg_gran_colombian_is_starter = yes
+					global_var:te_cm_state_gran_colombian ?= 1
+					NOT = { has_variable = te_cm_done_gran_colombian }
+					NOT = {
+						OR = {
+							te_cmg_gran_colombian_ecuadorian_measured = yes
+							te_cmg_gran_colombian_ecuadorian_switched_in = yes
+						}
+					}
+					te_cmg_gran_colombian_ecuadorian_available = yes
+					NOT = { has_global_variable = te_cm_switched_ecuadorian }
+					has_variable = te_cm_held_gran_colombian_ecuadorian
+					var:te_cm_held_gran_colombian_ecuadorian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_gran_colombian_is_starter = yes
+					global_var:te_cm_state_gran_colombian ?= 1
+					NOT = { has_variable = te_cm_done_gran_colombian }
+					NOT = {
+						var:te_cm_sol_ok_gran_colombian ?= 1
+					}
+					has_variable = te_cm_sol_gap_gran_colombian
+					var:te_cm_sol_gap_gran_colombian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_stalled_sol_close
+				trigger = {
+					te_cmg_gran_colombian_is_starter = yes
+					global_var:te_cm_state_gran_colombian ?= 1
+					NOT = { has_variable = te_cm_done_gran_colombian }
+					te_cmg_gran_colombian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_gran_colombian ?= 1
+					}
+					has_variable = te_cm_sol_gap_gran_colombian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_gran_colombian_is_starter = yes
+					global_var:te_cm_state_gran_colombian ?= 1
+					NOT = { has_variable = te_cm_done_gran_colombian }
+					NOT = {
+						AND = {
+							te_cmg_gran_colombian_core_ok = yes
+							var:te_cm_sol_ok_gran_colombian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_gran_colombian_status_running
 				trigger = {
 					te_cmg_gran_colombian_is_starter = yes
@@ -6045,6 +7554,115 @@ je_te_cm_chinese = {
 					te_cmg_chinese_is_starter = yes
 					global_var:te_cm_state_chinese ?= 2
 					NOT = { has_variable = te_cm_done_chinese }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_stalled_hold_han
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					NOT = {
+						te_cmg_chinese_han_measured = yes
+					}
+					te_cmg_chinese_han_available = yes
+					NOT = { has_global_variable = te_cm_switched_han }
+					has_variable = te_cm_held_chinese_han
+					var:te_cm_held_chinese_han < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_stalled_hold_yue
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					NOT = {
+						OR = {
+							te_cmg_chinese_yue_measured = yes
+							te_cmg_chinese_yue_switched_in = yes
+						}
+					}
+					te_cmg_chinese_yue_available = yes
+					NOT = { has_global_variable = te_cm_switched_yue }
+					has_variable = te_cm_held_chinese_yue
+					var:te_cm_held_chinese_yue < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_stalled_hold_min
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					NOT = {
+						OR = {
+							te_cmg_chinese_min_measured = yes
+							te_cmg_chinese_min_switched_in = yes
+						}
+					}
+					te_cmg_chinese_min_available = yes
+					NOT = { has_global_variable = te_cm_switched_min }
+					has_variable = te_cm_held_chinese_min
+					var:te_cm_held_chinese_min < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_stalled_hold_hakka
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					NOT = {
+						OR = {
+							te_cmg_chinese_hakka_measured = yes
+							te_cmg_chinese_hakka_switched_in = yes
+						}
+					}
+					te_cmg_chinese_hakka_available = yes
+					NOT = { has_global_variable = te_cm_switched_hakka }
+					has_variable = te_cm_held_chinese_hakka
+					var:te_cm_held_chinese_hakka < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_stalled_sol_wide
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					NOT = {
+						var:te_cm_sol_ok_chinese ?= 1
+					}
+					has_variable = te_cm_sol_gap_chinese
+					var:te_cm_sol_gap_chinese >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_stalled_sol_close
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					te_cmg_chinese_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_chinese ?= 1
+					}
+					has_variable = te_cm_sol_gap_chinese
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_chinese_is_starter = yes
+					global_var:te_cm_state_chinese ?= 1
+					NOT = { has_variable = te_cm_done_chinese }
+					NOT = {
+						AND = {
+							te_cmg_chinese_core_ok = yes
+							var:te_cm_sol_ok_chinese ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -6439,6 +8057,79 @@ je_te_cm_japanese = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_japanese_status_stalled_hold_japanese
+				trigger = {
+					te_cmg_japanese_is_starter = yes
+					global_var:te_cm_state_japanese ?= 1
+					NOT = { has_variable = te_cm_done_japanese }
+					NOT = {
+						te_cmg_japanese_japanese_measured = yes
+					}
+					te_cmg_japanese_japanese_available = yes
+					NOT = { has_global_variable = te_cm_switched_japanese }
+					has_variable = te_cm_held_japanese_japanese
+					var:te_cm_held_japanese_japanese < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_japanese_status_stalled_hold_ryukyuan
+				trigger = {
+					te_cmg_japanese_is_starter = yes
+					global_var:te_cm_state_japanese ?= 1
+					NOT = { has_variable = te_cm_done_japanese }
+					NOT = {
+						OR = {
+							te_cmg_japanese_ryukyuan_measured = yes
+							te_cmg_japanese_ryukyuan_switched_in = yes
+						}
+					}
+					te_cmg_japanese_ryukyuan_available = yes
+					NOT = { has_global_variable = te_cm_switched_ryukyuan }
+					has_variable = te_cm_held_japanese_ryukyuan
+					var:te_cm_held_japanese_ryukyuan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_japanese_status_stalled_sol_wide
+				trigger = {
+					te_cmg_japanese_is_starter = yes
+					global_var:te_cm_state_japanese ?= 1
+					NOT = { has_variable = te_cm_done_japanese }
+					NOT = {
+						var:te_cm_sol_ok_japanese ?= 1
+					}
+					has_variable = te_cm_sol_gap_japanese
+					var:te_cm_sol_gap_japanese >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_japanese_status_stalled_sol_close
+				trigger = {
+					te_cmg_japanese_is_starter = yes
+					global_var:te_cm_state_japanese ?= 1
+					NOT = { has_variable = te_cm_done_japanese }
+					te_cmg_japanese_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_japanese ?= 1
+					}
+					has_variable = te_cm_sol_gap_japanese
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_japanese_is_starter = yes
+					global_var:te_cm_state_japanese ?= 1
+					NOT = { has_variable = te_cm_done_japanese }
+					NOT = {
+						AND = {
+							te_cmg_japanese_core_ok = yes
+							var:te_cm_sol_ok_japanese ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_japanese_status_running
 				trigger = {
 					te_cmg_japanese_is_starter = yes
@@ -6751,6 +8442,136 @@ je_te_cm_arab = {
 					te_cmg_arab_is_starter = yes
 					global_var:te_cm_state_arab ?= 2
 					NOT = { has_variable = te_cm_done_arab }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_hold_maghrebi
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						OR = {
+							te_cmg_arab_maghrebi_measured = yes
+							te_cmg_arab_maghrebi_switched_in = yes
+						}
+					}
+					te_cmg_arab_maghrebi_available = yes
+					NOT = { has_global_variable = te_cm_switched_maghrebi }
+					has_variable = te_cm_held_arab_maghrebi
+					var:te_cm_held_arab_maghrebi < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_hold_misri
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						OR = {
+							te_cmg_arab_misri_measured = yes
+							te_cmg_arab_misri_switched_in = yes
+						}
+					}
+					te_cmg_arab_misri_available = yes
+					NOT = { has_global_variable = te_cm_switched_misri }
+					has_variable = te_cm_held_arab_misri
+					var:te_cm_held_arab_misri < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_hold_mashriqi
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						OR = {
+							te_cmg_arab_mashriqi_measured = yes
+							te_cmg_arab_mashriqi_switched_in = yes
+						}
+					}
+					te_cmg_arab_mashriqi_available = yes
+					NOT = { has_global_variable = te_cm_switched_mashriqi }
+					has_variable = te_cm_held_arab_mashriqi
+					var:te_cm_held_arab_mashriqi < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_hold_bedouin
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						OR = {
+							te_cmg_arab_bedouin_measured = yes
+							te_cmg_arab_bedouin_switched_in = yes
+						}
+					}
+					te_cmg_arab_bedouin_available = yes
+					NOT = { has_global_variable = te_cm_switched_bedouin }
+					has_variable = te_cm_held_arab_bedouin
+					var:te_cm_held_arab_bedouin < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_hold_yemenite
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						OR = {
+							te_cmg_arab_yemenite_measured = yes
+							te_cmg_arab_yemenite_switched_in = yes
+						}
+					}
+					te_cmg_arab_yemenite_available = yes
+					NOT = { has_global_variable = te_cm_switched_yemenite }
+					has_variable = te_cm_held_arab_yemenite
+					var:te_cm_held_arab_yemenite < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_sol_wide
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						var:te_cm_sol_ok_arab ?= 1
+					}
+					has_variable = te_cm_sol_gap_arab
+					var:te_cm_sol_gap_arab >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_stalled_sol_close
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					te_cmg_arab_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_arab ?= 1
+					}
+					has_variable = te_cm_sol_gap_arab
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_arab_is_starter = yes
+					global_var:te_cm_state_arab ?= 1
+					NOT = { has_variable = te_cm_done_arab }
+					NOT = {
+						AND = {
+							te_cmg_arab_core_ok = yes
+							var:te_cm_sol_ok_arab ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -7198,6 +9019,79 @@ je_te_cm_persian = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_persian_status_stalled_hold_persian
+				trigger = {
+					te_cmg_persian_is_starter = yes
+					global_var:te_cm_state_persian ?= 1
+					NOT = { has_variable = te_cm_done_persian }
+					NOT = {
+						te_cmg_persian_persian_measured = yes
+					}
+					te_cmg_persian_persian_available = yes
+					NOT = { has_global_variable = te_cm_switched_persian }
+					has_variable = te_cm_held_persian_persian
+					var:te_cm_held_persian_persian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_persian_status_stalled_hold_luri
+				trigger = {
+					te_cmg_persian_is_starter = yes
+					global_var:te_cm_state_persian ?= 1
+					NOT = { has_variable = te_cm_done_persian }
+					NOT = {
+						OR = {
+							te_cmg_persian_luri_measured = yes
+							te_cmg_persian_luri_switched_in = yes
+						}
+					}
+					te_cmg_persian_luri_available = yes
+					NOT = { has_global_variable = te_cm_switched_luri }
+					has_variable = te_cm_held_persian_luri
+					var:te_cm_held_persian_luri < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_persian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_persian_is_starter = yes
+					global_var:te_cm_state_persian ?= 1
+					NOT = { has_variable = te_cm_done_persian }
+					NOT = {
+						var:te_cm_sol_ok_persian ?= 1
+					}
+					has_variable = te_cm_sol_gap_persian
+					var:te_cm_sol_gap_persian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_persian_status_stalled_sol_close
+				trigger = {
+					te_cmg_persian_is_starter = yes
+					global_var:te_cm_state_persian ?= 1
+					NOT = { has_variable = te_cm_done_persian }
+					te_cmg_persian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_persian ?= 1
+					}
+					has_variable = te_cm_sol_gap_persian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_persian_is_starter = yes
+					global_var:te_cm_state_persian ?= 1
+					NOT = { has_variable = te_cm_done_persian }
+					NOT = {
+						AND = {
+							te_cmg_persian_core_ok = yes
+							var:te_cm_sol_ok_persian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_persian_status_running
 				trigger = {
 					te_cmg_persian_is_starter = yes
@@ -7490,6 +9384,82 @@ je_te_cm_oghuz_turkic = {
 					te_cmg_oghuz_turkic_is_starter = yes
 					global_var:te_cm_state_oghuz_turkic ?= 2
 					NOT = { has_variable = te_cm_done_oghuz_turkic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_oghuz_turkic_status_stalled_hold_turkish
+				trigger = {
+					te_cmg_oghuz_turkic_is_starter = yes
+					global_var:te_cm_state_oghuz_turkic ?= 1
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
+					NOT = {
+						OR = {
+							te_cmg_oghuz_turkic_turkish_measured = yes
+							te_cmg_oghuz_turkic_turkish_switched_in = yes
+						}
+					}
+					te_cmg_oghuz_turkic_turkish_available = yes
+					NOT = { has_global_variable = te_cm_switched_turkish }
+					has_variable = te_cm_held_oghuz_turkic_turkish
+					var:te_cm_held_oghuz_turkic_turkish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_oghuz_turkic_status_stalled_hold_azerbaijani
+				trigger = {
+					te_cmg_oghuz_turkic_is_starter = yes
+					global_var:te_cm_state_oghuz_turkic ?= 1
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
+					NOT = {
+						OR = {
+							te_cmg_oghuz_turkic_azerbaijani_measured = yes
+							te_cmg_oghuz_turkic_azerbaijani_switched_in = yes
+						}
+					}
+					te_cmg_oghuz_turkic_azerbaijani_available = yes
+					NOT = { has_global_variable = te_cm_switched_azerbaijani }
+					has_variable = te_cm_held_oghuz_turkic_azerbaijani
+					var:te_cm_held_oghuz_turkic_azerbaijani < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_oghuz_turkic_status_stalled_sol_wide
+				trigger = {
+					te_cmg_oghuz_turkic_is_starter = yes
+					global_var:te_cm_state_oghuz_turkic ?= 1
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
+					NOT = {
+						var:te_cm_sol_ok_oghuz_turkic ?= 1
+					}
+					has_variable = te_cm_sol_gap_oghuz_turkic
+					var:te_cm_sol_gap_oghuz_turkic >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_oghuz_turkic_status_stalled_sol_close
+				trigger = {
+					te_cmg_oghuz_turkic_is_starter = yes
+					global_var:te_cm_state_oghuz_turkic ?= 1
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
+					te_cmg_oghuz_turkic_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_oghuz_turkic ?= 1
+					}
+					has_variable = te_cm_sol_gap_oghuz_turkic
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_oghuz_turkic_is_starter = yes
+					global_var:te_cm_state_oghuz_turkic ?= 1
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
+					NOT = {
+						AND = {
+							te_cmg_oghuz_turkic_core_ok = yes
+							var:te_cm_sol_ok_oghuz_turkic ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -7800,6 +9770,133 @@ je_te_cm_hindustani = {
 					te_cmg_hindustani_is_starter = yes
 					global_var:te_cm_state_hindustani ?= 2
 					NOT = { has_variable = te_cm_done_hindustani }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_hold_hindustani
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						te_cmg_hindustani_hindustani_measured = yes
+					}
+					te_cmg_hindustani_hindustani_available = yes
+					NOT = { has_global_variable = te_cm_switched_hindustani }
+					has_variable = te_cm_held_hindustani_hindustani
+					var:te_cm_held_hindustani_hindustani < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_hold_avadhi
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						OR = {
+							te_cmg_hindustani_avadhi_measured = yes
+							te_cmg_hindustani_avadhi_switched_in = yes
+						}
+					}
+					te_cmg_hindustani_avadhi_available = yes
+					NOT = { has_global_variable = te_cm_switched_avadhi }
+					has_variable = te_cm_held_hindustani_avadhi
+					var:te_cm_held_hindustani_avadhi < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_hold_bundeli
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						OR = {
+							te_cmg_hindustani_bundeli_measured = yes
+							te_cmg_hindustani_bundeli_switched_in = yes
+						}
+					}
+					te_cmg_hindustani_bundeli_available = yes
+					NOT = { has_global_variable = te_cm_switched_bundeli }
+					has_variable = te_cm_held_hindustani_bundeli
+					var:te_cm_held_hindustani_bundeli < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_hold_chhattisgarhi
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						OR = {
+							te_cmg_hindustani_chhattisgarhi_measured = yes
+							te_cmg_hindustani_chhattisgarhi_switched_in = yes
+						}
+					}
+					te_cmg_hindustani_chhattisgarhi_available = yes
+					NOT = { has_global_variable = te_cm_switched_chhattisgarhi }
+					has_variable = te_cm_held_hindustani_chhattisgarhi
+					var:te_cm_held_hindustani_chhattisgarhi < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_hold_bageli
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						OR = {
+							te_cmg_hindustani_bageli_measured = yes
+							te_cmg_hindustani_bageli_switched_in = yes
+						}
+					}
+					te_cmg_hindustani_bageli_available = yes
+					NOT = { has_global_variable = te_cm_switched_bageli }
+					has_variable = te_cm_held_hindustani_bageli
+					var:te_cm_held_hindustani_bageli < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_sol_wide
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						var:te_cm_sol_ok_hindustani ?= 1
+					}
+					has_variable = te_cm_sol_gap_hindustani
+					var:te_cm_sol_gap_hindustani >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_stalled_sol_close
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					te_cmg_hindustani_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_hindustani ?= 1
+					}
+					has_variable = te_cm_sol_gap_hindustani
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_hindustani_is_starter = yes
+					global_var:te_cm_state_hindustani ?= 1
+					NOT = { has_variable = te_cm_done_hindustani }
+					NOT = {
+						AND = {
+							te_cmg_hindustani_core_ok = yes
+							var:te_cm_sol_ok_hindustani ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -8230,6 +10327,100 @@ je_te_cm_dravidian = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_dravidian_status_stalled_hold_tamil
+				trigger = {
+					te_cmg_dravidian_is_starter = yes
+					global_var:te_cm_state_dravidian ?= 1
+					NOT = { has_variable = te_cm_done_dravidian }
+					NOT = {
+						OR = {
+							te_cmg_dravidian_tamil_measured = yes
+							te_cmg_dravidian_tamil_switched_in = yes
+						}
+					}
+					te_cmg_dravidian_tamil_available = yes
+					NOT = { has_global_variable = te_cm_switched_tamil }
+					has_variable = te_cm_held_dravidian_tamil
+					var:te_cm_held_dravidian_tamil < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dravidian_status_stalled_hold_kannada
+				trigger = {
+					te_cmg_dravidian_is_starter = yes
+					global_var:te_cm_state_dravidian ?= 1
+					NOT = { has_variable = te_cm_done_dravidian }
+					NOT = {
+						OR = {
+							te_cmg_dravidian_kannada_measured = yes
+							te_cmg_dravidian_kannada_switched_in = yes
+						}
+					}
+					te_cmg_dravidian_kannada_available = yes
+					NOT = { has_global_variable = te_cm_switched_kannada }
+					has_variable = te_cm_held_dravidian_kannada
+					var:te_cm_held_dravidian_kannada < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dravidian_status_stalled_hold_malayalam
+				trigger = {
+					te_cmg_dravidian_is_starter = yes
+					global_var:te_cm_state_dravidian ?= 1
+					NOT = { has_variable = te_cm_done_dravidian }
+					NOT = {
+						OR = {
+							te_cmg_dravidian_malayalam_measured = yes
+							te_cmg_dravidian_malayalam_switched_in = yes
+						}
+					}
+					te_cmg_dravidian_malayalam_available = yes
+					NOT = { has_global_variable = te_cm_switched_malayalam }
+					has_variable = te_cm_held_dravidian_malayalam
+					var:te_cm_held_dravidian_malayalam < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dravidian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_dravidian_is_starter = yes
+					global_var:te_cm_state_dravidian ?= 1
+					NOT = { has_variable = te_cm_done_dravidian }
+					NOT = {
+						var:te_cm_sol_ok_dravidian ?= 1
+					}
+					has_variable = te_cm_sol_gap_dravidian
+					var:te_cm_sol_gap_dravidian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dravidian_status_stalled_sol_close
+				trigger = {
+					te_cmg_dravidian_is_starter = yes
+					global_var:te_cm_state_dravidian ?= 1
+					NOT = { has_variable = te_cm_done_dravidian }
+					te_cmg_dravidian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_dravidian ?= 1
+					}
+					has_variable = te_cm_sol_gap_dravidian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_dravidian_is_starter = yes
+					global_var:te_cm_state_dravidian ?= 1
+					NOT = { has_variable = te_cm_done_dravidian }
+					NOT = {
+						AND = {
+							te_cmg_dravidian_core_ok = yes
+							var:te_cm_sol_ok_dravidian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_dravidian_status_running
 				trigger = {
 					te_cmg_dravidian_is_starter = yes
@@ -8583,6 +10774,118 @@ je_te_cm_indonesian = {
 					te_cmg_indonesian_is_starter = yes
 					global_var:te_cm_state_indonesian ?= 2
 					NOT = { has_variable = te_cm_done_indonesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_stalled_hold_javan
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					NOT = {
+						OR = {
+							te_cmg_indonesian_javan_measured = yes
+							te_cmg_indonesian_javan_switched_in = yes
+						}
+					}
+					te_cmg_indonesian_javan_available = yes
+					NOT = { has_global_variable = te_cm_switched_javan }
+					has_variable = te_cm_held_indonesian_javan
+					var:te_cm_held_indonesian_javan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_stalled_hold_malay
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					NOT = {
+						OR = {
+							te_cmg_indonesian_malay_measured = yes
+							te_cmg_indonesian_malay_switched_in = yes
+						}
+					}
+					te_cmg_indonesian_malay_available = yes
+					NOT = { has_global_variable = te_cm_switched_malay }
+					has_variable = te_cm_held_indonesian_malay
+					var:te_cm_held_indonesian_malay < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_stalled_hold_sumatran
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					NOT = {
+						OR = {
+							te_cmg_indonesian_sumatran_measured = yes
+							te_cmg_indonesian_sumatran_switched_in = yes
+						}
+					}
+					te_cmg_indonesian_sumatran_available = yes
+					NOT = { has_global_variable = te_cm_switched_sumatran }
+					has_variable = te_cm_held_indonesian_sumatran
+					var:te_cm_held_indonesian_sumatran < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_stalled_hold_bornean
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					NOT = {
+						OR = {
+							te_cmg_indonesian_bornean_measured = yes
+							te_cmg_indonesian_bornean_switched_in = yes
+						}
+					}
+					te_cmg_indonesian_bornean_available = yes
+					NOT = { has_global_variable = te_cm_switched_bornean }
+					has_variable = te_cm_held_indonesian_bornean
+					var:te_cm_held_indonesian_bornean < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					NOT = {
+						var:te_cm_sol_ok_indonesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_indonesian
+					var:te_cm_sol_gap_indonesian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_stalled_sol_close
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					te_cmg_indonesian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_indonesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_indonesian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_indonesian_is_starter = yes
+					global_var:te_cm_state_indonesian ?= 1
+					NOT = { has_variable = te_cm_done_indonesian }
+					NOT = {
+						AND = {
+							te_cmg_indonesian_core_ok = yes
+							var:te_cm_sol_ok_indonesian ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -8992,6 +11295,115 @@ je_te_cm_filipino = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_filipino_status_stalled_hold_filipino
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					NOT = {
+						te_cmg_filipino_filipino_measured = yes
+					}
+					te_cmg_filipino_filipino_available = yes
+					NOT = { has_global_variable = te_cm_switched_filipino }
+					has_variable = te_cm_held_filipino_filipino
+					var:te_cm_held_filipino_filipino < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_stalled_hold_visayan
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					NOT = {
+						OR = {
+							te_cmg_filipino_visayan_measured = yes
+							te_cmg_filipino_visayan_switched_in = yes
+						}
+					}
+					te_cmg_filipino_visayan_available = yes
+					NOT = { has_global_variable = te_cm_switched_visayan }
+					has_variable = te_cm_held_filipino_visayan
+					var:te_cm_held_filipino_visayan < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_stalled_hold_tagalog
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					NOT = {
+						OR = {
+							te_cmg_filipino_tagalog_measured = yes
+							te_cmg_filipino_tagalog_switched_in = yes
+						}
+					}
+					te_cmg_filipino_tagalog_available = yes
+					NOT = { has_global_variable = te_cm_switched_tagalog }
+					has_variable = te_cm_held_filipino_tagalog
+					var:te_cm_held_filipino_tagalog < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_stalled_hold_ilocano
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					NOT = {
+						OR = {
+							te_cmg_filipino_ilocano_measured = yes
+							te_cmg_filipino_ilocano_switched_in = yes
+						}
+					}
+					te_cmg_filipino_ilocano_available = yes
+					NOT = { has_global_variable = te_cm_switched_ilocano }
+					has_variable = te_cm_held_filipino_ilocano
+					var:te_cm_held_filipino_ilocano < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_stalled_sol_wide
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					NOT = {
+						var:te_cm_sol_ok_filipino ?= 1
+					}
+					has_variable = te_cm_sol_gap_filipino
+					var:te_cm_sol_gap_filipino >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_stalled_sol_close
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					te_cmg_filipino_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_filipino ?= 1
+					}
+					has_variable = te_cm_sol_gap_filipino
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_filipino_is_starter = yes
+					global_var:te_cm_state_filipino ?= 1
+					NOT = { has_variable = te_cm_done_filipino }
+					NOT = {
+						AND = {
+							te_cmg_filipino_core_ok = yes
+							var:te_cm_sol_ok_filipino ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_filipino_status_running
 				trigger = {
 					te_cmg_filipino_is_starter = yes
@@ -9381,6 +11793,100 @@ je_te_cm_nguni = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_nguni_status_stalled_hold_nguni
+				trigger = {
+					te_cmg_nguni_is_starter = yes
+					global_var:te_cm_state_nguni ?= 1
+					NOT = { has_variable = te_cm_done_nguni }
+					NOT = {
+						OR = {
+							te_cmg_nguni_nguni_measured = yes
+							te_cmg_nguni_nguni_switched_in = yes
+						}
+					}
+					te_cmg_nguni_nguni_available = yes
+					NOT = { has_global_variable = te_cm_switched_nguni }
+					has_variable = te_cm_held_nguni_nguni
+					var:te_cm_held_nguni_nguni < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_nguni_status_stalled_hold_zulu
+				trigger = {
+					te_cmg_nguni_is_starter = yes
+					global_var:te_cm_state_nguni ?= 1
+					NOT = { has_variable = te_cm_done_nguni }
+					NOT = {
+						OR = {
+							te_cmg_nguni_zulu_measured = yes
+							te_cmg_nguni_zulu_switched_in = yes
+						}
+					}
+					te_cmg_nguni_zulu_available = yes
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					has_variable = te_cm_held_nguni_zulu
+					var:te_cm_held_nguni_zulu < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_nguni_status_stalled_hold_xhosa
+				trigger = {
+					te_cmg_nguni_is_starter = yes
+					global_var:te_cm_state_nguni ?= 1
+					NOT = { has_variable = te_cm_done_nguni }
+					NOT = {
+						OR = {
+							te_cmg_nguni_xhosa_measured = yes
+							te_cmg_nguni_xhosa_switched_in = yes
+						}
+					}
+					te_cmg_nguni_xhosa_available = yes
+					NOT = { has_global_variable = te_cm_switched_xhosa }
+					has_variable = te_cm_held_nguni_xhosa
+					var:te_cm_held_nguni_xhosa < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_nguni_status_stalled_sol_wide
+				trigger = {
+					te_cmg_nguni_is_starter = yes
+					global_var:te_cm_state_nguni ?= 1
+					NOT = { has_variable = te_cm_done_nguni }
+					NOT = {
+						var:te_cm_sol_ok_nguni ?= 1
+					}
+					has_variable = te_cm_sol_gap_nguni
+					var:te_cm_sol_gap_nguni >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_nguni_status_stalled_sol_close
+				trigger = {
+					te_cmg_nguni_is_starter = yes
+					global_var:te_cm_state_nguni ?= 1
+					NOT = { has_variable = te_cm_done_nguni }
+					te_cmg_nguni_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_nguni ?= 1
+					}
+					has_variable = te_cm_sol_gap_nguni
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_nguni_is_starter = yes
+					global_var:te_cm_state_nguni ?= 1
+					NOT = { has_variable = te_cm_done_nguni }
+					NOT = {
+						AND = {
+							te_cmg_nguni_core_ok = yes
+							var:te_cm_sol_ok_nguni ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_nguni_status_running
 				trigger = {
 					te_cmg_nguni_is_starter = yes
@@ -9726,6 +12232,130 @@ je_te_cm_latin = {
 					te_cmg_latin_is_starter = yes
 					global_var:te_cm_state_latin ?= 2
 					NOT = { has_variable = te_cm_done_latin }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_stalled_hold_french
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_latin_french_measured = yes
+								te_cmg_latin_french_years_met = yes
+							}
+							te_cmg_latin_french_switched_in = yes
+						}
+					}
+					te_cmg_latin_french_available = yes
+					NOT = { has_global_variable = te_cm_switched_french }
+					has_variable = te_cm_held_latin_french
+					var:te_cm_held_latin_french < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_stalled_hold_cm_italian
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_latin_cm_italian_measured = yes
+								te_cmg_latin_cm_italian_years_met = yes
+							}
+							te_cmg_latin_cm_italian_switched_in = yes
+						}
+					}
+					te_cmg_latin_cm_italian_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_italian }
+					has_variable = te_cm_held_latin_cm_italian
+					var:te_cm_held_latin_cm_italian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_stalled_hold_spanish
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_latin_spanish_measured = yes
+								te_cmg_latin_spanish_years_met = yes
+							}
+							te_cmg_latin_spanish_switched_in = yes
+						}
+					}
+					te_cmg_latin_spanish_available = yes
+					NOT = { has_global_variable = te_cm_switched_spanish }
+					has_variable = te_cm_held_latin_spanish
+					var:te_cm_held_latin_spanish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_stalled_hold_portuguese
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_latin_portuguese_measured = yes
+								te_cmg_latin_portuguese_years_met = yes
+							}
+							te_cmg_latin_portuguese_switched_in = yes
+						}
+					}
+					te_cmg_latin_portuguese_available = yes
+					NOT = { has_global_variable = te_cm_switched_portuguese }
+					has_variable = te_cm_held_latin_portuguese
+					var:te_cm_held_latin_portuguese < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_stalled_sol_wide
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					NOT = {
+						var:te_cm_sol_ok_latin ?= 1
+					}
+					has_variable = te_cm_sol_gap_latin
+					var:te_cm_sol_gap_latin >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_stalled_sol_close
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					te_cmg_latin_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_latin ?= 1
+					}
+					has_variable = te_cm_sol_gap_latin
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_latin_is_starter = yes
+					global_var:te_cm_state_latin ?= 1
+					NOT = { has_variable = te_cm_done_latin }
+					NOT = {
+						AND = {
+							te_cmg_latin_core_ok = yes
+							var:te_cm_sol_ok_latin ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -10249,6 +12879,109 @@ je_te_cm_pan_slavic = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_stalled_hold_cm_east_slavic
+				trigger = {
+					te_cmg_pan_slavic_is_starter = yes
+					global_var:te_cm_state_pan_slavic ?= 1
+					NOT = { has_variable = te_cm_done_pan_slavic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_slavic_cm_east_slavic_measured = yes
+								te_cmg_pan_slavic_cm_east_slavic_years_met = yes
+							}
+							te_cmg_pan_slavic_cm_east_slavic_switched_in = yes
+						}
+					}
+					te_cmg_pan_slavic_cm_east_slavic_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_east_slavic }
+					has_variable = te_cm_held_pan_slavic_cm_east_slavic
+					var:te_cm_held_pan_slavic_cm_east_slavic < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_stalled_hold_cm_czechoslovak
+				trigger = {
+					te_cmg_pan_slavic_is_starter = yes
+					global_var:te_cm_state_pan_slavic ?= 1
+					NOT = { has_variable = te_cm_done_pan_slavic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_slavic_cm_czechoslovak_measured = yes
+								te_cmg_pan_slavic_cm_czechoslovak_years_met = yes
+							}
+							te_cmg_pan_slavic_cm_czechoslovak_switched_in = yes
+						}
+					}
+					te_cmg_pan_slavic_cm_czechoslovak_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_czechoslovak }
+					has_variable = te_cm_held_pan_slavic_cm_czechoslovak
+					var:te_cm_held_pan_slavic_cm_czechoslovak < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_stalled_hold_cm_yugoslav
+				trigger = {
+					te_cmg_pan_slavic_is_starter = yes
+					global_var:te_cm_state_pan_slavic ?= 1
+					NOT = { has_variable = te_cm_done_pan_slavic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_slavic_cm_yugoslav_measured = yes
+								te_cmg_pan_slavic_cm_yugoslav_years_met = yes
+							}
+							te_cmg_pan_slavic_cm_yugoslav_switched_in = yes
+						}
+					}
+					te_cmg_pan_slavic_cm_yugoslav_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_yugoslav }
+					has_variable = te_cm_held_pan_slavic_cm_yugoslav
+					var:te_cm_held_pan_slavic_cm_yugoslav < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_stalled_sol_wide
+				trigger = {
+					te_cmg_pan_slavic_is_starter = yes
+					global_var:te_cm_state_pan_slavic ?= 1
+					NOT = { has_variable = te_cm_done_pan_slavic }
+					NOT = {
+						var:te_cm_sol_ok_pan_slavic ?= 1
+					}
+					has_variable = te_cm_sol_gap_pan_slavic
+					var:te_cm_sol_gap_pan_slavic >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_stalled_sol_close
+				trigger = {
+					te_cmg_pan_slavic_is_starter = yes
+					global_var:te_cm_state_pan_slavic ?= 1
+					NOT = { has_variable = te_cm_done_pan_slavic }
+					te_cmg_pan_slavic_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_pan_slavic ?= 1
+					}
+					has_variable = te_cm_sol_gap_pan_slavic
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_pan_slavic_is_starter = yes
+					global_var:te_cm_state_pan_slavic ?= 1
+					NOT = { has_variable = te_cm_done_pan_slavic }
+					NOT = {
+						AND = {
+							te_cmg_pan_slavic_core_ok = yes
+							var:te_cm_sol_ok_pan_slavic ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_pan_slavic_status_running
 				trigger = {
 					te_cmg_pan_slavic_is_starter = yes
@@ -10702,6 +13435,152 @@ je_te_cm_pan_turkic = {
 					te_cmg_pan_turkic_is_starter = yes
 					global_var:te_cm_state_pan_turkic ?= 2
 					NOT = { has_variable = te_cm_done_pan_turkic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_hold_cm_oghuz_turkic
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_turkic_cm_oghuz_turkic_measured = yes
+								te_cmg_pan_turkic_cm_oghuz_turkic_years_met = yes
+							}
+							te_cmg_pan_turkic_cm_oghuz_turkic_switched_in = yes
+						}
+					}
+					te_cmg_pan_turkic_cm_oghuz_turkic_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_oghuz_turkic }
+					has_variable = te_cm_held_pan_turkic_cm_oghuz_turkic
+					var:te_cm_held_pan_turkic_cm_oghuz_turkic < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_hold_uzbek
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_turkic_uzbek_measured = yes
+								te_cmg_pan_turkic_uzbek_years_met = yes
+							}
+							te_cmg_pan_turkic_uzbek_switched_in = yes
+						}
+					}
+					te_cmg_pan_turkic_uzbek_available = yes
+					NOT = { has_global_variable = te_cm_switched_uzbek }
+					has_variable = te_cm_held_pan_turkic_uzbek
+					var:te_cm_held_pan_turkic_uzbek < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_hold_kazak
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_turkic_kazak_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_pan_turkic_kazak_switched_in = yes
+						}
+					}
+					te_cmg_pan_turkic_kazak_available = yes
+					NOT = { has_global_variable = te_cm_switched_kazak }
+					has_variable = te_cm_held_pan_turkic_kazak
+					var:te_cm_held_pan_turkic_kazak < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_hold_tatar
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_turkic_tatar_measured = yes
+								te_cm_tier_tech = { TIER = 2 }
+								te_cmg_pan_turkic_tatar_years_met = yes
+							}
+							te_cmg_pan_turkic_tatar_switched_in = yes
+						}
+					}
+					te_cmg_pan_turkic_tatar_available = yes
+					NOT = { has_global_variable = te_cm_switched_tatar }
+					has_variable = te_cm_held_pan_turkic_tatar
+					var:te_cm_held_pan_turkic_tatar < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_hold_kirgiz
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_turkic_kirgiz_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_pan_turkic_kirgiz_switched_in = yes
+						}
+					}
+					te_cmg_pan_turkic_kirgiz_available = yes
+					NOT = { has_global_variable = te_cm_switched_kirgiz }
+					has_variable = te_cm_held_pan_turkic_kirgiz
+					var:te_cm_held_pan_turkic_kirgiz < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_sol_wide
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						var:te_cm_sol_ok_pan_turkic ?= 1
+					}
+					has_variable = te_cm_sol_gap_pan_turkic
+					var:te_cm_sol_gap_pan_turkic >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_stalled_sol_close
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					te_cmg_pan_turkic_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_pan_turkic ?= 1
+					}
+					has_variable = te_cm_sol_gap_pan_turkic
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_pan_turkic_is_starter = yes
+					global_var:te_cm_state_pan_turkic ?= 1
+					NOT = { has_variable = te_cm_done_pan_turkic }
+					NOT = {
+						AND = {
+							te_cmg_pan_turkic_core_ok = yes
+							var:te_cm_sol_ok_pan_turkic ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
@@ -11307,6 +14186,88 @@ je_te_cm_pan_malay = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_stalled_hold_cm_indonesian
+				trigger = {
+					te_cmg_pan_malay_is_starter = yes
+					global_var:te_cm_state_pan_malay ?= 1
+					NOT = { has_variable = te_cm_done_pan_malay }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_malay_cm_indonesian_measured = yes
+								te_cmg_pan_malay_cm_indonesian_years_met = yes
+							}
+							te_cmg_pan_malay_cm_indonesian_switched_in = yes
+						}
+					}
+					te_cmg_pan_malay_cm_indonesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_indonesian }
+					has_variable = te_cm_held_pan_malay_cm_indonesian
+					var:te_cm_held_pan_malay_cm_indonesian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_stalled_hold_filipino
+				trigger = {
+					te_cmg_pan_malay_is_starter = yes
+					global_var:te_cm_state_pan_malay ?= 1
+					NOT = { has_variable = te_cm_done_pan_malay }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_pan_malay_filipino_measured = yes
+								te_cmg_pan_malay_filipino_years_met = yes
+							}
+							te_cmg_pan_malay_filipino_switched_in = yes
+						}
+					}
+					te_cmg_pan_malay_filipino_available = yes
+					NOT = { has_global_variable = te_cm_switched_filipino }
+					has_variable = te_cm_held_pan_malay_filipino
+					var:te_cm_held_pan_malay_filipino < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_stalled_sol_wide
+				trigger = {
+					te_cmg_pan_malay_is_starter = yes
+					global_var:te_cm_state_pan_malay ?= 1
+					NOT = { has_variable = te_cm_done_pan_malay }
+					NOT = {
+						var:te_cm_sol_ok_pan_malay ?= 1
+					}
+					has_variable = te_cm_sol_gap_pan_malay
+					var:te_cm_sol_gap_pan_malay >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_stalled_sol_close
+				trigger = {
+					te_cmg_pan_malay_is_starter = yes
+					global_var:te_cm_state_pan_malay ?= 1
+					NOT = { has_variable = te_cm_done_pan_malay }
+					te_cmg_pan_malay_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_pan_malay ?= 1
+					}
+					has_variable = te_cm_sol_gap_pan_malay
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_pan_malay_is_starter = yes
+					global_var:te_cm_state_pan_malay ?= 1
+					NOT = { has_variable = te_cm_done_pan_malay }
+					NOT = {
+						AND = {
+							te_cmg_pan_malay_core_ok = yes
+							var:te_cm_sol_ok_pan_malay ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
 				desc = je_te_cm_pan_malay_status_running
 				trigger = {
 					te_cmg_pan_malay_is_starter = yes
@@ -11692,6 +14653,109 @@ je_te_cm_east_african = {
 					te_cmg_east_african_is_starter = yes
 					global_var:te_cm_state_east_african ?= 2
 					NOT = { has_variable = te_cm_done_east_african }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_stalled_hold_swahili
+				trigger = {
+					te_cmg_east_african_is_starter = yes
+					global_var:te_cm_state_east_african ?= 1
+					NOT = { has_variable = te_cm_done_east_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_east_african_swahili_measured = yes
+								te_cmg_east_african_swahili_years_met = yes
+							}
+							te_cmg_east_african_swahili_switched_in = yes
+						}
+					}
+					te_cmg_east_african_swahili_available = yes
+					NOT = { has_global_variable = te_cm_switched_swahili }
+					has_variable = te_cm_held_east_african_swahili
+					var:te_cm_held_east_african_swahili < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_stalled_hold_nyamwezi
+				trigger = {
+					te_cmg_east_african_is_starter = yes
+					global_var:te_cm_state_east_african ?= 1
+					NOT = { has_variable = te_cm_done_east_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_east_african_nyamwezi_measured = yes
+								te_cmg_east_african_nyamwezi_years_met = yes
+							}
+							te_cmg_east_african_nyamwezi_switched_in = yes
+						}
+					}
+					te_cmg_east_african_nyamwezi_available = yes
+					NOT = { has_global_variable = te_cm_switched_nyamwezi }
+					has_variable = te_cm_held_east_african_nyamwezi
+					var:te_cm_held_east_african_nyamwezi < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_stalled_hold_sukuma
+				trigger = {
+					te_cmg_east_african_is_starter = yes
+					global_var:te_cm_state_east_african ?= 1
+					NOT = { has_variable = te_cm_done_east_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_east_african_sukuma_measured = yes
+								te_cmg_east_african_sukuma_years_met = yes
+							}
+							te_cmg_east_african_sukuma_switched_in = yes
+						}
+					}
+					te_cmg_east_african_sukuma_available = yes
+					NOT = { has_global_variable = te_cm_switched_sukuma }
+					has_variable = te_cm_held_east_african_sukuma
+					var:te_cm_held_east_african_sukuma < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_stalled_sol_wide
+				trigger = {
+					te_cmg_east_african_is_starter = yes
+					global_var:te_cm_state_east_african ?= 1
+					NOT = { has_variable = te_cm_done_east_african }
+					NOT = {
+						var:te_cm_sol_ok_east_african ?= 1
+					}
+					has_variable = te_cm_sol_gap_east_african
+					var:te_cm_sol_gap_east_african >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_stalled_sol_close
+				trigger = {
+					te_cmg_east_african_is_starter = yes
+					global_var:te_cm_state_east_african ?= 1
+					NOT = { has_variable = te_cm_done_east_african }
+					te_cmg_east_african_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_east_african ?= 1
+					}
+					has_variable = te_cm_sol_gap_east_african
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_east_african_is_starter = yes
+					global_var:te_cm_state_east_african ?= 1
+					NOT = { has_variable = te_cm_done_east_african }
+					NOT = {
+						AND = {
+							te_cmg_east_african_core_ok = yes
+							var:te_cm_sol_ok_east_african ?= 1
+						}
+					}
 				}
 			}
 			triggered_desc = {
