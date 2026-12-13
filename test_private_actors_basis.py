@@ -324,11 +324,16 @@ class BasesTest(unittest.TestCase):
             self.assertRegex(principles, r"(?m)^(REPLACE:)?principle_foreign_investment_" + tier + r" = \{")
 
     def test_the_cc_basis_names_the_firm(self):
+        # the article is read through te_pa_cn_cc_held (the host's own grant, or its top overlord's: the 2026-12-13
+        # pledges design), with the slot's saved scopes
         body = block(self.triggers, "te_pa_cn_b_cc")
-        for needed in ("scope:te_pa_cn_bhost = {", "any_scope_treaty = {", "any_scope_article = {",
-                       "has_type = corporate_concessions", "source_country = scope:te_pa_cn_bhost",
-                       "target_country = scope:te_pa_home", "input_company ?= scope:te_pa_cn_firm"):
-            self.assertIn(needed, body)
+        self.assertIn("te_pa_cn_cc_held = { HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home "
+                      "FIRM = scope:te_pa_cn_firm }", body)
+        own = block(self.triggers, "te_pa_cn_cc_own")
+        for needed in ("$HOST$ = {", "any_scope_treaty = {", "any_scope_article = {",
+                       "has_type = corporate_concessions", "source_country = $HOST$",
+                       "target_country = $HOME$", "input_company ?= $FIRM$"):
+            self.assertIn(needed, own)
         article = text("common/treaty_articles/104_corporate_concessions.txt")
         self.assertRegex(article, r"(?m)^corporate_concessions = \{")
         self.assertRegex(article, r"required_inputs = \{\s*company\s*\}")

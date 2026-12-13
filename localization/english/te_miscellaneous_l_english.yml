@@ -11665,6 +11665,7 @@
  te_pa_ab_expel_does_tt:0 "We declare that we will expel the concession in #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_countdown')|0]#! months."
  te_pa_ab_expel_home_line:0 "Its home country is told, and when the time is up we decide whether to carry it out. Expelling it costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_ex_relations_size')|0]#! relations with its home country."
  te_pa_ab_expel_open_tt:0 "No other expulsion of ours is under way, and none ended within the last year"
+ te_pa_ab_expel_treaty_tt:0 "No $corporate_concessions$ treaty of ours names this company, and we are not its country's subject"
  te_pa_ab_expel_ours_tt:0 "The concession is in one of our states"
  te_pa_ab_expel_quiet_line:0 "No government answers for it, so none is told and none takes offense. When the time is up we decide whether to carry it out."
  te_pa_ab_header:0 "Abroad"

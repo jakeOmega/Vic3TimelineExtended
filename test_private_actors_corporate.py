@@ -90,10 +90,13 @@ class ArticleTest(unittest.TestCase):
         # asks that its target owns a company
         target = flat(get(get(self.article, "possible"), "scope:other_country"))
         self.assertIn("any_company = { has_variable = te_pa_init }", target)
-        # and the basis it gives reads the same direction: source the host, target the firm's home
+        # and the basis it gives reads the same direction: source the host, target the firm's home (through
+        # te_pa_cn_cc_held, which also reads a subject host's top overlord: the 2026-12-13 pledges design)
         basis = block(text(TRIGGERS), "te_pa_cn_b_cc")
-        self.assertIn("source_country = scope:te_pa_cn_bhost", basis)
-        self.assertIn("target_country = scope:te_pa_home", basis)
+        self.assertIn("HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home", basis)
+        own = block(text(TRIGGERS), "te_pa_cn_cc_own")
+        self.assertIn("source_country = $HOST$", own)
+        self.assertIn("target_country = $HOME$", own)
 
     def test_the_picker_offers_the_targets_firms(self):
         gui = text(RIGHT_CLICK)

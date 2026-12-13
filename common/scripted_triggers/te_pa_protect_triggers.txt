@@ -31,11 +31,13 @@ te_pa_pr_slot_plain = {
 }
 
 # Slot N would have its firm ask for protection (§ 7.4): Trouble at te_pa_pr_trouble_line or a declared expulsion, in
-# the open under its home's flag, and no pledge already given on it.
+# the open under its home's flag, no pledge already given on it, and not protected already (te_pa_cn_protected: a
+# Corporate Concessions article naming its firm, or its host its home's subject).
 te_pa_pr_slot_asks = {
 	te_pa_pr_slot_on = { N = $N$ }
 	te_pa_pr_slot_plain = { N = $N$ }
 	te_pa_pr_open_off = { VAR = te_pa_c$N$_pledge }
+	NOT = { te_pa_cn_protected = { N = $N$ } }
 	OR = {
 		var:te_pa_c$N$_expel ?= 1
 		AND = {
