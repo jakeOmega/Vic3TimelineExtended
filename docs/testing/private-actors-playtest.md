@@ -6836,3 +6836,12 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Turmoil until the next month; nothing errors.
 1322. **Single-state bloc.** A bloc of one state shows "Single-state bloc" under What Holds It Together, with its
       hover, in place of "Its states' pull" and "What holds it most"; Public Money has no note under it.
+
+### The final polish, PR A: column 1's order and the wants list (items 1323 to 1325; 2026-12-13)
+
+1323. **Order.** Column 1 reads the overview, the petition box, the Year in Brief, Standing Orders, then What Our
+      Actors Want; opening a long wants list leaves the brief and Standing Orders where they were.
+1324. **No Ask.** A firm's line in What Our Actors Want has its arrow alone; the state card's Ask a Firm section still
+      asks for holdings.
+1325. **Icons.** Each line shows its actor's small icon: a firm its company type's, an organization its movement's
+      picture, a bloc a placeholder icon (the art pass replaces it); the names still wrap to two lines.

@@ -2708,12 +2708,10 @@ types te_pa_tab_types
 		}
 	}
 
-	### A firm's name line in the block: its name (380, two lines at most), and
-	### at its right the firm's controls ("fw_actions", 96): "Ask" (P3's
-	### holdings on request, 68 x 24, te_pa_hreq_effects.txt: it opens the
-	### state of the firm's works, whose card's "Ask a Firm" section asks it
-	### for a holding there at its lowest price, and from which any of our
-	### states is a click away) and its arrow to its page.
+	### A firm's name line in What Our Actors Want: the firm's icon (24, its company type's, as the roster's),
+	### its name (352, two lines at most) and at its right its arrow to its page ("fw_actions"). The owner's final
+	### polish of 2026-12-13 took the "Ask" button out: it opened the state of the firm's works, not an ask, and the
+	### state card's Ask a Firm section stays where it was. Every actor's line now has the same icon and arrow.
 	type te_pa_fw_firm_line = widget {
 		size = { 480 26 }
 
@@ -2722,12 +2720,18 @@ types te_pa_tab_types
 			size = { 380 26 }
 			parentanchor = left|vcenter
 
+			icon = {
+				size = { 24 24 }
+				parentanchor = left|vcenter
+				texture = "[Company.GetCompanyType.GetIcon]"
+			}
 			textbox = {
+				position = { 28 0 }
 				parentanchor = left|vcenter
 				autoresize = yes
 				multiline = yes
 				elide = right
-				maximumsize = { 380 26 }
+				maximumsize = { 352 26 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
@@ -2741,26 +2745,6 @@ types te_pa_tab_types
 			spacing = 4
 
 			block "fw_actions" {
-				button = {
-					using = default_button_action
-					size = { 68 24 }
-					parentanchor = vcenter
-					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
-					visible = "[And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), State.IsValid )]"
-					tooltip = "te_pa_fw_ask_works_tt"
-					onclick = "[GetVariableSystem.Clear('te_popup')]"
-					onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
-					onclick = "[State.ZoomToCapital]"
-
-					textbox = {
-						parentanchor = center
-						align = center|nobaseline
-						autoresize = yes
-						max_width = 60
-						using = te_pa_fontsize_row
-						text = "te_pa_fw_ask_works"
-					}
-				}
 				te_pa_firm_link = {
 					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 					blockoverride "link_own" {
@@ -2775,19 +2759,26 @@ types te_pa_tab_types
 	}
 
 	### An organization's or a bloc's name line in What Our Actors Want, as
-	### te_pa_fw_firm_line is a firm's: its name (380, two lines at most) and
-	### at its right its arrow to its page ("aw_open"). No Ask: the asks are
-	### answered from the actor's page (its Requests, or the capital's
-	### actions), which the arrow opens.
+	### te_pa_fw_firm_line is a firm's: its icon ("aw_icon", 24), its name (352,
+	### two lines at most) and at its right its arrow to its page ("aw_open").
+	### The asks are answered from the actor's page (its Requests, or the
+	### capital's actions), which the arrow opens.
 	type te_pa_aw_name_line = widget {
 		size = { 480 26 }
 
+		widget = {
+			size = { 24 24 }
+			parentanchor = left|vcenter
+
+			block "aw_icon" {}
+		}
 		textbox = {
+			position = { 28 0 }
 			parentanchor = left|vcenter
 			autoresize = yes
 			multiline = yes
 			elide = right
-			maximumsize = { 380 26 }
+			maximumsize = { 352 26 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			default_format = "#title"
@@ -2882,6 +2873,13 @@ types te_pa_tab_types
 						spacing = 2
 
 						te_pa_aw_name_line = {
+							blockoverride "aw_icon" {
+								icon = {
+									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+									size = { 24 24 }
+									texture = "[PoliticalMovement.GetTexture]"
+								}
+							}
 							blockoverride "aw_name" {
 								text = "te_pa_org_row_name"
 							}
@@ -2916,6 +2914,13 @@ types te_pa_tab_types
 						spacing = 2
 
 						te_pa_aw_name_line = {
+							### placeholder art until the art pass: a bloc's own icon is to come
+							blockoverride "aw_icon" {
+								icon = {
+									size = { 24 24 }
+									texture = "gfx/interface/icons/private_actors_icons/pv_seat.dds"
+								}
+							}
 							blockoverride "aw_name" {
 								text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
 							}
@@ -3263,13 +3268,13 @@ types te_pa_tab_types
 		blockoverride "tab_content" {
 			block "te_pa_tab_layout" {
 				### Column 1's, what is happening and our rules: the overview, the
-				### petition box, What Our Firms Want (while a firm wants something),
-				### the Year in Brief and Standing Orders.
+				### petition box, the Year in Brief, Standing Orders and What Our
+				### Actors Want (while an actor wants something), last.
 				te_pa_overview_panel = {}
 				te_pa_petition_panel = {}
-				te_pa_wants_panel = {}
 				te_pa_brief_panel = {}
 				te_pa_orders_panel = {}
+				te_pa_wants_panel = {}
 				### Column 2's, the actors: the firms, then the movement actors'
 				### section and the container actors', each shown only while one exists.
 				te_pa_roster_panel = {}
@@ -3289,7 +3294,7 @@ types te_pa_tab_types
 	### § 7), te_pa_tab_layout's override in the window's full-screen frame, one
 	### theme a column of a fixed 520 (te_ui_columns_three; the owner's brief of
 	### 2026-12-12): column 1 what is happening and our rules (the overview, the
-	### petition box, What Our Firms Want, the Year in Brief, Standing Orders),
+	### petition box, the Year in Brief, Standing Orders, What Our Actors Want),
 	### column 2 the actors (the firms, the movement actors, the container
 	### actors), column 3 where they act (Politics, Abroad, the ledger). The
 	### tab's gate stays on the frame's parent, and the overview, the roster and
@@ -3300,11 +3305,12 @@ types te_pa_tab_types
 		blockoverride "column_1" {
 			te_pa_overview_panel = {}
 			te_pa_petition_panel = {}
-			### P2 of the play-test notes of 2026-12-03: What Our Firms Want,
-			### shown only while a firm wants something.
-			te_pa_wants_panel = {}
 			te_pa_brief_panel = {}
 			te_pa_orders_panel = {}
+			### P2 of the play-test notes of 2026-12-03: What Our Actors Want, shown only while
+			### an actor wants something; last since the owner's final polish of 2026-12-13, so
+			### a long list never pushes the Year in Brief and Standing Orders off the screen.
+			te_pa_wants_panel = {}
 		}
 
 		### Column 2: the actors. The firms, then the chassis S3's movement

@@ -218,8 +218,8 @@ class StructureTest(unittest.TestCase):
         # the owner's brief of 2026-12-12: column 1's what is happening and our rules, column 2's the actors (the
         # firms first), column 3's where they act
         self.assertEqual(re.findall(r"^\t+(te_\w+_(?:panel|card)) = \{\}", content, re.M),
-                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_wants_panel", "te_pa_brief_panel",
-                          "te_pa_orders_panel", "te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
+                         ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_brief_panel", "te_pa_orders_panel",
+                          "te_pa_wants_panel", "te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
                           "te_pa_ca_crim_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
@@ -232,8 +232,9 @@ class StructureTest(unittest.TestCase):
         # firms then the movement actors and the container actors (each shown only while one exists); where they
         # act, Politics (Task 5a) and Abroad (Task 9) above the ledger. Regional Diversity is the National Politics
         # tab's (te_np_card_diversity), not this tab's.
-        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_wants_panel",
-                                    "te_pa_brief_panel", "te_pa_orders_panel"],
+        # What Our Actors Want last in column 1 (the owner's final polish of 2026-12-13)
+        self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_brief_panel",
+                                    "te_pa_orders_panel", "te_pa_wants_panel"],
                                    ["te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
                                     "te_pa_ca_crim_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
