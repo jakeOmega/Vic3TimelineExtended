@@ -693,6 +693,7 @@
  te_pa_det_pressure_head:0 "Pressure"
  te_pa_det_reg:0 "$te_pa_holding_reg$: #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!"
  te_pa_det_weight_head:0 "Weight"
+ te_pa_org_page_name_who:0 "Name: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!"
  te_pa_row_cond_tt:0 "#b Condition: [ScriptContainer.GetCustom('te_pa_cond_name')]#!\nRead at its last turn from its company's [concept_prosperity]."
  te_pa_row_details_hide:0 "Hide Details"
  te_pa_row_details_show:0 "Show Details"

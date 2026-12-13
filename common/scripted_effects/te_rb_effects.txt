@@ -3859,6 +3859,67 @@ te_rb_name_all = {
 			check_range_bounds = no
 			te_rb_name_one = yes
 		}
+		te_rb_nm_dedupe = yes
+	}
+}
+
+# Country scope (scope:te_rb_home), the end of te_rb_name_all. The owner's polish brief of 2026-12-12: "no two
+# auto-named actors in the same country share a name" (two "Agrarian State League"s on one tab). te_rb_name_one
+# already skips a candidate a heavier bloc took this year; this pass holds the rule whatever path left a name behind:
+# heaviest first, a bloc whose name (its code and its faith or people) a heavier bloc already holds this year falls
+# back to its seat's name (code 0), which no two blocs share, since a state anchors one bloc. Each bloc's row then
+# takes its name at once (te_pa_r_rb_nm, te_pa_r_rb_nm_s), so the tab never shows last year's name beside a bloc that
+# took it this year until the row's next sync.
+te_rb_nm_dedupe = {
+	if = {
+		limit = { has_variable_list = te_pa_cas }
+		ordered_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				var:te_pa_ca_type ?= 2
+				has_variable = te_rb_anchor
+			}
+			order_by = te_rb_nm_order
+			min = 0
+			max = 4
+			check_range_bounds = no
+			save_scope_as = te_rb_nm_me
+			if = {
+				limit = {
+					has_variable = te_rb_nm
+					var:te_rb_nm > 0
+					scope:te_rb_home = {
+						any_in_list = {
+							variable = te_pa_cas
+							has_tag = te_pa_ca
+							var:te_pa_ca_type ?= 2
+							NOT = { this = scope:te_rb_nm_me }
+							var:te_rb_nm_dd ?= scope:te_rb_home.var:te_rb_yr
+							var:te_rb_nm ?= scope:te_rb_nm_me.var:te_rb_nm
+							OR = {
+								AND = {
+									NOT = { has_variable = te_rb_nm_s }
+									scope:te_rb_nm_me = { NOT = { has_variable = te_rb_nm_s } }
+								}
+								var:te_rb_nm_s ?= scope:te_rb_nm_me.var:te_rb_nm_s
+							}
+						}
+					}
+				}
+				set_variable = { name = te_rb_nm value = 0 }
+				te_pa_drop = { VAR = te_rb_nm_s }
+			}
+			set_variable = { name = te_rb_nm_dd value = scope:te_rb_home.var:te_rb_yr }
+			var:te_pa_row ?= {
+				set_variable = { name = te_pa_r_rb_nm value = scope:te_rb_nm_me.var:te_rb_nm }
+				te_pa_drop = { VAR = te_pa_r_rb_nm_s }
+				if = {
+					limit = { scope:te_rb_nm_me = { has_variable = te_rb_nm_s } }
+					set_variable = { name = te_pa_r_rb_nm_s value = scope:te_rb_nm_me.var:te_rb_nm_s }
+				}
+			}
+		}
 	}
 }
 

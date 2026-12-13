@@ -6797,3 +6797,14 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       each bloc pressing an aim, appears by its own name with an arrow to its page and its "Aim:" line, its hover saying
       where it is answered.
 1307. **National Info.** The section stays on our own tab only.
+
+### The polish brief, PR 5: one name for each actor (items 1308 to 1311; 2026-12-13)
+
+1308. **Bloc names.** In a country with several blocs (the 1836 USA, Brazil, Russia), no two blocs share a name on the
+      tab, the window's list or their pages, the year of the first redraw and after; a lighter bloc whose name a heavier
+      one took is named for its seat.
+1309. **Organization in the window.** A movement whose organization has formed is listed at the window's left by the
+      organization's name, and its page's header names the organization, its hover saying which movement it speaks for.
+1310. **Movement link.** Under that header, "Movement: <name>" opens the movement's own panel; the Organization
+      section no longer repeats the name.
+1311. **Ledger and demands.** The ledger's lines and What Our Actors Want name the organization the same way.
