@@ -42139,6 +42139,14 @@
   "en": "#b Defining Traits#!\\nWhere the bloc's people differ most from the country's in the work they do: its farming, industry and towns, and its slaves where slavery is legal.",
   "ru": "#b Определяющие черты#!\\nВ чём население блока больше всего отличается от населения страны по роду занятий: земледелие, промышленность и города, а также рабы там, где рабство законно."
  },
+ "te_pa_ca_rb_under_floor": {
+  "en": "#R At risk of dissolving:#! #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! of the country's weight, under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!",
+  "ru": "#R Под угрозой распада:#! #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! веса страны, ниже #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!"
+ },
+ "te_pa_ca_rb_under_floor_tt": {
+  "en": "#b At Risk of Dissolving#!\\nThe bloc holds #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! of the country's weight across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. A bloc under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!, or with only one state, dissolves if it is still under at the next yearly redraw, and its states join their neighbors. A country's last bloc never dissolves this way.",
+  "ru": "#b Под угрозой распада#!\\nНа блок приходится #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! веса страны на #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! областей. Блок с весом ниже #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! или из одной области распадается, если при следующем ежегодном пересмотре вес всё ещё ниже порога, а его области присоединяются к соседним. Последний блок страны так не распадается."
+ },
  "te_pa_ca_rb_uninc_tt": {
   "en": "Unincorporated: it counts for half its weight and never anchors a bloc.",
   "ru": "Невключённая: учитывается за половину своего веса и никогда не становится опорой блока."
@@ -42196,8 +42204,8 @@
   "ru": "Вес: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#!"
  },
  "te_pa_ca_rx_weight_tt": {
-  "en": "#b Weight#!\\nThe bloc's share of the country's weight, its people and its economy together: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. The blocs are listed by it.",
-  "ru": "#b Вес#!\\nДоля блока в весе страны, в населении и экономике вместе: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! на #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! областей. Блоки перечислены по нему."
+  "en": "#b Weight#!\\nThe bloc's share of the country's weight, its people and its economy together: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! across #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! states. The blocs are listed by it.\\n\\nA bloc dissolves if it is under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#! at two yearly redraws in a row, and its states join their neighbors. A bloc with only one state counts as under. A new bloc forms only if it would hold #v [ScriptContainer.MakeScope.ScriptValue('te_rb_form_min')|%0]#! or more.",
+  "ru": "#b Вес#!\\nДоля блока в весе страны, в населении и экономике вместе: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_share')|%0]#! на #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! областей. Блоки перечислены по нему.\\n\\nБлок распадается, если два ежегодных пересмотра подряд его вес ниже #v [ScriptContainer.MakeScope.ScriptValue('te_rb_floor')|%0]#!, а его области присоединяются к соседним. Блок из одной области считается ниже порога. Новый блок образуется, только если его вес составит не менее #v [ScriptContainer.MakeScope.ScriptValue('te_rb_form_min')|%0]#!."
  },
  "te_pa_ca_spending_tt": {
   "en": "#b Spending#!\\nWhat the actor spent from its Funds over the year to its last turn, by use.",

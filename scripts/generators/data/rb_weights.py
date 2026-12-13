@@ -51,6 +51,9 @@ WEIGHTS = {
     "seed_min_ring": (2, "a later seed (or a challenger) must lie at least this many rings from every anchor"),
     "seed_min_share": (0.01, "a seed (or a challenger) must weigh at least this share of its country: the 1836 Russian "
                        "Dobrudja, 0.02%, seeded a bloc that held nothing but itself and Sakhalin (owner, 2026-12-11)"),
+    "form_min": (0.05, "a bloc seeded this refresh forms only if its first assignment gives it this share of its "
+                 "country's weight; else it ends unannounced and its seat waits seed_wait (owner, 2026-12-13: "
+                 "above the floor, so a new bloc never forms straight into dissolving)"),
     # --- anchor, floor, displacement ---
     "anchor_ratio": (1.25, "a member at this times the anchor's weight challenges it"),
     "anchor_ratio_hist": (2, "a member at this times a historical seat's weight challenges it (HISTORIC_SEEDS)"),
@@ -87,7 +90,8 @@ WEIGHTS = {
     "coop_adm": (0.25, "from its Regional Administration, in proportion to its strength (slice c1)"),
     "coop_giveback": (0.5, "a bloc this cooperative gives bureaucracy back and relieves its states' taxes"),
     "giveback_share": (0.15, "the share of an institution level's bureaucracy a fully cooperative bloc gives back"),
-    "floor": (0.06, "a bloc under this share of its country's weight (or holding one state) is under the floor"),
+    "floor": (0.04, "a bloc under this share of its country's weight (or holding one state) is under the floor "
+              "(6% until the owner's hysteresis of 2026-12-13: dissolve under 4%, form only at 5%, form_min)"),
     "floor_checks": (2, "refreshes running under the floor before a bloc dissolves"),
     "seed_wait": (10, "refreshes before the anchor of a bloc that dissolved or was displaced may seed again"),
     "disp_ratio": (1.25, "a challenger seed at this times the weakest bloc's anchor weight displaces it"),

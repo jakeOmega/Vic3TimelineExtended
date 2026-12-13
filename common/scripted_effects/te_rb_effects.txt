@@ -153,6 +153,16 @@ te_rb_refresh = {
 		te_rb_assign_pass = yes
 		te_rb_assign_pass = yes
 	}
+	# a bloc seeded this refresh that came out under te_rb_form_min never forms; its states go back to their blocs
+	set_local_variable = { name = te_rb_stillborn value = 0 }
+	te_rb_each = { DO = te_rb_form_check }
+	if = {
+		limit = { local_var:te_rb_stillborn > 0 }
+		te_rb_assign_pass = yes
+		te_rb_assign_pass = yes
+		te_rb_assign_pass = yes
+		te_rb_assign_pass = yes
+	}
 	te_rb_each = { DO = te_rb_anchor_check }
 	te_rb_each = { DO = te_rb_color }
 	te_rb_politics_nat = yes
@@ -464,6 +474,25 @@ te_rb_floor = {
 	}
 }
 
+# Country scope, after the refresh's assignment: bloc N, seeded this refresh by te_rb_seed_one or te_rb_seed_at
+# (te_rb_trial; a displacement's challenger is not on trial, since the bloc it displaced is already gone), forms only
+# if it holds te_rb_form_min of the country's weight (owner, 2026-12-13: dissolve under 4%, form only at 5%, so a
+# bloc never forms straight into its floor). Under it, it ends unannounced (it wrote no 720: te_rb_store writes that)
+# and its seat waits te_rb_seed_wait refreshes, unless it is the country's last.
+te_rb_form_check = {
+	if = {
+		limit = {
+			var:te_rb_count > 1
+			var:te_rb_b$N$ = {
+				has_variable = te_rb_trial
+				var:te_rb_share < te_rb_form_min
+			}
+		}
+		var:te_rb_b$N$ = { te_rb_end = { VERB = 724 } }
+		change_local_variable = { name = te_rb_stillborn add = 1 }
+	}
+}
+
 # Country scope: past the cap (the country lost states, or fell below te_rb_min_states), the weakest bloc dissolves,
 # until it is within it.
 te_rb_cap_trim = {
@@ -531,8 +560,9 @@ te_rb_make = {
 }
 
 # Country scope: the bloc on slot N. A container actor of type 2 (te_pa_ca_make, with no line of its own: the bloc
-# writes 720 once its anchor and name are set), its anchor scope:te_rb_seed, its means the anchor's shares, its
-# culture the anchor's (te_rb_profile_culture), its seat the anchor; 720 in a country the system has already run in.
+# writes 720 at its first store, te_rb_store, once it has passed te_rb_form_check and been named), its anchor
+# scope:te_rb_seed, its means the anchor's shares, its culture the anchor's (te_rb_profile_culture), its seat the
+# anchor.
 te_rb_make_in = {
 	te_pa_ca_make = { TYPE = 2 LEDGER = no }
 	if = {
@@ -558,10 +588,6 @@ te_rb_make_in = {
 			set_variable = { name = te_rb_new value = 1 }
 			te_rb_profile_culture = yes
 			te_pa_ca_seat = yes
-			if = {
-				limit = { scope:te_rb_home = { has_variable = te_pa_q_in } }
-				te_pa_ledger_firm = { VERB = 720 }
-			}
 		}
 		te_rb_profile_religion = { N = $N$ }
 	}
@@ -730,8 +756,12 @@ te_rb_end = {
 		save_scope_as = te_pa_home
 		save_scope_as = te_rb_end_home
 	}
+	# a bloc made this refresh (te_rb_new) wrote no 720, so it writes no ending either (te_rb_form_check)
 	if = {
-		limit = { scope:te_rb_end_home ?= { has_variable = te_pa_q_in } }
+		limit = {
+			scope:te_rb_end_home ?= { has_variable = te_pa_q_in }
+			NOT = { has_variable = te_rb_new }
+		}
 		te_pa_ledger_firm = { VERB = $VERB$ }
 	}
 	# step 3: its directive ends with it (its Authority freed below, once its slot is let go)
@@ -903,6 +933,7 @@ te_rb_seed_one = {
 		if = {
 			limit = { exists = scope:te_rb_seed }
 			te_rb_make = yes
+			scope:te_pa_ca_new ?= { set_variable = { name = te_rb_trial value = 1 } }
 			te_rb_each = { DO = te_rb_means }
 			te_rb_each = { DO = te_rb_anchor_rings }
 			set_local_variable = { name = te_rb_changed value = 1 }
@@ -933,6 +964,7 @@ te_rb_seed_at = {
 		if = {
 			limit = { exists = scope:te_rb_seed }
 			te_rb_make = yes
+			scope:te_pa_ca_new ?= { set_variable = { name = te_rb_trial value = 1 } }
 			scope:te_rb_seed = { set_variable = { name = te_rb_hist_seat value = 1 } }
 			te_rb_each = { DO = te_rb_means }
 			te_rb_each = { DO = te_rb_anchor_rings }
@@ -1422,7 +1454,16 @@ te_rb_store = {
 				te_pa_ledger_firm = { VERB = 722 }
 			}
 		}
+		# its forming, once it has passed te_rb_form_check and been named, in a country the system has run in
+		else_if = {
+			limit = {
+				has_variable = te_rb_new
+				scope:te_rb_home = { has_variable = te_pa_q_in }
+			}
+			te_pa_ledger_firm = { VERB = 720 }
+		}
 		te_pa_drop = { VAR = te_rb_new }
+		te_pa_drop = { VAR = te_rb_trial }
 		set_variable = { name = te_rb_joins value = 0 }
 		set_variable = { name = te_rb_leaves value = 0 }
 		te_pa_row_sync = yes
