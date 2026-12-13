@@ -940,16 +940,16 @@
   "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! Monaten. Halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_2": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
-  "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! Monaten; halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
+  "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! Monaten. Halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_3": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
-  "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! Monaten; halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!",
+  "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o3_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o3_grace')|0]#! Monaten. Halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o3_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_4": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
-  "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! Monaten; halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!",
+  "de": "#R Verfehlt#! #v [Country.MakeScope.ScriptValue('te_tax_view_o4_fails')|0]#! von #v [Country.MakeScope.ScriptValue('te_tax_view_o4_grace')|0]#! Monaten. Halten bis #v [Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_maint_1": {
   "en": "Delivered; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
@@ -1392,8 +1392,8 @@
   "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_div_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_a_div_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1428,8 +1428,8 @@
   "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_land_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_a_land_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1452,8 +1452,8 @@
   "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_wage_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_a_wage_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1472,8 +1472,8 @@
   "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_cons_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_b_cons_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1492,8 +1492,8 @@
   "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_div_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_b_div_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_div_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1512,8 +1512,8 @@
   "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_head_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_b_head_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1528,8 +1528,8 @@
   "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_land_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_b_land_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pb_land_rate')|3]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1552,8 +1552,8 @@
   "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!"
  },
  "te_tax_pk_b_wage_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft; streichen#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "de": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! ab #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R zurückgehalten: Konflikt, tritt nicht in Kraft. Streichen#!"
  },
  "te_tax_pk_b_wage_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pb_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#! — #R held: missed#!",
@@ -1936,32 +1936,32 @@
   "de": "Eine beschlossene Vorlage oder eine Marktänderung hat die Zollstufen verschoben, die dieser Entwurf ändert."
  },
  "te_tax_rv_rebase_div": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_div$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die $te_tax_inst_div$ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen; der Entwurf behält seinen eigenen Satz."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_div$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die Steuer „$te_tax_inst_div$“ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen. Der Entwurf behält seinen eigenen Satz."
  },
  "te_tax_rv_rebase_goods": {
   "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft. The draft keeps its own goods.",
   "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die besteuerten Waren verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen. Der Entwurf behält seine eigenen Waren."
  },
  "te_tax_rv_rebase_head": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die $te_tax_inst_head$ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen; der Entwurf behält seinen eigenen Satz."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die Steuer „$te_tax_inst_head$“ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen. Der Entwurf behält seinen eigenen Satz."
  },
  "te_tax_rv_rebase_header": {
   "en": "Changed Since Drafted",
   "de": "Seit dem Entwurf geändert"
  },
  "te_tax_rv_rebase_land": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_land$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die $te_tax_inst_land$ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen; der Entwurf behält seinen eigenen Satz."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_land$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die Steuer „$te_tax_inst_land$“ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen. Der Entwurf behält seinen eigenen Satz."
  },
  "te_tax_rv_rebase_relief": {
   "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own relief.",
   "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die Entlastung verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen. Der Entwurf behält seine eigene Entlastung."
  },
  "te_tax_rv_rebase_wage": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die $te_tax_inst_wage$ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen; der Entwurf behält seinen eigenen Satz."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "de": "Eine beschlossene Vorlage oder eine Änderung außerhalb der Gesetzgebung hat die Steuer „$te_tax_inst_wage$“ verändert, seit der Entwurf sie geändert hat. Die neue Ausgangsbasis muss angenommen werden, um den Entwurf einzubringen. Der Entwurf behält seinen eigenen Satz."
  },
  "te_tax_rv_regrel": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_regrel_pct')|0]%#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",

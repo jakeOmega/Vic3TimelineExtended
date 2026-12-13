@@ -9743,9 +9743,49 @@
   "en": "Pledge: Promised Enactment",
   "es": "Compromiso: promulgación prometida"
  },
+ "je_te_pa_pledge_2_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] a que [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] esté en vigor. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! meses. Si para entonces la ley ni está en vigor ni se está promulgando, el compromiso queda roto."
+ },
+ "je_te_pa_pledge_2_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "es": "Estamos promulgando [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')], como nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName]. La compañía la acelera una vez al año sin coste alguno. El compromiso se cumple si la ley se aprueba. Al llegar el plazo, queda a la espera del resultado de la promulgación."
+ },
+ "je_te_pa_pledge_2_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "es": "Nos comprometimos con [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')] a que [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')] esté en vigor. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! meses. Si para entonces la ley ni está en vigor ni se está promulgando, el compromiso queda roto."
+ },
+ "je_te_pa_pledge_2_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "es": "Estamos promulgando [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], como nos comprometimos con [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. El compromiso se cumple si la ley se aprueba. Al llegar el plazo, queda a la espera del resultado de la promulgación."
+ },
+ "je_te_pa_pledge_2_reason": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "es": "Atendimos una petición de uno de los agentes privados del país y adquirimos un [concept_te_pa_pledge|l] de promulgar la ley que pedía. Cumplir el compromiso nos granjea su Favor. Romperlo cuenta como un rechazo de la petición."
+ },
  "je_te_pa_pledge_3": {
   "en": "Pledge: Promised Enactment",
   "es": "Compromiso: promulgación prometida"
+ },
+ "je_te_pa_pledge_3_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "es": "Nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] a que [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] esté en vigor. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! meses. Si para entonces la ley ni está en vigor ni se está promulgando, el compromiso queda roto."
+ },
+ "je_te_pa_pledge_3_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "es": "Estamos promulgando [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')], como nos comprometimos con [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName]. La compañía la acelera una vez al año sin coste alguno. El compromiso se cumple si la ley se aprueba. Al llegar el plazo, queda a la espera del resultado de la promulgación."
+ },
+ "je_te_pa_pledge_3_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "es": "Nos comprometimos con [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')] a que [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')] esté en vigor. Quedan #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! meses. Si para entonces la ley ni está en vigor ni se está promulgando, el compromiso queda roto."
+ },
+ "je_te_pa_pledge_3_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "es": "Estamos promulgando [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], como nos comprometimos con [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. El compromiso se cumple si la ley se aprueba. Al llegar el plazo, queda a la espera del resultado de la promulgación."
+ },
+ "je_te_pa_pledge_3_reason": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "es": "Atendimos una petición de uno de los agentes privados del país y adquirimos un [concept_te_pa_pledge|l] de promulgar la ley que pedía. Cumplir el compromiso nos granjea su Favor. Romperlo cuenta como un rechazo de la petición."
  },
  "je_te_pa_pledge_broken_conclusion_desc": {
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",

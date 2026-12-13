@@ -135,13 +135,25 @@
   "en": "Development Priority",
   "es": "Prioridad de desarrollo"
  },
+ "decree_te_rb_development_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_dev_effects$",
+  "es": "Una directiva sobre el bloque regional que este estado acoge, emitida desde la página del bloque en la ventana de Agentes privados. $te_rb_dir_dev_effects$"
+ },
  "decree_te_rb_garrison": {
   "en": "Federal Garrison",
   "es": "Guarnición federal"
  },
+ "decree_te_rb_garrison_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_gar_effects$",
+  "es": "Una directiva sobre el bloque regional que este estado acoge, emitida desde la página del bloque en la ventana de Agentes privados. $te_rb_dir_gar_effects$"
+ },
  "decree_te_rb_patronage": {
   "en": "Federal Patronage",
   "es": "Clientelismo federal"
+ },
+ "decree_te_rb_patronage_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_pat_effects$",
+  "es": "Una directiva sobre el bloque regional que este estado acoge, emitida desde la página del bloque en la ventana de Agentes privados. $te_rb_dir_pat_effects$"
  },
  "decree_trade_reform": {
   "en": "Trade Reform",

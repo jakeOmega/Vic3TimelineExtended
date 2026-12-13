@@ -6627,6 +6627,10 @@
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_ps_sys_tail$",
   "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der $movement_environmental$ (#v +2#!); $te_pa_ps_sys_against$ Unternehmen für fossile Brennstoffe (#v -2#!). $te_pa_ps_sys_tail$"
  },
+ "te_pa_gen_ps_sys_climate_adaptation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +1#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_colonial_assimilation": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ independence organizations (#v -2#!). $te_pa_ps_sys_tail_level$",
   "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ Unabhängigkeitsorganisationen (#v -2#!). $te_pa_ps_sys_tail_level$"
@@ -6643,9 +6647,17 @@
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
   "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +2#!); $te_pa_ps_sys_against$ Unternehmen für fossile Brennstoffe (#v -1#!). $te_pa_ps_sys_tail$"
  },
+ "te_pa_gen_ps_sys_fossil_fuel_divestment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der $movement_environmental$ (#v +2#!); $te_pa_ps_sys_against$ Unternehmen für fossile Brennstoffe (#v -2#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_fossil_fuel_tariffs": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
   "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +1#!); $te_pa_ps_sys_against$ Unternehmen für fossile Brennstoffe (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_green_building_codes": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +1#!). $te_pa_ps_sys_tail$"
  },
  "te_pa_gen_ps_sys_nuclear_arsenal": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
@@ -6655,9 +6667,37 @@
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
   "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +2#!). $te_pa_ps_sys_tail$"
  },
+ "te_pa_gen_ps_sys_nuclear_disarmament": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_freeze": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_high_alert": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ Organisationen der Bewegung $movement_anti_war$ (#v -2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_no_first_use": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +1#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_nuclear_programme": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ arms firms (#v +1#!); $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
   "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Rüstungsunternehmen (#v +1#!); $te_pa_ps_sys_against$ Organisationen der $movement_anti_war$ (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_public_transit": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_reforestation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_renewable_investment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_environmental$ (#v +1#!). $te_pa_ps_sys_tail$"
  },
  "te_pa_gen_ps_un_tt_un_arms_embargo": {
   "en": "$te_pa_ps_sys_head$ $te_pa_un_name_arms_embargo$, $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!); $te_pa_ps_sys_against$ arms firms (#v -1#!). $te_pa_un_sys_tail$",
@@ -6691,9 +6731,25 @@
   "en": "$te_pa_ps_sys_head$ $te_pa_un_name_military_mandate$, $te_pa_ps_sys_for$ arms firms (#v +1#!); $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -2#!). $te_pa_un_sys_tail$",
   "de": "$te_pa_ps_sys_head$ $te_pa_un_name_military_mandate$. $te_pa_ps_sys_for$ Rüstungsunternehmen (#v +1#!); $te_pa_ps_sys_against$ Organisationen der Bewegung $movement_anti_war$ (#v -2#!). $te_pa_un_sys_tail$"
  },
+ "te_pa_gen_ps_un_tt_un_npt": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_npt$, $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_un_sys_tail$",
+  "de": "$te_pa_ps_sys_head$ $te_pa_un_name_npt$. $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_nuclear_ban": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_nuclear_ban$, $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_un_sys_tail$",
+  "de": "$te_pa_ps_sys_head$ $te_pa_un_name_nuclear_ban$. $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_physical_protection": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_physical_protection$, $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +1#!). $te_pa_un_sys_tail$",
+  "de": "$te_pa_ps_sys_head$ $te_pa_un_name_physical_protection$. $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_anti_war$ (#v +1#!). $te_pa_un_sys_tail$"
+ },
  "te_pa_gen_ps_un_tt_un_referendum": {
   "en": "$te_pa_ps_sys_head$ $te_pa_un_name_referendum$, $te_pa_ps_sys_for$ national organizations (#v +2#!). $te_pa_un_sys_tail$",
   "de": "$te_pa_ps_sys_head$ $te_pa_un_name_referendum$. $te_pa_ps_sys_for$ nationale Organisationen (#v +2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_refugee": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_refugee$, $te_pa_ps_sys_for$ $movement_minority_rights$ organizations (#v +1#!). $te_pa_un_sys_tail$",
+  "de": "$te_pa_ps_sys_head$ $te_pa_un_name_refugee$. $te_pa_ps_sys_for$ Organisationen der Bewegung $movement_minority_rights$ (#v +1#!). $te_pa_un_sys_tail$"
  },
  "te_pa_lab_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_lab$",
@@ -8131,6 +8187,14 @@
   "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Freedom Fighters",
   "de": "[ScriptContainer.GetCustom('te_pa_org_who_c')]-Freiheitskämpfer"
  },
+ "te_pa_oname_37": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] League",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Liga"
+ },
+ "te_pa_oname_38": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Society",
+  "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Gesellschaft"
+ },
  "te_pa_oname_39": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Association",
   "de": "[ScriptContainer.GetCustom('te_pa_org_short_c')]-Vereinigung"
@@ -8643,9 +8707,129 @@
   "en": "$te_pa_oshort_movement_environmental$ Association",
   "de": "$te_pa_oshort_movement_environmental$-Vereinigung"
  },
+ "te_pa_oname_f_39_16": {
+  "en": "$te_pa_oshort_movement_feminist$ Association",
+  "de": "$te_pa_oshort_movement_feminist$-Vereinigung"
+ },
+ "te_pa_oname_f_39_22": {
+  "en": "$te_pa_oshort_movement_land_reform$ Association",
+  "de": "$te_pa_oshort_movement_land_reform$-Vereinigung"
+ },
+ "te_pa_oname_f_39_24": {
+  "en": "$te_pa_oshort_movement_liberal$ Association",
+  "de": "$te_pa_oshort_movement_liberal$-Vereinigung"
+ },
+ "te_pa_oname_f_39_27": {
+  "en": "$te_pa_oshort_movement_minority_rights$ Association",
+  "de": "$te_pa_oshort_movement_minority_rights$-Vereinigung"
+ },
+ "te_pa_oname_f_39_28": {
+  "en": "$te_pa_oshort_movement_modernizer$ Association",
+  "de": "$te_pa_oshort_movement_modernizer$-Vereinigung"
+ },
+ "te_pa_oname_f_39_3": {
+  "en": "$te_pa_oshort_movement_anti_slavery$ Association",
+  "de": "$te_pa_oshort_movement_anti_slavery$-Vereinigung"
+ },
+ "te_pa_oname_f_39_32": {
+  "en": "$te_pa_oshort_movement_positivist$ Association",
+  "de": "$te_pa_oshort_movement_positivist$-Vereinigung"
+ },
+ "te_pa_oname_f_39_34": {
+  "en": "$te_pa_oshort_movement_radical$ Association",
+  "de": "$te_pa_oshort_movement_radical$-Vereinigung"
+ },
+ "te_pa_oname_f_39_39": {
+  "en": "$te_pa_oshort_movement_royalist_constitutional$ Association",
+  "de": "$te_pa_oshort_movement_royalist_constitutional$-Vereinigung"
+ },
+ "te_pa_oname_f_39_4": {
+  "en": "$te_pa_oshort_movement_anti_war$ Association",
+  "de": "$te_pa_oshort_movement_anti_war$-Vereinigung"
+ },
+ "te_pa_oname_f_39_43": {
+  "en": "$te_pa_oshort_movement_transhumanist$ Association",
+  "de": "$te_pa_oshort_movement_transhumanist$-Vereinigung"
+ },
+ "te_pa_oname_f_39_44": {
+  "en": "$te_pa_oshort_movement_utilitarian$ Association",
+  "de": "$te_pa_oshort_movement_utilitarian$-Vereinigung"
+ },
+ "te_pa_oname_f_39_46": {
+  "en": "$te_pa_oshort_movement_technocratic$ Association",
+  "de": "$te_pa_oshort_movement_technocratic$-Vereinigung"
+ },
+ "te_pa_oname_f_39_7": {
+  "en": "$te_pa_oshort_movement_civil_rights$ Association",
+  "de": "$te_pa_oshort_movement_civil_rights$-Vereinigung"
+ },
+ "te_pa_oname_f_39_9": {
+  "en": "$te_pa_oshort_movement_corporatist$ Association",
+  "de": "$te_pa_oshort_movement_corporatist$-Vereinigung"
+ },
  "te_pa_oname_f_40_14": {
   "en": "$te_pa_oshort_movement_environmental$ Union",
   "de": "$te_pa_oshort_movement_environmental$-Verband"
+ },
+ "te_pa_oname_f_40_16": {
+  "en": "$te_pa_oshort_movement_feminist$ Union",
+  "de": "$te_pa_oshort_movement_feminist$-Verband"
+ },
+ "te_pa_oname_f_40_22": {
+  "en": "$te_pa_oshort_movement_land_reform$ Union",
+  "de": "$te_pa_oshort_movement_land_reform$-Verband"
+ },
+ "te_pa_oname_f_40_24": {
+  "en": "$te_pa_oshort_movement_liberal$ Union",
+  "de": "$te_pa_oshort_movement_liberal$-Verband"
+ },
+ "te_pa_oname_f_40_27": {
+  "en": "$te_pa_oshort_movement_minority_rights$ Union",
+  "de": "$te_pa_oshort_movement_minority_rights$-Verband"
+ },
+ "te_pa_oname_f_40_28": {
+  "en": "$te_pa_oshort_movement_modernizer$ Union",
+  "de": "$te_pa_oshort_movement_modernizer$-Verband"
+ },
+ "te_pa_oname_f_40_3": {
+  "en": "$te_pa_oshort_movement_anti_slavery$ Union",
+  "de": "$te_pa_oshort_movement_anti_slavery$-Verband"
+ },
+ "te_pa_oname_f_40_32": {
+  "en": "$te_pa_oshort_movement_positivist$ Union",
+  "de": "$te_pa_oshort_movement_positivist$-Verband"
+ },
+ "te_pa_oname_f_40_34": {
+  "en": "$te_pa_oshort_movement_radical$ Union",
+  "de": "$te_pa_oshort_movement_radical$-Verband"
+ },
+ "te_pa_oname_f_40_39": {
+  "en": "$te_pa_oshort_movement_royalist_constitutional$ Union",
+  "de": "$te_pa_oshort_movement_royalist_constitutional$-Verband"
+ },
+ "te_pa_oname_f_40_4": {
+  "en": "$te_pa_oshort_movement_anti_war$ Union",
+  "de": "$te_pa_oshort_movement_anti_war$-Verband"
+ },
+ "te_pa_oname_f_40_43": {
+  "en": "$te_pa_oshort_movement_transhumanist$ Union",
+  "de": "$te_pa_oshort_movement_transhumanist$-Verband"
+ },
+ "te_pa_oname_f_40_44": {
+  "en": "$te_pa_oshort_movement_utilitarian$ Union",
+  "de": "$te_pa_oshort_movement_utilitarian$-Verband"
+ },
+ "te_pa_oname_f_40_46": {
+  "en": "$te_pa_oshort_movement_technocratic$ Union",
+  "de": "$te_pa_oshort_movement_technocratic$-Verband"
+ },
+ "te_pa_oname_f_40_7": {
+  "en": "$te_pa_oshort_movement_civil_rights$ Union",
+  "de": "$te_pa_oshort_movement_civil_rights$-Verband"
+ },
+ "te_pa_oname_f_40_9": {
+  "en": "$te_pa_oshort_movement_corporatist$ Union",
+  "de": "$te_pa_oshort_movement_corporatist$-Verband"
  },
  "te_pa_oname_f_9_1": {
   "en": "$te_pa_oshort_movement_anarchist$ League",
@@ -8703,6 +8887,18 @@
   "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Autonomy Congress",
   "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Autonomiekongress"
  },
+ "te_pa_oname_fr_42": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Unity Congress",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Einheitskongress"
+ },
+ "te_pa_oname_fr_43": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Solidarity Union",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Solidaritätsbund"
+ },
+ "te_pa_oname_fr_44": {
+  "en": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting] Assembly of the Faithful",
+  "de": "[ROOT.Var('te_pa_l_who').GetReligion.GetNameNoFormatting]-Versammlung der Gläubigen"
+ },
  "te_pa_oname_who_movement_dominican_national": {
   "en": "Dominican",
   "de": "Dominikaner"
@@ -8722,6 +8918,18 @@
  "te_pa_oname_who_movement_yugoslav_national": {
   "en": "Yugoslav",
   "de": "Jugoslawisch"
+ },
+ "te_pa_oname_who_pje1": {
+  "en": "[ROOT.Var('te_pa_pje_1').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_1').GetPoliticalMovement.GetNameNoFormatting]"
+ },
+ "te_pa_oname_who_pje2": {
+  "en": "[ROOT.Var('te_pa_pje_2').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_2').GetPoliticalMovement.GetNameNoFormatting]"
+ },
+ "te_pa_oname_who_pje3": {
+  "en": "[ROOT.Var('te_pa_pje_3').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_3').GetPoliticalMovement.GetNameNoFormatting]"
  },
  "te_pa_oname_who_pt": {
   "en": "[ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization",

@@ -6307,6 +6307,22 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "de": "Eine Erhöhung oder Verringerung des Anteils der [Concept('concept_pop', 'Bevölkerungsgruppen')], die sich von $movement_civil_rights_name$ angezogen fühlen."
  },
+ "state_pop_support_movement_environmental_mult": {
+  "en": "$movement_environmental_name$ [concept_pop] Attraction",
+  "de": "Anziehungskraft von $movement_environmental_name$ auf [concept_pop]"
+ },
+ "state_pop_support_movement_environmental_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
+  "de": "Eine Erhöhung oder Verringerung des Anteils der [Concept('concept_pop', 'Bevölkerungsgruppen')], die sich von $movement_environmental_name$ angezogen fühlen."
+ },
+ "state_pop_support_movement_technocratic_mult": {
+  "en": "$movement_technocratic_name$ [concept_pop] Attraction",
+  "de": "Anziehungskraft von $movement_technocratic_name$ auf [concept_pop]"
+ },
+ "state_pop_support_movement_technocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_technocratic_name$.",
+  "de": "Eine Erhöhung oder Verringerung des Anteils der [Concept('concept_pop', 'Bevölkerungsgruppen')], die sich von $movement_technocratic_name$ angezogen fühlen."
+ },
  "state_pop_support_movement_transhumanist_mult": {
   "en": "$movement_transhumanist_name$ [concept_pop] Attraction",
   "de": "Anziehungskraft von $movement_transhumanist_name$ auf [concept_pop]"

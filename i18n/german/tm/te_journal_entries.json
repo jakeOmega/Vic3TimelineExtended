@@ -9779,9 +9779,49 @@
   "en": "Pledge: Promised Enactment",
   "de": "Zusage: Zugesagte Umsetzung"
  },
+ "je_te_pa_pledge_2_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] zugesagt, dass [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] in Kraft sein wird. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! Monate. Ist das Gesetz bis dahin weder in Kraft noch in Verabschiedung, ist die Zusage gebrochen."
+ },
+ "je_te_pa_pledge_2_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "de": "Wir verabschieden [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')], wie wir es [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] zugesagt haben. Das Unternehmen beschleunigt die Verabschiedung einmal im Jahr kostenlos. Die Zusage ist gehalten, wenn das Gesetz durchkommt. Zur Frist wartet sie auf den Ausgang der Verabschiedung."
+ },
+ "je_te_pa_pledge_2_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "de": "Wir haben der Organisation [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')] zugesagt, dass [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')] in Kraft sein wird. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! Monate. Ist das Gesetz bis dahin weder in Kraft noch in Verabschiedung, ist die Zusage gebrochen."
+ },
+ "je_te_pa_pledge_2_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "de": "Wir verabschieden [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], wie wir es der Organisation [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')] zugesagt haben. Die Zusage ist gehalten, wenn das Gesetz durchkommt. Zur Frist wartet sie auf den Ausgang der Verabschiedung."
+ },
+ "je_te_pa_pledge_2_reason": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "de": "Wir haben die Petition eines der privaten Akteure des Landes aufgegriffen und ihm eine [concept_te_pa_pledge] gegeben, das verlangte Gesetz zu verabschieden. Die Einhaltung der Zusage verschafft uns seine Gunst. Ein Bruch der Zusage gilt als Ablehnung der Petition."
+ },
  "je_te_pa_pledge_3": {
   "en": "Pledge: Promised Enactment",
   "de": "Zusage: Zugesagte Umsetzung"
+ },
+ "je_te_pa_pledge_3_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] zugesagt, dass [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] in Kraft sein wird. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! Monate. Ist das Gesetz bis dahin weder in Kraft noch in Verabschiedung, ist die Zusage gebrochen."
+ },
+ "je_te_pa_pledge_3_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "de": "Wir verabschieden [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')], wie wir es [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] zugesagt haben. Das Unternehmen beschleunigt die Verabschiedung einmal im Jahr kostenlos. Die Zusage ist gehalten, wenn das Gesetz durchkommt. Zur Frist wartet sie auf den Ausgang der Verabschiedung."
+ },
+ "je_te_pa_pledge_3_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "de": "Wir haben der Organisation [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')] zugesagt, dass [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')] in Kraft sein wird. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! Monate. Ist das Gesetz bis dahin weder in Kraft noch in Verabschiedung, ist die Zusage gebrochen."
+ },
+ "je_te_pa_pledge_3_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "de": "Wir verabschieden [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], wie wir es der Organisation [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')] zugesagt haben. Die Zusage ist gehalten, wenn das Gesetz durchkommt. Zur Frist wartet sie auf den Ausgang der Verabschiedung."
+ },
+ "je_te_pa_pledge_3_reason": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "de": "Wir haben die Petition eines der privaten Akteure des Landes aufgegriffen und ihm eine [concept_te_pa_pledge] gegeben, das verlangte Gesetz zu verabschieden. Die Einhaltung der Zusage verschafft uns seine Gunst. Ein Bruch der Zusage gilt als Ablehnung der Petition."
  },
  "je_te_pa_pledge_broken_conclusion_desc": {
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
