@@ -2128,7 +2128,20 @@ decolonization_events.15 = {
 		}
 		# The largest foreign owner, for the description (the options act on
 		# every owner above 5%).
-		decol_save_biggest_foreign_owner = yes
+		# decolonization_events.15's largest foreign owner, saved as
+		# scope:biggest_foreign_owner for the description. Scope: the new country,
+		# which is ROOT. gdp_ownership_ratio is a trigger with no value form, so
+		# ordered_country cannot rank by it: the bands run from the top, and the first
+		# one an owner reaches names it (the shares sum to at most 1, so the top bands
+		# hold one or two countries). Each band asks the test .15's trigger asks, at a
+		# higher share; the last is the trigger's own 5%.
+		clear_saved_scope = biggest_foreign_owner
+		decol_save_foreign_owner_above = { SHARE = 0.5 }
+		decol_save_foreign_owner_above = { SHARE = 0.35 }
+		decol_save_foreign_owner_above = { SHARE = 0.25 }
+		decol_save_foreign_owner_above = { SHARE = 0.15 }
+		decol_save_foreign_owner_above = { SHARE = 0.1 }
+		decol_save_foreign_owner_above = { SHARE = 0.05 }
 	}
 
 	# Option A: Full nationalization: seize all foreign assets
@@ -5645,7 +5658,10 @@ decolonization_events.71 = {
 	hidden = yes
 
 	immediate = {
-		decol_iw_start_wars = yes
+		save_scope_as = decol_iw_self
+		decol_iw_open_war = { N = 1 }
+		decol_iw_open_war = { N = 2 }
+		decol_iw_open_war = { N = 3 }
 	}
 }
 
@@ -5968,10 +5984,36 @@ decolonization_events.75 = {
 				factor = 0
 			}
 		}
-		decol_iw_open_all_talks = yes
+		# Talks on every war at once (the Captains' Revolt).
+		decol_iw_open_talks = { N = 1 }
+		decol_iw_open_talks = { N = 2 }
+		decol_iw_open_talks = { N = 3 }
 		custom_tooltip = {
 			text = decolonization_events.75.a_tt
-			decol_iw_release_all_territories = yes
+			# The Captains' Revolt's step aside (.75.a): every territory a release could
+			# take goes, as Planned Full Decolonization's (.401.a) release does, but
+			# forced: no peaceful-decolonization reward.
+			every_scope_state = {
+				limit = { is_decolonization_eligible_state = yes }
+				set_variable = decolonization_marker
+			}
+			every_scope_state = {
+				limit = { has_variable = decolonization_marker }
+				# Checked again as each state comes up: an earlier state's new country
+				# may already have taken this one with its region (.401.a's note).
+				if = {
+					limit = {
+						has_variable = decolonization_marker
+						owner = ROOT
+					}
+					form_decolonized_country = yes
+					remove_variable = decolonization_marker
+				}
+			}
+			if = {
+				limit = { has_journal_entry = je_colonial_empire }
+				decol_record_chosen_release = yes
+			}
 		}
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage }
 		if = {
@@ -6121,7 +6163,17 @@ decolonization_events.78 = {
 	hidden = yes
 
 	immediate = {
-		decol_iw_settle_won_now = yes
+		# The day after our goal was enforced (.78): settle each record we won whose
+		# rebels are gone, at once rather than at the next monthly settle. A record
+		# whose rebels still live waits for the settle.
+		save_scope_as = decol_iw_self
+		decol_iw_settle_won_slot = { N = 1 }
+		decol_iw_settle_won_slot = { N = 2 }
+		decol_iw_settle_won_slot = { N = 3 }
+		if = {
+			limit = { has_journal_entry = je_colonial_empire }
+			colonial_empire_refresh_display = yes
+		}
 	}
 }
 
@@ -6217,7 +6269,20 @@ decolonization_events.80 = {
 		ai_chance = { base = 1 }
 		custom_tooltip = {
 			text = decolonization_events.80.a_tt
-			decol_iw_open_talks_for_state = yes
+			# Talks open on the record whose rebels' capital is scope:decol_iw_talks_state
+			# (the panel's row, through .80).
+			if = {
+				limit = { var:decol_iw_state_1 ?= scope:decol_iw_talks_state }
+				decol_iw_open_talks = { N = 1 }
+			}
+			else_if = {
+				limit = { var:decol_iw_state_2 ?= scope:decol_iw_talks_state }
+				decol_iw_open_talks = { N = 2 }
+			}
+			else_if = {
+				limit = { var:decol_iw_state_3 ?= scope:decol_iw_talks_state }
+				decol_iw_open_talks = { N = 3 }
+			}
 		}
 		decol_offer_clear = yes
 	}

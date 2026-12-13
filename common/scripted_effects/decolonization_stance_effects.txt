@@ -284,7 +284,21 @@ decol_selfcheck_empire_declined = {
 # ---------------------------------------------------------------------------
 decol_world_refresh_display = {
 	hidden_effect = {
-		decol_world_clear_rows = yes
+		# Country scope. The rows and their containers go.
+		hidden_effect = {
+			if = {
+				limit = { has_variable_list = decol_world_rows }
+				every_in_list = {
+					variable = decol_world_rows
+					add_to_temporary_list = ce_pw_old_rows
+				}
+				clear_variable_list = decol_world_rows
+				every_in_list = {
+					list = ce_pw_old_rows
+					destroy_container = yes
+				}
+			}
+		}
 		set_variable = decol_world_rows_built
 		if = {
 			limit = { is_player = yes }
@@ -301,24 +315,6 @@ decol_world_refresh_display = {
 				max = 8
 				check_range_bounds = no
 				decol_world_power_row = yes
-			}
-		}
-	}
-}
-
-# Country scope. The rows and their containers go.
-decol_world_clear_rows = {
-	hidden_effect = {
-		if = {
-			limit = { has_variable_list = decol_world_rows }
-			every_in_list = {
-				variable = decol_world_rows
-				add_to_temporary_list = ce_pw_old_rows
-			}
-			clear_variable_list = decol_world_rows
-			every_in_list = {
-				list = ce_pw_old_rows
-				destroy_container = yes
 			}
 		}
 	}

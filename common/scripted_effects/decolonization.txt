@@ -41,7 +41,40 @@ apply_decolonization_path = {
 	else = {
 		decol_path_legacy = yes
 	}
-	decol_path_contagion = yes
+	# apply_decolonization_path's liberation contagion. Scope: the new country.
+	# Liberation contagion: every other country running the colonial-empire JE
+	# feels a 12-month -1.0/mo drain on its stability bar. Independence
+	# elsewhere accelerates the next wave.
+	# One copy per empire at a time. This runs once per country formed, and
+	# Planned Full Decolonization (decolonization_events.401.a, which the AI
+	# takes through ce_planned_decolonization) forms one for every eligible
+	# state in a single effect, so an unguarded add stacked a copy per new
+	# country: one AI liquidation gave every other empire ~20 Colonial Crisis
+	# modifiers, -20 a month on a 0-100 bar (2026-10-10 report). The timed
+	# variable is readable at once by the loop's next pass, which a
+	# has_modifier guard may not be.
+	every_country = {
+		limit = {
+			has_journal_entry = je_colonial_empire
+			NOT = { this = scope:decolonizing_parent }
+			NOT = { this = scope:decolonized_new_country }
+			NOT = { has_variable = decol_liberation_contagion }
+			# Not the overlord of the country it left: its own subject's
+			# release is no contagion from abroad (2026-12-04).
+			NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }
+		}
+		set_variable = { name = decol_liberation_contagion months = 12 }
+		# One notice per copy, so one a year at most; it names the new
+		# country and the empire it left.
+		if = {
+			limit = { exists = scope:decolonizing_parent }
+			post_notification = decol_liberation_contagion_notice
+		}
+		add_modifier = {
+			name = colonial_stability_negative_event
+			months = 12
+		}
+	}
 	if = {
 		limit = {
 			NOT = { scope:decolonizing_parent ?= { has_variable = decol_iw_forming } }
@@ -192,60 +225,6 @@ decol_path_legacy = {
 	# Private Actors, colonial step 3a: the parent's firms keep their holdings in the states the new country took as
 	# concessions there, under Neocolonialism on the neocolonial treaty (te_pa_ce_effects.txt; nothing with the rule off).
 	te_pa_ce_exit = yes
-}
-
-# apply_decolonization_path's liberation contagion. Scope: the new country.
-decol_path_contagion = {
-	# Liberation contagion: every other country running the colonial-empire JE
-	# feels a 12-month -1.0/mo drain on its stability bar. Independence
-	# elsewhere accelerates the next wave.
-	# One copy per empire at a time. This runs once per country formed, and
-	# Planned Full Decolonization (decolonization_events.401.a, which the AI
-	# takes through ce_planned_decolonization) forms one for every eligible
-	# state in a single effect, so an unguarded add stacked a copy per new
-	# country: one AI liquidation gave every other empire ~20 Colonial Crisis
-	# modifiers, -20 a month on a 0-100 bar (2026-10-10 report). The timed
-	# variable is readable at once by the loop's next pass, which a
-	# has_modifier guard may not be.
-	every_country = {
-		limit = {
-			has_journal_entry = je_colonial_empire
-			NOT = { this = scope:decolonizing_parent }
-			NOT = { this = scope:decolonized_new_country }
-			NOT = { has_variable = decol_liberation_contagion }
-			# Not the overlord of the country it left: its own subject's
-			# release is no contagion from abroad (2026-12-04).
-			NOT = { any_subject_or_below = { this = scope:decolonizing_parent } }
-		}
-		set_variable = { name = decol_liberation_contagion months = 12 }
-		# One notice per copy, so one a year at most; it names the new
-		# country and the empire it left.
-		if = {
-			limit = { exists = scope:decolonizing_parent }
-			post_notification = decol_liberation_contagion_notice
-		}
-		add_modifier = {
-			name = colonial_stability_negative_event
-			months = 12
-		}
-	}
-}
-
-# decolonization_events.15's largest foreign owner, saved as
-# scope:biggest_foreign_owner for the description. Scope: the new country,
-# which is ROOT. gdp_ownership_ratio is a trigger with no value form, so
-# ordered_country cannot rank by it: the bands run from the top, and the first
-# one an owner reaches names it (the shares sum to at most 1, so the top bands
-# hold one or two countries). Each band asks the test .15's trigger asks, at a
-# higher share; the last is the trigger's own 5%.
-decol_save_biggest_foreign_owner = {
-	clear_saved_scope = biggest_foreign_owner
-	decol_save_foreign_owner_above = { SHARE = 0.5 }
-	decol_save_foreign_owner_above = { SHARE = 0.35 }
-	decol_save_foreign_owner_above = { SHARE = 0.25 }
-	decol_save_foreign_owner_above = { SHARE = 0.15 }
-	decol_save_foreign_owner_above = { SHARE = 0.1 }
-	decol_save_foreign_owner_above = { SHARE = 0.05 }
 }
 
 decol_save_foreign_owner_above = {
@@ -1538,7 +1517,13 @@ decol_repair_after_civil_war = {
 	# a month later).
 	decol_stance_refresh = yes
 	# Wars of independence: the home front's modifier, from the records.
-	decol_iw_repair_after_civil_war = yes
+	# The colonial empire's wars after a revolution: the winner inherits the
+	# records; the home front is rebuilt now (the settle would wait a month).
+	# From decol_repair_after_civil_war.
+	if = {
+		limit = { decol_iw_any_record = yes }
+		decol_iw_refresh_home_front = yes
+	}
 }
 
 # Forge an immediately-binding "neocolonial arrangement" treaty between a

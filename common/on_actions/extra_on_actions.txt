@@ -2206,12 +2206,68 @@ decolonization_events_on_action = {
 				}
 			}
 			decol_iw_track_subject_wars = yes
-			decol_iw_monthly = yes
+			save_scope_as = decol_iw_self
+			set_variable = { name = decol_iw_running value = 0 }
+			set_variable = { name = decol_iw_running_talks value = 0 }
+			set_variable = { name = decol_iw_total_months value = 0 }
+			decol_iw_settle_slot = { N = 1 }
+			decol_iw_settle_slot = { N = 2 }
+			decol_iw_settle_slot = { N = 3 }
+			decol_iw_refresh_home_front = yes
+			if = {
+				limit = { var:decol_iw_running > 0 }
+				# The world's condemnation, for the war-support line (which may not walk
+				# every country each beat).
+				set_variable = { name = decol_iw_condemner_share value = colonial_gp_condemner_prestige_share }
+				if = {
+					limit = {
+						NOT = { has_variable = decol_iw_crisis_cooldown }
+						OR = {
+							decol_iw_slot_in_crisis = { N = 1 }
+							decol_iw_slot_in_crisis = { N = 2 }
+							decol_iw_slot_in_crisis = { N = 3 }
+						}
+					}
+					set_variable = { name = decol_iw_crisis_cooldown days = 365 }
+					trigger_event = { id = decolonization_events.75 }
+				}
+			}
+			else = {
+				remove_variable = decol_iw_running
+				remove_variable = decol_iw_running_talks
+				remove_variable = decol_iw_total_months
+				remove_variable = decol_iw_condemner_share
+			}
 		}
 		# A great power arming a colony's rebels pays them each month.
 		if = {
 			limit = { has_variable = decol_iw_arming }
-			decol_iw_backer_monthly = yes
+			# A backer's monthly payment to the rebels it arms, while they fight: out of
+			# its treasury, into theirs (the swap-settle shape of .6.a). It stops, and the
+			# backer's mark goes, when they stop. Scope: the backer, from the monthly
+			# on_action.
+			if = {
+				limit = {
+					var:decol_iw_arming ?= {
+						is_country_alive = yes
+						save_temporary_scope_as = decol_iw_armed_check
+						var:decol_iw_metropole ?= { has_war_with = scope:decol_iw_armed_check }
+					}
+				}
+				save_scope_as = decol_iw_backer
+				set_variable = { name = decol_iw_arms_sum value = decol_iw_arms_monthly }
+				add_treasury = {
+					value = var:decol_iw_arms_sum
+					multiply = -1
+				}
+				var:decol_iw_arming = {
+					add_treasury = scope:decol_iw_backer.var:decol_iw_arms_sum
+				}
+			}
+			else = {
+				remove_variable = decol_iw_arming
+				remove_variable = decol_iw_arms_sum
+			}
 		}
 		# A great power arming a colonial power: a month of its arms gone.
 		if = {

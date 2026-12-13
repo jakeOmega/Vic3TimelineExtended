@@ -384,7 +384,16 @@ colonial_empire_open_talks_sgui = {
 	}
 
 	effect = {
-		decol_iw_effect_open_talks = yes
+		# The panel's Open Talks (colonial_empire_open_talks_sgui): the confirmation
+		# (.80) for the war whose rebels' capital is scope:ce_state, under the
+		# one-decision lock. Wrapped like colonial_empire_effect_release_state: the
+		# button's hover renders this every frame.
+		custom_tooltip = CE_WAR_OPEN_TALKS_TT
+		hidden_effect = {
+			scope:ce_state = { save_scope_as = decol_iw_talks_state }
+			set_variable = { name = decol_offer_pending days = 7 }
+			trigger_event = { id = decolonization_events.80 popup = yes }
+		}
 	}
 }
 
