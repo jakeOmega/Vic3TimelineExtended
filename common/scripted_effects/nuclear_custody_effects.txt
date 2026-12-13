@@ -495,7 +495,20 @@ nd_custody_on_civil_war_start = {
 			limit = { nd_is_armed = yes }
 			scope:target = { save_scope_as = nd_cw_rebel }
 			trigger_event = { id = nuclear_custody.1 popup = yes }
-			nd_cw_notify_world = yes
+			# ROOT = the original country, scope:nd_cw_rebel set (nd_custody_on_civil_war_
+			# start, armed origins only). Every power that watches closely
+			# (nd_cw_would_watch) hears a week from now, once "Who Holds the Button?" has
+			# been answered. The pair is stored on the observer for a month, not passed as
+			# saved scopes, because the event is delayed.
+			save_scope_as = nd_cw_origin
+			every_country = {
+				limit = { nd_cw_would_watch = { ORIGIN = scope:nd_cw_origin REBEL = scope:nd_cw_rebel } }
+				set_variable = { name = nd_cwr_origin value = scope:nd_cw_origin days = 30 }
+				set_variable = { name = nd_cwr_rebel value = scope:nd_cw_rebel days = 30 }
+				# Through the hidden .13, which opens .6 when due (#1596): .6's trigger
+				# reads the pair at war, which may not hold on the uprising's first day.
+				trigger_event = { id = nuclear_custody.13 days = 7 }
+			}
 		}
 	}
 }
@@ -665,37 +678,6 @@ nd_cw_clear_roll = {
 	}
 }
 
-# ROOT = the original country: "Pull them back". What delegated commanders
-# hold still goes over; the rest go into storage at once and stay there until
-# every civil war of ours is over (nd_readiness_withdrawn).
-nd_cw_pull_back = {
-	nd_cw_apply_split = { MODE = pull TT = nd_tt_cw_split_pull }
-	hidden_effect = {
-		debug_log = "TE_CUSTODY: [THIS.GetCountry.GetNameNoFormatting] chose to pull its warheads back at the outbreak"
-	}
-	custom_tooltip = {
-		text = nd_tt_cw_withdrawn
-		set_variable = { name = nd_cw_withdrawn value = 1 }
-		set_variable = { name = nd_readiness value = 0 }
-		set_variable = { name = nd_readiness_target value = 0 }
-		set_variable = { name = nd_readiness_transition value = 0 }
-		set_variable = { name = nd_readiness_months value = 0 }
-	}
-	hidden_effect = {
-		nd_apply_posture_modifiers = yes
-		# Shelving the bomb while others shelter under it costs what going to
-		# Recessed always costs (nuclear_crisis.23).
-		if = {
-			limit = { nd_protects_anyone = yes }
-			trigger_event = { id = nuclear_crisis.23 popup = yes }
-		}
-	}
-	if = {
-		limit = { nd_protects_anyone = yes }
-		custom_tooltip = nd_tt_recessed_alarms_allies
-	}
-}
-
 # ROOT = the original country. Takes every warhead we still hold apart; TT is
 # the tooltip that says how (a literal key, so organize_loc sees it used;
 # #451). The outbreak's Dismantle, and both of "Deny Them the Bomb"'s.
@@ -851,22 +833,6 @@ nd_cw_deny_clear = {
 # ----------------------------------------------------------------------------
 # CIVIL WARS — the world watching (nuclear_custody.6 / .7 / .8)
 # ----------------------------------------------------------------------------
-# ROOT = the original country, scope:nd_cw_rebel set (nd_custody_on_civil_war_
-# start, armed origins only). Every power that watches closely
-# (nd_cw_would_watch) hears a week from now, once "Who Holds the Button?" has
-# been answered. The pair is stored on the observer for a month, not passed as
-# saved scopes, because the event is delayed.
-nd_cw_notify_world = {
-	save_scope_as = nd_cw_origin
-	every_country = {
-		limit = { nd_cw_would_watch = { ORIGIN = scope:nd_cw_origin REBEL = scope:nd_cw_rebel } }
-		set_variable = { name = nd_cwr_origin value = scope:nd_cw_origin days = 30 }
-		set_variable = { name = nd_cwr_rebel value = scope:nd_cw_rebel days = 30 }
-		# Through the hidden .13, which opens .6 when due (#1596): .6's trigger
-		# reads the pair at war, which may not hold on the uprising's first day.
-		trigger_event = { id = nuclear_custody.13 days = 7 }
-	}
-}
 
 # ROOT = the observer (nuclear_custody.6), scope:nd_cwr_gov and scope:nd_cwr_reb
 # saved. Backs SIDE (gov or reb) against OTHER: relations, and the side's war
@@ -907,30 +873,6 @@ nd_cwr_offer_custody = {
 				trigger_event = { id = nuclear_custody.7 popup = yes }
 			}
 		}
-	}
-}
-
-# ROOT = the government (nuclear_custody.7), scope:nd_cw_helper saved.
-nd_cw_accept_custodian = {
-	custom_tooltip = {
-		text = nd_tt_cw_custodian_accept
-		set_variable = { name = nd_cw_custodian value = scope:nd_cw_helper }
-	}
-	scope:nd_cw_helper = {
-		change_relations = { country = ROOT value = 10 }
-	}
-	hidden_effect = {
-		nd_ledger_refresh = yes
-		nd_cw_answer_offer = { ANSWER = 1 }
-	}
-}
-
-nd_cw_decline_custodian = {
-	scope:nd_cw_helper = {
-		change_relations = { country = ROOT value = -5 }
-	}
-	hidden_effect = {
-		nd_cw_answer_offer = { ANSWER = 2 }
 	}
 }
 
@@ -1052,24 +994,6 @@ nd_custody_new_regime = {
 		trigger_event = { id = nuclear_custody.2 days = 1 }
 	}
 	debug_log = "TE_CUSTODY: [THIS.GetCountry.GetNameNoFormatting] is a new regime"
-}
-
-# ROOT = the country, from je_nuclear_program's weekly pulse: a new regime's
-# carried progress, restored once the entry is active — after any activation's
-# immediate has zeroed it (je_nuclear_program.txt, immediate).
-nd_custody_restore_progress = {
-	if = {
-		limit = { has_variable = nd_custody_progress_carry }
-		if = {
-			limit = {
-				has_variable = nuclear_weapon_program_progress
-				var:nuclear_weapon_program_progress < var:nd_custody_progress_carry
-				var:nd_custody_progress_carry < nuclear_weapon_program_goal_value
-			}
-			set_variable = { name = nuclear_weapon_program_progress value = var:nd_custody_progress_carry }
-		}
-		remove_variable = nd_custody_progress_carry
-	}
 }
 
 # ----------------------------------------------------------------------------

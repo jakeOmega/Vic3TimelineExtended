@@ -155,7 +155,14 @@ nuclear_loose.4 = {
 	option = {
 		name = nuclear_loose.4.a
 		trigger = { nd_loose_origin_answerable = yes }
-		nd_loose_hold_to_account = yes
+		# ROOT = the victim: "Hold them to account" — a confirmed origin.
+		custom_tooltip = {
+			text = nd_tt_loose_hold_to_account
+			nd_loose_send_demand = { TARGET = scope:nd_loose_accused KIND = 1 }
+		}
+		scope:nd_loose_accused = {
+			change_relations = { country = ROOT value = -30 }
+		}
 		ai_chance = {
 			base = 8
 		}
@@ -165,7 +172,11 @@ nuclear_loose.4 = {
 	option = {
 		name = nuclear_loose.4.b
 		trigger = { nd_loose_attributed = { RESULT = 2 } }
-		nd_loose_name_suspects = yes
+		# ROOT = the victim: "Name them all" — every shortlisted country, publicly.
+		custom_tooltip = {
+			text = nd_tt_loose_name_suspects
+			nd_loose_on_each_suspect = { EFFECT = nd_loose_accuse_one }
+		}
 		ai_chance = {
 			# An AI names innocent great powers only under a ruler who would
 			# rather be seen to act than be right.
@@ -181,7 +192,11 @@ nuclear_loose.4 = {
 	option = {
 		name = nuclear_loose.4.c
 		trigger = { nd_loose_attributed = { RESULT = 2 } }
-		nd_loose_ask_suspects = yes
+		# ROOT = the victim: "Ask each for their cooperation" — privately.
+		custom_tooltip = {
+			text = nd_tt_loose_ask_suspects
+			nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }
+		}
 		ai_chance = {
 			base = 6
 		}
@@ -334,7 +349,22 @@ nuclear_loose.6 = {
 	option = {
 		name = nuclear_loose.6.c
 		default_option = yes
-		nd_loose_deny = yes
+		# Deny it: a confirmed origin that denies it in public pays in infamy too.
+		if = {
+			limit = { nd_loose_demand_is_full = yes }
+			scope:nd_loose_claimant = {
+				change_relations = { country = ROOT value = -40 }
+			}
+			change_infamy = 5
+		}
+		else = {
+			scope:nd_loose_claimant = {
+				change_relations = { country = ROOT value = -10 }
+			}
+		}
+		hidden_effect = {
+			nd_loose_answer = { ANSWER = 3 }
+		}
 		ai_chance = {
 			base = 2
 			modifier = {

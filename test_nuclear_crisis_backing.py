@@ -127,7 +127,7 @@ class TestLifecycle(unittest.TestCase):
 
     def test_close_settles_before_clearing(self):
         close = block(self.effects, "nd_crisis_close")
-        settle = close.index("nd_crisis_backers_settle = yes")
+        settle = close.index("save_scope_as = nd_backer")
         self.assertLess(close.index("name = nd_crisis_outcome_now"), settle)
         self.assertLess(settle, close.index("nd_crisis_clear_vars = yes"))
         # It runs for an invalid close (9) too, so no backer is left behind:
@@ -135,7 +135,7 @@ class TestLifecycle(unittest.TestCase):
         self.assertLess(settle, close.index("NOT = { var:nd_crisis_outcome_now = 9 }"))
 
     def test_settle_table(self):
-        body = block(self.effects, "nd_crisis_backers_settle")
+        body = block(self.effects, "nd_crisis_close")
         for needle in ("nd_backing_cred_won", "nd_backing_cred_lost", "nd_backing_cred_expired",
                        "nd_backing_won", "nd_backing_lost", "nd_backing_expired", "nd_backing_ended",
                        "nd_backing_clear = yes", "nd_backs_crisis_of = { ISSUER = scope:nd_issuer }"):

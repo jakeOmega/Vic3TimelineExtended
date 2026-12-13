@@ -737,28 +737,6 @@ nd_taboo_renunciation_rewards = {
 	}
 }
 
-# Resume the Nuclear Programme (the decision). The breakout itself is booked
-# when the country is armed again (nd_taboo_country_monthly).
-nd_taboo_resume = {
-	remove_modifier = nd_taboo_renounced
-	if = {
-		limit = { has_variable = nd_renounced_locked }
-		remove_variable = nd_renounced_locked
-	}
-	if = {
-		limit = { has_modifier = nd_taboo_renunciation_prestige }
-		remove_modifier = nd_taboo_renunciation_prestige
-	}
-	change_infamy = nd_taboo_infamy_threat
-	custom_tooltip = {
-		text = nd_taboo_tt_resume_relations
-		every_country = {
-			limit = { NOT = { this = ROOT } }
-			change_relations = { country = ROOT value = nd_taboo_resume_relations_value }
-		}
-	}
-}
-
 # The AI's arsenal (spec §5.4), flagged every sixth month by
 # nd_ai_review_posture and run from nd_taboo_country_monthly before its one
 # refresh of the hold, so it calls the cores and never refreshes itself.
@@ -911,52 +889,44 @@ nd_taboo_band_check = {
 	if = {
 		limit = { nd_taboo_band_up_due = yes }
 		change_global_variable = { name = nd_taboo_band add = 1 }
-		nd_taboo_fire_band_up = yes
+		# The band has just risen to 2..5: through 30 / 50 / 70 / 90.
+		if = {
+			limit = { global_var:nd_taboo_band = 2 }
+			nd_taboo_fire_band_event = { N = 1 EVENT = nuclear_taboo.1 }
+		}
+		else_if = {
+			limit = { global_var:nd_taboo_band = 3 }
+			nd_taboo_fire_band_event = { N = 2 EVENT = nuclear_taboo.2 }
+		}
+		else_if = {
+			limit = { global_var:nd_taboo_band = 4 }
+			nd_taboo_fire_band_event = { N = 3 EVENT = nuclear_taboo.3 }
+		}
+		else_if = {
+			limit = { global_var:nd_taboo_band = 5 }
+			nd_taboo_fire_band_event = { N = 4 EVENT = nuclear_taboo.4 }
+		}
 	}
 	else_if = {
 		limit = { nd_taboo_band_down_due = yes }
 		change_global_variable = { name = nd_taboo_band subtract = 1 }
-		nd_taboo_fire_band_down = yes
-	}
-}
-
-# The band has just risen to 2..5: through 30 / 50 / 70 / 90.
-nd_taboo_fire_band_up = {
-	if = {
-		limit = { global_var:nd_taboo_band = 2 }
-		nd_taboo_fire_band_event = { N = 1 EVENT = nuclear_taboo.1 }
-	}
-	else_if = {
-		limit = { global_var:nd_taboo_band = 3 }
-		nd_taboo_fire_band_event = { N = 2 EVENT = nuclear_taboo.2 }
-	}
-	else_if = {
-		limit = { global_var:nd_taboo_band = 4 }
-		nd_taboo_fire_band_event = { N = 3 EVENT = nuclear_taboo.3 }
-	}
-	else_if = {
-		limit = { global_var:nd_taboo_band = 5 }
-		nd_taboo_fire_band_event = { N = 4 EVENT = nuclear_taboo.4 }
-	}
-}
-
-# The band has just fallen to 4..1: through 90 / 70 / 50 / 30.
-nd_taboo_fire_band_down = {
-	if = {
-		limit = { global_var:nd_taboo_band = 4 }
-		nd_taboo_fire_band_event = { N = 5 EVENT = nuclear_taboo.5 }
-	}
-	else_if = {
-		limit = { global_var:nd_taboo_band = 3 }
-		nd_taboo_fire_band_event = { N = 6 EVENT = nuclear_taboo.6 }
-	}
-	else_if = {
-		limit = { global_var:nd_taboo_band = 2 }
-		nd_taboo_fire_band_event = { N = 7 EVENT = nuclear_taboo.7 }
-	}
-	else_if = {
-		limit = { global_var:nd_taboo_band = 1 }
-		nd_taboo_fire_band_event = { N = 8 EVENT = nuclear_taboo.8 }
+		# The band has just fallen to 4..1: through 90 / 70 / 50 / 30.
+		if = {
+			limit = { global_var:nd_taboo_band = 4 }
+			nd_taboo_fire_band_event = { N = 5 EVENT = nuclear_taboo.5 }
+		}
+		else_if = {
+			limit = { global_var:nd_taboo_band = 3 }
+			nd_taboo_fire_band_event = { N = 6 EVENT = nuclear_taboo.6 }
+		}
+		else_if = {
+			limit = { global_var:nd_taboo_band = 2 }
+			nd_taboo_fire_band_event = { N = 7 EVENT = nuclear_taboo.7 }
+		}
+		else_if = {
+			limit = { global_var:nd_taboo_band = 1 }
+			nd_taboo_fire_band_event = { N = 8 EVENT = nuclear_taboo.8 }
+		}
 	}
 }
 

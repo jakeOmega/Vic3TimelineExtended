@@ -142,7 +142,10 @@ nd_exchange_choose = {
 	if = {
 		limit = { nd_exchange_offer_valid = yes }
 		set_variable = { name = nd_exchange_answer value = $ANSWER$ }
-		nd_log_exchange_answer = yes
+		# nd_exchange_choose, after it recorded this side's answer.
+		nd_log_context = yes
+		if = { limit = { var:nd_exchange_answer = 1 } debug_log = "TE_NUCLEAR: type=action; action=exchange_answer_1; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
+		else_if = { limit = { var:nd_exchange_answer = 2 } debug_log = "TE_NUCLEAR: type=action; action=exchange_answer_2; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]" }
 		var:nd_exchange_opponent = { save_scope_as = nd_exchange_enemy }
 		if = {
 			limit = { scope:nd_exchange_enemy = { var:nd_exchange_answer > 0 } }

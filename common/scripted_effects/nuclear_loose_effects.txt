@@ -109,7 +109,33 @@ nd_loose_surface = {
 		set_variable = { name = nd_loose_seized value = 1 }
 	}
 	te_pa_nk_plot_log = yes
-	nd_loose_attribute = yes
+	# ROOT = the victim, scope:nd_loose_origin saved. Rolled once, at once;
+	# nuclear_loose.4 reports it. nd_loose_attribution: 1 confirmed, 2 a
+	# shortlist, 3 unknown. Of what is not confirmed, nd_loose_unknown_share
+	# percent stays unknown. A shortlist is the true origin and up to two
+	# decoys — other lines first, then other countries believed armed — in a
+	# random order, so it can name the innocent. A shortlist of one names the
+	# origin outright.
+	set_variable = { name = nd_loose_attribution value = 3 }
+	random = {
+		chance = nd_loose_confirm_chance
+		set_variable = { name = nd_loose_attribution value = 1 }
+	}
+	if = {
+		limit = { var:nd_loose_attribution = 3 }
+		random = {
+			chance = nd_loose_shortlist_share
+			set_variable = { name = nd_loose_attribution value = 2 }
+		}
+	}
+	if = {
+		limit = { var:nd_loose_attribution = 2 }
+		nd_loose_draw_suspects = yes
+		if = {
+			limit = { var:nd_loose_suspect_count <= 1 }
+			set_variable = { name = nd_loose_attribution value = 1 }
+		}
+	}
 	# Gated lines, not a loc read: in debug_log, `.Var().GetValue` prints 0
 	# and ROOT does not resolve (scripting_best_practices.md § debug_log).
 	if = {
@@ -201,35 +227,6 @@ nd_loose_pool_take = {
 # ----------------------------------------------------------------------------
 # ATTRIBUTION (owner ruling 2026-09-25)
 # ----------------------------------------------------------------------------
-# ROOT = the victim, scope:nd_loose_origin saved. Rolled once, at once;
-# nuclear_loose.4 reports it. nd_loose_attribution: 1 confirmed, 2 a
-# shortlist, 3 unknown. Of what is not confirmed, nd_loose_unknown_share
-# percent stays unknown. A shortlist is the true origin and up to two
-# decoys — other lines first, then other countries believed armed — in a
-# random order, so it can name the innocent. A shortlist of one names the
-# origin outright.
-nd_loose_attribute = {
-	set_variable = { name = nd_loose_attribution value = 3 }
-	random = {
-		chance = nd_loose_confirm_chance
-		set_variable = { name = nd_loose_attribution value = 1 }
-	}
-	if = {
-		limit = { var:nd_loose_attribution = 3 }
-		random = {
-			chance = nd_loose_shortlist_share
-			set_variable = { name = nd_loose_attribution value = 2 }
-		}
-	}
-	if = {
-		limit = { var:nd_loose_attribution = 2 }
-		nd_loose_draw_suspects = yes
-		if = {
-			limit = { var:nd_loose_suspect_count <= 1 }
-			set_variable = { name = nd_loose_attribution value = 1 }
-		}
-	}
-}
 
 # ROOT = the victim, scope:nd_loose_origin saved.
 nd_loose_draw_suspects = {
@@ -371,33 +368,6 @@ nd_loose_send_demand = {
 	}
 }
 
-# ROOT = the victim: "Hold them to account" — a confirmed origin.
-nd_loose_hold_to_account = {
-	custom_tooltip = {
-		text = nd_tt_loose_hold_to_account
-		nd_loose_send_demand = { TARGET = scope:nd_loose_accused KIND = 1 }
-	}
-	scope:nd_loose_accused = {
-		change_relations = { country = ROOT value = -30 }
-	}
-}
-
-# ROOT = the victim: "Name them all" — every shortlisted country, publicly.
-nd_loose_name_suspects = {
-	custom_tooltip = {
-		text = nd_tt_loose_name_suspects
-		nd_loose_on_each_suspect = { EFFECT = nd_loose_accuse_one }
-	}
-}
-
-# ROOT = the victim: "Ask each for their cooperation" — privately.
-nd_loose_ask_suspects = {
-	custom_tooltip = {
-		text = nd_tt_loose_ask_suspects
-		nd_loose_on_each_suspect = { EFFECT = nd_loose_ask_one }
-	}
-}
-
 # ROOT = the victim: runs $EFFECT$ = { WHO = <suspect> } for each suspect on
 # the shortlist that still stands.
 nd_loose_on_each_suspect = {
@@ -504,25 +474,6 @@ nd_loose_open_to_inspection = {
 	hidden_effect = {
 		nd_ledger_refresh = yes
 		nd_loose_answer = { ANSWER = 2 }
-	}
-}
-
-# Deny it: a confirmed origin that denies it in public pays in infamy too.
-nd_loose_deny = {
-	if = {
-		limit = { nd_loose_demand_is_full = yes }
-		scope:nd_loose_claimant = {
-			change_relations = { country = ROOT value = -40 }
-		}
-		change_infamy = 5
-	}
-	else = {
-		scope:nd_loose_claimant = {
-			change_relations = { country = ROOT value = -10 }
-		}
-	}
-	hidden_effect = {
-		nd_loose_answer = { ANSWER = 3 }
 	}
 }
 

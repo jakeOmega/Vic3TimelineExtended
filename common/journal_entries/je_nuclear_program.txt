@@ -330,7 +330,21 @@ je_nuclear_program = {
 			# progress toward the next warhead over the activation that
 			# zeroed it (nuclear_custody_effects.txt). Before the programme
 			# block, so this week's progress adds to it.
-			nd_custody_restore_progress = yes
+			# ROOT = the country, from je_nuclear_program's weekly pulse: a new regime's
+			# carried progress, restored once the entry is active — after any activation's
+			# immediate has zeroed it (je_nuclear_program.txt, immediate).
+			if = {
+				limit = { has_variable = nd_custody_progress_carry }
+				if = {
+					limit = {
+						has_variable = nuclear_weapon_program_progress
+						var:nuclear_weapon_program_progress < var:nd_custody_progress_carry
+						var:nd_custody_progress_carry < nuclear_weapon_program_goal_value
+					}
+					set_variable = { name = nuclear_weapon_program_progress value = var:nd_custody_progress_carry }
+				}
+				remove_variable = nd_custody_progress_carry
+			}
 			# Then the focus's own parked progress, from this record's
 			# immediate (raising only), and a focus whose project is no longer
 			# available returns to Warheads (nuclear_weapon_effects.txt).
@@ -427,7 +441,19 @@ je_nuclear_program = {
 	on_monthly_pulse = {
 		effect = {
 			nd_monthly_update = yes
-			nd_crisis_target_watchdog = yes
+			# Target scope, from the target's monthly update: an issuer that vanished
+			# (annexed, or its record gone) leaves nobody to run the tick.
+			if = {
+				limit = {
+					nd_is_crisis_target = yes
+					NOT = {
+						var:nd_crisis_opponent ?= {
+							nd_crisis_pair_intact = yes
+						}
+					}
+				}
+				nd_crisis_clear_own_record = yes
+			}
 			# The nuclear taboo's country half: the exits and the history
 			# samples (nuclear_taboo_effects.txt). ROOT = this country.
 			nd_taboo_country_monthly = yes
@@ -436,7 +462,14 @@ je_nuclear_program = {
 
 	on_yearly_pulse = {
 		effect = {
-			nd_yearly_update = yes
+			if = {
+				limit = { nd_is_armed = yes }
+				nd_observe_public_estimate = yes
+			}
+			else_if = {
+				limit = { has_variable = nd_public_estimate }
+				remove_variable = nd_public_estimate
+			}
 		}
 	}
 

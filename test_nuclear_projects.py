@@ -128,7 +128,7 @@ class TestParking(unittest.TestCase):
 
     def test_restore_runs_after_the_custody_carry_and_raises_only(self):
         pulse = strip_comments(block(self.journal, "on_weekly_pulse"))
-        self.assertLess(pulse.index("nd_custody_restore_progress = yes"), pulse.index("nd_focus_restore = yes"))
+        self.assertLess(pulse.index("has_variable = nuclear_weapon_program_progress"), pulse.index("nd_focus_restore = yes"))
         self.assertLess(pulse.index("nd_focus_restore = yes"), pulse.index("nuclear_program_weekly_progress = yes"))
         body = squash(block(self.effects, "nd_focus_restore"))
         for trigger, slot in (("nd_focus_is_icbms", SLOTS[2]), ("nd_focus_is_submarines", SLOTS[3]),

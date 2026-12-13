@@ -96,7 +96,34 @@ nuclear_custody.1 = {
 	# Pull them back: into storage for the whole war.
 	option = {
 		name = nuclear_custody.1.b
-		nd_cw_pull_back = yes
+		# ROOT = the original country: "Pull them back". What delegated commanders
+		# hold still goes over; the rest go into storage at once and stay there until
+		# every civil war of ours is over (nd_readiness_withdrawn).
+		nd_cw_apply_split = { MODE = pull TT = nd_tt_cw_split_pull }
+		hidden_effect = {
+			debug_log = "TE_CUSTODY: [THIS.GetCountry.GetNameNoFormatting] chose to pull its warheads back at the outbreak"
+		}
+		custom_tooltip = {
+			text = nd_tt_cw_withdrawn
+			set_variable = { name = nd_cw_withdrawn value = 1 }
+			set_variable = { name = nd_readiness value = 0 }
+			set_variable = { name = nd_readiness_target value = 0 }
+			set_variable = { name = nd_readiness_transition value = 0 }
+			set_variable = { name = nd_readiness_months value = 0 }
+		}
+		hidden_effect = {
+			nd_apply_posture_modifiers = yes
+			# Shelving the bomb while others shelter under it costs what going to
+			# Recessed always costs (nuclear_crisis.23).
+			if = {
+				limit = { nd_protects_anyone = yes }
+				trigger_event = { id = nuclear_crisis.23 popup = yes }
+			}
+		}
+		if = {
+			limit = { nd_protects_anyone = yes }
+			custom_tooltip = nd_tt_recessed_alarms_allies
+		}
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -500,7 +527,18 @@ nuclear_custody.7 = {
 	option = {
 		name = nuclear_custody.7.a
 		default_option = yes
-		nd_cw_accept_custodian = yes
+		# ROOT = the government (nuclear_custody.7), scope:nd_cw_helper saved.
+		custom_tooltip = {
+			text = nd_tt_cw_custodian_accept
+			set_variable = { name = nd_cw_custodian value = scope:nd_cw_helper }
+		}
+		scope:nd_cw_helper = {
+			change_relations = { country = ROOT value = 10 }
+		}
+		hidden_effect = {
+			nd_ledger_refresh = yes
+			nd_cw_answer_offer = { ANSWER = 1 }
+		}
 		ai_chance = {
 			base = 5
 		}
@@ -508,7 +546,12 @@ nuclear_custody.7 = {
 
 	option = {
 		name = nuclear_custody.7.b
-		nd_cw_decline_custodian = yes
+		scope:nd_cw_helper = {
+			change_relations = { country = ROOT value = -5 }
+		}
+		hidden_effect = {
+			nd_cw_answer_offer = { ANSWER = 2 }
+		}
 		ai_chance = {
 			base = 0
 			modifier = {

@@ -796,58 +796,6 @@ nd_crisis_backers_revalidate = {
 	}
 }
 
-# Parties saved, the issuer's nd_crisis_outcome_now set and its record still
-# in place (nd_crisis_close, before the records are cleared). Every backer is
-# cleared; for any outcome but 9 (invalid) it is paid in credibility as design
-# 2026-12-01 §7 sets, at once (a backer has no outcome notice, so the feed
-# message gives the figure): +5 when the target yielded (1, 4), -5 when the
-# issuer backed down (2, 5), -3 when the demand expired (8), nothing for the
-# rest (3 stand-down, 6 war ended, 7 nuclear use, 10 no clear winner, 11
-# trade).
-nd_crisis_backers_settle = {
-	every_country = {
-		limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
-		save_scope_as = nd_backer
-		if = {
-			limit = { scope:nd_issuer = { NOT = { var:nd_crisis_outcome_now = 9 } } }
-			if = {
-				limit = {
-					scope:nd_issuer = {
-						OR = {
-							var:nd_crisis_outcome_now = 1
-							var:nd_crisis_outcome_now = 4
-						}
-					}
-				}
-				nd_change_credibility = { AMOUNT = nd_backing_cred_won }
-				post_notification = nd_backing_won
-			}
-			else_if = {
-				limit = {
-					scope:nd_issuer = {
-						OR = {
-							var:nd_crisis_outcome_now = 2
-							var:nd_crisis_outcome_now = 5
-						}
-					}
-				}
-				nd_change_credibility = { AMOUNT = nd_backing_cred_lost }
-				post_notification = nd_backing_lost
-			}
-			else_if = {
-				limit = { scope:nd_issuer = { var:nd_crisis_outcome_now = 8 } }
-				nd_change_credibility = { AMOUNT = nd_backing_cred_expired }
-				post_notification = nd_backing_expired
-			}
-			else = {
-				post_notification = nd_backing_ended
-			}
-		}
-		debug_log = "TE_NUCLEAR: type=backing_end; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]; outcome=[SCOPE.sCountry('nd_issuer').MakeScope.Var('nd_crisis_outcome_now').GetValue|0]"
-		nd_backing_clear = yes
-	}
-}
-
 # Backer scope: drop the record.
 nd_backing_clear = {
 	if = {
@@ -1590,22 +1538,6 @@ nd_crisis_clear_vars = {
 	}
 }
 
-# Target scope, from the target's monthly update: an issuer that vanished
-# (annexed, or its record gone) leaves nobody to run the tick.
-nd_crisis_target_watchdog = {
-	if = {
-		limit = {
-			nd_is_crisis_target = yes
-			NOT = {
-				var:nd_crisis_opponent ?= {
-					nd_crisis_pair_intact = yes
-				}
-			}
-		}
-		nd_crisis_clear_own_record = yes
-	}
-}
-
 # ----------------------------------------------------------------------------
 # CLOSING — scope:nd_issuer and scope:nd_target saved, a party's scope
 # ----------------------------------------------------------------------------
@@ -1648,7 +1580,55 @@ nd_crisis_close = {
 			# Backers are paid and cleared while the issuer's record still names
 			# the crisis they backed (nd_backs_crisis_of reads its id); every
 			# outcome, 9 included, so none is left backing a closed crisis.
-			nd_crisis_backers_settle = yes
+			# Parties saved, the issuer's nd_crisis_outcome_now set and its record still
+			# in place (nd_crisis_close, before the records are cleared). Every backer is
+			# cleared; for any outcome but 9 (invalid) it is paid in credibility as design
+			# 2026-12-01 §7 sets, at once (a backer has no outcome notice, so the feed
+			# message gives the figure): +5 when the target yielded (1, 4), -5 when the
+			# issuer backed down (2, 5), -3 when the demand expired (8), nothing for the
+			# rest (3 stand-down, 6 war ended, 7 nuclear use, 10 no clear winner, 11
+			# trade).
+			every_country = {
+				limit = { nd_backs_crisis_of = { ISSUER = scope:nd_issuer } }
+				save_scope_as = nd_backer
+				if = {
+					limit = { scope:nd_issuer = { NOT = { var:nd_crisis_outcome_now = 9 } } }
+					if = {
+						limit = {
+							scope:nd_issuer = {
+								OR = {
+									var:nd_crisis_outcome_now = 1
+									var:nd_crisis_outcome_now = 4
+								}
+							}
+						}
+						nd_change_credibility = { AMOUNT = nd_backing_cred_won }
+						post_notification = nd_backing_won
+					}
+					else_if = {
+						limit = {
+							scope:nd_issuer = {
+								OR = {
+									var:nd_crisis_outcome_now = 2
+									var:nd_crisis_outcome_now = 5
+								}
+							}
+						}
+						nd_change_credibility = { AMOUNT = nd_backing_cred_lost }
+						post_notification = nd_backing_lost
+					}
+					else_if = {
+						limit = { scope:nd_issuer = { var:nd_crisis_outcome_now = 8 } }
+						nd_change_credibility = { AMOUNT = nd_backing_cred_expired }
+						post_notification = nd_backing_expired
+					}
+					else = {
+						post_notification = nd_backing_ended
+					}
+				}
+				debug_log = "TE_NUCLEAR: type=backing_end; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]; outcome=[SCOPE.sCountry('nd_issuer').MakeScope.Var('nd_crisis_outcome_now').GetValue|0]"
+				nd_backing_clear = yes
+			}
 			nd_log_crisis_end = yes
 			# Both sides stepping back strengthens the nuclear taboo.
 			if = {
@@ -2001,22 +1981,6 @@ nd_crisis_apply_outcome_side = {
 		limit = { var:nd_crisis_pending_role = 1 }
 		custom_tooltip = nd_tt_outcome_cooldown
 	}
-	nd_crisis_clear_pending = yes
-}
-
-# A public threat our doctrine or law never let us carry out, called: every
-# government knew (spec §1.3).
-nd_crisis_bluff_called = {
-	if = {
-		limit = { var:nd_crisis_pending_bluff = 1 }
-		custom_tooltip = {
-			text = nd_tt_credibility_down_5_bluff
-			nd_change_credibility = { AMOUNT = -5 }
-		}
-	}
-}
-
-nd_crisis_clear_pending = {
 	if = {
 		limit = { has_variable = nd_crisis_pending_outcome }
 		remove_variable = nd_crisis_pending_outcome
@@ -2044,6 +2008,18 @@ nd_crisis_clear_pending = {
 	if = {
 		limit = { has_variable = nd_crisis_pending_bluff }
 		remove_variable = nd_crisis_pending_bluff
+	}
+}
+
+# A public threat our doctrine or law never let us carry out, called: every
+# government knew (spec §1.3).
+nd_crisis_bluff_called = {
+	if = {
+		limit = { var:nd_crisis_pending_bluff = 1 }
+		custom_tooltip = {
+			text = nd_tt_credibility_down_5_bluff
+			nd_change_credibility = { AMOUNT = -5 }
+		}
 	}
 }
 
@@ -3060,7 +3036,18 @@ nd_crisis_act_accept_standdown = {
 			}
 			scope:nd_issuer = { nd_standdown_one_side = yes }
 			scope:nd_target = { nd_standdown_one_side = yes }
-			nd_add_pledge_pair = { A = scope:nd_issuer B = scope:nd_target }
+			scope:nd_issuer = {
+				if = {
+					limit = { NOT = { nd_has_nonuse_pledge_with = { TARGET = scope:nd_target } } }
+					add_to_variable_list = { name = nd_nonuse_pledges target = scope:nd_target }
+				}
+			}
+			scope:nd_target = {
+				if = {
+					limit = { NOT = { nd_has_nonuse_pledge_with = { TARGET = scope:nd_issuer } } }
+					add_to_variable_list = { name = nd_nonuse_pledges target = scope:nd_issuer }
+				}
+			}
 			nd_crisis_close = { OUTCOME = 3 }
 		}
 	}
@@ -3466,20 +3453,6 @@ nd_crisis_act_execute_threat = {
 # ----------------------------------------------------------------------------
 # PLEDGES
 # ----------------------------------------------------------------------------
-nd_add_pledge_pair = {
-	$A$ = {
-		if = {
-			limit = { NOT = { nd_has_nonuse_pledge_with = { TARGET = $B$ } } }
-			add_to_variable_list = { name = nd_nonuse_pledges target = $B$ }
-		}
-	}
-	$B$ = {
-		if = {
-			limit = { NOT = { nd_has_nonuse_pledge_with = { TARGET = $A$ } } }
-			add_to_variable_list = { name = nd_nonuse_pledges target = $A$ }
-		}
-	}
-}
 
 nd_remove_pledge_pair = {
 	$A$ = {
@@ -3499,53 +3472,6 @@ nd_remove_pledge_pair = {
 # ----------------------------------------------------------------------------
 # NATIVE OBSERVATION — on_diplo_play_back_down (nuclear_crisis_on_actions.txt)
 # ----------------------------------------------------------------------------
-# Diplomatic-play scope; scope:actor = the country that backed down. Closes a
-# play crisis with a winner the moment one side yields natively: the target (or
-# its side) backing down achieves the issuer's objective (4); the issuer's side
-# backing down is its failure (5).
-nd_crisis_on_back_down = {
-	save_scope_as = nd_bd_play
-	every_scope_play_involved = {
-		limit = {
-			nd_in_crisis = yes
-		}
-		# Re-checked in the body: closing one side's crisis earlier in this
-		# loop clears the other side's record too.
-		if = {
-			limit = { nd_in_crisis = yes }
-			nd_crisis_save_parties = yes
-		}
-		if = {
-			limit = {
-				nd_in_crisis = yes
-				exists = scope:nd_issuer
-				exists = scope:nd_target
-				scope:nd_issuer = {
-					OR = {
-						var:nd_crisis_dispute = 1
-						var:nd_crisis_dispute = 3
-					}
-				}
-				scope:nd_bd_play = {
-					any_scope_play_involved = { this = scope:nd_target }
-				}
-			}
-			if = {
-				limit = { scope:actor = scope:nd_target }
-				nd_crisis_close = { OUTCOME = 4 }
-			}
-			else_if = {
-				limit = {
-					OR = {
-						scope:actor = scope:nd_issuer
-						scope:nd_issuer = { var:nd_crisis_beneficiary ?= scope:actor }
-					}
-				}
-				nd_crisis_close = { OUTCOME = 5 }
-			}
-		}
-	}
-}
 
 # ----------------------------------------------------------------------------
 # EVENT OPTION WRAPPER
@@ -3709,7 +3635,17 @@ nd_guarantee_act_retaliate = {
 	nd_guarantor_join_war = yes
 	if = {
 		limit = { exists = scope:nd_guarantee_attacker }
-		nd_guarantor_schedule_answer = yes
+		# The strike waits a day (nuclear_crisis.22), so it runs only once we are
+		# actually at war with the attacker: whether join_war's effect on
+		# has_war_with is visible later in the same effect is unverified, and a
+		# refused join must not become a strike on a country we are not fighting.
+		custom_tooltip = {
+			text = nd_tt_guarantor_answer_strike
+			set_variable = { name = nd_answer_strike_target value = scope:nd_guarantee_attacker }
+		}
+		hidden_effect = {
+			trigger_event = { id = nuclear_crisis.22 days = 1 }
+		}
 	}
 	hidden_effect = {
 		scope:nd_guarantee_beneficiary ?= {
@@ -3744,20 +3680,6 @@ nd_guarantor_join_war = {
 				}
 			}
 		}
-	}
-}
-
-# The strike waits a day (nuclear_crisis.22), so it runs only once we are
-# actually at war with the attacker: whether join_war's effect on
-# has_war_with is visible later in the same effect is unverified, and a
-# refused join must not become a strike on a country we are not fighting.
-nd_guarantor_schedule_answer = {
-	custom_tooltip = {
-		text = nd_tt_guarantor_answer_strike
-		set_variable = { name = nd_answer_strike_target value = scope:nd_guarantee_attacker }
-	}
-	hidden_effect = {
-		trigger_event = { id = nuclear_crisis.22 days = 1 }
 	}
 }
 

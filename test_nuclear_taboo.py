@@ -594,7 +594,7 @@ class TestExits(unittest.TestCase):
     def test_resume_decision(self):
         body = block(strip_comments(read(DECISIONS)), "nd_taboo_resume_programme")
         self.assertIn("has_modifier = nd_taboo_renounced", body)
-        self.assertIn("nd_taboo_resume = yes", body)
+        self.assertIn("remove_modifier = nd_taboo_renounced", body)
         self.assertIn("nd_taboo_ai_would_resume = yes", body)
         # I2, final-review.md: a renouncer without the standing to run a
         # programme is warned that Resume only ends the renunciation.

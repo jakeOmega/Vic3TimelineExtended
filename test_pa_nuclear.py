@@ -158,7 +158,7 @@ class PlotTest(unittest.TestCase):
         surface = body("common/scripted_effects/nuclear_loose_effects.txt", "nd_loose_surface")
         pick, rest = surface.split("te_pa_nk_plot_pick = yes", 1)
         roll, after = rest.split("chance = nd_loose_foil_chance", 1)
-        self.assertIn("te_pa_nk_plot_log = yes", after.split("nd_loose_attribute = yes", 1)[0])
+        self.assertIn("te_pa_nk_plot_log = yes", after.split("set_variable = { name = nd_loose_attribution value = 3 }", 1)[0])
         foil = body("common/script_values/nuclear_loose_values.txt", "nd_loose_foil_chance")
         self.assertLess(foil.index("add = te_pa_nk_foil_term"), foil.index("max = 75"))
         log = body("common/scripted_effects/te_pa_nk_effects.txt", "te_pa_nk_plot_log")

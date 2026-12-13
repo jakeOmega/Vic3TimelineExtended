@@ -432,7 +432,24 @@ nuclear_incident.3 = {
 		name = nuclear_incident.3.c
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_incident.3.c; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
-		nd_inquiry_punish_skeptic = yes
+		custom_tooltip = nd_tt_inquiry_punish
+		set_variable = { name = nd_punished_skeptic value = 1 }
+		every_interest_group = {
+			limit = { nd_ig_is_militarist = yes }
+			add_modifier = {
+				name = ig_approval_positive_modifier
+				days = short_modifier_time
+				is_decaying = yes
+			}
+		}
+		every_interest_group = {
+			limit = { nd_ig_is_restraint = yes }
+			add_modifier = {
+				name = ig_approval_negative_modifier
+				days = short_modifier_time
+				is_decaying = yes
+			}
+		}
 		ai_chance = {
 			base = 1
 			modifier = {
@@ -1467,7 +1484,21 @@ nuclear_incident.30 = {
 					var:nd_accident_kind = 2
 				}
 			}
-			nd_accident_local_damage = yes
+			# A weapons accident: local contamination in the state the event picked
+			# (scope:nd_accident_state, ours or a host's), and a public scandal.
+			if = {
+				limit = { exists = scope:nd_accident_state }
+				scope:nd_accident_state = {
+					add_modifier = {
+						name = nd_weapons_accident_contamination
+						years = 3
+						is_decaying = yes
+					}
+					state_region = {
+						add_devastation = 10
+					}
+				}
+			}
 		}
 		# The host hears of it, and decides what our weapons are still doing
 		# there. The kind is copied: ours goes when this event closes.

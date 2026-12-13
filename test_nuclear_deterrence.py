@@ -2562,7 +2562,7 @@ class TestInterestGroupOpinion(unittest.TestCase):
             self.assertIn(f"remove_variable = {var}", clear, var)
 
     def test_band_reads_the_stored_stance(self):
-        band = block(self.effects, "nd_ig_set_band")
+        band = block(self.effects, "nd_refresh_domestic_stance")
         self.assertIn("var:nd_ig_stance >= 2", band)
         self.assertNotIn("owner", band)
 
@@ -3604,7 +3604,7 @@ class TestExtendedDeterrence(unittest.TestCase):
         self.assertIn("join_war", block(self.c, "nd_guarantor_join_war"))
         for act in ("nd_guarantee_act_honour", "nd_guarantee_act_retaliate"):
             self.assertIn("nd_guarantor_join_war = yes", block(self.c, act), act)
-        self.assertIn("id = nuclear_crisis.22", block(self.c, "nd_guarantor_schedule_answer"))
+        self.assertIn("id = nuclear_crisis.22", block(self.c, "nd_guarantee_act_retaliate"))
         self.assertNotIn("nd_dispatch_strategic_strike", block(self.c, "nd_guarantee_act_retaliate"))
         hidden = block(self.ev, "nuclear_crisis.22")
         self.assertIn("hidden = yes", hidden)
@@ -3932,7 +3932,7 @@ class TestCustody(unittest.TestCase):
         self.assertIn("var:nd_cw_origin_record", regime)
         self.assertNotIn("te_cw_loser", regime)  # never the dead loser itself
         self.assertIn("name = nd_credibility value = 50", regime)
-        self.assertIn("nd_custody_restore_progress = yes", self.je)
+        self.assertIn("has_variable = nuclear_weapon_program_progress", self.je)
 
     def test_split_tooltips_are_literal_and_localized(self):
         keys = set(re.findall(r"TT = (nd_\w+)", self.ce + self.ev))
@@ -3953,7 +3953,7 @@ class TestCustody(unittest.TestCase):
     def test_outbreak_options(self):
         self.assertIn("nd_cw_apply_split = { MODE = hold TT = nd_tt_cw_split_hold }",
                       option_body(self.ev, "nuclear_custody.1.a"))
-        self.assertIn("nd_cw_pull_back = yes", option_body(self.ev, "nuclear_custody.1.b"))
+        self.assertIn("nd_cw_apply_split = { MODE = pull TT = nd_tt_cw_split_pull }", option_body(self.ev, "nuclear_custody.1.b"))
         self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }", option_body(self.ev, "nuclear_custody.1.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_roll_split = yes", block(self.ev, "nuclear_custody.1"))
@@ -4031,8 +4031,8 @@ class TestCustodyLosingAndWatching(unittest.TestCase):
 
     def test_the_world_hears_of_an_armed_civil_war(self):
         start = block(self.ce, "nd_custody_on_civil_war_start")
-        self.assertIn("nd_cw_notify_world = yes", start)
-        notify = block(self.ce, "nd_cw_notify_world")
+        self.assertIn("save_scope_as = nd_cw_origin", start)
+        notify = block(self.ce, "nd_custody_on_civil_war_start")
         self.assertIn("nd_cw_would_watch = {", notify)
         self.assertIn("id = nuclear_custody.13 days = 7", notify)  # the relay that opens .6 (#1596)
         # Stored on the observer for the delayed event, not passed as scopes.
@@ -4044,7 +4044,7 @@ class TestCustodyLosingAndWatching(unittest.TestCase):
         self.assertIn("nd_cwr_offer_custody = yes", option_body(self.ev, "nuclear_custody.6.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.6.e"))
         self.assertIn("id = nuclear_custody.7", block(self.ce, "nd_cwr_offer_custody"))
-        self.assertIn("nd_cw_accept_custodian = yes", option_body(self.ev, "nuclear_custody.7.a"))
+        self.assertIn("text = nd_tt_cw_custodian_accept", option_body(self.ev, "nuclear_custody.7.a"))
         self.assertIn("id = nuclear_custody.8", block(self.ce, "nd_cw_answer_offer"))
 
     def test_secured_custody_halves_both_loss_rates_after_the_clamp(self):
@@ -4242,7 +4242,7 @@ class TestLooseWarheads(unittest.TestCase):
         self.assertIn("id = nuclear_loose.4 days = 30", surface)
 
     def test_attribution_has_three_results_and_the_victims_options_follow_them(self):
-        attribute = block(self.le, "nd_loose_attribute")
+        attribute = block(self.le, "nd_loose_surface")
         for n in (1, 2, 3):
             self.assertIn(f"name = nd_loose_attribution value = {n}", attribute)
         self.assertIn("chance = nd_loose_confirm_chance", attribute)
@@ -4268,7 +4268,7 @@ class TestLooseWarheads(unittest.TestCase):
         self.assertIn("nd_loose_demand_is_full = yes", option_body(self.lev, "nuclear_loose.6.a"))
         self.assertIn("nd_loose_pay = yes", option_body(self.lev, "nuclear_loose.6.a"))
         self.assertIn("nd_loose_open_to_inspection = yes", option_body(self.lev, "nuclear_loose.6.b"))
-        self.assertIn("nd_loose_deny = yes", option_body(self.lev, "nuclear_loose.6.c"))
+        self.assertIn("change_relations = { country = ROOT value = -40 }", option_body(self.lev, "nuclear_loose.6.c"))
         # Inspection secures custody; a search can find a warhead.
         self.assertIn("has_variable = nd_loose_inspected", block(self.ct, "nd_custody_is_secured"))
         inspect = block(self.le, "nd_loose_open_to_inspection")
