@@ -432,16 +432,6 @@ te_pa_conn_after_broken = {
 	min = 0
 }
 
-# Country scope: months left of the redress (a concession lost while pledged), 0 while none.
-te_pa_rd_months_left = {
-	value = 0
-	if = {
-		limit = { has_variable = te_pa_rd_until }
-		value = var:te_pa_rd_until
-		subtract = te_history_month_index
-		min = 0
-	}
-}
 
 # ---------------------------------------------------------------------------
 # Campaign money abroad (§ 8.6): a friendlier government

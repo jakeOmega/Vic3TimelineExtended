@@ -1548,15 +1548,15 @@ te_pa_cn_rival_win = {
 		}
 		scope:te_pa_home = { save_scope_as = te_pa_cn_log_vs }
 		scope:te_pa_cn_rival_state = {
-			# Task 10: a pledged concession driven out is a loss its home must redress (te_pa_pr_lost), against the
-			# country whose firm drove it out (the winner's home).
+			# Task 10: a pledged concession driven out opens its firm's avenge clock (te_pa_pr_lost, HOW 2), against
+			# the country whose firm drove it out (the winner's home).
 			if = {
 				limit = { var:te_pa_cn_rslot ?= 1 }
-				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_home }
+				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_home HOW = 2 }
 				te_pa_cn_close = { N = 1 VERB = 124 }
 			}
 			else = {
-				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_home }
+				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_home HOW = 2 }
 				te_pa_cn_close = { N = 2 VERB = 124 }
 			}
 		}
@@ -1947,13 +1947,13 @@ te_pa_ex_expel = {
 		if = {
 			limit = { var:te_pa_ex_ev_n ?= 1 }
 			scope:te_pa_ex_ev_state = {
-				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_ex_host_now }
+				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_ex_host_now HOW = 1 }
 				te_pa_cn_close = { N = 1 VERB = 131 }
 			}
 		}
 		else = {
 			scope:te_pa_ex_ev_state = {
-				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_ex_host_now }
+				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_ex_host_now HOW = 1 }
 				te_pa_cn_close = { N = 2 VERB = 131 }
 			}
 		}
@@ -2541,7 +2541,7 @@ te_pa_cn_nationalize_close = {
 		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its home must redress the loss against the
 		# country nationalizing it.
 		te_pa_pr_nat_petition = { N = $N$ }
-		te_pa_pr_lost = { N = $N$ CAUSE = scope:te_pa_cn_nat_host }
+		te_pa_pr_lost = { N = $N$ CAUSE = scope:te_pa_cn_nat_host HOW = 3 }
 		te_pa_cn_close = { N = $N$ VERB = 133 }
 	}
 }

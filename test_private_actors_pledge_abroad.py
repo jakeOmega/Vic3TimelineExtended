@@ -185,5 +185,124 @@ class MonthTest(unittest.TestCase):
             self.assertTrue(re.search(rf"(?m)^ te_pa_ledger_verb_{verb}:0 \"", loc), verb)
 
 
+class AvengeTest(unittest.TestCase):
+    """Task 3: the avenge clock and the endings, which replace the redress (te_pa_rd_*)."""
+
+    def test_a_loss_opens_the_firms_avenge_clock(self):
+        lost = block(text(PROTECT_FX), "te_pa_pr_lost")
+        self.assertIn("save_scope_as = te_pa_gp_lost_state", lost)
+        self.assertIn("$CAUSE$ = { save_scope_as = te_pa_gp_taker_new }", lost)
+        # only the firm's own pledge over this state, in its treaty clock (Review Focus 5: another concession's loss
+        # opens nothing)
+        self.assertIn("var:te_pa_c$N$_firm ?= { if = { limit = { var:te_pa_gp_state ?= scope:te_pa_gp_lost_state "
+                      "var:te_pa_gp_phase ?= 1 } te_pa_gp_avenge_open = { CAUSE = $HOW$ } } }", lost)
+        callers = re.findall(r"te_pa_pr_lost = \{ N = (\S+) CAUSE = (\S+) HOW = (\d) \}",
+                             text(ROOT / "common/scripted_effects/te_pa_abroad_effects.txt"))
+        self.assertEqual(sorted({how for _, _, how in callers}), ["1", "2", "3"])
+        self.assertEqual(len(callers), 5)
+
+    def test_no_redress_is_left(self):
+        for folder in ("common", "events"):
+            for path in (ROOT / folder).rglob("*.txt"):
+                self.assertNotIn("te_pa_rd_", text(path), path)
+
+    def test_the_avenge_clock_opens_without_firing_inside_a_walk(self):
+        # it runs inside a rival's, a host's or a nationalizing country's walk: it writes the firm's record only and
+        # leaves the event to the home's own month (te_pa_gp_new)
+        opening = block(text(PROTECT_FX), "te_pa_gp_avenge_open")
+        for want in ("set_variable = { name = te_pa_gp_phase value = 2 }",
+                     "set_variable = { name = te_pa_gp_cause value = $CAUSE$ }",
+                     "set_variable = { name = te_pa_gp_taker value = scope:te_pa_gp_taker_new }",
+                     "set_variable = { name = te_pa_gp_until value = te_pa_pr_redress_until }",
+                     "set_variable = { name = te_pa_gp_new value = 1 }"):
+            self.assertIn(want, opening)
+        for gone in ("trigger_event", "scope:te_pa_home", "te_pa_ledger_add", "save_scope_as"):
+            self.assertNotIn(gone, opening)
+
+    def test_143_closes_before_it_fires(self):
+        month = block(text(PROTECT_FX), "te_pa_gp_avenge_month")
+        self.assertLess(month.index("remove_variable = te_pa_gp_new"), month.index("trigger_event = { id = te_pa.143"))
+        self.assertLess(month.index("save_scope_as = te_pa_gp_firm_now"), month.index("trigger_event = { id = te_pa.143"))
+        event = block(text(EVENTS), "te_pa.143")
+        trig = sub(event[event.index("trigger = { te_pa_on = yes"):], "trigger = {")
+        self.assertIn("scope:te_pa_gp_firm_now = { var:te_pa_gp_phase ?= 2 }", trig)
+        # a click after the pledge ended (the month's walk ended it meanwhile) does nothing
+        self.assertIn("scope:te_pa_gp_firm_now = { if = { limit = { var:te_pa_gp_phase ?= 2 } te_pa_gp_break = yes } }",
+                      event)
+        for cause, key in ((1, "expelled"), (2, "driven"), (3, "nationalized"), (4, "deadline")):
+            self.assertIn(f"var:te_pa_gp_cause ?= {cause} }} }} desc = te_pa.143.d_{key}", event)
+            self.assertIn(f"desc = te_pa.143.f_{key}", event)
+        self.assertIn("te_pa_gp_can_press = yes", event)
+        self.assertIn("te_pa_gp_press = yes", event)
+        self.assertIn("te_pa_gp_break = yes", event)
+
+    def test_the_month_order(self):
+        month = block(text(PROTECT_FX), "te_pa_gp_avenge_month")
+        waiting = sub(month, "if = {")
+        self.assertIn("var:te_pa_gp_phase ?= 3", waiting)
+        self.assertIn("limit = { te_pa_gp_acted = no } te_pa_gp_honor = yes", waiting)
+        rest = month[month.index("else_if"):]
+        acted = rest.index("te_pa_gp_acted = yes")
+        self.assertLess(acted, rest.index("set_variable = { name = te_pa_gp_phase value = 3 }"))
+        self.assertLess(acted, rest.index("te_pa_gp_line = { VERB = 151 BOTH = yes }"))
+        self.assertLess(acted, rest.index("te_history_month_index >= var:te_pa_gp_until } te_pa_gp_break = yes"))
+        self.assertRegex(rest, r"var:te_pa_gp_pressed < te_history_month_index \} te_pa_gp_press_failed = yes")
+        failed = block(text(PROTECT_FX), "te_pa_gp_press_failed")
+        self.assertIn("te_pa_drop = { VAR = te_pa_gp_pressed }", failed)
+        self.assertIn("te_pa_drop = { VAR = te_pa_pr_play_until }", failed)
+
+    def test_the_state_changing_hands_in_the_avenge_clock_does_not_lapse(self):
+        lapses = block(text(PROTECT_TR), "te_pa_gp_lapses")
+        owner = lapses.index("owner ?= scope:te_pa_gp_host_now")
+        self.assertLess(lapses.rindex("var:te_pa_gp_phase ?= 1", 0, owner), owner)
+        self.assertEqual(lapses.count("owner ?="), 1)
+
+    def test_a_dead_taker_lapses(self):
+        lapses = block(text(PROTECT_TR), "te_pa_gp_lapses")
+        self.assertIn("NOT = { var:te_pa_gp_phase ?= 1 } OR = { NOT = { exists = scope:te_pa_gp_other_now } "
+                      "scope:te_pa_gp_other_now = { is_country_alive = no } }", lapses)
+
+    def test_the_endings(self):
+        honor = block(text(PROTECT_FX), "te_pa_gp_honor")
+        self.assertIn("te_pa_gp_line = { VERB = 136 BOTH = yes }", honor)
+        self.assertIn("te_pa_fv_back_drop = yes", honor)
+        self.assertLess(honor.index("te_pa_pje_end = { KIND = 4 HOW = 3 }"), honor.index("te_pa_gp_drop = yes"))
+        brk = block(text(PROTECT_FX), "te_pa_gp_break")
+        for want in ("set_variable = { name = te_pa_pr_pb_until value = te_pa_pr_broken_until }",
+                     "te_pa_bold_swing_add = { AMOUNT = te_pa_pr_swing_broken }",
+                     "te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }",
+                     "te_pa_fv_gp_broken = yes", "te_pa_gp_line = { VERB = 152 BOTH = no }",
+                     "post_notification = te_pa_pledge_broken_abroad"):
+            self.assertIn(want, brk)
+        self.assertLess(brk.index("te_pa_pje_end = { KIND = 4 HOW = 2 }"), brk.index("te_pa_gp_drop = yes"))
+        self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }",
+                      block(text(FAVOR_FX), "te_pa_fv_gp_broken"))
+
+    def test_a_back_after_the_loss_opens_the_avenge_clock(self):
+        back_do = block(text(PROTECT_FX), "te_pa_pr_back_do")
+        lost = back_do[back_do.index("else_if"):]
+        self.assertIn("scope:te_pa_cn_host = { save_scope_as = te_pa_gp_taker_new }", lost)
+        self.assertIn("te_pa_gp_avenge_open = { CAUSE = 3 }", lost)
+        self.assertLess(lost.index("set_variable = { name = te_pa_gp_state value = scope:te_pa_cn_state }"),
+                        lost.index("te_pa_gp_avenge_open"))
+
+    def test_the_firms_clear_drops_the_record(self):
+        self.assertIn("te_pa_gp_drop = yes", block(text(PROTECT_FX), "te_pa_protect_clear"))
+
+    def test_the_rule_off_moves_the_clock_on(self):
+        resume = block(text(PROTECT_FX), "te_pa_protect_resume")
+        self.assertIn("every_company = { limit = { has_variable = te_pa_gp_until } te_pa_month_shift = { VAR = "
+                      "te_pa_gp_until } te_pa_month_shift = { VAR = te_pa_gp_pressed } }", resume)
+        teardown = block(text(PROTECT_FX), "te_pa_protect_teardown")
+        self.assertNotIn("te_pa_gp_drop", teardown)
+        self.assertNotIn("te_pa_gp_", teardown)
+
+    def test_the_drop_takes_the_new_flag(self):
+        self.assertIn("te_pa_drop = { VAR = te_pa_gp_new }", block(text(PROTECT_FX), "te_pa_gp_drop"))
+
+    def test_verb_136_has_text(self):
+        self.assertTrue(re.search(r"(?m)^ te_pa_ledger_verb_136:0 \"", text(MISC_LOC)))
+
+
 if __name__ == "__main__":
     unittest.main()

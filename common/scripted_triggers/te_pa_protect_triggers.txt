@@ -281,51 +281,59 @@ te_pa_gp_kept_now = {
 }
 
 # ---------------------------------------------------------------------------
-# The redress (§ 7.4: a concession lost while pledged), country scope, the home
+# The protection pledge's moves against the country it deals with (scope:te_pa_gp_other_now: the grantor in the
+# treaty clock, the taker in the avenge clock; scope:te_pa_home the firm's home, scope:te_pa_gp_firm_now the firm)
 # ---------------------------------------------------------------------------
 
-# The state has acted against the host: at war with it, or leading a play it is party to.
-te_pa_rd_acted = {
-	exists = scope:te_pa_rd_host_now
-	exists = scope:te_pa_rd_home_now
-	OR = {
-		has_war_with = scope:te_pa_rd_host_now
-		any_diplomatic_play = {
-			initiator ?= { this = scope:te_pa_rd_home_now }
-			any_scope_play_involved = { this = scope:te_pa_rd_host_now }
+# Company scope, the firm. The home has acted against the other country: at war with it, or leading a play it is party
+# to.
+te_pa_gp_acted = {
+	exists = scope:te_pa_gp_other_now
+	scope:te_pa_home = {
+		OR = {
+			has_war_with = scope:te_pa_gp_other_now
+			any_diplomatic_play = {
+				initiator ?= { this = scope:te_pa_home }
+				any_scope_play_involved = { this = scope:te_pa_gp_other_now }
+			}
 		}
 	}
 }
 
-# A play can be opened against the host now: the host stands, the two are not at war, neither is committed to another
-# play (create_diplomatic_play opens nothing then: decolonization_events.3's lesson, irredentism.2), and no play the
-# home pressed last month is still waiting to be seen (te_pa_rd_pressed: te_pa_rd_monthly reads whether it opened).
-te_pa_rd_can_press = {
-	exists = scope:te_pa_rd_host_now
-	scope:te_pa_rd_host_now = { is_country_alive = yes }
-	NOT = { has_war_with = scope:te_pa_rd_host_now }
-	NOT = { has_variable = te_pa_rd_pressed }
+# Country scope, the home. A play can be opened against the other country now: it stands and is not the home, the two
+# are not at war, neither is committed to another play (create_diplomatic_play opens nothing then:
+# decolonization_events.3's lesson, irredentism.2), and no play pressed for this firm last month is still waiting to be
+# seen (te_pa_gp_pressed: te_pa_gp_avenge_month reads whether it opened).
+te_pa_gp_can_press = {
+	exists = scope:te_pa_gp_other_now
+	scope:te_pa_gp_other_now = {
+		is_country_alive = yes
+		NOT = { this = scope:te_pa_home }
+	}
+	NOT = { has_war_with = scope:te_pa_gp_other_now }
+	NOT = { scope:te_pa_gp_firm_now ?= { has_variable = te_pa_gp_pressed } }
 	custom_tooltip = {
-		text = te_pa_rd_free_tt
+		text = te_pa_gp_free_tt
 		is_diplomatic_play_committed_participant = no
 	}
 	custom_tooltip = {
-		text = te_pa_rd_host_free_tt
-		scope:te_pa_rd_host_now = { is_diplomatic_play_committed_participant = no }
+		text = te_pa_gp_other_free_tt
+		scope:te_pa_gp_other_now = { is_diplomatic_play_committed_participant = no }
 	}
 }
 
-# An AI home presses the play itself (§ 12.1) when it is no weaker than the host's army, is not Notorious, and the host
-# is not its ally, bloc partner or subject; otherwise it lets the pledge break.
-te_pa_rd_ai_presses = {
-	exists = scope:te_pa_rd_host_now
-	NOT = { has_war_with = scope:te_pa_rd_host_now }
-	army_size >= scope:te_pa_rd_host_now.army_size
+# Country scope, the home. An AI home presses the play itself (§ 12.1) when it is no weaker than the other country's
+# army, is not Notorious, and the other country is not its ally, bloc partner or subject; otherwise it lets the pledge
+# break.
+te_pa_gp_ai_presses = {
+	exists = scope:te_pa_gp_other_now
+	NOT = { has_war_with = scope:te_pa_gp_other_now }
+	army_size >= scope:te_pa_gp_other_now.army_size
 	infamy < infamy_threshold:notorious
-	scope:te_pa_rd_host_now = {
-		NOT = { te_pa_military_ties = { OTHER = scope:te_pa_rd_home_now } }
-		NOT = { is_in_same_power_bloc = scope:te_pa_rd_home_now }
-		NOT = { is_subject_of = scope:te_pa_rd_home_now }
+	scope:te_pa_gp_other_now = {
+		NOT = { te_pa_military_ties = { OTHER = scope:te_pa_home } }
+		NOT = { is_in_same_power_bloc = scope:te_pa_home }
+		NOT = { is_subject_of = scope:te_pa_home }
 	}
 }
 

@@ -701,8 +701,6 @@ WALKS = {
     # P2 of the play-test notes of 2026-12-03: Favor's three more routes and What Our Firms Want are firms' alone (a
     # movement actor exports nothing, researches nothing and holds no concession)
     "te_pa_fv_mk_monthly": {"every_company": ["firm", "firm"]},
-    "te_pa_fv_rd_broken": {"every_company": ["firm"]},
-    "te_pa_fv_rd_kept": {"every_company": ["firm"]},
     "te_pa_fv_req2_resume": {"every_company": ["firm"]},
     "te_pa_fv_sued": {"every_company": ["firm"], "ordered_in_list:te_pa_fv_buyers": ["firm"]},
     "te_pa_fv_rights_line": {"every_company": ["firm"]},
@@ -734,7 +732,7 @@ WALKS = {
     "te_pa_pv_champ_n": {"every_company": ["firm"]},
     "te_pa_press_month": {"every_company": ["firm"]},
     "te_pa_press_total_value": {"every_company": ["firm"]},
-    "te_pa_protect_resume": {"every_company": ["firm"]},
+    "te_pa_protect_resume": {"every_company": ["firm", "firm"]},
     "te_pa_pt_ask_antitrust": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_relief_resume": {"every_company": ["firm"]},
     "te_pa_relief_teardown": {"every_company": ["firm", "firm", "firm"]},
@@ -806,7 +804,10 @@ WALKS = {
     # movement actor researches nothing)
     "te_pa_rs_country_firms_value": {"every_company": ["own"]},
     "te_pa_rs_country_year_value": {"every_company": ["own"]},
-    "te_pa_rd_break": {"every_company": ["own"]},
+    # the 2026-12-13 pledges design: a protection pledge broken costs every firm of the home Connections; the month
+    # walks the home's firms that hold a pledge (te_pa_gp_until: firms' alone, as only a firm is Backed abroad)
+    "te_pa_gp_break": {"every_company": ["own"]},
+    "te_pa_pr_monthly": {"every_company": ["own"]},
     "te_pa_relief_nominate_standing": {"every_company": ["own"]},
     "te_pa_rights_monthly": {"every_company": ["own"]},
     "te_pa_rv_clear": {"every_company": ["own"]},

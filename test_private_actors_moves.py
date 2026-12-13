@@ -134,10 +134,10 @@ class FrameTest(unittest.TestCase):
             # Task 9: the host's expulsion, a countdown of its own (te_pa_abroad_effects.txt)
             "te_pa_ex_end": "te_pa_ex_clear = yes",
             # Task 10 (te_pa_protect_effects.txt): a candidate protector's request is staged before it is asked; the
-            # protector countdown is cleared before its end; a redress's new flag goes before its question
+            # protector countdown is cleared before its end; an avenge clock's new flag goes before its question
             "te_pa_ld_seek": "set_variable = { name = te_pa_pq_n",
             "te_pa_pp_end": "te_pa_pp_clear = yes",
-            "te_pa_rd_monthly": "remove_variable = te_pa_rd_new",
+            "te_pa_gp_avenge_month": "remove_variable = te_pa_gp_new",
             # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
             # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
             "te_pa_move_answer_now": "te_pa_move_clear = yes",

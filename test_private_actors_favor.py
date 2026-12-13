@@ -381,27 +381,25 @@ class EarnTest(unittest.TestCase):
                                           "set_variable = { name = te_pa_fv_bk_pts value = te_pa_fv_pts_back } } "
                                           "else_if = { limit = { exists = scope:te_pa_cn_host "
                                           "scope:te_pa_cn_state = { te_pa_pr_holds_live = yes } }"))
-        self.assertIn("scope:te_pa_home = { has_variable = te_pa_rd_until } } set_variable = { name = te_pa_fv_bk_pts "
-                      "value = te_pa_fv_pts_back } set_variable = { name = te_pa_fv_bk_lost value = 1 }", record)
+        self.assertNotIn("te_pa_fv_bk_lost", record)
         self.assertEqual(record.count("set_variable = { name = te_pa_fv_bk_until"), 1)
-        lost = flat(block("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_pr_lost"))
-        self.assertIn("var:te_pa_c$N$_firm ?= { te_pa_fv_back_lost = yes }", lost)
-        self.assertLess(lost.index("te_pa_fv_back_lost"), lost.index("remove_variable = te_pa_c$N$_pledge"))
-        self.assertIn("var:te_pa_fv_bk_state ?= scope:te_pa_rd_state_new", flat(block(FX, "te_pa_fv_back_lost")))
+        # a country's pledge settles its own Favor: kept pays (te_pa_gp_keep), broken costs (te_pa_fv_gp_broken),
+        # honored or lapsed drops
+        protect = "common/scripted_effects/te_pa_protect_effects.txt"
+        self.assertIn("te_pa_fv_back_kept = yes", flat(block(protect, "te_pa_gp_keep")))
+        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_honor")))
+        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_lapse")))
+        self.assertNotIn("te_pa_fv_", flat(block(protect, "te_pa_pr_lost")))
         quarter = flat(block(FX, "te_pa_fv_firm_quarter"))
-        self.assertIn("has_variable = te_pa_fv_bk_until NOT = { has_variable = te_pa_fv_bk_lost } "
+        self.assertIn("has_variable = te_pa_fv_bk_until "
                       "te_history_month_index >= var:te_pa_fv_bk_until } if = { limit = { te_pa_fv_back_holds = yes } "
                       "te_pa_fv_back_kept = yes } else = { te_pa_fv_back_drop = yes }", quarter)
         holds = flat(block(TR, "te_pa_fv_back_holds"))
         for n in (1, 2):
             self.assertIn(f"var:te_pa_c{n}_firm ?= scope:te_pa_fv_firm OR = {{ has_variable = te_pa_c{n}_pledge "
                           f"has_variable = te_pa_c{n}_back }}", holds)
-        kept = flat(block(FX, "te_pa_fv_rd_kept"))
-        self.assertIn("every_company = { limit = { has_variable = te_pa_fv_bk_lost } te_pa_fv_back_kept = yes }", kept)
-        broken = flat(block(FX, "te_pa_fv_rd_broken"))
-        self.assertIn("every_company = { limit = { has_variable = te_pa_fv_bk_lost } te_pa_favor_set = "
-                      "{ BY = te_pa_fv_by_broken WHY = lost } te_pa_fv_back_drop = yes }", broken)
-        self.assertNotIn("petition_paid", broken)
+        broken = flat(block(FX, "te_pa_fv_gp_broken"))
+        self.assertEqual(broken, "te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost } te_pa_fv_back_drop = yes")
 
     def test_the_law_groups_are_numbered_from_the_law_table(self):
         gen = code(read("common/scripted_triggers/te_pa_gen_triggers.txt"))
@@ -436,7 +434,7 @@ class EarnTest(unittest.TestCase):
             ("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_refuse"): "te_pa_fv_refused = yes",
             ("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_stand"): "te_pa_fv_stand_tt = yes",
             ("common/scripted_effects/te_pa_rights_effects.txt", "te_pa_rights_break"): "te_pa_fv_pledge_broken = yes",
-            ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_rd_break"): "te_pa_fv_rd_broken = yes",
+            ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_gp_break"): "te_pa_fv_gp_broken = yes",
             ("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_end"): "te_pa_fv_relief_end_$VERB$ = yes",
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_begin"): "te_pa_fv_sued = yes",
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_sa_levy"): "te_pa_fv_hostile = yes",

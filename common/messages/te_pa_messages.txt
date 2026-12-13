@@ -127,7 +127,7 @@ te_pa_incident = {
 	color = bad
 }
 
-# A pledge over a concession abroad broken (te_pa_rd_break): the state did not act within two years.
+# A protection pledge broken (te_pa_gp_break): the state did not act within its avenge clock's two years.
 te_pa_pledge_broken_abroad = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
