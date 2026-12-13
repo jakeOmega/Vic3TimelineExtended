@@ -12,8 +12,8 @@ shows and the vanilla texture it replaced.
 which the registry holds in full. Thirty-three were painted on 2026-11-29 (the owner's sheets of that day, from
 `~/flux_runs/for_owner/pa_icons_1128/`) and wired on 2026-12-02 (the three alerts since #2197); the Condition box,
 Favor and an organization's holdings and first two stages were painted on 2026-12-02, the two organization alerts
-came with #2255, and the grant picker's first fourteen were painted on 2026-12-08; the four firm privileges and the
-four firm liabilities added that day await a paint run (§ The grant picker).
+came with #2255, the grant picker's first fourteen were painted on 2026-12-08, and its other fifty grants and the
+overview's Organizations and Regional Blocs boxes on 2026-12-13 (§ The grant picker, § The tab's overview).
 
 **Where each is set.** Every icon is a literal `texture = "…"` line: the tab's and the window's in the Private Actors
 GUI library (the `gui/te_pa_*.gui` files, mapped in `gui/te_pa_widgets.gui`'s header), the state card's in
@@ -33,8 +33,10 @@ The four boxes of `te_pa_overview_panel`, each a `te_pa_ov_cell` (its `icon` blo
 | Condition | `ov_condition` | a brass barometer, its face half sun and half storm | vanilla's `trend_up.dds`, `trend_down.dds` and `trend_nochange.dds` by the two counts; the box's word and figure (Prospering, Failing) carry the direction |
 | Market Power | `ov_largest` | one tall brick office tower over two low grey buildings | `gfx/interface/icons/generic_icons/privately_owned_building_icon.dds` |
 | Common Goal | `ov_goal` | an archery target of tan straw, one arrow in its red center | `gfx/interface/icons/generic_icons/mandate.dds` |
+| Organizations | `ov_orgs` | a brass speaking trumpet, its flared mouth up to the right, a red ribbon on its grip | `ohold_org`, the open body's hall (2026-12-13) |
+| Regional Blocs | `ov_blocs` | jigsaw pieces fitted together, dark green, tan and dark blue | `pv_seat`, the Council Seat grant's chair (2026-12-13) |
 
-Since the final polish of 2026-12-13 the four boxes are one an actor type: Firms (`ov_firms`, with Prospering and Failing), Firm Power & Goal (`ov_largest`), Organizations (`ohold_org`, a placeholder) and Regional Blocs (`pv_seat`, a placeholder). `ov_condition` and `ov_goal` are drawn nowhere now; the art pass can reuse or drop them, and should give the last two boxes icons of their own.
+Since the final polish of 2026-12-13 the four boxes are one an actor type: Firms (`ov_firms`, with Prospering and Failing), Firm Power & Goal (`ov_largest`), Organizations (`ov_orgs`) and Regional Blocs (`ov_blocs`). The two last were painted the same day: a movement's voice, not a banner or a placard (a render letters those), and a bloc as states fitted together. `ov_blocs` also heads a bloc's line in What Our Actors Want (`te_pa_aw_name_line`, 24 px). `ov_condition` and `ov_goal` are drawn nowhere now; a later pass can reuse or drop them.
 
 ## A firm's holdings: chips, cards and the state card
 
@@ -128,71 +130,78 @@ eight privileges two rows since 2026-12-09 and its three liabilities one.
 | National Champion | `pv_champ` | a two-handled gold trophy cup on a dark wooden plinth | `law_icons/state_capitalism.dds` |
 | Council Seat | `pv_seat` | a tall-backed council chair in tufted red leather | `law_icons/corporate_state.dds` |
 | Procurement Contract | `pv_proc` | a wooden supply crate with a stack of gold coins on its lid | `law_icons/interventionism.dds` |
-| Regulatory Autonomy | `pv_rsg` | awaiting paint: a closed green rulebook with brass corners, a hand bell on top | draws a copy of `private_actors_icons/hold_regulator.dds` |
-| Overseas Charter | `pv_ext` | awaiting paint: a striped company flag over a wooden stockade fort on a sandy island | draws a copy of `private_actors_icons/hold_concession.dds` |
-| Tax Exemption | `pv_tax` | awaiting paint: a stack of star-stamped gold coins, a tax stamp lying upside down beside it | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Limited Liability | `pv_llc` | awaiting paint: a round bronze shield before a dark iron strongbox | draws a copy of `private_actors_icons/boldness.dds` |
+| Regulatory Autonomy | `pv_rsg` | a closed green rulebook with brass corners, a hand bell on top | a copy of `private_actors_icons/hold_regulator.dds` |
+| Overseas Charter | `pv_ext` | a striped company flag over a wooden stockade fort on a sandy island | a copy of `private_actors_icons/hold_concession.dds` |
+| Tax Exemption | `pv_tax` | a stack of star-stamped gold coins, a tax stamp lying upside down beside it | a copy of `private_actors_icons/cur_funds.dds` |
+| Limited Liability | `pv_llc` | a round bronze shield with a raised boss before a small dark iron strongbox | a copy of `private_actors_icons/boldness.dds` |
 | Special Oversight (a firm's) | `pv_ovs` | a magnifying glass with a dark iron rim, a pale blue glint on its lens | `law_icons/regulatory_bodies.dds` |
 | Golden Share | `pv_gold` | a gold coin cut like a pie, one slice pulled out | `company_charter_icons/investment_charter.dds` |
 | Compulsory IP Licensing | `pv_ip` | a dark iron padlock with its shackle broken open, a brass cogwheel before it | `company_charter_icons/industry_charter.dds` |
 | Cartel Rent Levy | `pv_levy` | a dark iron money box, two gold coins dropping into its slot | `law_icons/graduated_taxation.dds` |
-| Investment Screening | `pv_scr` | awaiting paint: a crate of gold coins on a dock under a brass magnifying glass | draws a copy of `private_actors_icons/move_abroad.dds` |
-| Public Utility | `pv_util` | awaiting paint: a steel electricity pylon with a brass price tag hanging from an arm | draws a copy of `private_actors_icons/power.dds` |
-| Labor Consent Decree | `pv_lcd` | awaiting paint: a worker's grey cloth cap on a clipboard with a checklist | draws a copy of `private_actors_icons/goal_labor.dds` |
-| Political Activity Bar | `pv_pol` | awaiting paint: a ballot box sealed with red wax and tape, a purse of coins beside it | draws a copy of `private_actors_icons/goal_law.dds` |
+| Investment Screening | `pv_scr` | a crate of gold coins on a dock under a brass magnifying glass | a copy of `private_actors_icons/move_abroad.dds` |
+| Public Utility | `pv_util` | a steel electricity pylon with a brass price tag hanging from an arm | a copy of `private_actors_icons/power.dds` |
+| Labor Consent Decree | `pv_lcd` | a worker's grey cloth cap on a clipboard with a checklist | a copy of `private_actors_icons/goal_labor.dds` |
+| Political Activity Bar | `pv_pol` | a ballot box sealed with red wax and tape, a purse of coins beside it | a copy of `private_actors_icons/goal_law.dds` |
 | Legal Recognition | `pv_recog` | a green knight's shield with a gold band and a bronze rim | `law_icons/right_to_associate.dds` |
 | Patronage Appointments | `pv_pat` | a gold chain of office with a red enamel medallion | `law_icons/appointed_bureaucrats.dds` |
 | State Media Access | `pv_media` | a chrome broadcast microphone on a short stand | `law_icons/protected_speech.dds` |
-| Exclusive Representation | `pv_excl` | awaiting paint: a brass speaking trumpet upright on a lectern draped with a green sash | draws a copy of `private_actors_icons/ohold_org.dds` |
-| Public Funding | `pv_fund` | awaiting paint: a leather purse tied with green ribbon on a treasury step, coins spilling out | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Auxiliary Deputization | `pv_dep` | awaiting paint: a white armband with a brass badge, a wooden baton across it | draws a copy of `private_actors_icons/ohold_arm.dds` |
-| Delegated Administration | `pv_adm` | awaiting paint: a brass rubber stamp on a stack of forms beside a green ledger | draws a copy of `private_actors_icons/hold_post.dds` |
-| Guaranteed Representation | `pv_rsv` | awaiting paint: a wooden parliamentary bench seat with a green cushion and a brass plate | draws a copy of `private_actors_icons/petition.dds` |
-| Fiscal Autonomy (a bloc's) | `pv_fis` | awaiting paint: an open iron treasury strongbox with a provincial seal, tax ledgers beside it | draws a copy of `private_actors_icons/hold_post.dds` |
-| Block Grants (a bloc's) | `pv_blk` | awaiting paint: a crested money sack handed across a map of a region | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Regulatory Carve-Out (a bloc's) | `pv_rco` | awaiting paint: a law book with a chapter cut out, scissors beside it | draws a copy of `private_actors_icons/goal_law.dds` |
-| Regional Veto (a bloc's) | `pv_veto` | awaiting paint: a red wax VETO stamp on a rolled bill | draws a copy of `private_actors_icons/petition.dds` |
-| Local Police Control (a bloc's) | `pv_lpc` | awaiting paint: a provincial police helmet with a silver star on a truncheon | draws a copy of `private_actors_icons/ohold_arm.dds` |
-| Interstate Commerce Preemption (a bloc's) | `pv_icp` | awaiting paint: a toll barrier at a regional border with a national seal | draws a copy of `private_actors_icons/goal_market.dds` |
-| Revenue Clawback (a bloc's) | `pv_rcl` | awaiting paint: a hook pulling coins back toward a capital's seal | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Conditional Grants (a bloc's) | `pv_cgr` | awaiting paint: a bank draft held down by a padlocked law book | draws a copy of `private_actors_icons/goal_law.dds` |
-| Federal Receivership (a bloc's) | `pv_rcv` | awaiting paint: a governor's chair draped with a national flag, a sealed order on the seat | draws a copy of `private_actors_icons/posture_restrained.dds` |
-| Home Rule Charter (a bloc's) | `pv_hrc` | awaiting paint: a rolled parchment charter with a regional seal of green wax, a small assembly bell beside it | draws a copy of `private_actors_icons/petition.dds` |
-| Special Economic Zone (a bloc's) | `pv_sez` | awaiting paint: a harbor crane over stacked crates behind an open customs gate with a striped barrier raised | draws a copy of `private_actors_icons/goal_market.dds` |
-| Regional Affairs Ministry (a bloc's) | `pv_min` | awaiting paint: a cabinet table's leather chair with a brass nameplate, a ministry portfolio case on the seat | draws a copy of `private_actors_icons/hold_post.dds` |
-| Reapportionment (a bloc's) | `pv_rap` | awaiting paint: a map of electoral districts with a red pencil redrawing one boundary line | draws a copy of `private_actors_icons/goal_law.dds` |
-| Appointed Governors (a bloc's) | `pv_apg` | awaiting paint: a governor's commission scroll sealed with the national crest, a quill laid across it | draws a copy of `private_actors_icons/posture_restrained.dds` |
-| Guard Federalization (a bloc's) | `pv_gfd` | awaiting paint: a state militia cap with a national cockade pinned over the regional badge | draws a copy of `private_actors_icons/ohold_arm.dds` |
-| Unfunded Mandates (a bloc's) | `pv_ufm` | awaiting paint: a stack of thick national decrees weighing down an open, nearly empty regional purse | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Informal Truce (a criminal network's) | `pv_trc` | awaiting paint: a police officer's cap set face down on a café table beside two glasses of wine | draws a copy of `private_actors_icons/posture_tolerated.dds` |
-| Protected Smuggling Corridor (a criminal network's) | `pv_cor` | awaiting paint: a customs officer's stamp pressed on an unopened crate in a moonlit harbor | draws a copy of `private_actors_icons/goal_market.dds` |
-| Informant Network (a criminal network's) | `pv_inf` | awaiting paint: a folded note slipped under a police station door, a coin resting on it | draws a copy of `private_actors_icons/ohold_cell.dds` |
-| Political Machine Deal (a criminal network's) | `pv_mch` | awaiting paint: a ballot box with a fat envelope of banknotes tucked behind it | draws a copy of `private_actors_icons/goal_law.dds` |
-| Tolerated Vice Districts (a criminal network's) | `pv_vic` | awaiting paint: a red lantern hanging over a cobbled alley doorway, a tax receipt pinned beside it | draws a copy of `private_actors_icons/hold_town.dds` |
-| Leniency for Cooperation (a criminal network's) | `pv_len` | awaiting paint: a judge's gavel resting on a signed confession, a key beside it | draws a copy of `private_actors_icons/petition.dds` |
-| Hired Muscle (a criminal network's) | `pv_mus` | awaiting paint: a brass knuckle duster on a factory strike placard lying in the street | draws a copy of `private_actors_icons/ohold_arm.dds` |
-| Deniable Asset (a criminal network's) | `pv_dna` | awaiting paint: a sealed diplomatic pouch on a smuggler's coil of rope, no markings on it | draws a copy of `private_actors_icons/org_underground.dds` |
-| Special Task Force (a criminal network's liability) | `pv_stf` | awaiting paint: a reel-to-reel wiretap recorder with headphones on a plain desk under a lamp | draws a copy of `private_actors_icons/posture_restrained.dds` |
-| Asset Forfeiture (a criminal network's liability) | `pv_afo` | awaiting paint: a stack of banknotes and a gold watch in an evidence tray tagged with a seizure label | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Witness Protection (a criminal network's liability) | `pv_wit` | awaiting paint: an empty witness chair behind a pane of glass, a folded new identity card on its seat | draws a copy of `private_actors_icons/org_deed.dds` |
-| Militarized Crackdown (a criminal network's liability) | `pv_mcr` | awaiting paint: an armored police vehicle at the mouth of a narrow tenement street at dusk | draws a copy of `private_actors_icons/org_armed.dds` |
-| Anti-Money-Laundering Mandate (a criminal network's liability) | `pv_aml` | awaiting paint: a bank ledger with one column of entries circled in red ink beside a rubber stamp | draws a copy of `private_actors_icons/hold_regulator.dds` |
-| Customs Inspection Regime (a criminal network's liability) | `pv_cus` | awaiting paint: an opened shipping crate on a dock, its straw packing pulled out, a customs officer's lantern beside it | draws a copy of `private_actors_icons/hold_post.dds` |
-| Conspiracy Statute (a criminal network's liability) | `pv_csp` | awaiting paint: a thick bound statute book with a length of chain coiled across its cover | draws a copy of `private_actors_icons/org_pt_pending.dds` |
-| Anti-Corruption Commission (a criminal network's liability) | `pv_acc` | awaiting paint: a magnifying glass over a row of official seals on a sheet of documents | draws a copy of `private_actors_icons/posture_restrained.dds` |
+| Exclusive Representation | `pv_excl` | a brass speaking trumpet upright on a lectern draped with a green sash | a copy of `private_actors_icons/ohold_org.dds` |
+| Public Funding | `pv_fund` | a leather purse tied with green ribbon on a treasury step, coins spilling out | a copy of `private_actors_icons/cur_funds.dds` |
+| Auxiliary Deputization | `pv_dep` | a dark blue coat sleeve with a white armband and a brass badge, a wooden baton in its hand | a copy of `private_actors_icons/ohold_arm.dds` |
+| Delegated Administration | `pv_adm` | a brass rubber stamp on a stack of forms beside a green ledger | a copy of `private_actors_icons/hold_post.dds` |
+| Guaranteed Representation | `pv_rsv` | a wooden parliamentary bench seat with a green cushion and a brass plate | a copy of `private_actors_icons/petition.dds` |
+| Fiscal Autonomy (a bloc's) | `pv_fis` | an open iron treasury strongbox with a provincial seal, tax ledgers beside it | a copy of `private_actors_icons/hold_post.dds` |
+| Block Grants (a bloc's) | `pv_blk` | a canvas money sack stamped with a crowned gold dollar sign, held out on an open hand | a copy of `private_actors_icons/cur_funds.dds` |
+| Regulatory Carve-Out (a bloc's) | `pv_rco` | a thick plain bound book, scissors beside it (the render lettered LAW on its cover, painted out) | a copy of `private_actors_icons/goal_law.dds` |
+| Regional Veto (a bloc's) | `pv_veto` | a red wax VETO stamp on a rolled bill (lettered by its brief: the word reads the same in German, Spanish and Russian) | a copy of `private_actors_icons/petition.dds` |
+| Local Police Control (a bloc's) | `pv_lpc` | a provincial police helmet with a silver star on a truncheon | a copy of `private_actors_icons/ohold_arm.dds` |
+| Interstate Commerce Preemption (a bloc's) | `pv_icp` | a wooden toll gate across a road, a national seal on its crossbeam | a copy of `private_actors_icons/goal_market.dds` |
+| Revenue Clawback (a bloc's) | `pv_rcl` | a brass hook over a stack of coins, a capital's seal stamped on a coin beside them | a copy of `private_actors_icons/cur_funds.dds` |
+| Conditional Grants (a bloc's) | `pv_cgr` | a bank draft held down by a padlocked law book | a copy of `private_actors_icons/goal_law.dds` |
+| Federal Receivership (a bloc's) | `pv_rcv` | a provincial governor's armchair with a red cloth draped over its back and a sealed order on the seat | a copy of `private_actors_icons/posture_restrained.dds` |
+| Home Rule Charter (a bloc's) | `pv_hrc` | a rolled parchment charter with a regional seal of green wax, a small assembly bell beside it | a copy of `private_actors_icons/petition.dds` |
+| Special Economic Zone (a bloc's) | `pv_sez` | a harbor crane over stacked crates behind an open customs gate with a striped barrier raised | a copy of `private_actors_icons/goal_market.dds` |
+| Regional Affairs Ministry (a bloc's) | `pv_min` | a cabinet table's leather chair with a brass nameplate, a ministry portfolio case on the seat | a copy of `private_actors_icons/hold_post.dds` |
+| Reapportionment (a bloc's) | `pv_rap` | a map of electoral districts with a red pencil redrawing one boundary line | a copy of `private_actors_icons/goal_law.dds` |
+| Appointed Governors (a bloc's) | `pv_apg` | a governor's commission scroll sealed with the national crest, a quill laid across it | a copy of `private_actors_icons/posture_restrained.dds` |
+| Guard Federalization (a bloc's) | `pv_gfd` | a dark blue state militia cap with two gold star badges | a copy of `private_actors_icons/ohold_arm.dds` |
+| Unfunded Mandates (a bloc's) | `pv_ufm` | a stack of thick decrees weighing down an open, empty purse | a copy of `private_actors_icons/cur_funds.dds` |
+| Informal Truce (a criminal network's) | `pv_trc` | a police officer's cap set face down on a café table beside two glasses of wine | a copy of `private_actors_icons/posture_tolerated.dds` |
+| Protected Smuggling Corridor (a criminal network's) | `pv_cor` | a customs officer's peaked cap on an unopened crate on a dock under a full moon, gold coins at its foot | a copy of `private_actors_icons/goal_market.dds` |
+| Informant Network (a criminal network's) | `pv_inf` | a folded note and a gold coin under a plain blue door beneath a blue glass lamp | a copy of `private_actors_icons/ohold_cell.dds` |
+| Political Machine Deal (a criminal network's) | `pv_mch` | a plain wooden ballot box, a bundle of green banknotes tied with string tucked behind it | a copy of `private_actors_icons/goal_law.dds` |
+| Tolerated Vice Districts (a criminal network's) | `pv_vic` | a red lantern hanging over a cobbled alley doorway, a tax receipt pinned beside it | a copy of `private_actors_icons/hold_town.dds` |
+| Leniency for Cooperation (a criminal network's) | `pv_len` | a judge's gavel on a blank sheet, a key beside it (the render's 'Confession' painted out) | a copy of `private_actors_icons/petition.dds` |
+| Hired Muscle (a criminal network's) | `pv_mus` | a brass knuckle duster beside a snapped wooden pole and a trampled grey cloth cap | a copy of `private_actors_icons/ohold_arm.dds` |
+| Deniable Asset (a criminal network's) | `pv_dna` | a sealed diplomatic pouch on a smuggler's coil of rope, no markings on it | a copy of `private_actors_icons/org_underground.dds` |
+| Special Task Force (a criminal network's liability) | `pv_stf` | a reel-to-reel wiretap recorder with headphones on a plain desk under a lamp | a copy of `private_actors_icons/posture_restrained.dds` |
+| Asset Forfeiture (a criminal network's liability) | `pv_afo` | banknotes and a gold watch in an evidence tray, a blank tag tied on (its lettering painted out) | a copy of `private_actors_icons/cur_funds.dds` |
+| Witness Protection (a criminal network's liability) | `pv_wit` | an empty witness chair behind a pane of glass, a folded new identity card on its seat | a copy of `private_actors_icons/org_deed.dds` |
+| Militarized Crackdown (a criminal network's liability) | `pv_mcr` | an armored police vehicle at the mouth of a narrow tenement street at dusk | a copy of `private_actors_icons/org_armed.dds` |
+| Anti-Money-Laundering Mandate (a criminal network's liability) | `pv_aml` | a bank ledger with one column of entries circled in red ink beside a rubber stamp | a copy of `private_actors_icons/hold_regulator.dds` |
+| Customs Inspection Regime (a criminal network's liability) | `pv_cus` | an opened shipping crate on a dock, its straw packing pulled out, a customs officer's lantern beside it | a copy of `private_actors_icons/hold_post.dds` |
+| Conspiracy Statute (a criminal network's liability) | `pv_csp` | a thick dark red leather book with brass corners, a chain round it fastened with a steel padlock | a copy of `private_actors_icons/org_pt_pending.dds` |
+| Anti-Corruption Commission (a criminal network's liability) | `pv_acc` | a magnifying glass over a row of official seals on a sheet of documents | a copy of `private_actors_icons/posture_restrained.dds` |
 | Special Oversight (an organization's) | `pv_ovo` | a watching eye behind an ornate brass keyhole plate | `law_icons/secret_police.dds` |
 | Targeted Throttling | `pv_thr` | a dark iron megaphone bound shut with barbed wire | `law_icons/censorship.dds` |
-| Public-Office Ban | `pv_pob` | awaiting paint: a dark wooden office door with a brass nameplate, a strip of red tape sealed across it | draws a copy of `private_actors_icons/posture_restrained.dds` |
-| Assembly and Uniform Restrictions | `pv_asm` | awaiting paint: a furled banner on a wooden pole tied with red cord, a folded brown uniform cap beside it | draws a copy of `private_actors_icons/stage_militant.dds` |
-| Asset Freeze | `pv_frz` | awaiting paint: a dark iron strongbox wrapped in a heavy chain, a red wax court seal on its lock | draws a copy of `private_actors_icons/cur_funds.dds` |
-| Direct-Action Injunction | `pv_inj` | awaiting paint: a rolled court writ tied with red ribbon lying across a plain wooden picket sign | draws a copy of `private_actors_icons/goal_labor.dds` |
-| Political Neutrality Covenant | `pv_neu` | awaiting paint: a plain white cloth draped over a wooden ballot box, a small brass plate on its front | draws a copy of `private_actors_icons/goal_law.dds` |
+| Public-Office Ban | `pv_pob` | a dark wooden office door with a blank brass nameplate, a strip of red tape across it | a copy of `private_actors_icons/posture_restrained.dds` |
+| Assembly and Uniform Restrictions | `pv_asm` | a furled banner on a wooden pole tied with red cord, a folded brown uniform cap beside it | a copy of `private_actors_icons/stage_militant.dds` |
+| Asset Freeze | `pv_frz` | a dark iron strongbox wrapped in a heavy chain, a red wax court seal on its lock | a copy of `private_actors_icons/cur_funds.dds` |
+| Direct-Action Injunction | `pv_inj` | a rolled court writ tied with red ribbon lying across a plain wooden picket sign | a copy of `private_actors_icons/goal_labor.dds` |
+| Political Neutrality Covenant | `pv_neu` | a plain white cloth draped over a wooden ballot box, a small brass plate on its front | a copy of `private_actors_icons/goal_law.dds` |
 | Proscription | `pv_ban` | wooden double doors, a chain across them and a black padlock | `law_icons/outlawed_dissent.dds` |
 
-**Awaiting paint** (2026-12-08): the image pipeline runs on the owner's machine, so the four firm privileges and the
-four firm liabilities added that day, and the five organization privileges and five organization liabilities of 2026-12-09, draw byte copies of the Private Actors icons of their themes, each at its own `pv_<id>` path, and their registry
-entries carry no seed (`"seed": None`, the copy as `"now"`). `test_private_actors_icons.py`'s `AWAITING_PAINT` names
-them; a grant leaves it when its painted pick is committed.
+**Painted 2026-12-13.** The image pipeline runs on the owner's machine, so a grant added between paint runs draws a
+byte copy of the Private Actors icon of its theme at its own `pv_<id>` path, its registry entry with no seed
+(`"seed": None`, the copy as `"now"`), and `test_private_actors_icons.py`'s `AWAITING_PAINT` names it until its painted
+pick is committed. The fifty that drew copies (the firm, organization and regional bloc grants of 2026-12-08 to 12, and
+the criminal networks') were painted on 2026-12-13; the last column above names the copy each replaced, and the owner's
+sheets are `~/flux_runs/for_owner/art_1212/icons_4_pa_*.png`. Most subjects with a book, a stamp, a tag, a sign or a
+plate came back lettered in every seed: the pick's lettering was painted out where the column says so, and six
+subjects (`pv_dep`, `pv_cor`, `pv_inf`, `pv_mch`, `pv_mus`, `pv_csp`) were rewritten and rendered again. A plain light
+area left by painting out lettering can be taken for ground by the cut-out: the statute book's tan cover came out half
+transparent, lettered or not, and its entry's `solid` could not help (the cover's outline has gaps at full size), so it
+became a dark red book. Check the composed icon, not only the render.
 
 The two Special Oversights differ on purpose: a firm's is an audit (the glass), an organization's is watching (the eye).
 Proscription's doors are the open meeting hall of an organization's holdings (`ohold_org`) shut.

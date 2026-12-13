@@ -11,7 +11,7 @@
 # ============================================================================
 
 decree_te_rb_patronage = {
-	texture = "gfx/interface/icons/decree/decree_political_patronage.dds"
+	texture = "gfx/interface/icons/decree/decree_te_rb_patronage.dds"
 	modifier = {
 	}
 	unlocking_technologies = {
@@ -26,7 +26,7 @@ decree_te_rb_patronage = {
 }
 
 decree_te_rb_development = {
-	texture = "gfx/interface/icons/decree/decree_road_maintenance.dds"
+	texture = "gfx/interface/icons/decree/decree_te_rb_development.dds"
 	modifier = {
 	}
 	unlocking_technologies = {
@@ -41,7 +41,7 @@ decree_te_rb_development = {
 }
 
 decree_te_rb_commissioner = {
-	texture = "gfx/interface/icons/decree/decree_bureaucracy_reform.dds"
+	texture = "gfx/interface/icons/decree/decree_te_rb_commissioner.dds"
 	modifier = {
 	}
 	unlocking_technologies = {
@@ -56,7 +56,7 @@ decree_te_rb_commissioner = {
 }
 
 decree_te_rb_garrison = {
-	texture = "gfx/interface/icons/decree/decree_violent_suppression.dds"
+	texture = "gfx/interface/icons/decree/decree_te_rb_garrison.dds"
 	modifier = {
 	}
 	unlocking_technologies = {

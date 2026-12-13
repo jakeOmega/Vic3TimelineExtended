@@ -272,7 +272,7 @@ IMAGES = {
         "events": ["banking_cycle_events.53", "banking_cycle_events.120", "te_demog_wave.7"],
     },
     "state_bank_reserves": {
-        "prompt": "Interior of a state bank vault with gold stacks.",
+        "prompt": "At the left of the frame, a bank clerk in a dark waistcoat stands with a closed ledger under his arm just inside the round open door of a great steel vault, the massive door swung back against the left edge, with waist-high stacks of gold bars on the vault floor a step apart from him. The right of the frame is the dim depth of the vault, rows of empty steel shelves fading into shadow.",
         "style": "oil painting, socialist realism, harsh light",
         "events": [
             "banking_cycle_events.55", "banking_cycle_events.110",
@@ -429,7 +429,7 @@ IMAGES = {
         ],
     },
     "cold_war_proxy_competition": {
-        "prompt": "Two superpower representatives visiting a new nation.",
+        "prompt": "At the left of the frame, a foreign envoy in a pale linen suit stands beside stacked wooden crates of rifles just unloaded from a big grey transport plane on a sun-baked airfield, a few local officers in plain khaki uniforms with no badges standing near the crates, looking at them. The right of the frame is the open airfield shimmering in the heat, with a second, smaller plane far off unloading crates of its own.",
         "style": "oil painting, social realism, warm golden light",
         "events": ["decolonization_events.12", "international_relations_events.101"],
     },
@@ -629,7 +629,7 @@ IMAGES = {
         "events": ["extra_law_events.24", "extra_law_events.56", "extra_law_events.80"],
     },
     "drug_policy_hearing": {
-        "prompt": "A public hearing on drug policy with experts and citizens.",
+        "prompt": "At the left of the frame, a witness in a grey suit, seen from behind, stands at a small wooden table in a public hearing room, one hand open as he speaks, facing a raised wooden bench where legislators sit in a row in the distance. The right of the frame is the public gallery, rows of seated citizens seen from behind, and tall curtained windows.",
         "style": "oil painting, academic art, warm interior light",
         "events": ["extra_law_events.33", "extra_law_events.34", "extra_law_events.90"],
     },
@@ -727,7 +727,7 @@ IMAGES = {
         ],
     },
     "detente_summit_meeting": {
-        "prompt": "Two rival heads of state shaking hands across a table in a neutral country's elegant conference room. Flags of both nations and the host. Advisors watching cautiously.",
+        "prompt": "At the left of the frame, a grey-haired envoy in a dark suit stands at the corner of a long polished conference table in an elegant palace hall, holding a closed leather folder, while delegates in dark suits sit along both sides of the table facing each other. The right of the frame is the hall's tall curtained windows, gilded mirrors and crystal chandeliers in soft light.",
         "style": "oil painting, dramatic light, political tension",
         "events": ["international_relations_events.3", "nuclear_crisis.3"],
     },
@@ -1200,7 +1200,7 @@ IMAGES = {
         "reframed": "shift 0.2",
     },
     "digital_pulpit_streaming": {
-        "prompt": "A religious leader preaching via live stream to viewers on phones.",
+        "prompt": "At the left of the frame, an elderly preacher in plain dark robes, seen from the side at a distance, stands with one hand raised before a ring light and a small camera on a tripod in a warm wood-panelled chapel, a few believers seated on pews before him holding up phones whose screens face away from us, glowing. The right of the frame is rows of empty pews and tall arched windows in warm light.",
         "style": "oil painting, academic art, warm interior light",
         "events": ["religious_revival_events.6"],
     },
@@ -1446,7 +1446,7 @@ IMAGES = {
         ],
     },
     "nuclear_reactor_leak": {
-        "prompt": "A nuclear plant incident with warning lights and workers responding.",
+        "prompt": "At the left of the frame, a technician in a white protective suit and respirator kneels on wet ground holding a handheld radiation counter toward a puddle, at the foot of a tall concrete cooling tower rising behind him, a red warning lamp glowing on a fence post nearby. The right of the frame is the power plant's low grey buildings under a pale overcast sky.",
         "style": "oil painting, dramatic light, industrial crisis",
         "events": ["society_technology_events.22", "society_technology_events.23"],
     },
@@ -1534,7 +1534,7 @@ IMAGES = {
         "events": ["space_race_colony_events.6", "space_race_discovery_events.9"],
     },
     "colony_vesta": {
-        "prompt": "Mining habitat carved into Vesta crater walls, with excavators and ore haulers under a black sky.",
+        "prompt": "At the left of the frame, a mining habitat of linked steel modules with lit windows is built into the foot of a towering grey crater wall on the asteroid Vesta, a large yellow excavator and an ore hauler working on the rubble beside it. The right of the frame is the cratered grey floor stretching away under a black starry sky.",
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": ["space_race_colony_events.7", "space_race_discovery_events.10"],
     },
@@ -1982,7 +1982,7 @@ IMAGES = {
         ],
     },
     "mission_delay_hangar": {
-        "prompt": "Engineers in a vast assembly building staring at a partially constructed rocket, clipboards in hand, frustration and determination on their faces. Missing components, redesigned systems, mounting delays. The unglamorous reality of rocket science.",
+        "prompt": "At the left of the frame, a half-built white rocket stands in its steel scaffolding in a vast assembly hall, an open gap in its middle where a stage section is missing, and a small group of engineers in blue work jackets and white hard hats stand at its foot with their backs to us, looking up at it. The right of the frame is the hall's high steel walls and an idle crane hook hanging in hazy light.",
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": [
             "space_race_events.11", "space_race_events.21",
@@ -2062,7 +2062,7 @@ IMAGES = {
         ],
     },
     "radiation_hazard_space": {
-        "prompt": "A visualization of space radiation: solar particles streaming through a transparent spacecraft, hitting a human figure. Shielding layers partially block the radiation. Dosimeter readings climbing. The invisible enemy of deep space travel.",
+        "prompt": "At the left of the frame, an astronaut in a white spacesuit floats beside the hull of a small spacecraft, turned toward a blinding white-gold flare of the Sun at the frame's left edge, glowing streams of particles sweeping past them both. The right of the frame is the spacecraft's hull falling into shadow and black space with faint stars.",
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": ["space_race_events.40", "space_race_events.44"],
     },
@@ -2112,7 +2112,7 @@ IMAGES = {
         "reframed": "shift 0.2",
     },
     "capsule_seal_failure": {
-        "prompt": "A spacecraft capsule on the ground failing pressure testing: engineers in hardhats examining a hairline crack in the hull with instruments.",
+        "prompt": "At the left of the frame, a conical grey crew capsule sits on a steel test stand in a test hall, its round hatch open and a thin trail of white vapour escaping from a seam in its hull, while engineers in white hard hats stand a few steps back from it, looking at it in silence. The right of the frame is the hall's grey wall, pipes and a large pressure tank in shadow.",
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": ["space_race_events.71"],
     },
@@ -2176,7 +2176,7 @@ IMAGES = {
     # TREATY ARTICLE EVENTS
     # =========================================================================
     "intelligence_sharing_success": {
-        "prompt": "Intelligence officers from allied nations sharing classified briefings in a secure facility. Screens showing coordinated surveillance feeds, maps with shared threat assessments. The intimate trust of intelligence cooperation.",
+        "prompt": "At the left of the frame, an intelligence officer in shirtsleeves stands holding up a closed grey folder in a windowless operations room, a few analysts seated at desks under green-shaded lamps turned toward him. The right of the frame is the dim room, rows of grey filing cabinets and reel-to-reel tape machines.",
         "style": "oil painting, academic art, warm interior light",
         "events": ["treaty_article_events.1"],
     },
@@ -2206,7 +2206,7 @@ IMAGES = {
         ],
     },
     "military_disarmament_ceremony": {
-        "prompt": "A formal military disarmament ceremony: soldiers from a defeated or treaty-bound nation turning in weapons under the supervision of international observers. Weapons stacked in piles. The bitter ritual of enforced peace.",
+        "prompt": "At the left of the frame, a long grey missile lies on steel cradles in a bare concrete hangar with its nose cone removed and its panels open, two inspectors in white coats standing beside it and a few officers in plain uniforms with no badges or patches standing stiffly apart with their arms folded. The right of the frame is the empty hangar and a high open door onto grey daylight.",
         "style": "oil painting, academic art, solemn ceremony",
         "events": ["treaty_article_events.5", "treaty_article_events.8"],
     },
@@ -2471,7 +2471,7 @@ IMAGES = {
         ],
     },
     "world_war_declaration": {
-        "prompt": "Leader delivering a wartime broadcast in a formal office while civilians listen on radios.",
+        "prompt": "At the left of the frame, a civilian leader in a dark suit, seen from behind, stands at the head of a long table in a wood-panelled office at night, and a few generals in plain olive uniforms with no badges or patches stand around a large terrain model of hills and rivers on the table, set with small wooden blocks, under a green-shaded lamp. The right of the frame is the dim office, heavy curtained windows and shelves of books.",
         "style": "oil painting, dramatic shadows, military painting",
         "events": ["world_war_events.5"],
     },
@@ -2491,7 +2491,7 @@ IMAGES = {
         "events": ["world_war_events.12"],
     },
     "war_intervention_decision": {
-        "prompt": "A neutral nation's war cabinet debating intervention: generals with maps of fronts, politicians weighing public opinion, intelligence reports of atrocities. The agonizing decision of when — or whether — to enter someone else's war.",
+        "prompt": "At the left of the frame, a civilian minister in a dark suit stands at the corner of a long table in a wood-panelled cabinet room at night, while generals in plain uniforms with no badges or patches sit along the table, turned toward him, under a green-shaded lamp. The right of the frame is the far end of the room, heavy curtained windows and a dark marble fireplace.",
         "style": "oil painting, chiaroscuro, military interior",
         "events": ["world_war_events.20"],
     },
@@ -2686,6 +2686,24 @@ IMAGES = {
         "prompt": "At the left of the frame, a crowd of colonists in grey work coveralls, shouting and raising their fists, presses up against a short line of armored marines in sand-tan pressure suits with dark visors who hold their rifles across their chests before the sealed doors of the colony council hall, the marines and the crowd face to face, both in the left half of the picture. The right of the frame is the inside of a great pressurized dome, rows of habitat modules and a life-support plant venting steam under the dome's panes, a dusty red Martian sky beyond.",
         "style": "digital painting, cinematic light, hard sci-fi",
         "events": ["space_race_events.114"],
+    },
+    # Colony politics (owner, 2026-12-12): the strike, the breakaway and the retaking had borrowed
+    # founding pictures (colony_vesta, colony_olympus_mons, colony_deep_kuiper; offered in #2077).
+    # Each is shown on whichever world the event names, so none shows a particular world.
+    "colony_workers_strike": {
+        "prompt": "At the left of the frame, a group of colony workers in bulky dusty white pressure suits stand idle beside the open outer airlock of a pressure dome, their drills and cutting tools laid down on the grey ground at their feet, a stopped excavator with its scoop resting on the ground behind them. The right of the frame is the curve of the dome's panes and bare grey rocky ground under a black sky.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_events.96"],
+    },
+    "colony_council_secession": {
+        "prompt": "At the left of the frame, under a great curved transparent dome, a woman in a plain grey colony jumpsuit stands at the end of a long table addressing a council of colonists in the same grey jumpsuits seated along it, seen from behind. The right of the frame is the curved dome panes and, beyond them, a barren rocky plain under a black sky with a few distant habitat modules.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_events.98"],
+    },
+    "colony_marines_retake": {
+        "prompt": "At the left of the frame, a few armored marines in dark grey pressure suits with rifles stand guard at the open airlock of a colony landing pad, while a small cargo ship settles onto the pad behind them on its landing jets, raising a cloud of grey dust. The right of the frame is the colony's habitat modules with lit windows, silent under a black sky full of stars.",
+        "style": "digital painting, cinematic light, hard sci-fi",
+        "events": ["space_race_events.104"],
     },
 }
 
