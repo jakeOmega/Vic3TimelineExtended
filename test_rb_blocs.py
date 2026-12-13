@@ -131,11 +131,7 @@ class EntryTest(unittest.TestCase):
 class NameClashTest(unittest.TestCase):
     """A scripted effect that shares a script value's name never ran in the owner's game: te_rb_floor (the
     regional blocs' floor check, which reads the te_rb_floor value) left one-state blocs standing 115 refreshes with
-    te_rb_floor_n 0 (2026-12-13). No new effect may share a script value's name."""
-
-    # clashes found with it, not yet renamed or checked in game; take a name off as it is fixed
-    KNOWN = {"te_demog_um_l100", "te_pa_orgv_c_parallel_end", "te_pa_press_discredit", "te_pa_retrench_concession",
-             "te_seabed_unilateral_relations"}
+    te_rb_floor_n 0 (2026-12-13). No effect may share a script value's name: the five other clashes it found were renamed the same day."""
 
     @staticmethod
     def _tops(pattern):
@@ -146,8 +142,7 @@ class NameClashTest(unittest.TestCase):
 
     def test_no_effect_shares_a_script_values_name(self):
         clash = self._tops("common/scripted_effects/*.txt") & self._tops("common/script_values/*.txt")
-        self.assertEqual(sorted(clash - self.KNOWN), [])
-        self.assertNotIn("te_rb_floor", clash)
+        self.assertEqual(sorted(clash), [])
 
 
 class SlotTest(unittest.TestCase):

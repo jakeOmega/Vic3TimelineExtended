@@ -108,7 +108,7 @@ class RetrenchmentTest(unittest.TestCase):
                           step)
         self.assertEqual(cuts, [("press", "100"), ("found", "101"), ("lab", "102"), ("concession", "103")])
         # Task 9's hook comes last and is the one named effect it fills
-        self.assertGreater(step.index("te_pa_retrench_concession = yes"), step.index("STAGE = te_pa_retrench_lab"))
+        self.assertGreater(step.index("te_pa_retrench_concession_cut = yes"), step.index("STAGE = te_pa_retrench_lab"))
         self.assertIn("te_pa_retrench_has_concession = yes", step)
 
     def test_each_holdings_upkeep_reads_its_stage_last(self):

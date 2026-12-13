@@ -319,9 +319,9 @@ class FormTest(unittest.TestCase):
                 self.assertIn(f"has_variable = {var}", core)
 
     def test_the_sweep_and_the_teardown_end_it(self):
-        self.assertIn("te_pa_orgv_c_parallel_end = yes", block("common/scripted_effects/te_pa_osa_effects.txt",
+        self.assertIn("te_pa_orgv_c_parallel_break = yes", block("common/scripted_effects/te_pa_osa_effects.txt",
                                                                "te_pa_osa_sweep"))
-        end = flat(C_EFFECTS, "te_pa_orgv_c_parallel_end")
+        end = flat(C_EFFECTS, "te_pa_orgv_c_parallel_break")
         self.assertIn("te_pa_ledger_firm = { VERB = 443 }", end)
         self.assertIn("remove_variable = te_pa_org_parallel_at", end)
         self.assertIn("te_pa_orgv_c_teardown = yes", block(ORGV_EFFECTS, "te_pa_orgv_teardown"))
