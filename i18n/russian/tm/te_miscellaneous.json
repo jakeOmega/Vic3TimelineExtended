@@ -41720,12 +41720,12 @@
   "ru": "Нет директивы"
  },
  "te_pa_ca_rb_dir_none_tt": {
-  "en": "#b No Directive#!\\nThe capital can place one directive on a bloc: a decree at its seat that holds Authority while it stands. Federal Patronage buys calm, Development Priority builds there first, a Regional Commissioner takes its power, a Federal Garrison its guard. Each button's hover says what it does.",
-  "ru": "#b Нет директивы#!\\nСтолица может наложить на блок одну директиву: указ в его центре, который удерживает авторитет, пока действует. «Федеральное покровительство» покупает спокойствие, «Приоритет развития» строит там в первую очередь, «Региональный уполномоченный» забирает его власть, «Федеральный гарнизон» — его гвардию. Подсказка каждой кнопки говорит, что она делает."
+  "en": "#b No Directive#!\\nThe capital can place one directive on a bloc, and it holds Authority for as long as it stands. Federal Patronage buys calm, Development Priority builds there first, a Regional Commissioner takes its power, a Federal Garrison its guard. Each button's hover says what it does and what it costs.",
+  "ru": "#b Нет директивы#!\\nСтолица может наложить на блок одну директиву, и та удерживает авторитет, пока действует. «Федеральное покровительство» покупает спокойствие, «Приоритет развития» строит там в первую очередь, «Региональный уполномоченный» забирает его власть, «Федеральный гарнизон» — его гвардию. Подсказка каждой кнопки говорит, что она делает и сколько стоит."
  },
  "te_pa_ca_rb_dir_tt": {
-  "en": "#b [ScriptContainer.GetCustom('te_rb_dir_name')]#!\\nA decree at the bloc's seat, its Authority held while it stands. [ScriptContainer.GetCustom('te_rb_dir_does')]\\nIt moves with the seat, and lapses if the seat is lost or the bloc no longer fits it.",
-  "ru": "#b [ScriptContainer.GetCustom('te_rb_dir_name')]#!\\nУказ в центре блока, удерживающий авторитет, пока действует. [ScriptContainer.GetCustom('te_rb_dir_does')]\\nОн следует за центром и теряет силу, если центр утрачен или блок ему больше не соответствует."
+  "en": "#b [ScriptContainer.GetCustom('te_rb_dir_name')]#!\\n[ScriptContainer.GetCustom('te_rb_dir_does')]\\n[ScriptContainer.GetCustom('te_rb_dir_cost')]\\nIt stays when the seat moves, and lapses if the seat is lost or the bloc no longer qualifies for it.",
+  "ru": "#b [ScriptContainer.GetCustom('te_rb_dir_name')]#!\\n[ScriptContainer.GetCustom('te_rb_dir_does')]\\n[ScriptContainer.GetCustom('te_rb_dir_cost')]\\nОна сохраняется при переносе центра и теряет силу, если центр утрачен или блок больше не отвечает её условиям."
  },
  "te_pa_ca_rb_fc": {
   "en": "Fiscal compact: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#! months left",
@@ -55759,6 +55759,10 @@
   "en": "Regional Development Board",
   "ru": "Региональный совет по развитию"
  },
+ "te_rb_dir_auth": {
+  "en": "Regional Bloc Directives",
+  "ru": "Директивы региональным блокам"
+ },
  "te_rb_dir_auth_com_tt": {
   "en": "We have #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_cost')|0]#! Authority free",
   "ru": "У нас свободно #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_cost')|0]#! авторитета"
@@ -55783,13 +55787,21 @@
   "en": "#b Regional Commissioner#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
   "ru": "#b Региональный уполномоченный#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
+ "te_rb_dir_com_cost_tt": {
+  "en": "It holds #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_cost')|0]#! Authority for as long as it stands, listed as Regional Bloc Directives in the Authority breakdown.",
+  "ru": "Она удерживает #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_cost')|0]#! авторитета, пока действует, и значится в разбивке авторитета как «Директивы региональным блокам»."
+ },
  "te_rb_dir_com_does_tt": {
-  "en": "The capital issues Regional Commissioner as a decree at the bloc's seat, its Authority held as any decree's for as long as it stands. $te_rb_dir_com_effects$",
-  "ru": "Столица издаёт указ «Региональный уполномоченный» в центре блока; его авторитет удерживается, как у любого указа, пока тот действует. $te_rb_dir_com_effects$"
+  "en": "The capital sends the bloc a Regional Commissioner. $te_rb_dir_com_cost_tt$ $te_rb_dir_com_effects$",
+  "ru": "Столица направляет в блок «Регионального уполномоченного». $te_rb_dir_com_cost_tt$ $te_rb_dir_com_effects$"
  },
  "te_rb_dir_com_effects": {
   "en": "A federal officer sits over the bloc. Its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! and its [concept_te_pa_rb_admin] ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, its states' tax capacity rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, and it cannot begin Non-Compliance. Under $law_federal_system$, $law_devolution$ or $law_feudal_contracts$ its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! a year. Not for a bloc under Appointed Governors.",
   "ru": "Над блоком стоит федеральный чиновник. Его [concept_te_pa_rb_leverage|l] падают на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#!, потолок его [concept_te_pa_rb_admin|l] — на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, налоговая ёмкость его областей растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, и он не может начать Неисполнение. При законах «$law_federal_system$», «$law_devolution$» или «$law_feudal_contracts$» его Недовольство растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! в год. Не для блока при Назначаемых губернаторах."
+ },
+ "te_rb_dir_com_name": {
+  "en": "Regional Commissioner",
+  "ru": "Региональный уполномоченный"
  },
  "te_rb_dir_com_states": {
   "en": "Regional Commissioner",
@@ -55803,13 +55815,21 @@
   "en": "#b Development Priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
   "ru": "#b Приоритет развития#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
+ "te_rb_dir_dev_cost_tt": {
+  "en": "It holds #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_cost')|0]#! Authority for as long as it stands, listed as Regional Bloc Directives in the Authority breakdown.",
+  "ru": "Она удерживает #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_cost')|0]#! авторитета, пока действует, и значится в разбивке авторитета как «Директивы региональным блокам»."
+ },
  "te_rb_dir_dev_does_tt": {
-  "en": "The capital issues Development Priority as a decree at the bloc's seat, its Authority held as any decree's for as long as it stands. $te_rb_dir_dev_effects$",
-  "ru": "Столица издаёт указ «Приоритет развития» в центре блока; его авторитет удерживается, как у любого указа, пока тот действует. $te_rb_dir_dev_effects$"
+  "en": "The capital gives the bloc Development Priority. $te_rb_dir_dev_cost_tt$ $te_rb_dir_dev_effects$",
+  "ru": "Столица даёт блоку «Приоритет развития». $te_rb_dir_dev_cost_tt$ $te_rb_dir_dev_effects$"
  },
  "te_rb_dir_dev_effects": {
   "en": "The bloc's states build first. Construction there is #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_build')|+%0]#! faster, its public building counts #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_favor')|1]#! times for its Favor, and Regional Development presses at #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_aim')|%0]#! of its weight. Every other bloc of ours that pays in more than it gets back gains #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_rival')|2]#! Grievance a year while one bloc is favored.",
   "ru": "Области блока строят первыми. Строительство в них быстрее на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_build')|+%0]#!, его общественные здания засчитываются в его Расположение в #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_favor')|1]#! раза, а Региональное развитие давит с #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_aim')|%0]#! своего веса. Каждый другой наш блок, который платит больше, чем получает, получает #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_dev_rival')|2]#! Недовольства в год, пока один блок в приоритете."
+ },
+ "te_rb_dir_dev_name": {
+  "en": "Development Priority",
+  "ru": "Приоритет развития"
  },
  "te_rb_dir_dev_states": {
   "en": "Regional Development Priority",
@@ -55839,13 +55859,21 @@
   "en": "#b Federal Garrison#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
   "ru": "#b Федеральный гарнизон#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
+ "te_rb_dir_gar_cost_tt": {
+  "en": "It holds #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_cost')|0]#! Authority for as long as it stands, listed as Regional Bloc Directives in the Authority breakdown.",
+  "ru": "Она удерживает #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_cost')|0]#! авторитета, пока действует, и значится в разбивке авторитета как «Директивы региональным блокам»."
+ },
  "te_rb_dir_gar_does_tt": {
-  "en": "The capital issues Federal Garrison as a decree at the bloc's seat, its Authority held as any decree's for as long as it stands. $te_rb_dir_gar_effects$",
-  "ru": "Столица издаёт указ «Федеральный гарнизон» в центре блока; его авторитет удерживается, как у любого указа, пока тот действует. $te_rb_dir_gar_effects$"
+  "en": "The capital posts a Federal Garrison to the bloc's seat. $te_rb_dir_gar_cost_tt$ $te_rb_dir_gar_effects$",
+  "ru": "Столица размещает «Федеральный гарнизон» в центре блока. $te_rb_dir_gar_cost_tt$ $te_rb_dir_gar_effects$"
  },
  "te_rb_dir_gar_effects": {
   "en": "Federal troops hold the bloc's seat. Its [concept_te_pa_rb_guard] ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_rbg')|0]#!, turmoil weighs #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_calm')|%0]#! less in its states, a running Non-Compliance costs #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_mr')|%0]#! of the taxes it otherwise would, and its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_griev')|2]#! a year. It stands only while the bloc holds #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_lev')|0]#! [concept_te_pa_rb_leverage] or more, or defies the capital.",
   "ru": "Федеральные войска удерживают центр блока. Потолок его [concept_te_pa_rb_guard|l] падает на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_rbg')|0]#!, беспорядки в его областях весят на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_calm')|%0]#! меньше, идущее Неисполнение обходится в #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_mr')|%0]#! тех налогов, которых оно стоило бы иначе, а его Недовольство растёт на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_griev')|2]#! в год. Указ действует, лишь пока у блока не менее #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_gar_lev')|0]#! [concept_te_pa_rb_leverage|l] или он бросает вызов столице."
+ },
+ "te_rb_dir_gar_name": {
+  "en": "Federal Garrison",
+  "ru": "Федеральный гарнизон"
  },
  "te_rb_dir_gar_states": {
   "en": "Federal Garrison",
@@ -55867,13 +55895,21 @@
   "en": "#b Federal Patronage#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
   "ru": "#b Федеральное покровительство#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
+ "te_rb_dir_pat_cost_tt": {
+  "en": "It holds #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_cost')|0]#! Authority for as long as it stands, listed as Regional Bloc Directives in the Authority breakdown.",
+  "ru": "Она удерживает #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_cost')|0]#! авторитета, пока действует, и значится в разбивке авторитета как «Директивы региональным блокам»."
+ },
  "te_rb_dir_pat_does_tt": {
-  "en": "The capital issues Federal Patronage as a decree at the bloc's seat, its Authority held as any decree's for as long as it stands. $te_rb_dir_pat_effects$",
-  "ru": "Столица издаёт указ «Федеральное покровительство» в центре блока; его авторитет удерживается, как у любого указа, пока тот действует. $te_rb_dir_pat_effects$"
+  "en": "The capital places the bloc under Federal Patronage. $te_rb_dir_pat_cost_tt$ $te_rb_dir_pat_effects$",
+  "ru": "Столица берёт блок под «Федеральное покровительство». $te_rb_dir_pat_cost_tt$ $te_rb_dir_pat_effects$"
  },
  "te_rb_dir_pat_effects": {
   "en": "The capital courts the bloc's notables with posts and contracts. Its Favor rests #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_rest')|+0]#! higher and drifts up toward that level, its Grievance fades #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_fade')|%0]#! a year faster, and its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_lev')|0]#!.",
   "ru": "Столица обхаживает знать блока постами и контрактами. Уровень покоя его Расположения выше на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_rest')|+0]#!, и Расположение подтягивается к нему, Недовольство блока спадает быстрее на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_fade')|%0]#! в год, а его [concept_te_pa_rb_leverage|l] падают на #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_pat_lev')|0]#!."
+ },
+ "te_rb_dir_pat_name": {
+  "en": "Federal Patronage",
+  "ru": "Федеральное покровительство"
  },
  "te_rb_dir_seat_tt": {
   "en": "The bloc's seat is one of our states",
@@ -55888,8 +55924,8 @@
   "ru": "#b Отозвать директиву#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_rb_dir_withdraw_does_tt": {
-  "en": "The capital withdraws the bloc's directive: the decree at its seat ends and its Authority is free again.",
-  "ru": "Столица отзывает директиву блока: указ в его центре прекращается, а её авторитет снова свободен."
+  "en": "The capital withdraws the bloc's directive, and the Authority it held is free again.",
+  "ru": "Столица отзывает директиву блока, и удерживаемый ею авторитет снова свободен."
  },
  "te_rb_div_breakdown": {
   "en": "Farming: #v [Country.MakeScope.Var('te_rb_dc_agr').GetValue|0]#!\\nIndustry: #v [Country.MakeScope.Var('te_rb_dc_ind').GetValue|0]#!\\nTowns: #v [Country.MakeScope.Var('te_rb_dc_urb').GetValue|0]#!\\nSlaves: #v [Country.MakeScope.Var('te_rb_dc_slv').GetValue|0]#!\\nOther cultures: #v [Country.MakeScope.Var('te_rb_dc_cul').GetValue|0]#![Country.GetCustom('te_rb_div_lang')]\\nOther faiths: #v [Country.MakeScope.Var('te_rb_dc_rel').GetValue|0]#!\\nRegional Diversity: #v [Country.MakeScope.Var('te_rb_div').GetValue|0]#!",

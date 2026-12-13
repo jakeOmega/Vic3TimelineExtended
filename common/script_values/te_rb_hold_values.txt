@@ -628,7 +628,27 @@ te_rb_dir_ai_pat_need = { value = te_rb_dir_pat_cost add = te_rb_dir_ai_spare }
 te_rb_dir_ai_dev_need = { value = te_rb_dir_dev_cost add = te_rb_dir_ai_spare }
 te_rb_dir_ai_com_need = { value = te_rb_dir_com_cost add = te_rb_dir_ai_spare }
 te_rb_dir_ai_gar_need = { value = te_rb_dir_gar_cost add = te_rb_dir_ai_spare }
-# Country scope: Authority in use, and the self-check's figures (te_rb_dir_selfcheck).
-te_rb_auth_used = { value = authority_usage }
-te_rb_sc_dir_age = { value = 0 if = { limit = { has_variable = te_rb_sc_dir_m } value = te_history_month_index subtract = var:te_rb_sc_dir_m } }
-te_rb_sc_dir_half = { value = 0 if = { limit = { has_variable = te_rb_sc_dir_cost } value = var:te_rb_sc_dir_cost multiply = 0.5 } }
+# Country scope: the Authority its blocs' directives hold, each at its cost (te_rb_dir_auth's multiplier).
+te_rb_dir_auth_total = {
+	value = 0
+	if = { limit = { var:te_rb_b1 ?= { var:te_rb_dir ?= 1 } } add = te_rb_dir_pat_cost }
+	if = { limit = { var:te_rb_b1 ?= { var:te_rb_dir ?= 2 } } add = te_rb_dir_dev_cost }
+	if = { limit = { var:te_rb_b1 ?= { var:te_rb_dir ?= 3 } } add = te_rb_dir_com_cost }
+	if = { limit = { var:te_rb_b1 ?= { var:te_rb_dir ?= 4 } } add = te_rb_dir_gar_cost }
+	if = { limit = { var:te_rb_b2 ?= { var:te_rb_dir ?= 1 } } add = te_rb_dir_pat_cost }
+	if = { limit = { var:te_rb_b2 ?= { var:te_rb_dir ?= 2 } } add = te_rb_dir_dev_cost }
+	if = { limit = { var:te_rb_b2 ?= { var:te_rb_dir ?= 3 } } add = te_rb_dir_com_cost }
+	if = { limit = { var:te_rb_b2 ?= { var:te_rb_dir ?= 4 } } add = te_rb_dir_gar_cost }
+	if = { limit = { var:te_rb_b3 ?= { var:te_rb_dir ?= 1 } } add = te_rb_dir_pat_cost }
+	if = { limit = { var:te_rb_b3 ?= { var:te_rb_dir ?= 2 } } add = te_rb_dir_dev_cost }
+	if = { limit = { var:te_rb_b3 ?= { var:te_rb_dir ?= 3 } } add = te_rb_dir_com_cost }
+	if = { limit = { var:te_rb_b3 ?= { var:te_rb_dir ?= 4 } } add = te_rb_dir_gar_cost }
+	if = { limit = { var:te_rb_b4 ?= { var:te_rb_dir ?= 1 } } add = te_rb_dir_pat_cost }
+	if = { limit = { var:te_rb_b4 ?= { var:te_rb_dir ?= 2 } } add = te_rb_dir_dev_cost }
+	if = { limit = { var:te_rb_b4 ?= { var:te_rb_dir ?= 3 } } add = te_rb_dir_com_cost }
+	if = { limit = { var:te_rb_b4 ?= { var:te_rb_dir ?= 4 } } add = te_rb_dir_gar_cost }
+	if = { limit = { var:te_rb_b5 ?= { var:te_rb_dir ?= 1 } } add = te_rb_dir_pat_cost }
+	if = { limit = { var:te_rb_b5 ?= { var:te_rb_dir ?= 2 } } add = te_rb_dir_dev_cost }
+	if = { limit = { var:te_rb_b5 ?= { var:te_rb_dir ?= 3 } } add = te_rb_dir_com_cost }
+	if = { limit = { var:te_rb_b5 ?= { var:te_rb_dir ?= 4 } } add = te_rb_dir_gar_cost }
+}
