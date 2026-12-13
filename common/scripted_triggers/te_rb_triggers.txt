@@ -555,34 +555,29 @@ te_rb_pm_neglected = {
 }
 
 # ---------------------------------------------------------------------------
-# Directives (the spending and Authority design, step 3; common/decrees/te_rb_decrees.txt): D is pat, dev, com or gar.
+# Directives (the spending and Authority design, step 3; te_rb_effects.txt § Directives): D is pat, dev, com or gar.
 # ---------------------------------------------------------------------------
 
-# State scope, a decree's state_trigger: the state seats a bloc of its owner, with the rule on, and directive D fits
-# that bloc (te_rb_dir_fits_<D>).
-te_rb_dir_seat_fits = {
-	owner = { te_pa_on = yes }
-	has_variable = te_rb_is_anchor
+# Bloc scope (scope:te_pa_home its country), te_rb_dir_sync: the bloc may keep the directive it holds. Its seat is still
+# its country's, and the directive still fits it (te_rb_dir_fits_<D>).
+te_rb_dir_holds = {
+	var:te_rb_anchor ?= { owner ?= scope:te_pa_home }
 	OR = {
 		AND = {
-			var:te_rb_slot ?= 1
-			owner.var:te_rb_b1 ?= { te_rb_dir_fits_$D$ = yes }
+			var:te_rb_dir ?= 1
+			te_rb_dir_fits_pat = yes
 		}
 		AND = {
-			var:te_rb_slot ?= 2
-			owner.var:te_rb_b2 ?= { te_rb_dir_fits_$D$ = yes }
+			var:te_rb_dir ?= 2
+			te_rb_dir_fits_dev = yes
 		}
 		AND = {
-			var:te_rb_slot ?= 3
-			owner.var:te_rb_b3 ?= { te_rb_dir_fits_$D$ = yes }
+			var:te_rb_dir ?= 3
+			te_rb_dir_fits_com = yes
 		}
 		AND = {
-			var:te_rb_slot ?= 4
-			owner.var:te_rb_b4 ?= { te_rb_dir_fits_$D$ = yes }
-		}
-		AND = {
-			var:te_rb_slot ?= 5
-			owner.var:te_rb_b5 ?= { te_rb_dir_fits_$D$ = yes }
+			var:te_rb_dir ?= 4
+			te_rb_dir_fits_gar = yes
 		}
 	}
 }
@@ -609,10 +604,6 @@ te_rb_dir_fits_gar = {
 		}
 	}
 }
-# Bloc scope: its seat holds the decree of directive NAME (patronage, development, commissioner, garrison).
-te_rb_dir_seat_has = {
-	var:te_rb_anchor ?= { has_decree = decree_te_rb_$NAME$ }
-}
 # Bloc scope: a bloc of its country is under Development Priority (te_rb_dir_turn asks it of a bloc that is not).
 te_rb_dir_rival_favored = {
 	parent ?= {
@@ -628,7 +619,7 @@ te_rb_dir_rival_favored = {
 
 # Country scope, a scripted GUI's (scope:te_pa_row): the page may issue directive D (pat, dev, com, gar; COST its
 # Authority, te_rb_dir_<D>_cost) on the row's bloc. Ours; it holds none (one a bloc: withdraw first); its seat is
-# ours; the Authority is free; the directive fits the bloc (te_rb_dir_fits_<D>, which the decree's state_trigger reads).
+# ours; the Authority is free; the directive fits the bloc (te_rb_dir_fits_<D>, which te_rb_dir_holds reads after).
 te_rb_can_dir = {
 	te_rb_act_ours = yes
 	custom_tooltip = {

@@ -499,8 +499,8 @@ te_rb_lb_ufm_lift_sgui = {
 }
 
 # ---------------------------------------------------------------------------
-# Step 3: the directives (common/decrees/te_rb_decrees.txt; te_rb_effects.txt § Directives), on the page's actions:
-# issue one (729 to 732) at the bloc's seat, or withdraw it (733).
+# Step 3: the directives (te_rb_effects.txt § Directives), on the page's actions: issue one (729 to 732), its Authority
+# held by te_rb_dir_auth, or withdraw it (733).
 # ---------------------------------------------------------------------------
 
 te_rb_dir_pat_sgui = {
@@ -513,7 +513,7 @@ te_rb_dir_pat_sgui = {
 		te_rb_act_save = yes
 		custom_tooltip = {
 			text = te_rb_dir_pat_does_tt
-			scope:te_rb_act = { te_rb_dir_issue = { D = 1 COST = te_rb_dir_pat_cost } }
+			scope:te_rb_act = { te_rb_dir_issue = { D = 1 } }
 		}
 	}
 }
@@ -528,7 +528,7 @@ te_rb_dir_dev_sgui = {
 		te_rb_act_save = yes
 		custom_tooltip = {
 			text = te_rb_dir_dev_does_tt
-			scope:te_rb_act = { te_rb_dir_issue = { D = 2 COST = te_rb_dir_dev_cost } }
+			scope:te_rb_act = { te_rb_dir_issue = { D = 2 } }
 		}
 	}
 }
@@ -543,7 +543,7 @@ te_rb_dir_com_sgui = {
 		te_rb_act_save = yes
 		custom_tooltip = {
 			text = te_rb_dir_com_does_tt
-			scope:te_rb_act = { te_rb_dir_issue = { D = 3 COST = te_rb_dir_com_cost } }
+			scope:te_rb_act = { te_rb_dir_issue = { D = 3 } }
 		}
 	}
 }
@@ -558,7 +558,7 @@ te_rb_dir_gar_sgui = {
 		te_rb_act_save = yes
 		custom_tooltip = {
 			text = te_rb_dir_gar_does_tt
-			scope:te_rb_act = { te_rb_dir_issue = { D = 4 COST = te_rb_dir_gar_cost } }
+			scope:te_rb_act = { te_rb_dir_issue = { D = 4 } }
 		}
 	}
 }
