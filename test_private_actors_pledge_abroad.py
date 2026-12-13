@@ -258,8 +258,9 @@ class AvengeTest(unittest.TestCase):
         self.assertEqual(lapses.count("owner ?="), 1)
 
     def test_a_dead_taker_lapses(self):
+        # before the home has moved; once it has (phase 3), FollowupTest's Honored
         lapses = block(text(PROTECT_TR), "te_pa_gp_lapses")
-        self.assertIn("NOT = { var:te_pa_gp_phase ?= 1 } OR = { NOT = { exists = scope:te_pa_gp_other_now } "
+        self.assertIn("var:te_pa_gp_phase ?= 2 OR = { NOT = { exists = scope:te_pa_gp_other_now } "
                       "scope:te_pa_gp_other_now = { is_country_alive = no } }", lapses)
 
     def test_the_endings(self):
@@ -494,6 +495,73 @@ class FinalReviewTest(unittest.TestCase):
         opened = block(pje, "te_pa_pje_open")
         self.assertLess(opened.index("te_pa_pje_clear = { N = $N$ }"),
                         opened.index("set_variable = { name = te_pa_pje_kind_$N$ value = $KIND$ }"))
+
+
+EVENTS_LOC = ROOT / "localization/english/te_events_l_english.yml"
+JE_LOC = ROOT / "localization/english/te_journal_entries_l_english.yml"
+
+
+def loc_line(path: Path, key: str) -> str:
+    m = re.search(rf'^ {re.escape(key)}:0 "(.*)"$', text(path), re.M)
+    assert m, key
+    return m.group(1)
+
+
+class FollowupTest(unittest.TestCase):
+    """The whole-branch review's deferred minors, fixed after #2608 (2026-12-13)."""
+
+    def test_a_subject_taker_hands_the_pledge_to_its_overlord(self):
+        # A subject host that expels or nationalizes can't grant the article: the pledge deals with its top overlord,
+        # as the deadline's grantor already is (te_pa_rp_grants_itself). A rival's home (cause 2) is humiliated itself.
+        opened = block(text(PROTECT_FX), "te_pa_gp_avenge_open")
+        redirect = ("if = { limit = { NOT = { var:te_pa_gp_cause ?= 2 } scope:te_pa_gp_taker_new ?= { "
+                    "te_pa_rp_grants_itself = no } } set_variable = { name = te_pa_gp_taker value = "
+                    "scope:te_pa_gp_taker_new.top_overlord } } else = { set_variable = { name = te_pa_gp_taker "
+                    "value = scope:te_pa_gp_taker_new } }")
+        self.assertIn(redirect, opened)
+        self.assertLess(opened.index("name = te_pa_gp_cause value"), opened.index(redirect))
+
+    def test_a_subject_takers_alert_names_who_acted_and_who_answers(self):
+        ev = block(text(EVENTS), "te_pa.143")
+        for cause, key in ((1, "expelled"), (3, "nationalized")):
+            variant = (f"triggered_desc = {{ trigger = {{ scope:te_pa_gp_firm_now = {{ var:te_pa_gp_cause ?= {cause} }} "
+                       f"scope:te_pa_gp_st_now ?= {{ owner ?= {{ is_subject = yes NOT = {{ this = scope:te_pa_gp_other_now }} }} }} }} "
+                       f"desc = te_pa.143.d_{key}_subject }}")
+            self.assertIn(variant, ev)
+            self.assertLess(ev.index(variant), ev.index(f"desc = te_pa.143.d_{key} "))
+            line = loc_line(EVENTS_LOC, f"te_pa.143.d_{key}_subject")
+            self.assertTrue(line.startswith("[SCOPE.sState('te_pa_gp_st_now').GetOwner.GetName] has"), line)
+            self.assertIn("would still keep the pledge", line)
+
+    def test_a_pledge_kept_in_the_avenge_clock_is_logged_with_its_grantor(self):
+        # After a drive-out the taker is the rival's home; the treaty that keeps the pledge comes from the state's grantor
+        keep = block(text(PROTECT_FX), "te_pa_gp_keep")
+        regrant = ("if = { limit = { NOT = { var:te_pa_gp_phase ?= 1 } } clear_saved_scope = te_pa_rp_grantor "
+                   "scope:te_pa_gp_st_now ?= { te_pa_rp_grantor_save = yes } clear_saved_scope = te_pa_gp_other_now "
+                   "scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now } }")
+        self.assertIn(regrant, keep)
+        self.assertLess(keep.index(regrant), keep.index("te_pa_gp_line = { VERB = 135"))
+
+    def test_a_taker_gone_after_the_home_moved_is_honored(self):
+        # Phase 3 (the home has moved, waiting on the war or play): the taker annexed in it ends Honored, not lapsed
+        lapses = block(text(PROTECT_TR), "te_pa_gp_lapses")
+        self.assertIn("AND = { var:te_pa_gp_phase ?= 2 OR = { NOT = { exists = scope:te_pa_gp_other_now } "
+                      "scope:te_pa_gp_other_now = { is_country_alive = no } } }", lapses)
+        self.assertNotIn("NOT = { var:te_pa_gp_phase ?= 1 }", lapses)
+        self.assertIn("scope:te_pa_gp_other_now = { is_country_alive = yes NOT = { this = scope:te_pa_home }",
+                      block(text(PROTECT_FX), "te_pa_gp_line"))
+
+    def test_a_favored_firm_without_charters_is_told_it_stands_aside(self):
+        ev = block(text(EVENTS), "te_pa.140")
+        default = ev[ev.index("name = te_pa.140.e"):]
+        self.assertIn("te_pa_pr_back_open = no } custom_tooltip = te_pa_pr_default_closed_tt scope:te_pa_mv_firm = {",
+                      default)
+        self.assertIn("$corporate_charters$", loc_line(MISC_LOC, "te_pa_pr_default_closed_tt"))
+
+    def test_every_lost_concessions_text_says_a_treaty_still_keeps_it(self):
+        self.assertIn("would still keep the pledge", loc_line(EVENTS_LOC, "te_pa.143.d_driven"))
+        for n in range(1, 7):
+            self.assertIn("would still keep the pledge", loc_line(JE_LOC, f"je_te_pa_pledge_{n}_protect_avenge"))
 
 
 if __name__ == "__main__":
