@@ -67,7 +67,7 @@ te_pa_pr_holds_live = {
 	}
 }
 
-# Slot N holds scope:te_pa_cn_firm's concession under a pledge, for a loss to redress.
+# Slot N holds scope:te_pa_cn_firm's concession under a pledge, whose loss opens the pledge's avenge clock.
 te_pa_pr_slot_lost_pledged = {
 	te_pa_cn_slot_of = { N = $N$ }
 	te_pa_pr_slot_pledged = { N = $N$ }
@@ -140,7 +140,7 @@ te_pa_pr_back_open = {
 
 # A newly independent country's nationalization (decolonization_events.15, § 7.6) makes the concession's firm
 # petition at once (te_pa_pr_nat_petition): its government's slot open, its wait over, and the concession not already
-# pledged (a pledged one is the redress's, te_pa_pr_lost).
+# pledged (a pledged one opens its pledge's avenge clock, te_pa_pr_lost).
 te_pa_pr_can_nat_petition = {
 	has_variable = te_pa_init
 	te_pa_move_open = yes

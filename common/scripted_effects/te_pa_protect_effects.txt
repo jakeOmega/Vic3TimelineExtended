@@ -81,7 +81,7 @@ te_pa_do_declare_protection = {
 
 # State scope, slot N of a country nationalizing (te_pa_cn_nationalize_close / _trouble, Task 9's, § 7.6). The
 # concession's firm petitions its government for protection at once: nominated as its turn would, the month's
-# settlement declaring it. A pledged concession lost here is the redress's instead (te_pa_pr_lost). Only one in the
+# settlement declaring it. A pledged concession lost here opens its pledge's avenge clock instead (te_pa_pr_lost). Only one in the
 # open under its home's flag, as for the turn's petition (te_pa_pr_slot_plain): one kept quietly would name itself to
 # its home by asking.
 te_pa_pr_nat_petition = {

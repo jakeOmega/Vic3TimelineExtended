@@ -1943,7 +1943,7 @@ te_pa_ex_expel = {
 		scope:te_pa_ex_ev_state = {
 			set_variable = { name = te_pa_cn_log_why value = scope:te_pa_ex_host_now.var:te_pa_ex_ev_why }
 		}
-		# Task 10: a pledged concession expelled is a loss its home must redress (te_pa_pr_lost), against this host.
+		# Task 10: a pledged concession expelled opens its pledge's avenge clock (te_pa_pr_lost), against this host.
 		if = {
 			limit = { var:te_pa_ex_ev_n ?= 1 }
 			scope:te_pa_ex_ev_state = {
@@ -2538,7 +2538,7 @@ te_pa_cn_nationalize_close = {
 			var:te_pa_c$N$_str > 0
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_nat_host }
 		}
-		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its home must redress the loss against the
+		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its pledge's avenge clock opens against the
 		# country nationalizing it.
 		te_pa_pr_nat_petition = { N = $N$ }
 		te_pa_pr_lost = { N = $N$ CAUSE = scope:te_pa_cn_nat_host HOW = 3 }

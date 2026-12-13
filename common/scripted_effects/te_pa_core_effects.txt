@@ -263,8 +263,8 @@ te_pa_monthly = {
 		te_pa_relief_monthly = yes
 		# Task 9: an expulsion this country declared against a foreign concession counts down (te_pa_abroad_effects.txt).
 		te_pa_ex_monthly = yes
-		# Task 10: a petition for protection told to those it concerns, the protector's countdown, the redress of a
-		# pledge, the marks of moves abroad (te_pa_protect_effects.txt).
+		# Task 10: a petition for protection told to those it concerns, the protector's countdown, the firms' protection
+		# pledges, the marks of moves abroad (te_pa_protect_effects.txt).
 		te_pa_pr_monthly = yes
 		# The pledges' journal entries (te_pa_pledge_je_effects.txt): after every pledge's month (a firm's law pledge
 		# here, an organization's in te_pa_org_monthly above, investment rights and protection just above), each slot's
@@ -2631,7 +2631,7 @@ te_pa_teardown = {
 	te_pa_workforce_teardown = yes
 	# Task 9: the concessions' and trading posts' modifiers (states) and their index, an expulsion, the Abroad rows.
 	te_pa_abroad_teardown = yes
-	# Task 10: the four country modifiers, the redress, the protector countdown, the marks of moves abroad.
+	# Task 10: the four country modifiers, the protector countdown, the marks of moves abroad.
 	te_pa_protect_teardown = yes
 	# The Concessions track's C5: a petition for rights' mark (te_pa_rights_effects.txt); its pledges are kept.
 	te_pa_rights_teardown = yes
@@ -2890,7 +2890,7 @@ te_pa_clear_firm = {
 	te_pa_rec_clear = yes
 	# Task 9: its concessions abroad, which end with it (te_pa_abroad_effects.txt).
 	te_pa_abroad_clear = yes
-	# Task 10: its defiance, a protector countdown or a redress of its (te_pa_protect_effects.txt).
+	# Task 10: its defiance, a protector countdown or a protection pledge of its (te_pa_protect_effects.txt).
 	te_pa_protect_clear = yes
 	# The Concessions track's C5: its pledge of investment rights and its wait (te_pa_rights_effects.txt).
 	te_pa_rights_clear = yes

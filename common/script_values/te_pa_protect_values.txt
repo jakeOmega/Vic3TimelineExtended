@@ -55,7 +55,7 @@ te_pa_pr_redress_months = 24
 # A player's government is reminded this many months before the treaty clock runs out.
 te_pa_gp_due_months = 6
 # What a Corporate Concessions war goal's infamy is multiplied by when the article names a firm its holder pledged
-# protection against the target (te_pa_gp_pledged_against): the owner's "at reduced infamy", the redress's halving kept.
+# protection against the target (te_pa_gp_pledged_against): the owner's "at reduced infamy", the old redress's halving kept.
 te_pa_gp_infamy_mult = 0.5
 # An AI home whose grantor is a player's (no script can negotiate with a player) presses Demand the Treaty in the
 # treaty clock's last this many months, where its rule for pressing holds (the 2026-12-13 pledges design § 11).

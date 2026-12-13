@@ -831,26 +831,21 @@ bar the firm. The answer is also in `scripting_best_practices.md` § "Building L
     firm's Grievance clears, the concession closes) or Let it go (the Abroad row's protector becomes the other
     country, relations −20, and the region's Involvement it builds goes to the protector). On a frontier, Reverse's
     tooltip names a claim, not a guarantee. An AI home compensates only when its treasury holds the sum.
-145. **A pledge lost.** A pledged concession expelled, driven out by a rival or nationalized: `te_pa.143` at once.
-    Press a play: a vanilla play against the country that took it (the host, or the rival firm's home) starts (see
-    `play_from_script`), "Pressing a Pledge" (infamy −50%) for two years, and the next month the ledger's "has its
-    government move against …" and both players told who pressed for it and why. While we or the taker are committed
-    to another play, Press is grayed with its reason. Wait: starting our own play or war within two years keeps the
-    word. Otherwise, or Let it pass: "Broken Pledge Abroad" for five years, every firm's Boldness +5 and Connections −5,
-    the notice. A second pledged concession lost meanwhile joins the redress: the one line says ", one of 2 pledged
-    concessions lost…". An AI home already at war with the taker keeps its word.
+145. **A pledge lost.** Superseded by items 1348 to 1358 (the protection pledge, 2026-12-13): a pledged concession
+    lost opens the pledge's avenge clock, and the old country-wide redress is gone.
 146. **AI governments.** An AI government answers petitions for protection by its army against the host's, its
     infamy, its pacts with the host, its ruler's ideology and the firm's backers in government, the reason on the
-    ledger line ("(the state's strength against the host)"…); it presses a play over a lost pledge, enforces against
+    ledger line ("(the state's strength against the host)"…); it presses a play for a pledge (items 1355, 1356), enforces against
     a defiant firm, and answers a protector's countdown. Judge whether its answers read as reasoned.
 147. **A nationalization.** `decolonization_events.15`: each foreign firm whose concession is closed or troubled
-    petitions its government for protection that month (or, pledged, its home gets the redress). A backed petition
-    for a concession already gone opens the redress.
+    petitions its government for protection that month (or, pledged, its pledge's avenge clock opens). A backed
+    petition for a concession already gone opens the avenge clock at once, with no `te_pa.143` for a player.
 148. **Incidents and expulsions say who.** A hired men's incident posts "An Incident in <state>" to both players,
     naming the firm; an expulsion's notice to the firm's home gives the host's reason.
-149. **The rule off and on.** With a defiance, a pledge, a redress and a protector countdown under way, switch the rule
-    off: the four modifiers go at the next pulse, the redress, the countdown and the "A Move Abroad" alerts go; back
-    on, a standing defiance's cost returns at the next quarter, the pledge and the flag hold.
+149. **The rule off and on.** With a defiance, a pledge and a protector countdown under way, switch the rule
+    off: the four modifiers go at the next pulse, the countdown and the "A Move Abroad" alerts go; back on, a
+    standing defiance's cost returns at the next quarter, the pledge and the flag hold, and the pledge's months left
+    are what they were when the rule went off.
 
 ### Review A's fixes (the chassis, the trust, the frame, the state's actions)
 
@@ -6145,7 +6140,7 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
       notice fires.
 1116. **Announce Delay.** Press it: the months left rise by 36 at once, the button greys with "No delay has been
       announced for this pledge yet" unmet, and a kept pledge's Favor line is half the one before the delay.
-1117. **Slots.** With three pledges running, a fourth gets no entry until one concludes, and then gets one within a
+1117. **Slots.** With six pledges running, a seventh gets no entry until one concludes, and then gets one within a
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
 
@@ -6907,3 +6902,53 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Organization there, and the line reads "We undermine it".
 1347. **From the Covert tab.** Choose Organization on either operation's row opens the same list for its target.
 
+### The protection pledge and pledge entries for every promise (items 1348 to 1362; 2026-12-13)
+
+Back in a country now pledges the firm a Corporate Concessions treaty within five years; the article protects its
+concessions; investment-rights and protection pledges get journal entries like the law pledge
+(`docs/superpowers/specs/2026-12-13-pa-pledges-abroad-design.md`; private_actors.md § Pulled Abroad, "The protection
+pledge", and § Politics at Home, "The pledge's journal entry").
+
+1348. **Back's gate.** With a country that has not researched Corporate Charters, a petition for protection in a
+      country shows Back greyed with the reason; on the frontier it is not greyed. `te_pa.140`'s description states
+      Back's terms (Involvement, Trouble, relations, the treaty within five years).
+1349. **The entry.** Back a firm: within a month "Pledge: A Protected Concession" appears, naming the firm, the state,
+      the country to sign the treaty and the months left (about 60), with Announce Delay and Demand the Treaty. Check
+      that both buttons show (spec § 12: no vanilla entry lists two `scripted_button`s, so this row is the evidence).
+      The title's kind renders for each kind (law, investment rights, protection), and `error.log` holds no burst of
+      `te_pa_pje_kind_name` lines (a custom-loc title like the Banking Cycle's; fallback: a fixed title).
+1350. **Kept by a treaty.** Propose the Corporate Concessions article naming the firm to the grantor in the treaty
+      screen; once it is in force, the entry concludes Kept within a month, both ledgers have line 135, the firm's
+      Connections and Favor rise.
+1351. **The grantor without Corporate Charters.** Propose the article to a country that has not researched Corporate
+      Charters (we have it). Say whether the treaty screen offers and ratifies it. If it doesn't, Back must also be
+      greyed where the grantor lacks it (spec § 12's fallback): file it.
+1352. **Demand the Treaty.** Press it: a play against the grantor whose primary demand is the article for the firm
+      starts (self-check `cc_demand_play`); the article's war goal shows its infamy halved. Say whether vanilla's
+      money-transfer goal sits beside it. The button greys with "No demand of ours for this pledge is already under way" unmet
+      until the next month, and with its reasons while either side is at war or in another play.
+1353. **The deadline passes.** Let the five years run out with no treaty: `te_pa.143` ("A Pledge Falls Due") fires,
+      naming the entry; the entry's text turns to the 24 months to move against the grantor. Six months before, the
+      notice "Protection Pledged to … Falls Due" came once.
+1354. **Expelled, driven out, nationalized.** For each, with a pledge running: `te_pa.143`'s description and flavor
+      match the cause; for a drive-out its first option names a humiliation of the rival firm's home and the
+      halved infamy, otherwise a play for the article.
+1355. **Honored.** Press a play in the avenge clock and lose it or settle without the treaty: line 151 and the play
+      notice naming who pressed and against whom, the entry reads that the play is under way, and at its end the entry
+      concludes Honored (white), line 136, no Favor.
+1356. **Broken.** Let the avenge clock run out: "Broken Pledge Abroad", every firm's Connections −5, the notice, the
+      entry concludes failed, line 152.
+1357. **Lapsed.** With a pledge in its treaty clock, the state changes hands (a war or a release): the entry ends
+      without an outcome, line 137, no cost.
+1358. **The treaty protects.** As the grantor, with the article in force for a foreign firm: Expel is greyed naming the
+      treaty; a rival's contest takes half and leaves the concession standing. An expulsion declared before signing
+      ends at the next month (line 132).
+1359. **Investment rights.** Grant a firm's petition for investment rights: "Pledge: Investment Rights" appears with the
+      state, the grantor and the months left; Announce Delay moves it 36 months and halves the Connections a kept
+      pledge gives.
+1360. **A subject host.** Back a concession in a puppet's state: the entry names the puppet's overlord as the country to
+      sign; an article from the overlord keeps it.
+1361. **AI homes.** In a long game, AI governments back protection petitions only with Corporate Charters and where they
+      can sign or would press; an AI home with an AI host signs the article from script (line 135 follows a month later).
+1362. **Old save.** Load a save made before this build with a redress running: it is dropped without error; no
+      `te_pa_rd_` line in `error.log`.
