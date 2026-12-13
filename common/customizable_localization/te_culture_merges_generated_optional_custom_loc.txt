@@ -38,12 +38,35 @@ te_cmg_german_opt_alemannic = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_german_alemannic ?= 1
+			global_var:te_cm_state_german ?= 2
+			has_global_variable = te_cm_idle_alemannic
+			has_variable = te_cm_held_german_alemannic
+			NOT = {
+				var:te_cm_ok_german_alemannic ?= 1
+			}
+		}
+		localization_key = te_cmg_german_opt_alemannic_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_german_alemannic ?= 1
 			has_variable = te_cm_held_german_alemannic
 			NOT = {
 				var:te_cm_ok_german_alemannic ?= 1
 			}
 		}
 		localization_key = te_cmg_german_opt_alemannic_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_german_alemannic ?= 1
+			global_var:te_cm_state_german ?= 2
+			has_global_variable = te_cm_idle_alemannic
+			NOT = {
+				var:te_cm_sol_ok_german_alemannic ?= 1
+			}
+		}
+		localization_key = te_cmg_german_opt_alemannic_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -221,12 +244,35 @@ te_cmg_german_opt_east_german = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_german_east_german ?= 1
+			global_var:te_cm_state_german ?= 2
+			has_global_variable = te_cm_idle_east_german
+			has_variable = te_cm_held_german_east_german
+			NOT = {
+				var:te_cm_ok_german_east_german ?= 1
+			}
+		}
+		localization_key = te_cmg_german_opt_east_german_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_german_east_german ?= 1
 			has_variable = te_cm_held_german_east_german
 			NOT = {
 				var:te_cm_ok_german_east_german ?= 1
 			}
 		}
 		localization_key = te_cmg_german_opt_east_german_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_german_east_german ?= 1
+			global_var:te_cm_state_german ?= 2
+			has_global_variable = te_cm_idle_east_german
+			NOT = {
+				var:te_cm_sol_ok_german_east_german ?= 1
+			}
+		}
+		localization_key = te_cmg_german_opt_east_german_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -404,12 +450,35 @@ te_cmg_italian_opt_corsican = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_italian_corsican ?= 1
+			global_var:te_cm_state_italian ?= 2
+			has_global_variable = te_cm_idle_corsican
+			has_variable = te_cm_held_italian_corsican
+			NOT = {
+				var:te_cm_ok_italian_corsican ?= 1
+			}
+		}
+		localization_key = te_cmg_italian_opt_corsican_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_italian_corsican ?= 1
 			has_variable = te_cm_held_italian_corsican
 			NOT = {
 				var:te_cm_ok_italian_corsican ?= 1
 			}
 		}
 		localization_key = te_cmg_italian_opt_corsican_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_italian_corsican ?= 1
+			global_var:te_cm_state_italian ?= 2
+			has_global_variable = te_cm_idle_corsican
+			NOT = {
+				var:te_cm_sol_ok_italian_corsican ?= 1
+			}
+		}
+		localization_key = te_cmg_italian_opt_corsican_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -596,12 +665,35 @@ te_cmg_scandinavian_opt_icelandic = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_scandinavian_icelandic ?= 1
+			global_var:te_cm_state_scandinavian ?= 2
+			has_global_variable = te_cm_idle_icelandic
+			has_variable = te_cm_held_scandinavian_icelandic
+			NOT = {
+				var:te_cm_ok_scandinavian_icelandic ?= 1
+			}
+		}
+		localization_key = te_cmg_scandinavian_opt_icelandic_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_scandinavian_icelandic ?= 1
 			has_variable = te_cm_held_scandinavian_icelandic
 			NOT = {
 				var:te_cm_ok_scandinavian_icelandic ?= 1
 			}
 		}
 		localization_key = te_cmg_scandinavian_opt_icelandic_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_scandinavian_icelandic ?= 1
+			global_var:te_cm_state_scandinavian ?= 2
+			has_global_variable = te_cm_idle_icelandic
+			NOT = {
+				var:te_cm_sol_ok_scandinavian_icelandic ?= 1
+			}
+		}
+		localization_key = te_cmg_scandinavian_opt_icelandic_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -783,12 +875,35 @@ te_cmg_yugoslav_opt_slovene = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_yugoslav_slovene ?= 1
+			global_var:te_cm_state_yugoslav ?= 2
+			has_global_variable = te_cm_idle_slovene
+			has_variable = te_cm_held_yugoslav_slovene
+			NOT = {
+				var:te_cm_ok_yugoslav_slovene ?= 1
+			}
+		}
+		localization_key = te_cmg_yugoslav_opt_slovene_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_yugoslav_slovene ?= 1
 			has_variable = te_cm_held_yugoslav_slovene
 			NOT = {
 				var:te_cm_ok_yugoslav_slovene ?= 1
 			}
 		}
 		localization_key = te_cmg_yugoslav_opt_slovene_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_yugoslav_slovene ?= 1
+			global_var:te_cm_state_yugoslav ?= 2
+			has_global_variable = te_cm_idle_slovene
+			NOT = {
+				var:te_cm_sol_ok_yugoslav_slovene ?= 1
+			}
+		}
+		localization_key = te_cmg_yugoslav_opt_slovene_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -988,12 +1103,35 @@ te_cmg_yugoslav_opt_bulgarian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_yugoslav_bulgarian ?= 1
+			global_var:te_cm_state_yugoslav ?= 2
+			has_global_variable = te_cm_idle_bulgarian
+			has_variable = te_cm_held_yugoslav_bulgarian
+			NOT = {
+				var:te_cm_ok_yugoslav_bulgarian ?= 1
+			}
+		}
+		localization_key = te_cmg_yugoslav_opt_bulgarian_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_yugoslav_bulgarian ?= 1
 			has_variable = te_cm_held_yugoslav_bulgarian
 			NOT = {
 				var:te_cm_ok_yugoslav_bulgarian ?= 1
 			}
 		}
 		localization_key = te_cmg_yugoslav_opt_bulgarian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_yugoslav_bulgarian ?= 1
+			global_var:te_cm_state_yugoslav ?= 2
+			has_global_variable = te_cm_idle_bulgarian
+			NOT = {
+				var:te_cm_sol_ok_yugoslav_bulgarian ?= 1
+			}
+		}
+		localization_key = te_cmg_yugoslav_opt_bulgarian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -1193,12 +1331,35 @@ te_cmg_czechoslovak_opt_sorb = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_czechoslovak_sorb ?= 1
+			global_var:te_cm_state_czechoslovak ?= 2
+			has_global_variable = te_cm_idle_sorb
+			has_variable = te_cm_held_czechoslovak_sorb
+			NOT = {
+				var:te_cm_ok_czechoslovak_sorb ?= 1
+			}
+		}
+		localization_key = te_cmg_czechoslovak_opt_sorb_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_czechoslovak_sorb ?= 1
 			has_variable = te_cm_held_czechoslovak_sorb
 			NOT = {
 				var:te_cm_ok_czechoslovak_sorb ?= 1
 			}
 		}
 		localization_key = te_cmg_czechoslovak_opt_sorb_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_czechoslovak_sorb ?= 1
+			global_var:te_cm_state_czechoslovak ?= 2
+			has_global_variable = te_cm_idle_sorb
+			NOT = {
+				var:te_cm_sol_ok_czechoslovak_sorb ?= 1
+			}
+		}
+		localization_key = te_cmg_czechoslovak_opt_sorb_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -1385,12 +1546,46 @@ te_cmg_french_opt_wallonian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_french_wallonian ?= 1
+			global_var:te_cm_state_french ?= 2
+			has_global_variable = te_cm_idle_wallonian
+			NOT = {
+				te_cmg_french_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_french_opt_wallonian_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_french_wallonian ?= 1
+			global_var:te_cm_state_french ?= 2
+			has_global_variable = te_cm_idle_wallonian
+			has_variable = te_cm_held_french_wallonian
+			NOT = {
+				var:te_cm_ok_french_wallonian ?= 1
+			}
+		}
+		localization_key = te_cmg_french_opt_wallonian_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_french_wallonian ?= 1
 			has_variable = te_cm_held_french_wallonian
 			NOT = {
 				var:te_cm_ok_french_wallonian ?= 1
 			}
 		}
 		localization_key = te_cmg_french_opt_wallonian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_french_wallonian ?= 1
+			global_var:te_cm_state_french ?= 2
+			has_global_variable = te_cm_idle_wallonian
+			NOT = {
+				var:te_cm_sol_ok_french_wallonian ?= 1
+			}
+		}
+		localization_key = te_cmg_french_opt_wallonian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -1589,12 +1784,46 @@ te_cmg_french_opt_catalan = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_french_catalan ?= 1
+			global_var:te_cm_state_french ?= 2
+			has_global_variable = te_cm_idle_catalan
+			NOT = {
+				te_cmg_french_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_french_opt_catalan_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_french_catalan ?= 1
+			global_var:te_cm_state_french ?= 2
+			has_global_variable = te_cm_idle_catalan
+			has_variable = te_cm_held_french_catalan
+			NOT = {
+				var:te_cm_ok_french_catalan ?= 1
+			}
+		}
+		localization_key = te_cmg_french_opt_catalan_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_french_catalan ?= 1
 			has_variable = te_cm_held_french_catalan
 			NOT = {
 				var:te_cm_ok_french_catalan ?= 1
 			}
 		}
 		localization_key = te_cmg_french_opt_catalan_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_french_catalan ?= 1
+			global_var:te_cm_state_french ?= 2
+			has_global_variable = te_cm_idle_catalan
+			NOT = {
+				var:te_cm_sol_ok_french_catalan ?= 1
+			}
+		}
+		localization_key = te_cmg_french_opt_catalan_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -1802,11 +2031,45 @@ te_cmg_american_opt_afro_american = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_american_afro_american ?= 1
+			global_var:te_cm_state_american ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			NOT = {
+				te_cmg_american_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_american_opt_afro_american_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_american_afro_american ?= 1
+			global_var:te_cm_state_american ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			NOT = {
+				te_cm_gate_slavery_banned = yes
+			}
+		}
+		localization_key = te_cmg_american_opt_afro_american_joined_gate_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_american_afro_american ?= 1
 			NOT = {
 				te_cm_gate_slavery_banned = yes
 			}
 		}
 		localization_key = te_cmg_american_opt_afro_american_joined_gate
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_american_afro_american ?= 1
+			global_var:te_cm_state_american ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			has_variable = te_cm_held_american_afro_american
+			NOT = {
+				var:te_cm_ok_american_afro_american ?= 1
+			}
+		}
+		localization_key = te_cmg_american_opt_afro_american_joined_hold_idle
 	}
 	text = {
 		trigger = {
@@ -1817,6 +2080,17 @@ te_cmg_american_opt_afro_american = {
 			}
 		}
 		localization_key = te_cmg_american_opt_afro_american_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_american_afro_american ?= 1
+			global_var:te_cm_state_american ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			NOT = {
+				var:te_cm_sol_ok_american_afro_american ?= 1
+			}
+		}
+		localization_key = te_cmg_american_opt_afro_american_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -2041,12 +2315,46 @@ te_cmg_anglophone_opt_anglo_canadian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_anglophone_anglo_canadian ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_anglo_canadian
+			NOT = {
+				te_cmg_anglophone_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_anglo_canadian_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_anglo_canadian ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_anglo_canadian
+			has_variable = te_cm_held_anglophone_anglo_canadian
+			NOT = {
+				var:te_cm_ok_anglophone_anglo_canadian ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_anglo_canadian_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_anglo_canadian ?= 1
 			has_variable = te_cm_held_anglophone_anglo_canadian
 			NOT = {
 				var:te_cm_ok_anglophone_anglo_canadian ?= 1
 			}
 		}
 		localization_key = te_cmg_anglophone_opt_anglo_canadian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_anglo_canadian ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_anglo_canadian
+			NOT = {
+				var:te_cm_sol_ok_anglophone_anglo_canadian ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_anglo_canadian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -2241,12 +2549,46 @@ te_cmg_anglophone_opt_australian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_anglophone_australian ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_australian
+			NOT = {
+				te_cmg_anglophone_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_australian_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_australian ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_australian
+			has_variable = te_cm_held_anglophone_australian
+			NOT = {
+				var:te_cm_ok_anglophone_australian ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_australian_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_australian ?= 1
 			has_variable = te_cm_held_anglophone_australian
 			NOT = {
 				var:te_cm_ok_anglophone_australian ?= 1
 			}
 		}
 		localization_key = te_cmg_anglophone_opt_australian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_australian ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_australian
+			NOT = {
+				var:te_cm_sol_ok_anglophone_australian ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_australian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -2441,12 +2783,46 @@ te_cmg_anglophone_opt_scottish = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_anglophone_scottish ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_scottish
+			NOT = {
+				te_cmg_anglophone_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_scottish_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_scottish ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_scottish
+			has_variable = te_cm_held_anglophone_scottish
+			NOT = {
+				var:te_cm_ok_anglophone_scottish ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_scottish_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_scottish ?= 1
 			has_variable = te_cm_held_anglophone_scottish
 			NOT = {
 				var:te_cm_ok_anglophone_scottish ?= 1
 			}
 		}
 		localization_key = te_cmg_anglophone_opt_scottish_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_scottish ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_scottish
+			NOT = {
+				var:te_cm_sol_ok_anglophone_scottish ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_scottish_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -2641,12 +3017,46 @@ te_cmg_anglophone_opt_dixie = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_anglophone_dixie ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_dixie
+			NOT = {
+				te_cmg_anglophone_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_dixie_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_dixie ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_dixie
+			has_variable = te_cm_held_anglophone_dixie
+			NOT = {
+				var:te_cm_ok_anglophone_dixie ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_dixie_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_dixie ?= 1
 			has_variable = te_cm_held_anglophone_dixie
 			NOT = {
 				var:te_cm_ok_anglophone_dixie ?= 1
 			}
 		}
 		localization_key = te_cmg_anglophone_opt_dixie_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_dixie ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_dixie
+			NOT = {
+				var:te_cm_sol_ok_anglophone_dixie ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_dixie_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -2847,12 +3257,46 @@ te_cmg_anglophone_opt_afro_american = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_anglophone_afro_american ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			NOT = {
+				te_cmg_anglophone_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_afro_american_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_afro_american ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			has_variable = te_cm_held_anglophone_afro_american
+			NOT = {
+				var:te_cm_ok_anglophone_afro_american ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_afro_american_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_afro_american ?= 1
 			has_variable = te_cm_held_anglophone_afro_american
 			NOT = {
 				var:te_cm_ok_anglophone_afro_american ?= 1
 			}
 		}
 		localization_key = te_cmg_anglophone_opt_afro_american_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_anglophone_afro_american ?= 1
+			global_var:te_cm_state_anglophone ?= 2
+			has_global_variable = te_cm_idle_afro_american
+			NOT = {
+				var:te_cm_sol_ok_anglophone_afro_american ?= 1
+			}
+		}
+		localization_key = te_cmg_anglophone_opt_afro_american_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -3062,11 +3506,34 @@ te_cmg_brazilian_opt_afro_brazilian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_brazilian_afro_brazilian ?= 1
+			global_var:te_cm_state_brazilian ?= 2
+			has_global_variable = te_cm_idle_afro_brazilian
+			NOT = {
+				te_cm_gate_slavery_banned = yes
+			}
+		}
+		localization_key = te_cmg_brazilian_opt_afro_brazilian_joined_gate_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_brazilian_afro_brazilian ?= 1
 			NOT = {
 				te_cm_gate_slavery_banned = yes
 			}
 		}
 		localization_key = te_cmg_brazilian_opt_afro_brazilian_joined_gate
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_brazilian_afro_brazilian ?= 1
+			global_var:te_cm_state_brazilian ?= 2
+			has_global_variable = te_cm_idle_afro_brazilian
+			has_variable = te_cm_held_brazilian_afro_brazilian
+			NOT = {
+				var:te_cm_ok_brazilian_afro_brazilian ?= 1
+			}
+		}
+		localization_key = te_cmg_brazilian_opt_afro_brazilian_joined_hold_idle
 	}
 	text = {
 		trigger = {
@@ -3077,6 +3544,17 @@ te_cmg_brazilian_opt_afro_brazilian = {
 			}
 		}
 		localization_key = te_cmg_brazilian_opt_afro_brazilian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_brazilian_afro_brazilian ?= 1
+			global_var:te_cm_state_brazilian ?= 2
+			has_global_variable = te_cm_idle_afro_brazilian
+			NOT = {
+				var:te_cm_sol_ok_brazilian_afro_brazilian ?= 1
+			}
+		}
+		localization_key = te_cmg_brazilian_opt_afro_brazilian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -3280,12 +3758,46 @@ te_cmg_arab_opt_sudanese = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_arab_sudanese ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_sudanese
+			NOT = {
+				te_cmg_arab_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_arab_opt_sudanese_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_sudanese ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_sudanese
+			has_variable = te_cm_held_arab_sudanese
+			NOT = {
+				var:te_cm_ok_arab_sudanese ?= 1
+			}
+		}
+		localization_key = te_cmg_arab_opt_sudanese_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_sudanese ?= 1
 			has_variable = te_cm_held_arab_sudanese
 			NOT = {
 				var:te_cm_ok_arab_sudanese ?= 1
 			}
 		}
 		localization_key = te_cmg_arab_opt_sudanese_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_sudanese ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_sudanese
+			NOT = {
+				var:te_cm_sol_ok_arab_sudanese ?= 1
+			}
+		}
+		localization_key = te_cmg_arab_opt_sudanese_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -3499,12 +4011,46 @@ te_cmg_arab_opt_haratin = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_arab_haratin ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_haratin
+			NOT = {
+				te_cmg_arab_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_arab_opt_haratin_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_haratin ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_haratin
+			has_variable = te_cm_held_arab_haratin
+			NOT = {
+				var:te_cm_ok_arab_haratin ?= 1
+			}
+		}
+		localization_key = te_cmg_arab_opt_haratin_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_haratin ?= 1
 			has_variable = te_cm_held_arab_haratin
 			NOT = {
 				var:te_cm_ok_arab_haratin ?= 1
 			}
 		}
 		localization_key = te_cmg_arab_opt_haratin_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_haratin ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_haratin
+			NOT = {
+				var:te_cm_sol_ok_arab_haratin ?= 1
+			}
+		}
+		localization_key = te_cmg_arab_opt_haratin_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -3718,12 +4264,46 @@ te_cmg_arab_opt_bidan = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_arab_bidan ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_bidan
+			NOT = {
+				te_cmg_arab_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_arab_opt_bidan_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_bidan ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_bidan
+			has_variable = te_cm_held_arab_bidan
+			NOT = {
+				var:te_cm_ok_arab_bidan ?= 1
+			}
+		}
+		localization_key = te_cmg_arab_opt_bidan_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_bidan ?= 1
 			has_variable = te_cm_held_arab_bidan
 			NOT = {
 				var:te_cm_ok_arab_bidan ?= 1
 			}
 		}
 		localization_key = te_cmg_arab_opt_bidan_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_arab_bidan ?= 1
+			global_var:te_cm_state_arab ?= 2
+			has_global_variable = te_cm_idle_bidan
+			NOT = {
+				var:te_cm_sol_ok_arab_bidan ?= 1
+			}
+		}
+		localization_key = te_cmg_arab_opt_bidan_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -3937,12 +4517,35 @@ te_cmg_persian_opt_tajik = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_persian_tajik ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_tajik
+			has_variable = te_cm_held_persian_tajik
+			NOT = {
+				var:te_cm_ok_persian_tajik ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_tajik_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_tajik ?= 1
 			has_variable = te_cm_held_persian_tajik
 			NOT = {
 				var:te_cm_ok_persian_tajik ?= 1
 			}
 		}
 		localization_key = te_cmg_persian_opt_tajik_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_tajik ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_tajik
+			NOT = {
+				var:te_cm_sol_ok_persian_tajik ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_tajik_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -4117,12 +4720,35 @@ te_cmg_persian_opt_hazara = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_persian_hazara ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_hazara
+			has_variable = te_cm_held_persian_hazara
+			NOT = {
+				var:te_cm_ok_persian_hazara ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_hazara_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_hazara ?= 1
 			has_variable = te_cm_held_persian_hazara
 			NOT = {
 				var:te_cm_ok_persian_hazara ?= 1
 			}
 		}
 		localization_key = te_cmg_persian_opt_hazara_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_hazara ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_hazara
+			NOT = {
+				var:te_cm_sol_ok_persian_hazara ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_hazara_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -4306,12 +4932,35 @@ te_cmg_persian_opt_mazanderani = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_persian_mazanderani ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_mazanderani
+			has_variable = te_cm_held_persian_mazanderani
+			NOT = {
+				var:te_cm_ok_persian_mazanderani ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_mazanderani_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_mazanderani ?= 1
 			has_variable = te_cm_held_persian_mazanderani
 			NOT = {
 				var:te_cm_ok_persian_mazanderani ?= 1
 			}
 		}
 		localization_key = te_cmg_persian_opt_mazanderani_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_mazanderani ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_mazanderani
+			NOT = {
+				var:te_cm_sol_ok_persian_mazanderani ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_mazanderani_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -4486,12 +5135,35 @@ te_cmg_persian_opt_baluchi = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_persian_baluchi ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_baluchi
+			has_variable = te_cm_held_persian_baluchi
+			NOT = {
+				var:te_cm_ok_persian_baluchi ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_baluchi_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_baluchi ?= 1
 			has_variable = te_cm_held_persian_baluchi
 			NOT = {
 				var:te_cm_ok_persian_baluchi ?= 1
 			}
 		}
 		localization_key = te_cmg_persian_opt_baluchi_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_persian_baluchi ?= 1
+			global_var:te_cm_state_persian ?= 2
+			has_global_variable = te_cm_idle_baluchi
+			NOT = {
+				var:te_cm_sol_ok_persian_baluchi ?= 1
+			}
+		}
+		localization_key = te_cmg_persian_opt_baluchi_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -4675,12 +5347,35 @@ te_cmg_oghuz_turkic_opt_turkmen = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_oghuz_turkic_turkmen ?= 1
+			global_var:te_cm_state_oghuz_turkic ?= 2
+			has_global_variable = te_cm_idle_turkmen
+			has_variable = te_cm_held_oghuz_turkic_turkmen
+			NOT = {
+				var:te_cm_ok_oghuz_turkic_turkmen ?= 1
+			}
+		}
+		localization_key = te_cmg_oghuz_turkic_opt_turkmen_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_oghuz_turkic_turkmen ?= 1
 			has_variable = te_cm_held_oghuz_turkic_turkmen
 			NOT = {
 				var:te_cm_ok_oghuz_turkic_turkmen ?= 1
 			}
 		}
 		localization_key = te_cmg_oghuz_turkic_opt_turkmen_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_oghuz_turkic_turkmen ?= 1
+			global_var:te_cm_state_oghuz_turkic ?= 2
+			has_global_variable = te_cm_idle_turkmen
+			NOT = {
+				var:te_cm_sol_ok_oghuz_turkic_turkmen ?= 1
+			}
+		}
+		localization_key = te_cmg_oghuz_turkic_opt_turkmen_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -4876,12 +5571,35 @@ te_cmg_dravidian_opt_telegu = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_dravidian_telegu ?= 1
+			global_var:te_cm_state_dravidian ?= 2
+			has_global_variable = te_cm_idle_telegu
+			has_variable = te_cm_held_dravidian_telegu
+			NOT = {
+				var:te_cm_ok_dravidian_telegu ?= 1
+			}
+		}
+		localization_key = te_cmg_dravidian_opt_telegu_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_dravidian_telegu ?= 1
 			has_variable = te_cm_held_dravidian_telegu
 			NOT = {
 				var:te_cm_ok_dravidian_telegu ?= 1
 			}
 		}
 		localization_key = te_cmg_dravidian_opt_telegu_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_dravidian_telegu ?= 1
+			global_var:te_cm_state_dravidian ?= 2
+			has_global_variable = te_cm_idle_telegu
+			NOT = {
+				var:te_cm_sol_ok_dravidian_telegu ?= 1
+			}
+		}
+		localization_key = te_cmg_dravidian_opt_telegu_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -5072,12 +5790,35 @@ te_cmg_indonesian_opt_balinese = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_indonesian_balinese ?= 1
+			global_var:te_cm_state_indonesian ?= 2
+			has_global_variable = te_cm_idle_balinese
+			has_variable = te_cm_held_indonesian_balinese
+			NOT = {
+				var:te_cm_ok_indonesian_balinese ?= 1
+			}
+		}
+		localization_key = te_cmg_indonesian_opt_balinese_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indonesian_balinese ?= 1
 			has_variable = te_cm_held_indonesian_balinese
 			NOT = {
 				var:te_cm_ok_indonesian_balinese ?= 1
 			}
 		}
 		localization_key = te_cmg_indonesian_opt_balinese_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_indonesian_balinese ?= 1
+			global_var:te_cm_state_indonesian ?= 2
+			has_global_variable = te_cm_idle_balinese
+			NOT = {
+				var:te_cm_sol_ok_indonesian_balinese ?= 1
+			}
+		}
+		localization_key = te_cmg_indonesian_opt_balinese_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -5272,12 +6013,35 @@ te_cmg_latin_opt_romanian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_latin_romanian ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_romanian
+			has_variable = te_cm_held_latin_romanian
+			NOT = {
+				var:te_cm_ok_latin_romanian ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_romanian_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_romanian ?= 1
 			has_variable = te_cm_held_latin_romanian
 			NOT = {
 				var:te_cm_ok_latin_romanian ?= 1
 			}
 		}
 		localization_key = te_cmg_latin_opt_romanian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_romanian ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_romanian
+			NOT = {
+				var:te_cm_sol_ok_latin_romanian ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_romanian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -5472,12 +6236,35 @@ te_cmg_latin_opt_platinean = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_latin_platinean ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_platinean
+			has_variable = te_cm_held_latin_platinean
+			NOT = {
+				var:te_cm_ok_latin_platinean ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_platinean_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_platinean ?= 1
 			has_variable = te_cm_held_latin_platinean
 			NOT = {
 				var:te_cm_ok_latin_platinean ?= 1
 			}
 		}
 		localization_key = te_cmg_latin_opt_platinean_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_platinean ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_platinean
+			NOT = {
+				var:te_cm_sol_ok_latin_platinean ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_platinean_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -5672,12 +6459,35 @@ te_cmg_latin_opt_cm_platine = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_latin_cm_platine ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_cm_platine
+			has_variable = te_cm_held_latin_cm_platine
+			NOT = {
+				var:te_cm_ok_latin_cm_platine ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_cm_platine_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_cm_platine ?= 1
 			has_variable = te_cm_held_latin_cm_platine
 			NOT = {
 				var:te_cm_ok_latin_cm_platine ?= 1
 			}
 		}
 		localization_key = te_cmg_latin_opt_cm_platine_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_cm_platine ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_cm_platine
+			NOT = {
+				var:te_cm_sol_ok_latin_cm_platine ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_cm_platine_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -5872,12 +6682,35 @@ te_cmg_latin_opt_argentine = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_latin_argentine ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_argentine
+			has_variable = te_cm_held_latin_argentine
+			NOT = {
+				var:te_cm_ok_latin_argentine ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_argentine_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_argentine ?= 1
 			has_variable = te_cm_held_latin_argentine
 			NOT = {
 				var:te_cm_ok_latin_argentine ?= 1
 			}
 		}
 		localization_key = te_cmg_latin_opt_argentine_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_argentine ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_argentine
+			NOT = {
+				var:te_cm_sol_ok_latin_argentine ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_argentine_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -6072,12 +6905,35 @@ te_cmg_latin_opt_uruguayan = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_latin_uruguayan ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_uruguayan
+			has_variable = te_cm_held_latin_uruguayan
+			NOT = {
+				var:te_cm_ok_latin_uruguayan ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_uruguayan_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_uruguayan ?= 1
 			has_variable = te_cm_held_latin_uruguayan
 			NOT = {
 				var:te_cm_ok_latin_uruguayan ?= 1
 			}
 		}
 		localization_key = te_cmg_latin_opt_uruguayan_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_uruguayan ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_uruguayan
+			NOT = {
+				var:te_cm_sol_ok_latin_uruguayan ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_uruguayan_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -6272,12 +7128,35 @@ te_cmg_latin_opt_chilean = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_latin_chilean ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_chilean
+			has_variable = te_cm_held_latin_chilean
+			NOT = {
+				var:te_cm_ok_latin_chilean ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_chilean_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_chilean ?= 1
 			has_variable = te_cm_held_latin_chilean
 			NOT = {
 				var:te_cm_ok_latin_chilean ?= 1
 			}
 		}
 		localization_key = te_cmg_latin_opt_chilean_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_latin_chilean ?= 1
+			global_var:te_cm_state_latin ?= 2
+			has_global_variable = te_cm_idle_chilean
+			NOT = {
+				var:te_cm_sol_ok_latin_chilean ?= 1
+			}
+		}
+		localization_key = te_cmg_latin_opt_chilean_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -6472,12 +7351,35 @@ te_cmg_pan_slavic_opt_polish = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_slavic_polish ?= 1
+			global_var:te_cm_state_pan_slavic ?= 2
+			has_global_variable = te_cm_idle_polish
+			has_variable = te_cm_held_pan_slavic_polish
+			NOT = {
+				var:te_cm_ok_pan_slavic_polish ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_slavic_opt_polish_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_slavic_polish ?= 1
 			has_variable = te_cm_held_pan_slavic_polish
 			NOT = {
 				var:te_cm_ok_pan_slavic_polish ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_slavic_opt_polish_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_slavic_polish ?= 1
+			global_var:te_cm_state_pan_slavic ?= 2
+			has_global_variable = te_cm_idle_polish
+			NOT = {
+				var:te_cm_sol_ok_pan_slavic_polish ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_slavic_opt_polish_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -6659,12 +7561,35 @@ te_cmg_pan_slavic_opt_slovene = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_slavic_slovene ?= 1
+			global_var:te_cm_state_pan_slavic ?= 2
+			has_global_variable = te_cm_idle_slovene
+			has_variable = te_cm_held_pan_slavic_slovene
+			NOT = {
+				var:te_cm_ok_pan_slavic_slovene ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_slavic_opt_slovene_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_slavic_slovene ?= 1
 			has_variable = te_cm_held_pan_slavic_slovene
 			NOT = {
 				var:te_cm_ok_pan_slavic_slovene ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_slavic_opt_slovene_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_slavic_slovene ?= 1
+			global_var:te_cm_state_pan_slavic ?= 2
+			has_global_variable = te_cm_idle_slovene
+			NOT = {
+				var:te_cm_sol_ok_pan_slavic_slovene ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_slavic_opt_slovene_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -6855,12 +7780,35 @@ te_cmg_pan_slavic_opt_bulgarian = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_slavic_bulgarian ?= 1
+			global_var:te_cm_state_pan_slavic ?= 2
+			has_global_variable = te_cm_idle_bulgarian
+			has_variable = te_cm_held_pan_slavic_bulgarian
+			NOT = {
+				var:te_cm_ok_pan_slavic_bulgarian ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_slavic_opt_bulgarian_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_slavic_bulgarian ?= 1
 			has_variable = te_cm_held_pan_slavic_bulgarian
 			NOT = {
 				var:te_cm_ok_pan_slavic_bulgarian ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_slavic_opt_bulgarian_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_slavic_bulgarian ?= 1
+			global_var:te_cm_state_pan_slavic ?= 2
+			has_global_variable = te_cm_idle_bulgarian
+			NOT = {
+				var:te_cm_sol_ok_pan_slavic_bulgarian ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_slavic_opt_bulgarian_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -7051,12 +7999,35 @@ te_cmg_pan_turkic_opt_bashkir = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_turkic_bashkir ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_bashkir
+			has_variable = te_cm_held_pan_turkic_bashkir
+			NOT = {
+				var:te_cm_ok_pan_turkic_bashkir ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_bashkir_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_bashkir ?= 1
 			has_variable = te_cm_held_pan_turkic_bashkir
 			NOT = {
 				var:te_cm_ok_pan_turkic_bashkir ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_turkic_opt_bashkir_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_bashkir ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_bashkir
+			NOT = {
+				var:te_cm_sol_ok_pan_turkic_bashkir ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_bashkir_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -7246,12 +8217,35 @@ te_cmg_pan_turkic_opt_crimean_tatar = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_turkic_crimean_tatar ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_crimean_tatar
+			has_variable = te_cm_held_pan_turkic_crimean_tatar
+			NOT = {
+				var:te_cm_ok_pan_turkic_crimean_tatar ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_crimean_tatar_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_crimean_tatar ?= 1
 			has_variable = te_cm_held_pan_turkic_crimean_tatar
 			NOT = {
 				var:te_cm_ok_pan_turkic_crimean_tatar ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_turkic_opt_crimean_tatar_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_crimean_tatar ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_crimean_tatar
+			NOT = {
+				var:te_cm_sol_ok_pan_turkic_crimean_tatar ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_crimean_tatar_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -7441,12 +8435,35 @@ te_cmg_pan_turkic_opt_caucasian_turk = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_turkic_caucasian_turk ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_caucasian_turk
+			has_variable = te_cm_held_pan_turkic_caucasian_turk
+			NOT = {
+				var:te_cm_ok_pan_turkic_caucasian_turk ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_caucasian_turk_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_caucasian_turk ?= 1
 			has_variable = te_cm_held_pan_turkic_caucasian_turk
 			NOT = {
 				var:te_cm_ok_pan_turkic_caucasian_turk ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_turkic_opt_caucasian_turk_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_caucasian_turk ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_caucasian_turk
+			NOT = {
+				var:te_cm_sol_ok_pan_turkic_caucasian_turk ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_caucasian_turk_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -7645,12 +8662,35 @@ te_cmg_pan_turkic_opt_uighur = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_pan_turkic_uighur ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_uighur
+			has_variable = te_cm_held_pan_turkic_uighur
+			NOT = {
+				var:te_cm_ok_pan_turkic_uighur ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_uighur_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_uighur ?= 1
 			has_variable = te_cm_held_pan_turkic_uighur
 			NOT = {
 				var:te_cm_ok_pan_turkic_uighur ?= 1
 			}
 		}
 		localization_key = te_cmg_pan_turkic_opt_uighur_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_pan_turkic_uighur ?= 1
+			global_var:te_cm_state_pan_turkic ?= 2
+			has_global_variable = te_cm_idle_uighur
+			NOT = {
+				var:te_cm_sol_ok_pan_turkic_uighur ?= 1
+			}
+		}
+		localization_key = te_cmg_pan_turkic_opt_uighur_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -7849,12 +8889,46 @@ te_cmg_east_african_opt_yao = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_east_african_yao ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_yao
+			NOT = {
+				te_cmg_east_african_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_east_african_opt_yao_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_yao ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_yao
+			has_variable = te_cm_held_east_african_yao
+			NOT = {
+				var:te_cm_ok_east_african_yao ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_yao_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_yao ?= 1
 			has_variable = te_cm_held_east_african_yao
 			NOT = {
 				var:te_cm_ok_east_african_yao ?= 1
 			}
 		}
 		localization_key = te_cmg_east_african_opt_yao_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_yao ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_yao
+			NOT = {
+				var:te_cm_sol_ok_east_african_yao ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_yao_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -8060,12 +9134,46 @@ te_cmg_east_african_opt_makua = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_east_african_makua ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_makua
+			NOT = {
+				te_cmg_east_african_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_east_african_opt_makua_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_makua ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_makua
+			has_variable = te_cm_held_east_african_makua
+			NOT = {
+				var:te_cm_ok_east_african_makua ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_makua_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_makua ?= 1
 			has_variable = te_cm_held_east_african_makua
 			NOT = {
 				var:te_cm_ok_east_african_makua ?= 1
 			}
 		}
 		localization_key = te_cmg_east_african_opt_makua_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_makua ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_makua
+			NOT = {
+				var:te_cm_sol_ok_east_african_makua ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_makua_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -8271,12 +9379,46 @@ te_cmg_east_african_opt_lacustrine_bantu = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_east_african_lacustrine_bantu ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_lacustrine_bantu
+			NOT = {
+				te_cmg_east_african_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_east_african_opt_lacustrine_bantu_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_lacustrine_bantu ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_lacustrine_bantu
+			has_variable = te_cm_held_east_african_lacustrine_bantu
+			NOT = {
+				var:te_cm_ok_east_african_lacustrine_bantu ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_lacustrine_bantu_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_lacustrine_bantu ?= 1
 			has_variable = te_cm_held_east_african_lacustrine_bantu
 			NOT = {
 				var:te_cm_ok_east_african_lacustrine_bantu ?= 1
 			}
 		}
 		localization_key = te_cmg_east_african_opt_lacustrine_bantu_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_lacustrine_bantu ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_lacustrine_bantu
+			NOT = {
+				var:te_cm_sol_ok_east_african_lacustrine_bantu ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_lacustrine_bantu_joined_sol_idle
 	}
 	text = {
 		trigger = {
@@ -8482,12 +9624,46 @@ te_cmg_east_african_opt_kikuyu = {
 	text = {
 		trigger = {
 			global_var:te_cm_joined_east_african_kikuyu ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_kikuyu
+			NOT = {
+				te_cmg_east_african_gate_ok = yes
+			}
+		}
+		localization_key = te_cmg_east_african_opt_kikuyu_joined_paused_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_kikuyu ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_kikuyu
+			has_variable = te_cm_held_east_african_kikuyu
+			NOT = {
+				var:te_cm_ok_east_african_kikuyu ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_kikuyu_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_kikuyu ?= 1
 			has_variable = te_cm_held_east_african_kikuyu
 			NOT = {
 				var:te_cm_ok_east_african_kikuyu ?= 1
 			}
 		}
 		localization_key = te_cmg_east_african_opt_kikuyu_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_east_african_kikuyu ?= 1
+			global_var:te_cm_state_east_african ?= 2
+			has_global_variable = te_cm_idle_kikuyu
+			NOT = {
+				var:te_cm_sol_ok_east_african_kikuyu ?= 1
+			}
+		}
+		localization_key = te_cmg_east_african_opt_kikuyu_joined_sol_idle
 	}
 	text = {
 		trigger = {

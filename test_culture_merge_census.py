@@ -946,6 +946,8 @@ class TriggerShapeTest(unittest.TestCase):
                 if not _absorb_result(merge, culture):
                     expected.add("te_cmg_%s_%s_switched_in" % (merge.key, culture))
                     expected.add("te_cmg_%s_%s_drives" % (merge.key, culture))
+                    # The driver's gates, for the count of years a part converts nothing (owner, 2026-12-12).
+                    expected.add("te_cmg_%s_%s_converts" % (merge.key, culture))
         # Task 6: the two culture-scope triggers over every culture that can switch, one each.
         expected.update(("te_cmg_is_switched_part", "te_cmg_switched_part_kept"))
         # Dead primary cultures (2026-11-09): a hold per culture that can switch, and "never began" per new culture.

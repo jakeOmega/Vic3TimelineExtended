@@ -57,6 +57,23 @@ te_cm_sponsor_gone = {
 	}
 }
 
+# Any scope. $MERGE$, $CULTURE$ = a part joined into a complete merge, whose driver is alive (te_cm_release_part has
+# just let go of one whose driver is gone); $PART$ = <merge>_<culture>, so the generated trigger's name is one argument.
+# Does the driver pass its own gates for the part this year (te_cmg_<m>_<c>_converts: the merge's standing gate, the
+# hold, the standard-of-living gate, the part's own gate)? The driver is the country that brought the part in
+# (te_cm_by_<c>), else the starter. Each read sits behind its exists.
+te_cm_part_converts = {
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_$CULTURE$ }
+		exists = global_var:te_cm_by_$CULTURE$
+		global_var:te_cm_by_$CULTURE$ = { te_cmg_$PART$_converts = yes }
+	}
+	trigger_else = {
+		exists = global_var:te_cm_starter_$MERGE$
+		global_var:te_cm_starter_$MERGE$ = { te_cmg_$PART$_converts = yes }
+	}
+}
+
 # Country scope. $CULTURE$ = a culture that has just switched into a merge's result. Is this country tied to it: is it
 # one of the country's primary cultures, or does the country own a state that is one of its homelands? Such a human
 # country is told of the switch (the merge's tell in te_cmg_dominance_all, the notices in te_culture_merge_effects.txt). Read only for human

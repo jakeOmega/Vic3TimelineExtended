@@ -53,6 +53,10 @@ te_cm_gate_literacy = 0.60
 te_cm_years_tier2 = 30
 te_cm_years_tier3 = 50
 te_cm_wait_cap_years = 20
+# A part joined into a complete merge whose country converts none of it for this
+# many years in a row leaves the merge, so another country can bring it in
+# (owner, 2026-12-12: "a pretty long time but not forever").
+te_cm_idle_years = 20
 
 # A subject or bloc member converts at half the starter's rate.
 te_cm_sphere_rate_factor = 0.5

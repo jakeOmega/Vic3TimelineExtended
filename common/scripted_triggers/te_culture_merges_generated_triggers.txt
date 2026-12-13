@@ -396,6 +396,36 @@ te_cmg_german_east_german_drives = {
 	}
 }
 
+# Country scope. As the driver of north_german in the complete german merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_german_north_german_converts = {
+	var:te_cm_ok_german_north_german ?= 1
+}
+
+# Country scope. As the driver of south_german in the complete german merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_german_south_german_converts = {
+	var:te_cm_ok_german_south_german ?= 1
+}
+
+# Country scope. As the driver of alemannic in the complete german merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_german_alemannic_converts = {
+	var:te_cm_ok_german_alemannic ?= 1
+	var:te_cm_sol_ok_german_alemannic ?= 1
+}
+
+# Country scope. As the driver of east_german in the complete german merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_german_east_german_converts = {
+	var:te_cm_ok_german_east_german ?= 1
+	var:te_cm_sol_ok_german_east_german ?= 1
+}
+
 # Country scope. This country converts a culture in the complete german merge.
 te_cmg_german_drives_any = {
 	OR = {
@@ -896,6 +926,28 @@ te_cmg_italian_corsican_drives = {
 	trigger_else = {
 		te_cmg_italian_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of north_italian in the complete italian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_italian_north_italian_converts = {
+	var:te_cm_ok_italian_north_italian ?= 1
+}
+
+# Country scope. As the driver of south_italian in the complete italian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_italian_south_italian_converts = {
+	var:te_cm_ok_italian_south_italian ?= 1
+}
+
+# Country scope. As the driver of corsican in the complete italian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_italian_corsican_converts = {
+	var:te_cm_ok_italian_corsican ?= 1
+	var:te_cm_sol_ok_italian_corsican ?= 1
 }
 
 # Country scope. This country converts a culture in the complete italian merge.
@@ -1453,6 +1505,35 @@ te_cmg_scandinavian_icelandic_drives = {
 	}
 }
 
+# Country scope. As the driver of swedish in the complete scandinavian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_scandinavian_swedish_converts = {
+	var:te_cm_ok_scandinavian_swedish ?= 1
+}
+
+# Country scope. As the driver of danish in the complete scandinavian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_scandinavian_danish_converts = {
+	var:te_cm_ok_scandinavian_danish ?= 1
+}
+
+# Country scope. As the driver of norwegian in the complete scandinavian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_scandinavian_norwegian_converts = {
+	var:te_cm_ok_scandinavian_norwegian ?= 1
+}
+
+# Country scope. As the driver of icelandic in the complete scandinavian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_scandinavian_icelandic_converts = {
+	var:te_cm_ok_scandinavian_icelandic ?= 1
+	var:te_cm_sol_ok_scandinavian_icelandic ?= 1
+}
+
 # Country scope. This country converts a culture in the complete scandinavian merge.
 te_cmg_scandinavian_drives_any = {
 	OR = {
@@ -1993,6 +2074,27 @@ te_cmg_east_slavic_byelorussian_drives = {
 	trigger_else = {
 		te_cmg_east_slavic_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of russian in the complete east_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_slavic_russian_converts = {
+	var:te_cm_ok_east_slavic_russian ?= 1
+}
+
+# Country scope. As the driver of ukrainian in the complete east_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_slavic_ukrainian_converts = {
+	var:te_cm_ok_east_slavic_ukrainian ?= 1
+}
+
+# Country scope. As the driver of byelorussian in the complete east_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_slavic_byelorussian_converts = {
+	var:te_cm_ok_east_slavic_byelorussian ?= 1
 }
 
 # Country scope. This country converts a culture in the complete east_slavic merge.
@@ -2685,6 +2787,43 @@ te_cmg_yugoslav_bulgarian_drives = {
 	}
 }
 
+# Country scope. As the driver of serb in the complete yugoslav merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_yugoslav_serb_converts = {
+	var:te_cm_ok_yugoslav_serb ?= 1
+}
+
+# Country scope. As the driver of croat in the complete yugoslav merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_yugoslav_croat_converts = {
+	var:te_cm_ok_yugoslav_croat ?= 1
+}
+
+# Country scope. As the driver of bosniak in the complete yugoslav merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_yugoslav_bosniak_converts = {
+	var:te_cm_ok_yugoslav_bosniak ?= 1
+}
+
+# Country scope. As the driver of slovene in the complete yugoslav merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_yugoslav_slovene_converts = {
+	var:te_cm_ok_yugoslav_slovene ?= 1
+	var:te_cm_sol_ok_yugoslav_slovene ?= 1
+}
+
+# Country scope. As the driver of bulgarian in the complete yugoslav merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_yugoslav_bulgarian_converts = {
+	var:te_cm_ok_yugoslav_bulgarian ?= 1
+	var:te_cm_sol_ok_yugoslav_bulgarian ?= 1
+}
+
 # Country scope. This country converts a culture in the complete yugoslav merge.
 te_cmg_yugoslav_drives_any = {
 	OR = {
@@ -3214,6 +3353,28 @@ te_cmg_czechoslovak_sorb_drives = {
 	}
 }
 
+# Country scope. As the driver of czech in the complete czechoslovak merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_czechoslovak_czech_converts = {
+	var:te_cm_ok_czechoslovak_czech ?= 1
+}
+
+# Country scope. As the driver of slovak in the complete czechoslovak merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_czechoslovak_slovak_converts = {
+	var:te_cm_ok_czechoslovak_slovak ?= 1
+}
+
+# Country scope. As the driver of sorb in the complete czechoslovak merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_czechoslovak_sorb_converts = {
+	var:te_cm_ok_czechoslovak_sorb ?= 1
+	var:te_cm_sol_ok_czechoslovak_sorb ?= 1
+}
+
 # Country scope. This country converts a culture in the complete czechoslovak merge.
 te_cmg_czechoslovak_drives_any = {
 	OR = {
@@ -3590,6 +3751,13 @@ te_cmg_hungarian_szekely_drives = {
 	}
 }
 
+# Country scope. As the driver of szekely in the complete hungarian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_hungarian_szekely_converts = {
+	var:te_cm_ok_hungarian_szekely ?= 1
+}
+
 # Country scope. This country converts a culture in the complete hungarian merge.
 te_cmg_hungarian_drives_any = {
 	OR = {
@@ -3930,6 +4098,13 @@ te_cmg_dutch_flemish_drives = {
 	}
 }
 
+# Country scope. As the driver of flemish in the complete dutch merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_dutch_flemish_converts = {
+	var:te_cm_ok_dutch_flemish ?= 1
+}
+
 # Country scope. This country converts a culture in the complete dutch merge.
 te_cmg_dutch_drives_any = {
 	OR = {
@@ -4268,6 +4443,13 @@ te_cmg_finnish_karelian_drives = {
 	trigger_else = {
 		te_cmg_finnish_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of karelian in the complete finnish merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_finnish_karelian_converts = {
+	var:te_cm_ok_finnish_karelian ?= 1
 }
 
 # Country scope. This country converts a culture in the complete finnish merge.
@@ -4757,6 +4939,32 @@ te_cmg_french_catalan_drives = {
 	}
 }
 
+# Country scope. As the driver of occitan in the complete french merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_french_occitan_converts = {
+	te_cmg_french_gate_ok = yes
+	var:te_cm_ok_french_occitan ?= 1
+}
+
+# Country scope. As the driver of wallonian in the complete french merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_french_wallonian_converts = {
+	te_cmg_french_gate_ok = yes
+	var:te_cm_ok_french_wallonian ?= 1
+	var:te_cm_sol_ok_french_wallonian ?= 1
+}
+
+# Country scope. As the driver of catalan in the complete french merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_french_catalan_converts = {
+	te_cmg_french_gate_ok = yes
+	var:te_cm_ok_french_catalan ?= 1
+	var:te_cm_sol_ok_french_catalan ?= 1
+}
+
 # Country scope. This country converts a culture in the complete french merge.
 te_cmg_french_drives_any = {
 	OR = {
@@ -5136,6 +5344,13 @@ te_cmg_british_scottish_drives = {
 	trigger_else = {
 		te_cmg_british_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of scottish in the complete british merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_british_scottish_converts = {
+	var:te_cm_ok_british_scottish ?= 1
 }
 
 # Country scope. This country converts a culture in the complete british merge.
@@ -5651,6 +5866,32 @@ te_cmg_american_afro_american_drives = {
 	trigger_else = {
 		te_cmg_american_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of yankee in the complete american merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_american_yankee_converts = {
+	te_cmg_american_gate_ok = yes
+	var:te_cm_ok_american_yankee ?= 1
+}
+
+# Country scope. As the driver of dixie in the complete american merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_american_dixie_converts = {
+	te_cmg_american_gate_ok = yes
+	var:te_cm_ok_american_dixie ?= 1
+}
+
+# Country scope. As the driver of afro_american in the complete american merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_american_afro_american_converts = {
+	te_cmg_american_gate_ok = yes
+	var:te_cm_ok_american_afro_american ?= 1
+	var:te_cm_sol_ok_american_afro_american ?= 1
+	te_cm_gate_slavery_banned = yes
 }
 
 # Country scope. This country converts a culture in the complete american merge.
@@ -6551,6 +6792,75 @@ te_cmg_anglophone_afro_american_drives = {
 	}
 }
 
+# Country scope. As the driver of british in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_british_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_british ?= 1
+}
+
+# Country scope. As the driver of yankee in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_yankee_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_yankee ?= 1
+}
+
+# Country scope. As the driver of cm_american in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_cm_american_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_cm_american ?= 1
+}
+
+# Country scope. As the driver of anglo_canadian in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_anglo_canadian_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_anglo_canadian ?= 1
+	var:te_cm_sol_ok_anglophone_anglo_canadian ?= 1
+}
+
+# Country scope. As the driver of australian in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_australian_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_australian ?= 1
+	var:te_cm_sol_ok_anglophone_australian ?= 1
+}
+
+# Country scope. As the driver of scottish in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_scottish_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_scottish ?= 1
+	var:te_cm_sol_ok_anglophone_scottish ?= 1
+}
+
+# Country scope. As the driver of dixie in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_dixie_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_dixie ?= 1
+	var:te_cm_sol_ok_anglophone_dixie ?= 1
+}
+
+# Country scope. As the driver of afro_american in the complete anglophone merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_anglophone_afro_american_converts = {
+	te_cmg_anglophone_gate_ok = yes
+	var:te_cm_ok_anglophone_afro_american ?= 1
+	var:te_cm_sol_ok_anglophone_afro_american ?= 1
+}
+
 # Country scope. This country converts a culture in the complete anglophone merge.
 te_cmg_anglophone_drives_any = {
 	OR = {
@@ -7261,6 +7571,43 @@ te_cmg_brazilian_afro_brazilian_drives = {
 	}
 }
 
+# Country scope. As the driver of nordestino in the complete brazilian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_brazilian_nordestino_converts = {
+	var:te_cm_ok_brazilian_nordestino ?= 1
+}
+
+# Country scope. As the driver of paulista in the complete brazilian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_brazilian_paulista_converts = {
+	var:te_cm_ok_brazilian_paulista ?= 1
+}
+
+# Country scope. As the driver of amazonic in the complete brazilian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_brazilian_amazonic_converts = {
+	var:te_cm_ok_brazilian_amazonic ?= 1
+}
+
+# Country scope. As the driver of sulista in the complete brazilian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_brazilian_sulista_converts = {
+	var:te_cm_ok_brazilian_sulista ?= 1
+}
+
+# Country scope. As the driver of afro_brazilian in the complete brazilian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_brazilian_afro_brazilian_converts = {
+	var:te_cm_ok_brazilian_afro_brazilian ?= 1
+	var:te_cm_sol_ok_brazilian_afro_brazilian ?= 1
+	te_cm_gate_slavery_banned = yes
+}
+
 # Country scope. This country converts a culture in the complete brazilian merge.
 te_cmg_brazilian_drives_any = {
 	OR = {
@@ -7916,6 +8263,34 @@ te_cmg_platine_paraguayan_drives = {
 	}
 }
 
+# Country scope. As the driver of platinean in the complete platine merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_platine_platinean_converts = {
+	var:te_cm_ok_platine_platinean ?= 1
+}
+
+# Country scope. As the driver of argentine in the complete platine merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_platine_argentine_converts = {
+	var:te_cm_ok_platine_argentine ?= 1
+}
+
+# Country scope. As the driver of uruguayan in the complete platine merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_platine_uruguayan_converts = {
+	var:te_cm_ok_platine_uruguayan ?= 1
+}
+
+# Country scope. As the driver of paraguayan in the complete platine merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_platine_paraguayan_converts = {
+	var:te_cm_ok_platine_paraguayan ?= 1
+}
+
 # Country scope. This country converts a culture in the complete platine merge.
 te_cmg_platine_drives_any = {
 	OR = {
@@ -8515,6 +8890,34 @@ te_cmg_andean_bolivian_drives = {
 	}
 }
 
+# Country scope. As the driver of north_andean in the complete andean merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_andean_north_andean_converts = {
+	var:te_cm_ok_andean_north_andean ?= 1
+}
+
+# Country scope. As the driver of south_andean in the complete andean merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_andean_south_andean_converts = {
+	var:te_cm_ok_andean_south_andean ?= 1
+}
+
+# Country scope. As the driver of peruvian in the complete andean merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_andean_peruvian_converts = {
+	var:te_cm_ok_andean_peruvian ?= 1
+}
+
+# Country scope. As the driver of bolivian in the complete andean merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_andean_bolivian_converts = {
+	var:te_cm_ok_andean_bolivian ?= 1
+}
+
 # Country scope. This country converts a culture in the complete andean merge.
 te_cmg_andean_drives_any = {
 	OR = {
@@ -9044,6 +9447,27 @@ te_cmg_gran_colombian_ecuadorian_drives = {
 	}
 }
 
+# Country scope. As the driver of colombian in the complete gran_colombian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_gran_colombian_colombian_converts = {
+	var:te_cm_ok_gran_colombian_colombian ?= 1
+}
+
+# Country scope. As the driver of venezuelan in the complete gran_colombian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_gran_colombian_venezuelan_converts = {
+	var:te_cm_ok_gran_colombian_venezuelan ?= 1
+}
+
+# Country scope. As the driver of ecuadorian in the complete gran_colombian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_gran_colombian_ecuadorian_converts = {
+	var:te_cm_ok_gran_colombian_ecuadorian ?= 1
+}
+
 # Country scope. This country converts a culture in the complete gran_colombian merge.
 te_cmg_gran_colombian_drives_any = {
 	OR = {
@@ -9570,6 +9994,30 @@ te_cmg_chinese_hakka_drives = {
 	}
 }
 
+# Country scope. As the driver of yue in the complete chinese merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_chinese_yue_converts = {
+	te_cmg_chinese_gate_ok = yes
+	var:te_cm_ok_chinese_yue ?= 1
+}
+
+# Country scope. As the driver of min in the complete chinese merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_chinese_min_converts = {
+	te_cmg_chinese_gate_ok = yes
+	var:te_cm_ok_chinese_min ?= 1
+}
+
+# Country scope. As the driver of hakka in the complete chinese merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_chinese_hakka_converts = {
+	te_cmg_chinese_gate_ok = yes
+	var:te_cm_ok_chinese_hakka ?= 1
+}
+
 # Country scope. This country converts a culture in the complete chinese merge.
 te_cmg_chinese_drives_any = {
 	OR = {
@@ -9967,6 +10415,13 @@ te_cmg_japanese_ryukyuan_drives = {
 	trigger_else = {
 		te_cmg_japanese_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of ryukyuan in the complete japanese merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_japanese_ryukyuan_converts = {
+	var:te_cm_ok_japanese_ryukyuan ?= 1
 }
 
 # Country scope. This country converts a culture in the complete japanese merge.
@@ -10764,6 +11219,73 @@ te_cmg_arab_bidan_drives = {
 	}
 }
 
+# Country scope. As the driver of maghrebi in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_maghrebi_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_maghrebi ?= 1
+}
+
+# Country scope. As the driver of misri in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_misri_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_misri ?= 1
+}
+
+# Country scope. As the driver of mashriqi in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_mashriqi_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_mashriqi ?= 1
+}
+
+# Country scope. As the driver of bedouin in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_bedouin_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_bedouin ?= 1
+}
+
+# Country scope. As the driver of yemenite in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_yemenite_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_yemenite ?= 1
+}
+
+# Country scope. As the driver of sudanese in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_sudanese_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_sudanese ?= 1
+	var:te_cm_sol_ok_arab_sudanese ?= 1
+}
+
+# Country scope. As the driver of haratin in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_haratin_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_haratin ?= 1
+	var:te_cm_sol_ok_arab_haratin ?= 1
+}
+
+# Country scope. As the driver of bidan in the complete arab merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_arab_bidan_converts = {
+	te_cmg_arab_gate_ok = yes
+	var:te_cm_ok_arab_bidan ?= 1
+	var:te_cm_sol_ok_arab_bidan ?= 1
+}
+
 # Country scope. This country converts a culture in the complete arab merge.
 te_cmg_arab_drives_any = {
 	OR = {
@@ -11477,6 +11999,45 @@ te_cmg_persian_baluchi_drives = {
 	}
 }
 
+# Country scope. As the driver of luri in the complete persian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_persian_luri_converts = {
+	var:te_cm_ok_persian_luri ?= 1
+}
+
+# Country scope. As the driver of tajik in the complete persian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_persian_tajik_converts = {
+	var:te_cm_ok_persian_tajik ?= 1
+	var:te_cm_sol_ok_persian_tajik ?= 1
+}
+
+# Country scope. As the driver of hazara in the complete persian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_persian_hazara_converts = {
+	var:te_cm_ok_persian_hazara ?= 1
+	var:te_cm_sol_ok_persian_hazara ?= 1
+}
+
+# Country scope. As the driver of mazanderani in the complete persian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_persian_mazanderani_converts = {
+	var:te_cm_ok_persian_mazanderani ?= 1
+	var:te_cm_sol_ok_persian_mazanderani ?= 1
+}
+
+# Country scope. As the driver of baluchi in the complete persian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_persian_baluchi_converts = {
+	var:te_cm_ok_persian_baluchi ?= 1
+	var:te_cm_sol_ok_persian_baluchi ?= 1
+}
+
 # Country scope. This country converts a culture in the complete persian merge.
 te_cmg_persian_drives_any = {
 	OR = {
@@ -11964,6 +12525,28 @@ te_cmg_oghuz_turkic_turkmen_drives = {
 	trigger_else = {
 		te_cmg_oghuz_turkic_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of turkish in the complete oghuz_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_oghuz_turkic_turkish_converts = {
+	var:te_cm_ok_oghuz_turkic_turkish ?= 1
+}
+
+# Country scope. As the driver of azerbaijani in the complete oghuz_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_oghuz_turkic_azerbaijani_converts = {
+	var:te_cm_ok_oghuz_turkic_azerbaijani ?= 1
+}
+
+# Country scope. As the driver of turkmen in the complete oghuz_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_oghuz_turkic_turkmen_converts = {
+	var:te_cm_ok_oghuz_turkic_turkmen ?= 1
+	var:te_cm_sol_ok_oghuz_turkic_turkmen ?= 1
 }
 
 # Country scope. This country converts a culture in the complete oghuz_turkic merge.
@@ -12534,6 +13117,34 @@ te_cmg_hindustani_bageli_drives = {
 	trigger_else = {
 		te_cmg_hindustani_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of avadhi in the complete hindustani merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_hindustani_avadhi_converts = {
+	var:te_cm_ok_hindustani_avadhi ?= 1
+}
+
+# Country scope. As the driver of bundeli in the complete hindustani merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_hindustani_bundeli_converts = {
+	var:te_cm_ok_hindustani_bundeli ?= 1
+}
+
+# Country scope. As the driver of chhattisgarhi in the complete hindustani merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_hindustani_chhattisgarhi_converts = {
+	var:te_cm_ok_hindustani_chhattisgarhi ?= 1
+}
+
+# Country scope. As the driver of bageli in the complete hindustani merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_hindustani_bageli_converts = {
+	var:te_cm_ok_hindustani_bageli ?= 1
 }
 
 # Country scope. This country converts a culture in the complete hindustani merge.
@@ -13129,6 +13740,35 @@ te_cmg_dravidian_telegu_drives = {
 	trigger_else = {
 		te_cmg_dravidian_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of tamil in the complete dravidian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_dravidian_tamil_converts = {
+	var:te_cm_ok_dravidian_tamil ?= 1
+}
+
+# Country scope. As the driver of kannada in the complete dravidian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_dravidian_kannada_converts = {
+	var:te_cm_ok_dravidian_kannada ?= 1
+}
+
+# Country scope. As the driver of malayalam in the complete dravidian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_dravidian_malayalam_converts = {
+	var:te_cm_ok_dravidian_malayalam ?= 1
+}
+
+# Country scope. As the driver of telegu in the complete dravidian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_dravidian_telegu_converts = {
+	var:te_cm_ok_dravidian_telegu ?= 1
+	var:te_cm_sol_ok_dravidian_telegu ?= 1
 }
 
 # Country scope. This country converts a culture in the complete dravidian merge.
@@ -13785,6 +14425,42 @@ te_cmg_indonesian_balinese_drives = {
 	}
 }
 
+# Country scope. As the driver of javan in the complete indonesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indonesian_javan_converts = {
+	var:te_cm_ok_indonesian_javan ?= 1
+}
+
+# Country scope. As the driver of malay in the complete indonesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indonesian_malay_converts = {
+	var:te_cm_ok_indonesian_malay ?= 1
+}
+
+# Country scope. As the driver of sumatran in the complete indonesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indonesian_sumatran_converts = {
+	var:te_cm_ok_indonesian_sumatran ?= 1
+}
+
+# Country scope. As the driver of bornean in the complete indonesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indonesian_bornean_converts = {
+	var:te_cm_ok_indonesian_bornean ?= 1
+}
+
+# Country scope. As the driver of balinese in the complete indonesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_indonesian_balinese_converts = {
+	var:te_cm_ok_indonesian_balinese ?= 1
+	var:te_cm_sol_ok_indonesian_balinese ?= 1
+}
+
 # Country scope. This country converts a culture in the complete indonesian merge.
 te_cmg_indonesian_drives_any = {
 	OR = {
@@ -14351,6 +15027,27 @@ te_cmg_filipino_ilocano_drives = {
 	}
 }
 
+# Country scope. As the driver of visayan in the complete filipino merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_filipino_visayan_converts = {
+	var:te_cm_ok_filipino_visayan ?= 1
+}
+
+# Country scope. As the driver of tagalog in the complete filipino merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_filipino_tagalog_converts = {
+	var:te_cm_ok_filipino_tagalog ?= 1
+}
+
+# Country scope. As the driver of ilocano in the complete filipino merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_filipino_ilocano_converts = {
+	var:te_cm_ok_filipino_ilocano ?= 1
+}
+
 # Country scope. This country converts a culture in the complete filipino merge.
 te_cmg_filipino_drives_any = {
 	OR = {
@@ -14848,6 +15545,27 @@ te_cmg_nguni_xhosa_drives = {
 	trigger_else = {
 		te_cmg_nguni_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of nguni in the complete nguni merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_nguni_nguni_converts = {
+	var:te_cm_ok_nguni_nguni ?= 1
+}
+
+# Country scope. As the driver of zulu in the complete nguni merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_nguni_zulu_converts = {
+	var:te_cm_ok_nguni_zulu ?= 1
+}
+
+# Country scope. As the driver of xhosa in the complete nguni merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_nguni_xhosa_converts = {
+	var:te_cm_ok_nguni_xhosa ?= 1
 }
 
 # Country scope. This country converts a culture in the complete nguni merge.
@@ -15889,6 +16607,82 @@ te_cmg_latin_chilean_drives = {
 	}
 }
 
+# Country scope. As the driver of french in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_french_converts = {
+	var:te_cm_ok_latin_french ?= 1
+}
+
+# Country scope. As the driver of cm_italian in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_cm_italian_converts = {
+	var:te_cm_ok_latin_cm_italian ?= 1
+}
+
+# Country scope. As the driver of spanish in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_spanish_converts = {
+	var:te_cm_ok_latin_spanish ?= 1
+}
+
+# Country scope. As the driver of portuguese in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_portuguese_converts = {
+	var:te_cm_ok_latin_portuguese ?= 1
+}
+
+# Country scope. As the driver of romanian in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_romanian_converts = {
+	var:te_cm_ok_latin_romanian ?= 1
+	var:te_cm_sol_ok_latin_romanian ?= 1
+}
+
+# Country scope. As the driver of platinean in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_platinean_converts = {
+	var:te_cm_ok_latin_platinean ?= 1
+	var:te_cm_sol_ok_latin_platinean ?= 1
+}
+
+# Country scope. As the driver of cm_platine in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_cm_platine_converts = {
+	var:te_cm_ok_latin_cm_platine ?= 1
+	var:te_cm_sol_ok_latin_cm_platine ?= 1
+}
+
+# Country scope. As the driver of argentine in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_argentine_converts = {
+	var:te_cm_ok_latin_argentine ?= 1
+	var:te_cm_sol_ok_latin_argentine ?= 1
+}
+
+# Country scope. As the driver of uruguayan in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_uruguayan_converts = {
+	var:te_cm_ok_latin_uruguayan ?= 1
+	var:te_cm_sol_ok_latin_uruguayan ?= 1
+}
+
+# Country scope. As the driver of chilean in the complete latin merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_latin_chilean_converts = {
+	var:te_cm_ok_latin_chilean ?= 1
+	var:te_cm_sol_ok_latin_chilean ?= 1
+}
+
 # Country scope. This country converts a culture in the complete latin merge.
 te_cmg_latin_drives_any = {
 	OR = {
@@ -16724,6 +17518,51 @@ te_cmg_pan_slavic_bulgarian_drives = {
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of cm_east_slavic in the complete pan_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_slavic_cm_east_slavic_converts = {
+	var:te_cm_ok_pan_slavic_cm_east_slavic ?= 1
+}
+
+# Country scope. As the driver of cm_czechoslovak in the complete pan_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_slavic_cm_czechoslovak_converts = {
+	var:te_cm_ok_pan_slavic_cm_czechoslovak ?= 1
+}
+
+# Country scope. As the driver of cm_yugoslav in the complete pan_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_slavic_cm_yugoslav_converts = {
+	var:te_cm_ok_pan_slavic_cm_yugoslav ?= 1
+}
+
+# Country scope. As the driver of polish in the complete pan_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_slavic_polish_converts = {
+	var:te_cm_ok_pan_slavic_polish ?= 1
+	var:te_cm_sol_ok_pan_slavic_polish ?= 1
+}
+
+# Country scope. As the driver of slovene in the complete pan_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_slavic_slovene_converts = {
+	var:te_cm_ok_pan_slavic_slovene ?= 1
+	var:te_cm_sol_ok_pan_slavic_slovene ?= 1
+}
+
+# Country scope. As the driver of bulgarian in the complete pan_slavic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_slavic_bulgarian_converts = {
+	var:te_cm_ok_pan_slavic_bulgarian ?= 1
+	var:te_cm_sol_ok_pan_slavic_bulgarian ?= 1
 }
 
 # Country scope. This country converts a culture in the complete pan_slavic merge.
@@ -17698,6 +18537,73 @@ te_cmg_pan_turkic_uighur_drives = {
 	}
 }
 
+# Country scope. As the driver of cm_oghuz_turkic in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_cm_oghuz_turkic_converts = {
+	var:te_cm_ok_pan_turkic_cm_oghuz_turkic ?= 1
+}
+
+# Country scope. As the driver of uzbek in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_uzbek_converts = {
+	var:te_cm_ok_pan_turkic_uzbek ?= 1
+}
+
+# Country scope. As the driver of kazak in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_kazak_converts = {
+	var:te_cm_ok_pan_turkic_kazak ?= 1
+}
+
+# Country scope. As the driver of tatar in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_tatar_converts = {
+	var:te_cm_ok_pan_turkic_tatar ?= 1
+}
+
+# Country scope. As the driver of kirgiz in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_kirgiz_converts = {
+	var:te_cm_ok_pan_turkic_kirgiz ?= 1
+}
+
+# Country scope. As the driver of bashkir in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_bashkir_converts = {
+	var:te_cm_ok_pan_turkic_bashkir ?= 1
+	var:te_cm_sol_ok_pan_turkic_bashkir ?= 1
+}
+
+# Country scope. As the driver of crimean_tatar in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_crimean_tatar_converts = {
+	var:te_cm_ok_pan_turkic_crimean_tatar ?= 1
+	var:te_cm_sol_ok_pan_turkic_crimean_tatar ?= 1
+}
+
+# Country scope. As the driver of caucasian_turk in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_caucasian_turk_converts = {
+	var:te_cm_ok_pan_turkic_caucasian_turk ?= 1
+	var:te_cm_sol_ok_pan_turkic_caucasian_turk ?= 1
+}
+
+# Country scope. As the driver of uighur in the complete pan_turkic merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_turkic_uighur_converts = {
+	var:te_cm_ok_pan_turkic_uighur ?= 1
+	var:te_cm_sol_ok_pan_turkic_uighur ?= 1
+}
+
 # Country scope. This country converts a culture in the complete pan_turkic merge.
 te_cmg_pan_turkic_drives_any = {
 	OR = {
@@ -18260,6 +19166,20 @@ te_cmg_pan_malay_filipino_drives = {
 	trigger_else = {
 		te_cmg_pan_malay_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of cm_indonesian in the complete pan_malay merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_malay_cm_indonesian_converts = {
+	var:te_cm_ok_pan_malay_cm_indonesian ?= 1
+}
+
+# Country scope. As the driver of filipino in the complete pan_malay merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_pan_malay_filipino_converts = {
+	var:te_cm_ok_pan_malay_filipino ?= 1
 }
 
 # Country scope. This country converts a culture in the complete pan_malay merge.
@@ -19052,6 +19972,66 @@ te_cmg_east_african_kikuyu_drives = {
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
 	}
+}
+
+# Country scope. As the driver of swahili in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_swahili_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_swahili ?= 1
+}
+
+# Country scope. As the driver of nyamwezi in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_nyamwezi_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_nyamwezi ?= 1
+}
+
+# Country scope. As the driver of sukuma in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_sukuma_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_sukuma ?= 1
+}
+
+# Country scope. As the driver of yao in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_yao_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_yao ?= 1
+	var:te_cm_sol_ok_east_african_yao ?= 1
+}
+
+# Country scope. As the driver of makua in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_makua_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_makua ?= 1
+	var:te_cm_sol_ok_east_african_makua ?= 1
+}
+
+# Country scope. As the driver of lacustrine_bantu in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_lacustrine_bantu_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_lacustrine_bantu ?= 1
+	var:te_cm_sol_ok_east_african_lacustrine_bantu ?= 1
+}
+
+# Country scope. As the driver of kikuyu in the complete east_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_east_african_kikuyu_converts = {
+	te_cmg_east_african_gate_ok = yes
+	var:te_cm_ok_east_african_kikuyu ?= 1
+	var:te_cm_sol_ok_east_african_kikuyu ?= 1
 }
 
 # Country scope. This country converts a culture in the complete east_african merge.

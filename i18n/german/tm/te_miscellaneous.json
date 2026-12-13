@@ -30203,6 +30203,10 @@
   "en": "The core cultures' standards of living have not been compared yet. The next yearly census will compare them.",
   "de": "Der Lebensstandard der Kernkulturen wurde noch nicht verglichen. Die nächste jährliche Volkszählung holt das nach."
  },
+ "te_cm_status_stalled": {
+  "en": "The merge is stalled: no constituent culture converts until every core culture is held and accepted in its homeland again and the core cultures' standards of living are close enough.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, bis jede Kernkultur in ihrem Heimatland wieder gehalten und akzeptiert wird und der Lebensstandard der Kernkulturen nah genug beieinanderliegt."
+ },
  "te_cm_status_unmeasured": {
   "en": "The yearly census has not measured the constituent cultures yet. The first figures arrive with the next one.",
   "de": "Die jährliche Volkszählung hat die Teilkulturen noch nicht erfasst. Die ersten Zahlen liegen mit der nächsten vor."

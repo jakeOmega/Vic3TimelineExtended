@@ -610,7 +610,9 @@ pace.
 If a core culture's hold falls below 50%, or the core cultures' standards of living
 drift more than 4 apart, the whole merge stalls until the hold is back at 60%
 and the gap under 3; so it does while a condition of its own that must keep
-holding fails. An optional culture also stalls on its own conditions, among
+holding fails. The entry's status line then says the merge is stalled and why:
+the culture out of reach, or the best- and worst-off core cultures, their
+standards of living and the gap. An optional culture also stalls on its own conditions, among
 them a standard of living more than 4 below the best-off core culture's. A
 country of your sphere whose acceptance of a culture falls below 75 (85 for a
 tier 1b culture) stops converting that culture until it is back at 80 (90), and
@@ -667,7 +669,9 @@ If the country is annexed, the merge goes idle with its progress kept, and any
 country that qualifies can start it again from where it stood. In a complete
 merge, if the country converting a culture is annexed, the merge lets go of that
 culture, keeping the pops converted so far. Another merge can then take it, or
-any country that qualifies can bring it in again.
+any country that qualifies can bring it in again. The merge also lets go of a
+culture once the country converting it has converted none of it for 20 years in
+a row, for example after losing its homeland.
 
 ### Merges and base-game content
 
