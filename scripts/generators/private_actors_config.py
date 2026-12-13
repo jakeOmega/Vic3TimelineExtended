@@ -2519,14 +2519,15 @@ class NameLoc:
     scope: str = "container"  # the custom loc's type: a script container's variable, or a country's
 
 
-# The law pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same mechanism as vanilla
-# law enactment promises (a journal entry)"). Vanilla gives each promise an entry of its own and keeps two types of
-# it so two can run at once (je_government_petition_negotiation_version and _b); a country holds one entry of a type at
-# a time, so the mod keeps this many, je_te_pa_pledge_<N>, each tracking one law pledge (a firm's or an
-# organization's). A pledge past the last slot waits for one to free; the firm's or the organization's page shows it
-# meanwhile. The country's wait of five years between petitions for a law (te_pa_pt_law_gap_years) keeps more than two
-# rare. test_private_actors_pledge_je.py holds the entries, the buttons and the generated keys to this figure.
-PLEDGE_JE_SLOTS = 3
+# The pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same mechanism as vanilla
+# law enactment promises (a journal entry)"; 2026-12-13, every pledge: a law, investment rights, a protected
+# concession). Vanilla gives each promise an entry of its own and keeps two types of it so two can run at once
+# (je_government_petition_negotiation_version and _b); a country holds one entry of a type at a time, so the mod keeps
+# this many, je_te_pa_pledge_<N>, each tracking one pledge (a firm's or an organization's law, a firm's investment
+# rights or protection). A pledge past the last slot waits for one to free; the firm's or the organization's page shows
+# it meanwhile. A government answers at most one petition a year, so six covers what can run (the 2026-12-13 pledges
+# design § 9). test_private_actors_pledge_je.py holds the entries, the buttons and the generated keys to this figure.
+PLEDGE_JE_SLOTS = 6
 
 
 # A good's or a law's name from the index a firm's readings carry (te_pa_g_*_good, te_pa_g_law_*_law), read

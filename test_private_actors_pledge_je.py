@@ -61,6 +61,17 @@ def value(path: str, name: str) -> float:
     return float(m.group(1))
 
 
+def sub(body: str, start: str) -> str:
+    """The braced block that opens at the first `start` in body (start ends with '{')."""
+    i = body.index(start) + len(start) - 1
+    depth = 0
+    for j in range(i, len(body)):
+        depth += {"{": 1, "}": -1}.get(body[j], 0)
+        if depth == 0:
+            return body[i + 1:j]
+    raise AssertionError(start)
+
+
 def strip_comments(src: str) -> str:
     return "\n".join(line.split("#", 1)[0] for line in src.splitlines())
 
@@ -113,29 +124,54 @@ class RuleTest(unittest.TestCase):
 
 
 class EntryTest(unittest.TestCase):
-    def test_one_entry_and_button_a_slot_identical_but_for_the_number(self):
+    def test_six_slots(self):
+        # the 2026-12-13 pledges design § 9: every pledge (law, rights, protection) takes a slot; a government answers
+        # at most one petition a year, so six covers what can run
+        self.assertEqual(cfg.PLEDGE_JE_SLOTS, 6)
+
+    def test_one_entry_and_two_buttons_a_slot_identical_but_for_the_number(self):
         je, buttons = strip_comments(text(JE)), strip_comments(text(BUTTONS))
         self.assertEqual(re.findall(r"^(je_te_pa_pledge_\d+) = \{", je, re.M),
                          [f"je_te_pa_pledge_{n}" for n in SLOTS])
-        self.assertEqual(re.findall(r"^(te_pa_pje_extend_\d+) = \{", buttons, re.M),
-                         [f"te_pa_pje_extend_{n}" for n in SLOTS])
+        self.assertEqual(re.findall(r"^(te_pa_pje_(?:extend|demand)_\d+) = \{", buttons, re.M),
+                         [f"te_pa_pje_{b}_{n}" for n in SLOTS for b in ("extend", "demand")])
         first = block(je, "je_te_pa_pledge_1")
-        first_btn = block(buttons, "te_pa_pje_extend_1")
         for n in SLOTS:
             self.assertEqual(re.sub(rf"(_|N = ){n}(?![0-9])", r"\g<1>1", block(je, f"je_te_pa_pledge_{n}")), first, n)
-            self.assertEqual(re.sub(rf"(_|N = ){n}(?![0-9])", r"\g<1>1", block(buttons, f"te_pa_pje_extend_{n}")),
-                             first_btn, n)
+            for b in ("extend", "demand"):
+                self.assertEqual(re.sub(rf"(_|N = ){n}(?![0-9])", r"\g<1>1", block(buttons, f"te_pa_pje_{b}_{n}")),
+                                 block(buttons, f"te_pa_pje_{b}_1"), (b, n))
+        self.assertIn("scripted_button = te_pa_pje_extend_1", first)
+        self.assertIn("scripted_button = te_pa_pje_demand_1", first)
 
-    def test_add_only_with_three_outcomes(self):
+    def test_add_only_with_four_outcomes(self):
         body = block(strip_comments(text(JE)), "je_te_pa_pledge_1")
         self.assertNotIn("is_shown_when_inactive", body)
         self.assertNotIn("possible", body)
-        self.assertEqual(body.count("outcome = {"), 3)
-        self.assertIn("var:te_pa_pje_end_1 ?= 1", body)
-        self.assertIn("var:te_pa_pje_end_1 ?= 2", body)
+        self.assertEqual(body.count("outcome = {"), 4)
+        for how in (1, 2, 3):
+            self.assertIn(f"var:te_pa_pje_end_1 ?= {how}", body)
         self.assertIn("te_pa_pje_lost = { N = 1 }", body)
         self.assertIn("flags = { hidden invalid_outcome }", body)
-        self.assertEqual(body.count("te_pa_pje_close = { N = 1 }"), 3)
+        self.assertEqual(body.count("te_pa_pje_close = { N = 1 }"), 4)
+        self.assertIn("conclusion_desc = je_te_pa_pledge_honored_conclusion_desc", body)
+        # vanilla's grey (common/named_colors/00_journal_entry_colors.txt); an unnamed colour is dropped without a word
+        self.assertRegex(body, r'color = "white_outcome"\s*conclusion_desc = je_te_pa_pledge_honored_conclusion_desc')
+
+    def test_the_text_by_kind_and_phase(self):
+        body = block(strip_comments(text(JE)), "je_te_pa_pledge_1")
+        for key, cond in (("rights", "var:te_pa_pje_kind_1 ?= 3"), ("protect_wait", "var:te_pa_pje_phase_1 ?= 3"),
+                          ("protect_avenge", "var:te_pa_pje_phase_1 ?= 2"), ("protect", "var:te_pa_pje_kind_1 ?= 4")):
+            m = re.search(rf"desc = je_te_pa_pledge_1_{key}\s*trigger = \{{([^}}]*)\}}", body)
+            self.assertIsNotNone(m, key)
+            self.assertIn(cond, m.group(1), key)
+        loc = text(ROOT / "localization/english/te_journal_entries_l_english.yml")
+        for n in SLOTS:
+            for key in ("", "_firm", "_firm_begun", "_org", "_org_begun", "_rights", "_protect", "_protect_avenge",
+                        "_protect_wait", "_reason"):
+                self.assertRegex(loc, rf"(?m)^ je_te_pa_pledge_{n}{key}:0 \"", (n, key))
+            self.assertIn(f"GetCustom('te_pa_pje_kind_name_{n}')", re.search(
+                rf"(?m)^ je_te_pa_pledge_{n}:0 \"(.*)\"$", loc).group(1))
 
     def test_the_effects_cover_every_slot(self):
         src = text(EFFECTS)
@@ -144,6 +180,73 @@ class EntryTest(unittest.TestCase):
             for n in SLOTS:
                 self.assertRegex(body, rf"\b{n}\b", (name, n))
         self.assertIn("add_journal_entry = { type = je_te_pa_pledge_$N$ }", block(src, "te_pa_pje_open"))
+
+    def test_every_kind_is_taken(self):
+        month = block(text(EFFECTS), "te_pa_pje_month")
+        self.assertRegex(month, r"limit = \{\s*has_variable = te_pa_rp_state\s*owner = root\s*\}\s*"
+                                r"te_pa_pje_take = \{ KIND = 3 \}")
+        self.assertRegex(month, r"limit = \{\s*has_variable = te_pa_gp_until\s*owner = root\s*\}\s*"
+                                r"te_pa_pje_take = \{ KIND = 4 \}")
+        refresh = block(text(EFFECTS), "te_pa_pje_refresh")
+        for want in ("te_pa_pje_st_now", "te_pa_pje_ctry_now", "te_pa_pje_phase_now", "te_pa_pje_cause_now"):
+            self.assertIn(want, refresh)
+        copy = block(text(EFFECTS), "te_pa_pje_copy_abroad")
+        for want in ("te_pa_pje_st_$N$", "te_pa_pje_ctry_$N$", "te_pa_pje_phase_$N$", "te_pa_pje_cause_$N$"):
+            self.assertIn(f"name = {want}", copy)
+        clear = block(text(EFFECTS), "te_pa_pje_clear")
+        for var in ("te_pa_pje_st_$N$", "te_pa_pje_ctry_$N$", "te_pa_pje_phase_$N$", "te_pa_pje_cause_$N$"):
+            self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
+        lost = block(text(ROOT / "common/scripted_triggers/te_pa_pledge_je_triggers.txt"), "te_pa_pje_lost")
+        self.assertIn("NOT = { var:te_pa_pje_$N$ ?= { has_variable = te_pa_rp_state } }", lost)
+        self.assertIn("NOT = { var:te_pa_pje_$N$ ?= { has_variable = te_pa_gp_until } }", lost)
+        # an end the pledge's month marked is the entry's to show, not lost
+        self.assertIn("NOT = { has_variable = te_pa_pje_end_$N$ }", lost)
+
+    def test_the_demand_button(self):
+        btn = block(strip_comments(text(BUTTONS)), "te_pa_pje_demand_1")
+        self.assertIn("var:te_pa_pje_kind_1 ?= 4", sub(btn, "visible = {"))
+        self.assertIn("te_pa_pje_can_demand = { N = 1 }", sub(btn, "possible = {"))
+        self.assertIn("te_pa_pje_demand = { N = 1 }", sub(btn, "effect = {"))
+        # A button's possible has no saved scopes, and one saved in the trigger is not known to reach its tooltip's
+        # pass (scripting_best_practices.md § "A Temporary Scope Saved Inside hidden_trigger Is Gone When the Engine
+        # Builds the Trigger's Tooltip": don't build a new gate on it). So each clause reaches the other country by a
+        # link from the slot, and restates te_pa_gp_can_press's tests, which the effect's te_pa_gp_press reads again.
+        can = block(text(ROOT / "common/scripted_triggers/te_pa_pledge_je_triggers.txt"), "te_pa_pje_can_demand")
+        self.assertNotIn("save_temporary_scope_as", can)
+        self.assertNotIn("scope:", can)
+        gate = block(text(ROOT / "common/scripted_triggers/te_pa_protect_triggers.txt"), "te_pa_gp_can_press")
+        for test in ("is_country_alive = yes", "has_war_with", "has_variable = te_pa_gp_pressed",
+                     "is_diplomatic_play_committed_participant = no"):
+            self.assertIn(test, gate, test)
+            self.assertIn(test, can, test)
+        self.assertEqual(can.count("is_diplomatic_play_committed_participant = no"), 2)
+        self.assertRegex(can, r"var:te_pa_pje_ctry_\$N\$ \?= \{[^}]*is_diplomatic_play_committed_participant = no")
+        self.assertRegex(can, r"var:te_pa_gp_phase \?= 1\s*var:te_pa_gp_phase \?= 2")
+        # every clause the player reads is a sentence of the mod's (the raw tests would print variable names)
+        self.assertEqual(len(re.findall(r"^\tcustom_tooltip = \{", can, re.M)), len(re.findall(r"^\t[^\s}]", can, re.M)))
+        demand = block(text(EFFECTS), "te_pa_pje_demand")
+        self.assertIn("custom_tooltip = te_pa_pje_demand_tt", demand)
+        self.assertLess(demand.index("var:te_pa_pje_kind_$N$ ?= 4"), demand.index("var:te_pa_pje_$N$ ?= {"))
+        self.assertLess(demand.index("var:te_pa_pje_$N$ ?= {"), demand.index("te_pa_gp_press = yes"))
+
+    def test_the_extension_by_kind(self):
+        can = block(text(ROOT / "common/scripted_triggers/te_pa_pledge_je_triggers.txt"), "te_pa_pje_can_extend")
+        self.assertRegex(can, r"trigger_if = \{\s*limit = \{ var:te_pa_pje_kind_\$N\$ \?= 4 \}\s*custom_tooltip = \{\s*"
+                              r"text = te_pa_pje_ext_phase_tt\s*var:te_pa_pje_phase_\$N\$ \?= 1")
+        ext = block(text(EFFECTS), "te_pa_pje_extend")
+        three = ext[ext.index("var:te_pa_pje_kind_$N$ ?= 3"):]
+        self.assertIn("change_variable = { name = te_pa_rp_until add = te_pa_pl_ext_months }", three)
+        self.assertIn("set_variable = { name = te_pa_rp_ext value = 1 }", three)
+        four = ext[ext.index("var:te_pa_pje_kind_$N$ ?= 4"):]
+        self.assertIn("change_variable = { name = te_pa_gp_until add = te_pa_pl_ext_months }", four)
+        self.assertIn("set_variable = { name = te_pa_gp_ext value = 1 }", four)
+        self.assertIn("change_variable = { name = te_pa_fv_bk_pts multiply = te_pa_pl_ext_fv_mult }", four)
+        self.assertIn("te_pa_gp_mark_slot = yes", four)
+        # the rights pledge's extension halves what keeping it gains in Connections, and goes with the pledge
+        rv = text(ROOT / "common/script_values/te_pa_rights_values.txt")
+        self.assertIn("has_variable = te_pa_rp_ext", block(rv, "te_pa_conn_after_rp_kept"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_rp_ext }",
+                      block(text(ROOT / "common/scripted_effects/te_pa_rights_effects.txt"), "te_pa_rp_drop"))
 
     def test_the_lost_test_reads_the_rule(self):
         self.assertIn("te_pa_on = no", block(text(ROOT / "common/scripted_triggers/te_pa_pledge_je_triggers.txt"),
@@ -160,9 +263,34 @@ class GeneratedKeysTest(unittest.TestCase):
             self.assertIn(f"var:te_pa_pje_olaw_{n} ?= 1", block(custom, f"te_pa_pje_olaw_{n}"))
             self.assertIn(f"var:te_pa_pje_{n} ?= {{", block(custom, f"te_pa_pje_oname_{n}"))
             self.assertIn(f" te_pa_oname_who_pje{n}:0 \"[ROOT.Var('te_pa_pje_{n}')", loc)
+            kinds = block(custom, f"te_pa_pje_kind_name_{n}")
+            for kind, key in ((1, "law"), (2, "law"), (3, "rights"), (4, "protect")):
+                self.assertRegex(kinds, rf"var:te_pa_pje_kind_{n} \?= {kind}[^}}]*\}}\s*localization_key = "
+                                        rf"te_pa_pje_kind_name_{key}")
+            reasons = block(custom, f"te_pa_pje_reason_{n}")
+            for kind, key in ((1, "law"), (2, "law"), (3, "rights"), (4, "protect")):
+                self.assertRegex(reasons, rf"var:te_pa_pje_kind_{n} \?= {kind}[^}}]*\}}\s*localization_key = "
+                                          rf"te_pa_pje_reason_{key}")
+            causes = block(custom, f"te_pa_pje_cause_{n}")
+            for cause, key in ((1, "expelled"), (2, "driven"), (3, "nationalized"), (4, "deadline")):
+                self.assertRegex(causes, rf"var:te_pa_pje_cause_{n} \?= {cause} \}}\s*localization_key = "
+                                         rf"te_pa_pje_cause_{key}")
 
 
 class HookTest(unittest.TestCase):
+    def test_rights_and_protection_mark_their_ends(self):
+        rights = text(ROOT / "common/scripted_effects/te_pa_rights_effects.txt")
+        self.assertIn("te_pa_pje_end = { KIND = 3 HOW = 1 }", block(rights, "te_pa_rights_keep"))
+        self.assertIn("te_pa_pje_end = { KIND = 3 HOW = 2 }", block(rights, "te_pa_rights_break"))
+        # a lapse is no end the entry shows: its hidden invalid outcome
+        self.assertNotIn("te_pa_pje_end", block(rights, "te_pa_rights_lapse"))
+        protect = text(ROOT / "common/scripted_effects/te_pa_protect_effects.txt")
+        for name, how in (("te_pa_gp_keep", 1), ("te_pa_gp_break", 2), ("te_pa_gp_honor", 3)):
+            body = block(protect, name)
+            self.assertIn(f"te_pa_pje_end = {{ KIND = 4 HOW = {how} }}", body)
+            self.assertLess(body.index("te_pa_pje_end"), body.index("te_pa_gp_drop = yes"))
+        self.assertNotIn("te_pa_pje_end", block(protect, "te_pa_gp_lapse"))
+
     def test_a_firms_pledge_marks_its_ends(self):
         body = block(text(POLITICS), "te_pa_pledge_law_monthly")
         self.assertEqual(body.count("te_pa_pje_end = { KIND = 1 HOW = 1 }"), 1)

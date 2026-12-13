@@ -144,13 +144,18 @@ corporate_concessions = {
 		# scope:input the candidate): one that wants in there, its last search's ask a state of the source or a concession
 		# of its there already (te_pa_cc_firm_wants_in), and only where its country holds no basis for real investment in
 		# the source (a subject, investment rights, a bloc: te_pa_cc_home_invests), which would count instead of this
-		# article. Private Actors' basis triggers read these saved scopes (te_pa_abroad_triggers.txt).
+		# article. A firm its home pledged protection against the source is named whatever else holds
+		# (te_pa_cc_firm_pledged): the article is what the pledge promised. Private Actors' basis triggers read these
+		# saved scopes (te_pa_abroad_triggers.txt).
 		company_input_filter = { # REVIEWED 2026-11-29: an AI input filter vanilla documents (game/common/treaty_articles/treaty_articles.md, "AI filter trigger blocks"), which no vanilla article uses, so the catalog lacks it
 			scope:input = { save_temporary_scope_as = te_pa_cn_firm }
 			scope:other_country = { save_temporary_scope_as = te_pa_home }
 			root = { save_temporary_scope_as = te_pa_cn_bhost }
-			NOT = { te_pa_cc_home_invests = yes }
-			te_pa_cc_firm_wants_in = yes
+			trigger_if = {
+				limit = { NOT = { te_pa_cc_firm_pledged = yes } }
+				NOT = { te_pa_cc_home_invests = yes }
+				te_pa_cc_firm_wants_in = yes
+			}
 		}
 
 		# A license is worth to a receiving AI what one article scores, and a second little more: stacking licenses for
@@ -299,11 +304,17 @@ corporate_concessions = {
 					}
 				}
 				# Where its country can already invest in the source (a subject, investment rights, a bloc), that basis
-				# counts instead and the article buys nothing: more than every term above (first guess -100). Otherwise,
-				# once the company is set, the firm it names: up where it seeks or holds a concession there, down where it
-				# does neither, so the article names the firm that wants in (first guesses +20 and -50).
+				# counts instead and the article buys nothing: more than every term above (first guess -100), unless the
+				# article names a firm the country pledged protection against the source (te_pa_cc_firm_pledged), for
+				# which the article is the promise. Otherwise, once the company is set, the firm it names: up where it
+				# seeks or holds a concession there or was pledged, down where none holds, so the article names the firm
+				# that wants in (first guesses +20 and -50).
+				scope:article.input_company ?= { save_temporary_scope_as = te_pa_cn_firm }
 				if = {
-					limit = { te_pa_cc_home_invests = yes }
+					limit = {
+						NOT = { te_pa_cc_firm_pledged = yes }
+						te_pa_cc_home_invests = yes
+					}
 					add = {
 						desc = "AI_CC_INVESTS_ALREADY"
 						value = -100
@@ -313,7 +324,7 @@ corporate_concessions = {
 					limit = { exists = scope:article.input_company }
 					scope:article.input_company = { save_temporary_scope_as = te_pa_cn_firm }
 					if = {
-						limit = { te_pa_cc_firm_wants_in = yes }
+						limit = { OR = { te_pa_cc_firm_wants_in = yes te_pa_cc_firm_pledged = yes } }
 						add = {
 							desc = "AI_CC_FIRM_WANTS_IN"
 							value = 20
@@ -367,6 +378,12 @@ corporate_concessions = {
 					add = 1
 					max = 2.5
 				}
+			}
+			# Private Actors (the 2026-12-13 pledges design § 7): a demand for a firm its holder pledged protection
+			# against the target, at the infamy the pledge promised (scope:company the firm).
+			if = {
+				limit = { scope:company ?= { te_pa_gp_pledged_against = { TARGET = scope:target_country } } }
+				multiply = te_pa_gp_infamy_mult
 			}
 		}
 	}

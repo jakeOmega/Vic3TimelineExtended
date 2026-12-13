@@ -108,7 +108,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `state_holds_company` (probe 3) | armed as the first concession opens (its slot's `te_pa_c<N>_firm` set to the company); read at the slot's next quarter, before the quarter writes it again. A second line, `state_holds_company_gone`, arms as the first firm with a concession is disbanded (the company copied to `te_pa_sc_shc_gone` on the state) and reads at the state's pulse a month later | `state_holds_company`: the state variable reads back as that company. `_gone`: `resolves=0`, the variable no longer enters a scope once the company is gone | `state_holds_company`: the slot was found only by its firm type's number and home (`te_pa_cn_slot_of`'s second branch), so a state variable doesn't hold a company scope. `_gone resolves=1`: a dissolved company still enters a scope (the clear at `on_company_disbanded` keeps the slots clean either way) | built: the type's number and the home country name the firm (a country establishes a company type once); the Abroad rows' and the map's names then need the firm found through the home's companies (`any_company` by `te_pa_g_type`) |
 | `involvement_added` (probe 1) | armed at the first quarterly `add_involvement` in a region where the concession's home holds no interest tier (None); the adds of that concession summed; read after each add | the home's tier in the region rose (with `added`, what went in by then): Involvement added from a pulse stays long enough to move a tier | `added` reached 2,500 (vanilla's Texas entry's step from None) and the tier is still None: script-added Involvement doesn't stay, or `add_involvement`'s `value` takes no script value (the effect gets `scope:te_pa_cn_state.var:te_pa_cn_w_add`) | Involvement added once when a concession opens, a literal, and never taken back (probe 1's own); a literal ladder if only the script value fails |
 | `colonization_rights_pact` (probe 5's answer) | armed at the first colonization rights Back on the frontier creates (the host, the trading post's state, the home, whether its law has colonial affairs); read at the home's monthly pulse a month later | `pact=1 truce=1`: the home holds vanilla's `colonization_rights` pact over the host and the two-way truce its requirement reads, so `create_diplomatic_pact` makes a pact vanilla marks unselectable (`colony` says whether a colony of the home grows in the state region yet) | `pact=0`: the engine refused the pact or its requirement cancelled it at once (`truce` says whether the truce held) | built and automatic: while the home holds no rights over the host, the trading post's colony growth twice over (`te_pa_cn_post_write`); else a play of the mod's own with the `colonization_rights` war goal |
-| `play_from_script` (probe 6) | armed at the first play pressed over a lost pledge (`te_pa_rd_press`); read at the home's next monthly pulse | the home leads a play the host is party to, or is at war with it: vanilla's `dp_give_foreign_investment_rights`, `dp_open_market` or `dp_make_protectorate` started from script | no play of the home's against the host a month on: the type's `possible` (aggressive plays permitted, the interest marker investment rights requires) or the engine refused it | a play type of the mod's own for each of the three, as `dp_te_independence_war` is (not built) |
+| `cc_demand_play` (the 2026-12-13 pledges design § 12) | armed at the first Corporate Concessions demand pressed for a pledged firm (`te_pa_gp_press`); read at the home's next monthly pulse | the home leads a play the country asked is party to, or is at war with it: vanilla's `dp_default_treaty_article` started from script with the article goal added from play scope. Open the play and check that its primary demand is Corporate Concessions naming the firm, and whether the type's opening money transfer stayed beside it | no play of the home's against the country asked a month on: the type or the article goal with a `company` input refused it | a humiliation play, which counts as acting on the pledge (honored) but can't win the treaty |
 | `involvement_taken_back` (probe 1, its negative half). **BROKEN 2026-11-29** (a harness run, a year on from a copy of the 1936 save: `tier_before=4`, not fallen a month later; which of the two readings it is, is #2171's to settle, with the bounds assertion `add_involvement` trips) | armed at the first Involvement of 2,500 or more taken back (since issue #2171 what is taken back is the faded tally, what could still remain of the concession's adds, so it seldom arms: the fix_inv lines below read the take-back instead) (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) where the home holds a tier in the region; read a month later | the home's tier in the region fell: a negative `add_involvement` takes Involvement back | the tier did not fall: it takes nothing back, or the home's other Involvement there holds the tier (look at the diplomatic lens's figure before and after) | take nothing back (spec § 16, probe 1); drop the add in `te_pa_pr_take_back` |
 | `fix_inv_add` (issue #2171) | the first add of Involvement to a country at Pervasive (4) or Hegemonic (5) in the region (a concession's quarterly add, to its home or its protector, or Back's step) | always OK, with `tier`, `asked` and `added`: at 5 `added=0`, at 4 at most 1,000 | (no BROKEN form; the bounds assertion `add_involvement` tripped, `error.log`'s Involvement line, coming back is the failure) | hold every add at Pervasive or above to 0 (`te_pa_inv_room` 0 from tier 4) |
 | `fix_inv_take` (issue #2171) | the first Involvement taken back (Forbid's Comply or Stay quietly, Enforce the Order won, Compensate) that shows something: the fade's tally above 0 or the home at Observant or above (the second review; most take-backs read 0 at None) | always OK, with `tier`, `built` (what the concession added in all: what the take-back took before the fix), `left` (what the fade at 20 a week leaves of it) and `taken` (that, held to the bottom of the home's tier less 100, the decay of the 30 days a risen tier is kept, so 0 at Observant and None): `built` above the top of `tier` (100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive) means the old take-back would have passed 0, the issue's second case | (no BROKEN form; the assertion coming back is the failure) | take nothing back (spec § 16, probe 1's fallback) |
@@ -831,26 +831,21 @@ bar the firm. The answer is also in `scripting_best_practices.md` § "Building L
     firm's Grievance clears, the concession closes) or Let it go (the Abroad row's protector becomes the other
     country, relations −20, and the region's Involvement it builds goes to the protector). On a frontier, Reverse's
     tooltip names a claim, not a guarantee. An AI home compensates only when its treasury holds the sum.
-145. **A pledge lost.** A pledged concession expelled, driven out by a rival or nationalized: `te_pa.143` at once.
-    Press a play: a vanilla play against the country that took it (the host, or the rival firm's home) starts (see
-    `play_from_script`), "Pressing a Pledge" (infamy −50%) for two years, and the next month the ledger's "has its
-    government move against …" and both players told who pressed for it and why. While we or the taker are committed
-    to another play, Press is grayed with its reason. Wait: starting our own play or war within two years keeps the
-    word. Otherwise, or Let it pass: "Broken Pledge Abroad" for five years, every firm's Boldness +5 and Connections −5,
-    the notice. A second pledged concession lost meanwhile joins the redress: the one line says ", one of 2 pledged
-    concessions lost…". An AI home already at war with the taker keeps its word.
+145. **A pledge lost.** Superseded by items 1348 to 1358 (the protection pledge, 2026-12-13): a pledged concession
+    lost opens the pledge's avenge clock, and the old country-wide redress is gone.
 146. **AI governments.** An AI government answers petitions for protection by its army against the host's, its
     infamy, its pacts with the host, its ruler's ideology and the firm's backers in government, the reason on the
-    ledger line ("(the state's strength against the host)"…); it presses a play over a lost pledge, enforces against
+    ledger line ("(the state's strength against the host)"…); it presses a play for a pledge (items 1355, 1356), enforces against
     a defiant firm, and answers a protector's countdown. Judge whether its answers read as reasoned.
 147. **A nationalization.** `decolonization_events.15`: each foreign firm whose concession is closed or troubled
-    petitions its government for protection that month (or, pledged, its home gets the redress). A backed petition
-    for a concession already gone opens the redress.
+    petitions its government for protection that month (or, pledged, its pledge's avenge clock opens). A backed
+    petition for a concession already gone opens the avenge clock at once, with no `te_pa.143` for a player.
 148. **Incidents and expulsions say who.** A hired men's incident posts "An Incident in <state>" to both players,
     naming the firm; an expulsion's notice to the firm's home gives the host's reason.
-149. **The rule off and on.** With a defiance, a pledge, a redress and a protector countdown under way, switch the rule
-    off: the four modifiers go at the next pulse, the redress, the countdown and the "A Move Abroad" alerts go; back
-    on, a standing defiance's cost returns at the next quarter, the pledge and the flag hold.
+149. **The rule off and on.** With a defiance, a pledge and a protector countdown under way, switch the rule
+    off: the four modifiers go at the next pulse, the countdown and the "A Move Abroad" alerts go; back on, a
+    standing defiance's cost returns at the next quarter, the pledge and the flag hold, and the pledge's months left
+    are what they were when the rule went off.
 
 ### Review A's fixes (the chassis, the trust, the frame, the state's actions)
 
@@ -6145,7 +6140,7 @@ force nor being enacted; an enactment under way at the deadline is waited for), 
       notice fires.
 1116. **Announce Delay.** Press it: the months left rise by 36 at once, the button greys with "No delay has been
       announced for this pledge yet" unmet, and a kept pledge's Favor line is half the one before the delay.
-1117. **Slots.** With three pledges running, a fourth gets no entry until one concludes, and then gets one within a
+1117. **Slots.** With six pledges running, a seventh gets no entry until one concludes, and then gets one within a
       month or two; `error.log` names no `je_te_pa_pledge` or `te_pa_pje` line, and switching the Private Actors rule
       off ends every entry, which come back a month or two after it is on again.
 
@@ -6907,3 +6902,54 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Organization there, and the line reads "We undermine it".
 1347. **From the Covert tab.** Choose Organization on either operation's row opens the same list for its target.
 
+### The protection pledge and pledge entries for every promise (items 1348 to 1362; 2026-12-13)
+
+Back in a country now pledges the firm a Corporate Concessions treaty within five years; the article protects its
+concessions; investment-rights and protection pledges get journal entries like the law pledge
+(`docs/superpowers/specs/2026-12-13-pa-pledges-abroad-design.md`; private_actors.md § Pulled Abroad, "The protection
+pledge", and § Politics at Home, "The pledge's journal entry").
+
+1348. **Back's gate.** With a country that has not researched Corporate Charters, a petition for protection in a
+      country shows Back greyed with the reason; on the frontier it is not greyed. `te_pa.140`'s description states
+      Back's terms (Involvement, Trouble, relations, the treaty within five years).
+1349. **The entry.** Back a firm: within a month "Pledge: A Protected Concession" appears, naming the firm, the state,
+      the country to sign the treaty and the months left (about 60), with Announce Delay and Demand the Treaty. Check
+      that both buttons show (spec § 12: no vanilla entry lists two `scripted_button`s, so this row is the evidence).
+      The title's kind renders for each kind (law, investment rights, protection), and `error.log` holds no burst of
+      `te_pa_pje_kind_name` lines (a custom-loc title like the Banking Cycle's; fallback: a fixed title).
+1350. **Kept by a treaty.** Propose the Corporate Concessions article naming the firm to the grantor in the treaty
+      screen; once it is in force, the entry concludes Kept within a month, both ledgers have line 135, the firm's
+      Connections and Favor rise.
+1351. **The grantor without Corporate Charters.** Propose the article to a country that has not researched Corporate
+      Charters (we have it). Say whether the treaty screen offers and ratifies it. If it doesn't, Back must also be
+      greyed where the grantor lacks it (spec § 12's fallback): file it.
+1352. **Demand the Treaty.** Press it: a play against the grantor whose primary demand is the article for the firm
+      starts (self-check `cc_demand_play`); the article's war goal shows its infamy halved. Say whether vanilla's
+      money-transfer goal sits beside it. The next month both ledgers have line 151, and a player grantor gets the
+      notice naming who pressed and why. The button greys with "No demand of ours for this pledge is already under way" unmet
+      until the next month, and with its reasons while either side is at war or in another play.
+1353. **The deadline passes.** Let the five years run out with no treaty: `te_pa.143` ("A Pledge Falls Due") fires,
+      naming the entry; the entry's text turns to the 24 months to move against the grantor. Six months before, the
+      notice "Protection Pledged to … Falls Due" came once.
+1354. **Expelled, driven out, nationalized.** For each, with a pledge running: `te_pa.143`'s description and flavor
+      match the cause; for a drive-out its first option names a humiliation of the rival firm's home and the
+      halved infamy, otherwise a play for the article.
+1355. **Honored.** Press a play in the avenge clock and lose it or settle without the treaty: line 151 and the play
+      notice naming who pressed and against whom, the entry reads that the play is under way, and at its end the entry
+      concludes Honored (white), line 136, no Favor.
+1356. **Broken.** Let the avenge clock run out: "Broken Pledge Abroad", every firm's Connections −5, the notice, the
+      entry concludes failed, line 152.
+1357. **Lapsed.** With a pledge in its treaty clock, the state changes hands (a war or a release): the entry ends
+      without an outcome, line 137, no cost.
+1358. **The treaty protects.** As the grantor, with the article in force for a foreign firm: Expel is greyed naming the
+      treaty; a rival's contest takes half and leaves the concession standing. An expulsion declared before signing
+      ends at the next month (line 132).
+1359. **Investment rights.** Grant a firm's petition for investment rights: "Pledge: Investment Rights" appears with the
+      state, the grantor and the months left; Announce Delay moves it 36 months and halves the Connections and Favor
+      a kept pledge gives.
+1360. **A subject host.** Back a concession in a puppet's state: the entry names the puppet's overlord as the country to
+      sign; an article from the overlord keeps it.
+1361. **AI homes.** In a long game, AI governments back protection petitions only with Corporate Charters and where they
+      can sign or would press; an AI home with an AI host signs the article from script (line 135 follows a month later).
+1362. **Old save.** Load a save made before this build with a redress running: it is dropped without error, and
+      `error.log` names none of its old variables.

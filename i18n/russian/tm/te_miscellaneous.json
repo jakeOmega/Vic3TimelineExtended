@@ -39947,6 +39947,10 @@
   "en": "No government answers for it, so none is told and none takes offense. When the time is up we decide whether to carry it out.",
   "ru": "За неё не отвечает ни одно правительство, поэтому никого не уведомляют и никто не обижается. Когда срок истечёт, мы решим, исполнять ли это."
  },
+ "te_pa_ab_expel_treaty_tt": {
+  "en": "No $corporate_concessions$ treaty of ours names this company, and we are not its country's subject",
+  "ru": "Ни один наш договор со статьёй «$corporate_concessions$» не называет эту компанию, и мы не являемся зависимым государством её страны"
+ },
  "te_pa_ab_header": {
   "en": "Abroad",
   "ru": "За рубежом"
@@ -43875,6 +43879,14 @@
   "en": "a good",
   "ru": "некий товар"
  },
+ "te_pa_gp_free_tt": {
+  "en": "We are not committed to another diplomatic play",
+  "ru": "Мы не участвуем в другой дипломатической игре"
+ },
+ "te_pa_gp_other_free_tt": {
+  "en": "[SCOPE.sCountry('te_pa_gp_other_now').GetName] is not committed to another diplomatic play",
+  "ru": "Страна [SCOPE.sCountry('te_pa_gp_other_now').GetName] не участвует в другой дипломатической игре"
+ },
  "te_pa_hold_expand_tt": {
   "en": "Show or hide its details: what it does, what it costs and the actions on it.",
   "ru": "Показать или скрыть подробности: что оно делает, чего стоит и какие действия с ним возможны."
@@ -44767,10 +44779,6 @@
   "en": ", for its owners' group and its executive's",
   "ru": ", за группу владельцев и группу руководителя"
  },
- "te_pa_ledger_rd_more": {
-  "en": ", one of #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! pledged concessions lost in the same two years",
-  "ru": ", одна из #v [ScriptContainer.GetVariableValue('te_pa_l_size')|0]#! концессий с обязательством, потерянных за те же два года"
- },
  "te_pa_ledger_row_ago_tt": {
   "en": "Recorded #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ledger_months_ago')|0]#! months ago.",
   "ru": "Записано #v [ScriptContainer.MakeScope.ScriptValue('te_pa_ledger_months_ago')|0]#! мес. назад."
@@ -44955,13 +44963,25 @@
   "en": "has its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] troubled by a nationalization",
   "ru": "сталкивается с проблемами из-за национализации своей концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
  },
+ "te_pa_ledger_verb_135": {
+  "en": "sees its government keep its pledge over the concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]: a $corporate_concessions$ treaty now protects the concession, or the state lies in a subject of the government",
+  "ru": "видит, как правительство выполняет своё обязательство по концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]: теперь концессию защищает договор со статьёй «$corporate_concessions$» либо область принадлежит зависимому государству её страны"
+ },
+ "te_pa_ledger_verb_136": {
+  "en": "sees its government honor its pledge over its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]: the government moved against [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName], though no treaty came of it",
+  "ru": "видит, как правительство соблюдает своё обязательство по её концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]: правительство выступило против страны [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName], хотя договора это не принесло"
+ },
+ "te_pa_ledger_verb_137": {
+  "en": "loses its government's pledge over its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]: the state has changed hands, or the country the pledge was against no longer exists",
+  "ru": "лишается обязательства правительства по своей концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]: область сменила владельца или страны, против которой было направлено обязательство, больше не существует"
+ },
  "te_pa_ledger_verb_14": {
   "en": "is now $te_pa_posture_favored$ by the state",
   "ru": "получает от государства позицию «$te_pa_posture_favored$»"
  },
  "te_pa_ledger_verb_140": {
-  "en": "has its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] guaranteed by its government for #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! years",
-  "ru": "получает от правительства гарантии для своей концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] на срок #v [ScriptContainer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! г."
+  "en": "has its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] guaranteed by its government, which pledges to win it a $corporate_concessions$ treaty within #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gp_treaty_years')|0]#! years",
+  "ru": "получает от правительства гарантии для своей концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]; правительство обязуется в течение #v [ScriptContainer.MakeScope.ScriptValue('te_pa_gp_treaty_years')|0]#! г. добиться для неё договора со статьёй «$corporate_concessions$»"
  },
  "te_pa_ledger_verb_141": {
   "en": "has its government claim the land around its trading post in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName] and take colonization rights over its people",
@@ -45008,12 +45028,12 @@
   "ru": "всё же получает поддержку правительства, которое не даёт стране [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] забрать её концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
  },
  "te_pa_ledger_verb_151": {
-  "en": "has its government move against [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] over its lost concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_ledger_rd_more', 'te_pa_empty' )]",
-  "ru": "видит, как правительство выступает против страны [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] из-за потерянной концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_ledger_rd_more', 'te_pa_empty' )]"
+  "en": "has its government move against [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] over its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName], as pledged",
+  "ru": "видит, как правительство, как и обязалось, выступает против страны [ScriptContainer.MakeScope.Var('te_pa_l_country').GetCountry.GetName] из-за её концессии в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
  },
  "te_pa_ledger_verb_152": {
-  "en": "is left unprotected: its government did not act on its pledge over [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_ledger_rd_more', 'te_pa_empty' )]",
-  "ru": "остаётся без защиты: правительство не выполнило обязательство в отношении области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_l_size'), '(CFixedPoint)1' ), 'te_pa_ledger_rd_more', 'te_pa_empty' )]"
+  "en": "sees its government break its pledge to protect its concession in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
+  "ru": "видит, как правительство нарушает своё обязательство защищать её концессию в области [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]"
  },
  "te_pa_ledger_verb_153": {
   "en": "gives @money!#v [ScriptContainer.GetVariableValue('te_pa_l_size')|K]#! in secret to the [ScriptContainer.GetCustom('te_pa_ledger_ig')] of [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetOwner.GetName]",
@@ -49599,21 +49619,93 @@
   "en": "Patronage from Firms",
   "ru": "Покровительство компаний"
  },
+ "te_pa_pje_cause_deadline": {
+  "en": "still has no $corporate_concessions$ treaty, and our deadline has passed",
+  "ru": "по-прежнему не имеет договора со статьёй «$corporate_concessions$», а наш срок истёк"
+ },
+ "te_pa_pje_cause_driven": {
+  "en": "was driven out by a rival company",
+  "ru": "была вытеснена конкурирующей компанией"
+ },
+ "te_pa_pje_cause_expelled": {
+  "en": "was expelled by its host",
+  "ru": "была изгнана принимающей страной"
+ },
+ "te_pa_pje_cause_nationalized": {
+  "en": "was nationalized",
+  "ru": "была национализирована"
+ },
+ "te_pa_pje_demand": {
+  "en": "Demand the Treaty",
+  "ru": "Потребовать договор"
+ },
+ "te_pa_pje_demand_clock_tt": {
+  "en": "The pledge is not already waiting on a war or a play",
+  "ru": "Обязательство ещё не ожидает исхода войны или дипломатической игры"
+ },
+ "te_pa_pje_demand_desc": {
+  "en": "Press the country that holds the company's concession, or took it, with a diplomatic play.",
+  "ru": "Надавить дипломатической игрой на страну, в которой находится концессия компании или которая её отняла."
+ },
+ "te_pa_pje_demand_once_tt": {
+  "en": "No demand of ours for this pledge is already under way",
+  "ru": "У нас ещё нет действующего требования по этому обязательству"
+ },
+ "te_pa_pje_demand_other_free_tt": {
+  "en": "The country the pledge names is not committed to another diplomatic play",
+  "ru": "Страна, указанная в обязательстве, не участвует в другой дипломатической игре"
+ },
+ "te_pa_pje_demand_peace_tt": {
+  "en": "We are not at war with the country the pledge names",
+  "ru": "Мы не воюем со страной, указанной в обязательстве"
+ },
+ "te_pa_pje_demand_tt": {
+  "en": "A diplomatic play opens against the country the pledge names. Against the country that holds the concession, the play demands a $corporate_concessions$ article that names the company, at half the usual infamy. Against the home of a rival company that drove the concession out, the play is a humiliation.",
+  "ru": "Начинается дипломатическая игра против страны, указанной в обязательстве. Против страны, в которой находится концессия, игра требует статью «$corporate_concessions$», в которой названа компания, за половину обычной дурной славы. Против страны происхождения конкурирующей компании, вытеснившей концессию, игра требует унижения."
+ },
  "te_pa_pje_ext_once_tt": {
   "en": "No delay has been announced for this pledge yet",
   "ru": "Для этого обязательства отсрочка ещё не объявлялась"
+ },
+ "te_pa_pje_ext_phase_tt": {
+  "en": "The deadline for the treaty has not passed",
+  "ru": "Срок для договора ещё не истёк"
  },
  "te_pa_pje_extend": {
   "en": "Announce Delay",
   "ru": "Объявить отсрочку"
  },
  "te_pa_pje_extend_desc": {
-  "en": "The government means to keep its word, but the law needs more time than it promised.",
-  "ru": "Правительство намерено сдержать слово, но закону нужно больше времени, чем было обещано."
+  "en": "Move the pledge's deadline later. The government means to keep its word, but it needs more time than it promised.",
+  "ru": "Отодвинуть срок обязательства. Правительство намерено сдержать слово, но ему нужно больше времени, чем было обещано."
  },
  "te_pa_pje_extend_tt": {
-  "en": "The pledge's deadline moves #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_ext_months')|0]#! months later. When the pledge is kept, the Favor it earns is halved.",
-  "ru": "Срок обязательства сдвигается на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_ext_months')|0]#! мес. Когда обязательство выполнено, получаемое Расположение уменьшается вдвое."
+  "en": "The pledge's deadline moves #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_ext_months')|0]#! months later. When the pledge is kept, what it earns is halved.",
+  "ru": "Срок обязательства сдвигается на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_ext_months')|0]#! мес. Когда обязательство выполнено, всё, что оно приносит, уменьшается вдвое."
+ },
+ "te_pa_pje_kind_name_law": {
+  "en": "Promised Enactment",
+  "ru": "Обещанное принятие"
+ },
+ "te_pa_pje_kind_name_protect": {
+  "en": "A Protected Concession",
+  "ru": "Защищённая концессия"
+ },
+ "te_pa_pje_kind_name_rights": {
+  "en": "Investment Rights",
+  "ru": "Права на инвестиции"
+ },
+ "te_pa_pje_reason_law": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
+ },
+ "te_pa_pje_reason_protect": {
+  "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to protect its concession abroad. A $corporate_concessions$ treaty that names the company keeps the concession from being expelled or driven out. Keeping the pledge earns the company's Favor. Breaking it lowers our prestige and every company's Connections.",
+  "ru": "Мы приняли к рассмотрению петицию одной из наших компаний и дали [concept_te_pa_pledge|l] защищать её концессию за рубежом. Договор со статьёй «$corporate_concessions$», в которой названа компания, защищает концессию от изгнания и вытеснения. Выполнение обязательства приносит Расположение компании. Нарушение снижает наш престиж и Связи каждой компании."
+ },
+ "te_pa_pje_reason_rights": {
+  "en": "We took up a petition from one of our companies and made a [concept_te_pa_pledge] to give its concession abroad a legal basis. Keeping the pledge raises the company's Connections, and the company may then open the concession. Breaking it counts as a refusal of the petition.",
+  "ru": "Мы приняли к рассмотрению петицию одной из наших компаний и дали [concept_te_pa_pledge|l] обеспечить её концессии за рубежом правовую основу. Выполнение обязательства повышает Связи компании, и затем она может открыть концессию. Нарушение засчитывается как отказ в петиции."
  },
  "te_pa_pol_against": {
   "en": "Against: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_against')|K]#!, #v [Country.MakeScope.ScriptValue('te_pa_pol_n_against')|0]#! [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_pol_n_against'), '(CFixedPoint)1' ), 'te_pa_word_firm', 'te_pa_word_firms' )]",
@@ -49859,13 +49951,17 @@
   "en": "Show or hide its parts: Hold, Reach and what Reach is made of.",
   "ru": "Показать или скрыть его части: Долю, Охват и то, из чего состоит Охват."
  },
+ "te_pa_pr_back_charters_tt": {
+  "en": "We have researched [concept_technology] $corporate_charters$, which a $corporate_concessions$ treaty for the company needs",
+  "ru": "Мы изучили [Concept('concept_technology','технологию')] $corporate_charters$, необходимую для договора со статьёй «$corporate_concessions$» для компании"
+ },
  "te_pa_pr_back_conn_tt": {
   "en": "The firm gains #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_conn')|0]#! Connections, and may ask again in #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_again_years')|0]#! years.",
   "ru": "Компания получает #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_conn')|0]#! ед. связей и может просить снова через #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_again_years')|0]#! г."
  },
  "te_pa_pr_back_tt": {
-  "en": "We commit to the concession, and our Involvement in its region rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_inv')|0]#! at once. In a country, we guarantee it: its Trouble falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! while our pledge holds, our relations with its host fall by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_relations_size')|0]#!, and we pledge to protect it for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! years. If it is lost meanwhile, we have #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0]#! months to act against the host or break our word. On the frontier, we stake our claim to the land around its trading post and take colonization rights over the people who hold it, with a truce of #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! years between us. A colony of ours there grows faster, and neither side may make war on the other meanwhile.",
-  "ru": "Мы берём на себя обязательства по концессии, и наша Вовлечённость в её регионе сразу растёт на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_inv')|0]#!. В стране мы гарантируем её: её Проблемы уменьшаются на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!, пока действует наше обязательство, наши отношения с принимающей страной ухудшаются на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_relations_size')|0]#!, и мы обязуемся защищать её в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! г. Если она будет потеряна за это время, у нас есть #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0]#! мес., чтобы выступить против принимающей страны или нарушить своё слово. На фронтире мы заявляем права на земли вокруг её торгового поста и берём под контроль колонизацию населяющих их людей, с перемирием между нами на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! г. Наша колония там растёт быстрее, и никто не может воевать с другим в это время."
+  "en": "We commit to the concession. Our Involvement in its region rises by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_inv')|0]#! at once.\\n\\nWhere the host is a country, we guarantee the concession. While our pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. Our relations with the host fall by #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_relations_size')|0]#!. We pledge to win the company a $corporate_concessions$ treaty within #v [GetPlayer.MakeScope.ScriptValue('te_pa_gp_treaty_years')|0]#! years. If the concession is lost first, or no treaty comes in time, we have #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0]#! months to move against the country responsible. Otherwise the pledge is broken.\\n\\nWhere the concession is a trading post on the frontier, we stake our claim to the land around it. We also take colonization rights over the people who hold that land. A colony of ours there grows faster, and neither side may make war on the other for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! years.",
+  "ru": "Мы берём на себя обязательства по концессии. Наша Вовлечённость в её регионе сразу растёт на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_back_inv')|0]#!.\\n\\nЕсли принимающая сторона — государство, мы гарантируем концессию. Пока действует наше обязательство, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Наши отношения с принимающей страной ухудшаются на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_relations_size')|0]#!. Мы обязуемся в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_gp_treaty_years')|0]#! г. добиться для компании договора со статьёй «$corporate_concessions$». Если концессия будет потеряна раньше или договор не появится вовремя, у нас будет #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_redress_months')|0]#! мес., чтобы выступить против виновной страны. Иначе обязательство нарушено.\\n\\nЕсли концессия — это торговый пост на фронтире, мы заявляем права на землю вокруг него. Мы также получаем право колонизации в отношении народа, который владеет этой землёй. Наша колония там растёт быстрее, и ни одна из сторон не может воевать с другой в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_pledge_years')|0]#! г."
  },
  "te_pa_pr_broken_word": {
   "en": "Broken Pledge Abroad",
@@ -54143,14 +54239,6 @@
   "en": "Unavailable",
   "ru": "Недоступно"
  },
- "te_pa_rd_free_tt": {
-  "en": "We are not committed to another diplomatic play",
-  "ru": "Мы не участвуем в другой дипломатической игре"
- },
- "te_pa_rd_host_free_tt": {
-  "en": "[SCOPE.sCountry('te_pa_rd_host_now').GetName] is not committed to another diplomatic play",
-  "ru": "Страна [SCOPE.sCountry('te_pa_rd_host_now').GetName] не участвует в другой дипломатической игре"
- },
  "te_pa_reason_11": {
   "en": "[ScriptContainer.GetCustom('te_pa_row_reason_good')] costs [ScriptContainer.GetVariableValue('te_pa_r_reason_val')|0%] more than its base price",
   "ru": "[ScriptContainer.GetCustom('te_pa_row_reason_good')] стоит на [ScriptContainer.GetVariableValue('te_pa_r_reason_val')|0%] дороже базовой цены"
@@ -55359,6 +55447,10 @@
   "en": " (its privileges already weigh as much as the government lets one firm hold)",
   "ru": " (её привилегии уже весят столько, сколько правительство позволяет одной компании)"
  },
+ "te_pa_why_24": {
+  "en": " (the state has not researched $corporate_charters$, which a $corporate_concessions$ treaty needs)",
+  "ru": " (государство не изучило технологию $corporate_charters$, необходимую для договора со статьёй «$corporate_concessions$»)"
+ },
  "te_pa_why_245": {
   "en": " (the firm with the most [concept_te_pa_favor], for the capital, a year after any other request)",
   "ru": " (компания с наибольшим [Concept('concept_te_pa_favor','расположением')], для столицы, через год после любой другой просьбы)"
@@ -55366,6 +55458,10 @@
  "te_pa_why_246": {
   "en": " (the largest employer in a state in turmoil)",
   "ru": " (крупнейший работодатель в области в беспорядках)"
+ },
+ "te_pa_why_25": {
+  "en": " (the state could sign no $corporate_concessions$ treaty there now, and would not press a play for one)",
+  "ru": " (государство сейчас не может подписать там договор со статьёй «$corporate_concessions$» и не стало бы добиваться его дипломатической игрой)"
  },
  "te_pa_why_3": {
   "en": " (the government's stance on antitrust)",

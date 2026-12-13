@@ -62,6 +62,13 @@ ALLOWED = {
     # diplomatic action would have made; the button's tooltip names it (covert_op_launch_summary,
     # te_pa_fb_launch_cost_tt) and it then shows in the Covert Operations tab like any other
     "te_pa_fb_launch": "the operation it starts, named on the button and shown in the Covert Operations tab",
+    # the 2026-12-13 pledges design § 11: an AI home signs the Corporate Concessions treaty its pledge promises; the
+    # next month's keeping writes its line (135) in both ledgers once the article is in force (te_pa_gp_kept_now)
+    "te_pa_gp_ai_treaty": "the treaty, whose keeping writes line 135 in both ledgers the next month",
+    # the play a protection pledge presses: a player's from te_pa.143's option or the entry's Demand the Treaty, each
+    # naming it (te_pa.143.a's tooltip, te_pa_pje_demand_tt); an AI's from the month. Once the play is seen, the avenge
+    # clock writes line 151 in both ledgers, and an article it wins keeps the pledge (135)
+    "te_pa_gp_press": "the play, named on te_pa.143's option and Demand the Treaty's tooltip; line 151 and the notice once seen, in either clock",
 }
 
 
@@ -203,7 +210,8 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("te_pa_pr_back_involve = yes", back)
         self.assertIn("add_claim = scope:te_pa_home", back)
         self.assertIn("scope:te_pa_home = { te_pa_pr_col_rights = yes }", back)
-        self.assertIn("te_pa_c$N$_pledge value = te_pa_pr_pledge_until", back)
+        # in a country the pledge is the firm's (te_pa_gp_open, the 2026-12-13 pledges design), which marks the slot
+        self.assertIn("scope:te_pa_cn_firm = { te_pa_gp_open = yes }", back)
         self.assertIn("value = te_pa_pr_guard_relations", back)
         self.assertIn("value = te_pa_pr_back_inv", block(EFFECTS, "te_pa_pr_back_involve"))
         values = parse(VALUES)
@@ -428,24 +436,19 @@ class MoneyAndRedressTest(unittest.TestCase):
         self.assertEqual(credit.count("te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }"), 1)
         self.assertIn("subtract = var:te_pa_pp_comp_amt", block(VALUES, "te_pa_pp_comp_treasury"))
 
-    def test_a_pledged_concession_lost_opens_the_redress_before_it_closes(self):
+    def test_a_pledged_concession_lost_opens_the_avenge_clock_before_it_closes(self):
         abroad = text(ABROAD)
         for verb in ("124", "131", "133"):
             for m in re.finditer(r"te_pa_cn_close = \{ N = (\S+) VERB = %s \}" % verb, abroad):
                 before = abroad[max(0, m.start() - 200):m.start()]
                 self.assertIn("te_pa_pr_lost = { N = ", before, verb)
 
-    def test_the_redress_presses_vanillas_plays(self):
-        press = block(EFFECTS, "te_pa_rd_press")
-        for play in ("dp_make_protectorate", "dp_open_market", "dp_give_foreign_investment_rights"):
-            self.assertIn(f"type = {play}", press)
-        self.assertNotIn("initiator =", press)
-        self.assertIn("te_pa_debug_play_arm = yes", press)
-        self.assertIn("te_pa_pr_play_until", press)
+    def test_the_avenge_clock_asks_and_breaks(self):
+        # the press itself is test_private_actors_pledge_abroad's (Task 4 of the 2026-12-13 pledges plan)
         self.assertIn("country_infamy_generation_mult", block(MODIFIERS, "te_pa_pr_redress_infamy"))
-        monthly = block(EFFECTS, "te_pa_rd_monthly")
-        self.assertLess(monthly.index("remove_variable = te_pa_rd_new"), monthly.index("trigger_event"))
-        self.assertIn("te_pa_rd_break = yes", monthly)
+        monthly = block(EFFECTS, "te_pa_gp_avenge_month")
+        self.assertLess(monthly.index("remove_variable = te_pa_gp_new"), monthly.index("trigger_event"))
+        self.assertIn("te_pa_gp_break = yes", monthly)
 
 
 class LegibilityTest(unittest.TestCase):
@@ -588,9 +591,11 @@ class RuleThreeAndFiveTest(unittest.TestCase):
             self.assertRegex(notes, rf"(?m)^ {desc}:0 \"\[GetPlayer\.GetCustom\('te_pa_fm_kind_now'\)\]\"$")
 
     def test_a_play_an_incident_and_an_expulsion_say_who_pressed(self):
-        self.assertIn("post_notification = te_pa_play_pressed", block(EFFECTS, "te_pa_rd_note"))
-        # once the play is seen (te_pa_rd_acted, then te_pa_rd_kept): a press that opened none says nothing
-        self.assertIn("te_pa_rd_note = yes", block(EFFECTS, "te_pa_rd_kept"))
+        self.assertIn("post_notification = te_pa_play_pressed", block(EFFECTS, "te_pa_gp_note"))
+        # once the play is seen (te_pa_gp_acted): a press that opened none says nothing
+        month = block(EFFECTS, "te_pa_gp_avenge_month")
+        self.assertLess(month.index("te_pa_gp_acted = yes"), month.index("te_pa_gp_note = yes"))
+        self.assertNotIn("te_pa_gp_note", block(EFFECTS, "te_pa_gp_press_failed"))
         self.assertIn("post_notification = te_pa_incident", block(ABROAD, "te_pa_cn_incident"))
         notes = text("localization/english/te_notifications_l_english.yml")
         expel = re.search(r"^ notification_te_pa_expel_declared_desc:0 \"(.*)\"$", notes, re.M).group(1)
@@ -616,18 +621,19 @@ class TiesAndLedgerTest(unittest.TestCase):
         self.assertIn("te_pa_move_nominate = { KIND = protection }", block(EFFECTS, "te_pa_pr_nat_petition"))
 
     def test_the_codes_sit_in_task_10s_block_with_their_lines_and_tiers(self):
+        # 140-159 Task 10's; 135-137 the protection pledge's (the 2026-12-13 pledges design)
         codes = {int(c) for c in re.findall(r"VERB = (\d+)", text(EFFECTS))}
-        self.assertEqual(codes, set(range(140, 160)))
+        self.assertEqual(codes, set(range(140, 160)) | {135, 136, 137})
         loc = text("common/customizable_localization/te_pa_custom_loc.txt")
         probe = (ROOT / "scripts/generators/gen_ai_probe.py").read_text(encoding="utf-8")
-        for code in range(140, 160):
+        for code in sorted(codes):
             self.assertIn(f"localization_key = te_pa_ledger_verb_{code}", loc)
             self.assertRegex(probe, r"\n    %d: \(\"" % code)
 
     def test_every_self_check_has_its_row(self):
         names = set(re.findall(r"TE_SELF_CHECK (?:OK|BROKEN) (\w+)", text(EFFECTS)))
-        self.assertEqual(names, {"colonization_rights_pact", "play_from_script", "involvement_taken_back",
-                                 "fix_inv_add", "fix_inv_take"})
+        self.assertEqual(names, {"colonization_rights_pact", "cc_demand_play", "involvement_taken_back", "fix_inv_add",
+                                 "fix_inv_take"})
         rows = text(PLAYTEST)
         for name in names:
             self.assertRegex(rows, r"\| `" + name + r"`")
@@ -657,42 +663,42 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("text = te_pa_sa_not_immune_tt", row)
         self.assertIn("te_pa_suit_immune_until value = te_pa_case_bar_value", block(EFFECTS, "te_pa_pr_defy_verdict"))
 
-    # Ruling 4: an AI home at war with the host keeps its word.
-    def test_acting_is_read_before_a_new_redress_decides(self):
-        monthly = block(EFFECTS, "te_pa_rd_monthly")
-        self.assertLess(monthly.index("te_pa_rd_acted = yes"), monthly.index("has_variable = te_pa_rd_new"))
-        self.assertLess(monthly.index("te_pa_rd_acted = yes"), monthly.index("te_pa_rd_ai_presses = no"))
+    # Ruling 4: an AI home at war with the taker keeps its word.
+    def test_acting_is_read_before_a_new_avenge_clock_decides(self):
+        monthly = block(EFFECTS, "te_pa_gp_avenge_month")
+        self.assertLess(monthly.index("te_pa_gp_acted = yes"), monthly.index("has_variable = te_pa_gp_new"))
+        self.assertLess(monthly.index("te_pa_gp_acted = yes"), monthly.index("te_pa_gp_ai_presses = no"))
 
     # Ruling 5: a press that opens no play is no pledge kept.
     def test_a_press_needs_a_play_that_can_open_and_is_seen(self):
-        can = block(TRIGGERS, "te_pa_rd_can_press")
+        can = block(TRIGGERS, "te_pa_gp_can_press")
         self.assertEqual(can.count("is_diplomatic_play_committed_participant = no"), 2)
-        self.assertIn("NOT = { has_war_with = scope:te_pa_rd_host_now }", can)
-        press = block(EFFECTS, "te_pa_rd_press")
-        self.assertLess(press.index("te_pa_rd_can_press = yes"), press.index("create_diplomatic_play"))
-        self.assertIn("te_pa_rd_pressed value = te_history_month_index", press)
-        # the word is kept only when te_pa_rd_acted sees the play; the press itself writes no line, clears nothing
-        for gone in ("te_pa_rd_line", "te_pa_rd_note", "te_pa_rd_clear"):
-            self.assertNotIn(gone, press)
-        monthly = block(EFFECTS, "te_pa_rd_monthly")
-        self.assertRegex(monthly, r"var:te_pa_rd_pressed < te_history_month_index\s*\}\s*te_pa_rd_press_failed = yes")
-        failed = block(EFFECTS, "te_pa_rd_press_failed")
+        self.assertIn("NOT = { has_war_with = scope:te_pa_gp_other_now }", can)
+        for part in ("text = te_pa_gp_free_tt", "text = te_pa_gp_other_free_tt"):
+            self.assertIn(part, can)
+        # a press still waiting to be seen blocks another
+        self.assertIn("NOT = { scope:te_pa_gp_firm_now ?= { has_variable = te_pa_gp_pressed } }", can)
+        monthly = block(EFFECTS, "te_pa_gp_avenge_month")
+        self.assertRegex(monthly, r"var:te_pa_gp_pressed < te_history_month_index\s*\}\s*te_pa_gp_press_failed = yes")
+        failed = block(EFFECTS, "te_pa_gp_press_failed")
         self.assertIn("te_pa_drop = { VAR = te_pa_pr_play_until }", failed)
-        # an AI home that would press waits until it can
-        self.assertRegex(monthly, r"var:te_pa_rd_ai_wait \?= 1\s*te_pa_rd_can_press = yes")
+        # an AI home that would press does so when it can
+        self.assertRegex(monthly, r"te_pa_gp_ai_presses = yes\s*\}\s*\}\s*save_scope_as = te_pa_gp_firm_now\s*"
+                                  r"if = \{\s*limit = \{ scope:te_pa_home = \{ te_pa_gp_can_press = yes \} \}\s*"
+                                  r"te_pa_gp_press = yes")
         # the player's option is greyed with its reasons while either side is committed
         option = block(EVENTS, "te_pa.143").split("option = {")[1]
-        for part in ("text = te_pa_rd_free_tt", "text = te_pa_rd_host_free_tt", "show_as_unavailable = { always = yes }",
+        for part in ("trigger = { te_pa_gp_can_press = yes }", "show_as_unavailable = { always = yes }",
                      "highlighted_option = yes"):
             self.assertIn(part, option)
 
-    # Ruling 7: the redress goes against the country that took the concession, saved at the loss.
-    def test_the_redress_targets_the_taker(self):
+    # Ruling 7: the avenge clock goes against the country that took the concession, saved at the loss.
+    def test_the_avenge_clock_targets_the_taker(self):
         lost = block(EFFECTS, "te_pa_pr_lost")
-        self.assertIn("$CAUSE$ = { save_scope_as = te_pa_rd_host_new }", lost)
-        self.assertNotIn("owner = { save_scope_as = te_pa_rd_host_new }", lost)
+        self.assertIn("$CAUSE$ = { save_scope_as = te_pa_gp_taker_new }", lost)
+        self.assertNotIn("owner = { save_scope_as = te_pa_gp_taker_new }", lost)
         abroad = text(ABROAD)
-        calls = re.findall(r"te_pa_pr_lost = \{ N = \S+ CAUSE = (\S+) \}", abroad)
+        calls = re.findall(r"te_pa_pr_lost = \{ N = \S+ CAUSE = (\S+) HOW = \d \}", abroad)
         self.assertEqual(len(calls), len(re.findall(r"te_pa_pr_lost = \{", abroad)))
         self.assertEqual(set(calls), {"scope:te_pa_home", "scope:te_pa_ex_host_now", "scope:te_pa_cn_nat_host"})
 
@@ -707,18 +713,14 @@ class ReviewDTest(unittest.TestCase):
         decline = block(EFFECTS, "te_pa_pp_decline")
         self.assertLess(decline.index("te_pa_pq_drop_seek = yes"), decline.index("te_pa_pq_clear = yes"))
 
-    # Ruling 9: a second pledged loss joins the redress under way.
-    def test_a_second_loss_joins_the_redress(self):
-        opening = block(EFFECTS, "te_pa_rd_open")
-        # one under way (the else of its "none runs" branch) counts the new loss
-        self.assertLess(opening.index("else = {"), opening.index("change_variable = { name = te_pa_rd_count add = 1 }"))
-        self.assertIn("set_variable = { name = te_pa_rd_count value = 1 }", opening.split("else = {")[0])
-        self.assertEqual(block(EFFECTS, "te_pa_rd_line").count("te_pa_rd_line_size = yes"), 2)
-        self.assertIn("name = te_pa_l_size value = var:te_pa_rd_count", block(EFFECTS, "te_pa_rd_line_size"))
+    # Ruling 9, as the 2026-12-13 pledges design has it: a pledge is one firm's over one concession, so a loss opens
+    # only that firm's pledge in its treaty clock, and the lines count no other losses.
+    def test_a_loss_opens_only_its_firms_pledge(self):
+        lost = block(EFFECTS, "te_pa_pr_lost")
+        self.assertRegex(lost, r"var:te_pa_gp_state \?= scope:te_pa_gp_lost_state\s+var:te_pa_gp_phase \?= 1")
         for code in (151, 152):
             line = re.search(r"^ te_pa_ledger_verb_%d:0 \"(.*)\"$" % code, self.misc, re.M).group(1)
-            self.assertIn("'te_pa_ledger_rd_more'", line)
-        self.assertIn("te_pa_drop = { VAR = te_pa_rd_count }", block(EFFECTS, "te_pa_rd_clear"))
+            self.assertNotIn("te_pa_l_size", line)
 
     # Ruling 12: the AI's Compensate pays only what it holds; Reverse on the frontier names colonization rights.
     def test_the_ai_compensates_from_its_treasury(self):

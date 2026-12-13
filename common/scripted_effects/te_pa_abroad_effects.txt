@@ -1548,15 +1548,15 @@ te_pa_cn_rival_win = {
 		}
 		scope:te_pa_home = { save_scope_as = te_pa_cn_log_vs }
 		scope:te_pa_cn_rival_state = {
-			# Task 10: a pledged concession driven out is a loss its home must redress (te_pa_pr_lost), against the
-			# country whose firm drove it out (the winner's home).
+			# Task 10: a pledged concession driven out opens its firm's avenge clock (te_pa_pr_lost, HOW 2), against
+			# the country whose firm drove it out (the winner's home).
 			if = {
 				limit = { var:te_pa_cn_rslot ?= 1 }
-				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_home }
+				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_home HOW = 2 }
 				te_pa_cn_close = { N = 1 VERB = 124 }
 			}
 			else = {
-				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_home }
+				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_home HOW = 2 }
 				te_pa_cn_close = { N = 2 VERB = 124 }
 			}
 		}
@@ -1815,12 +1815,26 @@ te_pa_ex_declare = {
 
 # Country scope, each month (te_pa_monthly). The countdown: a concession that has closed or changed slot in the meantime,
 # or whose state the host no longer owns (ceded, conquered), lapses quietly, at no cost: no line, no relations, and no
-# year's wait before the host may declare again (it decided nothing); at 0 the end.
+# year's wait before the host may declare again (it decided nothing); a concession that has become protected since
+# (te_pa_ex_protected: a Corporate Concessions article naming its firm) ends it with the relent's line, 132 in both
+# ledgers, and no wait either; at 0 the end.
 te_pa_ex_monthly = {
 	if = {
 		limit = { has_variable = te_pa_ex_months }
 		if = {
 			limit = { te_pa_ex_target_stands = no }
+			te_pa_ex_clear = yes
+			te_pa_drop = { VAR = te_pa_ex_again }
+		}
+		else_if = {
+			limit = { te_pa_ex_protected = yes }
+			if = {
+				limit = { var:te_pa_ex_n ?= 1 }
+				var:te_pa_ex_state = { te_pa_cn_log_both = { N = 1 VERB = 132 KNOWN = 1 } }
+			}
+			else = {
+				var:te_pa_ex_state = { te_pa_cn_log_both = { N = 2 VERB = 132 KNOWN = 1 } }
+			}
 			te_pa_ex_clear = yes
 			te_pa_drop = { VAR = te_pa_ex_again }
 		}
@@ -1929,17 +1943,17 @@ te_pa_ex_expel = {
 		scope:te_pa_ex_ev_state = {
 			set_variable = { name = te_pa_cn_log_why value = scope:te_pa_ex_host_now.var:te_pa_ex_ev_why }
 		}
-		# Task 10: a pledged concession expelled is a loss its home must redress (te_pa_pr_lost), against this host.
+		# Task 10: a pledged concession expelled opens its pledge's avenge clock (te_pa_pr_lost), against this host.
 		if = {
 			limit = { var:te_pa_ex_ev_n ?= 1 }
 			scope:te_pa_ex_ev_state = {
-				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_ex_host_now }
+				te_pa_pr_lost = { N = 1 CAUSE = scope:te_pa_ex_host_now HOW = 1 }
 				te_pa_cn_close = { N = 1 VERB = 131 }
 			}
 		}
 		else = {
 			scope:te_pa_ex_ev_state = {
-				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_ex_host_now }
+				te_pa_pr_lost = { N = 2 CAUSE = scope:te_pa_ex_host_now HOW = 1 }
 				te_pa_cn_close = { N = 2 VERB = 131 }
 			}
 		}
@@ -2031,8 +2045,8 @@ te_pa_ex_ai_quarter = {
 	}
 }
 
-# State scope (scope:te_pa_ex_host, its owner). Slot N, a foreign firm's still standing and not yet under an
-# expulsion, weighed. A slot whose home is gone is no one's to expel: unwritten, it decays by itself (te_pa_cn_stale).
+# State scope (scope:te_pa_ex_host, its owner). Slot N, a foreign firm's still standing, not yet under an expulsion and
+# not protected (te_pa_cn_protected: a Corporate Concessions article naming its firm), weighed. A slot whose home is gone is no one's to expel: unwritten, it decays by itself (te_pa_cn_stale).
 # The 2026-11-29 run weighed two such slots for four quarters, their home's scope unset (40 error lines).
 te_pa_ex_weigh = {
 	if = {
@@ -2042,6 +2056,7 @@ te_pa_ex_weigh = {
 			has_variable = te_pa_c$N$_home
 			exists = var:te_pa_c$N$_home
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_ex_host }
+			NOT = { te_pa_cn_protected = { N = $N$ } }
 		}
 		te_pa_ex_lean_load = { N = $N$ }
 		set_variable = { name = te_pa_ex_try value = te_pa_ex_lean_value }
@@ -2523,10 +2538,10 @@ te_pa_cn_nationalize_close = {
 			var:te_pa_c$N$_str > 0
 			NOT = { var:te_pa_c$N$_home ?= scope:te_pa_cn_nat_host }
 		}
-		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its home must redress the loss against the
+		# Task 10 (§ 7.6): its firm petitions for protection, or, pledged, its pledge's avenge clock opens against the
 		# country nationalizing it.
 		te_pa_pr_nat_petition = { N = $N$ }
-		te_pa_pr_lost = { N = $N$ CAUSE = scope:te_pa_cn_nat_host }
+		te_pa_pr_lost = { N = $N$ CAUSE = scope:te_pa_cn_nat_host HOW = 3 }
 		te_pa_cn_close = { N = $N$ VERB = 133 }
 	}
 }
