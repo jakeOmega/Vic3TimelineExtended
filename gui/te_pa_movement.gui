@@ -641,7 +641,20 @@ types te_pa_movement_types
 
 		te_pa_panel = {
 			te_pa_heading = {
+				blockoverride "heading_toggle" {
+					te_pa_expand_toggle = {
+						onclick = "[GetVariableSystem.Toggle('te_pa_ma_roster_closed')]"
+						tooltip = "te_pa_roster_fold_tt"
+						blockoverride "toggle_closed" {
+							visible = "[GetVariableSystem.Exists('te_pa_ma_roster_closed')]"
+						}
+						blockoverride "toggle_open" {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_ma_roster_closed') )]"
+						}
+					}
+				}
 				blockoverride "heading_text" {
+					position = { 28 0 }
 					text = "te_pa_ma_roster_header"
 				}
 				blockoverride "heading_right" {
@@ -651,7 +664,7 @@ types te_pa_movement_types
 			}
 			### Compact (te_pa_roster_view unset or compact), the one-line row.
 			flowcontainer = {
-				visible = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
+				visible = "[And( Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) ), Not( GetVariableSystem.Exists('te_pa_ma_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 
@@ -687,7 +700,7 @@ types te_pa_movement_types
 			### Expanded, a card a movement in fixed rows (142 and 6 between),
 			### so the cards scrolled out of view are skipped (gotcha #54).
 			flowcontainer = {
-				visible = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
+				visible = "[And( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ), Not( GetVariableSystem.Exists('te_pa_ma_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				margin_top = 4
@@ -719,7 +732,7 @@ types te_pa_movement_types
 				}
 			}
 			widget = {
-				visible = "[GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)5' )]"
+				visible = "[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)5' ), Not( GetVariableSystem.Exists('te_pa_ma_roster_closed') ) )]"
 				size = { 480 32 }
 
 				te_pa_box_button = {

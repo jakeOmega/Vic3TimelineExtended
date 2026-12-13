@@ -296,6 +296,7 @@ te_pa_monthly = {
 		# January the year's tallies made the brief.
 		te_pa_brief_month = yes
 		te_pa_ov_refresh = yes
+		te_pa_ov_rows_sort = yes
 		te_pa_debug_monthly = yes
 	}
 	# The Concessions track's C3: a country with no market (it has lost every state) runs no quarter, so its Concession
@@ -2405,6 +2406,75 @@ te_pa_ov_refresh = {
 			remove_variable = te_pa_ov_try
 		}
 	}
+}
+
+# Country scope, at the end of each monthly pulse after the overview. The rosters' order (the owner's brief of
+# 2026-12-12: "Sort each roster by its best measure of importance"): each of the three row lists, which the tab's
+# datamodels show in list order, is rebuilt highest first by its kind's measure, te_pa_ov_row_firm_order (Market
+# Power, then Funds), te_pa_ov_row_ma_order (support) and te_pa_ov_row_ca_order (a bloc's share of the weight). Each
+# is copied to te_pa_rows_sort, cleared and filled again in order, as te_pa_ledger_view_rebuild does its view; a row
+# made during the month joins at the end until the next. Named te_pa_ov_* (its values beside the rows' own in
+# te_pa_ma_values.txt and te_pa_ca_values.txt), so the firm-side pulse calls no other kind's definition
+# (test_pa_actor_reach.py).
+te_pa_ov_rows_sort = {
+	save_scope_as = te_pa_ov_home
+	if = {
+		limit = { has_variable_list = te_pa_rows }
+		te_pa_ov_rows_sort_take = { LIST = te_pa_rows }
+		ordered_in_list = {
+			variable = te_pa_rows_sort
+			order_by = te_pa_ov_row_firm_order
+			min = 0
+			max = 200
+			check_range_bounds = no
+			save_scope_as = te_pa_ov_sort_row
+			scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_rows target = scope:te_pa_ov_sort_row } }
+		}
+		clear_variable_list = te_pa_rows_sort
+	}
+	if = {
+		limit = { has_variable_list = te_pa_ma_rows }
+		te_pa_ov_rows_sort_take = { LIST = te_pa_ma_rows }
+		ordered_in_list = {
+			variable = te_pa_rows_sort
+			order_by = te_pa_ov_row_ma_order
+			min = 0
+			max = 200
+			check_range_bounds = no
+			save_scope_as = te_pa_ov_sort_row
+			scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_ov_sort_row } }
+		}
+		clear_variable_list = te_pa_rows_sort
+	}
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		te_pa_ov_rows_sort_take = { LIST = te_pa_ca_rows }
+		ordered_in_list = {
+			variable = te_pa_rows_sort
+			order_by = te_pa_ov_row_ca_order
+			min = 0
+			max = 200
+			check_range_bounds = no
+			save_scope_as = te_pa_ov_sort_row
+			scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_ca_rows target = scope:te_pa_ov_sort_row } }
+		}
+		clear_variable_list = te_pa_rows_sort
+	}
+}
+
+# Country scope (scope:te_pa_ov_home), from te_pa_ov_rows_sort: moves LIST's rows to te_pa_rows_sort and empties LIST,
+# for the caller to fill again in order.
+te_pa_ov_rows_sort_take = {
+	if = {
+		limit = { has_variable_list = te_pa_rows_sort }
+		clear_variable_list = te_pa_rows_sort
+	}
+	every_in_list = {
+		variable = $LIST$
+		save_scope_as = te_pa_ov_sort_row
+		scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_rows_sort target = scope:te_pa_ov_sort_row } }
+	}
+	clear_variable_list = $LIST$
 }
 
 # Country scope, inside te_pa_ov_refresh (scope:te_pa_ov_home the country). How many rows hold goal CODE; it becomes

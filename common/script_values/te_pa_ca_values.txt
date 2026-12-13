@@ -116,3 +116,11 @@ te_pa_ca_tab_n = {
 		}
 	}
 }
+
+# Container scope, a container actor's row: the roster's order (te_pa_ov_rows_sort; the owner's brief of 2026-12-12:
+# "Regional Blocs: ... share of national weight"), highest first: a bloc's share of its country's weight
+# (te_pa_r_rb_share); any other type's row 0, so it keeps its place after the blocs.
+te_pa_ov_row_ca_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_rb_share } value = var:te_pa_r_rb_share }
+}

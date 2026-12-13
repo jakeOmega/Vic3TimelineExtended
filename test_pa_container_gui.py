@@ -91,8 +91,9 @@ class ContainerGuiTest(unittest.TestCase):
                       roster)
         self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]\"",
                       roster)
-        self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( "
-                      "GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) )]\"", roster)
+        self.assertIn("visible = \"[And( Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ), And( "
+                      "GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( "
+                      "GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) ) )]\"", roster)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"",
                       gui_type("te_pa_ca_actor_list"))
         # every list a container type draws from is the container rows', the ledger's or a bloc row's states

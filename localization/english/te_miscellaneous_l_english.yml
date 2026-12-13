@@ -15801,6 +15801,7 @@
  te_pa_retrench_line_4:0 "Retrenching: no longer pays for its press, its foundation or its laboratory, whichever it holds"
  te_pa_retrench_line_5:0 "Retrenching: no longer pays for its press, foundation, laboratory or weakest concession, whichever it holds"
  te_pa_roster_count:0 "#v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!"
+ te_pa_roster_fold_tt:0 "Fold this list away or open it again. The other lists on the tab stay as they are."
  te_pa_roster_header:0 "Firms"
  te_pa_roster_none:0 "No firms."
  te_pa_roster_view_compact:0 "Compact"

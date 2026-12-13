@@ -1670,10 +1670,21 @@ types te_pa_tab_types
 		widget = {
 			size = { 480 30 }
 
+			te_pa_expand_toggle = {
+				onclick = "[GetVariableSystem.Toggle('te_pa_roster_closed')]"
+				tooltip = "te_pa_roster_fold_tt"
+				blockoverride "toggle_closed" {
+					visible = "[GetVariableSystem.Exists('te_pa_roster_closed')]"
+				}
+				blockoverride "toggle_open" {
+					visible = "[Not( GetVariableSystem.Exists('te_pa_roster_closed') )]"
+				}
+			}
 			textbox = {
+				position = { 28 0 }
 				parentanchor = left|vcenter
 				autoresize = yes
-				max_width = 200
+				max_width = 172
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
 				default_format = "#title"
@@ -1750,7 +1761,7 @@ types te_pa_tab_types
 				text = "te_pa_roster_none"
 			}
 			flowcontainer = {
-				visible = "[Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) )]"
+				visible = "[And( Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
@@ -1764,7 +1775,7 @@ types te_pa_tab_types
 				}
 			}
 			flowcontainer = {
-				visible = "[GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' )]"
+				visible = "[And( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				margin_top = 4

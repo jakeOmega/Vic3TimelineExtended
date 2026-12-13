@@ -774,7 +774,10 @@ and the reason behind it in a sentence; its Funds in money and its Connections
 and Standing with their figures (Standing also with the level it drifts to);
 and each holding by name with its strength over its ceiling, in red while it
 stands above its ceiling or went unpaid. A firm with no goal or no holdings
-shows nothing in their place. On the
+shows nothing in their place. Each list runs from the most important down,
+re-sorted each month: firms by Market Power (Funds breaking a tie), movements
+by their support, and blocs by their share of the country's weight. The arrow
+beside each list's heading folds it away, so you can pass a long list. On the
 tab and in the window, hover a term where a label names it (Funds, Connections,
 Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
 strength and ceiling, a concession's Trouble, legal basis and subsidy) for

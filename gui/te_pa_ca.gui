@@ -221,7 +221,20 @@ types te_pa_ca_types
 
 		te_pa_panel = {
 			te_pa_heading = {
+				blockoverride "heading_toggle" {
+					te_pa_expand_toggle = {
+						onclick = "[GetVariableSystem.Toggle('te_pa_ca_roster_closed')]"
+						tooltip = "te_pa_roster_fold_tt"
+						blockoverride "toggle_closed" {
+							visible = "[GetVariableSystem.Exists('te_pa_ca_roster_closed')]"
+						}
+						blockoverride "toggle_open" {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') )]"
+						}
+					}
+				}
 				blockoverride "heading_text" {
+					position = { 28 0 }
 					text = "te_pa_ca_roster_header"
 				}
 				blockoverride "heading_right" {
@@ -230,6 +243,7 @@ types te_pa_ca_types
 				}
 			}
 			flowcontainer = {
+				visible = "[Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
@@ -244,7 +258,7 @@ types te_pa_ca_types
 			}
 			# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
 			flowcontainer = {
-				visible = "[And( GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) )]"
+				visible = "[And( Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ), And( GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
@@ -258,7 +272,7 @@ types te_pa_ca_types
 				}
 			}
 			widget = {
-				visible = "[GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)5' )]"
+				visible = "[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)5' ), Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ) )]"
 				size = { 480 32 }
 
 				te_pa_box_button = {

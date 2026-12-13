@@ -1192,6 +1192,22 @@ te_pa_row_power_order = {
 	if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power }
 }
 
+# Container scope, a firm's row: the roster's order (te_pa_ov_rows_sort, the owner's brief of 2026-12-12: "Firms:
+# Market Power ..., tie-broken by Funds"), highest first. Market Power (0 to 1) in the high digits, Funds (held at
+# 9.9 billion) under them: 1e11 a point of Market Power's 0-to-1, so Funds never reaches the next step.
+te_pa_ov_row_firm_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_power } value = var:te_pa_r_power }
+	multiply = 100000000000
+	if = {
+		limit = { has_variable = te_pa_r_funds var:te_pa_r_funds > 0 }
+		add = {
+			value = var:te_pa_r_funds
+			max = 9900000000
+		}
+	}
+}
+
 # Country scope: the overview's stored figures as the tab reads them, 0 until the first monthly pulse with the rule
 # on has stored them (te_pa_ov_refresh).
 te_pa_tab_firms = { value = 0 if = { limit = { has_variable = te_pa_ov_firms } value = var:te_pa_ov_firms } }
