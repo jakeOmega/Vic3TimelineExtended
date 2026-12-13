@@ -4993,7 +4993,7 @@ space_race_events.96 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_vesta.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_workers_strike.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -5112,7 +5112,7 @@ space_race_events.98 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_olympus_mons.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_council_secession.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_protest.dds"
 
@@ -5412,7 +5412,7 @@ space_race_events.104 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_deep_kuiper.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_marines_retake.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
 
