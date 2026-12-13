@@ -17,7 +17,7 @@
 # national mean and spread), and each slot's copies the states read: te_rb_m<n>_<share> (its means) and te_rb_cu<n>
 # (its anchor's culture).
 # State variables: te_rb_w (weight), te_rb_p_agr, _ind, _urb, _slv (the shares), te_rb_slot (0 none), te_rb_col
-# (1 to 12), te_rb_is_anchor, te_rb_hist_seat (a historical seat, te_rb_seed_at), te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_ring_<n> and te_rb_ar_<n>
+# (1 to 12), te_rb_is_anchor, te_rb_hist_seat (a historical seat, te_rb_seed_at), te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_bloc (its bloc) and te_rb_st_nm_s (its name's faith or people: the map's hover names the bloc), te_rb_ring_<n> and te_rb_ar_<n>
 # (this refresh's rings from bloc n's core and from its anchor), te_rb_seed_no (the refresh count before which it may
 # not seed again), and the assignment's record: te_rb_alt (its second-best slot, 0 none), te_rb_margin (its best
 # affinity less its second-best), te_rb_c1_<term> and te_rb_c2_<term> (the two blocs' affinities by term: geo, prof,
@@ -242,6 +242,8 @@ te_rb_slot_free = {
 		te_pa_drop = { VAR = te_rb_is_anchor }
 		te_pa_drop = { VAR = te_rb_col }
 		te_pa_drop = { VAR = te_rb_anchor_st }
+		te_pa_drop = { VAR = te_rb_bloc }
+		te_pa_drop = { VAR = te_rb_st_nm_s }
 		te_pa_drop = { VAR = te_rb_swing }
 		te_pa_drop = { VAR = te_rb_alt_anchor }
 	}
@@ -1316,6 +1318,8 @@ te_rb_commit = {
 			limit = { var:te_rb_slot = 0 }
 			te_pa_drop = { VAR = te_rb_col }
 			te_pa_drop = { VAR = te_rb_anchor_st }
+			te_pa_drop = { VAR = te_rb_bloc }
+			te_pa_drop = { VAR = te_rb_st_nm_s }
 			te_pa_drop = { VAR = te_rb_swing }
 			te_pa_drop = { VAR = te_rb_alt_anchor }
 		}
@@ -1388,6 +1392,7 @@ te_rb_color = {
 		limit = { var:te_rb_slot ?= $N$ }
 		set_variable = { name = te_rb_col value = local_var:te_rb_c }
 		set_variable = { name = te_rb_anchor_st value = scope:te_rb_bl.var:te_rb_anchor }
+		set_variable = { name = te_rb_bloc value = scope:te_rb_bl }
 	}
 }
 
@@ -1409,6 +1414,13 @@ te_rb_store = {
 		max = 99
 		check_range_bounds = no
 		scope:te_rb_bl = { add_to_variable_list = { name = te_rb_states target = prev } }
+		# The faith or people its name is for, which the map's hover reads (te_rb_st_nm_desc): set at the naming,
+		# which runs just before this store.
+		te_pa_drop = { VAR = te_rb_st_nm_s }
+		if = {
+			limit = { scope:te_rb_bl = { has_variable = te_rb_nm_s } }
+			set_variable = { name = te_rb_st_nm_s value = scope:te_rb_bl.var:te_rb_nm_s }
+		}
 	}
 	scope:te_rb_bl = {
 		change_variable = { name = te_rb_since add = 1 }
@@ -3431,6 +3443,8 @@ te_rb_state_clear = {
 	te_pa_drop = { VAR = te_rb_col }
 	te_pa_drop = { VAR = te_rb_is_anchor }
 	te_pa_drop = { VAR = te_rb_anchor_st }
+	te_pa_drop = { VAR = te_rb_bloc }
+	te_pa_drop = { VAR = te_rb_st_nm_s }
 	te_pa_drop = { VAR = te_rb_alt }
 	te_pa_drop = { VAR = te_rb_margin }
 	te_pa_drop = { VAR = te_rb_swing }
