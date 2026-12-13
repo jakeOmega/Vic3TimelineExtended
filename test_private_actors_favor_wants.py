@@ -408,14 +408,22 @@ class BlockTest(unittest.TestCase):
                       "'(CFixedPoint)0' )]\"", header)
         self.assertNotIn("te_pa_fw_none", panel)
 
-    def test_a_firms_line_keeps_a_slot_for_a_request(self):
+    def test_each_actors_line_has_its_icon_and_arrow_alone(self):
+        # the owner's final polish of 2026-12-13: no Ask button (it opened the works' state, not an ask), and each
+        # actor's small icon beside its name, so the kinds tell apart in the one list
         line = gui_type("te_pa_fw_firm_line")
         self.assertIn("size = { 480 26 }", line)
-        self.assertIn("maximumsize = { 380 26 }", line)
-        self.assertIn('block "fw_actions"', line)
+        self.assertIn("maximumsize = { 352 26 }", line)
+        self.assertIn('texture = "[Company.GetCompanyType.GetIcon]"', line)
         slot = line[line.index('block "fw_actions"'):]
         self.assertIn("te_pa_firm_link = {", slot)
+        self.assertNotIn("te_pa_fw_ask_works", line)
+        self.assertNotIn("OpenStatePanel", line)
         self.assertIn("raw_text = \"[Company.GetNameNoFormatting]\"", line)
+        self.assertIn('block "aw_icon"', gui_type("te_pa_aw_name_line"))
+        panel = gui_type("te_pa_wants_panel")
+        self.assertIn('texture = "[PoliticalMovement.GetTexture]"', panel)
+        self.assertEqual(panel.count('blockoverride "aw_icon"'), 2)
 
     def test_a_line_a_want_each_read_live(self):
         lines = gui_type("te_pa_fw_lines")
@@ -434,14 +442,15 @@ class BlockTest(unittest.TestCase):
                 self.assertIn(f"te_pa_fw_{want}_tt", self.loc)
         self.assertEqual(values["te_pa_fw_n"], "value = 0 var:te_pa_r_firm ?= { add = te_pa_fw_firm_n }")
 
-    def test_the_layouts_place_it_under_the_petition_box(self):
-        # the owner's brief of 2026-12-12: with the petition box, ahead of the Year in Brief and Standing Orders
+    def test_the_layouts_place_it_last_in_column_1(self):
+        # the owner's final polish of 2026-12-13: after the Year in Brief and Standing Orders, so expanding a long
+        # list never pushes them off the bottom of the screen
         for name in ("te_pa_tab_body", "te_pa_wide_sections"):
             body = gui_type(name)
             with self.subTest(layout=name):
                 self.assertLess(body.index("te_pa_petition_panel = {}"), body.index("te_pa_wants_panel = {}"))
-                self.assertLess(body.index("te_pa_wants_panel = {}"), body.index("te_pa_brief_panel = {}"))
-                self.assertLess(body.index("te_pa_wants_panel = {}"), body.index("te_pa_orders_panel = {}"))
+                self.assertLess(body.index("te_pa_brief_panel = {}"), body.index("te_pa_wants_panel = {}"))
+                self.assertLess(body.index("te_pa_orders_panel = {}"), body.index("te_pa_wants_panel = {}"))
 
     def test_the_favors_card_shows_its_own_firms_wants(self):
         card = gui_type("te_pa_page_favors")

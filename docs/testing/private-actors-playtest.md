@@ -6836,3 +6836,23 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Turmoil until the next month; nothing errors.
 1322. **Single-state bloc.** A bloc of one state shows "Single-state bloc" under What Holds It Together, with its
       hover, in place of "Its states' pull" and "What holds it most"; Public Money has no note under it.
+
+### The final polish, PR A: column 1's order and the wants list (items 1323 to 1325; 2026-12-13)
+
+1323. **Order.** Column 1 reads the overview, the petition box, the Year in Brief, Standing Orders, then What Our
+      Actors Want; opening a long wants list leaves the brief and Standing Orders where they were.
+1324. **No Ask.** A firm's line in What Our Actors Want has its arrow alone; the state card's Ask a Firm section still
+      asks for holdings.
+1325. **Icons.** Each line shows its actor's small icon: a firm its company type's, an organization its movement's
+      picture, a bloc a placeholder icon (the art pass replaces it); the names still wrap to two lines.
+
+### The final polish, PR B: the overview's cross-actor 2 x 2 (items 1326 to 1329; 2026-12-13)
+
+1326. **Boxes.** The overview shows Firms (count, Prospering, Failing), Market Power (the concept link, "Top: N,
+      <firm>", "Goal: <goal>"), Organizations (count and furthest stage, Militancy) and Regional Blocs (count, Top
+      Leverage), two to a row, nothing elided at 1920 × 1080 but a long firm name, which shrinks first.
+1327. **Hovers.** Each box's hover says what it counts; Market Power's gives the firm's and the goal's both.
+1328. **Lines.** Investment Reduction and Firm Research stay under the boxes; a criminal network's line shows while
+      the country has one.
+1329. **No firms.** A country with organizations or blocs but no firm shows the grid (Firms: 0) without the two firm
+      lines; a country with no actor at all shows "No firms."

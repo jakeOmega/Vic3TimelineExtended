@@ -595,14 +595,14 @@ class GuiTest(unittest.TestCase):
         self.assertNotIn("te_pa_hr_line_moves", line)
         self.assertIn('text = "te_pa_hr_btn_new"', line)
 
-    def test_ask_in_what_our_firms_want(self):
+    def test_no_ask_in_what_our_actors_want(self):
+        # the owner's final polish of 2026-12-13: the "Ask" button only opened the works' state, so it went; the
+        # state card's Ask a Firm section is where a holding is asked for
         gui = pa_gui(ROOT)
         firm_line = gui[gui.index("type te_pa_fw_firm_line = widget {"):]
-        slot = firm_line[firm_line.index('block "fw_actions" {'):firm_line.index("te_pa_firm_link = {")]
-        self.assertIn("size = { 68 24 }", slot)  # 68 + 4 + the arrow's 20 = 92 of the slot's 96
-        self.assertIn("InformationPanelBar.OpenStatePanel( State.AccessSelf )", slot)
-        self.assertIn("Var('te_pa_r_seat').GetState", slot)
-        self.assertIn("Not( GetMetaPlayer.IsObserver )", slot)
+        firm_line = firm_line[:firm_line.index("\n\ttype ")]
+        self.assertNotIn("OpenStatePanel", firm_line)
+        self.assertNotIn("te_pa_fw_ask_works", firm_line)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
