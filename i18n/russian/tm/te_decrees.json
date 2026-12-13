@@ -135,13 +135,25 @@
   "en": "Development Priority",
   "ru": "Приоритет развития"
  },
+ "decree_te_rb_development_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_dev_effects$",
+  "ru": "Директива для регионального блока, чьё представительство заседает в этой области; издаётся со страницы блока в окне «Частные акторы». $te_rb_dir_dev_effects$"
+ },
  "decree_te_rb_garrison": {
   "en": "Federal Garrison",
   "ru": "Федеральный гарнизон"
  },
+ "decree_te_rb_garrison_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_gar_effects$",
+  "ru": "Директива для регионального блока, чьё представительство заседает в этой области; издаётся со страницы блока в окне «Частные акторы». $te_rb_dir_gar_effects$"
+ },
  "decree_te_rb_patronage": {
   "en": "Federal Patronage",
   "ru": "Федеральное покровительство"
+ },
+ "decree_te_rb_patronage_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_pat_effects$",
+  "ru": "Директива для регионального блока, чьё представительство заседает в этой области; издаётся со страницы блока в окне «Частные акторы». $te_rb_dir_pat_effects$"
  },
  "decree_trade_reform": {
   "en": "Trade Reform",

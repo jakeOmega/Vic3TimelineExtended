@@ -719,6 +719,14 @@
   "en": "$bolivian$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $bolivian$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_andean_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_andean$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_andean$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_andean_status_carry_open": {
+  "en": "The merge is complete, and $cm_andean$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_andean$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_andean_status_complete": {
   "en": "The merge is complete: $cm_andean$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $cm_andean$ стала национальной во всей сфере."
@@ -790,6 +798,14 @@
  "je_te_cm_anglophone_status_busy_2": {
   "en": "$yankee$ or $cm_american$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культур $yankee$ или $cm_american$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_anglophone_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_anglophone$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_anglophone$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_anglophone_status_carry_open": {
+  "en": "The merge is complete, and $cm_anglophone$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_anglophone$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_anglophone_status_complete": {
   "en": "The merge is complete: $cm_anglophone$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -895,6 +911,14 @@
   "en": "$yemenite$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $yemenite$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_arab_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_arab$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_arab$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_arab_status_carry_open": {
+  "en": "The merge is complete, and $cm_arab$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_arab$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_arab_status_complete": {
   "en": "The merge is complete: $cm_arab$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_arab$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -995,6 +1019,14 @@
   "en": "$sulista$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $sulista$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_brazilian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $brazilian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $brazilian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_brazilian_status_carry_open": {
+  "en": "The merge is complete, and $brazilian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $brazilian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_brazilian_status_complete": {
   "en": "The merge is complete: $brazilian$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $brazilian$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -1066,6 +1098,14 @@
  "je_te_cm_british_status_busy_2": {
   "en": "$scottish$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $scottish$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_british_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $british$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $british$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_british_status_carry_open": {
+  "en": "The merge is complete, and $british$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $british$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_british_status_complete": {
   "en": "The merge is complete: $british$ is the national culture across the sphere.",
@@ -1139,6 +1179,14 @@
   "en": "$hakka$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $hakka$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_chinese_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $han$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $han$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_chinese_status_carry_open": {
+  "en": "The merge is complete, and $han$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $han$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_chinese_status_complete": {
   "en": "The merge is complete: $han$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $han$ стала национальной во всей сфере."
@@ -1211,6 +1259,14 @@
   "en": "$slovak$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $slovak$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_czechoslovak_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_czechoslovak$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_czechoslovak$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_czechoslovak_status_carry_open": {
+  "en": "The merge is complete, and $cm_czechoslovak$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_czechoslovak$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_czechoslovak_status_complete": {
   "en": "The merge is complete: $cm_czechoslovak$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_czechoslovak$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -1279,6 +1335,14 @@
   "en": "$malayalam$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $malayalam$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_dravidian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_dravidian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_dravidian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_dravidian_status_carry_open": {
+  "en": "The merge is complete, and $cm_dravidian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_dravidian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_dravidian_status_complete": {
   "en": "The merge is complete: $cm_dravidian$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_dravidian$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -1343,6 +1407,14 @@
   "en": "$flemish$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $flemish$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_dutch_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $dutch$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $dutch$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_dutch_status_carry_open": {
+  "en": "The merge is complete, and $dutch$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $dutch$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_dutch_status_complete": {
   "en": "The merge is complete: $dutch$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $dutch$ стала национальной во всей сфере."
@@ -1406,6 +1478,14 @@
  "je_te_cm_east_african_status_busy_3": {
   "en": "$sukuma$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $sukuma$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_east_african_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_east_african$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_east_african$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_east_african_status_carry_open": {
+  "en": "The merge is complete, and $cm_east_african$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_east_african$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_east_african_status_complete": {
   "en": "The merge is complete: $cm_east_african$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -1495,6 +1575,14 @@
   "en": "$byelorussian$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $byelorussian$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_east_slavic_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_east_slavic$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_east_slavic$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_east_slavic_status_carry_open": {
+  "en": "The merge is complete, and $cm_east_slavic$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_east_slavic$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_east_slavic_status_complete": {
   "en": "The merge is complete: $cm_east_slavic$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $cm_east_slavic$ стала национальной во всей сфере."
@@ -1579,6 +1667,14 @@
   "en": "$ilocano$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $ilocano$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_filipino_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $filipino$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $filipino$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_filipino_status_carry_open": {
+  "en": "The merge is complete, and $filipino$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $filipino$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_filipino_status_complete": {
   "en": "The merge is complete: $filipino$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $filipino$ стала национальной во всей сфере."
@@ -1643,6 +1739,14 @@
   "en": "$karelian$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $karelian$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_finnish_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $finnish$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $finnish$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_finnish_status_carry_open": {
+  "en": "The merge is complete, and $finnish$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $finnish$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_finnish_status_complete": {
   "en": "The merge is complete: $finnish$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $finnish$ стала национальной во всей сфере."
@@ -1698,6 +1802,14 @@
  "je_te_cm_french_status_busy_2": {
   "en": "$occitan$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $occitan$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_french_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $french$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $french$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_french_status_carry_open": {
+  "en": "The merge is complete, and $french$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $french$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_french_status_complete": {
   "en": "The merge is complete: $french$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -1762,6 +1874,14 @@
  "je_te_cm_german_status_busy_2": {
   "en": "$south_german$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $south_german$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_german_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_german$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_german$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_german_status_carry_open": {
+  "en": "The merge is complete, and $cm_german$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_german$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_german_status_complete": {
   "en": "The merge is complete: $cm_german$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -1830,6 +1950,14 @@
  "je_te_cm_gran_colombian_status_busy_3": {
   "en": "$ecuadorian$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $ecuadorian$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_gran_colombian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_gran_colombian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_gran_colombian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_gran_colombian_status_carry_open": {
+  "en": "The merge is complete, and $cm_gran_colombian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_gran_colombian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_gran_colombian_status_complete": {
   "en": "The merge is complete: $cm_gran_colombian$ is the national culture across the sphere.",
@@ -1919,6 +2047,14 @@
   "en": "$bageli$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $bageli$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_hindustani_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $hindustani$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $hindustani$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_hindustani_status_carry_open": {
+  "en": "The merge is complete, and $hindustani$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $hindustani$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_hindustani_status_complete": {
   "en": "The merge is complete: $hindustani$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $hindustani$ стала национальной во всей сфере."
@@ -1986,6 +2122,14 @@
  "je_te_cm_hungarian_status_busy_2": {
   "en": "$szekely$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $szekely$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_hungarian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $hungarian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $hungarian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_hungarian_status_carry_open": {
+  "en": "The merge is complete, and $hungarian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $hungarian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_hungarian_status_complete": {
   "en": "The merge is complete: $hungarian$ is the national culture across the sphere.",
@@ -2059,6 +2203,14 @@
   "en": "$bornean$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $bornean$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_indonesian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_indonesian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_indonesian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_indonesian_status_carry_open": {
+  "en": "The merge is complete, and $cm_indonesian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_indonesian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_indonesian_status_complete": {
   "en": "The merge is complete: $cm_indonesian$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_indonesian$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -2127,6 +2279,14 @@
   "en": "$south_italian$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $south_italian$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_italian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_italian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_italian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_italian_status_carry_open": {
+  "en": "The merge is complete, and $cm_italian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_italian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_italian_status_complete": {
   "en": "The merge is complete: $cm_italian$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_italian$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -2186,6 +2346,14 @@
  "je_te_cm_japanese_status_busy_2": {
   "en": "$ryukyuan$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $ryukyuan$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_japanese_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $japanese$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $japanese$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_japanese_status_carry_open": {
+  "en": "The merge is complete, and $japanese$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $japanese$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_japanese_status_complete": {
   "en": "The merge is complete: $japanese$ is the national culture across the sphere.",
@@ -2262,6 +2430,14 @@
  "je_te_cm_latin_status_busy_4": {
   "en": "$portuguese$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $portuguese$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_latin_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_latin$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_latin$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_latin_status_carry_open": {
+  "en": "The merge is complete, and $cm_latin$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_latin$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_latin_status_complete": {
   "en": "The merge is complete: $cm_latin$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -2359,6 +2535,14 @@
   "en": "$xhosa$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $xhosa$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_nguni_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_nguni$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_nguni$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_nguni_status_carry_open": {
+  "en": "The merge is complete, and $cm_nguni$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_nguni$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_nguni_status_complete": {
   "en": "The merge is complete: $cm_nguni$ is the national culture across the sphere.",
   "ru": "Слияние завершено: культура $cm_nguni$ стала национальной во всей сфере."
@@ -2419,6 +2603,14 @@
   "en": "$azerbaijani$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $azerbaijani$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_oghuz_turkic_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_oghuz_turkic$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_oghuz_turkic$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_oghuz_turkic_status_carry_open": {
+  "en": "The merge is complete, and $cm_oghuz_turkic$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_oghuz_turkic$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_oghuz_turkic_status_complete": {
   "en": "The merge is complete: $cm_oghuz_turkic$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_oghuz_turkic$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -2474,6 +2666,14 @@
  "je_te_cm_pan_malay_status_busy_2": {
   "en": "$filipino$ is still forming in its own merge, which has to finish first.",
   "ru": "Культура $filipino$ ещё формируется в собственном слиянии, которое должно завершиться первым."
+ },
+ "je_te_cm_pan_malay_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_pan_malay$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_pan_malay$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_pan_malay_status_carry_open": {
+  "en": "The merge is complete, and $cm_pan_malay$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_pan_malay$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_pan_malay_status_complete": {
   "en": "The merge is complete: $cm_pan_malay$ is the national culture across the sphere.",
@@ -2554,6 +2754,14 @@
  "je_te_cm_pan_slavic_status_busy_3": {
   "en": "$cm_yugoslav$ is still forming in its own merge, which has to finish first.",
   "ru": "Культура $cm_yugoslav$ ещё формируется в собственном слиянии, которое должно завершиться первым."
+ },
+ "je_te_cm_pan_slavic_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_pan_slavic$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_pan_slavic$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_pan_slavic_status_carry_open": {
+  "en": "The merge is complete, and $cm_pan_slavic$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_pan_slavic$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_pan_slavic_status_complete": {
   "en": "The merge is complete: $cm_pan_slavic$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -2663,6 +2871,14 @@
   "en": "$kirgiz$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $kirgiz$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_pan_turkic_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_pan_turkic$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_pan_turkic$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_pan_turkic_status_carry_open": {
+  "en": "The merge is complete, and $cm_pan_turkic$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_pan_turkic$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_pan_turkic_status_complete": {
   "en": "The merge is complete: $cm_pan_turkic$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_pan_turkic$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -2759,6 +2975,14 @@
   "en": "$luri$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $luri$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_persian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $persian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $persian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_persian_status_carry_open": {
+  "en": "The merge is complete, and $persian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $persian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_persian_status_complete": {
   "en": "The merge is complete: $persian$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $persian$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -2830,6 +3054,14 @@
  "je_te_cm_platine_status_busy_4": {
   "en": "$paraguayan$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $paraguayan$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_platine_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_platine$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_platine$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_platine_status_carry_open": {
+  "en": "The merge is complete, and $cm_platine$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_platine$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_platine_status_complete": {
   "en": "The merge is complete: $cm_platine$ is the national culture across the sphere.",
@@ -2907,6 +3139,14 @@
   "en": "$norwegian$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $norwegian$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_scandinavian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_scandinavian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_scandinavian$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_scandinavian_status_carry_open": {
+  "en": "The merge is complete, and $cm_scandinavian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_scandinavian$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_scandinavian_status_complete": {
   "en": "The merge is complete: $cm_scandinavian$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_scandinavian$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -2978,6 +3218,14 @@
  "je_te_cm_yugoslav_status_busy_3": {
   "en": "$bosniak$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $bosniak$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_yugoslav_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_yugoslav$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_yugoslav$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_yugoslav_status_carry_open": {
+  "en": "The merge is complete, and $cm_yugoslav$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_yugoslav$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
  },
  "je_te_cm_yugoslav_status_complete": {
   "en": "The merge is complete: $cm_yugoslav$ is the national culture across the sphere. Cultures that qualify later can still join.",
@@ -3263,6 +3511,14 @@
   "en": "#b $afro_american$#! pops have joined and convert to $cm_anglophone$ each year. The next yearly census measures $cm_anglophone$'s share of their homeland.",
   "ru": "Население культуры #b $afro_american$#! присоединилось и ежегодно переходит в культуру $cm_anglophone$. Следующая ежегодная перепись измерит долю культуры $cm_anglophone$ на его исторической родине."
  },
+ "te_cmg_anglophone_opt_afro_american_joined_other": {
+  "en": "#b $afro_american$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_anglophone$ holds [GetGlobalVariable('te_cm_dom_anglophone_afro_american').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $afro_american$ pop switches.",
+  "ru": "Население культуры #b $afro_american$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_anglophone$ составляет [GetGlobalVariable('te_cm_dom_anglophone_afro_american').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $afro_american$ переключается."
+ },
+ "te_cmg_anglophone_opt_afro_american_joined_other_new": {
+  "en": "#b $afro_american$#! pops have joined under another country, whose sphere converts them to $cm_anglophone$ each year.",
+  "ru": "Население культуры #b $afro_american$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_anglophone$."
+ },
  "te_cmg_anglophone_opt_afro_american_joined_sol": {
   "en": "#b $afro_american$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $afro_american$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -3347,6 +3603,14 @@
   "en": "#b $anglo_canadian$#! pops have joined and convert to $cm_anglophone$ each year. The next yearly census measures $cm_anglophone$'s share of their homeland.",
   "ru": "Население культуры #b $anglo_canadian$#! присоединилось и ежегодно переходит в культуру $cm_anglophone$. Следующая ежегодная перепись измерит долю культуры $cm_anglophone$ на его исторической родине."
  },
+ "te_cmg_anglophone_opt_anglo_canadian_joined_other": {
+  "en": "#b $anglo_canadian$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_anglophone$ holds [GetGlobalVariable('te_cm_dom_anglophone_anglo_canadian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $anglo_canadian$ pop switches.",
+  "ru": "Население культуры #b $anglo_canadian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_anglophone$ составляет [GetGlobalVariable('te_cm_dom_anglophone_anglo_canadian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $anglo_canadian$ переключается."
+ },
+ "te_cmg_anglophone_opt_anglo_canadian_joined_other_new": {
+  "en": "#b $anglo_canadian$#! pops have joined under another country, whose sphere converts them to $cm_anglophone$ each year.",
+  "ru": "Население культуры #b $anglo_canadian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_anglophone$."
+ },
  "te_cmg_anglophone_opt_anglo_canadian_joined_sol": {
   "en": "#b $anglo_canadian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $anglo_canadian$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -3423,6 +3687,14 @@
   "en": "#b $australian$#! pops have joined and convert to $cm_anglophone$ each year. The next yearly census measures $cm_anglophone$'s share of their homeland.",
   "ru": "Население культуры #b $australian$#! присоединилось и ежегодно переходит в культуру $cm_anglophone$. Следующая ежегодная перепись измерит долю культуры $cm_anglophone$ на его исторической родине."
  },
+ "te_cmg_anglophone_opt_australian_joined_other": {
+  "en": "#b $australian$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_anglophone$ holds [GetGlobalVariable('te_cm_dom_anglophone_australian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $australian$ pop switches.",
+  "ru": "Население культуры #b $australian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_anglophone$ составляет [GetGlobalVariable('te_cm_dom_anglophone_australian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $australian$ переключается."
+ },
+ "te_cmg_anglophone_opt_australian_joined_other_new": {
+  "en": "#b $australian$#! pops have joined under another country, whose sphere converts them to $cm_anglophone$ each year.",
+  "ru": "Население культуры #b $australian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_anglophone$."
+ },
  "te_cmg_anglophone_opt_australian_joined_sol": {
   "en": "#b $australian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $australian$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -3498,6 +3770,14 @@
  "te_cmg_anglophone_opt_dixie_joined_new": {
   "en": "#b $dixie$#! pops have joined and convert to $cm_anglophone$ each year. The next yearly census measures $cm_anglophone$'s share of their homeland.",
   "ru": "Население культуры #b $dixie$#! присоединилось и ежегодно переходит в культуру $cm_anglophone$. Следующая ежегодная перепись измерит долю культуры $cm_anglophone$ на его исторической родине."
+ },
+ "te_cmg_anglophone_opt_dixie_joined_other": {
+  "en": "#b $dixie$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_anglophone$ holds [GetGlobalVariable('te_cm_dom_anglophone_dixie').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $dixie$ pop switches.",
+  "ru": "Население культуры #b $dixie$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_anglophone$ составляет [GetGlobalVariable('te_cm_dom_anglophone_dixie').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $dixie$ переключается."
+ },
+ "te_cmg_anglophone_opt_dixie_joined_other_new": {
+  "en": "#b $dixie$#! pops have joined under another country, whose sphere converts them to $cm_anglophone$ each year.",
+  "ru": "Население культуры #b $dixie$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_anglophone$."
  },
  "te_cmg_anglophone_opt_dixie_joined_sol": {
   "en": "#b $dixie$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -3578,6 +3858,14 @@
  "te_cmg_anglophone_opt_scottish_joined_new": {
   "en": "#b $scottish$#! pops have joined and convert to $cm_anglophone$ each year. The next yearly census measures $cm_anglophone$'s share of their homeland.",
   "ru": "Население культуры #b $scottish$#! присоединилось и ежегодно переходит в культуру $cm_anglophone$. Следующая ежегодная перепись измерит долю культуры $cm_anglophone$ на его исторической родине."
+ },
+ "te_cmg_anglophone_opt_scottish_joined_other": {
+  "en": "#b $scottish$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_anglophone$ holds [GetGlobalVariable('te_cm_dom_anglophone_scottish').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $scottish$ pop switches.",
+  "ru": "Население культуры #b $scottish$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_anglophone$ составляет [GetGlobalVariable('te_cm_dom_anglophone_scottish').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $scottish$ переключается."
+ },
+ "te_cmg_anglophone_opt_scottish_joined_other_new": {
+  "en": "#b $scottish$#! pops have joined under another country, whose sphere converts them to $cm_anglophone$ each year.",
+  "ru": "Население культуры #b $scottish$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_anglophone$."
  },
  "te_cmg_anglophone_opt_scottish_joined_sol": {
   "en": "#b $scottish$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -3699,6 +3987,14 @@
   "en": "#b $bidan$#! pops have joined and convert to $cm_arab$ each year. The next yearly census measures $cm_arab$'s share of their homeland.",
   "ru": "Население культуры #b $bidan$#! присоединилось и ежегодно переходит в культуру $cm_arab$. Следующая ежегодная перепись измерит долю культуры $cm_arab$ на его исторической родине."
  },
+ "te_cmg_arab_opt_bidan_joined_other": {
+  "en": "#b $bidan$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_arab$ holds [GetGlobalVariable('te_cm_dom_arab_bidan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $bidan$ pop switches.",
+  "ru": "Население культуры #b $bidan$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_arab$ составляет [GetGlobalVariable('te_cm_dom_arab_bidan').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $bidan$ переключается."
+ },
+ "te_cmg_arab_opt_bidan_joined_other_new": {
+  "en": "#b $bidan$#! pops have joined under another country, whose sphere converts them to $cm_arab$ each year.",
+  "ru": "Население культуры #b $bidan$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_arab$."
+ },
  "te_cmg_arab_opt_bidan_joined_sol": {
   "en": "#b $bidan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $bidan$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -3779,6 +4075,14 @@
   "en": "#b $haratin$#! pops have joined and convert to $cm_arab$ each year. The next yearly census measures $cm_arab$'s share of their homeland.",
   "ru": "Население культуры #b $haratin$#! присоединилось и ежегодно переходит в культуру $cm_arab$. Следующая ежегодная перепись измерит долю культуры $cm_arab$ на его исторической родине."
  },
+ "te_cmg_arab_opt_haratin_joined_other": {
+  "en": "#b $haratin$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_arab$ holds [GetGlobalVariable('te_cm_dom_arab_haratin').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $haratin$ pop switches.",
+  "ru": "Население культуры #b $haratin$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_arab$ составляет [GetGlobalVariable('te_cm_dom_arab_haratin').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $haratin$ переключается."
+ },
+ "te_cmg_arab_opt_haratin_joined_other_new": {
+  "en": "#b $haratin$#! pops have joined under another country, whose sphere converts them to $cm_arab$ each year.",
+  "ru": "Население культуры #b $haratin$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_arab$."
+ },
  "te_cmg_arab_opt_haratin_joined_sol": {
   "en": "#b $haratin$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $haratin$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -3858,6 +4162,14 @@
  "te_cmg_arab_opt_sudanese_joined_new": {
   "en": "#b $sudanese$#! pops have joined and convert to $cm_arab$ each year. The next yearly census measures $cm_arab$'s share of their homeland.",
   "ru": "Население культуры #b $sudanese$#! присоединилось и ежегодно переходит в культуру $cm_arab$. Следующая ежегодная перепись измерит долю культуры $cm_arab$ на его исторической родине."
+ },
+ "te_cmg_arab_opt_sudanese_joined_other": {
+  "en": "#b $sudanese$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_arab$ holds [GetGlobalVariable('te_cm_dom_arab_sudanese').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $sudanese$ pop switches.",
+  "ru": "Население культуры #b $sudanese$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_arab$ составляет [GetGlobalVariable('te_cm_dom_arab_sudanese').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $sudanese$ переключается."
+ },
+ "te_cmg_arab_opt_sudanese_joined_other_new": {
+  "en": "#b $sudanese$#! pops have joined under another country, whose sphere converts them to $cm_arab$ each year.",
+  "ru": "Население культуры #b $sudanese$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_arab$."
  },
  "te_cmg_arab_opt_sudanese_joined_sol": {
   "en": "#b $sudanese$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -3986,6 +4298,14 @@
  "te_cmg_brazilian_opt_afro_brazilian_joined_new": {
   "en": "#b $afro_brazilian$#! pops have joined and convert to $brazilian$ each year. The next yearly census measures $brazilian$'s share of their homeland.",
   "ru": "Население культуры #b $afro_brazilian$#! присоединилось и ежегодно переходит в культуру $brazilian$. Следующая ежегодная перепись измерит долю культуры $brazilian$ на его исторической родине."
+ },
+ "te_cmg_brazilian_opt_afro_brazilian_joined_other": {
+  "en": "#b $afro_brazilian$#! pops have joined under another country, whose sphere converts them: in their homeland $brazilian$ holds [GetGlobalVariable('te_cm_dom_brazilian_afro_brazilian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $afro_brazilian$ pop switches.",
+  "ru": "Население культуры #b $afro_brazilian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $brazilian$ составляет [GetGlobalVariable('te_cm_dom_brazilian_afro_brazilian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $afro_brazilian$ переключается."
+ },
+ "te_cmg_brazilian_opt_afro_brazilian_joined_other_new": {
+  "en": "#b $afro_brazilian$#! pops have joined under another country, whose sphere converts them to $brazilian$ each year.",
+  "ru": "Население культуры #b $afro_brazilian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $brazilian$."
  },
  "te_cmg_brazilian_opt_afro_brazilian_joined_sol": {
   "en": "#b $afro_brazilian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -4171,6 +4491,14 @@
   "en": "#b $sorb$#! pops have joined and convert to $cm_czechoslovak$ each year. The next yearly census measures $cm_czechoslovak$'s share of their homeland.",
   "ru": "Население культуры #b $sorb$#! присоединилось и ежегодно переходит в культуру $cm_czechoslovak$. Следующая ежегодная перепись измерит долю культуры $cm_czechoslovak$ на его исторической родине."
  },
+ "te_cmg_czechoslovak_opt_sorb_joined_other": {
+  "en": "#b $sorb$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_czechoslovak$ holds [GetGlobalVariable('te_cm_dom_czechoslovak_sorb').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $sorb$ pop switches.",
+  "ru": "Население культуры #b $sorb$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_czechoslovak$ составляет [GetGlobalVariable('te_cm_dom_czechoslovak_sorb').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $sorb$ переключается."
+ },
+ "te_cmg_czechoslovak_opt_sorb_joined_other_new": {
+  "en": "#b $sorb$#! pops have joined under another country, whose sphere converts them to $cm_czechoslovak$ each year.",
+  "ru": "Население культуры #b $sorb$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_czechoslovak$."
+ },
  "te_cmg_czechoslovak_opt_sorb_joined_sol": {
   "en": "#b $sorb$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $sorb$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -4282,6 +4610,14 @@
  "te_cmg_dravidian_opt_telegu_joined_new": {
   "en": "#b $telegu$#! pops have joined and convert to $cm_dravidian$ each year. The next yearly census measures $cm_dravidian$'s share of their homeland.",
   "ru": "Население культуры #b $telegu$#! присоединилось и ежегодно переходит в культуру $cm_dravidian$. Следующая ежегодная перепись измерит долю культуры $cm_dravidian$ на его исторической родине."
+ },
+ "te_cmg_dravidian_opt_telegu_joined_other": {
+  "en": "#b $telegu$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_dravidian$ holds [GetGlobalVariable('te_cm_dom_dravidian_telegu').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $telegu$ pop switches.",
+  "ru": "Население культуры #b $telegu$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_dravidian$ составляет [GetGlobalVariable('te_cm_dom_dravidian_telegu').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $telegu$ переключается."
+ },
+ "te_cmg_dravidian_opt_telegu_joined_other_new": {
+  "en": "#b $telegu$#! pops have joined under another country, whose sphere converts them to $cm_dravidian$ each year.",
+  "ru": "Население культуры #b $telegu$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_dravidian$."
  },
  "te_cmg_dravidian_opt_telegu_joined_sol": {
   "en": "#b $telegu$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -4419,6 +4755,14 @@
   "en": "#b $kikuyu$#! pops have joined and convert to $cm_east_african$ each year. The next yearly census measures $cm_east_african$'s share of their homeland.",
   "ru": "Население культуры #b $kikuyu$#! присоединилось и ежегодно переходит в культуру $cm_east_african$. Следующая ежегодная перепись измерит долю культуры $cm_east_african$ на его исторической родине."
  },
+ "te_cmg_east_african_opt_kikuyu_joined_other": {
+  "en": "#b $kikuyu$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_east_african$ holds [GetGlobalVariable('te_cm_dom_east_african_kikuyu').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kikuyu$ pop switches.",
+  "ru": "Население культуры #b $kikuyu$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_east_african$ составляет [GetGlobalVariable('te_cm_dom_east_african_kikuyu').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $kikuyu$ переключается."
+ },
+ "te_cmg_east_african_opt_kikuyu_joined_other_new": {
+  "en": "#b $kikuyu$#! pops have joined under another country, whose sphere converts them to $cm_east_african$ each year.",
+  "ru": "Население культуры #b $kikuyu$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_east_african$."
+ },
  "te_cmg_east_african_opt_kikuyu_joined_sol": {
   "en": "#b $kikuyu$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $kikuyu$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -4498,6 +4842,14 @@
  "te_cmg_east_african_opt_lacustrine_bantu_joined_new": {
   "en": "#b $lacustrine_bantu$#! pops have joined and convert to $cm_east_african$ each year. The next yearly census measures $cm_east_african$'s share of their homeland.",
   "ru": "Население культуры #b $lacustrine_bantu$#! присоединилось и ежегодно переходит в культуру $cm_east_african$. Следующая ежегодная перепись измерит долю культуры $cm_east_african$ на его исторической родине."
+ },
+ "te_cmg_east_african_opt_lacustrine_bantu_joined_other": {
+  "en": "#b $lacustrine_bantu$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_east_african$ holds [GetGlobalVariable('te_cm_dom_east_african_lacustrine_bantu').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $lacustrine_bantu$ pop switches.",
+  "ru": "Население культуры #b $lacustrine_bantu$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_east_african$ составляет [GetGlobalVariable('te_cm_dom_east_african_lacustrine_bantu').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $lacustrine_bantu$ переключается."
+ },
+ "te_cmg_east_african_opt_lacustrine_bantu_joined_other_new": {
+  "en": "#b $lacustrine_bantu$#! pops have joined under another country, whose sphere converts them to $cm_east_african$ each year.",
+  "ru": "Население культуры #b $lacustrine_bantu$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_east_african$."
  },
  "te_cmg_east_african_opt_lacustrine_bantu_joined_sol": {
   "en": "#b $lacustrine_bantu$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -4579,6 +4931,14 @@
   "en": "#b $makua$#! pops have joined and convert to $cm_east_african$ each year. The next yearly census measures $cm_east_african$'s share of their homeland.",
   "ru": "Население культуры #b $makua$#! присоединилось и ежегодно переходит в культуру $cm_east_african$. Следующая ежегодная перепись измерит долю культуры $cm_east_african$ на его исторической родине."
  },
+ "te_cmg_east_african_opt_makua_joined_other": {
+  "en": "#b $makua$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_east_african$ holds [GetGlobalVariable('te_cm_dom_east_african_makua').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $makua$ pop switches.",
+  "ru": "Население культуры #b $makua$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_east_african$ составляет [GetGlobalVariable('te_cm_dom_east_african_makua').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $makua$ переключается."
+ },
+ "te_cmg_east_african_opt_makua_joined_other_new": {
+  "en": "#b $makua$#! pops have joined under another country, whose sphere converts them to $cm_east_african$ each year.",
+  "ru": "Население культуры #b $makua$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_east_african$."
+ },
  "te_cmg_east_african_opt_makua_joined_sol": {
   "en": "#b $makua$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $makua$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -4658,6 +5018,14 @@
  "te_cmg_east_african_opt_yao_joined_new": {
   "en": "#b $yao$#! pops have joined and convert to $cm_east_african$ each year. The next yearly census measures $cm_east_african$'s share of their homeland.",
   "ru": "Население культуры #b $yao$#! присоединилось и ежегодно переходит в культуру $cm_east_african$. Следующая ежегодная перепись измерит долю культуры $cm_east_african$ на его исторической родине."
+ },
+ "te_cmg_east_african_opt_yao_joined_other": {
+  "en": "#b $yao$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_east_african$ holds [GetGlobalVariable('te_cm_dom_east_african_yao').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $yao$ pop switches.",
+  "ru": "Население культуры #b $yao$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_east_african$ составляет [GetGlobalVariable('te_cm_dom_east_african_yao').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $yao$ переключается."
+ },
+ "te_cmg_east_african_opt_yao_joined_other_new": {
+  "en": "#b $yao$#! pops have joined under another country, whose sphere converts them to $cm_east_african$ each year.",
+  "ru": "Население культуры #b $yao$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_east_african$."
  },
  "te_cmg_east_african_opt_yao_joined_sol": {
   "en": "#b $yao$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -4867,6 +5235,14 @@
   "en": "#b $catalan$#! pops have joined and convert to $french$ each year. The next yearly census measures $french$'s share of their homeland.",
   "ru": "Население культуры #b $catalan$#! присоединилось и ежегодно переходит в культуру $french$. Следующая ежегодная перепись измерит долю культуры $french$ на его исторической родине."
  },
+ "te_cmg_french_opt_catalan_joined_other": {
+  "en": "#b $catalan$#! pops have joined under another country, whose sphere converts them: in their homeland $french$ holds [GetGlobalVariable('te_cm_dom_french_catalan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $catalan$ pop switches.",
+  "ru": "Население культуры #b $catalan$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $french$ составляет [GetGlobalVariable('te_cm_dom_french_catalan').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $catalan$ переключается."
+ },
+ "te_cmg_french_opt_catalan_joined_other_new": {
+  "en": "#b $catalan$#! pops have joined under another country, whose sphere converts them to $french$ each year.",
+  "ru": "Население культуры #b $catalan$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $french$."
+ },
  "te_cmg_french_opt_catalan_joined_sol": {
   "en": "#b $catalan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $catalan$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -4950,6 +5326,14 @@
  "te_cmg_french_opt_wallonian_joined_new": {
   "en": "#b $wallonian$#! pops have joined and convert to $french$ each year. The next yearly census measures $french$'s share of their homeland.",
   "ru": "Население культуры #b $wallonian$#! присоединилось и ежегодно переходит в культуру $french$. Следующая ежегодная перепись измерит долю культуры $french$ на его исторической родине."
+ },
+ "te_cmg_french_opt_wallonian_joined_other": {
+  "en": "#b $wallonian$#! pops have joined under another country, whose sphere converts them: in their homeland $french$ holds [GetGlobalVariable('te_cm_dom_french_wallonian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $wallonian$ pop switches.",
+  "ru": "Население культуры #b $wallonian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $french$ составляет [GetGlobalVariable('te_cm_dom_french_wallonian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $wallonian$ переключается."
+ },
+ "te_cmg_french_opt_wallonian_joined_other_new": {
+  "en": "#b $wallonian$#! pops have joined under another country, whose sphere converts them to $french$ each year.",
+  "ru": "Население культуры #b $wallonian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $french$."
  },
  "te_cmg_french_opt_wallonian_joined_sol": {
   "en": "#b $wallonian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -5063,6 +5447,14 @@
   "en": "#b $alemannic$#! pops have joined and convert to $cm_german$ each year. The next yearly census measures $cm_german$'s share of their homeland.",
   "ru": "Население культуры #b $alemannic$#! присоединилось и ежегодно переходит в культуру $cm_german$. Следующая ежегодная перепись измерит долю культуры $cm_german$ на его исторической родине."
  },
+ "te_cmg_german_opt_alemannic_joined_other": {
+  "en": "#b $alemannic$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_german$ holds [GetGlobalVariable('te_cm_dom_german_alemannic').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $alemannic$ pop switches.",
+  "ru": "Население культуры #b $alemannic$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_german$ составляет [GetGlobalVariable('te_cm_dom_german_alemannic').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $alemannic$ переключается."
+ },
+ "te_cmg_german_opt_alemannic_joined_other_new": {
+  "en": "#b $alemannic$#! pops have joined under another country, whose sphere converts them to $cm_german$ each year.",
+  "ru": "Население культуры #b $alemannic$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_german$."
+ },
  "te_cmg_german_opt_alemannic_joined_sol": {
   "en": "#b $alemannic$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $alemannic$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -5134,6 +5526,14 @@
  "te_cmg_german_opt_east_german_joined_new": {
   "en": "#b $east_german$#! pops have joined and convert to $cm_german$ each year. The next yearly census measures $cm_german$'s share of their homeland.",
   "ru": "Население культуры #b $east_german$#! присоединилось и ежегодно переходит в культуру $cm_german$. Следующая ежегодная перепись измерит долю культуры $cm_german$ на его исторической родине."
+ },
+ "te_cmg_german_opt_east_german_joined_other": {
+  "en": "#b $east_german$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_german$ holds [GetGlobalVariable('te_cm_dom_german_east_german').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $east_german$ pop switches.",
+  "ru": "Население культуры #b $east_german$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_german$ составляет [GetGlobalVariable('te_cm_dom_german_east_german').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $east_german$ переключается."
+ },
+ "te_cmg_german_opt_east_german_joined_other_new": {
+  "en": "#b $east_german$#! pops have joined under another country, whose sphere converts them to $cm_german$ each year.",
+  "ru": "Население культуры #b $east_german$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_german$."
  },
  "te_cmg_german_opt_east_german_joined_sol": {
   "en": "#b $east_german$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -5347,6 +5747,14 @@
   "en": "#b $balinese$#! pops have joined and convert to $cm_indonesian$ each year. The next yearly census measures $cm_indonesian$'s share of their homeland.",
   "ru": "Население культуры #b $balinese$#! присоединилось и ежегодно переходит в культуру $cm_indonesian$. Следующая ежегодная перепись измерит долю культуры $cm_indonesian$ на его исторической родине."
  },
+ "te_cmg_indonesian_opt_balinese_joined_other": {
+  "en": "#b $balinese$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indonesian$ holds [GetGlobalVariable('te_cm_dom_indonesian_balinese').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $balinese$ pop switches.",
+  "ru": "Население культуры #b $balinese$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indonesian$ составляет [GetGlobalVariable('te_cm_dom_indonesian_balinese').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $balinese$ переключается."
+ },
+ "te_cmg_indonesian_opt_balinese_joined_other_new": {
+  "en": "#b $balinese$#! pops have joined under another country, whose sphere converts them to $cm_indonesian$ each year.",
+  "ru": "Население культуры #b $balinese$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indonesian$."
+ },
  "te_cmg_indonesian_opt_balinese_joined_sol": {
   "en": "#b $balinese$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $balinese$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -5454,6 +5862,14 @@
  "te_cmg_italian_opt_corsican_joined_new": {
   "en": "#b $corsican$#! pops have joined and convert to $cm_italian$ each year. The next yearly census measures $cm_italian$'s share of their homeland.",
   "ru": "Население культуры #b $corsican$#! присоединилось и ежегодно переходит в культуру $cm_italian$. Следующая ежегодная перепись измерит долю культуры $cm_italian$ на его исторической родине."
+ },
+ "te_cmg_italian_opt_corsican_joined_other": {
+  "en": "#b $corsican$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_italian$ holds [GetGlobalVariable('te_cm_dom_italian_corsican').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $corsican$ pop switches.",
+  "ru": "Население культуры #b $corsican$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_italian$ составляет [GetGlobalVariable('te_cm_dom_italian_corsican').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $corsican$ переключается."
+ },
+ "te_cmg_italian_opt_corsican_joined_other_new": {
+  "en": "#b $corsican$#! pops have joined under another country, whose sphere converts them to $cm_italian$ each year.",
+  "ru": "Население культуры #b $corsican$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_italian$."
  },
  "te_cmg_italian_opt_corsican_joined_sol": {
   "en": "#b $corsican$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -5603,6 +6019,14 @@
   "en": "#b $argentine$#! pops have joined and convert to $cm_latin$ each year. The next yearly census measures $cm_latin$'s share of their homeland.",
   "ru": "Население культуры #b $argentine$#! присоединилось и ежегодно переходит в культуру $cm_latin$. Следующая ежегодная перепись измерит долю культуры $cm_latin$ на его исторической родине."
  },
+ "te_cmg_latin_opt_argentine_joined_other": {
+  "en": "#b $argentine$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_latin$ holds [GetGlobalVariable('te_cm_dom_latin_argentine').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $argentine$ pop switches.",
+  "ru": "Население культуры #b $argentine$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_latin$ составляет [GetGlobalVariable('te_cm_dom_latin_argentine').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $argentine$ переключается."
+ },
+ "te_cmg_latin_opt_argentine_joined_other_new": {
+  "en": "#b $argentine$#! pops have joined under another country, whose sphere converts them to $cm_latin$ each year.",
+  "ru": "Население культуры #b $argentine$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_latin$."
+ },
  "te_cmg_latin_opt_argentine_joined_sol": {
   "en": "#b $argentine$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $argentine$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -5678,6 +6102,14 @@
  "te_cmg_latin_opt_chilean_joined_new": {
   "en": "#b $chilean$#! pops have joined and convert to $cm_latin$ each year. The next yearly census measures $cm_latin$'s share of their homeland.",
   "ru": "Население культуры #b $chilean$#! присоединилось и ежегодно переходит в культуру $cm_latin$. Следующая ежегодная перепись измерит долю культуры $cm_latin$ на его исторической родине."
+ },
+ "te_cmg_latin_opt_chilean_joined_other": {
+  "en": "#b $chilean$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_latin$ holds [GetGlobalVariable('te_cm_dom_latin_chilean').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $chilean$ pop switches.",
+  "ru": "Население культуры #b $chilean$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_latin$ составляет [GetGlobalVariable('te_cm_dom_latin_chilean').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $chilean$ переключается."
+ },
+ "te_cmg_latin_opt_chilean_joined_other_new": {
+  "en": "#b $chilean$#! pops have joined under another country, whose sphere converts them to $cm_latin$ each year.",
+  "ru": "Население культуры #b $chilean$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_latin$."
  },
  "te_cmg_latin_opt_chilean_joined_sol": {
   "en": "#b $chilean$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -5755,6 +6187,14 @@
   "en": "#b $cm_platine$#! pops have joined and convert to $cm_latin$ each year. The next yearly census measures $cm_latin$'s share of their homeland.",
   "ru": "Население культуры #b $cm_platine$#! присоединилось и ежегодно переходит в культуру $cm_latin$. Следующая ежегодная перепись измерит долю культуры $cm_latin$ на его исторической родине."
  },
+ "te_cmg_latin_opt_cm_platine_joined_other": {
+  "en": "#b $cm_platine$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_latin$ holds [GetGlobalVariable('te_cm_dom_latin_cm_platine').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $cm_platine$ pop switches.",
+  "ru": "Население культуры #b $cm_platine$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_latin$ составляет [GetGlobalVariable('te_cm_dom_latin_cm_platine').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $cm_platine$ переключается."
+ },
+ "te_cmg_latin_opt_cm_platine_joined_other_new": {
+  "en": "#b $cm_platine$#! pops have joined under another country, whose sphere converts them to $cm_latin$ each year.",
+  "ru": "Население культуры #b $cm_platine$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_latin$."
+ },
  "te_cmg_latin_opt_cm_platine_joined_sol": {
   "en": "#b $cm_platine$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $cm_platine$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -5830,6 +6270,14 @@
  "te_cmg_latin_opt_platinean_joined_new": {
   "en": "#b $platinean$#! pops have joined and convert to $cm_latin$ each year. The next yearly census measures $cm_latin$'s share of their homeland.",
   "ru": "Население культуры #b $platinean$#! присоединилось и ежегодно переходит в культуру $cm_latin$. Следующая ежегодная перепись измерит долю культуры $cm_latin$ на его исторической родине."
+ },
+ "te_cmg_latin_opt_platinean_joined_other": {
+  "en": "#b $platinean$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_latin$ holds [GetGlobalVariable('te_cm_dom_latin_platinean').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $platinean$ pop switches.",
+  "ru": "Население культуры #b $platinean$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_latin$ составляет [GetGlobalVariable('te_cm_dom_latin_platinean').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $platinean$ переключается."
+ },
+ "te_cmg_latin_opt_platinean_joined_other_new": {
+  "en": "#b $platinean$#! pops have joined under another country, whose sphere converts them to $cm_latin$ each year.",
+  "ru": "Население культуры #b $platinean$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_latin$."
  },
  "te_cmg_latin_opt_platinean_joined_sol": {
   "en": "#b $platinean$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -5907,6 +6355,14 @@
   "en": "#b $romanian$#! pops have joined and convert to $cm_latin$ each year. The next yearly census measures $cm_latin$'s share of their homeland.",
   "ru": "Население культуры #b $romanian$#! присоединилось и ежегодно переходит в культуру $cm_latin$. Следующая ежегодная перепись измерит долю культуры $cm_latin$ на его исторической родине."
  },
+ "te_cmg_latin_opt_romanian_joined_other": {
+  "en": "#b $romanian$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_latin$ holds [GetGlobalVariable('te_cm_dom_latin_romanian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $romanian$ pop switches.",
+  "ru": "Население культуры #b $romanian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_latin$ составляет [GetGlobalVariable('te_cm_dom_latin_romanian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $romanian$ переключается."
+ },
+ "te_cmg_latin_opt_romanian_joined_other_new": {
+  "en": "#b $romanian$#! pops have joined under another country, whose sphere converts them to $cm_latin$ each year.",
+  "ru": "Население культуры #b $romanian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_latin$."
+ },
  "te_cmg_latin_opt_romanian_joined_sol": {
   "en": "#b $romanian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $romanian$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -5982,6 +6438,14 @@
  "te_cmg_latin_opt_uruguayan_joined_new": {
   "en": "#b $uruguayan$#! pops have joined and convert to $cm_latin$ each year. The next yearly census measures $cm_latin$'s share of their homeland.",
   "ru": "Население культуры #b $uruguayan$#! присоединилось и ежегодно переходит в культуру $cm_latin$. Следующая ежегодная перепись измерит долю культуры $cm_latin$ на его исторической родине."
+ },
+ "te_cmg_latin_opt_uruguayan_joined_other": {
+  "en": "#b $uruguayan$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_latin$ holds [GetGlobalVariable('te_cm_dom_latin_uruguayan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $uruguayan$ pop switches.",
+  "ru": "Население культуры #b $uruguayan$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_latin$ составляет [GetGlobalVariable('te_cm_dom_latin_uruguayan').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $uruguayan$ переключается."
+ },
+ "te_cmg_latin_opt_uruguayan_joined_other_new": {
+  "en": "#b $uruguayan$#! pops have joined under another country, whose sphere converts them to $cm_latin$ each year.",
+  "ru": "Население культуры #b $uruguayan$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_latin$."
  },
  "te_cmg_latin_opt_uruguayan_joined_sol": {
   "en": "#b $uruguayan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -6118,6 +6582,14 @@
  "te_cmg_oghuz_turkic_opt_turkmen_joined_new": {
   "en": "#b $turkmen$#! pops have joined and convert to $cm_oghuz_turkic$ each year. The next yearly census measures $cm_oghuz_turkic$'s share of their homeland.",
   "ru": "Население культуры #b $turkmen$#! присоединилось и ежегодно переходит в культуру $cm_oghuz_turkic$. Следующая ежегодная перепись измерит долю культуры $cm_oghuz_turkic$ на его исторической родине."
+ },
+ "te_cmg_oghuz_turkic_opt_turkmen_joined_other": {
+  "en": "#b $turkmen$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_oghuz_turkic$ holds [GetGlobalVariable('te_cm_dom_oghuz_turkic_turkmen').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $turkmen$ pop switches.",
+  "ru": "Население культуры #b $turkmen$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_oghuz_turkic$ составляет [GetGlobalVariable('te_cm_dom_oghuz_turkic_turkmen').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $turkmen$ переключается."
+ },
+ "te_cmg_oghuz_turkic_opt_turkmen_joined_other_new": {
+  "en": "#b $turkmen$#! pops have joined under another country, whose sphere converts them to $cm_oghuz_turkic$ each year.",
+  "ru": "Население культуры #b $turkmen$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_oghuz_turkic$."
  },
  "te_cmg_oghuz_turkic_opt_turkmen_joined_sol": {
   "en": "#b $turkmen$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -6279,6 +6751,14 @@
   "en": "#b $bulgarian$#! pops have joined and convert to $cm_pan_slavic$ each year. The next yearly census measures $cm_pan_slavic$'s share of their homeland.",
   "ru": "Население культуры #b $bulgarian$#! присоединилось и ежегодно переходит в культуру $cm_pan_slavic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_slavic$ на его исторической родине."
  },
+ "te_cmg_pan_slavic_opt_bulgarian_joined_other": {
+  "en": "#b $bulgarian$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_slavic$ holds [GetGlobalVariable('te_cm_dom_pan_slavic_bulgarian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $bulgarian$ pop switches.",
+  "ru": "Население культуры #b $bulgarian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_slavic$ составляет [GetGlobalVariable('te_cm_dom_pan_slavic_bulgarian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $bulgarian$ переключается."
+ },
+ "te_cmg_pan_slavic_opt_bulgarian_joined_other_new": {
+  "en": "#b $bulgarian$#! pops have joined under another country, whose sphere converts them to $cm_pan_slavic$ each year.",
+  "ru": "Население культуры #b $bulgarian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_slavic$."
+ },
  "te_cmg_pan_slavic_opt_bulgarian_joined_sol": {
   "en": "#b $bulgarian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $bulgarian$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -6355,6 +6835,14 @@
   "en": "#b $polish$#! pops have joined and convert to $cm_pan_slavic$ each year. The next yearly census measures $cm_pan_slavic$'s share of their homeland.",
   "ru": "Население культуры #b $polish$#! присоединилось и ежегодно переходит в культуру $cm_pan_slavic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_slavic$ на его исторической родине."
  },
+ "te_cmg_pan_slavic_opt_polish_joined_other": {
+  "en": "#b $polish$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_slavic$ holds [GetGlobalVariable('te_cm_dom_pan_slavic_polish').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $polish$ pop switches.",
+  "ru": "Население культуры #b $polish$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_slavic$ составляет [GetGlobalVariable('te_cm_dom_pan_slavic_polish').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $polish$ переключается."
+ },
+ "te_cmg_pan_slavic_opt_polish_joined_other_new": {
+  "en": "#b $polish$#! pops have joined under another country, whose sphere converts them to $cm_pan_slavic$ each year.",
+  "ru": "Население культуры #b $polish$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_slavic$."
+ },
  "te_cmg_pan_slavic_opt_polish_joined_sol": {
   "en": "#b $polish$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $polish$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -6426,6 +6914,14 @@
  "te_cmg_pan_slavic_opt_slovene_joined_new": {
   "en": "#b $slovene$#! pops have joined and convert to $cm_pan_slavic$ each year. The next yearly census measures $cm_pan_slavic$'s share of their homeland.",
   "ru": "Население культуры #b $slovene$#! присоединилось и ежегодно переходит в культуру $cm_pan_slavic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_slavic$ на его исторической родине."
+ },
+ "te_cmg_pan_slavic_opt_slovene_joined_other": {
+  "en": "#b $slovene$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_slavic$ holds [GetGlobalVariable('te_cm_dom_pan_slavic_slovene').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $slovene$ pop switches.",
+  "ru": "Население культуры #b $slovene$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_slavic$ составляет [GetGlobalVariable('te_cm_dom_pan_slavic_slovene').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $slovene$ переключается."
+ },
+ "te_cmg_pan_slavic_opt_slovene_joined_other_new": {
+  "en": "#b $slovene$#! pops have joined under another country, whose sphere converts them to $cm_pan_slavic$ each year.",
+  "ru": "Население культуры #b $slovene$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_slavic$."
  },
  "te_cmg_pan_slavic_opt_slovene_joined_sol": {
   "en": "#b $slovene$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -6547,6 +7043,14 @@
   "en": "#b $bashkir$#! pops have joined and convert to $cm_pan_turkic$ each year. The next yearly census measures $cm_pan_turkic$'s share of their homeland.",
   "ru": "Население культуры #b $bashkir$#! присоединилось и ежегодно переходит в культуру $cm_pan_turkic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_turkic$ на его исторической родине."
  },
+ "te_cmg_pan_turkic_opt_bashkir_joined_other": {
+  "en": "#b $bashkir$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_turkic$ holds [GetGlobalVariable('te_cm_dom_pan_turkic_bashkir').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $bashkir$ pop switches.",
+  "ru": "Население культуры #b $bashkir$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_turkic$ составляет [GetGlobalVariable('te_cm_dom_pan_turkic_bashkir').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $bashkir$ переключается."
+ },
+ "te_cmg_pan_turkic_opt_bashkir_joined_other_new": {
+  "en": "#b $bashkir$#! pops have joined under another country, whose sphere converts them to $cm_pan_turkic$ each year.",
+  "ru": "Население культуры #b $bashkir$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_turkic$."
+ },
  "te_cmg_pan_turkic_opt_bashkir_joined_sol": {
   "en": "#b $bashkir$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $bashkir$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -6618,6 +7122,14 @@
  "te_cmg_pan_turkic_opt_caucasian_turk_joined_new": {
   "en": "#b $caucasian_turk$#! pops have joined and convert to $cm_pan_turkic$ each year. The next yearly census measures $cm_pan_turkic$'s share of their homeland.",
   "ru": "Население культуры #b $caucasian_turk$#! присоединилось и ежегодно переходит в культуру $cm_pan_turkic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_turkic$ на его исторической родине."
+ },
+ "te_cmg_pan_turkic_opt_caucasian_turk_joined_other": {
+  "en": "#b $caucasian_turk$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_turkic$ holds [GetGlobalVariable('te_cm_dom_pan_turkic_caucasian_turk').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $caucasian_turk$ pop switches.",
+  "ru": "Население культуры #b $caucasian_turk$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_turkic$ составляет [GetGlobalVariable('te_cm_dom_pan_turkic_caucasian_turk').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $caucasian_turk$ переключается."
+ },
+ "te_cmg_pan_turkic_opt_caucasian_turk_joined_other_new": {
+  "en": "#b $caucasian_turk$#! pops have joined under another country, whose sphere converts them to $cm_pan_turkic$ each year.",
+  "ru": "Население культуры #b $caucasian_turk$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_turkic$."
  },
  "te_cmg_pan_turkic_opt_caucasian_turk_joined_sol": {
   "en": "#b $caucasian_turk$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -6695,6 +7207,14 @@
   "en": "#b $crimean_tatar$#! pops have joined and convert to $cm_pan_turkic$ each year. The next yearly census measures $cm_pan_turkic$'s share of their homeland.",
   "ru": "Население культуры #b $crimean_tatar$#! присоединилось и ежегодно переходит в культуру $cm_pan_turkic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_turkic$ на его исторической родине."
  },
+ "te_cmg_pan_turkic_opt_crimean_tatar_joined_other": {
+  "en": "#b $crimean_tatar$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_turkic$ holds [GetGlobalVariable('te_cm_dom_pan_turkic_crimean_tatar').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $crimean_tatar$ pop switches.",
+  "ru": "Население культуры #b $crimean_tatar$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_turkic$ составляет [GetGlobalVariable('te_cm_dom_pan_turkic_crimean_tatar').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $crimean_tatar$ переключается."
+ },
+ "te_cmg_pan_turkic_opt_crimean_tatar_joined_other_new": {
+  "en": "#b $crimean_tatar$#! pops have joined under another country, whose sphere converts them to $cm_pan_turkic$ each year.",
+  "ru": "Население культуры #b $crimean_tatar$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_turkic$."
+ },
  "te_cmg_pan_turkic_opt_crimean_tatar_joined_sol": {
   "en": "#b $crimean_tatar$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $crimean_tatar$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -6766,6 +7286,14 @@
  "te_cmg_pan_turkic_opt_uighur_joined_new": {
   "en": "#b $uighur$#! pops have joined and convert to $cm_pan_turkic$ each year. The next yearly census measures $cm_pan_turkic$'s share of their homeland.",
   "ru": "Население культуры #b $uighur$#! присоединилось и ежегодно переходит в культуру $cm_pan_turkic$. Следующая ежегодная перепись измерит долю культуры $cm_pan_turkic$ на его исторической родине."
+ },
+ "te_cmg_pan_turkic_opt_uighur_joined_other": {
+  "en": "#b $uighur$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_pan_turkic$ holds [GetGlobalVariable('te_cm_dom_pan_turkic_uighur').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $uighur$ pop switches.",
+  "ru": "Население культуры #b $uighur$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_pan_turkic$ составляет [GetGlobalVariable('te_cm_dom_pan_turkic_uighur').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $uighur$ переключается."
+ },
+ "te_cmg_pan_turkic_opt_uighur_joined_other_new": {
+  "en": "#b $uighur$#! pops have joined under another country, whose sphere converts them to $cm_pan_turkic$ each year.",
+  "ru": "Население культуры #b $uighur$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_pan_turkic$."
  },
  "te_cmg_pan_turkic_opt_uighur_joined_sol": {
   "en": "#b $uighur$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -6867,6 +7395,14 @@
   "en": "#b $baluchi$#! pops have joined and convert to $persian$ each year. The next yearly census measures $persian$'s share of their homeland.",
   "ru": "Население культуры #b $baluchi$#! присоединилось и ежегодно переходит в культуру $persian$. Следующая ежегодная перепись измерит долю культуры $persian$ на его исторической родине."
  },
+ "te_cmg_persian_opt_baluchi_joined_other": {
+  "en": "#b $baluchi$#! pops have joined under another country, whose sphere converts them: in their homeland $persian$ holds [GetGlobalVariable('te_cm_dom_persian_baluchi').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $baluchi$ pop switches.",
+  "ru": "Население культуры #b $baluchi$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $persian$ составляет [GetGlobalVariable('te_cm_dom_persian_baluchi').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $baluchi$ переключается."
+ },
+ "te_cmg_persian_opt_baluchi_joined_other_new": {
+  "en": "#b $baluchi$#! pops have joined under another country, whose sphere converts them to $persian$ each year.",
+  "ru": "Население культуры #b $baluchi$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $persian$."
+ },
  "te_cmg_persian_opt_baluchi_joined_sol": {
   "en": "#b $baluchi$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $baluchi$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -6942,6 +7478,14 @@
  "te_cmg_persian_opt_hazara_joined_new": {
   "en": "#b $hazara$#! pops have joined and convert to $persian$ each year. The next yearly census measures $persian$'s share of their homeland.",
   "ru": "Население культуры #b $hazara$#! присоединилось и ежегодно переходит в культуру $persian$. Следующая ежегодная перепись измерит долю культуры $persian$ на его исторической родине."
+ },
+ "te_cmg_persian_opt_hazara_joined_other": {
+  "en": "#b $hazara$#! pops have joined under another country, whose sphere converts them: in their homeland $persian$ holds [GetGlobalVariable('te_cm_dom_persian_hazara').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $hazara$ pop switches.",
+  "ru": "Население культуры #b $hazara$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $persian$ составляет [GetGlobalVariable('te_cm_dom_persian_hazara').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $hazara$ переключается."
+ },
+ "te_cmg_persian_opt_hazara_joined_other_new": {
+  "en": "#b $hazara$#! pops have joined under another country, whose sphere converts them to $persian$ each year.",
+  "ru": "Население культуры #b $hazara$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $persian$."
  },
  "te_cmg_persian_opt_hazara_joined_sol": {
   "en": "#b $hazara$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -7019,6 +7563,14 @@
   "en": "#b $mazanderani$#! pops have joined and convert to $persian$ each year. The next yearly census measures $persian$'s share of their homeland.",
   "ru": "Население культуры #b $mazanderani$#! присоединилось и ежегодно переходит в культуру $persian$. Следующая ежегодная перепись измерит долю культуры $persian$ на его исторической родине."
  },
+ "te_cmg_persian_opt_mazanderani_joined_other": {
+  "en": "#b $mazanderani$#! pops have joined under another country, whose sphere converts them: in their homeland $persian$ holds [GetGlobalVariable('te_cm_dom_persian_mazanderani').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $mazanderani$ pop switches.",
+  "ru": "Население культуры #b $mazanderani$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $persian$ составляет [GetGlobalVariable('te_cm_dom_persian_mazanderani').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $mazanderani$ переключается."
+ },
+ "te_cmg_persian_opt_mazanderani_joined_other_new": {
+  "en": "#b $mazanderani$#! pops have joined under another country, whose sphere converts them to $persian$ each year.",
+  "ru": "Население культуры #b $mazanderani$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $persian$."
+ },
  "te_cmg_persian_opt_mazanderani_joined_sol": {
   "en": "#b $mazanderani$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $mazanderani$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -7090,6 +7642,14 @@
  "te_cmg_persian_opt_tajik_joined_new": {
   "en": "#b $tajik$#! pops have joined and convert to $persian$ each year. The next yearly census measures $persian$'s share of their homeland.",
   "ru": "Население культуры #b $tajik$#! присоединилось и ежегодно переходит в культуру $persian$. Следующая ежегодная перепись измерит долю культуры $persian$ на его исторической родине."
+ },
+ "te_cmg_persian_opt_tajik_joined_other": {
+  "en": "#b $tajik$#! pops have joined under another country, whose sphere converts them: in their homeland $persian$ holds [GetGlobalVariable('te_cm_dom_persian_tajik').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $tajik$ pop switches.",
+  "ru": "Население культуры #b $tajik$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $persian$ составляет [GetGlobalVariable('te_cm_dom_persian_tajik').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $tajik$ переключается."
+ },
+ "te_cmg_persian_opt_tajik_joined_other_new": {
+  "en": "#b $tajik$#! pops have joined under another country, whose sphere converts them to $persian$ each year.",
+  "ru": "Население культуры #b $tajik$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $persian$."
  },
  "te_cmg_persian_opt_tajik_joined_sol": {
   "en": "#b $tajik$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -7238,6 +7798,14 @@
  "te_cmg_scandinavian_opt_icelandic_joined_new": {
   "en": "#b $icelandic$#! pops have joined and convert to $cm_scandinavian$ each year. The next yearly census measures $cm_scandinavian$'s share of their homeland.",
   "ru": "Население культуры #b $icelandic$#! присоединилось и ежегодно переходит в культуру $cm_scandinavian$. Следующая ежегодная перепись измерит долю культуры $cm_scandinavian$ на его исторической родине."
+ },
+ "te_cmg_scandinavian_opt_icelandic_joined_other": {
+  "en": "#b $icelandic$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_scandinavian$ holds [GetGlobalVariable('te_cm_dom_scandinavian_icelandic').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $icelandic$ pop switches.",
+  "ru": "Население культуры #b $icelandic$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_scandinavian$ составляет [GetGlobalVariable('te_cm_dom_scandinavian_icelandic').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $icelandic$ переключается."
+ },
+ "te_cmg_scandinavian_opt_icelandic_joined_other_new": {
+  "en": "#b $icelandic$#! pops have joined under another country, whose sphere converts them to $cm_scandinavian$ each year.",
+  "ru": "Население культуры #b $icelandic$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_scandinavian$."
  },
  "te_cmg_scandinavian_opt_icelandic_joined_sol": {
   "en": "#b $icelandic$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
@@ -7731,6 +8299,14 @@
   "en": "#b $bulgarian$#! pops have joined and convert to $cm_yugoslav$ each year. The next yearly census measures $cm_yugoslav$'s share of their homeland.",
   "ru": "Население культуры #b $bulgarian$#! присоединилось и ежегодно переходит в культуру $cm_yugoslav$. Следующая ежегодная перепись измерит долю культуры $cm_yugoslav$ на его исторической родине."
  },
+ "te_cmg_yugoslav_opt_bulgarian_joined_other": {
+  "en": "#b $bulgarian$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_yugoslav$ holds [GetGlobalVariable('te_cm_dom_yugoslav_bulgarian').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $bulgarian$ pop switches.",
+  "ru": "Население культуры #b $bulgarian$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_yugoslav$ составляет [GetGlobalVariable('te_cm_dom_yugoslav_bulgarian').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $bulgarian$ переключается."
+ },
+ "te_cmg_yugoslav_opt_bulgarian_joined_other_new": {
+  "en": "#b $bulgarian$#! pops have joined under another country, whose sphere converts them to $cm_yugoslav$ each year.",
+  "ru": "Население культуры #b $bulgarian$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_yugoslav$."
+ },
  "te_cmg_yugoslav_opt_bulgarian_joined_sol": {
   "en": "#b $bulgarian$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
   "ru": "Население культуры #b $bulgarian$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
@@ -7810,6 +8386,14 @@
  "te_cmg_yugoslav_opt_slovene_joined_new": {
   "en": "#b $slovene$#! pops have joined and convert to $cm_yugoslav$ each year. The next yearly census measures $cm_yugoslav$'s share of their homeland.",
   "ru": "Население культуры #b $slovene$#! присоединилось и ежегодно переходит в культуру $cm_yugoslav$. Следующая ежегодная перепись измерит долю культуры $cm_yugoslav$ на его исторической родине."
+ },
+ "te_cmg_yugoslav_opt_slovene_joined_other": {
+  "en": "#b $slovene$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_yugoslav$ holds [GetGlobalVariable('te_cm_dom_yugoslav_slovene').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $slovene$ pop switches.",
+  "ru": "Население культуры #b $slovene$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_yugoslav$ составляет [GetGlobalVariable('te_cm_dom_yugoslav_slovene').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $slovene$ переключается."
+ },
+ "te_cmg_yugoslav_opt_slovene_joined_other_new": {
+  "en": "#b $slovene$#! pops have joined under another country, whose sphere converts them to $cm_yugoslav$ each year.",
+  "ru": "Население культуры #b $slovene$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_yugoslav$."
  },
  "te_cmg_yugoslav_opt_slovene_joined_sol": {
   "en": "#b $slovene$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",

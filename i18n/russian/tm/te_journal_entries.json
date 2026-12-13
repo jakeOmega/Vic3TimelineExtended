@@ -9655,9 +9655,49 @@
   "en": "Pledge: Promised Enactment",
   "ru": "Обязательство: обещанное принятие"
  },
+ "je_te_pa_pledge_2_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_2_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')], как обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName]. Раз в год компания ускоряет его без затрат. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_2_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_2_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_2_reason": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
+ },
  "je_te_pa_pledge_3": {
   "en": "Pledge: Promised Enactment",
   "ru": "Обязательство: обещанное принятие"
+ },
+ "je_te_pa_pledge_3_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_3_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')], как обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName]. Раз в год компания ускоряет его без затрат. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_3_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_3_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_3_reason": {
+  "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
+  "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
  },
  "je_te_pa_pledge_broken_conclusion_desc": {
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
