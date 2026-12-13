@@ -5671,6 +5671,10 @@
   "en": "Első Budapesti Steam Mill",
   "es": "Molino de vapor Első Budapesti"
  },
+ "pm_emulsion_explosives": {
+  "en": "Emulsion Explosives",
+  "es": "Explosivos de emulsión"
+ },
  "pm_engineered_yeast": {
   "en": "Engineered Yeast",
   "es": "Levaduras modificadas"
@@ -6848,8 +6852,8 @@
   "es": "Mantenimiento ligero"
  },
  "pm_maintenance_graded_light_desc": {
-  "en": "Upkeep at half the standard rate of [concept_construction] per level, for railways on early or steam trains, small ports, and early and coal-fired power plants, whose levels carry little traffic or output. A later method moves the building to a higher rate.",
-  "es": "Mantenimiento a la mitad de la tasa estándar de [concept_construction|l] por nivel, para ferrocarriles con trenes primitivos o de vapor, puertos pequeños y centrales eléctricas primitivas y de carbón, cuyos niveles soportan poco tráfico o producción. Un método posterior pasa el edificio a una tasa mayor."
+  "en": "Upkeep at half the standard rate of [concept_construction] per level. This covers railways on early or steam trains and small ports. It also covers early and coal-fired power plants. Their levels carry little traffic or output. A later method moves the building to a higher rate.",
+  "es": "Mantenimiento a la mitad de la tasa estándar de [concept_construction|l] por nivel. Abarca los ferrocarriles con trenes primitivos o de vapor y los puertos pequeños. También abarca las centrales eléctricas primitivas y de carbón. Sus niveles soportan poco tráfico o producción. Un método posterior pasa el edificio a una tasa mayor."
  },
  "pm_maintenance_graded_standard": {
   "en": "Standard Maintenance",
@@ -7356,8 +7360,8 @@
   "es": "Sin dedicatoria"
  },
  "pm_monument_undedicated_desc": {
-  "en": "The stone is up; the meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
-  "es": "La piedra está levantada, pero el significado aún no está decidido. Un monumento sin dedicatoria da prestigio y atrae visitantes, nada más. #R Una vez elegida, la dedicatoria es permanente.#!"
+  "en": "The stone is up. The meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
+  "es": "La piedra está levantada. El significado aún no está decidido. Un monumento sin dedicatoria da prestigio y atrae visitantes, nada más. #R Una vez elegida, la dedicatoria es permanente.#!"
  },
  "pm_monument_war_memorial": {
   "en": "War Memorial",
@@ -8291,6 +8295,10 @@
   "en": "The herds graze and eat hay and grain with nothing mixed in.",
   "es": "Los rebaños pastan y comen heno y grano sin nada mezclado."
  },
+ "pm_plastic_explosives": {
+  "en": "Plastic Explosives",
+  "es": "Explosivos plásticos"
+ },
  "pm_political_commissars": {
   "en": "Political Commissars",
   "es": "Comisarios políticos"
@@ -8588,8 +8596,8 @@
   "es": "Concesiones de tierras"
  },
  "pm_resettlement_land_grants_desc": {
-  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens; peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
-  "es": "Tierra gratuita para quien quiera trabajarla. Recluta a los desempleados y a los campesinos de los estratos bajos que sean ciudadanos de segunda clase como mínimo; los campesinos no pueden marcharse bajo la Servidumbre.$resettlement_programme_bonus_pm_line$"
+  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens. Peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
+  "es": "Tierra gratuita para quien quiera trabajarla. Recluta a los desempleados y a los campesinos de los estratos bajos que sean ciudadanos de segunda clase como mínimo. Los campesinos no pueden marcharse bajo la Servidumbre.$resettlement_programme_bonus_pm_line$"
  },
  "pm_resettlement_managed_retreat": {
   "en": "Managed Retreat",
@@ -8668,8 +8676,8 @@
   "es": "Asentamientos especiales"
  },
  "pm_resettlement_special_settlements_desc": {
-  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way; the farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
-  "es": "Agricultores propietarios deportados durante la colectivización. Recluta agricultores allí donde estén. Muchos mueren por el camino; los agricultores que se quedan se radicalizan.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
+  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way. The farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
+  "es": "Agricultores propietarios deportados durante la colectivización. Recluta agricultores allí donde estén. Muchos mueren por el camino. Los agricultores que se quedan se radicalizan.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
  },
  "pm_resettlement_work_settlements": {
   "en": "Work Settlements",

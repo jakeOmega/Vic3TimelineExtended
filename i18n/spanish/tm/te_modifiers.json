@@ -12,8 +12,8 @@
   "es": "Escalada semanal en [Concept('concept_diplomatic_play', 'jugadas diplomáticas')] iniciadas por ti"
  },
  "country_aggressor_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] iniciada por este país, mientras la jugada esté por debajo de 100. Con un mínimo de 0; combínala con el #V _mult#! correspondiente para escalarla."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] iniciada por este país, mientras la jugada esté por debajo de 100. El resultado tiene un mínimo de 0. Combínalo con el #V _mult#! correspondiente para escalarlo."
  },
  "country_aggressor_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Initiated",
@@ -103,6 +103,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "es": "Se suma, en puntos, a la probabilidad del gobierno de ganar su demanda contra el cártel de una empresa cuando la ley antimonopolio en vigor lo prohíbe. Cuenta íntegramente sea cual sea la [concept_judicial_independence|l], y la probabilidad se mantiene entre 5% y 95%."
  },
+ "country_climate_adaptation_rate_add": {
+  "en": "Climate Adaptation Rate",
+  "es": "Ritmo de adaptación climática"
+ },
+ "country_climate_adaptation_rate_add_desc": {
+  "en": "How much faster this country closes the gap between the [concept_temperature_anomaly] and the climate it is adapted to, which drives $gw_climate_dislocation$. Without it the country closes 5% of the gap a year.",
+  "es": "Con cuánta más rapidez cierra este país la brecha entre la [concept_temperature_anomaly|l] y el clima al que está adaptado, lo que impulsa el $gw_climate_dislocation$. Sin ello, el país cierra el 5% de la brecha al año."
+ },
  "country_coal_export_tariffs_rate_add": {
   "en": "Maximum $coal$ Export Tariff Rate",
   "es": "Tasa arancelaria máxima de exportación de $coal$"
@@ -124,24 +132,24 @@
   "es": "Eficacia de la [concept_assimilation|l] colonial"
  },
  "country_colonial_assim_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "es": "Bonificación mensual de estabilidad colonial que aportan las leyes y tecnologías mientras la política de [concept_assimilation|l] cultural está activa. La lee la barra de [concept_colonial_stability|l]; se ve en la descripción emergente de cada ley y tecnología que contribuye y en la vista previa del botón de la política."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "es": "Una bonificación mensual a la barra de [concept_colonial_stability|l], aportada por leyes y tecnologías mientras la política de [concept_assimilation|l] cultural está activa. Cada ley y tecnología que contribuye la muestra en su descripción emergente, y también la vista previa del botón de la política."
  },
  "country_colonial_garrison_effectiveness_add": {
   "en": "Colonial Garrison Effectiveness",
   "es": "Eficacia de la guarnición colonial"
  },
  "country_colonial_garrison_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Military Garrison policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "es": "Bonificación mensual de estabilidad colonial que aportan las leyes y tecnologías mientras la política de guarnición militar está activa. La lee la barra de [concept_colonial_stability|l]; se ve en la descripción emergente de cada ley y tecnología que contribuye y en la vista previa del botón de la política."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Military Garrison policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "es": "Una bonificación mensual a la barra de [concept_colonial_stability|l], aportada por leyes y tecnologías mientras la política de guarnición militar está activa. Cada ley y tecnología que contribuye la muestra en su descripción emergente, y también la vista previa del botón de la política."
  },
  "country_colonial_invest_effectiveness_add": {
   "en": "Colonial Investment Effectiveness",
   "es": "Eficacia de la inversión colonial"
  },
  "country_colonial_invest_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Invest in Development policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "es": "Bonificación mensual de estabilidad colonial que aportan las leyes y tecnologías mientras la política de inversión en desarrollo está activa. La lee la barra de [concept_colonial_stability|l]; se ve en la descripción emergente de cada ley y tecnología que contribuye y en la vista previa del botón de la política."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Development Investment policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "es": "Una bonificación mensual a la barra de [concept_colonial_stability|l], aportada por leyes y tecnologías mientras la política de inversión en desarrollo está activa. Cada ley y tecnología que contribuye la muestra en su descripción emergente, y también la vista previa del botón de la política."
  },
  "country_colonial_stability_drift_add": {
   "en": "[concept_colonial_stability] Drift",
@@ -268,8 +276,8 @@
   "es": "Escalada semanal en [Concept('concept_diplomatic_play', 'jugadas diplomáticas')] dirigidas contra ti"
  },
  "country_defender_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] de la que este país es objetivo. Con un mínimo de 0; combínala con el #V _mult#! correspondiente para escalarla."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] de la que este país es objetivo. El resultado tiene un mínimo de 0. Combínalo con el #V _mult#! correspondiente para escalarlo."
  },
  "country_defender_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] Targeting You",
@@ -412,8 +420,8 @@
   "es": "Limitación familiar entre los alfabetizados[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_limitation_literacy_mult_desc": {
-  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it; a secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Con qué facilidad adopta la limitación familiar un pueblo en el que casi todos saben leer, deteniéndose en el tamaño de familia que desea mediante métodos más antiguos que cualquiera moderno. Una iglesia estatal la frena; un Estado laico la acelera. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it. A secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Con qué facilidad adopta la limitación familiar un pueblo en el que casi todos saben leer, deteniéndose en el tamaño de familia que desea mediante métodos más antiguos que cualquiera moderno. Una iglesia estatal la frena. Un Estado laico la acelera. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult": {
   "en": "Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -1012,8 +1020,8 @@
   "es": "Se suma, en puntos, a la probabilidad del gobierno de ganar su caso contra una empresa descubierta contratando hombres para romper las huelgas de sus trabajadores. Cuenta íntegramente sea cual sea la [concept_judicial_independence|l], y la probabilidad se mantiene entre 5% y 95%."
  },
  "country_legislative_override_capacity_add_desc": {
-  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition; at 4 or more, it can force them through outright. Each point also trims the [concept_authority] cost — modestly below +5 (about -3% at +2, -9% at +4) and steeply beyond it (about -20% at +5, -50% at +8, -75% at +16). Forcing a law temporarily depletes capacity, recovering over about five years, so capacity above a threshold acts as a buffer that lets the regime act again sooner and at higher tiers. Authoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda), and certain power bloc principles raise capacity; democratic suffrage, decentralization, feudal arrangements, and protected liberties lower it.",
-  "es": "Con qué facilidad puede este régimen saltarse el proceso legislativo normal. Con 2 o más, el régimen puede sacar adelante leyes de forma decisiva pese a la oposición de [Concept('concept_interest_group','grupos de interés')]; con 4 o más, puede imponerlas por completo. Cada punto también reduce el coste de [concept_authority|l]: de forma modesta por debajo de +5 (aproximadamente -3% con +2 y -9% con +4) y de forma pronunciada por encima (aproximadamente -20% con +5, -50% con +8 y -75% con +16). Imponer una ley agota temporalmente la capacidad, que se recupera en unos cinco años, de modo que la capacidad por encima de un umbral actúa como colchón que permite al régimen actuar de nuevo antes y en niveles superiores. La gobernanza autoritaria, las políticas represivas, las estructuras estatales centralizadas, la tecnología de vigilancia, las instituciones estatales (policía, control del pensamiento, propaganda) y ciertos principios de bloque de poder aumentan la capacidad; el sufragio democrático, la descentralización, los regímenes feudales y las libertades protegidas la reducen."
+  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition. At 4 or more, the regime can force laws through outright.\\n\\nEach point also trims the [concept_authority] cost. The trim is modest below +5 (about -3% at +2 and -9% at +4) and steep beyond it (about -20% at +5, -50% at +8 and -75% at +16).\\n\\nForcing a law temporarily depletes capacity, which recovers over about five years. Capacity above a threshold therefore acts as a buffer that lets the regime act again sooner and at higher tiers.\\n\\nAuthoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda) and certain power bloc principles raise capacity. Democratic suffrage, decentralization, feudal arrangements and protected liberties lower it.",
+  "es": "Con qué facilidad puede este régimen saltarse el proceso legislativo normal. Con 2 o más, el régimen puede sacar adelante leyes de forma decisiva pese a la oposición de [Concept('concept_interest_group','grupos de interés')]. Con 4 o más, el régimen puede imponerlas por completo.\\n\\nCada punto también reduce el coste de [concept_authority|l]. La reducción es modesta por debajo de +5 (aproximadamente -3% con +2 y -9% con +4) y pronunciada por encima (aproximadamente -20% con +5, -50% con +8 y -75% con +16).\\n\\nImponer una ley agota temporalmente la capacidad, que se recupera en unos cinco años. Por eso la capacidad por encima de un umbral actúa como colchón que permite al régimen actuar de nuevo antes y en niveles superiores.\\n\\nLa gobernanza autoritaria, las políticas represivas, las estructuras estatales centralizadas, la tecnología de vigilancia, las instituciones estatales (policía, control del pensamiento, propaganda) y ciertos principios de bloque de poder aumentan la capacidad. El sufragio democrático, la descentralización, los regímenes feudales y las libertades protegidas la reducen."
  },
  "country_legitimacy_from_votes_if_elected_add": {
   "en": "[concept_legitimacy] from Votes, with an Elected Government",
@@ -1140,8 +1148,8 @@
   "es": "Progreso del [concept_nuclear_program|l]"
  },
  "country_nuclear_program_progress_mult_desc": {
-  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress; negative values slow it.",
-  "es": "Multiplica el ritmo al que se acumula el progreso del [concept_nuclear_program|l] de este país. Los valores mayores que 0 aceleran el progreso; los negativos lo ralentizan."
+  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress. Negative values slow it.",
+  "es": "Multiplica el ritmo al que se acumula el progreso del [concept_nuclear_program|l] de este país. Los valores mayores que 0 aceleran el progreso. Los negativos lo ralentizan."
  },
  "country_nuclear_weapon_attack_success_add": {
   "en": "[concept_nuclear_strike] Success Chance",
@@ -1204,8 +1212,8 @@
   "es": "Escalada semanal en [Concept('concept_diplomatic_play', 'jugadas diplomáticas')] a las que te has unido"
  },
  "country_participant_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in (either side). Floored at 0; stacks with the role-specific aggressor / defender contributions when applicable.",
-  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] en la que este país participa de forma comprometida (en cualquiera de los dos bandos). Con un mínimo de 0; se acumula con las aportaciones específicas del agresor y del defensor cuando corresponda."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in, on either side. The result is floored at 0. When the country is also the aggressor or the defender, this stacks with that role's contribution.",
+  "es": "Cantidad fija de [concept_escalation|l] que se suma cada semana a toda [concept_diplomatic_play|l] en la que este país participa de forma comprometida, en cualquiera de los dos bandos. El resultado tiene un mínimo de 0. Cuando el país es además el agresor o el defensor, se acumula con la aportación de ese papel."
  },
  "country_participant_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
@@ -1220,8 +1228,8 @@
   "es": "Velocidad de ajuste del tipo de interés oficial"
  },
  "country_policy_rate_drift_speed_mult_desc": {
-  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline it covers about a third of a point a month, so a small change of course takes seasons rather than weeks. While inflation is far from its target too, it covers up to a sixth of the distance a month, so a bank chasing a runaway inflation closes most of the way in about a year.",
-  "es": "Con qué rapidez se acerca el tipo de interés oficial al objetivo hacia el que dirige tu banco central. En el valor base recorre aproximadamente un tercio de punto al mes, de modo que un pequeño cambio de rumbo tarda estaciones y no semanas. Mientras la inflación también está lejos de su objetivo, recorre hasta una sexta parte de la distancia al mes, así que un banco que persigue una inflación desbocada recorre la mayor parte del camino en aproximadamente un año."
+  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline, the rate moves at least about 0.33 points a month, so a small change of course takes seasons rather than weeks. While inflation is also far from its target, the rate moves up to about 17% of the distance a month. A bank chasing a runaway inflation therefore closes most of the way in about a year.",
+  "es": "Con qué rapidez se acerca el tipo de interés oficial al objetivo hacia el que dirige tu banco central. En el valor base, el tipo se mueve al menos unos 0,33 puntos al mes, de modo que un pequeño cambio de rumbo tarda estaciones y no semanas. Mientras la inflación también está lejos de su objetivo, el tipo se mueve hasta cerca del 17% de la distancia al mes. Así, un banco que persigue una inflación desbocada recorre la mayor parte del camino en aproximadamente un año."
  },
  "country_policy_rate_floor_add": {
   "en": "Lowest Policy Rate",
@@ -1231,13 +1239,29 @@
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "es": "El tipo más bajo que tu banco central puede fijar. Normalmente nada por debajo de cero: si cobras a los ahorradores por tener dinero en un banco, lo guardarán en efectivo. Una moneda sin efectivo que guardar puede llevarse más allá de ese punto."
  },
+ "country_pv_asm_cost_mult": {
+  "en": "Assembly and Uniform Restrictions Upkeep",
+  "es": "Mantenimiento de Restricciones de reunión y uniformes"
+ },
+ "country_pv_asm_cost_mult_desc": {
+  "en": "How much more or less authority each organization under assembly and uniform restrictions takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización sujeta a restricciones de reunión y uniformes."
+ },
  "country_pv_champ_cost_mult": {
   "en": "National Champion Upkeep",
   "es": "Mantenimiento de Campeones nacionales"
  },
  "country_pv_champ_cost_mult_desc": {
-  "en": "How much more or less authority each National Champion takes. A champion never costs less than a quarter of its base.",
-  "es": "Cuánta más o menos autoridad consume cada Campeón nacional. Un campeón nunca cuesta menos de una cuarta parte de su base."
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than 25% of its base.",
+  "es": "Cuánta más o menos autoridad consume cada Campeón nacional. Un campeón nunca cuesta menos del 25% de su base."
+ },
+ "country_pv_excl_cost_mult": {
+  "en": "Exclusive Representation Upkeep",
+  "es": "Mantenimiento de Representación exclusiva"
+ },
+ "country_pv_excl_cost_mult_desc": {
+  "en": "How much more or less authority each organization with exclusive representation takes.",
+  "es": "Cuánta más o menos autoridad consume cada organización con representación exclusiva."
  },
  "country_pv_gold_cost_mult": {
   "en": "Golden Share Upkeep",
@@ -1292,8 +1316,8 @@
   "es": "Mantenimiento del clientelismo"
  },
  "country_pv_pat_cost_mult_desc": {
-  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than a quarter of its base.",
-  "es": "Cuánta más o menos burocracia y autoridad consume cada concesión de nombramientos clientelares. Una concesión nunca cuesta menos de una cuarta parte de su base."
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than 25% of its base.",
+  "es": "Cuánta más o menos burocracia y autoridad consume cada concesión de nombramientos clientelares. Una concesión nunca cuesta menos del 25% de su base."
  },
  "country_pv_pat_legit_add": {
   "en": "Patronage Legitimacy Cost",
@@ -1308,16 +1332,16 @@
   "es": "Mantenimiento de contratos de compras públicas"
  },
  "country_pv_proc_cost_mult_desc": {
-  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than a quarter of its base authority.",
-  "es": "Cuánta más o menos autoridad consume cada contrato de compras públicas. Los pagos semanales del contrato dependen de la empresa, no de la ley. Un contrato nunca cuesta menos de una cuarta parte de su autoridad base."
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than 25% of its base authority.",
+  "es": "Cuánta más o menos autoridad consume cada contrato de compras públicas. Los pagos semanales del contrato dependen de la empresa, no de la ley. Un contrato nunca cuesta menos del 25% de su autoridad base."
  },
  "country_pv_seat_cost_mult": {
   "en": "Council Seat Upkeep",
   "es": "Mantenimiento de escaños en el consejo"
  },
  "country_pv_seat_cost_mult_desc": {
-  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than a quarter of its base.",
-  "es": "Cuánta más o menos autoridad consume cada escaño en el consejo concedido a una empresa. Un escaño nunca cuesta menos de una cuarta parte de su base."
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than 25% of its base.",
+  "es": "Cuánta más o menos autoridad consume cada escaño en el consejo concedido a una empresa. Un escaño nunca cuesta menos del 25% de su base."
  },
  "country_pv_thr_cost_mult": {
   "en": "Throttling Upkeep",
@@ -1326,6 +1350,14 @@
  "country_pv_thr_cost_mult_desc": {
   "en": "How much more or less authority each organization whose outlets are throttled takes.",
   "es": "Cuánta más o menos autoridad consume cada organización cuyos medios de difusión están estrangulados."
+ },
+ "country_pv_util_cost_mult": {
+  "en": "Public Utility Designation Upkeep",
+  "es": "Mantenimiento de la designación de Servicio público"
+ },
+ "country_pv_util_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
+  "es": "Cuánta más o menos burocracia y autoridad consume cada empresa designada servicio público."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1340,8 +1372,8 @@
   "es": "Prima de riesgo"
  },
  "country_risk_premium_add_desc": {
-  "en": "The part of a government's borrowing rate that comes from what is #b happening#!: the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed, and any default in living memory. It is charged #b on top of#! the country's credit standing, after the floor that standing cannot fall below — so a crisis always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
-  "es": "La parte del tipo de endeudamiento de un gobierno que depende de lo que #b está ocurriendo#!: el estado del ciclo financiero, las intervenciones de emergencia, el desenlace de las crisis bancarias, el peso de la deuda ya contraída y cualquier impago en la memoria viva. Se cobra #b por encima de#! la solvencia crediticia del país, después del mínimo por debajo del cual esta no puede caer, de modo que una crisis siempre le cuesta a un país, por muy sanas que estén sus finanzas, y las medidas de alivio pueden volver a reducir el recargo."
+  "en": "The part of a government's borrowing rate that comes from what is #b happening#!. It covers the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed and any default in living memory. The country pays it #b on top of#! its credit standing, after the floor that standing cannot fall below. A crisis therefore always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
+  "es": "La parte del tipo de endeudamiento de un gobierno que depende de lo que #b está ocurriendo#!. Incluye el estado del ciclo financiero, las intervenciones de emergencia, el desenlace de las crisis bancarias, el peso de la deuda ya contraída y cualquier impago en la memoria viva. El país lo paga #b por encima de#! su solvencia crediticia, después del mínimo por debajo del cual esta no puede caer. Por eso una crisis siempre le cuesta a un país, por muy sanas que estén sus finanzas, y las medidas de alivio pueden volver a reducir el recargo."
  },
  "country_seabed_claim_floor_add": {
   "en": "Unused Seabed Claims Kept Each January",
@@ -1396,32 +1428,32 @@
   "es": "Desfase de las [concept_sol_expectations|l] de los [concept_lower_strata|l]"
  },
  "country_sol_expectations_lower_offset_add_desc": {
-  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor; negative values mean they are more accustomed to hardship.",
-  "es": "Ajusta cuánto espera la clase baja en relación con la media del país. Los valores positivos elevan las expectativas de los pobres; los negativos significan que están más acostumbrados a las penurias."
+  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor. Negative values mean they are more accustomed to hardship.",
+  "es": "Ajusta cuánto espera la clase baja en relación con la media del país. Los valores positivos elevan las expectativas de los pobres. Los negativos significan que están más acostumbrados a las penurias."
  },
  "country_sol_expectations_lower_offset_mult": {
   "en": "[concept_sol_expectations] [concept_lower_strata] Offset Scale",
   "es": "Escala del desfase de las [concept_sol_expectations|l] de los [concept_lower_strata|l]"
  },
  "country_sol_expectations_lower_offset_mult_desc": {
-  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "es": "Escalado porcentual del desfase de expectativas de la clase baja. Los valores positivos amplifican sus expectativas; los negativos las atenúan."
+  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "es": "Escalado porcentual del desfase de expectativas de la clase baja. Los valores positivos amplifican sus expectativas. Los negativos las atenúan."
  },
  "country_sol_expectations_middle_offset_add": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset",
   "es": "Desfase de las [concept_sol_expectations|l] de los [concept_middle_strata|l]"
  },
  "country_sol_expectations_middle_offset_add_desc": {
-  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations; negative values make them more accepting of modest living standards.",
-  "es": "Ajusta cuánto espera la clase media en relación con la media del país. Los valores positivos elevan las expectativas de la clase media; los negativos la hacen más conforme con un nivel de vida modesto."
+  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations. Negative values make them more accepting of modest living standards.",
+  "es": "Ajusta cuánto espera la clase media en relación con la media del país. Los valores positivos elevan las expectativas de la clase media. Los negativos la hacen más conforme con un nivel de vida modesto."
  },
  "country_sol_expectations_middle_offset_mult": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset Scale",
   "es": "Escala del desfase de las [concept_sol_expectations|l] de los [concept_middle_strata|l]"
  },
  "country_sol_expectations_middle_offset_mult_desc": {
-  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "es": "Escalado porcentual del desfase de expectativas de la clase media. Los valores positivos amplifican sus expectativas; los negativos las atenúan."
+  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "es": "Escalado porcentual del desfase de expectativas de la clase media. Los valores positivos amplifican sus expectativas. Los negativos las atenúan."
  },
  "country_sol_expectations_offset_mult": {
   "en": "[concept_sol_expectations] Offset Scale",
@@ -1460,24 +1492,24 @@
   "es": "Desfase del objetivo de las [concept_sol_expectations|l]"
  },
  "country_sol_expectations_target_add_desc": {
-  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]; negative values mean they expect less.",
-  "es": "Desplaza el objetivo hacia el que convergen las [concept_sol_expectations|l] de la población. Los valores positivos implican que la gente espera de forma permanente más que su [concept_sol|l] real; los negativos, que espera menos."
+  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]. Negative values mean they expect less.",
+  "es": "Desplaza el objetivo hacia el que convergen las [concept_sol_expectations|l] de la población. Los valores positivos implican que la gente espera de forma permanente más que su [concept_sol|l] real. Los negativos, que espera menos."
  },
  "country_sol_expectations_upper_offset_add": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset",
   "es": "Desfase de las [concept_sol_expectations|l] de los [concept_upper_strata|l]"
  },
  "country_sol_expectations_upper_offset_add_desc": {
-  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury; negative values mean they are more in touch with common living standards.",
-  "es": "Ajusta cuánto espera la clase alta en relación con la media del país. Los valores positivos implican que los ricos esperan aún más lujo; los negativos, que están más en contacto con el nivel de vida común."
+  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury. Negative values mean they are more in touch with common living standards.",
+  "es": "Ajusta cuánto espera la clase alta en relación con la media del país. Los valores positivos implican que los ricos esperan aún más lujo. Los negativos, que están más en contacto con el nivel de vida común."
  },
  "country_sol_expectations_upper_offset_mult": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset Scale",
   "es": "Escala del desfase de las [concept_sol_expectations|l] de los [concept_upper_strata|l]"
  },
  "country_sol_expectations_upper_offset_mult_desc": {
-  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "es": "Escalado porcentual del desfase de expectativas de la clase alta. Los valores positivos amplifican sus expectativas; los negativos las atenúan."
+  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "es": "Escalado porcentual del desfase de expectativas de la clase alta. Los valores positivos amplifican sus expectativas. Los negativos las atenúan."
  },
  "country_solar_receiver_max_level_add": {
   "en": "Available Solar Receiver Slots",
@@ -1876,16 +1908,16 @@
   "es": "Señoreaje de la [concept_banking_common_currency|l]"
  },
  "country_te_mon_issuer_seigniorage_gdp_add_desc": {
-  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency: the figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting], which multiply it as they do everything it mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
-  "es": "Lo que el líder acuña al año, como parte de su propio PIB, cuando un miembro ha adoptado su moneda: la cifra multiplicada por el [concept_banking_currency_reach|l] de la moneda, antes de sus bonificaciones a [concept_budget_minting|l], que la multiplican como multiplican todo lo que acuña. Con $law_digital_currency$ y las cinco tecnologías financieras, el líder acuña #v 75%#! más."
+  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency. The leader mints this figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting]. Those bonuses multiply the result, as they do everything the leader mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
+  "es": "Lo que el líder acuña al año, como parte de su propio PIB, cuando un miembro ha adoptado su moneda. El líder acuña esta cifra multiplicada por el [concept_banking_currency_reach|l] de la moneda, antes de sus bonificaciones a [concept_budget_minting|l]. Esas bonificaciones multiplican el resultado, como multiplican todo lo que acuña el líder. Con $law_digital_currency$ y las cinco tecnologías financieras, el líder acuña #v 75%#! más."
  },
  "country_te_mon_minting_gdp_add": {
   "en": "Money Created a Year, of GDP",
   "es": "Dinero creado al año, del PIB"
  },
  "country_te_mon_minting_gdp_add_desc": {
-  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
-  "es": "Gasto que tu banco paga con dinero que crea en lugar de dinero que pides prestado. La cifra es previa a tus bonificaciones a [concept_budget_minting|l], que la multiplican como multiplican todo lo que acuñas: con $law_digital_currency$ y las cinco tecnologías financieras acuñas #v 75%#! más, y menos mientras tu $banking_dash_mon_band_label$ es $banking_dash_price_band_very_high$ o $banking_dash_price_band_hyper$. Para una economía pequeña, un escalón añade en torno a un 20% a una acuñación ordinaria. La acuñación ordinaria deja de crecer a partir de cierto tamaño, así que para una economía grande un escalón añade bastante más."
+  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting]. Those bonuses multiply it, as they do everything you mint, and with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more. You mint less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
+  "es": "Gasto que tu banco paga con dinero que crea en lugar de dinero que pides prestado. La cifra es previa a tus bonificaciones a [concept_budget_minting|l]. Esas bonificaciones la multiplican, como multiplican todo lo que acuñas, y con $law_digital_currency$ y las cinco tecnologías financieras acuñas #v 75%#! más. Acuñas menos mientras tu $banking_dash_mon_band_label$ es $banking_dash_price_band_very_high$ o $banking_dash_price_band_hyper$. Para una economía pequeña, un escalón añade en torno a un 20% a una acuñación ordinaria. La acuñación ordinaria deja de crecer a partir de cierto tamaño, así que para una economía grande un escalón añade bastante más."
  },
  "country_te_mon_printing_pressure_add": {
   "en": "Price Pressure from Printed Money",
@@ -1935,6 +1967,30 @@
   "en": "Adds this many [concept_power_bloc_principle] slots to a [concept_power_bloc] this country leads, up to #v 8#! in all. The $rule_te_principle_slots_rule$ game rule's $setting_te_principle_slots_four$ setting turns these slots off.",
   "es": "Añade esta cantidad de cupos de [Concept('concept_power_bloc_principle', 'principios')] a un [concept_power_bloc|l] que este país dirige, hasta un total de #v 8#!. El ajuste $setting_te_principle_slots_four$ de la regla de juego $rule_te_principle_slots_rule$ desactiva estos cupos."
  },
+ "country_te_rb_bloc_relief_max_mult": {
+  "en": "Relief from Cooperative Blocs",
+  "es": "Alivio de los bloques cooperativos"
+ },
+ "country_te_rb_bloc_relief_max_mult_desc": {
+  "en": "The most of the Regional Diversity drag that regional blocs relieve when they cooperate with the government, each by its share of the country.",
+  "es": "El máximo del lastre de la Diversidad regional que alivian los bloques regionales cuando cooperan con el gobierno, cada uno según su parte del país."
+ },
+ "country_te_rb_culture_diversity_mult": {
+  "en": "Regional Diversity from Other Cultures",
+  "es": "Diversidad regional de otras culturas"
+ },
+ "country_te_rb_culture_diversity_mult_desc": {
+  "en": "How much less a state whose people are mostly not of the primary cultures adds to the country's Regional Diversity. Regions that govern, teach and judge in their own languages pull less against the center. Faith and the economy count in full.",
+  "es": "Cuánto menos aporta a la Diversidad regional del país un estado cuya población no es en su mayoría de las culturas primarias. Las regiones que gobiernan, enseñan y juzgan en sus propias lenguas tiran menos contra el centro. La fe y la economía cuentan por completo."
+ },
+ "country_te_rb_diversity_weight_mult": {
+  "en": "Regional Diversity Borne",
+  "es": "Diversidad regional soportada"
+ },
+ "country_te_rb_diversity_weight_mult_desc": {
+  "en": "How much of the country's Regional Diversity weighs on its administration: fewer taxes collected in outlying states, a costlier bureaucracy and more radical movements.",
+  "es": "Cuánto de la Diversidad regional del país pesa sobre su administración: menos impuestos recaudados en los estados periféricos, una burocracia más cara y movimientos más radicales."
+ },
  "country_te_rc_pool_cap_share_add": {
   "en": "Members’ Research on the [concept_innovation] Cap",
   "es": "Investigación de los miembros sobre el tope de [concept_innovation|l]"
@@ -1972,8 +2028,8 @@
   "es": "Presión salarial"
  },
  "country_wage_pressure_add_desc": {
-  "en": "Standing upward pressure on prices coming from wages — how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on. It is tracked apart from every other source of inflation because the same laws pay it back when prices are under control: while inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure also nudges down what your #b lower strata expect#! of life — the pay rise was real, so the disappointment is smaller — and adds to your #b financial momentum#!, because money that holds its value gets spent. Outside that band the dividend stops, and it is never paid to a #b command economy#! or a #b dollarized#! country, neither of which earned the stability it would be paid for. Once headline inflation reaches #v 8%#! these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
-  "es": "Presión alcista permanente sobre los precios procedente de los salarios: cuánto por encima de las expectativas se sitúa la inflación mientras estas leyes laborales y de bienestar estén vigentes. Los trabajadores que pueden negociar, y los trabajadores con un ingreso mínimo garantizado bajo los pies, cuestan más a los empleadores, y los empleadores lo trasladan. Se contabiliza aparte de cualquier otra fuente de inflación porque esas mismas leyes lo devuelven cuando los precios están bajo control: mientras la inflación está en la #b banda estable#!, cada #v 0,1%#! de presión salarial también reduce un poco lo que #b esperan tus estratos bajos#! de la vida (el aumento de sueldo fue real, así que la decepción es menor) y suma a tu #b impulso financiero#!, porque el dinero que conserva su valor se gasta. Fuera de esa banda el dividendo se detiene, y nunca se paga a una #b economía planificada#! ni a un país #b dolarizado#!, que no se han ganado la estabilidad por la que se pagaría. Cuando la inflación general alcanza el #v 8%#! estas leyes cuentan #b por segunda vez#!, pues los trabajadores que esperan que los precios sigan subiendo empiezan a negociar el aumento por adelantado. Las leyes que suprimen los salarios llevan en cambio una cifra negativa y no reciben dividendo."
+  "en": "Standing upward pressure on prices coming from wages: how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on.\\n\\nThe game tracks wage pressure apart from every other source of inflation, because the same laws pay it back when prices are under control. While inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure has two effects:\\n• It nudges down what your #b lower strata expect#! of life, since the pay rise was real and the disappointment is smaller.\\n• It adds to your #b financial momentum#!, because money that holds its value gets spent.\\n\\nOutside that band the dividend stops. A #b command economy#! or a #b dollarized#! country never receives it, since neither earned the stability it would be paid for. Once headline inflation reaches #v 8%#!, these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
+  "es": "Presión alcista permanente sobre los precios procedente de los salarios: cuánto por encima de las expectativas se sitúa la inflación mientras estas leyes laborales y de bienestar estén vigentes. Los trabajadores que pueden negociar, y los trabajadores con un ingreso mínimo garantizado bajo los pies, cuestan más a los empleadores, y los empleadores lo trasladan.\\n\\nEl juego contabiliza la presión salarial aparte de cualquier otra fuente de inflación, porque esas mismas leyes la devuelven cuando los precios están bajo control. Mientras la inflación está en la #b banda estable#!, cada #v 0,1%#! de presión salarial tiene dos efectos:\\n• Reduce un poco lo que #b esperan tus estratos bajos#! de la vida, pues el aumento de sueldo fue real y la decepción es menor.\\n• Suma a tu #b impulso financiero#!, porque el dinero que conserva su valor se gasta.\\n\\nFuera de esa banda el dividendo se detiene. Una #b economía planificada#! o un país #b dolarizado#! nunca lo recibe, pues ninguno se ha ganado la estabilidad por la que se pagaría. Cuando la inflación general alcanza el #v 8%#!, estas leyes cuentan #b por segunda vez#!, pues los trabajadores que esperan que los precios sigan subiendo empiezan a negociar el aumento por adelantado. Las leyes que suprimen los salarios llevan en cambio una cifra negativa y no reciben dividendo."
  },
  "country_wealth_concentration_economy_add": {
   "en": "[concept_inheritance_concentration]: Economic Laws",
@@ -1996,8 +2052,8 @@
   "es": "[concept_inheritance_concentration]: bienes públicos"
  },
  "country_wealth_concentration_public_goods_add_desc": {
-  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it; public provision lowers it.",
-  "es": "Mueve el objetivo de [concept_inheritance_concentration|l] de cada estado: si la atención sanitaria, la escolarización y las ideas se proporcionan a todos o se venden a quienes pueden pagarlas. La provisión privada y la propiedad intelectual estricta la aumentan; la provisión pública la reduce."
+  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it. Public provision lowers it.",
+  "es": "Mueve el objetivo de [concept_inheritance_concentration|l] de cada estado: si la atención sanitaria, la escolarización y las ideas se proporcionan a todos o se venden a quienes pueden pagarlas. La provisión privada y la propiedad intelectual estricta la aumentan. La provisión pública la reduce."
  },
  "country_wealth_concentration_slavery_add": {
   "en": "[concept_inheritance_concentration]: Slavery",
@@ -2880,8 +2936,8 @@
   "es": "Meses para salir de la intervención"
  },
  "power_bloc_te_cred_receivership_months_add_desc": {
-  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under a quarter of its ceiling.",
-  "es": "La intervención de un miembro termina tras tantos meses seguidos sin estar en [concept_default|l] con su deuda por debajo de una cuarta parte de su tope."
+  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under 25% of its ceiling.",
+  "es": "La intervención de un miembro termina tras tantos meses seguidos sin estar en [concept_default|l] con su deuda por debajo del 25% de su tope."
  },
  "power_bloc_te_cred_remittance_add": {
   "en": "Receivership Remittance",
@@ -2936,8 +2992,8 @@
   "es": "Fuerza del embargo tecnológico"
  },
  "power_bloc_technology_embargo_strength_add_desc": {
-  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent, to at most 50%. At 100, a bloc with a third of the world's innovation cuts it by 33%.",
-  "es": "Un $te_rc_technology_embargo$ recorta la [concept_technology_spread|l] de su objetivo en la cuota del bloque en la [concept_innovation|l] semanal del mundo multiplicada por esta cifra, en porcentaje, hasta un máximo del 50%. Con 100, un bloque con un tercio de la innovación del mundo la recorta un 33%."
+  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
+  "es": "Un $te_rc_technology_embargo$ recorta la [concept_technology_spread|l] de su objetivo en la cuota del bloque en la [concept_innovation|l] semanal del mundo multiplicada por esta cifra, en porcentaje. El recorte es como máximo del 50%. Con 100, un bloque con el 33% de la innovación del mundo recorta la difusión en un 33%."
  },
  "state_ageing_rate_add": {
   "en": "Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -5716,8 +5772,8 @@
   "es": "Alivio del sol invernal"
  },
  "state_climate_sun_relief_add_desc": {
-  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's, moving what its sunshine costs or draws in [concept_local_climate] this share of the way to a bright winter's draw.",
-  "es": "Hasta qué punto la modificación del clima y las últimas tecnologías cierran la brecha entre el sol invernal de un estado y el de un invierno luminoso, acercando en esta proporción lo que su sol cuesta o atrae en [concept_local_climate|l] al atractivo de un invierno luminoso."
+  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's. The value is the share of the way that what the state's sunshine costs or draws in [concept_local_climate] moves to a bright winter's draw.",
+  "es": "Hasta qué punto la modificación del clima y las últimas tecnologías cierran la brecha entre el sol invernal de un estado y el de un invierno luminoso. El valor es la proporción del camino que recorre hacia el atractivo de un invierno luminoso lo que el sol del estado cuesta o atrae en [concept_local_climate|l]."
  },
  "state_climate_water_relief_add": {
   "en": "Water Supply",
@@ -5732,8 +5788,8 @@
   "es": "Alivio del invierno"
  },
  "state_climate_winter_relief_add_desc": {
-  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one, moving what its winter costs or draws in [concept_local_climate] this share of the way to a mild winter's draw.",
-  "es": "Hasta qué punto la calefacción, el aislamiento y la ropa de abrigo cierran la brecha entre el invierno de un estado y uno suave, acercando en esta proporción lo que su invierno cuesta o atrae en [concept_local_climate|l] al atractivo de un invierno suave."
+  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one. The value is the share of the way that what the state's winter costs or draws in [concept_local_climate] moves to a mild winter's draw.",
+  "es": "Hasta qué punto la calefacción, el aislamiento y la ropa de abrigo cierran la brecha entre el invierno de un estado y uno suave. El valor es la proporción del camino que recorre hacia el atractivo de un invierno suave lo que el invierno del estado cuesta o atrae en [concept_local_climate|l]."
  },
  "state_contraception_add": {
   "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -5804,40 +5860,40 @@
   "es": "Contado en Causas de muerte bajo Enfermedad crónica[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_chr_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Enfermedad crónica en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Enfermedad crónica en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult": {
   "en": "Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "es": "Contado en Causas de muerte bajo Accidentes y violencia[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Accidentes y violencia en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Accidentes y violencia en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult": {
   "en": "Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "es": "Contado en Causas de muerte bajo Infección y hambre[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Infección y hambre en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Infección y hambre en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult": {
   "en": "Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "es": "Contado en Causas de muerte bajo Guerra y devastación[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Guerra y devastación en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Guerra y devastación en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult": {
   "en": "Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "es": "Contado en Causas de muerte bajo Trabajo[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Trabajo en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes; el censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Las muertes que añade la línea de mortalidad contigua se cuentan como Trabajo en la sección Causas de muerte de la pestaña de Demografía. La línea contigua es la que cambia las muertes. El censo solo lee esta.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_demog_absorbed_birth_rate_mult_desc": {
   "en": "$state_birth_rate_mult_desc$. Where the demographic census sets a state's births and deaths, it carries this effect in its own rates instead.",
@@ -6152,8 +6208,8 @@
   "es": "Difusión de la medicina[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add_desc": {
-  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. 10% everywhere; communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "es": "Con qué rapidez llega la nueva medicina a cada estado: la parte de la distancia entre su [concept_health_care_access|l] y sus tratamientos y el punto al que se dirigen que se cierra en cada recuento anual. Un 10% en todas partes; las comunicaciones, la formación médica, la Organización Mundial de la Salud y el principio de Sanidad de un [concept_power_bloc|l] añaden más. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. The base is 10% everywhere. Communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "es": "Con qué rapidez llega la nueva medicina a cada estado: la parte de la distancia entre su [concept_health_care_access|l] y sus tratamientos y el punto al que se dirigen que se cierra en cada recuento anual. La base es del 10% en todas partes. Las comunicaciones, la formación médica, la Organización Mundial de la Salud y el principio de Sanidad de un [concept_power_bloc|l] añaden más. Lo usa el censo en la pestaña de Demografía.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add": {
   "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
