@@ -853,9 +853,13 @@ class MovementGuiTest(unittest.TestCase):
         # the cells that shrink before they elide, measured in the game's EBGaramond-Medium at 17 (2026-12-02):
         # "Trades Confederation" 146.4 and "Workers' Defense Corps" the longest name (toward 12 in 124), "In the
         # Uprising" 103.2 (toward 14 in 92), the aims to "Defend Its Own" (toward 13 in 90)
-        self.assertEqual(row.count("size = { 124 22 }"), 2)
+        # the polish brief of 2026-12-12: a name wraps to two lines (124 by 44), but an organization's keeps one line
+        # while its chips sit under it; the aim, "Demand: <law>", shrinks toward 11
+        self.assertEqual(row.count("size = { 124 22 }"), 1)
+        self.assertEqual(row.count("maximumsize = { 124 44 }"), 2)
         self.assertIn("size = { 92 22 }\n\t\t\t\tfontsize_min = 14", row)
-        self.assertIn("size = { 90 22 }\n\t\t\t\tfontsize_min = 13", row)
+        self.assertIn("size = { 90 22 }\n\t\t\t\tfontsize_min = 11", row)
+        self.assertIn("te_pa_org_goal_row", row)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()
         budget.setUpClass()
@@ -875,7 +879,7 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn('tooltip = "te_pa_ma_row_fv_tt"', row)
         self.assertIn('text = "te_pa_ma_page_fv"', row)
         # its aim and its holdings, each with the page's hover
-        self.assertIn("ScriptContainer.GetCustom('te_pa_org_goal_link')", row)
+        self.assertIn("ScriptContainer.GetCustom('te_pa_org_goal_row')", row)
         chips = gui_type("te_pa_org_row_chips")
         for h in ("org", "cell", "arm", "press"):
             self.assertIn(f'tooltip = "te_pa_org_row_h_{h}_tt"', chips)

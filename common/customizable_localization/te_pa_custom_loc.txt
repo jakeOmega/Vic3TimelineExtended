@@ -6295,6 +6295,52 @@ te_pa_org_goal_link = {
 	}
 }
 
+# A movement actor's row (the compact row's aim cell, 90 wide; the owner's polish brief of 2026-12-12: "To Demand
+# (V..." → "Demand: <Law>", so the law is legible): te_pa_org_goal_link with its demand put as "Demand: <the law>".
+te_pa_org_goal_row = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = {
+			var:te_pa_r_ogoal ?= 301
+			has_variable = te_pa_r_odemand
+			var:te_pa_r_odemand > 0
+		}
+		localization_key = te_pa_org_goal_row_demand_law
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 301 }
+		localization_key = te_pa_org_goal_link_demand
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 302 }
+		localization_key = te_pa_org_goal_link_recog
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 303 }
+		localization_key = te_pa_org_goal_link_growth
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 304 }
+		localization_key = te_pa_org_goal_link_resist
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 305 }
+		localization_key = te_pa_org_goal_link_power
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 306 }
+		localization_key = te_pa_org_goal_link_share
+	}
+	text = {
+		trigger = { var:te_pa_r_ogoal ?= 307 }
+		localization_key = te_pa_org_goal_link_auton
+	}
+	text = {
+		localization_key = te_pa_org_goal_link_defend
+	}
+}
+
 # Its archetype's word in the kind hover's heading (te_pa_r_oarch, read live from its type at the sync:
 # te_pa_gen_org_arch).
 te_pa_org_arch_c = {

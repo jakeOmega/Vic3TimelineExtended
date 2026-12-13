@@ -14038,6 +14038,7 @@
  te_pa_org_goal_link_recog:0 "[concept_te_pa_org_goal_recog]"
  te_pa_org_goal_link_resist:0 "[concept_te_pa_org_goal_resist]"
  te_pa_org_goal_link_share:0 "[concept_te_pa_org_goal_share]"
+ te_pa_org_goal_row_demand_law:0 "[Concept('concept_te_pa_org_goal_demand','Demand')]: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]"
  te_pa_org_goal_tt:0 "#b Its Aim#!\nWhat the organization works toward this year, chosen at its yearly turn from what presses on it. Its aim decides which of its actions it takes, one a year."
  te_pa_org_h_arm:0 "Armed wing"
  te_pa_org_h_arm_1:0 "Workers' militia"

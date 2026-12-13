@@ -116,7 +116,7 @@ class WidthTest(_Budget, unittest.TestCase):
                 self.fits(f"te_pa_goal_link_short_{g}", column, "overview")
 
     def test_the_firms_line(self):
-        """The owner's brief of 2026-12-12: icon 28, 4, the name 124 (one line, shrinking toward 12), 4, the posture
+        """The owner's brief of 2026-12-12: icon 28, 4, the name 124 (two lines at most, the polish brief), 4, the posture
         over Favor 84, 4, Market Power 44, 4, the goal over the chips 138, 2, the petition mark 18, 2, the arrow 24:
         480, each slot at its place. No currency bars: the window gives them in full."""
         row = _type_body(self.gui, "te_pa_firm_row")
@@ -127,7 +127,9 @@ class WidthTest(_Budget, unittest.TestCase):
             self.assertLessEqual(x + w, nx)
         self.assertEqual(slots[-1][0] + slots[-1][1], 480)
         self.assertIn("size = { 124 44 }", row)
-        self.assertIn("fontsize_min = 12", row)
+        # the polish brief of 2026-12-12: the name wraps to two lines (the bloc row's box) instead of clipping
+        self.assertIn("multiline = yes", row)
+        self.assertIn("maximumsize = { 124 44 }", row)
         self.assertIn("size = { 138 44 }", row)
         self.assertNotIn("te_pa_row_bar", row)
         self.assertNotIn("te_pa_r_funds_fill", row)
