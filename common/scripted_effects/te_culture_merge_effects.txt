@@ -462,20 +462,31 @@ te_cm_start_merge = {
 	}
 }
 
-# Any scope. A part joins a running merge: $MERGE$ = a merge key, $CULTURE$ = a culture id,
+# Country scope: the country that brings the part in (the starter, or under a complete merge any country that
+# carries it on). A part joins a running or complete merge: $MERGE$ = a merge key, $CULTURE$ = a culture id,
 # $INDEX$ = the merge's 1-based position in the roster. From here the part is converted,
 # measured against the result's share, and switched; no other merge may take it.
+# Joined to a complete merge, the part is this country's (owner, 2026-12-12: a complete merge belongs to no one): it
+# converts in this country's sphere, its gates read here, and it is let go if this country dies. The global
+# te_cm_by_<c> names the country; the country variable te_cm_brought_<m>_<c> is what a revolution's winner inherits,
+# as te_cm_started_<m> is for a starter. A part joined while the merge runs has neither and stays the starter's.
 te_cm_join_part = {
 	set_global_variable = { name = te_cm_joined_$MERGE$_$CULTURE$ value = 1 }
 	set_global_variable = { name = te_cm_in_$CULTURE$ value = $INDEX$ }
+	if = {
+		limit = { global_var:te_cm_state_$MERGE$ ?= 2 }
+		set_global_variable = { name = te_cm_by_$CULTURE$ value = this }
+		set_variable = { name = te_cm_brought_$MERGE$_$CULTURE$ value = 1 }
+	}
 }
 
-# Any scope. The reverse of te_cm_join_part, for a part of a complete merge whose starter is gone with no
-# country to take it over (te_cmg_release_lost_starters, R38): nobody would convert or switch the part again,
-# and while it stayed joined the merge would never be finished, so no higher merge could take its result
-# (R33). $MERGE$, $CULTURE$ and $INDEX$ as te_cm_join_part takes them. Only a part that joined $MERGE$ and has
-# not switched lets go; te_cm_in_<c> goes only while it names this merge. The part's pops that converted stay
-# converted, and the part is free for any merge that lists it.
+# Any scope. The reverse of te_cm_join_part, for a part of a complete merge whose driver is gone with no
+# country to take it over (te_cm_release_part, R38): the starter, or the country that brought the part in after
+# completion. Nobody would convert or switch the part again, and while it stayed joined the merge would never be
+# finished, so no higher merge could take its result (R33). $MERGE$, $CULTURE$ and $INDEX$ as te_cm_join_part
+# takes them. Only a part that joined $MERGE$ and has not switched lets go; te_cm_in_<c> goes only while it names
+# this merge, and the record of who brought it in goes with it. The part's pops that converted stay converted,
+# and the part is free for any country that carries the merge on, or any merge that lists it.
 te_cm_unjoin_part = {
 	if = {
 		limit = {
@@ -486,6 +497,55 @@ te_cm_unjoin_part = {
 		if = {
 			limit = { global_var:te_cm_in_$CULTURE$ ?= $INDEX$ }
 			remove_global_variable = te_cm_in_$CULTURE$
+		}
+		if = {
+			limit = { has_global_variable = te_cm_by_$CULTURE$ }
+			remove_global_variable = te_cm_by_$CULTURE$
+		}
+		every_country = {
+			limit = { has_variable = te_cm_brought_$MERGE$_$CULTURE$ }
+			remove_variable = te_cm_brought_$MERGE$_$CULTURE$
+		}
+	}
+}
+
+# Any scope. Run by te_cmg_release_lost_starters for each joinable part of a complete merge, after the starter's
+# re-point: $MERGE$, $CULTURE$ and $INDEX$ as te_cm_join_part takes them. A part that joined and has not switched:
+# - brought in after completion (te_cm_by_<c>) by a country that is gone: a living country that holds
+#   te_cm_brought_<m>_<c> (a revolution's winner, which continues the nation) takes it over; with none, it is let go;
+# - joined while the merge ran (no te_cm_by_<c>): let go once the starter is gone with no country to take it over, as
+#   before 2026-12-12 (R38).
+# A part let go keeps the pops it converted and is free for any country that carries the merge on, or any other merge.
+te_cm_release_part = {
+	if = {
+		limit = {
+			global_var:te_cm_joined_$MERGE$_$CULTURE$ ?= 1
+			NOT = { has_global_variable = te_cm_switched_$CULTURE$ }
+		}
+		if = {
+			limit = { has_global_variable = te_cm_by_$CULTURE$ }
+			if = {
+				limit = { te_cm_sponsor_gone = { CULTURE = $CULTURE$ } }
+				every_country = {
+					limit = {
+						is_country_alive = yes
+						has_variable = te_cm_brought_$MERGE$_$CULTURE$
+					}
+					# The first one takes it; once the global names a living country, the rest find it is not gone.
+					if = {
+						limit = { te_cm_sponsor_gone = { CULTURE = $CULTURE$ } }
+						set_global_variable = { name = te_cm_by_$CULTURE$ value = this }
+					}
+				}
+			}
+			if = {
+				limit = { te_cm_sponsor_gone = { CULTURE = $CULTURE$ } }
+				te_cm_unjoin_part = { MERGE = $MERGE$ CULTURE = $CULTURE$ INDEX = $INDEX$ }
+			}
+		}
+		else_if = {
+			limit = { te_cmg_$MERGE$_starter_gone = yes }
+			te_cm_unjoin_part = { MERGE = $MERGE$ CULTURE = $CULTURE$ INDEX = $INDEX$ }
 		}
 	}
 }
@@ -513,12 +573,14 @@ te_cm_release_starter = {
 # taken in the part's homeland states (owner, 2026-11-07); the switch converts the diaspora.
 # ============================================================================
 
-# Country scope: a converting country, that is the starter, a subject of it or a member of the
-# bloc it leads (the caller has checked te_cm_in_sphere against the starter and the stalls).
+# Country scope: a converting country, that is the part's driver, a subject of it or a member of the
+# bloc it leads (the caller has checked te_cm_in_sphere against the driver and the stalls). The driver, which the
+# caller saves as scope:te_cm_starter, is the merge's starter, or, for a part brought into a complete merge, the
+# country that brought it in (te_cm_by_<c>, owner 2026-12-12).
 #   $MERGE$ = a merge key, $CULTURE$ = a joined part, $RESULT$ = the merge's result culture,
 #   $TIER$ = the part's tier in script (1, 2 = tier 1b, 3 = tier 2), as te_cm_census_part takes it.
-# Saves scope:te_cm_part (the part, a culture) and scope:te_cm_starter (the merge's starter), which
-# te_cm_pop_rate reads. Runs on the country's own yearly pulse, never under the census's year guard.
+# Saves scope:te_cm_part (the part, a culture), which te_cm_pop_rate reads with scope:te_cm_starter. Runs on the
+# country's own yearly pulse, never under the census's year guard.
 # 1. A country with no pops of the part is skipped.
 # 2. The pause, per country (R29, spec 4.3: after a part has joined, a converting country that
 #    fails pauses conversion inside its own borders only). te_cm_paused_<m>_<c> is set when this
@@ -537,7 +599,6 @@ te_cm_release_starter = {
 #    (te_cm_mark_lift, § The New-Community Penalty below).
 te_cm_convert_part = {
 	cu:$CULTURE$ = { save_temporary_scope_as = te_cm_part }
-	global_var:te_cm_starter_$MERGE$ = { save_temporary_scope_as = te_cm_starter }
 	set_local_variable = { name = te_cm_cv_tier value = $TIER$ }
 	if = {
 		limit = { culture_percent_country = { target = cu:$CULTURE$ value > 0 } }
@@ -688,7 +749,8 @@ te_cm_census_dominance = {
 #    of the merge it was converting in.
 # 4. The merge is complete (state 2) once no core part that joined is left unswitched, and at least one
 #    has switched (te_cmg_<m>_core_switched). A late part still converts, and still switches, after that.
-# 5. The starter, if a human plays it, gets te_culture_merge.1 naming the part and the result.
+# 5. The part's driver (the country that brought it into a complete merge, else the starter), if a human plays it,
+#    gets te_culture_merge.1 naming the part and the result.
 # 6. The switch, and a completion, are marked in locals (te_cm_tl_<c>, te_cm_tl_any, te_cm_tl_done) that te_cmg_dominance_all
 #    resets at the start of the merge's pass and its tell (in te_cmg_dominance_all) reads at the end, to tell the other human countries.
 te_cm_switch_part = {
@@ -738,11 +800,25 @@ te_cm_switch_part = {
 		# 6. For the notices at the end of the pass (the merge's tell).
 		set_local_variable = { name = te_cm_tl_$CULTURE$ value = 1 }
 		set_local_variable = { name = te_cm_tl_any value = 1 }
-		# 5. The starter hears of it (te_culture_merge.1), a human only: nothing else tells the player a culture switched.
-		# The event names the two cultures from these scopes, and each popup keeps its own copy.
+		# 5. The part's driver hears of it (te_culture_merge.1), a human only: nothing else tells the player a culture
+		# switched. The driver is the country that brought the part into the complete merge (te_cm_by_<c>, owner
+		# 2026-12-12; kept after the switch, so the merge's tell can leave it out), else the starter. The event names the
+		# two cultures from these scopes, and each popup keeps its own copy.
 		cu:$CULTURE$ = { save_scope_as = te_cm_ev_part }
 		cu:$RESULT$ = { save_scope_as = te_cm_ev_result }
 		if = {
+			limit = { has_global_variable = te_cm_by_$CULTURE$ }
+			if = {
+				limit = { NOT = { te_cm_sponsor_gone = { CULTURE = $CULTURE$ } } }
+				global_var:te_cm_by_$CULTURE$ = {
+					if = {
+						limit = { is_ai = no }
+						trigger_event = { id = te_culture_merge.1 popup = yes }
+					}
+				}
+			}
+		}
+		else_if = {
 			limit = { exists = global_var:te_cm_starter_$MERGE$ }
 			global_var:te_cm_starter_$MERGE$ = {
 				if = {

@@ -27,7 +27,7 @@ import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
 from test_culture_merge_census import block, call_body, squash, text_of  # noqa: E402
 from test_culture_merge_entries import child, definitions  # noqa: E402
-from test_culture_merge_switch import Sim, french_world, merge_section_node  # noqa: E402
+from test_culture_merge_switch import Sim, french_world, merge_section_nodes  # noqa: E402
 
 GATES = ROOT / "common/scripted_triggers/te_culture_merge_gate_triggers.txt"
 GEN_TRIGGERS = ROOT / "common/scripted_triggers/te_culture_merges_generated_triggers.txt"
@@ -285,7 +285,7 @@ class GeneratedTest(unittest.TestCase):
         yearly = definitions(GEN_EFFECTS)["te_cmg_yearly_country"]
         for merge in cfg.MERGES:
             join_ready = squash(block(self.effects, "te_cmg_%s_join_ready" % merge.key))
-            limit = squash(" ".join(_lines(child(merge_section_node("te_cmg_yearly_country", merge.key), "if"))))
+            limit = squash(" ".join(_lines(child(merge_section_nodes("te_cmg_yearly_country", merge.key)[0], "if"))))
             reads = "te_cmg_%s_gate_ok = yes" % merge.key
             self.assertEqual(reads in join_ready, gen.standing_gate(merge), merge.key)
             self.assertEqual("scope:te_cm_starter = { %s }" % reads in limit, gen.standing_gate(merge), merge.key)
@@ -338,7 +338,7 @@ class ScenarioTest(unittest.TestCase):
     """The generated effects run against a small world (test_culture_merge_switch's interpreter)."""
 
     def converted(self, sim, key):
-        sim.run([merge_section_node("te_cmg_yearly_country", key)])
+        sim.run(merge_section_nodes("te_cmg_yearly_country", key))
         return {a["CULTURE"] for k, a in sim.calls if k == "te_cm_convert_part"}
 
     def test_a_complete_merge_converts_no_late_culture_while_its_standing_gate_fails(self):

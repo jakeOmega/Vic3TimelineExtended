@@ -226,8 +226,15 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
             )
             idle = "NOR = { global_var:te_cm_state_%s ?= 1 global_var:te_cm_state_%s ?= 2 } " % (key, key)
             self.assertIn(idle + "any_country = { te_cmg_%s_is_candidate = yes }" % key, body, key)
-            running = "OR = { global_var:te_cm_state_%s ?= 1 global_var:te_cm_state_%s ?= 2 } " % (key, key)
+            running = "AND = { global_var:te_cm_state_%s ?= 1 " % key
             self.assertIn(running + "exists = global_var:te_cm_starter_%s" % key, body, key)
+            # A complete merge belongs to no one (owner, 2026-12-12): its census runs while a part that joined is still
+            # converting, or while a culture is left that some country could bring in, whatever its starter.
+            complete = "AND = { global_var:te_cm_state_%s ?= 2 NOT = { te_cmg_%s_result_switched = yes } OR = { " % (key, key)
+            self.assertIn(complete, body, key)
+            self.assertIn("AND = { te_cmg_%s_outstanding = yes any_country = { te_cmg_%s_can_carry_on = yes } } } }" % (key, key),
+                          body, key)
+            self.assertNotIn("starter", body[body.index(complete):body.index(running)], key)
             # A trigger, and no any_* takes a limit; a trigger_if's guards the starter read (the entries' tooltip test).
             self.assertNotIn("limit", body.replace("trigger_if = { limit = ", "trigger_if = { "), key)
 
@@ -256,12 +263,13 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
                 body,
                 key,
             )
-            self.assertIn(
-                "else_if = { limit = { exists = global_var:te_cm_starter_%s } "
-                "global_var:te_cm_starter_%s = { te_cmg_census_%s_country = yes } }" % (key, key, key),
-                body,
-                key,
-            )
+            # A complete merge: every country that carries it on (owner, 2026-12-12), ahead of the starter's branch,
+            # which is now a running merge's alone.
+            carry = ("else_if = { limit = { global_var:te_cm_state_%s ?= 2 } "
+                     "every_country = { limit = { te_cmg_%s_carries_on = yes } te_cmg_census_%s_country = yes } }" % (key, key, key))
+            starter = ("else_if = { limit = { exists = global_var:te_cm_starter_%s } "
+                       "global_var:te_cm_starter_%s = { te_cmg_census_%s_country = yes } }" % (key, key, key))
+            self.assertIn(carry + " " + starter, body, key)
 
     def test_every_culture_is_measured_once_under_the_merges_that_want_it(self):
         census_all = squash(block(self.effects, "te_cmg_census_all"))
@@ -914,6 +922,8 @@ class TriggerShapeTest(unittest.TestCase):
                     "starter_gone", "all_switched", "core_switched", "result_switched",
                     # The notices (2026-11-14): does the merge reach this country.
                     "involves",
+                    # A complete merge carried on (owner, 2026-12-12).
+                    "can_carry_on", "outstanding", "drives_any", "carries_on",
                 )
             )
             if any(part.wait_for for part in merge.core):
@@ -932,6 +942,7 @@ class TriggerShapeTest(unittest.TestCase):
                     expected.add("te_cmg_%s_%s_years_met" % (merge.key, culture))
                 if not _absorb_result(merge, culture):
                     expected.add("te_cmg_%s_%s_switched_in" % (merge.key, culture))
+                    expected.add("te_cmg_%s_%s_drives" % (merge.key, culture))
         # Task 6: the two culture-scope triggers over every culture that can switch, one each.
         expected.update(("te_cmg_is_switched_part", "te_cmg_switched_part_kept"))
         # Dead primary cultures (2026-11-09): a hold per culture that can switch, and "never began" per new culture.
@@ -982,7 +993,7 @@ class StateIsVariablesTest(unittest.TestCase):
         # Nor are the three of the new-community penalty (2026-12-04), whose pending flag and tries are a month's
         # working storage of the lift (test_culture_merge_lift.py).
         helpers = (
-            "te_cm_start_merge", "te_cm_join_part", "te_cm_unjoin_part", "te_cm_release_starter",
+            "te_cm_start_merge", "te_cm_join_part", "te_cm_unjoin_part", "te_cm_release_starter", "te_cm_release_part",
             "te_cm_convert_part", "te_cm_census_dominance", "te_cm_switch_part", "te_cm_monthly_switched_culture",
             "te_cm_mark_lift", "te_cm_lift_marked", "te_cm_lift_community",
         )
@@ -998,6 +1009,10 @@ class StateIsVariablesTest(unittest.TestCase):
         for path in (EFFECTS, ON_ACTIONS, GEN_EFFECTS, GEN_TRIGGERS):
             text = census_only(path)
             self.assertNotIn("has_game_rule", text, path.name)
+            # One exception, te_cm_open_<m>: the census's own note that a complete merge has a culture left to bring
+            # in (owner, 2026-12-12), set or taken away by each census from what it finds, so a rule switched off
+            # leaves it as it stood.
+            text = re.sub(r"remove_global_variable = te_cm_open_\w+", "", text)
             self.assertNotIn("remove_global_variable", text, path.name)
             self.assertNotIn("clear_global_variable_list", text, path.name)
         # The removals are the temporary holder variable, which never outlives its census call, and the
