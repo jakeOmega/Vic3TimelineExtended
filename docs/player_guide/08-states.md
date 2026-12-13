@@ -627,7 +627,8 @@ status line gives the share itself. At the switch:
 - every country with the culture as a primary culture gains the merged culture as
   one.
 
-If you run the merge, an event tells you each time a culture switches.
+If you run the merge, or brought the culture into a complete one, an event
+tells you each time a culture switches.
 
 When another country runs a merge, you hear of it if it reaches you: one of
 its cultures is a primary culture of yours, or you hold a homeland of one. An
@@ -643,9 +644,12 @@ when [dynamic homelands](#dynamic-homelands) remove the merged culture's, the
 old culture's goes too.
 
 The merge is complete once every core culture has switched, and its journal
-entry completes once every culture that joined has. A culture that qualifies
-later still
-joins and switches the same way. A merge that builds on another, such as Latin
+entry completes once every culture that joined has. A complete merge belongs to
+no one: any country that has the merged culture or a core culture as a primary
+culture, and the merge's technology, can bring in a culture that qualifies in
+that country, the country that completed the merge included. The journal entry
+stays open to such a country, the culture joins at the next yearly count, and
+that country's subjects and bloc convert it. A merge that builds on another, such as Latin
 on French, takes the other's culture only once that merge is complete with
 every joined culture switched, or before any culture has joined it, and from
 then on the smaller merge takes no more cultures. A culture that never joined
@@ -655,9 +659,10 @@ stay Corsican once Italian has become Latin.
 
 If a revolution topples the country running a merge, the winner carries it on.
 If the country is annexed, the merge goes idle with its progress kept, and any
-country that qualifies can start it again from where it stood. A complete merge
-whose country is annexed takes no more cultures, and lets go of the cultures still
-converting, which other merges can then take.
+country that qualifies can start it again from where it stood. In a complete
+merge, if the country converting a culture is annexed, the merge lets go of that
+culture, keeping the pops converted so far. Another merge can then take it, or
+any country that qualifies can bring it in again.
 
 ### Merges and base-game content
 
