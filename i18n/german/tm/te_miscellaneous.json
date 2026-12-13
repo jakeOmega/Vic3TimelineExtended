@@ -50279,6 +50279,10 @@
   "en": "We pledged to protect a firm's concession abroad and did not act when it was lost.",
   "de": "Wir haben zugesagt, die Konzession eines Unternehmens im Ausland zu schützen, und nicht gehandelt, als sie verloren ging."
  },
+ "te_pa_pr_default_closed_tt": {
+  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we stand aside.",
+  "de": "Wir begünstigen das Unternehmen, doch seine Petition kann in einem Land erst gestützt werden, wenn wir die [concept_technology] $corporate_charters$ erforscht haben. Daher halten wir uns heraus."
+ },
  "te_pa_pr_default_colony_tt": {
   "en": "We favor the firm, so its petition is backed. We stake our claim to the land around its trading post and take colonization rights over it, with a ten-year truce, and our Involvement in the region rises.",
   "de": "Wir begünstigen das Unternehmen, daher wird seine Petition gestützt. Wir beanspruchen das Land um seinen Handelsposten und übernehmen die Kolonisierungsrechte darüber, mit zehnjährigem Waffenstillstand, und unser Engagement in der Region steigt."

@@ -248,7 +248,8 @@ te_pa_pp_can_protect = {
 # ---------------------------------------------------------------------------
 
 # The pledge lapses, at no cost to anyone: its state is gone, it changed hands in the treaty clock, or the country to
-# avenge it on no longer exists.
+# avenge it on no longer exists before the home has moved (phase 2). One gone once the home has moved (phase 3, most
+# often annexed in that war) leaves the pledge to end Honored (te_pa_gp_avenge_month: te_pa_gp_acted is false then).
 te_pa_gp_lapses = {
 	OR = {
 		NOT = { exists = scope:te_pa_gp_st_now }
@@ -257,7 +258,7 @@ te_pa_gp_lapses = {
 			NOT = { scope:te_pa_gp_st_now = { owner ?= scope:te_pa_gp_host_now } }
 		}
 		AND = {
-			NOT = { var:te_pa_gp_phase ?= 1 }
+			var:te_pa_gp_phase ?= 2
 			OR = {
 				NOT = { exists = scope:te_pa_gp_other_now }
 				scope:te_pa_gp_other_now = { is_country_alive = no }

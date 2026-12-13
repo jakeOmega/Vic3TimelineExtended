@@ -49971,6 +49971,10 @@
   "en": "We pledged to protect a firm's concession abroad and did not act when it was lost.",
   "ru": "Мы обязались защищать концессию компании за рубежом и не действовали, когда она была потеряна."
  },
+ "te_pa_pr_default_closed_tt": {
+  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we stand aside.",
+  "ru": "Мы поощряем компанию, но её петицию нельзя поддержать в другой стране, пока мы не изучим [Concept('concept_technology','технологию')] $corporate_charters$, поэтому мы остаёмся в стороне."
+ },
  "te_pa_pr_default_colony_tt": {
   "en": "We favor the firm, so its petition is backed. We stake our claim to the land around its trading post and take colonization rights over it, with a ten-year truce, and our Involvement in the region rises.",
   "ru": "Мы поощряем компанию, поэтому её петиция поддерживается. Мы заявляем права на земли вокруг её торгового поста и берём под контроль их колонизацию, с перемирием на десять лет, и наша Вовлечённость в регионе растёт."

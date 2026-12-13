@@ -647,9 +647,6 @@ te_pa_ab_slot_is_row = {
 	var:te_pa_c$N$_type <= scope:te_pa_ab_row.var:te_pa_ab_type
 }
 
-# Country scope, the host with an expulsion under way. Its concession still stands where it was declared: the slot at
-# te_pa_ex_state still holds a concession marked for it, in a state the host still owns (one ceded meanwhile ends the
-# expulsion: te_pa_ex_monthly lapses it).
 # Country scope, a host with an expulsion declared. Its concession has become protected since (te_pa_cn_protected: a
 # Corporate Concessions article naming its firm came into force, or the host became its home's subject), so the
 # expulsion ends at the host's next month (te_pa_ex_monthly).
@@ -666,6 +663,9 @@ te_pa_ex_protected = {
 	}
 }
 
+# Country scope, the host with an expulsion under way. Its concession still stands where it was declared: the slot at
+# te_pa_ex_state still holds a concession marked for it, in a state the host still owns (one ceded meanwhile ends the
+# expulsion: te_pa_ex_monthly lapses it).
 te_pa_ex_target_stands = {
 	save_temporary_scope_as = te_pa_ex_host_t
 	OR = {

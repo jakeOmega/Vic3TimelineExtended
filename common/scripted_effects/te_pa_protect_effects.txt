@@ -935,8 +935,16 @@ te_pa_gp_monthly = {
 }
 
 # Company scope, as te_pa_gp_monthly. Kept: the line in both ledgers, Connections, the Favor recorded at Back (halved
-# by an extension), the journal entry's mark, then the pledge goes.
+# by an extension), the journal entry's mark, then the pledge goes. In the avenge clock the other ledger is the state's
+# grantor's, which signed the treaty, not the taker's (after a drive-out, the rival's home).
 te_pa_gp_keep = {
+	if = {
+		limit = { NOT = { var:te_pa_gp_phase ?= 1 } }
+		clear_saved_scope = te_pa_rp_grantor
+		scope:te_pa_gp_st_now ?= { te_pa_rp_grantor_save = yes }
+		clear_saved_scope = te_pa_gp_other_now
+		scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now }
+	}
 	te_pa_gp_line = { VERB = 135 BOTH = yes }
 	te_pa_conn_set = { TO = te_pa_conn_after_gp_kept WHY = ev }
 	te_pa_fv_back_kept = yes
@@ -982,8 +990,8 @@ te_pa_gp_drop = {
 }
 
 # Company scope, the firm (scope:te_pa_home; scope:te_pa_gp_st_now, scope:te_pa_gp_other_now). VERB in its home's
-# ledger and, with BOTH, in the other country's (none for a decentralized one): the firm the actor, the state the
-# target, the other country the line names on both.
+# ledger and, with BOTH, in the other country's (none for a decentralized one or one no longer alive): the firm the
+# actor, the state the target, the other country the line names on both.
 te_pa_gp_line = {
 	save_scope_as = te_pa_l_actor
 	clear_saved_scope = te_pa_l_target
@@ -1001,6 +1009,7 @@ te_pa_gp_line = {
 			always = $BOTH$
 			exists = scope:te_pa_gp_other_now
 			scope:te_pa_gp_other_now = {
+				is_country_alive = yes
 				NOT = { this = scope:te_pa_home }
 				NOT = { is_country_type = decentralized }
 			}
@@ -1055,10 +1064,23 @@ te_pa_pr_lost = {
 # expelled, 2 driven out, 3 nationalized, 4 the treaty clock ran out), the taker, two years. te_pa_gp_new marks it new
 # until the home's own month asks a player (te_pa.143) or decides for an AI (te_pa_gp_avenge_month). It writes the
 # firm's variables only: no scope, no line, no event (te_pa_pr_lost's walk).
+# A subject that expelled or nationalized the concession does not conduct its own diplomacy and cannot grant the
+# article, so the taker is its top overlord (te_pa_rp_grants_itself), as the deadline's grantor already is (cause 4):
+# the press, its infamy discount, the AI's weighing and Honored all deal with that country. A rival's home after a
+# drive-out (cause 2) is humiliated itself.
 te_pa_gp_avenge_open = {
 	set_variable = { name = te_pa_gp_phase value = 2 }
 	set_variable = { name = te_pa_gp_cause value = $CAUSE$ }
-	set_variable = { name = te_pa_gp_taker value = scope:te_pa_gp_taker_new }
+	if = {
+		limit = {
+			NOT = { var:te_pa_gp_cause ?= 2 }
+			scope:te_pa_gp_taker_new ?= { te_pa_rp_grants_itself = no }
+		}
+		set_variable = { name = te_pa_gp_taker value = scope:te_pa_gp_taker_new.top_overlord }
+	}
+	else = {
+		set_variable = { name = te_pa_gp_taker value = scope:te_pa_gp_taker_new }
+	}
 	set_variable = { name = te_pa_gp_until value = te_pa_pr_redress_until }
 	set_variable = { name = te_pa_gp_new value = 1 }
 	te_pa_drop = { VAR = te_pa_gp_pressed }
