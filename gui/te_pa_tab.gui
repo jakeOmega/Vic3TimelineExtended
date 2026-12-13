@@ -156,10 +156,13 @@ types te_pa_tab_types
 			using = te_pa_fontsize_overview
 			block "caption" {}
 		}
+		### The word's line shrinks toward 12 before it elides too: the Market Power box puts the firm's name there
+		### after its figure (the owner's final polish of 2026-12-13).
 		textbox = {
 			position = { 78 24 }
 			autoresize = yes
 			max_width = 154
+			fontsize_min = 12
 			elide = right
 			align = left|nobaseline
 			using = te_pa_fontsize_overview
@@ -181,14 +184,13 @@ types te_pa_tab_types
 		}
 	}
 
-	### The overview: Firms and Condition, Market Power (the firm with the most
-	### and its figure, "Highest: N": "Market Power: 100" runs past the 154 at
-	### 16, so the caption says it, style rule 3's first remedy) and the Common Goal
-	### (rule 4), then a line for what the firms keep back from the investment
-	### pool. Each box's hover says what it counts. With no firm yet (the
-	### rule just switched on, before the month's pulse) one line says so.
-	### Under them a line for the movements and one for the other actors,
-	### each while the country has one.
+	### The overview (the owner's final polish of 2026-12-13: one 2 x 2 for every kind of actor): Firms (how many,
+	### how many prosper and fail), Firm Power and Goal (the highest Market Power and its firm, the common goal),
+	### Organizations (how many, the furthest stage, the highest Militancy) and Regional Blocs (how many, the highest
+	### Leverage), each box's hover saying what it counts; then the two firm lines, what the firms keep back from the
+	### investment pool and the research they funded, and a line for a criminal network. With no actor yet (the rule
+	### just switched on, before the month's pulse) one line says so. The boxes' captions carry the counts
+	### ("Organizations: 8" fits the 154 at 16; "Market Power: 100" does not, so that box's caption says "Highest").
 	type te_pa_overview_panel = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -203,12 +205,12 @@ types te_pa_tab_types
 				margin_bottom = 4
 
 				te_pa_note = {
-					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' ) )]"
+					visible = "[Not( Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' ) ) ) )]"
 					tooltip = "te_pa_ov_none_tt"
 					text = "te_pa_ov_none"
 				}
 				flowcontainer = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
+					visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' ) ) )]"
 					direction = vertical
 					ignoreinvisible = yes
 					spacing = 4
@@ -226,39 +228,16 @@ types te_pa_tab_types
 								text = "te_pa_ov_firms_cap"
 							}
 							blockoverride "word" {
-								text = "te_pa_ov_firms_word"
-							}
-							blockoverride "fig" {
-								text = "te_pa_ov_firms_fig"
-							}
-						}
-						### How many firms prosper and how many fail: its word and
-						### figure carry the direction (te_pa_tab_prospering and
-						### te_pa_tab_failing, the counts the box shows).
-						te_pa_ov_cell = {
-							tooltip = "te_pa_ov_cond_tt"
-							blockoverride "icon" {
-								texture = "gfx/interface/icons/private_actors_icons/ov_condition.dds"
-							}
-							blockoverride "caption" {
-								text = "te_pa_ov_cond_cap"
-							}
-							blockoverride "word" {
 								text = "te_pa_ov_cond_word"
 							}
 							blockoverride "fig" {
 								text = "te_pa_ov_cond_fig"
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-
 						### The firm's name only while one is stored (the two are
-						### stored together: te_pa_ov_refresh).
+						### stored together: te_pa_ov_refresh), then the common goal.
 						te_pa_ov_cell = {
-							tooltip = "te_pa_ov_top_tt"
+							tooltip = "te_pa_ov_power_tt"
 							blockoverride "icon" {
 								texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
 							}
@@ -266,25 +245,46 @@ types te_pa_tab_types
 								text = "te_pa_ov_top_cap"
 							}
 							blockoverride "word" {
-								text = "te_pa_ov_top_word"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_named', 'te_pa_ov_top_fig_none' )]"
 							}
 							blockoverride "fig" {
-								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_goal_n'), '(CFixedPoint)0' ), 'te_pa_ov_goal_line', 'te_pa_ov_goal_line_none' )]"
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+
 						te_pa_ov_cell = {
-							tooltip = "te_pa_ov_goal_tt"
+							tooltip = "te_pa_ov_org_tt"
 							blockoverride "icon" {
-								texture = "gfx/interface/icons/private_actors_icons/ov_goal.dds"
+								texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
 							}
 							blockoverride "caption" {
-								text = "te_pa_ov_goal_cap"
+								text = "te_pa_ov_org_cap"
 							}
 							blockoverride "word" {
-								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_goal_n'), '(CFixedPoint)0' ), 'te_pa_ov_goal_word', 'te_pa_ov_goal_word_none' )]"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_orgs'), '(CFixedPoint)0' ), 'te_pa_ov_org_word', 'te_pa_ov_org_word_none' )]"
 							}
 							blockoverride "fig" {
-								text = "te_pa_ov_goal_fig"
+								text = "te_pa_ov_org_fig"
+							}
+						}
+						### placeholder art until the art pass: a bloc's own icon is to come
+						te_pa_ov_cell = {
+							tooltip = "te_pa_ov_ca_tt"
+							blockoverride "icon" {
+								texture = "gfx/interface/icons/private_actors_icons/pv_seat.dds"
+							}
+							blockoverride "caption" {
+								text = "te_pa_ov_rb_cap"
+							}
+							blockoverride "word" {
+								text = "te_pa_ov_rb_word"
+							}
+							blockoverride "fig" {
+								text = "te_pa_ov_rb_fig"
 							}
 						}
 					}
@@ -294,6 +294,7 @@ types te_pa_tab_types
 					### investment pool a year at last quarter's rate, and its share of
 					### the pool's income; the hover says what it is and how old.
 					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
 						tooltip = "te_pa_ov_kb_tt"
 						text = "[Country.GetCustom('te_pa_ov_kb_line')]"
 					}
@@ -301,24 +302,10 @@ types te_pa_tab_types
 					### total in the private actor page would be nice"): the
 					### progress the country's firms funded over the last year.
 					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
 						tooltip = "te_pa_ov_rs_tt"
 						text = "te_pa_ov_rs"
 					}
-				}
-				### The other kinds of actor (the owner's brief of 2026-12-12:
-				### one overview for every actor): the movements, their
-				### organizations' furthest stage and highest militancy, and the
-				### container actors, each line only while the country has one,
-				### shown with no firm too.
-				te_pa_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' )]"
-					tooltip = "te_pa_ov_ma_tt"
-					text = "[Country.GetCustom('te_pa_ov_ma_line')]"
-				}
-				te_pa_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
-					tooltip = "te_pa_ov_ca_tt"
-					text = "te_pa_ov_ca"
 				}
 				te_pa_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"

@@ -751,13 +751,14 @@ at the right. While no law, petition or firm money is in play, Politics shows
 its heading and one line; while no concession is held either way, Abroad
 shows its heading with its "0 here, 0 abroad" and one line.
 
-The overview counts your firms, how many are prospering and failing, the firm
-with the most Market Power and its Market Power, and the goal most of your
-firms pursue, and totals the research your firms funded over the last year.
-While you have movements with a record of their own, a line counts your
-organizations and gives the furthest stage any has reached and the highest
-militancy among them. Below it, a line counts your regional blocs and gives the
-highest Regional Leverage among them, and another counts any criminal network. While one of your firms has a petition under way, the petition
+The overview gives four boxes, one for each kind of actor. Firms counts your
+firms and how many are prospering and failing; Market Power names the firm with
+the most and its figure, and the goal most of your firms pursue; Organizations
+counts your organizations and gives the furthest stage any has reached and the
+highest militancy among them; Regional Blocs counts your blocs and gives the
+highest Regional Leverage among them. Under the boxes, two lines give what your
+firms keep back from the investment pool and the research they funded over the
+last year, and another counts any criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it come the Year in Brief,
 Standing Orders, which holds the two policies that act on your firms each month

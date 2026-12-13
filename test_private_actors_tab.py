@@ -104,11 +104,10 @@ class WidthTest(_Budget, unittest.TestCase):
         keys = sorted(set(re.findall(r"['\"](te_pa_ov_\w+_(?:cap|word|fig)\w*)['\"]", self.gui)))
         self.assertEqual(len([k for k in keys if k.endswith("_cap")]), 4)
         for key in keys:
-            if key == "te_pa_ov_top_fig":
+            if key in ("te_pa_ov_top_fig", "te_pa_ov_top_named"):
                 continue    # the firm's name, shrunk toward 12 before it elides (the type's comment)
             with self.subTest(key=key):
-                # the Market Power box's word, "Highest: N", at its top of 100 points
-                number = CURRENCY if key == "te_pa_ov_top_word" else NUMBER
+                number = NUMBER
                 self.fits(key, column, "overview", number)
         # the goal's short names, which the box's word prints as the goal's concept link (te_pa_ov_goal_short)
         for g in GOALS:
@@ -569,10 +568,10 @@ class StructureTest(unittest.TestCase):
 
 
 class OverviewActorsTest(unittest.TestCase):
-    """The overview covers every kind of actor (the owner's brief of 2026-12-12): under the firms' boxes and lines, a
-    line for the movements (their organizations' furthest stage and highest militancy, read from the rows' copies, so
-    it never disagrees with the rows under Movements) and one for the other actors, each only while the country has
-    one, and shown with no firm too."""
+    """The overview covers every kind of actor (the owner's final polish of 2026-12-13: a cross-actor 2 x 2): Firms,
+    Firm Power and Goal, Organizations (their furthest stage and highest militancy, read from the rows' copies, so it
+    never disagrees with the rows under Organizations) and Regional Blocs (the highest Leverage), the grid shown while
+    the country has any actor; the firms' two lines only with a firm, the criminal network's while it has one."""
 
     @classmethod
     def setUpClass(cls):
@@ -582,20 +581,26 @@ class OverviewActorsTest(unittest.TestCase):
         cls.values = _read(os.path.join(REPO, "common", "script_values", "te_pa_ma_values.txt"))
         cls.custom = _read(os.path.join(REPO, "common", "customizable_localization", "te_pa_custom_loc.txt"))
 
-    def test_the_lines_sit_outside_the_firms_gate(self):
+    def test_the_grid_is_every_actors(self):
+        cells = [_block_from(self.panel, m.end() - 1) for m in re.finditer(r"te_pa_ov_cell = \{", self.panel)]
+        self.assertEqual([re.search(r'tooltip = "(\w+)"', c).group(1) for c in cells],
+                         ["te_pa_ov_firms_tt", "te_pa_ov_power_tt", "te_pa_ov_org_tt", "te_pa_ov_ca_tt"])
+        for count in ("te_pa_tab_firms", "te_pa_ov_ma_n", "te_pa_ov_rb_n"):
+            self.assertIn(f"Country.MakeScope.ScriptValue('{count}'), '(CFixedPoint)0' )", self.panel)
+        self.assertIn("te_pa_ov_orgs", self.loc["te_pa_ov_org_word"])
+        self.assertIn("[Country.GetCustom('te_pa_ov_ma_stage')]", self.loc["te_pa_ov_org_word"])
+        self.assertIn("te_pa_ov_org_mil", self.loc["te_pa_ov_org_fig"])
+        self.assertIn("te_pa_ov_rb_n", self.loc["te_pa_ov_rb_word"])
+        self.assertIn("te_pa_ov_rb_top_lev", self.loc["te_pa_ov_rb_fig"])
+        self.assertIn("te_pa_tab_prospering", self.loc["te_pa_ov_cond_word"])
+        self.assertIn("te_pa_tab_failing", self.loc["te_pa_ov_cond_fig"])
+        self.assertIn("te_pa_ov_goal_short", self.loc["te_pa_ov_goal_line"])
+        # the firms' two lines under the grid, each only with a firm; the network's line apart
         firms = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )"
-        gated = _block_from(self.panel, self.panel.index("{", self.panel.index(f'visible = "[{firms}]"') - 60))
-        for count, text, hover in (("te_pa_ov_ma_n", "[Country.GetCustom('te_pa_ov_ma_line')]", "te_pa_ov_ma_tt"),
-                                   ("te_pa_ov_rb_n", "te_pa_ov_ca", "te_pa_ov_ca_tt"),
-                                   ("te_pa_ov_crim_n", "te_pa_ov_crim", "te_pa_ov_crim_tt")):
-            with self.subTest(line=hover):
-                at = self.panel.index(f'tooltip = "{hover}"')
-                line = self.panel[self.panel.rindex("te_pa_line = {", 0, at):]
-                line = _block_from(line, line.index("{"))
-                self.assertIn(f"visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('{count}'), "
-                              "'(CFixedPoint)0' )]\"", line)
-                self.assertIn(f'text = "{text}"', line)
-                self.assertNotIn(hover, gated)
+        for hover in ("te_pa_ov_kb_tt", "te_pa_ov_rs_tt"):
+            at = self.panel.index(f'tooltip = "{hover}"')
+            self.assertIn(f'visible = "[{firms}]"', self.panel[at - 200:at])
+        self.assertIn("ScriptValue('te_pa_ov_crim_n')", self.panel)
 
     def test_the_movement_line_reads_the_rows(self):
         for name, order in (("te_pa_ov_org_stage", "te_pa_ov_row_stage_order"),
@@ -609,22 +614,16 @@ class OverviewActorsTest(unittest.TestCase):
         self.assertIn("var:te_pa_r_stage", _txt_block(self.values, "te_pa_ov_row_stage_order"))
         self.assertIn("var:te_pa_r_mil", _txt_block(self.values, "te_pa_ov_row_mil_order"))
         self.assertIn("limit = { has_variable = te_pa_r_stage }", _txt_block(self.values, "te_pa_ov_orgs"))
-        # the line: its organizations while it has one, else the count of its movements
-        line = _txt_block(self.custom, "te_pa_ov_ma_line")
-        self.assertIn("te_pa_ov_orgs > 0", line)
-        self.assertLess(line.index("te_pa_ov_ma_orgs"), line.index("te_pa_ov_ma_plain"))
         # the stage's word as the rows print it, furthest first
         stage = _txt_block(self.custom, "te_pa_ov_ma_stage")
         keys = re.findall(r"localization_key = (te_pa_org_stage_\d)", stage)
         self.assertEqual(keys, ["te_pa_org_stage_4", "te_pa_org_stage_3", "te_pa_org_stage_2", "te_pa_org_stage_1"])
-        self.assertIn("[Country.GetCustom('te_pa_ov_ma_stage')]", self.loc["te_pa_ov_ma_orgs"])
-        self.assertIn("te_pa_ov_org_mil", self.loc["te_pa_ov_ma_orgs"])
-        self.assertIn("te_pa_ov_ma_n", self.loc["te_pa_ov_ma_plain"])
 
     def test_the_texts_are_plain_and_neutral(self):
-        """National Info shows another country's overview: no "we", "our" or "us", no "firm" in a movement's line,
+        """National Info shows another country's overview: no "we", "our" or "us", no "firm" in an organization's box,
         and each hover under the long-tooltip audit's 500."""
-        for key in ("te_pa_ov_ma_orgs", "te_pa_ov_ma_plain", "te_pa_ov_ma_tt", "te_pa_ov_ca", "te_pa_ov_ca_tt"):
+        for key in ("te_pa_ov_org_cap", "te_pa_ov_org_word", "te_pa_ov_org_fig", "te_pa_ov_org_tt", "te_pa_ov_rb_cap",
+                    "te_pa_ov_rb_word", "te_pa_ov_rb_fig", "te_pa_ov_ca_tt"):
             with self.subTest(key=key):
                 text = self.loc[key]
                 self.assertNotRegex(text, r"(?i)\b(we|our|us)\b")

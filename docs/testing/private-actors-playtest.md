@@ -6845,3 +6845,14 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       asks for holdings.
 1325. **Icons.** Each line shows its actor's small icon: a firm its company type's, an organization its movement's
       picture, a bloc a placeholder icon (the art pass replaces it); the names still wrap to two lines.
+
+### The final polish, PR B: the overview's cross-actor 2 x 2 (items 1326 to 1329; 2026-12-13)
+
+1326. **Boxes.** The overview shows Firms (count, Prospering, Failing), Market Power (the concept link, "Top: N,
+      <firm>", "Goal: <goal>"), Organizations (count and furthest stage, Militancy) and Regional Blocs (count, Top
+      Leverage), two to a row, nothing elided at 1920 × 1080 but a long firm name, which shrinks first.
+1327. **Hovers.** Each box's hover says what it counts; Market Power's gives the firm's and the goal's both.
+1328. **Lines.** Investment Reduction and Firm Research stay under the boxes; a criminal network's line shows while
+      the country has one.
+1329. **No firms.** A country with organizations or blocs but no firm shows the grid (Firms: 0) without the two firm
+      lines; a country with no actor at all shows "No firms."
