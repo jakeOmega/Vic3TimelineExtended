@@ -142,7 +142,7 @@ te_demog_um_step = {
 				name = te_dg_um_u
 				value = { value = local_var:te_dg_um_up divide = { value = local_var:te_dg_um_td min = 0.00001 } max = 1 }
 			}
-			te_demog_um_l100 = yes
+			te_demog_um_l100_read = yes
 			# the women's share of the uploads: of the treated's infection-and-chronic deaths
 			te_demog_um_sex_sums = yes
 			set_local_variable = { name = te_dg_um_w value = 0.5 }

@@ -426,7 +426,7 @@ te_pa_osa_sweep = {
 		te_pa_ledger_firm = { VERB = 378 }
 		# Slice C: a National organization's Parallel Administration is broken up, its own line after the Sweep's
 		# (te_pa_orgv_c_effects.txt).
-		te_pa_orgv_c_parallel_end = yes
+		te_pa_orgv_c_parallel_break = yes
 		scope:te_pa_home = { add_radicals = { value = te_pa_osa_sweep_radicals } }
 	}
 	custom_tooltip = te_pa_osa_sweep_authority_cost_tt

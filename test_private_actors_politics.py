@@ -361,7 +361,7 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertIn("te_pa_sides_top = yes", expose)
         # B3: the foundation is tainted, as every other exposure's costs do
         self.assertIn("te_pa_taint_found = yes", expose)
-        self.assertIn("te_pa_press_discredit = yes", expose)
+        self.assertIn("te_pa_press_discredit_apply = yes", expose)
         # B5: kept by group at the spend, taken back from each group
         self.assertIn("te_pa_gen_cms_take = yes", expose)
         # pa7, the split: each part of a spend goes through the generated te_pa_gen_pat_part, whose helper keeps the
@@ -634,8 +634,8 @@ class PressTest(unittest.TestCase):
                       block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_sa_audit"))
 
     def test_an_exposure_discredits_the_press_and_costs_it_half_the_standing(self):
-        self.assertIn("te_pa_press_discredit = yes", block(TRUST_EFFECTS, "te_pa_exposure_costs"))
-        self.assertIn("te_pa_press_discredit = yes", block(POLITICS_EFFECTS, "te_pa_expose_cm"))
+        self.assertIn("te_pa_press_discredit_apply = yes", block(TRUST_EFFECTS, "te_pa_exposure_costs"))
+        self.assertIn("te_pa_press_discredit_apply = yes", block(POLITICS_EFFECTS, "te_pa_expose_cm"))
         self.assertIn("multiply = te_pa_press_stand_factor",
                       block("common/script_values/te_pa_trust_values.txt", "te_pa_stand_after_exposure"))
         values = parse(POLITICS_VALUES)
