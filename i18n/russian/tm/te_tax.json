@@ -48,8 +48,8 @@
   "ru": "Налоговый кодекс и таможня включены"
  },
  "setting_te_tax_code_enabled_customs_desc": {
-  "en": "Experimental. As Tax Code Enabled, and tariffs and subsidies are set by legislation as well: a country that owns its market legislates its import and export levels like any tax. AI countries legislate their taxes through the same bills; their tariffs still follow the base game's trade decisions.",
-  "ru": "Экспериментально. Как при включённом налоговом кодексе, но пошлины и субсидии тоже устанавливаются законодательно: страна, владеющая своим рынком, законодательно задаёт уровни импорта и экспорта, как любой налог. Страны под управлением ИИ принимают свои налоги теми же законопроектами; их пошлины по-прежнему следуют торговым решениям базовой игры."
+  "en": "Experimental. Works as Tax Code Enabled, and tariffs and subsidies are set by legislation as well. A country that owns its market legislates its import and export levels like any tax. AI countries legislate their taxes through the same bills, and their tariffs still follow the base game's trade decisions.",
+  "ru": "Экспериментально. Работает как при включённом налоговом кодексе, но пошлины и субсидии тоже устанавливаются законодательно. Страна, владеющая своим рынком, законодательно задаёт уровни импорта и экспорта, как любой налог. Страны под управлением ИИ принимают свои налоги теми же законопроектами, а их пошлины по-прежнему следуют торговым решениям базовой игры."
  },
  "setting_te_tax_code_enabled_desc": {
   "en": "Experimental. Every country holds the Legislated Tax Code in place of a taxation law. To change a tax, draft a reform on the Budget panel's Tax Code tab and pass it as a bill. Tariffs and subsidies stay as in the base game. AI countries legislate through the same bills.",
@@ -176,8 +176,8 @@
   "ru": "Действующий кодекс"
  },
  "te_tax_est_agrel": {
-  "en": "Agricultural relief: reduces collections from agricultural wages, the wage tax of workers in agricultural buildings; not estimated.",
-  "ru": "Сельскохозяйственная льгота: сокращает сборы с сельскохозяйственной зарплаты, то есть налог на заработную плату работников сельскохозяйственных зданий; не оценивается."
+  "en": "Agricultural relief reduces collections from agricultural wages, the wage tax of workers in agricultural buildings. This effect is not estimated.",
+  "ru": "Сельскохозяйственная льгота сокращает сборы с сельскохозяйственной зарплаты, то есть налог на заработную плату работников сельскохозяйственных зданий. Этот эффект не оценивается."
  },
  "te_tax_est_ch_consumption": {
   "en": "Consumption",
@@ -304,8 +304,8 @@
   "ru": "Внесены в налоговый кодекс уровни пошлин (#v [Country.MakeScope.ScriptValue('te_tax_view_hist_8_inst')|0]#! ед.), которые договор или период охлаждения пошлин удерживал на месте [Country.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0] мес."
  },
  "te_tax_hist_kind_customs_dropped": {
-  "en": "Customs changes dropped from the open draft or the bill under debate, whichever had them; a bill opened a new revision. The country no longer owns its market.",
-  "ru": "Изменения таможни исключены из открытого проекта или обсуждаемого законопроекта, где они были; законопроект открыл новую редакцию. Страна больше не владеет своим рынком."
+  "en": "Customs changes were dropped from the open draft or the bill under debate, whichever had them. When a bill lost them, it opened a new revision. The country no longer owns its market.",
+  "ru": "Изменения таможни исключены из открытого проекта или обсуждаемого законопроекта, где они были. Когда законопроект их лишился, он открыл новую редакцию. Страна больше не владеет своим рынком."
  },
  "te_tax_hist_kind_customs_dropped_withdrawn": {
   "en": "Customs changes dropped and the bill withdrawn: the country no longer owns its market, and the bill changed nothing else.",
@@ -400,12 +400,12 @@
   "ru": "История"
  },
  "te_tax_how_commencement": {
-  "en": "A passed bill takes effect on the 1st of its month, all at once, and collections change then, or on the 2nd if the code was already updated once on the 1st, never before. A bill passed later that takes effect no later replaces whatever the two change in common. At most two passed bills can wait to take effect at once.",
-  "ru": "Принятый законопроект вступает в силу первого числа своего месяца, целиком, и сборы меняются тогда же, либо второго числа, если кодекс уже обновлялся первого, но не раньше. Принятый позже законопроект, вступающий в силу не позднее, заменяет всё, что оба меняют сообща. Одновременно могут ожидать вступления в силу не более двух принятых законопроектов."
+  "en": "A passed bill takes effect all at once on the 1st of its month, and collections change then, never before. If the code was already updated once on the 1st, the bill takes effect on the 2nd instead. A bill passed later replaces whatever it has in common with an earlier bill, as long as the later bill takes effect no later than the earlier one. At most two passed bills can wait to take effect at once.",
+  "ru": "Принятый законопроект вступает в силу целиком первого числа своего месяца, и сборы меняются тогда же, но не раньше. Если кодекс уже обновлялся первого, законопроект вступает в силу второго числа. Принятый позже законопроект заменяет всё, что он имеет общего с более ранним, если вступает в силу не позже него. Одновременно могут ожидать вступления в силу не более двух принятых законопроектов."
  },
  "te_tax_how_commencement_held": {
-  "en": "A passed bill is held back whole, changing nothing, if a change made outside legislation reached a provision it changes before it took effect; it can then only be dropped. One whose month goes by is held back too. If it is at most #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month.",
-  "ru": "Принятый законопроект задерживается целиком и ничего не меняет, если до его вступления в силу изменение, сделанное вне законодательства, затронуло положение, которое он меняет; тогда его можно только отклонить. Задерживается и тот, чей месяц прошёл. Если опоздание не превышает #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! мес. и никакой более поздний законопроект не менял то, что он меняет, его можно перенести на следующий месяц."
+  "en": "A passed bill is held back whole and changes nothing if a change made outside legislation reached one of its provisions before the bill took effect. The government can then only drop the bill. A bill whose month goes by is held back too. If that bill is at most #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, the government can move it to next month.",
+  "ru": "Принятый законопроект задерживается целиком и ничего не меняет, если до его вступления в силу изменение, сделанное вне законодательства, затронуло одно из его положений. Тогда правительство может только отклонить законопроект. Задерживается и законопроект, чей месяц прошёл. Если он опоздал не более чем на #v [GetPlayer.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! мес. и никакой более поздний законопроект не менял то, что он меняет, правительство может перенести его на следующий месяц."
  },
  "te_tax_how_commencement_sunset": {
   "en": "A temporary rate expires on the 1st of its month, and the rate beneath it returns. A later bill that changes the same tax replaces the expiry: a permanent change clears it, and a temporary one keeps the rate that was due to return.",
@@ -416,12 +416,12 @@
   "ru": "При этом правиле налоговый кодекс также задаёт [Concept('concept_tariffs', 'пошлины')] и [Concept('concept_subventions', 'субсидии')]. У каждого торгуемого товара есть уровень импорта и экспорта, меняемый законопроектом, как любой налог. Уровни задаёт только страна, владеющая рынком: торгующая на чужом рынке видит их в том виде, как их задал владелец этого рынка, и её законопроекты не могут их менять. Страна, ставшая владельцем своего рынка, переносит его уровни в кодекс в следующем месяце."
  },
  "te_tax_how_customs_sync": {
-  "en": "On the 1st of every month the code sets each level back. A level that does not take, because a treaty forbids it or the tariff cooldown refuses it, is tried again each month; after #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! months in a row the code takes the market's level instead, and the review marks the good as blocked. Losing the market keeps the code's levels on record, drops the customs changes of the open draft and bill, and holds back a passed bill that changes customs.",
-  "ru": "Первого числа каждого месяца кодекс возвращает каждый уровень на место. Уровень, который не устанавливается, потому что договор запрещает или период охлаждения пошлин отказывает, пробуется заново каждый месяц; по истечении срока в #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! мес. подряд кодекс принимает уровень рынка, а обзор помечает товар как заблокированный. Потеря рынка сохраняет уровни кодекса в записи, отбрасывает изменения таможни в открытом проекте и законопроекте и задерживает принятый законопроект, меняющий таможню."
+  "en": "On the 1st of every month the code sets each level back. If a level does not take, because a treaty forbids it or the tariff cooldown refuses it, the code tries again each month. After #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! months in a row, the code takes the market's level instead, and the review marks the good as blocked. When the country loses its market, the code keeps its levels on record. The customs changes of the open draft and bill are dropped, and a passed bill that changes customs is held back.",
+  "ru": "Первого числа каждого месяца кодекс возвращает каждый уровень на место. Если уровень не устанавливается, потому что договор запрещает его или период охлаждения пошлин отказывает, кодекс пробует снова каждый месяц. По истечении #v [GetPlayer.MakeScope.ScriptValue('te_tax_customs_adopt_after')|0]#! мес. подряд кодекс принимает уровень рынка, а обзор помечает товар как заблокированный. Когда страна теряет рынок, кодекс сохраняет свои уровни в записи. Изменения таможни в открытом проекте и законопроекте отбрасываются, а принятый законопроект, меняющий таможню, задерживается."
  },
  "te_tax_how_drafting": {
-  "en": "A reform starts as a draft, and a draft changes nothing. Each tax moves in fixed steps. The draft names the month it takes effect, from next month to #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead, #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! by default. A change can be permanent, or expire after 6, 12, 24, 36 or 60 months, when the rate beneath it returns. Agricultural and regional relief move in bands of 25%, up to 50%, and regional relief names up to three of the country's incorporated states, each only while it stays the country's own; Choose States lists them. A draft opened while a bill is under debate starts from that bill.",
-  "ru": "Реформа начинается как проект, а проект ничего не меняет. Каждый налог меняется фиксированными шагами. В проекте указывается месяц вступления в силу: от следующего месяца до #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! мес. вперёд, по умолчанию #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! мес. Изменение может быть постоянным или истекать через 6, 12, 24, 36 или 60 месяцев, когда возвращается ставка, лежащая под ним. Сельскохозяйственная и региональная льготы меняются полосами по 25%, до 50%, а региональная льгота называет до трёх включённых областей страны, каждую лишь пока она остаётся собственной; их перечисляет «Выбрать области». Проект, открытый при обсуждаемом законопроекте, начинается с этого законопроекта."
+  "en": "A reform starts as a draft, and a draft changes nothing. Each tax moves in fixed steps. The draft names the month it takes effect, from next month to #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! months ahead, with #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! months as the default. A change can be permanent, or it can expire after 6, 12, 24, 36 or 60 months. When it expires, the rate beneath it returns. Agricultural and regional relief move in bands of 25%, up to 50%. Regional relief names up to three of the country's incorporated states, each only while it stays the country's own. Choose States lists them. A draft opened while a bill is under debate starts from that bill.",
+  "ru": "Реформа начинается как проект, а проект ничего не меняет. Каждый налог меняется фиксированными шагами. В проекте указывается месяц вступления в силу: от следующего месяца до #v [GetPlayer.MakeScope.ScriptValue('te_tax_max_due_offset')|0]#! мес. вперёд, по умолчанию #v [GetPlayer.MakeScope.ScriptValue('te_tax_default_due_offset')|0]#! мес. Изменение может быть постоянным или истекать через 6, 12, 24, 36 или 60 месяцев. По истечении возвращается ставка, лежащая под ним. Сельскохозяйственная и региональная льготы меняются полосами по 25%, до 50%. Региональная льгота называет до трёх включённых областей страны, каждую лишь пока она остаётся собственной. Их перечисляет «Выбрать области». Проект, открытый при обсуждаемом законопроекте, начинается с этого законопроекта."
  },
  "te_tax_how_drafting_baseline": {
   "en": "If a passed bill or a change made outside legislation alters a tax after the draft changed it, the draft must accept the new baseline before it can be introduced. It keeps its own value.",
@@ -432,32 +432,32 @@
   "ru": "Как работает налоговое законодательство"
  },
  "te_tax_how_passage": {
-  "en": "Introducing the draft makes it a [concept_tax_bill] and opens debate. Each [concept_interest_group] weighs what the bill costs its members (its taxes, taxed goods and relief), its view of the taxation laws, the state of the budget on the 1st of the month and whether it is in government. One that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! or more commits to the bill's current revision, and one at #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below draws a red line.",
-  "ru": "Внесение проекта превращает его в [Concept('concept_tax_bill', 'налоговый законопроект')] и открывает обсуждение. Каждая [concept_interest_group|l] оценивает, во что законопроект обходится её членам (налоги, облагаемые товары и льготы), её взгляд на законы о налогообложении, состояние бюджета на 1-е число месяца и находится ли она в правительстве. Группа, набравшая #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! или больше, берёт обязательство поддержать текущую редакцию законопроекта, а набравшая #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! или меньше проводит красную линию."
+  "en": "Introducing the draft makes it a [concept_tax_bill] and opens debate. Each [concept_interest_group] weighs what the bill costs its members (its taxes, taxed goods and relief). The group also weighs its view of the taxation laws, the state of the budget on the 1st of the month, and whether the group is in government. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! or more commits to the bill's current revision. A group that scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below draws a red line.",
+  "ru": "Внесение проекта превращает его в [Concept('concept_tax_bill','налоговый законопроект')] и открывает обсуждение. Каждая [concept_interest_group|l] оценивает, во что законопроект обходится её членам (налоги, облагаемые товары и льготы). Группа также оценивает свой взгляд на законы о налогообложении, состояние бюджета на 1-е число месяца и то, находится ли она в правительстве. Группа, набравшая #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! или больше, берёт обязательство поддержать текущую редакцию законопроекта. Группа, набравшая #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! или меньше, проводит красную линию."
  },
  "te_tax_how_passage_force": {
   "en": "A bill short of a majority can be forced through by [concept_legislative_override_capacity] of at least 2, once committed groups hold #v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#! of the clout and every other condition is met. It costs [concept_authority] and [concept_legitimacy], angers the opposition and spends override capacity, as forcing a law through does, and lowers [concept_judicial_independence] by 10.",
   "ru": "Законопроект, не набравший большинства, можно провести принудительно при [Concept('concept_legislative_override_capacity','возможности законодательного преодоления')] не менее 2, когда определившиеся группы обладают #v [GetPlayer.MakeScope.ScriptValue('te_tax_force_share')|%0]#! веса и выполнены все остальные условия. Это стоит [concept_authority|l] и [concept_legitimacy|l], злит оппозицию и расходует возможность преодоления, как и принудительное принятие закона, и снижает [Concept('concept_judicial_independence','независимость судов')] на 10."
  },
  "te_tax_how_passage_offers": {
-  "en": "A group that has not committed may make one offer a revision: a promise, a band of agricultural relief, or a change that softens what the bill raises, never below existing law. Accepting any offer makes a new revision, so debate starts again and every group reconsiders. A group that is persuadable when you accept commits for it; an opposed group, or one at its red line, only opposes the bill less, and commits only if its new score reaches the threshold. Promises accepted under a bill stay on each new revision until the bill passes, is withdrawn or is revised from the draft. A group never gains the same change twice in one bill, and a promise already pending or binding cannot be made again.",
-  "ru": "Группа, не взявшая обязательства, может сделать одно предложение за редакцию: обещание, полосу сельскохозяйственной льготы или изменение, смягчающее то, что законопроект повышает, но не ниже действующего закона. Принятие любого предложения создаёт новую редакцию, поэтому обсуждение начинается заново и каждая группа пересматривает позицию. Группа, которую можно убедить, при вашем принятии берёт обязательство; противящаяся группа или находящаяся у своей красной линии лишь меньше возражает против законопроекта и берёт обязательство, только если её новая оценка достигает порога. Обещания, принятые по законопроекту, остаются на каждой новой редакции, пока законопроект не принят, не отозван или не пересоставлен из проекта. Группа не получает одно и то же изменение дважды в одном законопроекте, а уже ожидающее или действующее обещание нельзя дать снова."
+  "en": "A group that has not committed may make one offer for each revision. The offer is a promise, a band of agricultural relief, or a change that softens what the bill raises, though never below existing law. Accepting any offer makes a new revision. Therefore, debate starts again and every group reconsiders. A group that is persuadable when we accept commits to the new revision. An opposed group, or one at its red line, only opposes the bill less. It commits only if its new score reaches the threshold. Promises accepted under a bill stay on each new revision until the bill passes, is withdrawn or is revised from the draft. A group never gains the same change twice in one bill. A promise already pending or binding cannot be made again.",
+  "ru": "Группа, не взявшая обязательства, может сделать одно предложение за редакцию. Предложение — это обещание, полоса сельскохозяйственной льготы или изменение, смягчающее то, что законопроект повышает, но не ниже действующего закона. Принятие любого предложения создаёт новую редакцию. Поэтому обсуждение начинается заново, и каждая группа пересматривает позицию. Группа, которую можно убедить, при нашем принятии берёт обязательство по новой редакции. Противящаяся группа или находящаяся у своей красной линии лишь меньше возражает против законопроекта. Она берёт обязательство, только если её новая оценка достигает порога. Обещания, принятые по законопроекту, остаются на каждой новой редакции, пока законопроект не принят, не отозван или не пересоставлен из проекта. Группа не получает одно и то же изменение дважды в одном законопроекте. Уже ожидающее или действующее обещание нельзя дать снова."
  },
  "te_tax_how_passage_rule": {
   "en": "The bill can pass once committed groups hold more than #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#! of the [concept_clout] of every group that is not marginal, [concept_legitimacy] is at least #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!, and it has been debated for #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! days since its last revision. A minor bill, which moves at most two taxes by at most two steps each and no goods or relief, needs #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! days. Revising the bill releases every commitment and starts the debate again. Groups that opposed a bill that passes disapprove of the government, fading over #v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#! days.",
   "ru": "Законопроект может быть принят, когда доля [concept_clout|l] групп, взявших обязательство, среди всех групп, не являющихся незначительными, превышает #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_share')|%0]#!, [concept_legitimacy|l] не ниже #v [GetPlayer.MakeScope.ScriptValue('te_tax_passage_legitimacy')|0]#!, а со дня его последней редакции он обсуждался #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_major')|0]#! дн. Малый законопроект, который меняет не более двух налогов не более чем на два шага каждый и не затрагивает товары и льготы, требует #v [GetPlayer.MakeScope.ScriptValue('te_tax_debate_days_minor')|0]#! дн. Пересмотр законопроекта снимает все обязательства и начинает обсуждение заново. Группы, выступавшие против принятого законопроекта, не одобряют правительство, и это затухает в течение #v [GetPlayer.MakeScope.ScriptValue('te_tax_opposed_approval_days')|0]#! дн."
  },
  "te_tax_how_promises": {
-  "en": "To win an [concept_interest_group]'s commitment the government can promise it something besides the bill's own terms. A promise is recorded on the bill under debate and binds only if that revision passes: a revision or a withdrawn bill releases it. It starts when its bill takes effect, and lapses without penalty if that bill is dropped or replaced before then. A promise does nothing by itself; it records what the government must bring about.",
-  "ru": "Чтобы заручиться обязательством [Concept('concept_interest_group', 'группы интересов')], правительство может пообещать ей нечто помимо условий самого законопроекта. Обещание записывается в обсуждаемый законопроект и связывает, только если эта редакция принята: пересмотр или отзыв законопроекта снимает его. Оно начинается, когда законопроект вступает в силу, и без штрафа утрачивает силу, если законопроект отклонён или заменён до этого. Само по себе обещание ничего не делает; оно фиксирует, чего правительство должно добиться."
+  "en": "To win an [concept_interest_group]'s commitment, the government can promise the group something besides the bill's own terms. The promise is recorded on the bill under debate. The promise binds only if that revision passes. A new revision or a withdrawn bill releases it. The promise starts when its bill takes effect, and it lapses without penalty if that bill is dropped or replaced before then. A promise does nothing by itself. It records what the government must bring about.",
+  "ru": "Чтобы заручиться обязательством [Concept('concept_interest_group','группы интересов')], правительство может пообещать ей нечто помимо условий самого законопроекта. Обещание записывается в обсуждаемый законопроект. Оно связывает, только если эта редакция принята. Новая редакция или отзыв законопроекта снимает его. Оно начинается, когда законопроект вступает в силу, и без штрафа утрачивает силу, если законопроект отклонён или заменён до этого. Само по себе обещание ничего не делает. Оно фиксирует, чего правительство должно добиться."
  },
  "te_tax_how_promises_kinds": {
-  "en": "An institution at a level: reached within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! months a level from where it stands, plus #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#!, then kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! months while the country has it. The level counted is the one reached, not the one it is growing to. A [concept_bureaucracy] deficit never breaks it: each month of deficit moves its deadline a month later, as the institution cannot grow meanwhile. No bureaucracy deficit within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! months, kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. [concept_budget_military_wages] at a level or lower within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! month, kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!; only one such promise at a time. Fixed income above fixed expenses for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months running within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, kept for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!. A promise of something the country already has is one to maintain it; the budget and the bureaucracy count as they stood on the 1st of the month.",
-  "ru": "Институт на уровне: достичь за #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! мес. на каждый уровень от текущего, плюс #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#!, затем удерживать #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! мес., пока он есть у страны. Учитывается достигнутый уровень, а не тот, к которому институт растёт. Дефицит [concept_bureaucracy|l] обещание никогда не нарушает: каждый месяц дефицита сдвигает срок на месяц, так как институт тем временем не может расти. Отсутствие дефицита бюрократии в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! мес., удерживать #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. [concept_budget_military_wages] на уровне или ниже в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! мес., удерживать #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!; одновременно допускается лишь одно такое обещание. Фиксированные доходы выше фиксированных расходов #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! мес. подряд в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, удерживать #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!. Обещание того, что у страны уже есть, — это обещание сохранять это; бюджет и бюрократия считаются в том состоянии, в каком были первого числа месяца."
+  "en": "A promise is one of four kinds:\\n• An institution at a level. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! months a level from where the institution stands, plus #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#! months, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! months while the country has the institution. The level counted is the one reached, not the one the institution is growing to. A [concept_bureaucracy] deficit never breaks this promise. Instead, each month of deficit moves its deadline a month later, because the institution cannot grow meanwhile.\\n• No bureaucracy deficit. We must have none within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! months, and then keep it that way for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!.\\n• [concept_budget_military_wages] at a level or lower. We must reach the level within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! month, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#!. Only one such promise can run at a time.\\n• Fixed income above fixed expenses. We must hold it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! months running within #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#!, and then keep it for #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#!.\\n\\nA promise of something the country already has is a promise to maintain it. The budget and the bureaucracy count as they stood on the 1st of the month.",
+  "ru": "Обещание бывает одного из четырёх видов:\\n• Институт на уровне. Мы должны достичь уровня в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_months_per_level')|0]#! мес. на каждый уровень от текущего уровня института, плюс #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_inst_grace')|0]#! мес., а затем удерживать его #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! мес., пока институт есть у страны. Учитывается достигнутый уровень, а не тот, к которому институт растёт. Дефицит [Concept('concept_bureaucracy','бюрократии')] это обещание никогда не нарушает. Вместо этого каждый месяц дефицита сдвигает его срок на месяц, так как институт тем временем не может расти.\\n• Отсутствие дефицита бюрократии. Мы должны не иметь его в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_bureaucracy')|0]#! мес., а затем сохранять это #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! мес.\\n• [concept_budget_military_wages] на уровне или ниже. Мы должны достичь уровня в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_wages')|0]#! мес., а затем удерживать его #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months')|0]#! мес. Одновременно допускается лишь одно такое обещание.\\n• Фиксированные доходы выше фиксированных расходов. Мы должны удерживать это #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_surplus_months')|0]#! мес. подряд в срок #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_deadline_fiscal')|0]#! мес., а затем сохранять это #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_maint_months_fiscal')|0]#! мес.\\n\\nОбещание того, что у страны уже есть, — это обещание сохранять это. Бюджет и бюрократия считаются в том состоянии, в каком были первого числа месяца."
  },
  "te_tax_how_promises_outcomes": {
-  "en": "A promise kept for its whole term wins the group's approval and raises its trust in the government, unless it only maintained what the group already had. Missing the deadline breaks it. During its term an institution level or a wage level must hold every month; a bureaucracy or budget promise breaks only once it has failed #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! months running. A broken promise costs the group's approval and its trust. A promise already in force can be renegotiated instead; it costs that group's trust, and less approval than breaking it. Each reaction fades over #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! days, and trust fades a step back toward neutral after #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without a kept, broken or renegotiated promise. Trust counts in the group's support for every later bill. Breaking a promise never repeals a tax bill.",
-  "ru": "Обещание, выполненное на протяжении всего срока, приносит группе одобрение и повышает её доверие к правительству, если только оно не лишь сохраняло то, что у группы уже было. Срыв срока нарушает его. В течение срока уровень института или уровень зарплат должен удерживаться каждый месяц; обещание по бюрократии или бюджету нарушается, лишь когда не выполняется #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! мес. подряд. Нарушенное обещание стоит группе одобрения и доверия. Уже действующее обещание можно вместо этого пересмотреть; это стоит доверия этой группы и меньше одобрения, чем нарушение. Каждая реакция затухает в течение #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! дн., а доверие возвращается на шаг к нейтральному после #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! мес. без выполненного, нарушенного или пересмотренного обещания. Доверие учитывается в поддержке группой каждого последующего законопроекта. Нарушение обещания никогда не отменяет налоговый законопроект."
+  "en": "A promise kept for its whole term wins the group's approval and raises the group's trust in the government. A promise that only maintained what the group already had does neither. Missing the deadline breaks the promise. During its term, an institution level or a wage level must hold every month. A bureaucracy or budget promise breaks only once it has failed #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! months running. A broken promise costs the group's approval and its trust. Instead of breaking a promise already in force, the government can renegotiate it. Renegotiating costs that group's trust, and less approval than breaking the promise would. Each reaction fades over #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! days. Trust fades a step back toward neutral after #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! months without a kept, broken or renegotiated promise. Trust counts in the group's support for every later bill. Breaking a promise never repeals a tax bill.",
+  "ru": "Обещание, выполненное на протяжении всего срока, приносит группе одобрение и повышает её доверие к правительству. Обещание, которое лишь сохраняло то, что у группы уже было, не даёт ни того, ни другого. Срыв срока нарушает обещание. В течение срока уровень института или уровень зарплат должен удерживаться каждый месяц. Обещание по бюрократии или бюджету нарушается, лишь когда не выполняется #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_grace_2')|0]#! мес. подряд. Нарушенное обещание стоит группе одобрения и доверия. Вместо нарушения уже действующего обещания правительство может его пересмотреть. Пересмотр стоит доверия этой группы и меньше одобрения, чем нарушение. Каждая реакция затухает в течение #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_approval_days')|0]#! дн. Доверие возвращается на шаг к нейтральному после #v [GetPlayer.MakeScope.ScriptValue('te_tax_obl_trust_recover_months')|0]#! мес. без выполненного, нарушенного или пересмотренного обещания. Доверие учитывается в поддержке группой каждого последующего законопроекта. Нарушение обещания никогда не отменяет налоговый законопроект."
  },
  "te_tax_how_replaces": {
   "en": "The five taxation laws cannot be enacted under the tax code. The country holds the $law_te_tax_code$ instead, and each rate is an amendment to it. The tax level stays at Medium, because the code's rates are the whole tax, and the list of taxed goods is the code's.",
@@ -468,12 +468,12 @@
   "ru": "Первого числа каждого месяца кодекс возвращает на место свои ставки, облагаемые товары и льготы, поэтому изменение, сделанное иным путём, живёт самое большее до этого дня. Пошлины и субсидии в эти ставки не входят."
  },
  "te_tax_how_replaces_monthly_customs": {
-  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place, and, for a country that owns its market, its tariffs and subsidies, so a change made any other way lasts at most until then.",
-  "ru": "Первого числа каждого месяца кодекс возвращает на место свои ставки, облагаемые товары и льготы, а для страны, владеющей своим рынком, и свои пошлины и субсидии, поэтому изменение, сделанное иным путём, живёт самое большее до этого дня."
+  "en": "On the 1st of every month the code puts its rates, taxed goods and relief back in place. For a country that owns its market, the code also puts its tariffs and subsidies back in place. Therefore, a change made any other way lasts at most until then.",
+  "ru": "Первого числа каждого месяца кодекс возвращает на место свои ставки, облагаемые товары и льготы. Для страны, владеющей своим рынком, кодекс возвращает на место и пошлины, и субсидии. Поэтому изменение, сделанное иным путём, живёт самое большее до этого дня."
  },
  "te_tax_how_replaces_views": {
-  "en": "No group takes a stance on the tax code law itself. Instead each judges the code as the taxation law it comes closest to: $law_graduated_taxation$ if it taxes wages at 10% or more and dividends at least as heavily, $law_proportional_taxation$ if it taxes wages at 10% or more and dividends at all, $law_per_capita_based_taxation$ if it levies a wage tax and a head tax, $law_land_based_taxation$ if it levies a rural assessment, $law_consumption_based_taxation$ otherwise. Its approval then counts as it would for that law, so the change to the code leaves it as it was. The judgment is renewed on the 1st of every month.",
-  "ru": "Ни одна группа не занимает позицию по самому закону о налоговом кодексе. Вместо этого каждая оценивает кодекс как тот закон о налогообложении, к которому он ближе всего: $law_graduated_taxation$ — если он облагает заработную плату по ставке 10% и выше, а дивиденды не легче; $law_proportional_taxation$ — если он облагает заработную плату по ставке 10% и выше, а дивиденды вообще облагает; $law_per_capita_based_taxation$ — если вводит налог на заработную плату и подушный налог; $law_land_based_taxation$ — если вводит сельский сбор; $law_consumption_based_taxation$ — в остальных случаях. Одобрение тогда засчитывается так, как для этого закона, поэтому изменение кодекса оставляет его прежним. Оценка обновляется первого числа каждого месяца."
+  "en": "No group takes a stance on the tax code law itself. Instead, each group judges the code as the taxation law it comes closest to, taking the first of these that fits:\\n• $law_graduated_taxation$ if the code taxes wages at 10% or more and dividends at least as heavily\\n• $law_proportional_taxation$ if the code taxes wages at 10% or more and dividends at all\\n• $law_per_capita_based_taxation$ if the code levies a wage tax and a head tax\\n• $law_land_based_taxation$ if the code levies a rural assessment\\n• $law_consumption_based_taxation$ otherwise\\n\\nThe group's approval then counts as it would for that law, so the change to the code leaves the approval as it was. The judgment is renewed on the 1st of every month.",
+  "ru": "Ни одна группа не занимает позицию по самому закону о налоговом кодексе. Вместо этого каждая группа оценивает кодекс как тот закон о налогообложении, к которому он ближе всего, выбирая первый подходящий из этих:\\n• $law_graduated_taxation$, если кодекс облагает заработную плату по ставке 10% и выше, а дивиденды не легче\\n• $law_proportional_taxation$, если кодекс облагает заработную плату по ставке 10% и выше, а дивиденды вообще облагает\\n• $law_per_capita_based_taxation$, если кодекс вводит налог на заработную плату и подушный налог\\n• $law_land_based_taxation$, если кодекс вводит сельский сбор\\n• $law_consumption_based_taxation$ в остальных случаях\\n\\nОдобрение группы тогда засчитывается так, как для этого закона, поэтому изменение кодекса оставляет одобрение прежним. Оценка обновляется первого числа каждого месяца."
  },
  "te_tax_how_sub_commencement": {
   "en": "Commencement",
@@ -536,16 +536,16 @@
   "ru": "Бремя для членов"
  },
  "te_tax_ig_mat_tt": {
-  "en": "What the bill's changes cost the group's members, weighted by how much of each tax they pay. Taxing a good counts as a higher consumption tax, staples most and luxuries least; relief the bill grants counts for those it relieves (agricultural relief for rural folk and landowners, regional relief for every group, less for industrialists and the petty bourgeoisie).",
-  "ru": "Во что обходятся изменения законопроекта членам группы, с поправкой на то, какую долю каждого налога они платят. Налог на товар считается повышением налога на потребление: больше всего для предметов первой необходимости, меньше всего для предметов роскоши; льготы законопроекта учитываются для тех, кого они освобождают (сельскохозяйственная льгота — для сельского населения и землевладельцев, региональная — для всех групп, для промышленников и мелкой буржуазии меньше)."
+  "en": "The score counts what the bill's changes cost the group's members, weighted by how much of each tax they pay. Taxing a good counts as a higher consumption tax. Staples count most and luxuries least. Relief the bill grants counts for the members it relieves: agricultural relief for rural folk and landowners, and regional relief for every group, though less for industrialists and the petty bourgeoisie.",
+  "ru": "Оценка учитывает, во что изменения законопроекта обходятся членам группы, с поправкой на то, какую долю каждого налога они платят. Налог на товар считается повышением налога на потребление. Для предметов первой необходимости это больше всего, для предметов роскоши меньше всего. Льготы законопроекта учитываются для тех, кого они освобождают: сельскохозяйственная льгота — для сельского населения и землевладельцев, региональная — для всех групп, хотя для промышленников и мелкой буржуазии меньше."
  },
  "te_tax_ig_offer_commits": {
   "en": "In return it commits to the bill.",
   "ru": "Взамен она берёт обязательство поддержать законопроект."
  },
  "te_tax_ig_offer_est_agrel": {
-  "en": "Revenue: reduces collections from agricultural wages; not estimated.",
-  "ru": "Доходы: сокращает сборы с сельскохозяйственной зарплаты; не оценивается."
+  "en": "Revenue: reduces collections from agricultural wages. This is not estimated.",
+  "ru": "Доходы: сокращает сборы с сельскохозяйственной зарплаты. Это не оценивается."
  },
  "te_tax_ig_offer_est_cons": {
   "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.PredictConsumptionTaxes, Country.MakeScope.ScriptValue('te_tax_view_est_cut_cons') )|+K]#! a week against the bill.",
@@ -576,20 +576,20 @@
   "ru": "Доходы: нет текущей базы — оценка недоступна."
  },
  "te_tax_ig_offer_est_untax": {
-  "en": "Revenue: the effect depends on how much pops buy of this good; not estimated.",
-  "ru": "Доходы: эффект зависит от того, сколько этого товара покупают группы населения; не оценивается."
+  "en": "Revenue: the effect depends on how much pops buy of this good. This is not estimated.",
+  "ru": "Доходы: эффект зависит от того, сколько этого товара покупают группы населения. Это не оценивается."
  },
  "te_tax_ig_offer_est_wage": {
   "en": "Revenue: about @money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#! a week against the bill.",
   "ru": "Доходы: около @money!#v [Multiply_CFixedPoint( Country.GetIncomeTaxIncome, Country.MakeScope.ScriptValue('te_tax_view_est_cut_wage') )|+K]#! в неделю по сравнению с законопроектом."
  },
  "te_tax_ig_offer_less": {
-  "en": "In return it will oppose the bill less; it commits only if its score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
-  "ru": "Взамен она будет меньше возражать против законопроекта; берёт обязательство, только если её оценка достигает #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
+  "en": "In return, the group will oppose the bill less. It commits only if its score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "ru": "Взамен группа будет меньше возражать против законопроекта. Она берёт обязательство, только если её оценка достигает #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
  },
  "te_tax_ig_offer_lifts": {
-  "en": "In return its score rises; it commits only if that reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
-  "ru": "Взамен её оценка растёт; берёт обязательство, только если достигает #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
+  "en": "In return, the group's score rises. The group commits only if the score reaches #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!.",
+  "ru": "Взамен оценка группы растёт. Группа берёт обязательство, только если оценка достигает #v [Country.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!."
  },
  "te_tax_ig_offer_tt": {
   "en": "What the group asks for its support. Accepting makes a new revision: debate starts again and every group weighs it afresh, so a concession to one group can cost another's commitment. A group makes one offer a revision, never the same change twice in one bill and one promise a bill. A promise binds only if the bill passes.",
@@ -628,8 +628,8 @@
   "ru": "Незначительная"
  },
  "te_tax_ig_stance_tt": {
-  "en": "Committed: counts toward passage for this revision. Persuadable: scores 0 or more, short of the #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! that commits. Opposed: scores below 0. Red line: scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below. Marginal: too little clout to count either way. Scores are weighed again every month; if the bill passes, every group scoring below 0 that has not committed disapproves of the government for a while.",
-  "ru": "Обязалась: учитывается при принятии этой редакции. Поддаётся убеждению: оценка 0 или больше, но не доходит до порога #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!, при котором берёт обязательство. Против: оценка ниже 0. Красная линия: оценка #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! или ниже. Незначительная: слишком мало веса, чтобы считаться в любую сторону. Оценки пересматриваются каждый месяц; если законопроект принят, каждая группа с оценкой ниже 0, не взявшая обязательства, на время выражает недовольство правительством."
+  "en": "Committed: counts toward passage for this revision. Persuadable: scores 0 or more, short of the #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#! that commits. Opposed: scores below 0. Red line: scores #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! or below. Marginal: too little clout to count either way. Scores are weighed again every month. If the bill passes, every group scoring below 0 that has not committed disapproves of the government for a while.",
+  "ru": "Обязалась: учитывается при принятии этой редакции. Поддаётся убеждению: оценка 0 или больше, но не доходит до порога #v [GetPlayer.MakeScope.ScriptValue('te_tax_commit_threshold')|0]#!, при котором берёт обязательство. Против: оценка ниже 0. Красная линия: оценка #v [GetPlayer.MakeScope.ScriptValue('te_tax_redline_threshold')|0]#! или ниже. Незначительная: слишком мало веса, чтобы считаться в любую сторону. Оценки пересматриваются каждый месяц. Если законопроект принят, каждая группа с оценкой ниже 0, не взявшая обязательства, на время выражает недовольство правительством."
  },
  "te_tax_ig_trust": {
   "en": "Trust",
@@ -732,8 +732,8 @@
   "ru": "Каждый налог, вводимый вашим законом о налогообложении, имеет диапазон: от полного отсутствия налога до ставки, которую закон задаёт при очень высоком уровне налогов. Вы двигаете каждый налог шагами в этом диапазоне, и сборы меняются в течение нескольких дней. Законопроектов и обсуждения нет.\\n\\nЗакон, не вводящий налога на дивиденды («$law_consumption_based_taxation$», «$law_land_based_taxation$» или «$law_per_capita_based_taxation$»), всё же позволяет ввести низкий — от нуля до $te_tax_lt_extra_cap_div$, если не действует «$law_traditionalism$». Он начинается с нуля, а его ступени такие же, как у «$law_proportional_taxation$»."
  },
  "te_tax_lt_how_relief": {
-  "en": "Groups also judge whom you spare. A group whose members pay taxes you keep below your tax level approves of the code for as long as you do: +1 at about one tax level of relief on the taxes it pays, +2 at about two. Each group still judges your taxation law itself as in the base game.",
-  "ru": "Группы также оценивают, кого вы щадите. Группа, чьи члены платят налоги, которые вы держите ниже своего уровня налогов, одобряет кодекс, пока вы это делаете: +1 при примерно одном уровне льготы по уплачиваемым ею налогам, +2 при примерно двух. Каждая группа по-прежнему оценивает сам ваш закон о налогообложении, как в базовой игре."
+  "en": "Groups also judge whom we spare. A group whose members pay taxes we keep below our tax level approves of the code for as long as we do. The approval is +1 at about one tax level of relief on the taxes the group pays, and +2 at about two. Each group still judges our taxation law itself as in the base game.",
+  "ru": "Группы также оценивают, кого мы щадим. Группа, чьи члены платят налоги, которые мы держим ниже своего уровня налогов, одобряет кодекс, пока мы это делаем. Одобрение равно +1 при примерно одном уровне льготы по уплачиваемым группой налогам и +2 при примерно двух. Каждая группа по-прежнему оценивает сам наш закон о налогообложении, как в базовой игре."
  },
  "te_tax_lt_how_sub_groups": {
   "en": "Interest Groups",
@@ -792,8 +792,8 @@
   "ru": "Закон о налогообложении"
  },
  "te_tax_lt_ov_law_tt": {
-  "en": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nThe taxation law in force. Each tax it levies may be set anywhere from zero up to the law's rate at a Very High tax level, and collections follow a change within days; a tax it does not levy stays at zero, except a low dividend tax of up to $te_tax_lt_extra_cap_div$ under a law that levies none. Enacting another taxation law moves every rate into the new law's range.",
-  "ru": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nДействующий закон о налогообложении. Каждый вводимый им налог можно установить где угодно от нуля до ставки закона при очень высоком уровне налогов, и сборы меняются в течение нескольких дней; налог, которого он не вводит, остаётся нулевым, кроме низкого налога на дивиденды до $te_tax_lt_extra_cap_div$ при законе, который его не вводит. Принятие другого закона о налогообложении переносит каждую ставку в диапазон нового закона."
+  "en": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nThe taxation law in force. Each tax the law levies may be set anywhere from zero up to the law's rate at a Very High tax level. Collections follow a change within days. A tax the law does not levy stays at zero. The one exception is a low dividend tax of up to $te_tax_lt_extra_cap_div$ under a law that levies no dividend tax, unless $law_traditionalism$ is in force. Enacting another taxation law moves every rate into the new law's range.",
+  "ru": "#b [Country.GetCustom('te_tax_lt_law')]#!\\nДействующий закон о налогообложении. Каждый налог, который вводит закон, можно установить где угодно от нуля до ставки закона при очень высоком уровне налогов. Сборы меняются в течение нескольких дней. Налог, которого закон не вводит, остаётся нулевым. Единственное исключение — низкий налог на дивиденды до $te_tax_lt_extra_cap_div$ при законе, не вводящем налога на дивиденды, если не действует закон «$law_traditionalism$». Принятие другого закона о налогообложении переносит каждую ставку в диапазон нового закона."
  },
  "te_tax_lt_ov_level": {
   "en": "Tax Level",
@@ -916,8 +916,8 @@
   "ru": "Выполнить к #v [Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o4_deadline_mo')|0]#!"
  },
  "te_tax_obl_st_failing_1": {
-  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
-  "ru": "#R Не выполняется#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! из #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! мес.; удерживать до #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
+  "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! months. Keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!",
+  "ru": "#R Не выполняется#! #v [Country.MakeScope.ScriptValue('te_tax_view_o1_fails')|0]#! из #v [Country.MakeScope.ScriptValue('te_tax_view_o1_grace')|0]#! мес. Удерживать до #v [Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o1_maint_end_mo')|0]#!"
  },
  "te_tax_obl_st_failing_2": {
   "en": "#R Failing#! #v [Country.MakeScope.ScriptValue('te_tax_view_o2_fails')|0]#! of #v [Country.MakeScope.ScriptValue('te_tax_view_o2_grace')|0]#! months; keep until #v [Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_o2_maint_end_mo')|0]#!",
@@ -1260,8 +1260,8 @@
   "ru": "Обещания"
  },
  "te_tax_ov_obligations_tt": {
-  "en": "Promises the government made to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending one binds only if its bill passes; a binding one is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
-  "ru": "Обещания, которые правительство дало [Concept('concept_interest_group','группам интересов')] в обмен на принятие его налоговых законопроектов. Обещание в ожидании вступает в силу, только если его законопроект принят; действующее проверяется 1-го числа каждого месяца, пока не будет выполнено или нарушено.\\n\\nДействуют: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Ожидают: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Не прошли проверку: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!."
+  "en": "The government made these promises to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending promise binds only if its bill passes. A binding promise is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
+  "ru": "Эти обещания правительство дало [Concept('concept_interest_group','группам интересов')] в обмен на принятие его налоговых законопроектов. Обещание в ожидании вступает в силу, только если его законопроект принят. Действующее обещание проверяется 1-го числа каждого месяца, пока не будет выполнено или нарушено.\\n\\nДействуют: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Ожидают: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Не прошли проверку: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!."
  },
  "te_tax_ov_package_a_awaiting": {
   "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, awaiting",
@@ -1292,12 +1292,12 @@
   "ru": "С #v [Country.MakeScope.ScriptValue('te_tax_view_pb_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pb_due_mo')|0]#!, #R задержан: срок пропущен#!"
  },
  "te_tax_ov_package_conflict_tt": {
-  "en": "Held back, and none of it applied: before it could take effect, a change made outside legislation reached a provision it changes. It can only be dropped; to enact its terms, pass them again as a new bill.",
-  "ru": "Задержан, и ни одно его положение не применено: до вступления в силу внешнее изменение, не связанное с законодательством, затронуло положение, которое он меняет. Его можно только отменить; чтобы ввести его условия, примите их снова новым законопроектом."
+  "en": "The passed bill is held back, and none of it applied. Before the bill could take effect, a change made outside legislation reached a provision it changes. The bill can only be dropped. To enact its terms, pass them again as a new bill.",
+  "ru": "Принятый законопроект задержан, и ни одно его положение не применено. До вступления законопроекта в силу изменение, сделанное вне законодательства, затронуло положение, которое он меняет. Законопроект можно только отклонить. Чтобы ввести его условия, примите их снова новым законопроектом."
  },
  "te_tax_ov_package_missed_tt": {
-  "en": "Held back, and none of it applied: its month went by before it could take effect. If it is at most #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month; otherwise it can only be dropped.",
-  "ru": "Задержан, и ни одно его положение не применено: его месяц прошёл до вступления в силу. Если опоздание не более #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! мес. и ни один более поздний законопроект не изменил то, что он меняет, его можно перенести на следующий месяц; иначе его можно только отменить."
+  "en": "The passed bill is held back, and none of it applied. Its month went by before the bill could take effect. If the bill is at most #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! months late and no later bill has changed what it changes, it can be moved to next month. Otherwise it can only be dropped.",
+  "ru": "Принятый законопроект задержан, и ни одно его положение не применено. Его месяц прошёл до вступления в силу. Если опоздание не более #v [Country.MakeScope.ScriptValue('te_tax_reschedule_max_delay')|0]#! мес. и ни один более поздний законопроект не изменил то, что он меняет, его можно перенести на следующий месяц. Иначе его можно только отклонить."
  },
  "te_tax_ov_passed": {
   "en": "Passed Bills",
@@ -1348,8 +1348,8 @@
   "ru": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! с #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_cons_conflict": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "ru": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! с #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R задержан: конфликт, в силу не вступит; отмените его#!"
+  "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ru": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! с #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R задержан: конфликт, в силу не вступит. Отмените его#!"
  },
  "te_tax_pk_a_cons_missed": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_pa_cons_rate')|%0]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1388,8 +1388,8 @@
   "ru": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! с #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!"
  },
  "te_tax_pk_a_head_conflict": {
-  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect; drop it#!",
-  "ru": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! с #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R задержан: конфликт, в силу не вступит; отмените его#!"
+  "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: conflict, will not take effect. Drop it#!",
+  "ru": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! с #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R задержан: конфликт, в силу не вступит. Отмените его#!"
  },
  "te_tax_pk_a_head_missed": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('te_tax_view_pa_head_rate')|2]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#! — #R held: missed#!",
@@ -1800,8 +1800,8 @@
   "ru": "Истекает #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_wage_exp_mo')|0]#!, затем возвращается к #v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_succ_rate')|%1]#!"
  },
  "te_tax_rv_bill_tt": {
-  "en": "What the bill would make of the tax, from the month it takes effect; until then it changes nothing. A temporary change reverts to the rate beneath it: the rate existing law would then have.",
-  "ru": "Каким законопроект сделает налог с месяца вступления в силу; до тех пор он ничего не меняет. Временное изменение возвращается к ставке, которая лежит под ним, то есть к той, какую тогда имел бы действующий закон."
+  "en": "This value is what the bill would make of the tax from the month it takes effect, and until then it changes nothing. A temporary change reverts to the rate beneath it. That rate is the one existing law would then have.",
+  "ru": "Это значение показывает, каким законопроект сделает налог с месяца вступления в силу, а до тех пор он ничего не меняет. Временное изменение возвращается к ставке, которая лежит под ним. Это ставка, какую тогда имел бы действующий закон."
  },
  "te_tax_rv_bill_wage": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_wage_rate')|%1]#! from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
@@ -1844,8 +1844,8 @@
   "ru": "Освобождён от налога с #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!"
  },
  "te_tax_rv_goods_benefit": {
-  "en": "Pops who buy a good the bill stops taxing pay less for it; those who buy one it starts taxing pay more. Staples weigh most with the interest groups, luxuries least.",
-  "ru": "Группы населения, покупающие товар, который законопроект перестаёт облагать налогом, платят за него меньше; покупающие товар, который он начинает облагать, платят больше. Для групп интересов важнее всего предметы первой необходимости, меньше всего — предметы роскоши."
+  "en": "Pops who buy a good the bill stops taxing pay less for it. Pops who buy a good the bill starts taxing pay more for it. Staples weigh most with the interest groups, and luxuries weigh least.",
+  "ru": "Группы населения, покупающие товар, который законопроект перестаёт облагать налогом, платят за него меньше. Группы населения, покупающие товар, который законопроект начинает облагать, платят за него больше. Для групп интересов важнее всего предметы первой необходимости, меньше всего — предметы роскоши."
  },
  "te_tax_rv_goods_bill": {
   "en": "#v [Country.MakeScope.ScriptValue('te_tax_view_dr_goods_count')|0]#! goods taxed from #v [Country.MakeScope.ScriptValue('te_tax_view_dr_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_dr_due_mo')|0]#!",
@@ -1904,8 +1904,8 @@
   "ru": "Принятый законопроект. Если в его строке не сказано, что он задержан, он вступает в силу 1-го числа своего месяца. Законопроект, вступающий в силу в месяц этого законопроекта или позже, теряет своё изменение этого налога в пользу этого законопроекта, когда он будет принят."
  },
  "te_tax_rv_rebase_cons": {
-  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_cons$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
-  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили $te_tax_inst_cons$ после того, как проект его изменил. Примите новую исходную величину, чтобы внести проект; проект сохранит собственную ставку."
+  "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_cons$ since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own rate.",
+  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили показатель «$te_tax_inst_cons$» после того, как проект его изменил. Примите новую исходную величину, чтобы внести проект. Проект сохранит собственную ставку."
  },
  "te_tax_rv_rebase_customs": {
   "en": "A passed bill or a market change moved the customs levels this draft changes.",
@@ -1916,8 +1916,8 @@
   "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили $te_tax_inst_div$ после того, как проект его изменил. Примите новую исходную величину, чтобы внести проект; проект сохранит собственную ставку."
  },
  "te_tax_rv_rebase_goods": {
-  "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft; the draft keeps its own goods.",
-  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили список облагаемых товаров после того, как проект его изменил. Примите новую исходную величину, чтобы внести проект; проект сохранит собственный список товаров."
+  "en": "A passed bill or a change made outside legislation has altered the taxed goods since the draft changed them. Accept the new baseline to introduce the draft. The draft keeps its own goods.",
+  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили список облагаемых товаров после того, как проект его изменил. Примите новую исходную величину, чтобы внести проект. Проект сохранит собственный список товаров."
  },
  "te_tax_rv_rebase_head": {
   "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_head$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
@@ -1932,8 +1932,8 @@
   "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили $te_tax_inst_land$ после того, как проект его изменил. Примите новую исходную величину, чтобы внести проект; проект сохранит собственную ставку."
  },
  "te_tax_rv_rebase_relief": {
-  "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own relief.",
-  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили льготы после того, как проект их изменил. Примите новую исходную величину, чтобы внести проект; проект сохранит собственные льготы."
+  "en": "A passed bill or a change made outside legislation has altered relief since the draft changed it. Accept the new baseline to introduce the draft. The draft keeps its own relief.",
+  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, изменили льготы после того, как проект их изменил. Примите новую исходную величину, чтобы внести проект. Проект сохранит собственные льготы."
  },
  "te_tax_rv_rebase_wage": {
   "en": "A passed bill or a change made outside legislation has altered the $te_tax_inst_wage$ since the draft changed it. Accept the new baseline to introduce the draft; the draft keeps its own rate.",
@@ -1988,8 +1988,8 @@
   "ru": "Изменения к принятию"
  },
  "te_tax_sum_accept_tt": {
-  "en": "A passed bill or a change made outside legislation moved these provisions since the draft changed them. Accept each under Changed Since Drafted, at the top of Draft Reform, before the draft can be introduced; the draft keeps its own values.",
-  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, сдвинули эти положения после того, как проект их изменил. Чтобы проект можно было внести, примите каждое из них в разделе «Изменено после составления» в верхней части раздела «Проект реформы»; проект сохранит собственные значения."
+  "en": "A passed bill or a change made outside legislation moved these provisions since the draft changed them. Accept each under Changed Since Drafted, at the top of Draft Reform, before the draft can be introduced. The draft keeps its own values.",
+  "ru": "Принятый законопроект или внешнее изменение, не связанное с законодательством, сдвинули эти положения после того, как проект их изменил. Чтобы проект можно было внести, примите каждое из них в разделе «Изменено после составления» в верхней части раздела «Проект реформы». Проект сохранит собственные значения."
  },
  "te_tax_sum_changes": {
   "en": "Changes",
@@ -2224,8 +2224,8 @@
   "ru": "Вносит проект как налоговый законопроект. Начинается обсуждение, и каждая группа интересов решает, поддержать ли его. Ни один налог не меняется, пока законопроект не будет принят и не вступит в силу."
  },
  "te_tax_tt_cmd_obl_renegotiate": {
-  "en": "Releases the government from the promise. The group trusts the government a step less; nothing already done is undone.",
-  "ru": "Освобождает правительство от обещания. Группа доверяет правительству на ступень меньше; уже сделанное не отменяется."
+  "en": "Releases the government from the promise. The group trusts the government a step less. Nothing already done is undone.",
+  "ru": "Освобождает правительство от обещания. Группа доверяет правительству на ступень меньше. Уже сделанное не отменяется."
  },
  "te_tax_tt_cmd_package_release": {
   "en": "Drops the passed bill, making room for another to wait. Nothing it would have changed takes effect. To enact its terms, pass them again as a new bill.",
@@ -2248,8 +2248,8 @@
   "ru": "Заменяет законопроект проектом. Обязательства всех групп интересов снимаются, и обсуждение начинается заново."
  },
  "te_tax_tt_cmd_withdraw": {
-  "en": "Withdraws the bill. Every interest group's commitment to it and every day of its debate are lost; a bill introduced later starts over. An open draft is kept. The tax code and the bills already passed stay as they are.",
-  "ru": "Отзывает законопроект. Обязательства всех групп интересов по нему и все дни его обсуждения теряются; законопроект, внесённый позже, начнёт всё с нуля. Открытый проект сохраняется. Налоговый кодекс и уже принятые законопроекты остаются как есть."
+  "en": "Withdraws the bill. Every interest group's commitment to it and every day of its debate are lost. A bill introduced later starts over. An open draft is kept. The tax code and the bills already passed stay as they are.",
+  "ru": "Отзывает законопроект. Обязательства всех групп интересов по нему и все дни его обсуждения теряются. Законопроект, внесённый позже, начнёт всё с нуля. Открытый проект сохраняется. Налоговый кодекс и уже принятые законопроекты остаются как есть."
  },
  "te_tax_tt_code_in_force": {
   "en": "The tax code is in force.",
@@ -2636,12 +2636,12 @@
   "ru": "Уровень импорта товара: выше нуля — [concept_tariffs|l], ниже — [concept_subventions|l]."
  },
  "te_tax_wb_customs_intro": {
-  "en": "Each good has an import and an export level, [concept_subventions] below none and [concept_tariffs] above. Click a step; right-click to take a level out of the draft.",
-  "ru": "У каждого товара есть уровень импорта и уровень экспорта: ниже нуля — [concept_subventions|l], выше — [concept_tariffs|l]. Щёлкните шаг; щелчок правой кнопкой убирает уровень из проекта."
+  "en": "Each good has an import and an export level, [concept_subventions] below none and [concept_tariffs] above. Click minus or plus to move a level one step. Right-click either to take the level out of the draft.",
+  "ru": "У каждого товара есть уровень импорта и уровень экспорта: ниже нуля — [concept_subventions|l], выше — [concept_tariffs|l]. Нажмите «минус» или «плюс», чтобы сдвинуть уровень на один шаг. Щелчок правой кнопкой по любой из них убирает уровень из проекта."
  },
  "te_tax_wb_customs_member": {
-  "en": "Set by [Country.GetMarket.GetOwner.GetName]: this country trades in a market it does not own, and only the market's owner sets its tariffs and subsidies. The levels below are the market's; a bill here cannot change them.",
-  "ru": "Задаётся страной [Country.GetMarket.GetOwner.GetName]: эта страна торгует на рынке, которым не владеет, и только владелец рынка задаёт его пошлины и субсидии. Уровни ниже принадлежат рынку; законопроект здесь не может их изменить."
+  "en": "Set by [Country.GetMarket.GetOwner.GetName]: this country trades in a market it does not own, and only the market's owner sets its tariffs and subsidies. The levels below are the market's. A bill here cannot change them.",
+  "ru": "Задаётся страной [Country.GetMarket.GetOwner.GetName]: эта страна торгует на рынке, которым не владеет, и только владелец рынка задаёт его пошлины и субсидии. Уровни ниже принадлежат рынку. Законопроект здесь не может их изменить."
  },
  "te_tax_wb_customs_native": {
   "en": "Under this rule tariffs and subsidies are set in the Market panel, not by the tax code.",

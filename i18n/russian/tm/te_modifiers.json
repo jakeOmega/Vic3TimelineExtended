@@ -12,8 +12,8 @@
   "ru": "Еженедельная эскалация в [Concept('concept_diplomatic_play','дипломатических играх')], начатых вами"
  },
  "country_aggressor_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], начатой этой страной, пока игра ниже 100. Не ниже 0; сочетайте с соответствующим #V _mult#! для масштабирования."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country initiated, applied while the play is below 100. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], начатой этой страной, пока игра ниже 100. Результат не ниже 0. Сочетайте с соответствующим #V _mult#! для масштабирования."
  },
  "country_aggressor_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Initiated",
@@ -103,6 +103,14 @@
   "en": "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "ru": "Добавляется в пунктах к шансу правительства выиграть иск против картеля компании там, где действующий антимонопольный закон запрещает этот картель. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
  },
+ "country_climate_adaptation_rate_add": {
+  "en": "Climate Adaptation Rate",
+  "ru": "Скорость климатической адаптации"
+ },
+ "country_climate_adaptation_rate_add_desc": {
+  "en": "How much faster this country closes the gap between the [concept_temperature_anomaly] and the climate it is adapted to, which drives $gw_climate_dislocation$. Without it the country closes 5% of the gap a year.",
+  "ru": "Насколько быстрее страна сокращает разрыв между [Concept('concept_temperature_anomaly','температурной аномалией')] и климатом, к которому она адаптирована, что определяет показатель «$gw_climate_dislocation$». Без этого страна сокращает разрыв на 5% в год."
+ },
  "country_coal_export_tariffs_rate_add": {
   "en": "Maximum $coal$ Export Tariff Rate",
   "ru": "Максимальная ставка экспортной пошлины: $coal$"
@@ -124,24 +132,24 @@
   "ru": "Эффективность колониальной [Concept('concept_assimilation','ассимиляции')]"
  },
  "country_colonial_assim_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "ru": "Ежемесячный бонус к колониальной стабильности от законов и технологий, пока действует политика культурной [Concept('concept_assimilation','ассимиляции')]. Читается шкалой [Concept('concept_colonial_stability','колониальной стабильности')]; виден в подсказке каждого вносящего вклад закона и технологии и в предпросмотре кнопки политики."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Cultural [concept_assimilation] policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "ru": "Ежемесячный бонус к шкале [Concept('concept_colonial_stability','колониальной стабильности')], вносимый законами и технологиями, пока действует политика культурной [Concept('concept_assimilation','ассимиляции')]. Он виден в подсказке каждого вносящего вклад закона и технологии, а также в предпросмотре кнопки политики."
  },
  "country_colonial_garrison_effectiveness_add": {
   "en": "Colonial Garrison Effectiveness",
   "ru": "Эффективность колониального гарнизона"
  },
  "country_colonial_garrison_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Military Garrison policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "ru": "Ежемесячный бонус к колониальной стабильности от законов и технологий, пока действует политика «Военный гарнизон». Читается шкалой [Concept('concept_colonial_stability','колониальной стабильности')]; виден в подсказке каждого вносящего вклад закона и технологии и в предпросмотре кнопки политики."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Military Garrison policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "ru": "Ежемесячный бонус к шкале [Concept('concept_colonial_stability','колониальной стабильности')], вносимый законами и технологиями, пока действует политика «Военный гарнизон». Он виден в подсказке каждого вносящего вклад закона и технологии, а также в предпросмотре кнопки политики."
  },
  "country_colonial_invest_effectiveness_add": {
   "en": "Colonial Investment Effectiveness",
   "ru": "Эффективность колониальных инвестиций"
  },
  "country_colonial_invest_effectiveness_add_desc": {
-  "en": "Per-month colonial-stability bonus contributed by laws and technologies while the Invest in Development policy is active. Read by the [concept_colonial_stability] bar; visible in each contributing law and technology tooltip and in the policy button's preview.",
-  "ru": "Ежемесячный бонус к колониальной стабильности от законов и технологий, пока действует политика «Инвестиции в развитие». Читается шкалой [Concept('concept_colonial_stability','колониальной стабильности')]; виден в подсказке каждого вносящего вклад закона и технологии и в предпросмотре кнопки политики."
+  "en": "A monthly bonus to the [concept_colonial_stability] bar, contributed by laws and technologies while the Development Investment policy is active. Each contributing law and technology shows it in its tooltip, and so does the policy button's preview.",
+  "ru": "Ежемесячный бонус к шкале [Concept('concept_colonial_stability','колониальной стабильности')], вносимый законами и технологиями, пока действует политика «Инвестиции в развитие». Он виден в подсказке каждого вносящего вклад закона и технологии, а также в предпросмотре кнопки политики."
  },
  "country_colonial_stability_drift_add": {
   "en": "[concept_colonial_stability] Drift",
@@ -268,8 +276,8 @@
   "ru": "Еженедельная эскалация в [Concept('concept_diplomatic_play','дипломатических играх')] против вас"
  },
  "country_defender_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. Floored at 0; combine with the matching #V _mult#! to scale.",
-  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], целью которой является эта страна. Не ниже 0; сочетайте с соответствующим #V _mult#! для масштабирования."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is the target of. The result is floored at 0. Combine it with the matching #V _mult#! to scale it.",
+  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], целью которой является эта страна. Результат не ниже 0. Сочетайте с соответствующим #V _mult#! для масштабирования."
  },
  "country_defender_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] Targeting You",
@@ -412,8 +420,8 @@
   "ru": "Ограничение семьи среди грамотных[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "country_family_limitation_literacy_mult_desc": {
-  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it; a secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Насколько охотно народ, почти целиком умеющий читать, прибегает к ограничению семьи, останавливаясь на желаемом размере семьи методами старше любых современных. Государственная церковь замедляет его; светское государство ускоряет. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How readily a people who nearly all read take up family limitation, stopping at the family size they want by methods older than any modern one. A state church slows it. A secular state speeds it. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Насколько охотно народ, почти целиком умеющий читать, прибегает к ограничению семьи, останавливаясь на желаемом размере семьи методами старше любых современных. Государственная церковь замедляет его. Светское государство ускоряет. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_family_policy_upkeep_mult": {
   "en": "Family Policy Upkeep[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -1012,8 +1020,8 @@
   "ru": "Добавляется в пунктах к шансу правительства выиграть дело против компании, уличённой в найме людей для подавления забастовок её рабочих. Учитывается полностью независимо от [Concept('concept_judicial_independence','независимости судов')], а шанс остаётся между 5% и 95%."
  },
  "country_legislative_override_capacity_add_desc": {
-  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition; at 4 or more, it can force them through outright. Each point also trims the [concept_authority] cost — modestly below +5 (about -3% at +2, -9% at +4) and steeply beyond it (about -20% at +5, -50% at +8, -75% at +16). Forcing a law temporarily depletes capacity, recovering over about five years, so capacity above a threshold acts as a buffer that lets the regime act again sooner and at higher tiers. Authoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda), and certain power bloc principles raise capacity; democratic suffrage, decentralization, feudal arrangements, and protected liberties lower it.",
-  "ru": "Насколько легко этот режим может обойти обычный законодательный процесс. При 2 и более режим может решительно проталкивать законы вопреки противодействию [Concept('concept_interest_group','групп интересов')]; при 4 и более — принимать их напрямую. Каждый пункт также снижает затраты [Concept('concept_authority','авторитета')] — умеренно ниже +5 (около −3% при +2, −9% при +4) и круто выше (около −20% при +5, −50% при +8, −75% при +16). Принуждение закона временно истощает потенциал, восстанавливающийся около пяти лет, поэтому потенциал выше порога служит запасом, позволяющим режиму действовать снова раньше и на более высоких уровнях. Потенциал повышают авторитарное управление, подавляющие политики, централизованные государственные структуры, технологии слежки, государственные институты (полиция, контроль мысли, пропаганда) и некоторые принципы силового блока; понижают демократическое избирательное право, децентрализация, феодальные порядки и защищённые свободы."
+  "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition. At 4 or more, the regime can force laws through outright.\\n\\nEach point also trims the [concept_authority] cost. The trim is modest below +5 (about -3% at +2 and -9% at +4) and steep beyond it (about -20% at +5, -50% at +8 and -75% at +16).\\n\\nForcing a law temporarily depletes capacity, which recovers over about five years. Capacity above a threshold therefore acts as a buffer that lets the regime act again sooner and at higher tiers.\\n\\nAuthoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda) and certain power bloc principles raise capacity. Democratic suffrage, decentralization, feudal arrangements and protected liberties lower it.",
+  "ru": "Насколько легко этот режим может обойти обычный законодательный процесс. При 2 и более режим может решительно проталкивать законы вопреки противодействию [Concept('concept_interest_group','групп интересов')]. При 4 и более режим может принимать законы напрямую.\\n\\nКаждый пункт также снижает затраты [Concept('concept_authority','авторитета')]. Снижение умеренное ниже +5 (около −3% при +2 и −9% при +4) и крутое выше (около −20% при +5, −50% при +8 и −75% при +16).\\n\\nПринуждение закона временно истощает потенциал, который восстанавливается около пяти лет. Поэтому потенциал выше порога служит запасом, позволяющим режиму действовать снова раньше и на более высоких уровнях.\\n\\nПотенциал повышают авторитарное управление, подавляющие политики, централизованные государственные структуры, технологии слежки, государственные институты (полиция, контроль мысли, пропаганда) и некоторые принципы силового блока. Понижают его демократическое избирательное право, децентрализация, феодальные порядки и защищённые свободы."
  },
  "country_legitimacy_from_votes_if_elected_add": {
   "en": "[concept_legitimacy] from Votes, with an Elected Government",
@@ -1140,8 +1148,8 @@
   "ru": "[concept_nuclear_program]: прогресс"
  },
  "country_nuclear_program_progress_mult_desc": {
-  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress; negative values slow it.",
-  "ru": "Умножает скорость, с которой накапливается прогресс [Concept('concept_nuclear_program','ядерной программы')] этой страны. Значения больше 0 ускоряют прогресс; отрицательные замедляют его."
+  "en": "Multiplies the rate at which this country's [concept_nuclear_program] progress accrues. Values greater than 0 speed progress. Negative values slow it.",
+  "ru": "Умножает скорость, с которой накапливается прогресс [Concept('concept_nuclear_program','ядерной программы')] этой страны. Значения больше 0 ускоряют прогресс. Отрицательные значения замедляют его."
  },
  "country_nuclear_weapon_attack_success_add": {
   "en": "[concept_nuclear_strike] Success Chance",
@@ -1204,8 +1212,8 @@
   "ru": "Еженедельная эскалация в [Concept('concept_diplomatic_play','дипломатических играх')], к которым вы присоединились"
  },
  "country_participant_diplomatic_play_escalation_weekly_add_desc": {
-  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in (either side). Floored at 0; stacks with the role-specific aggressor / defender contributions when applicable.",
-  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], в которой эта страна является полноценным участником (с любой стороны). Не ниже 0; складывается с вкладами конкретных ролей агрессора и защитника, когда применимо."
+  "en": "A flat amount of [concept_escalation] added each week to every [concept_diplomatic_play] this country is a committed participant in, on either side. The result is floored at 0. When the country is also the aggressor or the defender, this stacks with that role's contribution.",
+  "ru": "Фиксированное количество [Concept('concept_escalation','эскалации')], добавляемое каждую неделю к каждой [Concept('concept_diplomatic_play','дипломатической игре')], в которой эта страна является полноценным участником, с любой стороны. Результат не ниже 0. Когда страна одновременно агрессор или защитник, значение складывается с вкладом этой роли."
  },
  "country_participant_diplomatic_play_escalation_weekly_mult": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
@@ -1220,8 +1228,8 @@
   "ru": "Скорость корректировки ключевой ставки"
  },
  "country_policy_rate_drift_speed_mult_desc": {
-  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline it covers about a third of a point a month, so a small change of course takes seasons rather than weeks. While inflation is far from its target too, it covers up to a sixth of the distance a month, so a bank chasing a runaway inflation closes most of the way in about a year.",
-  "ru": "Как быстро ключевая ставка сближается с целью, к которой стремится ваш центральный банк. На базовом уровне она преодолевает около трети пункта в месяц, поэтому небольшое изменение курса занимает сезоны, а не недели. Пока инфляция тоже далека от цели, она преодолевает до шестой части расстояния в месяц, так что банк, гонящийся за галопирующей инфляцией, проходит большую часть пути примерно за год."
+  "en": "How quickly the policy rate closes on the target your central bank is steering for. At the baseline, the rate moves at least about 0.33 points a month, so a small change of course takes seasons rather than weeks. While inflation is also far from its target, the rate moves up to about 17% of the distance a month. A bank chasing a runaway inflation therefore closes most of the way in about a year.",
+  "ru": "Как быстро ключевая ставка сближается с целью, к которой стремится ваш центральный банк. На базовом уровне ставка смещается не менее чем примерно на 0,33 пункта в месяц, поэтому небольшое изменение курса занимает сезоны, а не недели. Пока инфляция тоже далека от цели, ставка смещается до 17% расстояния в месяц. Поэтому банк, гонящийся за галопирующей инфляцией, проходит большую часть пути примерно за год."
  },
  "country_policy_rate_floor_add": {
   "en": "Lowest Policy Rate",
@@ -1231,13 +1239,29 @@
   "en": "The lowest rate your central bank is able to set. Normally nothing below zero: charge savers to keep money in a bank and they will keep it in cash instead. A currency with no cash to keep can be pushed past that point.",
   "ru": "Наименьшая ставка, которую способен установить ваш центральный банк. Обычно не ниже нуля: если брать со вкладчиков плату за хранение денег в банке, они станут держать их наличными. Валюту, у которой нет наличных, можно опустить ниже этой отметки."
  },
+ "country_pv_asm_cost_mult": {
+  "en": "Assembly and Uniform Restrictions Upkeep",
+  "ru": "Содержание ограничений на собрания и форму одежды"
+ },
+ "country_pv_asm_cost_mult_desc": {
+  "en": "How much more or less authority each organization under assembly and uniform restrictions takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация, на которую наложены ограничения на собрания и форму одежды."
+ },
  "country_pv_champ_cost_mult": {
   "en": "National Champion Upkeep",
   "ru": "Содержание национальных чемпионов"
  },
  "country_pv_champ_cost_mult_desc": {
-  "en": "How much more or less authority each National Champion takes. A champion never costs less than a quarter of its base.",
-  "ru": "Насколько больше или меньше авторитета требует каждый национальный чемпион. Чемпион никогда не обходится дешевле четверти от базовой стоимости."
+  "en": "How much more or less authority each National Champion takes. A champion never costs less than 25% of its base.",
+  "ru": "Насколько больше или меньше авторитета требует каждый национальный чемпион. Чемпион никогда не обходится дешевле 25% от базовой стоимости."
+ },
+ "country_pv_excl_cost_mult": {
+  "en": "Exclusive Representation Upkeep",
+  "ru": "Содержание исключительного представительства"
+ },
+ "country_pv_excl_cost_mult_desc": {
+  "en": "How much more or less authority each organization with exclusive representation takes.",
+  "ru": "Насколько больше или меньше авторитета требует каждая организация с исключительным представительством."
  },
  "country_pv_gold_cost_mult": {
   "en": "Golden Share Upkeep",
@@ -1292,8 +1316,8 @@
   "ru": "Содержание покровительства"
  },
  "country_pv_pat_cost_mult_desc": {
-  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than a quarter of its base.",
-  "ru": "Насколько больше или меньше бюрократии и авторитета требует каждое предоставление назначений по протекции. Предоставление никогда не обходится дешевле четверти от базовой стоимости."
+  "en": "How much more or less bureaucracy and authority each grant of patronage appointments takes. A grant never costs less than 25% of its base.",
+  "ru": "Насколько больше или меньше бюрократии и авторитета требует каждое предоставление назначений по протекции. Предоставление никогда не обходится дешевле 25% от базовой стоимости."
  },
  "country_pv_pat_legit_add": {
   "en": "Patronage Legitimacy Cost",
@@ -1308,16 +1332,16 @@
   "ru": "Содержание государственных контрактов"
  },
  "country_pv_proc_cost_mult_desc": {
-  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than a quarter of its base authority.",
-  "ru": "Насколько больше или меньше авторитета требует каждый государственный контракт. Еженедельные выплаты по контракту зависят от компании, а не от закона. Контракт никогда не требует меньше четверти базового авторитета."
+  "en": "How much more or less authority each procurement contract takes. The contract's weekly payments follow the firm, not the law. A contract never costs less than 25% of its base authority.",
+  "ru": "Насколько больше или меньше авторитета требует каждый государственный контракт. Еженедельные выплаты по контракту зависят от компании, а не от закона. Контракт никогда не требует меньше 25% базового авторитета."
  },
  "country_pv_seat_cost_mult": {
   "en": "Council Seat Upkeep",
   "ru": "Содержание мест в совете"
  },
  "country_pv_seat_cost_mult_desc": {
-  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than a quarter of its base.",
-  "ru": "Насколько больше или меньше авторитета требует каждое место в совете, предоставленное компании. Место никогда не обходится дешевле четверти от базовой стоимости."
+  "en": "How much more or less authority each council seat granted to a firm takes. A seat never costs less than 25% of its base.",
+  "ru": "Насколько больше или меньше авторитета требует каждое место в совете, предоставленное компании. Место никогда не обходится дешевле 25% от базовой стоимости."
  },
  "country_pv_thr_cost_mult": {
   "en": "Throttling Upkeep",
@@ -1326,6 +1350,14 @@
  "country_pv_thr_cost_mult_desc": {
   "en": "How much more or less authority each organization whose outlets are throttled takes.",
   "ru": "Насколько больше или меньше авторитета требует каждая организация, чьи СМИ ограничены."
+ },
+ "country_pv_util_cost_mult": {
+  "en": "Public Utility Designation Upkeep",
+  "ru": "Содержание статуса коммунального предприятия"
+ },
+ "country_pv_util_cost_mult_desc": {
+  "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
+  "ru": "Насколько больше или меньше бюрократии и авторитета требует каждая компания, признанная коммунальным предприятием."
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1340,8 +1372,8 @@
   "ru": "Премия за риск"
  },
  "country_risk_premium_add_desc": {
-  "en": "The part of a government's borrowing rate that comes from what is #b happening#!: the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed, and any default in living memory. It is charged #b on top of#! the country's credit standing, after the floor that standing cannot fall below — so a crisis always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
-  "ru": "Часть ставки заимствования правительства, которая зависит от того, что #b происходит#!: состояния финансового цикла, экстренных интервенций, исхода банковских кризисов, тяжести уже накопленных долгов и любого дефолта, памятного современникам. Она взимается #b сверх#! кредитоспособности страны, после нижней границы, ниже которой эта кредитоспособность упасть не может, — поэтому кризис всегда обходится стране дорого, как бы ни были прочны её финансы, а меры помощи могут снова снизить эту плату."
+  "en": "The part of a government's borrowing rate that comes from what is #b happening#!. It covers the state of the financial cycle, emergency interventions, the outcome of banking crises, the weight of debt already owed and any default in living memory. The country pays it #b on top of#! its credit standing, after the floor that standing cannot fall below. A crisis therefore always costs a country, however sound its finances, and relief measures can pull the charge back down again.",
+  "ru": "Часть ставки заимствования правительства, которая зависит от того, что #b происходит#!. Она охватывает состояние финансового цикла, экстренные интервенции, исход банковских кризисов, тяжесть уже накопленных долгов и любой дефолт, памятный современникам. Страна платит её #b сверх#! своей кредитоспособности, после нижней границы, ниже которой эта кредитоспособность упасть не может. Поэтому кризис всегда обходится стране дорого, как бы ни были прочны её финансы, а меры помощи могут снова снизить эту плату."
  },
  "country_seabed_claim_floor_add": {
   "en": "Unused Seabed Claims Kept Each January",
@@ -1396,32 +1428,32 @@
   "ru": "Смещение: [concept_sol_expectations|l], [concept_lower_strata|l]"
  },
  "country_sol_expectations_lower_offset_add_desc": {
-  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor; negative values mean they are more accustomed to hardship.",
-  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает низший класс. Положительные значения повышают ожидания бедных, отрицательные означают, что они больше привыкли к лишениям."
+  "en": "Adjusts how much the lower class expects relative to the country average. Positive values raise the expectations of the poor. Negative values mean they are more accustomed to hardship.",
+  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает низший класс. Положительные значения повышают ожидания бедных. Отрицательные означают, что они больше привыкли к лишениям."
  },
  "country_sol_expectations_lower_offset_mult": {
   "en": "[concept_sol_expectations] [concept_lower_strata] Offset Scale",
   "ru": "[concept_sol_expectations]: [concept_lower_strata], масштаб смещения"
  },
  "country_sol_expectations_lower_offset_mult_desc": {
-  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "ru": "Процентное масштабирование смещения ожиданий низшего класса. Положительные значения усиливают его ожидания, отрицательные ослабляют."
+  "en": "Percentage scaling of the lower class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "ru": "Процентное масштабирование смещения ожиданий низшего класса. Положительные значения усиливают его ожидания. Отрицательные ослабляют."
  },
  "country_sol_expectations_middle_offset_add": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset",
   "ru": "[concept_sol_expectations]: [concept_middle_strata], смещение"
  },
  "country_sol_expectations_middle_offset_add_desc": {
-  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations; negative values make them more accepting of modest living standards.",
-  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает средний класс. Положительные значения повышают его ожидания, отрицательные делают его более терпимым к скромному уровню жизни."
+  "en": "Adjusts how much the middle class expects relative to the country average. Positive values raise middle-class expectations. Negative values make them more accepting of modest living standards.",
+  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает средний класс. Положительные значения повышают его ожидания. Отрицательные делают его более терпимым к скромному уровню жизни."
  },
  "country_sol_expectations_middle_offset_mult": {
   "en": "[concept_sol_expectations] [concept_middle_strata] Offset Scale",
   "ru": "[concept_sol_expectations]: [concept_middle_strata], масштаб смещения"
  },
  "country_sol_expectations_middle_offset_mult_desc": {
-  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "ru": "Процентное масштабирование смещения ожиданий среднего класса. Положительные значения усиливают его ожидания, отрицательные ослабляют."
+  "en": "Percentage scaling of the middle class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "ru": "Процентное масштабирование смещения ожиданий среднего класса. Положительные значения усиливают его ожидания. Отрицательные ослабляют."
  },
  "country_sol_expectations_offset_mult": {
   "en": "[concept_sol_expectations] Offset Scale",
@@ -1460,24 +1492,24 @@
   "ru": "[concept_sol_expectations]: целевое смещение"
  },
  "country_sol_expectations_target_add_desc": {
-  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]; negative values mean they expect less.",
-  "ru": "Смещает цель, к которой сходятся [concept_sol_expectations|l] населения. Положительные значения означают, что люди постоянно ждут больше, чем даёт их фактический [concept_sol|l], отрицательные — что ждут меньше."
+  "en": "Offsets the target that the population's [concept_sol_expectations] converge toward. Positive values mean people permanently expect more than their actual [concept_sol]. Negative values mean they expect less.",
+  "ru": "Смещает цель, к которой сходятся [concept_sol_expectations|l] населения. Положительные значения означают, что люди постоянно ждут больше, чем даёт их фактический [concept_sol|l]. Отрицательные означают, что они ждут меньше."
  },
  "country_sol_expectations_upper_offset_add": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset",
   "ru": "[concept_sol_expectations]: [concept_upper_strata], смещение"
  },
  "country_sol_expectations_upper_offset_add_desc": {
-  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury; negative values mean they are more in touch with common living standards.",
-  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает высший класс. Положительные значения означают, что богатые ждут ещё больше роскоши, отрицательные — что они ближе к обычному уровню жизни."
+  "en": "Adjusts how much the upper class expects relative to the country average. Positive values mean the wealthy expect even more luxury. Negative values mean they are more in touch with common living standards.",
+  "ru": "Определяет, насколько больше или меньше среднего по стране ожидает высший класс. Положительные значения означают, что богатые ждут ещё больше роскоши. Отрицательные означают, что они ближе к обычному уровню жизни."
  },
  "country_sol_expectations_upper_offset_mult": {
   "en": "[concept_sol_expectations] [concept_upper_strata] Offset Scale",
   "ru": "[concept_sol_expectations]: [concept_upper_strata], масштаб смещения"
  },
  "country_sol_expectations_upper_offset_mult_desc": {
-  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations; negative values dampen them.",
-  "ru": "Процентное масштабирование смещения ожиданий высшего класса. Положительные значения усиливают его ожидания, отрицательные ослабляют."
+  "en": "Percentage scaling of the upper class expectation offset. Positive values amplify their expectations. Negative values dampen them.",
+  "ru": "Процентное масштабирование смещения ожиданий высшего класса. Положительные значения усиливают его ожидания. Отрицательные ослабляют."
  },
  "country_solar_receiver_max_level_add": {
   "en": "Available Solar Receiver Slots",
@@ -1876,16 +1908,16 @@
   "ru": "Сеньораж [Concept('concept_banking_common_currency','общей валюты')]"
  },
  "country_te_mon_issuer_seigniorage_gdp_add_desc": {
-  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency: the figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting], which multiply it as they do everything it mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
-  "ru": "Сколько лидер чеканит за год, в долях собственного ВВП, когда участник принял его валюту: значение, умноженное на [Concept('concept_banking_currency_reach','охват валюты')], до учёта бонусов к [Concept('concept_budget_minting','чеканке')], которые умножают его так же, как и всё, что он чеканит. При законе «$law_digital_currency$» и всех пяти финансовых технологиях лидер чеканит на #v 75%#! больше."
+  "en": "What the leader mints a year, as a share of its own GDP, once a member has adopted its currency. The leader mints this figure times the currency's [concept_banking_currency_reach], before its bonuses to [concept_budget_minting]. Those bonuses multiply the result, as they do everything the leader mints. With $law_digital_currency$ and all five finance technologies the leader mints #v 75%#! more.",
+  "ru": "Сколько лидер чеканит за год, в долях собственного ВВП, когда участник принял его валюту. Лидер чеканит это значение, умноженное на [Concept('concept_banking_currency_reach','охват валюты')], до учёта бонусов к [Concept('concept_budget_minting','чеканке')]. Эти бонусы умножают результат, как и всё, что чеканит лидер. При законе «$law_digital_currency$» и всех пяти финансовых технологиях лидер чеканит на #v 75%#! больше."
  },
  "country_te_mon_minting_gdp_add": {
   "en": "Money Created a Year, of GDP",
   "ru": "Создаваемые деньги за год, в долях ВВП"
  },
  "country_te_mon_minting_gdp_add_desc": {
-  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting], which multiply it as they do everything you mint: with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more, and less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
-  "ru": "Расходы, которые ваш банк оплачивает деньгами, созданными им, а не заёмными. Цифра дана до ваших бонусов к [Concept('concept_budget_minting', 'чеканке')], которые умножают её, как и всё, что вы чеканите: при законе «$law_digital_currency$» и всех пяти финансовых технологиях вы чеканите на #v 75%#! больше, и меньше, пока ваш «$banking_dash_mon_band_label$» — «$banking_dash_price_band_very_high$» или «$banking_dash_price_band_hyper$». Для малой экономики ступень добавляет около 20% к обычной чеканке. Обычная чеканка перестаёт расти после определённого размера, поэтому для крупной экономики ступень добавляет намного больше."
+  "en": "Spending your bank pays for with money it creates rather than money you borrow. The figure is before your bonuses to [concept_budget_minting]. Those bonuses multiply it, as they do everything you mint, and with $law_digital_currency$ and all five finance technologies you mint #v 75%#! more. You mint less while your $banking_dash_mon_band_label$ is $banking_dash_price_band_very_high$ or $banking_dash_price_band_hyper$. For a small economy, a step adds about 20% to an ordinary mint. The ordinary mint stops growing past a certain size, so for a large economy a step adds a good deal more.",
+  "ru": "Расходы, которые ваш банк оплачивает деньгами, созданными им, а не заёмными. Значение дано до ваших бонусов к [Concept('concept_budget_minting','чеканке')]. Эти бонусы умножают его, как и всё, что вы чеканите, и при законе «$law_digital_currency$» и всех пяти финансовых технологиях вы чеканите на #v 75%#! больше. Вы чеканите меньше, пока ваш «$banking_dash_mon_band_label$» — «$banking_dash_price_band_very_high$» или «$banking_dash_price_band_hyper$». Для малой экономики ступень добавляет около 20% к обычной чеканке. Обычная чеканка перестаёт расти после определённого размера, поэтому для крупной экономики ступень добавляет намного больше."
  },
  "country_te_mon_printing_pressure_add": {
   "en": "Price Pressure from Printed Money",
@@ -1935,6 +1967,30 @@
   "en": "Adds this many [concept_power_bloc_principle] slots to a [concept_power_bloc] this country leads, up to #v 8#! in all. The $rule_te_principle_slots_rule$ game rule's $setting_te_principle_slots_four$ setting turns these slots off.",
   "ru": "Добавляет [Concept('concept_power_bloc','силовому блоку')], который возглавляет эта страна, столько ячеек [Concept('concept_power_bloc_principle','принципов')], всего до #v 8#!. Настройка «$setting_te_principle_slots_four$» правила «$rule_te_principle_slots_rule$» отключает эти ячейки."
  },
+ "country_te_rb_bloc_relief_max_mult": {
+  "en": "Relief from Cooperative Blocs",
+  "ru": "Облегчение от кооперирующихся блоков"
+ },
+ "country_te_rb_bloc_relief_max_mult_desc": {
+  "en": "The most of the Regional Diversity drag that regional blocs relieve when they cooperate with the government, each by its share of the country.",
+  "ru": "Наибольшая доля торможения от Регионального разнообразия, которую снимают региональные блоки, когда сотрудничают с правительством, каждый в соответствии со своей долей в стране."
+ },
+ "country_te_rb_culture_diversity_mult": {
+  "en": "Regional Diversity from Other Cultures",
+  "ru": "Региональное разнообразие от других культур"
+ },
+ "country_te_rb_culture_diversity_mult_desc": {
+  "en": "How much less a state whose people are mostly not of the primary cultures adds to the country's Regional Diversity. Regions that govern, teach and judge in their own languages pull less against the center. Faith and the economy count in full.",
+  "ru": "Насколько меньше вклад области, население которой в основном не принадлежит к основным культурам, в Региональное разнообразие страны. Регионы, где управляют, учат и судят на своих языках, слабее тянут против центра. Вера и экономика учитываются полностью."
+ },
+ "country_te_rb_diversity_weight_mult": {
+  "en": "Regional Diversity Borne",
+  "ru": "Бремя регионального разнообразия"
+ },
+ "country_te_rb_diversity_weight_mult_desc": {
+  "en": "How much of the country's Regional Diversity weighs on its administration: fewer taxes collected in outlying states, a costlier bureaucracy and more radical movements.",
+  "ru": "Насколько Региональное разнообразие страны давит на её управление: меньше налогов собирается в отдалённых областях, бюрократия дороже, а радикальных движений больше."
+ },
  "country_te_rc_pool_cap_share_add": {
   "en": "Members’ Research on the [concept_innovation] Cap",
   "ru": "Исследования членов в пределе [Concept('concept_innovation','инноваций')]"
@@ -1972,8 +2028,8 @@
   "ru": "Давление на зарплаты"
  },
  "country_wage_pressure_add_desc": {
-  "en": "Standing upward pressure on prices coming from wages — how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on. It is tracked apart from every other source of inflation because the same laws pay it back when prices are under control: while inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure also nudges down what your #b lower strata expect#! of life — the pay rise was real, so the disappointment is smaller — and adds to your #b financial momentum#!, because money that holds its value gets spent. Outside that band the dividend stops, and it is never paid to a #b command economy#! or a #b dollarized#! country, neither of which earned the stability it would be paid for. Once headline inflation reaches #v 8%#! these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
-  "ru": "Постоянное давление на рост цен со стороны зарплат: насколько выше ожиданий устанавливается инфляция, пока действуют эти трудовые и социальные законы. Работники, способные торговаться, и работники с гарантированным минимальным доходом обходятся нанимателям дороже, и наниматели перекладывают это на цены. Оно учитывается отдельно от всех прочих источников инфляции, потому что те же законы возвращают его, когда цены под контролем: пока инфляция в #b стабильном диапазоне#!, каждые #v 0,1%#! давления на зарплаты также слегка снижают то, что #b низшие слои ожидают#! от жизни (повышение зарплат было реальным, поэтому разочарование меньше), и добавляют к вашему #b банковскому импульсу#!, ведь деньги, сохраняющие стоимость, тратятся. Вне этого диапазона дивиденд прекращается, и он никогда не выплачивается #b командной экономике#! или #b долларизованной#! стране: ни одна из них не заработала стабильность, за которую он выплачивается. Когда общая инфляция достигает #v 8%#!, эти законы учитываются #b второй раз#!, поскольку работники, ожидающие дальнейшего роста цен, начинают заранее торговаться за повышение. Законы, подавляющие зарплаты, несут вместо этого отрицательное значение, и дивиденд по ним не выплачивается."
+  "en": "Standing upward pressure on prices coming from wages: how far above expectations inflation settles while these labor and welfare laws stand. Workers who can bargain, and workers with an income floor beneath them, cost employers more, and employers pass that on.\\n\\nThe game tracks wage pressure apart from every other source of inflation, because the same laws pay it back when prices are under control. While inflation is in the #b stable band#!, every #v 0.1%#! of wage pressure has two effects:\\n• It nudges down what your #b lower strata expect#! of life, since the pay rise was real and the disappointment is smaller.\\n• It adds to your #b financial momentum#!, because money that holds its value gets spent.\\n\\nOutside that band the dividend stops. A #b command economy#! or a #b dollarized#! country never receives it, since neither earned the stability it would be paid for. Once headline inflation reaches #v 8%#!, these laws count a #b second time#!, as workers who expect prices to keep rising start bargaining for the rise in advance. Laws that suppress wages carry a negative figure instead, and are paid no dividend.",
+  "ru": "Постоянное давление на рост цен со стороны зарплат: насколько выше ожиданий устанавливается инфляция, пока действуют эти трудовые и социальные законы. Работники, способные торговаться, и работники с гарантированным минимальным доходом обходятся нанимателям дороже, и наниматели перекладывают это на цены.\\n\\nИгра учитывает давление на зарплаты отдельно от всех прочих источников инфляции, потому что те же законы возвращают его, когда цены под контролем. Пока инфляция в #b стабильном диапазоне#!, каждые #v 0,1%#! давления на зарплаты дают два эффекта:\\n• Они слегка снижают то, что #b низшие слои ожидают#! от жизни, поскольку повышение зарплат было реальным, а разочарование меньше.\\n• Они добавляют к вашему #b банковскому импульсу#!, ведь деньги, сохраняющие стоимость, тратятся.\\n\\nВне этого диапазона дивиденд прекращается. #b Командная экономика#! или #b долларизованная#! страна никогда его не получает, поскольку ни одна из них не заработала стабильность, за которую он выплачивается. Когда общая инфляция достигает #v 8%#!, эти законы учитываются #b второй раз#!, поскольку работники, ожидающие дальнейшего роста цен, начинают заранее торговаться за повышение. Законы, подавляющие зарплаты, несут вместо этого отрицательное значение, и дивиденд по ним не выплачивается."
  },
  "country_wealth_concentration_economy_add": {
   "en": "[concept_inheritance_concentration]: Economic Laws",
@@ -1996,8 +2052,8 @@
   "ru": "[concept_inheritance_concentration]: общественные блага"
  },
  "country_wealth_concentration_public_goods_add_desc": {
-  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it; public provision lowers it.",
-  "ru": "Сдвигает цель [concept_inheritance_concentration|l] в каждой области: предоставляются ли здравоохранение, школы и идеи всем или продаются тем, кто может заплатить. Частное обеспечение и строгая интеллектуальная собственность повышают её, государственное обеспечение понижает."
+  "en": "Moves every state's [concept_inheritance_concentration] target: whether health care, schooling and ideas are provided to all or sold to those who can pay. Private provision and strict intellectual property raise it. Public provision lowers it.",
+  "ru": "Сдвигает цель [Concept('concept_inheritance_concentration','династического богатства')] в каждой области: предоставляются ли здравоохранение, школы и идеи всем или продаются тем, кто может заплатить. Частное обеспечение и строгая интеллектуальная собственность повышают её. Государственное обеспечение понижает."
  },
  "country_wealth_concentration_slavery_add": {
   "en": "[concept_inheritance_concentration]: Slavery",
@@ -2880,8 +2936,8 @@
   "ru": "Месяцев до выхода из внешнего управления"
  },
  "power_bloc_te_cred_receivership_months_add_desc": {
-  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under a quarter of its ceiling.",
-  "ru": "Внешнее управление члена заканчивается после стольких месяцев подряд вне [Concept('concept_default','дефолта')] с долгом ниже четверти его потолка."
+  "en": "A member's receivership ends after this many months in a row out of [concept_default] with its debt under 25% of its ceiling.",
+  "ru": "Внешнее управление члена заканчивается после стольких месяцев подряд вне [Concept('concept_default','дефолта')] с долгом ниже 25% его потолка."
  },
  "power_bloc_te_cred_remittance_add": {
   "en": "Receivership Remittance",
@@ -2936,8 +2992,8 @@
   "ru": "Сила технологического эмбарго"
  },
  "power_bloc_technology_embargo_strength_add_desc": {
-  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent, to at most 50%. At 100, a bloc with a third of the world's innovation cuts it by 33%.",
-  "ru": "«$te_rc_technology_embargo$» сокращает [Concept('concept_technology_spread','распространение технологий')] цели на долю блока в мировых еженедельных [Concept('concept_innovation','инновациях')], умноженную на это число, в процентах, но не более чем на 50%. При 100 блок с третью мировых инноваций сокращает его на 33%."
+  "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
+  "ru": "«$te_rc_technology_embargo$» сокращает [Concept('concept_technology_spread','распространение технологий')] цели на долю блока в мировых еженедельных [Concept('concept_innovation','инновациях')], умноженную на это число, в процентах. Сокращение составляет не более 50%. При 100 блок с 33% мировых инноваций сокращает распространение на 33%."
  },
  "state_ageing_rate_add": {
   "en": "Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -5716,8 +5772,8 @@
   "ru": "Компенсация зимнего солнца"
  },
  "state_climate_sun_relief_add_desc": {
-  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's, moving what its sunshine costs or draws in [concept_local_climate] this share of the way to a bright winter's draw.",
-  "ru": "Насколько изменение погоды и последние технологии сокращают разрыв между зимним солнцем области и солнцем яркой зимы, сдвигая то, чего стоит или что приносит её солнце по части [Concept('concept_local_climate','местного климата')], на эту долю пути к выигрышу яркой зимы."
+  "en": "How far weather modification and the last technologies close the gap between a state's winter sun and a bright winter's. The value is the share of the way that what the state's sunshine costs or draws in [concept_local_climate] moves to a bright winter's draw.",
+  "ru": "Насколько изменение погоды и последние технологии сокращают разрыв между зимним солнцем области и солнцем яркой зимы. Значение показывает, на какую долю пути то, чего стоит или что приносит солнечный свет области по части [Concept('concept_local_climate','местного климата')], сдвигается к выигрышу яркой зимы."
  },
  "state_climate_water_relief_add": {
   "en": "Water Supply",
@@ -5732,8 +5788,8 @@
   "ru": "Облегчение зимы"
  },
  "state_climate_winter_relief_add_desc": {
-  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one, moving what its winter costs or draws in [concept_local_climate] this share of the way to a mild winter's draw.",
-  "ru": "Насколько отопление, теплоизоляция и тёплая одежда сокращают разрыв между зимой области и мягкой зимой, сдвигая то, чего стоит или что приносит её зима по части [Concept('concept_local_climate','местного климата')], на эту долю пути к выигрышу мягкой зимы."
+  "en": "How far heating, insulation and warm clothing close the gap between a state's winter and a mild one. The value is the share of the way that what the state's winter costs or draws in [concept_local_climate] moves to a mild winter's draw.",
+  "ru": "Насколько отопление, теплоизоляция и тёплая одежда сокращают разрыв между зимой области и мягкой зимой. Значение показывает, на какую долю пути то, чего стоит или что приносит зима области по части [Concept('concept_local_climate','местного климата')], сдвигается к выигрышу мягкой зимы."
  },
  "state_contraception_add": {
   "en": "Contraception[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -5804,40 +5860,40 @@
   "ru": "Учитывается в причинах смерти как хронические болезни[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_chr_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Хронические болезни» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Chronic Illness in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Хронические болезни» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult": {
   "en": "Counted in Causes of Death under Accidents and Violence[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Учитывается в причинах смерти как несчастные случаи и насилие[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_ext_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Несчастные случаи и насилие» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Accidents and Violence in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Несчастные случаи и насилие» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult": {
   "en": "Counted in Causes of Death under Infection and Hunger[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Учитывается в причинах смерти как инфекции и голод[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_inf_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Инфекции и голод» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Infection and Hunger in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Инфекции и голод» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult": {
   "en": "Counted in Causes of Death under War and Devastation[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Учитывается в причинах смерти как война и опустошение[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_war_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Война и опустошение» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under War and Devastation in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Война и опустошение» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult": {
   "en": "Counted in Causes of Death under Work[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ru": "Учитывается в причинах смерти как работа[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_death_cause_work_mult_desc": {
-  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths; the census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Работа» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка; перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "The deaths the mortality line beside it adds count under Work in the Causes of Death section on the Demographics tab. The line beside it is what changes deaths. The census only reads this one.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Смерти, добавляемые соседней строкой смертности, учитываются как «Работа» в разделе причин смерти на вкладке «Демография». Число смертей меняет соседняя строка. Перепись читает только эту.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_demog_absorbed_birth_rate_mult_desc": {
   "en": "$state_birth_rate_mult_desc$. Where the demographic census sets a state's births and deaths, it carries this effect in its own rates instead.",
@@ -6152,8 +6208,8 @@
   "ru": "Распространение медицины[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_medical_diffusion_add_desc": {
-  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. 10% everywhere; communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
-  "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. 10% везде; связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+  "en": "How fast new medicine reaches each state: the share of the gap between its [concept_health_care_access] and treatments and where they are heading that closes at each yearly count. The base is 10% everywhere. Communications, medical training, the World Health Organization and a [concept_power_bloc]'s Healthcare principle add more. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ru": "Как быстро новая медицина достигает каждой области: доля разрыва между её [Concept('concept_health_care_access','доступом к здравоохранению')] и лечением и тем уровнем, к которому они идут, которая закрывается при каждом ежегодном подсчёте. Базовое значение — 10% везде. Связь, медицинское образование, Всемирная организация здравоохранения и принцип «Здравоохранение» [Concept('concept_power_bloc','силового блока')] добавляют больше. Используется переписью на вкладке «Демография».[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_medicine_reach_add": {
   "en": "Reach of Medicine[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

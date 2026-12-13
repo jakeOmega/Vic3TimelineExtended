@@ -6615,17 +6615,85 @@
   "en": "$company_zastava$ $te_pa_holding_found$",
   "ru": "$company_zastava$: $te_pa_holding_found$"
  },
+ "te_pa_gen_ps_sys_aerosol_injection": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_environmental$ organizations (#v -2#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ организации, связанные с движением «$movement_environmental$» (#v -2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_carbon_removal": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации, связанные с движением «$movement_environmental$» (#v +1#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_carbon_tax": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_ps_sys_tail$",
   "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации «$movement_environmental$» (#v +2#!); $te_pa_ps_sys_against$ компании ископаемого топлива (#v -2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_colonial_assimilation": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ independence organizations (#v -2#!). $te_pa_ps_sys_tail_level$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ организации за независимость (#v -2#!). $te_pa_ps_sys_tail_level$"
  },
  "te_pa_gen_ps_sys_colonial_garrison": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms while an independence organization is Underground or Armed (#v +1#!); $te_pa_ps_sys_against$ colonial firms while no independence organization is Underground or Armed (#v -1#!), independence organizations (#v -1#!). $te_pa_ps_sys_tail_level$",
   "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ колониальные компании, пока организация за независимость в подполье или вооружена (#v +1#!); $te_pa_ps_sys_against$ колониальные компании, пока ни одна организация за независимость не в подполье и не вооружена (#v -1#!), организации за независимость (#v -1#!). $te_pa_ps_sys_tail_level$"
  },
+ "te_pa_gen_ps_sys_colonial_investment": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms (#v +2#!). $te_pa_ps_sys_tail_level$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ колониальные компании (#v +2#!). $te_pa_ps_sys_tail_level$"
+ },
+ "te_pa_gen_ps_sys_emission_standards": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации, связанные с движением «$movement_environmental$» (#v +2#!); $te_pa_ps_sys_against$ компании, добывающие ископаемое топливо (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_fossil_fuel_tariffs": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +1#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -1#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации, связанные с движением «$movement_environmental$» (#v +1#!); $te_pa_ps_sys_against$ компании, добывающие ископаемое топливо (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_arsenal": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_against$ организации, связанные с движением «$movement_anti_war$» (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_nuclear_ban": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_ps_sys_tail$",
+  "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ организации, связанные с движением «$movement_anti_war$» (#v +2#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_gen_ps_sys_nuclear_programme": {
   "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ arms firms (#v +1#!); $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
   "ru": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ оружейные компании (#v +1#!); $te_pa_ps_sys_against$ организации «$movement_anti_war$» (#v -1#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_arms_embargo": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_arms_embargo$, $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!); $te_pa_ps_sys_against$ arms firms (#v -1#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_arms_embargo$», $te_pa_ps_sys_for$ организации, связанные с движением «$movement_anti_war$» (#v +2#!); $te_pa_ps_sys_against$ оружейные компании (#v -1#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_ceasefire": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_ceasefire$, $te_pa_ps_sys_for$ $movement_anti_war$ organizations (#v +2#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_ceasefire$», $te_pa_ps_sys_for$ организации, связанные с движением «$movement_anti_war$» (#v +2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_climate": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_climate$, $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_climate$», $te_pa_ps_sys_for$ организации, связанные с движением «$movement_environmental$» (#v +2#!); $te_pa_ps_sys_against$ компании, добывающие ископаемое топливо (#v -2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_credentials": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_credentials$, $te_pa_ps_sys_for$ $movement_civil_rights$ organizations (#v +1#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_credentials$», $te_pa_ps_sys_for$ организации, связанные с движением «$movement_civil_rights$» (#v +1#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_cultural_diversity": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_cultural_diversity$, $te_pa_ps_sys_for$ $movement_minority_rights$ organizations (#v +2#!), national organizations (#v +1#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_cultural_diversity$», $te_pa_ps_sys_for$ организации, связанные с движением «$movement_minority_rights$» (#v +2#!), национальные организации (#v +1#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_decolonization": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_decolonization$, $te_pa_ps_sys_for$ independence organizations (#v +2#!); $te_pa_ps_sys_against$ colonial firms (#v -2#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_decolonization$», $te_pa_ps_sys_for$ организации за независимость (#v +2#!); $te_pa_ps_sys_against$ колониальные компании (#v -2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_human_rights": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_human_rights$, $te_pa_ps_sys_for$ $movement_civil_rights$ organizations (#v +2#!), $movement_minority_rights$ organizations (#v +1#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_human_rights$», $te_pa_ps_sys_for$ организации, связанные с движением «$movement_civil_rights$» (#v +2#!), организации, связанные с движением «$movement_minority_rights$» (#v +1#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_military_mandate": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_military_mandate$, $te_pa_ps_sys_for$ arms firms (#v +1#!); $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -2#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_military_mandate$», $te_pa_ps_sys_for$ оружейные компании (#v +1#!); $te_pa_ps_sys_against$ организации, связанные с движением «$movement_anti_war$» (#v -2#!). $te_pa_un_sys_tail$"
+ },
+ "te_pa_gen_ps_un_tt_un_referendum": {
+  "en": "$te_pa_ps_sys_head$ $te_pa_un_name_referendum$, $te_pa_ps_sys_for$ national organizations (#v +2#!). $te_pa_un_sys_tail$",
+  "ru": "$te_pa_ps_sys_head$ «$te_pa_un_name_referendum$», $te_pa_ps_sys_for$ национальные организации (#v +2#!). $te_pa_un_sys_tail$"
  },
  "te_pa_lab_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_lab$",
@@ -7931,6 +7999,10 @@
   "en": "$company_zastava$ $te_pa_holding_lab$",
   "ru": "$company_zastava$: $te_pa_holding_lab$"
  },
+ "te_pa_mn_none": {
+  "en": "(No Holding)",
+  "ru": "(Нет владения)"
+ },
  "te_pa_mvname_movement_royalist_absolutist": {
   "en": "$movement_royalist_absolutist_short$ $te_pa_mv_word$",
   "ru": "$te_pa_mv_word$ ($movement_royalist_absolutist_short$)"
@@ -8059,9 +8131,41 @@
   "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Freedom Fighters",
   "ru": "Борцы за свободу: [ScriptContainer.GetCustom('te_pa_org_who_c')]"
  },
+ "te_pa_oname_39": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Association",
+  "ru": "Ассоциация «[ScriptContainer.GetCustom('te_pa_org_short_c')]»"
+ },
  "te_pa_oname_4": {
   "en": "Trades Confederation",
   "ru": "Конфедерация профсоюзов"
+ },
+ "te_pa_oname_40": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Union",
+  "ru": "Союз «[ScriptContainer.GetCustom('te_pa_org_short_c')]»"
+ },
+ "te_pa_oname_41": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_short_c')] Defense Corps",
+  "ru": "Корпус обороны «[ScriptContainer.GetCustom('te_pa_org_short_c')]»"
+ },
+ "te_pa_oname_42": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Unity Congress",
+  "ru": "Конгресс единства «[ScriptContainer.GetCustom('te_pa_org_who_c')]»"
+ },
+ "te_pa_oname_43": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Solidarity Union",
+  "ru": "Союз солидарности «[ScriptContainer.GetCustom('te_pa_org_who_c')]»"
+ },
+ "te_pa_oname_44": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Assembly of the Faithful",
+  "ru": "Собрание верующих «[ScriptContainer.GetCustom('te_pa_org_who_c')]»"
+ },
+ "te_pa_oname_45": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Volunteers",
+  "ru": "Добровольцы «[ScriptContainer.GetCustom('te_pa_org_who_c')]»"
+ },
+ "te_pa_oname_46": {
+  "en": "[ScriptContainer.GetCustom('te_pa_org_who_c')] Fighters",
+  "ru": "Бойцы «[ScriptContainer.GetCustom('te_pa_org_who_c')]»"
  },
  "te_pa_oname_5": {
   "en": "Union of Trades",
@@ -8534,6 +8638,14 @@
  "te_pa_oname_f_38_9": {
   "en": "$te_pa_oshort_movement_corporatist$ Society",
   "ru": "Общество: $te_pa_oshort_movement_corporatist$"
+ },
+ "te_pa_oname_f_39_14": {
+  "en": "$te_pa_oshort_movement_environmental$ Association",
+  "ru": "Ассоциация «$te_pa_oshort_movement_environmental$»"
+ },
+ "te_pa_oname_f_40_14": {
+  "en": "$te_pa_oshort_movement_environmental$ Union",
+  "ru": "Союз «$te_pa_oshort_movement_environmental$»"
  },
  "te_pa_oname_f_9_1": {
   "en": "$te_pa_oshort_movement_anarchist$ League",
