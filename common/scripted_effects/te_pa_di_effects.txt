@@ -88,8 +88,7 @@ te_pa_di_down = {
 }
 
 # Country scope, scope:te_pa_home the country: rebuild list $P$ with only the actors still ours and still of a kind an
-# investigation can watch; those gone or no longer ours drop out. Without the Covert Warfare entry ($TO$ 1 for lists 2
-# and 3) the survivors go to list $TO$, the free level; otherwise $TO$ is $P$ itself.
+# investigation can watch; those gone or no longer ours drop out.
 te_pa_di_prune = {
 	if = {
 		limit = { has_variable_list = te_pa_di_p$P$ }
@@ -110,7 +109,7 @@ te_pa_di_prune = {
 			limit = { has_variable_list = te_pa_di_tmp }
 			every_in_list = {
 				variable = te_pa_di_tmp
-				scope:te_pa_home = { add_to_variable_list = { name = te_pa_di_p$TO$ target = prev } }
+				scope:te_pa_home = { add_to_variable_list = { name = te_pa_di_p$P$ target = prev } }
 			}
 			clear_variable_list = te_pa_di_tmp
 		}
@@ -145,29 +144,28 @@ te_pa_di_migrate = {
 }
 
 # Country scope, the system's month (te_pa_core_effects.txt): an old save's investigation moved into its list; an
-# actor gone or no longer ours drops out; without the Covert Warfare entry every one runs at priority 1, the free
-# level; then the figures are staged afresh, so a change in Intelligence Capacity or Tradecraft shows within the month.
+# actor gone or no longer ours drops out; without the Covert Warfare entry every one is called off, since each fills a
+# covert operation slot (Jake, 2026-12-13); then the figures are staged afresh, so a change in Intelligence Capacity or
+# Tradecraft shows within the month.
 te_pa_di_month = {
 	te_pa_di_migrate = yes
 	save_scope_as = te_pa_home
 	if = {
 		limit = { te_pa_di_agency_on = yes }
-		te_pa_di_prune = { P = 1 TO = 1 }
-		te_pa_di_prune = { P = 2 TO = 2 }
-		te_pa_di_prune = { P = 3 TO = 3 }
+		te_pa_di_prune = { P = 1 }
+		te_pa_di_prune = { P = 2 }
+		te_pa_di_prune = { P = 3 }
+		te_pa_di_refresh = yes
 	}
 	else = {
-		te_pa_di_prune = { P = 1 TO = 1 }
-		te_pa_di_prune = { P = 2 TO = 1 }
-		te_pa_di_prune = { P = 3 TO = 1 }
+		te_pa_di_close_all = yes
 	}
-	te_pa_di_refresh = yes
 }
 
-# Country scope, the system's quarter: an AI government keeps one free investigation on the most dangerous actor it
-# has: an Armed organization, then a criminal network at Organized or above, then an Underground organization. It
-# calls off its investigations once none watches an actor of these kinds, and never raises priority (the slots are its
-# operations').
+# Country scope, the system's quarter: an AI government with the Covert Warfare entry and a free covert operation slot
+# keeps one investigation, at priority 1, on the most dangerous actor it has: an Armed organization, then a criminal
+# network at Organized or above, then an Underground organization. It calls off its investigations once none watches
+# an actor of these kinds, and never raises priority (the other slots are its operations').
 te_pa_di_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
@@ -180,7 +178,11 @@ te_pa_di_ai_quarter = {
 			te_pa_di_close_all = yes
 		}
 		if = {
-			limit = { te_pa_di_running = no }
+			limit = {
+				te_pa_di_running = no
+				te_pa_di_agency_on = yes
+				covert_operations_available_slots >= 1
+			}
 			clear_saved_scope = te_pa_di_new
 			if = {
 				limit = {

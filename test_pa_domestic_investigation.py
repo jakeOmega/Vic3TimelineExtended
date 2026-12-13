@@ -1,13 +1,14 @@
 """Private Actors: the Domestic Investigation (the cross-system scoping doc's covert step, Covert actions proposal 1;
-Jake, 2026-12-11: no covert-entry gate, slots used = priority - 1; Jake, 2026-12-13: more than one at a time;
-docs/systems/mod_systems/private_actors.md § The Domestic Investigation).
+Jake, 2026-12-13: more than one at a time, every investigation fills its priority's slots (no free priority 1, so
+the covert entry is needed), and the spread's divisor is 1 + 0 x the others, its plumbing kept; docs/systems/mod_systems/private_actors.md § The Domestic Investigation).
 
 Pinned here:
 
-- the slot rule: covert_operation_slots_used reads te_pa_di_slots_used, each investigation's priority - 1 (the
-  priority-2 list's count plus twice the priority-3 list's) and 0 with the rule off;
+- the slot rule: covert_operation_slots_used reads te_pa_di_slots_used, each investigation's priority (the lists'
+  counts times 1, 2 and 3) and 0 with the rule off; Investigate needs the entry and a free slot, and the month calls
+  every investigation off without the entry;
 - several at once: three lists a country, one a priority; opening one leaves the others; an old save's single
-  investigation is moved into its list; the spread divides each figure by 1 + 0.25 for each other one;
+  investigation is moved into its list; the spread's plumbing stays, at 0;
 - each actor kind's exposure reads its country's figure (firm hook, organization value, network Exposure and its hover);
 - the month and the quarter call the investigation's two pulses;
 - the page box on the three actor pages and the Covert tab's lines and picker, with every loc key they name;
@@ -49,11 +50,20 @@ class SlotTest(unittest.TestCase):
         used = body("common/script_values/covert_warfare_script_values.txt", "covert_operation_slots_used")
         self.assertIn("add = te_pa_di_slots_used", used)
 
-    def test_priority_less_one_and_none_with_the_rule_off(self):
+    def test_priority_and_none_with_the_rule_off(self):
         slots = body(VALUES, "te_pa_di_slots_used")
         self.assertEqual(slots.count("te_pa_on = yes"), 1)
-        self.assertIn("add = te_pa_di_n2", slots)
-        self.assertRegex(slots, r"value = te_pa_di_n3\s*multiply = 2")
+        self.assertIn("add = te_pa_di_n1", slots)
+        self.assertRegex(slots, r"value = te_pa_di_n2\s*multiply = 2")
+        self.assertRegex(slots, r"value = te_pa_di_n3\s*multiply = 3")
+
+    def test_open_needs_the_entry_and_a_slot(self):
+        gate = body("common/scripted_triggers/te_pa_di_triggers.txt", "te_pa_di_can_open_row")
+        for cond in ("te_pa_di_agency_on = yes", "covert_operations_available_slots >= 1"):
+            self.assertIn(cond, gate)
+        ai = body("common/scripted_effects/te_pa_di_effects.txt", "te_pa_di_ai_quarter")
+        for cond in ("te_pa_di_agency_on = yes", "covert_operations_available_slots >= 1"):
+            self.assertIn(cond, ai)
 
     def test_step_up_holds_the_operations_gates(self):
         up = body("common/scripted_triggers/te_pa_di_triggers.txt", "te_pa_di_can_up")
@@ -61,12 +71,12 @@ class SlotTest(unittest.TestCase):
                      "covert_tradecraft_unlocks_priority_3 = yes"):
             self.assertIn(gate, up)
 
-    def test_month_drops_to_one_without_the_agency(self):
+    def test_month_calls_all_off_without_the_agency(self):
         month = body("common/scripted_effects/te_pa_di_effects.txt", "te_pa_di_month")
         self.assertIn("te_pa_di_agency_on = yes", month)
-        for p in (2, 3):
-            self.assertIn(f"te_pa_di_prune = {{ P = {p} TO = 1 }}", month)
-            self.assertIn(f"te_pa_di_prune = {{ P = {p} TO = {p} }}", month)
+        self.assertIn("te_pa_di_close_all = yes", month.split("else = {", 1)[1])
+        for p in (1, 2, 3):
+            self.assertIn(f"te_pa_di_prune = {{ P = {p} }}", month)
 
 
 class SeveralTest(unittest.TestCase):
@@ -102,6 +112,16 @@ class SeveralTest(unittest.TestCase):
         self.assertIn("value = te_pa_di_n", div)
         self.assertIn("multiply = te_pa_di_spread", div)
         self.assertIn("multiply = te_pa_di_spread_factor", body(VALUES, "te_pa_di_core_value"))
+
+    def test_spread_is_off_and_its_warning_with_it(self):
+        self.assertEqual(constant("te_pa_di_spread"), 0)
+        sgui = read("common/scripted_guis/te_pa_di_sguis.txt")
+        self.assertRegex(sgui, r"te_pa_di_spread > 0\s*\}\s*custom_tooltip = te_pa_di_spread_tt")
+        keys = loc()
+        for key in ("te_pa_di_page_on_tt", "je_iw_te_pa_di_line_tt", "te_pa_di_stop_does_tt", "te_pa_di_open_does_tt"):
+            self.assertNotIn("spread", keys[key], key)
+            self.assertNotIn("is free", keys[key], key)
+            self.assertNotIn("costs nothing", keys[key], key)
 
 
 class ExposureTest(unittest.TestCase):
@@ -173,12 +193,10 @@ class FigureTest(unittest.TestCase):
         self.assertEqual(self.figure(500, 4, 3), 42)
         self.assertLessEqual(self.figure(500, 4, 3), 50)
 
-    def test_spread_is_a_soft_cap(self):
-        # each one adds less as more run, but the total still grows
-        totals = [n * self.figure(500, 4, 3, n) for n in range(1, 7)]
-        self.assertEqual(self.figure(500, 4, 3, 2), 34)
-        self.assertEqual(self.figure(500, 4, 3, 5), 21)
-        self.assertEqual(totals, sorted(totals))
+    def test_no_spread_for_now(self):
+        # 1 + 0 x the others: each figure is a lone one's however many run
+        for n in range(1, 7):
+            self.assertEqual(self.figure(500, 4, 3, n), 42)
 
 
 if __name__ == "__main__":

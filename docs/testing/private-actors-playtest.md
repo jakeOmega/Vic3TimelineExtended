@@ -6564,11 +6564,12 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1232. **Exposure.** On an organization under investigation, the Chance of Exposure hover's total rises by the page's
       figure (within the cap); on a criminal network, the Exposure hover shows an "Our Domestic Investigation" line
       after its next yearly turn.
-1233. **Slots.** With the Covert Warfare entry running and a free slot, Raise Priority: the Covert tab's Operation Slots
-      count rises by one and the investigation's row there shows priority 2. Without a free slot the button is grayed
-      and says why; the step to 3 needs an Established agency. Lower Priority frees the slot at once.
-1234. **No agency.** Before the Covert Warfare entry opens, Investigate works at priority 1 and Raise Priority is grayed
-      ("Our Covert Warfare journal entry is running").
+1233. **Slots.** With the Covert Warfare entry running, Investigate fills one Operation Slot; Raise Priority fills one
+      more and the investigation's row there shows priority 2. Without a free slot either button is grayed and says
+      why; the step to 3 needs an Established agency. Lower Priority frees the slot at once. (2026-12-13: priority 1
+      is no longer free.)
+1234. **No agency.** Before the Covert Warfare entry opens, Investigate is grayed ("Our Covert Warfare journal entry is
+      running"). If the entry ends with investigations running, the next month calls them all off.
 1235. **AI.** In an observer run, an AI country with an Armed or Underground organization, or an Organized criminal
       network, shows an investigation on it (the country's `te_pa_di_p1` list) within a quarter.
 
@@ -6881,14 +6882,14 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 ### Several Domestic Investigations at once (items 1338 to 1342; 2026-12-13)
 
 1338. **Two at once.** Investigate a firm, then an organization: both pages read "Under our Domestic Investigation at
-      priority 1", and each hover's spread factor reads 0.80. Investigate's hover, before the second, said each would
-      add 80% of a lone one's figure.
+      priority 1", each fills one Operation Slot, and each figure is what it would be alone (the spread's divisor is
+      1 for now). Investigate's hover gives no spread warning.
 1339. **The Covert tab.** The Operations section lists both under "Domestic Investigations: 2 running", each with its
-      figure (the page's hover on it), its priority steps and Call Off. Raise one to 2: Operation Slots fills one, the
-      heading's slot count reads 1.
+      figure (the page's hover on it), its priority steps and Call Off. Raise one to 2: Operation Slots fills one more, the
+      heading's slot count reads 3.
 1340. **The picker.** Add an Investigation lists every firm, organization and criminal network of yours not under
       investigation (no bare movement, no regional bloc); Investigate on one adds it, and it leaves the list.
-1341. **Call Off.** Calling one off from either place frees its slots, and the other's figure rises within the click.
+1341. **Call Off.** Calling one off from either place frees its slots within the click; the other's figure is unchanged.
 1342. **Old save.** Load a save made before this build with an investigation running: after the first month it shows
       in the Covert tab at its old priority.
 

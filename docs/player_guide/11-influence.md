@@ -327,8 +327,8 @@ more of each type with Mainframe Computers, with Cyber Warfare and with a
 [Veteran](#tradecraft) agency.
 
 Under the Private Actors rule, Domestic Investigations of your own firms,
-organizations or criminal networks also fill slots: none at priority 1, one for
-each level above it. They show under your operations, where you can raise or
+organizations or criminal networks also fill slots, one for each level of
+their priority, as an operation does. They show under your operations, where you can raise or
 lower each one's priority, call it off, or start one on any of your actors with
 Add an Investigation (see [Domestic
 investigation](03-economy.md#domestic-investigation)).

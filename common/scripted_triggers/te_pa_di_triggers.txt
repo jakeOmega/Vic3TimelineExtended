@@ -113,17 +113,27 @@ te_pa_di_row_kind_ok = {
 }
 
 # Country scope (a scripted GUI's, scope:te_pa_row the row): the button that puts the row's actor under investigation.
-# Each condition its own custom_tooltip, so a grayed button says which fails.
+# It starts at priority 1 and fills a covert operation slot, so it needs the Covert Warfare entry and a free slot, as
+# launching an operation does (Jake, 2026-12-13). Each condition its own custom_tooltip, so a grayed button says which
+# fails.
 te_pa_di_can_open_row = {
 	custom_tooltip = {
 		text = te_pa_di_ours_tt
 		te_pa_di_row_kind_ok = yes
 	}
+	custom_tooltip = {
+		text = te_pa_di_agency_tt
+		te_pa_di_agency_on = yes
+	}
+	custom_tooltip = {
+		text = iw_has_available_slot_tt
+		covert_operations_available_slots >= 1
+	}
 }
 
-# Country scope, scope:te_pa_row the row of an actor under investigation. Its priority can go up: below the top, a free
-# covert operation slot (which needs the Covert Warfare entry), and the step to 3 an Established agency, as a covert
-# operation's (covert_possible_priority_up).
+# Country scope, scope:te_pa_row the row of an actor under investigation. Its priority can go up: below the top, the
+# Covert Warfare entry, a free covert operation slot, and the step to 3 an Established agency, as a covert operation's
+# (covert_possible_priority_up).
 te_pa_di_can_up = {
 	te_pa_di_row_is_target = yes
 	custom_tooltip = {

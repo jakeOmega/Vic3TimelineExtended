@@ -3,10 +3,11 @@
 # Investigation). Standing investigations, any number a country, each on one of its own firms, organizations or
 # criminal networks: each adds its figure to that actor's chance of exposure for as long as it runs. A country keeps
 # them in three lists, one a priority (te_pa_di_p1 to te_pa_di_p3), so an actor's priority is the list it sits in and no
-# actor variable is written. Priority 1 is free and needs no covert agency; each level above it fills one covert
-# operation slot (covert_operation_slots_used), which needs the Covert Warfare entry. Running several spreads the
-# service thin: each one's figure is divided by 1 + te_pa_di_spread for each other one (Jake, 2026-12-13: investigate
-# more than one actor at a time; a soft cap, not a ban). The figure at each priority is staged on the country
+# actor variable is written. Each fills one covert operation slot for each level of its priority, as an operation
+# does (covert_operation_slots_used), so every investigation needs the Covert Warfare entry and a free slot (Jake,
+# 2026-12-13: no free priority 1). Running several could spread the service thin, each one's figure divided by
+# 1 + te_pa_di_spread for each other one, but te_pa_di_spread is 0 for now (Jake, 2026-12-13: keep the plumbing, drop
+# the divisor; the slots are the cap). The figure at each priority is staged on the country
 # (te_pa_di_pw1 to te_pa_di_pw3) by te_pa_di_refresh, its one writer, at the month and on each click, and the actors'
 # exposure values read it there.
 
@@ -24,9 +25,12 @@ te_pa_di_ic_max = 1.5
 te_pa_di_tc_per_tier = 0.1
 # The highest priority.
 te_pa_di_pri_max = 3
-# Spreading the service: each investigation beyond the first divides every one's figure by a further quarter of 1
-# (x1 alone, x0.8 with two, x0.67 with three, x0.5 with five), so five together add up to two and a half of one.
-te_pa_di_spread = 0.25
+# Spreading the service: each investigation beyond the first would divide every one's figure by a further
+# te_pa_di_spread of 1 (at 0.25: x0.8 with two, x0.5 with five). 0 for now, so the divisor is 1 + 0 x the others and
+# the slots alone limit how many run (Jake, 2026-12-13). Raising it again also needs its words back in the loc: the
+# spread clauses of te_pa_di_page_on_tt, je_iw_te_pa_di_line_tt and te_pa_di_stop_does_tt as PR #2604 first had them
+# (te_pa_di_spread_tt, the Investigate button's warning, shows by itself once this is above 0).
+te_pa_di_spread = 0
 
 # Country scope. How many investigations run at each priority, and in all.
 te_pa_di_n1 = {
@@ -138,16 +142,21 @@ te_pa_di_v_pw1 = { value = 0 if = { limit = { has_variable = te_pa_di_pw1 } valu
 te_pa_di_v_pw2 = { value = 0 if = { limit = { has_variable = te_pa_di_pw2 } value = var:te_pa_di_pw2 } }
 te_pa_di_v_pw3 = { value = 0 if = { limit = { has_variable = te_pa_di_pw3 } value = var:te_pa_di_pw3 } }
 
-# Country scope. The covert operation slots they fill: each one's priority less 1 (Jake, 2026-12-11: priority 1 is
-# free), and none while the system is off. Read by covert_operation_slots_used.
+# Country scope. The covert operation slots they fill: one for each level of each one's priority, as an operation
+# (Jake, 2026-12-13: priority 1 is no longer free), and none while the system is off. Read by
+# covert_operation_slots_used.
 te_pa_di_slots_used = {
 	value = 0
 	if = {
 		limit = { te_pa_on = yes }
-		add = te_pa_di_n2
+		add = te_pa_di_n1
+		add = {
+			value = te_pa_di_n2
+			multiply = 2
+		}
 		add = {
 			value = te_pa_di_n3
-			multiply = 2
+			multiply = 3
 		}
 	}
 }

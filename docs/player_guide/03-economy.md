@@ -1236,16 +1236,14 @@ actor of yours not yet under one. While one runs, that actor's chance of
 exposure is higher (for a criminal network, its Exposure): 10 points at
 priority 1, times 1.65 at priority 2 and 2 at priority 3, scaled by your
 Intelligence Capacity (half to one and a half times) and by your agency's
-Tradecraft (a tenth more for each tier). Running several spreads your service
-thinner: each one beyond the first divides every investigation's figure by a
-further quarter (each adds 80% of a lone one's figure with two running, half
-with five), so more investigations still find more in all, but each finds
-less. An investigation adds to an Inquiry's, lasts until you call it off and
-costs nothing at priority 1, even before you have a covert agency. Each level
-above 1 fills one of your covert operation slots and needs the Covert Warfare
-journal entry, where every investigation shows under your operations. An AI
-government keeps one investigation on its most dangerous armed or underground
-organization, or on an organized criminal network.
+Tradecraft (a tenth more for each tier). An investigation adds to an
+Inquiry's and lasts until you call it off. It needs the Covert Warfare journal
+entry, where every investigation shows under your operations, and like an
+operation it fills one of your covert operation slots for each level of its
+priority, so your slots limit how many you can run. If the journal entry ends,
+every investigation is called off. An AI government with a free slot keeps one
+investigation on its most dangerous armed or underground organization, or on
+an organized criminal network.
 
 Antitrust Enforcement and Laissez-Faire forbid monopolies: while either is in
 force no firm petitions for a charter and you can't grant one. When one comes
