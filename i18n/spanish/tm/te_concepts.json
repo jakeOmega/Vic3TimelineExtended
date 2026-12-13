@@ -14360,8 +14360,8 @@
   "es": "Una [Concept('concept_un_mission_peacekeeping', 'misión de mantenimiento de la paz de la ONU')] está desplegada en este estado. Su intensidad depende de la imposición de la ONU, de su presupuesto y de sus países contribuyentes."
  },
  "un_mission_service_cost_desc": {
-  "en": "The cost of the contingents this country has sent to [Concept('concept_un_mission', 'UN missions')] of its own accord: a quarter of a percent of its GDP a year for each mission it pays to serve in.",
-  "es": "El coste de los contingentes que este país ha enviado por iniciativa propia a [Concept('concept_un_mission', 'misiones de la ONU')]: un cuarto del uno por ciento de su PIB al año por cada misión en la que paga por participar."
+  "en": "The cost of the [Concept('concept_un_contingent', 'contingents')] this country has sent to [Concept('concept_un_mission', 'UN missions')] of its own accord. Each mission it pays to serve in costs 0.25% of its GDP a year.",
+  "es": "El coste de los [Concept('concept_un_contingent', 'contingentes')] que este país ha enviado por iniciativa propia a [Concept('concept_un_mission', 'misiones de la ONU')]. Cada misión en la que paga por participar cuesta el 0,25% de su PIB al año."
  },
  "un_mission_stabilisation_state_modifier_desc": {
   "en": "A [Concept('concept_un_mission_stabilisation', 'UN stabilization mission')] is working in this state to end the collapse. Its strength follows the UN's enforcement, its budget and its contributors.",
@@ -14400,8 +14400,8 @@
   "es": "Según el Tratado de no proliferación que aplica el OIEA, este país no puede poseer armas nucleares: cualquier programa nuclear y arsenal que tenga se borran cada semana."
  },
  "un_nuclear_ban_modifier_desc": {
-  "en": "This country is party to the Treaty on the Prohibition of Nuclear Weapons, which earns it [concept_prestige]. If it held warheads when it ratified, it is held to that number, a fifth less every five years and none after 25 years; if it held none, it may build none. The prestige is scaled by UN enforcement; the ceiling is not.",
-  "es": "Este país es parte del Tratado sobre la Prohibición de las Armas Nucleares, lo que le reporta [concept_prestige|l]. Si tenía ojivas al ratificarlo, queda limitado a esa cifra, con una quinta parte menos cada cinco años y ninguna pasados 25 años; si no tenía ninguna, no puede construir ninguna. El prestigio escala con la imposición de la ONU; el límite, no."
+  "en": "This country is party to the Treaty on the Prohibition of Nuclear Weapons, which earns it [concept_prestige]. If the country held warheads when it ratified, it is held to that number. The ceiling falls by 20% of that number every five years and reaches none after 25 years. If the country held none, it may build none. The prestige is scaled by UN enforcement. The ceiling is not.",
+  "es": "Este país es parte del Tratado sobre la Prohibición de las Armas Nucleares, lo que le reporta [concept_prestige|l]. Si el país tenía ojivas al ratificarlo, queda limitado a esa cifra. El límite baja un 20% de esa cifra cada cinco años y llega a cero pasados 25 años. Si el país no tenía ninguna, no puede construir ninguna. El prestigio escala con la imposición de la ONU. El límite, no."
  },
  "un_nuclear_ban_refusal_modifier_desc": {
   "en": "This country refused to table a treaty banning nuclear weapons while others keep theirs.",

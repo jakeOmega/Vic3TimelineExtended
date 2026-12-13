@@ -127,6 +127,10 @@
   "en": "Regional Commissioner",
   "es": "Comisario regional"
  },
+ "decree_te_rb_commissioner_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_com_effects$",
+  "es": "Una directiva sobre el bloque regional que este estado acoge, emitida desde la página del bloque en la ventana de Agentes privados. $te_rb_dir_com_effects$"
+ },
  "decree_te_rb_development": {
   "en": "Development Priority",
   "es": "Prioridad de desarrollo"
