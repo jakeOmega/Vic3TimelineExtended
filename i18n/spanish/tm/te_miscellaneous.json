@@ -38193,11 +38193,11 @@
  },
  "te_jmap_tt_rb": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!.",
-  "es": "#b [THIS.GetState.GetName]#!\\nPertenece a #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, el bloque regional con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!."
+  "es": "#b [THIS.GetState.GetName]#!\\nPertenece al bloque regional #v [THIS.GetState.GetCustom('te_rb_st_nm_body')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_desc')]#!, con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!."
  },
  "te_jmap_tt_rb_anchor": {
   "en": "#b [THIS.GetState.GetName]#!\\nThe seat of the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc's largest state.",
-  "es": "#b [THIS.GetState.GetName]#!\\nSede de #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, el mayor estado del bloque regional."
+  "es": "#b [THIS.GetState.GetName]#!\\nSede del bloque regional #v [THIS.GetState.GetCustom('te_rb_st_nm_body')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_desc')]#! y su mayor estado."
  },
  "te_jmap_tt_rb_none": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn no regional bloc.",
@@ -38205,11 +38205,11 @@
  },
  "te_jmap_tt_rb_swing": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. A swing state: another bloc draws it almost as much, by #v [THIS.GetState.MakeScope.Var('te_rb_margin').GetValue|1]#! less. It could leave at the next yearly count.",
-  "es": "#b [THIS.GetState.GetName]#!\\nPertenece a #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, el bloque regional con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Un estado bisagra: otro bloque lo atrae casi tanto, con #v [THIS.GetState.MakeScope.Var('te_rb_margin').GetValue|1]#! menos. Podría irse en el próximo recuento anual."
+  "es": "#b [THIS.GetState.GetName]#!\\nPertenece al bloque regional #v [THIS.GetState.GetCustom('te_rb_st_nm_body')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_desc')]#!, con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Un estado bisagra: otro bloque lo atrae casi tanto, con #v [THIS.GetState.MakeScope.Var('te_rb_margin').GetValue|1]#! menos. Podría irse en el próximo recuento anual."
  },
  "te_jmap_tt_rb_uninc": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. As an unincorporated state, it counts for half its weight and never anchors a bloc.",
-  "es": "#b [THIS.GetState.GetName]#!\\nPertenece a #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, el bloque regional con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Al ser un estado no incorporado, cuenta por la mitad de su peso y nunca ancla un bloque."
+  "es": "#b [THIS.GetState.GetName]#!\\nPertenece al bloque regional #v [THIS.GetState.GetCustom('te_rb_st_nm_body')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_desc')]#!, con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Al ser un estado no incorporado, cuenta por la mitad de su peso y nunca ancla un bloque."
  },
  "te_jmap_tt_rbs_fc": {
   "en": "A fiscal compact with the capital",
@@ -38217,11 +38217,11 @@
  },
  "te_jmap_tt_rbs_head": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:",
-  "es": "#b [THIS.GetState.GetName]#!\\nPertenece a #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, el bloque regional con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:"
+  "es": "#b [THIS.GetState.GetName]#!\\nPertenece al bloque regional #v [THIS.GetState.GetCustom('te_rb_st_nm_body')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_desc')]#!, con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:"
  },
  "te_jmap_tt_rbs_member": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!, which has won nothing and defies no one.",
-  "es": "#b [THIS.GetState.GetName]#!\\nPertenece a #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, el bloque regional con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!, que no ha ganado nada y no desafía a nadie."
+  "es": "#b [THIS.GetState.GetName]#!\\nPertenece al bloque regional #v [THIS.GetState.GetCustom('te_rb_st_nm_body')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_desc')]#!, con sede en #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!, que no ha ganado nada y no desafía a nadie."
  },
  "te_jmap_tt_rbs_mr": {
   "en": "Non-Compliance: its states collect less tax",
@@ -41549,7 +41549,7 @@
  },
  "te_pa_ca_name_2": {
   "en": "The [ScriptContainer.GetCustom('te_rb_nm_desc')][ScriptContainer.GetCustom('te_rb_nm_unit')] [ScriptContainer.GetCustom('te_rb_nm_body')]",
-  "es": "[ScriptContainer.GetCustom('te_rb_nm_desc')][ScriptContainer.GetCustom('te_rb_nm_unit')] [ScriptContainer.GetCustom('te_rb_nm_body')]"
+  "es": "[ScriptContainer.GetCustom('te_rb_nm_body')][ScriptContainer.GetCustom('te_rb_nm_unit')][ScriptContainer.GetCustom('te_rb_nm_desc')]"
  },
  "te_pa_ca_name_2_actor": {
   "en": "The [ScriptContainer.MakeScope.Var('te_rb_anchor').GetState.GetName] Bloc",
@@ -56237,107 +56237,143 @@
  },
  "te_rb_nm_d_1": {
   "en": "Agrarian",
-  "es": "Agrario"
+  "es": " agrícolas"
  },
  "te_rb_nm_d_11": {
   "en": "Northern",
-  "es": "Norteño"
+  "es": " del norte"
  },
  "te_rb_nm_d_12": {
   "en": "Northeastern",
-  "es": "Nororiental"
+  "es": " del noreste"
  },
  "te_rb_nm_d_13": {
   "en": "Eastern",
-  "es": "Oriental"
+  "es": " del este"
  },
  "te_rb_nm_d_14": {
   "en": "Southeastern",
-  "es": "Suroriental"
+  "es": " del sureste"
  },
  "te_rb_nm_d_15": {
   "en": "Southern",
-  "es": "Austral"
+  "es": " del sur"
  },
  "te_rb_nm_d_16": {
   "en": "Southwestern",
-  "es": "Suroccidental"
+  "es": " del suroeste"
  },
  "te_rb_nm_d_17": {
   "en": "Western",
-  "es": "Occidental"
+  "es": " del oeste"
  },
  "te_rb_nm_d_18": {
   "en": "Northwestern",
-  "es": "Noroccidental"
+  "es": " del noroeste"
  },
  "te_rb_nm_d_19": {
   "en": "Central",
-  "es": "Central"
+  "es": " centrales"
  },
  "te_rb_nm_d_2": {
   "en": "Industrial",
-  "es": "Industrial"
+  "es": " industriales"
  },
  "te_rb_nm_d_3": {
   "en": "Urban",
-  "es": "Urbano"
+  "es": " de mayoría urbana"
  },
  "te_rb_nm_d_4": {
   "en": "Slaveholding",
-  "es": "Esclavista"
+  "es": " esclavistas"
  },
  "te_rb_nm_d_7": {
   "en": "Rural",
-  "es": "Rural"
+  "es": " rurales"
  },
  "te_rb_nm_d_8": {
   "en": "Free",
-  "es": "Libres"
+  "es": " libres"
+ },
+ "te_rb_nm_d_faith_actor": {
+  "en": "[ScriptContainer.MakeScope.Var('te_rb_nm_s').GetReligion.GetNameNoFormatting]",
+  "es": " [ScriptContainer.MakeScope.Var('te_rb_nm_s').GetReligion.GetNameNoFormatting]"
+ },
+ "te_rb_nm_d_faith_line": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetReligion.GetNameNoFormatting]",
+  "es": " [ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetReligion.GetNameNoFormatting]"
+ },
+ "te_rb_nm_d_faith_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetReligion.GetNameNoFormatting]",
+  "es": " [ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetReligion.GetNameNoFormatting]"
+ },
+ "te_rb_nm_d_people_actor": {
+  "en": "[ScriptContainer.MakeScope.Var('te_rb_nm_s').GetCulture.GetNameNoFormatting]",
+  "es": " [ScriptContainer.MakeScope.Var('te_rb_nm_s').GetCulture.GetNameNoFormatting]"
+ },
+ "te_rb_nm_d_people_line": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetCulture.GetNameNoFormatting]",
+  "es": " [ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetCulture.GetNameNoFormatting]"
+ },
+ "te_rb_nm_d_people_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetCulture.GetNameNoFormatting]",
+  "es": " [ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetCulture.GetNameNoFormatting]"
+ },
+ "te_rb_nm_d_seat_actor": {
+  "en": "[ScriptContainer.MakeScope.Var('te_rb_anchor').GetState.GetName]",
+  "es": " de [ScriptContainer.MakeScope.Var('te_rb_anchor').GetState.GetName]"
+ },
+ "te_rb_nm_d_seat_line": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_anchor').GetState.GetName]",
+  "es": " de [ScriptContainer.MakeScope.Var('te_pa_l_rb_anchor').GetState.GetName]"
+ },
+ "te_rb_nm_d_seat_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_anchor').GetState.GetName]",
+  "es": " de [ScriptContainer.MakeScope.Var('te_pa_r_rb_anchor').GetState.GetName]"
  },
  "te_rb_nm_u_1": {
   "en": " State",
-  "es": " Estado"
+  "es": " de estados"
  },
  "te_rb_nm_u_10": {
   "en": " Vilayet",
-  "es": " Vilayato"
+  "es": " de vilayatos"
  },
  "te_rb_nm_u_11": {
   "en": " Domain",
-  "es": " Dominio"
+  "es": " de dominios"
  },
  "te_rb_nm_u_2": {
   "en": " Province",
-  "es": " Provincia"
+  "es": " de provincias"
  },
  "te_rb_nm_u_3": {
   "en": " Department",
-  "es": " Departamento"
+  "es": " de departamentos"
  },
  "te_rb_nm_u_4": {
   "en": " Canton",
-  "es": " Cantón"
+  "es": " de cantones"
  },
  "te_rb_nm_u_5": {
   "en": " Prefecture",
-  "es": " Prefectura"
+  "es": " de prefecturas"
  },
  "te_rb_nm_u_6": {
   "en": " Governorate",
-  "es": " Gobernación"
+  "es": " de gobernaciones"
  },
  "te_rb_nm_u_7": {
   "en": " County",
-  "es": " Condado"
+  "es": " de condados"
  },
  "te_rb_nm_u_8": {
   "en": " Region",
-  "es": " Región"
+  "es": " de regiones"
  },
  "te_rb_nm_u_9": {
   "en": " Crown Land",
-  "es": " Tierra de la Corona"
+  "es": " de tierras de la Corona"
  },
  "te_rb_posture_favored_does_tt": {
   "en": "The bloc is favored: its Connections grow faster, and it counts as cooperating.",
@@ -56650,6 +56686,18 @@
  "te_rb_pvg_row_priv": {
   "en": "Privileges",
   "es": "Privilegios"
+ },
+ "te_rb_st_nm_d_faith": {
+  "en": "[THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting]",
+  "es": " [THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting]"
+ },
+ "te_rb_st_nm_d_people": {
+  "en": "[THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting]",
+  "es": " [THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting]"
+ },
+ "te_rb_st_nm_d_seat": {
+  "en": "[THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]",
+  "es": " de [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]"
  },
  "te_rb_state_guard": {
   "en": "Regional State Guard",

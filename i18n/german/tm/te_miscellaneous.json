@@ -3941,7 +3941,7 @@
  },
  "TE_STATE_CLIMATE_ROW_WORKS": {
   "en": "Building",
-  "de": "Gebäude"
+  "de": "Bauwesen"
  },
  "TE_STATE_CLIMATE_TT": {
   "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.",
@@ -30717,7 +30717,7 @@
  },
  "te_crim_purge_btn_tt": {
   "en": "#b Anti-Corruption Purge#!\\nIts Bought Officials, if it has any, would lose #v [ScriptContainer.GetVariableValue('te_pa_r_crim_purge_pct')|0]%#!.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
-  "de": "#b Säuberung gegen Korruption#!\\nSeine Bestochenen Beamten, falls es welche hat, würden #v [ScriptContainer.GetVariableValue('te_pa_r_crim_purge_pct')|0]%#! verlieren.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+  "de": "#b Antikorruptionssäuberung#!\\nSeine Bestochenen Beamten, falls es welche hat, würden #v [ScriptContainer.GetVariableValue('te_pa_r_crim_purge_pct')|0]%#! verlieren.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_crim_purge_does_tt": {
   "en": "We purge the administration. Once its Bought Officials are known, they lose #v 60%#! of their strength (#v 75%#! under a secret police or a commission). Before that they lose only #v 30%#!, but the purge brings them #v [GetPlayer.MakeScope.ScriptValue('te_crim_purge_found')|0]#! closer to light. Each governing interest group's approval falls for a year.",
@@ -38441,11 +38441,11 @@
  },
  "te_jmap_tt_rb": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!.",
-  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!."
+  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!."
  },
  "te_jmap_tt_rb_anchor": {
   "en": "#b [THIS.GetState.GetName]#!\\nThe seat of the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc's largest state.",
-  "de": "#b [THIS.GetState.GetName]#!\\nDer Sitz des Regionalblocks #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, der größte Staat des Blocks."
+  "de": "#b [THIS.GetState.GetName]#!\\nDer Sitz des Regionalblocks #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, der größte Staat des Blocks."
  },
  "te_jmap_tt_rb_none": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn no regional bloc.",
@@ -38453,23 +38453,23 @@
  },
  "te_jmap_tt_rb_swing": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. A swing state: another bloc draws it almost as much, by #v [THIS.GetState.MakeScope.Var('te_rb_margin').GetValue|1]#! less. It could leave at the next yearly count.",
-  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Ein Wackelstaat: Ein anderer Block zieht ihn fast ebenso stark an, nur um #v [THIS.GetState.MakeScope.Var('te_rb_margin').GetValue|1]#! weniger. Er könnte bei der nächsten Jahreszählung austreten."
+  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Ein Wechselstaat: Ein anderer Block zieht ihn fast ebenso stark an, nur um #v [THIS.GetState.MakeScope.Var('te_rb_margin').GetValue|1]#! weniger. Er könnte bei der nächsten Jahreszählung austreten."
  },
  "te_jmap_tt_rb_uninc": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. As an unincorporated state, it counts for half its weight and never anchors a bloc.",
-  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Als nicht inkorporierter Staat zählt er nur mit halbem Gewicht und ist nie der Ankerstaat eines Blocks."
+  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Als nicht inkorporierter Staat zählt er nur mit halbem Gewicht und ist nie der Ankerstaat eines Blocks."
  },
  "te_jmap_tt_rbs_fc": {
   "en": "A fiscal compact with the capital",
-  "de": "Ein Finanzpakt mit der Hauptstadt"
+  "de": "Ein Fiskalpakt mit der Hauptstadt"
  },
  "te_jmap_tt_rbs_head": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:",
-  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:"
+  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:"
  },
  "te_jmap_tt_rbs_member": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!, which has won nothing and defies no one.",
-  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Dieser Block hat nichts erreicht und widersetzt sich niemandem."
+  "de": "#b [THIS.GetState.GetName]#!\\nGehört zum Regionalblock #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')][THIS.GetState.GetCustom('te_rb_st_nm_body')]#! mit Sitz in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!. Dieser Block hat nichts erreicht und widersetzt sich niemandem."
  },
  "te_jmap_tt_rbs_mr": {
   "en": "Non-Compliance: its states collect less tax",
@@ -39877,7 +39877,7 @@
  },
  "te_np_div_out_row": {
   "en": "Outlying States: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Tax Capacity up to [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]",
-  "de": "Außenseiterstaaten: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Steuerkapazität bis zu [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
+  "de": "Ausreißerstaaten: #v [Country.MakeScope.ScriptValue('te_np_div_outliers')|0]#!, Steuerkapazität bis zu [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1]"
  },
  "te_np_div_out_tt": {
   "en": "Each incorporated state that scores over [Country.MakeScope.ScriptValue('te_np_div_out_line')|0] on its own carries Outlier Region. The modifier scales with how far the score is past [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], measured against [Country.MakeScope.ScriptValue('te_np_div_out_line')|0], times the share its state-power law takes and what relief leaves. At a score of 100 under Unitary State, it gives tax capacity −20% and bureaucracy cost +20%, and more past that score. The most divergent state collects [Country.MakeScope.ScriptValue('te_np_div_out_tax')|=%1] tax and costs [Country.MakeScope.ScriptValue('te_np_div_out_cost')|=-%1] more bureaucracy to run.",
@@ -40409,7 +40409,7 @@
  },
  "te_pa_aw_bd_favor_tt": {
   "en": "#b [concept_te_pa_favor]#!\\nBoldness falls by 10% of the Favor we hold with the firm, at most #v -10#!. A firm we have done business with is calmer.",
-  "de": "#b [concept_te_pa_favor]#!\\nDie Kühnheit sinkt um 10% der Gunst, die wir bei der Firma haben, höchstens um #v -10#!. Ein Unternehmen, mit dem wir Geschäfte gemacht haben, ist ruhiger."
+  "de": "#b [concept_te_pa_favor]#!\\nDer Wagemut sinkt um 10% der Gunst, die wir bei der Firma haben, höchstens um #v -10#!. Ein Unternehmen, mit dem wir Geschäfte gemacht haben, ist ruhiger."
  },
  "te_pa_aw_bd_funds_tt": {
   "en": "#b Funds#!\\nUp with its Funds against the country's treasury.",
@@ -41653,7 +41653,7 @@
  },
  "te_pa_ca_crim_h_cbo_tt": {
   "en": "#b Ceiling#!\\nBase: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_base')|=+0]#!\\nThe Policing law: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_law')|=+0]#!\\nThe courts and internal security: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_enf')|=+0]#!\\nOur grants (a Machine Deal, a Commission): #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_pv')|=+0]#!\\nRegional blocs with Local Police Control: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_bloc')|=+0]#!\\n\\nBought Officials cut bureaucracy by up to 5% (Unexplained Leakage).",
-  "de": "#b Obergrenze#!\\nBasis: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_base')|=+0]#!\\nDas Polizeigesetz: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_law')|=+0]#!\\nDie Gerichte und die innere Sicherheit: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_enf')|=+0]#!\\nUnsere Gewährungen (ein Machtpakt, eine Kommission): #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_pv')|=+0]#!\\nRegionalblöcke mit Kommunaler Polizeihoheit: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_bloc')|=+0]#!\\n\\nBestochene Beamte senken die Bürokratie um bis zu 5% (Ungeklärter Schwund)."
+  "de": "#b Obergrenze#!\\nBasis: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_base')|=+0]#!\\nDas Polizeigesetz: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_law')|=+0]#!\\nDie Gerichte und die innere Sicherheit: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_enf')|=+0]#!\\nUnsere Gewährungen (ein Abkommen mit der Parteimaschine, eine Kommission): #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_pv')|=+0]#!\\nRegionalblöcke mit Kommunaler Polizeihoheit: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_cbo_bloc')|=+0]#!\\n\\nBestochene Beamte senken die Bürokratie um bis zu 5% (Ungeklärter Schwund)."
  },
  "te_pa_ca_crim_h_cen": {
   "en": "Enforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_cen')|0]#!/#v [ScriptContainer.GetVariableValue('te_pa_r_cen_ceil')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_cen_dy')|=+0]#!/yr)",
@@ -41797,7 +41797,7 @@
  },
  "te_pa_ca_name_2": {
   "en": "The [ScriptContainer.GetCustom('te_rb_nm_desc')][ScriptContainer.GetCustom('te_rb_nm_unit')] [ScriptContainer.GetCustom('te_rb_nm_body')]",
-  "de": "[ScriptContainer.GetCustom('te_rb_nm_desc')][ScriptContainer.GetCustom('te_rb_nm_unit')] [ScriptContainer.GetCustom('te_rb_nm_body')]"
+  "de": "[ScriptContainer.GetCustom('te_rb_nm_desc')][ScriptContainer.GetCustom('te_rb_nm_unit')][ScriptContainer.GetCustom('te_rb_nm_body')]"
  },
  "te_pa_ca_name_2_actor": {
   "en": "The [ScriptContainer.MakeScope.Var('te_rb_anchor').GetState.GetName] Bloc",
@@ -41981,7 +41981,7 @@
  },
  "te_pa_ca_rb_coh_tt": {
   "en": "#b Cohesion#!\\nHow firmly the bloc's states hold to it, from 0 to 100: how much more each state is drawn to this bloc than to the next best, on average. A bloc of #v 100#! keeps its states easily. A low one may lose its swing states at the next yearly count.",
-  "de": "#b Zusammenhalt#!\\nWie fest die Staaten des Blocks an ihm hängen, von 0 bis 100: wie viel stärker jeder Staat im Durchschnitt von diesem Block angezogen wird als vom nächstbesten. Ein Block mit #v 100#! hält seine Staaten mühelos. Ein niedriger verliert womöglich seine Wackelstaaten bei der nächsten Jahreszählung."
+  "de": "#b Zusammenhalt#!\\nWie fest die Staaten des Blocks an ihm hängen, von 0 bis 100: wie viel stärker jeder Staat im Durchschnitt von diesem Block angezogen wird als vom nächstbesten. Ein Block mit #v 100#! hält seine Staaten mühelos. Ein niedriger verliert womöglich seine Wechselstaaten bei der nächsten Jahreszählung."
  },
  "te_pa_ca_rb_coop": {
   "en": "Cooperation: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!",
@@ -42013,7 +42013,7 @@
  },
  "te_pa_ca_rb_fc": {
   "en": "Fiscal compact: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#! months left",
-  "de": "Finanzpakt: noch #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#! Monate"
+  "de": "Fiskalpakt: noch #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#! Monate"
  },
  "te_pa_ca_rb_fc_perm": {
   "en": "Fiscal settlement: permanent",
@@ -42021,11 +42021,11 @@
  },
  "te_pa_ca_rb_fc_perm_tt": {
   "en": "The bloc won a permanent fiscal compact when it was Entitled: its states keep part of the taxes they raise, and the compact never runs out. Imposing Federal Receivership takes it back.",
-  "de": "Der Block hat einen dauerhaften Finanzpakt gewonnen, als er eine Anspruchshaltung hatte: Seine Staaten behalten einen Teil der Steuern, die sie erheben, und der Pakt läuft nie aus. Die Verhängung der Bundeszwangsverwaltung nimmt ihn zurück."
+  "de": "Der Block hat einen dauerhaften Fiskalpakt gewonnen, als er eine Anspruchshaltung hatte: Seine Staaten behalten einen Teil der Steuern, die sie erheben, und der Pakt läuft nie aus. Die Verhängung der Bundeszwangsverwaltung nimmt ihn zurück."
  },
  "te_pa_ca_rb_fc_tt": {
   "en": "#b Fiscal Compact#!\\nThe capital and the bloc have settled the bloc's fiscal claims. While the compact holds, the bloc's aim adds nothing to its [concept_te_pa_rb_leverage]. The bloc also begins no Non-Compliance, and its states keep part of their taxes (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! tax capacity).",
-  "de": "#b Finanzpakt#!\\nDie Hauptstadt und der Block haben die finanziellen Forderungen des Blocks beigelegt. Solange der Pakt gilt, trägt das Ziel des Blocks nichts zu seinem [concept_te_pa_rb_leverage] bei. Der Block beginnt außerdem keine Nichtbefolgung, und seine Staaten behalten einen Teil ihrer Steuern (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! Steuerkapazität)."
+  "de": "#b Fiskalpakt#!\\nDie Hauptstadt und der Block haben die finanziellen Forderungen des Blocks beigelegt. Solange der Pakt gilt, trägt das Ziel des Blocks nichts zu seinem [concept_te_pa_rb_leverage] bei. Der Block beginnt außerdem keine Nichtbefolgung, und seine Staaten behalten einen Teil ihrer Steuern (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! Steuerkapazität)."
  },
  "te_pa_ca_rb_fx_build": {
   "en": "Construction in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build')|=+%0]#!",
@@ -42093,7 +42093,7 @@
  },
  "te_pa_ca_rb_fx_tax_tt": {
   "en": "#b Tax Capacity in Its States#!\\nEach of the bloc's #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! member states collects this much more or less of its tax capacity:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nNon-Compliance: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nA fiscal compact: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nIts cooperation, while it gives bureaucracy back: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!",
-  "de": "#b Steuerkapazität in seinen Staaten#!\\nJeder der #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! Mitgliedsstaaten des Blocks erhebt um so viel mehr oder weniger von seiner Steuerkapazität:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nNichtbefolgung: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nEin Finanzpakt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nSeine Kooperation, solange er Bürokratie zurückgibt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!"
+  "de": "#b Steuerkapazität in seinen Staaten#!\\nJeder der #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! Mitgliedsstaaten des Blocks erhebt um so viel mehr oder weniger von seiner Steuerkapazität:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nNichtbefolgung: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nEin Fiskalpakt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nSeine Kooperation, solange er Bürokratie zurückgibt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_up": {
   "en": "Upkeep of its grants: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_up_auth')|0]#! authority, #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_up_bur')|1]#! bureaucracy",
@@ -42225,11 +42225,11 @@
  },
  "te_pa_ca_rb_mr_risk_tt": {
   "en": "#b When It Defies Us#!\\nAt its turn, a bloc with Regional Leverage of #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_lev')|0]#! or more begins Non-Compliance for #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_months')|0]#! months if it cooperates under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#!, presses an aim, holds no fiscal compact and is under neither [concept_te_pa_pv_cgr] nor [concept_te_pa_pv_rcv]. Its states then collect #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! of their tax capacity less.\\nIts cooperation now: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!.",
-  "de": "#b Wenn er sich uns widersetzt#!\\nAn der Reihe beginnt ein Block mit einem Regionalen Druckmittel von #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_lev')|0]#! oder mehr für #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_months')|0]#! Monate die Nichtbefolgung, wenn er bei einer Rückgabe von #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! kooperiert, ein Ziel verfolgt, keinen Finanzpakt hat und weder unter [concept_te_pa_pv_cgr] noch unter [concept_te_pa_pv_rcv] steht. Seine Staaten nehmen dann #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! weniger Steuerkapazität ein.\\nSeine Kooperation derzeit: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!."
+  "de": "#b Wenn er sich uns widersetzt#!\\nAn der Reihe beginnt ein Block mit einem Regionalen Druckmittel von #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_lev')|0]#! oder mehr für #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_months')|0]#! Monate die Nichtbefolgung, wenn er bei einer Rückgabe von #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! kooperiert, ein Ziel verfolgt, keinen Fiskalpakt hat und weder unter [concept_te_pa_pv_cgr] noch unter [concept_te_pa_pv_rcv] steht. Seine Staaten nehmen dann #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! weniger Steuerkapazität ein.\\nSeine Kooperation derzeit: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!."
  },
  "te_pa_ca_rb_mr_tt": {
   "en": "#b Non-Compliance#!\\nThe bloc's officials drag their feet on national law, and its states collect #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! of their tax capacity less. It runs out on its own, ends with a fiscal compact, or is ended by Federal Enforcement.",
-  "de": "#b Nichtbefolgung#!\\nDie Beamten des Blocks verschleppen die Umsetzung nationalen Rechts, und seine Staaten nehmen #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! weniger Steuerkapazität ein. Sie läuft von selbst aus, endet mit einem Finanzpakt oder wird durch die Bundesdurchsetzung beendet."
+  "de": "#b Nichtbefolgung#!\\nDie Beamten des Blocks verschleppen die Umsetzung nationalen Rechts, und seine Staaten nehmen #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! weniger Steuerkapazität ein. Sie läuft von selbst aus, endet mit einem Fiskalpakt oder wird durch die Bundesdurchsetzung beendet."
  },
  "te_pa_ca_rb_opp": {
   "en": "(out of government)",
@@ -42257,7 +42257,7 @@
  },
  "te_pa_ca_rb_pm_c_tt": {
   "en": "#b What It Pays In#!\\nThe bloc's states produce #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%1]#! of the country's GDP, which stands in for their share of its taxes. Fiscal Autonomy or a fiscal compact lowers it by 10%. A Revenue Clawback or Unfunded Mandates raises it by 5%.",
-  "de": "#b Was er einzahlt#!\\nDie Staaten des Blocks erwirtschaften #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%1]#! des BIP des Landes, was für ihren Anteil an dessen Steuern steht. Finanzautonomie oder ein Finanzpakt senkt ihn um 10%. Eine Einnahmenrückforderung oder Unfinanzierte Pflichtaufgaben erhöhen ihn um 5%."
+  "de": "#b Was er einzahlt#!\\nDie Staaten des Blocks erwirtschaften #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%1]#! des BIP des Landes, was für ihren Anteil an dessen Steuern steht. Finanzautonomie oder ein Fiskalpakt senkt ihn um 10%. Eine Einnahmenrückforderung oder Unfinanzierte Pflichtaufgaben erhöhen ihn um 5%."
  },
  "te_pa_ca_rb_pm_head": {
   "en": "Public Money",
@@ -46797,7 +46797,7 @@
  },
  "te_pa_ledger_verb_773": {
   "en": "is put under Reapportionment by the government",
-  "de": "wird von der Regierung einer Neuverteilung der Sitze unterworfen"
+  "de": "wird von der Regierung einem Wahlkreisneuzuschnitt unterworfen"
  },
  "te_pa_ledger_verb_774": {
   "en": "is put under Appointed Governors by the government",
@@ -46813,7 +46813,7 @@
  },
  "te_pa_ledger_verb_777": {
   "en": "has its Reapportionment lifted",
-  "de": "wird von der Neuverteilung der Sitze befreit"
+  "de": "wird vom Wahlkreisneuzuschnitt befreit"
  },
  "te_pa_ledger_verb_778": {
   "en": "has its Appointed Governors lifted",
@@ -46849,7 +46849,7 @@
  },
  "te_pa_ledger_verb_803": {
   "en": "accepts a fiscal compact with the capital",
-  "de": "geht einen Finanzpakt mit der Hauptstadt ein"
+  "de": "geht einen Fiskalpakt mit der Hauptstadt ein"
  },
  "te_pa_ledger_verb_804": {
   "en": "submits to federal enforcement",
@@ -46861,7 +46861,7 @@
  },
  "te_pa_ledger_verb_806": {
   "en": "sees its fiscal compact lapse",
-  "de": "sieht seinen Finanzpakt auslaufen"
+  "de": "sieht seinen Fiskalpakt auslaufen"
  },
  "te_pa_ledger_verb_81": {
   "en": "founds a laboratory in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
@@ -50953,7 +50953,7 @@
  },
  "te_pa_pv_line_dep_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]#!\\nIts [Concept('concept_te_pa_armed_wing','armed wing')] is a lawful auxiliary: open at any stage, never Unlocated, its ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_ceiling')|0]#! higher, and its leaders can't be prosecuted. Every other organization's [Concept('concept_te_pa_cells','cells')] and armed wing have ceilings #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#! lower. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_up_auth')|0]#! authority, and the governing groups that oppose its demand resent it. It lapses if the organization is banned or goes underground, or under Anarchy. Weight 2.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_dep_rg')|1]#! Grievance, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_rf')|0]#! Favor and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_ra')|0]#! approval of its own interest group for five years.",
-  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]#!\\nIhr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] ist eine rechtmäßige Hilfstruppe: auf jeder Stufe offen, nie nicht aufgespürt, seine Obergrenze um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_ceiling')|0]#! höher, und seine Anführer können nicht angeklagt werden. Das [Concept('concept_te_pa_cells','geheime Netzwerk')] und der bewaffnete Arm jeder anderen Organisation haben Obergrenzen, die um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#! niedriger liegen. Der Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_up_auth')|0]#! Autorität, und die Regierungsgruppen, die ihre Forderung ablehnen, nehmen es übel. Sie erlischt, wenn die Organisation verboten wird oder in den Untergrund geht, oder bei Anarchie. Gewicht 2.\\nEin Entzug kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_dep_rg')|1]#! Missstand, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_rf')|0]#! Gunst und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_ra')|0]#! Zustimmung der eigenen Interessengruppe der Organisation für fünf Jahre."
+  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_dep')]#!\\nIhr [Concept('concept_te_pa_armed_wing','bewaffneter Arm')] ist eine rechtmäßige Hilfstruppe: auf jeder Stufe offen, nie „nicht aufgespürt“, seine Obergrenze um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_ceiling')|0]#! höher, und seine Anführer können nicht angeklagt werden. Das [Concept('concept_te_pa_cells','geheime Netzwerk')] und der bewaffnete Arm jeder anderen Organisation haben Obergrenzen, die um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_dep_other_ceiling')|0]#! niedriger liegen. Der Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_up_auth')|0]#! Autorität, und die Regierungsgruppen, die ihre Forderung ablehnen, nehmen es übel. Sie erlischt, wenn die Organisation verboten wird oder in den Untergrund geht, oder bei Anarchie. Gewicht 2.\\nEin Entzug kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_dep_rg')|1]#! Missstand, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_rf')|0]#! Gunst und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dep_ra')|0]#! Zustimmung der eigenen Interessengruppe der Organisation für fünf Jahre."
  },
  "te_pa_pv_line_dna_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_dna')]#!\\nIts smugglers run errands abroad for our intelligence service. Its Connections rise #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_conn')|0]#! a year and its Exposure is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_dna_ex')|0]#! lower. It needs the Ministry of Intelligence and lapses when the Ministry goes. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dna_up_auth')|0]#! authority. Weight 1.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_dna_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_dna_rf')|0]#! Favor.",
@@ -50965,7 +50965,7 @@
  },
  "te_pa_pv_line_ext_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]#!\\nThe charter governs where the firm trades. The ceilings of the firm's concessions are #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_ceiling')|0]#! higher, and their Trouble is halved. The firm may hold #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! concession more than its size allows, and its Boldness is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! higher. The upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_up_auth')|0]#! authority. The charter lapses if the firm holds no concession and no country. Weight 2.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_ext_rg')|1]#! Grievance, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_rf')|0]#! Favor and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_ra')|0]#! approval of its executive's interest group for five years.",
-  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]#!\\nDie Charta gilt dort, wo das Unternehmen Handel treibt. Die Obergrenzen der Konzessionen des Unternehmens sind um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_ceiling')|0]#! höher, und ihr Ärger ist halbiert. Das Unternehmen darf #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! Konzession mehr halten, als seine Größe erlaubt, und seine Kühnheit ist um #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! höher. Der Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_up_auth')|0]#! Autorität. Die Charta erlischt, wenn das Unternehmen weder eine Konzession noch ein Land hält. Gewicht 2.\\nEin Entzug kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_ext_rg')|1]#! Missstand, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_rf')|0]#! Gunst und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_ra')|0]#! Zustimmung der Interessengruppe seines Geschäftsführers für fünf Jahre."
+  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_ext')]#!\\nDie Charta gilt dort, wo das Unternehmen Handel treibt. Die Obergrenzen der Konzessionen des Unternehmens sind um #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_ceiling')|0]#! höher, und ihr Ärger ist halbiert. Das Unternehmen darf #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ext_cn_more')|0]#! Konzession mehr halten, als seine Größe erlaubt, und sein Wagemut ist um #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_ext_points')|0]#! höher. Der Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_up_auth')|0]#! Autorität. Die Charta erlischt, wenn das Unternehmen weder eine Konzession noch ein Land hält. Gewicht 2.\\nEin Entzug kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_ext_rg')|1]#! Missstand, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_rf')|0]#! Gunst und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_ext_ra')|0]#! Zustimmung der Interessengruppe seines Geschäftsführers für fünf Jahre."
  },
  "te_pa_pv_line_fis_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_fis')]#!\\nTax capacity in its states is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_tax')|%0]#!, its [concept_te_pa_rb_admin]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_ceil')|0]#! higher, and while it presses for a larger fiscal share that aim adds no [concept_te_pa_rb_leverage]. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_fis_up_auth')|0]#! authority. Weight 2.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_fis_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_fis_rf')|0]#! Favor.",
@@ -50997,7 +50997,7 @@
  },
  "te_pa_pv_line_inf_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]#!\\nIts people inform on armed organizations in return for leniency. Every organization's chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_org')|0]#! higher, #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_org_intel')|0]#! more under a Ministry of Intelligence, and the network's own Exposure is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_ex')|0]#! lower. Each armed or clandestine organization gains #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_griev')|0]#! Grievance when it is made. If it comes to light, the scandal lasts half as long as other deals'. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_inf_up_auth')|0]#! authority. Weight 1.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_inf_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_inf_rf')|0]#! Favor.",
-  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]#!\\nIhre Leute verraten bewaffnete Organisationen im Gegenzug für Straffreiheit. Die Aufdeckungswahrscheinlichkeit jeder Organisation ist um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_org')|0]#! höher, unter einem Nachrichtendienstministerium um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_org_intel')|0]#! mehr, und die Aufdeckung des Netzwerks selbst ist um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_ex')|0]#! niedriger. Jede bewaffnete oder geheime Organisation erhält #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_griev')|0]#! Missstand, wenn es entsteht. Kommt es ans Licht, dauert der Skandal halb so lange wie bei anderen Abkommen. Sein Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_inf_up_auth')|0]#! Autorität. Gewicht 1.\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_inf_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_inf_rf')|0]#! Gunst."
+  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_inf')]#!\\nIhre Leute verraten bewaffnete Organisationen im Gegenzug für Straffreiheit. Die Aufdeckungswahrscheinlichkeit jeder Organisation ist um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_org')|0]#! höher, unter einem Geheimdienstministerium um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_org_intel')|0]#! mehr, und die Aufdeckung des Netzwerks selbst ist um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_ex')|0]#! niedriger. Jede bewaffnete oder geheime Organisation erhält #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_inf_griev')|0]#! Missstand, wenn es entsteht. Kommt es ans Licht, dauert der Skandal halb so lange wie bei anderen Abkommen. Sein Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_inf_up_auth')|0]#! Autorität. Gewicht 1.\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_inf_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_inf_rf')|0]#! Gunst."
  },
  "te_pa_pv_line_inj_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_inj')]#!\\nThe courts forbid its direct action. It may call no strike or boycott, refuse no law and set up no parallel administration. A parallel administration it already runs serves out its term.\\nBy agreement: #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_inj_neg_favor')|0]#! Favor a year, no [concept_te_pa_pv_burden]. Imposed: authority upkeep and Burden. Weight 1, lifted free. A ban ends it.",
@@ -51013,7 +51013,7 @@
  },
  "te_pa_pv_line_len_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nIts members trade testimony for lighter sentences. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! lower, its Exposure #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! higher, and its Standing falls #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! a year. Its upkeep is half under Rehabilitation-Focused or Restorative Justice. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! authority. Weight 1.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Favor.",
-  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nIhre Mitglieder tauschen Aussagen gegen mildere Strafen. Das Ziel ihres Gewaltniveaus liegt #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! niedriger, ihre Aufdeckung #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! höher, und ihr Ansehen sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! im Jahr. Unter Rehabilitationsorientierung oder Wiedergutmachender Justiz halbiert sich sein Unterhalt. Sein Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! Autorität. Gewicht 1.\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Gunst."
+  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_len')]#!\\nIhre Mitglieder tauschen Aussagen gegen mildere Strafen. Das Ziel ihres Gewaltniveaus liegt #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_heat')|0]#! niedriger, ihre Aufdeckung #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_ex')|0]#! höher, und ihr Ansehen sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_len_stand')|0]#! im Jahr. Unter Resozialisierungsorientiertem Strafrecht oder Wiedergutmachender Justiz halbiert sich sein Unterhalt. Sein Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_up_auth')|0]#! Autorität. Gewicht 1.\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_len_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_len_rf')|0]#! Gunst."
  },
  "te_pa_pv_line_levy_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_levy')]#!\\nEach quarter the treasury takes half of a quarter's rents at the firm's rate, #v [ScriptContainer.GetVariableValue('te_pa_r_levy_take')|0]#! at the last. Imposed against its will. Weight 1. Lifting it costs nothing.",
@@ -51117,7 +51117,7 @@
  },
  "te_pa_pv_line_stf_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]#!\\nIt keeps a standing unit with wiretaps on the network. Its Exposure is #v [GetPlayer.MakeScope.ScriptValue('te_crim_lb_stf_ex')|0]#! higher. Its upkeep is less under Intrusive Surveillance and more under Strong Privacy Rights. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_stf_up_auth')|0]#! authority. Imposed against its will, it adds to its Burden. Weight 1, lifted free.",
-  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]#!\\nEs unterhält eine ständige Einheit, die das Netzwerk abhört. Die Aufdeckung des Netzwerks ist #v [GetPlayer.MakeScope.ScriptValue('te_crim_lb_stf_ex')|0]#! höher. Sein Unterhalt ist unter Eingriffsintensiver Überwachung geringer und unter Starken Datenschutzrechten höher. Sein Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_stf_up_auth')|0]#! Autorität. Gegen den Willen der Organisation auferlegt, erhöht es ihre Last. Gewicht 1, kostenlos aufhebbar."
+  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_stf')]#!\\nEs unterhält eine ständige Einheit, die das Netzwerk abhört. Die Aufdeckung des Netzwerks ist #v [GetPlayer.MakeScope.ScriptValue('te_crim_lb_stf_ex')|0]#! höher. Sein Unterhalt ist unter Invasiver Überwachung geringer und unter Starken Datenschutzrechten höher. Sein Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_stf_up_auth')|0]#! Autorität. Gegen den Willen der Organisation auferlegt, erhöht es ihre Last. Gewicht 1, kostenlos aufhebbar."
  },
  "te_pa_pv_line_tax_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_tax')]#!\\nIts Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_tax_funds_share')|%0]#! faster. The treasury pays @money!#v $te_pa_pvgen_tax_upk_exp_held_fig$#! a week, credited to its Funds each quarter as state payments. Import tariffs on its inputs no longer press it toward $te_pa_goal_1$. The Petty Bourgeoisie resent it. Weight 1.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_tax_rg')|1]#! Grievance, #v [ScriptContainer.GetVariableValue('te_pa_r_pv_tax_rf')|0]#! Favor and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_tax_ra')|0]#! approval of its executive's interest group for five years.",
@@ -51733,7 +51733,7 @@
  },
  "te_pa_pv_name_rap_2": {
   "en": "Reapportionment",
-  "de": "Neuverteilung der Sitze"
+  "de": "Wahlkreisneuzuschnitt"
  },
  "te_pa_pv_name_rap_3": {
   "en": "Electoral Boundary Review",
@@ -53337,7 +53337,7 @@
  },
  "te_pa_pvg_inf_orgs_tt": {
   "en": "Every organization of ours is more likely to have its hidden holdings exposed each year, and more again under a Ministry of Intelligence.",
-  "de": "Bei jeder unserer Organisationen ist es jedes Jahr wahrscheinlicher, dass ihre verborgenen Beteiligungen aufgedeckt werden, und unter einem Nachrichtendienstministerium noch wahrscheinlicher."
+  "de": "Bei jeder unserer Organisationen ist es jedes Jahr wahrscheinlicher, dass ihre verborgenen Beteiligungen aufgedeckt werden, und unter einem Geheimdienstministerium noch wahrscheinlicher."
  },
  "te_pa_pvg_inj_action": {
   "en": "Direct action",
@@ -55889,7 +55889,7 @@
  },
  "te_rb_compact_btn_tt": {
   "en": "#b Negotiate a Fiscal Compact#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
-  "de": "#b Finanzpakt aushandeln#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+  "de": "#b Fiskalpakt aushandeln#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_rb_compact_does_tt": {
   "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_months')|0]#! months the bloc's states keep part of their taxes, and its aim adds nothing to its [concept_te_pa_rb_leverage]. Its Grievance falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_griev')|0]#!, its Standing rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_stand')|0]#!, and any Non-Compliance ends.",
@@ -55929,7 +55929,7 @@
  },
  "te_rb_dir_com_effects": {
   "en": "A federal officer sits over the bloc. Its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! and its [concept_te_pa_rb_admin] ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, its states' tax capacity rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, and it cannot begin Non-Compliance. Under Federal System, Devolution or Feudal Contracts its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! a year. Not for a bloc under Appointed Governors.",
-  "de": "Ein Bundesbeamter steht über dem Block. Sein [concept_te_pa_rb_leverage] sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! und die Obergrenze seiner [concept_te_pa_rb_admin] um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, die Steuerkapazität seiner Staaten steigt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, und er kann keine Nichtbefolgung beginnen. Unter Föderalem System, Dezentralisierung oder Feudalverträgen steigt sein Missstand um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! im Jahr. Nicht für einen Block unter Ernannten Gouverneuren."
+  "de": "Ein Bundesbeamter steht über dem Block. Sein [concept_te_pa_rb_leverage] sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! und die Obergrenze seiner [concept_te_pa_rb_admin] um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, die Steuerkapazität seiner Staaten steigt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, und er kann keine Nichtbefolgung beginnen. Unter Föderalem System, Dezentralisierter Verwaltung oder Traditioneller Vasallität steigt sein Missstand um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! im Jahr. Nicht für einen Block unter Ernannten Gouverneuren."
  },
  "te_rb_dir_com_states": {
   "en": "Regional Commissioner",
@@ -56161,7 +56161,7 @@
  },
  "te_rb_ent_concede_tt": {
   "en": "The bloc wins a fiscal compact that never runs out: its states keep part of the taxes they raise. Any Non-Compliance ends, and its Grievance and Standing settle as a compact's do.",
-  "de": "Der Block erhält einen Finanzpakt, der nie ausläuft: Seine Staaten behalten einen Teil der Steuern, die sie erheben. Jede Nichtbefolgung endet, und sein Missstand und sein Ansehen pendeln sich ein wie bei einem Pakt."
+  "de": "Der Block erhält einen Fiskalpakt, der nie ausläuft: Seine Staaten behalten einen Teil der Steuern, die sie erheben. Jede Nichtbefolgung endet, und sein Missstand und sein Ansehen pendeln sich ein wie bei einem Pakt."
  },
  "te_rb_ent_refuse_tt": {
   "en": "The bloc's Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_ent_refuse_griev')|0]#!, and our Favor with it falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_ent_refuse_favor')|0]#!.",
@@ -56177,7 +56177,7 @@
  },
  "te_rb_fc_held_tt": {
   "en": "No fiscal compact holds with the bloc",
-  "de": "Mit dem Block besteht kein Finanzpakt"
+  "de": "Mit dem Block besteht kein Fiskalpakt"
  },
  "te_rb_fc_lev_tt": {
   "en": "The bloc's Regional Leverage is at least #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_lev_min')|0]#!",
@@ -56485,7 +56485,7 @@
  },
  "te_rb_nm_d_1": {
   "en": "Agrarian",
-  "de": "Agrarisch"
+  "de": "Agrar"
  },
  "te_rb_nm_d_11": {
   "en": "Northern",
@@ -56497,7 +56497,7 @@
  },
  "te_rb_nm_d_13": {
   "en": "Eastern",
-  "de": "Östlich"
+  "de": "Ost"
  },
  "te_rb_nm_d_14": {
   "en": "Southeastern",
@@ -56505,7 +56505,7 @@
  },
  "te_rb_nm_d_15": {
   "en": "Southern",
-  "de": "Südpolarmeer"
+  "de": "Süd"
  },
  "te_rb_nm_d_16": {
   "en": "Southwestern",
@@ -56525,11 +56525,11 @@
  },
  "te_rb_nm_d_2": {
   "en": "Industrial",
-  "de": "Industriell"
+  "de": "Industrie"
  },
  "te_rb_nm_d_3": {
   "en": "Urban",
-  "de": "Städtisch"
+  "de": "Stadt"
  },
  "te_rb_nm_d_4": {
   "en": "Slaveholding",
@@ -56537,55 +56537,91 @@
  },
  "te_rb_nm_d_7": {
   "en": "Rural",
-  "de": "Ländlich"
+  "de": "Land"
  },
  "te_rb_nm_d_8": {
   "en": "Free",
   "de": "Frei"
  },
+ "te_rb_nm_d_faith_actor": {
+  "en": "[ScriptContainer.MakeScope.Var('te_rb_nm_s').GetReligion.GetNameNoFormatting]",
+  "de": "[ScriptContainer.MakeScope.Var('te_rb_nm_s').GetReligion.GetNameNoFormatting]-"
+ },
+ "te_rb_nm_d_faith_line": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetReligion.GetNameNoFormatting]",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetReligion.GetNameNoFormatting]-"
+ },
+ "te_rb_nm_d_faith_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetReligion.GetNameNoFormatting]",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetReligion.GetNameNoFormatting]-"
+ },
+ "te_rb_nm_d_people_actor": {
+  "en": "[ScriptContainer.MakeScope.Var('te_rb_nm_s').GetCulture.GetNameNoFormatting]",
+  "de": "[ScriptContainer.MakeScope.Var('te_rb_nm_s').GetCulture.GetNameNoFormatting]-"
+ },
+ "te_rb_nm_d_people_line": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetCulture.GetNameNoFormatting]",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_nm_s').GetCulture.GetNameNoFormatting]-"
+ },
+ "te_rb_nm_d_people_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetCulture.GetNameNoFormatting]",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_nm_s').GetCulture.GetNameNoFormatting]-"
+ },
+ "te_rb_nm_d_seat_actor": {
+  "en": "[ScriptContainer.MakeScope.Var('te_rb_anchor').GetState.GetName]",
+  "de": "[ScriptContainer.MakeScope.Var('te_rb_anchor').GetState.GetName]-"
+ },
+ "te_rb_nm_d_seat_line": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_anchor').GetState.GetName]",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_l_rb_anchor').GetState.GetName]-"
+ },
+ "te_rb_nm_d_seat_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_anchor').GetState.GetName]",
+  "de": "[ScriptContainer.MakeScope.Var('te_pa_r_rb_anchor').GetState.GetName]-"
+ },
  "te_rb_nm_u_1": {
   "en": " State",
-  "de": "staaten"
+  "de": "staaten-"
  },
  "te_rb_nm_u_10": {
   "en": " Vilayet",
-  "de": "vilayets"
+  "de": "vilayets-"
  },
  "te_rb_nm_u_11": {
   "en": " Domain",
-  "de": "domänen"
+  "de": "domänen-"
  },
  "te_rb_nm_u_2": {
   "en": " Province",
-  "de": "provinzen"
+  "de": "provinzen-"
  },
  "te_rb_nm_u_3": {
   "en": " Department",
-  "de": "departements"
+  "de": "departements-"
  },
  "te_rb_nm_u_4": {
   "en": " Canton",
-  "de": "kantone"
+  "de": "kantone-"
  },
  "te_rb_nm_u_5": {
   "en": " Prefecture",
-  "de": "präfekturen"
+  "de": "präfekturen-"
  },
  "te_rb_nm_u_6": {
   "en": " Governorate",
-  "de": "gouvernorate"
+  "de": "gouvernements-"
  },
  "te_rb_nm_u_7": {
   "en": " County",
-  "de": "grafschaften"
+  "de": "grafschaften-"
  },
  "te_rb_nm_u_8": {
   "en": " Region",
-  "de": "regionen"
+  "de": "regionen-"
  },
  "te_rb_nm_u_9": {
   "en": " Crown Land",
-  "de": "kronländer"
+  "de": "kronländer-"
  },
  "te_rb_posture_favored_does_tt": {
   "en": "The bloc is favored: its Connections grow faster, and it counts as cooperating.",
@@ -56801,7 +56837,7 @@
  },
  "te_rb_pv_not_lobby_tt": {
   "en": "The country's state-power law is Federal, Devolution or Feudal Contracts: a unitary country's provincial lobby may hold only the Regional Veto",
-  "de": "Das Gesetz des Landes zur Staatsmacht ist Föderales System, Dezentralisierung oder Feudalverträge: Die Provinzlobby eines Einheitsstaats darf nur das Regionale Vetorecht innehaben"
+  "de": "Das Gesetz des Landes zur Staatsmacht ist Föderales System, Dezentralisierte Verwaltung oder Traditionelle Vasallität: Die Provinzlobby eines Einheitsstaats darf nur das Regionale Vetorecht innehaben"
  },
  "te_rb_pv_rco_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]",
@@ -56898,6 +56934,18 @@
  "te_rb_pvg_row_priv": {
   "en": "Privileges",
   "de": "Privilegien"
+ },
+ "te_rb_st_nm_d_faith": {
+  "en": "[THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting]",
+  "de": "[THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting]-"
+ },
+ "te_rb_st_nm_d_people": {
+  "en": "[THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting]",
+  "de": "[THIS.GetState.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting]-"
+ },
+ "te_rb_st_nm_d_seat": {
+  "en": "[THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]",
+  "de": "[THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]-"
  },
  "te_rb_state_guard": {
   "en": "Regional State Guard",
@@ -58361,7 +58409,7 @@
  },
  "te_state_climate_works_tt": {
   "en": "#bold Building#!\\nHow much this climate slows [concept_construction] and weakens [concept_infrastructure] here: #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#! each. It is worked out once a year, or sooner once the world's temperature moves [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C. Hard frost and scarce water both count.\\n\\nThe coldest month has #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! degrees of frost now. The owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! of it, and each degree left past [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] costs [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, up to [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#! now. Scarce water costs [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, and the owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! of it: #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#! now. These parts are today's, and the total catches up at the next update.",
-  "de": "#bold Bau#!\\nWie stark dieses Klima [concept_construction] verlangsamt und [concept_infrastructure] hier schwächt: jeweils #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#!. Der Wert wird einmal im Jahr berechnet, oder früher, sobald sich die Temperatur der Welt um [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C verändert. Strenger Frost und knappes Wasser zählen beide.\\n\\nDer kälteste Monat hat derzeit #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! Grad Frost. Die Technologien des Besitzerlandes mildern #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! davon, und jeder verbleibende Grad über [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] hinaus kostet [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, bis zu [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: derzeit #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#!. Knappes Wasser kostet [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, und die Technologien des Besitzerlandes mildern #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! davon: derzeit #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#!. Diese Teile gelten für heute, und die Summe zieht bei der nächsten Aktualisierung nach."
+  "de": "#bold Bauwesen#!\\nWie stark dieses Klima [concept_construction] verlangsamt und [concept_infrastructure] hier schwächt: jeweils #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#!. Der Wert wird einmal im Jahr berechnet, oder früher, sobald sich die Temperatur der Welt um [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C verändert. Strenger Frost und knappes Wasser zählen beide.\\n\\nDer kälteste Monat hat derzeit #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! Grad Frost. Die Technologien des Besitzerlandes mildern #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! davon, und jeder verbleibende Grad über [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] hinaus kostet [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, bis zu [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: derzeit #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#!. Knappes Wasser kostet [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, und die Technologien des Besitzerlandes mildern #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! davon: derzeit #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#!. Diese Teile gelten für heute, und die Summe zieht bei der nächsten Aktualisierung nach."
  },
  "te_state_pa_card_title_tt": {
   "en": "#b $te_pa_system_name$#!\\nWhat the firms hold in this state and what each holding does here. A holding kept secret is not listed. The lines are brought up to date each quarter.",
