@@ -203,7 +203,8 @@ class AnswersTest(unittest.TestCase):
         self.assertIn("te_pa_pr_back_involve = yes", back)
         self.assertIn("add_claim = scope:te_pa_home", back)
         self.assertIn("scope:te_pa_home = { te_pa_pr_col_rights = yes }", back)
-        self.assertIn("te_pa_c$N$_pledge value = te_pa_pr_pledge_until", back)
+        # in a country the pledge is the firm's (te_pa_gp_open, the 2026-12-13 pledges design), which marks the slot
+        self.assertIn("scope:te_pa_cn_firm = { te_pa_gp_open = yes }", back)
         self.assertIn("value = te_pa_pr_guard_relations", back)
         self.assertIn("value = te_pa_pr_back_inv", block(EFFECTS, "te_pa_pr_back_involve"))
         values = parse(VALUES)
@@ -616,11 +617,12 @@ class TiesAndLedgerTest(unittest.TestCase):
         self.assertIn("te_pa_move_nominate = { KIND = protection }", block(EFFECTS, "te_pa_pr_nat_petition"))
 
     def test_the_codes_sit_in_task_10s_block_with_their_lines_and_tiers(self):
+        # 140-159 Task 10's; 135 and 137 the protection pledge's (the 2026-12-13 pledges design)
         codes = {int(c) for c in re.findall(r"VERB = (\d+)", text(EFFECTS))}
-        self.assertEqual(codes, set(range(140, 160)))
+        self.assertEqual(codes, set(range(140, 160)) | {135, 137})
         loc = text("common/customizable_localization/te_pa_custom_loc.txt")
         probe = (ROOT / "scripts/generators/gen_ai_probe.py").read_text(encoding="utf-8")
-        for code in range(140, 160):
+        for code in sorted(codes):
             self.assertIn(f"localization_key = te_pa_ledger_verb_{code}", loc)
             self.assertRegex(probe, r"\n    %d: \(\"" % code)
 

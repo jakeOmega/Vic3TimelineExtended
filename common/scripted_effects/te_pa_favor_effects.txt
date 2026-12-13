@@ -645,6 +645,10 @@ te_pa_fv_back_pledge = {
 te_pa_fv_back_record = {
 	te_pa_fv_back_drop = yes
 	if = {
+		limit = { has_variable = te_pa_gp_until }
+		set_variable = { name = te_pa_fv_bk_pts value = te_pa_fv_pts_back }
+	}
+	else_if = {
 		limit = {
 			exists = scope:te_pa_cn_host
 			scope:te_pa_cn_state = { te_pa_pr_holds_live = yes }

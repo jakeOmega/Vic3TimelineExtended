@@ -375,7 +375,11 @@ class EarnTest(unittest.TestCase):
         self.assertIn("hidden_effect = { te_pa_pr_back_do = yes te_pa_fv_back_record = yes }", grant)
         self.assertEqual(flat(block(FX, "te_pa_fv_back_pledge")), "custom_tooltip = te_pa_fv_back_pledge_tt")
         record = flat(block(FX, "te_pa_fv_back_record"))
-        self.assertTrue(record.startswith("te_pa_fv_back_drop = yes if = { limit = { exists = scope:te_pa_cn_host "
+        # a pledge in a country is the firm's (te_pa_gp_until: the 2026-12-13 pledges design), paid by its keeping;
+        # the frontier's ten years as before
+        self.assertTrue(record.startswith("te_pa_fv_back_drop = yes if = { limit = { has_variable = te_pa_gp_until } "
+                                          "set_variable = { name = te_pa_fv_bk_pts value = te_pa_fv_pts_back } } "
+                                          "else_if = { limit = { exists = scope:te_pa_cn_host "
                                           "scope:te_pa_cn_state = { te_pa_pr_holds_live = yes } }"))
         self.assertIn("scope:te_pa_home = { has_variable = te_pa_rd_until } } set_variable = { name = te_pa_fv_bk_pts "
                       "value = te_pa_fv_pts_back } set_variable = { name = te_pa_fv_bk_lost value = 1 }", record)

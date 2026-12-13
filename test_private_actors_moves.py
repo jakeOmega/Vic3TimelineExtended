@@ -341,9 +341,13 @@ class KindTest(unittest.TestCase):
                 self.assertEqual(trigger.get("te_pa_on"), "yes")
                 options = [v for k, v in items(event) if k == "option"]
                 self.assertEqual(len(options), 4)
+                # each answer once among the three chosen options, and the posture's default once (the default of
+                # a petition for protection also stands aside where Back is closed: the 2026-12-13 pledges design)
+                chosen = [[k for k, _ in walk(o)] for o in options if dict(items(o)).get("default_option") != "yes"]
+                for shape in ("te_pa_move_grant", "te_pa_move_stand", "te_pa_move_refuse"):
+                    self.assertEqual(sum(shape in c for c in chosen), 1, shape)
                 calls = [[k for k, _ in walk(o)] for o in options]
-                for shape in ("te_pa_move_grant", "te_pa_move_stand", "te_pa_move_refuse", "te_pa_move_default"):
-                    self.assertEqual(sum(shape in c for c in calls), 1, shape)
+                self.assertEqual(sum("te_pa_move_default" in c for c in calls), 1)
                 defaults = [o for o in options if dict(items(o)).get("default_option") == "yes"]
                 self.assertEqual(len(defaults), 1)
                 self.assertIn("te_pa_move_default", [k for k, _ in walk(defaults[0])])
@@ -495,7 +499,11 @@ class EarlyAnswerTest(unittest.TestCase):
         self.assertIn("has_variable = te_pa_init", answerable)
         for shape in self.SHAPES:
             body = dict(items(sguis[f"te_pa_move_{shape}_sgui"][1]))
-            self.assertEqual(dict(items(body["is_valid"])), {"te_pa_move_answerable": "yes"})
+            # a Grant is also gated by te_pa_move_can_grant (protection's Back needs Corporate Charters)
+            want = {"te_pa_move_answerable": "yes"}
+            if shape == "grant":
+                want["te_pa_move_can_grant"] = "yes"
+            self.assertEqual(dict(items(body["is_valid"])), want)
             effect = dict(items(body["effect"]))
             self.assertEqual(list(effect), ["te_pa_move_answer_now"])
             self.assertEqual(dict(items(effect["te_pa_move_answer_now"])), {"SHAPE": shape})

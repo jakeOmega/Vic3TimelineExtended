@@ -158,6 +158,7 @@ te_pa.140 = {
 
 	option = { # Back it
 		name = te_pa.140.a
+		trigger = { te_pa_pr_back_open = yes }
 		scope:te_pa_mv_firm = {
 			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
 			te_pa_move_grant = { KIND = protection }
@@ -194,7 +195,20 @@ te_pa.140 = {
 			}
 			custom_tooltip = te_pa_pr_default_colony_tt
 		}
-		scope:te_pa_mv_firm = { te_pa_move_default = { KIND = protection } }
+		# A Favored firm's Back, closed in a country until Corporate Charters (te_pa_pr_back_open), stands aside.
+		if = {
+			limit = {
+				scope:te_pa_mv_firm = { var:te_pa_posture ?= 1 }
+				te_pa_pr_back_open = no
+			}
+			scope:te_pa_mv_firm = {
+				hidden_effect = { set_variable = { name = te_pa_move_why value = 1 } }
+				te_pa_move_stand = { KIND = protection }
+			}
+		}
+		else = {
+			scope:te_pa_mv_firm = { te_pa_move_default = { KIND = protection } }
+		}
 		ai_chance = { base = 3 }
 	}
 }

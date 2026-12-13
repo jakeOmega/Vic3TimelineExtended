@@ -119,7 +119,23 @@ te_pa_can_declare_protection = {
 	NOT = { has_variable = te_pa_pv_scr }
 	te_pa_cn_answerable = yes
 	te_pa_wait_over = { VAR = te_pa_pr_again }
+	# One protection pledge a firm at a time (the 2026-12-13 pledges design § 5).
+	NOT = { has_variable = te_pa_gp_until }
 	te_pa_pr_worst_asks = yes
+}
+
+# Any scope (scope:te_pa_home, scope:te_pa_mv_target the concession's state). Back is open: on the frontier always;
+# in a country once the home has researched Corporate Charters, which unlocks the Corporate Concessions article the
+# pledge's goal is (the 2026-12-13 pledges design § 5; the owner's decision 9). te_pa.140's Back and its default read
+# it; the early-answer button reads te_pa_move_can_grant, on the move still under way.
+te_pa_pr_back_open = {
+	trigger_if = {
+		limit = { NOT = { scope:te_pa_mv_target ?= { owner ?= { is_country_type = decentralized } } } }
+		custom_tooltip = {
+			text = te_pa_pr_back_charters_tt
+			scope:te_pa_home = { has_technology_researched = corporate_charters }
+		}
+	}
 }
 
 # A newly independent country's nationalization (decolonization_events.15, § 7.6) makes the concession's firm
@@ -220,6 +236,48 @@ te_pa_pp_can_protect = {
 	NOT = { has_diplomatic_pact = { who = scope:te_pa_pp_q_home type = rivalry } }
 	NOT = { scope:te_pa_pp_q_home = { has_diplomatic_pact = { who = prev type = rivalry } } }
 	scope:te_pa_pp_q_home.relations:this > relations_threshold:poor
+}
+
+# ---------------------------------------------------------------------------
+# The protection pledge (the 2026-12-13 pledges design § 5), company scope, the firm, with te_pa_gp_monthly's scopes
+# (scope:te_pa_gp_st_now its state, scope:te_pa_gp_host_now the host at Back, scope:te_pa_gp_other_now the grantor in
+# the treaty clock or the taker in the avenge clock)
+# ---------------------------------------------------------------------------
+
+# The pledge lapses, at no cost to anyone: its state is gone, it changed hands in the treaty clock, or the country to
+# avenge it on no longer exists.
+te_pa_gp_lapses = {
+	OR = {
+		NOT = { exists = scope:te_pa_gp_st_now }
+		AND = {
+			var:te_pa_gp_phase ?= 1
+			NOT = { scope:te_pa_gp_st_now = { owner ?= scope:te_pa_gp_host_now } }
+		}
+		AND = {
+			NOT = { var:te_pa_gp_phase ?= 1 }
+			OR = {
+				NOT = { exists = scope:te_pa_gp_other_now }
+				scope:te_pa_gp_other_now = { is_country_alive = no }
+			}
+		}
+	}
+}
+
+# The pledge's goal is met: a Corporate Concessions article naming the firm is in force from its state's owner (or
+# that owner's top overlord) to its home (te_pa_cn_cc_held), or the owner has become its home's subject, where the
+# home's own authority protects the concession (te_pa_cn_protected's second form) and no article can be made.
+te_pa_gp_kept_now = {
+	save_temporary_scope_as = te_pa_gpk_firm
+	owner = { save_temporary_scope_as = te_pa_gpk_home }
+	var:te_pa_gp_state ?= {
+		owner ?= {
+			save_temporary_scope_as = te_pa_gpk_host
+			OR = {
+				is_subject_of = scope:te_pa_gpk_home
+				te_pa_cn_cc_held = { HOST = scope:te_pa_gpk_host HOME = scope:te_pa_gpk_home FIRM = scope:te_pa_gpk_firm }
+			}
+		}
+	}
 }
 
 # ---------------------------------------------------------------------------
