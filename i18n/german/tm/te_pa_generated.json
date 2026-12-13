@@ -6615,6 +6615,18 @@
   "en": "$company_zastava$ $te_pa_holding_found$",
   "de": "$te_pa_holding_found$ – $company_zastava$"
  },
+ "te_pa_gen_ps_sys_carbon_tax": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ $movement_environmental$ organizations (#v +2#!); $te_pa_ps_sys_against$ fossil-fuel firms (#v -2#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Organisationen der $movement_environmental$ (#v +2#!); $te_pa_ps_sys_against$ Unternehmen für fossile Brennstoffe (#v -2#!). $te_pa_ps_sys_tail$"
+ },
+ "te_pa_gen_ps_sys_colonial_garrison": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ colonial firms while an independence organization is Underground or Armed (#v +1#!); $te_pa_ps_sys_against$ colonial firms while no independence organization is Underground or Armed (#v -1#!), independence organizations (#v -1#!). $te_pa_ps_sys_tail_level$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Kolonialunternehmen, solange eine Unabhängigkeitsorganisation im Untergrund oder bewaffnet ist (#v +1#!); $te_pa_ps_sys_against$ Kolonialunternehmen, solange keine Unabhängigkeitsorganisation im Untergrund oder bewaffnet ist (#v -1#!), und Unabhängigkeitsorganisationen (#v -1#!). $te_pa_ps_sys_tail_level$"
+ },
+ "te_pa_gen_ps_sys_nuclear_programme": {
+  "en": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ arms firms (#v +1#!); $te_pa_ps_sys_against$ $movement_anti_war$ organizations (#v -1#!). $te_pa_ps_sys_tail$",
+  "de": "\\n\\n$te_pa_ps_sys_head$ $te_pa_ps_sys_for$ Rüstungsunternehmen (#v +1#!); $te_pa_ps_sys_against$ Organisationen der $movement_anti_war$ (#v -1#!). $te_pa_ps_sys_tail$"
+ },
  "te_pa_lab_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_lab$",
   "de": "$te_pa_holding_lab$ – $company_a_markwald_and_company$"

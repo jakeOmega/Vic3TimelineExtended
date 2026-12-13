@@ -3019,6 +3019,10 @@
   "en": "This factor scales the [concept_operation_detection] of each operation. It measures your $country_covert_operation_efficiency_mult$ against the target's own. When yours is ahead, the factor falls, down to #G ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_min')|1]#!. When the target's is ahead, it rises, up to #R ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_max')|1]#!. At equal efficiency, the factor is ×1. The efficiency comes from technologies, laws and the Ministry of Intelligence and Security, and the same technologies serve both sides.",
   "es": "Este factor escala el [concept_operation_detection|l] de cada operación. Mide tu $country_covert_operation_efficiency_mult$ frente a la propia del objetivo. Cuando la tuya va por delante, el factor baja, hasta #G ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_min')|1]#!. Cuando la del objetivo va por delante, sube, hasta #R ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_max')|1]#!. Con la misma eficiencia, el factor es ×1. La eficiencia procede de las tecnologías, las leyes y el Ministerio de Inteligencia y Seguridad, y las mismas tecnologías sirven a ambos bandos."
  },
+ "concept_covert_friend": {
+  "en": "Friend",
+  "es": "Amigo"
+ },
  "concept_covert_funding": {
   "en": "Covert Funding",
   "es": "Financiación encubierta"
@@ -3603,6 +3607,10 @@
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
   "es": "Las naves que fundan una colonia en la [concept_solar_colonization|l], pagadas con el progreso del programa. Una flota colonial sale de la Tierra en la [concept_sr_launch_window|l] de su emplazamiento y vuela al ritmo de nuestra [concept_sr_drive|l]. La primera flota en aterrizar reclama el emplazamiento. Las demás siguen hacia otro emplazamiento libre del mismo planeta, o se pierden. Una flota colonial no lleva armas. Las naves de guerra son [Concept('concept_sr_space_fleet', 'flotas espaciales')].\\n\\nCon colonias completas, una flota colonial es una flota de naves coloniales en uno de nuestros nueve espacios de flota. Una nave colonial solo sale en un mes en que su propelente cubre el viaje. No sale mientras haya una flota enemiga en la Tierra. También espera mientras una flota enemiga que podría alcanzarla esté en la ubicación de su emplazamiento o de camino hacia allí. Con cohetes químicos, el propelente de una nave colonial cubre el viaje a un asteroide solo en los meses en torno al mejor mes de su ventana. Nunca cubre el viaje a Palas, cuya órbita está muy inclinada. Una flota colonial no necesita Mando espacial para moverse y nunca combate. Sin embargo, una flota enemiga que se enfrente a una flota colonial y sea al menos igual de rápida la alcanza. En la Tierra o donde tengamos una colonia, la flota enemiga la alcanza a cualquier velocidad. El tamaño de una flota colonial es su fuerza de naves coloniales, un punto por cada punto de progreso que la construyó. Fundar un emplazamiento gasta la meta del emplazamiento en fuerza de naves coloniales, y el resto se queda a bordo. Una flota colonial alcanzada pierde toda su fuerza de naves coloniales. Una flota de guerra que lleve naves coloniales pierde en una batalla la misma proporción de su fuerza de naves coloniales que de su propia fuerza. Cuando le toman su emplazamiento, una flota enviada por el programa funda otro emplazamiento libre en la misma ubicación que su fuerza cubra. Si no hay ninguno, se queda allí. Una flota colonial nuestra sin emplazamiento solo funda uno cuando elegimos «Fundar donde está». Una flota enviada por el programa renuncia a su emplazamiento cuando la enviamos con «Ir». Una flota colonial que espera en la Tierra cede primero su fuerza de naves coloniales a nuestro siguiente lanzamiento automático. Con el envío «Manual», cada vez que el programa alcanza su meta, ese progreso se une a nuestra flota colonial que espera en la Tierra."
  },
+ "concept_sr_crew": {
+  "en": "Crew",
+  "es": "Tripulación"
+ },
  "concept_sr_drive": {
   "en": "Drive",
   "es": "Propulsión"
@@ -3630,6 +3638,10 @@
  "concept_sr_funding_desc": {
   "en": "The level at which a [concept_space_milestone] is funded, from 0 to six levels past a cap that rises with technology. Each level up to the cap adds 0.5 a month to the pace of every running milestone. Each level past it adds less: the first 1/2 of a level, the next 1/3, down to 1/7. Every level costs innovation every week, in full.",
   "es": "El nivel con el que se financia un [concept_space_milestone|l], de 0 a seis niveles por encima de un tope que aumenta con la tecnología. Cada nivel hasta el tope suma 0,5 al mes al ritmo de todo hito en marcha. Cada nivel por encima del tope suma menos: el primero 1/2 de un nivel, el siguiente 1/3, hasta 1/7. Cada nivel cuesta innovación cada semana, íntegro."
+ },
+ "concept_sr_garrison": {
+  "en": "Garrison",
+  "es": "Guarnición"
  },
  "concept_sr_ground_type_desc": {
   "en": "Which goods a site's ground holds for $building_space_mine$s. A mine level on it makes more of some goods and less of others than the same level on $sr_ground_mixed$ ground. The site's [concept_sr_base_grade] then scales all of it. At base prices every type earns the same a level. Therefore, which type is best depends on which goods are expensive. What each type is rich and poor in:\\n#b $sr_ground_mixed$#!: the $sr_site_name_near_earth$, every good as the production method lists it.\\n#b $sr_ground_metallic$#!: rich in $gold$, $iron$ and $copper$. Poor in $sulfur$ and $glass$.\\n#b $sr_ground_rocky$#!: rich in $iron$ and $glass$. Poor in $gold$.\\n#b $sr_ground_carbonaceous$#!: rich in $sulfur$ and $glass$. Poor in $gold$.\\n#b $sr_ground_sulfurous$#!: very rich in $sulfur$. Poor in $gold$.\\n#b $sr_ground_hydrocarbon$#!: very rich in $glass$ and rich in $sulfur$. Poor in every metal.\\n#b $sr_ground_icy$#!: fairly rich in $sulfur$ and $glass$. Poor in $gold$.\\nAmong sites of one type, the better grade makes more of every good. It therefore earns more a level whenever the type makes money. Levels past all of our room count as $sr_ground_mixed$. Each site's hover in Solar System gives its type's figures.",
@@ -3750,6 +3762,10 @@
  "concept_subjugation_strength_desc": {
   "en": "How far a [concept_power_bloc_leader] stands above a [concept_power_bloc_member]. The $force_become_subject$ action, which makes the member your [concept_subject], needs a Subjugation Strength of at least #v 1.0#! against it.\\n\\nIts base is your [concept_prestige] divided by the member's, then divided by #v 20#!, so without a bonus you need twenty times its prestige. Your bloc's [concept_power_bloc_identity] can add a bonus:\\n• $identity_sovereign_empire$: #v +0.50#! against any member\\n• $identity_religious$: #v +0.40#! if the member shares your [concept_state_religion]\\n• $identity_ideological_union$: #v +0.40#! if it has your $lawgroup_governance_principles$ law\\n• $identity_cultural$: #v +0.40#! if it shares one of your [Concept('concept_primary_cultures', '$concept_primary_cultures|q$')]\\n• $identity_trade_league$: #v +0.40#! if its [concept_economic_dependence] on you is at least #b $ECONOMIC_DEPENDENCE_LABEL_3$#!\\n• $identity_military_treaty_organization$: #v +0.40#! if your [concept_army] is at least five times the size of its army\\n• $identity_creditors_consortium$: #v +0.40#! if it is under your receivership\\n\\n$identity_diplomatic$ gets no bonus. The $force_become_subject$ tooltip shows your current Subjugation Strength against a member, part by part.",
   "es": "Cuánto se sitúa un [concept_power_bloc_leader|l] por encima de un [concept_power_bloc_member|l]. La acción $force_become_subject$, que convierte al miembro en tu [concept_subject|l], necesita una Fuerza de sometimiento de al menos #v 1,0#! contra él.\\n\\nSu base es tu [concept_prestige|l] dividido entre el del miembro, y luego dividido entre #v 20#!, de modo que sin bonificación necesitas veinte veces su prestigio. El [concept_power_bloc_identity|l] de tu bloque puede añadir una bonificación:\\n• $identity_sovereign_empire$: #v +0,50#! contra cualquier miembro\\n• $identity_religious$: #v +0,40#! si el miembro comparte tu [concept_state_religion|l]\\n• $identity_ideological_union$: #v +0,40#! si tiene la misma ley de $lawgroup_governance_principles$ que tú\\n• $identity_cultural$: #v +0,40#! si comparte una de tus [Concept('concept_primary_cultures', '$concept_primary_cultures|q$')]\\n• $identity_trade_league$: #v +0,40#! si su [concept_economic_dependence|l] respecto de ti es de al menos #b $ECONOMIC_DEPENDENCE_LABEL_3$#!\\n• $identity_military_treaty_organization$: #v +0,40#! si tu [concept_army|l] es al menos cinco veces mayor que su ejército\\n• $identity_creditors_consortium$: #v +0,40#! si está bajo tu intervención\\n\\n$identity_diplomatic$ no recibe bonificación. El tooltip de $force_become_subject$ muestra tu Fuerza de sometimiento actual contra un miembro, parte por parte."
+ },
+ "concept_taboo_breaker": {
+  "en": "Taboo-Breaker",
+  "es": "Infractor del tabú"
  },
  "concept_target_defenses": {
   "en": "Target's Defenses",
@@ -4266,6 +4282,10 @@
  "concept_un_charter_desc": {
   "en": "The founding treaty of the United Nations, which holds the target of [concept_un_authority] under a ceiling: 70 under the founding charter, 85 after Charter Reform I (Standing Mandate Force and Compulsory Jurisdiction), 100 after Charter Reform II (Veto Restraint and the UN Levy). Reform I opens the Strong tier, where sanctions become embargoes, and new business: referrals to the World Court, arms embargoes, the suspension of a member's credentials, the Standing UN Force, electoral observers and the Convention on Cultural Diversity; it also gives the [concept_un_development_fund] 5% of the UN budget and raises its line to a quarter of the members' average. Reform II opens the Supranational tier, where [concept_un_dues] rise to 1% of GDP, restrains the veto (a resolution a two-thirds supermajority carries is no longer stopped by a [Concept('concept_un_veto','veto')]), opens binding ceasefires, supervised referendums on independence and the Treaty on the Prohibition of Nuclear Weapons, and gives the Development Fund a quarter of the budget and a line of half the average. A reform may be tabled only once authority has held within 5 points of the ceiling for 24 months running, and not within five years of the last reform vote, carried or not; it needs a two-thirds supermajority of all members and can be [Concept('concept_un_veto','vetoed')] outright by any [concept_un_permanent_member].",
   "es": "El tratado fundacional de las Naciones Unidas, que mantiene el objetivo de la [concept_un_authority|l] bajo un techo: 70 con la carta fundacional, 85 tras la Reforma de la Carta I (Fuerza permanente de mandato y Jurisdicción obligatoria), 100 tras la Reforma de la Carta II (Moderación del veto y el Gravamen de la ONU). La Reforma I abre el nivel Fuerte, donde las sanciones pasan a ser embargos, y nuevos asuntos: remisiones al Tribunal Mundial, embargos de armas, la suspensión de las credenciales de un miembro, la Fuerza permanente de la ONU, observadores electorales y la Convención sobre la diversidad cultural; también da al [concept_un_development_fund] el 5% del presupuesto de la ONU y eleva su línea a una cuarta parte de la media de los miembros. La Reforma II abre el nivel Supranacional, donde las [concept_un_dues|l] suben al 1% del PIB, modera el veto (una resolución que aprueba una supermayoría de dos tercios ya no la detiene un [Concept('concept_un_veto','veto')]), abre los altos el fuego vinculantes, los referendos supervisados de independencia y el Tratado sobre la Prohibición de las Armas Nucleares, y da al Fondo de Desarrollo una cuarta parte del presupuesto y una línea de la mitad de la media. Una reforma solo puede presentarse cuando la autoridad se ha mantenido a menos de 5 puntos del techo durante 24 meses seguidos, y no dentro de los cinco años siguientes a la última votación de reforma, aprobada o no; necesita una supermayoría de dos tercios de todos los miembros y puede ser [Concept('concept_un_veto','vetada')] de plano por cualquier [concept_un_permanent_member|l]."
+ },
+ "concept_un_contingent": {
+  "en": "Contingent",
+  "es": "Contingente"
  },
  "concept_un_credentials": {
   "en": "Credentials",
@@ -6886,6 +6906,10 @@
  "gw_btn_repeal": {
   "en": "Repeal",
   "es": "Derogar"
+ },
+ "gw_climate_dislocation": {
+  "en": "Climate Dislocation",
+  "es": "Desplazamiento climático"
  },
  "gw_emis_pending": {
   "en": "The first yearly emissions figures arrive in January.",
@@ -12519,6 +12543,30 @@
   "en": "Our [concept_power_bloc]'s richer members lend to us, and we build faster for it.",
   "es": "Los miembros más ricos de nuestro [concept_power_bloc|l] nos prestan, y por ello construimos más rápido."
  },
+ "te_crim_leakage": {
+  "en": "Unexplained Leakage",
+  "es": "Fugas inexplicadas"
+ },
+ "te_crim_prosecution": {
+  "en": "Criminal Prosecution",
+  "es": "Procesamiento penal"
+ },
+ "te_crim_racket": {
+  "en": "Criminal Rackets",
+  "es": "Extorsiones criminales"
+ },
+ "te_crim_raid": {
+  "en": "Police Raids",
+  "es": "Redadas policiales"
+ },
+ "te_crim_smuggling": {
+  "en": "Smuggling",
+  "es": "Contrabando"
+ },
+ "te_crim_turf": {
+  "en": "Turf War",
+  "es": "Guerra territorial"
+ },
  "te_debris_cleaner_prestige_desc": {
   "en": "Our Space Program clears debris that every country in orbit would otherwise have to fly through, and the world notices: +1% prestige for every 0.1 point we remove a month.",
   "es": "Nuestro programa espacial despeja restos por los que, de otro modo, tendría que volar cualquier país en órbita, y el mundo lo nota: +1% de prestigio por cada 0,1 puntos que retiramos al mes."
@@ -13050,6 +13098,26 @@
  "te_political_commissars_indoctrination_desc": {
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "es": "Los comisarios del partido en cada unidad adoctrinan a la tropa, y a través de ella a sus familias, en la lealtad al gobierno. Escala con la proporción de tus batallones regulares entrenados con $pm_political_commissars$."
+ },
+ "te_rb_audit": {
+  "en": "Regional Audit",
+  "es": "Auditoría regional"
+ },
+ "te_rb_cohesion": {
+  "en": "Regional Cohesion",
+  "es": "Cohesión regional"
+ },
+ "te_rb_enforcement": {
+  "en": "Federal Enforcement",
+  "es": "Imposición federal"
+ },
+ "te_rb_noncompliance": {
+  "en": "Regional Non-Compliance",
+  "es": "Incumplimiento regional"
+ },
+ "te_rb_outlier": {
+  "en": "Outlier Region",
+  "es": "Región atípica"
  },
  "te_rc_contribution": {
   "en": "Research Commons: Contribution",

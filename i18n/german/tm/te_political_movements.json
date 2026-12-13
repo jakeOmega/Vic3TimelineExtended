@@ -3,9 +3,17 @@
   "en": "Anti-War Movement",
   "de": "Antikriegsbewegung"
  },
+ "movement_anti_war_short": {
+  "en": "Anti-War",
+  "de": "Antikrieg"
+ },
  "movement_civil_rights": {
   "en": "Civil Rights Movement",
   "de": "Bürgerrechtsbewegung"
+ },
+ "movement_civil_rights_short": {
+  "en": "Civil Rights",
+  "de": "Bürgerrechte"
  },
  "movement_crushed_assimilation_drive_modifier": {
   "en": "Assimilation Drive",
@@ -55,12 +63,36 @@
   "en": "Environmental Movement",
   "de": "Umweltbewegung"
  },
+ "movement_environmental_short": {
+  "en": "Environmentalist",
+  "de": "Umweltschützer"
+ },
+ "movement_pan_religious": {
+  "en": "Pan-Religious Movement",
+  "de": "Panreligiöse Bewegung"
+ },
+ "movement_pan_religious_name": {
+  "en": "Pan-[RELIGION.GetNameNoFormatting] Movement",
+  "de": "Pan-[RELIGION.GetNameNoFormatting]-Bewegung"
+ },
+ "movement_pan_religious_short": {
+  "en": "Pan-Religious",
+  "de": "Panreligiös"
+ },
  "movement_technocratic": {
   "en": "Technocratic Movement",
   "de": "Technokratische Bewegung"
  },
+ "movement_technocratic_short": {
+  "en": "Technocratic",
+  "de": "Technokratisch"
+ },
  "movement_transhumanist": {
   "en": "Transhumanist Movement",
   "de": "Transhumanistische Bewegung"
+ },
+ "movement_transhumanist_short": {
+  "en": "Transhumanist",
+  "de": "Transhumanistisch"
  }
 }

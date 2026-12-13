@@ -123,6 +123,22 @@
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "ru": "Налоговые льготы позволяют правительству снижать налоги на местном уровне, повышая одобрение."
  },
+ "decree_te_rb_commissioner": {
+  "en": "Regional Commissioner",
+  "ru": "Региональный уполномоченный"
+ },
+ "decree_te_rb_development": {
+  "en": "Development Priority",
+  "ru": "Приоритет развития"
+ },
+ "decree_te_rb_garrison": {
+  "en": "Federal Garrison",
+  "ru": "Федеральный гарнизон"
+ },
+ "decree_te_rb_patronage": {
+  "en": "Federal Patronage",
+  "ru": "Федеральное покровительство"
+ },
  "decree_trade_reform": {
   "en": "Trade Reform",
   "ru": "Торговая реформа"

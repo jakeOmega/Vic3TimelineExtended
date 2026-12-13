@@ -123,6 +123,22 @@
   "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
   "es": "Las exenciones fiscales permiten al gobierno reducir los impuestos a nivel local, lo que aumenta la aprobación."
  },
+ "decree_te_rb_commissioner": {
+  "en": "Regional Commissioner",
+  "es": "Comisario regional"
+ },
+ "decree_te_rb_development": {
+  "en": "Development Priority",
+  "es": "Prioridad de desarrollo"
+ },
+ "decree_te_rb_garrison": {
+  "en": "Federal Garrison",
+  "es": "Guarnición federal"
+ },
+ "decree_te_rb_patronage": {
+  "en": "Federal Patronage",
+  "es": "Clientelismo federal"
+ },
  "decree_trade_reform": {
   "en": "Trade Reform",
   "es": "Reforma comercial"

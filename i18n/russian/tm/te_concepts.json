@@ -3015,6 +3015,10 @@
   "en": "This factor scales the [concept_operation_detection] of each operation. It measures your $country_covert_operation_efficiency_mult$ against the target's own. When yours is ahead, the factor falls, down to #G ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_min')|1]#!. When the target's is ahead, it rises, up to #R ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_max')|1]#!. At equal efficiency, the factor is ×1. The efficiency comes from technologies, laws and the Ministry of Intelligence and Security, and the same technologies serve both sides.",
   "ru": "Этот коэффициент масштабирует [Concept('concept_operation_detection','риск обнаружения')] каждой операции. Он сравнивает показатель «$country_covert_operation_efficiency_mult$» у вас и у цели. Когда ваш показатель выше, коэффициент падает, вплоть до #G ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_min')|1]#!. Когда выше показатель цели, коэффициент растёт, вплоть до #R ×[GetPlayer.MakeScope.ScriptValue('covert_detection_efficiency_factor_max')|1]#!. При равной эффективности коэффициент равен ×1. Эффективность складывается из технологий, законов и Министерства разведки и безопасности, причём одни и те же технологии служат обеим сторонам."
  },
+ "concept_covert_friend": {
+  "en": "Friend",
+  "ru": "Друг"
+ },
  "concept_covert_funding": {
   "en": "Covert Funding",
   "ru": "Тайное финансирование"
@@ -3599,6 +3603,10 @@
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
   "ru": "Корабли, основывающие колонию в рамках [Concept('concept_solar_colonization','солнечной колонизации')], оплаченные прогрессом программы. Колониальный флот уходит с Земли в [Concept('concept_sr_launch_window','стартовом окне')] своего объекта и летит в темпе нашего [Concept('concept_sr_drive','двигателя')]. Первый флот, который сядет, занимает объект. Остальные летят на другой свободный объект той же планеты либо гибнут. Колониальный флот не несёт орудий. Боевые корабли — это [Concept('concept_sr_space_fleet','космические флоты')].\\n\\nПри полноценных колониях колониальный флот — это флот колониальных кораблей в одной из наших девяти ячеек флота. Колониальный корабль уходит только в тот месяц, когда его топлива хватает на перелёт. Он не уходит, пока у Земли стоит вражеский флот. Он также ждёт, пока вражеский флот, способный его настичь, находится в точке его объекта или летит туда. На химических ракетах топлива колониального корабля хватает на перелёт к астероиду только в месяцы вокруг лучшего месяца окна. К Палладе, чья орбита круто наклонена, его не хватает никогда. Колониальному флоту не нужно Космическое командование, чтобы двигаться, и он никогда не сражается. Однако вражеский флот, вступивший в бой с колониальным флотом и летящий не медленнее него, настигает его. У Земли или там, где у нас есть колония, вражеский флот настигает его при любой скорости. Размер колониального флота — это его мощь колониальных кораблей, по одному очку за каждое очко прогресса, которое его построило. Основание объекта расходует цель объекта в мощи колониальных кораблей, а остаток остаётся на борту. Настигнутый колониальный флот теряет всю свою мощь колониальных кораблей. Боевой флот, несущий колониальные корабли, в бою теряет такую же долю мощи колониальных кораблей, как и своей собственной силы. Когда объект занят, флот, отправленный программой, основывает другой свободный объект в той же точке, на который хватает его мощи. Если такого нет, он остаётся на месте. Колониальный флот без объекта основывает объект, только когда мы выбираем «Основать на месте». Флот, отправленный программой, отказывается от своего объекта, когда мы отправляем его кнопкой «Вперёд». Колониальный флот, ожидающий на Земле, первым отдаёт свою мощь колониальных кораблей нашей следующей автоматической отправке. При отправке «Вручную» каждый раз, когда программа достигает цели, этот прогресс присоединяется к нашему колониальному флоту, ожидающему на Земле."
  },
+ "concept_sr_crew": {
+  "en": "Crew",
+  "ru": "Экипаж"
+ },
  "concept_sr_drive": {
   "en": "Drive",
   "ru": "Двигатель"
@@ -3626,6 +3634,10 @@
  "concept_sr_funding_desc": {
   "en": "The level at which a [concept_space_milestone] is funded, from 0 to six levels past a cap that rises with technology. Each level up to the cap adds 0.5 a month to the pace of every running milestone. Each level past it adds less: the first 1/2 of a level, the next 1/3, down to 1/7. Every level costs innovation every week, in full.",
   "ru": "Уровень, на котором финансируется [concept_space_milestone|l], от 0 до шести уровней сверх предела, растущего с технологиями. Каждый уровень до предела добавляет 0,5 в месяц к темпу каждой идущей вехи. Каждый уровень сверх него добавляет меньше: первый — 1/2 уровня, следующий — 1/3, и так далее до 1/7. Каждый уровень каждую неделю стоит инноваций, полностью."
+ },
+ "concept_sr_garrison": {
+  "en": "Garrison",
+  "ru": "Гарнизон"
  },
  "concept_sr_ground_type_desc": {
   "en": "Which goods a site's ground holds for $building_space_mine$s. A mine level on it makes more of some goods and less of others than the same level on $sr_ground_mixed$ ground. The site's [concept_sr_base_grade] then scales all of it. At base prices every type earns the same a level. Therefore, which type is best depends on which goods are expensive. What each type is rich and poor in:\\n#b $sr_ground_mixed$#!: the $sr_site_name_near_earth$, every good as the production method lists it.\\n#b $sr_ground_metallic$#!: rich in $gold$, $iron$ and $copper$. Poor in $sulfur$ and $glass$.\\n#b $sr_ground_rocky$#!: rich in $iron$ and $glass$. Poor in $gold$.\\n#b $sr_ground_carbonaceous$#!: rich in $sulfur$ and $glass$. Poor in $gold$.\\n#b $sr_ground_sulfurous$#!: very rich in $sulfur$. Poor in $gold$.\\n#b $sr_ground_hydrocarbon$#!: very rich in $glass$ and rich in $sulfur$. Poor in every metal.\\n#b $sr_ground_icy$#!: fairly rich in $sulfur$ and $glass$. Poor in $gold$.\\nAmong sites of one type, the better grade makes more of every good. It therefore earns more a level whenever the type makes money. Levels past all of our room count as $sr_ground_mixed$. Each site's hover in Solar System gives its type's figures.",
@@ -3746,6 +3758,10 @@
  "concept_subjugation_strength_desc": {
   "en": "How far a [concept_power_bloc_leader] stands above a [concept_power_bloc_member]. The $force_become_subject$ action, which makes the member your [concept_subject], needs a Subjugation Strength of at least #v 1.0#! against it.\\n\\nIts base is your [concept_prestige] divided by the member's, then divided by #v 20#!, so without a bonus you need twenty times its prestige. Your bloc's [concept_power_bloc_identity] can add a bonus:\\n• $identity_sovereign_empire$: #v +0.50#! against any member\\n• $identity_religious$: #v +0.40#! if the member shares your [concept_state_religion]\\n• $identity_ideological_union$: #v +0.40#! if it has your $lawgroup_governance_principles$ law\\n• $identity_cultural$: #v +0.40#! if it shares one of your [Concept('concept_primary_cultures', '$concept_primary_cultures|q$')]\\n• $identity_trade_league$: #v +0.40#! if its [concept_economic_dependence] on you is at least #b $ECONOMIC_DEPENDENCE_LABEL_3$#!\\n• $identity_military_treaty_organization$: #v +0.40#! if your [concept_army] is at least five times the size of its army\\n• $identity_creditors_consortium$: #v +0.40#! if it is under your receivership\\n\\n$identity_diplomatic$ gets no bonus. The $force_become_subject$ tooltip shows your current Subjugation Strength against a member, part by part.",
   "ru": "Насколько [concept_power_bloc_leader|l] стоит выше [Concept('concept_power_bloc_member','члена блока')]. Действие «$force_become_subject$», делающее члена вашим [Concept('concept_subject','зависимым государством')], требует «Силы подчинения» не менее #v 1,0#! против него.\\n\\nЕё основа — ваш [concept_prestige|l], делённый на престиж члена, затем делённый на #v 20#!, так что без бонуса вам нужен престиж в двадцать раз выше его. Бонус может добавить [concept_power_bloc_identity|l] вашего блока:\\n• $identity_sovereign_empire$: #v +0,50#! против любого члена\\n• $identity_religious$: #v +0,40#!, если член исповедует вашу [Concept('concept_state_religion','государственную религию')]\\n• $identity_ideological_union$: #v +0,40#!, если у него такой же закон из группы $lawgroup_governance_principles$, как у вас\\n• $identity_cultural$: #v +0,40#!, если у него общая с вами культура из числа: [Concept('concept_primary_cultures', '$concept_primary_cultures|q$')|l]\\n• $identity_trade_league$: #v +0,40#!, если его [concept_economic_dependence|l] от вас не ниже уровня #b $ECONOMIC_DEPENDENCE_LABEL_3$#!\\n• $identity_military_treaty_organization$: #v +0,40#!, если ваша [concept_army|l] как минимум в пять раз больше его армии\\n• $identity_creditors_consortium$: #v +0,40#!, если он находится под вашим внешним управлением\\n\\n$identity_diplomatic$ бонуса не получает. Подсказка действия «$force_become_subject$» показывает вашу текущую «Силу подчинения» против члена по частям."
+ },
+ "concept_taboo_breaker": {
+  "en": "Taboo-Breaker",
+  "ru": "Нарушитель табу"
  },
  "concept_target_defenses": {
   "en": "Target's Defenses",
@@ -4262,6 +4278,10 @@
  "concept_un_charter_desc": {
   "en": "The founding treaty of the United Nations, which holds the target of [concept_un_authority] under a ceiling: 70 under the founding charter, 85 after Charter Reform I (Standing Mandate Force and Compulsory Jurisdiction), 100 after Charter Reform II (Veto Restraint and the UN Levy). Reform I opens the Strong tier, where sanctions become embargoes, and new business: referrals to the World Court, arms embargoes, the suspension of a member's credentials, the Standing UN Force, electoral observers and the Convention on Cultural Diversity; it also gives the [concept_un_development_fund] 5% of the UN budget and raises its line to a quarter of the members' average. Reform II opens the Supranational tier, where [concept_un_dues] rise to 1% of GDP, restrains the veto (a resolution a two-thirds supermajority carries is no longer stopped by a [Concept('concept_un_veto','veto')]), opens binding ceasefires, supervised referendums on independence and the Treaty on the Prohibition of Nuclear Weapons, and gives the Development Fund a quarter of the budget and a line of half the average. A reform may be tabled only once authority has held within 5 points of the ceiling for 24 months running, and not within five years of the last reform vote, carried or not; it needs a two-thirds supermajority of all members and can be [Concept('concept_un_veto','vetoed')] outright by any [concept_un_permanent_member].",
   "ru": "Учредительный договор Организации Объединённых Наций, который держит цель [concept_un_authority|l] под потолком: 70 по первоначальному уставу, 85 после Реформы Устава I (Постоянные мандатные силы и Обязательная юрисдикция), 100 после Реформы Устава II (Сдержанность в применении вето и Сбор ООН). Реформа I открывает сильный уровень, на котором санкции становятся эмбарго, и новые дела: передачу споров во Всемирный суд, оружейные эмбарго, приостановку полномочий члена, Постоянные силы ООН, избирательных наблюдателей и Конвенцию о культурном разнообразии; она также отдаёт [Concept('concept_un_development_fund','Всемирному фонду развития')] 5% бюджета ООН и поднимает его порог до четверти среднего показателя членов. Реформа II открывает надгосударственный уровень, на котором [concept_un_dues|l] растут до 1% ВВП, сдерживает вето (резолюцию, принятую квалифицированным большинством в две трети, больше не останавливает [Concept('concept_un_veto','вето')]), открывает обязательные прекращения огня, наблюдаемые референдумы о независимости и Договор о запрещении ядерного оружия и отдаёт Фонду развития четверть бюджета и порог в половину среднего. Реформу можно вынести на голосование, только если авторитет держался в пределах 5 пунктов от потолка 24 месяца подряд и не ранее чем через пять лет после последнего голосования по реформе, принятой или нет; для неё нужно квалифицированное большинство в две трети всех членов, и любой [Concept('concept_un_permanent_member','постоянный член')] может полностью [Concept('concept_un_veto','отклонить её вето')]."
+ },
+ "concept_un_contingent": {
+  "en": "Contingent",
+  "ru": "Контингент"
  },
  "concept_un_credentials": {
   "en": "Credentials",
@@ -6882,6 +6902,10 @@
  "gw_btn_repeal": {
   "en": "Repeal",
   "ru": "Отменить"
+ },
+ "gw_climate_dislocation": {
+  "en": "Climate Dislocation",
+  "ru": "Климатические перемещения"
  },
  "gw_emis_pending": {
   "en": "The first yearly emissions figures arrive in January.",
@@ -12515,6 +12539,30 @@
   "en": "Our [concept_power_bloc]'s richer members lend to us, and we build faster for it.",
   "ru": "Более богатые члены нашего [Concept('concept_power_bloc','силового блока')] кредитуют нас, и благодаря этому мы строим быстрее."
  },
+ "te_crim_leakage": {
+  "en": "Unexplained Leakage",
+  "ru": "Необъяснимая утечка"
+ },
+ "te_crim_prosecution": {
+  "en": "Criminal Prosecution",
+  "ru": "Уголовное преследование"
+ },
+ "te_crim_racket": {
+  "en": "Criminal Rackets",
+  "ru": "Преступные рэкеты"
+ },
+ "te_crim_raid": {
+  "en": "Police Raids",
+  "ru": "Полицейские рейды"
+ },
+ "te_crim_smuggling": {
+  "en": "Smuggling",
+  "ru": "Контрабанда"
+ },
+ "te_crim_turf": {
+  "en": "Turf War",
+  "ru": "Территориальная война"
+ },
  "te_debris_cleaner_prestige_desc": {
   "en": "Our Space Program clears debris that every country in orbit would otherwise have to fly through, and the world notices: +1% prestige for every 0.1 point we remove a month.",
   "ru": "Наша космическая программа очищает орбиту от обломков, через которые иначе пришлось бы лететь каждой стране, и мир это замечает: +1% престижа за каждые 0,1 пункта, убранные за месяц."
@@ -13046,6 +13094,26 @@
  "te_political_commissars_indoctrination_desc": {
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "ru": "Партийные комиссары в каждой части обучают войска, а через них и их семьи, лояльности правительству. Масштабируется долей ваших регулярных батальонов, обученных по методу $pm_political_commissars$."
+ },
+ "te_rb_audit": {
+  "en": "Regional Audit",
+  "ru": "Региональный аудит"
+ },
+ "te_rb_cohesion": {
+  "en": "Regional Cohesion",
+  "ru": "Региональная сплочённость"
+ },
+ "te_rb_enforcement": {
+  "en": "Federal Enforcement",
+  "ru": "Федеральное принуждение"
+ },
+ "te_rb_noncompliance": {
+  "en": "Regional Non-Compliance",
+  "ru": "Региональное неисполнение"
+ },
+ "te_rb_outlier": {
+  "en": "Outlier Region",
+  "ru": "Нетипичный регион"
  },
  "te_rc_contribution": {
   "en": "Research Commons: Contribution",

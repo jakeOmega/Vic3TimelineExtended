@@ -252,8 +252,8 @@
   "ru": "#R Нет министерства#!"
  },
  "je_ch_ov_prog_running": {
-  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of 4 Running",
-  "ru": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! из 4 запущено"
+  "en": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! of 5 Running",
+  "ru": "#v [Country.MakeScope.ScriptValue('ch_prog_count_display')|0]#! из 5 запущено"
  },
  "je_ch_ov_prog_tt_list": {
   "en": "#title $je_ch_widget_programmes_header$#!\\n$je_ch_widget_prog_outreach$: $je_ch_widget_prog_outreach_status$\\n$je_ch_widget_prog_institutes$: $je_ch_widget_prog_institutes_status$\\n$je_ch_widget_prog_media$: $je_ch_widget_prog_media_status$\\n$je_ch_widget_prog_protectionism$: $je_ch_widget_prog_protectionism_status$\\nFunding: #v [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0]#! of #v [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]#!, @money!#R [Country.MakeScope.ScriptValue('ch_program_funding_total_cost_display')|D]#!/week",
@@ -442,6 +442,10 @@
  "je_ch_widget_prog_protectionism": {
   "en": "Cultural Protectionism",
   "ru": "Культурный протекционизм"
+ },
+ "je_ch_widget_prog_sponsor_orgs": {
+  "en": "Sponsor Kindred Organizations",
+  "ru": "Спонсировать родственные организации"
  },
  "je_ch_widget_programmes_header": {
   "en": "Cultural Programs",
@@ -782,6 +786,10 @@
  "je_colonial_empire_drift_acceptance_tt": {
   "en": "Colonies with a severely unaccepted population drain stability; overseas states where everyone is well accepted add to it.",
   "ru": "Колонии с сильно непринятым населением истощают стабильность; заморские области, где все хорошо приняты, добавляют её."
+ },
+ "je_colonial_empire_drift_actors": {
+  "en": "Private actors",
+  "ru": "Частные акторы"
  },
  "je_colonial_empire_drift_base": {
   "en": "Base decline",
@@ -2559,6 +2567,10 @@
   "en": "#bold $iw_op_name_financial_subversion$#!\\nOn [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetName], at base strength:\\n[GetStaticModifier('covert_financial_subversion').GetDesc]\\n$je_iw_op_row_strength_line$",
   "ru": "#bold $iw_op_name_financial_subversion$#!\\nПротив страны [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetName] при базовой силе:\\n[GetStaticModifier('covert_financial_subversion').GetDesc]\\n$je_iw_op_row_strength_line$"
  },
+ "je_iw_op_row_fund_org": {
+  "en": "$iw_op_name_fund_org$ vs [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]",
+  "ru": "$iw_op_name_fund_org$: [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]"
+ },
  "je_iw_op_row_ideological_subversion": {
   "en": "$iw_op_name_ideological_subversion$ vs [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]",
   "ru": "$iw_op_name_ideological_subversion$ против страны [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]"
@@ -2691,6 +2703,10 @@
   "en": "Each month from #bold;yellow Establishing#! on, this operation adds progress to a [concept_technology] in its tree (production for Industrial Espionage, military for Military Espionage) that its target has researched and we have not: our current research if it is one, otherwise a random one we could research now. At base strength that is #G [GetPlayer.MakeScope.ScriptValue('covert_tech_theft_share_percent_display')|0]%#! of the technology's era cost, multiplied by phase and priority. Each espionage operation steals on its own, and ends once its target has nothing left we could take.",
   "ru": "Каждый месяц, начиная со стадии #bold;yellow становления#!, эта операция добавляет прогресс к [Concept('concept_technology','технологии')] в своей ветви (производственной — для «Промышленного шпионажа», военной — для «Военного шпионажа»), которую изучила цель, а мы нет: нашему текущему исследованию, если оно подходит, иначе случайной, которую мы могли бы изучить сейчас. При базовой силе это #G [GetPlayer.MakeScope.ScriptValue('covert_tech_theft_share_percent_display')|0]%#! стоимости технологии её эпохи, умноженной на фазу и приоритет. Каждая шпионская операция ворует сама по себе и заканчивается, когда у цели не остаётся того, что мы могли бы взять."
  },
+ "je_iw_op_row_undermine_org": {
+  "en": "$iw_op_name_undermine_org$ vs [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]",
+  "ru": "$iw_op_name_undermine_org$: [ScriptContainer.MakeScope.Var('iw_target_capital').GetState.GetCountry.GetNameNoFlag]"
+ },
  "je_iw_ov_capacity_tt": {
   "en": "#bold [concept_intelligence_capacity]: [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_relative_display')|0]%#! of the world's best (#v [JournalEntry.GetCountry.MakeScope.ScriptValue('global_max_ic_display')|0]#!)\\n[concept_literacy]: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_from_literacy_display')|0]#!\\n[Concept('concept_gdp', 'GDP')] share: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_from_gdp_display')|0]#!\\nBase, rank, technology and laws: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_from_modifiers_display')|0]#!\\n\\n#bold Where the base, rank, technology and laws part comes from#!\\n[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_intelligence_capacity_add')]",
   "ru": "#bold [concept_intelligence_capacity]: [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_display')|0]#!\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_relative_display')|0]%#! от лучшего в мире (#v [JournalEntry.GetCountry.MakeScope.ScriptValue('global_max_ic_display')|0]#!)\\n[concept_literacy]: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_from_literacy_display')|0]#!\\nДоля [Concept('concept_gdp', 'ВВП')]: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_from_gdp_display')|0]#!\\nБаза, ранг, технологии и законы: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_from_modifiers_display')|0]#!\\n\\n#bold Откуда берётся часть «база, ранг, технологии и законы»#!\\n[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_intelligence_capacity_add')]"
@@ -2818,6 +2834,10 @@
  "je_iw_tc_next_none": {
   "en": "Every tier reached.",
   "ru": "Все уровни достигнуты."
+ },
+ "je_iw_te_pa_di_line": {
+  "en": "Domestic Investigation of [GetPlayer.GetCustom('te_pa_di_name')], priority #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: chance of exposure #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!",
+  "ru": "Внутреннее расследование: [GetPlayer.GetCustom('te_pa_di_name')], приоритет #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!, шанс разоблачения #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!"
  },
  "je_iw_tradecraft_line_next": {
   "en": "· next [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_disp_tc_next_floor')|0]",
@@ -3242,6 +3262,14 @@
  "je_nuclear_program_widget_rate_value": {
   "en": "#v [Country.MakeScope.ScriptValue('nuclear_program_display_monthly_progress')|1]#! / month",
   "ru": "#v [Country.MakeScope.ScriptValue('nuclear_program_display_monthly_progress')|1]#! / мес."
+ },
+ "je_nuclear_program_widget_taboo_breaker_label": {
+  "en": "Taboo-breaker",
+  "ru": "Нарушитель табу"
+ },
+ "je_nuclear_program_widget_taboo_breaker_value": {
+  "en": "judged at #v [Country.MakeScope.ScriptValue('nd_taboo_price_value')|0]#! · #v [Country.MakeScope.ScriptValue('nd_taboo_breaker_days_left')|0]#! days left",
+  "ru": "оценка при #v [Country.MakeScope.ScriptValue('nd_taboo_price_value')|0]#! · осталось: #v [Country.MakeScope.ScriptValue('nd_taboo_breaker_days_left')|0]#! дн."
  },
  "je_nuclear_program_widget_taboo_burden_label": {
   "en": "Burden of our arsenal",
@@ -9547,6 +9575,18 @@
   "en": "Maps of the world drawn from the census and the state of the realm. Pick a map with the buttons above; hover a state for its figure. The map shows only while this page is open: the eye at the top left fades the page, so you can see the map behind it.",
   "ru": "Карты мира, составленные по переписи населения и состоянию державы. Выберите карту кнопками выше; наведите курсор на область, чтобы увидеть её показатель. Карта показывается, только пока эта страница открыта: глаз в левом верхнем углу делает страницу прозрачной, чтобы за ней была видна карта."
  },
+ "je_te_pa_pledge_1": {
+  "en": "Pledge: Promised Enactment",
+  "ru": "Обязательство: обещанное принятие"
+ },
+ "je_te_pa_pledge_2": {
+  "en": "Pledge: Promised Enactment",
+  "ru": "Обязательство: обещанное принятие"
+ },
+ "je_te_pa_pledge_3": {
+  "en": "Pledge: Promised Enactment",
+  "ru": "Обязательство: обещанное принятие"
+ },
  "je_tp_tsar_heir_of_alexander_combined_transport_share_tt": {
   "en": "Together, two of $mobilization_option_rail_transport$, $mobilization_option_air_transport$ and $mobilization_option_space_transport$ are used by at least 75% of [Concept('concept_battalion','$concept_battalions|q$')] (add their shares above)",
   "ru": "Любые два из вариантов $mobilization_option_rail_transport$, $mobilization_option_air_transport$ и $mobilization_option_space_transport$ вместе используются не менее чем в 75% [Concept('concept_battalion','батальонов')] (сложите их доли выше)"
@@ -14728,8 +14768,8 @@
   "ru": "$je_un_terms_sanctions$\\n\\n#lore Плюс то, что каждая [concept_un_resolution|l] даёт автору и членам.#!"
  },
  "je_un_terms_scaled": {
-  "en": "#lore Shown at ×1; terms marked scaled follow [concept_un_enforcement].#!",
-  "ru": "#lore Показано при ×1; условия с пометкой «масштаб» определяет [concept_un_enforcement|l].#!"
+  "en": "#lore Shown at ×1. Terms marked scaled follow [concept_un_enforcement].#!",
+  "ru": "#lore Показано при ×1. Условия с пометкой «масштаб» определяет [concept_un_enforcement|l].#!"
  },
  "je_un_terms_space": {
   "en": "#bold Every party#! (scaled):\\n[GetStaticModifier('un_space_partnership_modifier').GetDesc]\\nOnce a party has finished the [concept_space_race], its progress bonus counts toward its commercial space dividend instead.\\n#bold The leader#! (scaled): a party with as many of the eight main [Concept('concept_space_milestone','milestones')] as any country in the world, members or not, once that is three or more:\\n[GetStaticModifier('un_regime_space_leader_modifier').GetDesc]\\n#bold A laggard#! (scaled): a party three or more milestones behind:\\n[GetStaticModifier('un_regime_space_laggard_modifier').GetDesc]\\n#bold A party with an $building_orbital_battlestation$#! (scaled). The treaty condemns the battlestation but does not forbid it:\\n[GetStaticModifier('un_regime_space_weapon_modifier').GetDesc]\\n$je_un_terms_scaled$",
