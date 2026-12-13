@@ -790,8 +790,12 @@ types te_pa_movement_types
 				parentanchor = left|vcenter
 				texture = "[PoliticalMovement.GetTexture]"
 			}
+			### The organization's own name where it has one (the owner's
+			### polish brief of 2026-12-12: the organization's name everywhere),
+			### else the movement's.
 			textbox = {
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
 				position = { 36 0 }
 				parentanchor = left|vcenter
 				autoresize = yes
@@ -801,6 +805,18 @@ types te_pa_movement_types
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
+			}
+			textbox = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
+				position = { 36 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 150 -1 }
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_org_row_name"
 			}
 			widget = {
 				position = { 190 0 }
@@ -967,6 +983,7 @@ types te_pa_movement_types
 				}
 			}
 			textbox = {
+				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
 				position = { 48 0 }
 				parentanchor = left|vcenter
 				autoresize = yes
@@ -978,10 +995,48 @@ types te_pa_movement_types
 				default_format = "#title"
 				raw_text = "[PoliticalMovement.GetNameNoFormatting]"
 			}
+			### An organization's page is headed by its own name (the owner's
+			### polish brief of 2026-12-12), its full name and what it is on
+			### the hover; the movement it organizes is named once, on the line
+			### under the rule, as a link.
+			textbox = {
+				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
+				position = { 48 0 }
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 432 44 }
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				tooltip = "te_pa_org_page_name_tt"
+				text = "te_pa_org_row_name"
+			}
 		}
 		divider_clean = {
 			blockoverride "size" {
 				size = { 480 2 }
+			}
+		}
+		### The one place an organization's page names its movement: a link
+		### that opens the movement's panel, as the icon above does.
+		button = {
+			visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			size = { 480 24 }
+			onclick = "[GetVariableSystem.Clear('te_popup')]"
+			onclick = "[InformationPanelBar.OpenPoliticalMovementPanel( PoliticalMovement.AccessSelf )]"
+			tooltip = "te_pa_org_page_movement_tt"
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 480
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_org_page_movement"
 			}
 		}
 		te_pa_line = {
@@ -1109,23 +1164,10 @@ types te_pa_movement_types
 				text = "te_pa_org_page_heading"
 			}
 		}
-		### A2b's review: its own hover, without the Country's adjective, which a hover
-		### inside the page cannot read (the row's hover is this one too).
-		### Slice C: no adjective before a National organization's name (archetype 3),
-		### whose part names its people or cause (te_pa_org_who_c). Two lines, each
-		### naming its key: the page is an item of the country's list, where a key
-		### SelectLocalization picks loses the widget's Country, and the adjective
-		### failed every frame the page was open (2026-12-08, in game).
-		te_pa_line = {
-			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)3' )]"
-			tooltip = "te_pa_org_page_name_tt"
-			text = "te_pa_org_page_name_who"
-		}
-		te_pa_line = {
-			visible = "[Not( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_oarch'), '(CFixedPoint)3' ) )]"
-			tooltip = "te_pa_org_page_name_tt"
-			text = "te_pa_org_page_name"
-		}
+		### Its name heads the page since the owner's polish brief of 2026-12-12
+		### (te_pa_ma_page_header, the organization's name everywhere), so this
+		### section no longer repeats it (it read "Name: Ottoman Absolutist
+		### League" under a header of "Absolutist Movement").
 		te_pa_line = {
 			tooltip = "te_pa_org_arch_tt"
 			text = "te_pa_org_page_arch"

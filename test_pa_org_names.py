@@ -238,17 +238,22 @@ class WidgetTest(unittest.TestCase):
     def test_the_page_name_names_its_key_directly(self):
         # the page is an item of the country's list: a key SelectLocalization picks there loses the widget's Country
         # ("New data types does not contain a 'Country' data context"), and te_pa_org_page_name's adjective failed
-        # every frame the page was open (2026-12-08, in game); a key the widget's text names reads it (#2249)
+        # every frame the page was open (2026-12-08, in game); a key the widget's text names reads it (#2249). Since
+        # the polish brief of 2026-12-12 the page's header names the organization as the row and the window's list do
+        # (te_pa_org_row_name), with one "Movement: X" line under it, and the Organization section no longer repeats it
         gui = pa_gui(ROOT)
         self.assertNotIn("'te_pa_org_page_name' )]", gui)
-        self.assertRegex(gui, rf'te_pa_line = \{{\s*visible = "\[{re.escape(self.ARCH)}\]"\s*'
-                              r'tooltip = "te_pa_org_page_name_tt"\s*text = "te_pa_org_page_name_who"')
-        self.assertRegex(gui, rf'te_pa_line = \{{\s*visible = "\[Not\( {re.escape(self.ARCH)} \)\]"\s*'
-                              r'tooltip = "te_pa_org_page_name_tt"\s*text = "te_pa_org_page_name"\s*\}')
+        self.assertNotIn('text = "te_pa_org_page_name"', gui)
+        self.assertNotIn('text = "te_pa_org_page_name_who"', gui)
+        head = gui[gui.index("type te_pa_ma_page_header = "):]
+        head = head[:head.index("\n\ttype ")]
+        self.assertRegex(head, r'tooltip = "te_pa_org_page_name_tt"\s*text = "te_pa_org_row_name"')
+        self.assertIn('text = "te_pa_org_page_movement"', head)
+        self.assertIn("OpenPoliticalMovementPanel", head)
 
     def test_the_keys_without_the_adjective(self):
         loc = text(MISC_LOC)
-        for key in ("te_pa_org_page_name_who", "te_pa_org_page_name_tt"):
+        for key in ("te_pa_org_row_name", "te_pa_org_page_name_tt"):
             value = re.search(rf"^ {key}:0 \"(.*)\"$", loc, re.M).group(1)
             self.assertNotIn("Country", value, key)
             self.assertIn("ScriptContainer.GetCustom('te_pa_org_name_c')", value, key)
