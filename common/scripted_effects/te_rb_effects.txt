@@ -762,8 +762,8 @@ te_rb_end = {
 			te_rb_slot_free = { N = 5 }
 		}
 		change_variable = { name = te_rb_count add = -1 }
-		te_rb_dir_auth_refresh = yes
 	}
+	scope:te_pa_home ?= { te_rb_dir_auth_refresh = yes }
 	te_pa_ca_end = yes
 }
 
