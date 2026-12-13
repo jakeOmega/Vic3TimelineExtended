@@ -355,9 +355,6 @@ CA_ALLOW = {
 CA_TEXT_ALLOW: dict = {
     ("text", "text set", "te_pa_ledger_verb_880"):
         "a Criminal Network's Skim Firms (step 3b) names the firms it skims, which are what the line is about",
-    ("text", "text set", "te_pa_ca_count_tt"):
-        "the Other Actors header's hover (te_pa_ca_roster_panel, te_pa_ca_actor_list) says what they are by what they "
-        "are not: private actors that are neither firms nor political movements",
 }
 
 # The kind table (S3's review; the chassis S4, § 7.6): each saved scope and variable that holds an actor, by what it can

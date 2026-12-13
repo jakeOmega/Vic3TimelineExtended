@@ -316,9 +316,14 @@ types te_pa_tab_types
 					text = "[Country.GetCustom('te_pa_ov_ma_line')]"
 				}
 				te_pa_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ca_n'), '(CFixedPoint)0' )]"
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
 					tooltip = "te_pa_ov_ca_tt"
 					text = "te_pa_ov_ca"
+				}
+				te_pa_line = {
+					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
+					tooltip = "te_pa_ov_crim_tt"
+					text = "te_pa_ov_crim"
 				}
 			}
 		}
@@ -3169,6 +3174,7 @@ types te_pa_tab_types
 				te_pa_roster_panel = {}
 				te_pa_ma_roster_panel = {}
 				te_pa_ca_roster_panel = {}
+				te_pa_ca_crim_roster_panel = {}
 				### Column 3's, where they act: Politics, Abroad and the ledger.
 				te_pa_politics_panel = {}
 				te_pa_abroad_panel = {}
@@ -3207,6 +3213,7 @@ types te_pa_tab_types
 			te_pa_roster_panel = {}
 			te_pa_ma_roster_panel = {}
 			te_pa_ca_roster_panel = {}
+			te_pa_ca_crim_roster_panel = {}
 		}
 
 		### Column 3: where they act.

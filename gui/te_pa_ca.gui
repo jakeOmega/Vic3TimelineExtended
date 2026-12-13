@@ -98,17 +98,19 @@ types te_pa_ca_types
 		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_actor' )]"
 	}
 
-	### One container actor on the tab: an item of te_pa_ca_rows, its row
-	### container the datacontext. One line, on the movement's row's grid
-	### where it can be: its name (two lines at most), its own income over
-	### its last turn-year (the hover says what it is), the four currencies as
-	### short bars at 320 in the firms' column, and the arrow to its page.
-	### Name 150, 4, income 162, 4, bars 40, 96 (the slot a firm's holdings
-	### and a movement's chips take with their gaps, empty until a type brings
-	### holdings), arrow 24: 480. With no icon the name starts at 0, and the
-	### income's cell takes the rest of the movement's icon and name cells:
-	### "Income: £999.9K" needs 140 at 17. A type that brings an icon puts it
-	### at 0 (28) and its name at 32, as the movement's row does.
+	### One container actor on the tab (the owner's polish brief of
+	### 2026-12-12: the Firms' and Organizations' information hierarchy in
+	### place of "Income: £X" and four unlabeled bars): an item of
+	### te_pa_ca_rows, its row container the datacontext, one line of 480 by
+	### 44. Who it is: its name over up to two lines (150); where we stand:
+	### the posture over Favor (te_pa_row_stand_cell, 84, the firms'); how
+	### strong it is: a Regional Bloc's Regional Leverage over its share of
+	### the country's weight, a Criminal Network's stage over its Heat (100,
+	### shrinking toward 13); what it is doing: its aim (106, a bloc's law
+	### under it while the aim names one); and the arrow to its page.
+	### Name 150, 4, standing 84, 4, figures 100, 4, aim 106, 4, arrow 24.
+	### The type's figures show only for its type, so the debug actor (type
+	### 1, behind te_pa_ca_debug_on) draws its name and standing alone.
 	type te_pa_ca_row = widget {
 		size = { 480 44 }
 
@@ -132,66 +134,109 @@ types te_pa_ca_types
 				text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
 			}
 		}
-		widget = {
+		te_pa_row_stand_cell = {
 			position = { 154 0 }
-			size = { 162 44 }
-			tooltip = "te_pa_ca_inc_ca_tt"
+			blockoverride "stand_posture_tt" {
+				tooltip = "te_pa_ca_row_posture_tt"
+			}
+			blockoverride "stand_fv" {
+				tooltip = "te_pa_ca_row_fv_tt"
+				text = "te_pa_ca_row_fv"
+			}
+		}
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			position = { 242 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
 
 			textbox = {
-				parentanchor = left|vcenter
-				autoresize = yes
-				max_width = 162
+				size = { 100 22 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_rb_lev_tt"
+				text = "te_pa_ca_rb_lev"
+			}
+			textbox = {
+				size = { 100 22 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_rx_weight_tt"
+				text = "te_pa_ca_rx_weight"
+			}
+		}
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			position = { 242 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
+
+			textbox = {
+				size = { 100 22 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_crim_stage_tt"
+				text = "te_pa_ca_rx_stage"
+			}
+			textbox = {
+				size = { 100 22 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_crim_heat_tt"
+				text = "te_pa_ca_rx_heat"
+			}
+		}
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			position = { 346 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
+			tooltip = "te_pa_ca_rb_aim_tt"
+
+			textbox = {
+				size = { 106 22 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "[ScriptContainer.GetCustom('te_rb_aim_name')]"
+			}
+			textbox = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_aim_law'), '(CFixedPoint)0' )]"
+				size = { 106 20 }
+				fontsize_min = 13
+				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#lore"
-				text = "te_pa_ca_row_inc"
+				text = "te_pa_ca_rx_aim_law"
 			}
 		}
 		widget = {
-			position = { 320 0 }
-			size = { 40 44 }
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			position = { 346 0 }
+			size = { 106 44 }
+			tooltip = "te_pa_ca_crim_aim_tt"
 
-			flowcontainer = {
-				direction = vertical
-				spacing = 1
-				parentanchor = vcenter
-
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ca_row_funds_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_funds_fill') )]"
-						max = 1
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ca_row_conn_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
-						max = 100
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ca_row_stand_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
-						max = 100
-					}
-				}
-				te_pa_row_bar = {
-					blockoverride "row_bar_tooltip" {
-						tooltip = "te_pa_ca_row_fv_tt"
-					}
-					blockoverride "row_bar_values" {
-						value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
-						max = 100
-					}
-				}
+			textbox = {
+				parentanchor = left|vcenter
+				size = { 106 22 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				text = "[ScriptContainer.GetCustom('te_crim_aim_name')]"
 			}
 		}
 		### The arrow to its page in the window, under the own-country guard
@@ -205,16 +250,216 @@ types te_pa_ca_types
 		}
 	}
 
-	### The tab's section of container actors: "Other Actors" and the count,
-	### then a row an actor. Shown only while the country's te_pa_ca_rows
-	### holds a row; placed after the movement actors' section and before the
-	### firms (te_pa_tab_layout), and at the foot of column 1 full screen
-	### (te_pa_wide_sections), as the movements' is. One debug actor a
-	### country in Phase 1, but Phase 2's Regional Blocs may be several, so
-	### the section shows the first five rows and the rest under Show All (the
-	### client-side flag te_pa_ca_all_open), as the movements' does.
+	### One container actor in the roster's expanded view (te_pa_roster_view
+	### expanded; the polish brief: all three kinds support both views), as a
+	### movement's card is, 480 by 116 inside 4 to 476:
+	###   y 4    the head: its name (312, shrinking toward 12), the posture's
+	###          icon (16), Favor (86) and the arrow (24).
+	###   y 32   the headline strip: a bloc's Regional Leverage, weight,
+	###          Cohesion and Grievance (104, 104, 104, 100, 8 between); a
+	###          network's stage, Heat and Grievance (150, 150, 100).
+	###   y 58   its aim, the page's line.
+	###   y 82   its resources: Funds as the money, Connections and Standing
+	###          over slim bars (te_pa_rx_currency, the firm card's cell).
+	type te_pa_ca_row_expanded = widget {
+		size = { 480 116 }
+
+		background = {
+			using = entry_bg_simple
+		}
+
+		textbox = {
+			position = { 4 4 }
+			size = { 312 26 }
+			fontsize_min = 12
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#title"
+			text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
+		}
+		te_pa_rx_posture = {
+			position = { 320 4 }
+			blockoverride "rx_posture_tt" {
+				tooltip = "te_pa_ca_row_posture_tt"
+			}
+		}
+		widget = {
+			position = { 340 4 }
+			size = { 86 26 }
+			tooltip = "te_pa_ca_row_fv_tt"
+
+			textbox = {
+				size = { 86 26 }
+				fontsize_min = 13
+				elide = right
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				text = "te_pa_ca_row_fv"
+			}
+		}
+		widget = {
+			position = { 452 5 }
+			size = { 24 24 }
+			using = te_own_country_only
+
+			te_pa_ca_open_button = {}
+		}
+
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			position = { 4 32 }
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			textbox = {
+				size = { 104 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_rb_lev_tt"
+				text = "te_pa_ca_rb_lev"
+			}
+			textbox = {
+				size = { 104 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_rx_weight_tt"
+				text = "te_pa_ca_rx_weight"
+			}
+			textbox = {
+				size = { 104 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_rb_coh_tt"
+				text = "te_pa_ca_rb_coh"
+			}
+			textbox = {
+				size = { 100 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_page_griev_tt"
+				text = "te_pa_ca_page_griev"
+			}
+		}
+		flowcontainer = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			position = { 4 32 }
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+
+			textbox = {
+				size = { 150 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_crim_stage_tt"
+				text = "te_pa_ca_rx_stage"
+			}
+			textbox = {
+				size = { 150 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_crim_heat_tt"
+				text = "te_pa_ca_rx_heat"
+			}
+			textbox = {
+				size = { 100 22 }
+				fontsize_min = 14
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_ca_page_griev_tt"
+				text = "te_pa_ca_page_griev"
+			}
+		}
+
+		textbox = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+			position = { 4 58 }
+			size = { 472 22 }
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			tooltip = "te_pa_ca_rb_aim_tt"
+			text = "te_pa_ca_rb_aim"
+		}
+		textbox = {
+			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
+			position = { 4 58 }
+			size = { 472 22 }
+			elide = right
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			tooltip = "te_pa_ca_crim_aim_tt"
+			text = "te_pa_ca_crim_aim"
+		}
+
+		widget = {
+			position = { 4 82 }
+			size = { 472 30 }
+
+			te_pa_rx_currency = {
+				position = { 0 0 }
+				blockoverride "cur_tooltip" {
+					tooltip = "te_pa_ca_row_funds_tt"
+				}
+				blockoverride "cur_label" {
+					text = "te_pa_ca_page_funds"
+				}
+				blockoverride "cur_bar" {}
+			}
+			te_pa_rx_currency = {
+				position = { 158 0 }
+				blockoverride "cur_tooltip" {
+					tooltip = "te_pa_ca_row_conn_tt"
+				}
+				blockoverride "cur_label" {
+					text = "te_pa_ca_page_conn"
+				}
+				blockoverride "cur_values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_conn') )]"
+					max = 100
+				}
+			}
+			te_pa_rx_currency = {
+				position = { 316 0 }
+				blockoverride "cur_tooltip" {
+					tooltip = "te_pa_ca_row_stand_tt"
+				}
+				blockoverride "cur_label" {
+					text = "te_pa_ca_page_stand"
+				}
+				blockoverride "cur_values" {
+					value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_stand') )]"
+					max = 100
+				}
+			}
+		}
+	}
+
+	### The tab's Regional Blocs (the polish brief: "Other Actors" renamed,
+	### with the firms' and organizations' layout): the heading with its fold
+	### (te_pa_ca_roster_closed) and the count, then a row a bloc in the view
+	### in force. The country's container actors share te_pa_ca_rows, so each
+	### list draws every row and shows only a bloc's (type 2): a country holds
+	### at most five blocs and one network, so both views are short
+	### flowcontainers (gotcha #54 is for lists of hundreds) with no Show
+	### All. Shown only while the country has a bloc (te_pa_ov_rb_n).
 	type te_pa_ca_roster_panel = flowcontainer {
-		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )]"
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
 		direction = vertical
 		parentanchor = hcenter
 		ignoreinvisible = yes
@@ -243,43 +488,97 @@ types te_pa_ca_types
 				}
 			}
 			flowcontainer = {
-				visible = "[Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') )]"
+				visible = "[And( Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) ), Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
 				margin_top = 4
-				datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]"
+				datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
 
 				item = {
 					te_pa_ca_row = {
 						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
 					}
 				}
 			}
-			# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
 			flowcontainer = {
-				visible = "[And( Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ), And( GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) ) )]"
+				visible = "[And( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ), Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
 				spacing = 6
-				margin_top = 6
-				datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]"
+				margin_top = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
+
+				item = {
+					te_pa_ca_row_expanded = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+					}
+				}
+			}
+		}
+	}
+
+	### The tab's Criminal Networks, the same rows for a network (type 3),
+	### under their own heading so no network is called a bloc. Shown only
+	### while the country has one (te_pa_ov_crim_n), after Regional Blocs.
+	type te_pa_ca_crim_roster_panel = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_pa_panel = {
+			te_pa_heading = {
+				blockoverride "heading_toggle" {
+					te_pa_expand_toggle = {
+						onclick = "[GetVariableSystem.Toggle('te_pa_ca_crim_roster_closed')]"
+						tooltip = "te_pa_roster_fold_tt"
+						blockoverride "toggle_closed" {
+							visible = "[GetVariableSystem.Exists('te_pa_ca_crim_roster_closed')]"
+						}
+						blockoverride "toggle_open" {
+							visible = "[Not( GetVariableSystem.Exists('te_pa_ca_crim_roster_closed') )]"
+						}
+					}
+				}
+				blockoverride "heading_text" {
+					position = { 28 0 }
+					text = "te_pa_crim_roster_header"
+				}
+				blockoverride "heading_right" {
+					tooltip = "te_pa_crim_count_tt"
+					text = "te_pa_crim_roster_count"
+				}
+			}
+			flowcontainer = {
+				visible = "[And( Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) ), Not( GetVariableSystem.Exists('te_pa_ca_crim_roster_closed') ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
 
 				item = {
 					te_pa_ca_row = {
 						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 					}
 				}
 			}
-			widget = {
-				visible = "[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)5' ), Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ) )]"
-				size = { 480 32 }
+			flowcontainer = {
+				visible = "[And( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ), Not( GetVariableSystem.Exists('te_pa_ca_crim_roster_closed') ) )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 6
+				margin_top = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
 
-				te_pa_box_button = {
-					parentanchor = center
-					onclick = "[GetVariableSystem.Toggle('te_pa_ca_all_open')]"
-					blockoverride "box_button_text" {
-						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_pa_ca_all_open') ), 'te_pa_aw_show_all', 'te_pa_aw_show_fewer' )]"
+				item = {
+					te_pa_ca_row_expanded = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 					}
 				}
 			}
@@ -320,8 +619,8 @@ types te_pa_ca_types
 
 	### The window's list of container actors, under the movements' and above
 	### the firms, under its own heading, only while the country has one. The
-	### heading is 150 and the count 54 (the movements' 130 and 74): "Other
-	### Actors" needs 132 at 20, and the count's two digits 19 at 17.
+	### heading is 166 and the count 38 (the movements' 130 and 74):
+	### "Regional Blocs" needs 154 at 20, and the count's two digits 19 at 17.
 	type te_pa_ca_actor_list = flowcontainer {
 		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )]"
 		direction = vertical
@@ -335,7 +634,7 @@ types te_pa_ca_types
 			textbox = {
 				parentanchor = left|vcenter
 				autoresize = yes
-				max_width = 150
+				max_width = 166
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
 				default_format = "#title"
@@ -344,7 +643,7 @@ types te_pa_ca_types
 			textbox = {
 				parentanchor = right|vcenter
 				autoresize = yes
-				max_width = 54
+				max_width = 38
 				align = right|nobaseline
 				using = te_pa_fontsize_row
 				tooltip = "te_pa_ca_count_tt"
