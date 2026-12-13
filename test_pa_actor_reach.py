@@ -223,10 +223,6 @@ ALLOW = {
     # S2. The strength module's quarter and the roll-over (te_pa_ma_quarter_one, te_pa_ma_turn) read what only a firm's
     # own modules write. Each read is guarded and reads 0 or nothing on a movement actor, which holds no holding, no
     # concession and no verb until S5.
-    ("databound", "te_pa_v_cn_upk_sum", "var:te_pa_cn_upk_sum"):
-        "What a firm's concessions need of its Funds (te_pa_cn_strength_step): read through its guarded value, and only "
-        "behind te_pa_v_cn_n > 0 in te_pa_st_reserve_value. A movement actor holds no concession (chassis § 7.5: "
-        "abroad is the firm's own), so the reserve reads none.",
     ("databound", "te_pa_strength_rollover", "var:te_pa_short_of_funds"):
         "The turn's shortage mark (te_pa_note_short), set only in a firm's verb lists: read as has_variable. A movement "
         "actor takes no verb until S5, so it is never short and its roll-over runs, buying nothing while it holds no "
