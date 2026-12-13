@@ -302,7 +302,8 @@ one rule it adds.
 - A journal entry with two `scripted_button`s shows both (vanilla precedent to find, or a play-test row).
 - Whether the **grantor** also needs Corporate Charters to grant the article, in a treaty or by an enforced war goal
   (vanilla's `treaty_articles.md` says only that the article is unlocked for "a negotiating party" that has the
-  technology). A play-test row: propose the article to a host without the technology. If the grantor needs it, Back is
+  technology). The owner expects it doesn't ("I don't think it needs it, but good to confirm"). A play-test row: propose
+  the article to a host without the technology. If the grantor needs it, Back is
   also greyed where the grantor lacks it, with that reason (designer's call, following decision 9), and the AI's
   treaty test reads it.
 
