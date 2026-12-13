@@ -948,7 +948,7 @@ space_race_colony_events.22 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_saturn_icy_moon.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_mimas.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -999,7 +999,7 @@ space_race_colony_events.23 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_saturn_icy_moon.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_iapetus.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1091,7 +1091,7 @@ space_race_colony_events.25 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_uranus_moon.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_oberon.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1128,7 +1128,7 @@ space_race_colony_events.26 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_uranus_moon.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_miranda.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1180,7 +1180,7 @@ space_race_colony_events.27 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_uranus_moon.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_ariel.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1387,7 +1387,7 @@ space_race_colony_events.32 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_deep_kuiper.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_makemake.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1439,7 +1439,7 @@ space_race_colony_events.33 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/colony_deep_kuiper.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_haumea.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1569,7 +1569,7 @@ space_race_colony_events.36 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/moon_site_selection.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_peary.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1711,7 +1711,7 @@ space_race_colony_events.39 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/moon_site_selection.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_daedalus.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
@@ -1763,7 +1763,7 @@ space_race_colony_events.40 = {
 	type = country_event
 	placement = root
 
-	event_image = { texture = "gfx/event_pictures/lunar_base_dome.dds" }
+	event_image = { texture = "gfx/event_pictures/colony_imbrium.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
 	icon = "gfx/interface/icons/event_icons/event_industry.dds"
 
