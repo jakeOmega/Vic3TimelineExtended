@@ -487,7 +487,7 @@ te_rb_pm_aim_fiscal = 100
 # recent building of this share of what stands answers Regional Development in full
 te_rb_pm_aim_dev_full = 0.2
 
-# Federal Patronage's Authority, the decree's cost (the engine scales it with rank)
+# Federal Patronage's Authority, flat at every rank (te_rb_dir_auth_total)
 te_rb_dir_pat_cost = 50
 
 # Development Priority's Authority

@@ -293,6 +293,8 @@ KEEP_IN_LIST = {
                           "ledger name them, and All Modifiers the modifier",
     "te_pa_osa_ban_legit": "Private Actors' organizations: the legitimacy the bans in force cost by the speech law; "
                            "each banned organization's row and hover say so, and All Modifiers the modifier",
+    "te_rb_dir_auth": "Regional Blocs' directives: the authority the directives on the country's blocs hold, one "
+                      "modifier for all of them; each bloc's page gives its own directive and its cost",
     "te_pa_osa_sweep_auth": "Private Actors' organizations: the authority the Sweeps in progress cost; each swept "
                             "organization's page gives the months left, and All Modifiers the modifier",
     "te_pa_osa_protect_auth": "Private Actors' organizations: the authority the states under Protect hold, two "

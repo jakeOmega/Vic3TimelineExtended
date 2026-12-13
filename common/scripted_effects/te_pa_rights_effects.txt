@@ -20,7 +20,8 @@
 # On the firm (company variables, unset while unused):
 #   the pledge (P19: apart from a law pledge's te_pa_pl_*, since a firm may hold both): te_pa_rp_state (the state it
 #     would open in), te_pa_rp_host (its owner when the pledge was given), te_pa_rp_until (the month it falls due),
-#     te_pa_rp_reminded (1 once a player's government has been reminded) | te_pa_rights_again (no new petition for
+#     te_pa_rp_reminded (1 once a player's government has been reminded), te_pa_rp_ext (1 once its journal entry
+#     announced a delay: te_pa_pje_extend) | te_pa_rights_again (no new petition for
 #     rights before this month: a refusal's, a Stand aside's or a broken pledge's five years). The pledge is kept while
 #     the rule is off, its deadline moved on by the months it was off (te_pa_rights_teardown, te_pa_rights_resume).
 #   For the firm's page, written with the pledge and each month it runs (te_pa_rp_page_write; the row copies them):
@@ -335,12 +336,15 @@ te_pa_rights_pledge_monthly = {
 }
 
 # Company scope (scope:te_pa_home, scope:te_pa_cn_firm the firm, scope:te_pa_rp_st the state). Kept, or a Grant whose
-# basis already stood: the pledge and the ask go first, so it is kept once; the line; Connections; the concession.
+# basis already stood: Connections and Favor first (te_pa_conn_after_rp_kept and te_pa_fv_pts_basis_due read the
+# pledge's extension, te_pa_rp_ext, and halve), then the pledge and the ask go, so it is kept once; its journal entry's mark (the 2026-12-13 pledges design § 9); the line;
+# the concession.
 te_pa_rights_keep = {
-	te_pa_rights_done = yes
-	te_pa_rights_line = { VERB = 162 }
 	te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }
 	te_pa_fv_rights_kept = yes
+	te_pa_pje_end = { KIND = 3 HOW = 1 }
+	te_pa_rights_done = yes
+	te_pa_rights_line = { VERB = 162 }
 	te_pa_rights_open = yes
 }
 
@@ -386,6 +390,7 @@ te_pa_rights_open = {
 # Company scope, as te_pa_rights_keep. Broken (P21: what a broken law pledge costs, a refusal): the pledge goes first;
 # Grievance +1, Connections -10, the refusal's five years' wait, the line and a player's notice.
 te_pa_rights_break = {
+	te_pa_pje_end = { KIND = 3 HOW = 2 }
 	te_pa_rights_done = yes
 	change_variable = { name = te_pa_griev add = 1 }
 	te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
@@ -433,6 +438,7 @@ te_pa_rp_drop = {
 	te_pa_drop = { VAR = te_pa_rp_host }
 	te_pa_drop = { VAR = te_pa_rp_until }
 	te_pa_drop = { VAR = te_pa_rp_reminded }
+	te_pa_drop = { VAR = te_pa_rp_ext }
 	te_pa_drop = { VAR = te_pa_rp_grantor }
 	te_pa_drop = { VAR = te_pa_rp_word }
 	te_pa_drop = { VAR = te_pa_rp_shelter }

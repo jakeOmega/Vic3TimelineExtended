@@ -1533,6 +1533,11 @@ te_pa_pje_firm_begun_value = { value = 0 if = { limit = { has_variable = te_pa_p
 te_pa_pje_firm_ext_value = { value = 0 if = { limit = { has_variable = te_pa_pl_ext } value = 1 } }
 te_pa_pje_org_begun_value = { value = 0 if = { limit = { te_pa_org_pl_enacting = yes } value = 1 } }
 te_pa_pje_org_ext_value = { value = 0 if = { limit = { has_variable = te_pa_org_pl_ext } value = 1 } }
+# The pledges abroad's copies (the 2026-12-13 pledges design § 9), company scope: investment rights' and protection's
+# extension, and what started a protection pledge's avenge clock (0 in its treaty clock).
+te_pa_pje_rp_ext_value = { value = 0 if = { limit = { has_variable = te_pa_rp_ext } value = 1 } }
+te_pa_pje_gp_ext_value = { value = 0 if = { limit = { has_variable = te_pa_gp_ext } value = 1 } }
+te_pa_pje_gp_cause_value = { value = 0 if = { limit = { has_variable = te_pa_gp_cause } value = var:te_pa_gp_cause } }
 
 # Country scope: anything for the Politics section to show (the owner's brief of 2026-12-12: "Politics one line" while
 # nothing is under way): a law being enacted, a petition, a row of campaign money or patronage, a movement the firms'

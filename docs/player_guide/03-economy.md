@@ -1202,8 +1202,8 @@ unanswered waits five years before asking for the same thing again.
 | A suit against a cartel | A firm seeking Cheaper Inputs with 30 Connections, whose input a proven cartel your antitrust law forbids makes | Your government sues the cartel's firm at once, at no cost in approval |
 | A law or a tariff | A firm whose goal scores 70 or more, with 40 Connections; a law only once it would probably pass (see [Petitions for a law or a tariff](#petitions-for-a-law-or-a-tariff)) | A pledge: the tariff set at once and kept five years, or the law in force within five years |
 | Relief | A failing firm with 5% of your building levels, or Favored (see [Relief for a failing firm](#relief-for-a-failing-firm)) | A tariff kept five years, or a relief line from the treasury |
-| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
-| Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you guarantee the concession for ten years, or on a frontier stake a claim to the land and take colonization rights over its people |
+| Investment rights | A firm seeking Cheaper Inputs or Dominance whose best site abroad has no legal basis (see [Concessions abroad](#concessions-abroad)) | A pledge to hold a legal basis in that host within three years: kept, the firm's Connections rise 10 and it opens its concession at once if it has the Funds; broken, it counts as a refusal; it lapses if the state changes hands. A journal entry tracks it. An AI government takes it up only where it can sign Investment Rights with the host itself, or with the overlord that grants a puppet's rights, which it then does: never with a player's country |
+| Protection abroad | A firm seeking Security of Its Assets Abroad whose concession reaches Trouble 60 or faces expulsion (see [Pulled abroad](#pulled-abroad)) | Your Involvement in the region rises, and you pledge the firm a Corporate Concessions treaty from the host within five years, or on a frontier stake a claim to the land and take colonization rights over its people |
 
 Your actions against a firm are buttons on its page, each on the card of the
 holding it acts on (the Levy and the Charter on its Privileges and Liabilities
@@ -1344,8 +1344,8 @@ investment rights once per country, so a treaty signed again earns nothing more
 either. Meeting a firm's own petition pays **twice** what the same thing
 earns unasked, once the pledge is kept: 30 or 60 for a law when it comes into
 force, 10 for a tariff held its five years, 40 for a rescue or a relief line
-that runs its course and for Back abroad kept ten years with the concession
-still its own (or acted on when it is lost), 24 for investment
+that runs its course and for Back abroad once the treaty is won (on a frontier,
+ten years with the trading post still its own), 24 for investment
 rights when the basis stands; a charter (30) and a suit (10) asked for pay at
 once. Each answer's tooltip says what is at stake. A refusal costs 10, a
 broken pledge 30 and each action against the firm (Bring Suit, Levy on Rents,
@@ -1552,10 +1552,11 @@ enact it the firm speeds it once a year at no cost. An enactment still under
 way at the deadline is waited for: the pledge is kept if it passes and broken
 if it fails. This is vanilla's rule for an interest group's petition, and an
 organization's pledge keeps it too. At the next election
-campaign the firm puts money behind your governing party. Each law pledge gets
-its own journal entry, which names the firm and the law and counts the months
-left; its Announce Delay button moves the deadline three years later, once,
-and halves the Favor the pledge earns when kept. The firm's page also shows
+campaign the firm puts money behind your governing party. Each pledge, for a
+law, investment rights or protection abroad, gets its own journal entry, which
+names the firm and what you promised and counts the months left; its Announce
+Delay button moves the deadline three years later, once, and halves what the
+pledge earns when kept. The firm's page also shows
 the pledge, and a notification reminds you six months before a law's deadline.
 A pledge broken (the law not in force in time, the tariff
 moved back, or a trade policy under which a raised tariff no longer collects)
@@ -1746,14 +1747,18 @@ holds in the host:
   Investment Rights;
 - your power bloc has Foreign Investment at tier III or higher, and the host is
   a member of lower rank than you;
-- the host has granted you a Corporate Concessions article naming the firm;
+- the host, or the overlord of a host that is its subject, has granted you a
+  Corporate Concessions article naming the firm;
 - you have researched Globalization, and the host is not closed to you;
 - on a frontier, you have a colonial affairs law and an interest in the region,
   which allows a trading post.
 
 The first three also let your investors own property there. Corporate
 Concessions licenses that one firm and nothing more, for 10 of your influence
-(see [Diplomacy](09-diplomacy.md#treaty-articles-by-purpose)). A host under
+(see [Diplomacy](09-diplomacy.md#treaty-articles-by-purpose)), and protects
+its concessions in the host: the host can't expel them, and a rival takes half
+as much strength from them and never drives them out. A concession in your own
+subject is protected the same way. A host under
 Isolationism, the Canton System, Sakoku, Command Economy or Cooperative
 Ownership, or in an embargo with you either way, takes no new concession of
 yours, and Globalization gives none there; a concession on another basis stays.
@@ -1875,7 +1880,7 @@ notification.
 
 | Answer | You | The firm |
 |---|---|---|
-| Back | Your Involvement in the region rises by 1,500 at once. In a country, you guarantee the concession: its Trouble falls by 30 while your pledge holds, your relations with the host fall by 20, and you pledge to protect it for ten years. On a frontier, you stake a claim to the state region and take colonization rights over the people who hold it, with a ten-year truce both ways: a colony of yours there grows faster, and neither of you may make war on the other meanwhile | Its Connections rise 15; it may ask again in two years |
+| Back | Your Involvement in the region rises by 1,500 at once. In a country, which needs Corporate Charters, you guarantee the concession: its Trouble falls by 30 while your pledge holds, your relations with the host fall by 20, and you pledge the firm a Corporate Concessions treaty within five years (see below). On a frontier, you stake a claim to the state region and take colonization rights over the people who hold it, with a ten-year truce both ways: a colony of yours there grows faster, and neither of you may make war on the other meanwhile | Its Connections rise 15; it may ask again in two years |
 | Stand aside | Nothing | It answers its trouble on its own, at its own risk |
 | Forbid | The concession is to close and the Involvement it built comes off you; your relations with the host rise by 10, and the firm's executive's interest group loses 2 approval | Its Connections fall 30 and its Grievance rises; it may not obey |
 
@@ -1885,16 +1890,28 @@ had won a war against the people there, and you plant the colony yourself in
 the colonization lens. A Favored firm's petition left to its countdown is
 backed, and the event and the alert say so.
 
-**A pledge lost.** If a concession you pledged to protect is expelled,
-nationalized or driven out by a rival, you have two years to act against the
-country that took it: the host, or the rival firm's country. An event offers to
-press a play against it at once (for investment rights, an open market, or a
-protectorate over an unrecognized country), with the infamy you earn halved for
-two years; the option is unavailable while you or that country are committed to
-another play. Starting your own play or war against it in time also keeps your
-word. If you do neither, your prestige suffers for five years, and every firm
-grows bolder toward you and loses 5 Connections. A second pledged concession
-lost within those two years shares the same deadline.
+**The pledge.** Backing a firm in a country promises it a Corporate
+Concessions article from the host, or from the overlord of a host that is its
+subject, within five years. A journal entry tracks it. You can propose the
+article in a treaty, press Demand the Treaty in the entry to start a play whose
+main demand is the article, at half its usual infamy, or add that demand to a
+war. Once the article is in force the pledge is kept, and the firm's
+Connections and Favor rise. A notification reminds you six months before the
+deadline.
+
+If the five years pass without the treaty, or the concession is expelled,
+nationalized or driven out by a rival first, an event gives you two years to
+move against the country responsible: the host, or the rival firm's country.
+You can press a play at once: for the treaty, or against a rival's country a
+humiliation, with your infamy generation halved for two years. Starting your
+own war or play against that country in time also counts, and the treaty still
+keeps the pledge. If you moved against it but the war or play ends without the
+treaty, the pledge is honored: nothing is gained or lost. If you do neither,
+the pledge is broken: your prestige suffers for five years, every firm grows
+bolder toward you and loses 5 Connections, and the firm's Favor falls. A play
+can't be pressed while you and that country are at war or either is committed
+to another play. The pledge lapses, at no cost, if the state changes hands
+before the five years are out.
 
 **Boldness.** A forbidden firm's answer follows its Boldness, 0 to 100, which
 its page in the Private Actors window shows: higher with a bold executive,
@@ -2083,9 +2100,10 @@ page you can set its posture and act:
   year (up to 175 against a strong State Guard) and 2 Grievance.
 
 **Directives.** Under The Capital's Directive you can place one directive on
-each of your blocs. It is a decree at the bloc's seat, so it holds its
-authority for as long as it stands, as any decree does; it moves when the seat
-moves and lapses if the seat is lost. Withdraw it to free the authority.
+each of your blocs. It holds its authority for as long as it stands, all of
+them together on one line, Regional Bloc Directives, in the Authority
+breakdown. It stays when the seat moves and lapses if the seat is lost or the
+bloc no longer qualifies. Withdraw it to free the authority.
 
 | Directive | Authority | What it does |
 |---|---|---|

@@ -646,7 +646,9 @@ class PrivateActorsTeardownTest(unittest.TestCase):
         removed = {n.value for n in walk(teardown.children) if n.key == "remove_modifier"}
         self.assertEqual(removed, {"te_pa_pr_defiance", "te_pa_pr_broken_word", "te_pa_pr_reversal",
                                    "te_pa_pr_redress_infamy"})
-        self.assertLessEqual({"te_pa_rd_clear", "te_pa_pp_clear", "te_pa_pq_clear", "te_pa_fm_clear"}, keys(teardown))
+        self.assertLessEqual({"te_pa_pp_clear", "te_pa_pq_clear", "te_pa_fm_clear"}, keys(teardown))
+        # the protection pledges stay on their firms, to resume with the rule (te_pa_protect_resume)
+        self.assertNotIn("te_pa_gp_drop", keys(teardown))
         dropped = {n.value for n in walk(protect["te_pa_fm_clear"].children) if n.key == "VAR"}
         self.assertIn("te_pa_fm_months", dropped)
         vars_ = {n.value for n in walk(teardown.children) if n.key == "VAR"}

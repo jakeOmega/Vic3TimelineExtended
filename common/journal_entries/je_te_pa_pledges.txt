@@ -1,8 +1,9 @@
-﻿# Private Actors: the law pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same
-# mechanism as vanilla law enactment promises (a journal entry)"). One entry a law pledge the government made to a firm
-# or an organization, in a player's country; vanilla keeps two copies of its promise entry
+﻿# Private Actors: the pledges' journal entries (the owner, 2026-12-11: "tracking for the pledges via the same
+# mechanism as vanilla law enactment promises (a journal entry)"; 2026-12-13: investment rights and protection too).
+# One entry a pledge the government made to a firm or an organization, in a player's country: a law (kinds 1 and 2),
+# investment rights for a concession abroad (3), protection for one (4). Vanilla keeps two copies of its promise entry
 # (je_government_petition_negotiation_version and _b) so two can run at once, and this file keeps
-# private_actors_config.PLEDGE_JE_SLOTS (3), identical but for the slot's number (test_private_actors_pledge_je.py holds
+# private_actors_config.PLEDGE_JE_SLOTS (6), identical but for the slot's number (test_private_actors_pledge_je.py holds
 # them so). The logic is te_pa_pledge_je_effects.txt's: te_pa_pje_month adds an entry (it has no activation triggers,
 # so the add is the only way in), the pledge's own month marks its end (te_pa_pje_end), and the entry is only a view.
 # It writes nothing at activation, so a revolution's winner's copy re-running an immediate has nothing to repair; the
@@ -18,6 +19,7 @@ je_te_pa_pledge_1 = {
 	}
 
 	scripted_button = te_pa_pje_extend_1
+	scripted_button = te_pa_pje_demand_1
 
 	status_desc = {
 		first_valid = {
@@ -31,6 +33,28 @@ je_te_pa_pledge_1 = {
 			triggered_desc = {
 				desc = je_te_pa_pledge_1_firm
 				trigger = { var:te_pa_pje_kind_1 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_rights
+				trigger = { var:te_pa_pje_kind_1 ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_protect_wait
+				trigger = {
+					var:te_pa_pje_kind_1 ?= 4
+					var:te_pa_pje_phase_1 ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_protect_avenge
+				trigger = {
+					var:te_pa_pje_kind_1 ?= 4
+					var:te_pa_pje_phase_1 ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_1_protect
+				trigger = { var:te_pa_pje_kind_1 ?= 4 }
 			}
 			triggered_desc = {
 				desc = je_te_pa_pledge_1_org_begun
@@ -60,7 +84,23 @@ je_te_pa_pledge_1 = {
 		}
 	}
 
-	# Broken (2): the deadline passed, which counts as a refusal (te_pa_pledge_break, te_pa_org_pl_month).
+	# Honored (3): a protection pledge's avenge clock, the home having moved against the country that took the
+	# concession, with no treaty to show for it (te_pa_gp_honor). Neither won nor lost.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_1 ?= 3
+		}
+		effect = {
+			te_pa_pje_close = { N = 1 }
+		}
+	}
+
+	# Broken (2): the deadline passed (te_pa_pledge_break, te_pa_org_pl_month, te_pa_rights_break), or the avenge clock
+	# ran out or was let go (te_pa_gp_break).
 	outcome = {
 		header = je_standard_failure_header
 		effect_header = je_standard_on_failure_header
@@ -100,6 +140,7 @@ je_te_pa_pledge_2 = {
 	}
 
 	scripted_button = te_pa_pje_extend_2
+	scripted_button = te_pa_pje_demand_2
 
 	status_desc = {
 		first_valid = {
@@ -113,6 +154,28 @@ je_te_pa_pledge_2 = {
 			triggered_desc = {
 				desc = je_te_pa_pledge_2_firm
 				trigger = { var:te_pa_pje_kind_2 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_rights
+				trigger = { var:te_pa_pje_kind_2 ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_protect_wait
+				trigger = {
+					var:te_pa_pje_kind_2 ?= 4
+					var:te_pa_pje_phase_2 ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_protect_avenge
+				trigger = {
+					var:te_pa_pje_kind_2 ?= 4
+					var:te_pa_pje_phase_2 ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_2_protect
+				trigger = { var:te_pa_pje_kind_2 ?= 4 }
 			}
 			triggered_desc = {
 				desc = je_te_pa_pledge_2_org_begun
@@ -142,7 +205,23 @@ je_te_pa_pledge_2 = {
 		}
 	}
 
-	# Broken (2): the deadline passed, which counts as a refusal (te_pa_pledge_break, te_pa_org_pl_month).
+	# Honored (3): a protection pledge's avenge clock, the home having moved against the country that took the
+	# concession, with no treaty to show for it (te_pa_gp_honor). Neither won nor lost.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_2 ?= 3
+		}
+		effect = {
+			te_pa_pje_close = { N = 2 }
+		}
+	}
+
+	# Broken (2): the deadline passed (te_pa_pledge_break, te_pa_org_pl_month, te_pa_rights_break), or the avenge clock
+	# ran out or was let go (te_pa_gp_break).
 	outcome = {
 		header = je_standard_failure_header
 		effect_header = je_standard_on_failure_header
@@ -182,6 +261,7 @@ je_te_pa_pledge_3 = {
 	}
 
 	scripted_button = te_pa_pje_extend_3
+	scripted_button = te_pa_pje_demand_3
 
 	status_desc = {
 		first_valid = {
@@ -195,6 +275,28 @@ je_te_pa_pledge_3 = {
 			triggered_desc = {
 				desc = je_te_pa_pledge_3_firm
 				trigger = { var:te_pa_pje_kind_3 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_rights
+				trigger = { var:te_pa_pje_kind_3 ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_protect_wait
+				trigger = {
+					var:te_pa_pje_kind_3 ?= 4
+					var:te_pa_pje_phase_3 ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_protect_avenge
+				trigger = {
+					var:te_pa_pje_kind_3 ?= 4
+					var:te_pa_pje_phase_3 ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_3_protect
+				trigger = { var:te_pa_pje_kind_3 ?= 4 }
 			}
 			triggered_desc = {
 				desc = je_te_pa_pledge_3_org_begun
@@ -224,7 +326,23 @@ je_te_pa_pledge_3 = {
 		}
 	}
 
-	# Broken (2): the deadline passed, which counts as a refusal (te_pa_pledge_break, te_pa_org_pl_month).
+	# Honored (3): a protection pledge's avenge clock, the home having moved against the country that took the
+	# concession, with no treaty to show for it (te_pa_gp_honor). Neither won nor lost.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_3 ?= 3
+		}
+		effect = {
+			te_pa_pje_close = { N = 3 }
+		}
+	}
+
+	# Broken (2): the deadline passed (te_pa_pledge_break, te_pa_org_pl_month, te_pa_rights_break), or the avenge clock
+	# ran out or was let go (te_pa_gp_break).
 	outcome = {
 		header = je_standard_failure_header
 		effect_header = je_standard_on_failure_header
@@ -247,6 +365,369 @@ je_te_pa_pledge_3 = {
 		}
 		effect = {
 			te_pa_pje_close = { N = 3 }
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_pa_pledge_4 = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_pa_pje_extend_4
+	scripted_button = te_pa_pje_demand_4
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_firm_begun
+				trigger = {
+					var:te_pa_pje_kind_4 ?= 1
+					var:te_pa_pje_begun_4 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_firm
+				trigger = { var:te_pa_pje_kind_4 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_rights
+				trigger = { var:te_pa_pje_kind_4 ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_protect_wait
+				trigger = {
+					var:te_pa_pje_kind_4 ?= 4
+					var:te_pa_pje_phase_4 ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_protect_avenge
+				trigger = {
+					var:te_pa_pje_kind_4 ?= 4
+					var:te_pa_pje_phase_4 ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_protect
+				trigger = { var:te_pa_pje_kind_4 ?= 4 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_org_begun
+				trigger = {
+					var:te_pa_pje_kind_4 ?= 2
+					var:te_pa_pje_begun_4 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_4_org
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Kept: the pledge's month wrote the end (te_pa_pje_end, 1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_4 ?= 1
+		}
+		effect = {
+			te_pa_pje_close = { N = 4 }
+		}
+	}
+
+	# Honored (3): a protection pledge's avenge clock, the home having moved against the country that took the
+	# concession, with no treaty to show for it (te_pa_gp_honor). Neither won nor lost.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_4 ?= 3
+		}
+		effect = {
+			te_pa_pje_close = { N = 4 }
+		}
+	}
+
+	# Broken (2): the deadline passed (te_pa_pledge_break, te_pa_org_pl_month, te_pa_rights_break), or the avenge clock
+	# ran out or was let go (te_pa_gp_break).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_4 ?= 2
+		}
+		effect = {
+			te_pa_pje_close = { N = 4 }
+		}
+	}
+
+	# Nothing left to track: the rule off, the firm or the organization gone, or its pledge gone some other way.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_pa_pledge_invalid_conclusion_desc
+		trigger = {
+			te_pa_pje_lost = { N = 4 }
+		}
+		effect = {
+			te_pa_pje_close = { N = 4 }
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_pa_pledge_5 = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_pa_pje_extend_5
+	scripted_button = te_pa_pje_demand_5
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_firm_begun
+				trigger = {
+					var:te_pa_pje_kind_5 ?= 1
+					var:te_pa_pje_begun_5 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_firm
+				trigger = { var:te_pa_pje_kind_5 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_rights
+				trigger = { var:te_pa_pje_kind_5 ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_protect_wait
+				trigger = {
+					var:te_pa_pje_kind_5 ?= 4
+					var:te_pa_pje_phase_5 ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_protect_avenge
+				trigger = {
+					var:te_pa_pje_kind_5 ?= 4
+					var:te_pa_pje_phase_5 ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_protect
+				trigger = { var:te_pa_pje_kind_5 ?= 4 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_org_begun
+				trigger = {
+					var:te_pa_pje_kind_5 ?= 2
+					var:te_pa_pje_begun_5 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_5_org
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Kept: the pledge's month wrote the end (te_pa_pje_end, 1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_5 ?= 1
+		}
+		effect = {
+			te_pa_pje_close = { N = 5 }
+		}
+	}
+
+	# Honored (3): a protection pledge's avenge clock, the home having moved against the country that took the
+	# concession, with no treaty to show for it (te_pa_gp_honor). Neither won nor lost.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_5 ?= 3
+		}
+		effect = {
+			te_pa_pje_close = { N = 5 }
+		}
+	}
+
+	# Broken (2): the deadline passed (te_pa_pledge_break, te_pa_org_pl_month, te_pa_rights_break), or the avenge clock
+	# ran out or was let go (te_pa_gp_break).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_5 ?= 2
+		}
+		effect = {
+			te_pa_pje_close = { N = 5 }
+		}
+	}
+
+	# Nothing left to track: the rule off, the firm or the organization gone, or its pledge gone some other way.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_pa_pledge_invalid_conclusion_desc
+		trigger = {
+			te_pa_pje_lost = { N = 5 }
+		}
+		effect = {
+			te_pa_pje_close = { N = 5 }
+		}
+	}
+
+	weight = 1000
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_pa_pledge_6 = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_internal_affairs
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_pa_pje_extend_6
+	scripted_button = te_pa_pje_demand_6
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_firm_begun
+				trigger = {
+					var:te_pa_pje_kind_6 ?= 1
+					var:te_pa_pje_begun_6 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_firm
+				trigger = { var:te_pa_pje_kind_6 ?= 1 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_rights
+				trigger = { var:te_pa_pje_kind_6 ?= 3 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_protect_wait
+				trigger = {
+					var:te_pa_pje_kind_6 ?= 4
+					var:te_pa_pje_phase_6 ?= 3
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_protect_avenge
+				trigger = {
+					var:te_pa_pje_kind_6 ?= 4
+					var:te_pa_pje_phase_6 ?= 2
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_protect
+				trigger = { var:te_pa_pje_kind_6 ?= 4 }
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_org_begun
+				trigger = {
+					var:te_pa_pje_kind_6 ?= 2
+					var:te_pa_pje_begun_6 ?= 1
+				}
+			}
+			triggered_desc = {
+				desc = je_te_pa_pledge_6_org
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	# Kept: the pledge's month wrote the end (te_pa_pje_end, 1).
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_pa_pledge_kept_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_6 ?= 1
+		}
+		effect = {
+			te_pa_pje_close = { N = 6 }
+		}
+	}
+
+	# Honored (3): a protection pledge's avenge clock, the home having moved against the country that took the
+	# concession, with no treaty to show for it (te_pa_gp_honor). Neither won nor lost.
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_pa_pledge_honored_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_6 ?= 3
+		}
+		effect = {
+			te_pa_pje_close = { N = 6 }
+		}
+	}
+
+	# Broken (2): the deadline passed (te_pa_pledge_break, te_pa_org_pl_month, te_pa_rights_break), or the avenge clock
+	# ran out or was let go (te_pa_gp_break).
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_pa_pledge_broken_conclusion_desc
+		trigger = {
+			var:te_pa_pje_end_6 ?= 2
+		}
+		effect = {
+			te_pa_pje_close = { N = 6 }
+		}
+	}
+
+	# Nothing left to track: the rule off, the firm or the organization gone, or its pledge gone some other way.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_pa_pledge_invalid_conclusion_desc
+		trigger = {
+			te_pa_pje_lost = { N = 6 }
+		}
+		effect = {
+			te_pa_pje_close = { N = 6 }
 		}
 	}
 

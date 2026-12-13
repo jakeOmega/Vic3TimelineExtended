@@ -1401,12 +1401,6 @@ ICONS: dict[str, dict[str, dict]] = {
         # Demographics (#894), on Emergency Relief's icon until now.
         # Round 1's bags read as luggage: nothing said medicine.
         "decree_medical_outreach": {"subject": "a black leather doctor's bag with a silver stethoscope draped over it and a big red map pin stuck upright into its top", "seed": 2},
-        # Regional Blocs' four directives (te_rb_decrees.txt), on other decrees' icons until painted
-        # (owner, 2026-12-12).
-        "decree_te_rb_patronage": {"subject": "a rolled parchment map of a province tied with a gold ribbon, a small gilded key threaded on the ribbon", "seed": 3},
-        "decree_te_rb_development": {"subject": "a builder's steel trowel standing upright in a small neat stack of red bricks, a plain blue rolled blueprint lying beside them", "seed": 3},
-        "decree_te_rb_commissioner": {"subject": "a closed black leather official's briefcase with brass clasps, a brass seal stamp standing beside it", "seed": 3},
-        "decree_te_rb_garrison": {"subject": "a soldier's plain steel helmet resting on top of a small wall of stacked sandbags", "seed": 1},
     },
     # The four mod-added laws still on another law's icon.
     "law": {

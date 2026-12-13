@@ -8931,6 +8931,18 @@
   "en": "[ROOT.Var('te_pa_pje_3').GetPoliticalMovement.GetNameNoFormatting]'s organization",
   "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_3').GetPoliticalMovement.GetNameNoFormatting]"
  },
+ "te_pa_oname_who_pje4": {
+  "en": "[ROOT.Var('te_pa_pje_4').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_4').GetPoliticalMovement.GetNameNoFormatting]"
+ },
+ "te_pa_oname_who_pje5": {
+  "en": "[ROOT.Var('te_pa_pje_5').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_5').GetPoliticalMovement.GetNameNoFormatting]"
+ },
+ "te_pa_oname_who_pje6": {
+  "en": "[ROOT.Var('te_pa_pje_6').GetPoliticalMovement.GetNameNoFormatting]'s organization",
+  "de": "Organisation der Bewegung [ROOT.Var('te_pa_pje_6').GetPoliticalMovement.GetNameNoFormatting]"
+ },
  "te_pa_oname_who_pt": {
   "en": "[ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]'s organization",
   "de": "Organisation der Bewegung [ROOT.Var('te_pa_move_org').GetPoliticalMovement.GetNameNoFormatting]"
