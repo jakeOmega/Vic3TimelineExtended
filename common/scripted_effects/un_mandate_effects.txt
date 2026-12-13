@@ -176,7 +176,38 @@ un_mandate_close = {
 			has_tag = un_mandate_complied
 			NOT = { has_tag = un_mandate_forfeit }
 		}
-		un_mandate_on_complied = yes
+		# Fires when the authorized war goal was enforced by an actor still in good
+		# standing. Scope: mandate container (tagged un_mandate_complied).
+		# A licence to use force, discharged exactly as written: the Assembly
+		# delivered, weighted by the actor's weight in world affairs. The log names
+		# the country the mandate was against.
+		var:un_mnd_target ?= { save_scope_as = un_mnd_ledger_target }
+		var:un_mnd_actor ?= {
+			un_ledger_actor_entry_on = { PILLAR = delivery POINTS = 1 REASON = 5 SUBJECT = scope:un_mnd_ledger_target }
+		}
+		var:un_mnd_actor ?= {
+			if = {
+				limit = { NOT = { has_modifier = un_vote_success_reward } }
+				add_modifier = {
+					name = un_vote_success_reward
+					days = normal_modifier_time
+					is_decaying = yes
+				}
+			}
+		}
+		# ---- International standing ----
+		# A delivered commitment: the single largest one-off award in the system,
+		# paid exactly once because un_mandate_close has already cleared the
+		# actor's un_mandate_current index before calling this hook, so no path
+		# can re-enter for the same mandate. Diminishing returns apply inside
+		# un_standing_gain, so an already-Exemplary actor collects only a sliver.
+		var:un_mnd_actor ?= {
+			un_standing_gain = { AMOUNT = un_standing_mandate_complied_gain REASON = 6 }
+		}
+		# v1 keeps beneficiary relations out because the beneficiary is always the
+		# actor itself (un_propose_mandate_button sets un_res_mandate_beneficiary
+		# to the proposer). Once un_mnd_beneficiary can differ, the relations and
+		# diplomatic-catalyst pair belongs here, next to the standing award.
 	}
 	if = {
 		limit = {
@@ -189,7 +220,45 @@ un_mandate_close = {
 				}
 			}
 		}
-		un_mandate_on_violated = yes
+		# Fires when the mandate ended in bad faith: a prohibited objective was taken,
+		# the actor backed down from the play it raised, or it complied after walking
+		# out of the organisation. Scope: mandate container (outcome tag stamped).
+		# A licence abused is the sharpest credibility debit an actor can cause
+		# short of defiance at war, weighted by its weight in world affairs.
+		var:un_mnd_target ?= { save_scope_as = un_mnd_ledger_target }
+		var:un_mnd_actor ?= {
+			un_ledger_actor_entry_on = { PILLAR = credibility POINTS = -3 REASON = 6 SUBJECT = scope:un_mnd_ledger_target }
+		}
+		var:un_mnd_actor ?= {
+			if = {
+				limit = { NOT = { has_modifier = un_condemned_modifier } }
+				add_modifier = {
+					name = un_condemned_modifier
+					days = long_modifier_time
+					is_decaying = yes
+				}
+			}
+		}
+		# ---- International standing ----
+		# Exceeding, abandoning or forfeiting an authorization is the system's
+		# canonical serious violation: the heaviest single loss AND a ten-year
+		# suspension of every positive tier benefit, so a country cannot simply
+		# out-earn a broken mandate with programme accrual. Paid exactly once per
+		# mandate, for the same reason the compliance hook is — un_mandate_close
+		# clears the actor's index before calling either.
+		#
+		# Still not opening a condemnation resolution from here: un_resolution_open
+		# takes the single General Assembly vote lock, and a violation detected
+		# from the monthly sweep could seize it from a vote already in session.
+		var:un_mnd_actor ?= {
+			un_standing_loss = { AMOUNT = un_standing_mandate_violated_loss REASON = 27 }
+			un_standing_suspend = { DAYS = 3650 }
+		}
+		# The dossier (redesign phase 3): a licence abused is a record the
+		# Assembly can hold against the actor — grounds for its next censure.
+		var:un_mnd_actor ?= {
+			un_dossier_record = { RECORD = violation POINTS = un_dos_points_violation }
+		}
 	}
 }
 
@@ -208,83 +277,6 @@ un_mandate_close = {
 # modifiers the UN system already ships. Standing stage: add the standing
 # award/penalty alongside, do not replace what is here.
 # ============================================================================
-
-# Fires when the authorized war goal was enforced by an actor still in good
-# standing. Scope: mandate container (tagged un_mandate_complied).
-un_mandate_on_complied = {
-	# A licence to use force, discharged exactly as written: the Assembly
-	# delivered, weighted by the actor's weight in world affairs. The log names
-	# the country the mandate was against.
-	var:un_mnd_target ?= { save_scope_as = un_mnd_ledger_target }
-	var:un_mnd_actor ?= {
-		un_ledger_actor_entry_on = { PILLAR = delivery POINTS = 1 REASON = 5 SUBJECT = scope:un_mnd_ledger_target }
-	}
-	var:un_mnd_actor ?= {
-		if = {
-			limit = { NOT = { has_modifier = un_vote_success_reward } }
-			add_modifier = {
-				name = un_vote_success_reward
-				days = normal_modifier_time
-				is_decaying = yes
-			}
-		}
-	}
-	# ---- International standing ----
-	# A delivered commitment: the single largest one-off award in the system,
-	# paid exactly once because un_mandate_close has already cleared the
-	# actor's un_mandate_current index before calling this hook, so no path
-	# can re-enter for the same mandate. Diminishing returns apply inside
-	# un_standing_gain, so an already-Exemplary actor collects only a sliver.
-	var:un_mnd_actor ?= {
-		un_standing_gain = { AMOUNT = un_standing_mandate_complied_gain REASON = 6 }
-	}
-	# v1 keeps beneficiary relations out because the beneficiary is always the
-	# actor itself (un_propose_mandate_button sets un_res_mandate_beneficiary
-	# to the proposer). Once un_mnd_beneficiary can differ, the relations and
-	# diplomatic-catalyst pair belongs here, next to the standing award.
-}
-
-# Fires when the mandate ended in bad faith: a prohibited objective was taken,
-# the actor backed down from the play it raised, or it complied after walking
-# out of the organisation. Scope: mandate container (outcome tag stamped).
-un_mandate_on_violated = {
-	# A licence abused is the sharpest credibility debit an actor can cause
-	# short of defiance at war, weighted by its weight in world affairs.
-	var:un_mnd_target ?= { save_scope_as = un_mnd_ledger_target }
-	var:un_mnd_actor ?= {
-		un_ledger_actor_entry_on = { PILLAR = credibility POINTS = -3 REASON = 6 SUBJECT = scope:un_mnd_ledger_target }
-	}
-	var:un_mnd_actor ?= {
-		if = {
-			limit = { NOT = { has_modifier = un_condemned_modifier } }
-			add_modifier = {
-				name = un_condemned_modifier
-				days = long_modifier_time
-				is_decaying = yes
-			}
-		}
-	}
-	# ---- International standing ----
-	# Exceeding, abandoning or forfeiting an authorization is the system's
-	# canonical serious violation: the heaviest single loss AND a ten-year
-	# suspension of every positive tier benefit, so a country cannot simply
-	# out-earn a broken mandate with programme accrual. Paid exactly once per
-	# mandate, for the same reason the compliance hook is — un_mandate_close
-	# clears the actor's index before calling either.
-	#
-	# Still not opening a condemnation resolution from here: un_resolution_open
-	# takes the single General Assembly vote lock, and a violation detected
-	# from the monthly sweep could seize it from a vote already in session.
-	var:un_mnd_actor ?= {
-		un_standing_loss = { AMOUNT = un_standing_mandate_violated_loss REASON = 27 }
-		un_standing_suspend = { DAYS = 3650 }
-	}
-	# The dossier (redesign phase 3): a licence abused is a record the
-	# Assembly can hold against the actor — grounds for its next censure.
-	var:un_mnd_actor ?= {
-		un_dossier_record = { RECORD = violation POINTS = un_dos_points_violation }
-	}
-}
 
 # ============================================================================
 # LIFECYCLE TRANSITIONS
@@ -546,43 +538,6 @@ un_mandate_tick = {
 	}
 }
 
-# Retire at most one closed mandate per month: the oldest, once it has been on
-# the record for un_mandate_closed_retention_months or the register is over
-# un_mandate_registry_cap. Live mandates are never evicted. Mirrors the
-# eviction step of un_resolution_archive.
-un_mandate_prune_registry = {
-	if = {
-		limit = {
-			has_global_variable_list = un_mandate_registry
-			any_in_global_list = {
-				variable = un_mandate_registry
-				un_mandate_is_closed = yes
-			}
-			OR = {
-				any_in_global_list = { variable = un_mandate_registry count >= 13 has_tag = un_mandate } # un_mandate_registry_cap + 1; variable_list_size's `target` key fails to load in 1.14
-				any_in_global_list = {
-					variable = un_mandate_registry
-					un_mandate_is_closed = yes
-					has_variable = un_mnd_closed_months
-					var:un_mnd_closed_months >= un_mandate_closed_retention_months
-				}
-			}
-		}
-		ordered_in_global_list = {
-			variable = un_mandate_registry
-			position = 0
-			limit = { un_mandate_is_closed = yes }
-			order_by = un_mandate_age_order
-			save_scope_as = un_mandate_evicted
-		}
-		if = {
-			limit = { exists = scope:un_mandate_evicted }
-			remove_list_global_variable = { name = un_mandate_registry target = scope:un_mandate_evicted }
-			scope:un_mandate_evicted = { destroy_container = yes }
-		}
-	}
-}
-
 # Global monthly upkeep, called from un_resolutions_monthly_update (which runs
 # once a month in the no-country game scope). No-op on a save that has never
 # issued a mandate.
@@ -593,7 +548,40 @@ un_mandates_monthly_update = {
 			variable = un_mandate_registry
 			un_mandate_tick = yes
 		}
-		un_mandate_prune_registry = yes
+		# Retire at most one closed mandate per month: the oldest, once it has been on
+		# the record for un_mandate_closed_retention_months or the register is over
+		# un_mandate_registry_cap. Live mandates are never evicted. Mirrors the
+		# eviction step of un_resolution_archive.
+		if = {
+			limit = {
+				has_global_variable_list = un_mandate_registry
+				any_in_global_list = {
+					variable = un_mandate_registry
+					un_mandate_is_closed = yes
+				}
+				OR = {
+					any_in_global_list = { variable = un_mandate_registry count >= 13 has_tag = un_mandate } # un_mandate_registry_cap + 1; variable_list_size's `target` key fails to load in 1.14
+					any_in_global_list = {
+						variable = un_mandate_registry
+						un_mandate_is_closed = yes
+						has_variable = un_mnd_closed_months
+						var:un_mnd_closed_months >= un_mandate_closed_retention_months
+					}
+				}
+			}
+			ordered_in_global_list = {
+				variable = un_mandate_registry
+				position = 0
+				limit = { un_mandate_is_closed = yes }
+				order_by = un_mandate_age_order
+				save_scope_as = un_mandate_evicted
+			}
+			if = {
+				limit = { exists = scope:un_mandate_evicted }
+				remove_list_global_variable = { name = un_mandate_registry target = scope:un_mandate_evicted }
+				scope:un_mandate_evicted = { destroy_container = yes }
+			}
+		}
 	}
 }
 

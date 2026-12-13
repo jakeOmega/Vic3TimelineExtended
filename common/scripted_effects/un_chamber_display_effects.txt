@@ -1046,96 +1046,6 @@ un_chamber_mandates_block = {
 # display, and a member that has not yet had its first pulse simply reads as
 # the neutral tier.
 
-# The tier we sit in, with the score. Mirrors the tier triggers in
-# common/scripted_triggers/un_standing_triggers.txt in the same order the
-# modifier refresh applies them, so the panel cannot describe a tier the
-# refresh would not grant.
-# Scope: country
-un_standing_tier_line = {
-	if = {
-		# A member whose first monthly pulse has not run yet (it just joined,
-		# or the save predates the feature). Handled first because it is the
-		# one case where the score itself cannot be printed.
-		limit = { NOT = { has_variable = un_standing } }
-		custom_tooltip_no_bullet = je_un_standing_tier_unrated
-	}
-	else_if = {
-		limit = { un_standing_tier_exemplary = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_exemplary
-	}
-	else_if = {
-		limit = { un_standing_tier_respected = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_respected
-	}
-	else_if = {
-		limit = { un_standing_tier_poor = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_poor
-	}
-	else_if = {
-		limit = { un_standing_tier_disgraced = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_disgraced
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_standing_tier_neutral
-	}
-}
-
-# What the current tier is actually doing to us, quoted from the static
-# modifier's own name and description rather than restated with numbers here,
-# so this line can never drift from common/static_modifiers/extra_modifiers.txt.
-# Suspension is checked first: while it holds, a positive tier grants nothing
-# at all, and saying otherwise would be a lie the modifier list would expose.
-# Scope: country
-un_standing_effects_line = {
-	if = {
-		limit = {
-			un_standing_benefits_suspended = yes
-			OR = {
-				un_standing_tier_exemplary = yes
-				un_standing_tier_respected = yes
-			}
-		}
-		custom_tooltip_no_bullet = je_un_standing_effects_withheld
-	}
-	else_if = {
-		limit = { un_standing_tier_exemplary = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_exemplary
-	}
-	else_if = {
-		limit = { un_standing_tier_respected = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_respected
-	}
-	else_if = {
-		limit = { un_standing_tier_poor = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_poor
-	}
-	else_if = {
-		limit = { un_standing_tier_disgraced = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_disgraced
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_standing_effects_neutral
-	}
-}
-
-# Why the benefits are withheld, when they are. The two sources are told apart
-# because they end differently: the timed one runs out on its own, the other
-# lifts the month we stop undermining.
-# Scope: country
-un_standing_suspension_line = {
-	if = {
-		limit = { has_variable = un_standing_suspended }
-		custom_tooltip_no_bullet = je_un_standing_suspended_violation
-	}
-	else_if = {
-		limit = {
-			has_variable = un_standing_months_undermine
-			var:un_standing_months_undermine >= un_standing_undermine_suspend_months
-		}
-		custom_tooltip_no_bullet = je_un_standing_suspended_undermining
-	}
-}
-
 # The most recent thing that moved the score. Reads the numeric code stamped by
 # un_standing_gain / un_standing_loss — a variable holds a number, not a
 # string, so the code is mapped back to words here. KEEP IN STEP with the
@@ -1192,9 +1102,87 @@ un_standing_reason_line = {
 un_standing_status_block = {
 	if = {
 		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-		un_standing_tier_line = yes
-		un_standing_suspension_line = yes
-		un_standing_effects_line = yes
+		# The tier we sit in, with the score. Mirrors the tier triggers in
+		# common/scripted_triggers/un_standing_triggers.txt in the same order the
+		# modifier refresh applies them, so the panel cannot describe a tier the
+		# refresh would not grant.
+		# Scope: country
+		if = {
+			# A member whose first monthly pulse has not run yet (it just joined,
+			# or the save predates the feature). Handled first because it is the
+			# one case where the score itself cannot be printed.
+			limit = { NOT = { has_variable = un_standing } }
+			custom_tooltip_no_bullet = je_un_standing_tier_unrated
+		}
+		else_if = {
+			limit = { un_standing_tier_exemplary = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_exemplary
+		}
+		else_if = {
+			limit = { un_standing_tier_respected = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_respected
+		}
+		else_if = {
+			limit = { un_standing_tier_poor = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_poor
+		}
+		else_if = {
+			limit = { un_standing_tier_disgraced = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_disgraced
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_standing_tier_neutral
+		}
+		# Why the benefits are withheld, when they are. The two sources are told apart
+		# because they end differently: the timed one runs out on its own, the other
+		# lifts the month we stop undermining.
+		# Scope: country
+		if = {
+			limit = { has_variable = un_standing_suspended }
+			custom_tooltip_no_bullet = je_un_standing_suspended_violation
+		}
+		else_if = {
+			limit = {
+				has_variable = un_standing_months_undermine
+				var:un_standing_months_undermine >= un_standing_undermine_suspend_months
+			}
+			custom_tooltip_no_bullet = je_un_standing_suspended_undermining
+		}
+		# What the current tier is actually doing to us, quoted from the static
+		# modifier's own name and description rather than restated with numbers here,
+		# so this line can never drift from common/static_modifiers/extra_modifiers.txt.
+		# Suspension is checked first: while it holds, a positive tier grants nothing
+		# at all, and saying otherwise would be a lie the modifier list would expose.
+		# Scope: country
+		if = {
+			limit = {
+				un_standing_benefits_suspended = yes
+				OR = {
+					un_standing_tier_exemplary = yes
+					un_standing_tier_respected = yes
+				}
+			}
+			custom_tooltip_no_bullet = je_un_standing_effects_withheld
+		}
+		else_if = {
+			limit = { un_standing_tier_exemplary = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_exemplary
+		}
+		else_if = {
+			limit = { un_standing_tier_respected = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_respected
+		}
+		else_if = {
+			limit = { un_standing_tier_poor = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_poor
+		}
+		else_if = {
+			limit = { un_standing_tier_disgraced = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_disgraced
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_standing_effects_neutral
+		}
 		if = {
 			limit = { has_variable = un_standing }
 			custom_tooltip_no_bullet = je_un_standing_year_budget

@@ -1353,11 +1353,6 @@ st_res_policy_magnitude_step_down_base = {
 # through the same hub production-method modifiers and pays the same money for
 # them; it creates nothing and bypasses no bookkeeping.
 # --------------------------------------------------------------------------
-st_res_apply_rate_target_base = {
-	set_variable = { name = st_res_$GOOD$_rate value = local_var:st_res_policy_target }
-	clamp_variable = { name = st_res_$GOOD$_rate min = st_res_neg_weekly_base_rate_cap max = st_res_weekly_base_rate_cap }
-	clamp_variable = { name = st_res_$GOOD$_rate min = st_res_$GOOD$_max_withdrawable max = st_res_$GOOD$_max_storable }
-}
 
 # --------------------------------------------------------------------------
 # st_res_policy_track_price_effect — advance one good's running price average
@@ -1384,7 +1379,15 @@ st_res_apply_rate_target_base = {
 # the lane against the same signal the last weekly tick used, not drag the
 # average toward today's price once per click.
 # --------------------------------------------------------------------------
-st_res_policy_track_price_effect = {
+
+# --------------------------------------------------------------------------
+# st_res_policy_tick_good_effect — one good's weekly policy step: advance the
+# price average, then re-decide the lane. Parameter: GOOD. This is what the
+# weekly pulse calls, in BOTH of its branches. The policy panel calls the
+# evaluator directly (through st_res_policy_apply_good_effect), so a click
+# never advances the average.
+# --------------------------------------------------------------------------
+st_res_policy_tick_good_effect = {
 	set_local_variable = {
 		name = st_res_policy_live_price
 		value = {
@@ -1409,17 +1412,6 @@ st_res_policy_track_price_effect = {
 			}
 		}
 	}
-}
-
-# --------------------------------------------------------------------------
-# st_res_policy_tick_good_effect — one good's weekly policy step: advance the
-# price average, then re-decide the lane. Parameter: GOOD. This is what the
-# weekly pulse calls, in BOTH of its branches. The policy panel calls the
-# evaluator directly (through st_res_policy_apply_good_effect), so a click
-# never advances the average.
-# --------------------------------------------------------------------------
-st_res_policy_tick_good_effect = {
-	st_res_policy_track_price_effect = { GOOD = $GOOD$ }
 	st_res_policy_evaluate_good_effect = { GOOD = $GOOD$ }
 }
 
@@ -1706,7 +1698,9 @@ st_res_policy_evaluate_good_effect = {
 		# --- Commit -------------------------------------------------------
 		set_variable = { name = st_res_$GOOD$_engaged value = local_var:st_res_policy_next_engaged }
 		set_variable = { name = st_res_$GOOD$_policy_status value = local_var:st_res_policy_next_status }
-		st_res_apply_rate_target_base = { GOOD = $GOOD$ }
+		set_variable = { name = st_res_$GOOD$_rate value = local_var:st_res_policy_target }
+		clamp_variable = { name = st_res_$GOOD$_rate min = st_res_neg_weekly_base_rate_cap max = st_res_weekly_base_rate_cap }
+		clamp_variable = { name = st_res_$GOOD$_rate min = st_res_$GOOD$_max_withdrawable max = st_res_$GOOD$_max_storable }
 	}
 }
 

@@ -1149,7 +1149,69 @@ te_jmap_fp_store = {
 				save_scope_as = te_jmap_fp_f
 				# Its country again, after a revolution or an annexation.
 				owner ?= { set_global_variable = { name = te_jmap_fp_home value = this } }
-				te_jmap_fp_mark_firm = yes
+				# Company scope, the firm (scope:te_jmap_fp_f). Each of its holdings' states marked, the headquarters first, so a
+				# regional headquarters' walk can leave out the headquarters' own state.
+				var:te_pa_hq_state ?= {
+					te_jmap_fp_mark = yes
+					set_variable = { name = te_jmap_fp_hq value = 1 }
+				}
+				var:te_pa_seat ?= {
+					te_jmap_fp_mark = yes
+					set_variable = { name = te_jmap_fp_seat value = 1 }
+				}
+				# The walk may reach the headquarters itself (te_pa_profit_year_now leaves it out by its building).
+				every_scope_regional_hqs = {
+					state ?= {
+						if = {
+							limit = { NOT = { has_variable = te_jmap_fp_hq } }
+							te_jmap_fp_mark = yes
+							set_variable = { name = te_jmap_fp_rhq value = 1 }
+						}
+					}
+				}
+				te_jmap_fp_mark_kind = { H = lab }
+				te_jmap_fp_mark_kind = { H = town }
+				te_jmap_fp_mark_kind = { H = found }
+				# Company scope, the firm, after te_jmap_fp_mark_kind = { H = town }: each harsh town's state.
+				if = {
+					limit = {
+						te_pa_rec_many = { H = town }
+						has_variable_list = te_pa_rec_list
+					}
+					every_in_list = {
+						variable = te_pa_rec_list
+						limit = {
+							has_tag = te_pa_rec_town
+							var:te_pa_rec_harsh ?= 1
+						}
+						var:te_pa_rec_state ?= {
+							if = {
+								limit = { has_variable = te_jmap_fp_town }
+								set_variable = { name = te_jmap_fp_town_harsh value = 1 }
+							}
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						te_pa_v_town > 0
+						var:te_pa_town_harsh ?= 1
+					}
+					var:te_pa_town_state ?= {
+						if = {
+							limit = { has_variable = te_jmap_fp_town }
+							set_variable = { name = te_jmap_fp_town_harsh value = 1 }
+						}
+					}
+				}
+				if = {
+					limit = { has_global_variable_list = te_pa_concession_states }
+					every_in_global_list = {
+						variable = te_pa_concession_states
+						te_jmap_fp_mark_cn = { N = 1 }
+						te_jmap_fp_mark_cn = { N = 2 }
+					}
+				}
 			}
 			if = {
 				limit = { has_global_variable_list = te_jmap_fp_states }
@@ -1201,41 +1263,6 @@ te_jmap_fp_mark = {
 	}
 }
 
-# Company scope, the firm (scope:te_jmap_fp_f). Each of its holdings' states marked, the headquarters first, so a
-# regional headquarters' walk can leave out the headquarters' own state.
-te_jmap_fp_mark_firm = {
-	var:te_pa_hq_state ?= {
-		te_jmap_fp_mark = yes
-		set_variable = { name = te_jmap_fp_hq value = 1 }
-	}
-	var:te_pa_seat ?= {
-		te_jmap_fp_mark = yes
-		set_variable = { name = te_jmap_fp_seat value = 1 }
-	}
-	# The walk may reach the headquarters itself (te_pa_profit_year_now leaves it out by its building).
-	every_scope_regional_hqs = {
-		state ?= {
-			if = {
-				limit = { NOT = { has_variable = te_jmap_fp_hq } }
-				te_jmap_fp_mark = yes
-				set_variable = { name = te_jmap_fp_rhq value = 1 }
-			}
-		}
-	}
-	te_jmap_fp_mark_kind = { H = lab }
-	te_jmap_fp_mark_kind = { H = town }
-	te_jmap_fp_mark_kind = { H = found }
-	te_jmap_fp_mark_harsh = yes
-	if = {
-		limit = { has_global_variable_list = te_pa_concession_states }
-		every_in_global_list = {
-			variable = te_pa_concession_states
-			te_jmap_fp_mark_cn = { N = 1 }
-			te_jmap_fp_mark_cn = { N = 2 }
-		}
-	}
-}
-
 # Company scope, the firm (scope:te_jmap_fp_f); H lab, town or found. Each holding of kind H, as the Concessions map
 # finds a firm's laboratories (te_pa_cn_map_marks): with several, each record on its list (te_pa_rec_list), by the
 # record's strength; with one, the firm's own variables, which are its loaded record.
@@ -1264,41 +1291,6 @@ te_jmap_fp_mark_kind = {
 		var:te_pa_$H$_state ?= {
 			te_jmap_fp_mark = yes
 			set_variable = { name = te_jmap_fp_$H$ value = scope:te_jmap_fp_f.var:te_pa_$H$ }
-		}
-	}
-}
-
-# Company scope, the firm, after te_jmap_fp_mark_kind = { H = town }: each harsh town's state.
-te_jmap_fp_mark_harsh = {
-	if = {
-		limit = {
-			te_pa_rec_many = { H = town }
-			has_variable_list = te_pa_rec_list
-		}
-		every_in_list = {
-			variable = te_pa_rec_list
-			limit = {
-				has_tag = te_pa_rec_town
-				var:te_pa_rec_harsh ?= 1
-			}
-			var:te_pa_rec_state ?= {
-				if = {
-					limit = { has_variable = te_jmap_fp_town }
-					set_variable = { name = te_jmap_fp_town_harsh value = 1 }
-				}
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			te_pa_v_town > 0
-			var:te_pa_town_harsh ?= 1
-		}
-		var:te_pa_town_state ?= {
-			if = {
-				limit = { has_variable = te_jmap_fp_town }
-				set_variable = { name = te_jmap_fp_town_harsh value = 1 }
-			}
 		}
 	}
 }

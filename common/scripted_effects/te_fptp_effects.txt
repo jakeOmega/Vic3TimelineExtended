@@ -21,48 +21,88 @@
 # the seed had just set. Parties need a voting franchise, so only a country
 # with one is ranked; one that lost it drops its marks.
 te_fptp_monthly = {
-	te_fptp_track_held = yes
-	te_fptp_seed = yes
+	# Country scope. Keeps te_fptp_var: set while the amendment is in force, gone
+	# when the country sits on a law the amendment allows without it (a repeal, or
+	# a declined te_fptp_events.1). On a law without elections the variable stays,
+	# so te_fptp_events.1 asks again when elections return.
+	if = {
+		limit = { te_fptp_in_force = yes }
+		set_variable = te_fptp_var
+	}
+	else_if = {
+		limit = {
+			has_variable = te_fptp_var
+			te_fptp_on_allowed_voting_law = yes
+		}
+		remove_variable = te_fptp_var
+	}
+	# Country scope. Once per country: a country vanilla's culture-based two-party
+	# term covered (te_fptp_seed_eligible) gets the amendment, so it keeps a
+	# two-party system: the Confederacy when it forms, Texas, and the USA in a save
+	# from before the amendment existed (a new game's USA has it from history).
+	# Once only, so a repeal sticks. Not for a revolution's rebels: they start with
+	# no mod variables, so a seed would hand a winning revolution back the
+	# amendment the nation had repealed; the winner inherits the nation's
+	# te_fptp_seed_checked instead (scripting_best_practices.md, "A value a country
+	# pulse seeds where it is missing"). Secessionists, such as the Confederacy,
+	# are a new nation and are seeded.
+	if = {
+		limit = {
+			NOT = { has_variable = te_fptp_seed_checked }
+			NOT = { is_revolutionary = yes }
+		}
+		set_variable = te_fptp_seed_checked
+		if = {
+			limit = {
+				te_fptp_seed_eligible = yes
+				NOT = { te_fptp_in_force = yes }
+			}
+			te_fptp_save_sponsor = yes
+			active_law:lawgroup_distribution_of_power ?= {
+				add_amendment = {
+					type = amendment_first_past_the_post
+					sponsor = scope:te_fptp_sponsor_ig
+				}
+			}
+			set_variable = te_fptp_var
+		}
+	}
 	if = {
 		limit = { country_has_voting_franchise = yes }
-		te_fptp_refresh_major_parties = yes
+		# Country scope. Ranks the active parties by their members' clout and marks the
+		# two largest. The revolutionary party is never ranked. With fewer than two
+		# parties nothing is marked, and the join_weight terms stay off.
+		save_scope_as = te_fptp_country
+		te_fptp_clear_major_marks = yes
+		if = {
+			limit = {
+				any_active_party = {
+					count >= 2
+					NOT = { is_party_type = revolutionary_party }
+				}
+			}
+			set_variable = te_fptp_two_majors
+			# ordered_* sorts descending: position 0 is the largest.
+			ordered_active_party = {
+				limit = { NOT = { is_party_type = revolutionary_party } }
+				order_by = te_fptp_party_clout
+				position = 0
+				check_range_bounds = no
+				te_fptp_mark_major_party = yes
+			}
+			ordered_active_party = {
+				limit = { NOT = { is_party_type = revolutionary_party } }
+				order_by = te_fptp_party_clout
+				position = 1
+				check_range_bounds = no
+				te_fptp_mark_major_party = yes
+			}
+		}
 		te_fptp_selfcheck = yes
 	}
 	else_if = {
 		limit = { has_variable = te_fptp_two_majors }
 		te_fptp_clear_major_marks = yes
-	}
-}
-
-# Country scope. Ranks the active parties by their members' clout and marks the
-# two largest. The revolutionary party is never ranked. With fewer than two
-# parties nothing is marked, and the join_weight terms stay off.
-te_fptp_refresh_major_parties = {
-	save_scope_as = te_fptp_country
-	te_fptp_clear_major_marks = yes
-	if = {
-		limit = {
-			any_active_party = {
-				count >= 2
-				NOT = { is_party_type = revolutionary_party }
-			}
-		}
-		set_variable = te_fptp_two_majors
-		# ordered_* sorts descending: position 0 is the largest.
-		ordered_active_party = {
-			limit = { NOT = { is_party_type = revolutionary_party } }
-			order_by = te_fptp_party_clout
-			position = 0
-			check_range_bounds = no
-			te_fptp_mark_major_party = yes
-		}
-		ordered_active_party = {
-			limit = { NOT = { is_party_type = revolutionary_party } }
-			order_by = te_fptp_party_clout
-			position = 1
-			check_range_bounds = no
-			te_fptp_mark_major_party = yes
-		}
 	}
 }
 
@@ -149,58 +189,6 @@ te_fptp_clear_major_marks = {
 	remove_variable = te_fptp_major_technocratic_party
 	every_interest_group = {
 		remove_variable = te_fptp_major_member
-	}
-}
-
-# Country scope. Once per country: a country vanilla's culture-based two-party
-# term covered (te_fptp_seed_eligible) gets the amendment, so it keeps a
-# two-party system: the Confederacy when it forms, Texas, and the USA in a save
-# from before the amendment existed (a new game's USA has it from history).
-# Once only, so a repeal sticks. Not for a revolution's rebels: they start with
-# no mod variables, so a seed would hand a winning revolution back the
-# amendment the nation had repealed; the winner inherits the nation's
-# te_fptp_seed_checked instead (scripting_best_practices.md, "A value a country
-# pulse seeds where it is missing"). Secessionists, such as the Confederacy,
-# are a new nation and are seeded.
-te_fptp_seed = {
-	if = {
-		limit = {
-			NOT = { has_variable = te_fptp_seed_checked }
-			NOT = { is_revolutionary = yes }
-		}
-		set_variable = te_fptp_seed_checked
-		if = {
-			limit = {
-				te_fptp_seed_eligible = yes
-				NOT = { te_fptp_in_force = yes }
-			}
-			te_fptp_save_sponsor = yes
-			active_law:lawgroup_distribution_of_power ?= {
-				add_amendment = {
-					type = amendment_first_past_the_post
-					sponsor = scope:te_fptp_sponsor_ig
-				}
-			}
-			set_variable = te_fptp_var
-		}
-	}
-}
-
-# Country scope. Keeps te_fptp_var: set while the amendment is in force, gone
-# when the country sits on a law the amendment allows without it (a repeal, or
-# a declined te_fptp_events.1). On a law without elections the variable stays,
-# so te_fptp_events.1 asks again when elections return.
-te_fptp_track_held = {
-	if = {
-		limit = { te_fptp_in_force = yes }
-		set_variable = te_fptp_var
-	}
-	else_if = {
-		limit = {
-			has_variable = te_fptp_var
-			te_fptp_on_allowed_voting_law = yes
-		}
-		remove_variable = te_fptp_var
 	}
 }
 

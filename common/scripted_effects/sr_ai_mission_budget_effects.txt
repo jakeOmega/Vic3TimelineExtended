@@ -57,7 +57,22 @@ sr_ai_mission_budget_monthly = {
 		limit = { sr_has_space_program = yes }
 		if = {
 			limit = { is_ai = yes }
-			sr_ai_program_affordability_count = yes
+			# The year's count towards pulling a program down: a review with Earth Orbit's
+			# bill over the step-down share adds a month, any other review ends the count.
+			if = {
+				limit = { sr_ai_mission_overrun_earth_orbit > 0 }
+				if = {
+					limit = { has_variable = sr_ai_program_unaffordable_months }
+					change_variable = { name = sr_ai_program_unaffordable_months add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_ai_program_unaffordable_months value = 1 }
+				}
+			}
+			else_if = {
+				limit = { has_variable = sr_ai_program_unaffordable_months }
+				remove_variable = sr_ai_program_unaffordable_months
+			}
 			if = {
 				limit = {
 					has_variable = sr_ai_program_unaffordable_months
@@ -84,25 +99,6 @@ sr_ai_mission_budget_monthly = {
 			}
 		}
 		sr_ai_mission_budget_forget = yes
-	}
-}
-
-# The year's count towards pulling a program down: a review with Earth Orbit's
-# bill over the step-down share adds a month, any other review ends the count.
-sr_ai_program_affordability_count = {
-	if = {
-		limit = { sr_ai_mission_overrun_earth_orbit > 0 }
-		if = {
-			limit = { has_variable = sr_ai_program_unaffordable_months }
-			change_variable = { name = sr_ai_program_unaffordable_months add = 1 }
-		}
-		else = {
-			set_variable = { name = sr_ai_program_unaffordable_months value = 1 }
-		}
-	}
-	else_if = {
-		limit = { has_variable = sr_ai_program_unaffordable_months }
-		remove_variable = sr_ai_program_unaffordable_months
 	}
 }
 

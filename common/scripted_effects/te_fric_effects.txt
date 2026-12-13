@@ -541,7 +541,15 @@ te_fric_country_log = {
 # (the rule switched off, § 8.2) the four come off here and nothing goes back.
 te_fric_state_refresh = {
 	# the self-check friction_support_read's reading, before anything is removed (removals aren't visible in the block)
-	te_fric_selfcheck_support_before = yes
+	# U2, friction_support_read. THIS = a state, te_fric_state_refresh, before it removes anything: the state's
+	# cultural-majority support multiplier as the engine reads it now (local te_fr_u2b), its four modifiers' part of it
+	# given at the last refresh (te_fr_cmm) still in it.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_fric_u2_done }
+		}
+		set_local_variable = { name = te_fr_u2b value = modifier:state_pop_support_movement_cultural_majority_mult }
+	}
 	if = {
 		limit = { has_modifier = te_fric_friction }
 		remove_modifier = te_fric_friction
@@ -742,18 +750,6 @@ te_fric_selfcheck_flow = {
 			remove_variable = te_fr_u1_r
 			remove_variable = te_fr_u1_sh
 		}
-	}
-}
-
-# U2, friction_support_read. THIS = a state, te_fric_state_refresh, before it removes anything: the state's
-# cultural-majority support multiplier as the engine reads it now (local te_fr_u2b), its four modifiers' part of it
-# given at the last refresh (te_fr_cmm) still in it.
-te_fric_selfcheck_support_before = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_fric_u2_done }
-		}
-		set_local_variable = { name = te_fr_u2b value = modifier:state_pop_support_movement_cultural_majority_mult }
 	}
 }
 

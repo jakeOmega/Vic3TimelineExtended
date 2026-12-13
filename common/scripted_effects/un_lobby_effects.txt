@@ -548,7 +548,29 @@ un_lobby_campaigns_close = {
 un_lobby_campaigns_monthly = {
 	save_temporary_scope_as = un_lc_res_t
 	un_lobby_campaigns_reap = yes
-	un_lobby_campaigns_adopt = yes
+	# Give a container to every campaign pact that has none: a pact whose start
+	# never ran (a path we do not know of). It starts at month 0.
+	# Scope: resolution container; scope:un_lc_res_t = it
+	every_country = {
+		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+		save_temporary_scope_as = un_lca_lobbyist
+		every_scope_diplomatic_pact = {
+			limit = {
+				is_diplomatic_action_type = un_lobby_for_action
+				first_country = prev
+			}
+			second_country = { save_temporary_scope_as = un_lca_member }
+			un_lobby_campaign_adopt_one = { DIR = for }
+		}
+		every_scope_diplomatic_pact = {
+			limit = {
+				is_diplomatic_action_type = un_lobby_against_action
+				first_country = prev
+			}
+			second_country = { save_temporary_scope_as = un_lca_member }
+			un_lobby_campaign_adopt_one = { DIR = against }
+		}
+	}
 	if = {
 		limit = { has_variable_list = un_res_campaigns }
 		every_in_list = {
@@ -642,32 +664,6 @@ un_lobby_campaigns_reap = {
 		}
 		remove_list_variable = { name = un_res_campaigns target = scope:un_lc_reaped }
 		scope:un_lc_reaped = { destroy_container = yes }
-	}
-}
-
-# Give a container to every campaign pact that has none: a pact whose start
-# never ran (a path we do not know of). It starts at month 0.
-# Scope: resolution container; scope:un_lc_res_t = it
-un_lobby_campaigns_adopt = {
-	every_country = {
-		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-		save_temporary_scope_as = un_lca_lobbyist
-		every_scope_diplomatic_pact = {
-			limit = {
-				is_diplomatic_action_type = un_lobby_for_action
-				first_country = prev
-			}
-			second_country = { save_temporary_scope_as = un_lca_member }
-			un_lobby_campaign_adopt_one = { DIR = for }
-		}
-		every_scope_diplomatic_pact = {
-			limit = {
-				is_diplomatic_action_type = un_lobby_against_action
-				first_country = prev
-			}
-			second_country = { save_temporary_scope_as = un_lca_member }
-			un_lobby_campaign_adopt_one = { DIR = against }
-		}
 	}
 }
 

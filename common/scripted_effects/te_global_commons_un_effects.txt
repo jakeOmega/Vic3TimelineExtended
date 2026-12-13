@@ -86,7 +86,26 @@ te_gc_un_global_monthly = {
 		# year.
 		if = {
 			limit = { has_global_variable = un_agency_unoda }
-			te_asat_moratorium_delivery_monthly = yes
+			# Once a year, every party running a debris-removal method books
+			# un_asat_cleaner_delivery_points toward the Delivery pillar, weighted by its
+			# weight in world affairs, as aid delivered is.
+			# Scope: any (the Moratorium in force)
+			if = {
+				limit = { NOT = { has_global_variable = te_asat_delivery_months } }
+				set_global_variable = { name = te_asat_delivery_months value = 0 }
+			}
+			change_global_variable = { name = te_asat_delivery_months add = 1 }
+			if = {
+				limit = { global_var:te_asat_delivery_months >= 12 }
+				set_global_variable = { name = te_asat_delivery_months value = 0 }
+				every_country = {
+					limit = {
+						je:je_united_nations ?= { has_modifier = un_member_modifier }
+						te_asat_moratorium_cleaner = yes
+					}
+					un_ledger_actor_entry = { PILLAR = delivery POINTS = un_asat_cleaner_delivery_points REASON = 40 }
+				}
+			}
 		}
 	}
 }
@@ -306,29 +325,6 @@ te_antarctic_treaty_lapse = {
 }
 
 # ---- The Moratorium on Destructive Anti-Satellite Tests (§6.5) ------------------------
-
-# Once a year, every party running a debris-removal method books
-# un_asat_cleaner_delivery_points toward the Delivery pillar, weighted by its
-# weight in world affairs, as aid delivered is.
-# Scope: any (the Moratorium in force)
-te_asat_moratorium_delivery_monthly = {
-	if = {
-		limit = { NOT = { has_global_variable = te_asat_delivery_months } }
-		set_global_variable = { name = te_asat_delivery_months value = 0 }
-	}
-	change_global_variable = { name = te_asat_delivery_months add = 1 }
-	if = {
-		limit = { global_var:te_asat_delivery_months >= 12 }
-		set_global_variable = { name = te_asat_delivery_months value = 0 }
-		every_country = {
-			limit = {
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				te_asat_moratorium_cleaner = yes
-			}
-			un_ledger_actor_entry = { PILLAR = delivery POINTS = un_asat_cleaner_delivery_points REASON = 40 }
-		}
-	}
-}
 
 # ---- Self-check (CLAUDE.md "In-game checks") -------------------------------------------
 

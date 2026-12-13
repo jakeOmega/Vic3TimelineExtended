@@ -391,20 +391,6 @@ expand_building_private_construction = {
 	}
 }
 
-expand_random_building = {
-	random_scope_building = {
-		limit = {
-			weekly_profit > 0
-			occupancy > 0.9
-			is_privately_expandable_building_type = yes
-		}
-		while = {
-			count = expand_levels
-			expand_building_private_construction = yes
-		}
-	}
-}
-
 queue_more_private_investment = {
 	if = {
 		limit = {
@@ -414,7 +400,17 @@ queue_more_private_investment = {
 		}
 		while = {
 			count = needed_private_levels
-			expand_random_building = yes
+			random_scope_building = {
+				limit = {
+					weekly_profit > 0
+					occupancy > 0.9
+					is_privately_expandable_building_type = yes
+				}
+				while = {
+					count = expand_levels
+					expand_building_private_construction = yes
+				}
+			}
 		}
 	}
 }
@@ -1937,27 +1933,23 @@ te_pm_retooling_check_cost = {
 	}
 }
 
-# Railway train-method record (state scope): if the railway's last change is
-# only the Transport principle swap (te_state_railway_tier3_swap), mark the
-# state for two days so te_building_retooling_waived keeps the retooling cost off
-# the switch; then record the current train method. Owner ruling 2026-09-26: an
-# automatic switch the player did not choose should not cost five years of
-# retooling. Called from on_production_method_changed through
-# te_railway_note_train_method, which runs before the charge is decided. The
-# record is the hook's alone since 2026-12-08, so a change the hook missed is
-# neither recorded nor charged.
-te_state_note_railway_train_method = {
-	if = {
-		limit = { te_state_railway_tier3_swap = yes }
-		set_variable = { name = te_rail_retool_waive days = 2 }
-	}
-	set_variable = { name = te_rail_train_code value = te_state_railway_train_code }
-}
-
 # Building scope (the railway), from on_production_method_changed.
 te_railway_note_train_method = {
 	state = {
-		te_state_note_railway_train_method = yes
+		# Railway train-method record (state scope): if the railway's last change is
+		# only the Transport principle swap (te_state_railway_tier3_swap), mark the
+		# state for two days so te_building_retooling_waived keeps the retooling cost off
+		# the switch; then record the current train method. Owner ruling 2026-09-26: an
+		# automatic switch the player did not choose should not cost five years of
+		# retooling. Called from on_production_method_changed through
+		# te_railway_note_train_method, which runs before the charge is decided. The
+		# record is the hook's alone since 2026-12-08, so a change the hook missed is
+		# neither recorded nor charged.
+		if = {
+			limit = { te_state_railway_tier3_swap = yes }
+			set_variable = { name = te_rail_retool_waive days = 2 }
+		}
+		set_variable = { name = te_rail_train_code value = te_state_railway_train_code }
 	}
 }
 

@@ -782,25 +782,6 @@ ch_finish_model_bucket = {
 }
 
 # Scope: any
-ch_reset_all_model_buckets = {
-	ch_reset_model_bucket = { MODEL = communist }
-	ch_reset_model_bucket = { MODEL = anarchist }
-	ch_reset_model_bucket = { MODEL = fascist }
-	ch_reset_model_bucket = { MODEL = corporatist }
-	ch_reset_model_bucket = { MODEL = socialist }
-	ch_reset_model_bucket = { MODEL = royalist_absolutist }
-	ch_reset_model_bucket = { MODEL = royalist_constitutional }
-	ch_reset_model_bucket = { MODEL = religious }
-	ch_reset_model_bucket = { MODEL = reactionary }
-	ch_reset_model_bucket = { MODEL = military_junta }
-	ch_reset_model_bucket = { MODEL = liberal }
-	ch_reset_model_bucket = { MODEL = other }
-	ch_reset_model_bucket = { MODEL = technocratic }
-	ch_reset_model_bucket = { MODEL = republican }
-	ch_reset_model_bucket = { MODEL = developmentalist_junta }
-}
-
-# Scope: any
 ch_finish_all_model_buckets = {
 	ch_finish_model_bucket = { MODEL = communist }
 	ch_finish_model_bucket = { MODEL = anarchist }
@@ -1113,7 +1094,22 @@ ch_yearly_global_update = {
 		remove_global_variable = ch_rank_1_ideology_aligned_count
 		remove_global_variable = ch_rank_1_ideology_share
 		remove_global_variable = ch_rank_2_ideology
-		ch_reset_all_model_buckets = yes
+		# Scope: any
+		ch_reset_model_bucket = { MODEL = communist }
+		ch_reset_model_bucket = { MODEL = anarchist }
+		ch_reset_model_bucket = { MODEL = fascist }
+		ch_reset_model_bucket = { MODEL = corporatist }
+		ch_reset_model_bucket = { MODEL = socialist }
+		ch_reset_model_bucket = { MODEL = royalist_absolutist }
+		ch_reset_model_bucket = { MODEL = royalist_constitutional }
+		ch_reset_model_bucket = { MODEL = religious }
+		ch_reset_model_bucket = { MODEL = reactionary }
+		ch_reset_model_bucket = { MODEL = military_junta }
+		ch_reset_model_bucket = { MODEL = liberal }
+		ch_reset_model_bucket = { MODEL = other }
+		ch_reset_model_bucket = { MODEL = technocratic }
+		ch_reset_model_bucket = { MODEL = republican }
+		ch_reset_model_bucket = { MODEL = developmentalist_junta }
 		every_country = {
 			ch_add_country_to_model_totals = yes
 		}

@@ -802,19 +802,15 @@ te_grid_add_group_effect = {
 					is_in_same_market_area = scope:te_grid_group_of
 				}
 			}
-			te_grid_add_member_effect = yes
+			# State scope.
+			remove_variable = te_grid_pending
+			remove_list_global_variable = { name = te_grid_pending_states target = this }
+			set_variable = te_grid_member
+			add_to_global_variable_list = { name = te_grid_region target = this }
+			set_variable = te_grid_frontier
+			add_to_global_variable_list = { name = te_grid_frontier target = this }
 		}
 	}
-}
-
-# State scope.
-te_grid_add_member_effect = {
-	remove_variable = te_grid_pending
-	remove_list_global_variable = { name = te_grid_pending_states target = this }
-	set_variable = te_grid_member
-	add_to_global_variable_list = { name = te_grid_region target = this }
-	set_variable = te_grid_frontier
-	add_to_global_variable_list = { name = te_grid_frontier target = this }
 }
 
 # State scope, a member on the frontier. Joins the groups its undersea cable
@@ -1811,7 +1807,39 @@ te_grid_apply_station_modifiers_effect = {
 	change_variable = { name = te_grid_download_electricity_mult subtract = local_var:te_grid_other_output }
 	set_local_variable = { name = te_grid_upload_electricity_mult value = var:te_grid_upload_electricity_mult }
 	set_local_variable = { name = te_grid_download_electricity_mult value = var:te_grid_download_electricity_mult }
-	te_grid_cascade_selfcheck_effect = yes
+	# State scope, in te_grid_apply_station_modifiers_effect. TE_SELF_CHECK
+	# grid_station_cascade, once a game: at the first station whose state reads a
+	# non-zero Electricity output bonus of its own (a state trait such as Niagara
+	# Falls, or a country line, which a state's read is known to carry), does the
+	# building's read, less the station's own modifier, carry the same bonus?
+	#   OK      the two agree within 0.001: the netting cancels state and country
+	#           lines.
+	#   BROKEN  they differ: a building's read doesn't carry its state's lines, so
+	#           the station still adds them. Fallback: add the state's read
+	#           (modifier:goods_<axis>_electricity_mult in state scope) to
+	#           te_grid_other_input / _output in te_grid_read_other_electricity_effect.
+	if = {
+		limit = { NOT = { has_global_variable = te_grid_cascade_checked } }
+		set_local_variable = { name = te_grid_state_output value = modifier:goods_output_electricity_mult }
+		if = {
+			limit = {
+				OR = {
+					local_var:te_grid_state_output > 0.001
+					local_var:te_grid_state_output < -0.001
+				}
+			}
+			set_global_variable = te_grid_cascade_checked
+			set_global_variable = { name = te_grid_chk_state_output value = local_var:te_grid_state_output }
+			set_global_variable = { name = te_grid_chk_building_output value = local_var:te_grid_other_output }
+			if = {
+				limit = { te_grid_chk_cascade_gap_g <= 0.001 }
+				debug_log = "TE_SELF_CHECK OK grid_station_cascade (state Electricity output bonus=[SCOPE.ScriptValue('te_grid_chk_state_output_g')|3], the station's read less its own=[SCOPE.ScriptValue('te_grid_chk_building_output_g')|3]: the netting cancels a state's bonus)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN grid_station_cascade (state Electricity output bonus=[SCOPE.ScriptValue('te_grid_chk_state_output_g')|3], the station's read less its own=[SCOPE.ScriptValue('te_grid_chk_building_output_g')|3]: a building's read doesn't carry its state's lines; see docs/testing/power-grid-playtest.md)"
+			}
+		}
+	}
 	random_scope_building = {
 		limit = { is_building_type = building_grid_transfer_station }
 		te_grid_set_station_modifiers_effect = yes
@@ -2815,42 +2843,6 @@ te_grid_chk_read_moved_effect = {
 	if = {
 		limit = { var:te_grid_flow < 0 }
 		set_global_variable = { name = te_grid_chk_moved value = te_grid_own_downloaded }
-	}
-}
-
-# State scope, in te_grid_apply_station_modifiers_effect. TE_SELF_CHECK
-# grid_station_cascade, once a game: at the first station whose state reads a
-# non-zero Electricity output bonus of its own (a state trait such as Niagara
-# Falls, or a country line, which a state's read is known to carry), does the
-# building's read, less the station's own modifier, carry the same bonus?
-#   OK      the two agree within 0.001: the netting cancels state and country
-#           lines.
-#   BROKEN  they differ: a building's read doesn't carry its state's lines, so
-#           the station still adds them. Fallback: add the state's read
-#           (modifier:goods_<axis>_electricity_mult in state scope) to
-#           te_grid_other_input / _output in te_grid_read_other_electricity_effect.
-te_grid_cascade_selfcheck_effect = {
-	if = {
-		limit = { NOT = { has_global_variable = te_grid_cascade_checked } }
-		set_local_variable = { name = te_grid_state_output value = modifier:goods_output_electricity_mult }
-		if = {
-			limit = {
-				OR = {
-					local_var:te_grid_state_output > 0.001
-					local_var:te_grid_state_output < -0.001
-				}
-			}
-			set_global_variable = te_grid_cascade_checked
-			set_global_variable = { name = te_grid_chk_state_output value = local_var:te_grid_state_output }
-			set_global_variable = { name = te_grid_chk_building_output value = local_var:te_grid_other_output }
-			if = {
-				limit = { te_grid_chk_cascade_gap_g <= 0.001 }
-				debug_log = "TE_SELF_CHECK OK grid_station_cascade (state Electricity output bonus=[SCOPE.ScriptValue('te_grid_chk_state_output_g')|3], the station's read less its own=[SCOPE.ScriptValue('te_grid_chk_building_output_g')|3]: the netting cancels a state's bonus)"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN grid_station_cascade (state Electricity output bonus=[SCOPE.ScriptValue('te_grid_chk_state_output_g')|3], the station's read less its own=[SCOPE.ScriptValue('te_grid_chk_building_output_g')|3]: a building's read doesn't carry its state's lines; see docs/testing/power-grid-playtest.md)"
-			}
-		}
 	}
 }
 

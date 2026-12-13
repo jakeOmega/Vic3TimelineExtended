@@ -317,7 +317,32 @@ te_hc_pick_host = {
 		limit = { local_var:te_hc_has_host = 0 }
 		if = {
 			limit = { local_var:te_hc_capital_known = 0 }
-			te_hc_find_capital_host = yes
+			# Any scope; reads scope:te_hc_owner. Saves scope:te_hc_capital_host and sets
+			# te_hc_has_capital_host: the capital's host by te_hc_pick_host's rule, or, with
+			# no primary culture in the capital either, any primary culture that has people
+			# in the country (one that merged away can still be primary); with none, no
+			# host, and the states that needed one convert nobody. Run at most once per
+			# country per pass (te_hc_capital_known).
+			set_local_variable = { name = te_hc_capital_known value = 1 }
+			set_local_variable = { name = te_hc_best value = 0 }
+			scope:te_hc_owner = {
+				if = {
+					limit = { exists = capital }
+					capital = { save_temporary_scope_as = te_hc_capital }
+					every_primary_culture = {
+						limit = { te_hc_culture_lives_in = { STATE = te_hc_capital } }
+						te_hc_weigh_primary = { STATE = te_hc_capital OUT = te_hc_capital_host FLAG = te_hc_has_capital_host }
+					}
+				}
+				if = {
+					limit = { local_var:te_hc_has_capital_host = 0 }
+					random_primary_culture = {
+						limit = { te_hc_culture_lives_in_country = yes }
+						save_temporary_scope_as = te_hc_capital_host
+						set_local_variable = { name = te_hc_has_capital_host value = 1 }
+					}
+				}
+			}
 		}
 		if = {
 			limit = { local_var:te_hc_has_capital_host = 1 }
@@ -348,51 +373,7 @@ te_hc_weigh_primary = {
 	}
 }
 
-# Any scope; reads scope:te_hc_owner. Saves scope:te_hc_capital_host and sets
-# te_hc_has_capital_host: the capital's host by te_hc_pick_host's rule, or, with
-# no primary culture in the capital either, any primary culture that has people
-# in the country (one that merged away can still be primary); with none, no
-# host, and the states that needed one convert nobody. Run at most once per
-# country per pass (te_hc_capital_known).
-te_hc_find_capital_host = {
-	set_local_variable = { name = te_hc_capital_known value = 1 }
-	set_local_variable = { name = te_hc_best value = 0 }
-	scope:te_hc_owner = {
-		if = {
-			limit = { exists = capital }
-			capital = { save_temporary_scope_as = te_hc_capital }
-			every_primary_culture = {
-				limit = { te_hc_culture_lives_in = { STATE = te_hc_capital } }
-				te_hc_weigh_primary = { STATE = te_hc_capital OUT = te_hc_capital_host FLAG = te_hc_has_capital_host }
-			}
-		}
-		if = {
-			limit = { local_var:te_hc_has_capital_host = 0 }
-			random_primary_culture = {
-				limit = { te_hc_culture_lives_in_country = yes }
-				save_temporary_scope_as = te_hc_capital_host
-				set_local_variable = { name = te_hc_has_capital_host value = 1 }
-			}
-		}
-	}
-}
-
 # ---- The local cultures (Hybrid Cultures only) ----
-
-# Any scope. Clears the ten per-state flags, as the first step of te_hc_find_locals. They are read under
-# Hybrid Cultures only (te_hc_language_step), which always runs te_hc_find_locals first.
-te_hc_reset_locals = {
-	set_local_variable = { name = te_hc_has_local_african value = 0 }
-	set_local_variable = { name = te_hc_has_local_central_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_east_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_european value = 0 }
-	set_local_variable = { name = te_hc_has_local_indigenous_american value = 0 }
-	set_local_variable = { name = te_hc_has_local_indigenous_oceanic value = 0 }
-	set_local_variable = { name = te_hc_has_local_middle_eastern value = 0 }
-	set_local_variable = { name = te_hc_has_local_north_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_south_asian value = 0 }
-	set_local_variable = { name = te_hc_has_local_southeast_asian value = 0 }
-}
 
 # State scope; reads scope:te_hc_owner, scope:te_hc_state and scope:te_hc_host.
 # A LOCAL CULTURE takes a pop in place of the hybrid (owner, 2026-11-25): a
@@ -410,7 +391,18 @@ te_hc_reset_locals = {
 # way across the wall. The test is explicit because nobody has read in game
 # whether every_scope_culture on a country lists only the cultures with people.
 te_hc_find_locals = {
-	te_hc_reset_locals = yes
+	# Any scope. Clears the ten per-state flags, as the first step of te_hc_find_locals. They are read under
+	# Hybrid Cultures only (te_hc_language_step), which always runs te_hc_find_locals first.
+	set_local_variable = { name = te_hc_has_local_african value = 0 }
+	set_local_variable = { name = te_hc_has_local_central_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_east_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_european value = 0 }
+	set_local_variable = { name = te_hc_has_local_indigenous_american value = 0 }
+	set_local_variable = { name = te_hc_has_local_indigenous_oceanic value = 0 }
+	set_local_variable = { name = te_hc_has_local_middle_eastern value = 0 }
+	set_local_variable = { name = te_hc_has_local_north_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_south_asian value = 0 }
+	set_local_variable = { name = te_hc_has_local_southeast_asian value = 0 }
 	scope:te_hc_owner = {
 		every_scope_culture = {
 			limit = {

@@ -105,7 +105,21 @@ un_regime_country_pulse = {
 		un_regime_refresh_country = yes
 		# Once a year, at Strong and above: whether our resentful interest
 		# groups demand we leave (un_events.34).
-		un_regime_sovereignty_leave_check = yes
+		# Once a year, at Strong and above: when the interest groups that resent the
+		# UN are strong enough (un_regime_sovereignty_demand), they demand that the
+		# country leave (un_events.34). At most once a decade.
+		# Scope: country
+		if = {
+			limit = {
+				has_global_variable = un_founded
+				je:je_united_nations ?= { has_modifier = un_member_modifier }
+				un_tier_at_least_strong = yes
+				NOT = { has_variable = un_sov_leave_demand_cd }
+				un_regime_sovereignty_demand = yes
+			}
+			set_variable = { name = un_sov_leave_demand_cd days = 3650 }
+			trigger_event = { id = un_events.34 days = 30 }
+		}
 	}
 }
 
@@ -390,24 +404,6 @@ un_regime_clear_modifier = {
 }
 
 # ---- Sovereignty: the demand to leave (§7.1) ---------------------------------------------
-
-# Once a year, at Strong and above: when the interest groups that resent the
-# UN are strong enough (un_regime_sovereignty_demand), they demand that the
-# country leave (un_events.34). At most once a decade.
-# Scope: country
-un_regime_sovereignty_leave_check = {
-	if = {
-		limit = {
-			has_global_variable = un_founded
-			je:je_united_nations ?= { has_modifier = un_member_modifier }
-			un_tier_at_least_strong = yes
-			NOT = { has_variable = un_sov_leave_demand_cd }
-			un_regime_sovereignty_demand = yes
-		}
-		set_variable = { name = un_sov_leave_demand_cd days = 3650 }
-		trigger_event = { id = un_events.34 days = 30 }
-	}
-}
 
 # ---- The ICC: indictments (§5.3) ------------------------------------------------------------
 

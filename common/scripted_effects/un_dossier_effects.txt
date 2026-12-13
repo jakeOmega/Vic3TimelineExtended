@@ -161,8 +161,33 @@ un_dossier_monthly_update = {
 			un_dossier_record = { RECORD = aggression POINTS = un_dos_points_aggression }
 		}
 	}
-	un_veto_record_monthly_update = yes
-	un_recess_monthly_update = yes
+	# Every record fades.
+	# Scope: none (inside un_dossier_monthly_update)
+	every_country = {
+		limit = { has_variable = un_veto_record }
+		change_variable = { name = un_veto_record multiply = un_veto_record_decay_factor }
+		if = {
+			limit = { var:un_veto_record < un_veto_record_floor }
+			remove_variable = un_veto_record
+		}
+	}
+	# Count the recess down; when it ends, tell the human members the floor is open.
+	# Scope: any
+	if = {
+		limit = { has_global_variable = un_recess_months }
+		change_global_variable = { name = un_recess_months add = -1 }
+		if = {
+			limit = { global_var:un_recess_months <= 0 }
+			remove_global_variable = un_recess_months
+			every_country = {
+				limit = {
+					is_ai = no
+					je:je_united_nations ?= { has_modifier = un_member_modifier }
+				}
+				post_notification = un_floor_open_notice
+			}
+		}
+	}
 }
 
 # ---- The veto record (owner, 2026-10-24) ----------------------------------------------
@@ -183,40 +208,7 @@ un_veto_record_add = {
 	change_variable = { name = un_veto_record add = un_veto_record_points }
 }
 
-# Every record fades.
-# Scope: none (inside un_dossier_monthly_update)
-un_veto_record_monthly_update = {
-	every_country = {
-		limit = { has_variable = un_veto_record }
-		change_variable = { name = un_veto_record multiply = un_veto_record_decay_factor }
-		if = {
-			limit = { var:un_veto_record < un_veto_record_floor }
-			remove_variable = un_veto_record
-		}
-	}
-}
-
 # ---- The recess ----------------------------------------------------------------------
-
-# Count the recess down; when it ends, tell the human members the floor is open.
-# Scope: any
-un_recess_monthly_update = {
-	if = {
-		limit = { has_global_variable = un_recess_months }
-		change_global_variable = { name = un_recess_months add = -1 }
-		if = {
-			limit = { global_var:un_recess_months <= 0 }
-			remove_global_variable = un_recess_months
-			every_country = {
-				limit = {
-					is_ai = no
-					je:je_united_nations ?= { has_modifier = un_member_modifier }
-				}
-				post_notification = un_floor_open_notice
-			}
-		}
-	}
-}
 
 # ---- The lean --------------------------------------------------------------------------
 

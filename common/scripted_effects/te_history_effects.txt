@@ -304,78 +304,66 @@ te_history_global_touch_month = {
 			add_to_global_variable_list = { name = te_hist_g target = scope:te_hist_g_new }
 			set_global_variable = { name = te_hist_g_cur value = scope:te_hist_g_new }
 			set_global_variable = { name = te_hist_g_cur_i value = global_var:te_hist_g_now_i }
-			te_history_prune_global_samples = yes
-			te_history_refresh_global_since = yes
+			# Scope: any
+			if = {
+				limit = { any_in_global_list = { variable = te_hist_g count >= 241 has_tag = te_hist_sample } } # te_history_sample_cap + 1; see te_history_prune_samples
+				ordered_in_global_list = {
+					variable = te_hist_g
+					position = 0
+					order_by = te_history_sample_order
+					save_scope_as = te_hist_g_evicted
+				}
+				if = {
+					limit = { exists = scope:te_hist_g_evicted }
+					remove_list_global_variable = { name = te_hist_g target = scope:te_hist_g_evicted }
+					scope:te_hist_g_evicted = { destroy_container = yes }
+					# Scope: any — te_history_sort_samples for the global series, same shape and
+					# the same reasons.
+					if = {
+						limit = { has_global_variable_list = te_hist_g_tmp }
+						clear_global_variable_list = te_hist_g_tmp
+					}
+					ordered_in_global_list = {
+						variable = te_hist_g
+						order_by = te_history_sample_order
+						min = 0
+						max = 240 # te_history_sample_cap
+						check_range_bounds = no
+						save_scope_as = te_hist_g_moved
+						add_to_global_variable_list = { name = te_hist_g_tmp target = scope:te_hist_g_moved }
+					}
+					if = {
+						limit = { any_in_global_list = { variable = te_hist_g_tmp count >= 240 has_tag = te_hist_sample } } # te_history_sample_cap
+						clear_global_variable_list = te_hist_g
+						ordered_in_global_list = {
+							variable = te_hist_g_tmp
+							order_by = te_history_sample_order
+							min = 0
+							max = 240 # te_history_sample_cap
+							check_range_bounds = no
+							save_scope_as = te_hist_g_moved
+							add_to_global_variable_list = { name = te_hist_g target = scope:te_hist_g_moved }
+						}
+					}
+					if = {
+						limit = { has_global_variable_list = te_hist_g_tmp }
+						clear_global_variable_list = te_hist_g_tmp
+					}
+				}
+			}
+			# Scope: any
+			ordered_in_global_list = {
+				variable = te_hist_g
+				position = 0
+				order_by = te_history_sample_order
+				save_scope_as = te_hist_g_oldest
+			}
+			if = {
+				limit = { exists = scope:te_hist_g_oldest }
+				set_global_variable = { name = te_hist_g_since_y value = scope:te_hist_g_oldest.var:te_hist_y }
+				set_global_variable = { name = te_hist_g_since_mo value = scope:te_hist_g_oldest.var:te_hist_mo }
+			}
 		}
-	}
-}
-
-# Scope: any
-te_history_prune_global_samples = {
-	if = {
-		limit = { any_in_global_list = { variable = te_hist_g count >= 241 has_tag = te_hist_sample } } # te_history_sample_cap + 1; see te_history_prune_samples
-		ordered_in_global_list = {
-			variable = te_hist_g
-			position = 0
-			order_by = te_history_sample_order
-			save_scope_as = te_hist_g_evicted
-		}
-		if = {
-			limit = { exists = scope:te_hist_g_evicted }
-			remove_list_global_variable = { name = te_hist_g target = scope:te_hist_g_evicted }
-			scope:te_hist_g_evicted = { destroy_container = yes }
-			te_history_sort_global_samples = yes
-		}
-	}
-}
-
-# Scope: any — te_history_sort_samples for the global series, same shape and
-# the same reasons.
-te_history_sort_global_samples = {
-	if = {
-		limit = { has_global_variable_list = te_hist_g_tmp }
-		clear_global_variable_list = te_hist_g_tmp
-	}
-	ordered_in_global_list = {
-		variable = te_hist_g
-		order_by = te_history_sample_order
-		min = 0
-		max = 240 # te_history_sample_cap
-		check_range_bounds = no
-		save_scope_as = te_hist_g_moved
-		add_to_global_variable_list = { name = te_hist_g_tmp target = scope:te_hist_g_moved }
-	}
-	if = {
-		limit = { any_in_global_list = { variable = te_hist_g_tmp count >= 240 has_tag = te_hist_sample } } # te_history_sample_cap
-		clear_global_variable_list = te_hist_g
-		ordered_in_global_list = {
-			variable = te_hist_g_tmp
-			order_by = te_history_sample_order
-			min = 0
-			max = 240 # te_history_sample_cap
-			check_range_bounds = no
-			save_scope_as = te_hist_g_moved
-			add_to_global_variable_list = { name = te_hist_g target = scope:te_hist_g_moved }
-		}
-	}
-	if = {
-		limit = { has_global_variable_list = te_hist_g_tmp }
-		clear_global_variable_list = te_hist_g_tmp
-	}
-}
-
-# Scope: any
-te_history_refresh_global_since = {
-	ordered_in_global_list = {
-		variable = te_hist_g
-		position = 0
-		order_by = te_history_sample_order
-		save_scope_as = te_hist_g_oldest
-	}
-	if = {
-		limit = { exists = scope:te_hist_g_oldest }
-		set_global_variable = { name = te_hist_g_since_y value = scope:te_hist_g_oldest.var:te_hist_y }
-		set_global_variable = { name = te_hist_g_since_mo value = scope:te_hist_g_oldest.var:te_hist_mo }
 	}
 }
 

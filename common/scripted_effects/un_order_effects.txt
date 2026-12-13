@@ -484,7 +484,30 @@ un_ceasefire_order_month = {
 	else_if = {
 		limit = { un_order_victim_stands = yes }
 		un_ceasefire_book_accrued_debit = yes
-		un_ceasefire_order_kept = yes
+		# The war ended inside the order and the aggressor gained nothing from it:
+		# authority gains (a delivery credit), an
+		# aggressor that made peace within its grace months is credited with
+		# compliance, and peacekeepers deploy to the victim's most devastated state
+		# (the peacekeeping request's own opener, un_vote.2). No mission if the victim
+		# has left the UN or every state of its already holds another kind.
+		# Scope: the aggressor; expects scope:un_cf_aggressor, scope:un_cf_victim_scope
+		un_ledger_entry_on = { PILLAR = delivery POINTS = un_cf_delivery_credit REASON = 31 SUBJECT = scope:un_cf_aggressor }
+		if = {
+			limit = { NOT = { has_variable = un_cf_fight_on_charged } }
+			un_standing_gain = { AMOUNT = un_standing_compliance_gain REASON = 5 }
+		}
+		un_order_clear_scope = { NAME = un_msn_state }
+		un_order_clear_scope = { NAME = un_msn_new }
+		if = {
+			limit = {
+				scope:un_cf_victim_scope = {
+					je:je_united_nations ?= { has_modifier = un_member_modifier }
+					un_mission_can_join_host = { TYPE = peacekeeping }
+				}
+			}
+			scope:un_cf_victim_scope = { save_scope_as = un_msn_host }
+			un_mission_join_host = { TYPE = peacekeeping CODE = 1 ORDER = un_docket_devastation_order }
+		}
 		trigger_event = { id = un_ceasefire.3 }
 		un_ceasefire_order_notify_others = { EVENT = un_ceasefire.3 }
 		un_ceasefire_order_clear = yes
@@ -508,33 +531,6 @@ un_ceasefire_book_accrued_debit = {
 		}
 		un_ledger_entry_on = { PILLAR = order POINTS = un_cf_order_debit_accrued REASON = 30 SUBJECT = scope:un_cf_aggressor }
 		set_variable = { name = un_cf_debit_months value = 0 }
-	}
-}
-
-# The war ended inside the order and the aggressor gained nothing from it:
-# authority gains (a delivery credit), an
-# aggressor that made peace within its grace months is credited with
-# compliance, and peacekeepers deploy to the victim's most devastated state
-# (the peacekeeping request's own opener, un_vote.2). No mission if the victim
-# has left the UN or every state of its already holds another kind.
-# Scope: the aggressor; expects scope:un_cf_aggressor, scope:un_cf_victim_scope
-un_ceasefire_order_kept = {
-	un_ledger_entry_on = { PILLAR = delivery POINTS = un_cf_delivery_credit REASON = 31 SUBJECT = scope:un_cf_aggressor }
-	if = {
-		limit = { NOT = { has_variable = un_cf_fight_on_charged } }
-		un_standing_gain = { AMOUNT = un_standing_compliance_gain REASON = 5 }
-	}
-	un_order_clear_scope = { NAME = un_msn_state }
-	un_order_clear_scope = { NAME = un_msn_new }
-	if = {
-		limit = {
-			scope:un_cf_victim_scope = {
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				un_mission_can_join_host = { TYPE = peacekeeping }
-			}
-		}
-		scope:un_cf_victim_scope = { save_scope_as = un_msn_host }
-		un_mission_join_host = { TYPE = peacekeeping CODE = 1 ORDER = un_docket_devastation_order }
 	}
 }
 

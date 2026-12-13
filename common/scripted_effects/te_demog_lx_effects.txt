@@ -832,27 +832,23 @@ te_demog_lx_work_slot = {
 		set_local_variable = { name = te_dg_wk_f value = { value = var:te_dg_f$S$ subtract = local_var:te_dg_lx_aft } }
 		set_local_variable = { name = te_dg_wk_m value = { value = var:te_dg_m$S$ subtract = local_var:te_dg_lx_amt } }
 		te_demog_work_part = yes
-		te_demog_lx_bio_part = yes
+		# The treated part (locals te_dg_lx_aft, te_dg_lx_amt) at its biological age te_dg_lx_ab_t: capacity and need from the
+		# lookup (te_demog_lx_bio_band_at), then the pointer's back for the next slot.
+		set_local_variable = { name = te_dg_lx_cap0 value = local_var:te_dg_cap }
+		set_local_variable = { name = te_dg_lx_needw0 value = local_var:te_dg_needw }
+		set_local_variable = { name = te_dg_lx_ab value = local_var:te_dg_lx_ab_t }
+		te_demog_lx_bio_band_at = yes
+		set_local_variable = { name = te_dg_wk_f value = local_var:te_dg_lx_aft }
+		set_local_variable = { name = te_dg_wk_m value = local_var:te_dg_lx_amt }
+		te_demog_work_part = yes
+		set_local_variable = { name = te_dg_cap value = local_var:te_dg_lx_cap0 }
+		set_local_variable = { name = te_dg_needw value = local_var:te_dg_lx_needw0 }
 		# the biological pyramid: the treated part at its biological band (generated)
 		te_demog_lx_bio_move = yes
 	}
 	else = {
 		te_demog_work_slot = { S = $S$ }
 	}
-}
-
-# The treated part (locals te_dg_lx_aft, te_dg_lx_amt) at its biological age te_dg_lx_ab_t: capacity and need from the
-# lookup (te_demog_lx_bio_band_at), then the pointer's back for the next slot.
-te_demog_lx_bio_part = {
-	set_local_variable = { name = te_dg_lx_cap0 value = local_var:te_dg_cap }
-	set_local_variable = { name = te_dg_lx_needw0 value = local_var:te_dg_needw }
-	set_local_variable = { name = te_dg_lx_ab value = local_var:te_dg_lx_ab_t }
-	te_demog_lx_bio_band_at = yes
-	set_local_variable = { name = te_dg_wk_f value = local_var:te_dg_lx_aft }
-	set_local_variable = { name = te_dg_wk_m value = local_var:te_dg_lx_amt }
-	te_demog_work_part = yes
-	set_local_variable = { name = te_dg_cap value = local_var:te_dg_lx_cap0 }
-	set_local_variable = { name = te_dg_needw value = local_var:te_dg_lx_needw0 }
 }
 
 # THIS = a state, in te_demog_work_finish while te_dg_lx_t: the pool's work figures by part, its treated part at its mean age

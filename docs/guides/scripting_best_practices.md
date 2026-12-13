@@ -6831,6 +6831,17 @@ player's line) and ends a load that stops after the game-rules line by itself (`
 neither log has grown for 120 s, #2193). `scripts/analysis/effect_ceiling_probe.py` writes a throwaway mod of dummy
 effects for a total; the line itself is found by deploying a build and having the owner launch it, as above.
 
+**Finding room (2026-12-13).** `scripts/analysis/scripted_effect_inventory.py` sorts every effect by how it could
+leave the count (dead, a wrapper, one caller, reached only by a name built from a parameter) and follows `$PARAM$`-built
+calls through the arguments their callers pass; `--near` lists bodies of one shape within a file.
+`scripts/inline_scripted_effects.py` puts a one-caller helper's body where it is called, with its arguments
+substituted and its header comment above, and deletes the definition; it refuses a helper a built name could spell,
+one in or called from a generated file, and a call that shares its line. Inlining is safe for the engine but not for
+the tests: of 416 small one-caller helpers inlined across files, 29 tests failed. They pin helpers by name, pin a
+caller's body, keep a variable's writes to one file ("sole writer"), and Private Actors' reach audit judges each
+definition as a unit, so a merged body reads as a writer it was not. Inline within a file first, and expect to edit
+tests for the rest.
+
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 
 `=` and `?=` between two scopes of different types (a political movement and a company, a country and a lobby) are not

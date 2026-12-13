@@ -466,7 +466,13 @@ decol_iw_settle_slot = {
 			decol_iw_end_talks = { N = $N$ }
 		}
 		else = {
-			decol_iw_end_lost = { N = $N$ }
+			# We lost record $N$: .73 (the deferred aftermath runs in its option), then the
+			# record ends.
+			decol_iw_save_end_scopes = { N = $N$ }
+			trigger_event = { id = decolonization_events.73 }
+			decol_iw_post_end_notices = yes
+			scope:decol_iw_end_rebels ?= { post_notification = decol_iw_war_won_rebels_notice }
+			decol_iw_clear_slot = { N = $N$ }
 		}
 	}
 }
@@ -528,7 +534,16 @@ decol_iw_war_month = {
 				var:decol_iw_talks_$N$ >= decol_iw_talks_months
 				NOT = { scope:decol_iw_month_rebels = { has_variable = decol_iw_conceded } }
 			}
-			decol_iw_accords = { N = $N$ }
+			# The accords: our goal is dropped (te_colonial_reconquest is no longer valid
+			# against them), so the war can end in a peace: white, or conceding the rebels'
+			# te_colonial_independence, which does nothing. The rebels' AI should take
+			# either, and a player offers one from the peace screen.
+			var:decol_iw_rebels_$N$ ?= {
+				set_variable = decol_iw_conceded
+				save_scope_as = decol_iw_talks_rebels
+			}
+			post_notification = decol_iw_accords_notice
+			decol_iw_write_row = { N = $N$ }
 		}
 		# Self-check: a dropped goal ends the war within six months.
 		if = {
@@ -694,16 +709,6 @@ decol_iw_check_rose_with = {
 		te_log_args_clear = yes
 		remove_variable = decol_iw_rose_back
 	}
-}
-
-# We lost record $N$: .73 (the deferred aftermath runs in its option), then the
-# record ends.
-decol_iw_end_lost = {
-	decol_iw_save_end_scopes = { N = $N$ }
-	trigger_event = { id = decolonization_events.73 }
-	decol_iw_post_end_notices = yes
-	scope:decol_iw_end_rebels ?= { post_notification = decol_iw_war_won_rebels_notice }
-	decol_iw_clear_slot = { N = $N$ }
 }
 
 # The accords' peace was signed: .76, then the record ends.
@@ -961,19 +966,6 @@ decol_iw_open_all_talks = {
 	decol_iw_open_talks = { N = 1 }
 	decol_iw_open_talks = { N = 2 }
 	decol_iw_open_talks = { N = 3 }
-}
-
-# The accords: our goal is dropped (te_colonial_reconquest is no longer valid
-# against them), so the war can end in a peace: white, or conceding the rebels'
-# te_colonial_independence, which does nothing. The rebels' AI should take
-# either, and a player offers one from the peace screen.
-decol_iw_accords = {
-	var:decol_iw_rebels_$N$ ?= {
-		set_variable = decol_iw_conceded
-		save_scope_as = decol_iw_talks_rebels
-	}
-	post_notification = decol_iw_accords_notice
-	decol_iw_write_row = { N = $N$ }
 }
 
 # Talks open on the record whose rebels' capital is scope:decol_iw_talks_state

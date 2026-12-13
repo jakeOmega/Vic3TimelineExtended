@@ -112,7 +112,49 @@ te_construction_market_apply_per_site_modifier = {
 		}
 		te_construction_market_site_crew = yes
 	}
-	te_construction_market_capital_site_standby = yes
+	# Country scope, between the crews and the count. The capital always has a
+	# site (te_construction_market_ensure_site), and it keeps its laborer, so the
+	# country always has a site ready to work: when construction starts in a new
+	# state, the capital's site carries the purchase while the new one hires. So
+	# that it does not then take a share from the sites where the building is, it
+	# stands by (var:te_cm_site_standby on the capital: not counted, at -100%
+	# throughput) while another site has a crew and nothing is being built in the
+	# capital itself (owner, 2026-11-14). It comes off standby only here, at the
+	# next sizing: so after the last other crewed site goes with its construction,
+	# nothing is delivered until the next weekly pass, a week at most.
+	if = {
+		limit = {
+			exists = capital
+		}
+		capital = {
+			if = {
+				limit = {
+					has_variable = te_cm_site_crew
+					NOT = {
+						any_scope_building = {
+							is_under_construction = yes
+						}
+					}
+					owner = {
+						any_scope_building = {
+							is_building_type = te_construction_market_site
+							state = {
+								has_variable = te_cm_site_crew
+								NOT = { is_capital = yes }
+							}
+						}
+					}
+				}
+				set_variable = te_cm_site_standby
+			}
+			else_if = {
+				limit = {
+					has_variable = te_cm_site_standby
+				}
+				remove_variable = te_cm_site_standby
+			}
+		}
+	}
 	set_variable = {
 		name = te_cm_capacity_mult
 		value = te_construction_market_site_throughput
@@ -158,52 +200,6 @@ te_construction_market_apply_per_site_modifier = {
 			add_modifier = {
 				name = te_construction_market_capacity_modifier
 				multiplier = -1
-			}
-		}
-	}
-}
-
-# Country scope, between the crews and the count. The capital always has a
-# site (te_construction_market_ensure_site), and it keeps its laborer, so the
-# country always has a site ready to work: when construction starts in a new
-# state, the capital's site carries the purchase while the new one hires. So
-# that it does not then take a share from the sites where the building is, it
-# stands by (var:te_cm_site_standby on the capital: not counted, at -100%
-# throughput) while another site has a crew and nothing is being built in the
-# capital itself (owner, 2026-11-14). It comes off standby only here, at the
-# next sizing: so after the last other crewed site goes with its construction,
-# nothing is delivered until the next weekly pass, a week at most.
-te_construction_market_capital_site_standby = {
-	if = {
-		limit = {
-			exists = capital
-		}
-		capital = {
-			if = {
-				limit = {
-					has_variable = te_cm_site_crew
-					NOT = {
-						any_scope_building = {
-							is_under_construction = yes
-						}
-					}
-					owner = {
-						any_scope_building = {
-							is_building_type = te_construction_market_site
-							state = {
-								has_variable = te_cm_site_crew
-								NOT = { is_capital = yes }
-							}
-						}
-					}
-				}
-				set_variable = te_cm_site_standby
-			}
-			else_if = {
-				limit = {
-					has_variable = te_cm_site_standby
-				}
-				remove_variable = te_cm_site_standby
 			}
 		}
 	}

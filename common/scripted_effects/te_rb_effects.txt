@@ -79,14 +79,41 @@ te_rb_country_month = {
 			set_variable = { name = te_rb_in value = 12 }
 			if = {
 				limit = { has_variable = te_rb_in_first }
-				te_rb_inputs_check = yes
+				# Country scope, the end of a refresh that holds a bloc. Once a game each:
+				#   rb_ring_fill   the capital, where it is a bloc's anchor, reads ring 0 for its bloc and every land neighbour of the
+				#                  same owner reads 1 or 0 (any_neighbouring_state crosses no strait: the lesson "No Trigger Says
+				#                  Whether a State Is Joined to the Capital by Land")
+				#   rb_no_orphans  every state with a slot names a live bloc of its owner, and every bloc holds a state (spec § 3.5
+				#                  item 6); read at the first refresh after 1840, so conquests and splits have had time
+				#   rb_culture_key a bloc's stored culture is a culture with people in its anchor (the plurality stand-in reads)
+				#   rb_ig_share    the groups' national shares (te_rb_s0, the politics view) sum to at least 0.5: the value form of
+				#                  ig_state_pol_strength_share reads
+				# Country scope, its first refresh: rb_inputs_ready, once for the world. OK where the country's states read people
+				# (te_dg_walk_pop) and class counts (te_dg_cls_peasants) at once; the months it waited for them otherwise (te_rb_wait_n),
+				# which says the census had not run by the country's first month. BROKEN never: a wait is the guard working.
+				if = {
+					limit = { NOT = { has_global_variable = te_rb_sc_inputs_done } }
+					set_global_variable = te_rb_sc_inputs_done
+					if = {
+						limit = { has_variable = te_rb_wait_n }
+						debug_log = "TE_SELF_CHECK OK rb_inputs_ready country=[THIS.GetCountry.GetTagName] waited=[THIS.GetCountry.MakeScope.Var('te_rb_wait_n').GetValue|0] (the first refresh waited this many months for the census's people and class counts: without the wait every state weighed 0 and the seats fell on ties) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK OK rb_inputs_ready country=[THIS.GetCountry.GetTagName] waited=0 (the census's people and class counts were there at the first refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
+					}
+				}
 			}
 			if = {
 				limit = { te_rb_runs = yes }
 				te_rb_refresh = yes
 			}
 			else = {
-				te_rb_div_only = yes
+				# Country scope, the yearly tick of a country with te_rb_div_min_states incorporated states but too few for blocs:
+				# the profile and the figure alone.
+				save_scope_as = te_rb_home
+				save_scope_as = te_pa_home
+				te_rb_profile_all = yes
+				te_rb_div_store = yes
 			}
 			if = {
 				limit = { has_variable = te_rb_in_first }
@@ -476,17 +503,13 @@ te_rb_cap_trim = {
 te_rb_cap_trim_one = {
 	if = {
 		limit = { var:te_rb_count > te_rb_cap_value }
-		te_rb_weakest = yes
+		clear_saved_scope = te_rb_weak
+		te_rb_each = { DO = te_rb_weak_one }
 		scope:te_rb_weak ?= { te_rb_end = { VERB = 724 } }
 		set_local_variable = { name = te_rb_changed value = 1 }
 	}
 }
 
-# Country scope: the bloc of least weight, as scope:te_rb_weak (the first such slot on a tie).
-te_rb_weakest = {
-	clear_saved_scope = te_rb_weak
-	te_rb_each = { DO = te_rb_weak_one }
-}
 te_rb_weak_one = {
 	var:te_rb_b$N$ = {
 		if = {
@@ -962,7 +985,8 @@ te_rb_displace_check = {
 			var:te_rb_count >= te_rb_cap_value
 			any_scope_state = { te_rb_seed_ok = yes }
 		}
-		te_rb_weakest = yes
+		clear_saved_scope = te_rb_weak
+		te_rb_each = { DO = te_rb_weak_one }
 		ordered_scope_state = {
 			limit = { te_rb_seed_ok = yes }
 			order_by = te_rb_seed_score
@@ -1055,7 +1079,24 @@ te_rb_assign_pass = {
 	}
 	every_scope_state = {
 		limit = { has_variable = te_rb_slot_new }
-		te_rb_commit = yes
+		# State scope: the pass's move. Joins and leaves are counted on the blocs (te_rb_joins, te_rb_leaves) for the
+		# store's ledger lines. A state that leaves for no bloc (an unincorporated state none reaches, te_rb_score) lets go of
+		# its bloc's color, seat and swing, as te_rb_slot_free does.
+		if = {
+			limit = { NOT = { var:te_rb_slot_new = var:te_rb_slot } }
+			te_rb_tally = { V = te_rb_leaves S = var:te_rb_slot }
+			te_rb_tally = { V = te_rb_joins S = var:te_rb_slot_new }
+			set_variable = { name = te_rb_slot value = var:te_rb_slot_new }
+			if = {
+				limit = { var:te_rb_slot = 0 }
+				te_pa_drop = { VAR = te_rb_col }
+				te_pa_drop = { VAR = te_rb_anchor_st }
+				te_rb_st_name_drop = yes
+				te_pa_drop = { VAR = te_rb_swing }
+				te_pa_drop = { VAR = te_rb_alt_anchor }
+			}
+		}
+		remove_variable = te_rb_slot_new
 	}
 	te_rb_each = { DO = te_rb_means }
 }
@@ -1304,26 +1345,6 @@ te_rb_kin_faith = {
 	}
 }
 
-# State scope: the pass's move. Joins and leaves are counted on the blocs (te_rb_joins, te_rb_leaves) for the
-# store's ledger lines. A state that leaves for no bloc (an unincorporated state none reaches, te_rb_score) lets go of
-# its bloc's color, seat and swing, as te_rb_slot_free does.
-te_rb_commit = {
-	if = {
-		limit = { NOT = { var:te_rb_slot_new = var:te_rb_slot } }
-		te_rb_tally = { V = te_rb_leaves S = var:te_rb_slot }
-		te_rb_tally = { V = te_rb_joins S = var:te_rb_slot_new }
-		set_variable = { name = te_rb_slot value = var:te_rb_slot_new }
-		if = {
-			limit = { var:te_rb_slot = 0 }
-			te_pa_drop = { VAR = te_rb_col }
-			te_pa_drop = { VAR = te_rb_anchor_st }
-			te_rb_st_name_drop = yes
-			te_pa_drop = { VAR = te_rb_swing }
-			te_pa_drop = { VAR = te_rb_alt_anchor }
-		}
-	}
-	remove_variable = te_rb_slot_new
-}
 te_rb_tally = {
 	if = {
 		limit = { $S$ = 1 }
@@ -1567,15 +1588,6 @@ te_rb_pm_react = {
 # ---------------------------------------------------------------------------
 # Slice b: Regional Diversity, the unitary drag and the federal relief
 # ---------------------------------------------------------------------------
-
-# Country scope, the yearly tick of a country with te_rb_div_min_states incorporated states but too few for blocs:
-# the profile and the figure alone.
-te_rb_div_only = {
-	save_scope_as = te_rb_home
-	save_scope_as = te_pa_home
-	te_rb_profile_all = yes
-	te_rb_div_store = yes
-}
 
 # Country scope, monthly (te_rb_country_month, before the drag refresh): where Multilingual Federalism has been
 # enacted or repealed since the figure was last read (te_rb_div_ml, set by te_rb_div_store while the law holds), the
@@ -2324,7 +2336,27 @@ te_rb_pol_hold = {
 		te_rb_pol_alt = { K = 3 }
 		te_rb_pol_alt = { K = 4 }
 		te_rb_pol_alt = { K = 5 }
-		te_rb_pol_place = yes
+		# State scope, te_rb_pol_hold (a member of the bloc, its anchor too): its place, read once (te_rb_geo_read,
+		# generated), added to the bloc's centre by its weight. A state with no place known counts in no centre.
+		if = {
+			limit = {
+				NOR = {
+					has_variable = te_rb_gy
+					has_variable = te_rb_g_none
+				}
+			}
+			te_rb_geo_read = yes
+		}
+		if = {
+			limit = {
+				has_variable = te_rb_gy
+				has_variable = te_rb_w
+			}
+			change_local_variable = { name = te_rb_q_gw add = var:te_rb_w }
+			change_local_variable = { name = te_rb_q_gy add = { value = var:te_rb_gy multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_gx add = { value = var:te_rb_gx multiply = var:te_rb_w } }
+			change_local_variable = { name = te_rb_q_gc add = { value = var:te_rb_gc multiply = var:te_rb_w } }
+		}
 		if = {
 			limit = {
 				NOT = { has_variable = te_rb_is_anchor }
@@ -2397,30 +2429,6 @@ te_rb_pol_hold = {
 			set_variable = { name = te_rb_gx value = { value = local_var:te_rb_q_gx divide = local_var:te_rb_q_gw } }
 			set_variable = { name = te_rb_gc value = { value = local_var:te_rb_q_gc divide = local_var:te_rb_q_gw } }
 		}
-	}
-}
-
-# State scope, te_rb_pol_hold (a member of the bloc, its anchor too): its place, read once (te_rb_geo_read,
-# generated), added to the bloc's centre by its weight. A state with no place known counts in no centre.
-te_rb_pol_place = {
-	if = {
-		limit = {
-			NOR = {
-				has_variable = te_rb_gy
-				has_variable = te_rb_g_none
-			}
-		}
-		te_rb_geo_read = yes
-	}
-	if = {
-		limit = {
-			has_variable = te_rb_gy
-			has_variable = te_rb_w
-		}
-		change_local_variable = { name = te_rb_q_gw add = var:te_rb_w }
-		change_local_variable = { name = te_rb_q_gy add = { value = var:te_rb_gy multiply = var:te_rb_w } }
-		change_local_variable = { name = te_rb_q_gx add = { value = var:te_rb_gx multiply = var:te_rb_w } }
-		change_local_variable = { name = te_rb_q_gc add = { value = var:te_rb_gc multiply = var:te_rb_w } }
 	}
 }
 
@@ -3492,32 +3500,6 @@ te_rb_state_clear = {
 # ---------------------------------------------------------------------------
 # Self-checks (once a game; te_pa_debug_effects.txt's list)
 # ---------------------------------------------------------------------------
-
-# Country scope, the end of a refresh that holds a bloc. Once a game each:
-#   rb_ring_fill   the capital, where it is a bloc's anchor, reads ring 0 for its bloc and every land neighbour of the
-#                  same owner reads 1 or 0 (any_neighbouring_state crosses no strait: the lesson "No Trigger Says
-#                  Whether a State Is Joined to the Capital by Land")
-#   rb_no_orphans  every state with a slot names a live bloc of its owner, and every bloc holds a state (spec § 3.5
-#                  item 6); read at the first refresh after 1840, so conquests and splits have had time
-#   rb_culture_key a bloc's stored culture is a culture with people in its anchor (the plurality stand-in reads)
-#   rb_ig_share    the groups' national shares (te_rb_s0, the politics view) sum to at least 0.5: the value form of
-#                  ig_state_pol_strength_share reads
-# Country scope, its first refresh: rb_inputs_ready, once for the world. OK where the country's states read people
-# (te_dg_walk_pop) and class counts (te_dg_cls_peasants) at once; the months it waited for them otherwise (te_rb_wait_n),
-# which says the census had not run by the country's first month. BROKEN never: a wait is the guard working.
-te_rb_inputs_check = {
-	if = {
-		limit = { NOT = { has_global_variable = te_rb_sc_inputs_done } }
-		set_global_variable = te_rb_sc_inputs_done
-		if = {
-			limit = { has_variable = te_rb_wait_n }
-			debug_log = "TE_SELF_CHECK OK rb_inputs_ready country=[THIS.GetCountry.GetTagName] waited=[THIS.GetCountry.MakeScope.Var('te_rb_wait_n').GetValue|0] (the first refresh waited this many months for the census's people and class counts: without the wait every state weighed 0 and the seats fell on ties) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK OK rb_inputs_ready country=[THIS.GetCountry.GetTagName] waited=0 (the census's people and class counts were there at the first refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-	}
-}
 
 te_rb_self_checks = {
 	# step 3: whether a directive added from script charges its Authority

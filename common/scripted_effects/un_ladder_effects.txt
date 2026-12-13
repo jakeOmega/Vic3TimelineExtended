@@ -56,37 +56,10 @@ un_ladder_monthly_update = {
 		set_global_variable = { name = un_charter_level value = 0 }
 	}
 	un_ladder_tier_update = yes
-	un_ladder_charter_pressure_update = yes
-	un_ladder_crisis_update = yes
-}
-
-# Move the tier with hysteresis: up to the highest tier whose entry floor
-# authority has reached, or down to the highest tier whose exit floor it still
-# holds; otherwise unchanged. Both are capped by the charter. A first write
-# (founding, an old save) takes the entry value.
-# Scope: any (UN founded)
-un_ladder_tier_update = {
-	if = {
-		limit = { NOT = { has_global_variable = un_tier } }
-		set_global_variable = { name = un_tier value = un_tier_entry_value }
-	}
-	else_if = {
-		limit = { global_var:un_tier < un_tier_entry_value }
-		set_global_variable = { name = un_tier value = un_tier_entry_value }
-	}
-	else_if = {
-		limit = { global_var:un_tier > un_tier_exit_value }
-		set_global_variable = { name = un_tier value = un_tier_exit_value }
-	}
-	# The loc reads E as a global (GetGlobalVariable), which needs no scope.
-	set_global_variable = { name = un_enforcement_now value = un_enforcement }
-}
-
-# Count the months authority has sat within the margin of the charter's
-# ceiling; any month below it starts the count again. Nothing is counted once
-# both reforms are in the charter.
-# Scope: any (UN founded)
-un_ladder_charter_pressure_update = {
+	# Count the months authority has sat within the margin of the charter's
+	# ceiling; any month below it starts the count again. Nothing is counted once
+	# both reforms are in the charter.
+	# Scope: any (UN founded)
 	if = {
 		limit = {
 			un_charter_can_be_reformed = yes
@@ -111,6 +84,78 @@ un_ladder_charter_pressure_update = {
 	else = {
 		set_global_variable = { name = un_charter_pressure_months value = 0 }
 	}
+	# Open the crisis below un_crisis_open_below, close it above
+	# un_crisis_close_above, and count its months.
+	# Scope: any (UN founded)
+	if = {
+		limit = {
+			NOT = { has_global_variable = un_crisis_active }
+			global_var:un_authority < un_crisis_open_below
+		}
+		# The crisis opens. Every great power, in the UN or out of it, is asked what
+		# it will do (un_events.10 — the powers who could save it); every other member
+		# is told.
+		# Scope: any
+		set_global_variable = un_crisis_active
+		set_global_variable = { name = un_crisis_months value = 0 }
+		every_country = {
+			limit = {
+				country_rank >= rank_value:great_power
+				is_subject = no
+				NOT = { is_country_type = decentralized }
+			}
+			trigger_event = { id = un_events.10 }
+		}
+		every_country = {
+			limit = {
+				je:je_united_nations ?= { has_modifier = un_member_modifier }
+				NOT = { country_rank >= rank_value:great_power }
+			}
+			post_notification = un_crisis_opened_notice
+		}
+	}
+	else_if = {
+		limit = {
+			has_global_variable = un_crisis_active
+			global_var:un_authority > un_crisis_close_above
+		}
+		# Scope: any
+		remove_global_variable = un_crisis_active
+		if = {
+			limit = { has_global_variable = un_crisis_months }
+			remove_global_variable = un_crisis_months
+		}
+		every_country = {
+			limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+			post_notification = un_crisis_closed_notice
+		}
+	}
+	if = {
+		limit = { has_global_variable = un_crisis_active }
+		change_global_variable = { name = un_crisis_months add = 1 }
+	}
+}
+
+# Move the tier with hysteresis: up to the highest tier whose entry floor
+# authority has reached, or down to the highest tier whose exit floor it still
+# holds; otherwise unchanged. Both are capped by the charter. A first write
+# (founding, an old save) takes the entry value.
+# Scope: any (UN founded)
+un_ladder_tier_update = {
+	if = {
+		limit = { NOT = { has_global_variable = un_tier } }
+		set_global_variable = { name = un_tier value = un_tier_entry_value }
+	}
+	else_if = {
+		limit = { global_var:un_tier < un_tier_entry_value }
+		set_global_variable = { name = un_tier value = un_tier_entry_value }
+	}
+	else_if = {
+		limit = { global_var:un_tier > un_tier_exit_value }
+		set_global_variable = { name = un_tier value = un_tier_exit_value }
+	}
+	# The loc reads E as a global (GetGlobalVariable), which needs no scope.
+	set_global_variable = { name = un_enforcement_now value = un_enforcement }
 }
 
 # Tell every member that may table a charter reform that one can now be tabled.
@@ -125,67 +170,6 @@ un_charter_reform_notify_ripe = {
 			country_rank >= rank_value:major_power
 		}
 		post_notification = un_charter_reform_ripe_notice
-	}
-}
-
-# Open the crisis below un_crisis_open_below, close it above
-# un_crisis_close_above, and count its months.
-# Scope: any (UN founded)
-un_ladder_crisis_update = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = un_crisis_active }
-			global_var:un_authority < un_crisis_open_below
-		}
-		un_ladder_crisis_open = yes
-	}
-	else_if = {
-		limit = {
-			has_global_variable = un_crisis_active
-			global_var:un_authority > un_crisis_close_above
-		}
-		un_ladder_crisis_close = yes
-	}
-	if = {
-		limit = { has_global_variable = un_crisis_active }
-		change_global_variable = { name = un_crisis_months add = 1 }
-	}
-}
-
-# The crisis opens. Every great power, in the UN or out of it, is asked what
-# it will do (un_events.10 — the powers who could save it); every other member
-# is told.
-# Scope: any
-un_ladder_crisis_open = {
-	set_global_variable = un_crisis_active
-	set_global_variable = { name = un_crisis_months value = 0 }
-	every_country = {
-		limit = {
-			country_rank >= rank_value:great_power
-			is_subject = no
-			NOT = { is_country_type = decentralized }
-		}
-		trigger_event = { id = un_events.10 }
-	}
-	every_country = {
-		limit = {
-			je:je_united_nations ?= { has_modifier = un_member_modifier }
-			NOT = { country_rank >= rank_value:great_power }
-		}
-		post_notification = un_crisis_opened_notice
-	}
-}
-
-# Scope: any
-un_ladder_crisis_close = {
-	remove_global_variable = un_crisis_active
-	if = {
-		limit = { has_global_variable = un_crisis_months }
-		remove_global_variable = un_crisis_months
-	}
-	every_country = {
-		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-		post_notification = un_crisis_closed_notice
 	}
 }
 

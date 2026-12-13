@@ -147,7 +147,29 @@ un_mission_open = {
 			scope:un_msn_state = {
 				set_variable = { name = un_msn_here value = scope:un_msn_new }
 			}
-			un_mission_register = yes
+			# File a new mission in the register; past the cap, destroy the oldest closed
+			# one. Active missions are never evicted.
+			# Scope: any; expects scope:un_msn_new
+			add_to_global_variable_list = { name = un_mission_registry target = scope:un_msn_new }
+			if = {
+				limit = {
+					# N is un_mission_registry_cap + 1 (the cap is 12).
+					any_in_global_list = { variable = un_mission_registry count >= 13 has_tag = un_mission }
+					any_in_global_list = {
+						variable = un_mission_registry
+						NOT = { has_tag = un_msn_active }
+					}
+				}
+				ordered_in_global_list = {
+					variable = un_mission_registry
+					position = 0
+					limit = { NOT = { has_tag = un_msn_active } }
+					order_by = un_mission_age_order
+					save_scope_as = un_msn_evicted
+				}
+				remove_list_global_variable = { name = un_mission_registry target = scope:un_msn_evicted }
+				scope:un_msn_evicted = { destroy_container = yes }
+			}
 			scope:un_msn_new = { un_mission_assign_slot = yes }
 			scope:un_msn_host = { post_notification = un_mission_opened_notice }
 			# The World Food Reserve (redesign phase 7, §0.12): a new aid
@@ -259,32 +281,6 @@ un_mission_expel = {
 			}
 			un_mission_close = { STATUS = failed }
 		}
-	}
-}
-
-# File a new mission in the register; past the cap, destroy the oldest closed
-# one. Active missions are never evicted.
-# Scope: any; expects scope:un_msn_new
-un_mission_register = {
-	add_to_global_variable_list = { name = un_mission_registry target = scope:un_msn_new }
-	if = {
-		limit = {
-			# N is un_mission_registry_cap + 1 (the cap is 12).
-			any_in_global_list = { variable = un_mission_registry count >= 13 has_tag = un_mission }
-			any_in_global_list = {
-				variable = un_mission_registry
-				NOT = { has_tag = un_msn_active }
-			}
-		}
-		ordered_in_global_list = {
-			variable = un_mission_registry
-			position = 0
-			limit = { NOT = { has_tag = un_msn_active } }
-			order_by = un_mission_age_order
-			save_scope_as = un_msn_evicted
-		}
-		remove_list_global_variable = { name = un_mission_registry target = scope:un_msn_evicted }
-		scope:un_msn_evicted = { destroy_container = yes }
 	}
 }
 
@@ -1155,7 +1151,23 @@ un_mission_state_refresh = {
 	if = {
 		limit = { var:un_msn_here ?= { has_tag = un_msn_active } }
 		set_variable = { name = un_msn_power value = var:un_msn_here.var:un_msn_strength }
-		un_mission_state_clear_modifiers = yes
+		# Scope: state
+		if = {
+			limit = { has_modifier = un_mission_peacekeeping_state_modifier }
+			remove_modifier = un_mission_peacekeeping_state_modifier
+		}
+		if = {
+			limit = { has_modifier = un_mission_aid_state_modifier }
+			remove_modifier = un_mission_aid_state_modifier
+		}
+		if = {
+			limit = { has_modifier = un_mission_stabilisation_state_modifier }
+			remove_modifier = un_mission_stabilisation_state_modifier
+		}
+		if = {
+			limit = { has_modifier = un_mission_electoral_state_modifier }
+			remove_modifier = un_mission_electoral_state_modifier
+		}
 		if = {
 			limit = { var:un_msn_here = { has_tag = un_msn_peacekeeping } }
 			add_modifier = {
@@ -1222,26 +1234,6 @@ un_mission_state_refresh = {
 	}
 }
 
-# Scope: state
-un_mission_state_clear_modifiers = {
-	if = {
-		limit = { has_modifier = un_mission_peacekeeping_state_modifier }
-		remove_modifier = un_mission_peacekeeping_state_modifier
-	}
-	if = {
-		limit = { has_modifier = un_mission_aid_state_modifier }
-		remove_modifier = un_mission_aid_state_modifier
-	}
-	if = {
-		limit = { has_modifier = un_mission_stabilisation_state_modifier }
-		remove_modifier = un_mission_stabilisation_state_modifier
-	}
-	if = {
-		limit = { has_modifier = un_mission_electoral_state_modifier }
-		remove_modifier = un_mission_electoral_state_modifier
-	}
-}
-
 # ---- Electoral observers (redesign phase 7, §0.12 item 11) ---------------------------
 # A member that holds elections asks the Assembly for observers at its next
 # one (topic observer_request: a request, like aid; recommendatory, a simple
@@ -1256,30 +1248,6 @@ un_mission_state_clear_modifiers = {
 # (un_mission_electoral_host_refresh), both x strength, and Election
 # Interference's cut to the host's electoral confidence is halved
 # (covert_op_election_confidence_effect).
-
-# Open the electoral mission for scope:un_msn_host: in its capital, or, if the
-# capital already holds another kind of mission, in its most populous state
-# without one. Leaves scope:un_msn_new pointing at the mission (unset if every
-# state of the host already holds another kind).
-# Scope: any; expects scope:un_msn_host
-un_mission_open_electoral = {
-	scope:un_msn_host = {
-		capital ?= {
-			if = {
-				limit = { NOT = { un_mission_state_occupied = yes } }
-				save_scope_as = un_msn_electoral_capital
-			}
-		}
-	}
-	if = {
-		limit = { exists = scope:un_msn_electoral_capital }
-		scope:un_msn_electoral_capital = { save_scope_as = un_msn_state }
-		un_mission_open = { TYPE = electoral CODE = 4 }
-	}
-	else = {
-		un_mission_join_host = { TYPE = electoral CODE = 4 ORDER = un_docket_state_pop_order }
-	}
-}
 
 # An election campaign in the scoped country has ended (on_election_campaign_end,
 # un_mission_on_actions.txt). Its active electoral mission saw it through: it
@@ -1336,12 +1304,15 @@ un_mission_electoral_host_refresh = {
 
 # ---- The topic (the hooks un_charter_effects.txt and the chamber call) -----------------
 
-# The state the observers would go to, for the chamber's preview: the capital,
-# or the most populous state without a mission. Leaves
-# scope:un_observer_request_state (unset if every state holds another kind).
-# The same choice un_mission_open_electoral makes when the vote carries.
-# Scope: the requesting country
-un_observer_request_select_state = {
+# What the chamber's row previews while a request can be made: where the
+# observers would go.
+# Scope: country (the viewer, the would-be requester)
+un_observer_request_chamber_preview = {
+	# The state the observers would go to, for the chamber's preview: the capital,
+	# or the most populous state without a mission. Leaves
+	# scope:un_observer_request_state (unset if every state holds another kind).
+	# The same choice un_mission_open_electoral makes when the vote carries.
+	# Scope: the requesting country
 	if = {
 		limit = { capital ?= { NOT = { un_mission_state_occupied = yes } } }
 		capital = { save_temporary_scope_as = un_observer_request_state }
@@ -1354,13 +1325,6 @@ un_observer_request_select_state = {
 			save_temporary_scope_as = un_observer_request_state
 		}
 	}
-}
-
-# What the chamber's row previews while a request can be made: where the
-# observers would go.
-# Scope: country (the viewer, the would-be requester)
-un_observer_request_chamber_preview = {
-	un_observer_request_select_state = yes
 	if = {
 		limit = { exists = scope:un_observer_request_state }
 		custom_tooltip_no_bullet = je_un_chamber_propose_preview_observer_request
@@ -1392,7 +1356,27 @@ un_observer_request_on_carried = {
 			custom_tooltip = un_mission_electoral_opened_tt
 			hidden_effect = {
 				scope:un_vote_proposer = { save_scope_as = un_msn_host }
-				un_mission_open_electoral = yes
+				# Open the electoral mission for scope:un_msn_host: in its capital, or, if the
+				# capital already holds another kind of mission, in its most populous state
+				# without one. Leaves scope:un_msn_new pointing at the mission (unset if every
+				# state of the host already holds another kind).
+				# Scope: any; expects scope:un_msn_host
+				scope:un_msn_host = {
+					capital ?= {
+						if = {
+							limit = { NOT = { un_mission_state_occupied = yes } }
+							save_scope_as = un_msn_electoral_capital
+						}
+					}
+				}
+				if = {
+					limit = { exists = scope:un_msn_electoral_capital }
+					scope:un_msn_electoral_capital = { save_scope_as = un_msn_state }
+					un_mission_open = { TYPE = electoral CODE = 4 }
+				}
+				else = {
+					un_mission_join_host = { TYPE = electoral CODE = 4 ORDER = un_docket_state_pop_order }
+				}
 				if = {
 					limit = { exists = scope:un_msn_new }
 					scope:un_resolution ?= { set_variable = { name = un_res_mission value = scope:un_msn_new } }

@@ -555,7 +555,26 @@ te_demog_um_nexus_refresh = {
 			limit = { te_demog_effects_run = yes }
 			# once a game: whether the engine applies the scaling (te_debug_demog.130 a week on), and who owns the levels
 			te_debug_demog_um_selfcheck_start = yes
-			te_debug_demog_um_ownership_info = yes
+			# THIS = ROOT = a state with a Nexus, under Full in te_demog_um_nexus_refresh: once a game, who owns the Nexus's levels
+			# (the owner expects national ownership; the play-test list asks for the line). An info line, no verdict.
+			if = {
+				limit = { NOT = { has_global_variable = te_demog_info_um_ownership_done } }
+				set_global_variable = { name = te_demog_info_um_ownership_done value = yes }
+				b:building_mind_upload_nexus = {
+					root = {
+						set_variable = { name = te_dg_um_own_self value = prev.self_ownership_fraction }
+						set_variable = { name = te_dg_um_own_country value = prev.country_ownership_fraction }
+						set_variable = { name = te_dg_um_own_private value = prev.private_ownership_fraction }
+						set_variable = { name = te_dg_um_own_levels value = prev.level }
+					}
+				}
+				debug_log = "TE_INFO um_nexus_ownership levels=[THIS.Var('te_dg_um_own_levels').GetValue|0] self=[THIS.Var('te_dg_um_own_self').GetValue|3] country=[THIS.Var('te_dg_um_own_country').GetValue|3] private=[THIS.Var('te_dg_um_own_private').GetValue|3] util=[THIS.Var('te_dg_um_util').GetValue|3] (who holds the levels a construction site builds; the owner expects national ownership) state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log_scopes = yes
+				remove_variable = te_dg_um_own_self
+				remove_variable = te_dg_um_own_country
+				remove_variable = te_dg_um_own_private
+				remove_variable = te_dg_um_own_levels
+			}
 		}
 	}
 	else_if = {
@@ -602,29 +621,6 @@ te_demog_um_nexus_good = {
 		b:building_mind_upload_nexus = {
 			add_modifier = { name = te_demog_um_nexus_$KIND$_$GOOD$ multiplier = root.var:te_dg_um_k_$KIND$_$GOOD$ }
 		}
-	}
-}
-
-# THIS = ROOT = a state with a Nexus, under Full in te_demog_um_nexus_refresh: once a game, who owns the Nexus's levels
-# (the owner expects national ownership; the play-test list asks for the line). An info line, no verdict.
-te_debug_demog_um_ownership_info = {
-	if = {
-		limit = { NOT = { has_global_variable = te_demog_info_um_ownership_done } }
-		set_global_variable = { name = te_demog_info_um_ownership_done value = yes }
-		b:building_mind_upload_nexus = {
-			root = {
-				set_variable = { name = te_dg_um_own_self value = prev.self_ownership_fraction }
-				set_variable = { name = te_dg_um_own_country value = prev.country_ownership_fraction }
-				set_variable = { name = te_dg_um_own_private value = prev.private_ownership_fraction }
-				set_variable = { name = te_dg_um_own_levels value = prev.level }
-			}
-		}
-		debug_log = "TE_INFO um_nexus_ownership levels=[THIS.Var('te_dg_um_own_levels').GetValue|0] self=[THIS.Var('te_dg_um_own_self').GetValue|3] country=[THIS.Var('te_dg_um_own_country').GetValue|3] private=[THIS.Var('te_dg_um_own_private').GetValue|3] util=[THIS.Var('te_dg_um_util').GetValue|3] (who holds the levels a construction site builds; the owner expects national ownership) state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
-		debug_log_scopes = yes
-		remove_variable = te_dg_um_own_self
-		remove_variable = te_dg_um_own_country
-		remove_variable = te_dg_um_own_private
-		remove_variable = te_dg_um_own_levels
 	}
 }
 

@@ -275,20 +275,6 @@ sr_ms_fill_slot = {
 	change_variable = { name = sr_ms_count add = 1 }
 }
 
-sr_ms_clear_slot = {
-	if = { limit = { has_variable = sr_ms_$N$_site } remove_variable = sr_ms_$N$_site }
-	if = { limit = { has_variable = sr_ms_$N$_type } remove_variable = sr_ms_$N$_type }
-	if = { limit = { has_variable = sr_ms_$N$_arrive } remove_variable = sr_ms_$N$_arrive }
-	if = {
-		limit = { has_variable = sr_ms_count }
-		change_variable = { name = sr_ms_count subtract = 1 }
-		if = {
-			limit = { var:sr_ms_count <= 0 }
-			remove_variable = sr_ms_count
-		}
-	}
-}
-
 # Any scope. One more of the world's shipments on their way (VAR, a global
 # sr_site_ship_<type>_<key>).
 sr_ms_count_add = {
@@ -345,7 +331,17 @@ sr_ms_step_slot = {
 			if = {
 				limit = { var:sr_ms_$N$_arrive <= te_history_month_index }
 				set_local_variable = { name = sr_ms_installed value = 0 }
-				sr_ms_clear_slot = { N = $N$ }
+				if = { limit = { has_variable = sr_ms_$N$_site } remove_variable = sr_ms_$N$_site }
+				if = { limit = { has_variable = sr_ms_$N$_type } remove_variable = sr_ms_$N$_type }
+				if = { limit = { has_variable = sr_ms_$N$_arrive } remove_variable = sr_ms_$N$_arrive }
+				if = {
+					limit = { has_variable = sr_ms_count }
+					change_variable = { name = sr_ms_count subtract = 1 }
+					if = {
+						limit = { var:sr_ms_count <= 0 }
+						remove_variable = sr_ms_count
+					}
+				}
 				sr_ms_land_by_index = yes
 				# Lost on a world released or full: the console's record, and the log.
 				if = {

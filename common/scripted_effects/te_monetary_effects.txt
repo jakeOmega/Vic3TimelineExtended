@@ -1384,7 +1384,32 @@ te_monetary_update_target = {
 				te_monetary_clear_pending_mandate = yes
 			}
 			else = {
-				te_monetary_follow_statute = yes
+				# The 12-month delay (§6, te_mon_mandate_statute_delay). A statute that differs
+				# from what the bank runs starts the clock; a different statute restarts it; a
+				# statute the bank already runs stops it. The bank moves when the clock runs
+				# out. var:te_mon_mandate_statute is set and > 0 here.
+				if = {
+					limit = { var:te_mon_mandate = var:te_mon_mandate_statute }
+					te_monetary_clear_pending_mandate = yes
+				}
+				else_if = {
+					limit = {
+						OR = {
+							te_mon_mandate_change_pending = no
+							NOT = { var:te_mon_mandate_pending = var:te_mon_mandate_statute }
+						}
+					}
+					set_variable = { name = te_mon_mandate_pending value = var:te_mon_mandate_statute }
+					set_variable = { name = te_mon_mandate_pending_months value = te_mon_mandate_statute_delay }
+				}
+				else = {
+					change_variable = { name = te_mon_mandate_pending_months subtract = 1 }
+					if = {
+						limit = { var:te_mon_mandate_pending_months <= 0 }
+						set_variable = { name = te_mon_mandate value = var:te_mon_mandate_pending }
+						te_monetary_clear_pending_mandate = yes
+					}
+				}
 			}
 		}
 		else = {
@@ -1612,35 +1637,6 @@ te_monetary_clear_pending_mandate = {
 	set_variable = { name = te_mon_mandate_pending_months value = 0 }
 }
 
-# The 12-month delay (§6, te_mon_mandate_statute_delay). A statute that differs
-# from what the bank runs starts the clock; a different statute restarts it; a
-# statute the bank already runs stops it. The bank moves when the clock runs
-# out. var:te_mon_mandate_statute is set and > 0 here.
-te_monetary_follow_statute = {
-	if = {
-		limit = { var:te_mon_mandate = var:te_mon_mandate_statute }
-		te_monetary_clear_pending_mandate = yes
-	}
-	else_if = {
-		limit = {
-			OR = {
-				te_mon_mandate_change_pending = no
-				NOT = { var:te_mon_mandate_pending = var:te_mon_mandate_statute }
-			}
-		}
-		set_variable = { name = te_mon_mandate_pending value = var:te_mon_mandate_statute }
-		set_variable = { name = te_mon_mandate_pending_months value = te_mon_mandate_statute_delay }
-	}
-	else = {
-		change_variable = { name = te_mon_mandate_pending_months subtract = 1 }
-		if = {
-			limit = { var:te_mon_mandate_pending_months <= 0 }
-			set_variable = { name = te_mon_mandate value = var:te_mon_mandate_pending }
-			te_monetary_clear_pending_mandate = yes
-		}
-	}
-}
-
 # AI MANDATE RULE (§6): gold standard -> peg defence; at war or scaled_debt >=
 # 0.5 -> growth; otherwise the Dual Mandate. An AI under independence runs it
 # only until its act passes.
@@ -1727,7 +1723,39 @@ te_monetary_settle_mandate_change = {
 				NOT = { var:te_mon_mandate_last = 3 }
 				te_mon_mandate_loosen_steps > 0
 			}
-			te_monetary_mandate_loosened = yes
+			# A looser mandate, priced (#799). Expected inflation is pinned on metal and
+			# when dollarised (step 6), so the jump is written only where it would survive
+			# the month; the premium is charged everywhere, since lenders price the rule
+			# whatever money it governs. te_mon_mandate_loosened is applied here and
+			# nowhere else.
+			if = {
+				limit = {
+					te_mon_is_metallic = no
+					te_mon_is_dollarised = no
+				}
+				change_variable = { name = te_inflation_expected add = te_mon_mandate_loosen_jump }
+				clamp_variable = {
+					name = te_inflation_expected
+					min = -10
+					max = 100
+				}
+			}
+			if = {
+				limit = { te_mon_mandate_loosen_steps >= 2 }
+				add_modifier = {
+					name = te_mon_mandate_loosened
+					days = 730
+					multiplier = 2
+					is_decaying = yes
+				}
+			}
+			else = {
+				add_modifier = {
+					name = te_mon_mandate_loosened
+					days = 730
+					is_decaying = yes
+				}
+			}
 		}
 		set_variable = { name = te_mon_mandate_last value = var:te_mon_mandate }
 	}
@@ -1746,42 +1774,6 @@ te_monetary_settle_mandate_change = {
 		if = {
 			limit = { var:te_mon_mandate_cred > var:te_mon_work }
 			set_variable = { name = te_mon_mandate_cred value = var:te_mon_work }
-		}
-	}
-}
-
-# A looser mandate, priced (#799). Expected inflation is pinned on metal and
-# when dollarised (step 6), so the jump is written only where it would survive
-# the month; the premium is charged everywhere, since lenders price the rule
-# whatever money it governs. te_mon_mandate_loosened is applied here and
-# nowhere else.
-te_monetary_mandate_loosened = {
-	if = {
-		limit = {
-			te_mon_is_metallic = no
-			te_mon_is_dollarised = no
-		}
-		change_variable = { name = te_inflation_expected add = te_mon_mandate_loosen_jump }
-		clamp_variable = {
-			name = te_inflation_expected
-			min = -10
-			max = 100
-		}
-	}
-	if = {
-		limit = { te_mon_mandate_loosen_steps >= 2 }
-		add_modifier = {
-			name = te_mon_mandate_loosened
-			days = 730
-			multiplier = 2
-			is_decaying = yes
-		}
-	}
-	else = {
-		add_modifier = {
-			name = te_mon_mandate_loosened
-			days = 730
-			is_decaying = yes
 		}
 	}
 }

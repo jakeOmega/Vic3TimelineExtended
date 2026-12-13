@@ -180,7 +180,7 @@ def load() -> dict:
                 refs[n].append((rel, entity, "dispatch"))
 
     regexes = []
-    for pat in set(unresolved):
+    for pat in set(unresolved) | {d[2] for d in dyn_calls}:
         parts = _PARAM.split(pat)[::2]
         regexes.append((pat, re.compile("^" + "[A-Za-z0-9_]+".join(map(re.escape, parts)) + "$")))
     return {"defs": defs, "refs": refs, "regexes": regexes}
@@ -193,6 +193,7 @@ def classify(data: dict) -> dict[str, dict]:
     for name, info in defs.items():
         r = refs.get(name, [])
         dyn = [pat for pat, rx in regexes if rx.match(name)]
+        # A name a built call could spell is only "dynamic" when nothing else reaches it.
         body_calls = [m.group(1) for m in _CALL.finditer(info["body"])]
         body_words = _IDENT.findall(info["body"])
         sites = {(f, e) for f, e, _ in r}
@@ -200,9 +201,9 @@ def classify(data: dict) -> dict[str, dict]:
             cls = "override"
         elif not r and not dyn:
             cls = "dead"
-        elif not r:
+        elif not r or all(k == "other" for _, _, k in r):
             cls = "dynamic"
-        elif len(body_calls) == 1 and body_calls[0] in defs and len(body_words) <= 40 and "if" not in body_words:
+        elif not dyn and len(body_calls) == 1 and body_calls[0] in defs and len(body_words) <= 40 and "if" not in body_words:
             cls = "wrapper"
         elif len(sites) == 1 and not dyn and all(k == "dispatch" for _, _, k in r):
             cls = "dispatched"

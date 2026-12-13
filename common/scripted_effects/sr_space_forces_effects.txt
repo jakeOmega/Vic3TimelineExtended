@@ -234,29 +234,25 @@ sr_pers_kill_step = {
 		}
 		if = {
 			limit = { local_var:sr_pk_killed > 0 }
-			sr_pers_count_year = yes
+			# Country scope: local_var:sr_pk_killed on the year's count (sr_pers_killed_year),
+			# which starts again twelve months after it began (the panel's hover).
+			if = {
+				limit = { NOT = { has_variable = sr_pers_killed_year_from } }
+				set_variable = { name = sr_pers_killed_year_from value = te_history_month_index }
+				set_variable = { name = sr_pers_killed_year value = 0 }
+			}
+			else_if = {
+				limit = { var:sr_pers_killed_year_from < { value = te_history_month_index subtract = 11 } }
+				set_variable = { name = sr_pers_killed_year_from value = te_history_month_index }
+				set_variable = { name = sr_pers_killed_year value = 0 }
+			}
+			if = {
+				limit = { NOT = { has_variable = sr_pers_killed_year } }
+				set_variable = { name = sr_pers_killed_year value = 0 }
+			}
+			change_variable = { name = sr_pers_killed_year add = local_var:sr_pk_killed }
 		}
 	}
-}
-
-# Country scope: local_var:sr_pk_killed on the year's count (sr_pers_killed_year),
-# which starts again twelve months after it began (the panel's hover).
-sr_pers_count_year = {
-	if = {
-		limit = { NOT = { has_variable = sr_pers_killed_year_from } }
-		set_variable = { name = sr_pers_killed_year_from value = te_history_month_index }
-		set_variable = { name = sr_pers_killed_year value = 0 }
-	}
-	else_if = {
-		limit = { var:sr_pers_killed_year_from < { value = te_history_month_index subtract = 11 } }
-		set_variable = { name = sr_pers_killed_year_from value = te_history_month_index }
-		set_variable = { name = sr_pers_killed_year value = 0 }
-	}
-	if = {
-		limit = { NOT = { has_variable = sr_pers_killed_year } }
-		set_variable = { name = sr_pers_killed_year value = 0 }
-	}
-	change_variable = { name = sr_pers_killed_year add = local_var:sr_pk_killed }
 }
 
 # ---- The order (design § 4) ----------------------------------------------------------------------

@@ -265,31 +265,27 @@ un_resolution_decide = {
 	else_if = {
 		limit = { un_res_margin >= 1 }
 		add_tag = un_res_passed
-		un_resolution_veto_restraint = yes
+		# Veto restraint (Charter Reform II; redesign phase 5, §4.1): once the charter
+		# carries both reforms, a veto no longer stops a resolution that a two-thirds
+		# supermajority of the members with a vote has carried. The resolution loses
+		# its un_res_vetoed tag, so un_vote.2 applies the full form, and carries
+		# un_res_veto_overridden for the record. The vetoer has already paid for its
+		# veto (the credibility entry, un_events.11). The un_res_vetoed tag was set
+		# when the veto was cast, so it is readable here; the passed tag is not
+		# re-read, which is why this sits inside the branch that set it.
+		# Scope: resolution container (a simple-majority topic just carried)
+		if = {
+			limit = {
+				has_tag = un_res_vetoed
+				un_charter_level_value >= 2
+				un_vote_supermajority_passed >= 0
+			}
+			remove_tag = un_res_vetoed
+			add_tag = un_res_veto_overridden
+		}
 	}
 	else = {
 		add_tag = un_res_failed
-	}
-}
-
-# Veto restraint (Charter Reform II; redesign phase 5, §4.1): once the charter
-# carries both reforms, a veto no longer stops a resolution that a two-thirds
-# supermajority of the members with a vote has carried. The resolution loses
-# its un_res_vetoed tag, so un_vote.2 applies the full form, and carries
-# un_res_veto_overridden for the record. The vetoer has already paid for its
-# veto (the credibility entry, un_events.11). The un_res_vetoed tag was set
-# when the veto was cast, so it is readable here; the passed tag is not
-# re-read, which is why this sits inside the branch that set it.
-# Scope: resolution container (a simple-majority topic just carried)
-un_resolution_veto_restraint = {
-	if = {
-		limit = {
-			has_tag = un_res_vetoed
-			un_charter_level_value >= 2
-			un_vote_supermajority_passed >= 0
-		}
-		remove_tag = un_res_vetoed
-		add_tag = un_res_veto_overridden
 	}
 }
 
