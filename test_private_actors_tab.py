@@ -218,7 +218,7 @@ class StructureTest(unittest.TestCase):
         self.assertEqual(re.findall(r"^\t+(te_\w+_(?:panel|card)) = \{\}", content, re.M),
                          ["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_wants_panel", "te_pa_brief_panel",
                           "te_pa_orders_panel", "te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
-                          "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
+                          "te_pa_ca_crim_roster_panel", "te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"])
         self.assertIn("GetVariableSystem.Set('te_popup', 'help_private_actors')", body)
         self.assertIn('blockoverride "tab_open_journal" {}', body)
         self.assertIn("te_window_private_actors_tab_sgui", body[body.index('blockoverride "tab_gate"'):])
@@ -232,7 +232,8 @@ class StructureTest(unittest.TestCase):
         # tab's (te_np_card_diversity), not this tab's.
         self.assertEqual(columns, [["te_pa_overview_panel", "te_pa_petition_panel", "te_pa_wants_panel",
                                     "te_pa_brief_panel", "te_pa_orders_panel"],
-                                   ["te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel"],
+                                   ["te_pa_roster_panel", "te_pa_ma_roster_panel", "te_pa_ca_roster_panel",
+                                    "te_pa_ca_crim_roster_panel"],
                                    ["te_pa_politics_panel", "te_pa_abroad_panel", "te_pa_ledger_panel"]])
         self.assertNotIn("te_rb_div_card", self.gui)
         self.assertNotIn("_visible", _type_body(self.gui, "te_pa_wide_sections"))
@@ -484,7 +485,7 @@ class StructureTest(unittest.TestCase):
                                                                   # rows (a country list), their section's Show All
                                                                   # and their page's four currencies' drop-downs
                                                                   # (client-side flags)
-                                                                  "te_pa_ca_rows", "te_pa_ca_all_open",
+                                                                  "te_pa_ca_rows",
                                                                   *(f"te_pa_ca_cur_{c}_open" for c in ("funds", "conn",
                                                                                                         "stand", "fv")),
                                                                   # organizations A1b: Emergency Measures' stamp (a
@@ -503,7 +504,8 @@ class StructureTest(unittest.TestCase):
                                                                   # the polish brief of 2026-12-12: each roster's
                                                                   # fold (client-side flags)
                                                                   "te_pa_roster_closed", "te_pa_ma_roster_closed",
-                                                                  "te_pa_ca_roster_closed"}
+                                                                  "te_pa_ca_roster_closed",
+                                                                  "te_pa_ca_crim_roster_closed"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
@@ -581,7 +583,8 @@ class OverviewActorsTest(unittest.TestCase):
         firms = "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )"
         gated = _block_from(self.panel, self.panel.index("{", self.panel.index(f'visible = "[{firms}]"') - 60))
         for count, text, hover in (("te_pa_ov_ma_n", "[Country.GetCustom('te_pa_ov_ma_line')]", "te_pa_ov_ma_tt"),
-                                   ("te_pa_ov_ca_n", "te_pa_ov_ca", "te_pa_ov_ca_tt")):
+                                   ("te_pa_ov_rb_n", "te_pa_ov_ca", "te_pa_ov_ca_tt"),
+                                   ("te_pa_ov_crim_n", "te_pa_ov_crim", "te_pa_ov_crim_tt")):
             with self.subTest(line=hover):
                 at = self.panel.index(f'tooltip = "{hover}"')
                 line = self.panel[self.panel.rindex("te_pa_line = {", 0, at):]

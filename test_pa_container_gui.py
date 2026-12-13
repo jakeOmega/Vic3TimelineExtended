@@ -30,7 +30,8 @@ CA_GUI = "gui/te_pa_ca.gui"
 CUSTOM_LOC = ROOT / "common" / "customizable_localization" / "te_pa_custom_loc.txt"
 WINDOW_VALUES = ROOT / "common" / "script_values" / "te_pa_window_values.txt"
 
-TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_roster_panel", "te_pa_ca_switch_row",
+TYPES = {"te_pa_ca_open_button", "te_pa_ca_row", "te_pa_ca_row_expanded", "te_pa_ca_roster_panel",
+         "te_pa_ca_crim_roster_panel", "te_pa_ca_switch_row",
          "te_pa_ca_actor_list", "te_pa_ca_page", "te_pa_ca_page_header", "te_pa_ca_page_currencies",
          "te_pa_ca_page_recent", "te_pa_ca_ledger_row", "te_pa_ca_page_rb_states",
          "te_pa_ca_page_rb_politics", "te_pa_ca_page_rb_cohesion",
@@ -83,17 +84,23 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertFalse(re.findall(r"(?m)^\ttype (te_pa_ca_\w+) = ", rest))
 
     def test_each_section_shows_only_while_a_container_actor_exists(self):
-        for name in ("te_pa_ca_roster_panel", "te_pa_ca_actor_list"):
+        self.assertIn(f'visible = "[{CA_EMPTY}]"', gui_type("te_pa_ca_actor_list"))
+        # the polish brief of 2026-12-12: Regional Blocs and Criminal Networks, each only while the country has one of
+        # its type, each list drawing the rows of its own type alone, in both views, under its own fold
+        for name, count, kind, fold in (("te_pa_ca_roster_panel", "te_pa_ov_rb_n", 2, "te_pa_ca_roster_closed"),
+                                        ("te_pa_ca_crim_roster_panel", "te_pa_ov_crim_n", 3,
+                                         "te_pa_ca_crim_roster_closed")):
             with self.subTest(section=name):
-                self.assertIn(f'visible = "[{CA_EMPTY}]"', gui_type(name))
-        roster = gui_type("te_pa_ca_roster_panel")
-        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]\"",
-                      roster)
-        self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_ca_rows'), '(int32)5' )]\"",
-                      roster)
-        self.assertIn("visible = \"[And( Not( GetVariableSystem.Exists('te_pa_ca_roster_closed') ), And( "
-                      "GetVariableSystem.Exists('te_pa_ca_all_open'), GreaterThanOrEqualTo_int32( "
-                      "GetDataModelSize( Country.MakeScope.GetList('te_pa_ca_rows') ), '(int32)6' ) ) )]\"", roster)
+                roster = gui_type(name)
+                self.assertIn(f"visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('{count}'), "
+                              "'(CFixedPoint)0' )]\"", roster)
+                self.assertEqual(roster.count("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\""), 2)
+                is_kind = (f"visible = \"[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), "
+                           f"'(CFixedPoint){kind}' )]\"")
+                self.assertEqual(roster.count(is_kind), 2)
+                self.assertIn("te_pa_ca_row = {", roster)
+                self.assertIn("te_pa_ca_row_expanded = {", roster)
+                self.assertEqual(roster.count(f"Not( GetVariableSystem.Exists('{fold}') )"), 3)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"",
                       gui_type("te_pa_ca_actor_list"))
         # every list a container type draws from is the container rows', the ledger's or a bloc row's states
@@ -106,9 +113,11 @@ class ContainerGuiTest(unittest.TestCase):
         # column 2, the actors (the owner's brief of 2026-12-12): the firms, the movement actors, the container actors
         self.assertLess(body.index("te_pa_roster_panel = {}"), body.index("te_pa_ma_roster_panel = {}"))
         self.assertLess(body.index("te_pa_ma_roster_panel = {}"), body.index("te_pa_ca_roster_panel = {}"))
+        self.assertLess(body.index("te_pa_ca_roster_panel = {}"), body.index("te_pa_ca_crim_roster_panel = {}"))
         wide = gui_type("te_pa_wide_sections")
         column = _block_from(wide, wide.index("{", wide.index('blockoverride "column_2"')))
-        self.assertTrue(re.search(r"te_pa_ma_roster_panel = \{\}\s*te_pa_ca_roster_panel = \{\}\s*$", column.rstrip("}")))
+        self.assertTrue(re.search(r"te_pa_ma_roster_panel = \{\}\s*te_pa_ca_roster_panel = \{\}\s*"
+                                  r"te_pa_ca_crim_roster_panel = \{\}\s*$", column.rstrip("}")))
 
     def test_the_ledger_draws_a_container_s_line_by_its_kind(self):
         panel = gui_type("te_pa_ledger_panel")
@@ -319,24 +328,28 @@ class ContainerWidthTest(_Budget, unittest.TestCase):
     10 at 20, and a tenth's margin."""
 
     def test_the_row(self):
+        # the polish brief of 2026-12-12: name 150, 4, standing 84, 4, figures 100, 4, aim 106, 4, arrow 24; no
+        # unlabeled bars
         row = gui_type("te_pa_ca_row")
-        # name 150, 4, income 162, 4, bars 40, the slot a firm's holdings take with their gaps 96, arrow 24
-        self.assertEqual(150 + 4 + 162 + 4 + 40 + 96 + 24, 480)
-        for at in ("position = { 0 0 }", "position = { 154 0 }", "position = { 320 0 }", "position = { 456 0 }"):
+        self.assertEqual(150 + 4 + 84 + 4 + 100 + 4 + 106 + 4 + 24, 480)
+        for at in ("position = { 0 0 }", "position = { 154 0 }", "position = { 242 0 }", "position = { 346 0 }",
+                   "position = { 456 0 }"):
             self.assertIn(at, row)
         self.assertIn("maximumsize = { 150 44 }", row)
-        self.assertIn("max_width = 162", row)
-        self.assertEqual(row.count("te_pa_row_bar = {"), 4)
-        self.fits("te_pa_ca_row_inc", 162, "row", "999.9K")
+        self.assertNotIn("te_pa_row_bar", row)
+        self.assertIn("te_pa_row_stand_cell = {", row)
+        for key in ("te_pa_ca_rb_lev", "te_pa_ca_rx_weight", "te_pa_ca_rx_stage", "te_pa_ca_rx_heat"):
+            self.assertIn(f'text = "{key}"', row)
+        self.assertNotIn("te_pa_row_bar", gui_type("te_pa_ca_row_expanded"))
         for key in ("te_pa_ca_name_1", "te_pa_ca_name_unknown"):
             self.fits(key, 150, "row")
 
     def test_the_list_and_the_heading(self):
         lst = gui_type("te_pa_ca_actor_list")
-        self.assertIn("max_width = 150", lst)
-        self.assertIn("max_width = 54", lst)
-        self.fits("te_pa_ca_roster_header", 150, "heading")
-        self.fits("te_pa_ca_roster_count", 54, "row")
+        self.assertIn("max_width = 166", lst)
+        self.assertIn("max_width = 38", lst)
+        self.fits("te_pa_ca_roster_header", 166, "heading")
+        self.fits("te_pa_ca_roster_count", 38, "row")
         switch = gui_type("te_pa_ca_switch_row")
         self.assertIn("minimumsize = { 212 44 }", switch)
         self.assertIn("maximumsize = { 204 -1 }", switch)

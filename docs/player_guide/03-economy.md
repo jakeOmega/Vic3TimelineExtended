@@ -756,7 +756,8 @@ with the most Market Power and its Market Power, and the goal most of your
 firms pursue, and totals the research your firms funded over the last year.
 While you have movements with a record of their own, a line counts your
 organizations and gives the furthest stage any has reached and the highest
-militancy among them; a last line counts any other actors. While one of your firms has a petition under way, the petition
+militancy among them. Below it, a line counts your regional blocs and gives the
+highest Regional Leverage among them, and another counts any criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
 actions](#petitions-and-the-states-actions)). Under it come What Our Firms Want,
 while a firm wants something, the Year in Brief, and Standing Orders, which holds
@@ -1942,7 +1943,9 @@ Coalition under Federal System, a Congress under Devolved Administration and an
 Assembly under Traditional Vassalage. A name stays while it still fits, and no
 two of your blocs share one.
 
-Your blocs are listed among the Private Actors tab's Other Actors. A bloc's page
+Your blocs are listed under the Private Actors tab's Regional Blocs, the
+largest share of the weight first. Each row gives your posture over Favor, its
+Regional Leverage over its weight, and its aim. A bloc's page
 lists its states, its anchor marked and an unincorporated state starred, and its
 map button opens the Map Room's Regional Blocs map, which colors every state by
 its bloc and stripes each anchor. A member state's Overview has a Regional
@@ -2133,7 +2136,7 @@ Federal Receivership takes a settlement back.
 ### Criminal networks
 
 A country can hold one **criminal network**, listed among the Private Actors
-tab's Other Actors. Once a year the game weighs what crime could earn in your
+tab's Criminal Networks, its row giving its stage, Heat and aim. Once a year the game weighs what crime could earn in your
 country, its Opportunity, against how hard you make it, its Enforcement.
 Opportunity comes from high tariffs and closed trade, goods you
 ban, the UN's narcotics convention, cities, unemployment, coastal states and

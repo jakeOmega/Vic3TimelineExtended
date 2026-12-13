@@ -6766,3 +6766,16 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       views; Show All stays hidden while its list is folded, and the other lists are left as they were.
 1296. **Expanded.** With Expanded on and Firms folded, Movements and Other Actors follow straight under the Firms
       heading.
+
+### The polish brief, PR 2: Regional Blocs on the tab (items 1297 to 1301; 2026-12-12)
+
+1297. **Sections.** With blocs, the tab shows "Regional Blocs" and its count; with a criminal network, a separate
+      "Criminal Networks" section after it. No "Other Actors" heading remains, and the debug actor shows in neither.
+1298. **A bloc's row.** Compact: the name over two lines, the posture icon and word over "Favor: N", "Regional Leverage:
+      N" over "Weight: N%", the aim with its law under it in grey when it names one; every cell has a hover, and there
+      are no unlabeled bars.
+1299. **A network's row.** Its stage over "Heat: N", and its aim.
+1300. **Expanded.** The Expanded switch turns both sections to cards (head, strip, aim, Funds, Connections and
+      Standing), and Compact turns them back.
+1301. **Overview.** The overview's last lines read "Regional Blocs: N (highest Leverage: X)", X matching the highest
+      bloc row, and "Criminal networks: N" while a network exists.

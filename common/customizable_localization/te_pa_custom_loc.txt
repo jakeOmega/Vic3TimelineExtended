@@ -7076,6 +7076,32 @@ te_rb_aim_law_name = {
 	}
 }
 
+# A bloc row (the tab's Regional Blocs row, the polish brief of 2026-12-12): the law its aim names, bare, for the
+# line under the aim; nothing while it names none.
+te_rb_aim_law_short = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 1 }
+		localization_key = te_pa_ca_rb_aim_law_short_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 2 }
+		localization_key = te_pa_ca_rb_aim_law_short_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 3 }
+		localization_key = te_pa_ca_rb_aim_law_short_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim_law ?= 4 }
+		localization_key = te_pa_ca_rb_aim_law_short_4
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
 # A Regional Bloc's name, its parts (te_pa_ca_name's bloc branch; te_rb_name_all in te_rb_effects.txt). Each is read on
 # a bloc's row (te_pa_r_rb_nm*), a ledger line (te_pa_l_rb_nm*) or the bloc itself (te_rb_nm*), whichever it is called
 # on. What it is named for: a defining trait, a compass point, its faith, its people (the stored faith and culture
