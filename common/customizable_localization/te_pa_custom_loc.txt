@@ -7711,6 +7711,173 @@ te_rb_nm_body = {
 	}
 }
 
+# A Regional Bloc's name read from a member state (te_rb_bloc, its bloc; te_rb_st_nm_s, its name's faith or people),
+# for the map's hover (te_jmap_tt_rb*, te_journal_maps.txt), as te_pa_ca_name's parts read it from the bloc. Before its
+# first naming, "<seat> Bloc", as te_pa_ca_name has it. The hover writes the article itself.
+te_rb_st_nm_desc = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 1 } }
+		localization_key = te_rb_nm_d_1
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 2 } }
+		localization_key = te_rb_nm_d_2
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 3 } }
+		localization_key = te_rb_nm_d_3
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 4 } }
+		localization_key = te_rb_nm_d_4
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 7 } }
+		localization_key = te_rb_nm_d_7
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 8 } }
+		localization_key = te_rb_nm_d_8
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 11 } }
+		localization_key = te_rb_nm_d_11
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 12 } }
+		localization_key = te_rb_nm_d_12
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 13 } }
+		localization_key = te_rb_nm_d_13
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 14 } }
+		localization_key = te_rb_nm_d_14
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 15 } }
+		localization_key = te_rb_nm_d_15
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 16 } }
+		localization_key = te_rb_nm_d_16
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 17 } }
+		localization_key = te_rb_nm_d_17
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 18 } }
+		localization_key = te_rb_nm_d_18
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 19 } }
+		localization_key = te_rb_nm_d_19
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_s
+			var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 21 }
+		}
+		localization_key = te_rb_st_nm_d_faith
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_s
+			var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm ?= 22 }
+		}
+		localization_key = te_rb_st_nm_d_people
+	}
+	text = {
+		trigger = { has_variable = te_rb_anchor_st }
+		localization_key = te_rb_st_nm_d_seat
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its units' word, " State", where its name is a trait or a compass point (1-19).
+te_rb_st_nm_unit = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 1 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_1
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 2 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_2
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 3 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_3
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 4 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_4
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 5 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_5
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 6 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_6
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 7 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_7
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 8 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_8
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 9 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_9
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 10 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_10
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 var:te_rb_nm_u ?= 11 has_variable = te_rb_nm var:te_rb_nm > 0 var:te_rb_nm < 20 } }
+		localization_key = te_rb_nm_u_11
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its body, by the state-power law (te_rb_nm_body); "Bloc" before its first naming.
+te_rb_st_nm_body = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_bloc ?= { var:te_rb_nm_b ?= 1 } }
+		localization_key = te_rb_nm_b_1
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { var:te_rb_nm_b ?= 2 } }
+		localization_key = te_rb_nm_b_2
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { var:te_rb_nm_b ?= 3 } }
+		localization_key = te_rb_nm_b_3
+	}
+	text = {
+		trigger = { var:te_rb_bloc ?= { var:te_rb_nm_b ?= 4 } }
+		localization_key = te_rb_nm_b_4
+	}
+	text = {
+		localization_key = te_rb_nm_b_0
+	}
+}
+
 # A Criminal Network's flavor (te_crim_kind, te_crim_kind_check): read off a row (te_pa_r_crim_kind), a ledger line
 # (te_pa_l_crim_kind) or the network itself (te_crim_kind). A Syndicate where none is read.
 te_crim_kind_name = {
