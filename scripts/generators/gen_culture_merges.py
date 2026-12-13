@@ -989,6 +989,18 @@ def can_carry_on_lines(merge: cfg.Merge, merges: tuple[cfg.Merge, ...], tier: in
     return lines
 
 
+def _part_gate_lines(merge: cfg.Merge, culture: str) -> list[str]:
+    """The gates one joined part converts behind, read on its driver (country scope): the hold, ``te_cm_ok_<m>_<c>``
+    (R29), an optional part's standard-of-living gate ``te_cm_sol_ok_<m>_<c>`` (R23), and any gate of the part's own."""
+    lines = ["var:te_cm_ok_%s_%s ?= 1" % (merge.key, culture)]
+    if any(culture in part.cultures for part in merge.optional):
+        lines.append("var:te_cm_sol_ok_%s_%s ?= 1" % (merge.key, culture))
+    part_gate = _part_of(merge, culture).gate
+    if part_gate:
+        lines.append("%s = yes" % part_gate.trigger)
+    return lines
+
+
 def _write_carry_on(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, ...], tier: int) -> None:
     """The triggers of a complete merge carried on by whoever qualifies (owner, 2026-12-12): ``can_carry_on``,
     ``outstanding``, each joinable culture's ``drives``, ``drives_any`` and ``carries_on``."""
@@ -1031,6 +1043,16 @@ def _write_carry_on(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, .
                 out.line("has_variable = te_cm_brought_%s_%s" % (key, culture))
             with out.block("trigger_else"):
                 out.line("te_cmg_%s_is_starter = yes" % key)
+    for culture in joinable:
+        out.line()
+        out.line("# Country scope. As the driver of %s in the complete %s merge, this country passes its gates for it this" % (culture, key))
+        out.line("# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's")
+        out.line("# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).")
+        with out.block("te_cmg_%s_%s_converts" % (key, culture)):
+            if standing_gate(merge):
+                out.line(_gate_ok(merge))
+            for line in _part_gate_lines(merge, culture):
+                out.line(line)
     out.line()
     out.line("# Country scope. This country converts a culture in the complete %s merge." % key)
     with out.block("te_cmg_%s_drives_any" % key):
@@ -2077,7 +2099,8 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
             with out.block("if"):
                 out.line("limit = { global_var:te_cm_state_%s ?= 2 }" % key)
                 for culture in _joinable_slot_cultures(merge):
-                    out.line("te_cm_release_part = { MERGE = %s CULTURE = %s INDEX = %d }" % (key, culture, index))
+                    # PART names the generated te_cmg_<m>_<c>_converts in one token (te_cm_part_converts).
+                    out.line("te_cm_release_part = { MERGE = %s CULTURE = %s INDEX = %d PART = %s_%s }" % (key, culture, index, key, culture))
 
     # ---- the global census ----
     wanting: dict[str, list[cfg.Merge]] = {}
@@ -2273,16 +2296,9 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
     with out.block("te_cmg_yearly_country"):
         for merge in merges:
             key = merge.key
-            optional = {c for part in merge.optional for c in part.cultures}
 
-            def part_gates(culture, key=key, optional=optional, merge=merge):
-                lines = ["var:te_cm_ok_%s_%s ?= 1" % (key, culture)]
-                if culture in optional:
-                    lines.append("var:te_cm_sol_ok_%s_%s ?= 1" % (key, culture))
-                part_gate = _part_of(merge, culture).gate
-                if part_gate:
-                    lines.append("%s = yes" % part_gate.trigger)
-                return lines
+            def part_gates(culture, merge=merge):
+                return _part_gate_lines(merge, culture)
 
             def convert(culture, key=key, merge=merge):
                 tier = cfg.derive_tier(merge, culture, vanilla, merges)
@@ -3373,16 +3389,34 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
             "%s pops have joined under another country, whose sphere converts them to %s each year." % (name, result)),
     ]
     # Joined: the driver converts it each year while its own gate, its hold and its gap allow (te_cmg_yearly_country).
+    # Each row that says why none convert has a twin, first, for a complete merge whose part has converted nothing for a
+    # year or more: it gives the count te_cm_release_part keeps and lets the part go at (owner, 2026-12-12).
+    idle = "te_cm_idle_%s" % culture
+    idle_rows = ["global_var:te_cm_state_%s ?= 2" % key, "has_global_variable = %s" % idle]
+    idle_text = (" None have converted for [GetGlobalVariable('%s').GetValue|0] years in a row. After %s years without "
+                 "converting they leave the merge, and any country that carries it on can bring them in again."
+                 % (idle, sv.format("te_cm_idle_years", "0")))
+    stalled = []
+    if standing_gate(merge):
+        # A complete merge's standing gate: the entry's status line says the merge is paused, and this says what it costs.
+        stalled.append(Row(base + "joined_paused_idle", [joined] + idle_rows + _negated([_gate_ok(merge)]),
+                           "%s pops have joined, but none convert while the merge is paused.%s" % (name, idle_text)))
     if part.gate:
-        rows.append(Row(base + "joined_gate", [joined] + _negated(["%s = yes" % part.gate.trigger]),
-                        "%s pops have joined, but none convert until %s." % (name, part.gate.clause)))
-    rows += [
+        stalled.append(Row(base + "joined_gate", [joined] + _negated(["%s = yes" % part.gate.trigger]),
+                           "%s pops have joined, but none convert until %s." % (name, part.gate.clause)))
+    stalled += [
         Row(base + "joined_hold", [joined, "has_variable = %s" % held] + _negated(["var:%s ?= 1" % ok]),
             "%s pops have joined, but none convert while our sphere holds only %s of their homeland: conversion "
             "resumes at %s." % (name, var.format(held, "%0"), sv.format("te_cm_hold_open", "%0"))),
         Row(base + "joined_sol", [joined] + _negated(["var:%s ?= 1" % sol_ok]),
             "%s pops have joined, but none convert while their standard of living is too far below that of the merge's "
             "other cultures: conversion resumes once the gap is under %s." % (name, sv.format("te_cm_sol_gap_open", "0"))),
+    ]
+    for row in stalled:
+        if not row.key.endswith("_idle"):
+            rows.append(Row(row.key + "_idle", row.lines[:1] + idle_rows + row.lines[1:], row.text + idle_text))
+        rows.append(row)
+    rows += [
         Row(base + "joined", [joined, "has_global_variable = %s" % dom],
             "%s pops have joined: in their homeland %s holds [GetGlobalVariable('%s').GetValue|%%0] of the pops, and at "
             "%s every remaining %s pop switches." % (name, result, dom, sv.format("te_cm_switch_share", "%0"), name)),
