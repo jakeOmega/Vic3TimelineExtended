@@ -461,7 +461,6 @@ class PledgeTest(unittest.TestCase):
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }", keep)
         self.assertIn("te_pa_rights_open = yes", keep)
         self.assertEqual(self.values["te_pa_rp_kept_conn"][1], "10")
-        after = [(k, v) for k, _o, v in items(self.values["te_pa_conn_after_rp_kept"][1])]
         # the gain halved once the pledge's journal entry announced a delay (te_pa_pje_extend), then added to the
         # firm's Connections; read before the pledge goes (te_pa_rights_done drops te_pa_rp_ext)
         self.assertEqual([k for k, _o, _v in items(self.values["te_pa_conn_after_rp_kept"][1])],
