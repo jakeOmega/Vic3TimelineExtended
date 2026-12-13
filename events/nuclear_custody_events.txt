@@ -305,14 +305,46 @@ nuclear_custody.5 = {
 	}
 
 	immediate = {
-		nd_cw_deny_roll = yes
+		# ROOT = the government (nuclear_custody.5's immediate). How many warheads a
+		# dismantling in haste loses: the outbreak's chaos rate (halved if our custody
+		# is secured), stochastically rounded once so the option shows the number.
+		set_variable = {
+			name = nd_cw_deny_lost
+			value = {
+				value = nd_stockpile
+				multiply = nd_cw_outbreak_loss_rate
+			}
+		}
+		nd_custody_round = { VAR = nd_cw_deny_lost }
+		if = {
+			limit = { var:nd_cw_deny_lost > nd_stockpile }
+			set_variable = { name = nd_cw_deny_lost value = nd_stockpile }
+		}
 		var:nd_cw_custodian ?= { save_scope_as = nd_cw_helper }
 	}
 
 	# Take them apart now, in haste.
 	option = {
 		name = nuclear_custody.5.a
-		nd_cw_deny_dismantle = yes
+		# ROOT = the government: "Take them apart now". The rolled loss goes missing
+		# on the way (re-capped at what we hold now: a launch may have spent some);
+		# the rest are dismantled.
+		custom_tooltip = {
+			text = nd_tt_cw_deny_hurried
+			if = {
+				limit = { var:nd_cw_deny_lost > nd_stockpile }
+				set_variable = { name = nd_cw_deny_lost value = nd_stockpile }
+			}
+			if = {
+				limit = { var:nd_cw_deny_lost > 0 }
+				change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_cw_deny_lost }
+				nd_custody_lose_warheads = { AMOUNT = var:nd_cw_deny_lost }
+			}
+		}
+		nd_cw_dismantle_as = { TT = nd_tt_cw_deny_rest }
+		hidden_effect = {
+			nd_cw_deny_clear = yes
+		}
 		ai_chance = {
 			base = 2
 			modifier = {
@@ -330,7 +362,19 @@ nuclear_custody.5 = {
 	option = {
 		name = nuclear_custody.5.b
 		trigger = { nd_cw_custodian_can_supervise = yes }
-		nd_cw_deny_supervised = yes
+		# ROOT = the government: "Let [custodian] take them apart" — nothing is lost
+		# under a foreign power's supervision, which is what accepting its offer
+		# (nuclear_custody.7) bought.
+		nd_cw_dismantle_as = { TT = nd_tt_cw_deny_supervised }
+		custom_tooltip = {
+			text = nd_tt_cw_deny_custodian_relations
+			var:nd_cw_custodian ?= {
+				change_relations = { country = ROOT value = 15 }
+			}
+		}
+		hidden_effect = {
+			nd_cw_deny_clear = yes
+		}
 		ai_chance = {
 			base = 8
 		}

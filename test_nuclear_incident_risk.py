@@ -81,8 +81,8 @@ class TestRiskBalance(unittest.TestCase):
 
     def test_low_postures_do_not_inherit_a_monthly_crisis_roll(self):
         effects = strip_comments(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"))
-        self.assertNotIn("nd_roll_incident", block(effects, "nd_monthly_update"))
-        self.assertEqual(block(effects, "nd_weekly_update").count("nd_roll_incident = yes"), 1)
+        self.assertNotIn("nd_weekly_update", block(effects, "nd_monthly_update"))
+        self.assertEqual(block(effects, "nd_weekly_update").count("random = { chance = 1 random = { chance = nd_incident_tenth_permille nd_fire_incident = yes } }"), 1)
 
 
 class TestPeacetimeExchangeContracts(unittest.TestCase):

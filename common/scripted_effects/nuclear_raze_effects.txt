@@ -236,25 +236,6 @@ nd_raze_pm_sc_read = {
 	}
 }
 
-# State scope (a loose warhead's state, nuclear_loose_effects.txt), just before
-# its strike: a device carried in by hand is cruder than a missile's warhead,
-# so its share destroyed is multiplied by a factor from 0.1 to 1 (owner,
-# 2026-11-19). The strike's razing reads and removes it.
-nd_raze_roll_terror_factor = {
-	random_list = {
-		1 = { set_variable = { name = nd_raze_factor value = 0.1 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.2 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.3 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.4 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.5 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.6 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.7 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.8 } }
-		1 = { set_variable = { name = nd_raze_factor value = 0.9 } }
-		1 = { set_variable = { name = nd_raze_factor value = 1 } }
-	}
-}
-
 # ---- Self-check: nuclear_raze_rebuild ---------------------------------------
 # Once a game (docs/testing/nuclear-playtest.md, Self-checks): is a building
 # removed and rebuilt with add_ownership = { country = ... } in one effect

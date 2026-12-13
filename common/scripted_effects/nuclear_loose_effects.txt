@@ -31,41 +31,6 @@
 # ----------------------------------------------------------------------------
 # THE PLOT
 # ----------------------------------------------------------------------------
-# ROOT = the country the terror pool drew (nuclear_loose.1's immediate). Is
-# there a real device? Whose line is it from, weighted by how many each line
-# has lost? A line's owner never has its own warhead turned on it here.
-nd_loose_plot = {
-	save_scope_as = nd_loose_victim
-	random = {
-		chance = nd_loose_plot_chance
-		random_in_global_list = {
-			variable = nd_arsenal_records
-			limit = { nd_loose_line_usable = { VICTIM = scope:nd_loose_victim } }
-			# A random_* iterator's weight is an MTTH block (base / modifier),
-			# not a script value: `value = var:nd_ar_loose` logged "unknown
-			# command 'value' for MTTH" and was dropped. Vanilla never feeds a
-			# variable to an MTTH add, so the count is laddered: the weight is
-			# the line's loose count up to 5, then steps to 10, 20, 50 and 100.
-			# Every usable line has at least 1 (nd_loose_line_live).
-			weight = {
-				base = 1
-				modifier = { var:nd_ar_loose >= 2 add = 1 }
-				modifier = { var:nd_ar_loose >= 3 add = 1 }
-				modifier = { var:nd_ar_loose >= 4 add = 1 }
-				modifier = { var:nd_ar_loose >= 5 add = 1 }
-				modifier = { var:nd_ar_loose >= 10 add = 5 }
-				modifier = { var:nd_ar_loose >= 20 add = 10 }
-				modifier = { var:nd_ar_loose >= 50 add = 30 }
-				modifier = { var:nd_ar_loose >= 100 add = 50 }
-			}
-			save_scope_as = nd_loose_line
-		}
-	}
-	if = {
-		limit = { exists = scope:nd_loose_line }
-		nd_loose_surface = yes
-	}
-}
 
 # ROOT = the victim, scope:nd_loose_line = the line the device came from. The
 # warhead leaves the pool whatever happens next; the world waits a year before
@@ -191,7 +156,22 @@ nd_loose_surface = {
 			scope:nd_loose_state = {
 				# A device carried in by hand razes less than a missile's
 				# warhead (nuclear_raze_effects.txt).
-				nd_raze_roll_terror_factor = yes
+				# State scope (a loose warhead's state, nuclear_loose_effects.txt), just before
+				# its strike: a device carried in by hand is cruder than a missile's warhead,
+				# so its share destroyed is multiplied by a factor from 0.1 to 1 (owner,
+				# 2026-11-19). The strike's razing reads and removes it.
+				random_list = {
+					1 = { set_variable = { name = nd_raze_factor value = 0.1 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.2 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.3 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.4 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.5 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.6 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.7 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.8 } }
+					1 = { set_variable = { name = nd_raze_factor value = 0.9 } }
+					1 = { set_variable = { name = nd_raze_factor value = 1 } }
+				}
 				nuclear_industrial_strike = yes
 			}
 			# The nuclear taboo: no government chose this, so it is not a use;
@@ -407,75 +387,8 @@ nd_loose_ask_one = {
 	nd_loose_send_demand = { TARGET = scope:nd_loose_suspect KIND = 2 }
 }
 
-# ROOT = the victim: "Blame our rival anyway" — no one can say where it came
-# from, so a rival will do.
-nd_loose_blame_rival = {
-	scope:nd_loose_rival = {
-		change_relations = { country = ROOT value = -30 }
-	}
-	# Named in public, as "Name them all" names a shortlist (.7).
-	custom_tooltip = {
-		text = nd_tt_loose_blame_rival
-		scope:nd_loose_rival = {
-			set_variable = { name = nd_loose_accused_by value = ROOT days = 60 }
-			trigger_event = { id = nuclear_loose.7 popup = yes }
-		}
-	}
-	add_loyalists = {
-		value = small_radicals
-	}
-}
-
 # ---- the answer (nuclear_loose.6's options) --------------------------------
 # ROOT = the country the demand reached, scope:nd_loose_claimant saved.
-
-# Pay compensation: the sum fixed when the demand was sent.
-nd_loose_pay = {
-	add_treasury = {
-		value = var:nd_loose_compensation
-		multiply = -1
-	}
-	scope:nd_loose_claimant = {
-		add_treasury = ROOT.var:nd_loose_compensation
-		change_relations = { country = ROOT value = 20 }
-	}
-	hidden_effect = {
-		nd_loose_answer = { ANSWER = 1 }
-	}
-}
-
-# Open our custody to inspection: our custody counts as secured for twenty
-# years (nd_custody_is_secured), a sovereignty cost that fades over ten, and
-# the inspectors' first search may find one of our warheads that is loose.
-nd_loose_open_to_inspection = {
-	custom_tooltip = {
-		text = nd_tt_loose_inspection
-		set_variable = { name = nd_loose_inspected value = 1 days = 7300 }
-	}
-	add_modifier = {
-		name = nd_loose_inspections
-		years = 10
-		is_decaying = yes
-	}
-	if = {
-		limit = { nd_loose_has_line = yes }
-		custom_tooltip = {
-			text = nd_tt_loose_first_search
-			random = {
-				chance = 50
-				nd_loose_recover_from_line = { HOW = 1 }
-				nd_loose_tell_recovery = { WHO = ROOT HOW = 1 }
-			}
-		}
-	}
-	scope:nd_loose_claimant = {
-		change_relations = { country = ROOT value = 10 }
-	}
-	hidden_effect = {
-		nd_ledger_refresh = yes
-		nd_loose_answer = { ANSWER = 2 }
-	}
-}
 
 # Tells the claimant (nuclear_loose.8): 1 paid, 2 opened to inspection,
 # 3 denied. Then forgets the demand.
@@ -493,37 +406,6 @@ nd_loose_answer = {
 # ----------------------------------------------------------------------------
 # RECOVERY
 # ----------------------------------------------------------------------------
-# Country scope, from nd_country_monthly_cleanup (every country, monthly).
-# While warheads from our line are unaccounted for, someone paying to secure
-# our arsenal (nuclear_security_assistance) may find one; so may the
-# cooperation of the UN's physical-protection convention, if we are a party.
-# Each has its own chance.
-nd_loose_monthly = {
-	if = {
-		limit = {
-			has_game_rule = nuclear_weapons_enabled
-			nd_loose_has_line = yes
-			nd_has_security_assistance = yes
-		}
-		random = {
-			chance = nd_loose_assistance_chance
-			nd_loose_recover_from_line = { HOW = 3 }
-			nd_loose_tell_recovery = { WHO = ROOT HOW = 3 }
-		}
-	}
-	if = {
-		limit = {
-			has_game_rule = nuclear_weapons_enabled
-			nd_loose_has_line = yes
-			has_variable = un_physical_protection_modifier_on
-		}
-		random = {
-			chance = nd_loose_convention_chance
-			nd_loose_recover_from_line = { HOW = 4 }
-			nd_loose_tell_recovery = { WHO = ROOT HOW = 4 }
-		}
-	}
-}
 
 # Country scope = the owner of the line: one of its warheads unaccounted for
 # is found and secured, and leaves the pool. The warhead is destroyed, not

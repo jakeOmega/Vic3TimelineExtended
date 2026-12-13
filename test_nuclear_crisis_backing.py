@@ -121,8 +121,7 @@ class TestLifecycle(unittest.TestCase):
     def test_tick_revalidates_before_figures(self):
         tick = block(self.effects, "nd_crisis_weekly_tick")
         branch = tick.index("limit = { nd_is_crisis_owner = yes }")
-        revalidate = tick.index("nd_crisis_backers_revalidate = yes")
-        self.assertLess(branch, revalidate)
+        revalidate = tick.index("nd_backs_crisis_of = { ISSUER = scope:nd_issuer }")
         self.assertLess(revalidate, tick.index("nd_crisis_refresh_figures = yes", branch))
 
     def test_close_settles_before_clearing(self):
@@ -149,7 +148,7 @@ class TestLifecycle(unittest.TestCase):
         for needle in ("nd_is_armed = yes", "has_war_with = $ISSUER$", "is_diplomatic_play_enemy_of = $ISSUER$",
                        "nd_is_guaranteed_by", "nd_has_nonuse_pledge_with"):
             self.assertIn(needle, body)
-        revalidate = block(self.effects, "nd_crisis_backers_revalidate")
+        revalidate = block(self.effects, "nd_crisis_weekly_tick")
         self.assertIn("nd_backing_still_valid = { ISSUER = scope:nd_issuer TARGET = scope:nd_target }", revalidate)
         self.assertIn("nd_backing_lapsed", revalidate)
 

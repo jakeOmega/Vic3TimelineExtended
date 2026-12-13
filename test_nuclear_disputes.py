@@ -130,7 +130,7 @@ class TestDispatchers(unittest.TestCase):
         body = block(self.crisis, "nd_crisis_act_yield")
         for code in OWN_YIELD_BRANCH:
             self.assertRegex(body, dispute_var(code), code)
-        lines = block(self.crisis, "nd_crisis_yield_lines")
+        lines = block(self.crisis, "nd_crisis_act_yield")
         for code, _trigger, _word, _open, yield_key in DISPUTES:
             m = dispute_is(code).search(lines)
             self.assertIsNotNone(m, code)
@@ -465,8 +465,8 @@ class TestDeployment(unittest.TestCase):
         self.assertTrue(loc_value("nd_tt_deploy_barred"))
 
     def test_deploy_bar_switches_batteries_off_weekly(self):
-        self.assertIn("nd_deploy_bar_enforce = yes", block(self.effects, "nd_weekly_update"))
-        body = squash(block(self.effects, "nd_deploy_bar_enforce"))
+        self.assertIn("var:nd_crisis_deploy_bar ?= { save_scope_as = nd_dbe_issuer }", block(self.effects, "nd_weekly_update"))
+        body = squash(block(self.effects, "nd_weekly_update"))
         self.assertIn("has_variable = nd_crisis_deploy_bar", body)
         self.assertIn("every_scope_state = { limit = { nd_state_has_missile_defense = yes any_neighbouring_state = { owner = scope:nd_dbe_issuer } }"
                       " nd_missile_defense_off = yes }", body)
@@ -559,13 +559,13 @@ class TestFinalReviewFixes(unittest.TestCase):
 
     def test_bars_lapse_in_a_war_with_the_issuer(self):
         weekly = block(self.effects, "nd_weekly_update")
-        self.assertLess(weekly.index("nd_crisis_bars_void_in_war = yes"), weekly.index("nd_deploy_bar_enforce = yes"))
-        body = squash(block(self.effects, "nd_crisis_bars_void_in_war"))
+        self.assertLess(weekly.index("save_scope_as = nd_bv_self"), weekly.index("var:nd_crisis_deploy_bar ?= { save_scope_as = nd_dbe_issuer }"))
+        body = squash(block(self.effects, "nd_weekly_update"))
         for bar in ("nd_crisis_deploy_bar", "nd_crisis_covert_bar", "nd_crisis_orbital_freeze"):
             self.assertIn("limit = { var:" + bar + " ?= { has_war_with = scope:nd_bv_self } } remove_variable = " + bar, body)
 
     def test_a_player_hears_of_the_switch_off(self):
-        body = squash(block(self.effects, "nd_deploy_bar_enforce"))
+        body = squash(block(self.effects, "nd_weekly_update"))
         self.assertIn("var:nd_crisis_deploy_bar ?= { save_scope_as = nd_dbe_issuer }", body)
         self.assertIn("post_notification = nd_deploy_bar_enforced", body)
         self.assertIn("is_ai = no", body)

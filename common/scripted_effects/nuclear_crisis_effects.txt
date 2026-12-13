@@ -68,24 +68,6 @@ nd_crisis_send_event = {
 	}
 }
 
-# The opening threat reaches its target 14, 17 or 21 days after it is made
-# (owner ruling 2026-10-06): AI targets answered the moment the event arrived,
-# so most yields came within a day, too fast for anyone to react. The other
-# nuclear powers hear of it at once (nd_crisis_notify_nuclear_powers), and
-# the crisis clock waits for the delivery (nd_crisis_transit_weeks). A literal
-# delay per branch: trigger_event's days take an integer, not a range
-# (effects.log), and no script ever passed one a range.
-nd_crisis_send_event_in_transit = {
-	$WHO$ = {
-		set_variable = { name = nd_crisis_event_token value = var:nd_crisis_id }
-		random_list = {
-			1 = { trigger_event = { id = $EVENT$ days = 14 popup = yes } }
-			1 = { trigger_event = { id = $EVENT$ days = 17 popup = yes } }
-			1 = { trigger_event = { id = $EVENT$ days = 21 popup = yes } }
-		}
-	}
-}
-
 # ----------------------------------------------------------------------------
 # OPENING
 # ----------------------------------------------------------------------------
@@ -383,9 +365,42 @@ nd_crisis_open = {
 				# ---- the target's guarantors are asked whether they stand by it ----
 				nd_crisis_notify_guarantors = yes
 				# ---- every other nuclear power hears of it -------------------------
-				nd_crisis_notify_nuclear_powers = { PUBLIC = $PUBLIC$ }
+				# scope:nd_issuer and scope:nd_target saved. Every armed country other than
+				# the two hears of a new crisis at once, before the threat reaches the target
+				# (owner ruling 2026-10-06), so a player has the transit weeks to act: an
+				# armed guarantor of the target lowers its pressure to concede
+				# (nd_yp_protector_value, recomputed weekly). A public ultimatum is news; a
+				# private warning reaches them as an intelligence report.
+				every_country = {
+					limit = {
+						nd_is_armed = yes
+						NOT = { this = scope:nd_issuer }
+						NOT = { this = scope:nd_target }
+					}
+					if = {
+						limit = { always = $PUBLIC$ }
+						post_notification = nd_crisis_ultimatum_issued
+					}
+					else = {
+						post_notification = nd_crisis_warning_reported
+					}
+				}
 				# ---- the target answers, once the threat reaches it ---------------
-				nd_crisis_send_event_in_transit = { WHO = scope:nd_target EVENT = nuclear_crisis.1 }
+				# The opening threat reaches its target 14, 17 or 21 days after it is made
+				# (owner ruling 2026-10-06): AI targets answered the moment the event arrived,
+				# so most yields came within a day, too fast for anyone to react. The other
+				# nuclear powers hear of it at once (nd_crisis_notify_nuclear_powers), and
+				# the crisis clock waits for the delivery (nd_crisis_transit_weeks). A literal
+				# delay per branch: trigger_event's days take an integer, not a range
+				# (effects.log), and no script ever passed one a range.
+				scope:nd_target = {
+					set_variable = { name = nd_crisis_event_token value = var:nd_crisis_id }
+					random_list = {
+						1 = { trigger_event = { id = nuclear_crisis.1 days = 14 popup = yes } }
+						1 = { trigger_event = { id = nuclear_crisis.1 days = 17 popup = yes } }
+						1 = { trigger_event = { id = nuclear_crisis.1 days = 21 popup = yes } }
+					}
+				}
 				# ---- the panel's list of the world's crises -----------------------
 				nd_world_crises_refresh = yes
 			}
@@ -560,29 +575,6 @@ nd_crisis_ai_review = {
 			nd_is_armed = yes
 		}
 		trigger_event = { id = nuclear_crisis.99 }
-	}
-}
-
-# scope:nd_issuer and scope:nd_target saved. Every armed country other than
-# the two hears of a new crisis at once, before the threat reaches the target
-# (owner ruling 2026-10-06), so a player has the transit weeks to act: an
-# armed guarantor of the target lowers its pressure to concede
-# (nd_yp_protector_value, recomputed weekly). A public ultimatum is news; a
-# private warning reaches them as an intelligence report.
-nd_crisis_notify_nuclear_powers = {
-	every_country = {
-		limit = {
-			nd_is_armed = yes
-			NOT = { this = scope:nd_issuer }
-			NOT = { this = scope:nd_target }
-		}
-		if = {
-			limit = { always = $PUBLIC$ }
-			post_notification = nd_crisis_ultimatum_issued
-		}
-		else = {
-			post_notification = nd_crisis_warning_reported
-		}
 	}
 }
 
@@ -777,22 +769,6 @@ nd_crisis_unback = {
 				nd_backing_clear = yes
 			}
 		}
-	}
-}
-
-# Parties saved (the issuer's weekly tick, after its own revalidation). A
-# backer that no longer meets nd_backing_still_valid loses its backing at no
-# cost and hears so; the figures that follow no longer count it.
-nd_crisis_backers_revalidate = {
-	every_country = {
-		limit = {
-			nd_backs_crisis_of = { ISSUER = scope:nd_issuer }
-			NOT = { nd_backing_still_valid = { ISSUER = scope:nd_issuer TARGET = scope:nd_target } }
-		}
-		save_scope_as = nd_backer
-		post_notification = nd_backing_lapsed
-		debug_log = "TE_NUCLEAR: type=backing_lapsed; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]"
-		nd_backing_clear = yes
 	}
 }
 
@@ -1237,7 +1213,19 @@ nd_crisis_weekly_tick = {
 	if = {
 		limit = { nd_is_crisis_owner = yes }
 		# Backers who no longer qualify lapse before the figures count them.
-		nd_crisis_backers_revalidate = yes
+		# Parties saved (the issuer's weekly tick, after its own revalidation). A
+		# backer that no longer meets nd_backing_still_valid loses its backing at no
+		# cost and hears so; the figures that follow no longer count it.
+		every_country = {
+			limit = {
+				nd_backs_crisis_of = { ISSUER = scope:nd_issuer }
+				NOT = { nd_backing_still_valid = { ISSUER = scope:nd_issuer TARGET = scope:nd_target } }
+			}
+			save_scope_as = nd_backer
+			post_notification = nd_backing_lapsed
+			debug_log = "TE_NUCLEAR: type=backing_lapsed; date=[TimeKeeper.GetCurrentDate.GetString]; crisis=[THIS.Var('nd_backing_id').GetValue|0]; backer=[THIS.GetCountry.GetNameNoFormatting]"
+			nd_backing_clear = yes
+		}
 		nd_crisis_refresh_figures = yes
 		nd_log_crisis_sample = yes
 		nd_log_crisis_acute_once = yes
@@ -2245,7 +2233,47 @@ nd_crisis_act_yield = {
 	nd_log_context = yes
 	debug_log = "TE_NUCLEAR: type=action; action=crisis_yield; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 	custom_tooltip = nd_tt_act_yield
-	nd_crisis_yield_lines = yes
+	# Target scope: the concession this crisis demands, in one line.
+	if = {
+		limit = { nd_crisis_dispute_is = { D = 2 } }
+		custom_tooltip = nd_tt_yield_war
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 1 } }
+		custom_tooltip = nd_tt_yield_play
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 3 } }
+		custom_tooltip = nd_tt_yield_guarantee
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 4 } }
+		custom_tooltip = nd_tt_yield_freeze
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 5 } }
+		custom_tooltip = nd_tt_yield_alert
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 6 } }
+		custom_tooltip = nd_tt_yield_reparations
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 7 } }
+		custom_tooltip = nd_tt_yield_deployment
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 8 } }
+		custom_tooltip = nd_tt_yield_claims
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 9 } }
+		custom_tooltip = nd_tt_yield_covert_ops
+	}
+	else_if = {
+		limit = { nd_crisis_dispute_is = { D = 10 } }
+		custom_tooltip = nd_tt_yield_orbital
+	}
 	custom_tooltip = nd_tt_then_yield
 	hidden_effect = {
 		nd_crisis_save_parties = yes
@@ -2385,50 +2413,6 @@ nd_crisis_concession_check_schedule = {
 	}
 }
 
-# Target scope: the concession this crisis demands, in one line.
-nd_crisis_yield_lines = {
-	if = {
-		limit = { nd_crisis_dispute_is = { D = 2 } }
-		custom_tooltip = nd_tt_yield_war
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 1 } }
-		custom_tooltip = nd_tt_yield_play
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 3 } }
-		custom_tooltip = nd_tt_yield_guarantee
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 4 } }
-		custom_tooltip = nd_tt_yield_freeze
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 5 } }
-		custom_tooltip = nd_tt_yield_alert
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 6 } }
-		custom_tooltip = nd_tt_yield_reparations
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 7 } }
-		custom_tooltip = nd_tt_yield_deployment
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 8 } }
-		custom_tooltip = nd_tt_yield_claims
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 9 } }
-		custom_tooltip = nd_tt_yield_covert_ops
-	}
-	else_if = {
-		limit = { nd_crisis_dispute_is = { D = 10 } }
-		custom_tooltip = nd_tt_yield_orbital
-	}
-}
-
 # scope:nd_target (the yielder, a lead of the play) and
 # scope:nd_crisis_other_side (the issuer, or the beneficiary it protects).
 # Ends the play for the other side with resolve_play_for — the engine's own
@@ -2504,7 +2488,36 @@ nd_crisis_concede_war = {
 				limit = {
 					scope:nd_target = { nd_holds_any_goal_against = { TARGET = scope:nd_crisis_other_side } }
 				}
-				nd_crisis_drop_goals = yes
+				# War scope, in nd_crisis_concede_war, when scope:nd_target holds a goal
+				# against scope:nd_crisis_other_side: the target drops every goal it holds
+				# itself against the other side, and every goal to liberate or take one of the
+				# other side's direct subjects. Its allies' goals stay, whether it leads the
+				# side or not (owner, 2026-11-18). remove_war_goal names one holder (who = a
+				# country) and a type, and takes that holder's first goal of the type,
+				# whatever it targets (in game on a 1962 save, 2026-11-18): one call per type
+				# took France's opening goal against Brazil and left its goal against the
+				# United States. So nd_crisis_strike_goals repeats the call while a goal
+				# against the other side is left; a goal of the same type against a third
+				# country that the engine reaches first goes too (the tooltip says so).
+				# The yield's tooltip walks this, hidden_effect and all, every frame its
+				# option or button shows, and a saved scope is no fence (scripting_best_practices
+				# § "An Option's Tooltip Walks Its Effects"), so the walk would run every loop
+				# below each frame: the body sits behind a click-only marker, as
+				# nd_crisis_close's does. The walk writes no variable, so has_variable is false
+				# there and true in the real run. Its lines are all hidden, so no tooltip line
+				# goes.
+				scope:nd_target = { set_variable = nd_crisis_drop_click }
+				if = {
+					limit = { scope:nd_target = { has_variable = nd_crisis_drop_click } }
+					scope:nd_target = {
+						remove_variable = nd_crisis_drop_click
+						save_scope_as = nd_crisis_holder
+					}
+					diplomatic_play = {
+						save_scope_as = nd_crisis_war_play
+						nd_crisis_drop_holder_goals = yes
+					}
+				}
 				if = {
 					# _v4 since 2026-11-18: re-armed for the removal that takes
 					# the yielder's own goals, leader or not, and repeats per type
@@ -2688,39 +2701,6 @@ nd_crisis_concede_orbital = {
 			remove_building = building_orbital_battlestation_construction_site
 		}
 		set_variable = { name = nd_crisis_orbital_freeze value = scope:nd_issuer days = 3650 }
-	}
-}
-
-# War scope, in nd_crisis_concede_war, when scope:nd_target holds a goal
-# against scope:nd_crisis_other_side: the target drops every goal it holds
-# itself against the other side, and every goal to liberate or take one of the
-# other side's direct subjects. Its allies' goals stay, whether it leads the
-# side or not (owner, 2026-11-18). remove_war_goal names one holder (who = a
-# country) and a type, and takes that holder's first goal of the type,
-# whatever it targets (in game on a 1962 save, 2026-11-18): one call per type
-# took France's opening goal against Brazil and left its goal against the
-# United States. So nd_crisis_strike_goals repeats the call while a goal
-# against the other side is left; a goal of the same type against a third
-# country that the engine reaches first goes too (the tooltip says so).
-# The yield's tooltip walks this, hidden_effect and all, every frame its
-# option or button shows, and a saved scope is no fence (scripting_best_practices
-# § "An Option's Tooltip Walks Its Effects"), so the walk would run every loop
-# below each frame: the body sits behind a click-only marker, as
-# nd_crisis_close's does. The walk writes no variable, so has_variable is false
-# there and true in the real run. Its lines are all hidden, so no tooltip line
-# goes.
-nd_crisis_drop_goals = {
-	scope:nd_target = { set_variable = nd_crisis_drop_click }
-	if = {
-		limit = { scope:nd_target = { has_variable = nd_crisis_drop_click } }
-		scope:nd_target = {
-			remove_variable = nd_crisis_drop_click
-			save_scope_as = nd_crisis_holder
-		}
-		diplomatic_play = {
-			save_scope_as = nd_crisis_war_play
-			nd_crisis_drop_holder_goals = yes
-		}
 	}
 }
 
@@ -3592,22 +3572,6 @@ nd_guarantee_act_honour = {
 	}
 }
 
-# Guarantor scope, from nuclear_crisis.20's immediate: our survivors against the
-# attacker, for the walk-away weight (.20.c). The scope is cleared after the
-# read: left saved, it stays in the event's scope, and Stand With Them's
-# preview (nd_crisis_preview) can't save its own temporary nd_sv_enemy while a
-# permanent one exists, which logged twice a frame while the event was open
-# (2026-10-31). It is saved permanently, not temporarily, so it replaces the
-# victim a strike's caller saved under the same name (nuke.txt).
-nd_guarantor_store_survivors = {
-	if = {
-		limit = { exists = scope:nd_guarantee_attacker }
-		scope:nd_guarantee_attacker = { save_scope_as = nd_sv_enemy }
-		set_variable = { name = nd_survivors_vs_attacker value = nd_survivors_vs_saved }
-		clear_saved_scope = nd_sv_enemy
-	}
-}
-
 # Beneficiary scope, ROOT the guarantor: an armed co-belligerent that stood by
 # us answers 3, not 1, so .21 doesn't call it a promise kept.
 nd_guarantee_answer_from_cobelligerent = {
@@ -3733,39 +3697,6 @@ nd_guarantee_act_decline = {
 	}
 }
 
-# Our readiness has just reached Recessed while others shelter under our
-# arsenal (nuclear_crisis.23, fired from nd_weekly_update): credibility -5,
-# relations -10 with every country we protect, and +5 liberty desire for
-# every subject under our umbrella. Each country once: a subject that also
-# holds a treaty from us is reached through the umbrella only. Country scope;
-# ROOT is the country.
-nd_allies_alarmed = {
-	custom_tooltip = {
-		text = nd_tt_credibility_down_5
-		nd_change_credibility = { AMOUNT = -5 }
-	}
-	custom_tooltip = nd_tt_allies_alarmed
-	hidden_effect = {
-		every_direct_subject = {
-			limit = { nd_under_umbrella_of = { OVERLORD = ROOT } }
-			add_liberty_desire = 5
-			change_relations = { country = ROOT value = -10 }
-		}
-		every_scope_treaty = {
-			every_scope_article = {
-				limit = {
-					has_type = nuclear_guarantee
-					source_country = ROOT
-					NOT = { target_country = { nd_under_umbrella_of = { OVERLORD = ROOT } } }
-				}
-				target_country = {
-					change_relations = { country = ROOT value = -10 }
-				}
-			}
-		}
-	}
-}
-
 # Walk away (§6: abandoning a covered commitment shakes every beneficiary).
 nd_guarantee_act_abandon = {
 	# A co-belligerent (rework spec §8.3): nothing was promised, so walking
@@ -3784,7 +3715,31 @@ nd_guarantee_act_abandon = {
 			text = nd_tt_credibility_down_5
 			nd_change_credibility = { AMOUNT = -5 }
 		}
-		nd_cobelligerent_abandon_effects = yes
+		# Guarantor scope, ROOT the guarantor (nd_guarantee_act_abandon): walking away
+		# from a co-belligerent. The crisis over our ally stops counting us as its
+		# protector (nd_yp_protector_value), as for a treaty guarantee, and the ally
+		# hears it.
+		hidden_effect = {
+			if = {
+				limit = {
+					exists = scope:nd_guarantee_attacker
+					exists = scope:nd_guarantee_beneficiary
+					has_variable = nd_guarantee_context
+					var:nd_guarantee_context = 1
+					scope:nd_guarantee_attacker = {
+						nd_is_crisis_owner = yes
+						var:nd_crisis_opponent ?= scope:nd_guarantee_beneficiary
+					}
+				}
+				scope:nd_guarantee_attacker = {
+					set_variable = { name = nd_crisis_abandoned value = 1 }
+				}
+			}
+			scope:nd_guarantee_beneficiary ?= {
+				set_variable = { name = nd_guarantee_answer value = 4 }
+				trigger_event = { id = nuclear_crisis.21 }
+			}
+		}
 	}
 	else = {
 		custom_tooltip = nd_tt_guarantee_abandon
@@ -3860,30 +3815,3 @@ nd_guarantee_act_abandon = {
 	}
 }
 
-# Guarantor scope, ROOT the guarantor (nd_guarantee_act_abandon): walking away
-# from a co-belligerent. The crisis over our ally stops counting us as its
-# protector (nd_yp_protector_value), as for a treaty guarantee, and the ally
-# hears it.
-nd_cobelligerent_abandon_effects = {
-	hidden_effect = {
-		if = {
-			limit = {
-				exists = scope:nd_guarantee_attacker
-				exists = scope:nd_guarantee_beneficiary
-				has_variable = nd_guarantee_context
-				var:nd_guarantee_context = 1
-				scope:nd_guarantee_attacker = {
-					nd_is_crisis_owner = yes
-					var:nd_crisis_opponent ?= scope:nd_guarantee_beneficiary
-				}
-			}
-			scope:nd_guarantee_attacker = {
-				set_variable = { name = nd_crisis_abandoned value = 1 }
-			}
-		}
-		scope:nd_guarantee_beneficiary ?= {
-			set_variable = { name = nd_guarantee_answer value = 4 }
-			trigger_event = { id = nuclear_crisis.21 }
-		}
-	}
-}

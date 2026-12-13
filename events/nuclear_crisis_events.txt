@@ -1228,7 +1228,19 @@ nuclear_crisis.20 = {
 
 
 	immediate = {
-		nd_guarantor_store_survivors = yes
+		# Guarantor scope, from nuclear_crisis.20's immediate: our survivors against the
+		# attacker, for the walk-away weight (.20.c). The scope is cleared after the
+		# read: left saved, it stays in the event's scope, and Stand With Them's
+		# preview (nd_crisis_preview) can't save its own temporary nd_sv_enemy while a
+		# permanent one exists, which logged twice a frame while the event was open
+		# (2026-10-31). It is saved permanently, not temporarily, so it replaces the
+		# victim a strike's caller saved under the same name (nuke.txt).
+		if = {
+			limit = { exists = scope:nd_guarantee_attacker }
+			scope:nd_guarantee_attacker = { save_scope_as = nd_sv_enemy }
+			set_variable = { name = nd_survivors_vs_attacker value = nd_survivors_vs_saved }
+			clear_saved_scope = nd_sv_enemy
+		}
 	}
 	trigger = {
 		exists = scope:nd_guarantee_attacker
@@ -1495,7 +1507,36 @@ nuclear_crisis.23 = {
 		nd_log_context = yes
 		debug_log = "TE_NUCLEAR: type=action; action=choice_nuclear_crisis.23.a; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]"
 		default_option = yes
-		nd_allies_alarmed = yes
+		# Our readiness has just reached Recessed while others shelter under our
+		# arsenal (nuclear_crisis.23, fired from nd_weekly_update): credibility -5,
+		# relations -10 with every country we protect, and +5 liberty desire for
+		# every subject under our umbrella. Each country once: a subject that also
+		# holds a treaty from us is reached through the umbrella only. Country scope;
+		# ROOT is the country.
+		custom_tooltip = {
+			text = nd_tt_credibility_down_5
+			nd_change_credibility = { AMOUNT = -5 }
+		}
+		custom_tooltip = nd_tt_allies_alarmed
+		hidden_effect = {
+			every_direct_subject = {
+				limit = { nd_under_umbrella_of = { OVERLORD = ROOT } }
+				add_liberty_desire = 5
+				change_relations = { country = ROOT value = -10 }
+			}
+			every_scope_treaty = {
+				every_scope_article = {
+					limit = {
+						has_type = nuclear_guarantee
+						source_country = ROOT
+						NOT = { target_country = { nd_under_umbrella_of = { OVERLORD = ROOT } } }
+					}
+					target_country = {
+						change_relations = { country = ROOT value = -10 }
+					}
+				}
+			}
+		}
 		ai_chance = {
 			base = 1
 		}

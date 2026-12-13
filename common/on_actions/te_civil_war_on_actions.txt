@@ -42,7 +42,49 @@ te_civil_war_on_start = {
 		if = {
 			limit = { exists = scope:target }
 			te_civil_war_record_start = yes
-			nd_custody_on_civil_war_start = yes
+			# ROOT = the original country, scope:target = the uprising country
+			# (on_revolution_start / on_secession_start, through te_civil_war_on_start).
+			# Both sides get a stockpile variable and a record of their own before anything
+			# else (the invariant above); the rebel remembers the original's record, which
+			# its new regime will read if it wins. Then the original decides.
+			if = {
+				limit = {
+					has_game_rule = nuclear_weapons_enabled
+					exists = scope:target
+					OR = {
+						nd_is_armed = yes
+						nd_ledger_is_own = yes
+					}
+				}
+				nd_ledger_refresh = yes
+				scope:target = {
+					if = {
+						limit = { NOT = { has_variable = nuclear_weapon_stockpile } }
+						set_variable = { name = nuclear_weapon_stockpile value = 0 }
+					}
+					nd_ledger_refresh = yes
+					set_variable = { name = nd_cw_origin_record value = ROOT.var:nd_arsenal_record }
+				}
+				if = {
+					limit = { nd_is_armed = yes }
+					scope:target = { save_scope_as = nd_cw_rebel }
+					trigger_event = { id = nuclear_custody.1 popup = yes }
+					# ROOT = the original country, scope:nd_cw_rebel set (nd_custody_on_civil_war_
+					# start, armed origins only). Every power that watches closely
+					# (nd_cw_would_watch) hears a week from now, once "Who Holds the Button?" has
+					# been answered. The pair is stored on the observer for a month, not passed as
+					# saved scopes, because the event is delayed.
+					save_scope_as = nd_cw_origin
+					every_country = {
+						limit = { nd_cw_would_watch = { ORIGIN = scope:nd_cw_origin REBEL = scope:nd_cw_rebel } }
+						set_variable = { name = nd_cwr_origin value = scope:nd_cw_origin days = 30 }
+						set_variable = { name = nd_cwr_rebel value = scope:nd_cw_rebel days = 30 }
+						# Through the hidden .13, which opens .6 when due (#1596): .6's trigger
+						# reads the pair at war, which may not hold on the uprising's first day.
+						trigger_event = { id = nuclear_custody.13 days = 7 }
+					}
+				}
+			}
 			# The rebels share the nation's agricultural-diffusion bonuses (#460).
 			agdiff_on_uprising = yes
 			# Both sides keep the legislated tax code: the rebels get a copy of
@@ -106,7 +148,31 @@ te_civil_war_on_secession_end = {
 		nd_custody_reconcile = yes
 		# A secession that won holding warheads: the Budapest path
 		# (nuclear_custody_effects.txt).
-		nd_bp_open = yes
+		# ROOT = the original country, scope:target = the secession
+		# (te_civil_war_on_secession_end). Nothing unless the secession won — it is
+		# alive — and holds warheads. The great powers hear a week from now.
+		if = {
+			limit = {
+				has_game_rule = nuclear_weapons_enabled
+				scope:target ?= {
+					is_country_alive = yes
+					nd_is_armed = yes
+				}
+			}
+			scope:target = {
+				save_scope_as = nd_bp_state
+				if = {
+					limit = { has_variable_list = nd_bp_guarantors }
+					clear_variable_list = nd_bp_guarantors
+				}
+			}
+			debug_log = "TE_CUSTODY: [SCOPE.sCountry('nd_bp_state').GetNameNoFormatting] won its secession holding warheads; the great powers will be asked to press it"
+			every_country = {
+				limit = { nd_bp_would_hear = { STATE = scope:nd_bp_state } }
+				set_variable = { name = nd_bp_new_state value = scope:nd_bp_state days = 30 }
+				trigger_event = { id = nuclear_custody.10 days = 7 popup = yes }
+			}
+		}
 		scope:target ?= {
 			if = {
 				limit = { is_country_alive = yes }
@@ -149,7 +215,29 @@ on_civil_war_won = {
 te_civil_war_on_won = {
 	effect = {
 		te_civil_war_resolve_sides = yes
-		nd_custody_on_civil_war_won = yes
+		# ROOT = the winner (on_civil_war_won, through te_civil_war_on_won), after
+		# te_civil_war_resolve_sides has set te_cw_rebels_won. A revolution's winner is
+		# a new regime and settles its inheritance first, from the old state's record;
+		# then the settlement moves the loser's remaining warheads — the old state's to
+		# the new regime, the rebels' back to the loyalists.
+		if = {
+			limit = { has_game_rule = nuclear_weapons_enabled }
+			if = {
+				limit = {
+					has_variable = te_cw_rebels_won
+					var:te_cw_rebels_won = 1
+					has_variable = nd_cw_origin_record
+				}
+				nd_custody_new_regime = yes
+			}
+			# The merge hands a loyalist winner the rebel's pointer to its own
+			# record; a new regime has just read it. Neither needs it again.
+			if = {
+				limit = { has_variable = nd_cw_origin_record }
+				remove_variable = nd_cw_origin_record
+			}
+			nd_custody_reconcile = yes
+		}
 		agdiff_repair_after_civil_war = yes		# #460
 		un_repair_after_civil_war = yes			# #461
 		te_monetary_repair_after_civil_war = yes	# #462

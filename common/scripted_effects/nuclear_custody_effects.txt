@@ -467,51 +467,6 @@ nd_custody_clear_arrival = {
 # ----------------------------------------------------------------------------
 # CIVIL WARS — the outbreak
 # ----------------------------------------------------------------------------
-# ROOT = the original country, scope:target = the uprising country
-# (on_revolution_start / on_secession_start, through te_civil_war_on_start).
-# Both sides get a stockpile variable and a record of their own before anything
-# else (the invariant above); the rebel remembers the original's record, which
-# its new regime will read if it wins. Then the original decides.
-nd_custody_on_civil_war_start = {
-	if = {
-		limit = {
-			has_game_rule = nuclear_weapons_enabled
-			exists = scope:target
-			OR = {
-				nd_is_armed = yes
-				nd_ledger_is_own = yes
-			}
-		}
-		nd_ledger_refresh = yes
-		scope:target = {
-			if = {
-				limit = { NOT = { has_variable = nuclear_weapon_stockpile } }
-				set_variable = { name = nuclear_weapon_stockpile value = 0 }
-			}
-			nd_ledger_refresh = yes
-			set_variable = { name = nd_cw_origin_record value = ROOT.var:nd_arsenal_record }
-		}
-		if = {
-			limit = { nd_is_armed = yes }
-			scope:target = { save_scope_as = nd_cw_rebel }
-			trigger_event = { id = nuclear_custody.1 popup = yes }
-			# ROOT = the original country, scope:nd_cw_rebel set (nd_custody_on_civil_war_
-			# start, armed origins only). Every power that watches closely
-			# (nd_cw_would_watch) hears a week from now, once "Who Holds the Button?" has
-			# been answered. The pair is stored on the observer for a month, not passed as
-			# saved scopes, because the event is delayed.
-			save_scope_as = nd_cw_origin
-			every_country = {
-				limit = { nd_cw_would_watch = { ORIGIN = scope:nd_cw_origin REBEL = scope:nd_cw_rebel } }
-				set_variable = { name = nd_cwr_origin value = scope:nd_cw_origin days = 30 }
-				set_variable = { name = nd_cwr_rebel value = scope:nd_cw_rebel days = 30 }
-				# Through the hidden .13, which opens .6 when due (#1596): .6's trigger
-				# reads the pair at war, which may not hold on the uprising's first day.
-				trigger_event = { id = nuclear_custody.13 days = 7 }
-			}
-		}
-	}
-}
 
 # ROOT = the original country, scope:nd_cw_rebel set (nuclear_custody.1's
 # immediate). Rolls both splits once, so every option shows the numbers it will
@@ -767,62 +722,6 @@ nd_cw_monthly_check = {
 	}
 }
 
-# ROOT = the government (nuclear_custody.5's immediate). How many warheads a
-# dismantling in haste loses: the outbreak's chaos rate (halved if our custody
-# is secured), stochastically rounded once so the option shows the number.
-nd_cw_deny_roll = {
-	set_variable = {
-		name = nd_cw_deny_lost
-		value = {
-			value = nd_stockpile
-			multiply = nd_cw_outbreak_loss_rate
-		}
-	}
-	nd_custody_round = { VAR = nd_cw_deny_lost }
-	if = {
-		limit = { var:nd_cw_deny_lost > nd_stockpile }
-		set_variable = { name = nd_cw_deny_lost value = nd_stockpile }
-	}
-}
-
-# ROOT = the government: "Take them apart now". The rolled loss goes missing
-# on the way (re-capped at what we hold now: a launch may have spent some);
-# the rest are dismantled.
-nd_cw_deny_dismantle = {
-	custom_tooltip = {
-		text = nd_tt_cw_deny_hurried
-		if = {
-			limit = { var:nd_cw_deny_lost > nd_stockpile }
-			set_variable = { name = nd_cw_deny_lost value = nd_stockpile }
-		}
-		if = {
-			limit = { var:nd_cw_deny_lost > 0 }
-			change_variable = { name = nuclear_weapon_stockpile subtract = var:nd_cw_deny_lost }
-			nd_custody_lose_warheads = { AMOUNT = var:nd_cw_deny_lost }
-		}
-	}
-	nd_cw_dismantle_as = { TT = nd_tt_cw_deny_rest }
-	hidden_effect = {
-		nd_cw_deny_clear = yes
-	}
-}
-
-# ROOT = the government: "Let [custodian] take them apart" — nothing is lost
-# under a foreign power's supervision, which is what accepting its offer
-# (nuclear_custody.7) bought.
-nd_cw_deny_supervised = {
-	nd_cw_dismantle_as = { TT = nd_tt_cw_deny_supervised }
-	custom_tooltip = {
-		text = nd_tt_cw_deny_custodian_relations
-		var:nd_cw_custodian ?= {
-			change_relations = { country = ROOT value = 15 }
-		}
-	}
-	hidden_effect = {
-		nd_cw_deny_clear = yes
-	}
-}
-
 nd_cw_deny_clear = {
 	if = {
 		limit = { has_variable = nd_cw_deny_lost }
@@ -894,31 +793,6 @@ nd_cw_answer_offer = {
 # ----------------------------------------------------------------------------
 # CIVIL WARS — the end
 # ----------------------------------------------------------------------------
-# ROOT = the winner (on_civil_war_won, through te_civil_war_on_won), after
-# te_civil_war_resolve_sides has set te_cw_rebels_won. A revolution's winner is
-# a new regime and settles its inheritance first, from the old state's record;
-# then the settlement moves the loser's remaining warheads — the old state's to
-# the new regime, the rebels' back to the loyalists.
-nd_custody_on_civil_war_won = {
-	if = {
-		limit = { has_game_rule = nuclear_weapons_enabled }
-		if = {
-			limit = {
-				has_variable = te_cw_rebels_won
-				var:te_cw_rebels_won = 1
-				has_variable = nd_cw_origin_record
-			}
-			nd_custody_new_regime = yes
-		}
-		# The merge hands a loyalist winner the rebel's pointer to its own
-		# record; a new regime has just read it. Neither needs it again.
-		if = {
-			limit = { has_variable = nd_cw_origin_record }
-			remove_variable = nd_cw_origin_record
-		}
-		nd_custody_reconcile = yes
-	}
-}
 
 # ROOT = a winning revolution. The decisions of 2026-09-26: the state's
 # doctrine and investments carry over, with both tenures satisfied so the new
@@ -1007,34 +881,6 @@ nd_custody_new_regime = {
 # Budapest Memorandum; Ukraine, Belarus and Kazakhstan gave up the Soviet
 # warheads on their soil for assurances from the United States, Britain and
 # Russia).
-
-# ROOT = the original country, scope:target = the secession
-# (te_civil_war_on_secession_end). Nothing unless the secession won — it is
-# alive — and holds warheads. The great powers hear a week from now.
-nd_bp_open = {
-	if = {
-		limit = {
-			has_game_rule = nuclear_weapons_enabled
-			scope:target ?= {
-				is_country_alive = yes
-				nd_is_armed = yes
-			}
-		}
-		scope:target = {
-			save_scope_as = nd_bp_state
-			if = {
-				limit = { has_variable_list = nd_bp_guarantors }
-				clear_variable_list = nd_bp_guarantors
-			}
-		}
-		debug_log = "TE_CUSTODY: [SCOPE.sCountry('nd_bp_state').GetNameNoFormatting] won its secession holding warheads; the great powers will be asked to press it"
-		every_country = {
-			limit = { nd_bp_would_hear = { STATE = scope:nd_bp_state } }
-			set_variable = { name = nd_bp_new_state value = scope:nd_bp_state days = 30 }
-			trigger_event = { id = nuclear_custody.10 days = 7 popup = yes }
-		}
-	}
-}
 
 # ROOT = a great power (nuclear_custody.10), scope:nd_bp_state saved. Joins
 # the powers pressing; the first to press schedules the offer a month out.
@@ -1250,18 +1096,3 @@ nd_bp_answer = {
 # ----------------------------------------------------------------------------
 # OWN SIDE — a nuclear strike on one's own civil war (owner ruling 2026-09-25)
 # ----------------------------------------------------------------------------
-# Country scope = the striker, from nd_record_nuclear_use outside its
-# hidden_effect, so every strike's tooltip shows it. The same for every
-# regime: a legitimacy blow that fades over twenty years (a second strike
-# renews it) and a radical surge that the laws on speech and internal security
-# shrink or enlarge (nd_own_strike_radicals).
-nd_custody_struck_own_people = {
-	add_modifier = {
-		name = nd_struck_own_people
-		years = 20
-		is_decaying = yes
-	}
-	add_radicals = {
-		value = nd_own_strike_radicals
-	}
-}

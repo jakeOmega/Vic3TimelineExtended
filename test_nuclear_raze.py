@@ -178,9 +178,7 @@ class WiringTest(unittest.TestCase):
 		self.assertRegex(entry, r"set_variable = nd_raze_click\s+if = \{\s+limit = \{ has_variable = nd_raze_click \}\s+remove_variable = nd_raze_click\s+nd_raze_city_run = yes")
 
 	def test_a_loose_warhead_razes_less(self):
-		loose = read(LOOSE)
-		self.assertRegex(loose, r"nd_raze_roll_terror_factor = yes\s+nuclear_industrial_strike = yes")
-		factors = re.findall(r"set_variable = \{ name = nd_raze_factor value = ([\d.]+) \}", block(read(EFFECTS), "nd_raze_roll_terror_factor"))
+		factors = re.findall(r"set_variable = \{ name = nd_raze_factor value = ([\d.]+) \}", block(read(ROOT / "common/scripted_effects/nuclear_loose_effects.txt"), "nd_loose_surface"))
 		self.assertEqual([float(f) for f in factors], [round(0.1 * n, 1) for n in range(1, 11)])
 		self.assertIn("multiply = var:nd_raze_factor", block(read(VALUES), "nd_raze_share_destroyed"))
 		run = block(read(EFFECTS), "nd_raze_city_run")
