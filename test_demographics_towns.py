@@ -228,7 +228,7 @@ class WalkHookTest(unittest.TestCase):
 
     def test_the_hooks(self):
         text = _text(EFFECTS)
-        self.assertIn("te_demog_town_walk_init = yes", _block(text, "te_demog_work_walk_init"))
+        self.assertIn("set_local_variable = { name = te_dg_tw_w1 value = 0 }", _block(text, "te_demog_work_walk_init"))
         for hook, call in (("te_demog_work_walk_pop", "te_demog_town_walk_pop"),
                            ("te_demog_work_walk_store", "te_demog_town_walk_store")):
             body = _block(text, hook)

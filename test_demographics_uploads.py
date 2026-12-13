@@ -733,7 +733,7 @@ class TestWiring(unittest.TestCase):
         self.assertLess(census.index("te_demog_cause_deaths_country_store = yes"), census.index("te_demog_um_country = yes"))
         lx = text("common/scripted_effects/te_demog_lx_effects.txt")
         self.assertEqual(lx.count("te_demog_um_slot = yes"), 2)
-        self.assertIn("te_demog_um_begin = yes", lx)
+        self.assertIn("te_demog_effects_run = yes", lx)
 
     def test_the_multiplier_reads_the_states_copy(self):
         """add_modifier's multiplier resolves against ROOT (the state on its pulse), and buildings have no variables:

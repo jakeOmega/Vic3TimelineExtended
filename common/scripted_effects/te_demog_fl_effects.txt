@@ -258,17 +258,3 @@ te_demog_ch_refresh = {
 	}
 }
 
-# THIS = a state at its census step (te_demog_prepare, before te_demog_desired): the factor this step's desired
-# fertility takes from Cultural Hegemony, stored so the tooltip matches the step until the next (absent at 1).
-te_demog_hegemon_store = {
-	if = {
-		limit = { te_demog_tfr_hegemon = 1 }
-		if = {
-			limit = { has_variable = te_dg_hegemon }
-			remove_variable = te_dg_hegemon
-		}
-	}
-	else = {
-		set_variable = { name = te_dg_hegemon value = te_demog_tfr_hegemon }
-	}
-}

@@ -248,38 +248,6 @@ te_demog_health_report_fire_later = {
 }
 
 # ---- The events' state picks (THIS = ROOT = the country, in an event's immediate) -----------------------------------
-# The Empty Villages: the emptiest farm state that is old and shrinking (te_demog_wave_village_score: its median age,
-# plus a year for each point of people it lost); on the console, where none may be, the census state with the largest
-# farm share, else the capital.
-te_demog_wave_pick_village = {
-	if = {
-		limit = {
-			any_scope_state = { te_demog_wave_village_state = yes }
-		}
-		ordered_scope_state = {
-			limit = { te_demog_wave_village_state = yes }
-			order_by = te_demog_wave_village_score
-			max = 1
-			check_range_bounds = no
-			save_scope_as = te_wave_state
-		}
-	}
-	else_if = {
-		limit = {
-			any_scope_state = { te_demog_has_census = yes }
-		}
-		ordered_scope_state = {
-			limit = { te_demog_has_census = yes }
-			order_by = te_demog_wave_farm_share
-			max = 1
-			check_range_bounds = no
-			save_scope_as = te_wave_state
-		}
-	}
-	else = {
-		capital = { save_scope_as = te_wave_state }
-	}
-}
 
 # The Overspill: the Metropolis at Migration Crowding's ceiling with the most urban people (te_demog_wave_overspill_state),
 # else, when the console fires the event, the census state with the most urban people, else the capital.
@@ -324,17 +292,6 @@ te_demog_wave_pick_city = {
 }
 
 # ---- Option effects (THIS = ROOT = the country) --------------------------------------------------------------------
-# The Overspill's new towns: every Settlement Authority's settlement plan switches to Planned Towns (Internal
-# Resettlement, docs/systems/mod_systems/pops_and_migration.md: the PM needs Modern Urban Planning, which the option's branch checks).
-te_demog_wave_plan_towns = {
-	every_scope_state = {
-		limit = { has_building = building_resettlement_colony }
-		te_activate_production_method = {
-			BUILDING = building_resettlement_colony
-			PM = pm_resettlement_planned_towns
-		}
-	}
-}
 
 # ---- The self-check wave_timed_country_type (docs/testing/demographics-playtest.md, Self-checks) ---------------------
 # Once a game, under Full (the events fire nowhere else): the first option that puts a census type on a timed country

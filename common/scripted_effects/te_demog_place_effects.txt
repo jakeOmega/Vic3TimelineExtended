@@ -315,15 +315,6 @@ te_debug_demog_pc_selfcheck_start = {
 #            te_dg_tw1_p ... 10_p slot i's town's people
 # ============================================================================
 
-# THIS = a state, from te_demog_work_walk_init (before the walk's pop loop): the five counts.
-te_demog_town_walk_init = {
-	set_local_variable = { name = te_dg_tw_w1 value = 0 }
-	set_local_variable = { name = te_dg_tw_w2 value = 0 }
-	set_local_variable = { name = te_dg_tw_w3 value = 0 }
-	set_local_variable = { name = te_dg_tw_w4 value = 0 }
-	set_local_variable = { name = te_dg_tw_w5 value = 0 }
-}
-
 # Pop scope, from te_demog_work_walk_pop (under the cohorts only): the pop's people count for its workplace's town. A
 # subsistence building's count for none; a pop with no workplace (the unemployed) lives in the capital.
 te_demog_town_walk_pop = {

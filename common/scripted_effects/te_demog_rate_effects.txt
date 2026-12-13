@@ -355,7 +355,11 @@ te_demog_on_top_causes = {
 		te_demog_on_top_cause = { C = war }
 	}
 	else = {
-		te_demog_on_top_causes_clear = yes
+		te_demog_on_top_causes_clear_one = { C = inf }
+		te_demog_on_top_causes_clear_one = { C = chr }
+		te_demog_on_top_causes_clear_one = { C = ext }
+		te_demog_on_top_causes_clear_one = { C = work }
+		te_demog_on_top_causes_clear_one = { C = war }
 	}
 }
 
@@ -385,14 +389,6 @@ te_demog_on_top_cause = {
 			divide = 100000
 		}
 	}
-}
-
-te_demog_on_top_causes_clear = {
-	te_demog_on_top_causes_clear_one = { C = inf }
-	te_demog_on_top_causes_clear_one = { C = chr }
-	te_demog_on_top_causes_clear_one = { C = ext }
-	te_demog_on_top_causes_clear_one = { C = work }
-	te_demog_on_top_causes_clear_one = { C = war }
 }
 
 te_demog_on_top_causes_clear_one = {

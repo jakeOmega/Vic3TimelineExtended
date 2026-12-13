@@ -8462,7 +8462,7 @@ class TestConsequencesScript(unittest.TestCase):
                                ("te_demog_state_clock_step", "te_demog_fast_refresh_rates = yes")):
             body = effects[caller]
             self.assertLess(body.index(before), body.index("te_demog_consequences_refresh = yes"), caller)
-        users = [name for name, body in effects.items() if "te_demog_consequences_apply = yes" in body]
+        users = [name for name, body in effects.items() if "te_demog_consequences_remove = yes" in body]
         self.assertEqual(users, ["te_demog_consequences_refresh"])
         for path in DEMOG_FILES:
             if path != CONSEQ_EFFECTS:
@@ -8470,7 +8470,7 @@ class TestConsequencesScript(unittest.TestCase):
                                             _text(path)), path.name)
         # the step stores the balance before its rates; a seed drops it before its own
         begin = effects["te_demog_step_begin"]
-        self.assertLess(begin.index("te_demog_sex_births_store = yes"), begin.index("te_demog_prepare = yes"))
+        self.assertLess(begin.index("remove_variable = te_dg_sxb"), begin.index("te_demog_prepare = yes"))
         seed = effects["te_demog_seed"]
         self.assertLess(seed.index("remove_variable = te_dg_sxb"), seed.index("te_demog_prepare = yes"))
 
@@ -8593,7 +8593,7 @@ class TestConsequencesScript(unittest.TestCase):
         unemployment_rate_read, read OK and was retired (#1046)."""
         refresh = _raw_blocks([CONSEQ_EFFECTS])["te_demog_consequences_refresh"]
         self.assertLess(refresh.index("te_debug_demog_conscription_selfcheck_start = yes"),
-                        refresh.index("te_demog_consequences_apply = yes"))
+                        refresh.index("te_demog_consequences_remove = yes"))
         self.assertNotIn("te_debug_demog_unemployment_selfcheck", refresh)
         debug = _raw_blocks([ROOT / "common" / "scripted_effects" / "te_debug_demog_effects.txt"])
         start = debug["te_debug_demog_conscription_selfcheck_start"]

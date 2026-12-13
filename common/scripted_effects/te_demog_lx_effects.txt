@@ -164,7 +164,32 @@ te_demog_lx_begin = {
 		# the age groups' rates at the model's own multipliers (generated), before te_demog_on_top_scales scales them
 		te_demog_lx_group_rates_unscaled = yes
 		# uploaded minds: under Full with the owner's capacity, the age groups' infection and chronic rates too
-		te_demog_um_begin = yes
+		# THIS = a state, in te_demog_lx_begin after the age groups' own rates (te_demog_lx_group_rates_unscaled, the step's own
+		# multipliers): whether this step books uploads (local te_dg_um_on: Full, and the owner's census left it capacity), the
+		# owner's year (te_dg_um_phi, te_dg_um_free), and while capacity is free the sweep's treated infection-and-chronic sums
+		# (local te_dg_um_sums; demographics_uploads.Sums). te_demog_lx_begin set both flags to 0 first.
+		if = {
+			limit = {
+				te_demog_effects_run = yes
+				exists = owner
+				owner = {
+					has_variable = te_dg_um_cap
+					var:te_dg_um_cap > 0
+				}
+			}
+			set_local_variable = { name = te_dg_um_on value = 1 }
+			owner = {
+				set_local_variable = { name = te_dg_um_phi value = var:te_dg_um_phi }
+				set_local_variable = { name = te_dg_um_free value = var:te_dg_um_free }
+			}
+			if = {
+				limit = { local_var:te_dg_um_free > 0 }
+				set_local_variable = { name = te_dg_um_sums value = 1 }
+				set_local_variable = { name = te_dg_um_gticf value = 0 }
+				set_local_variable = { name = te_dg_um_gticm value = 0 }
+				te_demog_um_group_ic = yes
+			}
+		}
 	}
 }
 

@@ -612,7 +612,18 @@ te_demog_prepare = {
 	# phase 2 step 3b: the family policy term and Family Housing's urban share, stored for the tooltips (generated)
 	te_demog_family_policy_store = yes
 	# phase 3: Cultural Hegemony's factor on desired fertility, stored for the tooltips (te_demog_fl_effects.txt)
-	te_demog_hegemon_store = yes
+	# THIS = a state at its census step (te_demog_prepare, before te_demog_desired): the factor this step's desired
+	# fertility takes from Cultural Hegemony, stored so the tooltip matches the step until the next (absent at 1).
+	if = {
+		limit = { te_demog_tfr_hegemon = 1 }
+		if = {
+			limit = { has_variable = te_dg_hegemon }
+			remove_variable = te_dg_hegemon
+		}
+	}
+	else = {
+		set_variable = { name = te_dg_hegemon value = te_demog_tfr_hegemon }
+	}
 	set_variable = { name = te_dg_desired value = te_demog_desired }
 	# women's legal standing, stored with the step's other terms so the tooltips match te_dg_tfr until the next step
 	set_variable = { name = te_dg_natural value = te_demog_tfr_natural }
@@ -1171,7 +1182,12 @@ te_demog_work_walk_init = {
 	set_local_variable = { name = te_dg_w_wbase value = 0 }
 	set_local_variable = { name = te_dg_w_wf value = 0 }
 	# Largest Cities: the people at work for each of the state's towns (te_demog_place_effects.txt)
-	te_demog_town_walk_init = yes
+	# THIS = a state, from te_demog_work_walk_init (before the walk's pop loop): the five counts.
+	set_local_variable = { name = te_dg_tw_w1 value = 0 }
+	set_local_variable = { name = te_dg_tw_w2 value = 0 }
+	set_local_variable = { name = te_dg_tw_w3 value = 0 }
+	set_local_variable = { name = te_dg_tw_w4 value = 0 }
+	set_local_variable = { name = te_dg_tw_w5 value = 0 }
 }
 
 # Pop scope, the walk's last line per pop: the lower strata, the pop's own working-adult ratio and the engine's
@@ -1308,7 +1324,18 @@ te_demog_work_finish = {
 		set_local_variable = { name = te_dg_wk_m value = var:te_dg_pm }
 		te_demog_work_pool_part = yes
 	}
-	te_demog_work_finish_step2 = yes
+	# Phase 2 step 2, in te_demog_work_finish after the pool's part(s): the workers past the end over people (te_dg_wk_past, the
+	# panel's hover) and women's share of the workers at the work deaths' ages (te_dg_fws_wk, which splits work deaths under
+	# Full at the next step; none without workers there, and the law's share stands in).
+	set_variable = { name = te_dg_wk_past value = { value = local_var:te_dg_acc_past divide = { value = local_var:te_dg_raw min = 1 } } }
+	if = {
+		limit = { local_var:te_dg_acc_wsa > 0 }
+		set_variable = { name = te_dg_fws_wk value = { value = local_var:te_dg_acc_wsf divide = { value = local_var:te_dg_acc_wsa min = 0.00001 } } }
+	}
+	else_if = {
+		limit = { has_variable = te_dg_fws_wk }
+		remove_variable = te_dg_fws_wk
+	}
 	change_local_variable = { name = te_dg_acc_need add = { value = local_var:te_dg_wk_born multiply = te_demog_k_need_newborn } }
 	set_variable = { name = te_dg_wa_share value = { value = local_var:te_dg_acc_wa divide = { value = local_var:te_dg_raw min = 1 } } }
 	set_variable = { name = te_dg_at_work value = { value = local_var:te_dg_acc_wk divide = { value = local_var:te_dg_acc_wa min = 1 } } }
@@ -1366,21 +1393,6 @@ te_demog_work_pool_part = {
 				multiply = local_var:te_dg_wk_sh
 			}
 		}
-	}
-}
-
-# Phase 2 step 2, in te_demog_work_finish after the pool's part(s): the workers past the end over people (te_dg_wk_past, the
-# panel's hover) and women's share of the workers at the work deaths' ages (te_dg_fws_wk, which splits work deaths under
-# Full at the next step; none without workers there, and the law's share stands in).
-te_demog_work_finish_step2 = {
-	set_variable = { name = te_dg_wk_past value = { value = local_var:te_dg_acc_past divide = { value = local_var:te_dg_raw min = 1 } } }
-	if = {
-		limit = { local_var:te_dg_acc_wsa > 0 }
-		set_variable = { name = te_dg_fws_wk value = { value = local_var:te_dg_acc_wsf divide = { value = local_var:te_dg_acc_wsa min = 0.00001 } } }
-	}
-	else_if = {
-		limit = { has_variable = te_dg_fws_wk }
-		remove_variable = te_dg_fws_wk
 	}
 }
 
@@ -1972,7 +1984,24 @@ te_demog_step_begin = {
 	te_demog_practices_neighbours = yes
 	te_demog_practices_step = yes
 	# phase 2 step 4: the ring's sex balance, which the year's fertility and women's rate read (te_dg_sxb)
-	te_demog_sex_births_store = yes
+	# THIS = a state, at the start of its step before te_demog_prepare (te_demog_step_begin): the ring's sex balance, the
+	# census's last figure (men per 100 women aged 20-59), which the year's children per woman (te_demog_tfr_sex) and
+	# women's rate (te_demog_sex_women_add) read. Stored only where men are short, below te_demog_k_sex_fewer_from, so a
+	# state at peace keeps no variable for it; a seed removes it (demographics_model.step's sex_balance). While
+	# te_demog_k_sex_effects is 0 (held back: demographics_params.SEX_BALANCE_EFFECTS) nothing is stored, so both terms stay
+	# neutral.
+	if = {
+		limit = { has_variable = te_dg_sxb }
+		remove_variable = te_dg_sxb
+	}
+	if = {
+		limit = {
+			te_demog_k_sex_effects > 0
+			has_variable = te_dg_sex_balance
+			var:te_dg_sex_balance < te_demog_k_sex_fewer_from
+		}
+		set_variable = { name = te_dg_sxb value = var:te_dg_sex_balance }
+	}
 	te_demog_prepare = yes
 	# phase 3, the late game: eligibility, cover and the age groups' own rates once a carrier or treated people exist
 	# (te_demog_lx_effects.txt; local te_dg_lx_on)
