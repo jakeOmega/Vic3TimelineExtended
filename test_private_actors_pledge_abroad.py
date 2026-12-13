@@ -304,5 +304,69 @@ class AvengeTest(unittest.TestCase):
         self.assertTrue(re.search(r"(?m)^ te_pa_ledger_verb_136:0 \"", text(MISC_LOC)))
 
 
+ARTICLE = ROOT / "common/treaty_articles/104_corporate_concessions.txt"
+RIGHTS_TR = ROOT / "common/scripted_triggers/te_pa_rights_triggers.txt"
+PLAYTEST = ROOT / "docs/testing/private-actors-playtest.md"
+
+
+class PlayTest(unittest.TestCase):
+    """Task 4: Demand the Treaty presses the article for the firm, its infamy halved."""
+
+    def test_the_demand_names_the_firm(self):
+        press = block(text(PROTECT_FX), "te_pa_gp_press")
+        for want in ("type = dp_default_treaty_article", "type = enforce_treaty_article",
+                     "article = corporate_concessions", "company = scope:te_pa_gp_firm_now", "primary_demand = yes"):
+            self.assertIn(want, press)
+        self.assertLess(press.index("te_pa_gp_can_press = yes"), press.index("create_diplomatic_play"))
+        # vanilla's form (00_sepoy_mutiny_scripted_effects.txt): the play first, then its article goal from play scope
+        demand = press[press.index("type = dp_default_treaty_article"):]
+        self.assertLess(demand.index("random_diplomatic_play"), demand.index("add_war_goal"))
+        self.assertIn("is_diplomatic_play_type = dp_default_treaty_article", demand)
+        hum = press[press.index("var:te_pa_gp_cause ?= 2"):]
+        self.assertLess(hum.index("type = dp_humiliation"), hum.index("type = dp_default_treaty_article"))
+        for gone in ("dp_give_foreign_investment_rights", "dp_open_market", "dp_make_protectorate"):
+            self.assertNotIn(gone, press)
+        self.assertIn("set_variable = { name = te_pa_gp_pressed value = te_history_month_index }", press)
+        self.assertIn("te_pa_debug_ccd_arm = yes", press)
+        # the line waits for the play to be seen (te_pa_gp_avenge_month)
+        self.assertNotIn("te_pa_gp_line", press)
+
+    def test_the_discount_is_the_demands_own(self):
+        article = text(ARTICLE)
+        infamy = sub(article[article.index("\twargoal = {"):], "infamy = {")
+        self.assertIn("te_pa_gp_pledged_against = { TARGET = scope:target_country }", infamy)
+        self.assertIn("multiply = te_pa_gp_infamy_mult", infamy)
+        self.assertEqual(value(PROTECT_VA, "te_pa_gp_infamy_mult"), 0.5)
+        press = block(text(PROTECT_FX), "te_pa_gp_press")
+        demand = press[press.index("else = {"):]
+        self.assertNotIn("te_pa_pr_play_until", demand)
+        hum = press[:press.index("else = {")]
+        self.assertIn("NOT = { has_variable = te_pa_gp_hum }", hum)
+        self.assertIn("set_variable = { name = te_pa_pr_play_until value = te_pa_pr_play_until }", hum)
+        pledged = block(text(PROTECT_TR), "te_pa_gp_pledged_against")
+        self.assertIn("has_variable = te_pa_gp_until", pledged)
+        self.assertIn("var:te_pa_gp_grantor ?= $TARGET$", pledged)
+        self.assertIn("var:te_pa_gp_taker ?= $TARGET$", pledged)
+
+    def test_a_pledged_firm_wants_the_article(self):
+        article = text(ARTICLE)
+        filt = sub(article, "company_input_filter = {")
+        self.assertRegex(filt, r"trigger_if = \{\s*limit = \{ NOT = \{ te_pa_cc_firm_pledged = yes \} \}\s*"
+                               r"NOT = \{ te_pa_cc_home_invests = yes \}\s*te_pa_cc_firm_wants_in = yes")
+        self.assertRegex(article, r"limit = \{\s*NOT = \{ te_pa_cc_firm_pledged = yes \}\s*"
+                                  r"te_pa_cc_home_invests = yes\s*\}\s*add = \{\s*desc = \"AI_CC_INVESTS_ALREADY\"")
+        self.assertRegex(article, r"OR = \{ te_pa_cc_firm_wants_in = yes te_pa_cc_firm_pledged = yes \}")
+        pledged = block(text(RIGHTS_TR), "te_pa_cc_firm_pledged")
+        self.assertIn("scope:te_pa_cn_firm ?= { te_pa_gp_pledged_against = { TARGET = scope:te_pa_cn_bhost } }",
+                      pledged)
+
+    def test_the_self_check_is_registered(self):
+        fx = text(PROTECT_FX)
+        self.assertIn("TE_SELF_CHECK OK cc_demand_play", fx)
+        self.assertIn("TE_SELF_CHECK BROKEN cc_demand_play", fx)
+        self.assertIn("| `cc_demand_play`", text(PLAYTEST))
+        self.assertNotIn("| `play_from_script`", text(PLAYTEST))
+
+
 if __name__ == "__main__":
     unittest.main()

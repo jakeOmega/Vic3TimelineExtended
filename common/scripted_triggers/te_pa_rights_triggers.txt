@@ -345,6 +345,14 @@ te_pa_cc_home_invests = {
 # The firm wants in at the host: its last search's ask (C2's te_pa_cn_ask_host, the best site it found with no legal
 # basis) is a state of the host, or it holds a concession in one of the host's states already (te_pa_cn_holds_firm,
 # which reads scope:te_pa_cn_firm and scope:te_pa_home).
+# The article's AI (104_corporate_concessions.txt), scope:te_pa_cn_firm the article's company and scope:te_pa_cn_bhost
+# the granting country: the firm's home pledged it protection against that country (the 2026-12-13 pledges design
+# § 11), so the article is what it promised, whatever other basis the home holds there and whether or not the firm
+# still holds a concession there.
+te_pa_cc_firm_pledged = {
+	scope:te_pa_cn_firm ?= { te_pa_gp_pledged_against = { TARGET = scope:te_pa_cn_bhost } }
+}
+
 te_pa_cc_firm_wants_in = {
 	OR = {
 		scope:te_pa_cn_firm = { var:te_pa_cn_ask_host ?= scope:te_pa_cn_bhost }

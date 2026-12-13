@@ -1051,6 +1051,70 @@ te_pa_gp_press_failed = {
 	}
 }
 
+# Company scope, the firm (scope:te_pa_home; scope:te_pa_gp_other_now the grantor in the treaty clock, the taker in
+# the avenge clock). The state presses a play against that country (the 2026-12-13 pledges design § 7), once one can
+# be opened (te_pa_gp_can_press: not at war, neither side committed to another play, no press of this firm's waiting
+# to be seen). Against a rival's home that drove the concession out (cause 2), a humiliation, its infamy generation
+# halved for two years once a pledge (te_pa_gp_hum, te_pa_pr_redress_infamy). Against the host or the grantor, vanilla's
+# treaty-article play with a Corporate Concessions article for the firm as its primary demand, added from play scope as
+# vanilla's Sepoy Mutiny adds its article goal (00_sepoy_mutiny_scripted_effects.txt): the article's own war goal
+# halves its infamy (te_pa_gp_pledged_against). The word counts as acted on only once the play is seen at the next
+# month (te_pa_gp_acted, in te_pa_gp_avenge_month); until then the press waits (te_pa_gp_pressed, the month).
+te_pa_gp_press = {
+	save_scope_as = te_pa_gp_firm_now
+	if = {
+		limit = { scope:te_pa_home = { te_pa_gp_can_press = yes } }
+		if = {
+			limit = { var:te_pa_gp_cause ?= 2 }
+			if = {
+				limit = { NOT = { has_variable = te_pa_gp_hum } }
+				set_variable = { name = te_pa_gp_hum value = 1 }
+				scope:te_pa_home = {
+					set_variable = { name = te_pa_pr_play_until value = te_pa_pr_play_until }
+					te_pa_pr_country_refresh = yes
+				}
+			}
+			scope:te_pa_home = {
+				create_diplomatic_play = {
+					target_country = scope:te_pa_gp_other_now
+					type = dp_humiliation
+				}
+			}
+		}
+		else = {
+			scope:te_pa_home = {
+				create_diplomatic_play = {
+					target_country = scope:te_pa_gp_other_now
+					type = dp_default_treaty_article
+				}
+				random_diplomatic_play = {
+					limit = {
+						is_diplomatic_play_type = dp_default_treaty_article
+						initiator ?= { this = scope:te_pa_home }
+						target ?= { this = scope:te_pa_gp_other_now }
+					}
+					add_war_goal = {
+						holder = scope:te_pa_home
+						target_country = scope:te_pa_gp_other_now
+						type = enforce_treaty_article
+						primary_demand = yes
+						article = {
+							article = corporate_concessions
+							source_country = scope:te_pa_gp_other_now
+							target_country = scope:te_pa_home
+							inputs = {
+								{ company = scope:te_pa_gp_firm_now } # REVIEWED 2026-12-13: an article input (vanilla 00_sepoy_mutiny_scripted_effects.txt, add_war_goal article inputs; effects.log § create_treaty), not an effect
+							}
+						}
+					}
+				}
+				te_pa_debug_ccd_arm = yes
+			}
+		}
+		set_variable = { name = te_pa_gp_pressed value = te_history_month_index }
+	}
+}
+
 # Company scope, as te_pa_gp_avenge_month. Honored: the home moved against the taker and the war or play is over
 # without the treaty. No reward and no cost: the line in both ledgers, the Favor record dropped, the journal entry's
 # mark, then the pledge goes.
@@ -1893,6 +1957,7 @@ te_pa_pr_monthly = {
 	}
 	te_pa_pp_monthly = yes
 	te_pa_fm_monthly = yes
+	te_pa_debug_ccd_read = yes
 	te_pa_debug_invb_read = yes
 	te_pa_debug_col_read = yes
 }
@@ -2122,6 +2187,59 @@ te_pa_debug_col_done = {
 	remove_global_variable = te_pa_sc_col_pact
 	remove_global_variable = te_pa_sc_col_truce
 	remove_global_variable = te_pa_sc_col_colony
+}
+
+# cc_demand_play (the 2026-12-13 pledges design § 12): armed as the first Corporate Concessions demand is pressed
+# (te_pa_gp_press; country scope, the home; scope:te_pa_gp_other_now the target), read at the home's next monthly
+# pulse: OK when the home leads a play the target is party to, or is at war with it; BROKEN otherwise (vanilla's
+# treaty-article play did not start from script, or the article goal with a company input refused it). No trigger
+# counts a play's goals, so whether the type's opening money transfer stayed beside the article is the play-test's to
+# see. Fallback: a humiliation play, which still counts as moving against the grantor (honored) but can't win the
+# treaty.
+te_pa_debug_ccd_arm = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_ccd_done }
+			NOT = { has_global_variable = te_pa_sc_ccd_armed }
+		}
+		set_global_variable = { name = te_pa_sc_ccd_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_ccd_home value = this }
+		set_global_variable = { name = te_pa_sc_ccd_target value = scope:te_pa_gp_other_now }
+		set_global_variable = { name = te_pa_sc_ccd_month value = te_history_month_index }
+	}
+}
+te_pa_debug_ccd_read = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_ccd_armed
+			global_var:te_pa_sc_ccd_home ?= this
+			te_history_month_index > global_var:te_pa_sc_ccd_month
+		}
+		save_scope_as = te_pa_sc_ccd_h
+		if = {
+			limit = {
+				global_var:te_pa_sc_ccd_target ?= {
+					save_temporary_scope_as = te_pa_sc_ccd_t
+				}
+				OR = {
+					has_war_with = scope:te_pa_sc_ccd_t
+					any_diplomatic_play = {
+						initiator ?= { this = scope:te_pa_sc_ccd_h }
+						any_scope_play_involved = { this = scope:te_pa_sc_ccd_t }
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK cc_demand_play (a play of ours against the country asked for a Corporate Concessions treaty stands a month on; whether its article names the firm and whether the type's opening money transfer stayed beside it are the play-test's to see) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN cc_demand_play (no play of ours against the country asked a month after create_diplomatic_play with dp_default_treaty_article: the type did not start from script, or its Corporate Concessions goal refused it. Fallback: a humiliation play, which counts as acting on the pledge but cannot win the treaty) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		set_global_variable = { name = te_pa_sc_ccd_done value = 1 }
+		remove_global_variable = te_pa_sc_ccd_armed
+		remove_global_variable = te_pa_sc_ccd_home
+		remove_global_variable = te_pa_sc_ccd_target
+		remove_global_variable = te_pa_sc_ccd_month
+	}
 }
 
 # involvement_taken_back (probe 1's other half): armed at the first Involvement taken back of at least

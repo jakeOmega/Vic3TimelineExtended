@@ -322,6 +322,18 @@ te_pa_gp_can_press = {
 	}
 }
 
+# Company scope, a firm. Its home pledged it protection (te_pa_gp_until) and TARGET is the country the pledge deals
+# with: the grantor in the treaty clock, the taker in the avenge clock. Corporate Concessions' war goal halves its
+# infamy for such a firm (scope:company there, TARGET scope:target_country), and its AI asks for and accepts the
+# article for it (te_pa_cc_firm_pledged).
+te_pa_gp_pledged_against = {
+	has_variable = te_pa_gp_until
+	OR = {
+		var:te_pa_gp_grantor ?= $TARGET$
+		var:te_pa_gp_taker ?= $TARGET$
+	}
+}
+
 # Country scope, the home. An AI home presses the play itself (§ 12.1) when it is no weaker than the other country's
 # army, is not Notorious, and the other country is not its ally, bloc partner or subject; otherwise it lets the pledge
 # break.

@@ -54,6 +54,9 @@ te_pa_gp_treaty_months = 60
 te_pa_pr_redress_months = 24
 # A player's government is reminded this many months before the treaty clock runs out.
 te_pa_gp_due_months = 6
+# What a Corporate Concessions war goal's infamy is multiplied by when the article names a firm its holder pledged
+# protection against the target (te_pa_gp_pledged_against): the owner's "at reduced infamy", the redress's halving kept.
+te_pa_gp_infamy_mult = 0.5
 # Kept: the firm gains this many Connections (the rights pledge's te_pa_rp_kept_conn, a first guess).
 te_pa_gp_kept_conn = 10
 # Against a decentralized nation: while the pledge holds and the home holds no colonization rights over the host (the

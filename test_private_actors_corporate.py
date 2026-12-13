@@ -260,15 +260,18 @@ class AiTest(unittest.TestCase):
         self.assertNotIn("te_pa_cn_b_open", invests)
 
     def test_no_asking_where_it_buys_nothing(self):
-        m = re.search(r"if = \{\s*limit = \{ te_pa_cc_home_invests = yes \}\s*add = \{\s*desc = \"(\w+)\"\s*"
-                      r"value = (-?\d+)", self.receiving)
+        # a firm its home pledged protection against the granting country is the exception (the 2026-12-13 pledges
+        # design § 11): the article is what the pledge promised
+        m = re.search(r"if = \{\s*limit = \{\s*NOT = \{ te_pa_cc_firm_pledged = yes \}\s*te_pa_cc_home_invests = yes\s*\}"
+                      r"\s*add = \{\s*desc = \"(\w+)\"\s*value = (-?\d+)", self.receiving)
         self.assertIsNotNone(m)
         self.assertLessEqual(int(m.group(2)), -100)
         # the firm's terms read the article's company, once it is set, and only where no stronger basis holds
         rest = self.receiving[m.end():]
         self.assertRegex(rest, r"^\s*\}\s*\}\s*else_if = \{\s*limit = \{ exists = scope:article\.input_company \}")
         self.assertIn("scope:article.input_company = { save_temporary_scope_as = te_pa_cn_firm }", rest)
-        firm = re.search(r"if = \{\s*limit = \{ te_pa_cc_firm_wants_in = yes \}\s*add = \{\s*desc = \"(\w+)\"\s*"
+        firm = re.search(r"if = \{\s*limit = \{ OR = \{ te_pa_cc_firm_wants_in = yes te_pa_cc_firm_pledged = yes \} \}\s*"
+                         r"add = \{\s*desc = \"(\w+)\"\s*"
                          r"value = (-?\d+)\s*\}\s*\}\s*else = \{\s*add = \{\s*desc = \"(\w+)\"\s*value = (-?\d+)", rest)
         self.assertIsNotNone(firm)
         self.assertGreater(int(firm.group(2)), 0)
