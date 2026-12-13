@@ -168,7 +168,7 @@ Earlier passes settled these words too, which are too short or too common for th
 | a culture's heritage | Erbe, not *Herkunft* |
 | Boldness / Turf War / a swing state / Fiscal Compact | Wagemut, never *Kühnheit* / Revierkrieg, never *Revierkampf* / Wechselstaat, never *Wackelstaat* / Fiskalpakt, never *Finanzpakt* |
 | Reapportionment / the Political Machine Deal / an outlier state | Wahlkreisneuzuschnitt, never *Neuverteilung der Sitze* / Abkommen mit der Parteimaschine / Ausreißerstaat, as *Ausreißerregion* |
-| a law named in prose | the law's own name from the memory: Dezentralisierte Verwaltung (the English prose says Devolution), Traditionelle Vasallität (Feudal Contracts), Resozialisierungsorientiertes Strafrecht, Invasives Überwachungssystem (*Invasive Überwachung* in prose), Geheimdienstministerium |
+| a law named in prose | the law's own name from the memory: a `$law_*$` reference where the English has one, else Dezentralisierte Verwaltung (once Devolution in the English prose), Traditionelle Vasallität (once Feudal Contracts), Resozialisierungsorientiertes Strafrecht, Invasives Überwachungssystem (*Invasive Überwachung* in prose), Geheimdienstministerium |
 | a regional bloc's name | parts that compound: *Nord* + *staaten-* + *Koalition* reads *Nordstaaten-Koalition*; a culture, faith or seat takes a hyphen, *Deutsch-Koalition* |
 | the state panel's climate row Building (construction and infrastructure) | Bauwesen, not *Gebäude* |
 

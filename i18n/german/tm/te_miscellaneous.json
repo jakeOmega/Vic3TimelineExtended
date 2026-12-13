@@ -42064,8 +42064,8 @@
   "de": "Bürokratie, die er zurückgibt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_gb')|=+0]#!"
  },
  "te_pa_ca_rb_fx_gb_tt": {
-  "en": "#b Bureaucracy Given Back#!\\nUnder Federal System or Devolution, a bloc that cooperates at #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! or more runs part of the administration itself. It gives back its cooperation times #v [ScriptContainer.MakeScope.ScriptValue('te_rb_giveback_share')|%0]#! of an institution level's bureaucracy.",
-  "de": "#b Zurückgegebene Bürokratie#!\\nUnter dem Föderalen System oder der Dezentralisierten Verwaltung führt ein Block, der zu #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! oder mehr kooperiert, einen Teil der Verwaltung selbst. Er gibt seine Kooperation mal #v [ScriptContainer.MakeScope.ScriptValue('te_rb_giveback_share')|%0]#! der Bürokratie einer Institutionsstufe zurück."
+  "en": "#b Bureaucracy Given Back#!\\nUnder $law_federal_system$ or $law_devolution$, a bloc that cooperates at #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! or more runs part of the administration itself. It gives back its cooperation times #v [ScriptContainer.MakeScope.ScriptValue('te_rb_giveback_share')|%0]#! of an institution level's bureaucracy.",
+  "de": "#b Zurückgegebene Bürokratie#!\\nUnter $law_federal_system$ oder $law_devolution$ führt ein Block, der zu #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! oder mehr kooperiert, einen Teil der Verwaltung selbst. Er gibt seine Kooperation mal #v [ScriptContainer.MakeScope.ScriptValue('te_rb_giveback_share')|%0]#! der Bürokratie einer Institutionsstufe zurück."
  },
  "te_pa_ca_rb_fx_head": {
   "en": "What It Does to Us",
@@ -55944,8 +55944,8 @@
   "de": "Die Hauptstadt verhängt das Dekret „Regionalkommissar“ am Sitz des Blocks, ihre Autorität ist wie bei jedem Dekret gebunden, solange es besteht. $te_rb_dir_com_effects$"
  },
  "te_rb_dir_com_effects": {
-  "en": "A federal officer sits over the bloc. Its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! and its [concept_te_pa_rb_admin] ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, its states' tax capacity rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, and it cannot begin Non-Compliance. Under Federal System, Devolution or Feudal Contracts its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! a year. Not for a bloc under Appointed Governors.",
-  "de": "Ein Bundesbeamter steht über dem Block. Sein [concept_te_pa_rb_leverage] sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! und die Obergrenze seiner [concept_te_pa_rb_admin] um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, die Steuerkapazität seiner Staaten steigt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, und er kann keine Nichtbefolgung beginnen. Unter Föderalem System, Dezentralisierter Verwaltung oder Traditioneller Vasallität steigt sein Missstand um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! im Jahr. Nicht für einen Block unter Ernannten Gouverneuren."
+  "en": "A federal officer sits over the bloc. Its [concept_te_pa_rb_leverage] falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! and its [concept_te_pa_rb_admin] ceiling by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, its states' tax capacity rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, and it cannot begin Non-Compliance. Under $law_federal_system$, $law_devolution$ or $law_feudal_contracts$ its Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! a year. Not for a bloc under Appointed Governors.",
+  "de": "Ein Bundesbeamter steht über dem Block. Sein [concept_te_pa_rb_leverage] sinkt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_lev')|0]#! und die Obergrenze seiner [concept_te_pa_rb_admin] um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_rba')|0]#!, die Steuerkapazität seiner Staaten steigt um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_tax')|%0]#!, und er kann keine Nichtbefolgung beginnen. Unter $law_federal_system$, $law_devolution$ oder $law_feudal_contracts$ steigt sein Missstand um #v [GetPlayer.MakeScope.ScriptValue('te_rb_dir_com_griev')|2]#! im Jahr. Nicht für einen Block unter Ernannten Gouverneuren."
  },
  "te_rb_dir_com_states": {
   "en": "Regional Commissioner",
@@ -56852,8 +56852,8 @@
   "de": "Der Block hat noch nicht [concept_te_pa_pv_veto]"
  },
  "te_rb_pv_not_lobby_tt": {
-  "en": "The country's state-power law is Federal, Devolution or Feudal Contracts: a unitary country's provincial lobby may hold only the Regional Veto",
-  "de": "Das Gesetz des Landes zur Staatsmacht ist Föderales System, Dezentralisierte Verwaltung oder Traditionelle Vasallität: Die Provinzlobby eines Einheitsstaats darf nur das Regionale Vetorecht innehaben"
+  "en": "The country's state-power law is $law_federal_system$, $law_devolution$ or $law_feudal_contracts$: a unitary country's provincial lobby may hold only the Regional Veto",
+  "de": "Das Gesetz des Landes zur Staatsmacht ist $law_federal_system$, $law_devolution$ oder $law_feudal_contracts$: Die Provinzlobby eines Einheitsstaats darf nur das Regionale Vetorecht innehaben"
  },
  "te_rb_pv_rco_grant_btn": {
   "en": "Grant [GetPlayer.GetCustom('te_pa_gen_pv_name_rco')]",
