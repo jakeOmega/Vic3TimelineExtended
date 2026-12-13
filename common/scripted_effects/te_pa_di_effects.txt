@@ -1,85 +1,171 @@
-﻿# Private Actors: the Domestic Investigation (the cross-system scoping doc, Covert actions proposal 1; docs/systems/
-# mod_systems/private_actors.md § The Domestic Investigation). One standing investigation a country, on one of its own
-# firms, organizations or criminal networks, set from the actor's page and stepped there or in the Covert tab. The
-# country holds it: te_pa_di_target (the actor), te_pa_di_pri (1 to 3) and te_pa_di_power (what it adds to the actor's
-# chance of exposure, staged by te_pa_di_refresh, its one writer). No actor's own variables are written: each actor's
-# exposure value reads its country's (te_pa_di_firm_term, te_pa_di_org_term, te_pa_di_crim_term). It writes no ledger
-# line, since the actors' ledgers show to other countries and the investigation is the service's secret; the page's
-# line and the Covert tab show it to its own government.
+﻿# Private Actors: the Domestic Investigations (the cross-system scoping doc, Covert actions proposal 1; docs/systems/
+# mod_systems/private_actors.md § The Domestic Investigation). Standing investigations, any number a country, each on
+# one of its own firms, organizations or criminal networks, set from the actor's page or the Covert tab's picker and
+# stepped there. The country holds them in three lists, one a priority: te_pa_di_p1, te_pa_di_p2 and te_pa_di_p3 (the
+# actors), with each priority's figure staged as te_pa_di_pw1 to te_pa_di_pw3 by te_pa_di_refresh, their one writer.
+# An actor sits in one list at most. No actor's own variables are written: each actor's exposure value reads its
+# country's lists and figures (te_pa_di_firm_term, te_pa_di_org_term, te_pa_di_crim_term). It writes no ledger line,
+# since the actors' ledgers show to other countries and the investigations are the service's secret; the page's line
+# and the Covert tab show them to their own government. A save from before 2026-12-13 held one investigation as
+# te_pa_di_target and te_pa_di_pri: the month moves it into its list (te_pa_di_migrate).
 
-# Country scope. Stage the figure, or clear it with none running.
+# Country scope. Stage each priority's figure, or clear it with none running.
 te_pa_di_refresh = {
 	if = {
 		limit = { te_pa_di_running = yes }
-		set_variable = { name = te_pa_di_power value = te_pa_di_power_value }
+		set_variable = { name = te_pa_di_pw1 value = te_pa_di_power_1_value }
+		set_variable = { name = te_pa_di_pw2 value = te_pa_di_power_2_value }
+		set_variable = { name = te_pa_di_pw3 value = te_pa_di_power_3_value }
 	}
 	else = {
+		te_pa_drop = { VAR = te_pa_di_pw1 }
+		te_pa_drop = { VAR = te_pa_di_pw2 }
+		te_pa_drop = { VAR = te_pa_di_pw3 }
+	}
+}
+
+# Country scope, scope:te_pa_di_new the actor: take it out of list $P$ where it sits there.
+te_pa_di_take = {
+	if = {
+		limit = {
+			has_variable_list = te_pa_di_p$P$
+			is_target_in_variable_list = { name = te_pa_di_p$P$ target = scope:te_pa_di_new }
+		}
+		remove_list_variable = { name = te_pa_di_p$P$ target = scope:te_pa_di_new }
+	}
+}
+
+# Country scope, scope:te_pa_di_new the actor: put it under investigation at priority 1, beside any already running.
+# One already under investigation is left as it is.
+te_pa_di_open = {
+	if = {
+		limit = {
+			exists = scope:te_pa_di_new
+			NOT = { scope:te_pa_di_new = { te_pa_di_on = yes } }
+		}
+		add_to_variable_list = { name = te_pa_di_p1 target = scope:te_pa_di_new }
+	}
+	te_pa_di_refresh = yes
+}
+
+# Country scope, scope:te_pa_di_new the actor: call its investigation off.
+te_pa_di_close = {
+	if = {
+		limit = { exists = scope:te_pa_di_new }
+		te_pa_di_take = { P = 1 }
+		te_pa_di_take = { P = 2 }
+		te_pa_di_take = { P = 3 }
+	}
+	te_pa_di_refresh = yes
+}
+
+# Country scope, scope:te_pa_di_new the actor: a step of priority (te_pa_di_can_up / _down hold the gates).
+te_pa_di_up = {
+	if = {
+		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 2 } } }
+		te_pa_di_take = { P = 2 }
+		add_to_variable_list = { name = te_pa_di_p3 target = scope:te_pa_di_new }
+	}
+	else_if = {
+		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 1 } } }
+		te_pa_di_take = { P = 1 }
+		add_to_variable_list = { name = te_pa_di_p2 target = scope:te_pa_di_new }
+	}
+	te_pa_di_refresh = yes
+}
+te_pa_di_down = {
+	if = {
+		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 2 } } }
+		te_pa_di_take = { P = 2 }
+		add_to_variable_list = { name = te_pa_di_p1 target = scope:te_pa_di_new }
+	}
+	else_if = {
+		limit = { scope:te_pa_di_new ?= { te_pa_di_at = { P = 3 } } }
+		te_pa_di_take = { P = 3 }
+		add_to_variable_list = { name = te_pa_di_p2 target = scope:te_pa_di_new }
+	}
+	te_pa_di_refresh = yes
+}
+
+# Country scope, scope:te_pa_home the country: rebuild list $P$ with only the actors still ours and still of a kind an
+# investigation can watch; those gone or no longer ours drop out.
+te_pa_di_prune = {
+	if = {
+		limit = { has_variable_list = te_pa_di_p$P$ }
+		if = {
+			limit = { has_variable_list = te_pa_di_tmp }
+			clear_variable_list = te_pa_di_tmp
+		}
+		every_in_list = {
+			variable = te_pa_di_p$P$
+			limit = {
+				te_pa_di_kind_ok = yes
+				te_pa_di_actor_ours = yes
+			}
+			scope:te_pa_home = { add_to_variable_list = { name = te_pa_di_tmp target = prev } }
+		}
+		clear_variable_list = te_pa_di_p$P$
+		if = {
+			limit = { has_variable_list = te_pa_di_tmp }
+			every_in_list = {
+				variable = te_pa_di_tmp
+				scope:te_pa_home = { add_to_variable_list = { name = te_pa_di_p$P$ target = prev } }
+			}
+			clear_variable_list = te_pa_di_tmp
+		}
+	}
+}
+
+# Country scope: a save's single investigation from before 2026-12-13 (te_pa_di_target at te_pa_di_pri) moved into its
+# list, once.
+te_pa_di_migrate = {
+	if = {
+		limit = { has_variable = te_pa_di_target }
+		clear_saved_scope = te_pa_di_new
+		var:te_pa_di_target ?= { save_scope_as = te_pa_di_new }
+		if = {
+			limit = { exists = scope:te_pa_di_new }
+			if = {
+				limit = { var:te_pa_di_pri ?= 3 }
+				add_to_variable_list = { name = te_pa_di_p3 target = scope:te_pa_di_new }
+			}
+			else_if = {
+				limit = { var:te_pa_di_pri ?= 2 }
+				add_to_variable_list = { name = te_pa_di_p2 target = scope:te_pa_di_new }
+			}
+			else = {
+				add_to_variable_list = { name = te_pa_di_p1 target = scope:te_pa_di_new }
+			}
+		}
+		te_pa_drop = { VAR = te_pa_di_target }
+		te_pa_drop = { VAR = te_pa_di_pri }
 		te_pa_drop = { VAR = te_pa_di_power }
 	}
 }
 
-# Country scope, scope:te_pa_di_new the actor: put it under investigation. One runs at a time, so one already running
-# on another actor moves here, at its priority.
-te_pa_di_open = {
-	set_variable = { name = te_pa_di_target value = scope:te_pa_di_new }
-	if = {
-		limit = { NOT = { has_variable = te_pa_di_pri } }
-		set_variable = { name = te_pa_di_pri value = 1 }
-	}
-	te_pa_di_refresh = yes
-}
-
-# Country scope. Call it off.
-te_pa_di_close = {
-	te_pa_drop = { VAR = te_pa_di_target }
-	te_pa_drop = { VAR = te_pa_di_pri }
-	te_pa_di_refresh = yes
-}
-
-# Country scope. A step of priority (te_pa_di_can_up / _down hold the gates).
-te_pa_di_up = {
-	change_variable = { name = te_pa_di_pri add = 1 }
-	clamp_variable = { name = te_pa_di_pri min = 1 max = te_pa_di_pri_max }
-	te_pa_di_refresh = yes
-}
-te_pa_di_down = {
-	change_variable = { name = te_pa_di_pri add = -1 }
-	clamp_variable = { name = te_pa_di_pri min = 1 max = te_pa_di_pri_max }
-	te_pa_di_refresh = yes
-}
-
-# Country scope, the system's month (te_pa_core_effects.txt): an actor gone or no longer ours ends it; without the
-# Covert Warfare entry it runs at priority 1, the free level; then the figure is staged afresh, so a change in
-# Intelligence Capacity or Tradecraft shows within the month.
+# Country scope, the system's month (te_pa_core_effects.txt): an old save's investigation moved into its list; an
+# actor gone or no longer ours drops out; without the Covert Warfare entry every one is called off, since each fills a
+# covert operation slot (Jake, 2026-12-13); then the figures are staged afresh, so a change in Intelligence Capacity or
+# Tradecraft shows within the month.
 te_pa_di_month = {
+	te_pa_di_migrate = yes
+	save_scope_as = te_pa_home
 	if = {
-		limit = { te_pa_di_running = yes }
-		save_scope_as = te_pa_home
-		if = {
-			limit = {
-				NOT = {
-					var:te_pa_di_target ?= {
-						te_pa_di_kind_ok = yes
-						te_pa_di_actor_ours = yes
-					}
-				}
-			}
-			te_pa_di_close = yes
-		}
-		else_if = {
-			limit = {
-				te_pa_di_v_pri >= 2
-				te_pa_di_agency_on = no
-			}
-			set_variable = { name = te_pa_di_pri value = 1 }
-		}
+		limit = { te_pa_di_agency_on = yes }
+		te_pa_di_prune = { P = 1 }
+		te_pa_di_prune = { P = 2 }
+		te_pa_di_prune = { P = 3 }
+		te_pa_di_refresh = yes
 	}
-	te_pa_di_refresh = yes
+	else = {
+		te_pa_di_close_all = yes
+	}
 }
 
-# Country scope, the system's quarter: an AI government keeps its free investigation on the most dangerous actor it
-# has: an Armed organization, then a criminal network at Organized or above, then an Underground organization. It
-# calls off one on an actor that has become none of these, and never raises priority (the slots are its operations').
+# Country scope, the system's quarter: an AI government with the Covert Warfare entry and a free covert operation slot
+# keeps one investigation, at priority 1, on the most dangerous actor it has: an Armed organization, then a criminal
+# network at Organized or above, then an Underground organization. It calls off its investigations once none watches
+# an actor of these kinds, and never raises priority (the other slots are its operations').
 te_pa_di_ai_quarter = {
 	if = {
 		limit = { is_ai = yes }
@@ -87,12 +173,16 @@ te_pa_di_ai_quarter = {
 		if = {
 			limit = {
 				te_pa_di_running = yes
-				NOT = { var:te_pa_di_target ?= { te_pa_di_ai_worth = yes } }
+				NOT = { te_pa_di_any_worth = yes }
 			}
-			te_pa_di_close = yes
+			te_pa_di_close_all = yes
 		}
 		if = {
-			limit = { te_pa_di_running = no }
+			limit = {
+				te_pa_di_running = no
+				te_pa_di_agency_on = yes
+				covert_operations_available_slots >= 1
+			}
 			clear_saved_scope = te_pa_di_new
 			if = {
 				limit = {
@@ -131,4 +221,21 @@ te_pa_di_ai_quarter = {
 			}
 		}
 	}
+}
+
+# Country scope: every investigation called off.
+te_pa_di_close_all = {
+	if = {
+		limit = { has_variable_list = te_pa_di_p1 }
+		clear_variable_list = te_pa_di_p1
+	}
+	if = {
+		limit = { has_variable_list = te_pa_di_p2 }
+		clear_variable_list = te_pa_di_p2
+	}
+	if = {
+		limit = { has_variable_list = te_pa_di_p3 }
+		clear_variable_list = te_pa_di_p3
+	}
+	te_pa_di_refresh = yes
 }

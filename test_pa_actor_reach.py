@@ -212,12 +212,6 @@ CA_GUI_ROOTS = (
 
 # (kind, definition, what) -> why it may stand.
 ALLOW = {
-    ("databound", "te_pa_copy_from", "var:te_pa_fb_known"):
-        "Foreign backing: the organization's own field, written by a covert operation abroad (te_pa_fb_op_month, as "
-        "te_pa_$K$_known, and te_pa_fb_exposed, both in the operator's scope), never by a firm; the row copy reads it "
-        "on the organization alone.",
-    ("databound", "te_pa_copy_from", "var:te_pa_ub_known"):
-        "Foreign backing PR 2: the same for an undermining (te_pa_fb_op_month with K ub, te_pa_ub_exposed).",
     ("databound", "te_pa_ofv_back_spend", "var:te_pa_ofv_click"):
         "A2b's click-only marker (tooltip_walk_variable_audit): te_pa_ofv_back_spend and te_pa_ofv_gov each write it and "
         "remove it in the same body, on the organization; they read as bound alone only through te_pa_campaign_spend's "
@@ -381,7 +375,7 @@ REF_KINDS = {
     ("var", "te_pa_r_firm"): "either",          # a row's actor (te_pa_rows' a firm, te_pa_ma_rows' a movement, te_pa_ca_rows' a container)
     ("scope", "te_pa_di_new"): "either",        # the Domestic Investigation's new actor (te_pa_di_effects.txt)
     ("scope", "te_pa_nk_plotter"): "either",    # a loose-warhead plot's carrier, an organization or a network (te_pa_nk_effects.txt)
-    ("var", "te_pa_di_target"): "either",       # the actor under the Domestic Investigation, on its country
+    ("var", "te_pa_di_target"): "either",       # an old save's single investigation, moved into its list (te_pa_di_migrate)
     # a container actor alone (te_pa_ca_effects.txt): the new one (te_pa_ca_make), the one ending (te_pa_ca_end), each
     # kept by the prune's rebuild (te_pa_ca_prune), and each a revolution's winner takes (te_pa_ca_cw_take)
     ("scope", "te_pa_ca_new"): "container",
@@ -617,7 +611,17 @@ TEXT_ALLOW: dict = {
 #              generated law tooltip): stays a company walk
 #   org        an organization's own verb walks the firms it presses (organizations A2a): no movement sibling
 #   brief      the Year in Brief's list of this year's authors (te_pa_br_who), every kind of actor on it: no sibling
+#   di         the Domestic Investigations' lists (te_pa_di_p1 to _p3, and the prune's te_pa_di_tmp), every kind of
+#              actor an investigation can watch on them: no sibling
 WALKS = {
+    "te_pa_di_prune": {"every_in_list:te_pa_di_p$P$": ["di"], "every_in_list:te_pa_di_tmp": ["di"]},
+    "te_pa_di_running": {"any_in_list:te_pa_di_p1": ["di"], "any_in_list:te_pa_di_p2": ["di"],
+                         "any_in_list:te_pa_di_p3": ["di"]},
+    "te_pa_di_any_worth": {"any_in_list:te_pa_di_p1": ["di"], "any_in_list:te_pa_di_p2": ["di"],
+                           "any_in_list:te_pa_di_p3": ["di"]},
+    "te_pa_di_n1": {"every_in_list:te_pa_di_p1": ["di"]},
+    "te_pa_di_n2": {"every_in_list:te_pa_di_p2": ["di"]},
+    "te_pa_di_n3": {"every_in_list:te_pa_di_p3": ["di"]},
     "te_pa_brief_roll_one": {"any_in_list:te_pa_br_who": ["brief"], "ordered_in_list:te_pa_br_who": ["brief"],
                              "every_in_list:te_pa_br_who": ["brief"]},
     # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root

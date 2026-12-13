@@ -215,46 +215,118 @@ te_pa_ub_exposed = {
 	}
 }
 
-# Country scope (the player), te_pa_fb_next_sgui (K fb) or te_pa_ub_next_sgui (K ub), scope:te_pa_fb_op its Fund or
-# Undermine a Foreign Organization operation: Another Organization on the operation's row in the Covert tab. Turns to the
-# next organization in its target that may be funded (undermined), best-aligned first, each in turn (iw_fb_seen, the
-# ones passed over; emptied once every one has had its turn). The operation starts over: a new network of cutouts is
-# built first (iw_duration 0), so switching never moves a fully operational operation at once. The old organization's
-# record lapses at once.
-te_pa_fb_next = {
-	custom_tooltip = te_pa_$K$_next_effect_tt
-	hidden_effect = {
-		scope:te_pa_fb_op ?= {
-			save_scope_as = te_pa_fb_cyc
-			var:iw_target ?= { save_scope_as = te_pa_fb_host }
+# Container scope (a Fund, K fb, or Undermine, K ub, a Foreign Organization operation), ROOT its operator,
+# scope:te_pa_fb_chosen the organization to turn to: the operation names it and starts over, a new network of cutouts
+# built first (iw_duration 0), as Another Organization did; the old organization's record lapses at once. The Fund and
+# Undermine buttons in the Organizations Abroad popup (te_pa_fb_launch) switch this way.
+te_pa_fb_switch = {
+	if = {
+		limit = { has_variable = iw_fb_org }
+		var:iw_fb_org ?= {
 			if = {
-				limit = { has_variable = iw_fb_org }
-				add_to_variable_list = { name = iw_fb_seen target = var:iw_fb_org }
-				var:iw_fb_org ?= {
-					if = {
-						limit = { var:te_pa_$K$_by ?= root }
-						te_pa_drop = { VAR = te_pa_$K$_month }
-					}
-				}
-				remove_variable = iw_fb_org
+				limit = { var:te_pa_$K$_by ?= root }
+				te_pa_drop = { VAR = te_pa_$K$_month }
 			}
-			scope:te_pa_fb_host ?= {
-				ordered_political_movement = {
+		}
+		remove_variable = iw_fb_org
+	}
+	if = {
+		limit = { has_variable_list = iw_fb_seen }
+		clear_variable_list = iw_fb_seen
+	}
+	set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }
+	set_variable = { name = iw_duration value = 0 }
+	covert_op_refresh_phase = yes
+}
+
+# Country scope (the player), te_pa_fb_view_sgui (scope:te_pa_row a row of another country's organization, in that
+# country's Private Actors tab) or te_pa_fb_view_op_sgui (scope:te_pa_fb_op our Fund or Undermine operation, in the
+# Covert tab): remember the country whose organizations the Organizations Abroad popup lists (te_pa_fb_act_popup;
+# the client-side key te_popup = pa_fb_act opens it), as the country and its capital (the GUI reaches a country
+# through a stored state's GetCountry, covert_operations_widget.gui's note on iw_target_capital), and the organization
+# the row named, which the popup lists first. From an operation, the organization it names.
+te_pa_fb_view = {
+	clear_saved_scope = te_pa_fb_view_c
+	clear_saved_scope = te_pa_fb_view_o
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= {
+			save_scope_as = te_pa_fb_view_o
+			owner ?= { save_scope_as = te_pa_fb_view_c }
+		}
+	}
+	scope:te_pa_fb_op ?= {
+		var:iw_target ?= { save_scope_as = te_pa_fb_view_c }
+		var:iw_fb_org ?= { save_scope_as = te_pa_fb_view_o }
+	}
+	te_pa_drop = { VAR = te_pa_fb_view_org }
+	te_pa_drop = { VAR = te_pa_fb_view_cty }
+	te_pa_drop = { VAR = te_pa_fb_view_cap }
+	if = {
+		limit = { exists = scope:te_pa_fb_view_c }
+		set_variable = { name = te_pa_fb_view_cty value = scope:te_pa_fb_view_c }
+		scope:te_pa_fb_view_c = {
+			capital ?= { save_scope_as = te_pa_fb_view_s }
+		}
+		if = {
+			limit = { exists = scope:te_pa_fb_view_s }
+			set_variable = { name = te_pa_fb_view_cap value = scope:te_pa_fb_view_s }
+		}
+	}
+	if = {
+		limit = { exists = scope:te_pa_fb_view_o }
+		set_variable = { name = te_pa_fb_view_org value = scope:te_pa_fb_view_o }
+	}
+}
+
+# Country scope (the player), te_pa_fb_launch_sgui (K fb, TYPE fund_org, ACTION covert_fund_org_action, CODE 18) or
+# te_pa_ub_launch_sgui (K ub, TYPE undermine_org, ACTION covert_undermine_org_action, CODE 19), scope:te_pa_row the
+# organization's row in var:te_pa_fb_view_cty: the Fund or Undermine button in the Organizations Abroad popup. With our
+# operation of the kind already running there, it turns to this organization (te_pa_fb_switch); otherwise the
+# operation starts as the diplomacy lens starts it (its pact, then covert_op_start, as te_debug_covert_plant_op does),
+# naming this one (te_pa_fb_pick reads scope:te_pa_fb_chosen).
+te_pa_fb_launch = {
+	clear_saved_scope = target_country
+	clear_saved_scope = te_pa_fb_chosen
+	var:te_pa_fb_view_cty ?= { save_scope_as = target_country }
+	scope:te_pa_row ?= { var:te_pa_r_firm ?= { save_scope_as = te_pa_fb_chosen } }
+	if = {
+		limit = {
+			exists = scope:target_country
+			exists = scope:te_pa_fb_chosen
+		}
+		if = {
+			limit = { has_diplomatic_pact = { who = scope:target_country type = $ACTION$ } }
+			custom_tooltip = te_pa_$K$_next_effect_tt
+			hidden_effect = {
+				every_in_list = {
+					variable = iw_ops
 					limit = {
-						te_pa_$K$_fundable = yes
-						NOT = { scope:te_pa_fb_cyc = { is_target_in_variable_list = { name = iw_fb_seen target = prev } } }
+						has_tag = iw_op_$TYPE$
+						var:iw_target ?= scope:target_country
 					}
-					order_by = te_pa_$K$_score
-					save_scope_as = te_pa_fb_chosen
+					te_pa_fb_switch = { K = $K$ }
 				}
 			}
+		}
+		else = {
+			custom_tooltip = covert_$TYPE$_extra_tt
+			covert_op_launch_summary = yes
 			if = {
-				limit = { NOT = { exists = scope:te_pa_fb_chosen } }
-				clear_variable_list = iw_fb_seen
+				limit = { covert_is_friend = { TARGET = scope:target_country } }
+				custom_tooltip = {
+					text = covert_friend_target_warning_tt
+				}
 			}
-			te_pa_fb_pick = { K = $K$ }
-			set_variable = { name = iw_duration value = 0 }
-			covert_op_refresh_phase = yes
+			custom_tooltip = te_pa_fb_launch_cost_tt
+			hidden_effect = {
+				create_diplomatic_pact = {
+					country = scope:target_country
+					type = $ACTION$
+				}
+				covert_op_start = { TYPE = $TYPE$ DEFENSE_MOD = country_covert_defense_ideological_add CODE = $CODE$ }
+				scope:target_country = { save_scope_as = te_pa_fb_host }
+				scope:iw_new_op ?= { te_pa_fb_pick = { K = $K$ } }
+			}
 		}
 	}
 }

@@ -79,11 +79,12 @@ class OperationTest(unittest.TestCase):
         self.assertIn("exists = scope:te_pa_fb_chosen", pick)
 
     def test_switching_starts_over(self):
-        nxt = body(FB_E, "te_pa_fb_next")
-        self.assertIn("set_variable = { name = iw_duration value = 0 }", nxt)
-        self.assertIn("covert_op_refresh_phase = yes", nxt)
-        self.assertIn("add_to_variable_list = { name = iw_fb_seen target = var:iw_fb_org }", nxt)
-        self.assertIn("clear_variable_list = iw_fb_seen", nxt)
+        switch = body(FB_E, "te_pa_fb_switch")
+        self.assertIn("set_variable = { name = iw_duration value = 0 }", switch)
+        self.assertIn("covert_op_refresh_phase = yes", switch)
+        self.assertIn("set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }", switch)
+        # the old organization's record lapses at once
+        self.assertIn("te_pa_drop = { VAR = te_pa_$K$_month }", switch)
 
     def test_fundable_excludes_own_and_others_backed(self):
         t = body(FB_T, "te_pa_fb_fundable")
@@ -248,8 +249,8 @@ class UndermineTest(unittest.TestCase):
 
     def test_switch_and_let_go_cover_both(self):
         sg = read("common/scripted_guis/covert_warfare_sguis.txt")
-        self.assertIn("te_pa_fb_next = { K = ub }", sg)
-        self.assertIn("te_pa_fb_next = { K = fb }", sg)
+        self.assertIn("te_pa_fb_launch = { K = ub TYPE = undermine_org ACTION = covert_undermine_org_action CODE = 19 }", sg)
+        self.assertIn("te_pa_fb_launch = { K = fb TYPE = fund_org ACTION = covert_fund_org_action CODE = 18 }", sg)
         self.assertIn("has_tag = iw_op_undermine_org", body(FB_E, "te_pa_fb_let_go"))
 
 
@@ -374,6 +375,73 @@ class MarkCostTest(unittest.TestCase):
         self.assertIn("te_pa_brief_roll_one = { K = fb CODE = 14 }",
                       read("common/scripted_effects/te_pa_brief_effects.txt"))
         self.assertNotIn("our", loc()["te_pa_brief_line_fb"].lower().split())
+
+
+ACT_GUI = "gui/te_pa_movement.gui"
+
+
+class AbroadPopupTest(unittest.TestCase):
+    """Organizations Abroad (Jake, 2026-12-13): Fund and Undermine from a foreign organization's own row, and a picker
+    on the operation's row in place of Another Organization."""
+
+    def test_buttons_hold_the_actions_gates(self):
+        # te_pa_fb_op_possible is the actions' possible after their first line, word for word but the type's names
+        possible = body(FB_T, "te_pa_fb_op_possible")
+        actions = read(ACTIONS)
+        for action, cap in (("covert_fund_org_action", "covert_op_capacity_fund_org_tt"),
+                            ("covert_undermine_org_action", "covert_op_capacity_undermine_org_tt")):
+            block = actions.split(f"\n{action} = {{", 1)[1].split("\n}\n", 1)[0]
+            gate = block.split("\tpossible = {", 1)[1].split("\n\t}\n", 1)[0]
+            rest = gate.split("iw_funding_not_zero_tt", 1)[1]
+            want = possible.replace("$ACTION$", action).replace("$CAP_TT$", cap).replace("$TARGET$",
+                                                                                         "scope:target_country")
+            # one tab less deep in the trigger than in the action's possible: compare the words
+            self.assertEqual(want.split("iw_funding_not_zero_tt", 1)[1].split(), rest.split(), action)
+        ready = body(FB_T, "te_pa_fb_launch_ready")
+        self.assertIn("te_pa_fb_op_possible = { ACTION = $ACTION$ CAP_TT = $CAP_TT$ TARGET = var:te_pa_fb_view_cty }",
+                      ready)
+        self.assertIn("can_afford_diplomatic_action = { target = var:te_pa_fb_view_cty type = $ACTION$ }", ready)
+
+    def test_launch_starts_as_the_lens_does(self):
+        launch = body(FB_E, "te_pa_fb_launch")
+        self.assertIn("type = $ACTION$", launch)
+        self.assertIn("covert_op_start = { TYPE = $TYPE$ DEFENSE_MOD = country_covert_defense_ideological_add "
+                      "CODE = $CODE$ }", launch)
+        self.assertIn("scope:iw_new_op ?= { te_pa_fb_pick = { K = $K$ } }", launch)
+        self.assertIn("save_scope_as = te_pa_fb_chosen", launch)
+        # an operation already running there turns to the organization
+        self.assertIn("te_pa_fb_switch = { K = $K$ }", launch)
+
+    def test_no_cycle_left(self):
+        for path in ("common/scripted_guis/covert_warfare_sguis.txt",
+                     "gui/journal_entry_widgets/covert_operations_widget.gui", FB_E, FB_T):
+            text = read(path)
+            self.assertNotIn("te_pa_fb_next", text, path)
+            self.assertNotIn("te_pa_ub_next_sgui", text, path)
+
+    def test_the_popup_and_its_ways_in(self):
+        gui = read(ACT_GUI)
+        self.assertEqual(gui.count("te_pa_fb_row_button = {}"), 2)
+        self.assertEqual(gui.count("using = te_player_acts_abroad"), 2)
+        self.assertIn("GetScriptedGui('te_pa_fb_launch_sgui')", gui)
+        self.assertIn("GetScriptedGui('te_pa_ub_launch_sgui')", gui)
+        self.assertIn("te_pa_fb_act_popup = {}", read("gui/te_popups.gui"))
+        widget = read("gui/journal_entry_widgets/covert_operations_widget.gui")
+        self.assertIn("GetScriptedGui('te_pa_fb_view_op_sgui')", widget)
+        self.assertIn("GetVariableSystem.Set( 'te_popup', 'pa_fb_act' )", widget)
+
+    def test_every_key_exists(self):
+        keys = set()
+        for path in (ROOT / "localization" / "english").glob("*.yml"):
+            keys |= set(re.findall(r"(?m)^ ([\w.]+):\d* ", path.read_text(encoding="utf-8-sig")))
+        texts = read(ACT_GUI) + read("gui/journal_entry_widgets/covert_operations_widget.gui") + read(FB_T) + read(FB_E)
+        named = set(re.findall(r'"(te_pa_(?:fb|ub)_(?:act|launch)\w*)"', texts))
+        named |= set(re.findall(r"text = (te_pa_(?:fb|ub)_\w+_tt)", texts))
+        named |= set(re.findall(r"custom_tooltip = (te_pa_(?:fb|ub)_\w+_tt)", texts))
+        named = {k.replace("$K$", k2) for k in named for k2 in ("fb", "ub")}
+        self.assertTrue(named)
+        for key in named:
+            self.assertIn(key, keys)
 
 
 if __name__ == "__main__":

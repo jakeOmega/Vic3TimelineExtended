@@ -190,18 +190,111 @@ te_pa_ub_has_fundable = {
 	any_political_movement = { te_pa_ub_fundable = yes }
 }
 
-# Country scope (the player), te_pa_fb_next_sgui or te_pa_ub_next_sgui, scope:te_pa_fb_op its Fund (K fb) or
-# Undermine (K ub) a Foreign Organization operation: another organization in its target may be funded or undermined.
-te_pa_fb_can_switch = {
+# Country scope (the operator), $TARGET$ the target country: what Fund ($ACTION$ covert_fund_org_action, $CAP_TT$
+# covert_op_capacity_fund_org_tt) or Undermine a Foreign Organization (covert_undermine_org_action,
+# covert_op_capacity_undermine_org_tt) needs beyond an organization to name: funding, a slot, room under the type's
+# cap, no such operation there already, a target that can be one, no truce, no crisis concession, no intelligence
+# sharing: the diplomatic actions' possible after its first line, word for word ($TARGET$ scope:target_country there;
+# test_pa_foreign_backing.py holds the two alike), for the Fund and Undermine buttons in Organizations Abroad
+# (te_pa_fb_launch_ready, $TARGET$ var:te_pa_fb_view_cty).
+te_pa_fb_op_possible = {
 	custom_tooltip = {
-		text = te_pa_$K$_tt_other
-		scope:te_pa_fb_op = {
-			var:iw_target ?= {
-				any_political_movement = {
-					te_pa_$K$_fundable = yes
-					NOT = { scope:te_pa_fb_op.var:iw_fb_org ?= this }
-				}
+		text = iw_funding_not_zero_tt
+		has_variable = iw_funding_level
+		var:iw_funding_level >= 1
+	}
+	custom_tooltip = {
+		text = $CAP_TT$
+		covert_ops_type_below_cap = { TYPE = $ACTION$ }
+	}
+	custom_tooltip = {
+		text = iw_has_available_slot_tt
+		covert_operations_available_slots >= 1
+	}
+	custom_tooltip = {
+		text = iw_no_duplicate_target_tt
+		NOT = { has_diplomatic_pact = { who = $TARGET$ type = $ACTION$ } }
+	}
+	custom_tooltip = {
+		text = iw_target_not_decentralized_tt
+		$TARGET$ = { covert_action_valid_target = yes }
+	}
+	custom_tooltip = {
+		text = iw_no_truce_tt
+		NOT = { has_truce_with = $TARGET$ }
+	}
+	# A covert-operations concession in a nuclear crisis (dispute 9,
+	# nd_crisis_concede_covert_ops).
+	custom_tooltip = {
+		text = nd_tt_covert_conceded
+		NOT = { var:nd_crisis_covert_bar ?= $TARGET$ }
+	}
+	# Allowed during war: no has_war guard
+	custom_tooltip = {
+		text = iw_no_intel_sharing_tt
+		NOT = {
+			any_scope_treaty = {
+				binds = $TARGET$
+				any_scope_article = { has_type = intelligence_sharing_pact }
 			}
+		}
+	}
+}
+
+# Country scope (the player), the Fund (K fb, TYPE fund_org) or Undermine (K ub, TYPE undermine_org) button on an
+# organization in the Organizations Abroad popup (te_pa_fb_launch_sgui, te_pa_ub_launch_sgui), scope:te_pa_row its
+# row in var:te_pa_fb_view_cty (the country the popup lists, te_pa_fb_view): the organization may be funded
+# (undermined) by us; where our operation of the kind already runs in that country, it names another organization
+# (the button turns it here); otherwise the operation may start (te_pa_fb_op_possible) and we can pay its influence.
+te_pa_fb_launch_ready = {
+	exists = var:te_pa_fb_view_cty
+	custom_tooltip = {
+		text = te_pa_$K$_launch_org_tt
+		scope:te_pa_row ?= {
+			var:te_pa_r_firm ?= {
+				te_pa_osa_is_org = yes
+				te_pa_$K$_fundable = yes
+				owner = root.var:te_pa_fb_view_cty
+			}
+		}
+	}
+	trigger_if = {
+		limit = { has_diplomatic_pact = { who = var:te_pa_fb_view_cty type = $ACTION$ } }
+		custom_tooltip = {
+			text = te_pa_$K$_launch_already_tt
+			NOT = { te_pa_fb_op_names_row = { TYPE = $TYPE$ } }
+		}
+	}
+	trigger_else = {
+		te_pa_fb_op_possible = { ACTION = $ACTION$ CAP_TT = $CAP_TT$ TARGET = var:te_pa_fb_view_cty }
+		custom_tooltip = {
+			text = te_pa_fb_launch_influence_tt
+			can_afford_diplomatic_action = { target = var:te_pa_fb_view_cty type = $ACTION$ }
+		}
+	}
+}
+
+# Country scope (the player), scope:te_pa_row a row in var:te_pa_fb_view_cty: our $TYPE$ operation (fund_org,
+# undermine_org) there already names the row's organization.
+te_pa_fb_op_names_row = {
+	has_variable_list = iw_ops
+	exists = scope:te_pa_row
+	any_in_list = {
+		variable = iw_ops
+		has_tag = iw_op_$TYPE$
+		var:iw_target ?= root.var:te_pa_fb_view_cty
+		var:iw_fb_org ?= scope:te_pa_row.var:te_pa_r_firm
+	}
+}
+
+# Country scope (the player), scope:te_pa_row a row in var:te_pa_fb_view_cty: the row's actor is an organization the
+# popup lists (it and its country not ours).
+te_pa_fb_row_listed = {
+	scope:te_pa_row ?= {
+		var:te_pa_r_firm ?= {
+			te_pa_osa_is_org = yes
+			te_pa_osa_live = yes
+			NOT = { owner = root }
 		}
 	}
 }

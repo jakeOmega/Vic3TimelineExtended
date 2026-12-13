@@ -2800,8 +2800,8 @@
   "ru": "[concept_operation_slots]: используется #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_slots_used_display')|0]#! из #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_slots_display')|0]#!"
  },
  "je_iw_slots_detail_tooltip": {
-  "en": "#bold [concept_operation_slots]#!\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_slots_used_display')|0]#! in use by #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_active_display')|0]#! operations, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_available_slots_display')|0]#! free. An operation fills one slot for each level of its priority. A Domestic Investigation of one of our own actors fills one for each level above 1. At most #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]#! of any one type.\\n\\n#bold Where the slots come from#!\\n[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_covert_operation_slot_add')]\\n\\n#italic An unused slot is not wasted: each one is redirected to counterintelligence.#!\\n#italic Up to one operation of each type, plus one each from Mainframe Computers and Cyber Warfare, plus one for a #bold Veteran#! agency (Tradecraft #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_tradecraft_tier_4_floor')|0]#!).#!",
-  "ru": "#bold [concept_operation_slots]#!\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_slots_used_display')|0]#! занято #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_active_display')|0]#! операциями, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_available_slots_display')|0]#! свободно. Операция занимает один слот за каждый уровень приоритета. «Внутреннее расследование» одного из наших акторов занимает по одному слоту за каждый уровень выше 1. Не более #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]#! операций одного вида.\\n\\n#bold Откуда берутся слоты#!\\n[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_covert_operation_slot_add')]\\n\\n#italic Неиспользованный слот не пропадает: каждый перенаправляется на контрразведку.#!\\n#italic До одной операции каждого вида, плюс по одной от «Мейнфреймов» и «Кибервойны», плюс одна за агентство уровня #bold Ветеран#! («Шпионское ремесло» #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_tradecraft_tier_4_floor')|0]#!).#!"
+  "en": "#bold [concept_operation_slots]#!\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_slots_used_display')|0]#! in use by #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_active_display')|0]#! operations, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_available_slots_display')|0]#! free. An operation fills one slot for each level of its priority. So does a Domestic Investigation of one of our own actors. At most #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]#! of any one type.\\n\\n#bold Where the slots come from#!\\n[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_covert_operation_slot_add')]\\n\\n#italic An unused slot is not wasted: each one is redirected to counterintelligence.#!\\n#italic Up to one operation of each type, plus one each from Mainframe Computers and Cyber Warfare, plus one for a #bold Veteran#! agency (Tradecraft #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_tradecraft_tier_4_floor')|0]#!).#!",
+  "ru": "#bold [concept_operation_slots]#!\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_slots_used_display')|0]#! занято #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_active_display')|0]#! операциями, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_available_slots_display')|0]#! свободно. Операция занимает один слот за каждый уровень приоритета. «Внутреннее расследование» одного из наших акторов — тоже. Не более #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_max_per_type_display')|0]#! операций одного вида.\\n\\n#bold Откуда берутся слоты#!\\n[JournalEntry.GetCountry.GetModifier.GetValueWithBreakdownFor('country_covert_operation_slot_add')]\\n\\n#italic Неиспользованный слот не пропадает: каждый перенаправляется на контрразведку.#!\\n#italic До одной операции каждого вида, плюс по одной от «Мейнфреймов» и «Кибервойны», плюс одна за агентство уровня #bold Ветеран#! («Шпионское ремесло» #v [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_tradecraft_tier_4_floor')|0]#!).#!"
  },
  "je_iw_stand_down_button": {
   "en": "Stand down",
@@ -2867,25 +2867,37 @@
   "en": "Every tier reached.",
   "ru": "Все уровни достигнуты."
  },
- "je_iw_te_pa_di_down_tt": {
-  "en": "#bold Lower the investigation's priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "ru": "#bold Понизить приоритет расследования#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
- },
- "je_iw_te_pa_di_line": {
-  "en": "Domestic Investigation of [GetPlayer.GetCustom('te_pa_di_name')], priority #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: chance of exposure #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!",
-  "ru": "Внутреннее расследование: [GetPlayer.GetCustom('te_pa_di_name')], приоритет #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!, шанс разоблачения #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!"
+ "je_iw_te_pa_di_head": {
+  "en": "Domestic Investigations: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! running, filling #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! operation slots",
+  "ru": "Внутренние расследования: ведётся #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#!, занято слотов операций: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#!"
  },
  "je_iw_te_pa_di_line_tt": {
-  "en": "#bold Domestic Investigation#!\\nNot an operation abroad: our service watches one of our own actors, set from its page in the Private Actors window. Priority 1 is free. Each level above it fills one operation slot, so it competes with our operations abroad. Its page's line breaks down what it adds.",
-  "ru": "#bold Внутреннее расследование#!\\nЭто не операция за рубежом: наша служба следит за одним из наших акторов, что задаётся на его странице в окне «Частные акторы». Приоритет 1 бесплатен. Каждый уровень выше него занимает один слот операций, поэтому расследование конкурирует с нашими операциями за рубежом. Строка на его странице показывает, что оно добавляет."
+  "en": "#bold Domestic Investigations#!\\nNot operations abroad: our service watches our own firms, organizations and criminal networks, chosen here or from each actor's page in the Private Actors window. Like an operation, each one fills an operation slot for each level of its priority, so it competes with our operations abroad. Each line's figure breaks down on hover.",
+  "ru": "#bold Внутренние расследования#!\\nЭто не операции за рубежом: наша служба следит за нашими собственными фирмами, организациями и преступными сетями, выбранными здесь или на странице каждого актора в окне «Частные акторы». Как и операция, каждое занимает один слот операций за каждый уровень своего приоритета, поэтому конкурирует с нашими операциями за рубежом. Значение каждой строки расписано во всплывающей подсказке."
  },
- "je_iw_te_pa_di_stop_tt": {
-  "en": "#bold Call Off the Investigation#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "ru": "#bold Прекратить расследование#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+ "je_iw_te_pa_di_none": {
+  "en": "None running. Add one below, or from an actor's page in the Private Actors window.",
+  "ru": "Ни одного не ведётся. Начните его ниже или на странице актора в окне «Частные акторы»."
  },
- "je_iw_te_pa_di_up_tt": {
-  "en": "#bold Raise the investigation's priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "ru": "#bold Повысить приоритет расследования#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+ "je_iw_te_pa_di_pick_close": {
+  "en": "Close the List",
+  "ru": "Закрыть список"
+ },
+ "je_iw_te_pa_di_pick_head": {
+  "en": "Our actors that no investigation watches yet:",
+  "ru": "Наши акторы, за которыми ещё не следит ни одно расследование:"
+ },
+ "je_iw_te_pa_di_pick_open": {
+  "en": "Add an Investigation",
+  "ru": "Начать расследование"
+ },
+ "je_iw_te_pa_di_pick_tt": {
+  "en": "#bold Add an Investigation#!\\nLists every firm, organization and criminal network of ours that no investigation watches yet, each with Investigate.",
+  "ru": "#bold Начать расследование#!\\nПоказывает каждую нашу фирму, организацию и преступную сеть, за которой ещё не следит ни одно расследование, каждую с кнопкой «Расследовать»."
+ },
+ "je_iw_te_pa_di_row_power": {
+  "en": "Exposure #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!",
+  "ru": "Раскрытие #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!"
  },
  "je_iw_tradecraft_line_next": {
   "en": "· next [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_disp_tc_next_floor')|0]",

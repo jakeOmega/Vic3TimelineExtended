@@ -6564,13 +6564,14 @@ Numbered from 1212 to leave 1209 to 1211 to the colonial hooks' step 3a (PR 2550
 1232. **Exposure.** On an organization under investigation, the Chance of Exposure hover's total rises by the page's
       figure (within the cap); on a criminal network, the Exposure hover shows an "Our Domestic Investigation" line
       after its next yearly turn.
-1233. **Slots.** With the Covert Warfare entry running and a free slot, Raise Priority: the Covert tab's Operation Slots
-      count rises by one and the investigation's row there shows priority 2. Without a free slot the button is grayed
-      and says why; the step to 3 needs an Established agency. Lower Priority frees the slot at once.
-1234. **No agency.** Before the Covert Warfare entry opens, Investigate works at priority 1 and Raise Priority is grayed
-      ("Our Covert Warfare journal entry is running").
+1233. **Slots.** With the Covert Warfare entry running, Investigate fills one Operation Slot; Raise Priority fills one
+      more and the investigation's row there shows priority 2. Without a free slot either button is grayed and says
+      why; the step to 3 needs an Established agency. Lower Priority frees the slot at once. (2026-12-13: priority 1
+      is no longer free.)
+1234. **No agency.** Before the Covert Warfare entry opens, Investigate is grayed ("Our Covert Warfare journal entry is
+      running"). If the entry ends with investigations running, the next month calls them all off.
 1235. **AI.** In an observer run, an AI country with an Armed or Underground organization, or an Organized criminal
-      network, shows an investigation on it (`te_pa_di_target` on the country) within a quarter.
+      network, shows an investigation on it (the country's `te_pa_di_p1` list) within a quarter.
 
 ### The cross-system plan, nukes step 1: the Anti-War organization and arms firms (items 1236 to 1240; 2026-12-12)
 
@@ -6641,9 +6642,9 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Foreign Organization" on a country that holds an organization launches; the Covert tab's row reads "Funding:
       the organization of the <movement>" (the best-aligned one: a movement your political model raises abroad
       first). A country with no organization greys the action with its reason.
-1255. **Another Organization.** On the row, Another Organization names the next organization there and the operation
-      is Preparatory again; pressed until each has had its turn, it comes back to the first. Greyed with one
-      organization there.
+1255. **Choose Organization.** On the row, Choose Organization opens Organizations Abroad on the target; Fund on
+      another organization there names it and the operation is Preparatory again (replaced Another Organization's
+      cycle, 2026-12-13).
 1256. **The money.** Once Establishing, the funded organization's Funds take money from abroad at its next quarter
       (about 0.025% of its country's GDP a year at priority 1), its militancy hover shows "Money from abroad" (+3 at
       priority 1 establishing, at most +12), and its page (played as the host) reads "Unexplained income".
@@ -6661,7 +6662,7 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       launches; the row reads "Undermining: the organization of the <movement>" (one your political model stands
       against, or an independence organization in your own subject, first). An organization you fund is never named,
       and Fund a Foreign Organization never names one you undermine.
-1261. **Another Organization.** As for funding: the next organization, Preparatory again, round to the first.
+1261. **Choose Organization.** As for funding: Undermine on another organization there, Preparatory again.
 1262. **The drain and the pressure.** Once Establishing, the organization's Funds fall at its next quarter (about
       0.025% of its country's GDP a year at priority 1, never below 0), its open body (or its network, once
       Underground) shows 5 more rivals' pressure a quarter at priority 1, and as the host its page reads "Unexplained
@@ -6877,3 +6878,32 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       N the firm count; it opens the rest and reads Show Fewer. With five or fewer there is no button.
 1336. **Organizations.** The same with six or more organizations, the button reading **Show All (N)**.
 1337. **Fold.** Folding a section hides its Show All too; unfolding brings back the state it had.
+
+### Several Domestic Investigations at once (items 1338 to 1342; 2026-12-13)
+
+1338. **Two at once.** Investigate a firm, then an organization: both pages read "Under our Domestic Investigation at
+      priority 1", each fills one Operation Slot, and each figure is what it would be alone (the spread's divisor is
+      1 for now). Investigate's hover gives no spread warning.
+1339. **The Covert tab.** The Operations section lists both under "Domestic Investigations: 2 running", each with its
+      figure (the page's hover on it), its priority steps and Call Off. Raise one to 2: Operation Slots fills one more, the
+      heading's slot count reads 3.
+1340. **The picker.** Add an Investigation lists every firm, organization and criminal network of yours not under
+      investigation (no bare movement, no regional bloc); Investigate on one adds it, and it leaves the list.
+1341. **Call Off.** Calling one off from either place frees its slots within the click; the other's figure is unchanged.
+1342. **Old save.** Load a save made before this build with an investigation running: after the first month it shows
+      in the Covert tab at its old priority.
+
+### Organizations Abroad: Fund and Undermine from a foreign organization (items 1343 to 1347; 2026-12-13)
+
+1343. **The way in.** With Covert Warfare and Private Actors on, open a rival's National Info, its Private Actors tab:
+      each organization's row (compact and expanded) shows the covert icon where our own rows have the arrow; a bare
+      movement's row shows none. The click opens Organizations Abroad on that country, the organization's line marked.
+1344. **Fund.** Press Fund on one: its hover lists the operation's requirements and its upkeep, as the diplomacy
+      lens's Fund a Foreign Organization does. A Fund a Foreign Organization operation appears in the Covert tab
+      naming that organization, Preparatory, and the line reads "We fund it". Influence falls by the pact's cost.
+1345. **Switch.** Press Fund on another organization there: the operation names it and is Preparatory again; the
+      first's line loses "We fund it". Fund on the one already funded is greyed and says why.
+1346. **Undermine.** Undermine on an organization we fund is greyed; on another, it starts Undermine a Foreign
+      Organization there, and the line reads "We undermine it".
+1347. **From the Covert tab.** Choose Organization on either operation's row opens the same list for its target.
+

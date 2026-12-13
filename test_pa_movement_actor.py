@@ -671,10 +671,11 @@ class RowsTest(unittest.TestCase):
                 named.add(m.group(1))
         # and the grant picker's popup (te_pa_pv_popup), which reads the shown actor's row as the window's body does,
         # and What Our Actors Want (te_pa_wants_panel), which lists the organizations pressing an aim under the firms
-        # (the polish brief of 2026-12-12)
+        # (the polish brief of 2026-12-12), and Organizations Abroad (te_pa_fb_act_popup), which lists another
+        # country's organizations with Fund and Undermine (2026-12-13)
         self.assertEqual(
             {n for n in named if not n.startswith("te_pa_ma_")},
-            {"te_pa_actor_popup_body", "te_pa_pv_popup", "te_pa_wants_panel"},
+            {"te_pa_actor_popup_body", "te_pa_pv_popup", "te_pa_wants_panel", "te_pa_fb_act_popup"},
         )
 
 

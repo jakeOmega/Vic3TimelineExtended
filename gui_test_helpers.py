@@ -1088,7 +1088,11 @@ def type_closure(names, types):
 
 
 GUARD = "te_own_country_only"
-_GUARD_USING = re.compile(rf"\busing\s*=\s*{GUARD}\b")
+# The player's own move on another country (gui/te_system_tab_widgets.gui; owner, 2026-12-13): shown only on another
+# country's panel, acting as the player. Read as a guard like GUARD: what it holds is not the shown country's.
+ABROAD_GUARD = "te_player_acts_abroad"
+GUARDS = (GUARD, ABROAD_GUARD)
+_GUARD_USING = re.compile(rf"\busing\s*=\s*(?:{GUARD}|{ABROAD_GUARD})\b")
 
 
 def enclosing_block(body, pos):
@@ -1251,12 +1255,12 @@ def _view_walk(names, types, dead, templates, filled=None):
             todo.append((base, bool(_OWN_VISIBLE.search(own))))
     used, stack = set(), []
     for name in seen:
-        stack += [u for u in _USING.findall(unguarded(types[name].body, skip[name])) if u != GUARD]
+        stack += [u for u in _USING.findall(unguarded(types[name].body, skip[name])) if u not in GUARDS]
     while stack:
         t = stack.pop()
         if t in templates and t not in used:
             used.add(t)
-            stack += [u for u in _USING.findall(templates[t].body) if u != GUARD]
+            stack += [u for u in _USING.findall(templates[t].body) if u not in GUARDS]
     return View(set(seen), skip, used, dict(filled or {})), sites
 
 
@@ -1750,7 +1754,7 @@ def _landing(text):
     itself is no other `visible`."""
     flat = _lands(text)
     why = [reason for found, reason in ((_OWN_VISIBLE.search(flat), "sets a visible"),
-                                        (any(t != GUARD for t in _USING.findall(flat)),
+                                        (any(t not in GUARDS for t in _USING.findall(flat)),
                                          "uses a template, which may set a visible"),
                                         (_OVERRIDE.search(flat), "holds a blockoverride, which may set a visible"))
            if found]
