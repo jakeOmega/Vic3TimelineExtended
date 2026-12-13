@@ -6756,3 +6756,13 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1292. **Abroad, idle.** With no concession either way, the section is its heading ("0 here, 0 abroad") and one line;
       the first concession brings the two lists back after the quarter's refresh.
 1293. **National Info.** Another country's quiet sections read the same, with their hovers.
+
+### The polish brief, PR 1: sorted, foldable rosters (items 1294 to 1296; 2026-12-12)
+
+1294. **Order.** After a monthly pulse the Firms list runs from the highest Market Power down (two at the same Market
+      Power, the richer first), Movements from the highest support down, and Other Actors from the bloc with the
+      largest share of the weight down; a firm founded mid-month sits last until the next pulse.
+1295. **Folding.** The arrow at each of the three headings folds its list to the heading and opens it again, in both
+      views; Show All stays hidden while its list is folded, and the other lists are left as they were.
+1296. **Expanded.** With Expanded on and Firms folded, Movements and Other Actors follow straight under the Firms
+      heading.

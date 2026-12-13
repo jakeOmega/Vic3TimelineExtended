@@ -2476,10 +2476,11 @@ class RosterViewTest(unittest.TestCase):
         expanded = [b for b in lists if "te_pa_firm_row_expanded = {" in b]
         self.assertEqual(len(compact), 1)
         self.assertEqual(len(expanded), 1)
-        self.assertIn(f"visible = \"[Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) )]\"",
-                      _head(compact[0]))
+        self.assertIn(f"visible = \"[And( Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) ), "
+                      f"Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", _head(compact[0]))
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", _head(compact[0]))
-        self.assertIn(f"visible = \"[GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' )]\"", _head(expanded[0]))
+        self.assertIn(f"visible = \"[And( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ), "
+                      f"Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", _head(expanded[0]))
         self.assertNotIn("te_pa_firm_row = {", expanded[0])
         self.assertNotIn("te_pa_firm_row_expanded", compact[0])
         for name in ("te_pa_firm_row",) + EXPANDED:

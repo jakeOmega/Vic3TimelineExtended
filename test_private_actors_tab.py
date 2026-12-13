@@ -499,7 +499,11 @@ class StructureTest(unittest.TestCase):
                                                                   # P2 of the play-test notes of 2026-12-03: What Our
                                                                   # Firms Want's client-side flag and its stored count
                                                                   # (a country variable)
-                                                                  "te_pa_fw_open", "te_pa_fw_firms"}
+                                                                  "te_pa_fw_open", "te_pa_fw_firms",
+                                                                  # the polish brief of 2026-12-12: each roster's
+                                                                  # fold (client-side flags)
+                                                                  "te_pa_roster_closed", "te_pa_ma_roster_closed",
+                                                                  "te_pa_ca_roster_closed"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}

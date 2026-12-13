@@ -184,6 +184,12 @@ te_pa_ov_row_mil_order = {
 	value = -1
 	if = { limit = { has_variable = te_pa_r_stage has_variable = te_pa_r_mil } value = var:te_pa_r_mil }
 }
+# Container scope, a movement actor's row: the roster's order (te_pa_ov_rows_sort; the owner's brief of 2026-12-12:
+# "Organizations: Movement clout / support"), highest first: its support at its last turn (te_pa_r_ma_sup, 0 to 1).
+te_pa_ov_row_ma_order = {
+	value = 0
+	if = { limit = { has_variable = te_pa_r_ma_sup } value = var:te_pa_r_ma_sup }
+}
 # Country scope: the furthest stage an organization of its has reached (1 Moderate to 4 Armed), 0 with none.
 te_pa_ov_org_stage = {
 	value = 0
