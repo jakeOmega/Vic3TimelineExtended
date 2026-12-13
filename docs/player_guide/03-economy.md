@@ -759,10 +759,10 @@ organizations and gives the furthest stage any has reached and the highest
 militancy among them. Below it, a line counts your regional blocs and gives the
 highest Regional Leverage among them, and another counts any criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
-actions](#petitions-and-the-states-actions)). Under it come What Our Actors Want,
-while an actor wants something, the Year in Brief, and Standing Orders, which holds
-the two policies that act on your firms each month without a click (also under
-that heading). Then Firms lists one line per
+actions](#petitions-and-the-states-actions)). Under it come the Year in Brief,
+Standing Orders, which holds the two policies that act on your firms each month
+without a click (also under that heading), and last What Our Actors Want, while
+an actor wants something. Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
 your posture toward it over its Favor, its Market Power, its goal (hover for the
 reason behind it) over an icon for each holding you know of, a mark while it has
@@ -1366,13 +1366,13 @@ actors for and against it. An AI government also weighs its actors' sides
 when it chooses climate policy (see
 [How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 
-The **What Our Actors Want** section of the Private Actors tab, under the
-overview and shown only while an actor wants something, lists each firm that wants one of these now: the law it is for, the
+The **What Our Actors Want** section of the Private Actors tab, last in its
+first column and shown only while an actor wants something, lists each firm that wants one of these now: the law it is for, the
 legal basis it asks, the investment rights its concession lacks, the good it
 exports and the technology it seeks. Each line's tooltip names the action and
-what it pays, and a firm's Favors card shows the same lines. A firm's Ask button
-there opens the state of its works, where the state card's Ask a Firm section
-asks it for a holding. Under the firms, the section lists each organization
+what it pays, and a firm's Favors card shows the same lines. Each actor shows
+its small icon beside its name, so firms, organizations and blocs tell apart.
+Under the firms, the section lists each organization
 pressing an aim other than defending its own, and each regional bloc pressing
 an aim, with the aim and an arrow to its page, where its requests and the
 state's actions answer it.

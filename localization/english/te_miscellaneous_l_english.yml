@@ -12820,8 +12820,6 @@
  te_pa_fv_t_law_more_tt:0 "The whole price #v [SCOPE.ScriptValue('te_pa_fv_act_law_more')|%0]#! more under our laws"
  te_pa_fw_ask:0 "Legal Basis: [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName]"
  te_pa_fw_ask_tt:0 "#b Legal Basis#!\nThe firm wants to invest in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName], a state of [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName]. No legal basis allows the firm to invest there yet. If we obtain investment rights in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName], the firm's [concept_te_pa_favor] rises by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Any other legal basis there also counts."
- te_pa_fw_ask_works:0 "Ask"
- te_pa_fw_ask_works_tt:0 "#b Ask the Firm for a Holding#!\nOpen the state of the firm's works. On any of our states, the state card's Ask a Firm section asks our firms to found a company town, a foundation or a laboratory there. The price is lowest where the firm employs the most."
  te_pa_fw_card_head:0 "#b What It Wants#!"
  te_pa_fw_card_head_tt:0 "#b What It Wants#!\nThe firm wants each of these now. Each one we meet raises the firm's [concept_te_pa_favor]. Hover a line for the action that meets it."
  te_pa_fw_count:0 "#v [Country.MakeScope.ScriptValue('te_pa_ov_aw_n')|0]#!"
