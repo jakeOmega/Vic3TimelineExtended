@@ -627,6 +627,14 @@
   "en": "$dixie$ pops are already part of another merge, which has to finish with them first.",
   "ru": "Население культуры $dixie$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
  },
+ "je_te_cm_american_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_american$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_american$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_american_status_carry_open": {
+  "en": "The merge is complete, and $cm_american$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_american$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
  "je_te_cm_american_status_complete": {
   "en": "The merge is complete: $cm_american$ is the national culture across the sphere. Cultures that qualify later can still join.",
   "ru": "Слияние завершено: культура $cm_american$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
@@ -3082,6 +3090,14 @@
  "te_cmg_american_opt_afro_american_joined_new": {
   "en": "#b $afro_american$#! pops have joined and convert to $cm_american$ each year. The next yearly census measures $cm_american$'s share of their homeland.",
   "ru": "Население культуры #b $afro_american$#! присоединилось и ежегодно переходит в культуру $cm_american$. Следующая ежегодная перепись измерит долю культуры $cm_american$ на его исторической родине."
+ },
+ "te_cmg_american_opt_afro_american_joined_other": {
+  "en": "#b $afro_american$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_american$ holds [GetGlobalVariable('te_cm_dom_american_afro_american').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $afro_american$ pop switches.",
+  "ru": "Население культуры #b $afro_american$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_american$ составляет [GetGlobalVariable('te_cm_dom_american_afro_american').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $afro_american$ переключается."
+ },
+ "te_cmg_american_opt_afro_american_joined_other_new": {
+  "en": "#b $afro_american$#! pops have joined under another country, whose sphere converts them to $cm_american$ each year.",
+  "ru": "Население культуры #b $afro_american$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_american$."
  },
  "te_cmg_american_opt_afro_american_joined_sol": {
   "en": "#b $afro_american$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",

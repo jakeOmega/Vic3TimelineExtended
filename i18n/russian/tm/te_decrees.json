@@ -127,6 +127,10 @@
   "en": "Regional Commissioner",
   "ru": "Региональный уполномоченный"
  },
+ "decree_te_rb_commissioner_desc": {
+  "en": "A directive on the regional bloc this state seats, issued from the bloc's page in the Private Actors window. $te_rb_dir_com_effects$",
+  "ru": "Директива для регионального блока, чьё представительство заседает в этой области; издаётся со страницы блока в окне «Частные акторы». $te_rb_dir_com_effects$"
+ },
  "decree_te_rb_development": {
   "en": "Development Priority",
   "ru": "Приоритет развития"

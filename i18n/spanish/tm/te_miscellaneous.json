@@ -548,20 +548,20 @@
   "es": "Lanza una campaña de eficiencia en todas las oficinas, que sustituye o aparta a los planificadores de bajo rendimiento. Disipa una [concept_bubble_pressure|l] considerable a costa de la aprobación de la élite intelectual y los industrialistas."
  },
  "CE_ASSIMILATION_DOWN_TT": {
-  "en": "Lower $je_colonial_empire_row_assimilation$ one level: #R [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|2]#! less [concept_colonial_stability] a month, and a third less of its costs.",
-  "es": "Reduce $je_colonial_empire_row_assimilation$ un nivel: #R [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|2]#! menos de [concept_colonial_stability|l] al mes, y un tercio menos de sus costes."
+  "en": "Lower $je_colonial_empire_row_assimilation$ one level: #R [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|2]#! less [concept_colonial_stability] a month. The program's costs fall by 33% of their full amount.",
+  "es": "Reduce $je_colonial_empire_row_assimilation$ un nivel: #R [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|2]#! menos de [concept_colonial_stability|l] al mes. Los costes del programa bajan un 33% de su importe total."
  },
  "CE_ASSIMILATION_UP_TT": {
-  "en": "Raise $je_colonial_empire_row_assimilation$ one level: #v [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|=+2]#! [concept_colonial_stability] a month, for a third more of the program's [concept_bureaucracy] and [concept_authority] costs and of its disruption in the colonies.",
-  "es": "Aumenta $je_colonial_empire_row_assimilation$ un nivel: #v [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|=+2]#! de [concept_colonial_stability|l] al mes, a cambio de un tercio más de los costes de [concept_bureaucracy|l] y [concept_authority|l] del programa y de su perturbación en las colonias."
+  "en": "Raise $je_colonial_empire_row_assimilation$ one level: #v [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|=+2]#! [concept_colonial_stability] a month. The program's [concept_bureaucracy] and [concept_authority] costs, and its disruption in the colonies, rise by 33% of their full amount.",
+  "es": "Aumenta $je_colonial_empire_row_assimilation$ un nivel: #v [GetPlayer.MakeScope.ScriptValue('colonial_assim_step_term')|=+2]#! de [concept_colonial_stability|l] al mes. Los costes de [concept_bureaucracy|l] y [concept_authority|l] del programa, y su perturbación en las colonias, suben un 33% de su importe total."
  },
  "CE_CONSOLIDATION_ORDER_DESC": {
-  "en": "Mandate the merger of redundant parallel production units into consolidated complexes. Reduces [concept_bubble_pressure] but requires investment from the pool; best used during stable periods.",
-  "es": "Ordena la fusión de unidades de producción paralelas redundantes en complejos consolidados. Reduce la [concept_bubble_pressure|l], pero requiere inversión del fondo; se aprovecha mejor en periodos estables."
+  "en": "Mandate the merger of redundant parallel production units into consolidated complexes. The order reduces [concept_bubble_pressure] but requires investment from the pool. It works best during stable periods.",
+  "es": "Ordena la fusión de unidades de producción paralelas redundantes en complejos consolidados. La orden reduce la [concept_bubble_pressure|l], pero requiere inversión del fondo. Funciona mejor en periodos estables."
  },
  "CE_COORDINATION_PROTOCOL_DESC": {
-  "en": "Establish a permanent multi-ministry joint committee to proactively resolve allocation conflicts. Cheap and steady; best deployed before crisis develops.",
-  "es": "Crea un comité conjunto permanente de varios ministerios para resolver de forma proactiva los conflictos de asignación. Barato y constante; conviene desplegarlo antes de que estalle una crisis."
+  "en": "Establish a permanent multi-ministry joint committee to proactively resolve allocation conflicts. The protocol is cheap and steady, and works best when deployed before a crisis develops.",
+  "es": "Establece un comité conjunto permanente de varios ministerios para resolver de forma proactiva los conflictos de asignación. El protocolo es barato y constante, y funciona mejor si se aplica antes de que se desarrolle una crisis."
  },
  "CE_CULTURAL_ASSIMILATION_BODY": {
   "en": "Direct the [concept_bureaucracy] to extend metropolitan language, schooling and civic identity into colonial territories.",
@@ -632,8 +632,8 @@
   "es": "Revoca la orden de reducción de objetivos y restablece los compromisos de producción anteriores."
  },
  "CE_DISTRIBUTION_UPGRADE_DESC": {
-  "en": "Invest in rail, depot, and logistics capacity to permanently improve input [concept_throughput] across the planned network. Strong long-term benefit; expensive and slow: avoid during crisis.",
-  "es": "Invierte en ferrocarril, depósitos y capacidad logística para mejorar de forma permanente el [concept_throughput|l] de insumos en toda la red planificada. Gran beneficio a largo plazo; caro y lento: conviene evitarlo durante una crisis."
+  "en": "Invest in rail, depot, and logistics capacity to permanently improve input [concept_throughput] across the planned network. The benefit is strong and long-term. The upgrade is expensive and slow, so avoid it during a crisis.",
+  "es": "Invierte en capacidad ferroviaria, de depósitos y de logística para mejorar de forma permanente el [concept_throughput|l] de insumos en toda la red planificada. El beneficio es fuerte y duradero. La mejora es cara y lenta, así que evítala durante una crisis."
  },
  "CE_DOMINION_SUBJECT_TT": {
   "en": "Opens a decision on raising this colony to a dominion: its [concept_liberty_desire] falls, it stops counting as a colonial subject, and it may start diplomatic plays of its own. Nothing changes until we choose, and we may reconsider.",
@@ -652,8 +652,8 @@
   "es": "Reduce $je_colonial_empire_row_garrison$ un nivel: #R [GetPlayer.MakeScope.ScriptValue('colonial_garrison_step_term')|2]#! menos de [concept_colonial_stability|l] al mes, y #G [GetPlayer.MakeScope.ScriptValue('colonial_garrison_authority_per_level')|0]#! de [concept_authority|l] liberada."
  },
  "CE_GARRISON_UP_TT": {
-  "en": "Raise $je_colonial_empire_row_garrison$ one level: #v [GetPlayer.MakeScope.ScriptValue('colonial_garrison_step_term')|=+2]#! [concept_colonial_stability] a month, for #R [GetPlayer.MakeScope.ScriptValue('colonial_garrison_authority_per_level')|0]#! more [concept_authority] upkeep and a third more of the garrison's other costs.",
-  "es": "Aumenta $je_colonial_empire_row_garrison$ un nivel: #v [GetPlayer.MakeScope.ScriptValue('colonial_garrison_step_term')|=+2]#! de [concept_colonial_stability|l] al mes, a cambio de #R [GetPlayer.MakeScope.ScriptValue('colonial_garrison_authority_per_level')|0]#! más de mantenimiento de [concept_authority|l] y un tercio más del resto de los costes de la guarnición."
+  "en": "Raise $je_colonial_empire_row_garrison$ one level: #v [GetPlayer.MakeScope.ScriptValue('colonial_garrison_step_term')|=+2]#! [concept_colonial_stability] a month. The garrison's [concept_authority] upkeep rises by #R [GetPlayer.MakeScope.ScriptValue('colonial_garrison_authority_per_level')|0]#!, and its other costs rise by 33% of their full amount.",
+  "es": "Aumenta $je_colonial_empire_row_garrison$ un nivel: #v [GetPlayer.MakeScope.ScriptValue('colonial_garrison_step_term')|=+2]#! de [concept_colonial_stability|l] al mes. El mantenimiento de [concept_authority|l] de la guarnición sube #R [GetPlayer.MakeScope.ScriptValue('colonial_garrison_authority_per_level')|0]#!, y sus demás costes suben un 33% de su importe total."
  },
  "CE_INVEST_DOWN_TT": {
   "en": "Lower $je_colonial_empire_row_invest$ one level: #R [GetPlayer.MakeScope.ScriptValue('colonial_invest_step_term')|2]#! less [concept_colonial_stability] a month, and @money!#G [GetPlayer.MakeScope.ScriptValue('colonial_invest_level_cost')|D]#! a week less in upkeep.",
@@ -680,8 +680,8 @@
   "es": "Devuelve fondos del [concept_investment_pool|l] nacional al tesoro estatal. Retira hasta #bold 0,2%#! del [Concept('concept_gdp', 'PIB')] (o todos los fondos restantes si es menos)."
  },
  "CE_INVEST_UP_TT": {
-  "en": "Raise $je_colonial_empire_row_invest$ one level: #v [GetPlayer.MakeScope.ScriptValue('colonial_invest_step_term')|=+2]#! [concept_colonial_stability] a month, for @money!#R [GetPlayer.MakeScope.ScriptValue('colonial_invest_level_cost')|D]#! a week more in upkeep and a third more of the program's other effects.",
-  "es": "Aumenta $je_colonial_empire_row_invest$ un nivel: #v [GetPlayer.MakeScope.ScriptValue('colonial_invest_step_term')|=+2]#! de [concept_colonial_stability|l] al mes, a cambio de @money!#R [GetPlayer.MakeScope.ScriptValue('colonial_invest_level_cost')|D]#! más a la semana en mantenimiento y un tercio más del resto de los efectos del programa."
+  "en": "Raise $je_colonial_empire_row_invest$ one level: #v [GetPlayer.MakeScope.ScriptValue('colonial_invest_step_term')|=+2]#! [concept_colonial_stability] a month. Upkeep rises by @money!#R [GetPlayer.MakeScope.ScriptValue('colonial_invest_level_cost')|D]#! a week, and the program's other effects rise by 33% of their full amount.",
+  "es": "Aumenta $je_colonial_empire_row_invest$ un nivel: #v [GetPlayer.MakeScope.ScriptValue('colonial_invest_step_term')|=+2]#! de [concept_colonial_stability|l] al mes. El mantenimiento sube @money!#R [GetPlayer.MakeScope.ScriptValue('colonial_invest_level_cost')|D]#! a la semana, y los demás efectos del programa suben un 33% de su importe total."
  },
  "CE_MILITARY_GARRISON_BODY": {
   "en": "Station military forces in colonial territories to maintain order. While it runs, [concept_infamy] decays more slowly, so the infamy taken on starting it, and every incident and war, lingers longer.",
@@ -740,8 +740,8 @@
   "es": "Convocar una Conferencia de la Mesa Redonda"
  },
  "CE_ROUND_TABLE_CONFERENCE_DESC": {
-  "en": "Negotiate a structured transition for one well-accepted colonial territory: you choose among up to three candidates and can still withdraw. The new country starts on better terms with us than one granted independence unilaterally. The legacy it inherits, as for any colony we free, follows the colonial program we have run longest. Requires more than 200 [concept_authority]. On release, [concept_colonial_stability] rises by 1 a month for a year, and we take the same Peaceful Decolonization modifier as for a unilateral release. The [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetName] approve; the [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName] object. The Round Table is for the colonies you want to leave on good terms.",
-  "es": "Negocia una transición estructurada para un territorio colonial bien aceptado: eliges entre hasta tres candidatos y aún puedes retirarte. El nuevo país parte con mejores condiciones con nosotros que uno al que se concede la independencia de forma unilateral. El legado que hereda, como el de cualquier colonia que liberamos, sigue el programa colonial que hemos mantenido durante más tiempo. Requiere una [concept_authority|l] superior a 200. Al liberarlo, la [concept_colonial_stability|l] sube 1 al mes durante un año, y recibimos el mismo modificador de Descolonización pacífica que en una liberación unilateral. Cuenta con la aprobación de [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetName] y el rechazo de [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName]. La Mesa Redonda es para las colonias que queremos dejar en buenos términos."
+  "en": "Negotiate a structured transition for one well-accepted colonial territory: we choose among up to three candidates and can still withdraw. The new country starts on better terms with us than one granted independence unilaterally. The legacy it inherits, as for any colony we free, follows the colonial program we have run longest. Requires more than 200 [concept_authority]. On release, [concept_colonial_stability] rises by 1 a month for a year, and we take the same Peaceful Decolonization modifier as for a unilateral release. The [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetName] approve. The [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName] object. The Round Table is for the colonies we want to leave on good terms.",
+  "es": "Negocia una transición estructurada para un territorio colonial bien aceptado: elegimos entre hasta tres candidatos y aún podemos retirarnos. El nuevo país empieza con mejores condiciones con nosotros que uno al que se concede la independencia de forma unilateral. El legado que hereda, como en toda colonia que liberamos, sigue el programa colonial que hemos mantenido durante más tiempo. Requiere más de 200 de [concept_authority|l]. Al liberarlo, la [concept_colonial_stability|l] sube 1 al mes durante un año, y recibimos el mismo modificador de Descolonización pacífica que en una liberación unilateral. Los [GetInterestGroupVariant('ig_intelligentsia',GetPlayer).GetName] lo aprueban. Los [GetInterestGroupVariant('ig_landowners',GetPlayer).GetName] se oponen. La Mesa Redonda es para las colonias que queremos dejar en buenos términos."
  },
  "CE_ROUND_TABLE_REQUIRES_ACCEPTABLE_COLONY": {
   "en": "Requires at least one overseas colonial state with no severely unaccepted population.",
@@ -831,6 +831,14 @@
   "en": "Stop spending [concept_influence] on exporting our media and narrative abroad.",
   "es": "Deja de gastar [concept_influence|l] en exportar nuestros medios y nuestro relato al extranjero."
  },
+ "CH_DISABLE_SPONSOR_ORGS": {
+  "en": "Stop Sponsoring Kindred Organizations",
+  "es": "Dejar de patrocinar organizaciones afines"
+ },
+ "CH_DISABLE_SPONSOR_ORGS_DESC": {
+  "en": "Wind down the foundations that fund organizations abroad and stop the ongoing expenditure.",
+  "es": "Cierra las fundaciones que financian organizaciones en el extranjero y pon fin al gasto continuo."
+ },
  "CH_DISABLE_WORLD_EXPOSITION": {
   "en": "End International Cultural Outreach",
   "es": "Poner fin a la difusión cultural internacional"
@@ -887,9 +895,17 @@
   "en": "Requires [GetLawType('law_ministry_of_culture').GetName].",
   "es": "Requiere [GetLawType('law_ministry_of_culture').GetName]."
  },
+ "CH_REQUIRES_PRIVATE_ACTORS_TT": {
+  "en": "Requires the Private Actors rule.",
+  "es": "Requiere la regla de Agentes privados."
+ },
  "CH_REQUIRES_TELEGRAPH_TT": {
   "en": "Requires [GetTechnology('electric_telegraph').GetName].",
   "es": "Requiere [GetTechnology('electric_telegraph').GetName]."
+ },
+ "CH_SPONSOR_ORGS_DESC": {
+  "en": "Openly fund organizations abroad whose movements share our political model, through foundations, scholarships and friendship societies. Costs scale with GDP while the program runs.",
+  "es": "Financia abiertamente organizaciones en el extranjero cuyos movimientos comparten nuestro modelo político, mediante fundaciones, becas y sociedades de amistad. Los costes se escalan con el PIB mientras el programa siga en marcha."
  },
  "CH_WORLD_EXPOSITION_DESC": {
   "en": "Dedicate state resources to sustained cultural projection abroad — touring shows, foreign cultural centers, sponsored translations. Costs scale with GDP while the program runs.",
@@ -988,8 +1004,8 @@
   "es": "Bajo la Gobernanza algorítmica, obtiene la enmienda #b Bienes comunes algorítmicos#!: las opiniones de cada ciudadano pesan lo mismo en el algoritmo, por lo que la riqueza aporta menos [concept_political_strength|l], y las quejas llegan a él antes de endurecerse, por lo que los [Concept('concept_political_movement','movimientos políticos')] son menos activos."
  },
  "COLLECTIVE_GOVERNANCE_TT_ANARCHIC": {
-  "en": "Under Anarchy, gains the #b Free Federation#! amendment: delegates act on mandates from below, so laws pass less often without a [Concept('concept_political_movement','political movement')] behind them, passing a law a movement backs turns more of its supporters into [Concept('concept_loyalist','loyalists')], and [Concept('concept_bolster','bolstering')] a movement costs less.",
-  "es": "Bajo la Anarquía, obtiene la enmienda #b Federación libre#!: los delegados actúan según mandatos desde abajo, por lo que las leyes se aprueban con menos frecuencia sin un [Concept('concept_political_movement','movimiento político')] que las respalde, aprobar una ley que respalda un movimiento convierte a más de sus partidarios en [Concept('concept_loyalist','lealistas')] y [Concept('concept_bolster','promover')] un movimiento cuesta menos."
+  "en": "Under Anarchy, the law gains the #b Free Federation#! amendment. Delegates act on mandates from below. Therefore, laws pass less often without a [Concept('concept_political_movement','political movement')] behind them. Passing a law a movement backs turns more of its supporters into [Concept('concept_loyalist','loyalists')]. [Concept('concept_bolster','Bolstering')] a movement costs less.",
+  "es": "Con Anarquía, la ley gana la enmienda #b Federación libre#!. Los delegados actúan según mandatos de abajo. Por tanto, las leyes se aprueban con menos frecuencia sin un [Concept('concept_political_movement','movimiento político')] detrás. Aprobar una ley que respalda un movimiento convierte a más de sus partidarios en [Concept('concept_loyalist','leales')]. [Concept('concept_bolster','Reforzar')] un movimiento cuesta menos."
  },
  "COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP": {
   "en": "The amendment changes whenever the Distribution of Power does.",
@@ -1152,12 +1168,12 @@
   "es": "Las líneas de swap internacionales alivian la tensión en divisas: el valor del [concept_banking_cycle|l] se suaviza en #G +4#! y el [concept_banking_momentum|l] se suaviza en #G +1#!"
  },
  "CREATE_NEW_RELIGION_CONVERT_CAPITAL_TT": {
-  "en": "A fifth of our capital's population converts",
-  "es": "Una quinta parte de la población de nuestra capital se convierte"
+  "en": "20% of our capital's population converts",
+  "es": "El 20% de la población de nuestra capital se convierte"
  },
  "CREATE_NEW_RELIGION_CONVERT_STATES_TT": {
-  "en": "A tenth of every other incorporated state's population converts",
-  "es": "Una décima parte de la población de cada uno de los demás estados incorporados se convierte"
+  "en": "10% of every other incorporated state's population converts",
+  "es": "El 10% de la población de cada uno de los demás estados incorporados se convierte"
  },
  "CREATE_NEW_RELIGION_DESC": {
   "en": "Proclaim the new faith.",
@@ -1276,16 +1292,16 @@
   "es": "Pasa a la pantalla siguiente."
  },
  "CW_CAPITAL_PLAN_DESC": {
-  "en": "Member cooperatives pool surplus for a coordinated capacity investment across the light industrial sector. Strong recovery tool; avoid during [concept_bubble_pressure] expansion.",
-  "es": "Las cooperativas miembros ponen en común su excedente para una inversión coordinada en capacidad en todo el sector industrial ligero. Potente herramienta de recuperación; conviene evitarla durante la expansión de la [concept_bubble_pressure|l]."
+  "en": "Pool the surplus of member cooperatives for a coordinated capacity investment across the light industrial sector. The plan is a strong recovery tool, so avoid it during [concept_bubble_pressure] expansion.",
+  "es": "Reúne el excedente de las cooperativas miembros para una inversión coordinada de capacidad en todo el sector industrial ligero. El plan es una potente herramienta de recuperación, así que evítalo durante la expansión de la [concept_bubble_pressure|l]."
  },
  "CW_CONSUMPTION_CEILING_DESC": {
-  "en": "A hard democratic cap on per-member consumption allowances, voted in by the Federation Council. Powerfully deflates [concept_bubble_pressure]; generates significant [concept_lower_strata] discontent.",
-  "es": "Un tope democrático estricto a las asignaciones de consumo por miembro, aprobado por el Consejo de la Federación. Desinfla con fuerza la [concept_bubble_pressure|l]; genera un descontento considerable entre los [concept_lower_strata|l]."
+  "en": "Set a hard cap on per-member consumption allowances, voted in democratically by the Federation Council. The cap powerfully deflates [concept_bubble_pressure] but generates significant [concept_lower_strata] discontent.",
+  "es": "Fija un tope estricto a las asignaciones de consumo por miembro, votado democráticamente por el Consejo Federal. El tope desinfla con fuerza la [concept_bubble_pressure|l], pero genera un descontento considerable entre los [concept_lower_strata|l]."
  },
  "CW_COUNCIL_DIRECTIVE_DESC": {
-  "en": "A formal written guidance from the Federation Council to member cooperative boards on financial restraint. Light and cheap; provides modest [concept_bubble_pressure] reduction when used proactively.",
-  "es": "Una orientación formal por escrito del Consejo de la Federación a las juntas de las cooperativas miembros sobre contención financiera. Ligera y barata; ofrece una reducción modesta de la [concept_bubble_pressure|l] si se usa de forma proactiva."
+  "en": "Issue formal written guidance from the Federation Council to member cooperative boards on financial restraint. The directive is light and cheap, and provides a modest [concept_bubble_pressure] reduction when used proactively.",
+  "es": "Emite una orientación formal por escrito del Consejo Federal a las juntas de las cooperativas miembros sobre contención financiera. La directiva es ligera y barata, y aporta una reducción modesta de la [concept_bubble_pressure|l] cuando se usa de forma proactiva."
  },
  "CW_CREDIT_EXPANSION_DESC": {
   "en": "The federation authorizes credit unions to expand lending capacity and reduce interest rates for member cooperatives. Provides liquidity during downturns: avoid when [concept_bubble_pressure] is already building.",
@@ -1368,8 +1384,8 @@
   "es": "Activa la reserva de ayuda mutua de emergencia de la federación para rescatar cooperativas al borde de la insolvencia. Cara, pero esencial en tiempos de pánico: refuerza la lealtad de los [concept_lower_strata|l]."
  },
  "CW_SOLIDARITY_CAMPAIGN_DESC": {
-  "en": "A public media campaign urging worker-owners to voluntarily moderate consumption and prioritize reinvestment. Cheap and broadly applicable; effective before crisis peaks.",
-  "es": "Una campaña pública en los medios que insta a los trabajadores propietarios a moderar voluntariamente el consumo y a priorizar la reinversión. Barata y de aplicación amplia; eficaz antes de que la crisis alcance su punto álgido."
+  "en": "Run a public media campaign urging worker-owners to voluntarily moderate consumption and prioritize reinvestment. The campaign is cheap and broadly applicable, and is effective before a crisis peaks.",
+  "es": "Lanza una campaña pública en los medios que anima a los trabajadores propietarios a moderar voluntariamente el consumo y a dar prioridad a la reinversión. La campaña es barata y de amplia aplicación, y es eficaz antes de que una crisis alcance su punto máximo."
  },
  "CW_WORKER_BUYOUT_DESC": {
   "en": "Enable workers at failing enterprises to acquire them before insolvency cascades through the network. Best deployed in panic or deep downturn to preserve productive capacity.",
@@ -1456,8 +1472,8 @@
   "es": "Reducir la financiación del programa"
  },
  "DECREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC": {
-  "en": "Decrease the funding of the [concept_nuclear_program]. This will reduce innovation usage by #P [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#!.",
-  "es": "Reduce la financiación del [concept_nuclear_program|l]. Esto reducirá el uso de innovación en #P [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#!."
+  "en": "Decrease the funding of the [concept_nuclear_program]. This will reduce innovation usage by #P [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#!.$te_pa_gen_ps_sys_nuclear_programme$",
+  "es": "Reduce la financiación del [concept_nuclear_program|l]. Esto reducirá el uso de innovación en #P [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#!.$te_pa_gen_ps_sys_nuclear_programme$"
  },
  "DIPLOMATIC_ACCEPTANCE_DIPLOMATIC_RELATIONS": {
   "en": "Diplomatic Relations",
@@ -1560,40 +1576,40 @@
   "es": "Todas las demás [Concept('concept_great_power', 'grandes potencias')] serán notificadas de nuestra intervención militar."
  },
  "GW_AEROSOL_INJECTION_DESC": {
-  "en": "Fly sulfate aerosols into the stratosphere to reflect sunlight, at a running cost of one percent of GDP a year. The haze masks warming for the whole world, a degree for each fifth of world GDP that runs it, at most #v 2 °C#!, while emissions go on accumulating beneath it. If no country keeps it up, the masked warming returns within a few years. It weakens the monsoons, and countries that object think less of us.\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]",
-  "es": "Lanza aerosoles de sulfato a la estratosfera para reflejar la luz solar, con un coste de funcionamiento del uno por ciento del PIB al año. La neblina oculta el calentamiento de todo el mundo, un grado por cada quinta parte del PIB mundial que la mantiene en marcha, como máximo #v 2 °C#!, mientras las emisiones siguen acumulándose por debajo. Si ningún país la mantiene, el calentamiento oculto regresa en pocos años. Debilita los monzones, y los países que se oponen nos tienen en menor estima.\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]"
+  "en": "Fly sulfate aerosols into the stratosphere to reflect sunlight, at a running cost of one percent of GDP a year. The haze masks warming for the whole world, a degree for each fifth of world GDP that runs it, at most #v 2 °C#!, while emissions go on accumulating beneath it. If no country keeps it up, the masked warming returns within a few years. It weakens the monsoons, and countries that object think less of us.\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]$te_pa_gen_ps_sys_aerosol_injection$",
+  "es": "Lanza aerosoles de sulfato a la estratosfera para reflejar la luz solar, con un coste de funcionamiento del uno por ciento del PIB al año. La bruma enmascara el calentamiento de todo el mundo, un grado por cada quinta parte del PIB mundial que la mantiene, hasta un máximo de #v 2 °C#!, mientras las emisiones siguen acumulándose por debajo. Si ningún país la mantiene, el calentamiento enmascarado regresa en pocos años. Debilita los monzones, y los países que se oponen nos tienen en menor estima.\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_AEROSOL_INJECTION_ROW": {
   "en": "Aerosol Injection",
   "es": "Inyección de aerosoles"
  },
  "GW_CARBON_REMOVAL_DESC": {
-  "en": "Subsidize $building_synthetics_plant_coal$ to pull carbon dioxide out of the air.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]",
-  "es": "Subvenciona los edificios $building_synthetics_plant_coal$ para extraer dióxido de carbono del aire.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]"
+  "en": "Subsidize $building_synthetics_plant_coal$ to pull carbon dioxide out of the air.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$",
+  "es": "Subvenciona la $building_synthetics_plant_coal$ para extraer dióxido de carbono del aire.\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$"
  },
  "GW_CARBON_REMOVAL_ROW": {
   "en": "Carbon Removal Support",
   "es": "Apoyo a la eliminación de carbono"
  },
  "GW_CARBON_TAX_DESC": {
-  "en": "Levy a carbon tax on domestic coal and oil industries.\\n[GetStaticModifier('carbon_tax_modifier').GetDesc]",
-  "es": "Aplica un impuesto sobre el carbono a las industrias nacionales del carbón y el petróleo.\\n[GetStaticModifier('carbon_tax_modifier').GetDesc]"
+  "en": "Levy a carbon tax on domestic coal and oil industries.\\n[GetStaticModifier('carbon_tax_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_tax$",
+  "es": "Aplica un impuesto sobre el carbono a las industrias nacionales del carbón y el petróleo.\\n[GetStaticModifier('carbon_tax_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_tax$"
  },
  "GW_CARBON_TAX_ROW": {
   "en": "Carbon Tax",
   "es": "Impuesto sobre el carbono"
  },
  "GW_CLIMATE_ADAPTATION_DESC": {
-  "en": "Build climate resilience infrastructure.\\n[GetStaticModifier('climate_adaptation_modifier').GetDesc]",
-  "es": "Construye infraestructuras de resiliencia climática.\\n[GetStaticModifier('climate_adaptation_modifier').GetDesc]"
+  "en": "Build climate resilience: drought-hardy crops, flood defenses and cooler housing. The country adapts to a changing climate twice as fast, closing #v [GetPlayer.MakeScope.ScriptValue('gw_dislocation_rate_with_adaptation')|%0]#! of the gap between the warming it feels and the climate it is built for each year rather than [GetPlayer.MakeScope.ScriptValue('gw_dislocation_rate_base')|%0], so its $gw_climate_dislocation$ fades sooner. Droughts, heatwaves and floods also harm its harvests less.\\n[GetStaticModifier('climate_adaptation_modifier').GetDesc]$te_pa_gen_ps_sys_climate_adaptation$",
+  "es": "Construye resiliencia climática: cultivos resistentes a la sequía, defensas contra inundaciones y viviendas más frescas. El país se adapta al cambio climático el doble de rápido, y cada año cierra #v [GetPlayer.MakeScope.ScriptValue('gw_dislocation_rate_with_adaptation')|%0]#! de la brecha entre el calentamiento que siente y el clima para el que está construido, en lugar de [GetPlayer.MakeScope.ScriptValue('gw_dislocation_rate_base')|%0], de modo que su $gw_climate_dislocation$ se disipa antes. Las sequías, las olas de calor y las inundaciones también perjudican menos sus cosechas.\\n[GetStaticModifier('climate_adaptation_modifier').GetDesc]$te_pa_gen_ps_sys_climate_adaptation$"
  },
  "GW_CLIMATE_ADAPTATION_ROW": {
   "en": "Climate Adaptation",
   "es": "Adaptación climática"
  },
  "GW_EMISSION_STANDARDS_DESC": {
-  "en": "Impose binding emission standards on domestic industry.\\n[GetStaticModifier('emission_standards_modifier').GetDesc]",
-  "es": "Impone normas vinculantes de emisiones a la industria nacional.\\n[GetStaticModifier('emission_standards_modifier').GetDesc]"
+  "en": "Impose binding emission standards on domestic industry.\\n[GetStaticModifier('emission_standards_modifier').GetDesc]$te_pa_gen_ps_sys_emission_standards$",
+  "es": "Impone normas vinculantes de emisiones a la industria nacional.\\n[GetStaticModifier('emission_standards_modifier').GetDesc]$te_pa_gen_ps_sys_emission_standards$"
  },
  "GW_EMISSION_STANDARDS_ROW": {
   "en": "Emission Standards",
@@ -1604,8 +1620,8 @@
   "es": "Ordenar la desinversión en combustibles fósiles"
  },
  "GW_FOSSIL_FUEL_DIVESTMENT_DESC": {
-  "en": "Force state and private capital out of coal and oil industries.\\n[GetStaticModifier('fossil_fuel_divestment_modifier').GetDesc]",
-  "es": "Obliga al capital estatal y privado a salir de las industrias del carbón y el petróleo.\\n[GetStaticModifier('fossil_fuel_divestment_modifier').GetDesc]"
+  "en": "Force state and private capital out of coal and oil industries.\\n[GetStaticModifier('fossil_fuel_divestment_modifier').GetDesc]$te_pa_gen_ps_sys_fossil_fuel_divestment$",
+  "es": "Obliga al capital estatal y privado a abandonar las industrias del carbón y el petróleo.\\n[GetStaticModifier('fossil_fuel_divestment_modifier').GetDesc]$te_pa_gen_ps_sys_fossil_fuel_divestment$"
  },
  "GW_FOSSIL_FUEL_DIVESTMENT_ROW": {
   "en": "Fossil-Fuel Divestment",
@@ -1616,8 +1632,8 @@
   "es": "Subir los aranceles a los combustibles fósiles"
  },
  "GW_FOSSIL_FUEL_TARIFFS_DESC": {
-  "en": "Raise coal and oil tariffs, imports and exports, synthetic fuels included, across your market: +2.5, +5 or +10 points at Low, High or Maximum, on top of the levels you set, Tax Code customs included. None still collects nothing, and the policy cuts no emissions by itself.\\n[GetStaticModifier('fossil_fuel_tariffs_modifier').GetDesc]",
-  "es": "Sube los aranceles del carbón y el petróleo, de importación y de exportación, combustibles sintéticos incluidos, en todo tu mercado: +2,5, +5 o +10 puntos en Bajo, Alto o Máximo, además de los niveles que establezcas, incluidas las aduanas del Código fiscal. «Ninguno» sigue sin cobrar nada, y la política no reduce las emisiones por sí sola.\\n[GetStaticModifier('fossil_fuel_tariffs_modifier').GetDesc]"
+  "en": "Raise the tariffs on coal and oil, imports and exports, across your market. Synthetic fuels are included. The tariffs rise by 2.5, 5 or 10 points at Low, High or Maximum, on top of the levels you set, Tax Code customs included. A tariff set to None still collects nothing. The policy cuts no emissions by itself.\\n[GetStaticModifier('fossil_fuel_tariffs_modifier').GetDesc]$te_pa_gen_ps_sys_fossil_fuel_tariffs$",
+  "es": "Sube los aranceles sobre el carbón y el petróleo, importaciones y exportaciones, en todo tu mercado. Se incluyen los combustibles sintéticos. Los aranceles suben 2,5, 5 o 10 puntos con Bajo, Alto o Máximo, además de los niveles que fijes, incluida la aduana del Código fiscal. Un arancel fijado en Ninguno sigue sin recaudar nada. La política no reduce emisiones por sí sola.\\n[GetStaticModifier('fossil_fuel_tariffs_modifier').GetDesc]$te_pa_gen_ps_sys_fossil_fuel_tariffs$"
  },
  "GW_FOSSIL_FUEL_TARIFFS_ROW": {
   "en": "Fossil-Fuel Tariffs",
@@ -1628,16 +1644,16 @@
   "es": "Promulgar códigos de construcción ecológica"
  },
  "GW_GREEN_BUILDING_CODES_DESC": {
-  "en": "Require energy-efficient standards in new construction.\\n[GetStaticModifier('green_building_codes_modifier').GetDesc]",
-  "es": "Exige normas de eficiencia energética en las construcciones nuevas.\\n[GetStaticModifier('green_building_codes_modifier').GetDesc]"
+  "en": "Require energy-efficient standards in new construction.\\n[GetStaticModifier('green_building_codes_modifier').GetDesc]$te_pa_gen_ps_sys_green_building_codes$",
+  "es": "Exige normas de eficiencia energética en la nueva construcción.\\n[GetStaticModifier('green_building_codes_modifier').GetDesc]$te_pa_gen_ps_sys_green_building_codes$"
  },
  "GW_GREEN_BUILDING_CODES_ROW": {
   "en": "Green Building Codes",
   "es": "Códigos de construcción ecológica"
  },
  "GW_PUBLIC_TRANSIT_DESC": {
-  "en": "Fund urban transit [concept_infrastructure].\\n[GetStaticModifier('public_transit_modifier').GetDesc]",
-  "es": "Financia las [concept_infrastructure|l] de tránsito urbano.\\n[GetStaticModifier('public_transit_modifier').GetDesc]"
+  "en": "Fund urban transit [concept_infrastructure].\\n[GetStaticModifier('public_transit_modifier').GetDesc]$te_pa_gen_ps_sys_public_transit$",
+  "es": "Financia la [concept_infrastructure|l] de transporte urbano.\\n[GetStaticModifier('public_transit_modifier').GetDesc]$te_pa_gen_ps_sys_public_transit$"
  },
  "GW_PUBLIC_TRANSIT_ROW": {
   "en": "Public Transit",
@@ -1648,16 +1664,16 @@
   "es": "Poner fin a la inyección estratosférica de aerosoles"
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
-  "en": "Ends, with its running cost of one percent of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back within a few years, two thirds of it within one.",
-  "es": "Pone fin a lo siguiente, junto con su coste de funcionamiento del uno por ciento del PIB al año:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nSi ningún otro país mantiene en vuelo sus aviones, el calentamiento que oculta la neblina regresa en pocos años, dos tercios de él en uno solo."
+  "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
+  "es": "Pone fin a la política y a su coste de funcionamiento del 1% del PIB al año:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nSi ningún otro país mantiene sus aviones en vuelo, regresa el calentamiento que oculta la bruma. El 63% vuelve en un año, y el 95% en tres.$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CARBON_REMOVAL": {
   "en": "End Atmospheric Carbon Removal Support",
   "es": "Poner fin al apoyo a la eliminación de carbono atmosférico"
  },
  "GW_REMOVE_CARBON_REMOVAL_DESC": {
-  "en": "Ends:\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]",
-  "es": "Pone fin a:\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]"
+  "en": "Ends:\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$",
+  "es": "Pone fin a:\\n[GetStaticModifier('carbon_removal_modifier').GetDesc]$te_pa_gen_ps_sys_carbon_removal$"
  },
  "GW_REMOVE_CARBON_TAX": {
   "en": "Repeal Carbon Tax",
@@ -1724,12 +1740,12 @@
   "es": "Poner fin a la inversión en renovables"
  },
  "GW_REMOVE_RENEWABLE_INVESTMENT_DESC": {
-  "en": "Ends, with its running cost of half a percent of GDP a year:\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]",
-  "es": "Pone fin a lo siguiente, junto con su coste de funcionamiento de medio por ciento del PIB al año:\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]"
+  "en": "Ends, with its running cost of half a percent of GDP a year:\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]$te_pa_gen_ps_sys_renewable_investment$",
+  "es": "Pone fin a lo siguiente, con su coste de funcionamiento de medio por ciento del PIB al año:\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]$te_pa_gen_ps_sys_renewable_investment$"
  },
  "GW_RENEWABLE_INVESTMENT_DESC": {
-  "en": "Redirect domestic spending toward renewable energy, at a running cost of half a percent of GDP a year.\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]",
-  "es": "Redirige el gasto nacional hacia las energías renovables, con un coste de funcionamiento de medio por ciento del PIB al año.\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]"
+  "en": "Redirect domestic spending toward renewable energy, at a running cost of half a percent of GDP a year.\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]$te_pa_gen_ps_sys_renewable_investment$",
+  "es": "Redirige el gasto nacional hacia la energía renovable, con un coste de funcionamiento de medio por ciento del PIB al año.\\n[GetStaticModifier('renewable_investment_modifier').GetDesc]$te_pa_gen_ps_sys_renewable_investment$"
  },
  "GW_RENEWABLE_INVESTMENT_ROW": {
   "en": "Renewable Investment",
@@ -1956,8 +1972,8 @@
   "es": "Aumentar la financiación del programa"
  },
  "INCREASE_NUCLEAR_WEAPON_PROGRAM_FUNDING_DESC": {
-  "en": "Increase the funding of the [concept_nuclear_program]. This will cost an additional #N [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#! weekly innovation.",
-  "es": "Aumenta la financiación del [concept_nuclear_program|l]. Esto costará #N [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#! más de innovación a la semana."
+  "en": "Increase the funding of the [concept_nuclear_program]. This will cost an additional #N [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#! weekly innovation.$te_pa_gen_ps_sys_nuclear_programme$",
+  "es": "Aumenta la financiación del [concept_nuclear_program|l]. Esto costará #N [SCOPE.GetRootScope.ScriptValue('nuclear_weapon_program_funding_step')]#! de innovación semanal adicional.$te_pa_gen_ps_sys_nuclear_programme$"
  },
  "IR_ARMS_RACE_RIVAL_PRESSURE_TT": {
   "en": "[SCOPE.sCountry('arms_race_rival').GetName] gains #bold $arms_race_rival_pressure_modifier$#! for #v 5 years#!.",
@@ -2028,8 +2044,8 @@
   "es": "#n La información sobre la [concept_institution|l] que aparece arriba es engañosa. Consulta a continuación el efecto real.#!\\n\\nPor cada [concept_investment_level|l] en [GetInstitutionType('institution_schools').GetName]:\\n #g +5%#! $state_assimilation_mult$"
  },
  "LAW_EQUAL_INHERITANCE_INHERITANCE_TT": {
-  "en": "The law lowers the [concept_inheritance_concentration], so the Aristocrats and Capitalists lose strength and bubbles build more slowly once the banking cycle runs, and in its states wealth buys less clout, more people qualify for better jobs and schooling is easier to reach. In farming states, peasants have fewer children and stay on their plots: birth rate and migration down, scaled by the state's share of Peasants and Farmers and refreshed at each state's yearly update.",
-  "es": "La ley reduce la [concept_inheritance_concentration|l], por lo que los Aristócratas y los Capitalistas pierden fuerza y las burbujas se forman más despacio una vez que el ciclo bancario entra en funcionamiento, y en sus estados la riqueza compra menos influencia, más personas reúnen los requisitos para mejores empleos y es más fácil acceder a la escolarización. En los estados agrícolas, los campesinos tienen menos hijos y se quedan en sus parcelas: la tasa de natalidad y la migración bajan, en proporción a la parte de Campesinos y Agricultores del estado, y se actualizan en la actualización anual de cada estado."
+  "en": "The law lowers the [concept_inheritance_concentration]. Therefore, the Aristocrats and Capitalists lose strength, and bubbles build more slowly once the banking cycle runs. In the country's states, wealth buys less clout, more people qualify for better jobs, and schooling is easier to reach. In farming states, peasants have fewer children and stay on their plots. Birth rate and migration fall, scaled by the state's share of Peasants and Farmers and refreshed at each state's yearly update.",
+  "es": "La ley reduce la [concept_inheritance_concentration|l]. Por tanto, los Aristócratas y los Capitalistas pierden fuerza, y las burbujas se forman más despacio una vez que funciona el ciclo bancario. En los estados del país, la riqueza compra menos influencia, más gente accede a mejores empleos y la escolarización es más fácil de alcanzar. En los estados agrícolas, los campesinos tienen menos hijos y permanecen en sus parcelas. La natalidad y la migración bajan, escaladas según la proporción de Campesinos y Agricultores del estado y renovadas en la actualización anual de cada estado."
  },
  "LAW_FREE_TESTATION_INHERITANCE_TT": {
   "en": "The law raises the [concept_inheritance_concentration] a little, so great fortunes slightly strengthen the Aristocrats and Capitalists.",
@@ -2044,16 +2060,16 @@
   "es": "#n La información sobre la [concept_institution|l] que aparece arriba es engañosa. Consulta a continuación el efecto real.#!\\n\\nPor cada [concept_investment_level|l] en [GetInstitutionType('institution_health_system').GetName]:\\n #g -2%#! $state_mortality_mult$\\n #g +0,25#! $state_standard_of_living_add$\\n #g +1%#! $country_tech_research_speed_mult$"
  },
  "LAW_NON_INHERITABLE_USAGE_RIGHTS_INHERITANCE_TT": {
-  "en": "The law lowers the [concept_inheritance_concentration] as far as any inheritance law, so the Aristocrats and Capitalists lose strength and bubbles build more slowly once the banking cycle runs, and in its states wealth buys less clout, more people qualify for better jobs, schooling is easier to reach and radicals find fewer followers.",
-  "es": "La ley reduce la [concept_inheritance_concentration|l] tanto como cualquier ley de herencia, por lo que los Aristócratas y los Capitalistas pierden fuerza y las burbujas se forman más despacio una vez que el ciclo bancario entra en funcionamiento, y en sus estados la riqueza compra menos influencia, más personas reúnen los requisitos para mejores empleos, es más fácil acceder a la escolarización y los radicales encuentran menos seguidores."
+  "en": "The law lowers the [concept_inheritance_concentration] as far as any inheritance law. Therefore, the Aristocrats and Capitalists lose strength, and bubbles build more slowly once the banking cycle runs. In the country's states, wealth buys less clout, more people qualify for better jobs, schooling is easier to reach, and radicals find fewer followers.",
+  "es": "La ley reduce la [concept_inheritance_concentration|l] tanto como cualquier ley de herencia. Por tanto, los Aristócratas y los Capitalistas pierden fuerza, y las burbujas se forman más despacio una vez que funciona el ciclo bancario. En los estados del país, la riqueza compra menos influencia, más gente accede a mejores empleos, la escolarización es más fácil de alcanzar y los radicales encuentran menos seguidores."
  },
  "LAW_PARTIBLE_INHERITANCE_TT": {
   "en": "The law neither raises nor lowers the [concept_inheritance_concentration].",
   "es": "La ley no aumenta ni reduce la [concept_inheritance_concentration|l]."
  },
  "LAW_PRIMOGENITURE_INHERITANCE_TT": {
-  "en": "The law raises the [concept_inheritance_concentration] more than any other inheritance law, so great fortunes strengthen the Aristocrats and Capitalists and feed speculative bubbles once the banking cycle runs, and in its states the great houses invest more and their wealth buys more clout, while fewer people qualify for better jobs and schooling is harder to reach. In farming states, more children are born and the younger sons leave the land: birth rate and migration up, scaled by the state's share of Peasants and Farmers and refreshed at each state's yearly update.",
-  "es": "La ley aumenta la [concept_inheritance_concentration|l] más que cualquier otra ley de herencia, por lo que las grandes fortunas refuerzan a los Aristócratas y a los Capitalistas y alimentan las burbujas especulativas una vez que el ciclo bancario entra en funcionamiento, y en sus estados las grandes casas invierten más y su riqueza compra más influencia, mientras que menos personas reúnen los requisitos para mejores empleos y es más difícil acceder a la escolarización. En los estados agrícolas nacen más niños y los segundones abandonan la tierra: la tasa de natalidad y la migración suben, en proporción a la parte de Campesinos y Agricultores del estado, y se actualizan en la actualización anual de cada estado."
+  "en": "The law raises the [concept_inheritance_concentration] more than any other inheritance law. Therefore, great fortunes strengthen the Aristocrats and Capitalists and feed speculative bubbles once the banking cycle runs. In the country's states, the great houses invest more and their wealth buys more clout. Fewer people qualify for better jobs, and schooling is harder to reach. In farming states, more children are born and the younger sons leave the land. Birth rate and migration rise, scaled by the state's share of Peasants and Farmers and refreshed at each state's yearly update.",
+  "es": "La ley aumenta la [concept_inheritance_concentration|l] más que cualquier otra ley de herencia. Por tanto, las grandes fortunas fortalecen a los Aristócratas y los Capitalistas y alimentan las burbujas especulativas una vez que funciona el ciclo bancario. En los estados del país, las grandes casas invierten más y su riqueza compra más influencia. Menos gente accede a mejores empleos, y la escolarización es más difícil de alcanzar. En los estados agrícolas nacen más hijos y los hijos segundones abandonan la tierra. La natalidad y la migración suben, escaladas según la proporción de Campesinos y Agricultores del estado y renovadas en la actualización anual de cada estado."
  },
  "LAW_REGULATED_AUGMENTATION_MARKET_INSTITUTION_MODIFIER_TT": {
   "en": "#n The above [concept_institution] info is misleading. Please see below for the actual effect.#!\\n\\nFor each [concept_investment_level] in [GetInstitutionType('institution_ministry_of_consumer_protection').GetName]:\\n #g -2%#! $state_mortality_mult$\\n #g +3%#! $country_tech_research_speed_mult$",
@@ -2116,12 +2132,12 @@
   "es": "Sin garantía. Se informa a [SCOPE.sCountry('nuclear_pg_guarantor').GetName] de que la rechazamos."
  },
  "NW_PROLIF_GUARANTEE_LAPSED_TT": {
-  "en": "[SCOPE.sCountry('nuclear_pg_guarantor').GetName] can no longer sign a $nuclear_guarantee$ with us: it has lost its warheads or its military ties with us, our relations have fallen to Poor, a war has come between us, or another power already guarantees us.",
-  "es": "[SCOPE.sCountry('nuclear_pg_guarantor').GetName] ya no puede firmar una $nuclear_guarantee$ con nosotros: ha perdido sus ojivas o sus vínculos militares con nosotros, nuestras relaciones han empeorado hasta ser malas, ha estallado una guerra entre nosotros o ya nos garantiza otra potencia."
+  "en": "[SCOPE.sCountry('nuclear_pg_guarantor').GetName] can no longer sign a $nuclear_guarantee$ with us, because any of these holds:\\n• The guarantor has lost its warheads.\\n• The guarantor has lost its military ties with us.\\n• Our relations have fallen to Poor.\\n• A war has come between us.\\n• Another power already guarantees us.",
+  "es": "[SCOPE.sCountry('nuclear_pg_guarantor').GetName] ya no puede firmar con nosotros una $nuclear_guarantee$ porque se da cualquiera de estas condiciones:\\n• El garante ha perdido sus ojivas.\\n• El garante ha perdido sus vínculos militares con nosotros.\\n• Nuestras relaciones han caído a Malas.\\n• Se ha interpuesto una guerra entre nosotros.\\n• Otra potencia ya nos garantiza."
  },
  "NW_PROLIF_GUARANTEE_TT": {
-  "en": "Every neighbor of [SCOPE.sCountry('proliferating_country').GetName] without the bomb that we have military ties with (an alliance, a defensive pact, our Guarantee Independence of it, or a power bloc in common), and that no one guarantees yet, is offered a $nuclear_guarantee$ from us, in force for ten years if it accepts. We pay the upkeep of every guarantee accepted, and we will be asked to answer when that country is threatened or struck.",
-  "es": "A todo vecino de [SCOPE.sCountry('proliferating_country').GetName] sin la bomba con el que tengamos vínculos militares (una alianza, un pacto de defensa, nuestro compromiso de Garantizar independencia sobre él o un bloque de poder en común) y al que nadie garantice todavía, le ofrecemos una $nuclear_guarantee$, en vigor durante diez años si la acepta. Pagamos el mantenimiento de cada garantía aceptada, y se nos pedirá que respondamos cuando ese país sea amenazado o atacado."
+  "en": "We offer a $nuclear_guarantee$ to every neighbor of [SCOPE.sCountry('proliferating_country').GetName] that has no bomb, has military ties with us and has no guarantor yet. Military ties are an alliance, a defensive pact, our Guarantee Independence of it, or a power bloc in common. If a country accepts, the guarantee stays in force for ten years. We pay the upkeep of every guarantee accepted, and we will be asked to answer when that country is threatened or struck.",
+  "es": "Ofrecemos una $nuclear_guarantee$ a todo vecino de [SCOPE.sCountry('proliferating_country').GetName] que no tenga la bomba, tenga vínculos militares con nosotros y aún no tenga garante. Los vínculos militares son una alianza, un pacto defensivo, nuestra garantía de independencia sobre él o un bloque de poder en común. Si un país acepta, la garantía sigue en vigor durante diez años. Pagamos el mantenimiento de toda garantía aceptada, y se nos pedirá que respondamos cuando ese país sea amenazado o atacado."
  },
  "NW_PROLIF_LOBBY_TT": {
   "en": "International pressure shaves #R -1#! progress off [SCOPE.sCountry('proliferating_country').GetName]'s program.",
@@ -2210,6 +2226,10 @@
  "POPULATION_TRANSFER_BLOCKED_HIGH_ACCEPTANCE": {
   "en": "The conceding country holds at least one [concept_cultural_community] of the receiving country's [concept_primary_cultures] with [concept_acceptance] below 60. The transfer moves every pop of all the receiving country's primary cultures that the conceding country doesn't share, including well-accepted ones.",
   "es": "El país cedente tiene al menos una [concept_cultural_community|l] de las [concept_primary_cultures|l] del país receptor con una [concept_acceptance|l] inferior a 60. La transferencia traslada a todos los colectivos de todas las culturas principales del país receptor que el país cedente no comparte, incluidos los bien aceptados."
+ },
+ "POP_TE_COUNTRY_OF_THE_FAITH": {
+  "en": "A Country of the Faith at War With Us or Our Subject",
+  "es": "Un país de la fe en guerra con nosotros o con nuestro súbdito"
  },
  "POWER_BLOC_COHESION_CREDITORS_COMMAND_ECONOMY": {
   "en": "[concept_power_bloc_member] with $law_command_economy$ ($identity_creditors_consortium$)",
@@ -3528,8 +3548,8 @@
   "es": "#header Gastar más en construcción#!\\n#v Clic#!: +@money!1 000 por semana\\n#v Mayús+clic#!: +@money!10 000\\n#v Ctrl+clic#!: +@money!100 000\\n#v Alt+clic#!: +@money!1 000 000\\n#v Clic derecho#!: +@money!10 000 000"
  },
  "TE_CM_BUDGET_PURCHASE_TT": {
-  "en": "#header Government Construction Budget#!\\nWhat the government spends each week buying construction from the market, paid from the [concept_treasury]. The number of points it buys follows the price, so the cost stays near the budget as prices move.\\n\\nNo more is bought than the [concept_te_construction_queue_cap] allows, so with a short queue the government spends less than the budget. Set it to 0 to halt government construction at once; private construction carries on.",
-  "es": "#header Presupuesto de construcción gubernamental#!\\nLo que el gobierno gasta cada semana en comprar construcción en el mercado, con cargo al [concept_treasury|l]. El número de puntos que compra sigue al precio, de modo que el coste se mantiene cerca del presupuesto cuando los precios cambian.\\n\\nNo se compra más de lo que permite el [concept_te_construction_queue_cap|l], así que, con una cola corta, el gobierno gasta menos que el presupuesto. Fíjalo en 0 para detener de inmediato la construcción gubernamental; la construcción privada continúa."
+  "en": "#header Government Construction Budget#!\\nThe government spends this amount each week to buy construction from the market, paid from the [concept_treasury]. The number of points it buys follows the price, so the cost stays near the budget as prices move.\\n\\nNo more is bought than the [concept_te_construction_queue_cap] allows, so with a short queue the government spends less than the budget. Set it to 0 to halt government construction at once. Private construction carries on.",
+  "es": "#header Presupuesto de construcción del gobierno#!\\nEl gobierno gasta esta cantidad cada semana para comprar construcción en el mercado, pagada con el [concept_treasury|l]. El número de puntos que compra sigue al precio, de modo que el coste se mantiene cerca del presupuesto a medida que los precios cambian.\\n\\nNo se compra más de lo que permite el [concept_te_construction_queue_cap|l], así que con una cola corta el gobierno gasta menos que el presupuesto. Fíjalo en 0 para detener de inmediato la construcción del gobierno. La construcción privada continúa."
  },
  "TE_CM_DECREASE_TT": {
   "en": "#header Buy Less Construction#!\\n#v Click#!: -1 per week\\n#v Shift+Click#!: -10\\n#v Ctrl+Click#!: -100\\n#v Alt+Click#!: -1,000\\n#v Right-click#!: set to 0",
@@ -3544,16 +3564,16 @@
   "es": "Cómo funciona el mercado de la construcción"
  },
  "TE_CM_HOW_MARKET": {
-  "en": "You set how much the government buys, or spends, on [concept_construction] each week; private investors buy for their own projects from the [concept_investment_pool]. In brief: [concept_te_construction_market].",
-  "es": "Tú fijas cuánto compra, o gasta, el gobierno en [concept_construction|l] cada semana; los inversores privados compran para sus propios proyectos del [concept_investment_pool|l]. En resumen: [concept_te_construction_market|l]."
+  "en": "You set how much the government buys, or spends, on [concept_construction] each week. Private investors buy for their own projects from the [concept_investment_pool]. In brief: [concept_te_construction_market].",
+  "es": "Tú fijas cuánto compra o gasta el gobierno en [concept_construction|l] cada semana. Los inversores privados compran para sus propios proyectos del [concept_investment_pool|l]. En resumen: [concept_te_construction_market]."
  },
  "TE_CM_HOW_PRIVATE": {
-  "en": "Investors buy for private projects automatically, spending a 24th of the investment pool each week, up to what the private queue can use: about the pool's weekly income once it settles, and still some when the income stops.",
-  "es": "Los inversores compran automáticamente para proyectos privados, gastando una 24.ª parte del fondo de inversión cada semana, hasta lo que pueda usar la cola privada: más o menos el ingreso semanal del fondo una vez que se estabiliza, y aún algo cuando el ingreso se detiene."
+  "en": "Investors buy for private projects automatically. Each week they spend about 4.2% of the investment pool, up to what the private queue can use. Once the pool settles, this is about the pool's weekly income. Some spending continues when the income stops.",
+  "es": "Los inversores compran para proyectos privados de forma automática. Cada semana gastan aproximadamente un 4,2% del fondo de inversión, hasta lo que la cola privada pueda aprovechar. Cuando el fondo se estabiliza, esto equivale a más o menos los ingresos semanales del fondo. Parte del gasto continúa cuando los ingresos se detienen."
  },
  "TE_CM_HOW_PURCHASE": {
-  "en": "The government buys construction from the treasury each week, set in one of two ways. Under #v $TE_CM_MODE_QUANTITY$#! you set how many points it buys, and the cost follows the price. Under #v $TE_CM_MODE_BUDGET$#! you set how much it spends, and the number of points follows the price, moving toward what the budget buys each week. A raise is phased in over a few weeks so the purchase doesn't chase its own effect on the price; a cut takes hold faster.",
-  "es": "El gobierno compra construcción al tesoro cada semana, fijada de una de dos formas. Con #v $TE_CM_MODE_QUANTITY$#! fijas cuántos puntos compra, y el coste sigue al precio. Con #v $TE_CM_MODE_BUDGET$#! fijas cuánto gasta, y el número de puntos sigue al precio, avanzando hacia lo que el presupuesto compra cada semana. Una subida se aplica gradualmente durante unas semanas para que la compra no persiga su propio efecto sobre el precio; un recorte se aplica más rápido."
+  "en": "The government buys construction from the treasury each week, set in one of two ways. Under #v $TE_CM_MODE_QUANTITY$#! you set how many points it buys, and the cost follows the price. Under #v $TE_CM_MODE_BUDGET$#! you set how much it spends. The number of points then follows the price, moving toward what the budget buys each week. A raise is phased in over a few weeks so the purchase doesn't chase its own effect on the price. A cut takes hold faster.",
+  "es": "El gobierno compra construcción con cargo a la tesorería cada semana, de una de dos maneras. Con #v $TE_CM_MODE_QUANTITY$#! fijas cuántos puntos compra, y el coste sigue al precio. Con #v $TE_CM_MODE_BUDGET$#! fijas cuánto gasta. El número de puntos sigue entonces al precio y se mueve hacia lo que el presupuesto compra cada semana. Una subida se introduce de forma gradual durante unas semanas para que la compra no persiga su propio efecto sobre el precio. Un recorte se aplica más rápido."
  },
  "TE_CM_HOW_PURCHASE_CAP": {
   "en": "Only what the government queue can use that week is bought (the [concept_te_construction_queue_cap]), so a large setting is harmless but buys nothing extra when the queue is short. Set it to 0 to stop government construction without idling the construction sector: the construction it would have bought stays on the market for private investors. AI countries choose their own purchase, as a number of points, from their income, reserves and debt.",
@@ -3588,8 +3608,8 @@
   "es": "Suministro"
  },
  "TE_CM_HOW_SUPPLY": {
-  "en": "Construction comes from $building_construction_sector$ buildings, which sell it on the market like any factory. More levels and better production methods mean more construction; cheap wood, iron and steel make it cheaper.",
-  "es": "La construcción procede de los edificios de $building_construction_sector$, que la venden en el mercado como cualquier fábrica. Más niveles y mejores métodos de producción significan más construcción; la madera, el hierro y el acero baratos la abaratan."
+  "en": "Construction comes from $building_construction_sector$ buildings, which sell it on the market like any factory. More levels and better production methods mean more construction. Cheap wood, iron and steel make it cheaper.",
+  "es": "La construcción procede de los edificios de $building_construction_sector$, que la venden en el mercado como cualquier fábrica. Más niveles y mejores métodos de producción significan más construcción. La madera, el hierro y el acero baratos la abaratan."
  },
  "TE_CM_INCREASE_TT": {
   "en": "#header Buy More Construction#!\\n#v Click#!: +1 per week\\n#v Shift+Click#!: +10\\n#v Ctrl+Click#!: +100\\n#v Alt+Click#!: +1,000\\n#v Right-click#!: +10,000",
@@ -3600,8 +3620,8 @@
   "es": "Presupuesto fijo"
  },
  "TE_CM_MODE_BUDGET_TT": {
-  "en": "#header Fixed Budget#!\\nThe government spends a set sum on construction each week, and the number of points it buys follows the price: when construction gets more expensive, the same budget buys fewer points. A raise is phased in over a few weeks; a cut takes hold faster.\\n\\nSwitching carries the purchase over: the budget starts at what your current purchase costs, to the nearest @money!1,000.",
-  "es": "#header Presupuesto fijo#!\\nEl gobierno gasta una suma fija en construcción cada semana, y el número de puntos que compra sigue al precio: cuando la construcción se encarece, el mismo presupuesto compra menos puntos. Una subida se introduce gradualmente a lo largo de unas semanas; un recorte surte efecto más rápido.\\n\\nAl cambiar de modo se conserva la compra: el presupuesto parte de lo que cuesta tu compra actual, redondeado a los @money!1 000 más cercanos."
+  "en": "#header Fixed Budget#!\\nThe government spends a set sum on construction each week, and the number of points it buys follows the price: when construction gets more expensive, the same budget buys fewer points. A raise is phased in over a few weeks. A cut takes hold faster.\\n\\nSwitching carries the purchase over: the budget starts at what your current purchase costs, to the nearest @money!1,000.",
+  "es": "#header Presupuesto fijo#!\\nEl gobierno gasta una suma fija en construcción cada semana, y el número de puntos que compra sigue al precio: cuando la construcción se encarece, el mismo presupuesto compra menos puntos. Una subida se introduce de forma gradual durante unas semanas. Un recorte se aplica más rápido.\\n\\nAl cambiar de modo se conserva la compra: el presupuesto empieza en lo que cuesta tu compra actual, redondeado a los @money!1 000 más cercanos."
  },
  "TE_CM_MODE_QUANTITY": {
   "en": "Fixed Quantity",
@@ -3612,8 +3632,8 @@
   "es": "#header Cantidad fija#!\\nEl gobierno compra un número fijo de puntos de construcción cada semana, y lo que paga sigue al precio: cuando la construcción se encarece, la misma compra le cuesta más al [concept_treasury|l].\\n\\nAl cambiar de modo se conserva la compra: la cantidad parte de lo que tu presupuesto está comprando ahora."
  },
  "TE_CM_PURCHASE_TT": {
-  "en": "#header Government Construction Purchase#!\\nHow many construction points the government buys from the market each week, paid from the [concept_treasury]. It gets every point it buys, at a higher price when buyers want more than is on sale.\\n\\nNo more is bought than the [concept_te_construction_queue_cap] allows, so a larger number costs nothing extra. Set it to 0 to halt government construction; private construction carries on.\\n\\nTo spend a set sum each week instead, switch to #v Fixed Budget#!.",
-  "es": "#header Compra de construcción gubernamental#!\\nCuántos puntos de construcción compra el gobierno en el mercado cada semana, con cargo al [concept_treasury|l]. Recibe todos los puntos que compra, a un precio más alto cuando los compradores quieren más de lo que hay a la venta.\\n\\nNo se compra más de lo que permite el [concept_te_construction_queue_cap|l], así que un número mayor no cuesta nada extra. Fíjalo en 0 para detener la construcción gubernamental; la construcción privada continúa.\\n\\nPara gastar en cambio una suma fija cada semana, cambia a #v Presupuesto fijo#!."
+  "en": "#header Government Construction Purchase#!\\nThe government buys this many construction points from the market each week, paid from the [concept_treasury]. It gets every point it buys, at a higher price when buyers want more than is on sale.\\n\\nNo more is bought than the [concept_te_construction_queue_cap] allows, so a larger number costs nothing extra. Set it to 0 to halt government construction. Private construction carries on.\\n\\nTo spend a set sum each week instead, switch to #v Fixed Budget#!.",
+  "es": "#header Compra de construcción del gobierno#!\\nEl gobierno compra esta cantidad de puntos de construcción del mercado cada semana, pagados con el [concept_treasury|l]. Obtiene todos los puntos que compra, a un precio más alto cuando los compradores quieren más de lo que hay en venta.\\n\\nNo se compra más de lo que permite el [concept_te_construction_queue_cap|l], así que una cifra mayor no cuesta nada extra. Fíjala en 0 para detener la construcción del gobierno. La construcción privada continúa.\\n\\nPara gastar en cambio una suma fija cada semana, pasa a #v Presupuesto fijo#!."
  },
  "TE_CM_SECTION_HEADER": {
   "en": "Construction Market",
@@ -3716,8 +3736,8 @@
   "es": "Construcción directa"
  },
  "TE_DC_SECTION_INTRO": {
-  "en": "With the Free Market Construction game rule off, construction works as in the base game: it comes from your $te_construction_market_site$ buildings, which you build from the $development_lens_tab$ tab of the [concept_production_lens] or from a state's view and expand like any government building.",
-  "es": "Con la regla de juego Construcción de libre mercado desactivada, la construcción funciona como en el juego base: procede de tus edificios $te_construction_market_site$, que construyes desde la pestaña $development_lens_tab$ del [concept_production_lens|l] o desde la vista de un estado y amplías como cualquier edificio gubernamental."
+  "en": "With the Free Market Construction game rule off, construction works as in the base game. It comes from your $te_construction_market_site$ buildings. You build them from the $development_lens_tab$ tab of the [concept_production_lens] or from a state's view, and expand them like any government building.",
+  "es": "Con la regla de Construcción de libre mercado desactivada, la construcción funciona como en el juego base. Procede de tus edificios de $te_construction_market_site$. Los construyes desde la pestaña $development_lens_tab$ del [concept_production_lens|l] o desde la vista de un estado, y los amplías como cualquier edificio del gobierno."
  },
  "TE_DC_STAT_CAPACITY": {
   "en": "Construction: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_direct_construction_display_capacity')|1]#! per week",
@@ -3816,8 +3836,8 @@
   "es": "En pausa: región dividida entre propietarios."
  },
  "TE_HOMELAND_PROJECT_INVALID": {
-  "en": "No longer eligible; progress resets.",
-  "es": "Ya no cumple los requisitos; el progreso se reinicia."
+  "en": "No longer eligible. Progress resets.",
+  "es": "Ya no cumple los requisitos. El progreso se reinicia."
  },
  "TE_HOMELAND_REMOVAL": {
   "en": "Removal",
@@ -3887,6 +3907,14 @@
   "en": "Comfort",
   "es": "Confort"
  },
+ "TE_STATE_CLIMATE_ROW_FARM": {
+  "en": "Farming",
+  "es": "Agricultura"
+ },
+ "TE_STATE_CLIMATE_ROW_HEAT_STRESS": {
+  "en": "Extreme heat",
+  "es": "Calor extremo"
+ },
  "TE_STATE_CLIMATE_ROW_HOT_DAY": {
   "en": "Hot days",
   "es": "Días calurosos"
@@ -3910,6 +3938,10 @@
  "TE_STATE_CLIMATE_ROW_WINTER": {
   "en": "Winter",
   "es": "Invierno"
+ },
+ "TE_STATE_CLIMATE_ROW_WORKS": {
+  "en": "Building",
+  "es": "Construcción"
  },
  "TE_STATE_CLIMATE_TT": {
   "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.",
@@ -3952,16 +3984,16 @@
   "es": "Cables submarinos"
  },
  "TE_STATE_GRID_ROW_CABLES_TT": {
-  "en": "#b Undersea Cables#!\\nThis state's $building_grid_hvdc_interconnector$ crosses up to #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')] (#b $building_grid_undersea_cable_range_add$#!). It joins this state's grid to any station with a cable of its own when either one's range reaches the other: one of ours in another [concept_market_area], or one of a country we have a $grid_interconnection_agreement$ with or share a [concept_power_bloc] with that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. The number is how many stations it joins this way.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]",
-  "es": "#b Cables submarinos#!\\nEl $building_grid_hvdc_interconnector$ de este estado cruza hasta #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')|l] (#b $building_grid_undersea_cable_range_add$#!). Une la red de este estado con cualquier estación que tenga un cable propio cuando el alcance de una de las dos llega hasta la otra: una nuestra en otra [concept_market_area|l], o una de un país con el que tengamos un $grid_interconnection_agreement$ o con el que compartamos un [concept_power_bloc|l] que tenga $principle_group_market_unification$ o $principle_group_internal_trade$ IV o V. El número indica cuántas estaciones une de este modo.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]"
+  "en": "#b Undersea Cables#!\\nThis state's $building_grid_hvdc_interconnector$ crosses up to #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')] (#b $building_grid_undersea_cable_range_add$#!). The cable joins this state's grid to any station with a cable of its own when either one's range reaches the other. Such a station is one of ours in another [concept_market_area], or a foreign country's station. We must have a $grid_interconnection_agreement$ with that country, or share a [concept_power_bloc] that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. The number is how many stations it joins this way.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]",
+  "es": "#b Cables submarinos#!\\nEl $building_grid_hvdc_interconnector$ de este estado cruza hasta #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')] (#b $building_grid_undersea_cable_range_add$#!). El cable une la red de este estado con cualquier central que tenga un cable propio cuando el alcance de una de las dos llega a la otra. Una central así es una nuestra en otra [concept_market_area|l], o una central de un país extranjero. Debemos tener un $grid_interconnection_agreement$ con ese país, o compartir un [concept_power_bloc|l] que tenga $principle_group_market_unification$ o $principle_group_internal_trade$ IV o V. La cifra indica a cuántas centrales une de este modo.\\n\\n[GetScriptedGui('te_grid_cable_links_sgui').ExecuteTooltip(GuiScope.SetRoot(State.MakeScope).End)]"
  },
  "TE_STATE_GRID_ROW_EFFICIENCY": {
   "en": "Efficiency",
   "es": "Eficiencia"
  },
  "TE_STATE_GRID_ROW_EFFICIENCY_TT": {
-  "en": "#b Grid Transmission Efficiency#!\\nThe share of the $electricity$ sent to this state's station that arrives: #v [State.MakeScope.ScriptValue('te_grid_state_efficiency_value')|%0]#!; the rest is lost on the way. Rural Electrification, Transistors, Microprocessor, Clean Energy Technologies, Smart Grids and Quantum Materials raise it.",
-  "es": "#b Eficiencia de transmisión de la red#!\\nLa parte de la $electricity$ enviada a la estación de este estado que llega a su destino: #v [State.MakeScope.ScriptValue('te_grid_state_efficiency_value')|%0]#!; el resto se pierde por el camino. Electrificación rural, Transistores, Microprocesador, Tecnologías de energía limpia, Redes inteligentes y Materiales cuánticos la aumentan."
+  "en": "#b Grid Transmission Efficiency#!\\nThe share of the $electricity$ sent to this state's station that arrives is #v [State.MakeScope.ScriptValue('te_grid_state_efficiency_value')|%0]#!. The rest is lost on the way. Rural Electrification, Transistors, Microprocessor, Clean Energy Technologies, Smart Grids and Quantum Materials raise it.",
+  "es": "#b Eficiencia de transmisión de la red#!\\nLa proporción de la $electricity$ enviada a la central de este estado que llega es #v [State.MakeScope.ScriptValue('te_grid_state_efficiency_value')|%0]#!. El resto se pierde por el camino. La Electrificación rural, los Transistores, el Microprocesador, las Tecnologías de energía limpia, las Redes inteligentes y los Materiales cuánticos la aumentan."
  },
  "TE_STATE_GRID_ROW_HUB": {
   "en": "Hub",
@@ -3972,8 +4004,8 @@
   "es": "#b Nodo#!\\nEl estado de esta red que produce más $electricity$: #v [State.MakeScope.Var('te_grid_hub').GetState.GetName]#!. Cada red recibe el nombre de su nodo, así que los estados con el mismo nodo están en la misma red."
  },
  "TE_STATE_GRID_ROW_MARKET_TT": {
-  "en": "#b Between Markets#!\\nThis grid joins more than one [concept_market]. This state's market's stations on it #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!, by #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#! $grid_power$ a week.\\n\\nStations settle in $grid_power$ at the grid's price, and its own price is fixed, so what crosses is paid for at that: a market's senders are paid for all they send, and its receivers pay for all they receive.",
-  "es": "#b Entre mercados#!\\nEsta red une más de un [concept_market|l]. Las estaciones del mercado de este estado en ella #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!, en #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#! $grid_power$ a la semana.\\n\\nLas estaciones liquidan en $grid_power$ al precio de la red, y el precio de esta es fijo, así que lo que cruza se paga a ese precio: a los emisores de un mercado se les paga todo lo que envían, y sus receptores pagan todo lo que reciben."
+  "en": "#b Between Markets#!\\nThis grid joins more than one [concept_market]. This state's market's stations on it #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!, by #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#! $grid_power$ a week.\\n\\nStations settle in $grid_power$ at the grid's price, and $grid_power$ has a fixed price of its own. Therefore, what crosses is paid for at that price. A market's senders are paid for all they send, and its receivers pay for all they receive.",
+  "es": "#b Entre mercados#!\\nEsta red une más de un [concept_market|l]. Las centrales del mercado de este estado en ella #v [AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)1'), 'te_grid_market_send_more')][AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_grid_market_dir_disp'), '(CFixedPoint)2'), 'te_grid_market_receive_more')]#!, en #v [State.MakeScope.ScriptValue('te_grid_market_flow_disp')|1]#! de $grid_power$ a la semana.\\n\\nLas centrales liquidan en $grid_power$ al precio de la red, y la $grid_power$ tiene un precio fijo propio. Por tanto, lo que cruza se paga a ese precio. Los que envían de un mercado cobran por todo lo que envían, y los que reciben pagan por todo lo que reciben."
  },
  "TE_STATE_GRID_ROW_MODE": {
   "en": "Mode",
@@ -3984,8 +4016,8 @@
   "es": "#b Modo: $TE_STATE_GRID_MODE_NAME$#!\\n$te_grid_why$\\n$TOOLTIP_DELIMITER$\\n$TE_STATE_GRID_ROW_MODE_LEGEND$"
  },
  "TE_STATE_GRID_ROW_MODE_LEGEND": {
-  "en": "#v Sending#!: $electricity$ is cheap here, so the station sends the spare to the grid for $grid_power$.\\n#v Receiving#!: it is expensive here, so the station buys power from the grid with $grid_power$.\\n#v Idle#!: it is on a grid but moves nothing this month. The hover of a station's mode says why.\\n#v Offline#!: not on a grid yet; it joins at the next monthly balancing.\\nA short-staffed station is ordered to move more to make up the gap, down to a fifth staffed; an unstaffed one moves nothing.",
-  "es": "#v Enviando#!: aquí la $electricity$ es barata, así que la estación envía el excedente a la red a cambio de $grid_power$.\\n#v Recibiendo#!: aquí es cara, así que la estación compra energía de la red con $grid_power$.\\n#v Inactivo#!: está en una red pero no mueve nada este mes. La descripción emergente del modo de una estación dice por qué.\\n#v Fuera de línea#!: aún no está en una red; se une en el próximo equilibrado mensual.\\nA una estación con poca plantilla se le ordena mover más para cubrir la diferencia, hasta llegar a una quinta parte de plantilla cubierta; una sin personal no mueve nada."
+  "en": "#v Sending#!: $electricity$ is cheap here, so the station sends the spare to the grid for $grid_power$.\\n#v Receiving#!: $electricity$ is expensive here, so the station buys power from the grid with $grid_power$.\\n#v Idle#!: the station is on a grid but moves nothing this month. Its mode hover says why.\\n#v Offline#!: not on a grid until the next monthly balancing.\\nA short-staffed station is ordered to move more to make up the gap, down to 20% staffed. An unstaffed station moves nothing.",
+  "es": "#v Enviando#!: la $electricity$ es barata aquí, así que la central envía el excedente a la red a cambio de $grid_power$.\\n#v Recibiendo#!: la $electricity$ es cara aquí, así que la central compra energía de la red con $grid_power$.\\n#v Inactiva#!: la central está en una red pero no mueve nada este mes. Su descripción de modo explica por qué.\\n#v Desconectada#!: fuera de la red hasta el siguiente equilibrado mensual.\\nA una central con poco personal se le ordena mover más para compensar la diferencia, hasta un 20% de dotación. Una central sin personal no mueve nada."
  },
  "TE_STATE_GRID_ROW_MODE_TT": {
   "en": "#b Mode#!\\n$TE_STATE_GRID_ROW_MODE_LEGEND$",
@@ -4004,8 +4036,8 @@
   "es": "Tránsito"
  },
  "TE_STATE_GRID_ROW_PASS_TT": {
-  "en": "#b Pass-through#!\\nThis station takes in its market's import: it buys #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#! $grid_power$ a week from across the border and sells it into its own market at the same fixed price, which costs it nothing. Without it the market would buy far more $grid_power$ than it sells and read as short of it.",
-  "es": "#b Tránsito#!\\nEsta estación absorbe la importación de su mercado: compra #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#! $grid_power$ a la semana al otro lado de la frontera y la vende en su propio mercado al mismo precio fijo, lo que no le cuesta nada. Sin ella, el mercado compraría mucha más $grid_power$ de la que vende y figuraría con déficit."
+  "en": "#b Pass-through#!\\nThis station takes in its market's import. The station buys #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#! $grid_power$ a week from across the border and sells it into its own market at the same fixed price. Therefore, the trade costs the station nothing. Without the station, the market would buy far more $grid_power$ than it sells and read as short of it.",
+  "es": "#b Tránsito#!\\nEsta central absorbe la importación de su mercado. La central compra #v [State.MakeScope.ScriptValue('te_grid_import_disp')|1]#! de $grid_power$ a la semana al otro lado de la frontera y los vende en su propio mercado al mismo precio fijo. Por tanto, el comercio no le cuesta nada a la central. Sin la central, el mercado compraría mucha más $grid_power$ de la que vende y parecería escaso de ella."
  },
  "TE_STATE_GRID_ROW_SIZE": {
   "en": "Grid size",
@@ -4016,12 +4048,12 @@
   "es": "#b Tamaño de la red#!\\nEl número de estaciones de la [concept_power_grid|l] de este estado, incluida la suya."
  },
  "TE_STATE_GRID_TT": {
-  "en": "#bold [concept_power_grid]#!\\nOnce a month the grid moves $electricity$ from states where it is cheap to states where it is expensive, until it sells at one price in the sending states and, to cover the losses on the way, at a higher price in the receiving ones.\\n\\nStations on this grid: #v [State.MakeScope.ScriptValue('te_grid_region_size_disp')|0]#!\\nSupply: #v [State.MakeScope.ScriptValue('te_grid_region_ratio_disp')|%0]#! of demand\\nMode: #v $TE_STATE_GRID_MODE_NAME$#!\\n$building_grid_undersea_cable_range_add$: #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')]",
-  "es": "#bold [concept_power_grid]#!\\nUna vez al mes la red mueve $electricity$ de los estados donde es barata a los estados donde es cara, hasta que se vende a un único precio en los estados emisores y, para cubrir las pérdidas por el camino, a un precio más alto en los receptores.\\n\\nEstaciones en esta red: #v [State.MakeScope.ScriptValue('te_grid_region_size_disp')|0]#!\\nSuministro: #v [State.MakeScope.ScriptValue('te_grid_region_ratio_disp')|%0]#! de la demanda\\nModo: #v $TE_STATE_GRID_MODE_NAME$#!\\n$building_grid_undersea_cable_range_add$: #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')|l]"
+  "en": "#bold [concept_power_grid]#!\\nOnce a month, the grid moves $electricity$ from states where it is cheap to states where it is expensive. The moving stops once $electricity$ sells at one price in the sending states and at a higher price in the receiving ones. The higher price covers the losses on the way.\\n\\nStations on this grid: #v [State.MakeScope.ScriptValue('te_grid_region_size_disp')|0]#!\\nSupply: #v [State.MakeScope.ScriptValue('te_grid_region_ratio_disp')|%0]#! of demand\\nMode: #v $TE_STATE_GRID_MODE_NAME$#!\\n$building_grid_undersea_cable_range_add$: #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')]",
+  "es": "#bold [concept_power_grid]#!\\nUna vez al mes, la red mueve $electricity$ de los estados donde es barata a los estados donde es cara. El movimiento se detiene cuando la $electricity$ se vende a un mismo precio en los estados que envían y a un precio más alto en los que reciben. El precio más alto cubre las pérdidas por el camino.\\n\\nCentrales en esta red: #v [State.MakeScope.ScriptValue('te_grid_region_size_disp')|0]#!\\nSuministro: #v [State.MakeScope.ScriptValue('te_grid_region_ratio_disp')|%0]#! de la demanda\\nModo: #v $TE_STATE_GRID_MODE_NAME$#!\\n$building_grid_undersea_cable_range_add$: #v [State.MakeScope.ScriptValue('te_grid_cable_range_disp')|0]#! [Concept('concept_sea_node', '$concept_sea_nodes|q$')]"
  },
  "TE_STATE_HOMELAND_TT": {
-  "en": "#bold [concept_homeland_dynamics]#!\\nCreation Rate: #v +[State.MakeScope.ScriptValue('te_homeland_annual_progress')|1]%#! a year #grey (base 10%)#!\\nRemoval Rate: #v +[State.MakeScope.ScriptValue('te_homeland_removal_annual_progress')|1]%#! a year #grey (slower under the UN Convention on Cultural Diversity)#!\\nChange Speed: [State.GetModifier.GetValueWithBreakdownFor('state_homeland_change_speed_mult')]\\nCreation Threshold: #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_CREATION_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_form_threshold')|%0]#!#!#! of the population\\nRemoval Threshold: below #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_REMOVAL_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_disappear_threshold')|%0]#!#!#!\\n$TOOLTIP_DELIMITER$\\n#bold Multipliers#!\\n• State [concept_turmoil] #v 25%#! or more: #v ×1.25#!; #v 50%#! or more: #v ×1.5#!\\n• [concept_legitimacy] under #v 25#!: #v ×0.5#!; #v 75#! or more: #v ×1.25#!\\n$TOOLTIP_DELIMITER$\\n#bold Enabled by any one of#!\\n$TE_HOMELAND_UNLOCK_SOURCES$",
-  "es": "#bold [concept_homeland_dynamics]#!\\nTasa de creación: #v +[State.MakeScope.ScriptValue('te_homeland_annual_progress')|1]%#! al año #grey (base 10%)#!\\nTasa de eliminación: #v +[State.MakeScope.ScriptValue('te_homeland_removal_annual_progress')|1]%#! al año #grey (más lenta bajo la Convención sobre la diversidad cultural de la ONU)#!\\nVelocidad de cambio: [State.GetModifier.GetValueWithBreakdownFor('state_homeland_change_speed_mult')]\\nUmbral de creación: #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_CREATION_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_form_threshold')|%0]#!#!#! de la población\\nUmbral de eliminación: por debajo de #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_REMOVAL_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_disappear_threshold')|%0]#!#!#!\\n$TOOLTIP_DELIMITER$\\n#bold Multiplicadores#!\\n• [concept_turmoil] del estado #v 25%#! o más: #v ×1,25#!; #v 50%#! o más: #v ×1,5#!\\n• [concept_legitimacy] por debajo de #v 25#!: #v ×0,5#!; #v 75#! o más: #v ×1,25#!\\n$TOOLTIP_DELIMITER$\\n#bold Habilitado por cualquiera de estas cosas#!\\n$TE_HOMELAND_UNLOCK_SOURCES$"
+  "en": "#bold [concept_homeland_dynamics]#!\\nCreation Rate: #v +[State.MakeScope.ScriptValue('te_homeland_annual_progress')|1]%#! a year #grey (base 10%)#!\\nRemoval Rate: #v +[State.MakeScope.ScriptValue('te_homeland_removal_annual_progress')|1]%#! a year #grey (slower under the UN Convention on Cultural Diversity)#!\\nChange Speed: [State.GetModifier.GetValueWithBreakdownFor('state_homeland_change_speed_mult')]\\nCreation Threshold: #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_CREATION_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_form_threshold')|%0]#!#!#! of the population\\nRemoval Threshold: below #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_REMOVAL_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_disappear_threshold')|%0]#!#!#!\\n$TOOLTIP_DELIMITER$\\n#bold Multipliers#!\\n• State [concept_turmoil] at #v 25%#! or more: #v ×1.25#!, at #v 50%#! or more: #v ×1.5#!\\n• [concept_legitimacy] under #v 25#!: #v ×0.5#!, at #v 75#! or more: #v ×1.25#!\\n$TOOLTIP_DELIMITER$\\n#bold Enabled by any one of#!\\n$TE_HOMELAND_UNLOCK_SOURCES$",
+  "es": "#bold [concept_homeland_dynamics]#!\\nTasa de creación: #v +[State.MakeScope.ScriptValue('te_homeland_annual_progress')|1]%#! al año #grey (base 10%)#!\\nTasa de eliminación: #v +[State.MakeScope.ScriptValue('te_homeland_removal_annual_progress')|1]%#! al año #grey (más lenta con la Convención de la ONU sobre la diversidad cultural)#!\\nVelocidad de cambio: [State.GetModifier.GetValueWithBreakdownFor('state_homeland_change_speed_mult')]\\nUmbral de creación: #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_CREATION_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_form_threshold')|%0]#!#!#! de la población\\nUmbral de eliminación: por debajo de #tooltippable #tooltip:[State.GetTooltipTag],TE_HOMELAND_REMOVAL_THRESHOLD_TT #v [State.MakeScope.ScriptValue('homeland_culture_disappear_threshold')|%0]#!#!#!\\n$TOOLTIP_DELIMITER$\\n#bold Multiplicadores#!\\n• [concept_turmoil|U] del estado en #v 25%#! o más: #v ×1,25#!, en #v 50%#! o más: #v ×1,5#!\\n• [concept_legitimacy|U] por debajo de #v 25#!: #v ×0,5#!, en #v 75#! o más: #v ×1,25#!\\n$TOOLTIP_DELIMITER$\\n#bold Habilitada por cualquiera de#!\\n$TE_HOMELAND_UNLOCK_SOURCES$"
  },
  "TE_STATE_POINTS_ROW_AVAILABLE": {
   "en": "Available",
@@ -4031,9 +4063,21 @@
   "en": "Generated",
   "es": "Generados"
  },
+ "TE_STATE_RB_IN_BLOC": {
+  "en": "In the regional bloc seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
+  "es": "En el bloque regional con sede en #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!"
+ },
+ "TE_STATE_RB_NO_BLOC": {
+  "en": "In no bloc",
+  "es": "En ningún bloque"
+ },
  "TE_STATE_RB_STATUS": {
   "en": "Regional Bloc",
   "es": "Bloque regional"
+ },
+ "TE_STATE_RB_TT": {
+  "en": "#bold Regional Bloc#!\\nThe regional bloc this state belongs to. Below it, what the blocs and Regional Diversity do here, such as a Development Board, a State Guard, a Special Economic Zone or an outlier's drag. Hover one for its effects. The state's modifier icons leave these out. The bloc's own page is in the Private Actors window.",
+  "es": "#bold Bloque regional#!\\nEl bloque regional al que pertenece este estado. Debajo, lo que hacen aquí los bloques y la Diversidad regional, como una Junta de desarrollo, una Guardia estatal, una Zona económica especial o el lastre de un caso atípico. Pasa el cursor sobre uno para ver sus efectos. Los iconos de modificadores del estado no los incluyen. La página propia del bloque está en la ventana de Agentes privados."
  },
  "TE_STATE_SEABED_BASIN_STATUS": {
   "en": "Ocean Basin: $TE_STATE_SEABED_ROW_BASIN_VALUE$",
@@ -4056,8 +4100,8 @@
   "es": "#b Cuenca oceánica#!\\nLa costa de este estado da al océano $TE_STATE_SEABED_BASIN_NAME$. Sus niveles de $building_ocean_mine$ toman primero una [concept_seabed_licence|l] del $TE_STATE_SEABED_BASIN_NAME$, y el estado suma al peso de nuestra reclamación allí."
  },
  "TE_STATE_SEABED_ROW_CLAIMS_TT": {
-  "en": "#b Our Claims in the $TE_STATE_SEABED_BASIN_NAME$#!\\nOur unused [concept_seabed_claim]s in this state's basin. A new $building_ocean_mine$ level here takes one and works at full throughput; with none left it takes another basin's license and works at #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. As of the last monthly update.",
-  "es": "#b Nuestras reclamaciones en el $TE_STATE_SEABED_BASIN_NAME$#!\\nNuestras [Concept('concept_seabed_claim', 'reclamaciones del lecho marino')] sin usar en la cuenca de este estado. Un nuevo nivel de $building_ocean_mine$ aquí toma una y funciona a pleno rendimiento; si no queda ninguna, toma la licencia de otra cuenca y funciona con #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#! de rendimiento. Según la última actualización mensual."
+  "en": "#b Our Claims in the $TE_STATE_SEABED_BASIN_NAME$#!\\nOur unused [concept_seabed_claim]s in this state's basin. A new $building_ocean_mine$ level here takes one and works at full throughput. With none left, it takes another basin's license and works at #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. These figures are as of the last monthly update.",
+  "es": "#b Nuestras reclamaciones en la $TE_STATE_SEABED_BASIN_NAME$#!\\nNuestras [concept_seabed_claim|l]s sin usar en la cuenca de este estado. Un nuevo nivel de $building_ocean_mine$ aquí toma una y trabaja a pleno rendimiento. Si no queda ninguna, toma la licencia de otra cuenca y trabaja al #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. Estas cifras corresponden a la última actualización mensual."
  },
  "TE_STATE_SEABED_ROW_LICENCES_TT": {
   "en": "#b Licenses Here#!\\nThis state has #v [State.MakeScope.ScriptValue('te_seabed_state_levels')|0]#! $building_ocean_mine$ levels: #v [State.MakeScope.ScriptValue('te_seabed_state_built_levels')|0]#! built and #v [State.MakeScope.ScriptValue('te_seabed_state_queued_levels')|0]#! queued. [concept_seabed_licence]s on them: #v [State.MakeScope.ScriptValue('te_seabed_state_records')|0]#!, #v [State.MakeScope.ScriptValue('te_seabed_state_local_records')|0]#! from its own basin and #v [State.MakeScope.ScriptValue('te_seabed_state_distant_records')|0]#! from others.[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_unrecorded'), '(CFixedPoint)0'), 'TE_STATE_SEABED_LICENCES_WAITING')]\\n\\nA license stays with its level for good, and passes with the state if it changes hands.",
@@ -4104,8 +4148,8 @@
   "es": "si este país es atacado o deja de celebrar elecciones"
  },
  "TE_STATE_UN_MISSION_BARRED": {
-  "en": "\\n#v While the mission is here, a war goal the initiator of a play adds against this country, if the initiator is a represented member of the United Nations, is struck; unification goals and goals of the type the play opened with cost twice the usual infamy instead.#!",
-  "es": "\\n#v Mientras la misión esté aquí, se anula el objetivo de guerra que añada contra este país el iniciador de una jugada diplomática, si el iniciador es un miembro con representación de las Naciones Unidas; los objetivos de unificación y los del tipo con el que se abrió la jugada cuestan en su lugar el doble de la infamia habitual.#!"
+  "en": "\\n#v While the mission is here, a war goal the initiator of a play adds against this country is struck, if the initiator is a represented member of the United Nations. Unification goals and goals of the type the play opened with are not struck. They cost twice the usual infamy instead.#!",
+  "es": "\\n#v Mientras la misión está aquí, se anula todo objetivo de guerra que el iniciador de una jugada añada contra este país, si el iniciador es un miembro representado de las Naciones Unidas. Los objetivos de unificación y los del tipo con el que se abrió la jugada no se anulan. En cambio, cuestan el doble de infamia habitual.#!"
  },
  "TE_STATE_UN_MISSION_FORCE": {
   "en": "\\nThe [concept_un_standing_force] serves in it as one more contributor.",
@@ -4156,8 +4200,8 @@
   "es": "#b [concept_inheritance_concentration]#!\\nLa puntuación actual de este estado y el objetivo hacia el que se dirige: avanza un 3% del camino cada año. Cuanto más se aleja la puntuación de 50, en un sentido o en otro, más intensos son sus efectos."
  },
  "TE_STATE_WEALTH_TT": {
-  "en": "#bold [concept_inheritance_concentration]#!\\nWhat this state's own score and its country's inheritance law do here. Above 50 the state has $inh_concentrated_property$ and, in farming country, $inh_land_hunger$; below 50, $inh_dispersed_property$. $law_equal_inheritance$, $law_primogeniture$ and $amendment_undivided_farm_succession$ each add one more, scaled by the state's share of Peasants and Farmers: $inh_forced_heirship_rural$, $inh_primogeniture_rural$ and $inh_undivided_farm_rural$. Hover one for its effects; the state's modifier icons leave them out.",
-  "es": "#bold [concept_inheritance_concentration]#!\\nLo que hacen aquí la puntuación propia de este estado y la ley de herencia de su país. Por encima de 50 el estado tiene $inh_concentrated_property$ y, en zonas agrícolas, $inh_land_hunger$; por debajo de 50, $inh_dispersed_property$. $law_equal_inheritance$, $law_primogeniture$ y $amendment_undivided_farm_succession$ añaden cada uno uno más, escalado según la proporción de Campesinos y Agricultores del estado: $inh_forced_heirship_rural$, $inh_primogeniture_rural$ y $inh_undivided_farm_rural$. Pasa el cursor sobre uno para ver sus efectos; los iconos de modificador del estado los omiten."
+  "en": "#bold [concept_inheritance_concentration]#!\\nThe state's own score and its country's inheritance law set the modifiers here. Above 50, the state has $inh_concentrated_property$ and, in farming country, $inh_land_hunger$. Below 50, the state has $inh_dispersed_property$. $law_equal_inheritance$, $law_primogeniture$ and $amendment_undivided_farm_succession$ each add one more modifier, scaled by the state's share of Peasants and Farmers: $inh_forced_heirship_rural$, $inh_primogeniture_rural$ and $inh_undivided_farm_rural$. Hover one for its effects. The state's modifier icons leave them out.",
+  "es": "#bold [concept_inheritance_concentration]#!\\nLa puntuación propia del estado y la ley de herencia de su país fijan aquí los modificadores. Por encima de 50, el estado tiene $inh_concentrated_property$ y, en el campo, $inh_land_hunger$. Por debajo de 50, el estado tiene $inh_dispersed_property$. $law_equal_inheritance$, $law_primogeniture$ y $amendment_undivided_farm_succession$ añaden cada una un modificador más, escalado según la proporción de Campesinos y Agricultores del estado: $inh_forced_heirship_rural$, $inh_primogeniture_rural$ y $inh_undivided_farm_rural$. Pasa el cursor sobre uno para ver sus efectos. Los iconos de modificadores del estado no los incluyen."
  },
  "TE_TECHNOCRATIC_MODEL_ABROAD": {
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
@@ -4172,8 +4216,8 @@
   "es": "Poner nuestro peso a favor de las Naciones Unidas. Mientras lo hagamos, contamos como impulsores en su pilar de #G Compromiso#!, en proporción a nuestro [concept_un_weight|l], lo que eleva el objetivo hacia el que se mueve la [concept_un_authority|l]."
  },
  "UN_CONVENE_CONFERENCE_TT": {
-  "en": "We will convene a #bold founding conference#! for a new United Nations. It sits for 12 months; then the new organization is founded, with us as founder, headquarters host and (as a [concept_great_power]) a permanent member. It starts weak (authority 25) under the founding charter, with no reforms and no agencies. The world's leading power, if it is not us, is asked to join, stay out, or #R oppose#! — and its opposition ends the conference and bars another for ten years.",
-  "es": "Convocaremos una #bold conferencia fundacional#! para unas nuevas Naciones Unidas. Se reúne durante 12 meses; después se funda la nueva organización, con nosotros como fundador, anfitrión de la sede y (como [concept_great_power|l]) miembro permanente. Empieza débil (autoridad 25) bajo la carta fundacional, sin reformas ni agencias. A la principal potencia del mundo, si no somos nosotros, se le pide que se una, que se mantenga al margen o que se #R oponga#!; su oposición pone fin a la conferencia e impide otra durante diez años."
+  "en": "We will convene a #bold founding conference#! for a new United Nations. The conference sits for 12 months. Then the new organization is founded, with us as founder, headquarters host and (as a [concept_great_power]) a permanent member. The new organization starts weak, at authority 25 under the founding charter, with no reforms and no agencies. Unless we are the world's leading power, that power is asked to join, stay out or #R oppose#!. Its opposition ends the conference and bars another for ten years.",
+  "es": "Convocaremos una #bold conferencia fundacional#! para unas nuevas Naciones Unidas. La conferencia dura 12 meses. Después se funda la nueva organización, con nosotros como fundador, anfitrión de la sede y (como [concept_great_power|l]) miembro permanente. La nueva organización empieza débil, con autoridad 25 bajo la carta fundacional, sin reformas y sin agencias. Salvo que seamos la potencia líder del mundo, a esa potencia se le pide que se una, se mantenga al margen u #R oponga#!. Su oposición pone fin a la conferencia e impide otra durante diez años."
  },
  "UN_DEFUND_DEVELOPMENT_DESC": {
   "en": "Stop contributing to UN development programs, at whatever size. Its benefits end, its money stops counting toward the UN's #bold funding#! pillar and no longer pays the [concept_un_development_fund]'s grants, and the recipients' goodwill fades over the next few years.",
@@ -4188,28 +4232,28 @@
   "es": "Comprometer grano a la Reserva Mundial de Alimentos"
  },
  "UN_FOOD_RESERVE_PLEDGE_DESC": {
-  "en": "Pledge grain from our Strategic Reserve to the [concept_un_food_reserve]. Whenever a new [concept_un_mission_aid] opens anywhere but in our own country, the Reserve may take up to a quarter of the grain we hold, at most 2,500 units, while we hold at least 500. Each time it draws on us our international standing rises. We may withdraw the pledge at any time.",
-  "es": "Comprometer grano de nuestra Reserva estratégica con la [concept_un_food_reserve]. Siempre que se abra una nueva [concept_un_mission_aid|l] en cualquier lugar que no sea nuestro propio país, la Reserva puede tomar hasta una cuarta parte del grano que tengamos, como máximo 2 500 unidades, mientras tengamos al menos 500. Cada vez que recurre a nosotros, aumenta nuestra posición internacional. Podemos retirar el compromiso en cualquier momento."
+  "en": "Pledge grain from our Strategic Reserve to the [concept_un_food_reserve]. Whenever a new [concept_un_mission_aid] opens anywhere other than in our own country, the Reserve may take up to 25% of the grain we hold, at most 2,500 units, while we hold at least 500. Each time the Reserve draws on us, our international standing rises. We may withdraw the pledge at any time.",
+  "es": "Compromete grano de nuestra Reserva estratégica con la [concept_un_food_reserve|l]. Cada vez que se abra una nueva [concept_un_mission_aid|l] en cualquier lugar que no sea nuestro propio país, la Reserva puede tomar hasta el 25% del grano que tengamos, como máximo 2 500 unidades, mientras tengamos al menos 500. Cada vez que la Reserva recurre a nosotros, sube nuestra posición internacional. Podemos retirar el compromiso en cualquier momento."
  },
  "UN_FOOD_RESERVE_WITHDRAW": {
   "en": "Withdraw Our Grain Pledge",
   "es": "Retirar nuestro compromiso de grano"
  },
  "UN_FOOD_RESERVE_WITHDRAW_DESC": {
-  "en": "Withdraw our pledge to the [concept_un_food_reserve]. The Reserve draws nothing more from our Strategic Reserve; what it already took stays given.",
-  "es": "Retirar nuestro compromiso con la [concept_un_food_reserve]. La Reserva no toma nada más de nuestra Reserva estratégica; lo que ya tomó queda como entregado."
+  "en": "Withdraw our pledge to the [concept_un_food_reserve]. The Reserve draws nothing more from our Strategic Reserve. What it already took stays given.",
+  "es": "Retira nuestro compromiso con la [concept_un_food_reserve|l]. La Reserva no toma nada más de nuestra Reserva estratégica. Lo que ya tomó queda como entregado."
  },
  "UN_FUND_DEVELOPMENT_DESC": {
-  "en": "Contribute to UN development programs, starting at #bold Token#! size: 0.0625% of our [Concept('concept_gdp', 'GDP')] a year, paid weekly. The money pays the [concept_un_development_fund]'s grants to the poorest members, as long as we pay our [concept_un_dues]. The contribution can be raised to Small (0.125%), Modest (0.25%), Substantial (0.5%) or Generous (1%); each doubling of the money adds a quarter of the Substantial size's benefits. In return our [concept_infamy] decays faster and our [concept_prestige] rises (+2% and +1% at Token, up to +10% and +5% at Generous), the program earns UN standing once it has run two years, and the members the Fund pays grow more receptive to our lobbying as they come to count on our money. Its money counts toward the UN's #bold funding#! pillar. Requires a [concept_un_development_fund] the [concept_un_general_assembly] has founded, and that the Fund pays us no grant.",
-  "es": "Contribuir a los programas de desarrollo de la ONU, empezando con el tamaño #bold Simbólico#!: un 0,0625% de nuestro [Concept('concept_gdp', 'PIB')] al año, pagado semanalmente. El dinero paga las subvenciones del [concept_un_development_fund] a los miembros más pobres, mientras paguemos nuestras [concept_un_dues|l]. La contribución puede aumentarse a Pequeño (0,125%), Modesto (0,25%), Sustancial (0,5%) o Generoso (1%); cada duplicación del dinero añade una cuarta parte de los beneficios del tamaño Sustancial. A cambio, nuestra [concept_infamy|l] decae más rápido y nuestro [concept_prestige|l] aumenta (+2% y +1% con el tamaño Simbólico, hasta +10% y +5% con el Generoso), el programa gana posición en la ONU una vez que lleva dos años en marcha, y los miembros a los que paga el Fondo se vuelven más receptivos a nuestro cabildeo a medida que empiezan a contar con nuestro dinero. Su dinero cuenta para el pilar de #bold financiación#! de la ONU. Requiere un [concept_un_development_fund] que la [concept_un_general_assembly] haya fundado, y que el Fondo no nos pague ninguna subvención."
+  "en": "Contribute to UN development programs, starting at #bold Token#! size: 0.0625% of our [Concept('concept_gdp', 'GDP')] a year, paid weekly. The money pays the [concept_un_development_fund]'s grants to the poorest members, as long as we pay our [concept_un_dues]. The contribution can be raised to Small (0.125%), Modest (0.25%), Substantial (0.5%) or Generous (1%). Each doubling of the money adds 25% of the Substantial size's benefits. In return our [concept_infamy] decays faster and our [concept_prestige] rises, by +2% and +1% at Token and up to +10% and +5% at Generous. The program earns UN standing once it has run two years. The members the Fund pays also grow more receptive to our lobbying as they come to count on our money. The contribution counts toward the UN's #bold funding#! pillar. Requires a [concept_un_development_fund] that the [concept_un_general_assembly] has founded. The Fund must pay us no grant.",
+  "es": "Contribuye a los programas de desarrollo de la ONU, empezando con el tamaño #bold Simbólico#!: el 0,0625% de nuestro [Concept('concept_gdp', 'PIB')] al año, pagado semanalmente. El dinero financia las subvenciones del [concept_un_development_fund|l] a los miembros más pobres, mientras paguemos nuestras [concept_un_dues|l]. La contribución puede subirse a Pequeña (0,125%), Modesta (0,25%), Sustancial (0,5%) o Generosa (1%). Cada duplicación del dinero añade el 25% de los beneficios del tamaño Sustancial. A cambio, nuestra [concept_infamy|l] decae más rápido y nuestro [concept_prestige|l] sube, un +2% y un +1% con Simbólica y hasta un +10% y un +5% con Generosa. El programa gana posición en la ONU una vez que lleva dos años en marcha. Los miembros a los que paga el Fondo también se vuelven más receptivos a nuestro cabildeo a medida que cuentan con nuestro dinero. La contribución cuenta para el pilar de #bold financiación#! de la ONU. Requiere un [concept_un_development_fund|l] fundado por la [concept_un_general_assembly|l]. El Fondo no debe pagarnos ninguna subvención."
  },
  "UN_HUMAN_RIGHTS_DESC": {
   "en": "Champion human rights at the United Nations. While we do, it counts toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
   "es": "Defender los derechos humanos en las Naciones Unidas. Mientras lo hagamos, cuenta para el pilar de #bold Financiación#! de la ONU, en proporción a nuestro [concept_un_weight|l]."
  },
  "UN_LIFT_SANCTIONS_DESC": {
-  "en": "Lift the [concept_un_sanctions] we enforce: the country they target loses their penalties, and the embargoes the Assembly imposed with them. Sanctions nobody enforces any more are lifted too; another member's stay in force. $UN_LIFT_SANCTIONS_EFFECTS$",
-  "es": "Levantar las [concept_un_sanctions|l] que aplicamos: el país al que van dirigidas pierde sus penalizaciones, y los embargos que la Asamblea impuso con ellas. También se levantan las sanciones que ya nadie aplica; las de otro miembro siguen en vigor. $UN_LIFT_SANCTIONS_EFFECTS$"
+  "en": "Lift the [concept_un_sanctions] we enforce. The country they target loses their penalties, and the embargoes the Assembly imposed with them. Sanctions that nobody enforces any more are lifted too. Another member's sanctions stay in force. $UN_LIFT_SANCTIONS_EFFECTS$",
+  "es": "Levanta las [concept_un_sanctions|l] que aplicamos. El país al que se dirigen pierde sus penalizaciones y los embargos que la Asamblea impuso con ellas. También se levantan las sanciones que ya nadie aplica. Las sanciones de otro miembro siguen en vigor. $UN_LIFT_SANCTIONS_EFFECTS$"
  },
  "UN_LOBBY_ACCEPT_BASE": {
   "en": "from pledging a vote away before the debate is even heard",
@@ -4260,20 +4304,20 @@
   "es": "Proponer un embargo de armas"
  },
  "UN_PROPOSE_ARMS_EMBARGO_DESC": {
-  "en": "Ask the General Assembly to impose a [concept_un_arms_embargo] on a country whose record gives it grounds (a [concept_un_case] of 40 or more) and that is our rival or at war with a member, but is not our ally, our overlord or our subject. A #bold binding#! resolution, carried by a simple majority. If it carries, for ten years the target's [concept_trade_advantage] in every [Concept('concept_military_good', 'military good')] falls by 30%, imports and exports alike, and its military goods cost 5% more, both scaled by the UN's [concept_un_enforcement]. A [concept_un_veto] leaves a voluntary embargo: half the penalty, for five years. Requires Charter Reform I, and that we are not under an arms embargo ourselves.",
-  "es": "Pedir a la Asamblea General que imponga un [concept_un_arms_embargo|l] a un país cuyo historial le da motivos (una [concept_un_case|l] de 40 o más) y que es nuestro rival o está en guerra con un miembro, pero no es nuestro aliado, soberano ni súbdito. Una resolución #bold vinculante#!, aprobada por mayoría simple. Si se aprueba, durante diez años la [concept_trade_advantage|l] del objetivo en todo [Concept('concept_military_good', 'bien militar')] cae un 30%, tanto en importaciones como en exportaciones, y sus bienes militares cuestan un 5% más, ambos escalados por la [concept_un_enforcement|l]. Un [concept_un_veto|l] deja un embargo voluntario: la mitad de la penalización, durante cinco años. Requiere la Reforma de la Carta I, y que no estemos nosotros mismos bajo un embargo de armas."
+  "en": "Ask the General Assembly to impose a [concept_un_arms_embargo] on a country that is our rival or at war with a member, and is not our ally, our overlord or our subject. The country's record must give grounds, with a [concept_un_case] of 40 or more. This is a #bold binding#! resolution, and a simple majority carries it. If it carries, for ten years the target's [concept_trade_advantage] in every [Concept('concept_military_good', 'military good')] falls by 30%, imports and exports alike, and its military goods cost 5% more. The UN's [concept_un_enforcement] scales both effects. A [concept_un_veto] leaves a [concept_un_graduated_form], a voluntary embargo with half the penalty for five years. Requires Charter Reform I, and that we are not under an arms embargo ourselves.",
+  "es": "Pide a la Asamblea General que imponga un [concept_un_arms_embargo|l] a un país que es nuestro rival o está en guerra con un miembro, y que no es nuestro aliado, nuestro soberano ni nuestro súbdito. El historial del país debe dar motivos, con una [concept_un_case|l] de 40 o más. Es una resolución #bold vinculante#!, y la aprueba una mayoría simple. Si se aprueba, durante diez años la [concept_trade_advantage|l] del objetivo en todo [Concept('concept_military_good', 'bien militar')] baja un 30%, tanto en importaciones como en exportaciones, y sus bienes militares cuestan un 5% más. La [concept_un_enforcement|l] de la ONU escala ambos efectos. Un [concept_un_veto|l] deja una [concept_un_graduated_form|l], un embargo voluntario con la mitad de la penalización durante cinco años. Requiere la Reforma de la Carta I y que nosotros no estemos bajo un embargo de armas."
  },
  "UN_PROPOSE_ARMS_EMBARGO_TT": {
-  "en": "#bold A General Assembly vote has been called#! on an arms embargo. Human members can vote at once; AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
-  "es": "#bold Se ha convocado una votación de la Asamblea General#! sobre un embargo de armas. Los miembros humanos pueden votar de inmediato; los miembros de la IA votan entre el noveno y el undécimo mes, y un [concept_un_permanent_member|l] puede ejercer su [concept_un_veto|l]. Los resultados llegan al cabo de un año."
+  "en": "#bold A General Assembly vote has been called#! on an arms embargo. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
+  "es": "#bold Se ha convocado una votación de la Asamblea General#! sobre un embargo de armas. Los miembros humanos pueden votar de inmediato. Los miembros de la IA votan entre el noveno y el undécimo mes, y un [concept_un_permanent_member|l] puede ejercer el [concept_un_veto|l]. Los resultados llegan al cabo de un año."
  },
  "UN_PROPOSE_CEASEFIRE_DESC": {
   "en": "Move the General Assembly to order a country that started a war against a member to cease fire. Its record must give the Assembly grounds: a [concept_un_case] of 40 or more. This is a #bold binding#! resolution. If it carries, the aggressor is under a ceasefire order for 24 months, and every month it goes on fighting a member its [concept_war_support] in that war falls by 2.5 × the UN's [concept_un_enforcement]. No peace is imposed: the war ends when the aggressor capitulates or makes peace. If a [concept_un_permanent_member] casts a [concept_un_veto], the Assembly can only call for a ceasefire, which lowers the aggressor's war support once and does nothing more. Requires Charter Reform II. #G UN credibility +1 if it carries.#!",
   "es": "Instar a la Asamblea General a ordenar el cese del fuego a un país que ha iniciado una guerra contra un miembro. Su historial debe dar motivos a la Asamblea: una [concept_un_case|l] de 40 o más. Es una resolución #bold vinculante#!. Si se aprueba, el agresor queda bajo una orden de alto el fuego durante 24 meses, y cada mes que siga combatiendo contra un miembro su [concept_war_support|l] en esa guerra cae 2,5 × la [concept_un_enforcement|l]. No se impone ninguna paz: la guerra termina cuando el agresor capitula o hace la paz. Si un [concept_un_permanent_member|l] emite un [concept_un_veto|l], la Asamblea solo puede pedir un alto el fuego, lo que reduce una sola vez el respaldo a la guerra del agresor y nada más. Requiere la Reforma de la Carta II. #G +1 de credibilidad de la ONU si se aprueba.#!"
  },
  "UN_PROPOSE_CEASEFIRE_TT": {
-  "en": "#bold A General Assembly vote has been called#! on a binding ceasefire. Human members can vote at once; AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
-  "es": "#bold Se ha convocado una votación de la Asamblea General#! sobre un alto el fuego vinculante. Los miembros humanos pueden votar de inmediato; los miembros de la IA votan entre el noveno y el undécimo mes, y un [concept_un_permanent_member|l] puede ejercer su [concept_un_veto|l]. Los resultados llegan al cabo de un año."
+  "en": "#bold A General Assembly vote has been called#! on a binding ceasefire. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year.",
+  "es": "#bold Se ha convocado una votación de la Asamblea General#! sobre un alto el fuego vinculante. Los miembros humanos pueden votar de inmediato. Los miembros de la IA votan entre el noveno y el undécimo mes, y un [concept_un_permanent_member|l] puede ejercer el [concept_un_veto|l]. Los resultados llegan al cabo de un año."
  },
  "UN_PROPOSE_CHARTER_REFORM": {
   "en": "Table a charter reform",
@@ -4292,24 +4336,24 @@
   "es": "Proponer una resolución de la Asamblea General que condene la agresión militar de una nación rival. Su historial debe dar motivos a la Asamblea: una [concept_un_case|l] de 30 o más. Desencadena una votación entre todos los miembros de la ONU. Si se aprueba, el objetivo recibe penalizaciones diplomáticas y nosotros ganamos [concept_prestige|l] como patrocinadores de la resolución."
  },
  "UN_PROPOSE_CONDEMN_TT": {
-  "en": "#bold A General Assembly vote has been called#! to condemn military aggression. Human members can vote at once; AI members vote in the ninth to eleventh month. Results follow after a year.",
-  "es": "#bold Se ha convocado una votación de la Asamblea General#! para condenar una agresión militar. Los miembros humanos pueden votar de inmediato; los miembros de la IA votan entre el noveno y el undécimo mes. Los resultados llegan al cabo de un año."
+  "en": "#bold A General Assembly vote has been called#! to condemn military aggression. Human members can vote at once. AI members vote in the ninth to eleventh month. Results follow after a year.",
+  "es": "#bold Se ha convocado una votación de la Asamblea General#! para condenar la agresión militar. Los miembros humanos pueden votar de inmediato. Los miembros de la IA votan entre el noveno y el undécimo mes. Los resultados llegan al cabo de un año."
  },
  "UN_PROPOSE_COURT_REFERRAL": {
   "en": "Refer a Dispute to the World Court",
   "es": "Remitir una disputa al Tribunal Mundial"
  },
  "UN_PROPOSE_COURT_REFERRAL_DESC": {
-  "en": "Ask the General Assembly to send one of our [Concept('concept_claim', 'claims')] to the [concept_un_world_court]: a state we claim, other than its holder's capital, held by a represented member that is neither our overlord, our subject nor at war with us. The case we name is the one with the best odds for us. A #bold binding#! resolution, carried by a simple majority, and it needs no case against the holder's record. If it carries, the court rules about a month after the vote. If it finds for us, the holder must cede the state or defy the court, and a holder that defies it opens the way to a military mandate. If it finds for the holder, our claim on the region is withdrawn, and for twenty years a [concept_war_goal] we add there costs extra [concept_infamy]. A [concept_un_veto] turns the ruling into an advisory opinion: nothing changes hands. Requires Charter Reform I, and an International Standing of 20 or more.",
-  "es": "Pedir a la Asamblea General que lleve una de nuestras [Concept('concept_claim', 'reivindicaciones')] ante el [concept_un_world_court]: un estado que reivindicamos, distinto de la capital de su poseedor, en manos de un miembro representado que no sea nuestro soberano, nuestro súbdito ni esté en guerra con nosotros. El caso que presentamos es el que mejores probabilidades nos ofrece. Una resolución #bold vinculante#!, aprobada por mayoría simple, y no necesita un caso contra el historial del poseedor. Si se aprueba, el tribunal dictamina aproximadamente un mes después de la votación. Si falla a nuestro favor, el poseedor debe ceder el estado o desafiar al tribunal, y un poseedor que lo desafía abre la vía a un mandato militar. Si falla a favor del poseedor, se retira nuestra reivindicación sobre la región y, durante veinte años, un [concept_war_goal|l] que añadamos allí cuesta [concept_infamy|l] adicional. Un [concept_un_veto|l] convierte el fallo en una opinión consultiva: nada cambia de manos. Requiere la Reforma de la Carta I y una Posición internacional de 20 o más."
+  "en": "Ask the General Assembly to send one of our [Concept('concept_claim', 'claims')] to the [concept_un_world_court]. The state must be one we claim, other than its holder's capital. A represented member must hold it, and that member must be neither our overlord, our subject nor at war with us. The case we name is the one with the best odds for us. This is a #bold binding#! resolution, and a simple majority carries it. The referral needs no case against the holder's record. If it carries, the court rules about a month after the vote. If the court finds for us, the holder must cede the state or defy the court. A holder that defies the court opens the way to a military mandate. If the court finds for the holder, our claim on the region is withdrawn. For 20 years after that, a [concept_war_goal] we add there costs extra [concept_infamy]. A [concept_un_veto] leaves a [concept_un_graduated_form], an advisory opinion, and nothing changes hands. Requires Charter Reform I, and an International Standing of 20 or more.",
+  "es": "Pide a la Asamblea General que remita una de nuestras [Concept('concept_claim', 'reclamaciones')] al [concept_un_world_court|l]. El estado debe ser uno que reclamemos, distinto de la capital de quien lo posee. Debe poseerlo un miembro representado, que no sea ni nuestro soberano, ni nuestro súbdito, ni esté en guerra con nosotros. El caso que nombramos es el que mejores probabilidades nos da. Es una resolución #bold vinculante#!, y la aprueba una mayoría simple. La remisión no necesita un caso contra el historial de quien lo posee. Si se aprueba, el tribunal dicta sentencia aproximadamente un mes después de la votación. Si el tribunal falla a nuestro favor, quien posee el estado debe cederlo o desafiar al tribunal. Quien desafía al tribunal abre el camino a un mandato militar. Si el tribunal falla a favor de quien lo posee, se retira nuestra reclamación sobre la región. Durante los 20 años siguientes, un [concept_war_goal|l] que añadamos allí cuesta [concept_infamy|l] adicional. Un [concept_un_veto|l] deja una [concept_un_graduated_form|l], una opinión consultiva, y nada cambia de manos. Requiere la Reforma de la Carta I y una Posición internacional de 20 o más."
  },
  "UN_PROPOSE_COURT_REFERRAL_TT": {
-  "en": "#bold A General Assembly vote has been called#! on referring our claim to the World Court. Human members can vote at once; AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year, and the court rules about a month later.",
-  "es": "#bold Se ha convocado una votación de la Asamblea General#! sobre la remisión de nuestra reivindicación al Tribunal Mundial. Los miembros humanos pueden votar de inmediato; los miembros de la IA votan entre el noveno y el undécimo mes, y un [concept_un_permanent_member|l] puede ejercer su [concept_un_veto|l]. Los resultados llegan al cabo de un año, y el tribunal dictamina aproximadamente un mes después."
+  "en": "#bold A General Assembly vote has been called#! on referring our claim to the World Court. Human members can vote at once. AI members vote in the ninth to eleventh month, and a [concept_un_permanent_member] may [concept_un_veto] it. Results follow after a year, and the court rules about a month later.",
+  "es": "#bold Se ha convocado una votación de la Asamblea General#! sobre la remisión de nuestra reclamación al Tribunal Mundial. Los miembros humanos pueden votar de inmediato. Los miembros de la IA votan entre el noveno y el undécimo mes, y un [concept_un_permanent_member|l] puede ejercer el [concept_un_veto|l]. Los resultados llegan al cabo de un año, y el tribunal dicta sentencia aproximadamente un mes después."
  },
  "UN_PROPOSE_CREDENTIALS_DESC": {
-  "en": "Ask the General Assembly to suspend the [concept_un_credentials] of a member, not our ally, overlord or subject, whose record gives it grounds (a [concept_un_case] of 50 or more) and that breaches the terms of the Declaration of Human Rights or has defied the Assembly's binding decisions (a defiance record of 10 or more). A [concept_un_permanent_member] can be named only after Charter Reform II. It carries with two thirds of the members with a vote, and no [concept_un_veto] can stop it. If it carries, the member's representation is suspended for five years, or until its case falls below 30: it casts no vote, tables nothing, draws no benefits of membership and loses any permanent seat, but it still pays its [concept_un_dues]. If by the time the vote closes it has left the United Nations or its case has fallen below 30, the motion is moot. Requires Charter Reform I, and an International Standing of 20 or more.",
-  "es": "Pedir a la Asamblea General que suspenda las [concept_un_credentials|l] de un miembro, que no sea nuestro aliado, soberano ni súbdito, cuyo historial le da motivos (una [concept_un_case|l] de 50 o más) y que incumple los términos de la Declaración de Derechos Humanos o ha desafiado las decisiones vinculantes de la Asamblea (un registro de desacato de 10 o más). Un [concept_un_permanent_member|l] solo puede ser designado tras la Reforma de la Carta II. Se aprueba con dos tercios de los miembros con voto, y ningún [concept_un_veto|l] puede detenerla. Si se aprueba, la representación del miembro queda suspendida durante cinco años, o hasta que su caso caiga por debajo de 30: no emite ningún voto, no presenta ninguna moción, no recibe los beneficios de pertenencia y pierde cualquier puesto permanente, pero sigue pagando sus [concept_un_dues|l]. Si, para cuando se cierre la votación, ha abandonado las Naciones Unidas o su caso ha caído por debajo de 30, la moción queda sin objeto. Requiere la Reforma de la Carta I y una Posición internacional de 20 o más."
+  "en": "Ask the General Assembly to suspend the [concept_un_credentials] of a member that is not our ally, overlord or subject. The member's record must give grounds, with a [concept_un_case] of 50 or more. The member must also breach the terms of the Declaration of Human Rights or have a [Concept('concept_un_defiance_record', 'defiance record')] of 10 or more. A [concept_un_permanent_member] can be named only after Charter Reform II. The motion carries with 2/3 of the members with a vote, and no [concept_un_veto] can stop it. If it carries, the member's representation is suspended for five years or until its case falls below 30. In that time the member casts no vote, tables nothing, draws no benefits of membership and loses any permanent seat. The member still pays its [concept_un_dues]. If the member has left the United Nations or its case has fallen below 30 by the time the vote closes, the motion is moot. Requires Charter Reform I, and an International Standing of 20 or more.",
+  "es": "Pide a la Asamblea General que suspenda las [concept_un_credentials|l] de un miembro que no es nuestro aliado, soberano ni súbdito. El historial del miembro debe dar motivos, con una [concept_un_case|l] de 50 o más. El miembro debe además incumplir las condiciones de la Declaración de Derechos Humanos o tener un [Concept('concept_un_defiance_record', 'registro de desacato')] de 10 o más. Un [concept_un_permanent_member|l] solo puede ser señalado tras la Reforma de la Carta II. La moción se aprueba con 2/3 de los miembros con voto, y ningún [concept_un_veto|l] puede detenerla. Si se aprueba, la representación del miembro se suspende durante cinco años o hasta que su caso caiga por debajo de 30. Durante ese tiempo el miembro no vota, no presenta nada, no obtiene los beneficios de ser miembro y pierde todo puesto permanente. El miembro sigue pagando sus [concept_un_dues|l]. Si el miembro ha abandonado las Naciones Unidas o su caso ha caído por debajo de 30 cuando se cierra la votación, la moción queda sin objeto. Requiere la Reforma de la Carta I y una Posición internacional de 20 o más."
  },
  "UN_PROPOSE_CREDENTIALS_TT": {
   "en": "#bold A General Assembly vote has been called#! on suspending a member's credentials. Human members can vote at once; AI members vote in the ninth to eleventh month. It carries with two thirds of the members with a vote. Results follow after a year.",
