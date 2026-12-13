@@ -6950,5 +6950,5 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       sign; an article from the overlord keeps it.
 1361. **AI homes.** In a long game, AI governments back protection petitions only with Corporate Charters and where they
       can sign or would press; an AI home with an AI host signs the article from script (line 135 follows a month later).
-1362. **Old save.** Load a save made before this build with a redress running: it is dropped without error; no
-      `te_pa_rd_` line in `error.log`.
+1362. **Old save.** Load a save made before this build with a redress running: it is dropped without error, and
+      `error.log` names none of its old variables.

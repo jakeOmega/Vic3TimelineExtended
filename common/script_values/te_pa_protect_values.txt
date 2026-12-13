@@ -741,7 +741,8 @@ te_pa_v_fm_months = {
 
 # colonization_rights_pact (probe 5's answer): read this many months after the first rights created.
 te_pa_sc_col_months = 1
-# play_from_script (probe 6) and involvement_taken_back (probe 1's negative half): read the month after.
+# cc_demand_play (the 2026-12-13 pledges design § 12) and involvement_taken_back (probe 1's negative half): read the
+# month after.
 # involvement_taken_back arms only where the Involvement taken back is at least this much. Issue #2171: what is taken
 # back is now what could still remain of a concession's adds, at most a quarter's add (125 at strength 100) above what
 # the fade has left, so the check arms only where much more remains than that reading allows (never, while the adds
