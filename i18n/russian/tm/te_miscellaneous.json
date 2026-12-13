@@ -38519,10 +38519,6 @@
   "en": "#b Trend#!\\nWhere its strength is heading: the change over a year at its last quarter's pace. That pace is the points it bought, less what it lost going unpaid or being worn down above its ceiling. It climbs no higher than its ceiling and wears down no lower than it. #v Steady#! means it holds where it is.\\nAn exposure, an audit or a failure moves its strength at other times, and the trend leaves them out.",
   "ru": "#b Тенденция#!\\nКуда движется её сила: изменение за год в темпе её последнего квартала. Этот темп — купленные очки за вычетом потерь из-за неоплаты или износа выше потолка. Она не поднимается выше своего потолка и не опускается ниже него. #v Стабильно#! означает, что она держится там, где есть.\\nРазоблачение, проверка или провал сдвигают её силу в другое время, а тенденция их не учитывает."
  },
- "te_pa_aw_firm_sub": {
-  "en": "The Firm",
-  "ru": "Компания"
- },
  "te_pa_aw_foreign": {
   "en": "A firm of [Country.GetName], read-only: what its own government knows of it, without the controls. Choose one of our own firms at the left to return.",
   "ru": "Компания страны [Country.GetName], только для чтения: что о ней знает её собственное правительство, без средств управления. Выберите одну из наших компаний слева, чтобы вернуться."
@@ -39122,10 +39118,6 @@
  "te_pa_aw_rs_last_tt": {
   "en": "#b Last Funded#!\\nThe technology the firm's last research grant went to, the progress it added to its country's research, and the year. The share in brackets is that progress against a year of its country's [concept_innovation] at today's rate. With a laboratory, a firm funds part of a grant every year whatever its goal, and a full grant in a year it seeks [concept_te_pa_goal_tech]. See [concept_te_pa_firm_research].",
   "ru": "#b Последнее финансирование#!\\nТехнология, на которую пошёл последний исследовательский грант компании, прогресс, который он добавил к исследованиям её страны, и год. Доля в скобках — это отношение этого прогресса к годовому объёму [Concept('concept_innovation','инноваций')] её страны по сегодняшнему темпу. При наличии лаборатории компания оплачивает часть гранта каждый год независимо от своей цели, а полный грант — в год, когда стремится к цели «[concept_te_pa_goal_tech]». См. [concept_te_pa_firm_research|l]."
- },
- "te_pa_aw_show_all": {
-  "en": "Show All",
-  "ru": "Показать все"
  },
  "te_pa_aw_show_fewer": {
   "en": "Show Fewer",
@@ -40703,14 +40695,6 @@
   "en": "#b Legal Basis#!\\nThe firm wants to invest in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName], a state of [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName]. No legal basis allows the firm to invest there yet. If we obtain investment rights in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName], the firm's [concept_te_pa_favor] rises by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Any other legal basis there also counts.",
   "ru": "#b Правовая основа#!\\nКомпания хочет инвестировать в области [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName], входящей в состав страны [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName]. Пока ни одна правовая основа не позволяет компании инвестировать там. Если мы получим права на инвестиции в стране [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName], [concept_te_pa_favor|l] компании вырастет на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Любая другая правовая основа там тоже засчитывается."
  },
- "te_pa_fw_ask_works": {
-  "en": "Ask",
-  "ru": "Спросить"
- },
- "te_pa_fw_ask_works_tt": {
-  "en": "#b Ask the Firm for a Holding#!\\nOpen the state of the firm's works. On any of our states, the state card's Ask a Firm section asks our firms to found a company town, a foundation or a laboratory there. The price is lowest where the firm employs the most.",
-  "ru": "#b Попросить компанию о владении#!\\nОткройте область, где стоят предприятия компании. В любой нашей области раздел «Попросить компанию» на карточке области просит наши компании основать там посёлок компании, фонд или лабораторию. Цена ниже всего там, где компания нанимает больше всего людей."
- },
  "te_pa_fw_card_head": {
   "en": "#b What It Wants#!",
   "ru": "#b Чего она хочет#!"
@@ -40750,10 +40734,6 @@
  "te_pa_fw_mk_tt": {
   "en": "#b Export Market#!\\nThe firm exports [ScriptContainer.GetCustom('te_pa_fw_good_name')]. If another country grants us trade privileges or a treaty port while its market imports the good, the firm's [concept_te_pa_favor] rises by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_market')|0]#!. So does a promise of no tariffs on the good. The firm counts each country once, and one market every #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_market_years')|0]#! years at most. A market opened within those years counts when they end. Treaties from before the firm's first look, or from while it did not export the good, do not count.",
   "ru": "#b Экспортный рынок#!\\nКомпания экспортирует товар «[ScriptContainer.GetCustom('te_pa_fw_good_name')]». Если другая страна дарует нам торговые привилегии или договорный порт, пока её рынок импортирует этот товар, [concept_te_pa_favor|l] компании вырастет на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_market')|0]#!. То же даёт обещание не вводить пошлин на этот товар. Компания засчитывает каждую страну один раз и не более одного рынка за #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_market_years')|0]#! г. Рынок, открытый в течение этого срока, засчитывается по его окончании. Договоры, заключённые до первого взгляда компании или пока она не экспортировала товар, не учитываются."
- },
- "te_pa_fw_none": {
-  "en": "None of our firms wants anything now that would raise its [concept_te_pa_favor].",
-  "ru": "Ни одна из наших компаний сейчас не хочет ничего, что повысило бы её [concept_te_pa_favor|l]."
  },
  "te_pa_fw_tech": {
   "en": "Research: [ScriptContainer.GetCustom('te_pa_fw_tech_name')]",
@@ -44231,10 +44211,6 @@
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_arm_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_arm_dy')|=-0]#! a year",
   "ru": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#! из #v [ScriptContainer.GetVariableValue('te_pa_r_arm_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_arm_dy')|=-0]#! в год"
  },
- "te_pa_org_page_h_arm_hid": {
-  "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: a secret, its strength unknown",
-  "ru": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: тайна, сила неизвестна"
- },
  "te_pa_org_page_h_arm_none": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: none",
   "ru": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: нет"
@@ -44242,10 +44218,6 @@
  "te_pa_org_page_h_cell": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cell_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_cell_dy')|=-0]#! a year",
   "ru": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#! из #v [ScriptContainer.GetVariableValue('te_pa_r_cell_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_cell_dy')|=-0]#! в год"
- },
- "te_pa_org_page_h_cell_hid": {
-  "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: a secret, its strength unknown",
-  "ru": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: тайна, сила неизвестна"
  },
  "te_pa_org_page_h_cell_none": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: none",
@@ -44298,10 +44270,6 @@
  "te_pa_org_page_name_tt": {
   "en": "#b The [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes.",
   "ru": "#b [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nОрганизация движения «[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]»: её члены, офисы и лидеры, которые решают, как далеко за рамки закона заходит движение."
- },
- "te_pa_org_page_name_who": {
-  "en": "Name: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!",
-  "ru": "Название: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!"
  },
  "te_pa_org_page_no_demand": {
   "en": "The organization has no Demand. For each law that bears on its people, the law in force is already the best it could ask for now.",
@@ -45031,17 +44999,9 @@
   "en": "We have offered it no terms in the last two years",
   "ru": "Мы не предлагали ей условий за последние два года"
  },
- "te_pa_ov_cond_cap": {
-  "en": "Condition",
-  "ru": "Состояние"
- },
  "te_pa_ov_cond_fig": {
   "en": "Failing: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!",
   "ru": "В упадке: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!"
- },
- "te_pa_ov_cond_tt": {
-  "en": "#b Condition#!\\nHow the firms are doing, as each read it at its last turn.\\nProspering: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!\\nSteady: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!\\nFailing: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!\\nA firm is prospering when its company is. It is failing when its [concept_prosperity] is under #v [Country.MakeScope.ScriptValue('te_pa_cond_low_prosperity')|0]#! and falling, or after #v [Country.MakeScope.ScriptValue('te_pa_cond_failing_months')|0]#! months of failing.",
-  "ru": "#b Состояние#!\\nКак идут дела у компаний, по данным каждой на её последнем ходу.\\nПроцветают: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!\\nСтабильны: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!\\nВ упадке: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!\\nКомпания процветает, когда процветает её предприятие. Она в упадке, когда её [concept_prosperity|l] ниже #v [Country.MakeScope.ScriptValue('te_pa_cond_low_prosperity')|0]#! и падает, или после #v [Country.MakeScope.ScriptValue('te_pa_cond_failing_months')|0]#! мес. упадка."
  },
  "te_pa_ov_cond_word": {
   "en": "Prospering: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!",
@@ -45051,33 +45011,13 @@
   "en": "Firms",
   "ru": "Компании"
  },
- "te_pa_ov_firms_fig": {
-  "en": "Steady: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!",
-  "ru": "Стабильны: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!"
- },
  "te_pa_ov_firms_tt": {
   "en": "#b Firms#!\\nEvery [concept_company] the country has is a firm, with a goal of its own that it chooses each year from its position: #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! here.",
   "ru": "#b Компании#!\\nКаждая [Concept('concept_company', 'компания')] страны — это компания с собственной целью, которую она выбирает каждый год исходя из своего положения: #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! здесь."
  },
- "te_pa_ov_firms_word": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! in all",
-  "ru": "Всего: #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!"
- },
- "te_pa_ov_goal_cap": {
-  "en": "Common Goal",
-  "ru": "Общая цель"
- },
- "te_pa_ov_goal_fig": {
-  "en": "Held by: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#!",
-  "ru": "Преследуют: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#!"
- },
  "te_pa_ov_goal_tt": {
   "en": "#b Common Goal: [Country.GetCustom('te_pa_ov_goal_name')]#!\\nThe goal more of the country's firms pursue than any other: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#! of #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!. Each firm chooses its goal at its yearly turn.",
   "ru": "#b Общая цель: [Country.GetCustom('te_pa_ov_goal_name')]#!\\nЦель, которую преследует больше компаний страны, чем любую другую: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#! из #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!. Каждая компания выбирает цель на своём годовом ходу."
- },
- "te_pa_ov_goal_word_none": {
-  "en": "None",
-  "ru": "Нет"
  },
  "te_pa_ov_kb_none": {
   "en": "[concept_te_pa_investment_reduction]: none last quarter",
@@ -45126,10 +45066,6 @@
  "te_pa_ov_top_tt": {
   "en": "#b Market Power: [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]#!\\nThe firm that can most set its own prices, with #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#! Market Power at its last turn. A firm whose Market Power reaches #v [Country.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! is announced once.",
   "ru": "#b Рыночная власть: [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]#!\\nКомпания, которая сильнее всех может сама устанавливать цены: #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#! ед. Рыночной власти на её последнем ходу. Когда Рыночная власть компании достигает #v [Country.MakeScope.ScriptValue('te_pa_big_power_points')|0]#!, это объявляется один раз."
- },
- "te_pa_ov_top_word": {
-  "en": "Highest: #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#!",
-  "ru": "Наибольшая: #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#!"
  },
  "te_pa_page_ord_exempt": {
   "en": "Standing Orders: Exempt",
@@ -47635,10 +47571,6 @@
   "en": "Standing",
   "ru": "Репутация"
  },
- "te_pa_rx_no_holdings": {
-  "en": "No Holdings",
-  "ru": "Нет владений"
- },
  "te_pa_sa_arbitrate_btn": {
   "en": "Arbitrate",
   "ru": "Арбитраж"
@@ -50054,14 +49986,6 @@
  "te_state_pa_lc_btn": {
   "en": "Open a Local Here",
   "ru": "Открыть здесь местное отделение"
- },
- "te_state_pa_lc_who_1": {
-  "en": "Our [concept_te_pa_org_kind_union]",
-  "ru": "Наша организация: [concept_te_pa_org_kind_union|l]"
- },
- "te_state_pa_lc_who_4": {
-  "en": "Our $te_pa_org_arch_4$",
-  "ru": "Наша организация: $te_pa_org_arch_4$"
  },
  "te_state_pa_lc_who_tt": {
   "en": "#b $te_state_pa_lc_btn$#!\\nWe may ask our organization for a local branch in this state, paid in its [concept_te_pa_favor].",

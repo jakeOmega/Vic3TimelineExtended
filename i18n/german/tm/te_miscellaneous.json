@@ -38827,10 +38827,6 @@
   "en": "#b Trend#!\\nWhere its strength is heading: the change over a year at its last quarter's pace. That pace is the points it bought, less what it lost going unpaid or being worn down above its ceiling. It climbs no higher than its ceiling and wears down no lower than it. #v Steady#! means it holds where it is.\\nAn exposure, an audit or a failure moves its strength at other times, and the trend leaves them out.",
   "de": "#b Trend#!\\nWohin sich ihre Stärke entwickelt: die Veränderung über ein Jahr im Tempo ihres letzten Quartals. Dieses Tempo sind die Punkte, die sie kaufte, abzüglich dessen, was sie verlor, weil sie unbezahlt blieb oder über der Obergrenze abgenutzt wurde. Sie steigt nicht höher als ihre Obergrenze und fällt nicht tiefer als sie. #v Stabil#! heißt, sie hält sich, wo sie ist.\\nEine Aufdeckung, eine Prüfung oder ein Scheitern verändert ihre Stärke zu anderen Zeiten, und der Trend lässt sie außer Acht."
  },
- "te_pa_aw_firm_sub": {
-  "en": "The Firm",
-  "de": "Das Unternehmen"
- },
  "te_pa_aw_foreign": {
   "en": "A firm of [Country.GetName], read-only: what its own government knows of it, without the controls. Choose one of our own firms at the left to return.",
   "de": "Ein Unternehmen [Country.GetAltName('GEN')], nur lesbar: was die eigene Regierung davon weiß, ohne die Steuerung. Wählen Sie links eines unserer eigenen Unternehmen, um zurückzukehren."
@@ -39430,10 +39426,6 @@
  "te_pa_aw_rs_last_tt": {
   "en": "#b Last Funded#!\\nThe technology the firm's last research grant went to, the progress it added to its country's research, and the year. The share in brackets is that progress against a year of its country's [concept_innovation] at today's rate. With a laboratory, a firm funds part of a grant every year whatever its goal, and a full grant in a year it seeks [concept_te_pa_goal_tech]. See [concept_te_pa_firm_research].",
   "de": "#b Zuletzt finanziert#!\\nDie Technologie, an die die letzte Forschungsförderung des Unternehmens ging, der Fortschritt, den sie der Forschung seines Landes hinzugefügt hat, und das Jahr. Der Anteil in Klammern ist dieser Fortschritt, gemessen an einem Jahr [concept_innovation] seines Landes zum heutigen Satz. Mit einem Labor finanziert ein Unternehmen jedes Jahr unabhängig von seinem Ziel einen Teil einer Förderung und in einem Jahr, in dem es [concept_te_pa_goal_tech] anstrebt, eine volle Förderung. Siehe [concept_te_pa_firm_research]."
- },
- "te_pa_aw_show_all": {
-  "en": "Show All",
-  "de": "Alle anzeigen"
  },
  "te_pa_aw_show_fewer": {
   "en": "Show Fewer",
@@ -41011,14 +41003,6 @@
   "en": "#b Legal Basis#!\\nThe firm wants to invest in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName], a state of [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName]. No legal basis allows the firm to invest there yet. If we obtain investment rights in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetName], the firm's [concept_te_pa_favor] rises by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Any other legal basis there also counts.",
   "de": "#b Rechtsgrundlage#!\\nDas Unternehmen will in [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask').GetState.GetName] investieren, einem Staat [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetAltName('GEN')]. Noch erlaubt keine Rechtsgrundlage dem Unternehmen, dort zu investieren. Erwirken wir Investitionsrechte [ScriptContainer.MakeScope.Var('te_pa_r_fw_ask_host').GetCountry.GetAltName('IN')], steigt die [concept_te_pa_favor] des Unternehmens um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_basis')|0]#!. Jede andere Rechtsgrundlage dort zählt ebenfalls."
  },
- "te_pa_fw_ask_works": {
-  "en": "Ask",
-  "de": "Nachfragen"
- },
- "te_pa_fw_ask_works_tt": {
-  "en": "#b Ask the Firm for a Holding#!\\nOpen the state of the firm's works. On any of our states, the state card's Ask a Firm section asks our firms to found a company town, a foundation or a laboratory there. The price is lowest where the firm employs the most.",
-  "de": "#b Das Unternehmen um eine Beteiligung bitten#!\\nÖffnen Sie den Staat der Werke des Unternehmens. In jedem unserer Staaten bittet der Abschnitt „Unternehmen anfragen“ der Staatskarte unsere Unternehmen, dort eine Werkssiedlung, eine Stiftung oder ein Labor zu gründen. Der Preis ist dort am niedrigsten, wo das Unternehmen die meisten beschäftigt."
- },
  "te_pa_fw_card_head": {
   "en": "#b What It Wants#!",
   "de": "#b Was es will#!"
@@ -41058,10 +41042,6 @@
  "te_pa_fw_mk_tt": {
   "en": "#b Export Market#!\\nThe firm exports [ScriptContainer.GetCustom('te_pa_fw_good_name')]. If another country grants us trade privileges or a treaty port while its market imports the good, the firm's [concept_te_pa_favor] rises by #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_market')|0]#!. So does a promise of no tariffs on the good. The firm counts each country once, and one market every #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_market_years')|0]#! years at most. A market opened within those years counts when they end. Treaties from before the firm's first look, or from while it did not export the good, do not count.",
   "de": "#b Exportmarkt#!\\nDas Unternehmen exportiert [ScriptContainer.GetCustom('te_pa_fw_good_name')]. Gewährt uns ein anderes Land Handelsprivilegien oder einen Vertragshafen, während sein Markt die Ware importiert, steigt die [concept_te_pa_favor] des Unternehmens um #v [ScriptContainer.MakeScope.ScriptValue('te_pa_favor_market')|0]#!. Das gilt auch für ein Versprechen, keine Zölle auf die Ware zu erheben. Das Unternehmen zählt jedes Land einmal und höchstens einen Markt alle #v [ScriptContainer.MakeScope.ScriptValue('te_pa_fv_market_years')|0]#! Jahre. Ein Markt, der innerhalb dieser Jahre geöffnet wird, zählt, wenn sie enden. Verträge aus der Zeit vor dem ersten Blick des Unternehmens oder aus einer Zeit, in der es die Ware nicht exportierte, zählen nicht."
- },
- "te_pa_fw_none": {
-  "en": "None of our firms wants anything now that would raise its [concept_te_pa_favor].",
-  "de": "Keines unserer Unternehmen will jetzt etwas, das seine [concept_te_pa_favor] erhöhen würde."
  },
  "te_pa_fw_tech": {
   "en": "Research: [ScriptContainer.GetCustom('te_pa_fw_tech_name')]",
@@ -44539,10 +44519,6 @@
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_arm_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_arm_dy')|=-0]#! a year",
   "de": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_r_arm_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_arm_dy')|=-0]#! im Jahr"
  },
- "te_pa_org_page_h_arm_hid": {
-  "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: a secret, its strength unknown",
-  "de": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: ein Geheimnis, Stärke unbekannt"
- },
  "te_pa_org_page_h_arm_none": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: none",
   "de": "[ScriptContainer.GetCustom('te_pa_org_h_arm_c')]: nicht vorhanden"
@@ -44550,10 +44526,6 @@
  "te_pa_org_page_h_cell": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#! of #v [ScriptContainer.GetVariableValue('te_pa_r_cell_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_cell_dy')|=-0]#! a year",
   "de": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: #v [ScriptContainer.GetVariableValue('te_pa_r_cell')|0]#! von #v [ScriptContainer.GetVariableValue('te_pa_r_cell_ceil')|0]#!, #v [ScriptContainer.GetVariableValue('te_pa_r_cell_dy')|=-0]#! im Jahr"
- },
- "te_pa_org_page_h_cell_hid": {
-  "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: a secret, its strength unknown",
-  "de": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: ein Geheimnis, Stärke unbekannt"
  },
  "te_pa_org_page_h_cell_none": {
   "en": "[ScriptContainer.GetCustom('te_pa_org_h_cell_c')]: none",
@@ -44606,10 +44578,6 @@
  "te_pa_org_page_name_tt": {
   "en": "#b The [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nThe organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: its members, offices and leaders, who decide how far outside the law the movement goes.",
   "de": "#b Die [ScriptContainer.GetCustom('te_pa_org_name_c')]#!\\nDie Organisation der Bewegung [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]: ihre Mitglieder, Büros und Anführer, die bestimmen, wie weit außerhalb des Gesetzes die Bewegung geht."
- },
- "te_pa_org_page_name_who": {
-  "en": "Name: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!",
-  "de": "Name: #v [ScriptContainer.GetCustom('te_pa_org_name_c')]#!"
  },
  "te_pa_org_page_no_demand": {
   "en": "The organization has no Demand. For each law that bears on its people, the law in force is already the best it could ask for now.",
@@ -45339,17 +45307,9 @@
   "en": "We have offered it no terms in the last two years",
   "de": "Wir haben ihr in den letzten zwei Jahren keine Bedingungen angeboten"
  },
- "te_pa_ov_cond_cap": {
-  "en": "Condition",
-  "de": "Zustand"
- },
  "te_pa_ov_cond_fig": {
   "en": "Failing: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!",
   "de": "Angeschlagen: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!"
- },
- "te_pa_ov_cond_tt": {
-  "en": "#b Condition#!\\nHow the firms are doing, as each read it at its last turn.\\nProspering: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!\\nSteady: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!\\nFailing: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!\\nA firm is prospering when its company is. It is failing when its [concept_prosperity] is under #v [Country.MakeScope.ScriptValue('te_pa_cond_low_prosperity')|0]#! and falling, or after #v [Country.MakeScope.ScriptValue('te_pa_cond_failing_months')|0]#! months of failing.",
-  "de": "#b Zustand#!\\nWie es den Unternehmen geht, wie jedes sie bei seinem letzten Zug erhoben hat.\\nFlorierend: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!\\nStabil: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!\\nAngeschlagen: #v [Country.MakeScope.ScriptValue('te_pa_tab_failing')|0]#!\\nEin Unternehmen floriert, wenn sein Betrieb floriert. Es ist angeschlagen, wenn sein [concept_prosperity] unter #v [Country.MakeScope.ScriptValue('te_pa_cond_low_prosperity')|0]#! liegt und fällt oder nach #v [Country.MakeScope.ScriptValue('te_pa_cond_failing_months')|0]#! Monaten des Angeschlagenseins."
  },
  "te_pa_ov_cond_word": {
   "en": "Prospering: #v [Country.MakeScope.ScriptValue('te_pa_tab_prospering')|0]#!",
@@ -45359,33 +45319,13 @@
   "en": "Firms",
   "de": "Unternehmen"
  },
- "te_pa_ov_firms_fig": {
-  "en": "Steady: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!",
-  "de": "Stabil: #v [Country.MakeScope.ScriptValue('te_pa_tab_steady')|0]#!"
- },
  "te_pa_ov_firms_tt": {
   "en": "#b Firms#!\\nEvery [concept_company] the country has is a firm, with a goal of its own that it chooses each year from its position: #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! here.",
   "de": "#b Unternehmen#!\\nJedes [concept_company] des Landes ist ein Unternehmen mit einem eigenen Ziel, das es jedes Jahr aus seiner Lage wählt: #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! hier."
  },
- "te_pa_ov_firms_word": {
-  "en": "#v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! in all",
-  "de": "#v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#! insgesamt"
- },
- "te_pa_ov_goal_cap": {
-  "en": "Common Goal",
-  "de": "Gemeinsames Ziel"
- },
- "te_pa_ov_goal_fig": {
-  "en": "Held by: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#!",
-  "de": "Verfolgt von: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#!"
- },
  "te_pa_ov_goal_tt": {
   "en": "#b Common Goal: [Country.GetCustom('te_pa_ov_goal_name')]#!\\nThe goal more of the country's firms pursue than any other: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#! of #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!. Each firm chooses its goal at its yearly turn.",
   "de": "#b Gemeinsames Ziel: [Country.GetCustom('te_pa_ov_goal_name')]#!\\nDas Ziel, das mehr Unternehmen des Landes verfolgen als jedes andere: #v [Country.MakeScope.ScriptValue('te_pa_tab_goal_n')|0]#! von #v [Country.MakeScope.ScriptValue('te_pa_tab_firms')|0]#!. Jedes Unternehmen wählt sein Ziel bei seinem Jahreszug."
- },
- "te_pa_ov_goal_word_none": {
-  "en": "None",
-  "de": "Keine"
  },
  "te_pa_ov_kb_none": {
   "en": "[concept_te_pa_investment_reduction]: none last quarter",
@@ -45434,10 +45374,6 @@
  "te_pa_ov_top_tt": {
   "en": "#b Market Power: [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]#!\\nThe firm that can most set its own prices, with #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#! Market Power at its last turn. A firm whose Market Power reaches #v [Country.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! is announced once.",
   "de": "#b Marktmacht: [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]#!\\nDas Unternehmen, das seine Preise am ehesten selbst bestimmen kann, mit #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#! Marktmacht bei seinem letzten Zug. Ein Unternehmen, dessen Marktmacht #v [Country.MakeScope.ScriptValue('te_pa_big_power_points')|0]#! erreicht, wird einmal angekündigt."
- },
- "te_pa_ov_top_word": {
-  "en": "Highest: #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#!",
-  "de": "Höchste: #v [Country.MakeScope.ScriptValue('te_pa_tab_top_points')|0]#!"
  },
  "te_pa_page_ord_exempt": {
   "en": "Standing Orders: Exempt",
@@ -47943,10 +47879,6 @@
   "en": "Standing",
   "de": "Ansehen"
  },
- "te_pa_rx_no_holdings": {
-  "en": "No Holdings",
-  "de": "Keine Beteiligungen"
- },
  "te_pa_sa_arbitrate_btn": {
   "en": "Arbitrate",
   "de": "Schlichten"
@@ -50394,14 +50326,6 @@
  "te_state_pa_lc_btn": {
   "en": "Open a Local Here",
   "de": "Ortsgruppe hier eröffnen"
- },
- "te_state_pa_lc_who_1": {
-  "en": "Our [concept_te_pa_org_kind_union]",
-  "de": "Unsere [concept_te_pa_org_kind_union]"
- },
- "te_state_pa_lc_who_4": {
-  "en": "Our $te_pa_org_arch_4$",
-  "de": "Unsere $te_pa_org_arch_4$"
  },
  "te_state_pa_lc_who_tt": {
   "en": "#b $te_state_pa_lc_btn$#!\\nWe may ask our organization for a local branch in this state, paid in its [concept_te_pa_favor].",

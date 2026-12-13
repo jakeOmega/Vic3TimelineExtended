@@ -8395,6 +8395,134 @@
   "en": "$te_pa_oname_who_movement_yugoslav_national$ Autonomy Congress",
   "de": "$te_pa_oname_who_movement_yugoslav_national$-Autonomiekongress"
  },
+ "te_pa_oname_f_37_14": {
+  "en": "$te_pa_oshort_movement_environmental$ League",
+  "de": "$te_pa_oshort_movement_environmental$-Liga"
+ },
+ "te_pa_oname_f_37_16": {
+  "en": "$te_pa_oshort_movement_feminist$ League",
+  "de": "$te_pa_oshort_movement_feminist$-Liga"
+ },
+ "te_pa_oname_f_37_22": {
+  "en": "$te_pa_oshort_movement_land_reform$ League",
+  "de": "$te_pa_oshort_movement_land_reform$-Liga"
+ },
+ "te_pa_oname_f_37_24": {
+  "en": "$te_pa_oshort_movement_liberal$ League",
+  "de": "$te_pa_oshort_movement_liberal$-Liga"
+ },
+ "te_pa_oname_f_37_27": {
+  "en": "$te_pa_oshort_movement_minority_rights$ League",
+  "de": "$te_pa_oshort_movement_minority_rights$-Liga"
+ },
+ "te_pa_oname_f_37_28": {
+  "en": "$te_pa_oshort_movement_modernizer$ League",
+  "de": "$te_pa_oshort_movement_modernizer$-Liga"
+ },
+ "te_pa_oname_f_37_3": {
+  "en": "$te_pa_oshort_movement_anti_slavery$ League",
+  "de": "$te_pa_oshort_movement_anti_slavery$-Liga"
+ },
+ "te_pa_oname_f_37_32": {
+  "en": "$te_pa_oshort_movement_positivist$ League",
+  "de": "$te_pa_oshort_movement_positivist$-Liga"
+ },
+ "te_pa_oname_f_37_34": {
+  "en": "$te_pa_oshort_movement_radical$ League",
+  "de": "$te_pa_oshort_movement_radical$-Liga"
+ },
+ "te_pa_oname_f_37_39": {
+  "en": "$te_pa_oshort_movement_royalist_constitutional$ League",
+  "de": "$te_pa_oshort_movement_royalist_constitutional$-Liga"
+ },
+ "te_pa_oname_f_37_4": {
+  "en": "$te_pa_oshort_movement_anti_war$ League",
+  "de": "$te_pa_oshort_movement_anti_war$-Liga"
+ },
+ "te_pa_oname_f_37_43": {
+  "en": "$te_pa_oshort_movement_transhumanist$ League",
+  "de": "$te_pa_oshort_movement_transhumanist$-Liga"
+ },
+ "te_pa_oname_f_37_44": {
+  "en": "$te_pa_oshort_movement_utilitarian$ League",
+  "de": "$te_pa_oshort_movement_utilitarian$-Liga"
+ },
+ "te_pa_oname_f_37_46": {
+  "en": "$te_pa_oshort_movement_technocratic$ League",
+  "de": "$te_pa_oshort_movement_technocratic$-Liga"
+ },
+ "te_pa_oname_f_37_7": {
+  "en": "$te_pa_oshort_movement_civil_rights$ League",
+  "de": "$te_pa_oshort_movement_civil_rights$-Liga"
+ },
+ "te_pa_oname_f_37_9": {
+  "en": "$te_pa_oshort_movement_corporatist$ League",
+  "de": "$te_pa_oshort_movement_corporatist$-Liga"
+ },
+ "te_pa_oname_f_38_14": {
+  "en": "$te_pa_oshort_movement_environmental$ Society",
+  "de": "$te_pa_oshort_movement_environmental$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_16": {
+  "en": "$te_pa_oshort_movement_feminist$ Society",
+  "de": "$te_pa_oshort_movement_feminist$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_22": {
+  "en": "$te_pa_oshort_movement_land_reform$ Society",
+  "de": "$te_pa_oshort_movement_land_reform$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_24": {
+  "en": "$te_pa_oshort_movement_liberal$ Society",
+  "de": "$te_pa_oshort_movement_liberal$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_27": {
+  "en": "$te_pa_oshort_movement_minority_rights$ Society",
+  "de": "$te_pa_oshort_movement_minority_rights$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_28": {
+  "en": "$te_pa_oshort_movement_modernizer$ Society",
+  "de": "$te_pa_oshort_movement_modernizer$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_3": {
+  "en": "$te_pa_oshort_movement_anti_slavery$ Society",
+  "de": "$te_pa_oshort_movement_anti_slavery$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_32": {
+  "en": "$te_pa_oshort_movement_positivist$ Society",
+  "de": "$te_pa_oshort_movement_positivist$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_34": {
+  "en": "$te_pa_oshort_movement_radical$ Society",
+  "de": "$te_pa_oshort_movement_radical$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_39": {
+  "en": "$te_pa_oshort_movement_royalist_constitutional$ Society",
+  "de": "$te_pa_oshort_movement_royalist_constitutional$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_4": {
+  "en": "$te_pa_oshort_movement_anti_war$ Society",
+  "de": "$te_pa_oshort_movement_anti_war$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_43": {
+  "en": "$te_pa_oshort_movement_transhumanist$ Society",
+  "de": "$te_pa_oshort_movement_transhumanist$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_44": {
+  "en": "$te_pa_oshort_movement_utilitarian$ Society",
+  "de": "$te_pa_oshort_movement_utilitarian$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_46": {
+  "en": "$te_pa_oshort_movement_technocratic$ Society",
+  "de": "$te_pa_oshort_movement_technocratic$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_7": {
+  "en": "$te_pa_oshort_movement_civil_rights$ Society",
+  "de": "$te_pa_oshort_movement_civil_rights$-Gesellschaft"
+ },
+ "te_pa_oname_f_38_9": {
+  "en": "$te_pa_oshort_movement_corporatist$ Society",
+  "de": "$te_pa_oshort_movement_corporatist$-Gesellschaft"
+ },
  "te_pa_oname_f_9_1": {
   "en": "$te_pa_oshort_movement_anarchist$ League",
   "de": "$te_pa_oshort_movement_anarchist$-Liga"
