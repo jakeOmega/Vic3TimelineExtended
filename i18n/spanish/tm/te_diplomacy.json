@@ -107,6 +107,10 @@
   "en": "We are conducting covert financial subversion against [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], destabilizing their financial markets.",
   "es": "Estamos llevando a cabo una subversión financiera encubierta contra [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], desestabilizando sus mercados financieros."
  },
+ "covert_fund_org_action_pact_desc": {
+  "en": "We are paying an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "es": "Estamos pagando a una organización en [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ },
  "covert_ideological_subversion_action_pact_desc": {
   "en": "We are covertly promoting our ideology within [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], supporting sympathetic [Concept('concept_political_movement', 'political movements')].",
   "es": "Estamos promoviendo encubiertamente nuestra ideología en [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], apoyando a [Concept('concept_political_movement', 'movimientos políticos')] afines."
@@ -154,6 +158,10 @@
  "covert_survey_defences_action_pact_desc": {
   "en": "We are surveying the colony defenses of [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
   "es": "Estamos reconociendo las defensas de las colonias de [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
+ },
+ "covert_undermine_org_action_pact_desc": {
+  "en": "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
+  "es": "Estamos trabajando contra una organización en [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]."
  },
  "decol_support_colonial_empire_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName].",

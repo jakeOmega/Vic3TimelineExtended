@@ -778,7 +778,9 @@ and each holding by name with its strength over its ceiling, in red while it
 stands above its ceiling or went unpaid. A firm with no goal or no holdings
 shows nothing in their place. Each list runs from the most important down,
 re-sorted each month: firms by Market Power (Funds breaking a tie), movements
-by their support, and blocs by their share of the country's weight. The arrow
+by their support, and blocs by their share of the country's weight. A save
+just loaded takes up to a month to show that order. Each list shows its five
+largest; where there are more, Show All (N) under it shows the rest. The arrow
 beside each list's heading folds it away, so you can pass a long list. On the
 tab and in the window, hover a term where a label names it (Funds, Connections,
 Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
@@ -2085,7 +2087,7 @@ moves and lapses if the seat is lost. Withdraw it to free the authority.
 |---|---|---|
 | Federal Patronage | 50 | Favor rests 10 higher and drifts up to it; Grievance fades 10% a year instead of 5%; Leverage −5 |
 | Development Priority | 75 | +10% construction in its states; its public building counts 1.5 times for Favor; Regional Development presses half as hard. Every other bloc that pays in more than it gets back gains 0.25 Grievance a year |
-| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolution or Feudal Contracts, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
+| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolved Administration or Traditional Vassalage, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
 | Federal Garrison | 100 | State Guard ceiling −30; turmoil weighs 25% less in its states; a running Non-Compliance costs half the taxes; 0.5 Grievance a year. Only while the bloc has 30 Leverage or more, or defies you |
 
 **A bloc's privileges.** You can grant your own blocs privileges from the grant

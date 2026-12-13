@@ -3117,7 +3117,7 @@ pm_carbon_capture_3_electricidad_caracas_power_house_coal15_oil0 = {
 pm_no_carbon_capture_explosives_building_chemical_plant = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_none.dds"
 	is_hidden_when_unavailable = yes
-	unlocking_production_methods = { pm_ammonium_nitrate_explosives }
+	unlocking_production_methods = { pm_ammonium_nitrate_explosives pm_plastic_explosives pm_emulsion_explosives }
 	disallowing_laws = { law_managed_fossil_phaseout }
 }
 
@@ -3125,6 +3125,122 @@ pm_carbon_capture_na_explosives_building_chemical_plant = {
 	texture = "gfx/interface/icons/production_method_icons/carbon_capture_none.dds"
 	is_hidden_when_unavailable = yes
 	unlocking_production_methods = { pm_leblanc_process pm_ammonia-soda_process pm_vacuum_evaporation pm_brine_electrolysis pm_metamaterial_explosives }
+}
+
+pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_plastic_explosives }
+	disallowing_laws = { law_managed_fossil_phaseout }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -1.31
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 2
+			goods_input_steel_add = 2
+			goods_input_electricity_add = 2
+		}
+	}
+}
+
+pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_plastic_explosives }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -2.61
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 5
+		}
+	}
+}
+
+pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_plastic_explosives }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.92
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 4
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 6
+		}
+	}
+}
+
+pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_partial.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { clean_energy_technologies }
+	unlocking_production_methods = { pm_emulsion_explosives }
+	disallowing_laws = { law_managed_fossil_phaseout }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -1.74
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 3
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 3
+		}
+	}
+}
+
+pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_storage.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { carbon_capture_and_storage }
+	unlocking_production_methods = { pm_emulsion_explosives }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -3.48
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 4
+			goods_input_steel_add = 3
+			goods_input_electricity_add = 6
+		}
+	}
+}
+
+pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40 = {
+	texture = "gfx/interface/icons/production_method_icons/carbon_capture_advanced.dds"
+	is_hidden_when_unavailable = yes
+	unlocking_technologies = { modern_material_science }
+	unlocking_production_methods = { pm_emulsion_explosives }
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = -5.22
+		}
+	}
+	building_modifiers = {
+		workforce_scaled = {
+			goods_input_engines_add = 5
+			goods_input_steel_add = 4
+			goods_input_electricity_add = 8
+		}
+	}
 }
 
 pm_carbon_capture_1_explosives_building_chemical_plant_coal30_oil0 = {

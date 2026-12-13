@@ -636,7 +636,7 @@
   "de": "Einzelreaktoranlage"
  },
  "ship_mod_nuclear_supercarrier_propulsion_light_desc": {
-  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise; modest sprint.",
+  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise, modest sprint.",
   "de": "Ein einzelner A4W-Marinereaktor treibt über ein Untersetzungsgetriebe alle vier Wellen an. Ausreichende Marschfahrt, bescheidener Spurt."
  },
  "ship_mod_nuclear_supercarrier_propulsion_medium": {

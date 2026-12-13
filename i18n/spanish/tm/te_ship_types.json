@@ -36,8 +36,8 @@
   "es": "Submarino de enjambre autónomo"
  },
  "ship_type_autonomous_swarm_submarine_desc": {
-  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals; vulnerable to dedicated point-defense escorts.",
-  "es": "Una manada de lobos no tripulada de drones de ataque que cooperan, coordinados por una IA a bordo. Devastador contra buques insignia; vulnerable a escoltas dedicadas a la defensa puntual."
+  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals, but vulnerable to dedicated point-defense escorts.",
+  "es": "Una manada de lobos no tripulada de drones de ataque que cooperan, coordinados por una IA a bordo. Devastadora contra buques insignia, pero vulnerable a escoltas dedicadas a la defensa puntual."
  },
  "ship_type_expeditionary_fast_transport": {
   "en": "Expeditionary Fast Transport",

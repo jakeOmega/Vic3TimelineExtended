@@ -340,6 +340,21 @@ class ContainerGuiTest(unittest.TestCase):
         self.assertNotIn("te_pa_ca_name", self.loc["te_pa_ca_ledger_row_unknown"])
 
 
+class RosterCapTest(unittest.TestCase):
+    """The owner, 2026-12-13: every actor section on the tab shows five rows at most, the rest under Show All (N).
+    The blocs' and the networks' sections draw every row with no Show All, so this holds only while a country can
+    hold no more than five of either."""
+
+    def test_a_country_holds_five_blocs_at_most(self):
+        effects = (ROOT / "common/scripted_effects/te_rb_effects.txt").read_text(encoding="utf-8-sig")
+        self.assertIn("te_rb_b5", effects)
+        script = "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "common").rglob("*.txt"))
+        self.assertNotIn("te_rb_b6", script)
+        self.assertIn("te_rb_b1 to te_rb_b5", (ROOT / "gui/te_pa_ca.gui").read_text(encoding="utf-8-sig"))
+        for name in ("te_pa_ca_roster_panel", "te_pa_ca_crim_roster_panel"):
+            self.assertNotIn("all_open", gui_type(name))
+
+
 class ContainerWidthTest(_Budget, unittest.TestCase):
     """Each fixed cell fits its longest text (style guide rule 3), with the tab's budget: 8.5 units a character at 17,
     10 at 20, and a tenth's margin."""
@@ -355,11 +370,19 @@ class ContainerWidthTest(_Budget, unittest.TestCase):
         self.assertIn("maximumsize = { 150 44 }", row)
         self.assertNotIn("te_pa_row_bar", row)
         self.assertIn("te_pa_row_stand_cell = {", row)
-        for key in ("te_pa_ca_rb_lev", "te_pa_ca_rx_weight", "te_pa_ca_rx_stage", "te_pa_ca_rx_heat"):
+        # the final polish of 2026-12-13: "Leverage: N" and a short aim ("Autonomy") above the law, so neither clips
+        for key in ("te_pa_ca_rx_lev", "te_pa_ca_rx_weight", "te_pa_ca_rx_stage", "te_pa_ca_rx_heat"):
             self.assertIn(f'text = "{key}"', row)
+        self.assertIn("GetCustom('te_rb_aim_short')", row)
+        self.assertNotIn('text = "te_pa_ca_rb_lev"', row)
         self.assertNotIn("te_pa_row_bar", gui_type("te_pa_ca_row_expanded"))
         for key in ("te_pa_ca_name_1", "te_pa_ca_name_unknown"):
             self.fits(key, 150, "row")
+        # "Leverage: 99" and "Fiscal Share" shrink toward the cells' fontsize_min of 13 before they elide
+        from test_private_actors_tab import MARGIN, UNITS
+        for key, width in [("te_pa_ca_rx_lev", 100)] + [(f"te_pa_ca_rb_aim_short_{n}", 106) for n in range(5)]:
+            need = len(self.shown(key)) * UNITS["row"] * 13 / 17 * MARGIN
+            self.assertLessEqual(need, width, self.shown(key))
 
     def test_the_list_and_the_heading(self):
         lst = gui_type("te_pa_ca_actor_list")

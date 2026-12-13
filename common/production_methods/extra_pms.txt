@@ -9105,6 +9105,8 @@ pm_ai_managed_explosives_factory = {
 	# AI employment cut stays non-negative there (pm_employment_audit).
 	unlocking_production_methods = {
 		pm_ammonium_nitrate_explosives
+		pm_plastic_explosives
+		pm_emulsion_explosives
 		pm_metamaterial_explosives
 	}
 
@@ -9166,6 +9168,8 @@ pm_advanced_process_control_explosives_factory = {
 		pm_ammonia-soda_process
 		pm_vacuum_evaporation
 		pm_ammonium_nitrate_explosives
+		pm_plastic_explosives
+		pm_emulsion_explosives
 		pm_metamaterial_explosives
 	}
 
@@ -9213,6 +9217,8 @@ pm_distributed_control_systems_explosives_factory = {
 	# explosives advanced base PMs that absorb the cut (pm_employment_audit).
 	unlocking_production_methods = {
 		pm_ammonium_nitrate_explosives
+		pm_plastic_explosives
+		pm_emulsion_explosives
 		pm_metamaterial_explosives
 	}
 
@@ -11885,6 +11891,11 @@ pm_self_optimizing_production  = {
 	required_input_goods = digital_access
 }
 
+# Vanilla's method is a secondary one in the Motor Industry that turns 10 of its
+# automobiles into 10 aeroplanes, so the automobiles paid for the planes. In the
+# Aerospace Industry it has no automobiles to give up, so it takes engines and
+# steel beside the wood and fabric (Workshop, 2026-12-13): about the input-to-
+# output ratio of the second method.
 REPLACE:pm_aeroplane_production = {
 	texture = "gfx/interface/icons/production_method_icons/aeroplanes.dds"
 
@@ -11897,17 +11908,19 @@ REPLACE:pm_aeroplane_production = {
 	building_modifiers = {
 		workforce_scaled = {
 			# Input goods
-			goods_input_hardwood_add = 4                         # Price:   40, Total cost:   160.0 (66.67%)
-			goods_input_fabric_add = 4                           # Price:   20, Total cost:    80.0 (33.33%)
+			goods_input_hardwood_add = 5                         # Price:   40, Total cost:   200.0 (31.25%)
+			goods_input_fabric_add = 5                           # Price:   20, Total cost:   100.0 (15.62%)
+			goods_input_engines_add = 4                          # Price:   60, Total cost:   240.0 (37.50%)
+			goods_input_steel_add = 2                            # Price:   50, Total cost:   100.0 (15.62%)
 			# Output goods
-			goods_output_aeroplanes_add = 10                     # Price:  160, Total cost:  1600.0 (100.00%)
-			# Total input cost: 240.0
-			# Total output cost: 1600.0
-			# Profit: 1360.0
-			# Profit margin: 566.67%
-			# Zero profit price multiplier: 0.15
+			goods_output_aeroplanes_add = 13                     # Price:  160, Total cost:  2080.0 (100.00%)
+			# Total input cost: 640.0
+			# Total output cost: 2080.0
+			# Profit: 1440.0
+			# Profit margin: 225.00%
+			# Zero profit price multiplier: 0.31
 			# Employment: 5000
-			# Wage breakeven: 0.27
+			# Wage breakeven: 0.29
 		}
 		level_scaled = {
 			# employment
@@ -15712,6 +15725,96 @@ pm_ammonium_nitrate_explosives = {
 			# Zero profit price multiplier: 0.65
 			# Employment: 5500
 			# Wage breakeven: 0.76
+		}
+
+		level_scaled = {
+			# employment
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 2000
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+# Between Ammonium Nitrate (era 6) and Metamaterial (era 11), the Explosives
+# Factory had no method for five eras (Workshop, 2026-12-13). Plastic
+# Explosives (era 7: RDX and PETN in a polymer binder, C-4 and Semtex) and
+# Emulsion Explosives (era 8, on Robotics: the mines' bulk explosive, pumped
+# into boreholes by machine) fill it, each between its neighbours in output
+# and profit per worker, on the same staff.
+pm_plastic_explosives = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 5.22 # AUTO-GENERATED: industrial emissions
+		}
+	}
+
+	texture = "gfx/interface/icons/production_method_icons/pm_ammonium_nitrate_explosives.dds"
+
+	unlocking_technologies = {
+		plastic_mass_production
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_fertilizer_add = 210                     # Price:   30, Total cost:  6300.0 (72.41%)
+			goods_input_oil_add = 30                             # Price:   40, Total cost:  1200.0 (13.79%)
+			goods_input_electricity_add = 40                     # Price:   30, Total cost:  1200.0 (13.79%)
+			# Output goods
+			goods_output_explosives_add = 275                    # Price:   50, Total cost: 13750.0 (100.00%)
+			# Total input cost: 8700.0
+			# Total output cost: 13750.0
+			# Profit: 5050.0
+			# Profit margin: 58.05%
+			# Zero profit price multiplier: 0.63
+			# Employment: 5500
+			# Wage breakeven: 0.92
+		}
+
+		level_scaled = {
+			# employment
+			building_employment_shopkeepers_add = 500
+			building_employment_laborers_add = 2000
+			building_employment_machinists_add = 1000
+			building_employment_engineers_add = 2000
+		}
+	}
+
+	required_input_goods = electricity
+}
+
+pm_emulsion_explosives = {
+	state_modifiers = {
+		workforce_scaled = {
+			state_greenhouse_gas_emissions_add = 6.96 # AUTO-GENERATED: industrial emissions
+		}
+	}
+
+	texture = "gfx/interface/icons/production_method_icons/pm_ammonium_nitrate_explosives.dds"
+
+	unlocking_technologies = {
+		robotics
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_fertilizer_add = 230                     # Price:   30, Total cost:  6900.0 (71.13%)
+			goods_input_oil_add = 40                             # Price:   40, Total cost:  1600.0 (16.49%)
+			goods_input_electricity_add = 40                     # Price:   30, Total cost:  1200.0 (12.37%)
+			# Output goods
+			goods_output_explosives_add = 320                    # Price:   50, Total cost: 16000.0 (100.00%)
+			# Total input cost: 9700.0
+			# Total output cost: 16000.0
+			# Profit: 6300.0
+			# Profit margin: 64.95%
+			# Zero profit price multiplier: 0.61
+			# Employment: 5500
+			# Wage breakeven: 1.15
 		}
 
 		level_scaled = {

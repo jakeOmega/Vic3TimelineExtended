@@ -636,8 +636,8 @@
   "ru": "Однореакторная установка"
  },
  "ship_mod_nuclear_supercarrier_propulsion_light_desc": {
-  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise; modest sprint.",
-  "ru": "Один корабельный реактор A4W вращает все четыре вала через редукторы. Достаточный ход; скромный рывок."
+  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise, modest sprint.",
+  "ru": "Один корабельный реактор A4W вращает все четыре вала через редукторы. Достаточный ход, скромный рывок."
  },
  "ship_mod_nuclear_supercarrier_propulsion_medium": {
   "en": "Twin-Reactor Plant",

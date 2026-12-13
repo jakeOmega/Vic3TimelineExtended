@@ -2002,7 +2002,7 @@ class WindowWidthTest(unittest.TestCase):
                 self.fits(f"te_pa_sa_{action}_btn", text)
         self.assertEqual(2 * 228 + 8, 464)
         self.assertEqual(2 * 236 + 8, 480)
-        for key in ("te_pa_aw_show_all", "te_pa_aw_show_fewer"):
+        for key in ("te_pa_roster_show_all", "te_pa_ma_roster_show_all", "te_pa_aw_show_fewer"):
             self.fits(key, 148)
 
     def test_the_property_line(self):
@@ -2473,15 +2473,28 @@ class RosterViewTest(unittest.TestCase):
         """The compact list while the key is unset or compact, the expanded while it is expanded, each gated on the
         container that holds its datamodel, so the view not chosen builds no row; neither row reads the key."""
         lists = [_block_from(self.roster, m.end() - 1) for m in re.finditer(r"\bflowcontainer = \{", self.roster)]
-        compact = [b for b in lists if "te_pa_firm_row = {" in b]
-        expanded = [b for b in lists if "te_pa_firm_row_expanded = {" in b]
+        compact = [b for b in lists if "te_pa_firm_row = {" in b and VIEW_KEY in _head(b)]
+        expanded = [b for b in lists if "te_pa_firm_row_expanded = {" in b and VIEW_KEY in _head(b)]
         self.assertEqual(len(compact), 1)
         self.assertEqual(len(expanded), 1)
         self.assertIn(f"visible = \"[And( Not( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ) ), "
                       f"Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", _head(compact[0]))
-        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", _head(compact[0]))
         self.assertIn(f"visible = \"[And( GetVariableSystem.HasValue( '{VIEW_KEY}', 'expanded' ), "
                       f"Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", _head(expanded[0]))
+        # the owner, 2026-12-13: each view shows the five largest, the rest under Show All (N)
+        for view in (compact[0], expanded[0]):
+            self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"",
+                          view)
+            self.assertIn("datamodel = \"[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"",
+                          view)
+            self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_all_open'), GreaterThanOrEqualTo_int32( "
+                          "GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)6' ) )]\"", view)
+            self.assertNotIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", view)
+        self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_all_open')]\"", self.roster)
+        self.assertIn("visible = \"[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), "
+                      "'(int32)5' ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]\"", self.roster)
+        self.assertIn("'te_pa_roster_show_all'", self.roster)
+        self.assertIn("te_pa_tab_firms", self.loc["te_pa_roster_show_all"])
         self.assertNotIn("te_pa_firm_row = {", expanded[0])
         self.assertNotIn("te_pa_firm_row_expanded", compact[0])
         for name in ("te_pa_firm_row",) + EXPANDED:
@@ -2495,7 +2508,7 @@ class RosterViewTest(unittest.TestCase):
         grid_at = self.roster.rindex("fixedgridbox = {", 0, at)
         grid = _block_from(self.roster, self.roster.index("{", grid_at))
         self.assertIn("te_pa_firm_row_expanded = {", grid)
-        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", grid)
+        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"", grid)
         self.assertIn("max_update_rate = 10", grid)
         self.assertIn("addcolumn = 480", grid)
         self.assertIn(f"addrow = {ROW_H + 6}", grid)

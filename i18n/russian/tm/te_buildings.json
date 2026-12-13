@@ -928,16 +928,16 @@
   "ru": "Великий монумент"
  },
  "building_grand_monument_desc": {
-  "en": "A monument a government raises to what it stands for: its crown, its republic, its revolution, its leader, its faith or the nation. It is built as a $building_grand_monument_site$ and finished when dedicated, at the [concept_grandeur] of the levels built. It lends prestige, and legitimacy and the favor of like-minded interest groups while what it honors still stands. When that falls, the next government must decide what to do with it. See the Grand Monuments tab of the Timeline Extended window.",
-  "ru": "Монумент, который правительство воздвигает тому, за что оно стоит: короне, республике, революции, вождю, вере или нации. Он строится как «$building_grand_monument_site$» и завершается торжественным освящением, с [Concept('concept_grandeur','величием')], соответствующим числу построенных уровней. Он придаёт престиж, а также легитимность и расположение единомышленных групп интересов, пока то, чему он посвящён, остаётся. Когда оно падает, следующему правительству придётся решать, что с ним делать. См. вкладку «Великие монументы» окна Timeline Extended."
+  "en": "A monument a government raises to what the government stands for: its crown, republic, revolution, leader, faith or the nation. The monument is built as a $building_grand_monument_site$ and finished when dedicated, at the [concept_grandeur] of the levels built. The monument lends prestige, and lends legitimacy and the favor of like-minded interest groups while what it honors still stands. When that falls, the next government must decide what to do with the monument. See the Grand Monuments tab of the Timeline Extended window.",
+  "ru": "Монумент, который правительство воздвигает тому, за что оно стоит: короне, республике, революции, вождю, вере или нации. Монумент строится как «$building_grand_monument_site$» и завершается торжественным освящением, с [Concept('concept_grandeur','величием')], соответствующим числу построенных уровней. Он придаёт престиж, а также легитимность и расположение единомышленных групп интересов, пока то, чему он посвящён, остаётся. Когда оно падает, следующему правительству придётся решать, что делать с монументом. См. вкладку «Великие монументы» окна Timeline Extended."
  },
  "building_grand_monument_site": {
   "en": "Grand Monument (Under Construction)",
   "ru": "Великий монумент (строится)"
  },
  "building_grand_monument_site_desc": {
-  "en": "A Grand Monument being built. Each level adds to the monument it will be; it has no effects until it is dedicated, from its card in the state view or the Grand Monuments tab, once nothing more is being built here. The dedication finishes the monument at the levels built.",
-  "ru": "Строящийся великий монумент. Каждый уровень добавляет к будущему монументу; пока он не освящён, эффектов у него нет. Освятить его можно с его карточки в обзоре области или на вкладке «Великие монументы», когда здесь больше ничего не строится. Освящение завершает монумент с построенными уровнями."
+  "en": "A Grand Monument being built. Each level adds to the monument the site will become. The site has no effects until it is dedicated. Dedication happens from its card in the state view or the Grand Monuments tab, once nothing more is being built here. The dedication finishes the monument at the levels built.",
+  "ru": "Строящийся великий монумент. Каждый уровень добавляет к будущему монументу площадки. У площадки нет эффектов, пока монумент не освящён. Освятить его можно с его карточки в обзоре области или на вкладке «Великие монументы», когда здесь больше ничего не строится. Освящение завершает монумент с построенными уровнями."
  },
  "building_graphite_mine": {
   "en": "Graphite Mine",
@@ -960,16 +960,16 @@
   "ru": "Подводный межсистемный кабель HVDC"
  },
  "building_grid_hvdc_interconnector_desc": {
-  "en": "Lays a high-voltage direct-current cable across the sea from this state's $building_grid_transfer_station$. It joins the station's [concept_power_grid] to that of any station with a cable of its own within reach, counted in [Concept('concept_sea_node', '$concept_sea_nodes|q$')] by its $building_grid_undersea_cable_range_add$: one of ours, or one of a country we have a $grid_interconnection_agreement$ with or share a [concept_power_bloc] with that holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. Two cables join when either one's range reaches the other. Needs a $building_grid_transfer_station$ in the state, and joins nothing without one. One per state, on a coast.",
-  "ru": "Прокладывает высоковольтный кабель постоянного тока через море от «$building_grid_transfer_station$» этой области. Он соединяет [Concept('concept_power_grid','энергосеть')] станции с энергосетью любой станции, у которой есть собственный кабель в пределах досягаемости, измеряемой в [Concept('concept_sea_node','морских узлах')] параметром «$building_grid_undersea_cable_range_add$»: нашей, либо страны, с которой у нас есть «$grid_interconnection_agreement$» или которая состоит с нами в одном [Concept('concept_power_bloc','силовом блоке')], где действует «$principle_group_market_unification$» или «$principle_group_internal_trade$» IV или V уровня. Два кабеля соединяются, если дальность любого из них достаёт до другого. Требуется «$building_grid_transfer_station$» в области, без неё кабель ничего не соединяет. Один на область, на побережье."
+  "en": "Lays a high-voltage direct-current cable across the sea from this state's $building_grid_transfer_station$. The cable joins the station's [concept_power_grid] to that of any other station with a cable of its own within reach. Reach is counted in [Concept('concept_sea_node', '$concept_sea_nodes|q$')] by the cable's $building_grid_undersea_cable_range_add$. The other station is one of ours or a foreign country's. A foreign country's station counts if we have a $grid_interconnection_agreement$ with that country. It also counts if we share a [concept_power_bloc] with that country and the bloc holds $principle_group_market_unification$ or $principle_group_internal_trade$ IV or V. Two cables join when either one's range reaches the other. The cable needs a $building_grid_transfer_station$ in the state and joins nothing without one. One per state, on a coast.",
+  "ru": "Прокладывает высоковольтный кабель постоянного тока через море от «$building_grid_transfer_station$» этой области. Кабель соединяет [Concept('concept_power_grid','энергосеть')] станции с энергосетью любой другой станции, у которой есть собственный кабель в пределах досягаемости. Досягаемость кабеля задаёт «$building_grid_undersea_cable_range_add$»; считается она в таких единицах, как [Concept('concept_sea_node', '$concept_sea_nodes|q$')]. Другая станция — наша или иностранная. Иностранная станция учитывается, если у нас с этой страной есть «$grid_interconnection_agreement$». Она учитывается и тогда, когда мы состоим с этой страной в одном [Concept('concept_power_bloc','силовом блоке')], где действует «$principle_group_market_unification$» или «$principle_group_internal_trade$» IV или V уровня. Два кабеля соединяются, если дальность любого из них достаёт до другого. Кабелю нужна «$building_grid_transfer_station$» в области, и без неё он ничего не соединяет. Один на область, на побережье."
  },
  "building_grid_transfer_station": {
   "en": "Grid Transfer Station",
   "ru": "Станция передачи энергосети"
  },
  "building_grid_transfer_station_desc": {
-  "en": "Joins this state to its [concept_power_grid]: our other stations in the same [concept_market_area], and the stations they reach by undersea cable ($building_grid_hvdc_interconnector$) or through a $grid_interconnection_agreement$ or a [concept_power_bloc] that joins its members' grids. Each month the grid moves $electricity$ from states where it is cheap to states where it is expensive, until it sells at one price where it is sent and at that price over the #b Grid Transmission Efficiency#! where it is received. A station that sends $electricity$ is paid for it in @grid_power! $grid_power$ and one that receives pays in $grid_power$, each at the grid's price, so a station about covers what its goods cost. Some power is lost on the way. A grid takes out what it puts in. One per state. Our first station in a market area can go in any of our states there; every later one must border a state of ours that has one. Always subsidized.",
-  "ru": "Подключает эту область к её [Concept('concept_power_grid','энергосети')]: к нашим прочим станциям на том же [Concept('concept_market_area','рыночном районе')] и к станциям, до которых она дотягивается по подводному кабелю («$building_grid_hvdc_interconnector$»), через «$grid_interconnection_agreement$» или [Concept('concept_power_bloc','силовой блок')], объединяющий сети своих членов. Каждый месяц сеть перемещает $electricity$ из областей, где она дешева, в области, где она дорога, пока она не продаётся по единой цене в точке отправки и по этой цене, делённой на #b Эффективность передачи в сети#!, в точке получения. Станция, отправляющая $electricity$, получает оплату в @grid_power! $grid_power$, а принимающая платит в $grid_power$, каждая по цене сети, так что станция примерно покрывает стоимость своих товаров. Часть энергии теряется в пути. Сеть отдаёт столько, сколько получила. Одна на область. Первая наша станция в рыночном районе может стоять в любой нашей области там; каждая следующая должна граничить с нашей областью, где она уже есть. Всегда субсидируется."
+  "en": "Joins this state to its [concept_power_grid]. The grid holds our other stations in the same [concept_market_area], and the stations they reach by undersea cable ($building_grid_hvdc_interconnector$), through a $grid_interconnection_agreement$, or through a [concept_power_bloc] that joins its members' grids. Each month the grid moves $electricity$ from states where it is cheap to states where it is expensive. The moving stops when $electricity$ sells at one price where it is sent, and at that price divided by the #b Grid Transmission Efficiency#! where it is received. A station that sends $electricity$ is paid for it in @grid_power! $grid_power$. A station that receives pays in $grid_power$. Each trades at the grid's price, so a station about covers what its goods cost. Some power is lost on the way. Otherwise the grid's receiving stations take out just what its sending stations put in. One per state. Our first station in a market area can go in any of our states there. Every later one must border a state of ours that has one. Always subsidized.",
+  "ru": "Подключает эту область к её [Concept('concept_power_grid','энергосети')]. В сеть входят наши прочие станции на том же [Concept('concept_market_area','рыночном районе')] и станции, до которых они дотягиваются по подводному кабелю («$building_grid_hvdc_interconnector$»), через «$grid_interconnection_agreement$» или через [Concept('concept_power_bloc','силовой блок')], объединяющий сети своих членов. Каждый месяц сеть перемещает товар «$electricity$» из областей, где он дёшев, в области, где он дорог. Перемещение прекращается, когда товар «$electricity$» продаётся по одной цене в точке отправки и по этой цене, делённой на #b Эффективность передачи в сети#!, в точке получения. Станция, отправляющая товар «$electricity$», получает за него оплату в @grid_power! $grid_power$. Станция, которая его принимает, платит в $grid_power$. Каждая торгует по цене сети, так что станция примерно покрывает стоимость своих товаров. Часть энергии теряется в пути. В остальном принимающие станции сети забирают ровно столько, сколько отправляющие в неё вложили. Одна на область. Первая наша станция в рыночном районе может стоять в любой нашей области там. Каждая следующая должна граничить с нашей областью, где она уже есть. Всегда субсидируется."
  },
  "building_grid_undersea_cable_range_add": {
   "en": "Undersea Cable Range",
@@ -1108,8 +1108,8 @@
   "ru": "Сингапурское агентство Гатри"
  },
  "building_guthrie_singapore_agency_desc": {
-  "en": "The Singapore head office of Guthrie & Co., founded in 1821 and the oldest of the Straits agency houses, which traded British cloth and machinery for the produce of the region and went on to manage plantation estates across Malaya.",
-  "ru": "Сингапурская штаб-квартира «Гатри и К°», основанная в 1821 году и старейшая из агентских домов Стрейтс, торговавшая британским сукном и машинами в обмен на продукцию региона и затем взявшая под управление плантационные поместья по всей Малайе."
+  "en": "The Singapore head office of Guthrie & Co., founded in 1821 and the oldest of the Straits agency houses. The firm traded British cloth and machinery for the produce of the region and went on to manage plantation estates across Malaya.",
+  "ru": "Сингапурская штаб-квартира «Гатри и К°», основанная в 1821 году и старейшая из агентских домов Стрейтс. Фирма торговала британским сукном и машинами в обмен на продукцию региона и затем взяла под управление плантационные поместья по всей Малайе."
  },
  "building_gwr_swindon_works": {
   "en": "GWR Swindon Works",
@@ -1872,8 +1872,8 @@
   "ru": "Управление по заселению"
  },
  "building_resettlement_colony_desc": {
-  "en": "A [concept_internal_resettlement] office that recruits settlers across the country and brings them to this frontier. Its program decides who is recruited and how; its settlement plan decides what they build here. It can be founded only on an open frontier and closes when the region fills up; its build requirements show the numbers.",
-  "ru": "Офис программы [Concept('concept_internal_resettlement','внутреннего переселения')], который вербует поселенцев по всей стране и перевозит их на этот фронтир. Его программа определяет, кого и как вербуют; его план заселения — что они здесь строят. Основать его можно только на открытом фронтире, и он закрывается, когда регион заполняется; цифры показаны в требованиях к строительству."
+  "en": "A [concept_internal_resettlement] office that recruits settlers across the country and brings them to this frontier. Its program decides who is recruited and how. Its settlement plan decides what they build here. It can be founded only on an open frontier and closes when the region fills up. Its build requirements show the numbers.",
+  "ru": "Офис программы [Concept('concept_internal_resettlement','внутреннего переселения')], который вербует поселенцев по всей стране и перевозит их на этот фронтир. Его программа определяет, кого и как вербуют. Его план заселения определяет, что они здесь строят. Основать его можно только на открытом фронтире, и он закрывается, когда регион заполняется. Цифры показаны в требованиях к строительству."
  },
  "building_resettlement_transit_deaths_add": {
   "en": "Died in transit last month",
@@ -2008,8 +2008,8 @@
   "ru": "Угольные копи SFCT в Хонгае"
  },
  "building_sfct_hon_gai_collieries_desc": {
-  "en": "The anthracite pits of the Hòn Gai concession on Hạ Long Bay, worked by the Société française des charbonnages du Tonkin from 1889 and linked by rail to the company's own coaling port.",
-  "ru": "Антрацитовые шахты концессии Хонгай на заливе Халонг, которые с 1889 года разрабатывало Французское общество угольных копей Тонкина и которые связаны железной дорогой с собственным угольным портом компании."
+  "en": "The anthracite pits of the Hòn Gai concession on Hạ Long Bay. The Société française des charbonnages du Tonkin worked them from 1889 and linked them by rail to the company's own coaling port.",
+  "ru": "Антрацитовые шахты концессии Хонгай на заливе Халонг. Французское общество угольных копей Тонкина разрабатывало их с 1889 года и связало железной дорогой с собственным угольным портом компании."
  },
  "building_shell_pernis_refinery": {
   "en": "Shell Pernis Refinery",
@@ -2520,8 +2520,8 @@
   "ru": "Узел стратегического резерва"
  },
  "building_strategic_reserve_hub_desc": {
-  "en": "A national stockpile facility for grain, ammunition, oil, small arms, artillery, aeroplanes, tanks, chemicals, and conductive metals. Each level provides +5000 capacity per reserve good and lets each good move up to 1000 units a week into or out of the reserve, set separately for each good on the Reserve tab of the Market panel. It cannot be demolished and always stands in the capital: if the capital moves, the hub is rebuilt there for free. A foreign power that takes its state destroys it.",
-  "ru": "Национальное хранилище зерна, боеприпасов, нефти, стрелкового оружия, артиллерии, самолётов, танков, химикатов и проводниковых металлов. Каждый уровень даёт +5000 ёмкости на каждый резервный товар и позволяет каждому товару перемещаться в резерв или из него до 1000 ед. в неделю; предел задаётся отдельно для каждого товара на вкладке «Резерв» панели «Рынок». Его нельзя снести, и он всегда стоит в столице: если столица переезжает, узел бесплатно отстраивается там. Иностранная держава, захватившая его область, уничтожает его."
+  "en": "A national stockpile facility for grain, ammunition, oil, small arms, artillery, aeroplanes, tanks, chemicals, and conductive metals. Each level provides +5000 capacity per reserve good. Each level also lets each good move up to 1000 units a week into or out of the reserve. The rate is set separately for each good on the Reserve tab of the Market panel. It cannot be demolished and always stands in the capital: if the capital moves, the hub is rebuilt there for free. A foreign power that takes its state destroys it.",
+  "ru": "Национальное хранилище зерна, боеприпасов, нефти, стрелкового оружия, артиллерии, самолётов, танков, химикатов и проводниковых металлов. Каждый уровень даёт +5000 ёмкости на каждый резервный товар. Каждый уровень также позволяет каждому товару перемещаться в резерв или из него до 1000 ед. в неделю. Предел задаётся отдельно для каждого товара на вкладке «Резерв» панели «Рынок». Его нельзя снести, и он всегда стоит в столице: если столица переезжает, узел бесплатно отстраивается там. Иностранная держава, захватившая его область, уничтожает его."
  },
  "building_strategic_reserve_silo": {
   "en": "Strategic Reserve Silo",
@@ -3004,8 +3004,8 @@
   "ru": "Серный рудник Ясуда в Атосануполи"
  },
  "building_yasuda_atosanupuri_mine_desc": {
-  "en": "The sulfur mine on the slopes of Mount Atosanupuri in eastern Hokkaido, bought by Yasuda Zenjirō in 1887 and served by the Kushiro Railway he built that year to carry its sulfur to the refinery at Shibecha.",
-  "ru": "Серная шахта на склонах горы Атосануэпури на востоке Хоккайдо, купленная Ясудой Дзэндзиро в 1887 году и обслуживавшаяся построенной им в тот же год железной дорогой Кусиро, которая вывозила серу на завод в Сибэтя."
+  "en": "The sulfur mine on the slopes of Mount Atosanupuri in eastern Hokkaido. Yasuda Zenjirō bought it in 1887. The Kushiro Railway, which he built that year, carried its sulfur to the refinery at Shibecha.",
+  "ru": "Серная шахта на склонах горы Атосануэпури на востоке Хоккайдо. Ясуда Дзэндзиро купил её в 1887 году. Построенная им в тот же год железная дорога Кусиро вывозила серу на завод в Сибэтя."
  },
  "building_ynchausti_manila_trading_house": {
   "en": "Ynchausti Manila Trading House",
