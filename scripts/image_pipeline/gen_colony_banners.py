@@ -70,10 +70,9 @@ def _c(picture: str, left: int, top: int, width: int = 1700, mirror: bool = Fals
 
 
 # A world's key (gen_solar_sites.SITES) -> its strip. In SITES's order.
-# The worlds that share a picture, and Peary and Daedalus, whose founding picture
-# is the site-selection meeting, each have a founding picture of their own pending
-# in event_image_prompts.py (colony_<key>; the owner, 2026-12-08: good for now).
-# When one is wired, test_colony_banners.py fails: choose that world's strip from it.
+# Each world's own founding picture since 2026-12-13 (the ten that shared one, or
+# showed the site-selection meeting, had theirs painted; Vesta's was redrawn). When
+# a founding picture changes, test_colony_banners.py fails: choose its strip again.
 CUTOUTS: dict[str, Cutout] = {
     "valles_marineris": _c("colony_valles_marineris", 0, 580, mirror=True),
     "olympus_mons": _c("colony_olympus_mons", 0, 220),
@@ -81,7 +80,7 @@ CUTOUTS: dict[str, Cutout] = {
     "utopia_planitia": _c("colony_utopia_planitia", 0, 640, mirror=True),
     "arcadia_planitia": _c("colony_arcadia_planitia", 0, 560, mirror=True),
     "ceres": _c("colony_ceres", 0, 470),
-    "vesta": _c("colony_vesta", 0, 820),
+    "vesta": _c("colony_vesta", 0, 700, mirror=True),
     "psyche": _c("colony_psyche", 0, 330),
     "pallas": _c("colony_pallas", 0, 440, mirror=True),
     "hygiea": _c("colony_hygiea", 0, 480, mirror=True),
@@ -96,25 +95,25 @@ CUTOUTS: dict[str, Cutout] = {
     "titan": _c("colony_titan", 0, 760, mirror=True),
     "enceladus": _c("colony_enceladus", 0, 420),
     "rhea": _c("colony_saturn_icy_moon", 0, 560),
-    "mimas": _c("colony_saturn_icy_moon", 0, 120, mirror=True),
-    "iapetus": _c("colony_saturn_icy_moon", 0, 760, mirror=True),
+    "mimas": _c("colony_mimas", 0, 760, mirror=True),
+    "iapetus": _c("colony_iapetus", 0, 480, mirror=True),
     "titania": _c("colony_uranus_moon", 0, 720),
-    "oberon": _c("colony_uranus_moon", 0, 260),
-    "miranda": _c("colony_uranus_moon", 0, 760, mirror=True),
-    "ariel": _c("colony_uranus_moon", 0, 480, mirror=True),
+    "oberon": _c("colony_oberon", 0, 480, mirror=True),
+    "miranda": _c("colony_miranda", 0, 680, mirror=True),
+    "ariel": _c("colony_ariel", 0, 560, mirror=True),
     "triton": _c("colony_triton", 0, 440),
     "proteus": _c("colony_neptune_outpost", 0, 520, mirror=True),
     "pluto": _c("colony_pluto_charon", 0, 620, mirror=True),
     "eris": _c("colony_deep_kuiper", 0, 700, 1100),
-    "makemake": _c("colony_deep_kuiper", 0, 760, mirror=True),
-    "haumea": _c("colony_deep_kuiper", 0, 300, mirror=True),
+    "makemake": _c("colony_makemake", 0, 680, mirror=True),
+    "haumea": _c("colony_haumea", 0, 660, mirror=True),
     "sedna": _c("colony_sedna", 0, 420),
     "shackleton": _c("lunar_base_dome", 0, 640),
-    "peary": _c("moon_site_selection", 0, 440),
+    "peary": _c("colony_peary", 0, 800, mirror=True),
     "tranquility": _c("moon_landing_footprint", 0, 480),
     "marius_hills": _c("space_habitat_future", 0, 560),
-    "daedalus": _c("moon_site_selection", 0, 660, mirror=True),
-    "imbrium": _c("lunar_base_dome", 0, 560, mirror=True),
+    "daedalus": _c("colony_daedalus", 0, 640, mirror=True),
+    "imbrium": _c("colony_imbrium", 0, 580, mirror=True),
 }
 
 
