@@ -54,3 +54,12 @@ Run with no game install, before the release. The pass translated about 640 Priv
 | **Ledger lines.** A firm's page in the Private Actors tab, once it has a ledger: the rows for a grant, a levy, a seizure and a payment. | Each row reads as a short sentence about the firm, with no English left in the row. | Report the key; correct the key's `"es"` in its `i18n/spanish/tm/` file. |
 | **Panels fit: privileges and burdens.** A firm's page: the privilege, liability and burden rows, and the Open Body («Cuerpo abierto») and Secret Network labels on an organization's page. | Labels fit their boxes. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |
 | **Colonies People tooltip.** Hover the people figure on a colony in the Space Race tab. | The text ends with the three colors: «Verde», «Blanco», «Amarillo», the first and last in their colors, and says a «hábitat» adds room. | Correct `je_space_race_widget_settlers_people_tt` in `i18n/spanish/tm/te_journal_entries.json`. |
+
+## The fifteenth update pass (2026-12-13)
+
+Run with no game install, before the release. The pass translated about 4,000 keys, most of them Private Actors and Regional Blocs, and rebuilt the regional blocs' names in Spanish word order.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Regional bloc names.** A country with several regional blocs (the United States after 1900, Germany after unification): the Private Actors tab's bloc pages, and the Regional Blocs map mode's hover on a member state. A bloc is named for a trait or a compass point, for a faith or a people, or for its seat. | The body first: «Liga de estados agrícolas», «Bloque de provincias del norte», «Liga de Baviera». A faith or people name follows the body as vanilla spells it. No «The», no doubled or missing space. | The order is `te_pa_ca_name_2` and the `te_jmap_tt_rb_nm*` lines; the pieces are `te_rb_nm_d_*`, `te_rb_nm_u_*` and `te_rb_nm_b_*` in `i18n/spanish/tm/te_miscellaneous.json`, each with its leading space. A faith or people word whose gender doesn't match the body («Liga católico»): vanilla's word can't agree, so switch `te_rb_nm_d_faith_line` and `te_rb_nm_d_people_line` to the colon form the Russian uses («Liga: Católico»). |
+| **State-power laws by name.** The Regional Commissioner directive's effects and the Bureaucracy Given Back line in a bloc's tooltip. | The three laws read exactly as in the laws panel (Sistema federal, Administración descentralizada, Vasallaje tradicional). | Report the key; the line prints them with `$law_*$` references. |

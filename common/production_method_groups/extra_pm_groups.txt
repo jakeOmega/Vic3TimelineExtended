@@ -127,6 +127,8 @@ INJECT:pmg_fertilizer_production = {
 INJECT:pmg_explosives_building_chemical_plant = {
 	production_methods = {
 		pm_ammonium_nitrate_explosives
+		pm_plastic_explosives
+		pm_emulsion_explosives
 		pm_metamaterial_explosives
 	}
 }

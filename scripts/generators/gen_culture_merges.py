@@ -968,6 +968,90 @@ def _write_core_left(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, 
                         out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
 
 
+def can_carry_on_lines(merge: cfg.Merge, merges: tuple[cfg.Merge, ...], tier: int) -> list[str]:
+    """``te_cmg_<m>_can_carry_on``'s body (owner, 2026-12-12): ``is_candidate`` with the state test turned round. The
+    rule, the result exists, a core culture or the result is primary, the start tier's technology, the merge complete,
+    its result not switched into a wider merge (R36) and Brazil's content check. Not ``core_left`` nor the milestone
+    gate: both are about starting, and a complete merge has started. A standing gate is read where a culture joins and
+    converts (``join_ready``, the yearly conversion), as for the starter."""
+    lines = ["te_cm_system_enabled = yes"]
+    if merge.new is not None:
+        lines.append(_result_exists(merge))
+    lines.append("OR = {")
+    lines += ["\tcountry_has_primary_culture = cu:%s" % c for c in _primary_cultures(merge)]
+    lines.append("}")
+    lines.append("te_cm_tier_tech = { TIER = %d }" % tier)
+    lines.append("global_var:te_cm_state_%s ?= 2" % merge.key)
+    if result_can_switch(merge, merges):
+        lines.append("NOT = { %s }" % _result_switched(merge))
+    if merge.skip_if_dlc:
+        lines.append("NOT = { has_dlc_feature = %s }" % merge.skip_if_dlc)
+    return lines
+
+
+def _write_carry_on(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge, ...], tier: int) -> None:
+    """The triggers of a complete merge carried on by whoever qualifies (owner, 2026-12-12): ``can_carry_on``,
+    ``outstanding``, each joinable culture's ``drives``, ``drives_any`` and ``carries_on``."""
+    key = merge.key
+    joinable = _joinable_slot_cultures(merge)
+    out.line()
+    out.line("# Country scope. Could this country carry the complete %s merge on (owner, 2026-12-12)? A complete merge belongs to" % key)
+    out.line("# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in")
+    out.line("# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.")
+    with out.block("te_cmg_%s_can_carry_on" % key):
+        for line in can_carry_on_lines(merge, merges, tier):
+            out.line(line)
+    out.line()
+    out.line("# Any scope. A culture of the %s merge is still to be had: it has neither joined nor switched, is free of" % key)
+    out.line("# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,")
+    out.line("# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_%s." % key)
+    if result_can_switch(merge, merges):
+        out.line("# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.")
+    with out.block("te_cmg_%s_outstanding" % key):
+        if result_can_switch(merge, merges):
+            out.line("NOT = { %s }" % _result_joined_higher(merge))
+        with out.block("OR"):
+            for culture in joinable:
+                with out.block("AND"):
+                    out.line("NOT = { global_var:te_cm_joined_%s_%s ?= 1 }" % (key, culture))
+                    out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
+                    out.line("te_cmg_%s_%s_available = yes" % (key, culture))
+                    out.line("any_country = { culture_percent_country = { target = cu:%s value > 0 } }" % culture)
+    for culture in joinable:
+        out.line()
+        out.line("# Country scope. This country converts %s in the complete %s merge: the culture joined and has not" % (culture, key))
+        out.line("# switched, and the country brought it in after completion (te_cm_brought_%s_%s, set beside the global" % (key, culture))
+        out.line("# te_cm_by_%s and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is" % culture)
+        out.line("# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.")
+        with out.block("te_cmg_%s_%s_drives" % (key, culture)):
+            out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
+            out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
+            with out.block("trigger_if"):
+                out.line("limit = { has_global_variable = te_cm_by_%s }" % culture)
+                out.line("has_variable = te_cm_brought_%s_%s" % (key, culture))
+            with out.block("trigger_else"):
+                out.line("te_cmg_%s_is_starter = yes" % key)
+    out.line()
+    out.line("# Country scope. This country converts a culture in the complete %s merge." % key)
+    with out.block("te_cmg_%s_drives_any" % key):
+        with out.block("OR"):
+            for culture in joinable:
+                out.line("te_cmg_%s_%s_drives = yes" % (key, culture))
+    out.line()
+    out.line("# Country scope. This country carries the complete %s merge on: it converts a culture in it, or it could bring" % key)
+    out.line("# one in while one is still to be had (te_cm_open_%s, the census's record). The census measures such a" % key)
+    out.line("# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider")
+    out.line("# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.")
+    with out.block("te_cmg_%s_carries_on" % key):
+        out.line("global_var:te_cm_state_%s ?= 2" % key)
+        out.line("NOT = { te_cmg_%s_result_switched = yes }" % key)
+        with out.block("OR"):
+            out.line("te_cmg_%s_drives_any = yes" % key)
+            with out.block("AND"):
+                out.line("global_var:te_cm_open_%s ?= 1" % key)
+                out.line("te_cmg_%s_can_carry_on = yes" % key)
+
+
 def _live_culture(culture: str) -> list[str]:
     """A slot culture that has neither switched nor vanished from the world."""
     return [
@@ -1352,18 +1436,33 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
                         _wait_cap_reached(out, key)
         out.line()
         out.line("# Any scope. Is the yearly census of the %s merge worth running? An idle merge with a" % key)
-        out.line("# candidate; or a running or complete one whose starter is alive and which still has a")
-        out.line("# part that has neither switched nor left the world (a complete merge keeps its census so")
-        out.line("# late parts can join). An absorb merge's result never switches, so it doesn't count. Not once the")
-        out.line("# merge's own result has switched into a higher merge's (R33): nothing more is joined or measured.")
+        out.line("# candidate; a running one whose starter is alive and which still has a part that has neither")
+        out.line("# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture")
+        out.line("# still converting, or one still to be had and a country that could bring it in. An absorb merge's")
+        out.line("# result never switches, so it doesn't count. Not once the merge's own result has switched into a")
+        out.line("# higher merge's (R33): nothing more is joined or measured.")
         with out.block("te_cmg_%s_census_wanted" % key):
             with out.block("OR"):
                 with out.block("AND"):
                     out.line(_state_idle(key))
                     out.line("any_country = { te_cmg_%s_is_candidate = yes }" % key)
                 with out.block("AND"):
-                    for line in _state_running_or_complete(key):
-                        out.line(line)
+                    out.line("global_var:te_cm_state_%s ?= 2" % key)
+                    out.line("NOT = { %s }" % _result_switched(merge))
+                    with out.block("OR"):
+                        for culture in slot_cultures(merge):
+                            if _is_absorb_result(merge, culture):
+                                continue
+                            with out.block("AND"):
+                                out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
+                                out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
+                        # te_cmg_census_all has just recorded te_cmg_<m>_outstanding in te_cm_open_<m>; every read of
+                        # this trigger is in that effect, after the record.
+                        with out.block("AND"):
+                            out.line("global_var:te_cm_open_%s ?= 1" % key)
+                            out.line("any_country = { te_cmg_%s_can_carry_on = yes }" % key)
+                with out.block("AND"):
+                    out.line("global_var:te_cm_state_%s ?= 1" % key)
                     out.line("exists = global_var:te_cm_starter_%s" % key)
                     with out.block("trigger_if"):
                         out.line("limit = { exists = global_var:te_cm_starter_%s }" % key)
@@ -1411,6 +1510,7 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
                 out.line("global_var:te_cm_starter_%s = { is_country_alive = yes }" % key)
                 out.line("NOT = { this = global_var:te_cm_starter_%s }" % key)
             out.line("NOT = { has_variable = te_cm_started_%s }" % key)
+        _write_carry_on(out, merge, merges, tier)
         out.line()
         out.line("# Any scope. No part of the %s merge that joined is still unswitched: a part that joins late, after the" % key)
         out.line("# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.")
@@ -1694,6 +1794,17 @@ def _write_settle(out: "_Script", merge, waits: list) -> None:
             with out.block("if"):
                 out.line("limit = { var:%s < te_cm_wait_cap_years }" % counter)
                 out.line("change_variable = { name = %s add = 1 }" % counter)
+    # A starter with no record of a complete merge has seen its entry conclude (an active entry is never pruned), the
+    # gold outcome among it: marked, so the entry the net adds back doesn't run that outcome a second time. A save from
+    # before te_cm_done_<m> needs it; since, the outcome marks itself.
+    with out.block("if"):
+        with out.block("limit"):
+            out.line("global_var:te_cm_state_%s ?= 2" % key)
+            out.line("te_cmg_%s_is_starter = yes" % key)
+            out.line("NOT = { has_variable = te_cm_done_%s }" % key)
+            out.line("NOT = { has_journal_entry = %s }" % entry)
+            out.line("NOT = { has_inactive_journal_entry = %s }" % entry)
+        out.line("set_variable = { name = te_cm_done_%s value = 1 }" % key)
     with out.block("if"):
         with out.block("limit"):
             out.line("te_cm_system_enabled = yes")
@@ -1704,20 +1815,28 @@ def _write_settle(out: "_Script", merge, waits: list) -> None:
                 with out.block("AND"):
                     out.line("global_var:te_cm_state_%s ?= 1" % key)
                     out.line("te_cmg_%s_is_starter = yes" % key)
+                out.line("te_cmg_%s_carries_on = yes" % key)
         out.line("add_journal_entry = { type = %s }" % entry)
     with out.block("if"):
-        out.line("limit = { te_cmg_%s_is_starter = yes }" % key)
+        with out.block("limit"):
+            with out.block("OR"):
+                with out.block("AND"):
+                    out.line("global_var:te_cm_state_%s ?= 1" % key)
+                    out.line("te_cmg_%s_is_starter = yes" % key)
+                out.line("te_cmg_%s_can_carry_on = yes" % key)
         out.line("te_cmg_%s_join_ready = yes" % key)
 
 
 _SETTLE_NOTE = [
     "# 1. A wait year, while the merge could start but a vanilla entry on a core part is open in any country (once a census,",
     "#    up to te_cm_wait_cap_years).",
-    "# 2. The journal entry's net: an idle merge's candidate that can start, or a running merge's starter,",
-    "#    gets the entry back if it holds neither the active nor the inactive record (a rule switched off and on",
-    "#    prunes the inactive ones; a concluded entry is gone). It reads the entry's own gate and never adds one for",
-    "#    a complete merge, whose finished entry is its end. Merge mechanics never key on the entry.",
-    "# 3. Late joins: the starter of a running or complete merge brings in every part that now qualifies.",
+    "# 2. The journal entry's net: an idle merge's candidate that can start, a running merge's starter, or a country",
+    "#    that carries a complete merge on gets the entry back if it holds neither the active nor the inactive record (a",
+    "#    rule switched off and on prunes the inactive ones; a concluded entry is gone). It reads the entry's own gate.",
+    "#    A complete merge's starter with no record has seen its gold outcome, and is marked te_cm_done_<m> first, so",
+    "#    the entry it gets back doesn't run it again. Merge mechanics never key on the entry.",
+    "# 3. Late joins: the starter of a running merge, or any country that can carry a complete one on (owner,",
+    "#    2026-12-12), brings in every part that now qualifies in it.",
 ]
 
 
@@ -1730,13 +1849,19 @@ def _write_shared_effects(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None
     out.line("# Effects alike but for the merge are one effect each, called with MERGE, the merge's key, and RESULT, its")
     out.line("# result culture (the game stops loading once vanilla and the mods define about 8,190 scripted effects).")
     out.line()
-    out.line("# Any scope. An idle merge: every country that can start it. A running or complete one: only its")
-    out.line("# starter, so a part that comes up late can still join.")
+    out.line("# Any scope. An idle merge: every country that can start it. A running one: only its starter. A complete one")
+    out.line("# (owner, 2026-12-12): every country that carries it on, the starter among them where it does, so a culture")
+    out.line("# that comes up late joins under whichever country it qualifies in first.")
     with out.block("te_cmg_census"):
         with out.block("if"):
             out.line("limit = { %s }" % _state_idle(m.key))
             with out.block("every_country"):
                 out.line("limit = { te_cmg_%s_is_candidate = yes }" % m.key)
+                out.line("te_cmg_census_%s_country = yes" % m.key)
+        with out.block("else_if"):
+            out.line("limit = { global_var:te_cm_state_%s ?= 2 }" % m.key)
+            with out.block("every_country"):
+                out.line("limit = { te_cmg_%s_carries_on = yes }" % m.key)
                 out.line("te_cmg_census_%s_country = yes" % m.key)
         with out.block("else_if"):
             out.line("limit = { exists = global_var:te_cm_starter_%s }" % m.key)
@@ -1923,9 +2048,11 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
     out.line("# Any scope. A merge whose starter no longer exists, or is no longer a living country, is picked up by the")
     out.line("# country that carries te_cm_started_<m> (a civil war's winner inherits the loser's variables and continues the")
     out.line("# nation): the first such living country becomes the starter. Only a running merge with no such country goes")
-    out.line("# back to idle (te_cm_release_starter), so another country can start it. A complete merge with no such country")
-    out.line("# lets go of every part that joined and has not switched (te_cm_unjoin_part, R38), so it is finished and a higher")
-    out.line("# merge can take its result (R33). Run first by te_cm_yearly_on_action.")
+    out.line("# back to idle (te_cm_release_starter), so another country can start it. In a complete merge each part that")
+    out.line("# joined and has not switched answers to its driver (te_cm_release_part): one brought in after completion to the")
+    out.line("# country that brought it in, the rest to the starter; a part whose driver is gone with no heir is let go")
+    out.line("# (te_cm_unjoin_part, R38), so the merge can finish and a higher merge take its result (R33), and any country that")
+    out.line("# carries the merge on can bring it in again (owner, 2026-12-12). Run first by te_cm_yearly_on_action.")
     with out.block("te_cmg_release_lost_starters"):
         for index, merge in enumerate(merges, start=1):
             key = merge.key
@@ -1948,11 +2075,9 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
                     out.line("te_cmg_%s_starter_gone = yes" % key)
                 out.line("te_cm_release_starter = { MERGE = %s }" % key)
             with out.block("if"):
-                with out.block("limit"):
-                    out.line("global_var:te_cm_state_%s ?= 2" % key)
-                    out.line("te_cmg_%s_starter_gone = yes" % key)
+                out.line("limit = { global_var:te_cm_state_%s ?= 2 }" % key)
                 for culture in _joinable_slot_cultures(merge):
-                    out.line("te_cm_unjoin_part = { MERGE = %s CULTURE = %s INDEX = %d }" % (key, culture, index))
+                    out.line("te_cm_release_part = { MERGE = %s CULTURE = %s INDEX = %d }" % (key, culture, index))
 
     # ---- the global census ----
     wanting: dict[str, list[cfg.Merge]] = {}
@@ -1960,11 +2085,23 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
         for culture in slot_cultures(merge):
             wanting.setdefault(culture, []).append(merge)
     out.line()
-    out.line("# Any scope. Measures every culture of a merge that is worth censusing, once, then runs each")
-    out.line("# merge's census. A culture that has switched is skipped; one that has joined a merge is walked")
-    out.line("# together with that merge's result (te_cm_census_culture_joined), the others alone. Called from")
-    out.line("# te_cm_yearly_on_action behind the rule, the year and the 330-day lock.")
+    out.line("# Any scope. First records, for each complete merge, whether a culture is still to be had (the global")
+    out.line("# te_cm_open_<m>, which te_cmg_<m>_carries_on, the journal entry and the census read: the walk of the world is")
+    out.line("# made once a year here, not each time a trigger is read). Then measures every culture of a merge that is")
+    out.line("# worth censusing, once, then runs each merge's census. A culture that has switched is skipped; one that has")
+    out.line("# joined a merge is walked together with that merge's result (te_cm_census_culture_joined), the others alone.")
+    out.line("# Called from te_cm_yearly_on_action behind the rule, the year and the 330-day lock.")
     with out.block("te_cmg_census_all"):
+        for merge in merges:
+            with out.block("if"):
+                with out.block("limit"):
+                    out.line("global_var:te_cm_state_%s ?= 2" % merge.key)
+                    out.line("NOT = { %s }" % _result_switched(merge))
+                    out.line("te_cmg_%s_outstanding = yes" % merge.key)
+                out.line("set_global_variable = { name = te_cm_open_%s value = 1 }" % merge.key)
+            with out.block("else_if"):
+                out.line("limit = { has_global_variable = te_cm_open_%s }" % merge.key)
+                out.line("remove_global_variable = te_cm_open_%s" % merge.key)
         for culture, owners in wanting.items():
             joinable = [m for m in owners if not _is_absorb_result(m, culture)]
             with out.block("if"):
@@ -2033,8 +2170,9 @@ def _write_debug_dump(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None:
 # The notices of a switch and of a completion, at the head of te_cmg_dominance_all.
 _TELL_NOTE = [
     "# The tell, one per merge, at the end of the merge's pass when a culture switched in it (an effect of its own,",
-    "# te_cmg_<m>_tell, until 2026-12-11). Every human country but the starter (which has te_culture_merge.1 and its",
-    "# journal entry) is told, from the locals the pass set:",
+    "# te_cmg_<m>_tell, until 2026-12-11). Every human country but the one with te_culture_merge.1 and the journal entry",
+    "# is told, from the locals the pass set: the starter, or for a culture brought into a complete merge the country",
+    "# that brought it in (te_cm_by_<c>, owner 2026-12-12):",
     "# - The merge completed in this pass (te_cm_tl_done): a country the merge reaches (te_cmg_<m>_involves) gets",
     "#   te_culture_merge.4, naming one of its own cultures that switched in the same pass if one did (one event, not",
     "#   two): a primary culture first, so the event says the result becomes one too, then one whose homeland it holds,",
@@ -2051,14 +2189,22 @@ def _write_tell(out: "_Script", merge: cfg.Merge) -> None:
     key = merge.key
     told = _joinable_slot_cultures(merge)
     out.line("# The %s merge's tell: the other human countries hear what this pass switched or completed." % key)
-    out.line("global_var:te_cm_starter_%s = { save_scope_as = te_cm_ev_starter }" % key)
+    out.line("# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).")
+    out.line("# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:")
+    out.line("# te_culture_merge.3 then names no starter.")
+    with out.block("if"):
+        out.line("limit = { exists = global_var:te_cm_starter_%s }" % key)
+        out.line("global_var:te_cm_starter_%s = { save_scope_as = te_cm_ev_starter }" % key)
+    with out.block("else_if"):
+        out.line("limit = { exists = scope:te_cm_ev_starter }")
+        out.line("clear_saved_scope = te_cm_ev_starter")
     out.line("cu:%s = { save_scope_as = te_cm_ev_result }" % merge.result)
     with out.block("every_country"):
-        with out.block("limit"):
-            out.line("is_ai = no")
-            out.line("NOT = { this = scope:te_cm_ev_starter }")
+        out.line("limit = { is_ai = no }")
         with out.block("if"):
-            out.line("limit = { local_var:te_cm_tl_done = 1 }")
+            with out.block("limit"):
+                out.line("local_var:te_cm_tl_done = 1")
+                out.line("NOT = { this = scope:te_cm_ev_starter }")
             with out.block("if"):
                 out.line("limit = { te_cmg_%s_involves = yes }" % key)
                 out.line("te_cm_ev_clear_part = yes")
@@ -2075,12 +2221,20 @@ def _write_tell(out: "_Script", merge: cfg.Merge) -> None:
                 out.line("te_cm_tell_complete = yes")
             with out.block("else"):
                 out.line("post_notification = te_cm_merge_complete_notice")
-        with out.block("else"):
+        with out.block("else_if"):
+            out.line("limit = { local_var:te_cm_tl_done = 0 }")
+            # Each culture's own driver has te_culture_merge.1: the country that brought it into the complete merge
+            # (te_cm_by_<c>, kept after the switch), else the starter.
             for culture in told:
                 with out.block("if"):
                     with out.block("limit"):
                         out.line("local_var:te_cm_tl_%s = 1" % culture)
                         out.line("te_cm_tied_to = { CULTURE = %s }" % culture)
+                        with out.block("trigger_if"):
+                            out.line("limit = { has_global_variable = te_cm_by_%s }" % culture)
+                            out.line("NOT = { this = global_var:te_cm_by_%s }" % culture)
+                        with out.block("trigger_else"):
+                            out.line("NOT = { this = scope:te_cm_ev_starter }")
                     out.line("te_cm_tell_switch = { CULTURE = %s }" % culture)
 
 
@@ -2102,25 +2256,42 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
     out.line("# ---- Conversion, the switch and the primary cultures ----")
     out.line()
     out.line("# Country scope. This country's own yearly pulse (te_cm_yearly_on_action, behind the rule, not behind the census's")
-    out.line("# year guard): for each running or complete merge whose starter is alive and has this country in its sphere, every")
-    out.line("# part that joined and has not switched converts here (te_cm_convert_part). The starter is saved before the sphere")
-    out.line("# test reads it: a scope left over from the census in the same on_action may hold another country.")
-    out.line("# - While the merge runs (state 1), the whole merge stalls when its starter fails te_cmg_<m>_core_ok or")
-    out.line("#   te_cm_sol_ok_<m>: both cover the core cultures only. A complete merge has no core part left to stall it.")
+    out.line("# year guard): every part that joined a running or complete merge and has not switched converts here (te_cm_convert_part)")
+    out.line("# when this country is in its driver's sphere. The driver is saved as scope:te_cm_starter before the sphere test reads it:")
+    out.line("# a scope left over from the census in the same on_action may hold another country.")
+    out.line("# - A running merge (state 1): the driver is the starter, alive. The whole merge stalls when it fails")
+    out.line("#   te_cmg_<m>_core_ok or te_cm_sol_ok_<m>: both cover the core cultures only.")
+    out.line("# - A complete merge (state 2) belongs to no one (owner, 2026-12-12): each part's driver is the country that brought it")
+    out.line("#   in after completion (te_cm_by_<c>), alive, or, for a part joined while the merge ran, the starter, alive. A complete")
+    out.line("#   merge has no core part left to stall it.")
     out.line("# - Nothing converts once the merge's own result has switched into a higher merge's (R33).")
-    out.line("# - A merge with a standing gate (cfg.Gate: slavery, schooling, independence) stalls whole, complete or not, while")
-    out.line("#   its starter fails te_cmg_<m>_gate_ok.")
-    out.line("# - One part stalls on its own gates, read on the starter: te_cm_ok_<m>_<c> (the hold alone, once joined: R29) and,")
+    out.line("# - A merge with a standing gate (cfg.Gate: slavery, schooling, independence) stalls, complete or not, while the driver")
+    out.line("#   fails te_cmg_<m>_gate_ok.")
+    out.line("# - One part stalls on its own gates, read on the driver: te_cm_ok_<m>_<c> (the hold alone, once joined: R29) and,")
     out.line("#   for an optional part, its own standard-of-living gate te_cm_sol_ok_<m>_<c> (R23) and any gate of its own (Afro-American")
     out.line("#   pops once slavery is banned). Progress is kept while stalled.")
     with out.block("te_cmg_yearly_country"):
         for merge in merges:
             key = merge.key
             optional = {c for part in merge.optional for c in part.cultures}
+
+            def part_gates(culture, key=key, optional=optional, merge=merge):
+                lines = ["var:te_cm_ok_%s_%s ?= 1" % (key, culture)]
+                if culture in optional:
+                    lines.append("var:te_cm_sol_ok_%s_%s ?= 1" % (key, culture))
+                part_gate = _part_of(merge, culture).gate
+                if part_gate:
+                    lines.append("%s = yes" % part_gate.trigger)
+                return lines
+
+            def convert(culture, key=key, merge=merge):
+                tier = cfg.derive_tier(merge, culture, vanilla, merges)
+                return ("te_cm_convert_part = { MERGE = %s CULTURE = %s RESULT = %s TIER = %d }"
+                        % (key, culture, merge.result, tier))
+
             with out.block("if"):
                 with out.block("limit"):
-                    for line in _state_running_or_complete(key):
-                        out.line(line)
+                    out.line("global_var:te_cm_state_%s ?= 1" % key)
                     out.line("exists = global_var:te_cm_starter_%s" % key)
                     out.line("NOT = { %s }" % _result_switched(merge))
                 out.line("global_var:te_cm_starter_%s = { save_temporary_scope_as = te_cm_starter }" % key)
@@ -2128,38 +2299,59 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
                     with out.block("limit"):
                         out.line("scope:te_cm_starter = { is_country_alive = yes }")
                         out.line("te_cm_in_sphere = yes")
-                        with out.block("OR"):
-                            out.line("global_var:te_cm_state_%s ?= 2" % key)
-                            with out.block("scope:te_cm_starter"):
-                                out.line("te_cmg_%s_core_ok = yes" % key)
-                                out.line("var:te_cm_sol_ok_%s ?= 1" % key)
+                        with out.block("scope:te_cm_starter"):
+                            out.line("te_cmg_%s_core_ok = yes" % key)
+                            out.line("var:te_cm_sol_ok_%s ?= 1" % key)
                         if standing_gate(merge):
                             out.line("scope:te_cm_starter = { %s }" % _gate_ok(merge))
                     for culture in _joinable_slot_cultures(merge):
-                        tier = cfg.derive_tier(merge, culture, vanilla, merges)
-                        part_gate = _part_of(merge, culture).gate
                         with out.block("if"):
                             with out.block("limit"):
                                 out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
                                 out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
                                 with out.block("scope:te_cm_starter"):
-                                    out.line("var:te_cm_ok_%s_%s ?= 1" % (key, culture))
-                                    if culture in optional:
-                                        out.line("var:te_cm_sol_ok_%s_%s ?= 1" % (key, culture))
-                                    if part_gate:
-                                        out.line("%s = yes" % part_gate.trigger)
-                            out.line(
-                                "te_cm_convert_part = { MERGE = %s CULTURE = %s RESULT = %s TIER = %d }"
-                                % (key, culture, merge.result, tier)
-                            )
+                                    for line in part_gates(culture):
+                                        out.line(line)
+                            out.line(convert(culture))
+            with out.block("else_if"):
+                with out.block("limit"):
+                    out.line("global_var:te_cm_state_%s ?= 2" % key)
+                    out.line("NOT = { %s }" % _result_switched(merge))
+                for culture in _joinable_slot_cultures(merge):
+                    with out.block("if"):
+                        with out.block("limit"):
+                            out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
+                            out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
+                        out.line("set_local_variable = { name = te_cm_cv_drv value = 0 }")
+                        with out.block("if"):
+                            out.line("limit = { has_global_variable = te_cm_by_%s }" % culture)
+                            with out.block("if"):
+                                out.line("limit = { NOT = { te_cm_sponsor_gone = { CULTURE = %s } } }" % culture)
+                                out.line("global_var:te_cm_by_%s = { save_temporary_scope_as = te_cm_starter }" % culture)
+                                out.line("set_local_variable = { name = te_cm_cv_drv value = 1 }")
+                        with out.block("else_if"):
+                            out.line("limit = { NOT = { te_cmg_%s_starter_gone = yes } exists = global_var:te_cm_starter_%s }" % (key, key))
+                            out.line("global_var:te_cm_starter_%s = { save_temporary_scope_as = te_cm_starter }" % key)
+                            out.line("set_local_variable = { name = te_cm_cv_drv value = 1 }")
+                        with out.block("if"):
+                            with out.block("limit"):
+                                out.line("local_var:te_cm_cv_drv = 1")
+                                out.line("te_cm_in_sphere = yes")
+                                with out.block("scope:te_cm_starter"):
+                                    if standing_gate(merge):
+                                        out.line(_gate_ok(merge))
+                                    for line in part_gates(culture):
+                                        out.line(line)
+                            out.line(convert(culture))
 
     # ---- dominance and the switch ----
     out.line()
     out.line("# Any scope. Run by te_cm_yearly_on_action at the end of the census, behind the rule, the year and the lock: the")
     out.line("# dominance of every part that joined a running or complete merge and has not switched (te_cm_census_dominance reads")
     out.line("# the census's figures, no walk of its own), then the switch of each part at or over te_cm_switch_share. Only for a")
-    out.line("# merge whose starter is alive (a dead one's census wasn't taken) and whose own result has not switched into a higher")
-    out.line("# merge's (R33). Debug targets call it on its own.")
+    out.line("# running merge whose starter is alive (a dead one's census wasn't taken), or a complete one, whose every part still")
+    out.line("# joined has a living driver once te_cm_release_part has run (owner, 2026-12-12), and whose own result has not switched")
+    out.line("# into a higher merge's (R33). Debug targets call it on its own.")
     out.line("# The notices: te_cm_switch_part marks each culture that switches in a merge's pass (te_cm_tl_<c>, te_cm_tl_any) and a")
     out.line("# completion (te_cm_tl_done), in locals reset at the start of the pass, and once the pass is over the merge's tell (the")
     out.line("# last block of its pass) tells the other human countries, so a pass that switches a country's culture and completes")
@@ -2171,9 +2363,11 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
             key = merge.key
             with out.block("if"):
                 with out.block("limit"):
-                    for line in _state_running_or_complete(key):
-                        out.line(line)
-                    out.line("NOT = { te_cmg_%s_starter_gone = yes }" % key)
+                    with out.block("OR"):
+                        out.line("global_var:te_cm_state_%s ?= 2" % key)
+                        with out.block("AND"):
+                            out.line("global_var:te_cm_state_%s ?= 1" % key)
+                            out.line("NOT = { te_cmg_%s_starter_gone = yes }" % key)
                     out.line("NOT = { %s }" % _result_switched(merge))
                 out.line("set_local_variable = { name = te_cm_tl_any value = 0 }")
                 out.line("set_local_variable = { name = te_cm_tl_done value = 0 }")
@@ -2901,7 +3095,8 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
     """The rows of the status text in order; the first whose trigger holds is shown.
 
     Complete (every part that joined has switched), complete for its core with a late part still
-    converting (after a paused row for a standing gate that fails), running, running under another country, then an
+    converting (after a paused row for a standing gate that fails), running, then a complete merge carried on (a part
+    this country brought in still converting, or one it could bring in), running under another country, then an
     idle merge's first failing condition: no longer a candidate, not yet measured, a component merge, the merge's
     own gate, each core slot (busy in another merge, not
     held, not accepted, not together long enough, a technology of its own tier missing), the
@@ -2919,13 +3114,17 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
     speed = "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +%s#!" % sv.format(
         "te_cm_speed_display", "%0")
     complete = "The merge is complete: %s is the national culture across the sphere." % result
+    # The starter's own rows, until its gold outcome has run (te_cm_done_<m>). After that a starter that carries the merge
+    # on reads the carry rows, like any other country (owner, 2026-12-12).
+    not_done = ["NOT = { has_variable = te_cm_done_%s }" % key]
     if takes_late_part(merge):
         complete += " Cultures that qualify later can still join."
     rows = [
         Row("te_cm_status_rule_off", _negated(["te_cm_system_enabled = yes"])),
         Row(
             base + "complete",
-            ["te_cmg_%s_is_starter = yes" % key, "global_var:te_cm_state_%s ?= 2" % key, "te_cmg_%s_all_switched = yes" % key],
+            ["te_cmg_%s_is_starter = yes" % key, "global_var:te_cm_state_%s ?= 2" % key, "te_cmg_%s_all_switched = yes" % key]
+            + not_done,
             complete,
         ),
     ]
@@ -2935,7 +3134,8 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
         rows.append(
             Row(
                 base + "paused",
-                ["te_cmg_%s_is_starter = yes" % key] + _negated([_gate_ok(merge)]),
+                ["OR = {", "\tte_cmg_%s_is_starter = yes" % key, "\tte_cmg_%s_carries_on = yes" % key, "}"]
+                + _negated([_gate_ok(merge)]),
                 "The merge is paused: no constituent culture joins or converts until this holds again. %s"
                 % _sentence(merge.gate.clause),
             )
@@ -2943,17 +3143,31 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
     rows += [
         Row(
             base + "late",
-            ["te_cmg_%s_is_starter = yes" % key, "global_var:te_cm_state_%s ?= 2" % key],
+            ["te_cmg_%s_is_starter = yes" % key, "global_var:te_cm_state_%s ?= 2" % key] + not_done,
             "The merge is complete for its core cultures, and %s is their national culture. A culture that joined later is still "
             "converting: in its homeland %s holds %s of the pops, and at %s every remaining pop of that culture switches. %s."
             % (result, result, sv.format("te_cmg_%s_lowest_dom_all" % key, "%0"), sv.format("te_cm_switch_share", "%0"), speed),
         ),
         Row(
             base + "running",
-            ["te_cmg_%s_is_starter = yes" % key],
+            ["te_cmg_%s_is_starter = yes" % key] + not_done,
             "The merge is running. In the homeland of the least converted constituent culture, %s holds %s of the pops; at %s "
             "every remaining pop of that culture switches. %s."
             % (result, sv.format("te_cmg_%s_lowest_dom" % key, "%0"), sv.format("te_cm_switch_share", "%0"), speed),
+        ),
+        # A complete merge belongs to no one (owner, 2026-12-12): a country converting a culture it brought in, then one
+        # that could bring one in. Before "elsewhere", which a complete merge's other countries also meet.
+        Row(
+            base + "carry_driving",
+            ["te_cmg_%s_drives_any = yes" % key],
+            "The merge is complete for its core cultures, and %s is their national culture. A culture that joined under us "
+            "is still converting in our sphere; the list below gives its progress. %s." % (result, speed),
+        ),
+        Row(
+            base + "carry_open",
+            ["te_cmg_%s_carries_on = yes" % key],
+            "The merge is complete, and %s is a national culture. A culture listed below that qualifies here joins under "
+            "us at the next yearly census, and our sphere converts it from then on." % result,
         ),
         Row("te_cm_status_elsewhere", ["te_cmg_%s_has_other_starter = yes" % key]),
         Row("te_cm_status_not_candidate", _negated(["te_cmg_%s_is_candidate = yes" % key])),
@@ -3147,7 +3361,18 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
         Row(base + "switched_away", ["has_global_variable = te_cm_switched_%s" % culture],
             "%s pops have switched to another merge's culture and can't join this one." % name),
     ]
-    # Joined: the starter converts it each year while its own gate, its hold and its gap allow (te_cmg_yearly_country).
+    # Joined under another country, in a complete merge (owner, 2026-12-12): its driver's sphere converts it, and this
+    # country's own figures say nothing about it.
+    elsewhere = ["global_var:te_cm_state_%s ?= 2" % key, joined, "NOT = { te_cmg_%s_%s_drives = yes }" % (key, culture)]
+    rows += [
+        Row(base + "joined_other", elsewhere + ["has_global_variable = %s" % dom],
+            "%s pops have joined under another country, whose sphere converts them: in their homeland %s holds "
+            "[GetGlobalVariable('%s').GetValue|%%0] of the pops, and at %s every remaining %s pop switches."
+            % (name, result, dom, sv.format("te_cm_switch_share", "%0"), name)),
+        Row(base + "joined_other_new", elsewhere,
+            "%s pops have joined under another country, whose sphere converts them to %s each year." % (name, result)),
+    ]
+    # Joined: the driver converts it each year while its own gate, its hold and its gap allow (te_cmg_yearly_country).
     if part.gate:
         rows.append(Row(base + "joined_gate", [joined] + _negated(["%s = yes" % part.gate.trigger]),
                         "%s pops have joined, but none convert until %s." % (name, part.gate.clause)))
@@ -3224,10 +3449,14 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
     if part.wait_for:
         rows.append(Row(base + "waiting", ["te_cmg_%s_%s_waiting = yes" % (key, culture)],
                         "%s pops wait while a country still has %s open." % (name, _either(part.wait_for))))
+    # Who brings a culture in at the census (_write_settle): a running merge's starter, or any country that can carry a
+    # complete merge on (owner, 2026-12-12).
+    joins_here = ["OR = {", "\tAND = {", "\t\tglobal_var:te_cm_state_%s ?= 1" % key, "\t\tte_cmg_%s_is_starter = yes" % key,
+                  "\t}", "\tte_cmg_%s_can_carry_on = yes" % key, "}"]
     if standing_gate(merge):
-        rows.append(Row(base + "paused", ["te_cmg_%s_is_starter = yes" % key] + _negated([_gate_ok(merge)]),
+        rows.append(Row(base + "paused", joins_here + _negated([_gate_ok(merge)]),
                         "%s pops qualify, but no culture joins while the merge is paused." % name))
-    rows.append(Row(base + "ready_running", ["te_cmg_%s_is_starter = yes" % key],
+    rows.append(Row(base + "ready_running", joins_here,
                     "%s pops qualify and join at the next yearly census." % name))
     rows.append(Row(base + "ready", [], "%s pops qualify and join when the merge begins." % name))
     # Each line opens on the culture's name in bold, so the list reads as one entry per culture (owner, 2026-11-20).
@@ -3313,9 +3542,13 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
             with out.block("disable_evaluation", "REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge "
                            "resumes where it stood"):
                 out.line("NOT = { te_cm_system_enabled = yes }")
+            # Shown to a candidate, and to a country that carries a complete merge on (owner, 2026-12-12: once complete,
+            # a merge belongs to no one, and the entry stays on offer to whoever could bring in another culture).
             with out.block("is_shown_when_inactive"):
                 out.line("te_cm_system_enabled = yes")
-                out.line("te_cmg_%s_is_candidate = yes" % key)
+                with out.block("OR"):
+                    out.line("te_cmg_%s_is_candidate = yes" % key)
+                    out.line("te_cmg_%s_carries_on = yes" % key)
             # The starter test in a custom_tooltip: bare, the page printed its script ("They are", "has the variable in
             # question") and logged a nullptr promote for the empty starter on every redraw (2026-11-09, 1,243 a session).
             with out.block("possible"):
@@ -3324,6 +3557,9 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                     with out.block("custom_tooltip"):
                         out.line("text = te_cm_tt_done_starter")
                         out.line("te_cmg_%s_is_starter = yes" % key)
+                    with out.block("custom_tooltip"):
+                        out.line("text = te_cm_tt_carries_on")
+                        out.line("te_cmg_%s_carries_on = yes" % key)
             out.line()
             out.line("should_be_pinned_by_default_uninvolved_or_context = yes")
             out.line("scripted_button = te_cmg_start_%s_button" % key)
@@ -3357,8 +3593,15 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                         with out.block("custom_tooltip"):
                             out.line("text = %s" % text)
                             out.line(condition)
+                    # Once a country: the entry comes back while the starter carries the merge on (the census's net),
+                    # and the outcome is not run again. A revolution's winner inherits the mark.
+                    out.line("hidden_trigger = { NOT = { has_variable = te_cm_done_%s } }" % key)
+                with out.block("effect"):
+                    out.line("hidden_effect = { set_variable = { name = te_cm_done_%s value = 1 } }" % key)
             out.line()
-            out.line("# Another country started this merge first (or it is complete under one): the entry ends silently.")
+            out.line("# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs")
+            out.line("# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for")
+            out.line("# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.")
             switches = result_can_switch(merge, merges)
             core_left = bool(core_left_slots(merge, merges))
             if switches:
@@ -3370,19 +3613,24 @@ def render_journal_entries(vanilla: dict, merges: tuple[cfg.Merge, ...] | None =
                 out.line("flags = { hidden invalid_outcome }")
                 out.line("conclusion_desc = te_cm_je_invalid_conclusion_desc")
                 with out.block("trigger"):
-                    if switches or core_left:
-                        with out.block("OR"):
+                    with out.block("OR"):
+                        with out.block("AND"):
                             out.line("te_cmg_%s_has_other_starter = yes" % key)
-                            if switches:
-                                with out.block("AND"):
-                                    out.line(_result_switched(merge))
-                                    out.line("NOT = { te_cmg_%s_is_starter = yes }" % key)
-                            if core_left:
-                                with out.block("AND"):
-                                    out.line("NOT = { te_cmg_%s_core_left = yes }" % key)
-                                    out.line("NOT = { te_cmg_%s_is_starter = yes }" % key)
-                    else:
-                        out.line("te_cmg_%s_has_other_starter = yes" % key)
+                            out.line("NOT = { te_cmg_%s_carries_on = yes }" % key)
+                        with out.block("AND"):
+                            out.line("global_var:te_cm_state_%s ?= 2" % key)
+                            out.line("NOT = { te_cmg_%s_carries_on = yes }" % key)
+                            with out.block("OR"):
+                                out.line("NOT = { te_cmg_%s_is_starter = yes }" % key)
+                                out.line("has_variable = te_cm_done_%s" % key)
+                        if switches:
+                            with out.block("AND"):
+                                out.line(_result_switched(merge))
+                                out.line("NOT = { te_cmg_%s_is_starter = yes }" % key)
+                        if core_left:
+                            with out.block("AND"):
+                                out.line("NOT = { te_cmg_%s_core_left = yes }" % key)
+                                out.line("NOT = { te_cmg_%s_is_starter = yes }" % key)
             out.line()
             out.line("# The bar follows Task 6's dominance figures. Each month the country's variable takes the script")
             out.line("# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system")

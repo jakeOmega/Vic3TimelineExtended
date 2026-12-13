@@ -764,6 +764,8 @@ nd_raze_pms_building_explosives_factory = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_vacuum_evaporation }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_brine_electrolysis }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_ammonium_nitrate_explosives }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_plastic_explosives }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_emulsion_explosives }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_metamaterial_explosives }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_manual_batch_processing }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_continuous_processing }
@@ -774,6 +776,12 @@ nd_raze_pms_building_explosives_factory = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_no_maintenance }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_no_carbon_capture_explosives_building_chemical_plant }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_na_explosives_building_chemical_plant }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40 }
+	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_1_explosives_building_chemical_plant_coal30_oil0 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_2_explosives_building_chemical_plant_coal30_oil0 }
 	nd_raze_pm_$MODE$ = { BUILDING = building_explosives_factory PM = pm_carbon_capture_3_explosives_building_chemical_plant_coal30_oil0 }

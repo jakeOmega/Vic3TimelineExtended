@@ -58,6 +58,9 @@ class StoreTest(unittest.TestCase):
 
 
 HERITAGE_KEYS = {"te_pa_ca_rb_hr_cu", "te_pa_ca_rb_hr_cu_tt", "te_pa_ca_rb_hr_rel", "te_pa_ca_rb_hr_rel_tt"}
+# The map hover's name line for a bloc named for its faith or its people: the name's stored faith or people only
+# (te_rb_st_nm_s, te_rb_st_name_copy's copy of the bloc's te_rb_nm_s), as te_rb_nm_d_faith_* and _people_* read it.
+NAME_KEYS = {"te_jmap_tt_rb_nm_faith", "te_jmap_tt_rb_nm_people"}
 HERITAGE_FIELDS = ("te_rb_hr_cu_on", "te_rb_hr_rel_on", "te_rb_hr_cu_in", "te_rb_hr_cu_out",
                    "te_rb_hr_rel_in", "te_rb_hr_rel_out")
 
@@ -68,6 +71,11 @@ class TextTest(unittest.TestCase):
             if key in HERITAGE_KEYS:
                 continue
             with self.subTest(key=key):
+                if key in NAME_KEYS:
+                    named = re.findall(r"Var\('(\w+)'\)\.Get(Culture|Religion)", value)
+                    self.assertEqual(len(named), 1, value)
+                    self.assertEqual(named[0][0], "te_rb_st_nm_s", value)
+                    value = value.replace(f"Var('te_rb_st_nm_s').Get{named[0][1]}", "")
                 self.assertIsNone(re.search(r"(?i)culture|religio|GetCulture|GetReligion", value), value)
 
     def test_the_heritage_lines_name_only_the_stored_culture_and_faith(self):

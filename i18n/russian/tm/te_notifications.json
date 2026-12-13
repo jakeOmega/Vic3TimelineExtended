@@ -20,8 +20,8 @@
   "ru": "Бюджетная панель"
  },
  "alert_banking_panic_unanswered_desc": {
-  "en": "The cycle is in Panic at #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, and neither the Bank Holiday nor the Emergency Liquidity Program is running. A Bank Holiday stops the fall at once and holds it for 90 days, once in five years; Emergency Liquidity adds #v 12#! to the cycle value at once and steadies it after.",
-  "ru": "Цикл в Панике при #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!, и не действуют ни «Банковские каникулы», ни «Программа экстренной ликвидности». «Банковские каникулы» сразу останавливают падение и удерживают его 90 дней, раз в пять лет; «Экстренная ликвидность» сразу добавляет #v 12#! к значению цикла и затем стабилизирует его."
+  "en": "The cycle is in Panic at #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!. Neither the Bank Holiday nor the Emergency Liquidity Program is running. A Bank Holiday stops the fall at once and holds the cycle for 90 days. It can be called once in five years. Emergency Liquidity adds #v 12#! to the cycle value at once and steadies it afterward.",
+  "ru": "Цикл в Панике при #v [GetPlayer.MakeScope.Var('finance_cycle_value').GetValue|0]#!. Не действуют ни «Банковские каникулы», ни «Программа экстренной ликвидности». «Банковские каникулы» сразу останавливают падение и удерживают цикл 90 дней. Их можно объявить раз в пять лет. «Экстренная ликвидность» сразу добавляет #v 12#! к значению цикла и затем стабилизирует его."
  },
  "alert_banking_panic_unanswered_hint": {
   "en": "Both are in $banking_dash_cat_crisis$ on the $te_budget_tab_banking$ tab of the Budget panel: the Bank Holiday for 2 points, Emergency Liquidity for 4 and 1.2% of GDP. Lifting another tool frees its points. This alert goes once either runs.",
@@ -40,8 +40,8 @@
   "ru": "[concept_colonial_stability] равна #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_live_bar')|0]#!, ниже #v 30#!, а её прогнозируемое изменение в этом месяце — #v [GetPlayer.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]#!. При таком темпе через год она составит #v [GetPlayer.MakeScope.ScriptValue('colonial_empire_disp_projected')|0]#!. Ниже #v 40#! колония с сильно непринятыми людьми может объявить независимость, а при #v 0#! империя рушится: до трёх наших территорий объявляют независимость с интервалом в два месяца."
  },
  "alert_colonial_empire_falling_hint": {
-  "en": "Why Stability Is Moving, in the $je_colonial_empire$ entry of the Journal and on the Colonial Empire tab of the Timeline Extended window, lists what moves the bar each month. Each level of a colonial program adds a third of the program's value to it.",
-  "ru": "«Почему меняется стабильность» в записи «$je_colonial_empire$» журнала и на вкладке «Колониальная империя» окна «Timeline Extended» перечисляет, что двигает шкалу каждый месяц. Каждый уровень колониальной программы добавляет к ней треть значения программы."
+  "en": "Why Stability Is Moving, in the $je_colonial_empire$ entry of the Journal and on the Colonial Empire tab of the Timeline Extended window, lists what moves the bar each month. Each level of a colonial program adds 33% of the program's full value to the bar.",
+  "ru": "«Почему меняется стабильность» в записи «$je_colonial_empire$» журнала и на вкладке «Колониальная империя» окна «Timeline Extended» перечисляет, что двигает шкалу каждый месяц. Каждый уровень колониальной программы добавляет к шкале 33% полного значения программы."
  },
  "alert_colonial_empire_falling_name": {
   "en": "Colonial Stability Falling",
@@ -56,8 +56,8 @@
   "ru": "Из наших [Concept('concept_covert_operations','тайных операций')] против других стран #v [GetPlayer.MakeScope.ScriptValue('covert_alert_ops_high')|0]#! идут с ежемесячным [Concept('concept_operation_detection','риском обнаружения')] #v [GetPlayer.MakeScope.ScriptValue('covert_alert_detect_high')|0]%#! или выше. Каждая операция проверяется отдельно каждый месяц, а пойманная операция передаётся своей цели, которая может её разоблачить."
  },
  "alert_iw_detection_high_hint": {
-  "en": "Each operation's row in the Operations section of the $te_military_tab_covert$ tab of the Military panel gives its Detection Risk; hover it for what makes it up. Lowering the operation's priority lowers its risk, and Stand down ends it. Funding from level 2 up lowers the risk of every operation.",
-  "ru": "Строка каждой операции в разделе «Операции» вкладки «$te_military_tab_covert$» военной панели показывает её Риск обнаружения; наведите курсор, чтобы увидеть его составляющие. Снижение приоритета операции снижает её риск, а «Свернуть» завершает её. Финансирование со 2-го уровня снижает риск каждой операции."
+  "en": "Each operation's row in the Operations section of the $te_military_tab_covert$ tab of the Military panel gives its Detection Risk. Hover the row for what makes it up. Lowering the operation's priority lowers its risk, and Stand down ends it. Funding from level 2 up lowers the risk of every operation.",
+  "ru": "Строка каждой операции в разделе «Операции» вкладки «$te_military_tab_covert$» военной панели показывает её «Риск обнаружения». Наведите курсор на строку, чтобы увидеть его составляющие. Снижение приоритета операции снижает её риск, а «Свернуть» завершает её. Финансирование со 2-го уровня снижает риск каждой операции."
  },
  "alert_iw_detection_high_name": {
   "en": "Covert Operation at Risk",
@@ -96,8 +96,8 @@
   "ru": "Военная панель"
  },
  "alert_nd_exchange_alert_desc": {
-  "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, both governments decide whether to stand down: if both do, it ends in a five-year truce; if either refuses, a conventional war follows.",
-  "ru": "Между нами и страной [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName] идёт ядерный обмен, хотя мы в мире, и любая сторона может ответить ядерным оружием, пока он длится. Через семь дней без пусков оба правительства решают, свернуть ли его: если оба решают, он заканчивается пятилетним перемирием; если кто-то отказывается, следует обычная война."
+  "en": "A nuclear exchange is open between us and [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], though we are at peace, and either side may answer with nuclear weapons while it lasts. After seven days with no launch, both governments decide whether to stand down. If both do, the exchange ends in a five-year truce. If either refuses, a conventional war follows.",
+  "ru": "Между нами и страной [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName] идёт ядерный обмен, хотя мы в мире, и любая сторона может ответить ядерным оружием, пока он длится. Через семь дней без пусков оба правительства решают, свернуть ли его. Если оба решают свернуть, обмен заканчивается пятилетним перемирием. Если кто-то отказывается, следует обычная война."
  },
  "alert_nd_exchange_alert_hint": {
   "en": "The decision comes in an event at the first weekly review after seven days with no launch. Any launch, ours included, starts the seven days again. The $te_military_tab_nuclear$ tab of the Military panel shows our forces and their readiness.",
@@ -303,13 +303,17 @@
   "en": "An Organization's Petition Falls Due",
   "ru": "Подходит срок петиции организации"
  },
+ "alert_te_pa_org_pt_pending_action": {
+  "en": "$te_pa_system_name$ window on the organization's page",
+  "ru": "Окно «$te_pa_system_name$» на странице организации"
+ },
  "alert_te_pa_org_pt_pending_desc": {
   "en": "The [GetPlayer.GetCustom('te_pa_org_pt_name_cn')] has petitioned the government for [GetPlayer.GetCustom('te_pa_org_ask_cn')]. We may answer it now, or in an event in #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! months.",
   "ru": "Организация [GetPlayer.GetCustom('te_pa_org_pt_name_cn')] обратилась к правительству с петицией: [GetPlayer.GetCustom('te_pa_org_ask_cn')]. Мы можем ответить сейчас или в событии через #v [GetPlayer.MakeScope.ScriptValue('te_pa_v_move_months')|0]#! мес."
  },
  "alert_te_pa_org_pt_pending_hint": {
-  "en": "The organization's page in the Movements section of the $te_pa_system_name$ tab shows the petition and answers it.",
-  "ru": "Страница организации в разделе «Движения» вкладки «$te_pa_system_name$» показывает петицию и позволяет ответить на неё."
+  "en": "The organization's page in the $te_pa_system_name$ window shows the petition and answers it.",
+  "ru": "Страница организации в окне «$te_pa_system_name$» показывает петицию и позволяет ответить на неё."
  },
  "alert_te_pa_org_pt_pending_name": {
   "en": "An Organization's Petition",
@@ -2400,8 +2404,8 @@
   "ru": "Ядерное предупреждение обнародовано"
  },
  "notification_nd_deploy_bar_enforced_desc": {
-  "en": "Our missile defense on the border of [SCOPE.sCountry('nd_dbe_issuer').GetName] has been switched off again. In a nuclear crisis we agreed to deploy none next to them for ten years; a war with them would end the promise.",
-  "ru": "Наша противоракетная оборона на границе со страной [SCOPE.sCountry('nd_dbe_issuer').GetName] снова отключена. В ходе ядерного кризиса мы согласились десять лет не размещать рядом с ними никакой обороны; война с ними положила бы конец этому обещанию."
+  "en": "Our missile defense on the border of [SCOPE.sCountry('nd_dbe_issuer').GetName] has been switched off again. In a nuclear crisis we agreed to deploy none next to them for ten years. A war with them would end the promise.",
+  "ru": "Наша противоракетная оборона на границе со страной [SCOPE.sCountry('nd_dbe_issuer').GetName] снова отключена. В ходе ядерного кризиса мы согласились десять лет не размещать рядом с ними никакой обороны. Война с ними положила бы конец этому обещанию."
  },
  "notification_nd_deploy_bar_enforced_name": {
   "en": "Missile Defense Switched Off",
@@ -2664,8 +2668,8 @@
   "ru": "Начинается слияние культур"
  },
  "notification_te_cm_merge_started_sphere_notice_desc": {
-  "en": "[SCOPE.sCountry('te_cm_ev_starter').GetName] has begun to merge [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] into [SCOPE.sCulture('te_cm_ev_result').GetName]. None of these is one of our primary cultures or has a homeland in our country, but we are its subject or a member of the power bloc it leads, so we are within its sphere: once a culture has joined the merge, a share of our pops of it may take up [SCOPE.sCulture('te_cm_ev_result').GetName] each year, and the rest will become [SCOPE.sCulture('te_cm_ev_result').GetName] when their culture switches.",
-  "ru": "Страна [SCOPE.sCountry('te_cm_ev_starter').GetName] начала слияние культур: [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] — в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Ни одна из них не является нашей основной культурой и не имеет у нас исторической родины, но мы зависим от неё или входим в возглавляемый ею силовой блок, а значит, находимся в её сфере: после присоединения культуры к слиянию часть наших групп населения этой культуры может ежегодно переходить в культуру [SCOPE.sCulture('te_cm_ev_result').GetName], а остальные перейдут в культуру [SCOPE.sCulture('te_cm_ev_result').GetName] при смене культуры."
+  "en": "[SCOPE.sCountry('te_cm_ev_starter').GetName] has begun to merge [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] into [SCOPE.sCulture('te_cm_ev_result').GetName]. None of these is one of our primary cultures or has a homeland in our country. However, we are a subject of [SCOPE.sCountry('te_cm_ev_starter').GetName] or a member of the power bloc it leads, so we are within its sphere. Once a culture has joined the merge, a share of our pops of that culture may take up [SCOPE.sCulture('te_cm_ev_result').GetName] each year. The rest will become [SCOPE.sCulture('te_cm_ev_result').GetName] when their culture switches.",
+  "ru": "Страна [SCOPE.sCountry('te_cm_ev_starter').GetName] начала слияние культур: [SCOPE.sCulture('te_cm_ev_result').GetCustom('te_cm_core_names')] — в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Ни одна из них не является нашей основной культурой и не имеет у нас исторической родины. Однако мы зависим от страны [SCOPE.sCountry('te_cm_ev_starter').GetName] или входим в возглавляемый ею силовой блок, а значит, находимся в её сфере. После присоединения культуры к слиянию часть наших групп населения этой культуры может ежегодно переходить в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Остальные перейдут в культуру [SCOPE.sCulture('te_cm_ev_result').GetName] при смене культуры."
  },
  "notification_te_cm_merge_started_sphere_notice_name": {
   "en": "A Culture Merge Begins in Our Sphere",
@@ -2924,16 +2928,16 @@
   "ru": "Лидер группы убит"
  },
  "notification_te_pa_org_assn_lead_unknown_desc": {
-  "en": "The leader of the [GetPlayer.GetCustom('te_pa_org_note_ig_name')] has been killed, and we do not know by whom. The group will choose another.",
-  "ru": "Лидер группы интересов [GetPlayer.GetCustom('te_pa_org_note_ig_name')] убит, и мы не знаем, кем. Группа выберет другого."
+  "en": "The leader of the [GetPlayer.GetCustom('te_pa_org_note_ig_name')] has been killed, and we do not know by whom.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] The group will choose another.",
+  "ru": "Лидер группы интересов [GetPlayer.GetCustom('te_pa_org_note_ig_name')] убит, и мы не знаем, кем.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] Группа выберет другого."
  },
  "notification_te_pa_org_assn_lead_unknown_name": {
   "en": "A Group's Leader Killed",
   "ru": "Лидер группы убит"
  },
  "notification_te_pa_org_assn_unknown_desc": {
-  "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom. The company will have a new executive.",
-  "ru": "Глава компании [SCOPE.sCompany('te_pa_note_firm').GetName] убит, и мы не знаем, кем. У компании будет новый руководитель."
+  "en": "The head of [SCOPE.sCompany('te_pa_note_firm').GetName] has been killed, and we do not know by whom.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] The company will have a new executive.",
+  "ru": "Глава компании [SCOPE.sCompany('te_pa_note_firm').GetName] убит, и мы не знаем, кем.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] У компании будет новый руководитель."
  },
  "notification_te_pa_org_assn_unknown_name": {
   "en": "[SCOPE.sCompany('te_pa_note_firm').GetName]: Its Head Killed",
@@ -2956,8 +2960,8 @@
   "ru": "Лидер организации убит"
  },
  "notification_te_pa_org_assn_voice_unknown_desc": {
-  "en": "The leader of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] has been killed, and we do not know by whom.",
-  "ru": "Лидер организации движения [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] убит, и мы не знаем, кем."
+  "en": "The leader of the organization of the [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName] has been killed, and we do not know by whom.[GetPlayer.GetCustom('te_pa_org_suspect_cn')]",
+  "ru": "Лидер организации, представляющей [SCOPE.sPoliticalMovement('te_pa_note_tmv').GetName], убит, и мы не знаем, кем.[GetPlayer.GetCustom('te_pa_org_suspect_cn')]"
  },
  "notification_te_pa_org_assn_voice_unknown_name": {
   "en": "An Organization's Leader Killed",
@@ -2972,8 +2976,8 @@
   "ru": "[SCOPE.sState('te_pa_note_state').GetName]: вооружённые нападения"
  },
  "notification_te_pa_org_attack_unknown_desc": {
-  "en": "Armed men have attacked police stations and tax offices in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were. For a year, taxes there are harder to collect and building is slower.",
-  "ru": "Вооружённые люди напали на полицейские участки и налоговые управления в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, чьи они. В течение года там труднее собирать налоги, а строительство идёт медленнее."
+  "en": "Armed men have attacked police stations and tax offices in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] For a year, taxes there are harder to collect and building is slower.",
+  "ru": "Вооружённые люди напали на полицейские участки и налоговые управления в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, чьи они.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] В течение года там труднее собирать налоги, а строительство идёт медленнее."
  },
  "notification_te_pa_org_attack_unknown_name": {
   "en": "[SCOPE.sState('te_pa_note_state').GetName]: Armed Attacks",
@@ -3004,8 +3008,8 @@
   "ru": "[SCOPE.sState('te_pa_note_state').GetName]: диверсия на концессии"
  },
  "notification_te_pa_org_csab_unknown_desc": {
-  "en": "Saboteurs have struck the foreign concession in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were. It is weaker, and for a year its trouble with us is greater.",
-  "ru": "Диверсанты ударили по иностранной концессии в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, чьи они. Она ослаблена, и в течение года её проблемы с нами усиливаются."
+  "en": "Saboteurs have struck the foreign concession in [SCOPE.sState('te_pa_note_state').GetName], and we do not know whose they were.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] It is weaker, and for a year its trouble with us is greater.",
+  "ru": "Диверсанты ударили по иностранной концессии в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, чьи они.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] Она ослаблена, и в течение года её проблемы с нами усиливаются."
  },
  "notification_te_pa_org_csab_unknown_name": {
   "en": "[SCOPE.sState('te_pa_note_state').GetName]: Concession Sabotaged",
@@ -3020,24 +3024,24 @@
   "ru": "[SCOPE.sState('te_pa_note_state').GetName]: отказ платить налоги"
  },
  "notification_te_pa_org_disobey_unknown_desc": {
-  "en": "Many in [SCOPE.sState('te_pa_note_state').GetName] have stopped paying their taxes at the call of a secret organization, and we do not know whose. For a year, taxes there are harder to collect.",
-  "ru": "Многие в области [SCOPE.sState('te_pa_note_state').GetName] перестали платить налоги по призыву тайной организации, и мы не знаем, какой. В течение года там труднее собирать налоги."
+  "en": "Many in [SCOPE.sState('te_pa_note_state').GetName] have stopped paying their taxes at the call of a secret organization, and we do not know whose.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] For a year, taxes there are harder to collect.",
+  "ru": "Многие в области [SCOPE.sState('te_pa_note_state').GetName] перестали платить налоги по призыву тайной организации, и мы не знаем, какой.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] В течение года там труднее собирать налоги."
  },
  "notification_te_pa_org_disobey_unknown_name": {
   "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Refusal",
   "ru": "[SCOPE.sState('te_pa_note_state').GetName]: отказ платить налоги"
  },
  "notification_te_pa_org_expr_known_desc": {
-  "en": "The network of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has robbed the treasury. The money has gone into its funds, and the ledger records the sum.",
-  "ru": "Сеть организации [GetPlayer.GetCustom('te_pa_org_name_cn')] ограбила казну. Деньги ушли в её средства, а книга учёта фиксирует сумму."
+  "en": "The network of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has robbed the treasury of @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_note_amt_sv')|D]#!. The money has gone into its funds, and the amount is in the ledger.",
+  "ru": "Сеть организации [GetPlayer.GetCustom('te_pa_org_name_cn')] ограбила казну на @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_note_amt_sv')|D]#!. Деньги ушли в её средства, а сумма записана в книге учёта."
  },
  "notification_te_pa_org_expr_known_name": {
   "en": "The Treasury Robbed",
   "ru": "Казна ограблена"
  },
  "notification_te_pa_org_expr_unknown_desc": {
-  "en": "The treasury has been robbed, and we do not know by whom. The ledger records the sum.",
-  "ru": "Казна ограблена, и мы не знаем, кем. Книга учёта фиксирует сумму."
+  "en": "Someone has robbed the treasury of @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_note_amt_sv')|D]#!, and we do not know who.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] The amount is in the ledger.",
+  "ru": "Кто-то ограбил казну на @money!#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_note_amt_sv')|D]#!, и мы не знаем, кто.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] Сумма записана в книге учёта."
  },
  "notification_te_pa_org_expr_unknown_name": {
   "en": "The Treasury Robbed",
@@ -3052,8 +3056,8 @@
   "ru": "[SCOPE.sState('te_pa_note_state').GetName]: диверсии"
  },
  "notification_te_pa_org_infra_unknown_desc": {
-  "en": "Saboteurs have cut railway lines and power lines in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who sent them. For a year, its infrastructure is reduced and building is slower.",
-  "ru": "Диверсанты перерезали железные дороги и линии электропередачи в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, кто их послал. В течение года её инфраструктура снижена, а строительство идёт медленнее."
+  "en": "Saboteurs have cut railway lines and power lines in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who sent them.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] For a year, its infrastructure is reduced and building is slower.",
+  "ru": "Диверсанты перерезали железные дороги и линии электропередачи в области [SCOPE.sState('te_pa_note_state').GetName], и мы не знаем, кто их послал.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] В течение года её инфраструктура снижена, а строительство идёт медленнее."
  },
  "notification_te_pa_org_infra_unknown_name": {
   "en": "[SCOPE.sState('te_pa_note_state').GetName]: Sabotage",
@@ -3068,8 +3072,8 @@
   "ru": "[SCOPE.sState('te_pa_note_state').GetName]: параллельная администрация"
  },
  "notification_te_pa_org_parallel_unknown_desc": {
-  "en": "Secret courts and tax collectors have appeared in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who runs them. For two years, taxes there are harder to collect and our own officials cost more.",
-  "ru": "В области [SCOPE.sState('te_pa_note_state').GetName] появились тайные суды и сборщики налогов, и мы не знаем, кто ими управляет. В течение двух лет там труднее собирать налоги, а наши собственные чиновники обходятся дороже."
+  "en": "Secret courts and tax collectors have appeared in [SCOPE.sState('te_pa_note_state').GetName], and we do not know who runs them.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] For two years, taxes there are harder to collect and our own officials cost more.",
+  "ru": "В области [SCOPE.sState('te_pa_note_state').GetName] появились тайные суды и сборщики налогов, и мы не знаем, кто ими управляет.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] В течение двух лет там труднее собирать налоги, а наши собственные чиновники обходятся дороже."
  },
  "notification_te_pa_org_parallel_unknown_name": {
   "en": "[SCOPE.sState('te_pa_note_state').GetName]: Parallel Administration",
@@ -3091,6 +3095,14 @@
   "en": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: A Petition",
   "ru": "[GetPlayer.GetCustom('te_pa_org_name_cn')]: петиция"
  },
+ "notification_te_pa_org_rl_disobey_desc": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] has called on its supporters in [SCOPE.sState('te_pa_note_state').GetName] to stop paying their taxes until it is heard. For a year, taxes in the capital are harder to collect.",
+  "ru": "Организация [GetPlayer.GetCustom('te_pa_org_name_cn')] призвала своих сторонников в области [SCOPE.sState('te_pa_note_state').GetName] перестать платить налоги, пока их не услышат. В течение года налоги в столице собирать труднее."
+ },
+ "notification_te_pa_org_rl_disobey_name": {
+  "en": "[SCOPE.sState('te_pa_note_state').GetName]: Tax Strike",
+  "ru": "[SCOPE.sState('te_pa_note_state').GetName]: налоговая забастовка"
+ },
  "notification_te_pa_org_sabotage_known_desc": {
   "en": "The armed wing of the [GetPlayer.GetCustom('te_pa_org_name_cn')] has sabotaged the works of [SCOPE.sCompany('te_pa_note_firm').GetName]. The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
   "ru": "Вооружённое крыло организации [GetPlayer.GetCustom('te_pa_org_name_cn')] устроило диверсию на предприятиях компании [SCOPE.sCompany('te_pa_note_firm').GetName]. Сильнейшее владение компании повреждено, а здания области, где расположена её штаб-квартира, в течение года производят меньше."
@@ -3100,8 +3112,8 @@
   "ru": "Диверсия у компании [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_pa_org_sabotage_unknown_desc": {
-  "en": "The works of [SCOPE.sCompany('te_pa_note_firm').GetName] have been sabotaged, and we do not know by whom. The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
-  "ru": "На предприятиях компании [SCOPE.sCompany('te_pa_note_firm').GetName] устроена диверсия, и мы не знаем, кем. Сильнейшее владение компании повреждено, а здания области, где расположена её штаб-квартира, в течение года производят меньше."
+  "en": "The works of [SCOPE.sCompany('te_pa_note_firm').GetName] have been sabotaged, and we do not know by whom.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] The company's strongest holding is damaged, and the buildings of the state where it is seated produce less for a year.",
+  "ru": "На предприятиях компании [SCOPE.sCompany('te_pa_note_firm').GetName] устроена диверсия, и мы не знаем, кем.[GetPlayer.GetCustom('te_pa_org_suspect_cn')] Сильнейшее владение компании повреждено, а здания области, где расположена её штаб-квартира, в течение года производят меньше."
  },
  "notification_te_pa_org_sabotage_unknown_name": {
   "en": "Sabotage at [SCOPE.sCompany('te_pa_note_firm').GetName]",
@@ -3188,16 +3200,16 @@
   "ru": "Нарушено наше обязательство перед компанией [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_pa_pledge_broken_desc": {
-  "en": "We took up [SCOPE.sCompany('te_pa_note_firm').GetName]'s petition and have not kept the pledge: the law is not begun, or the tariff has moved. It counts as a refusal: the company's Grievance rises by #v 1#! and it loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Connections. The ledger names the law or the good.",
-  "ru": "Мы приняли петицию компании [SCOPE.sCompany('te_pa_note_firm').GetName] и не выполнили обязательство: закон не начат, или пошлина изменилась. Это считается отказом: Недовольство компании растёт на #v 1#!, а её Связи падают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#!. Книга учёта называет закон или товар."
+  "en": "We took up [SCOPE.sCompany('te_pa_note_firm').GetName]'s petition and have not kept the pledge: the law is not in force, or the tariff has moved. It counts as a refusal: the company's Grievance rises by #v 1#! and it loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#! Connections. The ledger names the law or the good.",
+  "ru": "Мы приняли петицию компании [SCOPE.sCompany('te_pa_note_firm').GetName] и не выполнили обязательство: закон не действует, или пошлина изменилась. Это считается отказом: Недовольство компании растёт на #v 1#!, а её Связи падают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pt_refuse_conn')|0]#!. Книга учёта называет закон или товар."
  },
  "notification_te_pa_pledge_broken_name": {
   "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",
   "ru": "Нарушено обязательство перед компанией [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_pa_pledge_due_desc": {
-  "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] to begin enacting a law within two years, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_due_months')|0]#! months are left. The firm's page in the $te_pa_system_name$ window names the law. If we are not enacting it when the time is up, the pledge is broken, and that counts as a refusal.",
-  "ru": "Мы обещали компании [SCOPE.sCompany('te_pa_note_firm').GetName] начать принимать закон в течение двух лет, осталось #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_due_months')|0]#! мес. Страница компании в окне «$te_pa_system_name$» называет закон. Если к сроку мы его не принимаем, обязательство нарушено, и это считается отказом."
+  "en": "We pledged [SCOPE.sCompany('te_pa_note_firm').GetName] that a law will be in force, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_due_months')|0]#! months are left. The firm's page in the $te_pa_system_name$ window names the law. If the law is neither in force nor being enacted when the time is up, the pledge is broken, and that counts as a refusal.",
+  "ru": "Мы пообещали компании [SCOPE.sCompany('te_pa_note_firm').GetName], что закон будет действовать, и осталось #v [GetPlayer.MakeScope.ScriptValue('te_pa_pl_due_months')|0]#! мес. Страница компании в окне «$te_pa_system_name$» называет закон. Если к сроку закон не действует и не принимается, обязательство нарушено, и это считается отказом."
  },
  "notification_te_pa_pledge_due_name": {
   "en": "A Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
@@ -3244,40 +3256,40 @@
   "ru": "Подходит срок прав, обещанных компании [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
-  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed; a new $building_ocean_mine$ of ours on its coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
-  "ru": "Бассейн ($te_seabed_basin_arctic$ океан): каждая [concept_seabed_licence|l] здесь занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [Concept('concept_seabed_claim','претензии на морское дно')], пока какой-нибудь уровень не будет уменьшен или уничтожен; наше новое здание $building_ocean_mine$ на его берегах заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
+  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
+  "ru": "Каждая [concept_seabed_licence|l] в бассейне ($te_seabed_basin_arctic$ океан) занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [concept_seabed_claim|l], пока какой-нибудь уровень не будет уменьшен или уничтожен. Наше новое здание $building_ocean_mine$ на берегах океана заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
  },
  "notification_te_seabed_basin_full_notice_arctic_name": {
   "en": "The $te_seabed_basin_arctic$ Ocean Is Fully Licensed",
   "ru": "$te_seabed_basin_arctic$ океан полностью лицензирован"
  },
  "notification_te_seabed_basin_full_notice_atlantic_desc": {
-  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_atlantic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed; a new $building_ocean_mine$ of ours on its coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
-  "ru": "Бассейн ($te_seabed_basin_atlantic$ океан): каждая [concept_seabed_licence|l] здесь занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [Concept('concept_seabed_claim','претензии на морское дно')], пока какой-нибудь уровень не будет уменьшен или уничтожен; наше новое здание $building_ocean_mine$ на его берегах заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
+  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_atlantic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
+  "ru": "Каждая [concept_seabed_licence|l] в бассейне ($te_seabed_basin_atlantic$ океан) занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [concept_seabed_claim|l], пока какой-нибудь уровень не будет уменьшен или уничтожен. Наше новое здание $building_ocean_mine$ на берегах океана заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
  },
  "notification_te_seabed_basin_full_notice_atlantic_name": {
   "en": "The $te_seabed_basin_atlantic$ Ocean Is Fully Licensed",
   "ru": "$te_seabed_basin_atlantic$ океан полностью лицензирован"
  },
  "notification_te_seabed_basin_full_notice_indian_desc": {
-  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_indian$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed; a new $building_ocean_mine$ of ours on its coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
-  "ru": "Бассейн ($te_seabed_basin_indian$ океан): каждая [concept_seabed_licence|l] здесь занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [Concept('concept_seabed_claim','претензии на морское дно')], пока какой-нибудь уровень не будет уменьшен или уничтожен; наше новое здание $building_ocean_mine$ на его берегах заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
+  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_indian$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
+  "ru": "Каждая [concept_seabed_licence|l] в бассейне ($te_seabed_basin_indian$ океан) занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [concept_seabed_claim|l], пока какой-нибудь уровень не будет уменьшен или уничтожен. Наше новое здание $building_ocean_mine$ на берегах океана заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
  },
  "notification_te_seabed_basin_full_notice_indian_name": {
   "en": "The $te_seabed_basin_indian$ Ocean Is Fully Licensed",
   "ru": "$te_seabed_basin_indian$ океан полностью лицензирован"
  },
  "notification_te_seabed_basin_full_notice_pacific_desc": {
-  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_pacific$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed; a new $building_ocean_mine$ of ours on its coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
-  "ru": "Бассейн ($te_seabed_basin_pacific$ океан): каждая [concept_seabed_licence|l] здесь занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [Concept('concept_seabed_claim','претензии на морское дно')], пока какой-нибудь уровень не будет уменьшен или уничтожен; наше новое здание $building_ocean_mine$ на его берегах заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
+  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_pacific$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
+  "ru": "Каждая [concept_seabed_licence|l] в бассейне ($te_seabed_basin_pacific$ океан) занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [concept_seabed_claim|l], пока какой-нибудь уровень не будет уменьшен или уничтожен. Наше новое здание $building_ocean_mine$ на берегах океана заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
  },
  "notification_te_seabed_basin_full_notice_pacific_name": {
   "en": "The $te_seabed_basin_pacific$ Ocean Is Fully Licensed",
   "ru": "$te_seabed_basin_pacific$ океан полностью лицензирован"
  },
  "notification_te_seabed_basin_full_notice_southern_desc": {
-  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_southern$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed; a new $building_ocean_mine$ of ours on its coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
-  "ru": "Бассейн ($te_seabed_basin_southern$ океан): каждая [concept_seabed_licence|l] здесь занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [Concept('concept_seabed_claim','претензии на морское дно')], пока какой-нибудь уровень не будет уменьшен или уничтожен; наше новое здание $building_ocean_mine$ на его берегах заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
+  "en": "Every [concept_seabed_licence] in the $te_seabed_basin_southern$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",
+  "ru": "Каждая [concept_seabed_licence|l] в бассейне ($te_seabed_basin_southern$ океан) занята одним из уровней здания $building_ocean_mine$, построенным или стоящим в очереди. Ни у кого не остаётся здесь [concept_seabed_claim|l], пока какой-нибудь уровень не будет уменьшен или уничтожен. Наше новое здание $building_ocean_mine$ на берегах океана заберёт лицензию из другого бассейна, где у нас есть претензии, с пониженной пропускной способностью. См. вкладку «Морское дно» окна $te_systems_window_title$."
  },
  "notification_te_seabed_basin_full_notice_southern_name": {
   "en": "The $te_seabed_basin_southern$ Ocean Is Fully Licensed",
@@ -3404,8 +3416,8 @@
   "ru": "Наши полномочия восстановлены"
  },
  "notification_un_credentials_suspended_notice_desc": {
-  "en": "The General Assembly has suspended our delegation's credentials. We remain a member and still pay our UN dues, but we cast no vote and table no resolution, any permanent seat and our UN programs are given up, and we draw none of the benefits of membership. The suspension lasts five years, or until our record improves to a case strength below 30.",
-  "ru": "Генеральная Ассамблея приостановила полномочия нашей делегации. Мы остаёмся членом и по-прежнему платим взносы в ООН, но не голосуем и не вносим резолюций, лишаемся любого постоянного места и наших программ ООН и не пользуемся никакими выгодами членства. Приостановка длится пять лет или пока наш послужной список не улучшится до весомости дела ниже 30."
+  "en": "The General Assembly has suspended our delegation's credentials. We remain a member and still pay our UN dues. However, we cast no vote and table no resolution. We also give up any permanent seat and our UN programs, and we draw none of the benefits of membership. The suspension lasts five years, or until our record improves to a case strength below 30.",
+  "ru": "Генеральная Ассамблея приостановила полномочия нашей делегации. Мы остаёмся членом и по-прежнему платим взносы в ООН. Однако мы не голосуем и не вносим резолюций. Мы также отказываемся от любого постоянного места и наших программ ООН и не пользуемся никакими выгодами членства. Приостановка длится пять лет или пока наш послужной список не улучшится до весомости дела ниже 30."
  },
  "notification_un_credentials_suspended_notice_name": {
   "en": "Our Credentials Are Suspended",
@@ -3636,8 +3648,8 @@
   "ru": "Наше представительство в ООН восстановлено"
  },
  "notification_un_representation_suspended_notice_desc": {
-  "en": "We no longer conduct our own foreign policy, so our seat in the United Nations is suspended. We remain a member, but we cast no vote and table no resolution; any permanent seat, the headquarters and our UN programs are given up. While our overlord sits in the Assembly and pays its dues, it pays ours and we keep the benefits of membership.",
-  "ru": "Мы больше не ведём собственную внешнюю политику, поэтому наше место в Организации Объединённых Наций приостановлено. Мы остаёмся членом, но не голосуем и не вносим резолюций; любое постоянное место, штаб-квартира и наши программы ООН утрачены. Пока наш сюзерен заседает в Ассамблее и платит свои взносы, он платит и наши, и мы сохраняем выгоды членства."
+  "en": "We no longer conduct our own foreign policy, so our seat in the United Nations is suspended. We remain a member, but we cast no vote and table no resolution. We give up any permanent seat, the headquarters and our UN programs. While our overlord sits in the Assembly and pays its dues, it pays ours and we keep the benefits of membership.",
+  "ru": "Мы больше не ведём собственную внешнюю политику, поэтому наше место в Организации Объединённых Наций приостановлено. Мы остаёмся членом, но не голосуем и не вносим резолюций. Мы отказываемся от любого постоянного места, штаб-квартиры и наших программ ООН. Пока наш сюзерен заседает в Ассамблее и платит свои взносы, он платит и наши, и мы сохраняем выгоды членства."
  },
  "notification_un_representation_suspended_notice_name": {
   "en": "Our UN Representation Is Suspended",
@@ -3676,8 +3688,8 @@
   "ru": "Предложены торговые уступки"
  },
  "notification_un_war_surcharge_notice_desc": {
-  "en": "We added a war goal without a military mandate from the United Nations. At its present strength, the Assembly makes every such goal cost extra infamy: 2 at the Established tier, 4 at Strong, 10 at Supranational, and twice that from Strong against a country hosting a UN peacekeeping or stabilization mission.",
-  "ru": "Мы добавили цель войны без военного мандата Организации Объединённых Наций. При нынешней силе Ассамблея делает каждую такую цель дороже по дурной славе: на 2 на уровне «Устоявшийся», на 4 на уровне «Сильный», на 10 на уровне «Надгосударственный», а начиная с уровня «Сильный» против страны, принимающей миротворческую или стабилизационную миссию ООН, — вдвое больше."
+  "en": "We added a war goal without a military mandate from the United Nations. At its present strength, the Assembly makes every such goal cost extra infamy. The surcharge is 2 at the Established tier, 4 at Strong and 10 at Supranational. From Strong, it doubles against a country hosting a UN peacekeeping or stabilization mission.",
+  "ru": "Мы добавили цель войны без военного мандата Организации Объединённых Наций. При нынешней силе Ассамблея делает каждую такую цель дороже по дурной славе. Надбавка составляет 2 на уровне «Устоявшийся», 4 на уровне «Сильный» и 10 на уровне «Надгосударственный». Начиная с уровня «Сильный» она удваивается против страны, принимающей миротворческую или стабилизационную миссию ООН."
  },
  "notification_un_war_surcharge_notice_name": {
   "en": "A War Without a Mandate",

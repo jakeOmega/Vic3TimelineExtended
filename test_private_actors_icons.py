@@ -102,7 +102,9 @@ class PrivateActorsIconsTest(unittest.TestCase):
         panel = _type_body(self.gui, "te_pa_overview_panel")
         # the Condition box's word and figure carry the direction: no trend arrow in its place
         self.assertNotIn("trend_", panel)
-        for icon in ("ov_firms", "ov_condition", "ov_largest", "ov_goal"):
+        # the final polish of 2026-12-13: a box an actor type (the organizations' and the blocs' reuse their own icons
+        # until the art pass); the Condition and Common Goal icons are kept for it
+        for icon in ("ov_firms", "ov_largest", "ohold_org", "pv_seat"):
             with self.subTest(icon=icon):
                 self.assertEqual(panel.count(f'texture = "{PA}{icon}.dds"'), 1)
 

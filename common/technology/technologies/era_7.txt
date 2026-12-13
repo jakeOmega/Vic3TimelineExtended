@@ -233,6 +233,7 @@ guided_missiles = {
 
 plastic_mass_production = {
 	# Mass-Produced Plastics PM for Glassworks, Polymerization Processes for Chemical Plants
+	# Plastic Explosives PM for Explosives Factories
 	era = era_7
 	texture = "gfx/interface/icons/invention_icons/plastic_mass_production.dds"
 	category = production

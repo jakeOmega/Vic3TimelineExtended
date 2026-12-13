@@ -1,8 +1,8 @@
 """Assimilation cultures: the TEMPORARY self-checks and the play-test list.
 
-Three engine facts the system rests on that nobody has read in a game
-(docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the third from a Workshop
-report, 2026-12-04):
+Four engine facts the system rests on that nobody has read in a game
+(docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the third and fourth from Workshop
+reports, 2026-12-04 and 2026-12-10):
 
 * ``hc_define_blocks``: the define ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP stops the engine assimilating
   a pop into a culture of another heritage group.
@@ -10,6 +10,8 @@ report, 2026-12-04):
   per-status assimilation switches read as the Minority Rights laws set them.
 * ``hc_community_lift``: ``add_acceptance`` by the negative of ``cultural_acceptance_delta`` lifts a new
   community's penalty to 0, and the lift holds.
+* ``hc_redirect``: under Unrestricted, the value form of ``state_cultural_acceptance`` reads, and the pops the
+  engine moves within their heritage group have receivers above them that the pass can answer for (#2591).
 
 The script can't run offline, so these tests read its text: each check logs OK and BROKEN with its
 numbers, once a game, behind its latch; a degenerate input gives no verdict; each has one hook; and
@@ -39,6 +41,8 @@ CHECKS_BY_NAME = {
     "hc_community_lift": ("te_hc_chk_lift", "te_hc_chk_community_lift_done",
                           r"global_var:te_hc_chk_lift_culture = \{ culture_has_community_in_state = "
                           r"global_var:te_hc_chk_lift_state \}"),
+    "hc_redirect": ("te_hc_chk_redirect", "te_hc_chk_redirect_done",
+                    r"OR = \{ local_var:te_hc_placed > 0 local_var:te_hc_unplaced > 0 \}"),
 }
 
 
@@ -180,6 +184,30 @@ class LiftCheckTest(unittest.TestCase):
         self.assertEqual(text.count("te_hc_chk_lift_after = yes"), 1)
 
 
+class RedirectCheckTest(unittest.TestCase):
+    def test_broken_is_a_read_of_nothing_or_no_move_placed(self):
+        # Review, 2026-12-12: a read that gives one figure for every culture places nothing (a source must read
+        # strictly below its receivers), so placed 0 is BROKEN, not a pass.
+        text = body("te_hc_chk_redirect")
+        broken = text.index('debug_log = "TE_SELF_CHECK BROKEN hc_redirect')
+        self.assertIn("OR = { global_var:te_hc_chk_rd_host = 0 global_var:te_hc_chk_rd_placed = 0 }",
+                      text[broken - 200:broken])
+        ok = text.index('debug_log = "TE_SELF_CHECK OK hc_redirect')
+        self.assertIn("else_if = { limit = { global_var:te_hc_chk_rd_unplaced = 0 }", text[ok - 160:ok])
+        self.assertIn("scope:te_hc_host = { save_temporary_scope_as = te_hc_rcand } "
+                      "set_global_variable = { name = te_hc_chk_rd_host value = te_hc_rcand_acceptance }", text)
+        self.assertIn("global_var:te_hc_chk_rd_tries >= 20", text)
+        self.assertEqual(len(re.findall(r'debug_log = "TE_SELF_CHECK NOT_JUDGED hc_redirect ', text)), 1)
+
+    def test_it_is_one_call_after_the_redirects_and_before_the_list_is_emptied(self):
+        text = words(code(EFFECTS))
+        self.assertEqual(text.count("te_hc_chk_redirect = yes"), 1)
+        flows = words(braced(code(EFFECTS), r"^te_hc_redirect_flows\s*=\s*\{"))
+        self.assertRegex(flows, r"te_hc_redirect = \{ G = southeast_asian \} te_hc_chk_redirect = yes "
+                                r"if = \{ limit = \{ has_variable_list = te_hc_rcands \} "
+                                r"clear_variable_list = te_hc_rcands \}$")
+
+
 class HookTest(unittest.TestCase):
     def test_the_define_and_lift_checks_ride_the_global_monthly_pulse(self):
         text = code(ON_ACTIONS)
@@ -220,6 +248,7 @@ class PlaytestListTest(unittest.TestCase):
         self.assertIn(CHECKS.name, text)
         self.assertIn("te_hc_chk_define_on_action", text)
         self.assertIn("te_hc_chk_lift_on_action", text)
+        self.assertIn("te_hc_redirect", text)
 
 
 if __name__ == "__main__":

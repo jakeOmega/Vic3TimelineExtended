@@ -263,6 +263,14 @@
   "en": "Optimist Transhumanists believe that technology can be used to improve the human condition and that the future is bright.",
   "de": "Optimistische Transhumanisten glauben, dass Technologie genutzt werden kann, um die menschliche Verfassung zu verbessern, und dass die Zukunft hell ist."
  },
+ "ideology_pan_religious_movement": {
+  "en": "Pan-Religious",
+  "de": "Panreligiös"
+ },
+ "ideology_pan_religious_movement_desc": {
+  "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
+  "de": "Diese Bewegung will ihrem Glauben einen Platz im Recht sichern: eine Staatskirche, religiöse Schulen und, im äußersten Fall, die Herrschaft des Glaubens. Sie spricht für die Gläubigen über Grenzen hinweg, im Ausland ebenso wie im Inland."
+ },
  "ideology_technocratic_movement_desc": {
   "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
   "de": "Diese Bewegung will, dass Experten den Staat führen: Ingenieure, Wissenschaftler und Berufsbeamte, ausgewählt nach ihrem Wissen. Sie lehnt die Herrschaft von Monarchen, von Eliten und von Wahlen ab."

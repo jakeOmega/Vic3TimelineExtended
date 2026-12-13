@@ -780,8 +780,8 @@
   "de": "Loyalität zum Reich"
  },
  "ig_trait_custom_religion_imperial_cult_loyal_desc": {
-  "en": "Our religious authorities have called for the faithful to pledge their loyalty to the empire and its ruler, believing that obedience and devotion to the state are essential for the prosperity and security of the realm.",
-  "de": "Unsere religiösen Autoritäten haben die Gläubigen aufgerufen, dem Reich und seinem Herrscher die Treue zu schwören, denn Gehorsam und Hingabe an den Staat seien für Wohlstand und Sicherheit des Reiches unerlässlich."
+  "en": "Our religious authorities have called for the faithful to pledge their loyalty to the empire and its ruler. They believe that obedience and devotion to the state are essential for the prosperity and security of the realm.",
+  "de": "Unsere religiösen Autoritäten haben die Gläubigen aufgerufen, dem Reich und seinem Herrscher die Treue zu schwören. Sie glauben, dass Gehorsam und Hingabe an den Staat für Wohlstand und Sicherheit des Reiches unerlässlich sind."
  },
  "ig_trait_custom_religion_imperial_cult_unhappy": {
   "en": "Militarism and Conquest",
@@ -876,8 +876,8 @@
   "de": "Ordnung und Gehorsam"
  },
  "ig_trait_custom_religion_totalitarian_loyal_desc": {
-  "en": "Our religious authorities have called for the faithful to obey the state and its leaders without question, believing that order and obedience are essential for the maintenance of social stability and the preservation of divine authority.",
-  "de": "Unsere religiösen Autoritäten haben die Gläubigen aufgerufen, dem Staat und seinen Führern ohne Widerspruch zu gehorchen, denn Ordnung und Gehorsam seien für die Wahrung der sozialen Stabilität und den Erhalt der göttlichen Autorität unerlässlich."
+  "en": "Our religious authorities have called for the faithful to obey the state and its leaders without question. They believe that order and obedience are essential for the maintenance of social stability and the preservation of divine authority.",
+  "de": "Unsere religiösen Autoritäten haben die Gläubigen aufgerufen, dem Staat und seinen Führern ohne Widerspruch zu gehorchen. Sie glauben, dass Ordnung und Gehorsam für die Wahrung der sozialen Stabilität und den Erhalt der göttlichen Autorität unerlässlich sind."
  },
  "ig_trait_custom_religion_totalitarian_unhappy": {
   "en": "Repression of Dissent",

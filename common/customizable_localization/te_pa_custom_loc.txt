@@ -3005,19 +3005,6 @@ te_pa_cartel_pool_line = {
 		localization_key = te_pa_cartel_pool_none
 	}
 }
-# The overview's movement line: its organizations, the furthest stage and the highest militancy among them, or the
-# count of its movements while none is an organization (a bare movement, the debug host).
-te_pa_ov_ma_line = {
-	type = country
-	random_valid = no
-	text = {
-		trigger = { te_pa_ov_orgs > 0 }
-		localization_key = te_pa_ov_ma_orgs
-	}
-	text = {
-		localization_key = te_pa_ov_ma_plain
-	}
-}
 # The furthest stage, its word as the rows print it.
 te_pa_ov_ma_stage = {
 	type = country
@@ -7096,6 +7083,32 @@ te_rb_aim_name = {
 	}
 }
 
+# A bloc's aim in a roster row's 106, its short form (the owner's final polish of 2026-12-13: "Autonomy" over the law,
+# never "Jurisdictional Auto..."); the page and the hovers keep the full name (te_rb_aim_name).
+te_rb_aim_short = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 1 }
+		localization_key = te_pa_ca_rb_aim_short_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 2 }
+		localization_key = te_pa_ca_rb_aim_short_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 3 }
+		localization_key = te_pa_ca_rb_aim_short_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 4 }
+		localization_key = te_pa_ca_rb_aim_short_4
+	}
+	text = {
+		localization_key = te_pa_ca_rb_aim_short_0
+	}
+}
+
 # Its Policy Alignment's law (te_rb_aim_law_value), on its row: 1 slavery kept, 2 Protectionism, 3 Free Trade, 4 Worker
 # Protections; none otherwise.
 te_rb_aim_law_name = {
@@ -7691,6 +7704,157 @@ te_rb_nm_body = {
 				var:te_rb_nm_b ?= 4
 			}
 		}
+		localization_key = te_rb_nm_b_4
+	}
+	text = {
+		localization_key = te_rb_nm_b_0
+	}
+}
+
+# A Regional Bloc's name read from a member state, for the Regional Blocs and Bloc Status maps' hover (te_jmap_tt_rb_nm,
+# te_journal_maps.txt): the copies of its bloc's te_rb_nm* that te_rb_st_name_copy writes monthly (te_rb_effects.txt).
+# Plain words only: a key custom loc picks can't read THIS in the map's hover (seen 2026-12-13), so a name for a faith,
+# a people or the seat is a hover key of its own (te_jmap_tt_rb_nm_faith, _people, _seat), and this covers the
+# trait and compass names (1-19).
+te_rb_st_nm_desc = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 1 }
+		localization_key = te_rb_nm_d_1
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 2 }
+		localization_key = te_rb_nm_d_2
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 3 }
+		localization_key = te_rb_nm_d_3
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 4 }
+		localization_key = te_rb_nm_d_4
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 7 }
+		localization_key = te_rb_nm_d_7
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 8 }
+		localization_key = te_rb_nm_d_8
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 11 }
+		localization_key = te_rb_nm_d_11
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 12 }
+		localization_key = te_rb_nm_d_12
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 13 }
+		localization_key = te_rb_nm_d_13
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 14 }
+		localization_key = te_rb_nm_d_14
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 15 }
+		localization_key = te_rb_nm_d_15
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 16 }
+		localization_key = te_rb_nm_d_16
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 17 }
+		localization_key = te_rb_nm_d_17
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 18 }
+		localization_key = te_rb_nm_d_18
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm ?= 19 }
+		localization_key = te_rb_nm_d_19
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its units' word, " State", where its name is a trait or a compass point (1-19).
+te_rb_st_nm_unit = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 1 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_1
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 2 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_2
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 3 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_3
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 4 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_4
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 5 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_5
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 6 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_6
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 7 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_7
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 8 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_8
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 9 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_9
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 10 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_10
+	}
+	text = {
+		trigger = { has_variable = te_rb_st_nm_b var:te_rb_st_nm_b > 0 var:te_rb_st_nm_u ?= 11 has_variable = te_rb_st_nm var:te_rb_st_nm > 0 var:te_rb_st_nm < 20 }
+		localization_key = te_rb_nm_u_11
+	}
+	text = {
+		localization_key = te_pa_empty
+	}
+}
+
+# Its body, by the state-power law (te_rb_nm_body); "Bloc" before its first naming.
+te_rb_st_nm_body = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 1 }
+		localization_key = te_rb_nm_b_1
+	}
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 2 }
+		localization_key = te_rb_nm_b_2
+	}
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 3 }
+		localization_key = te_rb_nm_b_3
+	}
+	text = {
+		trigger = { var:te_rb_st_nm_b ?= 4 }
 		localization_key = te_rb_nm_b_4
 	}
 	text = {

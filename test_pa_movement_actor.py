@@ -782,6 +782,7 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_ma_all_open'), GreaterThanOrEqualTo_int32( "
                       "GetDataModelSize( Country.MakeScope.GetList('te_pa_ma_rows') ), '(int32)6' ) )]\"", roster)
         self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_ma_all_open')]\"", roster)
+        self.assertIn("'te_pa_ma_roster_show_all'", roster)
         popup = gui_type("te_pa_actor_popup_body")
         self.assertIn("te_pa_ma_actor_list = {}", popup)
         # under the firms (the polish brief of 2026-12-12: Firms, Organizations, Regional Blocs)
@@ -864,7 +865,10 @@ class MovementGuiTest(unittest.TestCase):
         self.assertEqual(row.count("size = { 124 22 }"), 1)
         self.assertEqual(row.count("maximumsize = { 124 44 }"), 2)
         self.assertIn("size = { 92 22 }\n\t\t\t\tfontsize_min = 14", row)
-        self.assertIn("size = { 90 22 }\n\t\t\t\tfontsize_min = 11", row)
+        # the final polish of 2026-12-13: a law demand stacks "Demand" (and its chips) over the law's name
+        self.assertIn("size = { 90 22 }\n\t\t\t\tfontsize_min = 13", row)
+        self.assertIn('text = "te_pa_org_row_demand_word"', row)
+        self.assertIn("GetCustom('te_pa_od_law_rdm')", row)
         self.assertIn("te_pa_org_goal_row", row)
         from test_private_actors_tab import _Budget
         budget = type("B", (_Budget, unittest.TestCase), {"runTest": lambda self: None})()

@@ -4156,42 +4156,61 @@ je_te_map_room = {
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_fp_none
 		}
-		# 94. Regional Blocs: the state, its bloc (named after its anchor, te_rb_anchor_st), whether it anchors it, and
+		# 94. Regional Blocs: the state and its bloc's name, then its seat (te_rb_anchor_st), whether it anchors it, and
 		# whether it is a swing state (slice a2's politics view) or unincorporated (half weight, never an anchor); a state in
 		# no bloc says so.
 		else_if = {
 			limit = {
 				te_jmap_selector = 94
 				has_variable = te_rb_col
-				has_variable = te_rb_is_anchor
-			}
-			custom_tooltip_no_bullet = te_jmap_tt_rb_anchor
-		}
-		else_if = {
-			limit = {
-				te_jmap_selector = 94
-				has_variable = te_rb_col
-				has_variable = te_rb_anchor_st
-				has_variable = te_rb_swing
-			}
-			custom_tooltip_no_bullet = te_jmap_tt_rb_swing
-		}
-		else_if = {
-			limit = {
-				te_jmap_selector = 94
-				has_variable = te_rb_col
-				has_variable = te_rb_anchor_st
-				is_incorporated = no
-			}
-			custom_tooltip_no_bullet = te_jmap_tt_rb_uninc
-		}
-		else_if = {
-			limit = {
-				te_jmap_selector = 94
-				has_variable = te_rb_col
 				has_variable = te_rb_anchor_st
 			}
-			custom_tooltip_no_bullet = te_jmap_tt_rb
+			# The name line (te_rb_st_name_copy's copies): a trait or compass name from custom loc, a faith's or a
+			# people's, else its seat's ("The <seat> Bloc" before its first naming).
+			if = {
+				limit = {
+					has_variable = te_rb_st_nm_b
+					var:te_rb_st_nm_b > 0
+					var:te_rb_st_nm ?= 21
+					has_variable = te_rb_st_nm_s
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm_faith
+			}
+			else_if = {
+				limit = {
+					has_variable = te_rb_st_nm_b
+					var:te_rb_st_nm_b > 0
+					var:te_rb_st_nm ?= 22
+					has_variable = te_rb_st_nm_s
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm_people
+			}
+			else_if = {
+				limit = {
+					has_variable = te_rb_st_nm_b
+					var:te_rb_st_nm_b > 0
+					OR = { var:te_rb_st_nm ?= 1 var:te_rb_st_nm ?= 2 var:te_rb_st_nm ?= 3 var:te_rb_st_nm ?= 4 var:te_rb_st_nm ?= 7 var:te_rb_st_nm ?= 8 var:te_rb_st_nm ?= 11 var:te_rb_st_nm ?= 12 var:te_rb_st_nm ?= 13 var:te_rb_st_nm ?= 14 var:te_rb_st_nm ?= 15 var:te_rb_st_nm ?= 16 var:te_rb_st_nm ?= 17 var:te_rb_st_nm ?= 18 var:te_rb_st_nm ?= 19 }
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm
+			}
+			else = {
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm_seat
+			}
+			if = {
+				limit = { has_variable = te_rb_is_anchor }
+				custom_tooltip_no_bullet = te_jmap_tt_rb_anchor
+			}
+			else_if = {
+				limit = { has_variable = te_rb_swing }
+				custom_tooltip_no_bullet = te_jmap_tt_rb_swing
+			}
+			else_if = {
+				limit = { is_incorporated = no }
+				custom_tooltip_no_bullet = te_jmap_tt_rb_uninc
+			}
+			else = {
+				custom_tooltip_no_bullet = te_jmap_tt_rb
+			}
 		}
 		else_if = {
 			limit = {
@@ -4372,41 +4391,70 @@ je_te_map_room = {
 			}
 			custom_tooltip_no_bullet = te_jmap_tt_lc_none
 		}
-		# 103. Bloc Status: the state's bloc, then a line for each status on it, in the paint's order.
-		else_if = {
-			limit = {
-				te_jmap_selector = 103
-				te_jmap_rbs_lead = 6
-				has_variable = te_rb_anchor_st
-			}
-			custom_tooltip_no_bullet = te_jmap_tt_rbs_member
-		}
+		# 103. Bloc Status: the state and its bloc's name, then a line for each status on it, in the paint's order.
 		else_if = {
 			limit = {
 				te_jmap_selector = 103
 				te_jmap_rbs_lead > 0
 				has_variable = te_rb_anchor_st
 			}
-			custom_tooltip_no_bullet = te_jmap_tt_rbs_head
+			# The name line (te_rb_st_name_copy's copies): a trait or compass name from custom loc, a faith's or a
+			# people's, else its seat's ("The <seat> Bloc" before its first naming).
 			if = {
-				limit = { var:te_rb_mr ?= 1 }
-				custom_tooltip_no_bullet = te_jmap_tt_rbs_mr
+				limit = {
+					has_variable = te_rb_st_nm_b
+					var:te_rb_st_nm_b > 0
+					var:te_rb_st_nm ?= 21
+					has_variable = te_rb_st_nm_s
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm_faith
+			}
+			else_if = {
+				limit = {
+					has_variable = te_rb_st_nm_b
+					var:te_rb_st_nm_b > 0
+					var:te_rb_st_nm ?= 22
+					has_variable = te_rb_st_nm_s
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm_people
+			}
+			else_if = {
+				limit = {
+					has_variable = te_rb_st_nm_b
+					var:te_rb_st_nm_b > 0
+					OR = { var:te_rb_st_nm ?= 1 var:te_rb_st_nm ?= 2 var:te_rb_st_nm ?= 3 var:te_rb_st_nm ?= 4 var:te_rb_st_nm ?= 7 var:te_rb_st_nm ?= 8 var:te_rb_st_nm ?= 11 var:te_rb_st_nm ?= 12 var:te_rb_st_nm ?= 13 var:te_rb_st_nm ?= 14 var:te_rb_st_nm ?= 15 var:te_rb_st_nm ?= 16 var:te_rb_st_nm ?= 17 var:te_rb_st_nm ?= 18 var:te_rb_st_nm ?= 19 }
+				}
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm
+			}
+			else = {
+				custom_tooltip_no_bullet = te_jmap_tt_rb_nm_seat
 			}
 			if = {
-				limit = { var:te_rb_rcl ?= 1 }
-				custom_tooltip_no_bullet = te_jmap_tt_rbs_rcl
+				limit = { te_jmap_rbs_lead = 6 }
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_member
 			}
-			if = {
-				limit = { var:te_rb_fc ?= 1 }
-				custom_tooltip_no_bullet = te_jmap_tt_rbs_fc
-			}
-			if = {
-				limit = { var:te_rb_fis ?= 1 }
-				custom_tooltip_no_bullet = te_jmap_tt_rbs_fis
-			}
-			if = {
-				limit = { var:te_rb_sez ?= 1 }
-				custom_tooltip_no_bullet = te_jmap_tt_rbs_sez
+			else = {
+				custom_tooltip_no_bullet = te_jmap_tt_rbs_head
+				if = {
+					limit = { var:te_rb_mr ?= 1 }
+					custom_tooltip_no_bullet = te_jmap_tt_rbs_mr
+				}
+				if = {
+					limit = { var:te_rb_rcl ?= 1 }
+					custom_tooltip_no_bullet = te_jmap_tt_rbs_rcl
+				}
+				if = {
+					limit = { var:te_rb_fc ?= 1 }
+					custom_tooltip_no_bullet = te_jmap_tt_rbs_fc
+				}
+				if = {
+					limit = { var:te_rb_fis ?= 1 }
+					custom_tooltip_no_bullet = te_jmap_tt_rbs_fis
+				}
+				if = {
+					limit = { var:te_rb_sez ?= 1 }
+					custom_tooltip_no_bullet = te_jmap_tt_rbs_sez
+				}
 			}
 		}
 		else_if = {

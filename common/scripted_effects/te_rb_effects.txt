@@ -17,7 +17,7 @@
 # national mean and spread), and each slot's copies the states read: te_rb_m<n>_<share> (its means) and te_rb_cu<n>
 # (its anchor's culture).
 # State variables: te_rb_w (weight), te_rb_p_agr, _ind, _urb, _slv (the shares), te_rb_slot (0 none), te_rb_col
-# (1 to 12), te_rb_is_anchor, te_rb_hist_seat (a historical seat, te_rb_seed_at), te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_ring_<n> and te_rb_ar_<n>
+# (1 to 12), te_rb_is_anchor, te_rb_hist_seat (a historical seat, te_rb_seed_at), te_rb_anchor_st (its bloc's anchor, the map's hover), te_rb_st_nm, _u, _b and _s (its bloc's name's parts, copied monthly for the map's hover: te_rb_st_name_copy), te_rb_ring_<n> and te_rb_ar_<n>
 # (this refresh's rings from bloc n's core and from its anchor), te_rb_seed_no (the refresh count before which it may
 # not seed again), and the assignment's record: te_rb_alt (its second-best slot, 0 none), te_rb_margin (its best
 # affinity less its second-best), te_rb_c1_<term> and te_rb_c2_<term> (the two blocs' affinities by term: geo, prof,
@@ -242,6 +242,7 @@ te_rb_slot_free = {
 		te_pa_drop = { VAR = te_rb_is_anchor }
 		te_pa_drop = { VAR = te_rb_col }
 		te_pa_drop = { VAR = te_rb_anchor_st }
+		te_rb_st_name_drop = yes
 		te_pa_drop = { VAR = te_rb_swing }
 		te_pa_drop = { VAR = te_rb_alt_anchor }
 	}
@@ -1316,6 +1317,7 @@ te_rb_commit = {
 			limit = { var:te_rb_slot = 0 }
 			te_pa_drop = { VAR = te_rb_col }
 			te_pa_drop = { VAR = te_rb_anchor_st }
+			te_rb_st_name_drop = yes
 			te_pa_drop = { VAR = te_rb_swing }
 			te_pa_drop = { VAR = te_rb_alt_anchor }
 		}
@@ -2636,12 +2638,45 @@ te_rb_fx_read = {
 	set_variable = { name = te_rb_fx_law value = te_rb_fx_law_value }
 }
 
+# State scope, a member of bloc scope:te_pa_sync_firm, at its row's copy (yearly after the naming, and monthly): its
+# bloc's name's parts, which the Regional Blocs and Bloc Status maps' hover reads (te_rb_st_nm_desc, _unit, _body,
+# te_pa_custom_loc.txt; te_jmap_tt_rb_nm*). Copies, not a reference to the bloc: the hover's custom loc reads plain
+# state variables, and a key custom loc picks can't read THIS (seen 2026-12-13).
+te_rb_st_name_copy = {
+	te_rb_st_name_drop = yes
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_b } }
+		set_variable = { name = te_rb_st_nm_b value = scope:te_pa_sync_firm.var:te_rb_nm_b }
+	}
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm } }
+		set_variable = { name = te_rb_st_nm value = scope:te_pa_sync_firm.var:te_rb_nm }
+	}
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_u } }
+		set_variable = { name = te_rb_st_nm_u value = scope:te_pa_sync_firm.var:te_rb_nm_u }
+	}
+	if = {
+		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_s } }
+		set_variable = { name = te_rb_st_nm_s value = scope:te_pa_sync_firm.var:te_rb_nm_s }
+	}
+}
+
+# State scope: te_rb_st_name_copy's copies cleared.
+te_rb_st_name_drop = {
+	te_pa_drop = { VAR = te_rb_st_nm }
+	te_pa_drop = { VAR = te_rb_st_nm_u }
+	te_pa_drop = { VAR = te_rb_st_nm_b }
+	te_pa_drop = { VAR = te_rb_st_nm_s }
+}
+
 te_rb_ca_row_copy = {
 	# each member's turmoil this month, the bloc page's States table's last column
 	scope:te_pa_sync_firm = {
 		every_in_list = {
 			variable = te_rb_states
 			set_variable = { name = te_rb_turm value = turmoil }
+			te_rb_st_name_copy = yes
 		}
 	}
 	te_pa_drop = { VAR = te_pa_r_rb_anchor }
@@ -3431,6 +3466,7 @@ te_rb_state_clear = {
 	te_pa_drop = { VAR = te_rb_col }
 	te_pa_drop = { VAR = te_rb_is_anchor }
 	te_pa_drop = { VAR = te_rb_anchor_st }
+	te_rb_st_name_drop = yes
 	te_pa_drop = { VAR = te_rb_alt }
 	te_pa_drop = { VAR = te_rb_margin }
 	te_pa_drop = { VAR = te_rb_swing }

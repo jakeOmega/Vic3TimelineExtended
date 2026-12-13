@@ -22571,6 +22571,106 @@
   "en": "Our Bloc Leaves Us to Our Creditors",
   "ru": "Наш блок бросил нас на кредиторов"
  },
+ "te_crim.1.a": {
+  "en": "Put more police on the streets.",
+  "ru": "Выставить на улицы больше полиции."
+ },
+ "te_crim.1.a_tt": {
+  "en": "The criminal network's Heat falls by [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_heat')|0].",
+  "ru": "Накал преступной сети снижается на [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_heat')|0]."
+ },
+ "te_crim.1.b": {
+  "en": "Let them fight it out.",
+  "ru": "Пусть разбираются сами."
+ },
+ "te_crim.1.b_tt": {
+  "en": "The criminal network loses [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_stand')|0] Standing and [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_loss_pct')|0]% of its Rackets.",
+  "ru": "Преступная сеть теряет [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_stand')|0] ед. репутации и [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_vacuum_loss_pct')|0]% своих рэкетов."
+ },
+ "te_crim.1.d": {
+  "en": "The raid broke the criminal network in [SCOPE.sState('te_crim_ev_seat').GetName]. Its bosses are in the cells or in hiding, and the men who worked under them are already fighting over what it held. A shopkeeper who paid one gang now finds three at his door, and pays all three. The police chief asks for more men on the streets until it settles.",
+  "ru": "Рейд сломал преступную сеть в области [SCOPE.sState('te_crim_ev_seat').GetName]. Её главари сидят в камерах или скрываются, а те, кто работал под ними, уже дерутся за то, что она держала. Лавочник, плативший одной банде, теперь находит у двери три и платит всем трём. Начальник полиции просит больше людей на улицах, пока всё не уляжется."
+ },
+ "te_crim.1.f": {
+  "en": "\\\"Nobody is in charge down there now, and that is worse.\\\"",
+  "ru": "«Теперь там внизу никто не главный, и это хуже.»"
+ },
+ "te_crim.1.t": {
+  "en": "Power Vacuum",
+  "ru": "Вакуум власти"
+ },
+ "te_crim.2.a": {
+  "en": "Put the officials on trial.",
+  "ru": "Предать чиновников суду."
+ },
+ "te_crim.2.a_tt": {
+  "en": "The criminal network loses [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_ring_loss_pct')|0]% of its Bought Officials.",
+  "ru": "Преступная сеть теряет [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_ring_loss_pct')|0]% своих купленных чиновников."
+ },
+ "te_crim.2.b": {
+  "en": "Lock the report away.",
+  "ru": "Запереть доклад под замок."
+ },
+ "te_crim.2.b_tt": {
+  "en": "Its Bought Officials are hidden again, and the search for them starts over. The criminal network gains [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_burial_conn')|0] Connections.",
+  "ru": "Её купленные чиновники снова скрыты, и поиски начинаются заново. Преступная сеть получает [ROOT.GetCountry.MakeScope.ScriptValue('te_crim_burial_conn')|0] ед. связей."
+ },
+ "te_crim.2.d": {
+  "en": "Our investigators have finished their report. It names clerks, customs men and police officers who have taken the criminal network's money for years, and two of them sit in ministries. The papers have heard of it but not yet read it. The ministers named in it would rather they never did.",
+  "ru": "Наши следователи закончили доклад. В нём названы клерки, таможенники и полицейские, годами берущие деньги преступной сети, и двое из них сидят в министерствах. Газеты о нём слышали, но ещё не читали. Названные в нём министры предпочли бы, чтобы так и осталось."
+ },
+ "te_crim.2.f": {
+  "en": "\\\"Every name on this list was vouched for by someone in this room.\\\"",
+  "ru": "«За каждого в этом списке поручился кто-то из присутствующих в этом зале.»"
+ },
+ "te_crim.2.t": {
+  "en": "The Ring Exposed",
+  "ru": "Сеть разоблачена"
+ },
+ "te_crim.3.a": {
+  "en": "Reopen the case under armed guard.",
+  "ru": "Возобновить дело под вооружённой охраной."
+ },
+ "te_crim.3.a_tt": {
+  "en": "A new Task Force opens against the criminal network.",
+  "ru": "Против преступной сети создаётся новая оперативная группа."
+ },
+ "te_crim.3.b": {
+  "en": "Let the case rest.",
+  "ru": "Оставить дело."
+ },
+ "te_crim.3.d": {
+  "en": "The judge hearing the case against the criminal network was shot on the steps of the courthouse this morning. The task force's witnesses have stopped answering their doors, and its files are with a court that now has no one willing to sit. The network has made its point, and everyone in the profession has heard it.",
+  "ru": "Судья, рассматривавший дело против преступной сети, сегодня утром был застрелен на ступенях здания суда. Свидетели оперативной группы перестали открывать двери, а её материалы остались в суде, где теперь никто не хочет заседать. Сеть дала понять, чего она хотела, и это услышали все в профессии."
+ },
+ "te_crim.3.f": {
+  "en": "\\\"He knew what they would do. He sat anyway.\\\"",
+  "ru": "«Он знал, что они сделают. И всё равно сел в судейское кресло.»"
+ },
+ "te_crim.3.t": {
+  "en": "A Judge Killed",
+  "ru": "Убит судья"
+ },
+ "te_crim.4.a": {
+  "en": "Make the truce permanent. The quiet is worth it.",
+  "ru": "Сделать перемирие бессрочным. Тишина того стоит."
+ },
+ "te_crim.4.b": {
+  "en": "The state does not sign treaties with gangs.",
+  "ru": "Государство не подписывает договоры с бандами."
+ },
+ "te_crim.4.d": {
+  "en": "The men who keep the peace in the network's streets have sent word through the usual go-betweens. The truce has held, they say, and the government has gained from it as much as they have. Now they want it to hold for good: no more talk of revoking it whenever a new minister wants headlines. If the government will not promise that, they can't promise the quiet either.",
+  "ru": "Те, кто поддерживает порядок на улицах сети, передали весть через обычных посредников. Перемирие держится, говорят они, и правительство выиграло от него не меньше их. Теперь они хотят, чтобы оно держалось навсегда: чтобы о его отмене не заговаривал каждый новый министр, которому нужны заголовки. Если правительство этого не пообещает, они не смогут обещать и тишину."
+ },
+ "te_crim.4.f": {
+  "en": "\\\"Tell the minister we are reasonable men. Tell the minister also that we have long memories.\\\"",
+  "ru": "«Передайте министру, что мы люди разумные. И ещё передайте, что память у нас долгая.»"
+ },
+ "te_crim.4.t": {
+  "en": "A Truce for Good",
+  "ru": "Перемирие навсегда"
+ },
  "te_culture_merge.1.a": {
   "en": "One people, at last.",
   "ru": "Наконец-то один народ."
@@ -22618,6 +22718,14 @@
  "te_culture_merge.3.d_primary": {
   "en": "In the merge [SCOPE.sCountry('te_cm_ev_starter').GetName] began, [SCOPE.sCulture('te_cm_ev_result').GetName] has reached [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of the [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland, and every remaining [SCOPE.sCulture('te_cm_ev_own_part').GetName] pop, in our country as in every other, has switched to [SCOPE.sCulture('te_cm_ev_result').GetName]. Those lands are a [SCOPE.sCulture('te_cm_ev_result').GetName] homeland now as well. [SCOPE.sCulture('te_cm_ev_own_part').GetName] is one of our primary cultures, so [SCOPE.sCulture('te_cm_ev_result').GetName] is one of ours from now on too.",
   "ru": "В слиянии, начатом страной [SCOPE.sCountry('te_cm_ev_starter').GetName], культура [SCOPE.sCulture('te_cm_ev_result').GetName] заняла [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] родины культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName], и все оставшиеся группы населения культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName], в нашей стране, как и во всех других, перешли в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Эти земли теперь тоже родина культуры [SCOPE.sCulture('te_cm_ev_result').GetName]. Культура [SCOPE.sCulture('te_cm_ev_own_part').GetName] — одна из наших основных, поэтому и культура [SCOPE.sCulture('te_cm_ev_result').GetName] отныне тоже одна из наших."
+ },
+ "te_culture_merge.3.d_primary_unnamed": {
+  "en": "[SCOPE.sCulture('te_cm_ev_result').GetName] has reached [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of the [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland, and every remaining [SCOPE.sCulture('te_cm_ev_own_part').GetName] pop, in our country as in every other, has switched to [SCOPE.sCulture('te_cm_ev_result').GetName]. Those lands are a [SCOPE.sCulture('te_cm_ev_result').GetName] homeland now as well. [SCOPE.sCulture('te_cm_ev_own_part').GetName] is one of our primary cultures, so [SCOPE.sCulture('te_cm_ev_result').GetName] is one of ours from now on too.",
+  "ru": "Культура [SCOPE.sCulture('te_cm_ev_result').GetName] достигла [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] исторической родины культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName], и каждая оставшаяся группа населения культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName], в нашей стране, как и во всех остальных, перешла в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Эти земли теперь также являются исторической родиной культуры [SCOPE.sCulture('te_cm_ev_result').GetName]. Культура [SCOPE.sCulture('te_cm_ev_own_part').GetName] — одна из наших основных, поэтому и культура [SCOPE.sCulture('te_cm_ev_result').GetName] отныне наша."
+ },
+ "te_culture_merge.3.d_unnamed": {
+  "en": "[SCOPE.sCulture('te_cm_ev_result').GetName] has reached [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] of the [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland, and every remaining [SCOPE.sCulture('te_cm_ev_own_part').GetName] pop, in our country as in every other, has switched to [SCOPE.sCulture('te_cm_ev_result').GetName]. The [SCOPE.sCulture('te_cm_ev_own_part').GetName] homeland states we hold are a [SCOPE.sCulture('te_cm_ev_result').GetName] homeland now as well.",
+  "ru": "Культура [SCOPE.sCulture('te_cm_ev_result').GetName] достигла [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] исторической родины культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName], и каждая оставшаяся группа населения культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName], в нашей стране, как и во всех остальных, перешла в культуру [SCOPE.sCulture('te_cm_ev_result').GetName]. Находящиеся у нас области исторической родины культуры [SCOPE.sCulture('te_cm_ev_own_part').GetName] теперь также являются исторической родиной культуры [SCOPE.sCulture('te_cm_ev_result').GetName]."
  },
  "te_culture_merge.3.f": {
   "en": "Instructions from the office that keeps the population register, sent to its officials once the [SCOPE.sCulture('te_cm_ev_own_part').GetName] people had become [SCOPE.sCulture('te_cm_ev_result').GetName]:\\n\\nWhere a household gives its people as [SCOPE.sCulture('te_cm_ev_own_part').GetName], write [SCOPE.sCulture('te_cm_ev_result').GetName]. Everyone who was [SCOPE.sCulture('te_cm_ev_own_part').GetName] counts as [SCOPE.sCulture('te_cm_ev_result').GetName] now, here and in every other country, and our figures must agree with theirs.\\nDo not alter the earlier registers. They were correct when they were taken, and anyone comparing the years will need them as they stood.\\nWhere the members of one household give different answers, write down each answer as it was given. The office will reconcile them, and officials at the door are not to argue with anyone.\\nUntil the new forms arrive, strike out the [SCOPE.sCulture('te_cm_ev_own_part').GetName] line on the old ones by hand and write [SCOPE.sCulture('te_cm_ev_result').GetName] beside it, so that no form is wasted.",
@@ -23606,6 +23714,10 @@
  "te_debug_gw.1.n": {
   "en": "Run a year of the aerosol mask now (twelve monthly steps)",
   "ru": "Провести год аэрозольной маски сейчас (двенадцать месячных шагов)"
+ },
+ "te_debug_gw.1.o": {
+  "en": "Log your Climate Dislocation to debug.log (search GW_DISLOCATION), then adapt every country to today's climate",
+  "ru": "Записать ваше климатическое смещение в debug.log (искать GW_DISLOCATION), затем приспособить все страны к сегодняшнему климату"
  },
  "te_debug_gw.1.t": {
   "en": "Climate Test Console",
@@ -26148,28 +26260,28 @@
   "ru": "Отказать. Мы не будем делать это ради одной компании."
  },
  "te_pa.4.d_antitrust": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Картель продаёт ей один из товаров, которыми она пользуется больше всего, а действующий антимонопольный закон допускает картель, поэтому ни один суд не может рассмотреть иск против него. При новом законе мог бы. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Картель продаёт ей один из товаров, которыми она пользуется больше всего, а действующий антимонопольный закон допускает картель, поэтому ни один суд не может рассмотреть иск против него. При новом законе мог бы. Если мы возьмёмся за петицию, мы обязуемся, что закон вступит в силу в течение пяти лет. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_antitrust_sides": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge to begin enacting the law within two years. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Картель продаёт ей один из товаров, которыми она пользуется больше всего, а действующий антимонопольный закон допускает картель, поэтому ни один суд не может рассмотреть иск против него. При новом законе мог бы. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. A cartel sells it one of the goods it uses most, and the antitrust law in force allows the cartel, so no court can hear a suit against it. Under the new law one could. If we take the petition up, we pledge that the law will be in force within five years. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Картель продаёт ей один из товаров, которыми она пользуется больше всего, а действующий антимонопольный закон допускает картель, поэтому ни один суд не может рассмотреть иск против него. При новом законе мог бы. Если мы возьмёмся за петицию, мы обязуемся, что закон вступит в силу в течение пяти лет. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_labor": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Её отношения с работниками — то, что больше всего беспокоит компанию в этом году, и она говорит, что закон помог бы ей не останавливать предприятия. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Её отношения с работниками — то, что больше всего беспокоит компанию в этом году, и она говорит, что закон помог бы ей не останавливать предприятия. Если мы возьмёмся за петицию, мы обязуемся, что закон вступит в силу в течение пяти лет, и компания поможет провести его. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_labor_sides": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Её отношения с работниками — то, что больше всего беспокоит компанию в этом году, и она говорит, что закон помог бы ей не останавливать предприятия. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Its dealings with its workers are what the company minds most this year, and it says the law would help it keep its works running. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')]. Её отношения с работниками — то, что больше всего беспокоит компанию в этом году, и она говорит, что закон помог бы ей не останавливать предприятия. Если мы возьмёмся за петицию, мы обязуемся, что закон вступит в силу в течение пяти лет, и компания поможет провести его. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_law": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], который был бы выгоден её виду бизнеса. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. No other firm has spent its influence for or against the petition.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], что было бы выгодно её виду бизнеса. Если мы возьмёмся за петицию, мы обязуемся, что закон вступит в силу в течение пяти лет, и компания поможет провести его. Ни одна другая компания не потратила своё влияние ни за петицию, ни против неё.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_law_sides": {
-  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge to begin enacting the law within two years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections have been spent for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
-  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], который был бы выгоден её виду бизнеса. Если мы возьмёмся за петицию, мы обязуемся начать принятие закона в течение двух лет, и компания поможет провести его. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей потрачено за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
+  "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to enact [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], which would favor its line of business. If we take the petition up, we pledge that the law will be in force within five years, and the company will help it through. Other firms have taken sides: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Connections have been spent for the petition and #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! against it.\\n\\n$te_pa_ev_odds$",
+  "ru": "Компания [SCOPE.sCompany('te_pa_mv_firm').GetName] попросила правительство принять [ROOT.GetCountry.GetCustom('te_pa_pt_law_name')], что было бы выгодно её виду бизнеса. Если мы возьмёмся за петицию, мы обязуемся, что закон вступит в силу в течение пяти лет, и компания поможет провести его. Другие компании выбрали стороны: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_for')|0]#! Связей потрачено за петицию и #v [ROOT.GetCountry.MakeScope.ScriptValue('te_pa_v_pt_against')|0]#! против неё.\\n\\n$te_pa_ev_odds$"
  },
  "te_pa.4.d_lower": {
   "en": "[SCOPE.sCompany('te_pa_mv_firm').GetName] has asked the government to lower the import tariff on [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] to [ROOT.GetCountry.GetCustom('te_pa_pt_level_name')]. The company uses [ROOT.GetCountry.GetCustom('te_pa_pt_good_name')] in quantity, our market buys it from abroad, and the tariff raises what the company pays. If we take the petition up, the tariff is lowered at once and kept there for five years. No other firm has spent its influence for or against the petition.",
@@ -26215,13 +26327,33 @@
   "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to give the state a share with a veto at its board, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the share against its will, or let the agreement lapse.",
   "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась дать государству долю с правом вето в своём совете директоров в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем сохранить долю против её воли или позволить соглашению истечь."
  },
+ "te_pa.480.d_inj": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] pledged to call no strikes or boycotts, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the injunction in force against its will, or let the agreement lapse.",
+  "ru": "Организация [GetPlayer.GetCustom('te_pa_org_name_cn')] обязалась не объявлять стачек и бойкотов в обмен на наше расположение, а у нас его больше недостаточно, чтобы продолжать за это платить. Мы можем сохранить судебный запрет в силе против её воли или позволить соглашению утратить силу."
+ },
  "te_pa.480.d_ip": {
   "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to license its patents to all comers in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the licenses in force against its will, or let the agreement lapse.",
   "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась лицензировать свои патенты всем желающим в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем сохранить лицензии в силе против её воли или позволить соглашению истечь."
  },
+ "te_pa.480.d_lcd": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to let inspectors watch how it treats its workers, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the decree in force against its will, or let the agreement lapse.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась допустить инспекторов к наблюдению за обращением с её работниками в обмен на наше расположение, а у нас его больше недостаточно, чтобы продолжать за это платить. Мы можем сохранить указ в силе против её воли или позволить соглашению утратить силу."
+ },
+ "te_pa.480.d_neu": {
+  "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] agreed to stay out of politics, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can hold it to the covenant against its will, or let the agreement lapse.",
+  "ru": "Организация [GetPlayer.GetCustom('te_pa_org_name_cn')] согласилась держаться вне политики в обмен на наше расположение, а у нас его больше недостаточно, чтобы продолжать за это платить. Мы можем удерживать её в рамках соглашения против её воли или позволить соглашению утратить силу."
+ },
  "te_pa.480.d_org": {
   "en": "The [GetPlayer.GetCustom('te_pa_org_name_cn')] accepted that the police watch it, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep watching it against its will, or let the agreement lapse.",
   "ru": "Организация «[GetPlayer.GetCustom('te_pa_org_name_cn')]» согласилась на полицейское наблюдение за собой в обмен на наше расположение, а теперь у нас его недостаточно, чтобы продолжать платить. Мы можем сохранить наблюдение против её воли или позволить соглашению истечь."
+ },
+ "te_pa.480.d_scr": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to submit the money it takes abroad to screening, in return for our goodwill, and we no longer have enough of that to keep paying for it. We can keep the screening in force against its will, or let the agreement lapse.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась подвергать проверке деньги, которые она вывозит за границу, в обмен на наше расположение, а у нас его больше недостаточно, чтобы продолжать за это платить. Мы можем сохранить проверку в силе против её воли или позволить соглашению утратить силу."
+ },
+ "te_pa.480.d_util": {
+  "en": "[SCOPE.sCompany('te_pa_act_firm').GetName] agreed to let the state set its prices as a public utility, in return for our goodwill and a fair return, and we no longer have enough goodwill to keep paying for it. We can keep the designation in force against its will, or let the agreement lapse.",
+  "ru": "Компания [SCOPE.sCompany('te_pa_act_firm').GetName] согласилась, чтобы государство устанавливало её цены как для коммунального предприятия, в обмен на наше расположение и справедливую прибыль, а у нас его больше недостаточно, чтобы продолжать за это платить. Мы можем сохранить этот статус в силе против её воли или позволить соглашению утратить силу."
  },
  "te_pa.480.f": {
   "en": "\\\"They signed because we were their friends,\\\" the undersecretary said. \\\"We have spent the friendship. Either the arrangement becomes an order, or it ends.\\\"",
@@ -26254,6 +26386,26 @@
  "te_pa.5.t": {
   "en": "Charters Under the New Law",
   "ru": "Хартии при новом законе"
+ },
+ "te_pa.6.a": {
+  "en": "Grant the settlement. The region has earned it.",
+  "ru": "Утвердить соглашение. Регион его заслужил."
+ },
+ "te_pa.6.b": {
+  "en": "No government can sign away the treasury of the next.",
+  "ru": "Ни одно правительство не вправе распоряжаться казной следующего."
+ },
+ "te_pa.6.d": {
+  "en": "The delegation of the regional bloc seated in [SCOPE.sState('te_rb_ent_seat').GetName] no longer asks for favors. The privileges we have granted the region, its leaders say, are its by right, and the region will now settle its accounts with the capital for good: it wants to keep part of the taxes its states raise, by a settlement no future government can undo. Until it has one, its members in the legislature will vote down any reform the government brings.",
+  "ru": "Делегация регионального блока, заседающая в области [SCOPE.sState('te_rb_ent_seat').GetName], больше не просит об одолжениях. Привилегии, которые мы даровали региону, по словам его лидеров, принадлежат ему по праву, и теперь регион навсегда уладит свои счета со столицей: он хочет оставлять себе часть налогов, собираемых в его областях, по соглашению, которое не сможет отменить ни одно будущее правительство. Пока такого соглашения нет, его представители в законодательном органе будут голосовать против любой реформы правительства."
+ },
+ "te_pa.6.f": {
+  "en": "From the delegation's memorandum, as read into the record:\\n\\nOur states have paid into the national treasury for longer than any of us has sat in this chamber. They ask nothing they have not earned. They ask only that what they earn stay where it is earned, and that the arrangement be written so that it outlasts those who sign it.",
+  "ru": "Из меморандума делегации, зачитанного в протокол:\\n\\nНаши области вносили средства в национальную казну дольше, чем любой из нас заседает в этом зале. Они не просят того, чего не заработали. Они просят лишь, чтобы заработанное оставалось там, где оно заработано, и чтобы это устройство было записано так, чтобы пережить тех, кто его подписывает."
+ },
+ "te_pa.6.t": {
+  "en": "A Region Asks for Its Due",
+  "ru": "Регион просит своё"
  },
  "te_pa_org.1.a": {
   "en": "Open an inquiry. We need to know who runs it now.",
@@ -26296,8 +26448,8 @@
   "ru": "\\n\\nАмнистию для её осуждённых руководителей, чтобы осуждённые нашими судами вышли на свободу."
  },
  "te_pa_org.10.ask_demand": {
-  "en": "\\n\\nA pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: our promise that the law will be in force within two years.",
-  "ru": "\\n\\nОбязательство принять [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: наше обещание, что закон вступит в силу в течение двух лет."
+  "en": "\\n\\nA pledge to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: our promise that the law will be in force within five years.",
+  "ru": "\\n\\nОбязательство принять [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]: наше обещание, что закон вступит в силу в течение пяти лет."
  },
  "te_pa_org.10.ask_lift": {
   "en": "\\n\\nAn end to its ban, so that it may keep offices and hold meetings in the open again.",
@@ -26592,12 +26744,12 @@
   "ru": "Отказать в петиции."
  },
  "te_pa_org.5.d_demand": {
-  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within two years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
-  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о принятии закона [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. Она не требует закона немедленно. Она просит нашего обязательства, что закон вступит в силу в течение двух лет. Её отделения собирали подписи под петицией на своих собраниях, а её руководители ждут нашего ответа."
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. It does not ask for the law at once. It asks for our pledge that the law will be in force within five years. Its branches collected names for the petition at their meetings, and its leaders wait for our answer.",
+  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о принятии закона [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')]. Она не требует закона немедленно. Она просит нашего обязательства, что закон вступит в силу в течение пяти лет. Её отделения собирали подписи под петицией на своих собраниях, а её руководители ждут нашего ответа."
  },
  "te_pa_org.5.d_demand_mil": {
-  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within two years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
-  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о принятии закона [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')] и просит нашего обязательства, что закон вступит в силу в течение двух лет. Её руководители представили петицию как последнюю просьбу. Они сказали своим членам, что в случае нашего отказа организация больше ни о чём не будет просить правительство."
+  "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to enact [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')], and asks for our pledge that the law will be in force within five years. Its leaders have presented the petition as their last request. They have told their members that if we refuse, the organization will ask the government for nothing more.",
+  "ru": "Организация [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] обратилась к правительству с петицией о принятии закона [ROOT.GetCountry.GetCustom('te_pa_od_law_cn')] и просит нашего обязательства, что закон вступит в силу в течение пяти лет. Её руководители представили петицию как последнюю просьбу. Они сказали своим членам, что в случае нашего отказа организация больше ни о чём не будет просить правительство."
  },
  "te_pa_org.5.d_recog": {
   "en": "The [ROOT.GetCountry.GetCustom('te_pa_org_name_cn')] has petitioned the government to recognize it: to deal with its officers as the lawful representatives of its members, and to say so publicly. It keeps its offices and its lists of members open, and its leaders wait for our answer.",

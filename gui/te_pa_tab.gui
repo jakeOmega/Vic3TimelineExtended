@@ -156,10 +156,13 @@ types te_pa_tab_types
 			using = te_pa_fontsize_overview
 			block "caption" {}
 		}
+		### The word's line shrinks toward 12 before it elides too: the Market Power box puts the firm's name there
+		### after its figure (the owner's final polish of 2026-12-13).
 		textbox = {
 			position = { 78 24 }
 			autoresize = yes
 			max_width = 154
+			fontsize_min = 12
 			elide = right
 			align = left|nobaseline
 			using = te_pa_fontsize_overview
@@ -181,14 +184,13 @@ types te_pa_tab_types
 		}
 	}
 
-	### The overview: Firms and Condition, Market Power (the firm with the most
-	### and its figure, "Highest: N": "Market Power: 100" runs past the 154 at
-	### 16, so the caption says it, style rule 3's first remedy) and the Common Goal
-	### (rule 4), then a line for what the firms keep back from the investment
-	### pool. Each box's hover says what it counts. With no firm yet (the
-	### rule just switched on, before the month's pulse) one line says so.
-	### Under them a line for the movements and one for the other actors,
-	### each while the country has one.
+	### The overview (the owner's final polish of 2026-12-13: one 2 x 2 for every kind of actor): Firms (how many,
+	### how many prosper and fail), Firm Power and Goal (the highest Market Power and its firm, the common goal),
+	### Organizations (how many, the furthest stage, the highest Militancy) and Regional Blocs (how many, the highest
+	### Leverage), each box's hover saying what it counts; then the two firm lines, what the firms keep back from the
+	### investment pool and the research they funded, and a line for a criminal network. With no actor yet (the rule
+	### just switched on, before the month's pulse) one line says so. The boxes' captions carry the counts
+	### ("Organizations: 8" fits the 154 at 16; "Market Power: 100" does not, so that box's caption says "Highest").
 	type te_pa_overview_panel = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -203,12 +205,12 @@ types te_pa_tab_types
 				margin_bottom = 4
 
 				te_pa_note = {
-					visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' ) )]"
+					visible = "[Not( Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' ) ) ) )]"
 					tooltip = "te_pa_ov_none_tt"
 					text = "te_pa_ov_none"
 				}
 				flowcontainer = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
+					visible = "[Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' ), Or( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' ), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' ) ) )]"
 					direction = vertical
 					ignoreinvisible = yes
 					spacing = 4
@@ -226,39 +228,16 @@ types te_pa_tab_types
 								text = "te_pa_ov_firms_cap"
 							}
 							blockoverride "word" {
-								text = "te_pa_ov_firms_word"
-							}
-							blockoverride "fig" {
-								text = "te_pa_ov_firms_fig"
-							}
-						}
-						### How many firms prosper and how many fail: its word and
-						### figure carry the direction (te_pa_tab_prospering and
-						### te_pa_tab_failing, the counts the box shows).
-						te_pa_ov_cell = {
-							tooltip = "te_pa_ov_cond_tt"
-							blockoverride "icon" {
-								texture = "gfx/interface/icons/private_actors_icons/ov_condition.dds"
-							}
-							blockoverride "caption" {
-								text = "te_pa_ov_cond_cap"
-							}
-							blockoverride "word" {
 								text = "te_pa_ov_cond_word"
 							}
 							blockoverride "fig" {
 								text = "te_pa_ov_cond_fig"
 							}
 						}
-					}
-					flowcontainer = {
-						direction = horizontal
-						spacing = 4
-
 						### The firm's name only while one is stored (the two are
-						### stored together: te_pa_ov_refresh).
+						### stored together: te_pa_ov_refresh), then the common goal.
 						te_pa_ov_cell = {
-							tooltip = "te_pa_ov_top_tt"
+							tooltip = "te_pa_ov_power_tt"
 							blockoverride "icon" {
 								texture = "gfx/interface/icons/private_actors_icons/ov_largest.dds"
 							}
@@ -266,25 +245,46 @@ types te_pa_tab_types
 								text = "te_pa_ov_top_cap"
 							}
 							blockoverride "word" {
-								text = "te_pa_ov_top_word"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_named', 'te_pa_ov_top_fig_none' )]"
 							}
 							blockoverride "fig" {
-								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_has_top'), '(CFixedPoint)0' ), 'te_pa_ov_top_fig', 'te_pa_ov_top_fig_none' )]"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_goal_n'), '(CFixedPoint)0' ), 'te_pa_ov_goal_line', 'te_pa_ov_goal_line_none' )]"
 							}
 						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+
 						te_pa_ov_cell = {
-							tooltip = "te_pa_ov_goal_tt"
+							tooltip = "te_pa_ov_org_tt"
 							blockoverride "icon" {
-								texture = "gfx/interface/icons/private_actors_icons/ov_goal.dds"
+								texture = "gfx/interface/icons/private_actors_icons/ohold_org.dds"
 							}
 							blockoverride "caption" {
-								text = "te_pa_ov_goal_cap"
+								text = "te_pa_ov_org_cap"
 							}
 							blockoverride "word" {
-								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_goal_n'), '(CFixedPoint)0' ), 'te_pa_ov_goal_word', 'te_pa_ov_goal_word_none' )]"
+								text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_orgs'), '(CFixedPoint)0' ), 'te_pa_ov_org_word', 'te_pa_ov_org_word_none' )]"
 							}
 							blockoverride "fig" {
-								text = "te_pa_ov_goal_fig"
+								text = "te_pa_ov_org_fig"
+							}
+						}
+						### placeholder art until the art pass: a bloc's own icon is to come
+						te_pa_ov_cell = {
+							tooltip = "te_pa_ov_ca_tt"
+							blockoverride "icon" {
+								texture = "gfx/interface/icons/private_actors_icons/pv_seat.dds"
+							}
+							blockoverride "caption" {
+								text = "te_pa_ov_rb_cap"
+							}
+							blockoverride "word" {
+								text = "te_pa_ov_rb_word"
+							}
+							blockoverride "fig" {
+								text = "te_pa_ov_rb_fig"
 							}
 						}
 					}
@@ -294,6 +294,7 @@ types te_pa_tab_types
 					### investment pool a year at last quarter's rate, and its share of
 					### the pool's income; the hover says what it is and how old.
 					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
 						tooltip = "te_pa_ov_kb_tt"
 						text = "[Country.GetCustom('te_pa_ov_kb_line')]"
 					}
@@ -301,24 +302,10 @@ types te_pa_tab_types
 					### total in the private actor page would be nice"): the
 					### progress the country's firms funded over the last year.
 					te_pa_line = {
+						visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_tab_firms'), '(CFixedPoint)0' )]"
 						tooltip = "te_pa_ov_rs_tt"
 						text = "te_pa_ov_rs"
 					}
-				}
-				### The other kinds of actor (the owner's brief of 2026-12-12:
-				### one overview for every actor): the movements, their
-				### organizations' furthest stage and highest militancy, and the
-				### container actors, each line only while the country has one,
-				### shown with no firm too.
-				te_pa_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_ma_n'), '(CFixedPoint)0' )]"
-					tooltip = "te_pa_ov_ma_tt"
-					text = "[Country.GetCustom('te_pa_ov_ma_line')]"
-				}
-				te_pa_line = {
-					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
-					tooltip = "te_pa_ov_ca_tt"
-					text = "te_pa_ov_ca"
 				}
 				te_pa_line = {
 					visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
@@ -1757,7 +1744,10 @@ types te_pa_tab_types
 	### fixedgridbox of fixed rows (210 and 6 between), as vanilla's long
 	### lists are, so the rows scrolled out of view are skipped, and worked
 	### out ten times a second at most (the Building Registry's
-	### max_update_rate).
+	### max_update_rate). Each view shows the five largest firms (the list is
+	### sorted monthly, te_pa_ov_rows_sort) and the rest under Show All (N)
+	### on the client-side flag te_pa_all_open, as the organizations do (the
+	### owner, 2026-12-13: every actor section capped at five).
 	type te_pa_roster_panel = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -1774,13 +1764,33 @@ types te_pa_tab_types
 				visible = "[And( Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 6
-				margin_top = 4
-				datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
 
-				item = {
-					te_pa_firm_row = {
-						datacontext = "[Scope.GetScriptContainer]"
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 4
+					datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_firm_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
+				flowcontainer = {
+					visible = "[And( GetVariableSystem.Exists('te_pa_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)6' ) )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 6
+					datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_firm_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
 					}
 				}
 			}
@@ -1794,12 +1804,37 @@ types te_pa_tab_types
 					addcolumn = 480
 					addrow = 216
 					max_update_rate = 10
-					datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+					datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
 
 					item = {
 						te_pa_firm_row_expanded = {
 							datacontext = "[Scope.GetScriptContainer]"
 						}
+					}
+				}
+				fixedgridbox = {
+					visible = "[And( GetVariableSystem.Exists('te_pa_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)6' ) )]"
+					addcolumn = 480
+					addrow = 216
+					max_update_rate = 10
+					datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_firm_row_expanded = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+			}
+			widget = {
+				visible = "[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)5' ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]"
+				size = { 480 32 }
+
+				te_pa_box_button = {
+					parentanchor = center
+					onclick = "[GetVariableSystem.Toggle('te_pa_all_open')]"
+					blockoverride "box_button_text" {
+						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_pa_all_open') ), 'te_pa_roster_show_all', 'te_pa_aw_show_fewer' )]"
 					}
 				}
 			}
@@ -2708,12 +2743,10 @@ types te_pa_tab_types
 		}
 	}
 
-	### A firm's name line in the block: its name (380, two lines at most), and
-	### at its right the firm's controls ("fw_actions", 96): "Ask" (P3's
-	### holdings on request, 68 x 24, te_pa_hreq_effects.txt: it opens the
-	### state of the firm's works, whose card's "Ask a Firm" section asks it
-	### for a holding there at its lowest price, and from which any of our
-	### states is a click away) and its arrow to its page.
+	### A firm's name line in What Our Actors Want: the firm's icon (24, its company type's, as the roster's),
+	### its name (352, two lines at most) and at its right its arrow to its page ("fw_actions"). The owner's final
+	### polish of 2026-12-13 took the "Ask" button out: it opened the state of the firm's works, not an ask, and the
+	### state card's Ask a Firm section stays where it was. Every actor's line now has the same icon and arrow.
 	type te_pa_fw_firm_line = widget {
 		size = { 480 26 }
 
@@ -2722,12 +2755,18 @@ types te_pa_tab_types
 			size = { 380 26 }
 			parentanchor = left|vcenter
 
+			icon = {
+				size = { 24 24 }
+				parentanchor = left|vcenter
+				texture = "[Company.GetCompanyType.GetIcon]"
+			}
 			textbox = {
+				position = { 28 0 }
 				parentanchor = left|vcenter
 				autoresize = yes
 				multiline = yes
 				elide = right
-				maximumsize = { 380 26 }
+				maximumsize = { 352 26 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
@@ -2741,26 +2780,6 @@ types te_pa_tab_types
 			spacing = 4
 
 			block "fw_actions" {
-				button = {
-					using = default_button_action
-					size = { 68 24 }
-					parentanchor = vcenter
-					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_seat').GetState]"
-					visible = "[And( And( Country.IsLocalPlayer, Not( GetMetaPlayer.IsObserver ) ), State.IsValid )]"
-					tooltip = "te_pa_fw_ask_works_tt"
-					onclick = "[GetVariableSystem.Clear('te_popup')]"
-					onclick = "[InformationPanelBar.OpenStatePanel( State.AccessSelf )]"
-					onclick = "[State.ZoomToCapital]"
-
-					textbox = {
-						parentanchor = center
-						align = center|nobaseline
-						autoresize = yes
-						max_width = 60
-						using = te_pa_fontsize_row
-						text = "te_pa_fw_ask_works"
-					}
-				}
 				te_pa_firm_link = {
 					datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 					blockoverride "link_own" {
@@ -2775,19 +2794,26 @@ types te_pa_tab_types
 	}
 
 	### An organization's or a bloc's name line in What Our Actors Want, as
-	### te_pa_fw_firm_line is a firm's: its name (380, two lines at most) and
-	### at its right its arrow to its page ("aw_open"). No Ask: the asks are
-	### answered from the actor's page (its Requests, or the capital's
-	### actions), which the arrow opens.
+	### te_pa_fw_firm_line is a firm's: its icon ("aw_icon", 24), its name (352,
+	### two lines at most) and at its right its arrow to its page ("aw_open").
+	### The asks are answered from the actor's page (its Requests, or the
+	### capital's actions), which the arrow opens.
 	type te_pa_aw_name_line = widget {
 		size = { 480 26 }
 
+		widget = {
+			size = { 24 24 }
+			parentanchor = left|vcenter
+
+			block "aw_icon" {}
+		}
 		textbox = {
+			position = { 28 0 }
 			parentanchor = left|vcenter
 			autoresize = yes
 			multiline = yes
 			elide = right
-			maximumsize = { 380 26 }
+			maximumsize = { 352 26 }
 			align = left|nobaseline
 			using = te_pa_fontsize_row
 			default_format = "#title"
@@ -2882,6 +2908,13 @@ types te_pa_tab_types
 						spacing = 2
 
 						te_pa_aw_name_line = {
+							blockoverride "aw_icon" {
+								icon = {
+									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+									size = { 24 24 }
+									texture = "[PoliticalMovement.GetTexture]"
+								}
+							}
 							blockoverride "aw_name" {
 								text = "te_pa_org_row_name"
 							}
@@ -2916,6 +2949,13 @@ types te_pa_tab_types
 						spacing = 2
 
 						te_pa_aw_name_line = {
+							### placeholder art until the art pass: a bloc's own icon is to come
+							blockoverride "aw_icon" {
+								icon = {
+									size = { 24 24 }
+									texture = "gfx/interface/icons/private_actors_icons/pv_seat.dds"
+								}
+							}
 							blockoverride "aw_name" {
 								text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
 							}
@@ -3263,13 +3303,13 @@ types te_pa_tab_types
 		blockoverride "tab_content" {
 			block "te_pa_tab_layout" {
 				### Column 1's, what is happening and our rules: the overview, the
-				### petition box, What Our Firms Want (while a firm wants something),
-				### the Year in Brief and Standing Orders.
+				### petition box, the Year in Brief, Standing Orders and What Our
+				### Actors Want (while an actor wants something), last.
 				te_pa_overview_panel = {}
 				te_pa_petition_panel = {}
-				te_pa_wants_panel = {}
 				te_pa_brief_panel = {}
 				te_pa_orders_panel = {}
+				te_pa_wants_panel = {}
 				### Column 2's, the actors: the firms, then the movement actors'
 				### section and the container actors', each shown only while one exists.
 				te_pa_roster_panel = {}
@@ -3289,7 +3329,7 @@ types te_pa_tab_types
 	### § 7), te_pa_tab_layout's override in the window's full-screen frame, one
 	### theme a column of a fixed 520 (te_ui_columns_three; the owner's brief of
 	### 2026-12-12): column 1 what is happening and our rules (the overview, the
-	### petition box, What Our Firms Want, the Year in Brief, Standing Orders),
+	### petition box, the Year in Brief, Standing Orders, What Our Actors Want),
 	### column 2 the actors (the firms, the movement actors, the container
 	### actors), column 3 where they act (Politics, Abroad, the ledger). The
 	### tab's gate stays on the frame's parent, and the overview, the roster and
@@ -3300,11 +3340,12 @@ types te_pa_tab_types
 		blockoverride "column_1" {
 			te_pa_overview_panel = {}
 			te_pa_petition_panel = {}
-			### P2 of the play-test notes of 2026-12-03: What Our Firms Want,
-			### shown only while a firm wants something.
-			te_pa_wants_panel = {}
 			te_pa_brief_panel = {}
 			te_pa_orders_panel = {}
+			### P2 of the play-test notes of 2026-12-03: What Our Actors Want, shown only while
+			### an actor wants something; last since the owner's final polish of 2026-12-13, so
+			### a long list never pushes the Year in Brief and Standing Orders off the screen.
+			te_pa_wants_panel = {}
 		}
 
 		### Column 2: the actors. The firms, then the chassis S3's movement

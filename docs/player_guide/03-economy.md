@@ -751,18 +751,19 @@ at the right. While no law, petition or firm money is in play, Politics shows
 its heading and one line; while no concession is held either way, Abroad
 shows its heading with its "0 here, 0 abroad" and one line.
 
-The overview counts your firms, how many are prospering and failing, the firm
-with the most Market Power and its Market Power, and the goal most of your
-firms pursue, and totals the research your firms funded over the last year.
-While you have movements with a record of their own, a line counts your
-organizations and gives the furthest stage any has reached and the highest
-militancy among them. Below it, a line counts your regional blocs and gives the
-highest Regional Leverage among them, and another counts any criminal network. While one of your firms has a petition under way, the petition
+The overview gives four boxes, one for each kind of actor. Firms counts your
+firms and how many are prospering and failing; Market Power names the firm with
+the most and its figure, and the goal most of your firms pursue; Organizations
+counts your organizations and gives the furthest stage any has reached and the
+highest militancy among them; Regional Blocs counts your blocs and gives the
+highest Regional Leverage among them. Under the boxes, two lines give what your
+firms keep back from the investment pool and the research they funded over the
+last year, and another counts any criminal network. While one of your firms has a petition under way, the petition
 box sits under the overview (see [Petitions and the state's
-actions](#petitions-and-the-states-actions)). Under it come What Our Actors Want,
-while an actor wants something, the Year in Brief, and Standing Orders, which holds
-the two policies that act on your firms each month without a click (also under
-that heading). Then Firms lists one line per
+actions](#petitions-and-the-states-actions)). Under it come the Year in Brief,
+Standing Orders, which holds the two policies that act on your firms each month
+without a click (also under that heading), and last What Our Actors Want, while
+an actor wants something. Then Firms lists one line per
 firm: its company's icon (hover for the company, click to open it), its name,
 your posture toward it over its Favor, its Market Power, its goal (hover for the
 reason behind it) over an icon for each holding you know of, a mark while it has
@@ -777,7 +778,9 @@ and each holding by name with its strength over its ceiling, in red while it
 stands above its ceiling or went unpaid. A firm with no goal or no holdings
 shows nothing in their place. Each list runs from the most important down,
 re-sorted each month: firms by Market Power (Funds breaking a tie), movements
-by their support, and blocs by their share of the country's weight. The arrow
+by their support, and blocs by their share of the country's weight. A save
+just loaded takes up to a month to show that order. Each list shows its five
+largest; where there are more, Show All (N) under it shows the rest. The arrow
 beside each list's heading folds it away, so you can pass a long list. On the
 tab and in the window, hover a term where a label names it (Funds, Connections,
 Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holding's
@@ -1366,13 +1369,13 @@ actors for and against it. An AI government also weighs its actors' sides
 when it chooses climate policy (see
 [How the AI adopts climate policy](15-climate.md#how-the-ai-adopts-climate-policy)).
 
-The **What Our Actors Want** section of the Private Actors tab, under the
-overview and shown only while an actor wants something, lists each firm that wants one of these now: the law it is for, the
+The **What Our Actors Want** section of the Private Actors tab, last in its
+first column and shown only while an actor wants something, lists each firm that wants one of these now: the law it is for, the
 legal basis it asks, the investment rights its concession lacks, the good it
 exports and the technology it seeks. Each line's tooltip names the action and
-what it pays, and a firm's Favors card shows the same lines. A firm's Ask button
-there opens the state of its works, where the state card's Ask a Firm section
-asks it for a holding. Under the firms, the section lists each organization
+what it pays, and a firm's Favors card shows the same lines. Each actor shows
+its small icon beside its name, so firms, organizations and blocs tell apart.
+Under the firms, the section lists each organization
 pressing an aim other than defending its own, and each regional bloc pressing
 an aim, with the aim and an arrow to its page, where its requests and the
 state's actions answer it.
@@ -2084,7 +2087,7 @@ moves and lapses if the seat is lost. Withdraw it to free the authority.
 |---|---|---|
 | Federal Patronage | 50 | Favor rests 10 higher and drifts up to it; Grievance fades 10% a year instead of 5%; Leverage −5 |
 | Development Priority | 75 | +10% construction in its states; its public building counts 1.5 times for Favor; Regional Development presses half as hard. Every other bloc that pays in more than it gets back gains 0.25 Grievance a year |
-| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolution or Feudal Contracts, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
+| Regional Commissioner | 100 | Leverage −15; Regional Administration ceiling −20; +5% tax capacity in its states; no Non-Compliance can begin. Under Federal System, Devolved Administration or Traditional Vassalage, 0.25 Grievance a year. Not for a bloc under Appointed Governors |
 | Federal Garrison | 100 | State Guard ceiling −30; turmoil weighs 25% less in its states; a running Non-Compliance costs half the taxes; 0.5 Grievance a year. Only while the bloc has 30 Leverage or more, or defies you |
 
 **A bloc's privileges.** You can grant your own blocs privileges from the grant
