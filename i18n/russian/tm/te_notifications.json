@@ -2863,6 +2863,14 @@
   "en": "Money We Asked of [SCOPE.sCompany('te_pa_note_firm').GetName] Exposed",
   "ru": "Раскрыты деньги, которые мы просили у компании [SCOPE.sCompany('te_pa_note_firm').GetName]"
  },
+ "notification_te_pa_gp_due_desc": {
+  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gp_due_months')|0]#! months are left to win it a $corporate_concessions$ treaty from [SCOPE.sCountry('te_pa_note_grantor').GetName]. The pledge's entry in the Journal can open a diplomatic play for the treaty. Once the months run out, we must move against [SCOPE.sCountry('te_pa_note_grantor').GetName] or break our word.",
+  "ru": "Мы обязались защищать концессию компании [SCOPE.sCompany('te_pa_note_firm').GetName] в области [SCOPE.sState('te_pa_note_state').GetName], и осталось #v [GetPlayer.MakeScope.ScriptValue('te_pa_gp_due_months')|0]#! мес., чтобы добиться для неё договора со статьёй «$corporate_concessions$» от страны [SCOPE.sCountry('te_pa_note_grantor').GetName]. Из записи обязательства в журнале можно начать дипломатическую игру ради договора. Когда срок истечёт, мы должны будем выступить против страны [SCOPE.sCountry('te_pa_note_grantor').GetName] или нарушить своё слово."
+ },
+ "notification_te_pa_gp_due_name": {
+  "en": "Protection Pledged to [SCOPE.sCompany('te_pa_note_firm').GetName] Falls Due",
+  "ru": "Подходит срок обязательства о защите компании [SCOPE.sCompany('te_pa_note_firm').GetName]"
+ },
  "notification_te_pa_incident_desc": {
   "en": "Armed men hired by [SCOPE.sCompany('te_pa_note_firm').GetName] of [SCOPE.sCountry('te_pa_note_home').GetName] to guard its concession in [SCOPE.sState('te_pa_note_state').GetName] have caused an incident. [SCOPE.sCountry('te_pa_note_home').GetName] gains infamy for it, with [SCOPE.sState('te_pa_note_state').GetOwner.GetName] its victim.",
   "ru": "Вооружённые люди, нанятые компанией [SCOPE.sCompany('te_pa_note_firm').GetName] страны [SCOPE.sCountry('te_pa_note_home').GetName] для охраны её концессии в области [SCOPE.sState('te_pa_note_state').GetName], вызвали инцидент. Страна [SCOPE.sCountry('te_pa_note_home').GetName] получает за это дурную славу, а её жертва — страна [SCOPE.sState('te_pa_note_state').GetOwner.GetName]."
@@ -3184,16 +3192,16 @@
   "ru": "[SCOPE.sPoliticalMovement('te_pa_note_mv').GetName]: её лидеры осуждены"
  },
  "notification_te_pa_play_pressed_desc": {
-  "en": "[SCOPE.sCountry('te_pa_note_home').GetName] moves against [SCOPE.sState('te_pa_note_state').GetOwner.GetName] over the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], which it had pledged to protect and which was lost.",
-  "ru": "Страна [SCOPE.sCountry('te_pa_note_home').GetName] выступает против страны [SCOPE.sState('te_pa_note_state').GetOwner.GetName] из-за концессии компании [SCOPE.sCompany('te_pa_note_firm').GetName] в области [SCOPE.sState('te_pa_note_state').GetName], которую она обещала защищать и которая была потеряна."
+  "en": "[SCOPE.sCountry('te_pa_note_home').GetName] moves against [SCOPE.sCountry('te_pa_note_other').GetName] over the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName]. [SCOPE.sCountry('te_pa_note_home').GetName] had pledged to protect the concession.",
+  "ru": "Страна [SCOPE.sCountry('te_pa_note_home').GetName] выступает против страны [SCOPE.sCountry('te_pa_note_other').GetName] из-за концессии компании [SCOPE.sCompany('te_pa_note_firm').GetName] в области [SCOPE.sState('te_pa_note_state').GetName]. Страна [SCOPE.sCountry('te_pa_note_home').GetName] обязалась защищать эту концессию."
  },
  "notification_te_pa_play_pressed_name": {
-  "en": "A Play over [SCOPE.sState('te_pa_note_state').GetName]",
-  "ru": "Дипломатическая игра из-за области [SCOPE.sState('te_pa_note_state').GetName]"
+  "en": "[SCOPE.sCountry('te_pa_note_home').GetName] Acts over [SCOPE.sState('te_pa_note_state').GetName]",
+  "ru": "Страна [SCOPE.sCountry('te_pa_note_home').GetName] принимает меры из-за области [SCOPE.sState('te_pa_note_state').GetName]"
  },
  "notification_te_pa_pledge_broken_abroad_desc": {
-  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], and did not act when it was lost. Our prestige suffers for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years, every firm's Boldness rises, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",
-  "ru": "Мы обещали защитить концессию компании [SCOPE.sCompany('te_pa_note_firm').GetName] в области [SCOPE.sState('te_pa_note_state').GetName] и не действовали, когда она была потеряна. Наш престиж страдает в течение #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! лет, Смелость каждой компании растёт, а Связи каждой компании падают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#!."
+  "en": "We pledged to protect the concession of [SCOPE.sCompany('te_pa_note_firm').GetName] in [SCOPE.sState('te_pa_note_state').GetName], and did not move against the country responsible. Our prestige is lower for #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! years. Every firm's Boldness rises, and every firm loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#! Connections.",
+  "ru": "Мы обещали защитить концессию компании [SCOPE.sCompany('te_pa_note_firm').GetName] в области [SCOPE.sState('te_pa_note_state').GetName], но не выступили против виновной страны. Наш престиж снижен на срок: #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_years')|0]#! г. Смелость каждой компании растёт, а Связи каждой компании падают на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_broken_conn')|0]#!."
  },
  "notification_te_pa_pledge_broken_abroad_name": {
   "en": "Our Pledge to [SCOPE.sCompany('te_pa_note_firm').GetName] Broken",

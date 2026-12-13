@@ -67,6 +67,12 @@ te_pa_gp_kept_conn = 10
 # post's own (te_pa_cn_post_mult).
 te_pa_pr_back_post_mult = 2
 
+# Any scope. The treaty clock in years, for the text that states Back's terms (te_pa.140, te_pa_pr_back_tt).
+te_pa_gp_treaty_years = {
+	value = te_pa_gp_treaty_months
+	divide = te_pa_months_a_year
+}
+
 te_pa_pr_pledge_until = {
 	value = te_pa_pr_pledge_years
 	multiply = te_pa_months_a_year

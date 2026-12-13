@@ -411,8 +411,16 @@ te_pa.143 = {
 		trigger = { te_pa_gp_can_press = yes }
 		show_as_unavailable = { always = yes }
 		highlighted_option = yes
-		custom_tooltip = {
-			text = te_pa.143.a.tt
+		# The play is a humiliation against the home of a company that drove the concession out, a demand for a
+		# Corporate Concessions article otherwise (te_pa_gp_press); the tooltip names the one it opens.
+		if = {
+			limit = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 2 } }
+			custom_tooltip = te_pa.143.a.tt_hum
+		}
+		else = {
+			custom_tooltip = te_pa.143.a.tt
+		}
+		hidden_effect = {
 			scope:te_pa_gp_firm_now = {
 				if = {
 					limit = { var:te_pa_gp_phase ?= 2 }

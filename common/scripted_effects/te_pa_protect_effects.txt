@@ -177,6 +177,13 @@ te_pa_pr_back_do = {
 		set_variable = { name = te_pa_gp_host value = scope:te_pa_cn_host }
 		scope:te_pa_cn_host = { save_scope_as = te_pa_gp_taker_new }
 		te_pa_gp_avenge_open = { CAUSE = 3 }
+		# A player has just read these terms (te_pa.140.d_lost), and the loss may have been an expulsion that
+		# te_pa.143's cause 3 would misname: the journal entry carries the pledge from here. An AI home keeps the flag,
+		# which its first avenge month reads to choose whether to press (te_pa_gp_avenge_month).
+		if = {
+			limit = { owner = { is_ai = no } }
+			te_pa_drop = { VAR = te_pa_gp_new }
+		}
 	}
 }
 
@@ -1223,6 +1230,8 @@ te_pa_gp_break = {
 te_pa_gp_note = {
 	save_scope_as = te_pa_note_firm
 	scope:te_pa_gp_st_now ?= { save_scope_as = te_pa_note_state }
+	clear_saved_scope = te_pa_note_other
+	scope:te_pa_gp_other_now ?= { save_scope_as = te_pa_note_other }
 	scope:te_pa_home = {
 		save_scope_as = te_pa_note_home
 		if = {

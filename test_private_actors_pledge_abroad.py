@@ -285,6 +285,11 @@ class AvengeTest(unittest.TestCase):
         self.assertIn("te_pa_gp_avenge_open = { CAUSE = 3 }", lost)
         self.assertLess(lost.index("set_variable = { name = te_pa_gp_state value = scope:te_pa_cn_state }"),
                         lost.index("te_pa_gp_avenge_open"))
+        # A player who backs a lost concession has just read the terms (te_pa.140.d_lost), and the loss may have been
+        # an expulsion, which te_pa.143's cause 3 would misname: no te_pa.143 for them, the journal entry instead. An
+        # AI home keeps the flag, which its first avenge month reads to choose whether to press.
+        self.assertRegex(lost, r"te_pa_gp_avenge_open = \{ CAUSE = 3 \}\s*if = \{\s*limit = \{ owner = \{ is_ai = no \} \}"
+                               r"\s*te_pa_drop = \{ VAR = te_pa_gp_new \}")
 
     def test_the_firms_clear_drops_the_record(self):
         self.assertIn("te_pa_gp_drop = yes", block(text(PROTECT_FX), "te_pa_protect_clear"))
