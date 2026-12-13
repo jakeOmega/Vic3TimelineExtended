@@ -198,8 +198,8 @@ WEIGHTS = {
     "pm_neglect_griev": (0.5, "Grievance a year for a bloc passed over"),
     "pm_aim_fiscal": (100, "Fiscal Share's pressure for each unit a net contributor's ratio falls below 1"),
     "pm_aim_dev_full": (0.2, "recent building of this share of what stands answers Regional Development in full"),
-    # --- the directives (te_rb_dir_*, decrees at the bloc's seat, Authority their price): one a bloc ---
-    "dir_pat_cost": (50, "Federal Patronage's Authority, the decree's cost (the engine scales it with rank)"),
+    # --- the directives (te_rb_dir_*, issued from the bloc's page, Authority their price via te_rb_dir_auth): one a bloc ---
+    "dir_pat_cost": (50, "Federal Patronage's Authority, flat at every rank (te_rb_dir_auth_total)"),
     "dir_dev_cost": (75, "Development Priority's Authority"),
     "dir_com_cost": (100, "Regional Commissioner's Authority"),
     "dir_gar_cost": (100, "Federal Garrison's Authority"),

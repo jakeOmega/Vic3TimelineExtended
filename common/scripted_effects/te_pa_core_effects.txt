@@ -289,6 +289,9 @@ te_pa_monthly = {
 		# alerts' counts at the month's end, their one refresh site (te_pa_osa_effects.txt); nothing where no
 		# organization can be hosted and none of their costs stands.
 		te_pa_osa_month_end = yes
+		# Regional Blocs' directives (te_rb_effects.txt § Directives): the Authority they hold, its one refresh in the
+		# pulse, after the quarter's sync and the AI's issues and withdrawals.
+		te_rb_dir_auth_month = yes
 		# Organizations B2 (§ 21.19): an attack on civilians' six-month window, its verdict at its end (kept on the
 		# country, so it runs whether or not its organization still stands).
 		te_pa_org_deed_monthly = yes

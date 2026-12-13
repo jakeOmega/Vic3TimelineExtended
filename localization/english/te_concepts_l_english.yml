@@ -3499,6 +3499,7 @@
  te_rb_cohesion:0 "Regional Cohesion"
  te_rb_cohesion_desc:0 "The country's regions are alike in the work their people do and the cultures they hold, under the 50 that costs nothing, and one administration from the capital fits them all. The bonus grows as Regional Diversity falls, and is largest under Unitary State, which makes the most of regions alike."
  te_rb_dev_board_desc:0 "This state's regional bloc runs a development board that courts settlers and capital to its states. The pull follows the board's strength."
+ te_rb_dir_auth_desc:0 "The Authority our directives to regional blocs hold, for as long as each stands. Each bloc's page shows its directive and what it costs."
  te_rb_dir_com_states_desc:0 "A federal commissioner sits over this state's regional bloc, and its taxes are collected more closely."
  te_rb_dir_dev_states_desc:0 "The capital has given this state's regional bloc Development Priority, and building here comes first."
  te_rb_dir_gar_states_desc:0 "Federal troops garrison this state's regional bloc, and unrest weighs less here."

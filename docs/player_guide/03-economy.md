@@ -2082,9 +2082,10 @@ page you can set its posture and act:
   year (up to 175 against a strong State Guard) and 2 Grievance.
 
 **Directives.** Under The Capital's Directive you can place one directive on
-each of your blocs. It is a decree at the bloc's seat, so it holds its
-authority for as long as it stands, as any decree does; it moves when the seat
-moves and lapses if the seat is lost. Withdraw it to free the authority.
+each of your blocs. It holds its authority for as long as it stands, all of
+them together on one line, Regional Bloc Directives, in the Authority
+breakdown. It stays when the seat moves and lapses if the seat is lost or the
+bloc no longer qualifies. Withdraw it to free the authority.
 
 | Directive | Authority | What it does |
 |---|---|---|

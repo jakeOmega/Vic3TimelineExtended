@@ -89,9 +89,6 @@ NOT_MOVED = {
     # F6 of the 2026-12-07 play-test feedback: the month of a firm's last research grant, which its row copies for the
     # card and the country's total reads: a date in the record
     "te_pa_rs_last_month": "a date in the record",
-    # the directives' self-check (step 3 of the regional blocs' spending design): the month the first directive was
-    # issued, read once two months on (te_rb_dir_selfcheck)
-    "te_rb_sc_dir_m": "a self-check's mark: a record's date",
     # a Criminal Network's rare events (step 3b): the month each last fired, on the country, a once-in-ten-years guard
     # against repeats; counting the months the rule was off toward it only lets an event come back sooner after them
     **{f"te_crim_ev{n}_at": "a rare event's guard against repeats" for n in (1, 2, 3)},

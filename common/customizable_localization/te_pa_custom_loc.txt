@@ -7023,19 +7023,40 @@ te_rb_dir_name = {
 	random_valid = no
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 1 }
-		localization_key = decree_te_rb_patronage
+		localization_key = te_rb_dir_pat_name
 	}
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 2 }
-		localization_key = decree_te_rb_development
+		localization_key = te_rb_dir_dev_name
 	}
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 3 }
-		localization_key = decree_te_rb_commissioner
+		localization_key = te_rb_dir_com_name
 	}
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 4 }
-		localization_key = decree_te_rb_garrison
+		localization_key = te_rb_dir_gar_name
+	}
+}
+# The Authority it holds (te_rb_dir_auth's share), on the card's hover.
+te_rb_dir_cost = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = te_rb_dir_pat_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = te_rb_dir_dev_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = te_rb_dir_com_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = te_rb_dir_gar_cost_tt
 	}
 }
 te_rb_dir_does = {

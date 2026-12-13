@@ -13603,6 +13603,10 @@
   "en": "This state's regional bloc runs a development board that courts settlers and capital to its states. The pull follows the board's strength.",
   "de": "Der Regionalblock dieses Staates betreibt einen Entwicklungsausschuss, der Siedler und Kapital für seine Staaten umwirbt. Die Anziehungskraft folgt der Stärke des Ausschusses."
  },
+ "te_rb_dir_auth_desc": {
+  "en": "The Authority our directives to regional blocs hold, for as long as each stands. Each bloc's page shows its directive and what it costs.",
+  "de": "Die Autorität, die unsere Weisungen an Regionalblöcke binden, solange jede besteht. Die Seite jedes Blocks zeigt seine Weisung und was sie kostet."
+ },
  "te_rb_dir_com_states_desc": {
   "en": "A federal commissioner sits over this state's regional bloc, and its taxes are collected more closely.",
   "de": "Ein Bundeskommissar sitzt über dem Regionalblock dieses Staates, und seine Steuern werden strenger eingetrieben."
