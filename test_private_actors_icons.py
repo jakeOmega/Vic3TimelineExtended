@@ -102,11 +102,19 @@ class PrivateActorsIconsTest(unittest.TestCase):
         panel = _type_body(self.gui, "te_pa_overview_panel")
         # the Condition box's word and figure carry the direction: no trend arrow in its place
         self.assertNotIn("trend_", panel)
-        # the final polish of 2026-12-13: a box an actor type (the organizations' and the blocs' reuse their own icons
-        # until the art pass); the Condition and Common Goal icons are kept for it
-        for icon in ("ov_firms", "ov_largest", "ohold_org", "pv_seat"):
+        # the final polish of 2026-12-13: a box an actor type, the organizations' and the blocs' painted the same day
+        # (they borrowed ohold_org and pv_seat until then); the Condition and Common Goal icons are kept for reuse
+        for icon in ("ov_firms", "ov_largest", "ov_orgs", "ov_blocs"):
             with self.subTest(icon=icon):
                 self.assertEqual(panel.count(f'texture = "{PA}{icon}.dds"'), 1)
+        for borrowed in ("ohold_org", "pv_seat"):
+            with self.subTest(borrowed=borrowed):
+                self.assertNotIn(f'"{PA}{borrowed}.dds"', panel)
+
+    def test_a_blocs_line_in_what_our_actors_want_draws_the_blocs_icon(self):
+        line = self.gui[self.gui.index("te_pa_ov_row_aw_bloc"):]
+        line = line[:line.index('blockoverride "aw_name"')]
+        self.assertIn(f'texture = "{PA}ov_blocs.dds"', line)
 
     def test_each_holding_draws_its_own_icon_on_its_chip_its_line_and_its_card(self):
         chips = _type_body(self.gui, "te_pa_holding_chips")
@@ -206,11 +214,9 @@ class PrivateActorsIconsTest(unittest.TestCase):
 # The grants whose icon awaits a paint run (the image pipeline runs on the owner's machine): each draws a byte copy of a
 # Private Actors icon of its theme at its own path, and its prompt has no seed yet. A grant leaves the set when its
 # painted pick is committed.
-AWAITING_PAINT = {"rsg", "ext", "tax", "llc", "scr", "util", "lcd", "pol", "excl", "fund", "dep", "adm", "rsv",
-                  "pob", "asm", "frz", "inj", "neu", "fis", "blk", "rco", "veto", "lpc",
-                  "icp", "rcl", "cgr", "rcv", "hrc", "sez", "min", "rap", "apg", "gfd", "ufm",
-                  "trc", "cor", "inf", "mch", "vic", "len", "mus", "dna",
-                  "stf", "afo", "wit", "mcr", "aml", "cus", "csp", "acc"}
+# A grant added before a paint run draws a byte copy of a themed icon at its own pv_<id> path, its registry seed None,
+# and is named here until its pick is committed. Empty since the paint run of 2026-12-13.
+AWAITING_PAINT: set[str] = set()
 
 
 class GrantPickerIconsTest(unittest.TestCase):

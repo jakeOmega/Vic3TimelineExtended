@@ -15752,7 +15752,7 @@ pm_plastic_explosives = {
 		}
 	}
 
-	texture = "gfx/interface/icons/production_method_icons/pm_ammonium_nitrate_explosives.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_plastic_explosives.dds"
 
 	unlocking_technologies = {
 		plastic_mass_production
@@ -15794,7 +15794,7 @@ pm_emulsion_explosives = {
 		}
 	}
 
-	texture = "gfx/interface/icons/production_method_icons/pm_ammonium_nitrate_explosives.dds"
+	texture = "gfx/interface/icons/production_method_icons/pm_emulsion_explosives.dds"
 
 	unlocking_technologies = {
 		robotics
