@@ -260,8 +260,8 @@
   "de": "Voll"
  },
  "setting_demographics_full_desc": {
-  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them; severe starvation, war and other shocks still apply.",
-  "de": "Experimentell. Jeder Staat führt eine Volkszählung seiner Bevölkerung nach Alter und Geschlecht, die auf der Demografie-Tafel angezeigt wird. Sie bestimmt Geburten, Todesfälle und Arbeitskräfte anstelle der meisten Gesetzes- und Technologieeffekte darauf; schwerer Hunger, Krieg und andere Schocks wirken weiterhin."
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "de": "Experimentell. Jeder Staat führt eine Volkszählung seiner Bevölkerung nach Alter und Geschlecht, die auf der Demografie-Tafel angezeigt wird. Die Volkszählung bestimmt Geburten, Todesfälle und Arbeitskräfte anstelle der meisten Gesetzes- und Technologieeffekte darauf. Schwerer Hunger, Krieg und andere Schocks wirken weiterhin."
  },
  "setting_free_market_construction_disabled": {
   "en": "Free Market Construction Disabled",
@@ -476,8 +476,8 @@
   "de": "Gebündelte Investitionen aktiviert"
  },
  "setting_te_batch_investment_enabled_desc": {
-  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
-  "de": "Beschleunigt die späte Spielphase. Sobald die Investoren eines Landes pro Woche Hunderte von Gebäudestufen einreihen, wächst jedes Gebäude, das sie im Inland wählen, sofort um bis zu ein Zehntel seiner Größe statt um eine Stufe. Im Ausland investieren sie weiterhin Stufe für Stufe, daher fließt weniger ihres Geldes dorthin."
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "de": "Beschleunigt die späte Spielphase. Sobald die Investoren eines Landes pro Woche Hunderte von Gebäudestufen einreihen, wächst jedes Gebäude, das sie im Inland wählen, sofort um bis zu 10% seiner Größe statt um eine Stufe. Im Ausland investieren sie weiterhin Stufe für Stufe, daher fließt weniger ihres Geldes dorthin."
  },
  "setting_te_cultural_friction_disabled": {
   "en": "Cultural Friction Disabled",
@@ -540,8 +540,8 @@
   "de": "Ein Zehntel der Kosten für kleine Volkswirtschaften"
  },
  "setting_te_small_economy_construction_enabled_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a tenth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] ein Zehntel des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] 10% des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
  },
  "setting_te_small_economy_construction_mild": {
   "en": "Half the Cost for Small Economies",
@@ -556,8 +556,8 @@
   "de": "Ein Fünftel der Kosten für kleine Volkswirtschaften"
  },
  "setting_te_small_economy_construction_standard_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a fifth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] ein Fünftel des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "de": "Experimentell. Bau und Bauunterhalt kosten ein Land mit fast keinem [concept_gdp] 20% des Preises, geradlinig steigend bis zum vollen Preis bei einem BIP von 10 Millionen. KI-Länder erhalten dasselbe. In einem laufenden Spiel geändert, erreicht es jedes Land bei seiner nächsten jährlichen Aktualisierung."
  },
  "setting_united_nations_disabled": {
   "en": "United Nations Disabled",

@@ -14360,8 +14360,8 @@
   "de": "Eine [Concept('concept_un_mission_peacekeeping', 'UN-Friedenssicherungsmission')] ist in diesem Staat stationiert. Ihre Stärke richtet sich nach der Durchsetzungskraft der UN, ihrem Budget und ihren Truppenstellern."
  },
  "un_mission_service_cost_desc": {
-  "en": "The cost of the contingents this country has sent to [Concept('concept_un_mission', 'UN missions')] of its own accord: a quarter of a percent of its GDP a year for each mission it pays to serve in.",
-  "de": "Die Kosten für die Kontingente, die dieses Land aus eigenem Antrieb zu [Concept('concept_un_mission', 'UN-Missionen')] entsandt hat: ein Viertelprozent seines BIP pro Jahr für jede Mission, an der es sich beteiligt."
+  "en": "The cost of the [Concept('concept_un_contingent', 'contingents')] this country has sent to [Concept('concept_un_mission', 'UN missions')] of its own accord. Each mission it pays to serve in costs 0.25% of its GDP a year.",
+  "de": "Die Kosten der [Concept('concept_un_contingent', 'Kontingente')], die dieses Land aus eigenem Antrieb zu [Concept('concept_un_mission', 'UN-Missionen')] entsandt hat. Jede Mission, an der es sich beteiligt, kostet 0,25% seines BIP pro Jahr."
  },
  "un_mission_stabilisation_state_modifier_desc": {
   "en": "A [Concept('concept_un_mission_stabilisation', 'UN stabilization mission')] is working in this state to end the collapse. Its strength follows the UN's enforcement, its budget and its contributors.",
@@ -14400,8 +14400,8 @@
   "de": "Unter dem von der IAEO durchgesetzten Atomwaffensperrvertrag darf dieses Land keine Nuklearwaffen besitzen: Jedes Nuklearprogramm und jeder Bestand, den es hat, wird jede Woche gelöscht."
  },
  "un_nuclear_ban_modifier_desc": {
-  "en": "This country is party to the Treaty on the Prohibition of Nuclear Weapons, which earns it [concept_prestige]. If it held warheads when it ratified, it is held to that number, a fifth less every five years and none after 25 years; if it held none, it may build none. The prestige is scaled by UN enforcement; the ceiling is not.",
-  "de": "Dieses Land ist Vertragspartei des Vertrags über das Verbot von Nuklearwaffen, was ihm [concept_prestige] einbringt. Besaß es bei der Ratifizierung Sprengköpfe, ist es an diese Zahl gebunden, alle fünf Jahre um ein Fünftel weniger und nach 25 Jahren keine; besaß es keine, darf es keine bauen. Das Prestige wird mit der UN-Durchsetzung skaliert, die Obergrenze nicht."
+  "en": "This country is party to the Treaty on the Prohibition of Nuclear Weapons, which earns it [concept_prestige]. If the country held warheads when it ratified, it is held to that number. The ceiling falls by 20% of that number every five years and reaches none after 25 years. If the country held none, it may build none. The prestige is scaled by UN enforcement. The ceiling is not.",
+  "de": "Dieses Land ist Vertragspartei des Vertrags über das Verbot von Nuklearwaffen, was ihm [concept_prestige] einbringt. Besaß das Land bei der Ratifizierung Sprengköpfe, ist es an diese Zahl gebunden. Die Obergrenze sinkt alle fünf Jahre um 20% dieser Zahl und erreicht nach 25 Jahren null. Besaß das Land keine, darf es keine bauen. Das Prestige wird mit der UN-Durchsetzung skaliert. Die Obergrenze nicht."
  },
  "un_nuclear_ban_refusal_modifier_desc": {
   "en": "This country refused to table a treaty banning nuclear weapons while others keep theirs.",
