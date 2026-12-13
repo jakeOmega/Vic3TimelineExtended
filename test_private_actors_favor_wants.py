@@ -384,20 +384,27 @@ class BlockTest(unittest.TestCase):
         self.assertIn("GetVariableSystem.Toggle('te_pa_fw_open')", panel)
         self.assertIn("size = { 520 38 }", panel)
         inner = panel[panel.index("te_pa_panel = {"):]
+        # the polish brief of 2026-12-12: What Our Actors Want, gated on the firms, organizations and blocs together
         self.assertIn("visible = \"[And( GetVariableSystem.Exists('te_pa_fw_open'), "
-                      "GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]\"",
+                      "GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_aw_n'), '(CFixedPoint)0' ) )]\"",
                       inner[:300])
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ma_rows')]\"", inner)
+        self.assertIn("ScriptValue('te_pa_ov_row_aw_org'), '(CFixedPoint)0'", inner)
+        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ca_rows')]\"", inner)
+        self.assertIn("ScriptValue('te_pa_ov_row_aw_bloc'), '(CFixedPoint)0'", inner)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", inner)
         self.assertIn("ScriptValue('te_pa_fw_n'), '(CFixedPoint)0'", inner)
-        # the header's count describes, so it is stored once a month rather than walked every frame
-        self.assertIn("Country.MakeScope.Var('te_pa_fw_firms').GetValue", self.loc["te_pa_fw_count"])
+        # the header's count: the firms' stored once a month rather than walked every frame, with the organizations'
+        # and the blocs' read from their rows (te_pa_ov_aw_n)
+        self.assertIn("ScriptValue('te_pa_ov_aw_n')", self.loc["te_pa_fw_count"])
+        self.assertEqual(self.loc["te_pa_fw_header"], "What Our Actors Want")
         self.assertNotIn("te_pa_fw_firms_n", pa_gui(ROOT))
         self.assertIn("set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }",
                       flat(block(FX, "te_pa_fv_monthly")))
         # the whole section hides while no firm wants anything (the owner's brief of 2026-12-12: a section at 0
         # fragments the column), so it has no note that there is none
         header = panel[panel.index("section_header_button = {"):panel.index("te_pa_panel = {")]
-        self.assertIn("visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, "
+        self.assertIn("visible = \"[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_aw_n'), "
                       "'(CFixedPoint)0' )]\"", header)
         self.assertNotIn("te_pa_fw_none", panel)
 

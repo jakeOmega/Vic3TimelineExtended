@@ -669,8 +669,13 @@ class RowsTest(unittest.TestCase):
             end = gui.find("\n\ttype ", m.end())
             if re.search(r"\bte_pa_ma_rows\b", gui[m.end():end if end > 0 else len(gui)]):
                 named.add(m.group(1))
-        # and the grant picker's popup (te_pa_pv_popup), which reads the shown actor's row as the window's body does
-        self.assertEqual({n for n in named if not n.startswith("te_pa_ma_")}, {"te_pa_actor_popup_body", "te_pa_pv_popup"})
+        # and the grant picker's popup (te_pa_pv_popup), which reads the shown actor's row as the window's body does,
+        # and What Our Actors Want (te_pa_wants_panel), which lists the organizations pressing an aim under the firms
+        # (the polish brief of 2026-12-12)
+        self.assertEqual(
+            {n for n in named if not n.startswith("te_pa_ma_")},
+            {"te_pa_actor_popup_body", "te_pa_pv_popup", "te_pa_wants_panel"},
+        )
 
 
 LEDGER_EFFECTS = "common/scripted_effects/te_pa_ledger_effects.txt"

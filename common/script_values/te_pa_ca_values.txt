@@ -143,3 +143,38 @@ te_pa_ov_row_ca_order = {
 	value = 0
 	if = { limit = { has_variable = te_pa_r_rb_share } value = var:te_pa_r_rb_share }
 }
+
+# What Our Actors Want (the owner's polish brief of 2026-12-12). Container scope, a container actor's row: 1 while it is
+# a bloc pressing an aim (te_pa_r_rb_aim above 0), which the panel lists; else 0. Country scope: how many do, and the
+# panel's count and gate: the firms that want something (te_pa_fw_firms, stored monthly), the organizations
+# (te_pa_ov_aw_orgs) and the blocs.
+te_pa_ov_row_aw_bloc = {
+	value = 0
+	if = {
+		limit = {
+			var:te_pa_r_ca_type ?= 2
+			has_variable = te_pa_r_rb_aim
+			var:te_pa_r_rb_aim > 0
+		}
+		value = 1
+	}
+}
+te_pa_ov_aw_blocs = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ca_rows }
+		every_in_list = {
+			variable = te_pa_ca_rows
+			limit = { has_tag = te_pa_row }
+			add = te_pa_ov_row_aw_bloc
+		}
+	}
+}
+te_pa_ov_aw_n = {
+	value = te_pa_ov_aw_orgs
+	add = te_pa_ov_aw_blocs
+	if = {
+		limit = { has_variable = te_pa_fw_firms }
+		add = var:te_pa_fw_firms
+	}
+}

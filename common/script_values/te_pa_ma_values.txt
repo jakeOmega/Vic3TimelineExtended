@@ -224,3 +224,29 @@ te_pa_ma_dues_share_tenth = {
 	value = te_pa_ma_dues_share
 	multiply = 0.1
 }
+
+# What Our Actors Want (the owner's polish brief of 2026-12-12). Container scope, a movement actor's row: 1 while it is
+# an organization pressing an aim other than defending its own (308), which the panel lists; else 0. Country scope:
+# how many do.
+te_pa_ov_row_aw_org = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_pa_r_stage
+			has_variable = te_pa_r_ogoal
+			NOT = { var:te_pa_r_ogoal = 308 }
+		}
+		value = 1
+	}
+}
+te_pa_ov_aw_orgs = {
+	value = 0
+	if = {
+		limit = { has_variable_list = te_pa_ma_rows }
+		every_in_list = {
+			variable = te_pa_ma_rows
+			limit = { has_tag = te_pa_row }
+			add = te_pa_ov_row_aw_org
+		}
+	}
+}
