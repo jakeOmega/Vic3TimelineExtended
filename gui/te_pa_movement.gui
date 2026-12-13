@@ -101,9 +101,10 @@ types te_pa_movement_types
 				}
 			}
 		}
-		### The name on one line (a multiline autoresized box elided after its
-		### first line in game, "Cultural Supremac ..."), and an organization's
-		### chips under it in #lore while it carries one, their hover the rules.
+		### The name over up to two lines (the owner's polish brief of
+		### 2026-12-12, in the bloc row's box, which wraps in game), and an
+		### organization's chips under it in #lore while it carries one, their
+		### hover the rules; with chips, the name keeps one line.
 		flowcontainer = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 			position = { 32 0 }
@@ -113,9 +114,10 @@ types te_pa_movement_types
 
 			textbox = {
 				visible = "[Not( ScriptContainer.HasVariable('te_pa_r_oname') )]"
-				size = { 124 22 }
-				fontsize_min = 12
+				autoresize = yes
+				multiline = yes
 				elide = right
+				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
@@ -127,11 +129,25 @@ types te_pa_movement_types
 			### Country (gui_modding_guide.md gotcha #24), and the row's own
 			### hover, which put the adjective first, drew "The  Labor Assembly"
 			### and failed each time it drew (2026-12-08, in game).
+			### With chips under it, the name keeps one line; without, it wraps
+			### to two.
 			textbox = {
-				visible = "[ScriptContainer.HasVariable('te_pa_r_oname')]"
+				visible = "[And( ScriptContainer.HasVariable('te_pa_r_oname'), GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) )]"
 				size = { 124 22 }
 				fontsize_min = 12
 				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#title"
+				tooltip = "te_pa_org_page_name_tt"
+				text = "te_pa_org_row_name"
+			}
+			textbox = {
+				visible = "[And( ScriptContainer.HasVariable('te_pa_r_oname'), Not( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_osa_chips_value'), '(CFixedPoint)0' ) ) )]"
+				autoresize = yes
+				multiline = yes
+				elide = right
+				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"
@@ -228,7 +244,8 @@ types te_pa_movement_types
 		}
 
 		### What it is doing: an organization's aim this year (its concept's
-		### link, te_pa_org_goal_link, the page's) over its holdings, an icon
+		### link, te_pa_org_goal_row: the page's, with a demand put as
+		### "Demand: <law>" so the law shows in 90) over its holdings, an icon
 		### each while its strength is above 0 (te_pa_org_row_chips), each with
 		### the page's hover.
 		flowcontainer = {
@@ -241,11 +258,11 @@ types te_pa_movement_types
 
 			textbox = {
 				size = { 90 22 }
-				fontsize_min = 13
+				fontsize_min = 11
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
-				text = "[ScriptContainer.GetCustom('te_pa_org_goal_link')]"
+				text = "[ScriptContainer.GetCustom('te_pa_org_goal_row')]"
 			}
 			te_pa_org_row_chips = {}
 		}

@@ -787,9 +787,12 @@ types te_pa_tab_types
 				}
 			}
 		}
-		### The name on one line, shrinking toward 12 before it elides (the
-		### expanded card's way: a multiline autoresized box elided after the
-		### first line in game, "Hudson's Bay ..."), the whole name on its hover.
+		### The name over up to two lines (the owner's polish brief of
+		### 2026-12-12: "allow long Firm and Organization names to wrap to 2
+		### lines (matching Regional Blocs) instead of clipping mid-word"), in
+		### the bloc row's box (te_pa_ca_row), which wraps in game: autoresized,
+		### multiline, at most 124 by 44, centred in its cell, eliding only past
+		### the second line; the whole name on its hover.
 		widget = {
 			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetCompany]"
 			position = { 32 0 }
@@ -797,9 +800,11 @@ types te_pa_tab_types
 			tooltip = "te_pa_aw_switch_tt"
 
 			textbox = {
-				size = { 124 44 }
-				fontsize_min = 12
+				parentanchor = left|vcenter
+				autoresize = yes
+				multiline = yes
 				elide = right
+				maximumsize = { 124 44 }
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				default_format = "#title"

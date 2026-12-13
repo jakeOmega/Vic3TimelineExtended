@@ -6779,3 +6779,12 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Standing), and Compact turns them back.
 1301. **Overview.** The overview's last lines read "Regional Blocs: N (highest Leverage: X)", X matching the highest
       bloc row, and "Criminal networks: N" while a network exists.
+
+### The polish brief, PR 3: names and aims that fit (items 1302 to 1304; 2026-12-12)
+
+1302. **Firm names.** A long firm name ("Paper Corporation of Eastern Thrace") wraps to two lines in the compact row
+      with no word cut, and the row stays 44 tall.
+1303. **Organization names.** An organization with no chips wraps its name to two lines; one with chips (Banned,
+      Recognized, ...) keeps its name on one line over them.
+1304. **Aims.** An organization pressing a law reads "Demand: <Law>" in its row, the law legible (shrunk, not cut, for
+      most laws); "Demand" opens the aim's concept.
