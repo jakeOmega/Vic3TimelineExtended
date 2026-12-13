@@ -6914,7 +6914,7 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       Back's terms (Involvement, Trouble, relations, the treaty within five years).
 1349. **The entry.** Back a firm: within a month "Pledge: A Protected Concession" appears, naming the firm, the state,
       the country to sign the treaty and the months left (about 60), with Announce Delay and Demand the Treaty. Check
-      that both buttons show (spec § 12: no vanilla entry lists two `scripted_button`s, so this row is the evidence).
+      that both buttons show (vanilla's `je_law_imposition` lists two, `00_impose_law.txt`; this row checks ours).
       The title's kind renders for each kind (law, investment rights, protection), and `error.log` holds no burst of
       `te_pa_pje_kind_name` lines (a custom-loc title like the Banking Cycle's; fallback: a fixed title).
 1350. **Kept by a treaty.** Propose the Corporate Concessions article naming the firm to the grantor in the treaty
@@ -6953,3 +6953,17 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       can sign or would press; an AI home with an AI host signs the article from script (line 135 follows a month later).
 1362. **Old save.** Load a save made before this build with a redress running: it is dropped without error, and
       `error.log` names none of its old variables.
+
+### The protection pledge's follow-ups (items 1363 to 1366; 2026-12-13)
+
+1363. **A subject expels.** Back a concession in a puppet's state, then have the puppet expel it: `te_pa.143` reads
+      "<puppet> has expelled …" and names the overlord as the country our claim lies with; the entry, Press and Demand
+      the Treaty all deal with the overlord, and the play's war goal is the overlord's Corporate Concessions article at
+      half infamy. The same for a nationalization by the puppet.
+1364. **Kept after a drive-out.** Let a rival firm drive a pledged concession out, then get the Corporate Concessions
+      article from the state's owner: line 135 is in our ledger and the owner's, not the rival's home's.
+1365. **The taker annexed.** Move against the taker (phase 3) and annex it in that war: the pledge ends Honored (136
+      in our ledger only), not lapsed. A taker annexed by a third country before we move still lapses (137).
+1366. **Favored without Corporate Charters.** With a firm Favored and Corporate Charters not yet researched, let a
+      protection petition in a country run to its default: the default's tooltip says we favor the firm but stand
+      aside, and the firm stands aside.
