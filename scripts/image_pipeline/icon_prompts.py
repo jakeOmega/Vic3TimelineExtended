@@ -2739,6 +2739,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_polyisoprene_rubber": {"subject": "a thick coil of rubber hose beside a squat chemical flask", "seed": 3},
         "pm_styrene_butadiene_rubber": {"subject": "a stack of three thick rubber tires beside a tall chemical flask", "seed": 1},
         "pm_ammonium_nitrate_explosives": {"subject": "a tied sack of fertilizer granules beside a big spiky starburst explosion shape", "seed": 1},
+        "pm_plastic_explosives": {"subject": "a block of pale putty-like plastic explosive wrapped in olive film, with a detonator stuck in its top", "seed": None},
+        "pm_emulsion_explosives": {"subject": "a thick hose pumping glossy pink emulsion explosive into a drilled hole in a grey rock face", "seed": None},
         "pm_catalytic_cracking": {"subject": "a tall refinery cracking tower joined by thick pipes to a round reactor sphere on legs", "seed": 2},
         "pm_centralized_traffic_control": {"subject": "a railway signal post with three big round lamps beside a short stretch of track", "seed": 1},
         "pm_electrified_rotary_drilling_rigs": {"subject": "a tall lattice oil derrick with a boxy electric motor and a thick cable at its foot", "seed": 2},
