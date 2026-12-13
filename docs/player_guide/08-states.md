@@ -669,7 +669,9 @@ If the country is annexed, the merge goes idle with its progress kept, and any
 country that qualifies can start it again from where it stood. In a complete
 merge, if the country converting a culture is annexed, the merge lets go of that
 culture, keeping the pops converted so far. Another merge can then take it, or
-any country that qualifies can bring it in again.
+any country that qualifies can bring it in again. The merge also lets go of a
+culture once the country converting it has converted none of it for 20 years in
+a row, for example after losing its homeland.
 
 ### Merges and base-game content
 

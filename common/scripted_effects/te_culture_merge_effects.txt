@@ -512,15 +512,21 @@ te_cm_unjoin_part = {
 			limit = { has_global_variable = te_cm_home_r_$CULTURE$ }
 			remove_global_variable = te_cm_home_r_$CULTURE$
 		}
+		if = {
+			limit = { has_global_variable = te_cm_idle_$CULTURE$ }
+			remove_global_variable = te_cm_idle_$CULTURE$
+		}
 	}
 }
 
 # Any scope. Run by te_cmg_release_lost_starters for each joinable part of a complete merge, after the starter's
-# re-point: $MERGE$, $CULTURE$ and $INDEX$ as te_cm_join_part takes them. A part that joined and has not switched:
+# re-point: $MERGE$, $CULTURE$ and $INDEX$ as te_cm_join_part takes them, and $PART$ = <merge>_<culture> (read by
+# te_cm_part_converts). A part that joined and has not switched:
 # - brought in after completion (te_cm_by_<c>) by a country that is gone: a living country that holds
 #   te_cm_brought_<m>_<c> (a revolution's winner, which continues the nation) takes it over; with none, it is let go;
 # - joined while the merge ran (no te_cm_by_<c>): let go once the starter is gone with no country to take it over, as
-#   before 2026-12-12 (R38).
+#   before 2026-12-12 (R38);
+# - either, with its driver alive: let go once the driver has converted none of it for te_cm_idle_years years in a row.
 # A part let go keeps the pops it converted and is free for any country that carries the merge on, or any other merge.
 te_cm_release_part = {
 	if = {
@@ -552,6 +558,35 @@ te_cm_release_part = {
 		else_if = {
 			limit = { te_cmg_$MERGE$_starter_gone = yes }
 			te_cm_unjoin_part = { MERGE = $MERGE$ CULTURE = $CULTURE$ INDEX = $INDEX$ }
+		}
+	}
+	# A part whose living driver has converted none of it for te_cm_idle_years years in a row (it lost the homeland, or
+	# a gate stays shut) is let go the same way, so another country that carries the merge on can bring it in (owner,
+	# 2026-12-12). te_cm_idle_<c> counts the years; a year in which the driver passes its gates clears it. Run before
+	# the census, so it reads the gates as last year's census left them. The driver cannot take the part straight back:
+	# joining asks for the same gates (te_cmg_<m>_<c>_can_join).
+	if = {
+		limit = {
+			global_var:te_cm_joined_$MERGE$_$CULTURE$ ?= 1
+			NOT = { has_global_variable = te_cm_switched_$CULTURE$ }
+		}
+		if = {
+			limit = { te_cm_part_converts = { MERGE = $MERGE$ CULTURE = $CULTURE$ PART = $PART$ } }
+			if = {
+				limit = { has_global_variable = te_cm_idle_$CULTURE$ }
+				remove_global_variable = te_cm_idle_$CULTURE$
+			}
+		}
+		else_if = {
+			limit = { has_global_variable = te_cm_idle_$CULTURE$ }
+			change_global_variable = { name = te_cm_idle_$CULTURE$ add = 1 }
+			if = {
+				limit = { global_var:te_cm_idle_$CULTURE$ >= te_cm_idle_years }
+				te_cm_unjoin_part = { MERGE = $MERGE$ CULTURE = $CULTURE$ INDEX = $INDEX$ }
+			}
+		}
+		else = {
+			set_global_variable = { name = te_cm_idle_$CULTURE$ value = 1 }
 		}
 	}
 }
