@@ -275,7 +275,7 @@ class StructureTest(unittest.TestCase):
 
     def test_the_rows_read_the_rows_list(self):
         roster = _type_body(self.gui, "te_pa_roster_panel")
-        self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_rows')]\"", roster)
+        self.assertIn("datamodel = \"[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]\"", roster)
         self.assertRegex(roster, r"te_pa_firm_row = \{\s*datacontext = \"\[Scope\.GetScriptContainer\]\"")
         row = _type_body(self.gui, "te_pa_firm_row")
         # the company through the row's copy, never Company.MakeScope (unproven)
@@ -483,6 +483,8 @@ class StructureTest(unittest.TestCase):
                                                                   # country list); S4: the Movements section's Show
                                                                   # All (a client-side flag)
                                                                   "te_pa_ma_rows", "te_pa_ma_all_open",
+                                                                  # the firms' Show All (2026-12-13, a client-side flag)
+                                                                  "te_pa_all_open",
                                                                   # Phase 1's container host: the container actors'
                                                                   # rows (a country list), their section's Show All
                                                                   # and their page's four currencies' drop-downs

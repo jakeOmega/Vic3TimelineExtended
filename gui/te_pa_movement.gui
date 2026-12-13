@@ -790,7 +790,7 @@ types te_pa_movement_types
 					parentanchor = center
 					onclick = "[GetVariableSystem.Toggle('te_pa_ma_all_open')]"
 					blockoverride "box_button_text" {
-						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_pa_ma_all_open') ), 'te_pa_aw_show_all', 'te_pa_aw_show_fewer' )]"
+						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_pa_ma_all_open') ), 'te_pa_ma_roster_show_all', 'te_pa_aw_show_fewer' )]"
 					}
 				}
 			}

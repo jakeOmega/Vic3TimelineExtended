@@ -1744,7 +1744,10 @@ types te_pa_tab_types
 	### fixedgridbox of fixed rows (210 and 6 between), as vanilla's long
 	### lists are, so the rows scrolled out of view are skipped, and worked
 	### out ten times a second at most (the Building Registry's
-	### max_update_rate).
+	### max_update_rate). Each view shows the five largest firms (the list is
+	### sorted monthly, te_pa_ov_rows_sort) and the rest under Show All (N)
+	### on the client-side flag te_pa_all_open, as the organizations do (the
+	### owner, 2026-12-13: every actor section capped at five).
 	type te_pa_roster_panel = flowcontainer {
 		direction = vertical
 		parentanchor = hcenter
@@ -1761,13 +1764,33 @@ types te_pa_tab_types
 				visible = "[And( Not( GetVariableSystem.HasValue( 'te_pa_roster_view', 'expanded' ) ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 6
-				margin_top = 4
-				datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
 
-				item = {
-					te_pa_firm_row = {
-						datacontext = "[Scope.GetScriptContainer]"
+				flowcontainer = {
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 4
+					datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_firm_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+				# the rest, while Show All is open and there are more than five (a skip past the list's end logs every frame)
+				flowcontainer = {
+					visible = "[And( GetVariableSystem.Exists('te_pa_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)6' ) )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 6
+					margin_top = 6
+					datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_firm_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
 					}
 				}
 			}
@@ -1781,12 +1804,37 @@ types te_pa_tab_types
 					addcolumn = 480
 					addrow = 216
 					max_update_rate = 10
-					datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+					datamodel = "[DataModelFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
 
 					item = {
 						te_pa_firm_row_expanded = {
 							datacontext = "[Scope.GetScriptContainer]"
 						}
+					}
+				}
+				fixedgridbox = {
+					visible = "[And( GetVariableSystem.Exists('te_pa_all_open'), GreaterThanOrEqualTo_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)6' ) )]"
+					addcolumn = 480
+					addrow = 216
+					max_update_rate = 10
+					datamodel = "[DataModelSkipFirst( Country.MakeScope.GetList('te_pa_rows'), '(int32)5' )]"
+
+					item = {
+						te_pa_firm_row_expanded = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+			}
+			widget = {
+				visible = "[And( GreaterThan_int32( GetDataModelSize( Country.MakeScope.GetList('te_pa_rows') ), '(int32)5' ), Not( GetVariableSystem.Exists('te_pa_roster_closed') ) )]"
+				size = { 480 32 }
+
+				te_pa_box_button = {
+					parentanchor = center
+					onclick = "[GetVariableSystem.Toggle('te_pa_all_open')]"
+					blockoverride "box_button_text" {
+						text = "[SelectLocalization( Not( GetVariableSystem.Exists('te_pa_all_open') ), 'te_pa_roster_show_all', 'te_pa_aw_show_fewer' )]"
 					}
 				}
 			}
