@@ -260,8 +260,8 @@
   "ru": "Полное"
  },
  "setting_demographics_full_desc": {
-  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them; severe starvation, war and other shocks still apply.",
-  "ru": "Экспериментально. Каждая область ведёт перепись населения по возрасту и полу, которая отображается на панели «Демография». Перепись определяет рождаемость, смертность и рабочую силу вместо большинства эффектов законов и технологий на них; сильный голод, война и другие потрясения по-прежнему действуют."
+  "en": "Experimental. Every state keeps a census of its people by age and sex, shown on the Demographics panel. The census sets births, deaths and workforce in place of most law and technology effects on them. Severe starvation, war and other shocks still apply.",
+  "ru": "Экспериментально. Каждая область ведёт перепись населения по возрасту и полу, которая отображается на панели «Демография». Перепись определяет рождаемость, смертность и рабочую силу вместо большинства эффектов законов и технологий на них. Сильный голод, война и другие потрясения по-прежнему действуют."
  },
  "setting_free_market_construction_disabled": {
   "en": "Free Market Construction Disabled",
@@ -476,8 +476,8 @@
   "ru": "Пакетные инвестиции включены"
  },
  "setting_te_batch_investment_enabled_desc": {
-  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
-  "ru": "Ускоряет позднюю игру. Когда инвесторы страны ставят в очередь сотни уровней зданий в неделю, каждое выбранное ими дома здание растёт сразу до десятой доли своего размера, а не на один уровень. За рубежом они по-прежнему инвестируют по одному уровню, поэтому туда уходит меньше их денег."
+  "en": "Speeds up the late game. Once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to 10% of its size at once, not by one level. They still invest abroad a level at a time, so less of their money goes there.",
+  "ru": "Ускоряет позднюю игру. Когда инвесторы страны ставят в очередь сотни уровней зданий в неделю, каждое выбранное ими дома здание растёт сразу до 10% своего размера, а не на один уровень. За рубежом они по-прежнему инвестируют по одному уровню, поэтому туда уходит меньше их денег."
  },
  "setting_te_cultural_friction_disabled": {
   "en": "Cultural Friction Disabled",
@@ -540,8 +540,8 @@
   "ru": "Десятая часть стоимости для малых экономик"
  },
  "setting_te_small_economy_construction_enabled_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a tenth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [Concept('concept_gdp','ВВП')] в десятую часть цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 10% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [concept_gdp|l] в 10% цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
  },
  "setting_te_small_economy_construction_mild": {
   "en": "Half the Cost for Small Economies",
@@ -556,8 +556,8 @@
   "ru": "Пятая часть стоимости для малых экономик"
  },
  "setting_te_small_economy_construction_standard_desc": {
-  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] a fifth of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
-  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [Concept('concept_gdp','ВВП')] в пятую часть цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
+  "en": "Experimental. Construction and construction maintenance cost a country with almost no [concept_gdp] 20% of the price, rising in a straight line to the full price at a GDP of 10 million. AI countries get the same. Changed in a running game, it reaches each country at its next yearly update.",
+  "ru": "Экспериментально. Строительство и его содержание обходятся стране почти без [concept_gdp|l] в 20% цены, с линейным ростом до полной цены при ВВП в 10 млн. ИИ получает то же самое. При изменении в идущей игре действует на каждую страну с её следующим годовым обновлением."
  },
  "setting_united_nations_disabled": {
   "en": "United Nations Disabled",

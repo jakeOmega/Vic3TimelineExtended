@@ -636,8 +636,8 @@
   "es": "Planta de un solo reactor"
  },
  "ship_mod_nuclear_supercarrier_propulsion_light_desc": {
-  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise; modest sprint.",
-  "es": "Un único reactor naval A4W mueve los cuatro ejes mediante engranajes reductores. Crucero adecuado; velocidad punta modesta."
+  "en": "A single A4W naval reactor drives all four shafts via reduction gearing. Adequate cruise, modest sprint.",
+  "es": "Un único reactor naval A4W mueve los cuatro ejes mediante engranajes reductores. Crucero adecuado, velocidad punta modesta."
  },
  "ship_mod_nuclear_supercarrier_propulsion_medium": {
   "en": "Twin-Reactor Plant",

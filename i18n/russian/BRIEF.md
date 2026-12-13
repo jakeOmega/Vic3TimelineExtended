@@ -205,6 +205,11 @@ The first run settled these mod words too, which are too short or too common for
 | Proscription / Golden Share / Monopoly Charter / National Champion | запрет / золотая акция / монопольная хартия / национальный чемпион |
 | State Payments (a firm's relief) | Государственные выплаты, on the label and in prose |
 | a firm's seat and its headquarters | штаб-квартира for both in prose; only the Map Room legend, which lists them side by side, says «Основная база» for the seat |
+| Fiscal Compact / Turf War / newcomers / an outlier region | Фискальный пакт, never *соглашение* or *договор* / территориальная война, never *борьба за территорию* / приезжие, never *пришельцы* / нетипичный регион |
+| Delegated Administration (an organization's privilege) / the Devolved Administration law | Делегированное администрирование / Делегированное управление |
+| Reform league / Reapportionment | Лига реформ, never *Реформистская лига* / перераспределение мандатов, never *мест* |
+| a law named in prose | the law's own name from the memory: a `$law_*$` reference where the English has one, else Делегированное управление (once Devolution in the English prose), Традиционный вассалитет (once Feudal Contracts), «Уголовное правосудие, ориентированное на реабилитацию» |
+| a regional bloc's name | body first, then genitive plurals: *Коалиция* + *северных* + *штатов*; a culture or faith after a colon, *Лига: Немецкая* |
 
 Level and band names read as their labels do, quoted or agreeing with *уровень*: UN authority — Угасающий / Оспариваемый / Устоявшийся / Сильный / Надгосударственный; tradecraft — Необстрелянный / Новичок / Состоявшийся / Опытный / Ветеран; nuclear readiness — пониженная / обычная / усиленная; colonial stability — Упрочена / Стабильна / Напряжена / Рушится / Разваливается; UN standing — Образцовый / Уважаемый / Нейтральный / Плохой / Опозоренный; the UN authority pillars — Участие / Приверженность / Финансирование / Политика / Доверие / Результативность; seabed regimes — Открытый / Регулируемый / Схватка.
 
