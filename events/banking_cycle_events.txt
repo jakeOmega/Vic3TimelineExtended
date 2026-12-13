@@ -4751,6 +4751,7 @@ banking_cycle_events.55 = {
 		ordered_country = {
 			limit = { banking_is_fraternal_aid_donor = yes }
 			order_by = gdp
+			max = 1
 			save_scope_as = fraternal_ally
 		}
 	}

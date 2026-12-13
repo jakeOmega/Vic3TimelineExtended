@@ -382,6 +382,7 @@ te_rb_repin = {
 						is_incorporated = yes
 					}
 					order_by = var:te_rb_w
+					max = 1
 					save_scope_as = te_rb_top
 				}
 			}
@@ -848,6 +849,7 @@ te_rb_anchor_check = {
 			is_incorporated = yes
 		}
 		order_by = var:te_rb_w
+		max = 1
 		save_scope_as = te_rb_top
 	}
 	var:te_rb_b$N$ = {
@@ -940,6 +942,7 @@ te_rb_seed_one = {
 		ordered_scope_state = {
 			limit = { te_rb_seed_ok = yes }
 			order_by = te_rb_seed_score
+			max = 1
 			save_scope_as = te_rb_seed
 		}
 		if = {
@@ -1001,6 +1004,7 @@ te_rb_displace_check = {
 		ordered_scope_state = {
 			limit = { te_rb_seed_ok = yes }
 			order_by = te_rb_seed_score
+			max = 1
 			save_scope_as = te_rb_chal
 		}
 	}
