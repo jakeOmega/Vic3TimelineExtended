@@ -656,8 +656,9 @@ WALKS = {
     "te_pa_pol_refresh": {"every_company": ["S5"]},
     "te_pa_politics_ai_quarter": {"any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_politics_monthly": {"every_company": ["S5", "S5"]},
-    # the law pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it
-    "te_pa_pje_month": {"every_company": ["S5"]},
+    # the pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it (S5); a firm's
+    # pledges abroad, investment rights and protection, take theirs (own: the rights and protection modules')
+    "te_pa_pje_month": {"every_company": ["S5", "own", "own"]},
     # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
     "te_pa_politics_quarter": {"every_company": ["S5"]},
     "te_pa_politics_resume": {"every_company": ["S5"]},

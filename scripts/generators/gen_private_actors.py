@@ -6548,7 +6548,35 @@ def render_custom_loc(plan: Plan) -> str:
     parts.append(render_org_custom_loc(plan))
     parts.append(render_org_demand(plan)[2])
     parts.append(render_pv_custom_loc(plan))
+    parts.append(render_pje_custom_loc())
     return "\n".join(parts)
+
+
+# The pledges' journal entries (te_pa_pledge_je_effects.txt; the 2026-12-13 pledges design § 9): a slot's kind names its
+# entry's title and gives its reason (te_pa_pje_kind_<N>: 1 and 2 a law, 3 investment rights, 4 a protected
+# concession), and a protection pledge's avenge clock says what started it (te_pa_pje_cause_<N>, the pledge's
+# te_pa_gp_cause), one container a slot, read as ROOT.GetCountry (the entry's country), as the entries' status lines
+# read the law's name. The keys they name are shared (te_journal_entries_l_english.yml).
+PJE_KIND_KEYS = ((1, "law"), (2, "law"), (3, "rights"), (4, "protect"))
+PJE_CAUSES = ((1, "expelled"), (2, "driven"), (3, "nationalized"), (4, "deadline"))
+PJE_TABLES = (("te_pa_pje_kind_name_", "te_pa_pje_kind_", PJE_KIND_KEYS, "the kind of pledge, for the title"),
+              ("te_pa_pje_reason_", "te_pa_pje_kind_", PJE_KIND_KEYS, "the kind of pledge, for the reason"),
+              ("te_pa_pje_cause_", "te_pa_pje_cause_", PJE_CAUSES, "what started a protection pledge's avenge clock"))
+
+
+def render_pje_custom_loc() -> str:
+    out = []
+    for n in range(1, cfg.PLEDGE_JE_SLOTS + 1):
+        for prefix, var_prefix, rows, what in PJE_TABLES:
+            var = f"{var_prefix}{n}"
+            lines = [f"# The pledge journal entry in slot {n}: {what} (var:{var}).", f"{prefix}{n} = {{",
+                     "\ttype = country", "\trandom_valid = no"]
+            for value, key in rows:
+                lines += ["\ttext = {", f"\t\ttrigger = {{ var:{var} ?= {value} }}",
+                          f"\t\tlocalization_key = {prefix}{key}", "\t}"]
+            lines += ["\ttext = {", "\t\tlocalization_key = te_pa_empty", "\t}", "}"]
+            out.append(_block(lines))
+    return "\n".join(out)
 
 
 def draw_groups_key(groups) -> str:

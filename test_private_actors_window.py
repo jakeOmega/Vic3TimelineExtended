@@ -918,7 +918,12 @@ class PetitionBoxTest(unittest.TestCase):
                 self.assertIn("scope = country", block)
                 self.assertIn("is_shown = { te_pa_on = yes }", block)
                 self.assertIn("ai_is_valid = { always = no }", block)
-                self.assertIn("is_valid = { te_pa_move_answerable = yes }", block)
+                if shape == "grant":
+                    # Grant also needs what the request asks to be grantable (te_pa_move_can_grant: protection's
+                    # Corporate Charters, the 2026-12-13 pledges design § 3)
+                    self.assertRegex(block, r"is_valid = \{\s*te_pa_move_answerable = yes\s*te_pa_move_can_grant = yes\s*\}")
+                else:
+                    self.assertIn("is_valid = { te_pa_move_answerable = yes }", block)
                 self.assertIn(f"te_pa_move_answer_now = {{ SHAPE = {shape} }}", block)
                 tip = self.loc[f"te_pa_move_{shape}_btn_tt"]
                 self.assertIn("ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).End )", tip)

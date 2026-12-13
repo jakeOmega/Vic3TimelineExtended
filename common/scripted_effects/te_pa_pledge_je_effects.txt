@@ -2,37 +2,49 @@
 # mechanism as vanilla law enactment promises (a journal entry)"; private_actors.md § Politics at Home, "The pledge's
 # journal entry"). Vanilla tracks each promise of a law with an entry of its own (je_government_petition, and the
 # negotiation's je_government_petition_negotiation_version and _b), and offers one extension of three years
-# (negotiation_extension_button) at the cost of part of the reward. Here each law pledge the government made, a
-# firm's (te_pa_pl_kind 1, te_pa_politics_effects.txt) or an organization's (te_pa_org_pl_law,
-# te_pa_org_pt_effects.txt), takes one of PLEDGE_JE_SLOTS entries, je_te_pa_pledge_<N>
-# (common/journal_entries/je_te_pa_pledges.txt), for a player's country.
+# (negotiation_extension_button) at the cost of part of the reward. Here each pledge the government made takes one of
+# PLEDGE_JE_SLOTS entries, je_te_pa_pledge_<N> (common/journal_entries/je_te_pa_pledges.txt), for a player's country:
+# a firm's law pledge (te_pa_pl_kind 1, te_pa_politics_effects.txt), an organization's (te_pa_org_pl_law,
+# te_pa_org_pt_effects.txt), and, since the 2026-12-13 pledges design § 9, a firm's pledge of investment rights
+# (te_pa_rp_state, te_pa_rights_effects.txt) and of protection for a concession abroad (te_pa_gp_until,
+# te_pa_protect_effects.txt), whose entry also offers Demand the Treaty (te_pa_pje_demand).
 #
-# The entries are a view: the pledge's own month (te_pa_pledge_law_monthly, te_pa_org_pl_month) keeps it or breaks it,
-# as before, and marks the end on the slot (te_pa_pje_end), which the entry's success or failure outcome reads. An entry
-# whose pledge went any other way (a lapse, a disbanded firm, the rule off) ends through its hidden invalid outcome.
-# Nothing here writes the pledge, except the extension.
+# The entries are a view: the pledge's own month (te_pa_pledge_law_monthly, te_pa_org_pl_month,
+# te_pa_rights_pledge_monthly, te_pa_gp_monthly) keeps it, honors it or breaks it, as before, and marks the end on the
+# slot (te_pa_pje_end), which the entry's kept, honored or broken outcome reads. An entry whose pledge went any other
+# way (a lapse, a disbanded firm, the rule off) ends through its hidden invalid outcome. Nothing here writes the
+# pledge, except the extension and Demand the Treaty (which presses the play the pledge's own month would).
 #
 # On the country, slot N (te_pa_pje_clear drops them all):
 #   te_pa_pje_<N>        the firm (a company) or the organization (a political movement) the slot tracks
-#   te_pa_pje_kind_<N>   1 a firm, 2 an organization
+#   te_pa_pje_kind_<N>   1 a firm's law, 2 an organization's law, 3 a firm's investment rights, 4 a firm's protection
 #   te_pa_pje_flaw_<N>   the firm's pledged law, its number in the law table (te_pa_pje_law_<N>'s name)
 #   te_pa_pje_olaw_<N>   the organization's, its number in ORG_DEMAND_LAWS (te_pa_pje_olaw_<N>'s name)
 #   te_pa_pje_left_<N>   months to the deadline, at the month's refresh
 #   te_pa_pje_begun_<N>  1 while the law is being enacted (a firm's begun pledge; an organization's law)
 #   te_pa_pje_ext_<N>    1 once extended
-#   te_pa_pje_end_<N>    1 kept, 2 broken, written by the pledge's month for the entry's outcome
+#   te_pa_pje_st_<N>     kinds 3 and 4: the state
+#   te_pa_pje_ctry_<N>   kinds 3 and 4: the country the pledge deals with (rights: the state's grantor; protection: the
+#                        grantor in the treaty clock, the taker in the avenge clock and while waiting)
+#   te_pa_pje_phase_<N>  kind 4: 1 the treaty clock, 2 the avenge clock, 3 waiting on a war or a play
+#   te_pa_pje_cause_<N>  kind 4: what started the avenge clock (te_pa_gp_cause)
+#   te_pa_pje_end_<N>    1 kept, 2 broken, 3 honored, written by the pledge's month for the entry's outcome
 #   te_pa_pje_cool_<N>   a few weeks after an entry of the slot concluded (timed), so no add meets its record
-# On the firm, te_pa_pl_ext, and on the organization, te_pa_org_pl_ext: the pledge was extended (once a pledge; the
-# Favor its keeping pays is halved, te_pa_pl_ext_fv_mult).
+# On the firm, te_pa_pl_ext, te_pa_rp_ext or te_pa_gp_ext, and on the organization, te_pa_org_pl_ext: the pledge was
+# extended (once a pledge; what its keeping pays is halved, te_pa_pl_ext_fv_mult).
 
-# Country scope, te_pa_monthly after te_pa_politics_monthly (scope:te_pa_home this): each slot's copy refreshed, then
-# a law pledge no slot tracks takes the first free slot. A player's country only: an AI government answers no entry.
+# Country scope, te_pa_monthly after the pledges' own months (te_pa_politics_monthly, te_pa_rights_monthly,
+# te_pa_pr_monthly; scope:te_pa_home this): each slot's copy refreshed, then a pledge no slot tracks takes the first
+# free slot. A player's country only: an AI government answers no entry.
 te_pa_pje_month = {
 	if = {
 		limit = { is_ai = no }
 		te_pa_pje_refresh = { N = 1 }
 		te_pa_pje_refresh = { N = 2 }
 		te_pa_pje_refresh = { N = 3 }
+		te_pa_pje_refresh = { N = 4 }
+		te_pa_pje_refresh = { N = 5 }
+		te_pa_pje_refresh = { N = 6 }
 		every_company = {
 			limit = { var:te_pa_pl_kind ?= 1 }
 			te_pa_pje_take = { KIND = 1 }
@@ -41,10 +53,24 @@ te_pa_pje_month = {
 			limit = { has_variable = te_pa_org_pl_law }
 			te_pa_pje_take = { KIND = 2 }
 		}
+		every_company = {
+			limit = {
+				has_variable = te_pa_rp_state
+				owner = root
+			}
+			te_pa_pje_take = { KIND = 3 }
+		}
+		every_company = {
+			limit = {
+				has_variable = te_pa_gp_until
+				owner = root
+			}
+			te_pa_pje_take = { KIND = 4 }
+		}
 	}
 }
 
-# A firm's (KIND 1) or an organization's (KIND 2) scope holding a law pledge, scope:te_pa_home its country.
+# A firm's (KIND 1, 3, 4) or an organization's (KIND 2) scope holding a pledge, scope:te_pa_home its country.
 te_pa_pje_take = {
 	save_scope_as = te_pa_pje_who
 	scope:te_pa_home = {
@@ -61,6 +87,18 @@ te_pa_pje_take = {
 			else_if = {
 				limit = { te_pa_pje_free = { N = 3 } }
 				te_pa_pje_open = { N = 3 KIND = $KIND$ }
+			}
+			else_if = {
+				limit = { te_pa_pje_free = { N = 4 } }
+				te_pa_pje_open = { N = 4 KIND = $KIND$ }
+			}
+			else_if = {
+				limit = { te_pa_pje_free = { N = 5 } }
+				te_pa_pje_open = { N = 5 KIND = $KIND$ }
+			}
+			else_if = {
+				limit = { te_pa_pje_free = { N = 6 } }
+				te_pa_pje_open = { N = 6 KIND = $KIND$ }
 			}
 		}
 	}
@@ -107,12 +145,81 @@ te_pa_pje_refresh = {
 				te_pa_pje_copy = { N = $N$ }
 			}
 		}
+		# Investment rights: the state and its grantor (the firm's page's copy, te_pa_rp_page_write, or else the host).
+		else_if = {
+			limit = {
+				scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 3 }
+				has_variable = te_pa_rp_state
+			}
+			clear_saved_scope = te_pa_pje_st_now
+			clear_saved_scope = te_pa_pje_ctry_now
+			var:te_pa_rp_state ?= { save_scope_as = te_pa_pje_st_now }
+			if = {
+				limit = { has_variable = te_pa_rp_grantor }
+				var:te_pa_rp_grantor = { save_scope_as = te_pa_pje_ctry_now }
+			}
+			else = {
+				var:te_pa_rp_host ?= { save_scope_as = te_pa_pje_ctry_now }
+			}
+			save_scope_value_as = { name = te_pa_pje_left_now value = te_pa_rp_left_value }
+			save_scope_value_as = { name = te_pa_pje_begun_now value = 0 }
+			save_scope_value_as = { name = te_pa_pje_ext_now value = te_pa_pje_rp_ext_value }
+			save_scope_value_as = { name = te_pa_pje_phase_now value = 1 }
+			save_scope_value_as = { name = te_pa_pje_cause_now value = 0 }
+			scope:te_pa_home = { te_pa_pje_copy = { N = $N$ } }
+		}
+		# Protection: the state, the grantor in the treaty clock and the taker after, the clock and its cause.
+		else_if = {
+			limit = {
+				scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 4 }
+				has_variable = te_pa_gp_until
+			}
+			clear_saved_scope = te_pa_pje_st_now
+			clear_saved_scope = te_pa_pje_ctry_now
+			var:te_pa_gp_state ?= { save_scope_as = te_pa_pje_st_now }
+			if = {
+				limit = { var:te_pa_gp_phase ?= 1 }
+				var:te_pa_gp_grantor ?= { save_scope_as = te_pa_pje_ctry_now }
+			}
+			else = {
+				var:te_pa_gp_taker ?= { save_scope_as = te_pa_pje_ctry_now }
+			}
+			save_scope_value_as = { name = te_pa_pje_left_now value = te_pa_gp_left_value }
+			save_scope_value_as = { name = te_pa_pje_begun_now value = 0 }
+			save_scope_value_as = { name = te_pa_pje_ext_now value = te_pa_pje_gp_ext_value }
+			save_scope_value_as = { name = te_pa_pje_phase_now value = var:te_pa_gp_phase }
+			save_scope_value_as = { name = te_pa_pje_cause_now value = te_pa_pje_gp_cause_value }
+			scope:te_pa_home = { te_pa_pje_copy = { N = $N$ } }
+		}
 	}
 }
 te_pa_pje_copy = {
 	set_variable = { name = te_pa_pje_left_$N$ value = scope:te_pa_pje_left_now }
 	set_variable = { name = te_pa_pje_begun_$N$ value = scope:te_pa_pje_begun_now }
 	set_variable = { name = te_pa_pje_ext_$N$ value = scope:te_pa_pje_ext_now }
+	if = {
+		limit = { var:te_pa_pje_kind_$N$ ?= 3 }
+		te_pa_pje_copy_abroad = { N = $N$ }
+	}
+	else_if = {
+		limit = { var:te_pa_pje_kind_$N$ ?= 4 }
+		te_pa_pje_copy_abroad = { N = $N$ }
+	}
+}
+# Country scope: a pledge abroad's copy (kinds 3 and 4), from te_pa_pje_refresh's scopes.
+te_pa_pje_copy_abroad = {
+	te_pa_drop = { VAR = te_pa_pje_st_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_ctry_$N$ }
+	if = {
+		limit = { exists = scope:te_pa_pje_st_now }
+		set_variable = { name = te_pa_pje_st_$N$ value = scope:te_pa_pje_st_now }
+	}
+	if = {
+		limit = { exists = scope:te_pa_pje_ctry_now }
+		set_variable = { name = te_pa_pje_ctry_$N$ value = scope:te_pa_pje_ctry_now }
+	}
+	set_variable = { name = te_pa_pje_phase_$N$ value = scope:te_pa_pje_phase_now }
+	set_variable = { name = te_pa_pje_cause_$N$ value = scope:te_pa_pje_cause_now }
 }
 
 # Country scope: slot N's variables go (a new pledge's start, and the entry's every outcome).
@@ -124,6 +231,10 @@ te_pa_pje_clear = {
 	te_pa_drop = { VAR = te_pa_pje_left_$N$ }
 	te_pa_drop = { VAR = te_pa_pje_begun_$N$ }
 	te_pa_drop = { VAR = te_pa_pje_ext_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_st_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_ctry_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_phase_$N$ }
+	te_pa_drop = { VAR = te_pa_pje_cause_$N$ }
 	te_pa_drop = { VAR = te_pa_pje_end_$N$ }
 }
 
@@ -135,8 +246,9 @@ te_pa_pje_close = {
 	}
 }
 
-# A firm's (KIND 1) or an organization's (KIND 2) scope, scope:te_pa_home its country, from the pledge's own month as
-# it is kept (HOW 1) or broken (HOW 2): the slot tracking it is marked, for its entry's outcome.
+# A firm's (KIND 1, 3, 4) or an organization's (KIND 2) scope, scope:te_pa_home its country, from the pledge's own month
+# as it is kept (HOW 1), broken (HOW 2) or honored (HOW 3, protection's avenge clock): the slot tracking it is marked,
+# for its entry's outcome.
 te_pa_pje_end = {
 	save_scope_as = te_pa_pje_who
 	scope:te_pa_home = {
@@ -152,12 +264,26 @@ te_pa_pje_end = {
 			limit = { te_pa_pje_holds = { N = 3 KIND = $KIND$ } }
 			set_variable = { name = te_pa_pje_end_3 value = $HOW$ }
 		}
+		else_if = {
+			limit = { te_pa_pje_holds = { N = 4 KIND = $KIND$ } }
+			set_variable = { name = te_pa_pje_end_4 value = $HOW$ }
+		}
+		else_if = {
+			limit = { te_pa_pje_holds = { N = 5 KIND = $KIND$ } }
+			set_variable = { name = te_pa_pje_end_5 value = $HOW$ }
+		}
+		else_if = {
+			limit = { te_pa_pje_holds = { N = 6 KIND = $KIND$ } }
+			set_variable = { name = te_pa_pje_end_6 value = $HOW$ }
+		}
 	}
 }
 
 # Country scope, the extension button's (te_pa_pje_extend_<N>): the deadline moves on by te_pa_pl_ext_months (vanilla's
-# three years), once a pledge, and the Favor the pledge pays when kept is halved (vanilla halves an interest group's
-# reward for a petition met late). The reminder before the deadline is armed again.
+# three years), once a pledge, and what the pledge pays when kept is halved (vanilla halves an interest group's
+# reward for a petition met late): a law pledge's Favor, investment rights' Connections (te_pa_conn_after_rp_kept),
+# protection's Favor (te_pa_fv_bk_pts; its treaty clock only, te_pa_pje_can_extend, and its concession's guarantee
+# follows the new deadline, te_pa_gp_mark_slot). The reminder before the deadline is armed again.
 te_pa_pje_extend = {
 	custom_tooltip = te_pa_pje_extend_tt
 	hidden_effect = {
@@ -180,12 +306,66 @@ te_pa_pje_extend = {
 				limit = { scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 2 } }
 				te_pa_org_pl_extend = yes
 			}
+			else_if = {
+				limit = { scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 3 } }
+				if = {
+					limit = { has_variable = te_pa_rp_until }
+					change_variable = { name = te_pa_rp_until add = te_pa_pl_ext_months }
+				}
+				te_pa_drop = { VAR = te_pa_rp_reminded }
+				set_variable = { name = te_pa_rp_ext value = 1 }
+			}
+			else_if = {
+				limit = {
+					scope:te_pa_home = { var:te_pa_pje_kind_$N$ ?= 4 }
+					var:te_pa_gp_phase ?= 1
+				}
+				change_variable = { name = te_pa_gp_until add = te_pa_pl_ext_months }
+				if = {
+					limit = { has_variable = te_pa_fv_bk_pts }
+					change_variable = { name = te_pa_fv_bk_pts multiply = te_pa_pl_ext_fv_mult }
+				}
+				te_pa_drop = { VAR = te_pa_gp_reminded }
+				set_variable = { name = te_pa_gp_ext value = 1 }
+				te_pa_gp_mark_slot = yes
+			}
 			te_pa_row_sync = yes
 		}
 		set_variable = { name = te_pa_pje_ext_$N$ value = 1 }
 		if = {
 			limit = { has_variable = te_pa_pje_left_$N$ }
 			change_variable = { name = te_pa_pje_left_$N$ add = te_pa_pl_ext_months }
+		}
+	}
+}
+
+# Country scope, Demand the Treaty (te_pa_pje_demand_<N>, a protection pledge's entry; its possible is
+# te_pa_pje_can_demand). The play the pledge's own month would press (te_pa_gp_press: a Corporate Concessions demand
+# against the grantor or the taker, a humiliation against the home of a company that drove the concession out), now,
+# against the country the slot's copy names. It counts as acted on once the play is seen at the next month.
+te_pa_pje_demand = {
+	custom_tooltip = te_pa_pje_demand_tt
+	hidden_effect = {
+		save_scope_as = te_pa_home
+		clear_saved_scope = te_pa_gp_other_now
+		var:te_pa_pje_ctry_$N$ ?= { save_scope_as = te_pa_gp_other_now }
+		if = {
+			limit = {
+				var:te_pa_pje_kind_$N$ ?= 4
+				exists = scope:te_pa_gp_other_now
+			}
+			var:te_pa_pje_$N$ ?= {
+				if = {
+					limit = {
+						OR = {
+							var:te_pa_gp_phase ?= 1
+							var:te_pa_gp_phase ?= 2
+						}
+					}
+					te_pa_gp_press = yes
+				}
+				te_pa_row_sync = yes
+			}
 		}
 	}
 }
