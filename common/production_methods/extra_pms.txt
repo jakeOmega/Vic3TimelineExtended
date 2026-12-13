@@ -15741,9 +15741,10 @@ pm_ammonium_nitrate_explosives = {
 
 # Between Ammonium Nitrate (era 6) and Metamaterial (era 11), the Explosives
 # Factory had no method for five eras (Workshop, 2026-12-13). Plastic
-# Explosives (RDX and PETN in a polymer binder, C-4 and Semtex) and the bulk
-# Emulsion Explosives of the mines fill it, each between its neighbours in
-# output and profit per worker, on the same staff.
+# Explosives (era 7: RDX and PETN in a polymer binder, C-4 and Semtex) and
+# Emulsion Explosives (era 8, on Robotics: the mines' bulk explosive, pumped
+# into boreholes by machine) fill it, each between its neighbours in output
+# and profit per worker, on the same staff.
 pm_plastic_explosives = {
 	state_modifiers = {
 		workforce_scaled = {
@@ -15796,7 +15797,7 @@ pm_emulsion_explosives = {
 	texture = "gfx/interface/icons/production_method_icons/pm_ammonium_nitrate_explosives.dds"
 
 	unlocking_technologies = {
-		early_nanotechnology
+		robotics
 	}
 
 	building_modifiers = {

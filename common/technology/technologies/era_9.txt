@@ -62,7 +62,6 @@ biotechnology = {
 
 early_nanotechnology = {
 	# Multicore Processors PM for Electronics Industries
-	# Emulsion Explosives PM for Explosives Factories
 	era = era_9
 	texture = "gfx/interface/icons/invention_icons/early_nanotechnology.dds"
 	category = production

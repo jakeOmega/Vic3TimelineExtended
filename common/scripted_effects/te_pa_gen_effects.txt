@@ -3097,8 +3097,8 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = plastic_mass_production N = 116 R = 261 }
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
+		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
-		te_pa_gen_tech_check = { TECH = early_nanotechnology N = 55 R = 117 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
 		te_pa_gen_tech_check = { TECH = world_wide_web N = 169 R = 368 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -6208,7 +6208,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
 		set_variable = { name = te_pa_g_f_rm_industry_banned value = 1 }
 		set_variable = { name = te_pa_g_f_rm_extraction_economy value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 20 }
+		set_variable = { name = te_pa_g_tech_count value = 19 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
 		te_pa_gen_tech_check = { TECH = dynamite N = 53 R = 115 }
 		te_pa_gen_tech_check = { TECH = improved_fertilizer N = 77 R = 159 }
@@ -6222,7 +6222,6 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = modern_pharmaceuticals N = 99 R = 219 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
-		te_pa_gen_tech_check = { TECH = early_nanotechnology N = 55 R = 117 }
 		te_pa_gen_tech_check = { TECH = hydraulic_fracturing N = 76 R = 156 }
 		te_pa_gen_tech_check = { TECH = world_wide_web N = 169 R = 368 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -16243,8 +16242,8 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = pollution_control N = 118 R = 265 }
 		te_pa_gen_tech_check = { TECH = advanced_assembly_lines N = 2 R = 8 }
 		te_pa_gen_tech_check = { TECH = precision_guided_munitions N = 119 R = 272 }
+		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
-		te_pa_gen_tech_check = { TECH = early_nanotechnology N = 55 R = 117 }
 		te_pa_gen_tech_check = { TECH = network_centric_warfare N = 105 R = 238 }
 		te_pa_gen_tech_check = { TECH = world_wide_web N = 169 R = 368 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
@@ -18486,7 +18485,7 @@ te_pa_gen_assess = {
 		set_variable = { name = te_pa_g_f_manufacturing value = 1 }
 		set_variable = { name = te_pa_g_f_military value = 1 }
 		set_variable = { name = te_pa_g_f_collectivizable value = 1 }
-		set_variable = { name = te_pa_g_tech_count value = 18 }
+		set_variable = { name = te_pa_g_tech_count value = 17 }
 		te_pa_gen_tech_check = { TECH = nitroglycerin N = 108 R = 241 }
 		te_pa_gen_tech_check = { TECH = screw_frigate N = 137 R = 304 }
 		te_pa_gen_tech_check = { TECH = dynamite N = 53 R = 115 }
@@ -18500,7 +18499,6 @@ te_pa_gen_assess = {
 		te_pa_gen_tech_check = { TECH = plastic_mass_production N = 116 R = 261 }
 		te_pa_gen_tech_check = { TECH = robotics N = 133 R = 297 }
 		te_pa_gen_tech_check = { TECH = clean_energy_technologies N = 36 R = 74 }
-		te_pa_gen_tech_check = { TECH = early_nanotechnology N = 55 R = 117 }
 		te_pa_gen_tech_check = { TECH = world_wide_web N = 169 R = 368 }
 		te_pa_gen_tech_check = { TECH = carbon_capture_and_storage N = 33 R = 62 }
 		te_pa_gen_tech_check = { TECH = modern_material_science N = 97 R = 216 }
