@@ -336,15 +336,15 @@ te_pa_rights_pledge_monthly = {
 }
 
 # Company scope (scope:te_pa_home, scope:te_pa_cn_firm the firm, scope:te_pa_rp_st the state). Kept, or a Grant whose
-# basis already stood: Connections first (te_pa_conn_after_rp_kept reads the pledge's extension, te_pa_rp_ext), then the
-# pledge and the ask go, so it is kept once; its journal entry's mark (the 2026-12-13 pledges design § 9); the line;
+# basis already stood: Connections and Favor first (te_pa_conn_after_rp_kept and te_pa_fv_pts_basis_due read the
+# pledge's extension, te_pa_rp_ext, and halve), then the pledge and the ask go, so it is kept once; its journal entry's mark (the 2026-12-13 pledges design § 9); the line;
 # the concession.
 te_pa_rights_keep = {
 	te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }
+	te_pa_fv_rights_kept = yes
 	te_pa_pje_end = { KIND = 3 HOW = 1 }
 	te_pa_rights_done = yes
 	te_pa_rights_line = { VERB = 162 }
-	te_pa_fv_rights_kept = yes
 	te_pa_rights_open = yes
 }
 

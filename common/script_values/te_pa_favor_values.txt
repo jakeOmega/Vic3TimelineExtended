@@ -144,6 +144,11 @@ te_pa_fv_pts_basis_due = {
 		}
 		subtract = te_pa_favor_basis
 	}
+	# A rights pledge kept after Announce Delay pays half, as every pledge's keeping does (te_pa_pje_extend_tt).
+	if = {
+		limit = { has_variable = te_pa_rp_ext }
+		multiply = te_pa_pl_ext_fv_mult
+	}
 }
 te_pa_fv_pts_charter = {
 	value = te_pa_favor_charter

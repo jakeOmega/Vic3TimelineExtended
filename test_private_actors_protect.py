@@ -68,7 +68,7 @@ ALLOWED = {
     # the play a protection pledge presses: a player's from te_pa.143's option or the entry's Demand the Treaty, each
     # naming it (te_pa.143.a's tooltip, te_pa_pje_demand_tt); an AI's from the month. Once the play is seen, the avenge
     # clock writes line 151 in both ledgers, and an article it wins keeps the pledge (135)
-    "te_pa_gp_press": "the play, named on te_pa.143's option and Demand the Treaty's tooltip; line 151 once seen",
+    "te_pa_gp_press": "the play, named on te_pa.143's option and Demand the Treaty's tooltip; line 151 and the notice once seen, in either clock",
 }
 
 

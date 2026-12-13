@@ -6925,7 +6925,8 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       greyed where the grantor lacks it (spec § 12's fallback): file it.
 1352. **Demand the Treaty.** Press it: a play against the grantor whose primary demand is the article for the firm
       starts (self-check `cc_demand_play`); the article's war goal shows its infamy halved. Say whether vanilla's
-      money-transfer goal sits beside it. The button greys with "No demand of ours for this pledge is already under way" unmet
+      money-transfer goal sits beside it. The next month both ledgers have line 151, and a player grantor gets the
+      notice naming who pressed and why. The button greys with "No demand of ours for this pledge is already under way" unmet
       until the next month, and with its reasons while either side is at war or in another play.
 1353. **The deadline passes.** Let the five years run out with no treaty: `te_pa.143` ("A Pledge Falls Due") fires,
       naming the entry; the entry's text turns to the 24 months to move against the grantor. Six months before, the
@@ -6944,8 +6945,8 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       treaty; a rival's contest takes half and leaves the concession standing. An expulsion declared before signing
       ends at the next month (line 132).
 1359. **Investment rights.** Grant a firm's petition for investment rights: "Pledge: Investment Rights" appears with the
-      state, the grantor and the months left; Announce Delay moves it 36 months and halves the Connections a kept
-      pledge gives.
+      state, the grantor and the months left; Announce Delay moves it 36 months and halves the Connections and Favor
+      a kept pledge gives.
 1360. **A subject host.** Back a concession in a puppet's state: the entry names the puppet's overlord as the country to
       sign; an article from the overlord keeps it.
 1361. **AI homes.** In a long game, AI governments back protection petitions only with Corporate Charters and where they

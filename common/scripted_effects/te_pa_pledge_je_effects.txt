@@ -222,10 +222,11 @@ te_pa_pje_copy_abroad = {
 	set_variable = { name = te_pa_pje_cause_$N$ value = scope:te_pa_pje_cause_now }
 }
 
-# Country scope: slot N's variables go (a new pledge's start, and the entry's every outcome).
+# Country scope: slot N's variables go (a new pledge's start, and the entry's every outcome). Its kind stays: a
+# concluded entry's title and its completion message read it (te_pa_pje_kind_name_<N>), and the next pledge's start
+# sets it again.
 te_pa_pje_clear = {
 	te_pa_drop = { VAR = te_pa_pje_$N$ }
-	te_pa_drop = { VAR = te_pa_pje_kind_$N$ }
 	te_pa_drop = { VAR = te_pa_pje_flaw_$N$ }
 	te_pa_drop = { VAR = te_pa_pje_olaw_$N$ }
 	te_pa_drop = { VAR = te_pa_pje_left_$N$ }

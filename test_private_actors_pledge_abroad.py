@@ -446,5 +446,55 @@ class AiTest(unittest.TestCase):
                       "te_pa_gp_acted = no } te_pa_gp_press_failed = yes", monthly)
 
 
+class FinalReviewTest(unittest.TestCase):
+    """The whole-branch review's fixes (2026-12-13)."""
+
+    def test_the_drop_takes_only_its_own_slots_mark(self):
+        # Important 1: two firms of one home in one state each hold a slot; one pledge's end left the other's guarantee
+        drop = block(text(PROTECT_FX), "te_pa_gp_drop")
+        self.assertLess(drop.index("save_scope_as = te_pa_cn_firm"), drop.index("var:te_pa_gp_state ?= {"))
+        for n in ("1", "2"):
+            self.assertIn(f"if = {{ limit = {{ te_pa_cn_slot_of = {{ N = {n} }} }} "
+                          f"te_pa_drop = {{ VAR = te_pa_c{n}_pledge }} }}", drop)
+
+    def test_a_nationalization_petition_waits_for_the_running_pledge(self):
+        # Important 2: one pledge a firm, on the nationalization's petition too, or Back overwrites the record
+        self.assertIn("NOT = { has_variable = te_pa_gp_until }",
+                      block(text(PROTECT_TR), "te_pa_pr_can_nat_petition"))
+
+    def test_back_shows_greyed_with_its_reason(self):
+        # Important 3: an option with a trigger is hidden unless it is shown as unavailable
+        back = sub(block(text(EVENTS), "te_pa.140"), "option = {")
+        self.assertIn("name = te_pa.140.a", back)
+        self.assertIn("show_as_unavailable = { always = yes }", back)
+
+    def test_a_delay_halves_everything_keeping_pays(self):
+        # Important 4: te_pa_pje_extend_tt says what keeping earns is halved, for every kind
+        conn = block(text(ROOT / "common/script_values/te_pa_protect_values.txt"), "te_pa_conn_after_gp_kept")
+        self.assertIn("if = { limit = { has_variable = te_pa_gp_ext } multiply = te_pa_pl_ext_fv_mult }", conn)
+        self.assertLess(conn.index("te_pa_gp_kept_conn"), conn.index("te_pa_v_conn"))
+        fv = block(text(ROOT / "common/script_values/te_pa_favor_values.txt"), "te_pa_fv_pts_basis_due")
+        self.assertIn("if = { limit = { has_variable = te_pa_rp_ext } multiply = te_pa_pl_ext_fv_mult }", fv)
+        keep = block(text(ROOT / "common/scripted_effects/te_pa_rights_effects.txt"), "te_pa_rights_keep")
+        self.assertLess(keep.index("te_pa_fv_rights_kept = yes"), keep.index("te_pa_rights_done = yes"))
+
+    def test_a_treaty_clock_press_seen_is_logged_and_told(self):
+        # Important 5: § 12.2 rule 5, a play out of this system says who pressed for it, in the treaty clock too
+        monthly = block(text(PROTECT_FX), "te_pa_gp_monthly")
+        treaty = monthly[monthly.index("limit = { var:te_pa_gp_phase ?= 1 } if"):monthly.index("te_pa_gp_avenge_month = yes")]
+        self.assertIn("has_variable = te_pa_gp_pressed var:te_pa_gp_pressed < te_history_month_index "
+                      "te_pa_gp_acted = yes } te_pa_drop = { VAR = te_pa_gp_pressed } "
+                      "te_pa_gp_line = { VERB = 151 BOTH = yes } te_pa_gp_note = yes", treaty)
+
+    def test_a_concluded_entry_keeps_its_kind_for_its_title(self):
+        # Re-graded minor 3: the title reads te_pa_pje_kind_<N> through custom loc; the outcome must not blank it
+        pje = text(ROOT / "common/scripted_effects/te_pa_pledge_je_effects.txt")
+        self.assertNotIn("te_pa_drop = { VAR = te_pa_pje_kind_$N$ }", block(pje, "te_pa_pje_clear"))
+        self.assertNotIn("te_pa_pje_kind_", block(pje, "te_pa_pje_close"))
+        opened = block(pje, "te_pa_pje_open")
+        self.assertLess(opened.index("te_pa_pje_clear = { N = $N$ }"),
+                        opened.index("set_variable = { name = te_pa_pje_kind_$N$ value = $KIND$ }"))
+
+
 if __name__ == "__main__":
     unittest.main()

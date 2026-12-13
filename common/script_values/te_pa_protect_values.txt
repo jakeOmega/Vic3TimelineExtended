@@ -98,8 +98,12 @@ te_pa_gp_left_value = {
 
 # Company scope. Its Connections once its protection pledge is kept.
 te_pa_conn_after_gp_kept = {
-	value = te_pa_v_conn
-	add = te_pa_gp_kept_conn
+	value = te_pa_gp_kept_conn
+	if = {
+		limit = { has_variable = te_pa_gp_ext }
+		multiply = te_pa_pl_ext_fv_mult
+	}
+	add = te_pa_v_conn
 	max = 100
 }
 

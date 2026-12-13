@@ -161,6 +161,7 @@ te_pa.140 = {
 	option = { # Back it
 		name = te_pa.140.a
 		trigger = { te_pa_pr_back_open = yes }
+		show_as_unavailable = { always = yes }
 		scope:te_pa_mv_firm = {
 			hidden_effect = { set_variable = { name = te_pa_move_why value = 0 } }
 			te_pa_move_grant = { KIND = protection }

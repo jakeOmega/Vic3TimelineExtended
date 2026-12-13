@@ -349,7 +349,9 @@ class EarnTest(unittest.TestCase):
         due = flat(block(VA, "te_pa_fv_pts_basis_due"))
         self.assertTrue(due.startswith("value = te_pa_fv_pts_basis if = {"))
         self.assertIn("is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_rp_host_now }", due)
-        self.assertTrue(due.endswith("subtract = te_pa_favor_basis }"))
+        # then halved for a pledge kept after Announce Delay (the 2026-12-13 pledges design § 8, the final review)
+        self.assertTrue(due.endswith("subtract = te_pa_favor_basis } if = { limit = { has_variable = te_pa_rp_ext } "
+                                     "multiply = te_pa_pl_ext_fv_mult }"))
         n = numbers()
         self.assertEqual(n["te_pa_favor_basis"] + (n["te_pa_favor_basis"] * n["te_pa_favor_petition_mult"]
                                                    - n["te_pa_favor_basis"]), 24)

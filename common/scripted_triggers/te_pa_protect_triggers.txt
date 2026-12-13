@@ -146,6 +146,9 @@ te_pa_pr_can_nat_petition = {
 	te_pa_move_open = yes
 	NOT = { has_variable = te_pa_pv_scr }
 	te_pa_wait_over = { VAR = te_pa_pr_again }
+	# One protection pledge a firm at a time, as for the turn's petition (te_pa_can_declare_protection): a Back here
+	# would otherwise write over the running pledge's record.
+	NOT = { has_variable = te_pa_gp_until }
 	owner = { te_pa_private_ownership_ended = no }
 }
 

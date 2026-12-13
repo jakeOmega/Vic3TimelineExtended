@@ -875,9 +875,20 @@ te_pa_gp_monthly = {
 			te_pa_gp_mark_slot = yes
 		}
 		else = {
-			# A play pressed for the treaty last month that no one sees now goes, so Demand the Treaty may be pressed
-			# again (te_pa_gp_can_press).
+			# A play pressed for the treaty, seen the next month: the home moved against the grantor (151 in both
+			# ledgers, and the players told who pressed for it and why, § 12.2 rule 5), and the press goes, so the
+			# home may press again once that play is over (te_pa_gp_can_press). One no one sees goes too.
 			if = {
+				limit = {
+					has_variable = te_pa_gp_pressed
+					var:te_pa_gp_pressed < te_history_month_index
+					te_pa_gp_acted = yes
+				}
+				te_pa_drop = { VAR = te_pa_gp_pressed }
+				te_pa_gp_line = { VERB = 151 BOTH = yes }
+				te_pa_gp_note = yes
+			}
+			else_if = {
 				limit = {
 					has_variable = te_pa_gp_pressed
 					var:te_pa_gp_pressed < te_history_month_index
@@ -941,11 +952,20 @@ te_pa_gp_lapse = {
 	te_pa_gp_drop = yes
 }
 
-# Company scope. The pledge's variables go, and the guarantee's mark on its concession's slot where it still stands.
+# Company scope (scope:te_pa_home). The pledge's variables go, and the guarantee's mark on its own concession's slot
+# where it still stands, read as te_pa_gp_mark_slot reads it: another firm's pledged slot in the same state keeps its
+# mark.
 te_pa_gp_drop = {
+	save_scope_as = te_pa_cn_firm
 	var:te_pa_gp_state ?= {
-		te_pa_drop = { VAR = te_pa_c1_pledge }
-		te_pa_drop = { VAR = te_pa_c2_pledge }
+		if = {
+			limit = { te_pa_cn_slot_of = { N = 1 } }
+			te_pa_drop = { VAR = te_pa_c1_pledge }
+		}
+		if = {
+			limit = { te_pa_cn_slot_of = { N = 2 } }
+			te_pa_drop = { VAR = te_pa_c2_pledge }
+		}
 	}
 	te_pa_drop = { VAR = te_pa_gp_state }
 	te_pa_drop = { VAR = te_pa_gp_host }
