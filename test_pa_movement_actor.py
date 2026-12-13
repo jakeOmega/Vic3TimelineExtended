@@ -784,7 +784,8 @@ class MovementGuiTest(unittest.TestCase):
         self.assertIn("onclick = \"[GetVariableSystem.Toggle('te_pa_ma_all_open')]\"", roster)
         popup = gui_type("te_pa_actor_popup_body")
         self.assertIn("te_pa_ma_actor_list = {}", popup)
-        self.assertLess(popup.index("te_pa_ma_actor_list = {}"), popup.index('text = "te_pa_roster_header"'))
+        # under the firms (the polish brief of 2026-12-12: Firms, Organizations, Regional Blocs)
+        self.assertLess(popup.index('text = "te_pa_roster_header"'), popup.index("te_pa_ma_actor_list = {}"))
         pages = popup[popup.index("te_pa_ma_rows"):]
         self.assertIn("GetPoliticalMovement.GetNameNoFormatting )", pages)
         self.assertIn("te_pa_ma_page = {}", pages)
@@ -891,7 +892,7 @@ class MovementGuiTest(unittest.TestCase):
         for key, width, font, number in (("te_pa_ma_row_dues", 186, "row", "999.9K"),
                                           ("te_pa_ma_row_dues_small", 186, "row", "999"),
                                           ("te_pa_ma_cond_weakening", 186, "row", "99"),
-                                          ("te_pa_ma_roster_header", 130, "heading", "99"),
+                                          ("te_pa_ma_roster_header", 166, "heading", "99"),
                                           ("te_pa_ma_l_dues", 136, "row", "99"),
                                           ("te_pa_ma_l_upkeep", 136, "row", "99"),
                                           ("te_pa_ma_l_acts", 136, "row", "99"),

@@ -617,12 +617,14 @@ types te_pa_ca_types
 		}
 	}
 
-	### The window's list of container actors, under the movements' and above
-	### the firms, under its own heading, only while the country has one. The
+	### The window's list of Regional Blocs, under the organizations' (the
+	### owner's polish brief of 2026-12-12: the tab's order, Firms,
+	### Organizations, Regional Blocs), under its own heading, only while the
+	### country has a bloc, showing only a bloc's row (type 2). The
 	### heading is 166 and the count 38 (the movements' 130 and 74):
 	### "Regional Blocs" needs 154 at 20, and the count's two digits 19 at 17.
 	type te_pa_ca_actor_list = flowcontainer {
-		visible = "[Not( IsDataModelEmpty( Country.MakeScope.GetList('te_pa_ca_rows') ) )]"
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_rb_n'), '(CFixedPoint)0' )]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 2
@@ -665,6 +667,60 @@ types te_pa_ca_types
 			item = {
 				te_pa_ca_switch_row = {
 					datacontext = "[Scope.GetScriptContainer]"
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' )]"
+				}
+			}
+		}
+	}
+
+	### The window's list of Criminal Networks, after the Regional Blocs (the
+	### owner's polish brief of 2026-12-12: the tab's order), as the blocs'
+	### list is, showing only a network's row (type 3).
+	type te_pa_ca_crim_actor_list = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_crim_n'), '(CFixedPoint)0' )]"
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 2
+		margin_bottom = 10
+
+		widget = {
+			size = { 212 30 }
+
+			textbox = {
+				parentanchor = left|vcenter
+				autoresize = yes
+				max_width = 166
+				align = left|nobaseline
+				using = te_pa_fontsize_heading
+				default_format = "#title"
+				text = "te_pa_crim_roster_header"
+			}
+			textbox = {
+				parentanchor = right|vcenter
+				autoresize = yes
+				max_width = 38
+				align = right|nobaseline
+				using = te_pa_fontsize_row
+				tooltip = "te_pa_crim_count_tt"
+				text = "te_pa_crim_roster_count"
+			}
+			divider_clean = {
+				parentanchor = bottom|left
+				blockoverride "size" {
+					size = { 212 2 }
+				}
+			}
+		}
+		flowcontainer = {
+			datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
+			direction = vertical
+			ignoreinvisible = yes
+			spacing = 2
+
+			item = {
+				te_pa_ca_switch_row = {
+					datacontext = "[Scope.GetScriptContainer]"
+					visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 				}
 			}
 		}
@@ -893,23 +949,8 @@ types te_pa_ca_types
 			tooltip = "te_pa_nk_plot_line_tt"
 			text = "te_pa_nk_plot_line"
 		}
-		te_pa_page_meter = {
-			tooltip = "te_pa_ca_row_fv_tt"
-			blockoverride "meter_icon" {
-				icon = {
-					size = { 20 20 }
-					parentanchor = left|vcenter
-					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
-				}
-			}
-			blockoverride "meter_text" {
-				text = "te_pa_ca_page_fv"
-			}
-			blockoverride "meter_values" {
-				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
-				max = 100
-			}
-		}
+		### Favor's home is the Currencies section below (the owner's polish
+		### brief of 2026-12-12: no Favor in the header).
 	}
 
 	### A Regional Bloc's politics (its row the datacontext; slice a2, read-only): the party its

@@ -784,9 +784,11 @@ Standing, Favor, Market Power, Boldness, Grievance, posture, a petition, a holdi
 strength and ceiling, a concession's Trouble, legal basis and subsidy) for
 what it means and the figures behind it.
 
-The Private Actors window lists your firms at the left, in a list that scrolls
-apart from the firm's page; click one to show its page. The head of each page
-sums up what matters most at a glance: its Favor, its cartel's strength (with
+The Private Actors window lists your firms at the left, then your
+organizations, then your Regional Blocs and any criminal network, in a list that
+scrolls apart from the page; click one to show its page. Favor sits with each
+actor's currencies rather than in its page's head. The head of a firm's page
+sums up what matters most at a glance: its cartel's strength (with
 "Unproven" while you hold no proof to sue it), its Market Power, its Boldness
 and its Grievance, each with the same hover as its full section below. The
 page reads in three columns. The left has the firm's posture and the buttons

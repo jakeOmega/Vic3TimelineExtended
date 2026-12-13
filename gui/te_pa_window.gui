@@ -147,62 +147,74 @@ types te_pa_window_types
 						spacing = 2
 						minimumsize = { 212 -1 }
 
-						### The chassis S3: the movement actors above the firms, under their
-						### own heading, only while the country has one.
-						te_pa_ma_actor_list = {}
-						### Phase 1's container host: the container actors under the
-						### movements, under their own heading, only while the country has one.
-						te_pa_ca_actor_list = {}
-						widget = {
-							size = { 212 30 }
-
-							textbox = {
-								parentanchor = left|vcenter
-								autoresize = yes
-								max_width = 130
-								align = left|nobaseline
-								using = te_pa_fontsize_heading
-								default_format = "#title"
-								text = "te_pa_roster_header"
-							}
-							textbox = {
-								parentanchor = right|vcenter
-								autoresize = yes
-								max_width = 74
-								align = right|nobaseline
-								using = te_pa_fontsize_row
-								tooltip = "te_pa_ov_firms_tt"
-								text = "te_pa_roster_count"
-							}
-							divider_clean = {
-								parentanchor = bottom|left
-								blockoverride "size" {
-									size = { 212 2 }
-								}
-							}
-						}
-						textbox = {
-							visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_rows') )]"
-							autoresize = yes
-							multiline = yes
-							maximumsize = { 212 -1 }
-							align = left|nobaseline
-							using = te_pa_fontsize_row
-							default_format = "#lore"
-							text = "te_pa_roster_none"
-						}
+						### The owner's polish brief of 2026-12-12: the list in the tab's
+						### order, Firms, Organizations, Regional Blocs, then Criminal
+						### Networks.
 						flowcontainer = {
-							datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
 							direction = vertical
 							ignoreinvisible = yes
 							spacing = 2
+							margin_bottom = 10
 
-							item = {
-								te_pa_actor_switch_row = {
-									datacontext = "[Scope.GetScriptContainer]"
+							widget = {
+								size = { 212 30 }
+
+								textbox = {
+									parentanchor = left|vcenter
+									autoresize = yes
+									max_width = 130
+									align = left|nobaseline
+									using = te_pa_fontsize_heading
+									default_format = "#title"
+									text = "te_pa_roster_header"
+								}
+								textbox = {
+									parentanchor = right|vcenter
+									autoresize = yes
+									max_width = 74
+									align = right|nobaseline
+									using = te_pa_fontsize_row
+									tooltip = "te_pa_ov_firms_tt"
+									text = "te_pa_roster_count"
+								}
+								divider_clean = {
+									parentanchor = bottom|left
+									blockoverride "size" {
+										size = { 212 2 }
+									}
+								}
+							}
+							textbox = {
+								visible = "[IsDataModelEmpty( Country.MakeScope.GetList('te_pa_rows') )]"
+								autoresize = yes
+								multiline = yes
+								maximumsize = { 212 -1 }
+								align = left|nobaseline
+								using = te_pa_fontsize_row
+								default_format = "#lore"
+								text = "te_pa_roster_none"
+							}
+							flowcontainer = {
+								datamodel = "[Country.MakeScope.GetList('te_pa_rows')]"
+								direction = vertical
+								ignoreinvisible = yes
+								spacing = 2
+
+								item = {
+									te_pa_actor_switch_row = {
+										datacontext = "[Scope.GetScriptContainer]"
+									}
 								}
 							}
 						}
+						### The chassis S3: the movement actors under the firms, under their
+						### own heading, only while the country has one.
+						te_pa_ma_actor_list = {}
+						### Phase 1's container host: the Regional Blocs, then the Criminal
+						### Networks, each under its own heading, only while the country
+						### has one.
+						te_pa_ca_actor_list = {}
+						te_pa_ca_crim_actor_list = {}
 					}
 				}
 			}
@@ -898,23 +910,9 @@ types te_pa_window_types
 				size = { 480 2 }
 			}
 		}
-		te_pa_page_meter = {
-			tooltip = "te_pa_row_fv_tt"
-			blockoverride "meter_icon" {
-				icon = {
-					size = { 20 20 }
-					parentanchor = left|vcenter
-					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
-				}
-			}
-			blockoverride "meter_text" {
-				text = "te_pa_row_fv"
-			}
-			blockoverride "meter_values" {
-				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
-				max = 100
-			}
-		}
+		### No Favor here (the owner's polish brief of 2026-12-12): its one
+		### home is the Currencies section, and the Requests heading keeps its
+		### compact readout where it is spent.
 		### The cartel: its strength over 196 with the ceiling's line, 8, and
 		### its proof word 76, in a meter's bar of 280; "Cartel: None" and no
 		### bar while it holds none.

@@ -850,7 +850,7 @@ types te_pa_movement_types
 			textbox = {
 				parentanchor = left|vcenter
 				autoresize = yes
-				max_width = 130
+				max_width = 166
 				align = left|nobaseline
 				using = te_pa_fontsize_heading
 				default_format = "#title"
@@ -859,7 +859,7 @@ types te_pa_movement_types
 			textbox = {
 				parentanchor = right|vcenter
 				autoresize = yes
-				max_width = 74
+				max_width = 38
 				align = right|nobaseline
 				using = te_pa_fontsize_row
 				tooltip = "te_pa_ma_count_tt"
@@ -1127,25 +1127,9 @@ types te_pa_movement_types
 		### The firm's summary in kind (the owner, 2026-12-02): of its five,
 		### Grievance is the line above and the militancy and stage head the
 		### section below; the cartel, Market Power and Boldness are a firm's.
-		### Favor, which its requests are paid in, sits at the foot of its
-		### currencies: the same meter here, read without scrolling.
-		te_pa_page_meter = {
-			tooltip = "te_pa_ma_row_fv_tt"
-			blockoverride "meter_icon" {
-				icon = {
-					size = { 20 20 }
-					parentanchor = left|vcenter
-					texture = "gfx/interface/icons/private_actors_icons/cur_favor.dds"
-				}
-			}
-			blockoverride "meter_text" {
-				text = "te_pa_ma_page_fv"
-			}
-			blockoverride "meter_values" {
-				value = "[FixedPointToFloat( ScriptContainer.GetVariableValue('te_pa_r_fv') )]"
-				max = 100
-			}
-		}
+		### Favor's one home is its currencies (the owner's polish brief of
+		### 2026-12-12: no Favor in the header; the Requests heading keeps its
+		### compact readout where it is spent).
 	}
 
 	### Organizations A1a (§ 16): an organization's own section, shown only
