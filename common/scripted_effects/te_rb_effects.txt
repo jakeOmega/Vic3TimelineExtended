@@ -21,7 +21,8 @@
 # (this refresh's rings from bloc n's core and from its anchor), te_rb_seed_no (the refresh count before which it may
 # not seed again), and the assignment's record: te_rb_alt (its second-best slot, 0 none), te_rb_margin (its best
 # affinity less its second-best), te_rb_c1_<term> and te_rb_c2_<term> (the two blocs' affinities by term: geo, prof,
-# cult, stick).
+# cult, stick), te_rb_pull (the first's sum), te_rb_w_pct (its share of its bloc's weight) and te_rb_turm (its turmoil,
+# stored monthly for the bloc page).
 # Bloc variables: te_rb_n, te_rb_anchor (a state), te_rb_culture (the anchor's plurality culture, stored only by
 # te_rb_profile_culture), te_rb_religion (the faith that sets it apart, te_rb_profile_religion), te_rb_col, te_rb_w_sum, te_rb_share (of the country's weight), te_rb_states_n,
 # te_rb_inc_n, te_rb_gdp_sum, te_rb_since (refreshes stood), te_rb_floor_n, te_rb_anchor_chal_n, te_rb_joins,
@@ -422,6 +423,15 @@ te_rb_means = {
 		if = {
 			limit = { scope:te_rb_home.var:te_rb_w_tot > 0 }
 			set_variable = { name = te_rb_share value = { value = local_var:te_rb_a_w divide = scope:te_rb_home.var:te_rb_w_tot } }
+		}
+	}
+	# each member's share of the bloc's weight, the bloc page's States table's Weight
+	every_scope_state = {
+		limit = { var:te_rb_slot ?= $N$ }
+		set_variable = { name = te_rb_w_pct value = 0 }
+		if = {
+			limit = { local_var:te_rb_a_w > 0 }
+			set_variable = { name = te_rb_w_pct value = { value = var:te_rb_w divide = local_var:te_rb_a_w } }
 		}
 	}
 }
@@ -1038,6 +1048,8 @@ te_rb_assign_pass = {
 			set_variable = { name = te_rb_c1_prof value = local_var:te_rb_b_prof }
 			set_variable = { name = te_rb_c1_cult value = local_var:te_rb_b_cult }
 			set_variable = { name = te_rb_c1_stick value = local_var:te_rb_b_stick }
+			# the four terms' sum, the bloc page's States table's Pull
+			set_variable = { name = te_rb_pull value = local_var:te_rb_best }
 		}
 	}
 	every_scope_state = {
@@ -2625,6 +2637,13 @@ te_rb_fx_read = {
 }
 
 te_rb_ca_row_copy = {
+	# each member's turmoil this month, the bloc page's States table's last column
+	scope:te_pa_sync_firm = {
+		every_in_list = {
+			variable = te_rb_states
+			set_variable = { name = te_rb_turm value = turmoil }
+		}
+	}
 	te_pa_drop = { VAR = te_pa_r_rb_anchor }
 	scope:te_pa_sync_firm.var:te_rb_anchor ?= {
 		save_scope_as = te_rb_row_anchor

@@ -6818,3 +6818,21 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
 1314. **Firm summary.** A firm page's summary starts with its cartel line; Favor is in its currencies only.
 1315. **Organization and bloc headers.** Neither header shows a Favor meter; the organization's Requests heading still
       reads "Favor: X", and each page's currencies show Favor in full.
+
+### The polish brief, PR 7: the bloc page in three columns (items 1316 to 1322; 2026-12-13)
+
+1316. **Columns.** A bloc's page reads: left, its name, then Favor, Tolerate and Restrain under it, Currencies,
+      Holdings and What It Does to Us; middle, Defiance and the Capital (its three actions) and the directive at the
+      top, then Regional Leverage and aim, Public Money, Politics, What Holds It Together and States; right,
+      Privileges and Liabilities and Recent. Nothing overlaps at 1920 × 1080 and the middle and right start level.
+1317. **Posture buttons.** They set the posture as before, grayed for the one in force, and are hidden on a foreign
+      country's bloc and for an observer.
+1318. **States table.** The heading folds; the columns State, Weight, Pays/Gets, Pull and Turmoil line up under their
+      heads; the anchor reads "(anchor)"; the heaviest state is first; Weight adds up to about 100% over the rows.
+1319. **Figures.** Pays/Gets matches the state's taxes less its government spending on the state's own Budget, signed;
+      Pull is the sum of the four terms on the row's hover; Turmoil matches the state panel's, a month behind at most.
+1320. **Rows.** A click opens the state, hovering highlights it on the map, a right click opens its menu.
+1321. **Old save.** On a save from before this change, Weight and Pull read 0 until the next yearly redraw and
+      Turmoil until the next month; nothing errors.
+1322. **Single-state bloc.** A bloc of one state shows "Single-state bloc" under What Holds It Together, with its
+      hover, in place of "Its states' pull" and "What holds it most"; Public Money has no note under it.

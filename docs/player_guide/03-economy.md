@@ -1950,8 +1950,15 @@ two of your blocs share one.
 
 Your blocs are listed under the Private Actors tab's Regional Blocs, the
 largest share of the weight first. Each row gives your posture over Favor, its
-Regional Leverage over its weight, and its aim. A bloc's page
-lists its states, its anchor marked and an unincorporated state starred, and its
+Regional Leverage over its weight, and its aim. A bloc's page reads in three
+columns: its name with your posture buttons under it, its currencies, its
+holdings and what it does to you; then Defiance and the Capital, its Leverage
+and aim, its public money, politics, what holds it together and its states; then
+its privileges and liabilities and its recent history. Its States table lists
+its states heaviest first, the anchor marked and an unincorporated state
+starred, with each one's share of the bloc's weight, what it pays the capital
+(its taxes less your spending there, a week), its pull to the bloc and its
+turmoil; a click opens the state. Its
 map button opens the Map Room's Regional Blocs map, which colors every state by
 its bloc and stripes each anchor. A member state's Overview has a Regional
 Bloc tile naming its bloc and listing what the blocs and Regional Diversity do
@@ -1966,6 +1973,8 @@ culture and faith its people share where they set it apart from the rest of the
 country, and its
 **swing states**, the members nearest to leaving at the next yearly count. A
 state's hover in the list says what draws it to the bloc and to its next best.
+A bloc of a single state says so there, in place of its states' pull and what
+holds it most, which have nothing to compare.
 
 **Regional Diversity.** Every country with four incorporated states or more
 reads, once a year, how much its states differ from one another: in farming,
@@ -2022,7 +2031,7 @@ bloc's page shows Regional Leverage with its parts, its aim and its holdings,
 and under each holding what it does for you now: the cooperation, migration
 pull, Leverage or order it adds.
 
-**What it does to you.** At the top of a bloc's page, What It Does to Us sums up
+**What it does to you.** On a bloc's page, What It Does to Us sums up
 its effects on your country now: tax capacity in its states, with each cause on
 the hover (Fiscal Autonomy, a Revenue Clawback, Non-Compliance, a fiscal compact
 and its own cooperation); the bureaucracy it gives back; the upkeep of its
@@ -2034,13 +2043,13 @@ shows only while its figure is not zero. Under Defiance and the Capital the
 page also says, while no Non-Compliance runs, the Leverage at which one can
 begin and where the bloc stands now.
 
-**Public money.** Below it, Public Money compares what the bloc's states pay in
+**Public money.** Public Money compares what the bloc's states pay in
 (their share of your GDP, 10% less under Fiscal Autonomy or a fiscal compact)
 with what your spending puts back (their share of your staffed government-funded
 buildings and of your government building there over the last five years or
 so). Above 1, the bloc depends on national spending; below 1, it pays in more
-than it gets back. Each state's actual taxes and government spending are on its
-hover under States. A bloc that pays in more than it gets back gains up to 15
+than it gets back. Each state's actual taxes less your spending there is its
+Pays/Gets under States. A bloc that pays in more than it gets back gains up to 15
 Regional Leverage and presses for its Fiscal Share; one that depends on national
 spending loses up to 15. A bloc too small to matter (under 5% of your GDP) is
 left out. Building there also wins it over: each year, government-funded

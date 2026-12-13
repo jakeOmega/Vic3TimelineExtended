@@ -507,7 +507,7 @@ class StructureTest(unittest.TestCase):
                                                                   # fold (client-side flags)
                                                                   "te_pa_roster_closed", "te_pa_ma_roster_closed",
                                                                   "te_pa_ca_roster_closed",
-                                                                  "te_pa_ca_crim_roster_closed"}
+                                                                  "te_pa_ca_crim_roster_closed", "te_pa_ca_rb_states_closed"}
         keys = {k for k in keys if not k.startswith(("te_pa_side_top_", "te_pa_pt_top_"))}
         keys = {k for k in keys if not k.startswith(("te_pa_r_", "te_pa_l_", "te_pa_tab_", "te_pa_row_holdings"))
                 and not k.endswith("_sgui")}
