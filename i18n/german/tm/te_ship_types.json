@@ -36,7 +36,7 @@
   "de": "Autonomes Schwarm-U-Boot"
  },
  "ship_type_autonomous_swarm_submarine_desc": {
-  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals; vulnerable to dedicated point-defense escorts.",
+  "en": "An unmanned wolfpack of cooperating attack drones, coordinated by onboard AI. Devastating against capitals, but vulnerable to dedicated point-defense escorts.",
   "de": "Ein unbemanntes Wolfsrudel kooperierender Angriffsdrohnen, koordiniert von einer Bord-KI. Verheerend gegen Großkampfschiffe, aber verwundbar gegenüber spezialisierten Nahbereichsverteidigungseskorten."
  },
  "ship_type_expeditionary_fast_transport": {

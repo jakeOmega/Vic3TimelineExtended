@@ -166,6 +166,11 @@ Earlier passes settled these words too, which are too short or too common for th
 | Proscription / Golden Share / Monopoly Charter / National Champion | Verbot / Goldene Aktie / Monopolcharta / Nationaler Vorzeigekonzern |
 | a state monitor (Special Oversight) / Favor's resting level | staatlicher Kontrolleur, not *Aufseher* / Ruheniveau, not *Ruhewert* |
 | a culture's heritage | Erbe, not *Herkunft* |
+| Boldness / Turf War / a swing state / Fiscal Compact | Wagemut, never *Kühnheit* / Revierkrieg, never *Revierkampf* / Wechselstaat, never *Wackelstaat* / Fiskalpakt, never *Finanzpakt* |
+| Reapportionment / the Political Machine Deal / an outlier state | Wahlkreisneuzuschnitt, never *Neuverteilung der Sitze* / Abkommen mit der Parteimaschine / Ausreißerstaat, as *Ausreißerregion* |
+| a law named in prose | the law's own name from the memory: a `$law_*$` reference where the English has one, else Dezentralisierte Verwaltung (once Devolution in the English prose), Traditionelle Vasallität (once Feudal Contracts), Resozialisierungsorientiertes Strafrecht, Invasives Überwachungssystem (*Invasive Überwachung* in prose), Geheimdienstministerium |
+| a regional bloc's name | parts that compound: *Nord* + *staaten-* + *Koalition* reads *Nordstaaten-Koalition*; a culture, faith or seat takes a hyphen, *Deutsch-Koalition* |
+| the state panel's climate row Building (construction and infrastructure) | Bauwesen, not *Gebäude* |
 
 Proper names stay as they are: companies, people, places, historical buildings, products, real political parties ("Bharatiya Janata Party", "En Marche!"). A generic descriptive name is not a proper name and is translated, as the official German does ("Communist Party" → „Kommunistische Partei", "Technocratic Party" → „Technokratische Partei"). Use an established German name where one exists ("Eiffelturm", "Vereinte Nationen"), and translate the descriptive part of a compound name ("Getzner Bludenz Textile Works" → „Textilwerke Getzner Bludenz“).
 

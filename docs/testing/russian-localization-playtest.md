@@ -65,3 +65,12 @@ Run with no game install, before the release. The pass translated about 640 Priv
 | **Ledger lines.** A firm's page in the Private Actors tab, once it has a ledger: the rows for a grant, a levy, a seizure and a payment. | Each row reads as a short sentence about the firm, with no English left in the row. | Report the key; correct the key's `"ru"` in its `i18n/russian/tm/` file. |
 | **Panels fit: privileges and burdens.** A firm's page: the privilege, liability and burden rows, and the Open Body and Secret Network labels on an organization's page. | Labels fit their boxes. | Shorten the label's `"ru"` in `i18n/russian/tm/<file>.json`, keeping its `"en"`. |
 | **Colonies People tooltip.** Hover the people figure on a colony in the Space Race tab. | The text ends with the three colors: «Зелёный», «Белый», «Жёлтый», the first and last in their colors, and says a «жилой модуль» adds room. | Correct `je_space_race_widget_settlers_people_tt` in `i18n/russian/tm/te_journal_entries.json`. |
+
+## The fifteenth update pass (2026-12-13)
+
+Run with no game install, before the release. The pass translated about 4,000 keys, most of them Private Actors and Regional Blocs, and rebuilt the regional blocs' names in Russian word order.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Regional bloc names.** A country with several regional blocs (the United States after 1900, Germany after unification): the Private Actors tab's bloc pages, and the Regional Blocs map mode's hover on a member state, where the name stands in «». A bloc is named for a trait or a compass point, for a faith or a people, or for its seat. | The body first, then the genitive plurals: «Лига аграрных штатов», «Блок северных провинций». A faith or people name after a colon («Лига: Немецкая»), a seat after a space («Лига Бавария»). No doubled or missing space. | The order is `te_pa_ca_name_2` and the `te_jmap_tt_rb_nm*` lines; the pieces are `te_rb_nm_d_*`, `te_rb_nm_u_*` and `te_rb_nm_b_*` in `i18n/russian/tm/te_miscellaneous.json`, each with its leading space. If the seat form reads badly, give `te_rb_nm_d_seat_line` the colon form too. |
+| **State-power laws by name.** The Regional Commissioner directive's effects and the Bureaucracy Given Back line in a bloc's tooltip. | The three laws in «», exactly as in the laws panel («Федеративная система», «Делегированное управление», «Традиционный вассалитет»). | Report the key; the line prints them with `$law_*$` references. |

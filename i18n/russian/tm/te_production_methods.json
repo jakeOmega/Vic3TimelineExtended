@@ -979,6 +979,22 @@
   "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Partial Carbon Capture (30 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 30)"
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Partial Carbon Capture (40 Oil)",
+  "ru": "Частичное улавливание углерода (нефть: 40)"
+ },
+ "pm_carbon_capture_1_explosives_building_chemical_plant_coal0_oil40_desc": {
+  "en": "Captures 25.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 25,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_1_explosives_building_chemical_plant_coal30_oil0": {
   "en": "Partial Carbon Capture (30 Coal)",
   "ru": "Частичное улавливание углерода (уголь: 30)"
@@ -2259,6 +2275,22 @@
   "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Carbon Capture and Storage (30 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 30)"
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Carbon Capture and Storage (40 Oil)",
+  "ru": "Улавливание и хранение углерода (нефть: 40)"
+ },
+ "pm_carbon_capture_2_explosives_building_chemical_plant_coal0_oil40_desc": {
+  "en": "Captures 50.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 50,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
  "pm_carbon_capture_2_explosives_building_chemical_plant_coal30_oil0": {
   "en": "Carbon Capture and Storage (30 Coal)",
   "ru": "Улавливание и хранение углерода (уголь: 30)"
@@ -3536,6 +3568,22 @@
   "ru": "Усовершенствованное улавливание углерода (уголь: 15)"
  },
  "pm_carbon_capture_3_electricidad_caracas_power_house_coal15_oil0_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30": {
+  "en": "Advanced Carbon Capture (30 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 30)"
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil30_desc": {
+  "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
+  "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40": {
+  "en": "Advanced Carbon Capture (40 Oil)",
+  "ru": "Усовершенствованное улавливание углерода (нефть: 40)"
+ },
+ "pm_carbon_capture_3_explosives_building_chemical_plant_coal0_oil40_desc": {
   "en": "Captures 75.00% of this production group's fuel emissions. Staffing and throughput scale removal and operating costs.",
   "ru": "Улавливает 75,00% выбросов от сжигания топлива в этой производственной группе. Штат и пропускная способность определяют затраты на удаление и эксплуатацию."
  },
@@ -5407,6 +5455,10 @@
   "en": "Első Budapesti Steam Mill",
   "ru": "Паровая мельница Первого Будапештского общества"
  },
+ "pm_emulsion_explosives": {
+  "en": "Emulsion Explosives",
+  "ru": "Эмульсионная взрывчатка"
+ },
  "pm_engineered_yeast": {
   "en": "Engineered Yeast",
   "ru": "Сконструированные дрожжи"
@@ -6424,8 +6476,8 @@
   "ru": "Лёгкое обслуживание"
  },
  "pm_maintenance_graded_light_desc": {
-  "en": "Upkeep at half the standard rate of [concept_construction] per level, for railways on early or steam trains, small ports, and early and coal-fired power plants, whose levels carry little traffic or output. A later method moves the building to a higher rate.",
-  "ru": "Содержание обходится вдвое дешевле стандартной нормы [Concept('concept_construction','строительства')] на уровень: для железных дорог с ранними или паровыми поездами, малых портов, а также ранних и угольных электростанций, уровни которых несут мало трафика или мощности. Более поздний метод переводит здание на более высокую ставку."
+  "en": "Upkeep at half the standard rate of [concept_construction] per level. This covers railways on early or steam trains and small ports. It also covers early and coal-fired power plants. Their levels carry little traffic or output. A later method moves the building to a higher rate.",
+  "ru": "Содержание обходится вдвое дешевле стандартной нормы [Concept('concept_construction','строительства')] на уровень. Это касается железных дорог с ранними или паровыми поездами и малых портов. Это касается и ранних и угольных электростанций. Их уровни несут мало трафика или мощности. Более поздний метод переводит здание на более высокую ставку."
  },
  "pm_maintenance_graded_standard": {
   "en": "Standard Maintenance",
@@ -6892,8 +6944,8 @@
   "ru": "Без посвящения"
  },
  "pm_monument_undedicated_desc": {
-  "en": "The stone is up; the meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
-  "ru": "Камень стоит, но смысл ещё не определён. Монумент без посвящения даёт престиж и привлекает посетителей, не более. #R Выбранное посвящение необратимо.#!"
+  "en": "The stone is up. The meaning is not yet settled. An undedicated monument gives prestige and draws visitors, nothing more. #R The dedication, once chosen, is permanent.#!",
+  "ru": "Камень стоит. Смысл ещё не определён. Монумент без посвящения даёт престиж и привлекает посетителей, не более. #R Выбранное посвящение необратимо.#!"
  },
  "pm_monument_war_memorial": {
   "en": "War Memorial",
@@ -7739,6 +7791,10 @@
   "en": "The herds graze and eat hay and grain with nothing mixed in.",
   "ru": "Стада пасутся и едят сено и зерно без каких-либо добавок."
  },
+ "pm_plastic_explosives": {
+  "en": "Plastic Explosives",
+  "ru": "Пластиковая взрывчатка"
+ },
  "pm_political_commissars": {
   "en": "Political Commissars",
   "ru": "Политкомиссары"
@@ -8036,8 +8092,8 @@
   "ru": "Земельные наделы"
  },
  "pm_resettlement_land_grants_desc": {
-  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens; peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
-  "ru": "Бесплатная земля для желающих её обрабатывать. Набирает безработных и крестьян низших слоёв, не ниже граждан второго сорта; при крепостном праве крестьяне уйти не могут.$resettlement_programme_bonus_pm_line$"
+  "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens. Peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
+  "ru": "Бесплатная земля для желающих её обрабатывать. Набирает безработных и крестьян низших слоёв, не ниже граждан второго сорта. При крепостном праве крестьяне уйти не могут.$resettlement_programme_bonus_pm_line$"
  },
  "pm_resettlement_managed_retreat": {
   "en": "Managed Retreat",
@@ -8116,8 +8172,8 @@
   "ru": "Спецпоселения"
  },
  "pm_resettlement_special_settlements_desc": {
-  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way; the farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
-  "ru": "Землевладельцы-фермеры, депортированные при коллективизации. Набирает фермеров, где бы они ни находились. Многие умирают в пути; оставшиеся фермеры становятся радикалами.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
+  "en": "Landholding farmers deported under collectivization. Recruits farmers wherever they are. Many die on the way. The farmers left behind turn radical.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$",
+  "ru": "Землевладельцы-фермеры, депортированные при коллективизации. Набирает фермеров, где бы они ни находились. Многие умирают в пути. Оставшиеся фермеры становятся радикалами.$resettlement_programme_bonus_pm_line$$resettlement_declaration_pm_line$"
  },
  "pm_resettlement_work_settlements": {
   "en": "Work Settlements",
