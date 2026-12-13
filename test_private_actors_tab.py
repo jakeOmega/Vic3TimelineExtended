@@ -476,6 +476,9 @@ class StructureTest(unittest.TestCase):
                                                                   # (country variables) its arrows read
                                                                   "te_pa_actor_foreign", "te_pa_view_rows",
                                                                   "te_pa_view_cap", "te_pa_view_src", "te_pa_view_slot",
+                                                                  # Organizations Abroad (2026-12-13): the popup's
+                                                                  # country and marked organization (player variables)
+                                                                  "te_pa_fb_view_cap", "te_pa_fb_view_org",
                                                                   # the rights track's third pass: the petition box's
                                                                   # reach line, shown for kind 6 (a country variable)
                                                                   "te_pa_move_kind",

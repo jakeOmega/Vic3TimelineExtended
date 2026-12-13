@@ -42959,18 +42959,6 @@
   "en": "The investigation's priority falls by one, and it frees one of our covert operation slots.",
   "ru": "Приоритет расследования падает на единицу, и освобождается один из наших слотов тайных операций."
  },
- "te_pa_di_moves_tt": {
-  "en": "Our investigation of another actor ends, since one runs at a time. Its priority carries over.",
-  "ru": "Наше расследование другого актора заканчивается, так как одновременно ведётся одно. Его приоритет сохраняется."
- },
- "te_pa_di_name_crim": {
-  "en": "our criminal network",
-  "ru": "наша преступная сеть"
- },
- "te_pa_di_name_org": {
-  "en": "the organization of the [GetPlayer.MakeScope.Var('te_pa_di_target').GetPoliticalMovement.GetName]",
-  "ru": "организация движения «[GetPlayer.MakeScope.Var('te_pa_di_target').GetPoliticalMovement.GetName]»"
- },
  "te_pa_di_not_max_tt": {
   "en": "The priority is below its maximum (#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_max')|0]#!)",
   "ru": "Приоритет ниже максимального (#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_max')|0]#!)"
@@ -42992,12 +42980,16 @@
   "ru": "Это один из наших собственных частных акторов, за которым может наблюдать расследование"
  },
  "te_pa_di_page_on": {
-  "en": "Under our Domestic Investigation at priority #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: its chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#! higher",
-  "ru": "Под нашим Внутренним расследованием с приоритетом #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: шанс раскрытия выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!"
+  "en": "Under our Domestic Investigation at priority #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]#!: its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher",
+  "ru": "Под нашим Внутренним расследованием с приоритетом #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]#!: шанс раскрытия выше на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!"
  },
  "te_pa_di_page_on_tt": {
-  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft.\\nPriority 1 is free. Each level above it fills a covert operation slot.",
-  "ru": "#b Внутреннее расследование#!\\nНаша служба наблюдает за этим актором, пока мы не прекратим. Шанс раскрытия выше на #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, умноженное на #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_mult')|2]#! за приоритет, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! за Разведывательный потенциал и #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! за Шпионское ремесло.\\nПриоритет 1 бесплатен. Каждый уровень сверх него занимает один слот тайных операций."
+  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#! for running #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigations at once.\\nPriority 1 is free. Each level above it fills a covert operation slot. Each investigation beyond the first spreads our service thinner: every one's figure is divided by 1 plus #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! for each other one.",
+  "ru": "#b Внутреннее расследование#!\\nНаша служба наблюдает за этим актором, пока мы не прекратим. Шанс раскрытия выше на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, умноженное на #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! за приоритет, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! за Разведывательный потенциал, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! за Шпионское ремесло и #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#! за то, что одновременно ведётся #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! расследований.\\nПриоритет 1 бесплатен. Каждый уровень сверх него занимает один слот тайных операций. Каждое расследование сверх первого распыляет нашу службу: значение каждого делится на 1 плюс #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! за каждое другое."
+ },
+ "te_pa_di_spread_tt": {
+  "en": "We already run #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigations, so this one spreads our service thinner: each of them will add #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_next_factor')|%0]#! of what a single investigation adds, the ones running now included.",
+  "ru": "Мы уже ведём #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! расследований, поэтому это распылит нашу службу: каждое из них будет добавлять #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_next_factor')|%0]#! от того, что добавляет одно расследование, включая уже ведущиеся."
  },
  "te_pa_di_stop_btn": {
   "en": "Call Off",
@@ -43008,8 +43000,8 @@
   "ru": "#b Прекратить расследование#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_di_stop_does_tt": {
-  "en": "We call off the Domestic Investigation. Any covert operation slots it filled are freed.",
-  "ru": "Мы прекращаем Внутреннее расследование. Все слоты тайных операций, которые оно занимало, освобождаются."
+  "en": "We call off this investigation. Any covert operation slots it filled are freed, and any others we run each add more, since our service is spread less thin.",
+  "ru": "Мы прекращаем это расследование. Все слоты тайных операций, которые оно занимало, освобождаются, а каждое другое наше расследование добавляет больше, так как служба распылена меньше."
  },
  "te_pa_di_up_btn": {
   "en": "Raise Priority",
@@ -43071,25 +43063,77 @@
   "en": " It points to what the concession's subsidies cost its treasury.",
   "ru": " Она ссылается на то, во что субсидии концессии обходятся её казне."
  },
+ "te_pa_fb_act_fund_btn": {
+  "en": "Fund",
+  "ru": "Финансировать"
+ },
+ "te_pa_fb_act_fund_tt": {
+  "en": "#b Fund This Organization#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "ru": "#b Финансировать эту организацию#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_fb_act_head": {
+  "en": "The organizations of [Country.GetName]",
+  "ru": "Организации страны [Country.GetName]"
+ },
+ "te_pa_fb_act_intro": {
+  "en": "Fund an organization to pay into its Funds each quarter and raise its militancy, or Undermine it to drain its Funds, press its weakest holding and raise its chance of exposure. Each is a covert operation that takes influence and an operation slot for as long as it runs, and one of each can run in a country: pressing Fund or Undermine where ours already runs turns it to this organization, and it starts over.",
+  "ru": "Финансируйте организацию, чтобы каждый квартал пополнять её фонды и повышать её воинственность, или подрывайте её, чтобы истощать её фонды, давить на её самое слабое владение и повышать шанс её раскрытия. Каждое из этого — тайная операция, которая стоит влияния и слота операции, пока длится, и в одной стране может идти лишь по одной каждого вида: нажатие «Финансировать» или «Подрывать» там, где наша уже идёт, перенацеливает её на эту организацию, и она начинается заново."
+ },
+ "te_pa_fb_act_op_btn": {
+  "en": "Choose Organization",
+  "ru": "Выбрать организацию"
+ },
+ "te_pa_fb_act_op_tt": {
+  "en": "#b Choose Organization#!\\nOpens Organizations Abroad on the target's organizations. Pressing Fund or Undermine on another one turns this operation to it, and it starts over.",
+  "ru": "#b Выбрать организацию#!\\nОткрывает «Организации за рубежом» с организациями цели. Нажатие «Финансировать» или «Подрывать» у другой перенацеливает эту операцию на неё, и она начинается заново."
+ },
+ "te_pa_fb_act_open_tt": {
+  "en": "#b Fund or Undermine#!\\nOpens Organizations Abroad: this country's organizations, each with Fund and Undermine, our covert operations to back it or work against it.",
+  "ru": "#b Финансировать или подрывать#!\\nОткрывает «Организации за рубежом»: организации этой страны, у каждой кнопки «Финансировать» и «Подрывать» — наши тайные операции, чтобы поддержать её или действовать против неё."
+ },
+ "te_pa_fb_act_ours_fb": {
+  "en": "We fund it",
+  "ru": "Мы её финансируем"
+ },
+ "te_pa_fb_act_ours_ub": {
+  "en": "We undermine it",
+  "ru": "Мы её подрываем"
+ },
+ "te_pa_fb_act_title": {
+  "en": "Organizations Abroad",
+  "ru": "Организации за рубежом"
+ },
+ "te_pa_fb_act_ub_btn": {
+  "en": "Undermine",
+  "ru": "Подрывать"
+ },
+ "te_pa_fb_act_ub_tt": {
+  "en": "#b Undermine This Organization#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "ru": "#b Подрывать эту организацию#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_fb_launch_already_tt": {
+  "en": "Our Fund a Foreign Organization operation there doesn't already fund it",
+  "ru": "Наша операция «Финансирование иностранной организации» там ещё не финансирует её"
+ },
+ "te_pa_fb_launch_cost_tt": {
+  "en": "The operation starts in its country, naming this organization. It takes an operation slot and its influence for as long as it runs.",
+  "ru": "Операция начинается в её стране и называет эту организацию. Она занимает слот операции и стоит своего влияния, пока длится."
+ },
+ "te_pa_fb_launch_influence_tt": {
+  "en": "We have the influence to pay for the operation",
+  "ru": "У нас хватает влияния, чтобы оплатить операцию"
+ },
+ "te_pa_fb_launch_org_tt": {
+  "en": "We can fund this organization: it is active, no other country funds it, and we don't work against it",
+  "ru": "Мы можем финансировать эту организацию: она активна, ни одна другая страна её не финансирует, и мы не действуем против неё"
+ },
  "te_pa_fb_marked_cut_tt": {
   "en": "The organization is marked as foreign-backed, so this costs half as much.",
   "ru": "Организация помечена как поддерживаемая из-за рубежа, поэтому это стоит вдвое дешевле."
  },
- "te_pa_fb_next_button": {
-  "en": "Another Organization",
-  "ru": "Другая организация"
- },
  "te_pa_fb_next_effect_tt": {
-  "en": "This operation funds the next organization there and starts over.",
-  "ru": "Эта операция финансирует следующую организацию там и начинается заново."
- },
- "te_pa_fb_next_tt": {
-  "en": "#b Another Organization#!\\nFund the next organization in the target instead, the best-aligned first, each in turn. The operation starts over, #R Preparatory#! again, and the organization it funded now stops receiving our money.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]",
-  "ru": "#b Другая организация#!\\nВместо этого финансировать следующую организацию в целевой стране, сначала наиболее подходящую, затем по очереди остальные. Операция начинается заново, снова #R Подготовительная#!, а профинансированная организация перестаёт получать наши деньги.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
- },
- "te_pa_fb_tt_other": {
-  "en": "Another organization in the target can be funded: one not already funded by another country",
-  "ru": "Можно профинансировать другую организацию в целевой стране: не финансируемую уже другой страной"
+  "en": "Our Fund a Foreign Organization operation there turns to this organization and starts over: its network of cutouts is built again from the first month, and the organization it funded loses the money at once.",
+  "ru": "Наша операция «Финансирование иностранной организации» там переключается на эту организацию и начинается заново: её сеть посредников строится снова с первого месяца, а организация, которую она финансировала, сразу теряет деньги."
  },
  "te_pa_firm_open_tt": {
   "en": "Open the firm's page in the $te_pa_system_name$ window.",
@@ -55091,17 +55135,17 @@
   "en": "The government has sent troops to break a strike at a firm's works.",
   "ru": "Правительство послало войска подавить забастовку на предприятиях компании."
  },
+ "te_pa_ub_launch_already_tt": {
+  "en": "Our Undermine a Foreign Organization operation there doesn't already work against it",
+  "ru": "Наша операция «Подрыв иностранной организации» там ещё не действует против неё"
+ },
+ "te_pa_ub_launch_org_tt": {
+  "en": "We can work against this organization: it is active, we don't fund it, and no other country already works against it",
+  "ru": "Мы можем действовать против этой организации: она активна, мы её не финансируем, и ни одна другая страна уже не действует против неё"
+ },
  "te_pa_ub_next_effect_tt": {
-  "en": "This operation works against the next organization there and starts over.",
-  "ru": "Эта операция направляется против следующей организации там и начинается заново."
- },
- "te_pa_ub_next_tt": {
-  "en": "#b Another Organization#!\\nWork against the next organization in the target instead, the one our model stands against most first, each in turn. The operation starts over, #R Preparatory#! again, and the organization it worked against is left alone.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]",
-  "ru": "#b Другая организация#!\\nДействовать против следующей организации в цели вместо этой — начиная с той, против которой наша модель сильнее всего, и далее по очереди. Операция начинается заново, снова #R Подготовка#!, а организацию, против которой она действовала, оставляют в покое.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
- },
- "te_pa_ub_tt_other": {
-  "en": "Another organization in the target can be worked against: one we don't fund and no other country already works against",
-  "ru": "Против другой организации в цели можно действовать: мы её не финансируем, и ни одна другая страна против неё ещё не действует"
+  "en": "Our Undermine a Foreign Organization operation there turns to this organization and starts over: its network of cutouts is built again from the first month, and the organization it worked against is left alone at once.",
+  "ru": "Наша операция «Подрыв иностранной организации» там переключается на эту организацию и начинается заново: её сеть посредников строится снова с первого месяца, а организацию, против которой она действовала, сразу оставляют в покое."
  },
  "te_pa_un_name_arms_embargo": {
   "en": "Arms Embargo",

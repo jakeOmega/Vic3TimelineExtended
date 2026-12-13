@@ -2971,25 +2971,37 @@
   "en": "Every tier reached.",
   "de": "Alle Stufen erreicht."
  },
- "je_iw_te_pa_di_down_tt": {
-  "en": "#bold Lower the investigation's priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "de": "#bold Priorität der Ermittlung senken#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
- },
- "je_iw_te_pa_di_line": {
-  "en": "Domestic Investigation of [GetPlayer.GetCustom('te_pa_di_name')], priority #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: chance of exposure #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!",
-  "de": "Inlandsermittlung gegen [GetPlayer.GetCustom('te_pa_di_name')], Priorität #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: Aufdeckungschance #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!"
+ "je_iw_te_pa_di_head": {
+  "en": "Domestic Investigations: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! running, filling #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! operation slots",
+  "de": "Inlandsermittlungen: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! laufend, sie belegen #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! Operationsplätze"
  },
  "je_iw_te_pa_di_line_tt": {
-  "en": "#bold Domestic Investigation#!\\nNot an operation abroad: our service watches one of our own actors, set from its page in the Private Actors window. Priority 1 is free. Each level above it fills one operation slot, so it competes with our operations abroad. Its page's line breaks down what it adds.",
-  "de": "#bold Inlandsermittlung#!\\nKeine Operation im Ausland: Unser Dienst überwacht einen unserer eigenen Akteure, eingestellt auf dessen Seite im Fenster „Private Akteure“. Priorität 1 ist kostenlos. Jede Stufe darüber belegt einen Operationsplatz und konkurriert so mit unseren Operationen im Ausland. Die Zeile auf der Seite des Akteurs schlüsselt auf, was sie bewirkt."
+  "en": "#bold Domestic Investigations#!\\nNot operations abroad: our service watches our own firms, organizations and criminal networks, chosen here or from each actor's page in the Private Actors window. Priority 1 is free. Each level above it fills one operation slot, so it competes with our operations abroad. Running several spreads our service thinner: each one's figure is divided by 1 plus #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! for each other one, #v ×[GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#! now. Each line's figure breaks down on hover.",
+  "de": "#bold Inlandsermittlungen#!\\nKeine Operationen im Ausland: Unser Dienst überwacht unsere eigenen Unternehmen, Organisationen und kriminellen Netzwerke, ausgewählt hier oder auf der Seite des jeweiligen Akteurs im Fenster „Private Akteure“. Priorität 1 ist kostenlos. Jede Stufe darüber belegt einen Operationsplatz und konkurriert so mit unseren Operationen im Ausland. Mehrere gleichzeitig verteilen unseren Dienst dünner: Der Wert jeder Ermittlung wird durch 1 plus #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! für jede weitere geteilt, derzeit #v ×[GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#!. Der Wert jeder Zeile wird beim Darüberfahren aufgeschlüsselt."
  },
- "je_iw_te_pa_di_stop_tt": {
-  "en": "#bold Call Off the Investigation#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "de": "#bold Ermittlung abbrechen#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+ "je_iw_te_pa_di_none": {
+  "en": "None running. Add one below, or from an actor's page in the Private Actors window.",
+  "de": "Keine laufend. Füge unten eine hinzu oder auf der Seite eines Akteurs im Fenster „Private Akteure“."
  },
- "je_iw_te_pa_di_up_tt": {
-  "en": "#bold Raise the investigation's priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "de": "#bold Priorität der Ermittlung erhöhen#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+ "je_iw_te_pa_di_pick_close": {
+  "en": "Close the List",
+  "de": "Liste schließen"
+ },
+ "je_iw_te_pa_di_pick_head": {
+  "en": "Our actors that no investigation watches yet:",
+  "de": "Unsere Akteure, die noch keine Ermittlung überwacht:"
+ },
+ "je_iw_te_pa_di_pick_open": {
+  "en": "Add an Investigation",
+  "de": "Ermittlung hinzufügen"
+ },
+ "je_iw_te_pa_di_pick_tt": {
+  "en": "#bold Add an Investigation#!\\nLists every firm, organization and criminal network of ours that no investigation watches yet, each with Investigate.",
+  "de": "#bold Ermittlung hinzufügen#!\\nListet jedes unserer Unternehmen, jede Organisation und jedes kriminelle Netzwerk auf, das noch keine Ermittlung überwacht, jeweils mit „Ermitteln“."
+ },
+ "je_iw_te_pa_di_row_power": {
+  "en": "Exposure #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!",
+  "de": "Enttarnung #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!"
  },
  "je_iw_tradecraft_header": {
   "en": "#bold Tradecraft#!",

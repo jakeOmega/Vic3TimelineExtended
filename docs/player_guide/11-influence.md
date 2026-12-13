@@ -326,10 +326,11 @@ ten. You can run one operation of each type at first, and one
 more of each type with Mainframe Computers, with Cyber Warfare and with a
 [Veteran](#tradecraft) agency.
 
-Under the Private Actors rule, a Domestic Investigation of one of your own
-firms, organizations or criminal networks also fills slots: none at priority 1,
-one for each level above it. It shows under your operations, where you can
-raise or lower its priority or call it off (see [Domestic
+Under the Private Actors rule, Domestic Investigations of your own firms,
+organizations or criminal networks also fill slots: none at priority 1, one for
+each level above it. They show under your operations, where you can raise or
+lower each one's priority, call it off, or start one on any of your actors with
+Add an Investigation (see [Domestic
 investigation](03-economy.md#domestic-investigation)).
 
 ### Covert funding levels
@@ -412,8 +413,8 @@ have agencies of their own.
 | Incite Colonial Autonomy | Every colony of 1,000 people or more the target holds gains 0.5 autonomy a month; a colony that reaches 100 breaks away | Target holds a colony of 1,000 people or more; Simple or Full Colonies setting of the Space Race rule | 100 |
 | Sabotage Colony | The target's most populous colony loses 1% of its people a month and gains 0.25 autonomy | Target holds a colony; Simple or Full Colonies; Seasoned Tradecraft | 100 |
 | Survey Colony Defenses | Your fleets fire 20% harder on the defenses of the target's colonies, and your Fleets panel shows their Defenses, integrity and marines | Target holds a colony; Full Colonies setting | 50 |
-| Fund a Foreign Organization | One of the target's organizations, the one you are best aligned with, receives money from abroad each quarter (0.025% of the target's GDP a year, up to four times that), and its militancy rises by up to 12; Another Organization on the row switches to the next one and starts over. Exposed, it is marked foreign-backed for 10 years | Target has an organization no other country funds; Private Actors rule | 50 |
-| Undermine a Foreign Organization | One of the target's organizations, the one your political model stands against most (an independence organization in your own subject first), loses money each quarter (0.025% of the target's GDP a year, up to four times that, never more than it holds), its open body (or its network once underground) takes 5 pressure a quarter per step, and its chance of having its secrets uncovered rises by 5 per step, at most 20; Another Organization on the row switches to the next one. Exposed, the organization's outrage rises by 10 and its grievance by 1 | Target has an organization you don't fund and no other country works against; Private Actors rule | 50 |
+| Fund a Foreign Organization | One of the target's organizations, the one you are best aligned with, receives money from abroad each quarter (0.025% of the target's GDP a year, up to four times that), and its militancy rises by up to 12; Choose Organization on the row lists the target's organizations, and funding another switches to it and starts over. Exposed, it is marked foreign-backed for 10 years | Target has an organization no other country funds; Private Actors rule | 50 |
+| Undermine a Foreign Organization | One of the target's organizations, the one your political model stands against most (an independence organization in your own subject first), loses money each quarter (0.025% of the target's GDP a year, up to four times that, never more than it holds), its open body (or its network once underground) takes 5 pressure a quarter per step, and its chance of having its secrets uncovered rises by 5 per step, at most 20; Choose Organization on the row lists the target's organizations to switch to. Exposed, the organization's outrage rises by 10 and its grievance by 1 | Target has an organization you don't fund and no other country works against; Private Actors rule | 50 |
 | Counterintelligence Support | Target: +8 economic, military and ideological covert defense. You: nothing | Target is a friend and has no other protector | 25 |
 
 An operation uses its influence for as long as it runs, more the worse the
@@ -422,6 +423,16 @@ exposure](#detection-and-exposure)). As with any pact, a great power pays double
 and a major power 50% more, and you need the influence available to
 launch it. Like the base game's Fund Lobbies, every operation builds you up to
 1,000 Involvement in each strategic region where the target is local.
+
+You can also fund or undermine a particular organization from its own row:
+open another country's Private Actors tab in its National Info and press the
+covert icon at the end of an organization's row. Organizations Abroad lists
+that country's organizations with Fund and Undermine on each, and says which
+your operations already back or work against. Fund or Undermine starts the
+operation on that organization, under the same requirements as from the
+diplomacy lens; where yours of that kind already runs in the country, it turns
+the operation to the new organization and it starts over. The same list opens
+from Choose Organization on the operation's row in the Covert tab.
 
 Counterintelligence Support is open: it is never rolled for detection and never
 exposed, needs no technology, and an Intelligence Sharing Pact with the target

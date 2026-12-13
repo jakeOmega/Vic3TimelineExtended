@@ -45,6 +45,194 @@ types te_pa_movement_types
 	### describes the firms (the currencies' and the posture's).
 	### ======================================================================
 
+	### Fund or Undermine on another country's organization (its row in that
+	### country's Private Actors tab, National Info; Jake, 2026-12-13): the
+	### covert operations' icon in the arrow's place, shown where we could act
+	### on an organization at all (te_pa_fb_view_sgui: the rules on, an
+	### organization not ours). The click remembers its country and opens
+	### Organizations Abroad (te_pa_fb_act_popup) on its organizations, each
+	### with Fund and Undermine. The instance gives nothing: the data context
+	### is the row (ScriptContainer).
+	type te_pa_fb_row_button = button {
+		datacontext = "[GetScriptedGui('te_pa_fb_view_sgui')]"
+		visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+		size = { 24 24 }
+		parentanchor = center
+		texture = "gfx/interface/icons/diplomatic_action_icons/covert_fund_org_action.dds"
+		onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'pa_fb_act' )]"
+		tooltip = "te_pa_fb_act_open_tt"
+	}
+
+	### Organizations Abroad (te_popup = pa_fb_act; te_pa_fb_effects.txt's
+	### te_pa_fb_view): one country's organizations, each with Fund and
+	### Undermine, the foreign-backing operations started on it or turned to it
+	### (te_pa_fb_launch_sgui, te_pa_ub_launch_sgui). The country is the one
+	### the player last opened it on, stored as its capital (te_pa_fb_view_cap,
+	### the stored-capital route to a country, gotcha #15); its list is that
+	### country's te_pa_ma_rows, each row shown while it is an organization we
+	### could act on (te_pa_fb_view_sgui). The organization it was opened on
+	### is marked. 640 wide, the popup's default; its rows 600.
+	type te_pa_fb_act_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'pa_fb_act')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_pa_fb_act_title"
+		}
+		blockoverride "popup_size" {
+			size = { 660 620 }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetPlayer.MakeScope.Var('te_pa_fb_view_cap').IsSet]"
+				datacontext = "[GetPlayer.MakeScope.Var('te_pa_fb_view_cap').GetState.GetCountry]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				textbox = {
+					autoresize = yes
+					multiline = yes
+					maximumsize = { 610 -1 }
+					minimumsize = { 610 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					default_format = "#title"
+					text = "te_pa_fb_act_head"
+				}
+				textbox = {
+					autoresize = yes
+					multiline = yes
+					maximumsize = { 610 -1 }
+					minimumsize = { 610 -1 }
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "te_pa_fb_act_intro"
+				}
+				flowcontainer = {
+					datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+
+					item = {
+						te_pa_fb_act_row = {
+							datacontext = "[Scope.GetScriptContainer]"
+						}
+					}
+				}
+			}
+		}
+	}
+
+	### One organization in Organizations Abroad: its icon, its name (marked
+	### where the popup was opened on it), its stage, our operation on it if
+	### any, then Fund and Undermine. 610: 28 + 6 + 200 + 6 + 100 + 6 + 100 +
+	### 6 + 70 + 6 + 82.
+	type te_pa_fb_act_row = flowcontainer {
+		datacontext = "[GetScriptedGui('te_pa_fb_view_sgui')]"
+		visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 6
+		minimumsize = { 610 36 }
+
+		background = {
+			visible = "[EqualTo_string( ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting, GetPlayer.MakeScope.Var('te_pa_fb_view_org').GetPoliticalMovement.GetNameNoFormatting )]"
+			using = entry_bg_simple
+		}
+
+		icon = {
+			datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+			size = { 28 28 }
+			parentanchor = vcenter
+			texture = "[PoliticalMovement.GetTexture]"
+		}
+		textbox = {
+			size = { 200 34 }
+			parentanchor = vcenter
+			multiline = yes
+			elide = right
+			fontsize_min = 13
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "te_pa_di_org_name"
+		}
+		textbox = {
+			size = { 100 34 }
+			parentanchor = vcenter
+			elide = right
+			fontsize_min = 13
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			text = "[ScriptContainer.GetCustom('te_pa_org_stage_c')]"
+		}
+		widget = {
+			size = { 100 34 }
+			parentanchor = vcenter
+
+			textbox = {
+				visible = "[GetScriptedGui('te_pa_fb_ours_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+				size = { 100 34 }
+				elide = right
+				fontsize_min = 13
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				text = "te_pa_fb_act_ours_fb"
+			}
+			textbox = {
+				visible = "[GetScriptedGui('te_pa_ub_ours_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+				size = { 100 34 }
+				elide = right
+				fontsize_min = 13
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				text = "te_pa_fb_act_ours_ub"
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 70 28 }
+			parentanchor = vcenter
+			datacontext = "[GetScriptedGui('te_pa_fb_launch_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_fb_act_fund_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 64
+				elide = right
+				using = te_pa_fontsize_row
+				text = "te_pa_fb_act_fund_btn"
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 82 28 }
+			parentanchor = vcenter
+			datacontext = "[GetScriptedGui('te_pa_ub_launch_sgui')]"
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+			tooltip = "te_pa_fb_act_ub_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 76
+				elide = right
+				using = te_pa_fontsize_row
+				text = "te_pa_fb_act_ub_btn"
+			}
+		}
+	}
+
 	### The arrow at the end of a movement actor's row: opens the Private
 	### Actors window on it, as te_pa_firm_open_button does on a firm. The
 	### instance gives the PoliticalMovement as its datacontext; the focus key
@@ -331,6 +519,16 @@ types te_pa_movement_types
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 			}
 		}
+		### Another country's organization: in the arrow's place, Fund or
+		### Undermine (te_pa_fb_row_button), which opens Organizations Abroad:
+		### the player's own move, under te_player_acts_abroad.
+		widget = {
+			position = { 456 0 }
+			size = { 24 44 }
+			using = te_player_acts_abroad
+
+			te_pa_fb_row_button = {}
+		}
 	}
 
 	### An organization's holdings on its row, one 16 icon a holding while
@@ -474,6 +672,13 @@ types te_pa_movement_types
 			te_pa_ma_open_button = {
 				datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
 			}
+		}
+		widget = {
+			position = { 452 5 }
+			size = { 24 24 }
+			using = te_player_acts_abroad
+
+			te_pa_fb_row_button = {}
 		}
 
 		### The headline strip.

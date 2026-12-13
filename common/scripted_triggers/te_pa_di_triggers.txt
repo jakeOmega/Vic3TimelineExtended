@@ -1,4 +1,4 @@
-﻿# Private Actors: the Domestic Investigation's triggers (te_pa_di_values.txt has the figures, te_pa_di_effects.txt the
+﻿# Private Actors: the Domestic Investigations' triggers (te_pa_di_values.txt has the figures, te_pa_di_effects.txt the
 # effects). Nothing here reads a culture, a religion or a homeland.
 
 # An actor's scope: one the investigation can watch: a firm (a record that is neither a movement actor nor a container
@@ -30,16 +30,59 @@ te_pa_di_actor_ours = {
 	}
 }
 
-# Country scope. An investigation is running.
-te_pa_di_running = {
-	has_variable = te_pa_di_target
+# An actor's scope (a firm, an organization's movement, a criminal network's container): under its own country's
+# investigation at priority $P$ (1 to 3), that is, in the country's list te_pa_di_p$P$. A network's country is its
+# parent, every other actor's its owner.
+te_pa_di_at = {
+	OR = {
+		AND = {
+			te_pa_is_ca = yes
+			parent ?= {
+				has_variable_list = te_pa_di_p$P$
+				is_target_in_variable_list = { name = te_pa_di_p$P$ target = prev }
+			}
+		}
+		AND = {
+			te_pa_is_ca = no
+			owner ?= {
+				has_variable_list = te_pa_di_p$P$
+				is_target_in_variable_list = { name = te_pa_di_p$P$ target = prev }
+			}
+		}
+	}
 }
 
-# Country scope, scope:te_pa_row a row: the row's actor is the one under investigation.
+# An actor's scope: under its own country's investigation at any priority.
+te_pa_di_on = {
+	OR = {
+		te_pa_di_at = { P = 1 }
+		te_pa_di_at = { P = 2 }
+		te_pa_di_at = { P = 3 }
+	}
+}
+
+# Country scope. At least one investigation is running.
+te_pa_di_running = {
+	OR = {
+		AND = {
+			has_variable_list = te_pa_di_p1
+			any_in_list = { variable = te_pa_di_p1 always = yes }
+		}
+		AND = {
+			has_variable_list = te_pa_di_p2
+			any_in_list = { variable = te_pa_di_p2 always = yes }
+		}
+		AND = {
+			has_variable_list = te_pa_di_p3
+			any_in_list = { variable = te_pa_di_p3 always = yes }
+		}
+	}
+}
+
+# Country scope, scope:te_pa_row a row: the row's actor is under investigation.
 te_pa_di_row_is_target = {
-	has_variable = te_pa_di_target
 	scope:te_pa_row ?= {
-		var:te_pa_r_firm ?= { this = root.var:te_pa_di_target }
+		var:te_pa_r_firm ?= { te_pa_di_on = yes }
 	}
 }
 
@@ -48,37 +91,44 @@ te_pa_di_agency_on = {
 	has_journal_entry = je_covert_warfare
 }
 
-# Country scope (a scripted GUI's, scope:te_pa_row the row): the button that puts the row's actor under investigation.
-# Each condition its own custom_tooltip, so a grayed button says which fails.
-te_pa_di_can_open_row = {
-	custom_tooltip = {
-		text = te_pa_di_ours_tt
-		exists = scope:te_pa_row
-		scope:te_pa_row = {
-			var:te_pa_r_firm ?= {
-				te_pa_di_kind_ok = yes
-				OR = {
-					AND = {
-						te_crim_is_net = yes
-						parent = root
-					}
-					AND = {
-						te_pa_is_ca = no
-						owner = root
-					}
+# Country scope (a scripted GUI's, scope:te_pa_row the row): the row's actor is one an investigation can watch: a firm,
+# an organization or a criminal network of ours.
+te_pa_di_row_kind_ok = {
+	exists = scope:te_pa_row
+	scope:te_pa_row = {
+		var:te_pa_r_firm ?= {
+			te_pa_di_kind_ok = yes
+			OR = {
+				AND = {
+					te_crim_is_net = yes
+					parent = root
+				}
+				AND = {
+					te_pa_is_ca = no
+					owner = root
 				}
 			}
 		}
 	}
 }
 
-# Country scope. The priority can go up: below the top, a free covert operation slot (which needs the Covert Warfare
-# entry), and the step to 3 an Established agency, as a covert operation's (covert_possible_priority_up).
+# Country scope (a scripted GUI's, scope:te_pa_row the row): the button that puts the row's actor under investigation.
+# Each condition its own custom_tooltip, so a grayed button says which fails.
+te_pa_di_can_open_row = {
+	custom_tooltip = {
+		text = te_pa_di_ours_tt
+		te_pa_di_row_kind_ok = yes
+	}
+}
+
+# Country scope, scope:te_pa_row the row of an actor under investigation. Its priority can go up: below the top, a free
+# covert operation slot (which needs the Covert Warfare entry), and the step to 3 an Established agency, as a covert
+# operation's (covert_possible_priority_up).
 te_pa_di_can_up = {
-	te_pa_di_running = yes
+	te_pa_di_row_is_target = yes
 	custom_tooltip = {
 		text = te_pa_di_not_max_tt
-		te_pa_di_v_pri < te_pa_di_pri_max
+		scope:te_pa_row = { te_pa_di_row_pri < te_pa_di_pri_max }
 	}
 	custom_tooltip = {
 		text = te_pa_di_agency_tt
@@ -89,7 +139,7 @@ te_pa_di_can_up = {
 		covert_operations_available_slots >= 1
 	}
 	trigger_if = {
-		limit = { te_pa_di_v_pri >= 2 }
+		limit = { scope:te_pa_row = { te_pa_di_row_pri >= 2 } }
 		custom_tooltip = {
 			text = iw_priority_3_needs_tradecraft_tt
 			covert_tradecraft_unlocks_priority_3 = yes
@@ -97,12 +147,12 @@ te_pa_di_can_up = {
 	}
 }
 
-# Country scope. The priority can go down: above 1.
+# Country scope, scope:te_pa_row the row of an actor under investigation. Its priority can go down: above 1.
 te_pa_di_can_down = {
-	te_pa_di_running = yes
+	te_pa_di_row_is_target = yes
 	custom_tooltip = {
 		text = te_pa_di_not_min_tt
-		te_pa_di_v_pri >= 2
+		scope:te_pa_row = { te_pa_di_row_pri >= 2 }
 	}
 }
 
@@ -117,6 +167,24 @@ te_pa_di_ai_worth = {
 		AND = {
 			te_crim_is_net = yes
 			te_crim_v_stage >= 2
+		}
+	}
+}
+
+# Country scope. One of its investigations watches an actor worth an AI government's (te_pa_di_ai_worth).
+te_pa_di_any_worth = {
+	OR = {
+		AND = {
+			has_variable_list = te_pa_di_p1
+			any_in_list = { variable = te_pa_di_p1 te_pa_di_ai_worth = yes }
+		}
+		AND = {
+			has_variable_list = te_pa_di_p2
+			any_in_list = { variable = te_pa_di_p2 te_pa_di_ai_worth = yes }
+		}
+		AND = {
+			has_variable_list = te_pa_di_p3
+			any_in_list = { variable = te_pa_di_p3 te_pa_di_ai_worth = yes }
 		}
 	}
 }

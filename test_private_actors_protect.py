@@ -58,6 +58,10 @@ ALLOWED = {
     # Task 9: the Involvement a concession builds each quarter; its opening line (120) names the firm, the Abroad
     # row shows what it has added (te_pa_ab_inv), and a flag it passed under has its line (148)
     "te_pa_cn_involve": "quarterly Involvement, shown on the Abroad row",
+    # Organizations Abroad (2026-12-13): the Fund and Undermine buttons start the covert operation, the pact the
+    # diplomatic action would have made; the button's tooltip names it (covert_op_launch_summary,
+    # te_pa_fb_launch_cost_tt) and it then shows in the Covert Operations tab like any other
+    "te_pa_fb_launch": "the operation it starts, named on the button and shown in the Covert Operations tab",
 }
 
 

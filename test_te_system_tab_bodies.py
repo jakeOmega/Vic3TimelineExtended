@@ -16,7 +16,7 @@ import unittest
 
 import functools
 
-from gui_test_helpers import (GUARD, _children, _close, _instances, _read, _strip_comments, _type_body, custom_loc,
+from gui_test_helpers import (ABROAD_GUARD, GUARD, GUARDS, _children, _close, _instances, _read, _strip_comments, _type_body, custom_loc,
                               file_templates, file_types, is_entry_read, load_loc, loc_closure, loc_index, loc_reads,
                               markup_reads, mod_gui_paths, mod_types, open_types, panel_loc_keys, panel_view,
                               personal_text, skipped_overrides, type_closure, ungated_world_reads, unguarded_controls,
@@ -453,6 +453,20 @@ class GuardTemplateTest(unittest.TestCase):
         self.assertLess(raw.index(f"template {GUARD}"), raw.index("types te_system_tab_widgets"))
         self.assertEqual(_templates()[GUARD].strip(), 'visible = "[Country.IsLocalPlayer]"')
 
+    def test_the_abroad_template(self):
+        """The one exception (owner, 2026-12-13): the player's own move on
+        another country shows only there, and never to an observer."""
+        raw = _read(WIDGETS)
+        want = 'visible = "[And( Not( Country.IsLocalPlayer ), Not( GetMetaPlayer.IsObserver ) )]"'
+        self.assertEqual(_templates()[ABROAD_GUARD].strip(), want)
+        self.assertLess(raw.index(f"template {ABROAD_GUARD}"), raw.index("types te_system_tab_widgets"))
+        # its one user's control acts as the player: every Execute roots on GetPlayer
+        body = _type_body(_read(os.path.join(REPO, "gui", "te_pa_movement.gui")), "te_pa_fb_row_button")
+        calls = re.findall(r"ScriptedGui\.Execute\( (.+?) \)\]", body)
+        self.assertTrue(calls)
+        for call in calls:
+            self.assertTrue(call.startswith("GuiScope.SetRoot( GetPlayer.MakeScope )"), call)
+
     def test_the_closure_follows_every_mod_type(self):
         """Grand Monuments' wide layout reaches its sections and their gm_* rows
         (types the mod writes without te_), and nothing of another system's."""
@@ -475,7 +489,7 @@ class GuardTemplateTest(unittest.TestCase):
         found = 0
         for path in sorted(glob.glob(os.path.join(REPO, "gui", "**", "*.gui"), recursive=True)):
             text = _strip_comments(_read(path))
-            for m in re.finditer(rf"\busing\s*=\s*{GUARD}\b", text):
+            for m in re.finditer(rf"\busing\s*=\s*(?:{GUARD}|{ABROAD_GUARD})\b", text):
                 found += 1
                 where = f"{os.path.relpath(path, REPO)}:{text.count(chr(10), 0, m.start()) + 1}"
                 brace = _enclosing_block(text, m.start())
@@ -485,7 +499,7 @@ class GuardTemplateTest(unittest.TestCase):
                 with self.subTest(at=where):
                     self.assertNotIn("visible", [k for k, _ in props], f"{where}: a widget with its own visible "
                                      f"takes the guard on a wrapper (one visible per widget)")
-                    others = [v for k, v in props if k == "using" and v in templates and v != GUARD]
+                    others = [v for k, v in props if k == "using" and v in templates and v not in GUARDS]
                     self.assertEqual(others, [], f"{where}: {others} sets a visible too; wrap one of them")
                     opener = re.search(r"(\w+) = \{$", text[:brace + 1])
                     instance = opener.group(1) if opener else ""

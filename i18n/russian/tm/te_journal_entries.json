@@ -2867,25 +2867,37 @@
   "en": "Every tier reached.",
   "ru": "Все уровни достигнуты."
  },
- "je_iw_te_pa_di_down_tt": {
-  "en": "#bold Lower the investigation's priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "ru": "#bold Понизить приоритет расследования#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
- },
- "je_iw_te_pa_di_line": {
-  "en": "Domestic Investigation of [GetPlayer.GetCustom('te_pa_di_name')], priority #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: chance of exposure #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!",
-  "ru": "Внутреннее расследование: [GetPlayer.GetCustom('te_pa_di_name')], приоритет #v [JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!, шанс разоблачения #v +[JournalEntry.GetCountry.MakeScope.ScriptValue('te_pa_di_v_power')|0]#!"
+ "je_iw_te_pa_di_head": {
+  "en": "Domestic Investigations: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! running, filling #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#! operation slots",
+  "ru": "Внутренние расследования: ведётся #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#!, занято слотов операций: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_slots_used')|0]#!"
  },
  "je_iw_te_pa_di_line_tt": {
-  "en": "#bold Domestic Investigation#!\\nNot an operation abroad: our service watches one of our own actors, set from its page in the Private Actors window. Priority 1 is free. Each level above it fills one operation slot, so it competes with our operations abroad. Its page's line breaks down what it adds.",
-  "ru": "#bold Внутреннее расследование#!\\nЭто не операция за рубежом: наша служба следит за одним из наших акторов, что задаётся на его странице в окне «Частные акторы». Приоритет 1 бесплатен. Каждый уровень выше него занимает один слот операций, поэтому расследование конкурирует с нашими операциями за рубежом. Строка на его странице показывает, что оно добавляет."
+  "en": "#bold Domestic Investigations#!\\nNot operations abroad: our service watches our own firms, organizations and criminal networks, chosen here or from each actor's page in the Private Actors window. Priority 1 is free. Each level above it fills one operation slot, so it competes with our operations abroad. Running several spreads our service thinner: each one's figure is divided by 1 plus #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! for each other one, #v ×[GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#! now. Each line's figure breaks down on hover.",
+  "ru": "#bold Внутренние расследования#!\\nЭто не операции за рубежом: наша служба следит за нашими собственными фирмами, организациями и преступными сетями, выбранными здесь или на странице каждого актора в окне «Частные акторы». Приоритет 1 бесплатен. Каждый уровень выше него занимает один слот операций, поэтому расследование конкурирует с нашими операциями за рубежом. Несколько расследований сразу распыляют нашу службу: значение каждого делится на 1 плюс #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! за каждое другое, сейчас #v ×[GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#!. Значение каждой строки расписано во всплывающей подсказке."
  },
- "je_iw_te_pa_di_stop_tt": {
-  "en": "#bold Call Off the Investigation#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "ru": "#bold Прекратить расследование#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+ "je_iw_te_pa_di_none": {
+  "en": "None running. Add one below, or from an actor's page in the Private Actors window.",
+  "ru": "Ни одного не ведётся. Начните его ниже или на странице актора в окне «Частные акторы»."
  },
- "je_iw_te_pa_di_up_tt": {
-  "en": "#bold Raise the investigation's priority#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]",
-  "ru": "#bold Повысить приоритет расследования#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).End )]"
+ "je_iw_te_pa_di_pick_close": {
+  "en": "Close the List",
+  "ru": "Закрыть список"
+ },
+ "je_iw_te_pa_di_pick_head": {
+  "en": "Our actors that no investigation watches yet:",
+  "ru": "Наши акторы, за которыми ещё не следит ни одно расследование:"
+ },
+ "je_iw_te_pa_di_pick_open": {
+  "en": "Add an Investigation",
+  "ru": "Начать расследование"
+ },
+ "je_iw_te_pa_di_pick_tt": {
+  "en": "#bold Add an Investigation#!\\nLists every firm, organization and criminal network of ours that no investigation watches yet, each with Investigate.",
+  "ru": "#bold Начать расследование#!\\nПоказывает каждую нашу фирму, организацию и преступную сеть, за которой ещё не следит ни одно расследование, каждую с кнопкой «Расследовать»."
+ },
+ "je_iw_te_pa_di_row_power": {
+  "en": "Exposure #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!",
+  "ru": "Раскрытие #v +[ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#!"
  },
  "je_iw_tradecraft_line_next": {
   "en": "· next [JournalEntry.GetCountry.MakeScope.ScriptValue('covert_disp_tc_next_floor')|0]",

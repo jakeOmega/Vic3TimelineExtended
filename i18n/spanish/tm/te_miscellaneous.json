@@ -43019,18 +43019,6 @@
   "en": "The investigation's priority falls by one, and it frees one of our covert operation slots.",
   "es": "La prioridad de la investigación baja en uno y libera uno de nuestros cupos de operaciones encubiertas."
  },
- "te_pa_di_moves_tt": {
-  "en": "Our investigation of another actor ends, since one runs at a time. Its priority carries over.",
-  "es": "Termina nuestra investigación de otro agente, ya que solo puede haber una a la vez. Su prioridad se mantiene."
- },
- "te_pa_di_name_crim": {
-  "en": "our criminal network",
-  "es": "nuestra red criminal"
- },
- "te_pa_di_name_org": {
-  "en": "the organization of the [GetPlayer.MakeScope.Var('te_pa_di_target').GetPoliticalMovement.GetName]",
-  "es": "la organización del movimiento [GetPlayer.MakeScope.Var('te_pa_di_target').GetPoliticalMovement.GetName]"
- },
  "te_pa_di_not_max_tt": {
   "en": "The priority is below its maximum (#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_max')|0]#!)",
   "es": "La prioridad está por debajo de su máximo (#v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_max')|0]#!)"
@@ -43052,12 +43040,16 @@
   "es": "Es uno de nuestros propios agentes privados que una investigación puede vigilar"
  },
  "te_pa_di_page_on": {
-  "en": "Under our Domestic Investigation at priority #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: its chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#! higher",
-  "es": "Bajo nuestra Investigación interna con prioridad #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_pri')|0]#!: su probabilidad de exposición es #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#! mayor"
+  "en": "Under our Domestic Investigation at priority #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]#!: its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher",
+  "es": "Bajo nuestra Investigación interna con prioridad #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri')|0]#!: su probabilidad de exposición es #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! mayor"
  },
  "te_pa_di_page_on_tt": {
-  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft.\\nPriority 1 is free. Each level above it fills a covert operation slot.",
-  "es": "#b Investigación interna#!\\nNuestro servicio vigila a este agente hasta que lo cancelemos. Su probabilidad de exposición es #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_v_power')|0]#! mayor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, multiplicado por #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_pri_mult')|2]#! por la prioridad, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! por la Capacidad de inteligencia y #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! por las Técnicas de espionaje.\\nLa prioridad 1 es gratuita. Cada nivel por encima ocupa un cupo de operaciones encubiertas."
+  "en": "#b Domestic Investigation#!\\nOur service watches this actor until we call it off. Its chance of exposure is #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! higher: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, times #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! for priority, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! for Intelligence Capacity, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! for Tradecraft and #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#! for running #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigations at once.\\nPriority 1 is free. Each level above it fills a covert operation slot. Each investigation beyond the first spreads our service thinner: every one's figure is divided by 1 plus #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! for each other one.",
+  "es": "#b Investigación interna#!\\nNuestro servicio vigila a este agente hasta que lo cancelemos. Su probabilidad de exposición es #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_power')|0]#! mayor: #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_base')|0]#!, multiplicado por #v [ScriptContainer.MakeScope.ScriptValue('te_pa_di_row_pri_mult')|2]#! por la prioridad, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_ic_factor')|2]#! por la Capacidad de inteligencia, #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_tc_factor')|2]#! por las Técnicas de espionaje y #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_factor')|2]#! por llevar #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigaciones a la vez.\\nLa prioridad 1 es gratuita. Cada nivel por encima ocupa un cupo de operaciones encubiertas. Cada investigación más allá de la primera dispersa nuestro servicio: el valor de cada una se divide entre 1 más #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread')|2]#! por cada una de las demás."
+ },
+ "te_pa_di_spread_tt": {
+  "en": "We already run #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigations, so this one spreads our service thinner: each of them will add #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_next_factor')|%0]#! of what a single investigation adds, the ones running now included.",
+  "es": "Ya llevamos #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_n')|0]#! investigaciones, así que esta dispersa nuestro servicio: cada una añadirá #v [GetPlayer.MakeScope.ScriptValue('te_pa_di_spread_next_factor')|%0]#! de lo que añade una investigación sola, incluidas las que ya están en curso."
  },
  "te_pa_di_stop_btn": {
   "en": "Call Off",
@@ -43068,8 +43060,8 @@
   "es": "#b Cancelar la investigación#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_pa_di_stop_does_tt": {
-  "en": "We call off the Domestic Investigation. Any covert operation slots it filled are freed.",
-  "es": "Cancelamos la Investigación interna. Los cupos de operaciones encubiertas que ocupaba quedan libres."
+  "en": "We call off this investigation. Any covert operation slots it filled are freed, and any others we run each add more, since our service is spread less thin.",
+  "es": "Cancelamos esta investigación. Los cupos de operaciones encubiertas que ocupaba quedan libres, y cada una de las demás que llevemos añade más, ya que nuestro servicio está menos disperso."
  },
  "te_pa_di_up_btn": {
   "en": "Raise Priority",
@@ -43131,25 +43123,77 @@
   "en": " It points to what the concession's subsidies cost its treasury.",
   "es": " Señala lo que las subvenciones de la concesión cuestan a su tesoro."
  },
+ "te_pa_fb_act_fund_btn": {
+  "en": "Fund",
+  "es": "Financiar"
+ },
+ "te_pa_fb_act_fund_tt": {
+  "en": "#b Fund This Organization#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "es": "#b Financiar esta organización#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_fb_act_head": {
+  "en": "The organizations of [Country.GetName]",
+  "es": "Las organizaciones de [Country.GetName]"
+ },
+ "te_pa_fb_act_intro": {
+  "en": "Fund an organization to pay into its Funds each quarter and raise its militancy, or Undermine it to drain its Funds, press its weakest holding and raise its chance of exposure. Each is a covert operation that takes influence and an operation slot for as long as it runs, and one of each can run in a country: pressing Fund or Undermine where ours already runs turns it to this organization, and it starts over.",
+  "es": "Financia una organización para ingresar en sus fondos cada trimestre y aumentar su combatividad, o socávala para vaciar sus fondos, presionar su posesión más débil y aumentar su probabilidad de exposición. Cada una es una operación encubierta que cuesta influencia y un cupo de operaciones mientras dure, y solo puede haber una de cada tipo en un país: pulsar Financiar o Socavar donde ya hay una nuestra la dirige a esta organización, y empieza de nuevo."
+ },
+ "te_pa_fb_act_op_btn": {
+  "en": "Choose Organization",
+  "es": "Elegir organización"
+ },
+ "te_pa_fb_act_op_tt": {
+  "en": "#b Choose Organization#!\\nOpens Organizations Abroad on the target's organizations. Pressing Fund or Undermine on another one turns this operation to it, and it starts over.",
+  "es": "#b Elegir organización#!\\nAbre Organizaciones en el extranjero con las organizaciones del objetivo. Pulsar Financiar o Socavar en otra dirige esta operación a ella, y empieza de nuevo."
+ },
+ "te_pa_fb_act_open_tt": {
+  "en": "#b Fund or Undermine#!\\nOpens Organizations Abroad: this country's organizations, each with Fund and Undermine, our covert operations to back it or work against it.",
+  "es": "#b Financiar o socavar#!\\nAbre Organizaciones en el extranjero: las organizaciones de este país, cada una con Financiar y Socavar, nuestras operaciones encubiertas para apoyarla o actuar en su contra."
+ },
+ "te_pa_fb_act_ours_fb": {
+  "en": "We fund it",
+  "es": "La financiamos"
+ },
+ "te_pa_fb_act_ours_ub": {
+  "en": "We undermine it",
+  "es": "La socavamos"
+ },
+ "te_pa_fb_act_title": {
+  "en": "Organizations Abroad",
+  "es": "Organizaciones en el extranjero"
+ },
+ "te_pa_fb_act_ub_btn": {
+  "en": "Undermine",
+  "es": "Socavar"
+ },
+ "te_pa_fb_act_ub_tt": {
+  "en": "#b Undermine This Organization#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
+  "es": "#b Socavar esta organización#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+ },
+ "te_pa_fb_launch_already_tt": {
+  "en": "Our Fund a Foreign Organization operation there doesn't already fund it",
+  "es": "Nuestra operación Financiar una organización extranjera allí no la financia ya"
+ },
+ "te_pa_fb_launch_cost_tt": {
+  "en": "The operation starts in its country, naming this organization. It takes an operation slot and its influence for as long as it runs.",
+  "es": "La operación comienza en su país, a nombre de esta organización. Ocupa un cupo de operaciones y cuesta su influencia mientras dure."
+ },
+ "te_pa_fb_launch_influence_tt": {
+  "en": "We have the influence to pay for the operation",
+  "es": "Tenemos la influencia para pagar la operación"
+ },
+ "te_pa_fb_launch_org_tt": {
+  "en": "We can fund this organization: it is active, no other country funds it, and we don't work against it",
+  "es": "Podemos financiar esta organización: está activa, ningún otro país la financia y no actuamos en su contra"
+ },
  "te_pa_fb_marked_cut_tt": {
   "en": "The organization is marked as foreign-backed, so this costs half as much.",
   "es": "La organización está marcada como respaldada desde el extranjero, así que esto cuesta la mitad."
  },
- "te_pa_fb_next_button": {
-  "en": "Another Organization",
-  "es": "Otra organización"
- },
  "te_pa_fb_next_effect_tt": {
-  "en": "This operation funds the next organization there and starts over.",
-  "es": "Esta operación financia a la siguiente organización de allí y empieza de nuevo."
- },
- "te_pa_fb_next_tt": {
-  "en": "#b Another Organization#!\\nFund the next organization in the target instead, the best-aligned first, each in turn. The operation starts over, #R Preparatory#! again, and the organization it funded now stops receiving our money.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]",
-  "es": "#b Otra organización#!\\nFinancia en su lugar a la siguiente organización del objetivo, empezando por la mejor alineada, cada una a su turno. La operación empieza de nuevo, #R Preparatoria#! otra vez, y la organización que financiaba deja de recibir nuestro dinero.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
- },
- "te_pa_fb_tt_other": {
-  "en": "Another organization in the target can be funded: one not already funded by another country",
-  "es": "Se puede financiar a otra organización del objetivo: una que no esté ya financiada por otro país"
+  "en": "Our Fund a Foreign Organization operation there turns to this organization and starts over: its network of cutouts is built again from the first month, and the organization it funded loses the money at once.",
+  "es": "Nuestra operación Financiar una organización extranjera allí pasa a esta organización y empieza de nuevo: su red de intermediarios se reconstruye desde el primer mes, y la organización que financiaba pierde el dinero de inmediato."
  },
  "te_pa_firm_open_tt": {
   "en": "Open the firm's page in the $te_pa_system_name$ window.",
@@ -55151,17 +55195,17 @@
   "en": "The government has sent troops to break a strike at a firm's works.",
   "es": "El gobierno ha enviado tropas a romper una huelga en las instalaciones de una empresa."
  },
+ "te_pa_ub_launch_already_tt": {
+  "en": "Our Undermine a Foreign Organization operation there doesn't already work against it",
+  "es": "Nuestra operación Socavar una organización extranjera allí no actúa ya en su contra"
+ },
+ "te_pa_ub_launch_org_tt": {
+  "en": "We can work against this organization: it is active, we don't fund it, and no other country already works against it",
+  "es": "Podemos actuar contra esta organización: está activa, no la financiamos y ningún otro país actúa ya en su contra"
+ },
  "te_pa_ub_next_effect_tt": {
-  "en": "This operation works against the next organization there and starts over.",
-  "es": "Esta operación actúa contra la siguiente organización de allí y empieza de nuevo."
- },
- "te_pa_ub_next_tt": {
-  "en": "#b Another Organization#!\\nWork against the next organization in the target instead, the one our model stands against most first, each in turn. The operation starts over, #R Preparatory#! again, and the organization it worked against is left alone.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]",
-  "es": "#b Otra organización#!\\nActuar contra la siguiente organización del objetivo, empezando por aquella contra la que más se alza nuestro modelo, cada una por turno. La operación empieza de nuevo, de nuevo en fase #R Preparatoria#!, y la organización contra la que actuaba queda en paz.\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_fb_op', ScriptContainer.MakeScope ).End )]"
- },
- "te_pa_ub_tt_other": {
-  "en": "Another organization in the target can be worked against: one we don't fund and no other country already works against",
-  "es": "Se puede actuar contra otra organización del objetivo: una que no financiamos y contra la que ningún otro país actúa ya"
+  "en": "Our Undermine a Foreign Organization operation there turns to this organization and starts over: its network of cutouts is built again from the first month, and the organization it worked against is left alone at once.",
+  "es": "Nuestra operación Socavar una organización extranjera allí pasa a esta organización y empieza de nuevo: su red de intermediarios se reconstruye desde el primer mes, y la organización contra la que actuaba queda libre de inmediato."
  },
  "te_pa_un_name_arms_embargo": {
   "en": "Arms Embargo",

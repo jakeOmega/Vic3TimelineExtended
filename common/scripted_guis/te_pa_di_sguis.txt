@@ -1,7 +1,7 @@
-﻿# Private Actors: the Domestic Investigation's buttons (te_pa_di_effects.txt). On an actor's page, under
-# te_own_country_only, with the row as the saved scope te_pa_row, as the state's other actions are; the Call Off and
-# priority buttons also sit in the Military panel's Covert tab, with no row. None is ever the AI's: an AI government
-# acts from te_pa_di_ai_quarter.
+﻿# Private Actors: the Domestic Investigations' buttons (te_pa_di_effects.txt). Each takes the actor's row as the saved
+# scope te_pa_row, as the state's other actions do: on the actor's page, under te_own_country_only; and in the
+# Military panel's Covert tab, on each investigation's line and in its picker (Add an Investigation). None is ever the
+# AI's: an AI government acts from te_pa_di_ai_quarter.
 
 te_pa_di_open_sgui = {
 	scope = country
@@ -14,10 +14,11 @@ te_pa_di_open_sgui = {
 	is_valid = { te_pa_di_can_open_row = yes }
 	effect = {
 		save_scope_as = te_pa_home
+		clear_saved_scope = te_pa_di_new
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_di_new } }
 		if = {
 			limit = { te_pa_di_running = yes }
-			custom_tooltip = te_pa_di_moves_tt
+			custom_tooltip = te_pa_di_spread_tt
 		}
 		custom_tooltip = {
 			text = te_pa_di_open_does_tt
@@ -31,15 +32,13 @@ te_pa_di_stop_sgui = {
 	saved_scopes = { te_pa_row }
 	is_shown = {
 		te_pa_on = yes
-		te_pa_di_running = yes
-		trigger_if = {
-			limit = { exists = scope:te_pa_row }
-			te_pa_di_row_is_target = yes
-		}
+		te_pa_di_row_is_target = yes
 	}
 	ai_is_valid = { always = no }
-	is_valid = { te_pa_di_running = yes }
+	is_valid = { te_pa_di_row_is_target = yes }
 	effect = {
+		clear_saved_scope = te_pa_di_new
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_di_new } }
 		custom_tooltip = {
 			text = te_pa_di_stop_does_tt
 			te_pa_di_close = yes
@@ -52,15 +51,13 @@ te_pa_di_up_sgui = {
 	saved_scopes = { te_pa_row }
 	is_shown = {
 		te_pa_on = yes
-		te_pa_di_running = yes
-		trigger_if = {
-			limit = { exists = scope:te_pa_row }
-			te_pa_di_row_is_target = yes
-		}
+		te_pa_di_row_is_target = yes
 	}
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_di_can_up = yes }
 	effect = {
+		clear_saved_scope = te_pa_di_new
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_di_new } }
 		custom_tooltip = {
 			text = te_pa_di_up_does_tt
 			te_pa_di_up = yes
@@ -73,15 +70,13 @@ te_pa_di_down_sgui = {
 	saved_scopes = { te_pa_row }
 	is_shown = {
 		te_pa_on = yes
-		te_pa_di_running = yes
-		trigger_if = {
-			limit = { exists = scope:te_pa_row }
-			te_pa_di_row_is_target = yes
-		}
+		te_pa_di_row_is_target = yes
 	}
 	ai_is_valid = { always = no }
 	is_valid = { te_pa_di_can_down = yes }
 	effect = {
+		clear_saved_scope = te_pa_di_new
+		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_di_new } }
 		custom_tooltip = {
 			text = te_pa_di_down_does_tt
 			te_pa_di_down = yes

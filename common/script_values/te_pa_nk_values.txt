@@ -40,7 +40,7 @@ te_pa_nk_foil_term = {
 		limit = {
 			exists = scope:te_pa_nk_plotter
 			OR = {
-				var:te_pa_di_target ?= scope:te_pa_nk_plotter
+				scope:te_pa_nk_plotter = { te_pa_di_on = yes }
 				scope:te_pa_nk_plotter = {
 					te_pa_nk_carrier_net = yes
 					te_crim_located = yes
