@@ -80,6 +80,7 @@ te_pa_fb_pick = {
 			ordered_political_movement = {
 				limit = { te_pa_$K$_fundable = yes }
 				order_by = te_pa_$K$_score
+				max = 1
 				save_scope_as = te_pa_fb_best
 			}
 		}

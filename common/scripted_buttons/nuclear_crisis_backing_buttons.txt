@@ -45,6 +45,7 @@ nd_ai_back_crisis_button = {
 				ROOT = { nd_ai_would_back = { TARGET = scope:nd_ab_candidate } }
 			}
 			order_by = nd_ai_back_order_value
+			max = 1
 			save_scope_as = nd_ab_pick
 		}
 		if = {

@@ -4243,6 +4243,10 @@ A body with a `$` is a parameterized effect, and a `= yes` call to it is skipped
 
 A quoted string counts. The engine substitutes `$X$` inside strings: `te_aip_default_event` and `te_pb_summit_pay` name their parameter only inside a `debug_log` string, and their callers pass it (`WHAT = default`, `KIND = rally`). A `#` comment does not count. `form_decolonized_country`'s only `$` is `$PARAM$` in a comment, it is called `= yes`, and it formed countries in game on 2026-11-07 and 2026-11-14 (`docs/vanilla/vanilla_known_bugs.md`). The game_qa harness refuses a setup with a `$` outside a comment (`setup_parameterized`, `game_qa.overlay.parameter_lines`).
 
+## `ordered_*` Without `position`, `min` or `max` Runs on Every Element
+
+An `ordered_*` effect that names no `position`, `min` or `max` runs its body on every element, largest first. A `save_scope_as` or `set_variable` inside it is written once per element, so it ends on the **smallest**. The Private Actors Year in Brief named the smallest giver as the one who gave the most: £392K beside £36.4M spent by nine actors, where the firms had given millions each (the owner's save, 2026-12-13; every country's brief in the save showed the same, a top of £250, the spend floor, beside thousands). Eleven other picks had the same slip: regional blocs' seats and seeds, foreign backing's target, resource transition's retirement order, debris, the world war rival, banking's fraternal ally and the AI's nuclear backing. A pick says `max = 1` (or `position = 0`). A pass that is meant to walk every element, as the leaderboards do (`update_nuclear_powers_ranking`, the cultural hegemony board), says so in a comment containing "every element" just above it. `test_ordered_iterators.py` fails on any `ordered_*` with neither.
+
 ## `ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range
 
 For picking distinct top-N elements:

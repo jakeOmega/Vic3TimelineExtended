@@ -126,6 +126,7 @@ te_debris_global_monthly = {
 		ordered_country = {
 			limit = { modifier:country_orbital_debris_removal_add > 0 }
 			order_by = te_debris_removal_country
+			max = 1
 			set_global_variable = { name = te_debris_top_cleaner value = THIS }
 		}
 	}
