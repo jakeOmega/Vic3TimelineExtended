@@ -2412,7 +2412,9 @@ te_pa_ov_refresh = {
 # 2026-12-12: "Sort each roster by its best measure of importance"): each of the three row lists, which the tab's
 # datamodels show in list order, is rebuilt highest first by its kind's measure, te_pa_ov_row_firm_order (Market
 # Power, then Funds), te_pa_ov_row_ma_order (support) and te_pa_ov_row_ca_order (a bloc's share of the weight). Each
-# is copied to te_pa_rows_sort, cleared and filled again in order, as te_pa_ledger_view_rebuild does its view; a row
+# is copied to te_pa_rows_sort and cleared, then filled again by taking the highest left (position 0, the one place
+# an ordered_* iterator's order is proven: vanilla's ordered_subject_or_below), one at a time; the final polish of
+# 2026-12-13 found the rosters drawn lowest first after a range walk (min 0 to max 200) filled them. A row
 # made during the month joins at the end until the next. Named te_pa_ov_* (its values beside the rows' own in
 # te_pa_ma_values.txt and te_pa_ca_values.txt), so the firm-side pulse calls no other kind's definition
 # (test_pa_actor_reach.py).
@@ -2421,44 +2423,102 @@ te_pa_ov_rows_sort = {
 	if = {
 		limit = { has_variable_list = te_pa_rows }
 		te_pa_ov_rows_sort_take = { LIST = te_pa_rows }
-		ordered_in_list = {
-			variable = te_pa_rows_sort
-			order_by = te_pa_ov_row_firm_order
-			min = 0
-			max = 200
-			check_range_bounds = no
-			save_scope_as = te_pa_ov_sort_row
-			scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_rows target = scope:te_pa_ov_sort_row } }
+		while = {
+			limit = { any_in_list = { variable = te_pa_rows_sort count >= 1 always = yes } }
+			ordered_in_list = {
+				variable = te_pa_rows_sort
+				order_by = te_pa_ov_row_firm_order
+				position = 0
+				save_scope_as = te_pa_ov_sort_row
+			}
+			scope:te_pa_ov_home = {
+				add_to_variable_list = { name = te_pa_rows target = scope:te_pa_ov_sort_row }
+				remove_list_variable = { name = te_pa_rows_sort target = scope:te_pa_ov_sort_row }
+			}
 		}
-		clear_variable_list = te_pa_rows_sort
+		if = {
+			limit = { has_variable_list = te_pa_rows_sort }
+			clear_variable_list = te_pa_rows_sort
+		}
 	}
 	if = {
 		limit = { has_variable_list = te_pa_ma_rows }
 		te_pa_ov_rows_sort_take = { LIST = te_pa_ma_rows }
-		ordered_in_list = {
-			variable = te_pa_rows_sort
-			order_by = te_pa_ov_row_ma_order
-			min = 0
-			max = 200
-			check_range_bounds = no
-			save_scope_as = te_pa_ov_sort_row
-			scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_ov_sort_row } }
+		while = {
+			limit = { any_in_list = { variable = te_pa_rows_sort count >= 1 always = yes } }
+			ordered_in_list = {
+				variable = te_pa_rows_sort
+				order_by = te_pa_ov_row_ma_order
+				position = 0
+				save_scope_as = te_pa_ov_sort_row
+			}
+			scope:te_pa_ov_home = {
+				add_to_variable_list = { name = te_pa_ma_rows target = scope:te_pa_ov_sort_row }
+				remove_list_variable = { name = te_pa_rows_sort target = scope:te_pa_ov_sort_row }
+			}
 		}
-		clear_variable_list = te_pa_rows_sort
+		if = {
+			limit = { has_variable_list = te_pa_rows_sort }
+			clear_variable_list = te_pa_rows_sort
+		}
 	}
 	if = {
 		limit = { has_variable_list = te_pa_ca_rows }
 		te_pa_ov_rows_sort_take = { LIST = te_pa_ca_rows }
-		ordered_in_list = {
-			variable = te_pa_rows_sort
-			order_by = te_pa_ov_row_ca_order
-			min = 0
-			max = 200
-			check_range_bounds = no
-			save_scope_as = te_pa_ov_sort_row
-			scope:te_pa_ov_home = { add_to_variable_list = { name = te_pa_ca_rows target = scope:te_pa_ov_sort_row } }
+		while = {
+			limit = { any_in_list = { variable = te_pa_rows_sort count >= 1 always = yes } }
+			ordered_in_list = {
+				variable = te_pa_rows_sort
+				order_by = te_pa_ov_row_ca_order
+				position = 0
+				save_scope_as = te_pa_ov_sort_row
+			}
+			scope:te_pa_ov_home = {
+				add_to_variable_list = { name = te_pa_ca_rows target = scope:te_pa_ov_sort_row }
+				remove_list_variable = { name = te_pa_rows_sort target = scope:te_pa_ov_sort_row }
+			}
 		}
-		clear_variable_list = te_pa_rows_sort
+		if = {
+			limit = { has_variable_list = te_pa_rows_sort }
+			clear_variable_list = te_pa_rows_sort
+		}
+	}
+	# TE_SELF_CHECK pa_rows_sort, once a game: the firms' list as the tab will draw it, highest first. OK when no row
+	# reads above the one before it; BROKEN otherwise, with the first and last keys (an ascending list reads its first
+	# lower than its last). Only a list of two rows or more whose first and last keys differ, so OK is no false pass.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_rows_sort }
+			has_variable_list = te_pa_rows
+			any_in_list = { variable = te_pa_rows count >= 2 always = yes }
+		}
+		set_local_variable = { name = te_pa_sc_prev value = 90000000000000 }
+		set_local_variable = { name = te_pa_sc_bad value = 0 }
+		set_local_variable = { name = te_pa_sc_n value = 0 }
+		every_in_list = {
+			variable = te_pa_rows
+			if = {
+				limit = { local_var:te_pa_sc_n = 0 }
+				set_local_variable = { name = te_pa_sc_first value = te_pa_ov_row_firm_order }
+			}
+			if = {
+				limit = { te_pa_ov_row_firm_order > local_var:te_pa_sc_prev }
+				set_local_variable = { name = te_pa_sc_bad value = 1 }
+			}
+			set_local_variable = { name = te_pa_sc_prev value = te_pa_ov_row_firm_order }
+			change_local_variable = { name = te_pa_sc_n add = 1 }
+		}
+		if = {
+			limit = { NOT = { local_var:te_pa_sc_first = local_var:te_pa_sc_prev } }
+			set_global_variable = te_pa_sc_rows_sort
+			if = {
+				limit = { local_var:te_pa_sc_bad = 0 }
+				debug_log = "TE_SELF_CHECK OK pa_rows_sort country=[THIS.GetCountry.GetTagName] (the firms' roster is stored highest first) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN pa_rows_sort country=[THIS.GetCountry.GetTagName] (the firms' roster is not stored highest first after the sort: a datamodel's order or add_to_variable_list's is not the list's; fallback: sort on negated keys) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 	}
 }
 

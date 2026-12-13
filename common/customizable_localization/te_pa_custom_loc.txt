@@ -7083,6 +7083,32 @@ te_rb_aim_name = {
 	}
 }
 
+# A bloc's aim in a roster row's 106, its short form (the owner's final polish of 2026-12-13: "Autonomy" over the law,
+# never "Jurisdictional Auto..."); the page and the hovers keep the full name (te_rb_aim_name).
+te_rb_aim_short = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 1 }
+		localization_key = te_pa_ca_rb_aim_short_1
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 2 }
+		localization_key = te_pa_ca_rb_aim_short_2
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 3 }
+		localization_key = te_pa_ca_rb_aim_short_3
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_aim ?= 4 }
+		localization_key = te_pa_ca_rb_aim_short_4
+	}
+	text = {
+		localization_key = te_pa_ca_rb_aim_short_0
+	}
+}
+
 # Its Policy Alignment's law (te_rb_aim_law_value), on its row: 1 slavery kept, 2 Protectionism, 3 Free Trade, 4 Worker
 # Protections; none otherwise.
 te_rb_aim_law_name = {
