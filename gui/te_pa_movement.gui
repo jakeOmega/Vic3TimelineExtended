@@ -244,12 +244,13 @@ types te_pa_movement_types
 		}
 
 		### What it is doing: an organization's aim this year (its concept's
-		### link, te_pa_org_goal_row: the page's, with a demand put as
-		### "Demand: <law>" so the law shows in 90) over its holdings, an icon
+		### link, te_pa_org_goal_row: the page's) over its holdings, an icon
 		### each while its strength is above 0 (te_pa_org_row_chips), each with
-		### the page's hover.
+		### the page's hover. A demand for a law reads as a Regional Bloc's aim
+		### does (the owner's final polish of 2026-12-13): "Demand" with the
+		### holdings beside it, then the law under it, so neither shrinks.
 		flowcontainer = {
-			visible = "[ScriptContainer.HasVariable('te_pa_r_stage')]"
+			visible = "[And( ScriptContainer.HasVariable('te_pa_r_stage'), Not( And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)301' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_odemand'), '(CFixedPoint)0' ) ) ) )]"
 			position = { 344 0 }
 			direction = vertical
 			ignoreinvisible = yes
@@ -258,13 +259,46 @@ types te_pa_movement_types
 
 			textbox = {
 				size = { 90 22 }
-				fontsize_min = 11
+				fontsize_min = 13
 				elide = right
 				align = left|nobaseline
 				using = te_pa_fontsize_row
 				text = "[ScriptContainer.GetCustom('te_pa_org_goal_row')]"
 			}
 			te_pa_org_row_chips = {}
+		}
+		flowcontainer = {
+			visible = "[And( ScriptContainer.HasVariable('te_pa_r_stage'), And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ogoal'), '(CFixedPoint)301' ), GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_odemand'), '(CFixedPoint)0' ) ) )]"
+			position = { 344 0 }
+			direction = vertical
+			ignoreinvisible = yes
+			parentanchor = vcenter
+
+			flowcontainer = {
+				direction = horizontal
+				ignoreinvisible = yes
+				spacing = 4
+
+				textbox = {
+					autoresize = yes
+					max_width = 60
+					align = left|nobaseline
+					using = te_pa_fontsize_row
+					text = "te_pa_org_row_demand_word"
+				}
+				te_pa_org_row_chips = {
+					parentanchor = vcenter
+				}
+			}
+			textbox = {
+				size = { 90 20 }
+				fontsize_min = 13
+				elide = right
+				align = left|nobaseline
+				using = te_pa_fontsize_row
+				default_format = "#lore"
+				text = "[ScriptContainer.GetCustom('te_pa_od_law_rdm')]"
+			}
 		}
 
 		### The petition mark, while this organization's petition is under
