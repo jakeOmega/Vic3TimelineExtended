@@ -29959,6 +29959,10 @@
   "en": "The core cultures' standards of living have not been compared yet. The next yearly census will compare them.",
   "es": "Aún no se ha comparado el nivel de vida de las culturas centrales. El próximo censo anual lo comparará."
  },
+ "te_cm_status_stalled": {
+  "en": "The merge is stalled: no constituent culture converts until every core culture is held and accepted in its homeland again and the core cultures' standards of living are close enough.",
+  "es": "La fusión está estancada: ninguna cultura integrante se convierte hasta que cada cultura central vuelva a estar controlada y aceptada en su tierra natal y los niveles de vida de las culturas centrales estén lo bastante cerca."
+ },
  "te_cm_status_unmeasured": {
   "en": "The yearly census has not measured the constituent cultures yet. The first figures arrive with the next one.",
   "es": "El censo anual aún no ha medido las culturas integrantes. Las primeras cifras llegarán con el próximo."

@@ -8624,6 +8624,7 @@
  te_cm_status_ready:0 "Nothing stands in the way. The button starts the merge."
  te_cm_status_rule_off:0 "The $rule_culture_merges_rule$ game rule is off. Merges are paused, and none can start, until it is turned back on."
  te_cm_status_sol:0 "The core cultures' standards of living have not been compared yet. The next yearly census will compare them."
+ te_cm_status_stalled:0 "The merge is stalled: no constituent culture converts until every core culture is held and accepted in its homeland again and the core cultures' standards of living are close enough."
  te_cm_status_unmeasured:0 "The yearly census has not measured the constituent cultures yet. The first figures arrive with the next one."
  te_cm_tt_carries_on:0 "The merge is complete, and we carry it on: a culture that joined under us is still converting, or one listed below can still join under us."
  te_cm_tt_dlc_off_rp1_content:0 "The $dlc008$ content is off. With it on, the base game's own $je_brazilian_nation_building$ entry merges these cultures instead."
