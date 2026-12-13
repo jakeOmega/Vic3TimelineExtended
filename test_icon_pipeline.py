@@ -223,14 +223,15 @@ class RegistryTests(unittest.TestCase):
         merges = {"je_te_cm_%s" % m.key for m in cfg.MERGES}  # exactly the roster's, not whatever carries the prefix
         self.assertEqual({name for name in defined if name.startswith("je_te_cm_")}, merges)
         import gen_culture_merges as gcm
+        from private_actors_config import PLEDGE_JE_SLOTS
         self.assertEqual(gcm.JE_ICON, ip.icon_path("journal_entry_shared", "je_te_culture_merge"))
         self.assertIn("je_te_culture_merge", ip.ICONS["journal_entry_shared"])
         generated = Path(MOD_ROOT, "common", "journal_entries", "te_culture_merges_generated.txt").read_text(encoding="utf-8-sig")
         self.assertEqual(len(re.findall(r'^\ticon = "%s"$' % re.escape(gcm.JE_ICON), generated, re.M)), len(merges))
         # The Private Actors' law pledges use vanilla's promise icon (event_scales.dds), as vanilla's petitions do.
         self.assertEqual(defined - registered - merges,
-                         {"je_nuclear_program", "je_te_map_room", "je_world_climate",
-                          "je_te_pa_pledge_1", "je_te_pa_pledge_2", "je_te_pa_pledge_3"})
+                         {"je_nuclear_program", "je_te_map_room", "je_world_climate"}
+                         | {"je_te_pa_pledge_%d" % n for n in range(1, PLEDGE_JE_SLOTS + 1)})
         self.assertEqual(registered - defined, set())
 
 

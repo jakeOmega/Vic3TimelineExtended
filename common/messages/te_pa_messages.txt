@@ -109,8 +109,9 @@ te_pa_foreign_move = {
 	color = neutral
 }
 
-# § 12.2 rule 5: a play out of this system says who pressed for it and why (scope:te_pa_note_firm, the lost
-# concession's scope:te_pa_note_state, the pressing country scope:te_pa_note_home), to the home and the host.
+# § 12.2 rule 5: a move out of this system says who made it and why (scope:te_pa_note_firm, the concession's
+# scope:te_pa_note_state, the country moving scope:te_pa_note_home, the country moved against scope:te_pa_note_other;
+# te_pa_gp_note), to both.
 te_pa_play_pressed = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"
@@ -127,7 +128,18 @@ te_pa_incident = {
 	color = bad
 }
 
-# A pledge over a concession abroad broken (te_pa_rd_break): the state did not act within two years.
+# A protection pledge's reminder (te_pa_gp_monthly), te_pa_gp_due_months before its treaty clock runs out with no
+# Corporate Concessions treaty yet: scope:te_pa_note_firm the firm, scope:te_pa_note_state the state and
+# scope:te_pa_note_grantor the country the treaty would be with.
+te_pa_gp_due = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A protection pledge broken (te_pa_gp_break): the state did not move against the country responsible within its
+# avenge clock, or let the pledge pass (te_pa.143's third option).
 te_pa_pledge_broken_abroad = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/journal.dds"

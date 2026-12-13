@@ -36,8 +36,6 @@ TRUST_EFFECTS = "common/scripted_effects/te_pa_trust_effects.txt"
 
 # Month stamps no resume moves, each with its reason. A name here must be one the sweep finds.
 DROPPED_BY_TEARDOWN = {
-    # the redress goes with the rule (te_pa_rd_clear)
-    "te_pa_rd_until", "te_pa_rd_pressed",
     # retrenchment ends with the rule (te_pa_relief_teardown)
     "te_pa_retrench_month",
     # an election awaiting its settlement is let go (te_pa_politics_teardown)
@@ -130,7 +128,8 @@ SECTIONS = {
     "te_pa_abroad_resume": {"te_pa_ex_again", "te_pa_cn_again"},
     "te_pa_abroad_state_resume": {"te_pa_c<N>_q", "te_pa_c<N>_bribe", "te_pa_c<N>_force", "te_pa_c<N>_nat",
                                   "te_pa_st_post_q", "te_pa_st_post_back"},
-    "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again"},
+    "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again",
+                             "te_pa_gp_until", "te_pa_gp_pressed"},
     "te_pa_protect_state_resume": {"te_pa_c<N>_back", "te_pa_c<N>_pledge", "te_pa_c<N>_cm", "te_pa_c<N>_cm_x",
                                    "te_pa_c<N>_inq"},
     "te_pa_politics_waits_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",

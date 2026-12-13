@@ -557,6 +557,10 @@ PA_LEDGER = {
     132: ("outcome", "is no longer to be expelled"),
     133: ("state", "loses a concession to nationalization"),
     134: ("state", "has a concession troubled by nationalization"),
+    # the protection pledge (the 2026-12-13 pledges design, te_pa_protect_effects.txt): its endings
+    135: ("outcome", "has its government win it a Corporate Concessions treaty, as pledged"),
+    136: ("outcome", "has its government move against the country that took its concession, without a treaty"),
+    137: ("state", "loses its government's pledge of protection: the state changed hands"),
     # Task 10, pulled abroad (te_pa_protect_effects.txt). The petition itself is the frame's 30-33 (kind 5). The
     # ladder's open defiance and a turn to a protector are § 4.6's major tier, but they follow a Forbid rather than
     # being declared on the frame, so they count as outcomes: only 30 is a declaration (the reader matches pa_declare).

@@ -271,7 +271,8 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    (`te_pa_move_ask`). A firm the government pledged to keeps its pledge (`te_pa_pl_kind`, `te_pa_pl_until`) and its
    backing at the next election (`te_pa_pl_back`), and the country holds `te_pa_off_month`, the month the rule went
    off. A firm the government pledged investment rights keeps that pledge too (`te_pa_rp_state`, `te_pa_rp_until`)
-   and the ask it rests on (`te_pa_cn_ask`); a petition for rights awaiting its answer is gone with the other
+   and the ask it rests on (`te_pa_cn_ask`), and a firm the government pledged protection keeps that pledge
+   (`te_pa_gp_*`, its months held); a petition for rights awaiting its answer is gone with the other
    declared moves, and the country's `te_pa_rights_marked` with it. A tariff a pledge set stays at its level. No "<company> Laboratory" is on any
    country. No "<company> Company Town" of either kind and no "Strikebreakers" is on any state, and no interest group
    holds "Troops Sent Against Strikers", "Strike Put Down" or "Blood at a Favored Firm’s Gates". No "<company> Relief
@@ -283,8 +284,8 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    and `te_pa_post_states` are gone, the host's expulsion (`te_pa_ex_months` and the rest of `te_pa_ex_*`) is gone, and
    the Abroad section's rows (`te_pa_ab_here`, `te_pa_ab_out`) are gone. The Map Room's Concessions pick leaves the
    page, and the seat and laboratory marks (`te_pa_st_seat`, `te_pa_st_lab`) lapse within a hundred days. No country
-   holds "Defiant Firm Abroad", "Broken Pledge Abroad", "Reversed Order Abroad" or "Pressing a Pledge"; a redress
-   (`te_pa_rd_until`), a protector's countdown (`te_pa_pp_months`, its slot's `te_pa_c<N>_seek`), a candidate's request
+   holds "Defiant Firm Abroad", "Broken Pledge Abroad", "Reversed Order Abroad" or "Pressing a Pledge"; a
+   protector's countdown (`te_pa_pp_months`, its slot's `te_pa_c<N>_seek`), a candidate's request
    (`te_pa_pq_*`) and the marks of moves abroad (`te_pa_fm_*`, so the "A Move Abroad" alert) are gone.
 2. **The records stay**: each firm keeps `te_pa_init`, its goal, its currencies, its holdings (`te_pa_cartel`,
    `te_pa_reg`, `te_pa_found`, `te_pa_lab`, `te_pa_town`) and its `te_pa_turn_in`, which no longer counts down; a
@@ -316,8 +317,10 @@ firms' `te_pa_goal`, `te_pa_funds`, `te_pa_cartel`, `te_pa_found`,
    the next state pulse, and a host's Concession Subsidies at its first quarter after each concession's firm has had
    its own; `te_pa_concession_states` is rebuilt at the first quarter of a firm that holds one, and the
    expulsion that was under way counts as ended (the host may declare again after a year). A defiance that still
-   stands puts "Defiant Firm Abroad" back at the next quarter, and a pledge or a protector's flag holds as it was; a
-   redress, a protector's countdown and the marks of moves abroad do not come back (the concession stays as it was).
+   stands puts "Defiant Firm Abroad" back at the next quarter, and a pledge or a protector's flag holds as it was,
+   a protection pledge's months left what they were at the switch; a protector's countdown and the marks of moves
+   abroad do not come back (the concession stays as it was). Every pledge's journal entry ended at the switch
+   returns a month or two after the rule is back on.
 
 ## Self-checks
 
