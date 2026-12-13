@@ -3610,6 +3610,15 @@ te_pa_ledger_why = {
 		trigger = { var:te_pa_l_why ?= 23 }
 		localization_key = te_pa_why_23
 	}
+	# The 2026-12-13 pledges design § 11: an AI government's Back of a concession withheld (te_pa_ai_withhold_protection)
+	text = {
+		trigger = { var:te_pa_l_why ?= 24 }
+		localization_key = te_pa_why_24
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 25 }
+		localization_key = te_pa_why_25
+	}
 	# The third pass's Favor: an AI government's request (te_pa_fv_ai_quarter, te_pa_fv_why 200 to 203)
 	text = {
 		trigger = { var:te_pa_l_why ?= 200 }

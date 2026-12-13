@@ -368,5 +368,78 @@ class PlayTest(unittest.TestCase):
         self.assertNotIn("| `play_from_script`", text(PLAYTEST))
 
 
+MOVES_VA = ROOT / "common/script_values/te_pa_moves_values.txt"
+CUSTOM_LOC = ROOT / "common/customizable_localization/te_pa_custom_loc.txt"
+
+
+class AiTest(unittest.TestCase):
+    """Task 5: AI homes promise only what they can deliver (spec § 11)."""
+
+    def test_an_ai_promises_only_what_it_can_deliver(self):
+        withhold = block(text(MOVES_VA), "te_pa_ai_withhold_protection")
+        self.assertIn("scope:te_pa_cn_host = { NOT = { is_country_type = decentralized } }", withhold)
+        self.assertRegex(withhold, r"scope:te_pa_home = \{ NOT = \{ has_technology_researched = corporate_charters \} \} "
+                                   r"\} value = 24")
+        self.assertRegex(withhold, r"te_pa_cc_treaty_ok = no scope:te_pa_home = \{ te_pa_gp_ai_presses = no \} \} "
+                                   r"value = 25")
+        # a pledge its home would keep at once (the host its subject, or the article in force) withholds nothing
+        self.assertIn("NOT = { scope:te_pa_cn_host = { is_subject_of = scope:te_pa_home } }", withhold)
+        self.assertIn("NOT = { te_pa_cn_cc_held = { HOST = scope:te_pa_cn_host HOME = scope:te_pa_home "
+                      "FIRM = scope:te_pa_gp_firm_now } }", withhold)
+        stage = block(text(MOVES_FX), "te_pa_move_ai_stage")
+        prot = stage[stage.index("te_pa_move_code_protection"):]
+        for want in ("te_pa_pr_target_load = yes", "save_scope_as = te_pa_gp_firm_now",
+                     "scope:te_pa_cn_state ?= { te_pa_rp_grantor_save = yes }",
+                     "scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now }"):
+            self.assertIn(want, prot)
+        misc = text(MISC_LOC)
+        loc = text(CUSTOM_LOC)
+        for code in (24, 25):
+            self.assertTrue(re.search(rf"(?m)^ te_pa_why_{code}:0 \" \(", misc), code)
+            self.assertRegex(loc, rf"trigger = \{{ var:te_pa_l_why \?= {code} \}}\s*localization_key = te_pa_why_{code}")
+
+    def test_an_ai_signs_with_an_ai_grantor(self):
+        fx = text(PROTECT_FX)
+        opening = block(fx, "te_pa_gp_open")
+        self.assertRegex(opening, r"scope:te_pa_home = \{ is_ai = yes \} exists = scope:te_pa_rp_grantor \} "
+                                  r"scope:te_pa_rp_grantor = \{ save_scope_as = te_pa_gp_other_now \} "
+                                  r"te_pa_gp_ai_treaty = yes")
+        monthly = block(fx, "te_pa_gp_monthly")
+        ai = monthly[monthly.index("limit = { scope:te_pa_home = { is_ai = yes } }"):]
+        self.assertRegex(ai, r"limit = \{ scope:te_pa_gp_other_now \?= \{ is_ai = yes \} \} te_pa_gp_ai_treaty = yes")
+        treaty = block(fx, "te_pa_gp_ai_treaty")
+        self.assertLess(treaty.index("te_pa_cc_treaty_ok = yes"), treaty.index("create_treaty"))
+        # the keeping is read the next month, once the article is in force (te_pa_gp_kept_now)
+        self.assertNotIn("te_pa_gp_keep", treaty)
+        ok = block(text(RIGHTS_TR), "te_pa_cc_treaty_ok")
+        self.assertEqual(sub(treaty, "create_treaty = {"), sub(ok, "can_create_treaty = {"))
+        for want in ("article = corporate_concessions", "company = scope:te_pa_gp_firm_now",
+                     "binding_period = { years = 5 }", "is_draft = no"):
+            self.assertIn(want, ok)
+        self.assertIn("is_ai = yes", ok)
+        self.assertIn("NOT = { te_pa_cn_cc_own = { HOST = scope:te_pa_gp_other_now HOME = scope:te_pa_home "
+                      "FIRM = scope:te_pa_gp_firm_now } }", ok)
+
+    def test_an_ai_presses_a_player_host_in_the_last_year(self):
+        monthly = block(text(PROTECT_FX), "te_pa_gp_monthly")
+        ai = monthly[monthly.index("limit = { scope:te_pa_home = { is_ai = yes } }"):]
+        self.assertRegex(ai, r"limit = \{ te_pa_gp_left_value <= te_pa_gp_ai_press_months "
+                             r"scope:te_pa_gp_other_now \?= \{ is_ai = no \} "
+                             r"scope:te_pa_home = \{ te_pa_gp_ai_presses = yes \} \} te_pa_gp_press = yes")
+        self.assertEqual(value(PROTECT_VA, "te_pa_gp_ai_press_months"), 12)
+
+    def test_an_ai_in_the_avenge_clock_presses_or_breaks(self):
+        month = block(text(PROTECT_FX), "te_pa_gp_avenge_month")
+        self.assertIn("else_if = { limit = { scope:te_pa_home = { te_pa_gp_ai_presses = no } } te_pa_gp_break = yes }",
+                      month)
+        self.assertRegex(month, r"is_ai = yes te_pa_gp_ai_presses = yes \} \} save_scope_as = te_pa_gp_firm_now if = \{ "
+                                r"limit = \{ scope:te_pa_home = \{ te_pa_gp_can_press = yes \} \} te_pa_gp_press = yes")
+
+    def test_a_treaty_clock_press_unseen_goes(self):
+        monthly = block(text(PROTECT_FX), "te_pa_gp_monthly")
+        self.assertIn("has_variable = te_pa_gp_pressed var:te_pa_gp_pressed < te_history_month_index "
+                      "te_pa_gp_acted = no } te_pa_gp_press_failed = yes", monthly)
+
+
 if __name__ == "__main__":
     unittest.main()

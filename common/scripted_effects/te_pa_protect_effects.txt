@@ -766,6 +766,44 @@ te_pa_gp_open = {
 		set_variable = { name = te_pa_gp_grantor value = scope:te_pa_rp_grantor }
 	}
 	te_pa_gp_mark_slot = yes
+	if = {
+		limit = {
+			scope:te_pa_home = { is_ai = yes }
+			exists = scope:te_pa_rp_grantor
+		}
+		scope:te_pa_rp_grantor = { save_scope_as = te_pa_gp_other_now }
+		te_pa_gp_ai_treaty = yes
+	}
+}
+
+# Company scope, the firm (scope:te_pa_home its home, an AI's; scope:te_pa_gp_other_now the grantor). An AI government
+# signs the Corporate Concessions treaty its pledge promises itself, with an AI grantor, at Back and each month of the
+# treaty clock, where te_pa_cc_treaty_ok holds (the engine's own gates decide). The pledge is kept at the next month,
+# once te_pa_gp_kept_now sees the article in force, so it is never paid for a treaty the engine did not make (whether
+# create_treaty from a pulse makes one in force at once is the rights pledge's rights_treaty self-check). Where the
+# guard fails, the pledge stands as a player's would.
+te_pa_gp_ai_treaty = {
+	save_scope_as = te_pa_gp_firm_now
+	if = {
+		limit = { te_pa_cc_treaty_ok = yes }
+		# Keep identical to the can_create_treaty in te_pa_cc_treaty_ok (te_pa_rights_triggers.txt).
+		create_treaty = {
+			first_country = scope:te_pa_gp_other_now
+			second_country = scope:te_pa_home
+			is_draft = no
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{
+					article = corporate_concessions
+					source_country = scope:te_pa_gp_other_now
+					target_country = scope:te_pa_home
+					inputs = {
+						{ company = scope:te_pa_gp_firm_now } # REVIEWED 2026-12-13: an article input (effects.log § create_treaty), not an effect
+					}
+				}
+			}
+		}
+	}
 }
 
 # Company scope, the firm (scope:te_pa_home). The slot holding its concession in the pledge's state takes the current
@@ -829,18 +867,48 @@ te_pa_gp_monthly = {
 			te_pa_gp_avenge_open = { CAUSE = 4 }
 			te_pa_gp_mark_slot = yes
 		}
-		else_if = {
-			limit = {
-				NOT = { has_variable = te_pa_gp_reminded }
-				te_pa_gp_left_value <= te_pa_gp_due_months
-				scope:te_pa_home = { is_ai = no }
+		else = {
+			# A play pressed for the treaty last month that no one sees now goes, so Demand the Treaty may be pressed
+			# again (te_pa_gp_can_press).
+			if = {
+				limit = {
+					has_variable = te_pa_gp_pressed
+					var:te_pa_gp_pressed < te_history_month_index
+					te_pa_gp_acted = no
+				}
+				te_pa_gp_press_failed = yes
 			}
-			set_variable = { name = te_pa_gp_reminded value = 1 }
-			save_scope_as = te_pa_note_firm
-			scope:te_pa_gp_st_now = { save_scope_as = te_pa_note_state }
-			clear_saved_scope = te_pa_note_grantor
-			scope:te_pa_gp_other_now ?= { save_scope_as = te_pa_note_grantor }
-			scope:te_pa_home = { post_notification = te_pa_gp_due }
+			if = {
+				limit = {
+					NOT = { has_variable = te_pa_gp_reminded }
+					te_pa_gp_left_value <= te_pa_gp_due_months
+					scope:te_pa_home = { is_ai = no }
+				}
+				set_variable = { name = te_pa_gp_reminded value = 1 }
+				save_scope_as = te_pa_note_firm
+				scope:te_pa_gp_st_now = { save_scope_as = te_pa_note_state }
+				clear_saved_scope = te_pa_note_grantor
+				scope:te_pa_gp_other_now ?= { save_scope_as = te_pa_note_grantor }
+				scope:te_pa_home = { post_notification = te_pa_gp_due }
+			}
+			# An AI home (§ 11): with an AI grantor it signs the treaty itself; with a player's, which no script can
+			# negotiate with, it presses Demand the Treaty in the clock's last year where its rule for pressing holds,
+			# and otherwise lets the pledge run to its deadline.
+			else_if = {
+				limit = { scope:te_pa_home = { is_ai = yes } }
+				if = {
+					limit = { scope:te_pa_gp_other_now ?= { is_ai = yes } }
+					te_pa_gp_ai_treaty = yes
+				}
+				else_if = {
+					limit = {
+						te_pa_gp_left_value <= te_pa_gp_ai_press_months
+						scope:te_pa_gp_other_now ?= { is_ai = no }
+						scope:te_pa_home = { te_pa_gp_ai_presses = yes }
+					}
+					te_pa_gp_press = yes
+				}
+			}
 		}
 	}
 	else = {

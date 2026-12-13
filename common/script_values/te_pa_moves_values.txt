@@ -160,7 +160,36 @@ te_pa_ai_withhold_charter = {
 }
 te_pa_ai_withhold_suit = 0
 te_pa_ai_withhold_relief = 0
-te_pa_ai_withhold_protection = 0
+# Protection (the 2026-12-13 pledges design § 11): an AI government Backs a concession in a country only where it can
+# deliver the Corporate Concessions treaty the pledge promises, as for rights. It needs Corporate Charters for the
+# article (reason 24); then it can sign the article itself with an AI grantor now (te_pa_cc_treaty_ok), or its rule for
+# pressing a play holds (te_pa_gp_ai_presses); otherwise it stands aside (reason 25). A pledge it would keep at once
+# (the host its subject, or the article already in force) and the frontier (no treaty) withhold nothing. Reads the
+# scopes te_pa_move_ai_stage saved (te_pa_cn_state, te_pa_cn_host, te_pa_gp_firm_now, te_pa_gp_other_now the grantor).
+te_pa_ai_withhold_protection = {
+	value = 0
+	if = {
+		limit = {
+			exists = scope:te_pa_cn_host
+			scope:te_pa_cn_host = { NOT = { is_country_type = decentralized } }
+			NOT = { scope:te_pa_cn_host = { is_subject_of = scope:te_pa_home } }
+			NOT = { te_pa_cn_cc_held = { HOST = scope:te_pa_cn_host HOME = scope:te_pa_home FIRM = scope:te_pa_gp_firm_now } }
+		}
+		if = {
+			limit = {
+				scope:te_pa_home = { NOT = { has_technology_researched = corporate_charters } }
+			}
+			value = 24
+		}
+		else_if = {
+			limit = {
+				te_pa_cc_treaty_ok = no
+				scope:te_pa_home = { te_pa_gp_ai_presses = no }
+			}
+			value = 25
+		}
+	}
+}
 
 # Why an answer was given (te_pa_move_why, onto the ledger entry as te_pa_l_why; te_pa_ledger_why names it):
 #   0 the player's own answer (nothing more is said)    1 the posture's default
@@ -199,4 +228,7 @@ te_pa_ai_withhold_protection = 0
 #   464 the least literate state, a firm asked to endow a foundation there (P3)
 #   23 it holds another privilege, and an AI government gives one actor at most one (the privileges spec § 10):
 #      an AI government's Grant of a charter withheld (te_pa_ai_withhold_charter)
-# Later tasks add theirs from 24. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).
+#   24 no Corporate Charters, which the Corporate Concessions treaty a protection pledge promises needs: an AI
+#      government's Back withheld (te_pa_ai_withhold_protection; the 2026-12-13 pledges design § 11)
+#   25 no Corporate Concessions treaty it could sign with the grantor now, and no play it would press for one (the same)
+# Later tasks add theirs from 26. No two reasons share a code (test_private_actors_moves.py's ReasonCodeTest).

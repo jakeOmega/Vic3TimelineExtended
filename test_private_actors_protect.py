@@ -62,6 +62,9 @@ ALLOWED = {
     # diplomatic action would have made; the button's tooltip names it (covert_op_launch_summary,
     # te_pa_fb_launch_cost_tt) and it then shows in the Covert Operations tab like any other
     "te_pa_fb_launch": "the operation it starts, named on the button and shown in the Covert Operations tab",
+    # the 2026-12-13 pledges design § 11: an AI home signs the Corporate Concessions treaty its pledge promises; the
+    # next month's keeping writes its line (135) in both ledgers once the article is in force (te_pa_gp_kept_now)
+    "te_pa_gp_ai_treaty": "the treaty, whose keeping writes line 135 in both ledgers the next month",
 }
 
 
