@@ -186,7 +186,6 @@ Affected vanilla files (all share the same root cause):
 - `common/political_movements/02_cultural_movement.txt:1096`
 - `events/red_scare_events.txt:102, 125, 283, 306, 954`
 - `common/character_interactions/00_character_interactions.txt`
-- `common/political_lobbies/00_political_lobbies.txt:570` (the lobby's ideology terms, `:535` to `:570` in 1.15.2, read each governing group's leader; 2026-11-19, Croatia's Trade Unions, 40 mod-framed lines in one second from a UN ballot's diplomatic catalyst, un_vote_cast_effects.txt)
 - `common/journal_entries/00_fascism.txt`
 - `events/agitators_events/government_petition_events.txt`
 - `events/commander_events.txt`
@@ -209,6 +208,16 @@ Error: Invalid right side during comparison 'popularity'
 `je_vanguard`, the related communism-event option, most election-event branches, and the cultural-movement leader-recruitment path iterate `any_interest_group = { leader = { ... } }` without first checking `has_leader = yes`. Marginal IGs and IGs in newly-formed or recently-released countries can lack a leader for several months. Vanilla pattern across multiple content systems — affects every country running these JEs/events/movements while an IG is leaderless. The `popularity` comparisons are a character interaction reading the missing leader's popularity.
 
 Mod script reaches the same reads, through a vanilla trigger it calls on a leaderless interest group or a diplomatic catalyst it sets off; those stacks carry a mod frame and stay visible (`- stack: vanilla only`, #863). Across the 2026-10-10 and 2026-10-11 observer runs that was 410 lines (UN ballots 170, the nuclear crisis events 170, the nuclear custody events 70), against 3,732 with no mod frame. A country can also stay leaderless for good, which multiplies these lines: about 1,700 an hour from one country in 2026-10-07's France game. Vanilla's Indian-revolution hack (the `00_code_on_actions.txt:5440` entry below) retires the rebels' interest-group leaders and the engine fails to replace them, so the groups keep pointing at deleted characters and never get new ones. Count a country's lines per hour before blaming the scripts above. 2026-10-10: about 200 lines from the conservative and religious parties' scripts (`leader` read for party membership) for one revolt-born country, the Baluchistani Uprising.
+
+### `common/political_lobbies/00_political_lobbies.txt:536, 545, 554, 563, 572` — a lobby's ideology terms read each governing group's leader, with no guard
+- reviewed: mod frame, the mod frame is an effect that sets off the engine's lobby re-evaluation (a relations change, a diplomatic catalyst); the read is vanilla's lobby appeal on a governing group that has no leader
+
+```
+Could not get leader of interest group
+Event target link 'leader' returned an unset scope
+```
+
+The lobby appeal's ideology terms (`### Ideologies`) walk `scope:target_country`'s groups in government and call `interest_group_has_liberal_ideology` and its four siblings (vanilla's scripted triggers, plain path common/scripted_triggers/00_scripted_triggers.txt:1664 to :1688), each a bare `leader = { ... }`. A governing group with no leader logs both lines at each of the five, every time the engine scores a lobby for that country. The engine scores lobbies after a change of relations or a diplomatic catalyst, so the stack often carries the mod effect that made the change, which is why this entry reviews the mod frame instead of leaving it to the leader entry above (`- stack: vanilla only`). Seen: 2026-11-19, Croatia's Trade Unions, 40 lines in one second from a UN ballot's catalyst (un_vote_cast_effects.txt); 2026-12-13 (1961.1.1), Guatemala's Intelligentsia and Catholic Church, 60 lines in one second from the nuclear taboo event's Champion option (events/nuclear_taboo_events.txt, `nd_taboo_opt_champion`, whose only acts are a modifier and `change_relations` with the armed great powers). The mod writes no lobby script. A country whose groups stay leaderless for good logs these at every lobby scoring: count its lines per hour, and read the save, before blaming the effect in the frame (the leader entry above).
 
 ### `common/treaty_articles/18_acquire_monopoly_for_company.txt` — `Event target link 'type' returned an invalid object`
 
@@ -1231,6 +1240,15 @@ You cannot apply this effect when set_character_immortal is 'yes'
 ```
 
 `expedition_events.602.a` runs `set_as_expedition_leader` on `scope:expedition_leader_1`, and that effect (00_expedition_effects.txt, its first line) sets `set_character_busy_and_immortal = yes` on a character who can already be immortal; the engine ignores it. The same message as the two entries for `revolution_pulse2_events.1` and `marx_events.3.a`. Once, 2026-11-17 (1947.7.14), no mod frame; the mod sets no character immortal and doesn't override either file.
+
+### `events/resignation.txt:141` — a resigning ruler retired as a politician it is not
+- stack: vanilla only
+
+```
+remove_character_role effect [ Attempting to remove role that character does not have
+```
+
+`resignation.1`'s option retires `scope:resigning_politician`, the country's ruler, through vanilla's `resign_and_retire` (plain path common/scripted_effects/00_scripted_effects.txt:16), which removes the `politician` role and then the `ruler` role with no `has_role` check. A ruler who holds no politician role logs this line at the first. The mod has no file at either path and never calls `resign_and_retire`. One line, 2026-12-13 (1958.6.8, the owner's game, no mod frame). Vanilla bug; the ruler still resigns.
 
 ### `events/resignation.txt:414` — capitulating to a revolution that is no longer growing
 
@@ -2799,6 +2817,18 @@ Assertion failed: IsAllowedToAutoDownsize()
 ```
 
 The assert names no building, no state and no file. The engine auto-downsizes a building that has gone short of workers (the `AUTO_DOWNSIZE_BUILDING_*` defines), and this says it reached one it should not. Once, 2026-11-26, at 2049.12.19 of a 2045–2050 game, with no other line in that second of error.log and that launch's debug.log rotated out. On the watch list because a mod building that opts out of downsizing, or a mod effect that moves building levels, could reach it as well as vanilla's.
+
+### `pdx_data_callstack.cpp:24` — the power bloc sentence's country is a script container
+- source: `pdx_data_callstack.cpp:24`
+- source: `pdx_data_localize_helper.cpp:286`
+- check: hover-only (bursts of whole seconds, two or four lines a burst). Find which tooltip draws `POWER_BLOC_COUNTRIES_NOT_IN_THE_SAME_POWER_BLOC` in a script container's context: vanilla's when no Private Actors, Regional Blocs or covert window was open (the line names vanilla's own loc key, which the engine writes for a failed `is_in_same_power_bloc`); the mod's when the hover was on a row of the Private Actors window (whose rows are script containers) or a button whose `is_valid` reaches `is_in_same_power_bloc` (the protection candidates' weight `te_pa_pp_weight_value`, the bloc share terms in te_pa_abroad_values.txt and te_pa_rights_values.txt, `covert_is_friend`). Ask the owner which window was open, or read it from a screenshot of that minute.
+
+```
+wanted context of type 'Country' for 'Country.GetName', got context 'Container'
+FetchData failed for 'Country.GetName'
+```
+
+`Data error in loc string 'POWER_BLOC_COUNTRIES_NOT_IN_THE_SAME_POWER_BLOC'` (vanilla's interfaces loc: "[Country.GetName] is not in the same [concept_power_bloc] as [TARGET_COUNTRY.GetName]") comes with them. The second signature is as wide as any failed `Country.GetName`: read the line beside it, and a `FetchData` line with no `Container` line in its second is not this entry's. The sentence's `Country` was a script container, the type the mod's actors and blocs are. 2026-12-13, the owner's 1957 game: eight lines in three bursts (12:17:46, 12:17:47, 12:19:20), the game running, nothing else logged in those seconds. The mod's loc never names the key; which tooltip drew it was not found.
 
 ## How to triage a new error-log entry
 

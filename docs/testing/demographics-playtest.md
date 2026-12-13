@@ -1728,6 +1728,10 @@ of millions to around 10¹⁵ came before 1917.
    (and `te_dg_chk_runaway = 5` marks in its saves) should be rare, and each should read its `mig=` under three
    quarters of `people` − `prev`. A sane state still tripping on sign 5 means the skip isn't enough: reopen #1500 (its other options were two
    censuses running, or the floor in the model). Six of its sane states had no surviving line, so this can happen.
+   **2026-12-13: it did, with no migration.** The owner's game logged `why=5` in West Indies (D71) in 1959 with
+   `mig=0`, a rise of 925 people and `md=-1.011`; the 1961 autosave has it sane (586,070 people, life expectancy 52.5,
+   `te_dg_md` −0.976, the clamp let go), and four other states sit at `te_dg_md` −0.95 or below. #1500 is reopened with
+   the figures (evidence in `/mnt/d/vic3te-data/demog-runaway-sign5-2026-12-13/`).
 6. **First `why=7`: Ingria, 1977** (the owner's 1.15.2 USA game, 2026-11-19). `state=Sankt-Peterburg owner=RUS
    people=196594 prev=3995797 provinces=30 mig=6985682 mb=10.000 cbr=839.64 cdr=6369.36 e0=42.46`. Russia's capital
    took a 25-warhead Leadership salvo in 1977 (the owner). Each warhead booked a tenth of `state_population` as known

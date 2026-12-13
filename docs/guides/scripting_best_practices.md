@@ -4243,6 +4243,38 @@ A body with a `$` is a parameterized effect, and a `= yes` call to it is skipped
 
 A quoted string counts. The engine substitutes `$X$` inside strings: `te_aip_default_event` and `te_pb_summit_pay` name their parameter only inside a `debug_log` string, and their callers pass it (`WHAT = default`, `KIND = rally`). A `#` comment does not count. `form_decolonized_country`'s only `$` is `$PARAM$` in a comment, it is called `= yes`, and it formed countries in game on 2026-11-07 and 2026-11-14 (`docs/vanilla/vanilla_known_bugs.md`). The game_qa harness refuses a setup with a `$` outside a comment (`setup_parameterized`, `game_qa.overlay.parameter_lines`).
 
+## A Scripted Effect or Trigger Must Not Share Its Name With a Script Value
+
+A scripted effect called by its name where a script value of the same name exists may never run. The Regional Blocs
+refresh (#2505, 2026-12-10) dissolved a bloc under the floor through its dispatcher, `te_rb_each = { DO = te_rb_floor }`,
+whose body calls `$DO$ = { N = 1 }` and so on for each bloc; `te_rb_floor` was also the floor's script value
+(`te_rb_weights_generated.txt`). The effect never ran, in any game, for three days: the owner's 1961 save of 2026-12-13
+held every bloc's `te_rb_floor_n` at the 0 its creation sets, with blocs at 0.4% of their country's people still
+standing. The only trace was one load-time line per dispatch site, `Unknown effect N at
+common/scripted_effects/te_rb_effects.txt:<line>`: the engine read `te_rb_floor = { N = 1 }` as something other than
+the effect and did not know the key `N` in it. Nothing else is logged when the call runs. Whether a `= yes` call to such
+an effect resolves to it was never read in game; the same triage renamed all five of those too.
+
+A scripted trigger is worse off still: where a trigger is read, `name = yes` or `name > 0`, the engine takes the value,
+logs `Left side and right side during comparison were of different types (left was 'value', right was 'boolean')` and
+fails the test. Keep the Peace's AI request failed that way every quarter of a 64-year run (#2209, 2026-12-01).
+
+Vanilla 1.15.3 shares no name between its 1,383 scripted effects or 1,024 scripted triggers and its 822 script values;
+its one effect-and-trigger pair, `assert`, is read in two different contexts. Name the effect for what it does
+(`te_rb_floor_one`, `te_pa_do_discredit_press`), and keep the noun for the value. `test_script_name_collisions.py`
+fails on a mod effect or trigger that shares a name with any script value, mod or vanilla, and the reverse.
+
+**In a log:** `Unknown effect <PARAM>` at a dispatcher's `$DO$ = { <PARAM> = … }` line, with the key one the callees
+all take, means the name passed as `DO` there is also a script value. It is no harmless load-time notice.
+
+## `modifier:political_movement_pop_attraction_mult` Reads Nothing on a Political Movement
+
+In political-movement scope, `modifier:political_movement_pop_attraction_mult` came back of type `none`: `Value of
+wrong type in '<file>:<line>'. Got value of type 'none'` at each read, and 0 where the value was used (the self-check
+`pv_movement_sum`, 2026-12-13, five quarters of the owner's game). A movement's attraction is not readable as a
+modifier sum from script, so a check of how a movement's modifiers stack has to read its effect (a movement's support
+over time) by hand. Another modifier read in movement scope was not tried.
+
 ## `ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range
 
 For picking distinct top-N elements:
@@ -6800,7 +6832,9 @@ folder and having the owner launch each:
 | `main` less two debug-only effect files (99 effects) | 8,159 | loaded |
 
 The hung log matched 1.15.2's: it stopped about six seconds after the game-rules line, after the template check's
-`Unknown effect N at common/scripted_effects/te_rb_effects.txt:167` lines (harmless: a healthy load logs them too),
+`Unknown effect N at common/scripted_effects/te_rb_effects.txt:167` lines (a healthy load logs them too, so they are no
+sign of the hang; but they were no harmless notice either: § "A Scripted Effect or Trigger Must Not Share Its Name
+With a Script Value"),
 and never reached the `Duplicated event ID 'formation.17'` line a healthy load logs about four seconds later. Nothing
 else was logged; the process stayed up.
 
