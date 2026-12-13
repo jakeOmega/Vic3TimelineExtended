@@ -47,6 +47,16 @@ te_cm_in_sphere = {
 	}
 }
 
+# Any scope. $CULTURE$ = a part brought into a complete merge after completion (owner, 2026-12-12). The country that
+# brought it in (te_cm_by_<c>) is missing, or no longer a living country. The read sits in a trigger_if behind its
+# exists, as te_cmg_<m>_starter_gone's does; a trigger_if passes when its limit fails.
+te_cm_sponsor_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_by_$CULTURE$ }
+		global_var:te_cm_by_$CULTURE$ = { is_country_alive = no }
+	}
+}
+
 # Country scope. $CULTURE$ = a culture that has just switched into a merge's result. Is this country tied to it: is it
 # one of the country's primary cultures, or does the country own a state that is one of its homelands? Such a human
 # country is told of the switch (the merge's tell in te_cmg_dominance_all, the notices in te_culture_merge_effects.txt). Read only for human

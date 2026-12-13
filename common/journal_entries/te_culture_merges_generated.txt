@@ -23,7 +23,10 @@ je_te_cm_german = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_german_is_candidate = yes
+		OR = {
+			te_cmg_german_is_candidate = yes
+			te_cmg_german_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -31,6 +34,10 @@ je_te_cm_german = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_german_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_german_carries_on = yes
 			}
 		}
 	}
@@ -57,6 +64,7 @@ je_te_cm_german = {
 					te_cmg_german_is_starter = yes
 					global_var:te_cm_state_german ?= 2
 					te_cmg_german_all_switched = yes
+					NOT = { has_variable = te_cm_done_german }
 				}
 			}
 			triggered_desc = {
@@ -64,12 +72,26 @@ je_te_cm_german = {
 				trigger = {
 					te_cmg_german_is_starter = yes
 					global_var:te_cm_state_german ?= 2
+					NOT = { has_variable = te_cm_done_german }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_german_status_running
 				trigger = {
 					te_cmg_german_is_starter = yes
+					NOT = { has_variable = te_cm_done_german }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_german_status_carry_driving
+				trigger = {
+					te_cmg_german_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_german_status_carry_open
+				trigger = {
+					te_cmg_german_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -245,15 +267,34 @@ je_te_cm_german = {
 				text = te_cm_tt_done_all
 				te_cmg_german_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_german } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_german value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_german_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_german_has_other_starter = yes
+					NOT = { te_cmg_german_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_german ?= 2
+					NOT = { te_cmg_german_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_german_is_starter = yes }
+						has_variable = te_cm_done_german
+					}
+				}
+			}
 		}
 	}
 
@@ -294,7 +335,10 @@ je_te_cm_italian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_italian_is_candidate = yes
+		OR = {
+			te_cmg_italian_is_candidate = yes
+			te_cmg_italian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -302,6 +346,10 @@ je_te_cm_italian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_italian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_italian_carries_on = yes
 			}
 		}
 	}
@@ -328,6 +376,7 @@ je_te_cm_italian = {
 					te_cmg_italian_is_starter = yes
 					global_var:te_cm_state_italian ?= 2
 					te_cmg_italian_all_switched = yes
+					NOT = { has_variable = te_cm_done_italian }
 				}
 			}
 			triggered_desc = {
@@ -335,12 +384,26 @@ je_te_cm_italian = {
 				trigger = {
 					te_cmg_italian_is_starter = yes
 					global_var:te_cm_state_italian ?= 2
+					NOT = { has_variable = te_cm_done_italian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_italian_status_running
 				trigger = {
 					te_cmg_italian_is_starter = yes
+					NOT = { has_variable = te_cm_done_italian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_italian_status_carry_driving
+				trigger = {
+					te_cmg_italian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_italian_status_carry_open
+				trigger = {
+					te_cmg_italian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -516,10 +579,16 @@ je_te_cm_italian = {
 				text = te_cm_tt_done_all
 				te_cmg_italian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_italian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_italian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -527,7 +596,18 @@ je_te_cm_italian = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_italian_has_other_starter = yes
+				AND = {
+					te_cmg_italian_has_other_starter = yes
+					NOT = { te_cmg_italian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_italian ?= 2
+					NOT = { te_cmg_italian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_italian_is_starter = yes }
+						has_variable = te_cm_done_italian
+					}
+				}
 				AND = {
 					te_cmg_italian_result_switched = yes
 					NOT = { te_cmg_italian_is_starter = yes }
@@ -573,7 +653,10 @@ je_te_cm_scandinavian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_scandinavian_is_candidate = yes
+		OR = {
+			te_cmg_scandinavian_is_candidate = yes
+			te_cmg_scandinavian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -581,6 +664,10 @@ je_te_cm_scandinavian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_scandinavian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_scandinavian_carries_on = yes
 			}
 		}
 	}
@@ -607,6 +694,7 @@ je_te_cm_scandinavian = {
 					te_cmg_scandinavian_is_starter = yes
 					global_var:te_cm_state_scandinavian ?= 2
 					te_cmg_scandinavian_all_switched = yes
+					NOT = { has_variable = te_cm_done_scandinavian }
 				}
 			}
 			triggered_desc = {
@@ -614,12 +702,26 @@ je_te_cm_scandinavian = {
 				trigger = {
 					te_cmg_scandinavian_is_starter = yes
 					global_var:te_cm_state_scandinavian ?= 2
+					NOT = { has_variable = te_cm_done_scandinavian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_scandinavian_status_running
 				trigger = {
 					te_cmg_scandinavian_is_starter = yes
+					NOT = { has_variable = te_cm_done_scandinavian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_carry_driving
+				trigger = {
+					te_cmg_scandinavian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_scandinavian_status_carry_open
+				trigger = {
+					te_cmg_scandinavian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -839,15 +941,34 @@ je_te_cm_scandinavian = {
 				text = te_cm_tt_done_all
 				te_cmg_scandinavian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_scandinavian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_scandinavian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_scandinavian_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_scandinavian_has_other_starter = yes
+					NOT = { te_cmg_scandinavian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_scandinavian ?= 2
+					NOT = { te_cmg_scandinavian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_scandinavian_is_starter = yes }
+						has_variable = te_cm_done_scandinavian
+					}
+				}
+			}
 		}
 	}
 
@@ -888,7 +1009,10 @@ je_te_cm_east_slavic = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_east_slavic_is_candidate = yes
+		OR = {
+			te_cmg_east_slavic_is_candidate = yes
+			te_cmg_east_slavic_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -896,6 +1020,10 @@ je_te_cm_east_slavic = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_east_slavic_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_east_slavic_carries_on = yes
 			}
 		}
 	}
@@ -922,6 +1050,7 @@ je_te_cm_east_slavic = {
 					te_cmg_east_slavic_is_starter = yes
 					global_var:te_cm_state_east_slavic ?= 2
 					te_cmg_east_slavic_all_switched = yes
+					NOT = { has_variable = te_cm_done_east_slavic }
 				}
 			}
 			triggered_desc = {
@@ -929,12 +1058,26 @@ je_te_cm_east_slavic = {
 				trigger = {
 					te_cmg_east_slavic_is_starter = yes
 					global_var:te_cm_state_east_slavic ?= 2
+					NOT = { has_variable = te_cm_done_east_slavic }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_east_slavic_status_running
 				trigger = {
 					te_cmg_east_slavic_is_starter = yes
+					NOT = { has_variable = te_cm_done_east_slavic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_carry_driving
+				trigger = {
+					te_cmg_east_slavic_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_slavic_status_carry_open
+				trigger = {
+					te_cmg_east_slavic_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -1160,10 +1303,16 @@ je_te_cm_east_slavic = {
 				text = te_cm_tt_done_all
 				te_cmg_east_slavic_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_east_slavic } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_east_slavic value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -1171,7 +1320,18 @@ je_te_cm_east_slavic = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_east_slavic_has_other_starter = yes
+				AND = {
+					te_cmg_east_slavic_has_other_starter = yes
+					NOT = { te_cmg_east_slavic_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_east_slavic ?= 2
+					NOT = { te_cmg_east_slavic_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_east_slavic_is_starter = yes }
+						has_variable = te_cm_done_east_slavic
+					}
+				}
 				AND = {
 					te_cmg_east_slavic_result_switched = yes
 					NOT = { te_cmg_east_slavic_is_starter = yes }
@@ -1217,7 +1377,10 @@ je_te_cm_yugoslav = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_yugoslav_is_candidate = yes
+		OR = {
+			te_cmg_yugoslav_is_candidate = yes
+			te_cmg_yugoslav_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -1225,6 +1388,10 @@ je_te_cm_yugoslav = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_yugoslav_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_yugoslav_carries_on = yes
 			}
 		}
 	}
@@ -1251,6 +1418,7 @@ je_te_cm_yugoslav = {
 					te_cmg_yugoslav_is_starter = yes
 					global_var:te_cm_state_yugoslav ?= 2
 					te_cmg_yugoslav_all_switched = yes
+					NOT = { has_variable = te_cm_done_yugoslav }
 				}
 			}
 			triggered_desc = {
@@ -1258,12 +1426,26 @@ je_te_cm_yugoslav = {
 				trigger = {
 					te_cmg_yugoslav_is_starter = yes
 					global_var:te_cm_state_yugoslav ?= 2
+					NOT = { has_variable = te_cm_done_yugoslav }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_yugoslav_status_running
 				trigger = {
 					te_cmg_yugoslav_is_starter = yes
+					NOT = { has_variable = te_cm_done_yugoslav }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_carry_driving
+				trigger = {
+					te_cmg_yugoslav_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_yugoslav_status_carry_open
+				trigger = {
+					te_cmg_yugoslav_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -1483,10 +1665,16 @@ je_te_cm_yugoslav = {
 				text = te_cm_tt_done_all
 				te_cmg_yugoslav_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_yugoslav } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_yugoslav value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -1494,7 +1682,18 @@ je_te_cm_yugoslav = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_yugoslav_has_other_starter = yes
+				AND = {
+					te_cmg_yugoslav_has_other_starter = yes
+					NOT = { te_cmg_yugoslav_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_yugoslav ?= 2
+					NOT = { te_cmg_yugoslav_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_yugoslav_is_starter = yes }
+						has_variable = te_cm_done_yugoslav
+					}
+				}
 				AND = {
 					te_cmg_yugoslav_result_switched = yes
 					NOT = { te_cmg_yugoslav_is_starter = yes }
@@ -1540,7 +1739,10 @@ je_te_cm_czechoslovak = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_czechoslovak_is_candidate = yes
+		OR = {
+			te_cmg_czechoslovak_is_candidate = yes
+			te_cmg_czechoslovak_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -1548,6 +1750,10 @@ je_te_cm_czechoslovak = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_czechoslovak_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_czechoslovak_carries_on = yes
 			}
 		}
 	}
@@ -1574,6 +1780,7 @@ je_te_cm_czechoslovak = {
 					te_cmg_czechoslovak_is_starter = yes
 					global_var:te_cm_state_czechoslovak ?= 2
 					te_cmg_czechoslovak_all_switched = yes
+					NOT = { has_variable = te_cm_done_czechoslovak }
 				}
 			}
 			triggered_desc = {
@@ -1581,12 +1788,26 @@ je_te_cm_czechoslovak = {
 				trigger = {
 					te_cmg_czechoslovak_is_starter = yes
 					global_var:te_cm_state_czechoslovak ?= 2
+					NOT = { has_variable = te_cm_done_czechoslovak }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_czechoslovak_status_running
 				trigger = {
 					te_cmg_czechoslovak_is_starter = yes
+					NOT = { has_variable = te_cm_done_czechoslovak }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_czechoslovak_status_carry_driving
+				trigger = {
+					te_cmg_czechoslovak_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_czechoslovak_status_carry_open
+				trigger = {
+					te_cmg_czechoslovak_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -1762,10 +1983,16 @@ je_te_cm_czechoslovak = {
 				text = te_cm_tt_done_all
 				te_cmg_czechoslovak_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_czechoslovak } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_czechoslovak value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -1773,7 +2000,18 @@ je_te_cm_czechoslovak = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_czechoslovak_has_other_starter = yes
+				AND = {
+					te_cmg_czechoslovak_has_other_starter = yes
+					NOT = { te_cmg_czechoslovak_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_czechoslovak ?= 2
+					NOT = { te_cmg_czechoslovak_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_czechoslovak_is_starter = yes }
+						has_variable = te_cm_done_czechoslovak
+					}
+				}
 				AND = {
 					te_cmg_czechoslovak_result_switched = yes
 					NOT = { te_cmg_czechoslovak_is_starter = yes }
@@ -1819,7 +2057,10 @@ je_te_cm_hungarian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_hungarian_is_candidate = yes
+		OR = {
+			te_cmg_hungarian_is_candidate = yes
+			te_cmg_hungarian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -1827,6 +2068,10 @@ je_te_cm_hungarian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_hungarian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_hungarian_carries_on = yes
 			}
 		}
 	}
@@ -1853,6 +2098,7 @@ je_te_cm_hungarian = {
 					te_cmg_hungarian_is_starter = yes
 					global_var:te_cm_state_hungarian ?= 2
 					te_cmg_hungarian_all_switched = yes
+					NOT = { has_variable = te_cm_done_hungarian }
 				}
 			}
 			triggered_desc = {
@@ -1860,12 +2106,26 @@ je_te_cm_hungarian = {
 				trigger = {
 					te_cmg_hungarian_is_starter = yes
 					global_var:te_cm_state_hungarian ?= 2
+					NOT = { has_variable = te_cm_done_hungarian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_hungarian_status_running
 				trigger = {
 					te_cmg_hungarian_is_starter = yes
+					NOT = { has_variable = te_cm_done_hungarian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hungarian_status_carry_driving
+				trigger = {
+					te_cmg_hungarian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hungarian_status_carry_open
+				trigger = {
+					te_cmg_hungarian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -2024,15 +2284,34 @@ je_te_cm_hungarian = {
 				text = te_cm_tt_done_all
 				te_cmg_hungarian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_hungarian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_hungarian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_hungarian_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_hungarian_has_other_starter = yes
+					NOT = { te_cmg_hungarian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_hungarian ?= 2
+					NOT = { te_cmg_hungarian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_hungarian_is_starter = yes }
+						has_variable = te_cm_done_hungarian
+					}
+				}
+			}
 		}
 	}
 
@@ -2073,7 +2352,10 @@ je_te_cm_dutch = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_dutch_is_candidate = yes
+		OR = {
+			te_cmg_dutch_is_candidate = yes
+			te_cmg_dutch_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -2081,6 +2363,10 @@ je_te_cm_dutch = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_dutch_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_dutch_carries_on = yes
 			}
 		}
 	}
@@ -2107,6 +2393,7 @@ je_te_cm_dutch = {
 					te_cmg_dutch_is_starter = yes
 					global_var:te_cm_state_dutch ?= 2
 					te_cmg_dutch_all_switched = yes
+					NOT = { has_variable = te_cm_done_dutch }
 				}
 			}
 			triggered_desc = {
@@ -2114,12 +2401,26 @@ je_te_cm_dutch = {
 				trigger = {
 					te_cmg_dutch_is_starter = yes
 					global_var:te_cm_state_dutch ?= 2
+					NOT = { has_variable = te_cm_done_dutch }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_dutch_status_running
 				trigger = {
 					te_cmg_dutch_is_starter = yes
+					NOT = { has_variable = te_cm_done_dutch }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dutch_status_carry_driving
+				trigger = {
+					te_cmg_dutch_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dutch_status_carry_open
+				trigger = {
+					te_cmg_dutch_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -2278,15 +2579,34 @@ je_te_cm_dutch = {
 				text = te_cm_tt_done_all
 				te_cmg_dutch_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_dutch } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_dutch value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_dutch_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_dutch_has_other_starter = yes
+					NOT = { te_cmg_dutch_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_dutch ?= 2
+					NOT = { te_cmg_dutch_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_dutch_is_starter = yes }
+						has_variable = te_cm_done_dutch
+					}
+				}
+			}
 		}
 	}
 
@@ -2327,7 +2647,10 @@ je_te_cm_finnish = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_finnish_is_candidate = yes
+		OR = {
+			te_cmg_finnish_is_candidate = yes
+			te_cmg_finnish_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -2335,6 +2658,10 @@ je_te_cm_finnish = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_finnish_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_finnish_carries_on = yes
 			}
 		}
 	}
@@ -2361,6 +2688,7 @@ je_te_cm_finnish = {
 					te_cmg_finnish_is_starter = yes
 					global_var:te_cm_state_finnish ?= 2
 					te_cmg_finnish_all_switched = yes
+					NOT = { has_variable = te_cm_done_finnish }
 				}
 			}
 			triggered_desc = {
@@ -2368,12 +2696,26 @@ je_te_cm_finnish = {
 				trigger = {
 					te_cmg_finnish_is_starter = yes
 					global_var:te_cm_state_finnish ?= 2
+					NOT = { has_variable = te_cm_done_finnish }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_finnish_status_running
 				trigger = {
 					te_cmg_finnish_is_starter = yes
+					NOT = { has_variable = te_cm_done_finnish }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_finnish_status_carry_driving
+				trigger = {
+					te_cmg_finnish_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_finnish_status_carry_open
+				trigger = {
+					te_cmg_finnish_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -2532,15 +2874,34 @@ je_te_cm_finnish = {
 				text = te_cm_tt_done_all
 				te_cmg_finnish_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_finnish } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_finnish value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_finnish_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_finnish_has_other_starter = yes
+					NOT = { te_cmg_finnish_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_finnish ?= 2
+					NOT = { te_cmg_finnish_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_finnish_is_starter = yes }
+						has_variable = te_cm_done_finnish
+					}
+				}
+			}
 		}
 	}
 
@@ -2581,7 +2942,10 @@ je_te_cm_french = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_french_is_candidate = yes
+		OR = {
+			te_cmg_french_is_candidate = yes
+			te_cmg_french_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -2589,6 +2953,10 @@ je_te_cm_french = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_french_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_french_carries_on = yes
 			}
 		}
 	}
@@ -2615,12 +2983,16 @@ je_te_cm_french = {
 					te_cmg_french_is_starter = yes
 					global_var:te_cm_state_french ?= 2
 					te_cmg_french_all_switched = yes
+					NOT = { has_variable = te_cm_done_french }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_french_status_paused
 				trigger = {
-					te_cmg_french_is_starter = yes
+					OR = {
+						te_cmg_french_is_starter = yes
+						te_cmg_french_carries_on = yes
+					}
 					NOT = {
 						te_cmg_french_gate_ok = yes
 					}
@@ -2631,12 +3003,26 @@ je_te_cm_french = {
 				trigger = {
 					te_cmg_french_is_starter = yes
 					global_var:te_cm_state_french ?= 2
+					NOT = { has_variable = te_cm_done_french }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_french_status_running
 				trigger = {
 					te_cmg_french_is_starter = yes
+					NOT = { has_variable = te_cm_done_french }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_french_status_carry_driving
+				trigger = {
+					te_cmg_french_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_french_status_carry_open
+				trigger = {
+					te_cmg_french_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -2803,10 +3189,16 @@ je_te_cm_french = {
 				text = te_cm_tt_done_all
 				te_cmg_french_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_french } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_french value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -2814,7 +3206,18 @@ je_te_cm_french = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_french_has_other_starter = yes
+				AND = {
+					te_cmg_french_has_other_starter = yes
+					NOT = { te_cmg_french_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_french ?= 2
+					NOT = { te_cmg_french_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_french_is_starter = yes }
+						has_variable = te_cm_done_french
+					}
+				}
 				AND = {
 					te_cmg_french_result_switched = yes
 					NOT = { te_cmg_french_is_starter = yes }
@@ -2860,7 +3263,10 @@ je_te_cm_british = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_british_is_candidate = yes
+		OR = {
+			te_cmg_british_is_candidate = yes
+			te_cmg_british_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -2868,6 +3274,10 @@ je_te_cm_british = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_british_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_british_carries_on = yes
 			}
 		}
 	}
@@ -2894,6 +3304,7 @@ je_te_cm_british = {
 					te_cmg_british_is_starter = yes
 					global_var:te_cm_state_british ?= 2
 					te_cmg_british_all_switched = yes
+					NOT = { has_variable = te_cm_done_british }
 				}
 			}
 			triggered_desc = {
@@ -2901,12 +3312,26 @@ je_te_cm_british = {
 				trigger = {
 					te_cmg_british_is_starter = yes
 					global_var:te_cm_state_british ?= 2
+					NOT = { has_variable = te_cm_done_british }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_british_status_running
 				trigger = {
 					te_cmg_british_is_starter = yes
+					NOT = { has_variable = te_cm_done_british }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_british_status_carry_driving
+				trigger = {
+					te_cmg_british_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_british_status_carry_open
+				trigger = {
+					te_cmg_british_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -3065,10 +3490,16 @@ je_te_cm_british = {
 				text = te_cm_tt_done_all
 				te_cmg_british_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_british } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_british value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
@@ -3077,7 +3508,18 @@ je_te_cm_british = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_british_has_other_starter = yes
+				AND = {
+					te_cmg_british_has_other_starter = yes
+					NOT = { te_cmg_british_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_british ?= 2
+					NOT = { te_cmg_british_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_british_is_starter = yes }
+						has_variable = te_cm_done_british
+					}
+				}
 				AND = {
 					te_cmg_british_result_switched = yes
 					NOT = { te_cmg_british_is_starter = yes }
@@ -3127,7 +3569,10 @@ je_te_cm_american = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_american_is_candidate = yes
+		OR = {
+			te_cmg_american_is_candidate = yes
+			te_cmg_american_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -3135,6 +3580,10 @@ je_te_cm_american = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_american_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_american_carries_on = yes
 			}
 		}
 	}
@@ -3161,12 +3610,16 @@ je_te_cm_american = {
 					te_cmg_american_is_starter = yes
 					global_var:te_cm_state_american ?= 2
 					te_cmg_american_all_switched = yes
+					NOT = { has_variable = te_cm_done_american }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_american_status_paused
 				trigger = {
-					te_cmg_american_is_starter = yes
+					OR = {
+						te_cmg_american_is_starter = yes
+						te_cmg_american_carries_on = yes
+					}
 					NOT = {
 						te_cmg_american_gate_ok = yes
 					}
@@ -3177,12 +3630,26 @@ je_te_cm_american = {
 				trigger = {
 					te_cmg_american_is_starter = yes
 					global_var:te_cm_state_american ?= 2
+					NOT = { has_variable = te_cm_done_american }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_american_status_running
 				trigger = {
 					te_cmg_american_is_starter = yes
+					NOT = { has_variable = te_cm_done_american }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_american_status_carry_driving
+				trigger = {
+					te_cmg_american_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_american_status_carry_open
+				trigger = {
+					te_cmg_american_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -3365,10 +3832,16 @@ je_te_cm_american = {
 				text = te_cm_tt_done_all
 				te_cmg_american_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_american } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_american value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
@@ -3377,7 +3850,18 @@ je_te_cm_american = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_american_has_other_starter = yes
+				AND = {
+					te_cmg_american_has_other_starter = yes
+					NOT = { te_cmg_american_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_american ?= 2
+					NOT = { te_cmg_american_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_american_is_starter = yes }
+						has_variable = te_cm_done_american
+					}
+				}
 				AND = {
 					te_cmg_american_result_switched = yes
 					NOT = { te_cmg_american_is_starter = yes }
@@ -3427,7 +3911,10 @@ je_te_cm_anglophone = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_anglophone_is_candidate = yes
+		OR = {
+			te_cmg_anglophone_is_candidate = yes
+			te_cmg_anglophone_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -3435,6 +3922,10 @@ je_te_cm_anglophone = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_anglophone_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_anglophone_carries_on = yes
 			}
 		}
 	}
@@ -3461,12 +3952,16 @@ je_te_cm_anglophone = {
 					te_cmg_anglophone_is_starter = yes
 					global_var:te_cm_state_anglophone ?= 2
 					te_cmg_anglophone_all_switched = yes
+					NOT = { has_variable = te_cm_done_anglophone }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_anglophone_status_paused
 				trigger = {
-					te_cmg_anglophone_is_starter = yes
+					OR = {
+						te_cmg_anglophone_is_starter = yes
+						te_cmg_anglophone_carries_on = yes
+					}
 					NOT = {
 						te_cmg_anglophone_gate_ok = yes
 					}
@@ -3477,12 +3972,26 @@ je_te_cm_anglophone = {
 				trigger = {
 					te_cmg_anglophone_is_starter = yes
 					global_var:te_cm_state_anglophone ?= 2
+					NOT = { has_variable = te_cm_done_anglophone }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_anglophone_status_running
 				trigger = {
 					te_cmg_anglophone_is_starter = yes
+					NOT = { has_variable = te_cm_done_anglophone }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_carry_driving
+				trigger = {
+					te_cmg_anglophone_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_carry_open
+				trigger = {
+					te_cmg_anglophone_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -3805,15 +4314,34 @@ je_te_cm_anglophone = {
 				text = te_cm_tt_done_all
 				te_cmg_anglophone_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_anglophone } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_anglophone value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_anglophone_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_anglophone_has_other_starter = yes
+					NOT = { te_cmg_anglophone_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_anglophone ?= 2
+					NOT = { te_cmg_anglophone_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_anglophone_is_starter = yes }
+						has_variable = te_cm_done_anglophone
+					}
+				}
+			}
 		}
 	}
 
@@ -3854,7 +4382,10 @@ je_te_cm_brazilian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_brazilian_is_candidate = yes
+		OR = {
+			te_cmg_brazilian_is_candidate = yes
+			te_cmg_brazilian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -3862,6 +4393,10 @@ je_te_cm_brazilian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_brazilian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_brazilian_carries_on = yes
 			}
 		}
 	}
@@ -3888,6 +4423,7 @@ je_te_cm_brazilian = {
 					te_cmg_brazilian_is_starter = yes
 					global_var:te_cm_state_brazilian ?= 2
 					te_cmg_brazilian_all_switched = yes
+					NOT = { has_variable = te_cm_done_brazilian }
 				}
 			}
 			triggered_desc = {
@@ -3895,12 +4431,26 @@ je_te_cm_brazilian = {
 				trigger = {
 					te_cmg_brazilian_is_starter = yes
 					global_var:te_cm_state_brazilian ?= 2
+					NOT = { has_variable = te_cm_done_brazilian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_brazilian_status_running
 				trigger = {
 					te_cmg_brazilian_is_starter = yes
+					NOT = { has_variable = te_cm_done_brazilian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_carry_driving
+				trigger = {
+					te_cmg_brazilian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_brazilian_status_carry_open
+				trigger = {
+					te_cmg_brazilian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -4198,15 +4748,34 @@ je_te_cm_brazilian = {
 				text = te_cm_tt_done_all
 				te_cmg_brazilian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_brazilian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_brazilian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_brazilian_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_brazilian_has_other_starter = yes
+					NOT = { te_cmg_brazilian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_brazilian ?= 2
+					NOT = { te_cmg_brazilian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_brazilian_is_starter = yes }
+						has_variable = te_cm_done_brazilian
+					}
+				}
+			}
 		}
 	}
 
@@ -4247,7 +4816,10 @@ je_te_cm_platine = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_platine_is_candidate = yes
+		OR = {
+			te_cmg_platine_is_candidate = yes
+			te_cmg_platine_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -4255,6 +4827,10 @@ je_te_cm_platine = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_platine_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_platine_carries_on = yes
 			}
 		}
 	}
@@ -4281,6 +4857,7 @@ je_te_cm_platine = {
 					te_cmg_platine_is_starter = yes
 					global_var:te_cm_state_platine ?= 2
 					te_cmg_platine_all_switched = yes
+					NOT = { has_variable = te_cm_done_platine }
 				}
 			}
 			triggered_desc = {
@@ -4288,12 +4865,26 @@ je_te_cm_platine = {
 				trigger = {
 					te_cmg_platine_is_starter = yes
 					global_var:te_cm_state_platine ?= 2
+					NOT = { has_variable = te_cm_done_platine }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_platine_status_running
 				trigger = {
 					te_cmg_platine_is_starter = yes
+					NOT = { has_variable = te_cm_done_platine }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_carry_driving
+				trigger = {
+					te_cmg_platine_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_platine_status_carry_open
+				trigger = {
+					te_cmg_platine_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -4557,10 +5148,16 @@ je_te_cm_platine = {
 				text = te_cm_tt_done_all
 				te_cmg_platine_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_platine } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_platine value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
@@ -4569,7 +5166,18 @@ je_te_cm_platine = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_platine_has_other_starter = yes
+				AND = {
+					te_cmg_platine_has_other_starter = yes
+					NOT = { te_cmg_platine_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_platine ?= 2
+					NOT = { te_cmg_platine_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_platine_is_starter = yes }
+						has_variable = te_cm_done_platine
+					}
+				}
 				AND = {
 					te_cmg_platine_result_switched = yes
 					NOT = { te_cmg_platine_is_starter = yes }
@@ -4619,7 +5227,10 @@ je_te_cm_andean = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_andean_is_candidate = yes
+		OR = {
+			te_cmg_andean_is_candidate = yes
+			te_cmg_andean_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -4627,6 +5238,10 @@ je_te_cm_andean = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_andean_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_andean_carries_on = yes
 			}
 		}
 	}
@@ -4653,6 +5268,7 @@ je_te_cm_andean = {
 					te_cmg_andean_is_starter = yes
 					global_var:te_cm_state_andean ?= 2
 					te_cmg_andean_all_switched = yes
+					NOT = { has_variable = te_cm_done_andean }
 				}
 			}
 			triggered_desc = {
@@ -4660,12 +5276,26 @@ je_te_cm_andean = {
 				trigger = {
 					te_cmg_andean_is_starter = yes
 					global_var:te_cm_state_andean ?= 2
+					NOT = { has_variable = te_cm_done_andean }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_andean_status_running
 				trigger = {
 					te_cmg_andean_is_starter = yes
+					NOT = { has_variable = te_cm_done_andean }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_carry_driving
+				trigger = {
+					te_cmg_andean_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_andean_status_carry_open
+				trigger = {
+					te_cmg_andean_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -4929,15 +5559,34 @@ je_te_cm_andean = {
 				text = te_cm_tt_done_all
 				te_cmg_andean_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_andean } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_andean value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_andean_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_andean_has_other_starter = yes
+					NOT = { te_cmg_andean_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_andean ?= 2
+					NOT = { te_cmg_andean_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_andean_is_starter = yes }
+						has_variable = te_cm_done_andean
+					}
+				}
+			}
 		}
 	}
 
@@ -4978,7 +5627,10 @@ je_te_cm_gran_colombian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_gran_colombian_is_candidate = yes
+		OR = {
+			te_cmg_gran_colombian_is_candidate = yes
+			te_cmg_gran_colombian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -4986,6 +5638,10 @@ je_te_cm_gran_colombian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_gran_colombian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_gran_colombian_carries_on = yes
 			}
 		}
 	}
@@ -5012,6 +5668,7 @@ je_te_cm_gran_colombian = {
 					te_cmg_gran_colombian_is_starter = yes
 					global_var:te_cm_state_gran_colombian ?= 2
 					te_cmg_gran_colombian_all_switched = yes
+					NOT = { has_variable = te_cm_done_gran_colombian }
 				}
 			}
 			triggered_desc = {
@@ -5019,12 +5676,26 @@ je_te_cm_gran_colombian = {
 				trigger = {
 					te_cmg_gran_colombian_is_starter = yes
 					global_var:te_cm_state_gran_colombian ?= 2
+					NOT = { has_variable = te_cm_done_gran_colombian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_gran_colombian_status_running
 				trigger = {
 					te_cmg_gran_colombian_is_starter = yes
+					NOT = { has_variable = te_cm_done_gran_colombian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_carry_driving
+				trigger = {
+					te_cmg_gran_colombian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_gran_colombian_status_carry_open
+				trigger = {
+					te_cmg_gran_colombian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -5244,15 +5915,34 @@ je_te_cm_gran_colombian = {
 				text = te_cm_tt_done_all
 				te_cmg_gran_colombian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_gran_colombian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_gran_colombian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_gran_colombian_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_gran_colombian_has_other_starter = yes
+					NOT = { te_cmg_gran_colombian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_gran_colombian ?= 2
+					NOT = { te_cmg_gran_colombian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_gran_colombian_is_starter = yes }
+						has_variable = te_cm_done_gran_colombian
+					}
+				}
+			}
 		}
 	}
 
@@ -5293,7 +5983,10 @@ je_te_cm_chinese = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_chinese_is_candidate = yes
+		OR = {
+			te_cmg_chinese_is_candidate = yes
+			te_cmg_chinese_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -5301,6 +5994,10 @@ je_te_cm_chinese = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_chinese_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_chinese_carries_on = yes
 			}
 		}
 	}
@@ -5327,12 +6024,16 @@ je_te_cm_chinese = {
 					te_cmg_chinese_is_starter = yes
 					global_var:te_cm_state_chinese ?= 2
 					te_cmg_chinese_all_switched = yes
+					NOT = { has_variable = te_cm_done_chinese }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_chinese_status_paused
 				trigger = {
-					te_cmg_chinese_is_starter = yes
+					OR = {
+						te_cmg_chinese_is_starter = yes
+						te_cmg_chinese_carries_on = yes
+					}
 					NOT = {
 						te_cmg_chinese_gate_ok = yes
 					}
@@ -5343,12 +6044,26 @@ je_te_cm_chinese = {
 				trigger = {
 					te_cmg_chinese_is_starter = yes
 					global_var:te_cm_state_chinese ?= 2
+					NOT = { has_variable = te_cm_done_chinese }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_chinese_status_running
 				trigger = {
 					te_cmg_chinese_is_starter = yes
+					NOT = { has_variable = te_cm_done_chinese }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_carry_driving
+				trigger = {
+					te_cmg_chinese_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_chinese_status_carry_open
+				trigger = {
+					te_cmg_chinese_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -5603,15 +6318,34 @@ je_te_cm_chinese = {
 				text = te_cm_tt_done_all
 				te_cmg_chinese_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_chinese } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_chinese value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_chinese_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_chinese_has_other_starter = yes
+					NOT = { te_cmg_chinese_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_chinese ?= 2
+					NOT = { te_cmg_chinese_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_chinese_is_starter = yes }
+						has_variable = te_cm_done_chinese
+					}
+				}
+			}
 		}
 	}
 
@@ -5652,7 +6386,10 @@ je_te_cm_japanese = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_japanese_is_candidate = yes
+		OR = {
+			te_cmg_japanese_is_candidate = yes
+			te_cmg_japanese_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -5660,6 +6397,10 @@ je_te_cm_japanese = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_japanese_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_japanese_carries_on = yes
 			}
 		}
 	}
@@ -5686,6 +6427,7 @@ je_te_cm_japanese = {
 					te_cmg_japanese_is_starter = yes
 					global_var:te_cm_state_japanese ?= 2
 					te_cmg_japanese_all_switched = yes
+					NOT = { has_variable = te_cm_done_japanese }
 				}
 			}
 			triggered_desc = {
@@ -5693,12 +6435,26 @@ je_te_cm_japanese = {
 				trigger = {
 					te_cmg_japanese_is_starter = yes
 					global_var:te_cm_state_japanese ?= 2
+					NOT = { has_variable = te_cm_done_japanese }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_japanese_status_running
 				trigger = {
 					te_cmg_japanese_is_starter = yes
+					NOT = { has_variable = te_cm_done_japanese }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_japanese_status_carry_driving
+				trigger = {
+					te_cmg_japanese_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_japanese_status_carry_open
+				trigger = {
+					te_cmg_japanese_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -5865,15 +6621,34 @@ je_te_cm_japanese = {
 				text = te_cm_tt_done_all
 				te_cmg_japanese_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_japanese } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_japanese value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_japanese_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_japanese_has_other_starter = yes
+					NOT = { te_cmg_japanese_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_japanese ?= 2
+					NOT = { te_cmg_japanese_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_japanese_is_starter = yes }
+						has_variable = te_cm_done_japanese
+					}
+				}
+			}
 		}
 	}
 
@@ -5914,7 +6689,10 @@ je_te_cm_arab = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_arab_is_candidate = yes
+		OR = {
+			te_cmg_arab_is_candidate = yes
+			te_cmg_arab_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -5922,6 +6700,10 @@ je_te_cm_arab = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_arab_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_arab_carries_on = yes
 			}
 		}
 	}
@@ -5948,12 +6730,16 @@ je_te_cm_arab = {
 					te_cmg_arab_is_starter = yes
 					global_var:te_cm_state_arab ?= 2
 					te_cmg_arab_all_switched = yes
+					NOT = { has_variable = te_cm_done_arab }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_arab_status_paused
 				trigger = {
-					te_cmg_arab_is_starter = yes
+					OR = {
+						te_cmg_arab_is_starter = yes
+						te_cmg_arab_carries_on = yes
+					}
 					NOT = {
 						te_cmg_arab_gate_ok = yes
 					}
@@ -5964,12 +6750,26 @@ je_te_cm_arab = {
 				trigger = {
 					te_cmg_arab_is_starter = yes
 					global_var:te_cm_state_arab ?= 2
+					NOT = { has_variable = te_cm_done_arab }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_arab_status_running
 				trigger = {
 					te_cmg_arab_is_starter = yes
+					NOT = { has_variable = te_cm_done_arab }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_carry_driving
+				trigger = {
+					te_cmg_arab_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_arab_status_carry_open
+				trigger = {
+					te_cmg_arab_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -6277,15 +7077,34 @@ je_te_cm_arab = {
 				text = te_cm_tt_done_all
 				te_cmg_arab_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_arab } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_arab value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_arab_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_arab_has_other_starter = yes
+					NOT = { te_cmg_arab_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_arab ?= 2
+					NOT = { te_cmg_arab_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_arab_is_starter = yes }
+						has_variable = te_cm_done_arab
+					}
+				}
+			}
 		}
 	}
 
@@ -6326,7 +7145,10 @@ je_te_cm_persian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_persian_is_candidate = yes
+		OR = {
+			te_cmg_persian_is_candidate = yes
+			te_cmg_persian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -6334,6 +7156,10 @@ je_te_cm_persian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_persian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_persian_carries_on = yes
 			}
 		}
 	}
@@ -6360,6 +7186,7 @@ je_te_cm_persian = {
 					te_cmg_persian_is_starter = yes
 					global_var:te_cm_state_persian ?= 2
 					te_cmg_persian_all_switched = yes
+					NOT = { has_variable = te_cm_done_persian }
 				}
 			}
 			triggered_desc = {
@@ -6367,12 +7194,26 @@ je_te_cm_persian = {
 				trigger = {
 					te_cmg_persian_is_starter = yes
 					global_var:te_cm_state_persian ?= 2
+					NOT = { has_variable = te_cm_done_persian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_persian_status_running
 				trigger = {
 					te_cmg_persian_is_starter = yes
+					NOT = { has_variable = te_cm_done_persian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_persian_status_carry_driving
+				trigger = {
+					te_cmg_persian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_persian_status_carry_open
+				trigger = {
+					te_cmg_persian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -6531,15 +7372,34 @@ je_te_cm_persian = {
 				text = te_cm_tt_done_all
 				te_cmg_persian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_persian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_persian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_persian_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_persian_has_other_starter = yes
+					NOT = { te_cmg_persian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_persian ?= 2
+					NOT = { te_cmg_persian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_persian_is_starter = yes }
+						has_variable = te_cm_done_persian
+					}
+				}
+			}
 		}
 	}
 
@@ -6580,7 +7440,10 @@ je_te_cm_oghuz_turkic = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_oghuz_turkic_is_candidate = yes
+		OR = {
+			te_cmg_oghuz_turkic_is_candidate = yes
+			te_cmg_oghuz_turkic_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -6588,6 +7451,10 @@ je_te_cm_oghuz_turkic = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_oghuz_turkic_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_oghuz_turkic_carries_on = yes
 			}
 		}
 	}
@@ -6614,6 +7481,7 @@ je_te_cm_oghuz_turkic = {
 					te_cmg_oghuz_turkic_is_starter = yes
 					global_var:te_cm_state_oghuz_turkic ?= 2
 					te_cmg_oghuz_turkic_all_switched = yes
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
 				}
 			}
 			triggered_desc = {
@@ -6621,12 +7489,26 @@ je_te_cm_oghuz_turkic = {
 				trigger = {
 					te_cmg_oghuz_turkic_is_starter = yes
 					global_var:te_cm_state_oghuz_turkic ?= 2
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_oghuz_turkic_status_running
 				trigger = {
 					te_cmg_oghuz_turkic_is_starter = yes
+					NOT = { has_variable = te_cm_done_oghuz_turkic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_oghuz_turkic_status_carry_driving
+				trigger = {
+					te_cmg_oghuz_turkic_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_oghuz_turkic_status_carry_open
+				trigger = {
+					te_cmg_oghuz_turkic_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -6794,10 +7676,16 @@ je_te_cm_oghuz_turkic = {
 				text = te_cm_tt_done_all
 				te_cmg_oghuz_turkic_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_oghuz_turkic } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_oghuz_turkic value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -6805,7 +7693,18 @@ je_te_cm_oghuz_turkic = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_oghuz_turkic_has_other_starter = yes
+				AND = {
+					te_cmg_oghuz_turkic_has_other_starter = yes
+					NOT = { te_cmg_oghuz_turkic_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_oghuz_turkic ?= 2
+					NOT = { te_cmg_oghuz_turkic_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_oghuz_turkic_is_starter = yes }
+						has_variable = te_cm_done_oghuz_turkic
+					}
+				}
 				AND = {
 					te_cmg_oghuz_turkic_result_switched = yes
 					NOT = { te_cmg_oghuz_turkic_is_starter = yes }
@@ -6851,7 +7750,10 @@ je_te_cm_hindustani = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_hindustani_is_candidate = yes
+		OR = {
+			te_cmg_hindustani_is_candidate = yes
+			te_cmg_hindustani_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -6859,6 +7761,10 @@ je_te_cm_hindustani = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_hindustani_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_hindustani_carries_on = yes
 			}
 		}
 	}
@@ -6885,6 +7791,7 @@ je_te_cm_hindustani = {
 					te_cmg_hindustani_is_starter = yes
 					global_var:te_cm_state_hindustani ?= 2
 					te_cmg_hindustani_all_switched = yes
+					NOT = { has_variable = te_cm_done_hindustani }
 				}
 			}
 			triggered_desc = {
@@ -6892,12 +7799,26 @@ je_te_cm_hindustani = {
 				trigger = {
 					te_cmg_hindustani_is_starter = yes
 					global_var:te_cm_state_hindustani ?= 2
+					NOT = { has_variable = te_cm_done_hindustani }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_hindustani_status_running
 				trigger = {
 					te_cmg_hindustani_is_starter = yes
+					NOT = { has_variable = te_cm_done_hindustani }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_carry_driving
+				trigger = {
+					te_cmg_hindustani_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_hindustani_status_carry_open
+				trigger = {
+					te_cmg_hindustani_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -7188,15 +8109,34 @@ je_te_cm_hindustani = {
 				text = te_cm_tt_done_all
 				te_cmg_hindustani_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_hindustani } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_hindustani value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_hindustani_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_hindustani_has_other_starter = yes
+					NOT = { te_cmg_hindustani_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_hindustani ?= 2
+					NOT = { te_cmg_hindustani_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_hindustani_is_starter = yes }
+						has_variable = te_cm_done_hindustani
+					}
+				}
+			}
 		}
 	}
 
@@ -7237,7 +8177,10 @@ je_te_cm_dravidian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_dravidian_is_candidate = yes
+		OR = {
+			te_cmg_dravidian_is_candidate = yes
+			te_cmg_dravidian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -7245,6 +8188,10 @@ je_te_cm_dravidian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_dravidian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_dravidian_carries_on = yes
 			}
 		}
 	}
@@ -7271,6 +8218,7 @@ je_te_cm_dravidian = {
 					te_cmg_dravidian_is_starter = yes
 					global_var:te_cm_state_dravidian ?= 2
 					te_cmg_dravidian_all_switched = yes
+					NOT = { has_variable = te_cm_done_dravidian }
 				}
 			}
 			triggered_desc = {
@@ -7278,12 +8226,26 @@ je_te_cm_dravidian = {
 				trigger = {
 					te_cmg_dravidian_is_starter = yes
 					global_var:te_cm_state_dravidian ?= 2
+					NOT = { has_variable = te_cm_done_dravidian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_dravidian_status_running
 				trigger = {
 					te_cmg_dravidian_is_starter = yes
+					NOT = { has_variable = te_cm_done_dravidian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dravidian_status_carry_driving
+				trigger = {
+					te_cmg_dravidian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_dravidian_status_carry_open
+				trigger = {
+					te_cmg_dravidian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -7503,15 +8465,34 @@ je_te_cm_dravidian = {
 				text = te_cm_tt_done_all
 				te_cmg_dravidian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_dravidian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_dravidian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_dravidian_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_dravidian_has_other_starter = yes
+					NOT = { te_cmg_dravidian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_dravidian ?= 2
+					NOT = { te_cmg_dravidian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_dravidian_is_starter = yes }
+						has_variable = te_cm_done_dravidian
+					}
+				}
+			}
 		}
 	}
 
@@ -7552,7 +8533,10 @@ je_te_cm_indonesian = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_indonesian_is_candidate = yes
+		OR = {
+			te_cmg_indonesian_is_candidate = yes
+			te_cmg_indonesian_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -7560,6 +8544,10 @@ je_te_cm_indonesian = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_indonesian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_indonesian_carries_on = yes
 			}
 		}
 	}
@@ -7586,6 +8574,7 @@ je_te_cm_indonesian = {
 					te_cmg_indonesian_is_starter = yes
 					global_var:te_cm_state_indonesian ?= 2
 					te_cmg_indonesian_all_switched = yes
+					NOT = { has_variable = te_cm_done_indonesian }
 				}
 			}
 			triggered_desc = {
@@ -7593,12 +8582,26 @@ je_te_cm_indonesian = {
 				trigger = {
 					te_cmg_indonesian_is_starter = yes
 					global_var:te_cm_state_indonesian ?= 2
+					NOT = { has_variable = te_cm_done_indonesian }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_indonesian_status_running
 				trigger = {
 					te_cmg_indonesian_is_starter = yes
+					NOT = { has_variable = te_cm_done_indonesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_carry_driving
+				trigger = {
+					te_cmg_indonesian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_indonesian_status_carry_open
+				trigger = {
+					te_cmg_indonesian_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -7862,10 +8865,16 @@ je_te_cm_indonesian = {
 				text = te_cm_tt_done_all
 				te_cmg_indonesian_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_indonesian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_indonesian value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -7873,7 +8882,18 @@ je_te_cm_indonesian = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_indonesian_has_other_starter = yes
+				AND = {
+					te_cmg_indonesian_has_other_starter = yes
+					NOT = { te_cmg_indonesian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_indonesian ?= 2
+					NOT = { te_cmg_indonesian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_indonesian_is_starter = yes }
+						has_variable = te_cm_done_indonesian
+					}
+				}
 				AND = {
 					te_cmg_indonesian_result_switched = yes
 					NOT = { te_cmg_indonesian_is_starter = yes }
@@ -7919,7 +8939,10 @@ je_te_cm_filipino = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_filipino_is_candidate = yes
+		OR = {
+			te_cmg_filipino_is_candidate = yes
+			te_cmg_filipino_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -7927,6 +8950,10 @@ je_te_cm_filipino = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_filipino_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_filipino_carries_on = yes
 			}
 		}
 	}
@@ -7953,6 +8980,7 @@ je_te_cm_filipino = {
 					te_cmg_filipino_is_starter = yes
 					global_var:te_cm_state_filipino ?= 2
 					te_cmg_filipino_all_switched = yes
+					NOT = { has_variable = te_cm_done_filipino }
 				}
 			}
 			triggered_desc = {
@@ -7960,12 +8988,26 @@ je_te_cm_filipino = {
 				trigger = {
 					te_cmg_filipino_is_starter = yes
 					global_var:te_cm_state_filipino ?= 2
+					NOT = { has_variable = te_cm_done_filipino }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_filipino_status_running
 				trigger = {
 					te_cmg_filipino_is_starter = yes
+					NOT = { has_variable = te_cm_done_filipino }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_carry_driving
+				trigger = {
+					te_cmg_filipino_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_filipino_status_carry_open
+				trigger = {
+					te_cmg_filipino_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -8212,10 +9254,16 @@ je_te_cm_filipino = {
 				text = te_cm_tt_done_all
 				te_cmg_filipino_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_filipino } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_filipino value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
 	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
 	outcome = {
@@ -8223,7 +9271,18 @@ je_te_cm_filipino = {
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				te_cmg_filipino_has_other_starter = yes
+				AND = {
+					te_cmg_filipino_has_other_starter = yes
+					NOT = { te_cmg_filipino_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_filipino ?= 2
+					NOT = { te_cmg_filipino_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_filipino_is_starter = yes }
+						has_variable = te_cm_done_filipino
+					}
+				}
 				AND = {
 					te_cmg_filipino_result_switched = yes
 					NOT = { te_cmg_filipino_is_starter = yes }
@@ -8269,7 +9328,10 @@ je_te_cm_nguni = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_nguni_is_candidate = yes
+		OR = {
+			te_cmg_nguni_is_candidate = yes
+			te_cmg_nguni_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -8277,6 +9339,10 @@ je_te_cm_nguni = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_nguni_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_nguni_carries_on = yes
 			}
 		}
 	}
@@ -8303,6 +9369,7 @@ je_te_cm_nguni = {
 					te_cmg_nguni_is_starter = yes
 					global_var:te_cm_state_nguni ?= 2
 					te_cmg_nguni_all_switched = yes
+					NOT = { has_variable = te_cm_done_nguni }
 				}
 			}
 			triggered_desc = {
@@ -8310,12 +9377,26 @@ je_te_cm_nguni = {
 				trigger = {
 					te_cmg_nguni_is_starter = yes
 					global_var:te_cm_state_nguni ?= 2
+					NOT = { has_variable = te_cm_done_nguni }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_nguni_status_running
 				trigger = {
 					te_cmg_nguni_is_starter = yes
+					NOT = { has_variable = te_cm_done_nguni }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_nguni_status_carry_driving
+				trigger = {
+					te_cmg_nguni_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_nguni_status_carry_open
+				trigger = {
+					te_cmg_nguni_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -8527,15 +9608,34 @@ je_te_cm_nguni = {
 				text = te_cm_tt_done_all
 				te_cmg_nguni_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_nguni } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_nguni value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_nguni_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_nguni_has_other_starter = yes
+					NOT = { te_cmg_nguni_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_nguni ?= 2
+					NOT = { te_cmg_nguni_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_nguni_is_starter = yes }
+						has_variable = te_cm_done_nguni
+					}
+				}
+			}
 		}
 	}
 
@@ -8576,7 +9676,10 @@ je_te_cm_latin = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_latin_is_candidate = yes
+		OR = {
+			te_cmg_latin_is_candidate = yes
+			te_cmg_latin_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -8584,6 +9687,10 @@ je_te_cm_latin = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_latin_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_latin_carries_on = yes
 			}
 		}
 	}
@@ -8610,6 +9717,7 @@ je_te_cm_latin = {
 					te_cmg_latin_is_starter = yes
 					global_var:te_cm_state_latin ?= 2
 					te_cmg_latin_all_switched = yes
+					NOT = { has_variable = te_cm_done_latin }
 				}
 			}
 			triggered_desc = {
@@ -8617,12 +9725,26 @@ je_te_cm_latin = {
 				trigger = {
 					te_cmg_latin_is_starter = yes
 					global_var:te_cm_state_latin ?= 2
+					NOT = { has_variable = te_cm_done_latin }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_latin_status_running
 				trigger = {
 					te_cmg_latin_is_starter = yes
+					NOT = { has_variable = te_cm_done_latin }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_carry_driving
+				trigger = {
+					te_cmg_latin_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_latin_status_carry_open
+				trigger = {
+					te_cmg_latin_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -9006,15 +10128,34 @@ je_te_cm_latin = {
 				text = te_cm_tt_done_all
 				te_cmg_latin_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_latin } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_latin value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_latin_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_latin_has_other_starter = yes
+					NOT = { te_cmg_latin_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_latin ?= 2
+					NOT = { te_cmg_latin_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_latin_is_starter = yes }
+						has_variable = te_cm_done_latin
+					}
+				}
+			}
 		}
 	}
 
@@ -9055,7 +10196,10 @@ je_te_cm_pan_slavic = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_pan_slavic_is_candidate = yes
+		OR = {
+			te_cmg_pan_slavic_is_candidate = yes
+			te_cmg_pan_slavic_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -9063,6 +10207,10 @@ je_te_cm_pan_slavic = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_pan_slavic_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_pan_slavic_carries_on = yes
 			}
 		}
 	}
@@ -9089,6 +10237,7 @@ je_te_cm_pan_slavic = {
 					te_cmg_pan_slavic_is_starter = yes
 					global_var:te_cm_state_pan_slavic ?= 2
 					te_cmg_pan_slavic_all_switched = yes
+					NOT = { has_variable = te_cm_done_pan_slavic }
 				}
 			}
 			triggered_desc = {
@@ -9096,12 +10245,26 @@ je_te_cm_pan_slavic = {
 				trigger = {
 					te_cmg_pan_slavic_is_starter = yes
 					global_var:te_cm_state_pan_slavic ?= 2
+					NOT = { has_variable = te_cm_done_pan_slavic }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_pan_slavic_status_running
 				trigger = {
 					te_cmg_pan_slavic_is_starter = yes
+					NOT = { has_variable = te_cm_done_pan_slavic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_carry_driving
+				trigger = {
+					te_cmg_pan_slavic_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_carry_open
+				trigger = {
+					te_cmg_pan_slavic_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -9421,15 +10584,34 @@ je_te_cm_pan_slavic = {
 				text = te_cm_tt_done_all
 				te_cmg_pan_slavic_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_pan_slavic } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_pan_slavic value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_pan_slavic_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_pan_slavic_has_other_starter = yes
+					NOT = { te_cmg_pan_slavic_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_pan_slavic ?= 2
+					NOT = { te_cmg_pan_slavic_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_pan_slavic_is_starter = yes }
+						has_variable = te_cm_done_pan_slavic
+					}
+				}
+			}
 		}
 	}
 
@@ -9470,7 +10652,10 @@ je_te_cm_pan_turkic = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_pan_turkic_is_candidate = yes
+		OR = {
+			te_cmg_pan_turkic_is_candidate = yes
+			te_cmg_pan_turkic_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -9478,6 +10663,10 @@ je_te_cm_pan_turkic = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_pan_turkic_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_pan_turkic_carries_on = yes
 			}
 		}
 	}
@@ -9504,6 +10693,7 @@ je_te_cm_pan_turkic = {
 					te_cmg_pan_turkic_is_starter = yes
 					global_var:te_cm_state_pan_turkic ?= 2
 					te_cmg_pan_turkic_all_switched = yes
+					NOT = { has_variable = te_cm_done_pan_turkic }
 				}
 			}
 			triggered_desc = {
@@ -9511,12 +10701,26 @@ je_te_cm_pan_turkic = {
 				trigger = {
 					te_cmg_pan_turkic_is_starter = yes
 					global_var:te_cm_state_pan_turkic ?= 2
+					NOT = { has_variable = te_cm_done_pan_turkic }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_pan_turkic_status_running
 				trigger = {
 					te_cmg_pan_turkic_is_starter = yes
+					NOT = { has_variable = te_cm_done_pan_turkic }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_carry_driving
+				trigger = {
+					te_cmg_pan_turkic_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_carry_open
+				trigger = {
+					te_cmg_pan_turkic_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -9982,15 +11186,34 @@ je_te_cm_pan_turkic = {
 				text = te_cm_tt_done_all
 				te_cmg_pan_turkic_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_pan_turkic } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_pan_turkic value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_pan_turkic_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_pan_turkic_has_other_starter = yes
+					NOT = { te_cmg_pan_turkic_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_pan_turkic ?= 2
+					NOT = { te_cmg_pan_turkic_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_pan_turkic_is_starter = yes }
+						has_variable = te_cm_done_pan_turkic
+					}
+				}
+			}
 		}
 	}
 
@@ -10031,7 +11254,10 @@ je_te_cm_pan_malay = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_pan_malay_is_candidate = yes
+		OR = {
+			te_cmg_pan_malay_is_candidate = yes
+			te_cmg_pan_malay_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -10039,6 +11265,10 @@ je_te_cm_pan_malay = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_pan_malay_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_pan_malay_carries_on = yes
 			}
 		}
 	}
@@ -10065,6 +11295,7 @@ je_te_cm_pan_malay = {
 					te_cmg_pan_malay_is_starter = yes
 					global_var:te_cm_state_pan_malay ?= 2
 					te_cmg_pan_malay_all_switched = yes
+					NOT = { has_variable = te_cm_done_pan_malay }
 				}
 			}
 			triggered_desc = {
@@ -10072,12 +11303,26 @@ je_te_cm_pan_malay = {
 				trigger = {
 					te_cmg_pan_malay_is_starter = yes
 					global_var:te_cm_state_pan_malay ?= 2
+					NOT = { has_variable = te_cm_done_pan_malay }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_pan_malay_status_running
 				trigger = {
 					te_cmg_pan_malay_is_starter = yes
+					NOT = { has_variable = te_cm_done_pan_malay }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_carry_driving
+				trigger = {
+					te_cmg_pan_malay_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_carry_open
+				trigger = {
+					te_cmg_pan_malay_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -10317,15 +11562,34 @@ je_te_cm_pan_malay = {
 				text = te_cm_tt_done_all
 				te_cmg_pan_malay_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_pan_malay } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_pan_malay value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_pan_malay_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_pan_malay_has_other_starter = yes
+					NOT = { te_cmg_pan_malay_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_pan_malay ?= 2
+					NOT = { te_cmg_pan_malay_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_pan_malay_is_starter = yes }
+						has_variable = te_cm_done_pan_malay
+					}
+				}
+			}
 		}
 	}
 
@@ -10366,7 +11630,10 @@ je_te_cm_east_african = {
 	}
 	is_shown_when_inactive = {
 		te_cm_system_enabled = yes
-		te_cmg_east_african_is_candidate = yes
+		OR = {
+			te_cmg_east_african_is_candidate = yes
+			te_cmg_east_african_carries_on = yes
+		}
 	}
 	possible = {
 		OR = {
@@ -10374,6 +11641,10 @@ je_te_cm_east_african = {
 			custom_tooltip = {
 				text = te_cm_tt_done_starter
 				te_cmg_east_african_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_east_african_carries_on = yes
 			}
 		}
 	}
@@ -10400,12 +11671,16 @@ je_te_cm_east_african = {
 					te_cmg_east_african_is_starter = yes
 					global_var:te_cm_state_east_african ?= 2
 					te_cmg_east_african_all_switched = yes
+					NOT = { has_variable = te_cm_done_east_african }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_east_african_status_paused
 				trigger = {
-					te_cmg_east_african_is_starter = yes
+					OR = {
+						te_cmg_east_african_is_starter = yes
+						te_cmg_east_african_carries_on = yes
+					}
 					NOT = {
 						te_cmg_east_african_gate_ok = yes
 					}
@@ -10416,12 +11691,26 @@ je_te_cm_east_african = {
 				trigger = {
 					te_cmg_east_african_is_starter = yes
 					global_var:te_cm_state_east_african ?= 2
+					NOT = { has_variable = te_cm_done_east_african }
 				}
 			}
 			triggered_desc = {
 				desc = je_te_cm_east_african_status_running
 				trigger = {
 					te_cmg_east_african_is_starter = yes
+					NOT = { has_variable = te_cm_done_east_african }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_carry_driving
+				trigger = {
+					te_cmg_east_african_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_carry_open
+				trigger = {
+					te_cmg_east_african_carries_on = yes
 				}
 			}
 			triggered_desc = {
@@ -10725,15 +12014,34 @@ je_te_cm_east_african = {
 				text = te_cm_tt_done_all
 				te_cmg_east_african_all_switched = yes
 			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_east_african } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_east_african value = 1 } }
 		}
 	}
 
-	# Another country started this merge first (or it is complete under one): the entry ends silently.
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
 		trigger = {
-			te_cmg_east_african_has_other_starter = yes
+			OR = {
+				AND = {
+					te_cmg_east_african_has_other_starter = yes
+					NOT = { te_cmg_east_african_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_east_african ?= 2
+					NOT = { te_cmg_east_african_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_east_african_is_starter = yes }
+						has_variable = te_cm_done_east_african
+					}
+				}
+			}
 		}
 	}
 
