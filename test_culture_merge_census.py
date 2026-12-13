@@ -232,8 +232,11 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
             # converting, or while a culture is left that some country could bring in, whatever its starter.
             complete = "AND = { global_var:te_cm_state_%s ?= 2 NOT = { te_cmg_%s_result_switched = yes } OR = { " % (key, key)
             self.assertIn(complete, body, key)
-            self.assertIn("AND = { te_cmg_%s_outstanding = yes any_country = { te_cmg_%s_can_carry_on = yes } } } }" % (key, key),
+            # The census's own record (te_cm_open_<m>, set at the head of te_cmg_census_all), not a second walk.
+            self.assertIn("AND = { global_var:te_cm_open_%s ?= 1 any_country = { te_cmg_%s_can_carry_on = yes } } } }" % (key, key),
                           body, key)
+            census_all = squash(block(self.effects, "te_cmg_census_all"))
+            self.assertLess(census_all.index("name = te_cm_open_%s value = 1" % key), census_all.index("te_cmg_%s_census_wanted" % key), key)
             self.assertNotIn("starter", body[body.index(complete):body.index(running)], key)
             # A trigger, and no any_* takes a limit; a trigger_if's guards the starter read (the entries' tooltip test).
             self.assertNotIn("limit", body.replace("trigger_if = { limit = ", "trigger_if = { "), key)

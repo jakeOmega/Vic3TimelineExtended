@@ -72,6 +72,7 @@ def loc():
 LOC = loc()
 
 
+
 def joinable(merge):
     return [c for c in slot_cultures(merge) if not (merge.new is None and c == merge.result)]
 
@@ -101,13 +102,14 @@ class Country:
 class Run:
     """One call of a tell effect. `sent` collects (country, what, popup, scopes the event or notice carries)."""
 
-    def __init__(self, key, countries, local_vars=None, sponsors=None):
+    def __init__(self, key, countries, local_vars=None, sponsors=None, starter_exists=True, scopes=None):
         self.key = key
         self.countries = countries
+        self.starter_exists = starter_exists
         # culture -> the country that brought it into the complete merge (te_cm_by_<c>, owner 2026-12-12)
         self.sponsors = dict(sponsors or {})
         self.locals = dict(local_vars or {})
-        self.scopes = {}
+        self.scopes = dict(scopes or {})
         self.sent = []
         self.this = None
 
@@ -144,7 +146,7 @@ class Run:
         if k == "has_global_variable" and v.startswith("te_cm_by_"):
             return v[len("te_cm_by_"):] in self.sponsors
         if k == "exists" and v == "global_var:te_cm_starter_%s" % self.key:
-            return True  # a complete merge never loses its starter's global (only te_cm_release_starter, at state 0)
+            return self.starter_exists  # the global stays, but may name a country that is gone
         if k.startswith("local_var:"):
             return self.locals[k[len("local_var:"):]] == int(v)
         if k == "te_cmg_%s_involves" % self.key:
@@ -221,13 +223,13 @@ class Run:
             raise AssertionError("the interpreter doesn't know the effect %s = %s" % (k, v))
 
 
-def census(merge, countries, switched=(), done=False, sponsors=None):
+def census(merge, countries, switched=(), done=False, sponsors=None, starter_exists=True, scopes=None):
     """The merge's tell (gen.tell_text) after a pass of te_cmg_dominance_all that switched `switched` and, if `done`,
     completed. `sponsors`: culture -> the country that brought it into the complete merge."""
     local_vars = {"te_cm_tl_any": 1 if switched else 0, "te_cm_tl_done": int(done)}
     for culture in joinable(merge):
         local_vars["te_cm_tl_%s" % culture] = int(culture in switched)
-    run = Run(merge.key, countries, local_vars, sponsors)
+    run = Run(merge.key, countries, local_vars, sponsors, starter_exists, scopes)
     nodes, _ = parse_text(gen.tell_text(merge), "te_cmg_%s_tell" % merge.key)
     run.run(nodes)
     return run.sent
@@ -534,6 +536,22 @@ class SponsorTest(unittest.TestCase):
         sent = census(GERMAN, countries, switched=("alemannic",))
         self.assertEqual(sorted(name for name, what, _, _ in sent if what == "te_culture_merge.3"), ["other", "sponsor"])
 
+    def test_a_merge_whose_starter_is_gone_never_names_another_merges(self):
+        # A saved scope lasts the whole dominance pass: an earlier merge's tell left its starter there.
+        countries = [Country("sponsor", involved=True, tied={"alemannic"}), Country("other", involved=True, tied={"alemannic"})]
+        sent = census(GERMAN, countries, switched=("alemannic",), sponsors={"alemannic": "sponsor"}, starter_exists=False,
+                      scopes={"te_cm_ev_starter": "an earlier merge's starter"})
+        self.assertEqual([(name, what) for name, what, _, _ in sent], [("other", "te_culture_merge.3")])
+        self.assertNotIn("te_cm_ev_starter", sent[0][3])
+        # The event goes out all the same, with a text that names no starter.
+        event = block(text_of(ROOT / "events/te_culture_merge_events.txt"), "te_culture_merge.3")
+        self.assertIn("duration = 3 trigger = { exists = scope:te_cm_ev_result exists = scope:te_cm_ev_own_part }", squash(event))
+        for key in ("te_culture_merge.3.d_unnamed", "te_culture_merge.3.d_primary_unnamed"):
+            self.assertIn(key, event)
+            self.assertNotIn("te_cm_ev_starter", LOC[key])
+        for key in ("te_culture_merge.3.d", "te_culture_merge.3.d_primary"):
+            self.assertIn("te_cm_ev_starter", LOC[key])
+
     def test_the_switch_popup_goes_to_the_living_sponsor_else_the_starter(self):
         body = squash(block(text_of(EFFECTS), "te_cm_switch_part"))
         popup = "if = { limit = { is_ai = no } trigger_event = { id = te_culture_merge.1 popup = yes } }"
@@ -600,7 +618,13 @@ class EventsTest(unittest.TestCase):
     def test_each_text_branch_reads_a_scope_its_sender_saves(self):
         branches = {
             "te_culture_merge.2": ["triggered_desc = { trigger = { exists = scope:te_cm_ev_sphere } desc = te_culture_merge.2.d_sphere }"],
-            "te_culture_merge.3": ["triggered_desc = { trigger = { exists = scope:te_cm_ev_primary } desc = te_culture_merge.3.d_primary }"],
+            # The starter's name only where it was saved (a complete merge's starter may be gone, owner 2026-12-12).
+            "te_culture_merge.3": [
+                "triggered_desc = { trigger = { exists = scope:te_cm_ev_primary exists = scope:te_cm_ev_starter } "
+                "desc = te_culture_merge.3.d_primary }",
+                "triggered_desc = { trigger = { exists = scope:te_cm_ev_starter } desc = te_culture_merge.3.d }",
+                "triggered_desc = { trigger = { exists = scope:te_cm_ev_primary } desc = te_culture_merge.3.d_primary_unnamed }",
+            ],
             "te_culture_merge.4": [
                 "triggered_desc = { trigger = { exists = scope:te_cm_ev_own_part exists = scope:te_cm_ev_primary } "
                 "desc = te_culture_merge.4.d_primary }",
@@ -611,7 +635,8 @@ class EventsTest(unittest.TestCase):
             body = squash(block(self.text, event))
             for branch in expected:
                 self.assertIn(branch, body, event)
-            self.assertIn("desc = %s.d } }" % event, body, event)   # the fallback, last
+            fallback = "%s.d_unnamed" % event if event == "te_culture_merge.3" else "%s.d" % event
+            self.assertIn("desc = %s } }" % fallback, body, event)   # the fallback, last
             # Nothing the monthly upkeep changes is read when the event is opened.
             self.assertNotIn("country_has_primary_culture", body, event)
             self.assertNotIn("is_homeland", body, event)
@@ -620,7 +645,7 @@ class EventsTest(unittest.TestCase):
         allowed = {"te_cm_ev_starter", "te_cm_ev_result", "te_cm_ev_own_part"}
         keys = [k for k in LOC if k.split(".")[0] == "te_culture_merge" and k.split(".")[1] in "234"]
         keys += ["notification_%s_%s" % (n, s) for n in NOTICES for s in ("name", "desc", "tooltip")]
-        self.assertEqual(len(keys), 16 + 9)
+        self.assertEqual(len(keys), 18 + 9)
         for key in keys:
             text = LOC[key]
             used = set(re.findall(r"SCOPE\.s(?:Culture|Country)\('(\w+)'\)", text))

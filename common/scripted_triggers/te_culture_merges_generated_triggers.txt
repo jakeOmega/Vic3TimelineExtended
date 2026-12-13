@@ -201,7 +201,7 @@ te_cmg_german_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_east_german }
 				}
 				AND = {
-					te_cmg_german_outstanding = yes
+					global_var:te_cm_open_german ?= 1
 					any_country = { te_cmg_german_can_carry_on = yes }
 				}
 			}
@@ -301,8 +301,8 @@ te_cmg_german_can_carry_on = {
 }
 
 # Any scope. A culture of the german merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_german.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_german.
 te_cmg_german_outstanding = {
 	OR = {
 		AND = {
@@ -333,17 +333,15 @@ te_cmg_german_outstanding = {
 }
 
 # Country scope. This country converts north_german in the complete german merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_north_german, or te_cm_brought_german_north_german, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_german_north_german, set beside the global
+# te_cm_by_north_german and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_german_north_german_drives = {
 	global_var:te_cm_joined_german_north_german ?= 1
 	NOT = { has_global_variable = te_cm_switched_north_german }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_north_german }
-		OR = {
-			this = global_var:te_cm_by_north_german
-			has_variable = te_cm_brought_german_north_german
-		}
+		has_variable = te_cm_brought_german_north_german
 	}
 	trigger_else = {
 		te_cmg_german_is_starter = yes
@@ -351,17 +349,15 @@ te_cmg_german_north_german_drives = {
 }
 
 # Country scope. This country converts south_german in the complete german merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_south_german, or te_cm_brought_german_south_german, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_german_south_german, set beside the global
+# te_cm_by_south_german and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_german_south_german_drives = {
 	global_var:te_cm_joined_german_south_german ?= 1
 	NOT = { has_global_variable = te_cm_switched_south_german }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_south_german }
-		OR = {
-			this = global_var:te_cm_by_south_german
-			has_variable = te_cm_brought_german_south_german
-		}
+		has_variable = te_cm_brought_german_south_german
 	}
 	trigger_else = {
 		te_cmg_german_is_starter = yes
@@ -369,17 +365,15 @@ te_cmg_german_south_german_drives = {
 }
 
 # Country scope. This country converts alemannic in the complete german merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_alemannic, or te_cm_brought_german_alemannic, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_german_alemannic, set beside the global
+# te_cm_by_alemannic and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_german_alemannic_drives = {
 	global_var:te_cm_joined_german_alemannic ?= 1
 	NOT = { has_global_variable = te_cm_switched_alemannic }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_alemannic }
-		OR = {
-			this = global_var:te_cm_by_alemannic
-			has_variable = te_cm_brought_german_alemannic
-		}
+		has_variable = te_cm_brought_german_alemannic
 	}
 	trigger_else = {
 		te_cmg_german_is_starter = yes
@@ -387,17 +381,15 @@ te_cmg_german_alemannic_drives = {
 }
 
 # Country scope. This country converts east_german in the complete german merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_east_german, or te_cm_brought_german_east_german, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_german_east_german, set beside the global
+# te_cm_by_east_german and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_german_east_german_drives = {
 	global_var:te_cm_joined_german_east_german ?= 1
 	NOT = { has_global_variable = te_cm_switched_east_german }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_east_german }
-		OR = {
-			this = global_var:te_cm_by_east_german
-			has_variable = te_cm_brought_german_east_german
-		}
+		has_variable = te_cm_brought_german_east_german
 	}
 	trigger_else = {
 		te_cmg_german_is_starter = yes
@@ -734,7 +726,7 @@ te_cmg_italian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_corsican }
 				}
 				AND = {
-					te_cmg_italian_outstanding = yes
+					global_var:te_cm_open_italian ?= 1
 					any_country = { te_cmg_italian_can_carry_on = yes }
 				}
 			}
@@ -831,9 +823,11 @@ te_cmg_italian_can_carry_on = {
 }
 
 # Any scope. A culture of the italian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_italian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_italian.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_italian_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_italian }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_italian_north_italian ?= 1 }
@@ -857,17 +851,15 @@ te_cmg_italian_outstanding = {
 }
 
 # Country scope. This country converts north_italian in the complete italian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_north_italian, or te_cm_brought_italian_north_italian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_italian_north_italian, set beside the global
+# te_cm_by_north_italian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_italian_north_italian_drives = {
 	global_var:te_cm_joined_italian_north_italian ?= 1
 	NOT = { has_global_variable = te_cm_switched_north_italian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_north_italian }
-		OR = {
-			this = global_var:te_cm_by_north_italian
-			has_variable = te_cm_brought_italian_north_italian
-		}
+		has_variable = te_cm_brought_italian_north_italian
 	}
 	trigger_else = {
 		te_cmg_italian_is_starter = yes
@@ -875,17 +867,15 @@ te_cmg_italian_north_italian_drives = {
 }
 
 # Country scope. This country converts south_italian in the complete italian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_south_italian, or te_cm_brought_italian_south_italian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_italian_south_italian, set beside the global
+# te_cm_by_south_italian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_italian_south_italian_drives = {
 	global_var:te_cm_joined_italian_south_italian ?= 1
 	NOT = { has_global_variable = te_cm_switched_south_italian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_south_italian }
-		OR = {
-			this = global_var:te_cm_by_south_italian
-			has_variable = te_cm_brought_italian_south_italian
-		}
+		has_variable = te_cm_brought_italian_south_italian
 	}
 	trigger_else = {
 		te_cmg_italian_is_starter = yes
@@ -893,17 +883,15 @@ te_cmg_italian_south_italian_drives = {
 }
 
 # Country scope. This country converts corsican in the complete italian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_corsican, or te_cm_brought_italian_corsican, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_italian_corsican, set beside the global
+# te_cm_by_corsican and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_italian_corsican_drives = {
 	global_var:te_cm_joined_italian_corsican ?= 1
 	NOT = { has_global_variable = te_cm_switched_corsican }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_corsican }
-		OR = {
-			this = global_var:te_cm_by_corsican
-			has_variable = te_cm_brought_italian_corsican
-		}
+		has_variable = te_cm_brought_italian_corsican
 	}
 	trigger_else = {
 		te_cmg_italian_is_starter = yes
@@ -1269,7 +1257,7 @@ te_cmg_scandinavian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_icelandic }
 				}
 				AND = {
-					te_cmg_scandinavian_outstanding = yes
+					global_var:te_cm_open_scandinavian ?= 1
 					any_country = { te_cmg_scandinavian_can_carry_on = yes }
 				}
 			}
@@ -1370,8 +1358,8 @@ te_cmg_scandinavian_can_carry_on = {
 }
 
 # Any scope. A culture of the scandinavian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_scandinavian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_scandinavian.
 te_cmg_scandinavian_outstanding = {
 	OR = {
 		AND = {
@@ -1402,17 +1390,15 @@ te_cmg_scandinavian_outstanding = {
 }
 
 # Country scope. This country converts swedish in the complete scandinavian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_swedish, or te_cm_brought_scandinavian_swedish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_scandinavian_swedish, set beside the global
+# te_cm_by_swedish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_scandinavian_swedish_drives = {
 	global_var:te_cm_joined_scandinavian_swedish ?= 1
 	NOT = { has_global_variable = te_cm_switched_swedish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_swedish }
-		OR = {
-			this = global_var:te_cm_by_swedish
-			has_variable = te_cm_brought_scandinavian_swedish
-		}
+		has_variable = te_cm_brought_scandinavian_swedish
 	}
 	trigger_else = {
 		te_cmg_scandinavian_is_starter = yes
@@ -1420,17 +1406,15 @@ te_cmg_scandinavian_swedish_drives = {
 }
 
 # Country scope. This country converts danish in the complete scandinavian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_danish, or te_cm_brought_scandinavian_danish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_scandinavian_danish, set beside the global
+# te_cm_by_danish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_scandinavian_danish_drives = {
 	global_var:te_cm_joined_scandinavian_danish ?= 1
 	NOT = { has_global_variable = te_cm_switched_danish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_danish }
-		OR = {
-			this = global_var:te_cm_by_danish
-			has_variable = te_cm_brought_scandinavian_danish
-		}
+		has_variable = te_cm_brought_scandinavian_danish
 	}
 	trigger_else = {
 		te_cmg_scandinavian_is_starter = yes
@@ -1438,17 +1422,15 @@ te_cmg_scandinavian_danish_drives = {
 }
 
 # Country scope. This country converts norwegian in the complete scandinavian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_norwegian, or te_cm_brought_scandinavian_norwegian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_scandinavian_norwegian, set beside the global
+# te_cm_by_norwegian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_scandinavian_norwegian_drives = {
 	global_var:te_cm_joined_scandinavian_norwegian ?= 1
 	NOT = { has_global_variable = te_cm_switched_norwegian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_norwegian }
-		OR = {
-			this = global_var:te_cm_by_norwegian
-			has_variable = te_cm_brought_scandinavian_norwegian
-		}
+		has_variable = te_cm_brought_scandinavian_norwegian
 	}
 	trigger_else = {
 		te_cmg_scandinavian_is_starter = yes
@@ -1456,17 +1438,15 @@ te_cmg_scandinavian_norwegian_drives = {
 }
 
 # Country scope. This country converts icelandic in the complete scandinavian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_icelandic, or te_cm_brought_scandinavian_icelandic, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_scandinavian_icelandic, set beside the global
+# te_cm_by_icelandic and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_scandinavian_icelandic_drives = {
 	global_var:te_cm_joined_scandinavian_icelandic ?= 1
 	NOT = { has_global_variable = te_cm_switched_icelandic }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_icelandic }
-		OR = {
-			this = global_var:te_cm_by_icelandic
-			has_variable = te_cm_brought_scandinavian_icelandic
-		}
+		has_variable = te_cm_brought_scandinavian_icelandic
 	}
 	trigger_else = {
 		te_cmg_scandinavian_is_starter = yes
@@ -1842,7 +1822,7 @@ te_cmg_east_slavic_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_byelorussian }
 				}
 				AND = {
-					te_cmg_east_slavic_outstanding = yes
+					global_var:te_cm_open_east_slavic ?= 1
 					any_country = { te_cmg_east_slavic_can_carry_on = yes }
 				}
 			}
@@ -1940,9 +1920,11 @@ te_cmg_east_slavic_can_carry_on = {
 }
 
 # Any scope. A culture of the east_slavic merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_east_slavic.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_east_slavic.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_east_slavic_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_east_slavic }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_east_slavic_russian ?= 1 }
@@ -1966,17 +1948,15 @@ te_cmg_east_slavic_outstanding = {
 }
 
 # Country scope. This country converts russian in the complete east_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_russian, or te_cm_brought_east_slavic_russian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_slavic_russian, set beside the global
+# te_cm_by_russian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_slavic_russian_drives = {
 	global_var:te_cm_joined_east_slavic_russian ?= 1
 	NOT = { has_global_variable = te_cm_switched_russian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_russian }
-		OR = {
-			this = global_var:te_cm_by_russian
-			has_variable = te_cm_brought_east_slavic_russian
-		}
+		has_variable = te_cm_brought_east_slavic_russian
 	}
 	trigger_else = {
 		te_cmg_east_slavic_is_starter = yes
@@ -1984,17 +1964,15 @@ te_cmg_east_slavic_russian_drives = {
 }
 
 # Country scope. This country converts ukrainian in the complete east_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_ukrainian, or te_cm_brought_east_slavic_ukrainian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_slavic_ukrainian, set beside the global
+# te_cm_by_ukrainian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_slavic_ukrainian_drives = {
 	global_var:te_cm_joined_east_slavic_ukrainian ?= 1
 	NOT = { has_global_variable = te_cm_switched_ukrainian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_ukrainian }
-		OR = {
-			this = global_var:te_cm_by_ukrainian
-			has_variable = te_cm_brought_east_slavic_ukrainian
-		}
+		has_variable = te_cm_brought_east_slavic_ukrainian
 	}
 	trigger_else = {
 		te_cmg_east_slavic_is_starter = yes
@@ -2002,17 +1980,15 @@ te_cmg_east_slavic_ukrainian_drives = {
 }
 
 # Country scope. This country converts byelorussian in the complete east_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_byelorussian, or te_cm_brought_east_slavic_byelorussian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_slavic_byelorussian, set beside the global
+# te_cm_by_byelorussian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_slavic_byelorussian_drives = {
 	global_var:te_cm_joined_east_slavic_byelorussian ?= 1
 	NOT = { has_global_variable = te_cm_switched_byelorussian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_byelorussian }
-		OR = {
-			this = global_var:te_cm_by_byelorussian
-			has_variable = te_cm_brought_east_slavic_byelorussian
-		}
+		has_variable = te_cm_brought_east_slavic_byelorussian
 	}
 	trigger_else = {
 		te_cmg_east_slavic_is_starter = yes
@@ -2484,7 +2460,7 @@ te_cmg_yugoslav_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_bulgarian }
 				}
 				AND = {
-					te_cmg_yugoslav_outstanding = yes
+					global_var:te_cm_open_yugoslav ?= 1
 					any_country = { te_cmg_yugoslav_can_carry_on = yes }
 				}
 			}
@@ -2590,9 +2566,11 @@ te_cmg_yugoslav_can_carry_on = {
 }
 
 # Any scope. A culture of the yugoslav merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_yugoslav.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_yugoslav.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_yugoslav_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_yugoslav }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_yugoslav_serb ?= 1 }
@@ -2628,17 +2606,15 @@ te_cmg_yugoslav_outstanding = {
 }
 
 # Country scope. This country converts serb in the complete yugoslav merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_serb, or te_cm_brought_yugoslav_serb, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_yugoslav_serb, set beside the global
+# te_cm_by_serb and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_yugoslav_serb_drives = {
 	global_var:te_cm_joined_yugoslav_serb ?= 1
 	NOT = { has_global_variable = te_cm_switched_serb }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_serb }
-		OR = {
-			this = global_var:te_cm_by_serb
-			has_variable = te_cm_brought_yugoslav_serb
-		}
+		has_variable = te_cm_brought_yugoslav_serb
 	}
 	trigger_else = {
 		te_cmg_yugoslav_is_starter = yes
@@ -2646,17 +2622,15 @@ te_cmg_yugoslav_serb_drives = {
 }
 
 # Country scope. This country converts croat in the complete yugoslav merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_croat, or te_cm_brought_yugoslav_croat, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_yugoslav_croat, set beside the global
+# te_cm_by_croat and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_yugoslav_croat_drives = {
 	global_var:te_cm_joined_yugoslav_croat ?= 1
 	NOT = { has_global_variable = te_cm_switched_croat }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_croat }
-		OR = {
-			this = global_var:te_cm_by_croat
-			has_variable = te_cm_brought_yugoslav_croat
-		}
+		has_variable = te_cm_brought_yugoslav_croat
 	}
 	trigger_else = {
 		te_cmg_yugoslav_is_starter = yes
@@ -2664,17 +2638,15 @@ te_cmg_yugoslav_croat_drives = {
 }
 
 # Country scope. This country converts bosniak in the complete yugoslav merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bosniak, or te_cm_brought_yugoslav_bosniak, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_yugoslav_bosniak, set beside the global
+# te_cm_by_bosniak and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_yugoslav_bosniak_drives = {
 	global_var:te_cm_joined_yugoslav_bosniak ?= 1
 	NOT = { has_global_variable = te_cm_switched_bosniak }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bosniak }
-		OR = {
-			this = global_var:te_cm_by_bosniak
-			has_variable = te_cm_brought_yugoslav_bosniak
-		}
+		has_variable = te_cm_brought_yugoslav_bosniak
 	}
 	trigger_else = {
 		te_cmg_yugoslav_is_starter = yes
@@ -2682,17 +2654,15 @@ te_cmg_yugoslav_bosniak_drives = {
 }
 
 # Country scope. This country converts slovene in the complete yugoslav merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_slovene, or te_cm_brought_yugoslav_slovene, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_yugoslav_slovene, set beside the global
+# te_cm_by_slovene and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_yugoslav_slovene_drives = {
 	global_var:te_cm_joined_yugoslav_slovene ?= 1
 	NOT = { has_global_variable = te_cm_switched_slovene }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_slovene }
-		OR = {
-			this = global_var:te_cm_by_slovene
-			has_variable = te_cm_brought_yugoslav_slovene
-		}
+		has_variable = te_cm_brought_yugoslav_slovene
 	}
 	trigger_else = {
 		te_cmg_yugoslav_is_starter = yes
@@ -2700,17 +2670,15 @@ te_cmg_yugoslav_slovene_drives = {
 }
 
 # Country scope. This country converts bulgarian in the complete yugoslav merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bulgarian, or te_cm_brought_yugoslav_bulgarian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_yugoslav_bulgarian, set beside the global
+# te_cm_by_bulgarian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_yugoslav_bulgarian_drives = {
 	global_var:te_cm_joined_yugoslav_bulgarian ?= 1
 	NOT = { has_global_variable = te_cm_switched_bulgarian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bulgarian }
-		OR = {
-			this = global_var:te_cm_by_bulgarian
-			has_variable = te_cm_brought_yugoslav_bulgarian
-		}
+		has_variable = te_cm_brought_yugoslav_bulgarian
 	}
 	trigger_else = {
 		te_cmg_yugoslav_is_starter = yes
@@ -3074,7 +3042,7 @@ te_cmg_czechoslovak_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_sorb }
 				}
 				AND = {
-					te_cmg_czechoslovak_outstanding = yes
+					global_var:te_cm_open_czechoslovak ?= 1
 					any_country = { te_cmg_czechoslovak_can_carry_on = yes }
 				}
 			}
@@ -3171,9 +3139,11 @@ te_cmg_czechoslovak_can_carry_on = {
 }
 
 # Any scope. A culture of the czechoslovak merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_czechoslovak.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_czechoslovak.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_czechoslovak_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_czechoslovak }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_czechoslovak_czech ?= 1 }
@@ -3197,17 +3167,15 @@ te_cmg_czechoslovak_outstanding = {
 }
 
 # Country scope. This country converts czech in the complete czechoslovak merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_czech, or te_cm_brought_czechoslovak_czech, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_czechoslovak_czech, set beside the global
+# te_cm_by_czech and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_czechoslovak_czech_drives = {
 	global_var:te_cm_joined_czechoslovak_czech ?= 1
 	NOT = { has_global_variable = te_cm_switched_czech }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_czech }
-		OR = {
-			this = global_var:te_cm_by_czech
-			has_variable = te_cm_brought_czechoslovak_czech
-		}
+		has_variable = te_cm_brought_czechoslovak_czech
 	}
 	trigger_else = {
 		te_cmg_czechoslovak_is_starter = yes
@@ -3215,17 +3183,15 @@ te_cmg_czechoslovak_czech_drives = {
 }
 
 # Country scope. This country converts slovak in the complete czechoslovak merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_slovak, or te_cm_brought_czechoslovak_slovak, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_czechoslovak_slovak, set beside the global
+# te_cm_by_slovak and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_czechoslovak_slovak_drives = {
 	global_var:te_cm_joined_czechoslovak_slovak ?= 1
 	NOT = { has_global_variable = te_cm_switched_slovak }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_slovak }
-		OR = {
-			this = global_var:te_cm_by_slovak
-			has_variable = te_cm_brought_czechoslovak_slovak
-		}
+		has_variable = te_cm_brought_czechoslovak_slovak
 	}
 	trigger_else = {
 		te_cmg_czechoslovak_is_starter = yes
@@ -3233,17 +3199,15 @@ te_cmg_czechoslovak_slovak_drives = {
 }
 
 # Country scope. This country converts sorb in the complete czechoslovak merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_sorb, or te_cm_brought_czechoslovak_sorb, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_czechoslovak_sorb, set beside the global
+# te_cm_by_sorb and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_czechoslovak_sorb_drives = {
 	global_var:te_cm_joined_czechoslovak_sorb ?= 1
 	NOT = { has_global_variable = te_cm_switched_sorb }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_sorb }
-		OR = {
-			this = global_var:te_cm_by_sorb
-			has_variable = te_cm_brought_czechoslovak_sorb
-		}
+		has_variable = te_cm_brought_czechoslovak_sorb
 	}
 	trigger_else = {
 		te_cmg_czechoslovak_is_starter = yes
@@ -3511,7 +3475,7 @@ te_cmg_hungarian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_szekely }
 				}
 				AND = {
-					te_cmg_hungarian_outstanding = yes
+					global_var:te_cm_open_hungarian ?= 1
 					any_country = { te_cmg_hungarian_can_carry_on = yes }
 				}
 			}
@@ -3597,8 +3561,8 @@ te_cmg_hungarian_can_carry_on = {
 }
 
 # Any scope. A culture of the hungarian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_hungarian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_hungarian.
 te_cmg_hungarian_outstanding = {
 	OR = {
 		AND = {
@@ -3611,17 +3575,15 @@ te_cmg_hungarian_outstanding = {
 }
 
 # Country scope. This country converts szekely in the complete hungarian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_szekely, or te_cm_brought_hungarian_szekely, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_hungarian_szekely, set beside the global
+# te_cm_by_szekely and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_hungarian_szekely_drives = {
 	global_var:te_cm_joined_hungarian_szekely ?= 1
 	NOT = { has_global_variable = te_cm_switched_szekely }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_szekely }
-		OR = {
-			this = global_var:te_cm_by_szekely
-			has_variable = te_cm_brought_hungarian_szekely
-		}
+		has_variable = te_cm_brought_hungarian_szekely
 	}
 	trigger_else = {
 		te_cmg_hungarian_is_starter = yes
@@ -3853,7 +3815,7 @@ te_cmg_dutch_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_flemish }
 				}
 				AND = {
-					te_cmg_dutch_outstanding = yes
+					global_var:te_cm_open_dutch ?= 1
 					any_country = { te_cmg_dutch_can_carry_on = yes }
 				}
 			}
@@ -3939,8 +3901,8 @@ te_cmg_dutch_can_carry_on = {
 }
 
 # Any scope. A culture of the dutch merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_dutch.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_dutch.
 te_cmg_dutch_outstanding = {
 	OR = {
 		AND = {
@@ -3953,17 +3915,15 @@ te_cmg_dutch_outstanding = {
 }
 
 # Country scope. This country converts flemish in the complete dutch merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_flemish, or te_cm_brought_dutch_flemish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_dutch_flemish, set beside the global
+# te_cm_by_flemish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_dutch_flemish_drives = {
 	global_var:te_cm_joined_dutch_flemish ?= 1
 	NOT = { has_global_variable = te_cm_switched_flemish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_flemish }
-		OR = {
-			this = global_var:te_cm_by_flemish
-			has_variable = te_cm_brought_dutch_flemish
-		}
+		has_variable = te_cm_brought_dutch_flemish
 	}
 	trigger_else = {
 		te_cmg_dutch_is_starter = yes
@@ -4195,7 +4155,7 @@ te_cmg_finnish_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_karelian }
 				}
 				AND = {
-					te_cmg_finnish_outstanding = yes
+					global_var:te_cm_open_finnish ?= 1
 					any_country = { te_cmg_finnish_can_carry_on = yes }
 				}
 			}
@@ -4281,8 +4241,8 @@ te_cmg_finnish_can_carry_on = {
 }
 
 # Any scope. A culture of the finnish merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_finnish.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_finnish.
 te_cmg_finnish_outstanding = {
 	OR = {
 		AND = {
@@ -4295,17 +4255,15 @@ te_cmg_finnish_outstanding = {
 }
 
 # Country scope. This country converts karelian in the complete finnish merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_karelian, or te_cm_brought_finnish_karelian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_finnish_karelian, set beside the global
+# te_cm_by_karelian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_finnish_karelian_drives = {
 	global_var:te_cm_joined_finnish_karelian ?= 1
 	NOT = { has_global_variable = te_cm_switched_karelian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_karelian }
-		OR = {
-			this = global_var:te_cm_by_karelian
-			has_variable = te_cm_brought_finnish_karelian
-		}
+		has_variable = te_cm_brought_finnish_karelian
 	}
 	trigger_else = {
 		te_cmg_finnish_is_starter = yes
@@ -4629,7 +4587,7 @@ te_cmg_french_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_catalan }
 				}
 				AND = {
-					te_cmg_french_outstanding = yes
+					global_var:te_cm_open_french ?= 1
 					any_country = { te_cmg_french_can_carry_on = yes }
 				}
 			}
@@ -4724,9 +4682,11 @@ te_cmg_french_can_carry_on = {
 }
 
 # Any scope. A culture of the french merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_french.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_french.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_french_outstanding = {
+	NOT = { has_global_variable = te_cm_in_french }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_french_occitan ?= 1 }
@@ -4750,17 +4710,15 @@ te_cmg_french_outstanding = {
 }
 
 # Country scope. This country converts occitan in the complete french merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_occitan, or te_cm_brought_french_occitan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_french_occitan, set beside the global
+# te_cm_by_occitan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_french_occitan_drives = {
 	global_var:te_cm_joined_french_occitan ?= 1
 	NOT = { has_global_variable = te_cm_switched_occitan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_occitan }
-		OR = {
-			this = global_var:te_cm_by_occitan
-			has_variable = te_cm_brought_french_occitan
-		}
+		has_variable = te_cm_brought_french_occitan
 	}
 	trigger_else = {
 		te_cmg_french_is_starter = yes
@@ -4768,17 +4726,15 @@ te_cmg_french_occitan_drives = {
 }
 
 # Country scope. This country converts wallonian in the complete french merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_wallonian, or te_cm_brought_french_wallonian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_french_wallonian, set beside the global
+# te_cm_by_wallonian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_french_wallonian_drives = {
 	global_var:te_cm_joined_french_wallonian ?= 1
 	NOT = { has_global_variable = te_cm_switched_wallonian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_wallonian }
-		OR = {
-			this = global_var:te_cm_by_wallonian
-			has_variable = te_cm_brought_french_wallonian
-		}
+		has_variable = te_cm_brought_french_wallonian
 	}
 	trigger_else = {
 		te_cmg_french_is_starter = yes
@@ -4786,17 +4742,15 @@ te_cmg_french_wallonian_drives = {
 }
 
 # Country scope. This country converts catalan in the complete french merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_catalan, or te_cm_brought_french_catalan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_french_catalan, set beside the global
+# te_cm_by_catalan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_french_catalan_drives = {
 	global_var:te_cm_joined_french_catalan ?= 1
 	NOT = { has_global_variable = te_cm_switched_catalan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_catalan }
-		OR = {
-			this = global_var:te_cm_by_catalan
-			has_variable = te_cm_brought_french_catalan
-		}
+		has_variable = te_cm_brought_french_catalan
 	}
 	trigger_else = {
 		te_cmg_french_is_starter = yes
@@ -5066,7 +5020,7 @@ te_cmg_british_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_scottish }
 				}
 				AND = {
-					te_cmg_british_outstanding = yes
+					global_var:te_cm_open_british ?= 1
 					any_country = { te_cmg_british_can_carry_on = yes }
 				}
 			}
@@ -5153,9 +5107,11 @@ te_cmg_british_can_carry_on = {
 }
 
 # Any scope. A culture of the british merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_british.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_british.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_british_outstanding = {
+	NOT = { has_global_variable = te_cm_in_british }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_british_scottish ?= 1 }
@@ -5167,17 +5123,15 @@ te_cmg_british_outstanding = {
 }
 
 # Country scope. This country converts scottish in the complete british merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_scottish, or te_cm_brought_british_scottish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_british_scottish, set beside the global
+# te_cm_by_scottish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_british_scottish_drives = {
 	global_var:te_cm_joined_british_scottish ?= 1
 	NOT = { has_global_variable = te_cm_switched_scottish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_scottish }
-		OR = {
-			this = global_var:te_cm_by_scottish
-			has_variable = te_cm_brought_british_scottish
-		}
+		has_variable = te_cm_brought_british_scottish
 	}
 	trigger_else = {
 		te_cmg_british_is_starter = yes
@@ -5527,7 +5481,7 @@ te_cmg_american_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_afro_american }
 				}
 				AND = {
-					te_cmg_american_outstanding = yes
+					global_var:te_cm_open_american ?= 1
 					any_country = { te_cmg_american_can_carry_on = yes }
 				}
 			}
@@ -5624,9 +5578,11 @@ te_cmg_american_can_carry_on = {
 }
 
 # Any scope. A culture of the american merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_american.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_american.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_american_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_american }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_american_yankee ?= 1 }
@@ -5650,17 +5606,15 @@ te_cmg_american_outstanding = {
 }
 
 # Country scope. This country converts yankee in the complete american merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_yankee, or te_cm_brought_american_yankee, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_american_yankee, set beside the global
+# te_cm_by_yankee and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_american_yankee_drives = {
 	global_var:te_cm_joined_american_yankee ?= 1
 	NOT = { has_global_variable = te_cm_switched_yankee }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_yankee }
-		OR = {
-			this = global_var:te_cm_by_yankee
-			has_variable = te_cm_brought_american_yankee
-		}
+		has_variable = te_cm_brought_american_yankee
 	}
 	trigger_else = {
 		te_cmg_american_is_starter = yes
@@ -5668,17 +5622,15 @@ te_cmg_american_yankee_drives = {
 }
 
 # Country scope. This country converts dixie in the complete american merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_dixie, or te_cm_brought_american_dixie, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_american_dixie, set beside the global
+# te_cm_by_dixie and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_american_dixie_drives = {
 	global_var:te_cm_joined_american_dixie ?= 1
 	NOT = { has_global_variable = te_cm_switched_dixie }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_dixie }
-		OR = {
-			this = global_var:te_cm_by_dixie
-			has_variable = te_cm_brought_american_dixie
-		}
+		has_variable = te_cm_brought_american_dixie
 	}
 	trigger_else = {
 		te_cmg_american_is_starter = yes
@@ -5686,17 +5638,15 @@ te_cmg_american_dixie_drives = {
 }
 
 # Country scope. This country converts afro_american in the complete american merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_afro_american, or te_cm_brought_american_afro_american, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_american_afro_american, set beside the global
+# te_cm_by_afro_american and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_american_afro_american_drives = {
 	global_var:te_cm_joined_american_afro_american ?= 1
 	NOT = { has_global_variable = te_cm_switched_afro_american }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_afro_american }
-		OR = {
-			this = global_var:te_cm_by_afro_american
-			has_variable = te_cm_brought_american_afro_american
-		}
+		has_variable = te_cm_brought_american_afro_american
 	}
 	trigger_else = {
 		te_cmg_american_is_starter = yes
@@ -6301,7 +6251,7 @@ te_cmg_anglophone_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_afro_american }
 				}
 				AND = {
-					te_cmg_anglophone_outstanding = yes
+					global_var:te_cm_open_anglophone ?= 1
 					any_country = { te_cmg_anglophone_can_carry_on = yes }
 				}
 			}
@@ -6418,8 +6368,8 @@ te_cmg_anglophone_can_carry_on = {
 }
 
 # Any scope. A culture of the anglophone merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_anglophone.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_anglophone.
 te_cmg_anglophone_outstanding = {
 	OR = {
 		AND = {
@@ -6474,17 +6424,15 @@ te_cmg_anglophone_outstanding = {
 }
 
 # Country scope. This country converts british in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_british, or te_cm_brought_anglophone_british, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_british, set beside the global
+# te_cm_by_british and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_british_drives = {
 	global_var:te_cm_joined_anglophone_british ?= 1
 	NOT = { has_global_variable = te_cm_switched_british }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_british }
-		OR = {
-			this = global_var:te_cm_by_british
-			has_variable = te_cm_brought_anglophone_british
-		}
+		has_variable = te_cm_brought_anglophone_british
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6492,17 +6440,15 @@ te_cmg_anglophone_british_drives = {
 }
 
 # Country scope. This country converts yankee in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_yankee, or te_cm_brought_anglophone_yankee, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_yankee, set beside the global
+# te_cm_by_yankee and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_yankee_drives = {
 	global_var:te_cm_joined_anglophone_yankee ?= 1
 	NOT = { has_global_variable = te_cm_switched_yankee }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_yankee }
-		OR = {
-			this = global_var:te_cm_by_yankee
-			has_variable = te_cm_brought_anglophone_yankee
-		}
+		has_variable = te_cm_brought_anglophone_yankee
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6510,17 +6456,15 @@ te_cmg_anglophone_yankee_drives = {
 }
 
 # Country scope. This country converts cm_american in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_american, or te_cm_brought_anglophone_cm_american, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_cm_american, set beside the global
+# te_cm_by_cm_american and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_cm_american_drives = {
 	global_var:te_cm_joined_anglophone_cm_american ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_american }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_american }
-		OR = {
-			this = global_var:te_cm_by_cm_american
-			has_variable = te_cm_brought_anglophone_cm_american
-		}
+		has_variable = te_cm_brought_anglophone_cm_american
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6528,17 +6472,15 @@ te_cmg_anglophone_cm_american_drives = {
 }
 
 # Country scope. This country converts anglo_canadian in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_anglo_canadian, or te_cm_brought_anglophone_anglo_canadian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_anglo_canadian, set beside the global
+# te_cm_by_anglo_canadian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_anglo_canadian_drives = {
 	global_var:te_cm_joined_anglophone_anglo_canadian ?= 1
 	NOT = { has_global_variable = te_cm_switched_anglo_canadian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_anglo_canadian }
-		OR = {
-			this = global_var:te_cm_by_anglo_canadian
-			has_variable = te_cm_brought_anglophone_anglo_canadian
-		}
+		has_variable = te_cm_brought_anglophone_anglo_canadian
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6546,17 +6488,15 @@ te_cmg_anglophone_anglo_canadian_drives = {
 }
 
 # Country scope. This country converts australian in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_australian, or te_cm_brought_anglophone_australian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_australian, set beside the global
+# te_cm_by_australian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_australian_drives = {
 	global_var:te_cm_joined_anglophone_australian ?= 1
 	NOT = { has_global_variable = te_cm_switched_australian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_australian }
-		OR = {
-			this = global_var:te_cm_by_australian
-			has_variable = te_cm_brought_anglophone_australian
-		}
+		has_variable = te_cm_brought_anglophone_australian
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6564,17 +6504,15 @@ te_cmg_anglophone_australian_drives = {
 }
 
 # Country scope. This country converts scottish in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_scottish, or te_cm_brought_anglophone_scottish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_scottish, set beside the global
+# te_cm_by_scottish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_scottish_drives = {
 	global_var:te_cm_joined_anglophone_scottish ?= 1
 	NOT = { has_global_variable = te_cm_switched_scottish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_scottish }
-		OR = {
-			this = global_var:te_cm_by_scottish
-			has_variable = te_cm_brought_anglophone_scottish
-		}
+		has_variable = te_cm_brought_anglophone_scottish
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6582,17 +6520,15 @@ te_cmg_anglophone_scottish_drives = {
 }
 
 # Country scope. This country converts dixie in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_dixie, or te_cm_brought_anglophone_dixie, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_dixie, set beside the global
+# te_cm_by_dixie and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_dixie_drives = {
 	global_var:te_cm_joined_anglophone_dixie ?= 1
 	NOT = { has_global_variable = te_cm_switched_dixie }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_dixie }
-		OR = {
-			this = global_var:te_cm_by_dixie
-			has_variable = te_cm_brought_anglophone_dixie
-		}
+		has_variable = te_cm_brought_anglophone_dixie
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -6600,17 +6536,15 @@ te_cmg_anglophone_dixie_drives = {
 }
 
 # Country scope. This country converts afro_american in the complete anglophone merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_afro_american, or te_cm_brought_anglophone_afro_american, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_anglophone_afro_american, set beside the global
+# te_cm_by_afro_american and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_anglophone_afro_american_drives = {
 	global_var:te_cm_joined_anglophone_afro_american ?= 1
 	NOT = { has_global_variable = te_cm_switched_afro_american }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_afro_american }
-		OR = {
-			this = global_var:te_cm_by_afro_american
-			has_variable = te_cm_brought_anglophone_afro_american
-		}
+		has_variable = te_cm_brought_anglophone_afro_american
 	}
 	trigger_else = {
 		te_cmg_anglophone_is_starter = yes
@@ -7104,7 +7038,7 @@ te_cmg_brazilian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_afro_brazilian }
 				}
 				AND = {
-					te_cmg_brazilian_outstanding = yes
+					global_var:te_cm_open_brazilian ?= 1
 					any_country = { te_cmg_brazilian_can_carry_on = yes }
 				}
 			}
@@ -7210,8 +7144,8 @@ te_cmg_brazilian_can_carry_on = {
 }
 
 # Any scope. A culture of the brazilian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_brazilian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_brazilian.
 te_cmg_brazilian_outstanding = {
 	OR = {
 		AND = {
@@ -7248,17 +7182,15 @@ te_cmg_brazilian_outstanding = {
 }
 
 # Country scope. This country converts nordestino in the complete brazilian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_nordestino, or te_cm_brought_brazilian_nordestino, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_brazilian_nordestino, set beside the global
+# te_cm_by_nordestino and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_brazilian_nordestino_drives = {
 	global_var:te_cm_joined_brazilian_nordestino ?= 1
 	NOT = { has_global_variable = te_cm_switched_nordestino }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_nordestino }
-		OR = {
-			this = global_var:te_cm_by_nordestino
-			has_variable = te_cm_brought_brazilian_nordestino
-		}
+		has_variable = te_cm_brought_brazilian_nordestino
 	}
 	trigger_else = {
 		te_cmg_brazilian_is_starter = yes
@@ -7266,17 +7198,15 @@ te_cmg_brazilian_nordestino_drives = {
 }
 
 # Country scope. This country converts paulista in the complete brazilian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_paulista, or te_cm_brought_brazilian_paulista, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_brazilian_paulista, set beside the global
+# te_cm_by_paulista and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_brazilian_paulista_drives = {
 	global_var:te_cm_joined_brazilian_paulista ?= 1
 	NOT = { has_global_variable = te_cm_switched_paulista }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_paulista }
-		OR = {
-			this = global_var:te_cm_by_paulista
-			has_variable = te_cm_brought_brazilian_paulista
-		}
+		has_variable = te_cm_brought_brazilian_paulista
 	}
 	trigger_else = {
 		te_cmg_brazilian_is_starter = yes
@@ -7284,17 +7214,15 @@ te_cmg_brazilian_paulista_drives = {
 }
 
 # Country scope. This country converts amazonic in the complete brazilian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_amazonic, or te_cm_brought_brazilian_amazonic, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_brazilian_amazonic, set beside the global
+# te_cm_by_amazonic and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_brazilian_amazonic_drives = {
 	global_var:te_cm_joined_brazilian_amazonic ?= 1
 	NOT = { has_global_variable = te_cm_switched_amazonic }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_amazonic }
-		OR = {
-			this = global_var:te_cm_by_amazonic
-			has_variable = te_cm_brought_brazilian_amazonic
-		}
+		has_variable = te_cm_brought_brazilian_amazonic
 	}
 	trigger_else = {
 		te_cmg_brazilian_is_starter = yes
@@ -7302,17 +7230,15 @@ te_cmg_brazilian_amazonic_drives = {
 }
 
 # Country scope. This country converts sulista in the complete brazilian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_sulista, or te_cm_brought_brazilian_sulista, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_brazilian_sulista, set beside the global
+# te_cm_by_sulista and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_brazilian_sulista_drives = {
 	global_var:te_cm_joined_brazilian_sulista ?= 1
 	NOT = { has_global_variable = te_cm_switched_sulista }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_sulista }
-		OR = {
-			this = global_var:te_cm_by_sulista
-			has_variable = te_cm_brought_brazilian_sulista
-		}
+		has_variable = te_cm_brought_brazilian_sulista
 	}
 	trigger_else = {
 		te_cmg_brazilian_is_starter = yes
@@ -7320,17 +7246,15 @@ te_cmg_brazilian_sulista_drives = {
 }
 
 # Country scope. This country converts afro_brazilian in the complete brazilian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_afro_brazilian, or te_cm_brought_brazilian_afro_brazilian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_brazilian_afro_brazilian, set beside the global
+# te_cm_by_afro_brazilian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_brazilian_afro_brazilian_drives = {
 	global_var:te_cm_joined_brazilian_afro_brazilian ?= 1
 	NOT = { has_global_variable = te_cm_switched_afro_brazilian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_afro_brazilian }
-		OR = {
-			this = global_var:te_cm_by_afro_brazilian
-			has_variable = te_cm_brought_brazilian_afro_brazilian
-		}
+		has_variable = te_cm_brought_brazilian_afro_brazilian
 	}
 	trigger_else = {
 		te_cmg_brazilian_is_starter = yes
@@ -7792,7 +7716,7 @@ te_cmg_platine_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_paraguayan }
 				}
 				AND = {
-					te_cmg_platine_outstanding = yes
+					global_var:te_cm_open_platine ?= 1
 					any_country = { te_cmg_platine_can_carry_on = yes }
 				}
 			}
@@ -7895,9 +7819,11 @@ te_cmg_platine_can_carry_on = {
 }
 
 # Any scope. A culture of the platine merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_platine.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_platine.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_platine_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_platine }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_platine_platinean ?= 1 }
@@ -7927,17 +7853,15 @@ te_cmg_platine_outstanding = {
 }
 
 # Country scope. This country converts platinean in the complete platine merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_platinean, or te_cm_brought_platine_platinean, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_platine_platinean, set beside the global
+# te_cm_by_platinean and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_platine_platinean_drives = {
 	global_var:te_cm_joined_platine_platinean ?= 1
 	NOT = { has_global_variable = te_cm_switched_platinean }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_platinean }
-		OR = {
-			this = global_var:te_cm_by_platinean
-			has_variable = te_cm_brought_platine_platinean
-		}
+		has_variable = te_cm_brought_platine_platinean
 	}
 	trigger_else = {
 		te_cmg_platine_is_starter = yes
@@ -7945,17 +7869,15 @@ te_cmg_platine_platinean_drives = {
 }
 
 # Country scope. This country converts argentine in the complete platine merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_argentine, or te_cm_brought_platine_argentine, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_platine_argentine, set beside the global
+# te_cm_by_argentine and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_platine_argentine_drives = {
 	global_var:te_cm_joined_platine_argentine ?= 1
 	NOT = { has_global_variable = te_cm_switched_argentine }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_argentine }
-		OR = {
-			this = global_var:te_cm_by_argentine
-			has_variable = te_cm_brought_platine_argentine
-		}
+		has_variable = te_cm_brought_platine_argentine
 	}
 	trigger_else = {
 		te_cmg_platine_is_starter = yes
@@ -7963,17 +7885,15 @@ te_cmg_platine_argentine_drives = {
 }
 
 # Country scope. This country converts uruguayan in the complete platine merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_uruguayan, or te_cm_brought_platine_uruguayan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_platine_uruguayan, set beside the global
+# te_cm_by_uruguayan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_platine_uruguayan_drives = {
 	global_var:te_cm_joined_platine_uruguayan ?= 1
 	NOT = { has_global_variable = te_cm_switched_uruguayan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_uruguayan }
-		OR = {
-			this = global_var:te_cm_by_uruguayan
-			has_variable = te_cm_brought_platine_uruguayan
-		}
+		has_variable = te_cm_brought_platine_uruguayan
 	}
 	trigger_else = {
 		te_cmg_platine_is_starter = yes
@@ -7981,17 +7901,15 @@ te_cmg_platine_uruguayan_drives = {
 }
 
 # Country scope. This country converts paraguayan in the complete platine merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_paraguayan, or te_cm_brought_platine_paraguayan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_platine_paraguayan, set beside the global
+# te_cm_by_paraguayan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_platine_paraguayan_drives = {
 	global_var:te_cm_joined_platine_paraguayan ?= 1
 	NOT = { has_global_variable = te_cm_switched_paraguayan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_paraguayan }
-		OR = {
-			this = global_var:te_cm_by_paraguayan
-			has_variable = te_cm_brought_platine_paraguayan
-		}
+		has_variable = te_cm_brought_platine_paraguayan
 	}
 	trigger_else = {
 		te_cmg_platine_is_starter = yes
@@ -8400,7 +8318,7 @@ te_cmg_andean_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_bolivian }
 				}
 				AND = {
-					te_cmg_andean_outstanding = yes
+					global_var:te_cm_open_andean ?= 1
 					any_country = { te_cmg_andean_can_carry_on = yes }
 				}
 			}
@@ -8502,8 +8420,8 @@ te_cmg_andean_can_carry_on = {
 }
 
 # Any scope. A culture of the andean merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_andean.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_andean.
 te_cmg_andean_outstanding = {
 	OR = {
 		AND = {
@@ -8534,17 +8452,15 @@ te_cmg_andean_outstanding = {
 }
 
 # Country scope. This country converts north_andean in the complete andean merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_north_andean, or te_cm_brought_andean_north_andean, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_andean_north_andean, set beside the global
+# te_cm_by_north_andean and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_andean_north_andean_drives = {
 	global_var:te_cm_joined_andean_north_andean ?= 1
 	NOT = { has_global_variable = te_cm_switched_north_andean }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_north_andean }
-		OR = {
-			this = global_var:te_cm_by_north_andean
-			has_variable = te_cm_brought_andean_north_andean
-		}
+		has_variable = te_cm_brought_andean_north_andean
 	}
 	trigger_else = {
 		te_cmg_andean_is_starter = yes
@@ -8552,17 +8468,15 @@ te_cmg_andean_north_andean_drives = {
 }
 
 # Country scope. This country converts south_andean in the complete andean merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_south_andean, or te_cm_brought_andean_south_andean, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_andean_south_andean, set beside the global
+# te_cm_by_south_andean and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_andean_south_andean_drives = {
 	global_var:te_cm_joined_andean_south_andean ?= 1
 	NOT = { has_global_variable = te_cm_switched_south_andean }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_south_andean }
-		OR = {
-			this = global_var:te_cm_by_south_andean
-			has_variable = te_cm_brought_andean_south_andean
-		}
+		has_variable = te_cm_brought_andean_south_andean
 	}
 	trigger_else = {
 		te_cmg_andean_is_starter = yes
@@ -8570,17 +8484,15 @@ te_cmg_andean_south_andean_drives = {
 }
 
 # Country scope. This country converts peruvian in the complete andean merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_peruvian, or te_cm_brought_andean_peruvian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_andean_peruvian, set beside the global
+# te_cm_by_peruvian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_andean_peruvian_drives = {
 	global_var:te_cm_joined_andean_peruvian ?= 1
 	NOT = { has_global_variable = te_cm_switched_peruvian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_peruvian }
-		OR = {
-			this = global_var:te_cm_by_peruvian
-			has_variable = te_cm_brought_andean_peruvian
-		}
+		has_variable = te_cm_brought_andean_peruvian
 	}
 	trigger_else = {
 		te_cmg_andean_is_starter = yes
@@ -8588,17 +8500,15 @@ te_cmg_andean_peruvian_drives = {
 }
 
 # Country scope. This country converts bolivian in the complete andean merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bolivian, or te_cm_brought_andean_bolivian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_andean_bolivian, set beside the global
+# te_cm_by_bolivian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_andean_bolivian_drives = {
 	global_var:te_cm_joined_andean_bolivian ?= 1
 	NOT = { has_global_variable = te_cm_switched_bolivian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bolivian }
-		OR = {
-			this = global_var:te_cm_by_bolivian
-			has_variable = te_cm_brought_andean_bolivian
-		}
+		has_variable = te_cm_brought_andean_bolivian
 	}
 	trigger_else = {
 		te_cmg_andean_is_starter = yes
@@ -8964,7 +8874,7 @@ te_cmg_gran_colombian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_ecuadorian }
 				}
 				AND = {
-					te_cmg_gran_colombian_outstanding = yes
+					global_var:te_cm_open_gran_colombian ?= 1
 					any_country = { te_cmg_gran_colombian_can_carry_on = yes }
 				}
 			}
@@ -9061,8 +8971,8 @@ te_cmg_gran_colombian_can_carry_on = {
 }
 
 # Any scope. A culture of the gran_colombian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_gran_colombian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_gran_colombian.
 te_cmg_gran_colombian_outstanding = {
 	OR = {
 		AND = {
@@ -9087,17 +8997,15 @@ te_cmg_gran_colombian_outstanding = {
 }
 
 # Country scope. This country converts colombian in the complete gran_colombian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_colombian, or te_cm_brought_gran_colombian_colombian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_gran_colombian_colombian, set beside the global
+# te_cm_by_colombian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_gran_colombian_colombian_drives = {
 	global_var:te_cm_joined_gran_colombian_colombian ?= 1
 	NOT = { has_global_variable = te_cm_switched_colombian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_colombian }
-		OR = {
-			this = global_var:te_cm_by_colombian
-			has_variable = te_cm_brought_gran_colombian_colombian
-		}
+		has_variable = te_cm_brought_gran_colombian_colombian
 	}
 	trigger_else = {
 		te_cmg_gran_colombian_is_starter = yes
@@ -9105,17 +9013,15 @@ te_cmg_gran_colombian_colombian_drives = {
 }
 
 # Country scope. This country converts venezuelan in the complete gran_colombian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_venezuelan, or te_cm_brought_gran_colombian_venezuelan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_gran_colombian_venezuelan, set beside the global
+# te_cm_by_venezuelan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_gran_colombian_venezuelan_drives = {
 	global_var:te_cm_joined_gran_colombian_venezuelan ?= 1
 	NOT = { has_global_variable = te_cm_switched_venezuelan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_venezuelan }
-		OR = {
-			this = global_var:te_cm_by_venezuelan
-			has_variable = te_cm_brought_gran_colombian_venezuelan
-		}
+		has_variable = te_cm_brought_gran_colombian_venezuelan
 	}
 	trigger_else = {
 		te_cmg_gran_colombian_is_starter = yes
@@ -9123,17 +9029,15 @@ te_cmg_gran_colombian_venezuelan_drives = {
 }
 
 # Country scope. This country converts ecuadorian in the complete gran_colombian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_ecuadorian, or te_cm_brought_gran_colombian_ecuadorian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_gran_colombian_ecuadorian, set beside the global
+# te_cm_by_ecuadorian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_gran_colombian_ecuadorian_drives = {
 	global_var:te_cm_joined_gran_colombian_ecuadorian ?= 1
 	NOT = { has_global_variable = te_cm_switched_ecuadorian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_ecuadorian }
-		OR = {
-			this = global_var:te_cm_by_ecuadorian
-			has_variable = te_cm_brought_gran_colombian_ecuadorian
-		}
+		has_variable = te_cm_brought_gran_colombian_ecuadorian
 	}
 	trigger_else = {
 		te_cmg_gran_colombian_is_starter = yes
@@ -9497,7 +9401,7 @@ te_cmg_chinese_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_hakka }
 				}
 				AND = {
-					te_cmg_chinese_outstanding = yes
+					global_var:te_cm_open_chinese ?= 1
 					any_country = { te_cmg_chinese_can_carry_on = yes }
 				}
 			}
@@ -9593,8 +9497,8 @@ te_cmg_chinese_can_carry_on = {
 }
 
 # Any scope. A culture of the chinese merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_chinese.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_chinese.
 te_cmg_chinese_outstanding = {
 	OR = {
 		AND = {
@@ -9619,17 +9523,15 @@ te_cmg_chinese_outstanding = {
 }
 
 # Country scope. This country converts yue in the complete chinese merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_yue, or te_cm_brought_chinese_yue, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_chinese_yue, set beside the global
+# te_cm_by_yue and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_chinese_yue_drives = {
 	global_var:te_cm_joined_chinese_yue ?= 1
 	NOT = { has_global_variable = te_cm_switched_yue }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_yue }
-		OR = {
-			this = global_var:te_cm_by_yue
-			has_variable = te_cm_brought_chinese_yue
-		}
+		has_variable = te_cm_brought_chinese_yue
 	}
 	trigger_else = {
 		te_cmg_chinese_is_starter = yes
@@ -9637,17 +9539,15 @@ te_cmg_chinese_yue_drives = {
 }
 
 # Country scope. This country converts min in the complete chinese merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_min, or te_cm_brought_chinese_min, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_chinese_min, set beside the global
+# te_cm_by_min and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_chinese_min_drives = {
 	global_var:te_cm_joined_chinese_min ?= 1
 	NOT = { has_global_variable = te_cm_switched_min }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_min }
-		OR = {
-			this = global_var:te_cm_by_min
-			has_variable = te_cm_brought_chinese_min
-		}
+		has_variable = te_cm_brought_chinese_min
 	}
 	trigger_else = {
 		te_cmg_chinese_is_starter = yes
@@ -9655,17 +9555,15 @@ te_cmg_chinese_min_drives = {
 }
 
 # Country scope. This country converts hakka in the complete chinese merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_hakka, or te_cm_brought_chinese_hakka, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_chinese_hakka, set beside the global
+# te_cm_by_hakka and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_chinese_hakka_drives = {
 	global_var:te_cm_joined_chinese_hakka ?= 1
 	NOT = { has_global_variable = te_cm_switched_hakka }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_hakka }
-		OR = {
-			this = global_var:te_cm_by_hakka
-			has_variable = te_cm_brought_chinese_hakka
-		}
+		has_variable = te_cm_brought_chinese_hakka
 	}
 	trigger_else = {
 		te_cmg_chinese_is_starter = yes
@@ -9956,7 +9854,7 @@ te_cmg_japanese_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_ryukyuan }
 				}
 				AND = {
-					te_cmg_japanese_outstanding = yes
+					global_var:te_cm_open_japanese ?= 1
 					any_country = { te_cmg_japanese_can_carry_on = yes }
 				}
 			}
@@ -10042,8 +9940,8 @@ te_cmg_japanese_can_carry_on = {
 }
 
 # Any scope. A culture of the japanese merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_japanese.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_japanese.
 te_cmg_japanese_outstanding = {
 	OR = {
 		AND = {
@@ -10056,17 +9954,15 @@ te_cmg_japanese_outstanding = {
 }
 
 # Country scope. This country converts ryukyuan in the complete japanese merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_ryukyuan, or te_cm_brought_japanese_ryukyuan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_japanese_ryukyuan, set beside the global
+# te_cm_by_ryukyuan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_japanese_ryukyuan_drives = {
 	global_var:te_cm_joined_japanese_ryukyuan ?= 1
 	NOT = { has_global_variable = te_cm_switched_ryukyuan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_ryukyuan }
-		OR = {
-			this = global_var:te_cm_by_ryukyuan
-			has_variable = te_cm_brought_japanese_ryukyuan
-		}
+		has_variable = te_cm_brought_japanese_ryukyuan
 	}
 	trigger_else = {
 		te_cmg_japanese_is_starter = yes
@@ -10566,7 +10462,7 @@ te_cmg_arab_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_bidan }
 				}
 				AND = {
-					te_cmg_arab_outstanding = yes
+					global_var:te_cm_open_arab ?= 1
 					any_country = { te_cmg_arab_can_carry_on = yes }
 				}
 			}
@@ -10685,8 +10581,8 @@ te_cmg_arab_can_carry_on = {
 }
 
 # Any scope. A culture of the arab merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_arab.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_arab.
 te_cmg_arab_outstanding = {
 	OR = {
 		AND = {
@@ -10741,17 +10637,15 @@ te_cmg_arab_outstanding = {
 }
 
 # Country scope. This country converts maghrebi in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_maghrebi, or te_cm_brought_arab_maghrebi, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_maghrebi, set beside the global
+# te_cm_by_maghrebi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_maghrebi_drives = {
 	global_var:te_cm_joined_arab_maghrebi ?= 1
 	NOT = { has_global_variable = te_cm_switched_maghrebi }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_maghrebi }
-		OR = {
-			this = global_var:te_cm_by_maghrebi
-			has_variable = te_cm_brought_arab_maghrebi
-		}
+		has_variable = te_cm_brought_arab_maghrebi
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10759,17 +10653,15 @@ te_cmg_arab_maghrebi_drives = {
 }
 
 # Country scope. This country converts misri in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_misri, or te_cm_brought_arab_misri, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_misri, set beside the global
+# te_cm_by_misri and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_misri_drives = {
 	global_var:te_cm_joined_arab_misri ?= 1
 	NOT = { has_global_variable = te_cm_switched_misri }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_misri }
-		OR = {
-			this = global_var:te_cm_by_misri
-			has_variable = te_cm_brought_arab_misri
-		}
+		has_variable = te_cm_brought_arab_misri
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10777,17 +10669,15 @@ te_cmg_arab_misri_drives = {
 }
 
 # Country scope. This country converts mashriqi in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_mashriqi, or te_cm_brought_arab_mashriqi, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_mashriqi, set beside the global
+# te_cm_by_mashriqi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_mashriqi_drives = {
 	global_var:te_cm_joined_arab_mashriqi ?= 1
 	NOT = { has_global_variable = te_cm_switched_mashriqi }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_mashriqi }
-		OR = {
-			this = global_var:te_cm_by_mashriqi
-			has_variable = te_cm_brought_arab_mashriqi
-		}
+		has_variable = te_cm_brought_arab_mashriqi
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10795,17 +10685,15 @@ te_cmg_arab_mashriqi_drives = {
 }
 
 # Country scope. This country converts bedouin in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bedouin, or te_cm_brought_arab_bedouin, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_bedouin, set beside the global
+# te_cm_by_bedouin and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_bedouin_drives = {
 	global_var:te_cm_joined_arab_bedouin ?= 1
 	NOT = { has_global_variable = te_cm_switched_bedouin }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bedouin }
-		OR = {
-			this = global_var:te_cm_by_bedouin
-			has_variable = te_cm_brought_arab_bedouin
-		}
+		has_variable = te_cm_brought_arab_bedouin
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10813,17 +10701,15 @@ te_cmg_arab_bedouin_drives = {
 }
 
 # Country scope. This country converts yemenite in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_yemenite, or te_cm_brought_arab_yemenite, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_yemenite, set beside the global
+# te_cm_by_yemenite and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_yemenite_drives = {
 	global_var:te_cm_joined_arab_yemenite ?= 1
 	NOT = { has_global_variable = te_cm_switched_yemenite }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_yemenite }
-		OR = {
-			this = global_var:te_cm_by_yemenite
-			has_variable = te_cm_brought_arab_yemenite
-		}
+		has_variable = te_cm_brought_arab_yemenite
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10831,17 +10717,15 @@ te_cmg_arab_yemenite_drives = {
 }
 
 # Country scope. This country converts sudanese in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_sudanese, or te_cm_brought_arab_sudanese, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_sudanese, set beside the global
+# te_cm_by_sudanese and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_sudanese_drives = {
 	global_var:te_cm_joined_arab_sudanese ?= 1
 	NOT = { has_global_variable = te_cm_switched_sudanese }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_sudanese }
-		OR = {
-			this = global_var:te_cm_by_sudanese
-			has_variable = te_cm_brought_arab_sudanese
-		}
+		has_variable = te_cm_brought_arab_sudanese
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10849,17 +10733,15 @@ te_cmg_arab_sudanese_drives = {
 }
 
 # Country scope. This country converts haratin in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_haratin, or te_cm_brought_arab_haratin, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_haratin, set beside the global
+# te_cm_by_haratin and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_haratin_drives = {
 	global_var:te_cm_joined_arab_haratin ?= 1
 	NOT = { has_global_variable = te_cm_switched_haratin }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_haratin }
-		OR = {
-			this = global_var:te_cm_by_haratin
-			has_variable = te_cm_brought_arab_haratin
-		}
+		has_variable = te_cm_brought_arab_haratin
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -10867,17 +10749,15 @@ te_cmg_arab_haratin_drives = {
 }
 
 # Country scope. This country converts bidan in the complete arab merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bidan, or te_cm_brought_arab_bidan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_arab_bidan, set beside the global
+# te_cm_by_bidan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_arab_bidan_drives = {
 	global_var:te_cm_joined_arab_bidan ?= 1
 	NOT = { has_global_variable = te_cm_switched_bidan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bidan }
-		OR = {
-			this = global_var:te_cm_by_bidan
-			has_variable = te_cm_brought_arab_bidan
-		}
+		has_variable = te_cm_brought_arab_bidan
 	}
 	trigger_else = {
 		te_cmg_arab_is_starter = yes
@@ -11378,7 +11258,7 @@ te_cmg_persian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_baluchi }
 				}
 				AND = {
-					te_cmg_persian_outstanding = yes
+					global_var:te_cm_open_persian ?= 1
 					any_country = { te_cmg_persian_can_carry_on = yes }
 				}
 			}
@@ -11480,8 +11360,8 @@ te_cmg_persian_can_carry_on = {
 }
 
 # Any scope. A culture of the persian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_persian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_persian.
 te_cmg_persian_outstanding = {
 	OR = {
 		AND = {
@@ -11518,17 +11398,15 @@ te_cmg_persian_outstanding = {
 }
 
 # Country scope. This country converts luri in the complete persian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_luri, or te_cm_brought_persian_luri, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_persian_luri, set beside the global
+# te_cm_by_luri and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_persian_luri_drives = {
 	global_var:te_cm_joined_persian_luri ?= 1
 	NOT = { has_global_variable = te_cm_switched_luri }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_luri }
-		OR = {
-			this = global_var:te_cm_by_luri
-			has_variable = te_cm_brought_persian_luri
-		}
+		has_variable = te_cm_brought_persian_luri
 	}
 	trigger_else = {
 		te_cmg_persian_is_starter = yes
@@ -11536,17 +11414,15 @@ te_cmg_persian_luri_drives = {
 }
 
 # Country scope. This country converts tajik in the complete persian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_tajik, or te_cm_brought_persian_tajik, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_persian_tajik, set beside the global
+# te_cm_by_tajik and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_persian_tajik_drives = {
 	global_var:te_cm_joined_persian_tajik ?= 1
 	NOT = { has_global_variable = te_cm_switched_tajik }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_tajik }
-		OR = {
-			this = global_var:te_cm_by_tajik
-			has_variable = te_cm_brought_persian_tajik
-		}
+		has_variable = te_cm_brought_persian_tajik
 	}
 	trigger_else = {
 		te_cmg_persian_is_starter = yes
@@ -11554,17 +11430,15 @@ te_cmg_persian_tajik_drives = {
 }
 
 # Country scope. This country converts hazara in the complete persian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_hazara, or te_cm_brought_persian_hazara, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_persian_hazara, set beside the global
+# te_cm_by_hazara and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_persian_hazara_drives = {
 	global_var:te_cm_joined_persian_hazara ?= 1
 	NOT = { has_global_variable = te_cm_switched_hazara }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_hazara }
-		OR = {
-			this = global_var:te_cm_by_hazara
-			has_variable = te_cm_brought_persian_hazara
-		}
+		has_variable = te_cm_brought_persian_hazara
 	}
 	trigger_else = {
 		te_cmg_persian_is_starter = yes
@@ -11572,17 +11446,15 @@ te_cmg_persian_hazara_drives = {
 }
 
 # Country scope. This country converts mazanderani in the complete persian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_mazanderani, or te_cm_brought_persian_mazanderani, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_persian_mazanderani, set beside the global
+# te_cm_by_mazanderani and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_persian_mazanderani_drives = {
 	global_var:te_cm_joined_persian_mazanderani ?= 1
 	NOT = { has_global_variable = te_cm_switched_mazanderani }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_mazanderani }
-		OR = {
-			this = global_var:te_cm_by_mazanderani
-			has_variable = te_cm_brought_persian_mazanderani
-		}
+		has_variable = te_cm_brought_persian_mazanderani
 	}
 	trigger_else = {
 		te_cmg_persian_is_starter = yes
@@ -11590,17 +11462,15 @@ te_cmg_persian_mazanderani_drives = {
 }
 
 # Country scope. This country converts baluchi in the complete persian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_baluchi, or te_cm_brought_persian_baluchi, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_persian_baluchi, set beside the global
+# te_cm_by_baluchi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_persian_baluchi_drives = {
 	global_var:te_cm_joined_persian_baluchi ?= 1
 	NOT = { has_global_variable = te_cm_switched_baluchi }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_baluchi }
-		OR = {
-			this = global_var:te_cm_by_baluchi
-			has_variable = te_cm_brought_persian_baluchi
-		}
+		has_variable = te_cm_brought_persian_baluchi
 	}
 	trigger_else = {
 		te_cmg_persian_is_starter = yes
@@ -11924,7 +11794,7 @@ te_cmg_oghuz_turkic_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_turkmen }
 				}
 				AND = {
-					te_cmg_oghuz_turkic_outstanding = yes
+					global_var:te_cm_open_oghuz_turkic ?= 1
 					any_country = { te_cmg_oghuz_turkic_can_carry_on = yes }
 				}
 			}
@@ -12021,9 +11891,11 @@ te_cmg_oghuz_turkic_can_carry_on = {
 }
 
 # Any scope. A culture of the oghuz_turkic merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_oghuz_turkic.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_oghuz_turkic.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_oghuz_turkic_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_oghuz_turkic }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_oghuz_turkic_turkish ?= 1 }
@@ -12047,17 +11919,15 @@ te_cmg_oghuz_turkic_outstanding = {
 }
 
 # Country scope. This country converts turkish in the complete oghuz_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_turkish, or te_cm_brought_oghuz_turkic_turkish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_oghuz_turkic_turkish, set beside the global
+# te_cm_by_turkish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_oghuz_turkic_turkish_drives = {
 	global_var:te_cm_joined_oghuz_turkic_turkish ?= 1
 	NOT = { has_global_variable = te_cm_switched_turkish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_turkish }
-		OR = {
-			this = global_var:te_cm_by_turkish
-			has_variable = te_cm_brought_oghuz_turkic_turkish
-		}
+		has_variable = te_cm_brought_oghuz_turkic_turkish
 	}
 	trigger_else = {
 		te_cmg_oghuz_turkic_is_starter = yes
@@ -12065,17 +11935,15 @@ te_cmg_oghuz_turkic_turkish_drives = {
 }
 
 # Country scope. This country converts azerbaijani in the complete oghuz_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_azerbaijani, or te_cm_brought_oghuz_turkic_azerbaijani, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_oghuz_turkic_azerbaijani, set beside the global
+# te_cm_by_azerbaijani and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_oghuz_turkic_azerbaijani_drives = {
 	global_var:te_cm_joined_oghuz_turkic_azerbaijani ?= 1
 	NOT = { has_global_variable = te_cm_switched_azerbaijani }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_azerbaijani }
-		OR = {
-			this = global_var:te_cm_by_azerbaijani
-			has_variable = te_cm_brought_oghuz_turkic_azerbaijani
-		}
+		has_variable = te_cm_brought_oghuz_turkic_azerbaijani
 	}
 	trigger_else = {
 		te_cmg_oghuz_turkic_is_starter = yes
@@ -12083,17 +11951,15 @@ te_cmg_oghuz_turkic_azerbaijani_drives = {
 }
 
 # Country scope. This country converts turkmen in the complete oghuz_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_turkmen, or te_cm_brought_oghuz_turkic_turkmen, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_oghuz_turkic_turkmen, set beside the global
+# te_cm_by_turkmen and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_oghuz_turkic_turkmen_drives = {
 	global_var:te_cm_joined_oghuz_turkic_turkmen ?= 1
 	NOT = { has_global_variable = te_cm_switched_turkmen }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_turkmen }
-		OR = {
-			this = global_var:te_cm_by_turkmen
-			has_variable = te_cm_brought_oghuz_turkic_turkmen
-		}
+		has_variable = te_cm_brought_oghuz_turkic_turkmen
 	}
 	trigger_else = {
 		te_cmg_oghuz_turkic_is_starter = yes
@@ -12474,7 +12340,7 @@ te_cmg_hindustani_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_bageli }
 				}
 				AND = {
-					te_cmg_hindustani_outstanding = yes
+					global_var:te_cm_open_hindustani ?= 1
 					any_country = { te_cmg_hindustani_can_carry_on = yes }
 				}
 			}
@@ -12575,8 +12441,8 @@ te_cmg_hindustani_can_carry_on = {
 }
 
 # Any scope. A culture of the hindustani merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_hindustani.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_hindustani.
 te_cmg_hindustani_outstanding = {
 	OR = {
 		AND = {
@@ -12607,17 +12473,15 @@ te_cmg_hindustani_outstanding = {
 }
 
 # Country scope. This country converts avadhi in the complete hindustani merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_avadhi, or te_cm_brought_hindustani_avadhi, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_hindustani_avadhi, set beside the global
+# te_cm_by_avadhi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_hindustani_avadhi_drives = {
 	global_var:te_cm_joined_hindustani_avadhi ?= 1
 	NOT = { has_global_variable = te_cm_switched_avadhi }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_avadhi }
-		OR = {
-			this = global_var:te_cm_by_avadhi
-			has_variable = te_cm_brought_hindustani_avadhi
-		}
+		has_variable = te_cm_brought_hindustani_avadhi
 	}
 	trigger_else = {
 		te_cmg_hindustani_is_starter = yes
@@ -12625,17 +12489,15 @@ te_cmg_hindustani_avadhi_drives = {
 }
 
 # Country scope. This country converts bundeli in the complete hindustani merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bundeli, or te_cm_brought_hindustani_bundeli, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_hindustani_bundeli, set beside the global
+# te_cm_by_bundeli and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_hindustani_bundeli_drives = {
 	global_var:te_cm_joined_hindustani_bundeli ?= 1
 	NOT = { has_global_variable = te_cm_switched_bundeli }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bundeli }
-		OR = {
-			this = global_var:te_cm_by_bundeli
-			has_variable = te_cm_brought_hindustani_bundeli
-		}
+		has_variable = te_cm_brought_hindustani_bundeli
 	}
 	trigger_else = {
 		te_cmg_hindustani_is_starter = yes
@@ -12643,17 +12505,15 @@ te_cmg_hindustani_bundeli_drives = {
 }
 
 # Country scope. This country converts chhattisgarhi in the complete hindustani merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_chhattisgarhi, or te_cm_brought_hindustani_chhattisgarhi, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_hindustani_chhattisgarhi, set beside the global
+# te_cm_by_chhattisgarhi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_hindustani_chhattisgarhi_drives = {
 	global_var:te_cm_joined_hindustani_chhattisgarhi ?= 1
 	NOT = { has_global_variable = te_cm_switched_chhattisgarhi }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_chhattisgarhi }
-		OR = {
-			this = global_var:te_cm_by_chhattisgarhi
-			has_variable = te_cm_brought_hindustani_chhattisgarhi
-		}
+		has_variable = te_cm_brought_hindustani_chhattisgarhi
 	}
 	trigger_else = {
 		te_cmg_hindustani_is_starter = yes
@@ -12661,17 +12521,15 @@ te_cmg_hindustani_chhattisgarhi_drives = {
 }
 
 # Country scope. This country converts bageli in the complete hindustani merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bageli, or te_cm_brought_hindustani_bageli, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_hindustani_bageli, set beside the global
+# te_cm_by_bageli and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_hindustani_bageli_drives = {
 	global_var:te_cm_joined_hindustani_bageli ?= 1
 	NOT = { has_global_variable = te_cm_switched_bageli }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bageli }
-		OR = {
-			this = global_var:te_cm_by_bageli
-			has_variable = te_cm_brought_hindustani_bageli
-		}
+		has_variable = te_cm_brought_hindustani_bageli
 	}
 	trigger_else = {
 		te_cmg_hindustani_is_starter = yes
@@ -13077,7 +12935,7 @@ te_cmg_dravidian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_telegu }
 				}
 				AND = {
-					te_cmg_dravidian_outstanding = yes
+					global_var:te_cm_open_dravidian ?= 1
 					any_country = { te_cmg_dravidian_can_carry_on = yes }
 				}
 			}
@@ -13178,8 +13036,8 @@ te_cmg_dravidian_can_carry_on = {
 }
 
 # Any scope. A culture of the dravidian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_dravidian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_dravidian.
 te_cmg_dravidian_outstanding = {
 	OR = {
 		AND = {
@@ -13210,17 +13068,15 @@ te_cmg_dravidian_outstanding = {
 }
 
 # Country scope. This country converts tamil in the complete dravidian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_tamil, or te_cm_brought_dravidian_tamil, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_dravidian_tamil, set beside the global
+# te_cm_by_tamil and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_dravidian_tamil_drives = {
 	global_var:te_cm_joined_dravidian_tamil ?= 1
 	NOT = { has_global_variable = te_cm_switched_tamil }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_tamil }
-		OR = {
-			this = global_var:te_cm_by_tamil
-			has_variable = te_cm_brought_dravidian_tamil
-		}
+		has_variable = te_cm_brought_dravidian_tamil
 	}
 	trigger_else = {
 		te_cmg_dravidian_is_starter = yes
@@ -13228,17 +13084,15 @@ te_cmg_dravidian_tamil_drives = {
 }
 
 # Country scope. This country converts kannada in the complete dravidian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_kannada, or te_cm_brought_dravidian_kannada, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_dravidian_kannada, set beside the global
+# te_cm_by_kannada and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_dravidian_kannada_drives = {
 	global_var:te_cm_joined_dravidian_kannada ?= 1
 	NOT = { has_global_variable = te_cm_switched_kannada }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_kannada }
-		OR = {
-			this = global_var:te_cm_by_kannada
-			has_variable = te_cm_brought_dravidian_kannada
-		}
+		has_variable = te_cm_brought_dravidian_kannada
 	}
 	trigger_else = {
 		te_cmg_dravidian_is_starter = yes
@@ -13246,17 +13100,15 @@ te_cmg_dravidian_kannada_drives = {
 }
 
 # Country scope. This country converts malayalam in the complete dravidian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_malayalam, or te_cm_brought_dravidian_malayalam, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_dravidian_malayalam, set beside the global
+# te_cm_by_malayalam and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_dravidian_malayalam_drives = {
 	global_var:te_cm_joined_dravidian_malayalam ?= 1
 	NOT = { has_global_variable = te_cm_switched_malayalam }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_malayalam }
-		OR = {
-			this = global_var:te_cm_by_malayalam
-			has_variable = te_cm_brought_dravidian_malayalam
-		}
+		has_variable = te_cm_brought_dravidian_malayalam
 	}
 	trigger_else = {
 		te_cmg_dravidian_is_starter = yes
@@ -13264,17 +13116,15 @@ te_cmg_dravidian_malayalam_drives = {
 }
 
 # Country scope. This country converts telegu in the complete dravidian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_telegu, or te_cm_brought_dravidian_telegu, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_dravidian_telegu, set beside the global
+# te_cm_by_telegu and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_dravidian_telegu_drives = {
 	global_var:te_cm_joined_dravidian_telegu ?= 1
 	NOT = { has_global_variable = te_cm_switched_telegu }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_telegu }
-		OR = {
-			this = global_var:te_cm_by_telegu
-			has_variable = te_cm_brought_dravidian_telegu
-		}
+		has_variable = te_cm_brought_dravidian_telegu
 	}
 	trigger_else = {
 		te_cmg_dravidian_is_starter = yes
@@ -13709,7 +13559,7 @@ te_cmg_indonesian_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_balinese }
 				}
 				AND = {
-					te_cmg_indonesian_outstanding = yes
+					global_var:te_cm_open_indonesian ?= 1
 					any_country = { te_cmg_indonesian_can_carry_on = yes }
 				}
 			}
@@ -13816,9 +13666,11 @@ te_cmg_indonesian_can_carry_on = {
 }
 
 # Any scope. A culture of the indonesian merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_indonesian.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_indonesian.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_indonesian_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_indonesian }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_indonesian_javan ?= 1 }
@@ -13854,17 +13706,15 @@ te_cmg_indonesian_outstanding = {
 }
 
 # Country scope. This country converts javan in the complete indonesian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_javan, or te_cm_brought_indonesian_javan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_indonesian_javan, set beside the global
+# te_cm_by_javan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_indonesian_javan_drives = {
 	global_var:te_cm_joined_indonesian_javan ?= 1
 	NOT = { has_global_variable = te_cm_switched_javan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_javan }
-		OR = {
-			this = global_var:te_cm_by_javan
-			has_variable = te_cm_brought_indonesian_javan
-		}
+		has_variable = te_cm_brought_indonesian_javan
 	}
 	trigger_else = {
 		te_cmg_indonesian_is_starter = yes
@@ -13872,17 +13722,15 @@ te_cmg_indonesian_javan_drives = {
 }
 
 # Country scope. This country converts malay in the complete indonesian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_malay, or te_cm_brought_indonesian_malay, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_indonesian_malay, set beside the global
+# te_cm_by_malay and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_indonesian_malay_drives = {
 	global_var:te_cm_joined_indonesian_malay ?= 1
 	NOT = { has_global_variable = te_cm_switched_malay }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_malay }
-		OR = {
-			this = global_var:te_cm_by_malay
-			has_variable = te_cm_brought_indonesian_malay
-		}
+		has_variable = te_cm_brought_indonesian_malay
 	}
 	trigger_else = {
 		te_cmg_indonesian_is_starter = yes
@@ -13890,17 +13738,15 @@ te_cmg_indonesian_malay_drives = {
 }
 
 # Country scope. This country converts sumatran in the complete indonesian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_sumatran, or te_cm_brought_indonesian_sumatran, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_indonesian_sumatran, set beside the global
+# te_cm_by_sumatran and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_indonesian_sumatran_drives = {
 	global_var:te_cm_joined_indonesian_sumatran ?= 1
 	NOT = { has_global_variable = te_cm_switched_sumatran }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_sumatran }
-		OR = {
-			this = global_var:te_cm_by_sumatran
-			has_variable = te_cm_brought_indonesian_sumatran
-		}
+		has_variable = te_cm_brought_indonesian_sumatran
 	}
 	trigger_else = {
 		te_cmg_indonesian_is_starter = yes
@@ -13908,17 +13754,15 @@ te_cmg_indonesian_sumatran_drives = {
 }
 
 # Country scope. This country converts bornean in the complete indonesian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bornean, or te_cm_brought_indonesian_bornean, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_indonesian_bornean, set beside the global
+# te_cm_by_bornean and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_indonesian_bornean_drives = {
 	global_var:te_cm_joined_indonesian_bornean ?= 1
 	NOT = { has_global_variable = te_cm_switched_bornean }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bornean }
-		OR = {
-			this = global_var:te_cm_by_bornean
-			has_variable = te_cm_brought_indonesian_bornean
-		}
+		has_variable = te_cm_brought_indonesian_bornean
 	}
 	trigger_else = {
 		te_cmg_indonesian_is_starter = yes
@@ -13926,17 +13770,15 @@ te_cmg_indonesian_bornean_drives = {
 }
 
 # Country scope. This country converts balinese in the complete indonesian merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_balinese, or te_cm_brought_indonesian_balinese, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_indonesian_balinese, set beside the global
+# te_cm_by_balinese and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_indonesian_balinese_drives = {
 	global_var:te_cm_joined_indonesian_balinese ?= 1
 	NOT = { has_global_variable = te_cm_switched_balinese }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_balinese }
-		OR = {
-			this = global_var:te_cm_by_balinese
-			has_variable = te_cm_brought_indonesian_balinese
-		}
+		has_variable = te_cm_brought_indonesian_balinese
 	}
 	trigger_else = {
 		te_cmg_indonesian_is_starter = yes
@@ -14337,7 +14179,7 @@ te_cmg_filipino_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_ilocano }
 				}
 				AND = {
-					te_cmg_filipino_outstanding = yes
+					global_var:te_cm_open_filipino ?= 1
 					any_country = { te_cmg_filipino_can_carry_on = yes }
 				}
 			}
@@ -14434,9 +14276,11 @@ te_cmg_filipino_can_carry_on = {
 }
 
 # Any scope. A culture of the filipino merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_filipino.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_filipino.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_filipino_outstanding = {
+	NOT = { has_global_variable = te_cm_in_filipino }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_filipino_visayan ?= 1 }
@@ -14460,17 +14304,15 @@ te_cmg_filipino_outstanding = {
 }
 
 # Country scope. This country converts visayan in the complete filipino merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_visayan, or te_cm_brought_filipino_visayan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_filipino_visayan, set beside the global
+# te_cm_by_visayan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_filipino_visayan_drives = {
 	global_var:te_cm_joined_filipino_visayan ?= 1
 	NOT = { has_global_variable = te_cm_switched_visayan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_visayan }
-		OR = {
-			this = global_var:te_cm_by_visayan
-			has_variable = te_cm_brought_filipino_visayan
-		}
+		has_variable = te_cm_brought_filipino_visayan
 	}
 	trigger_else = {
 		te_cmg_filipino_is_starter = yes
@@ -14478,17 +14320,15 @@ te_cmg_filipino_visayan_drives = {
 }
 
 # Country scope. This country converts tagalog in the complete filipino merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_tagalog, or te_cm_brought_filipino_tagalog, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_filipino_tagalog, set beside the global
+# te_cm_by_tagalog and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_filipino_tagalog_drives = {
 	global_var:te_cm_joined_filipino_tagalog ?= 1
 	NOT = { has_global_variable = te_cm_switched_tagalog }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_tagalog }
-		OR = {
-			this = global_var:te_cm_by_tagalog
-			has_variable = te_cm_brought_filipino_tagalog
-		}
+		has_variable = te_cm_brought_filipino_tagalog
 	}
 	trigger_else = {
 		te_cmg_filipino_is_starter = yes
@@ -14496,17 +14336,15 @@ te_cmg_filipino_tagalog_drives = {
 }
 
 # Country scope. This country converts ilocano in the complete filipino merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_ilocano, or te_cm_brought_filipino_ilocano, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_filipino_ilocano, set beside the global
+# te_cm_by_ilocano and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_filipino_ilocano_drives = {
 	global_var:te_cm_joined_filipino_ilocano ?= 1
 	NOT = { has_global_variable = te_cm_switched_ilocano }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_ilocano }
-		OR = {
-			this = global_var:te_cm_by_ilocano
-			has_variable = te_cm_brought_filipino_ilocano
-		}
+		has_variable = te_cm_brought_filipino_ilocano
 	}
 	trigger_else = {
 		te_cmg_filipino_is_starter = yes
@@ -14842,7 +14680,7 @@ te_cmg_nguni_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_xhosa }
 				}
 				AND = {
-					te_cmg_nguni_outstanding = yes
+					global_var:te_cm_open_nguni ?= 1
 					any_country = { te_cmg_nguni_can_carry_on = yes }
 				}
 			}
@@ -14939,8 +14777,8 @@ te_cmg_nguni_can_carry_on = {
 }
 
 # Any scope. A culture of the nguni merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_nguni.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_nguni.
 te_cmg_nguni_outstanding = {
 	OR = {
 		AND = {
@@ -14965,17 +14803,15 @@ te_cmg_nguni_outstanding = {
 }
 
 # Country scope. This country converts nguni in the complete nguni merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_nguni, or te_cm_brought_nguni_nguni, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_nguni_nguni, set beside the global
+# te_cm_by_nguni and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_nguni_nguni_drives = {
 	global_var:te_cm_joined_nguni_nguni ?= 1
 	NOT = { has_global_variable = te_cm_switched_nguni }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_nguni }
-		OR = {
-			this = global_var:te_cm_by_nguni
-			has_variable = te_cm_brought_nguni_nguni
-		}
+		has_variable = te_cm_brought_nguni_nguni
 	}
 	trigger_else = {
 		te_cmg_nguni_is_starter = yes
@@ -14983,17 +14819,15 @@ te_cmg_nguni_nguni_drives = {
 }
 
 # Country scope. This country converts zulu in the complete nguni merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_zulu, or te_cm_brought_nguni_zulu, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_nguni_zulu, set beside the global
+# te_cm_by_zulu and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_nguni_zulu_drives = {
 	global_var:te_cm_joined_nguni_zulu ?= 1
 	NOT = { has_global_variable = te_cm_switched_zulu }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_zulu }
-		OR = {
-			this = global_var:te_cm_by_zulu
-			has_variable = te_cm_brought_nguni_zulu
-		}
+		has_variable = te_cm_brought_nguni_zulu
 	}
 	trigger_else = {
 		te_cmg_nguni_is_starter = yes
@@ -15001,17 +14835,15 @@ te_cmg_nguni_zulu_drives = {
 }
 
 # Country scope. This country converts xhosa in the complete nguni merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_xhosa, or te_cm_brought_nguni_xhosa, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_nguni_xhosa, set beside the global
+# te_cm_by_xhosa and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_nguni_xhosa_drives = {
 	global_var:te_cm_joined_nguni_xhosa ?= 1
 	NOT = { has_global_variable = te_cm_switched_xhosa }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_xhosa }
-		OR = {
-			this = global_var:te_cm_by_xhosa
-			has_variable = te_cm_brought_nguni_xhosa
-		}
+		has_variable = te_cm_brought_nguni_xhosa
 	}
 	trigger_else = {
 		te_cmg_nguni_is_starter = yes
@@ -15704,7 +15536,7 @@ te_cmg_latin_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_chilean }
 				}
 				AND = {
-					te_cmg_latin_outstanding = yes
+					global_var:te_cm_open_latin ?= 1
 					any_country = { te_cmg_latin_can_carry_on = yes }
 				}
 			}
@@ -15830,8 +15662,8 @@ te_cmg_latin_can_carry_on = {
 }
 
 # Any scope. A culture of the latin merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_latin.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_latin.
 te_cmg_latin_outstanding = {
 	OR = {
 		AND = {
@@ -15898,17 +15730,15 @@ te_cmg_latin_outstanding = {
 }
 
 # Country scope. This country converts french in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_french, or te_cm_brought_latin_french, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_french, set beside the global
+# te_cm_by_french and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_french_drives = {
 	global_var:te_cm_joined_latin_french ?= 1
 	NOT = { has_global_variable = te_cm_switched_french }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_french }
-		OR = {
-			this = global_var:te_cm_by_french
-			has_variable = te_cm_brought_latin_french
-		}
+		has_variable = te_cm_brought_latin_french
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -15916,17 +15746,15 @@ te_cmg_latin_french_drives = {
 }
 
 # Country scope. This country converts cm_italian in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_italian, or te_cm_brought_latin_cm_italian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_cm_italian, set beside the global
+# te_cm_by_cm_italian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_cm_italian_drives = {
 	global_var:te_cm_joined_latin_cm_italian ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_italian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_italian }
-		OR = {
-			this = global_var:te_cm_by_cm_italian
-			has_variable = te_cm_brought_latin_cm_italian
-		}
+		has_variable = te_cm_brought_latin_cm_italian
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -15934,17 +15762,15 @@ te_cmg_latin_cm_italian_drives = {
 }
 
 # Country scope. This country converts spanish in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_spanish, or te_cm_brought_latin_spanish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_spanish, set beside the global
+# te_cm_by_spanish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_spanish_drives = {
 	global_var:te_cm_joined_latin_spanish ?= 1
 	NOT = { has_global_variable = te_cm_switched_spanish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_spanish }
-		OR = {
-			this = global_var:te_cm_by_spanish
-			has_variable = te_cm_brought_latin_spanish
-		}
+		has_variable = te_cm_brought_latin_spanish
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -15952,17 +15778,15 @@ te_cmg_latin_spanish_drives = {
 }
 
 # Country scope. This country converts portuguese in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_portuguese, or te_cm_brought_latin_portuguese, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_portuguese, set beside the global
+# te_cm_by_portuguese and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_portuguese_drives = {
 	global_var:te_cm_joined_latin_portuguese ?= 1
 	NOT = { has_global_variable = te_cm_switched_portuguese }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_portuguese }
-		OR = {
-			this = global_var:te_cm_by_portuguese
-			has_variable = te_cm_brought_latin_portuguese
-		}
+		has_variable = te_cm_brought_latin_portuguese
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -15970,17 +15794,15 @@ te_cmg_latin_portuguese_drives = {
 }
 
 # Country scope. This country converts romanian in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_romanian, or te_cm_brought_latin_romanian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_romanian, set beside the global
+# te_cm_by_romanian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_romanian_drives = {
 	global_var:te_cm_joined_latin_romanian ?= 1
 	NOT = { has_global_variable = te_cm_switched_romanian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_romanian }
-		OR = {
-			this = global_var:te_cm_by_romanian
-			has_variable = te_cm_brought_latin_romanian
-		}
+		has_variable = te_cm_brought_latin_romanian
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -15988,17 +15810,15 @@ te_cmg_latin_romanian_drives = {
 }
 
 # Country scope. This country converts platinean in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_platinean, or te_cm_brought_latin_platinean, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_platinean, set beside the global
+# te_cm_by_platinean and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_platinean_drives = {
 	global_var:te_cm_joined_latin_platinean ?= 1
 	NOT = { has_global_variable = te_cm_switched_platinean }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_platinean }
-		OR = {
-			this = global_var:te_cm_by_platinean
-			has_variable = te_cm_brought_latin_platinean
-		}
+		has_variable = te_cm_brought_latin_platinean
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -16006,17 +15826,15 @@ te_cmg_latin_platinean_drives = {
 }
 
 # Country scope. This country converts cm_platine in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_platine, or te_cm_brought_latin_cm_platine, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_cm_platine, set beside the global
+# te_cm_by_cm_platine and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_cm_platine_drives = {
 	global_var:te_cm_joined_latin_cm_platine ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_platine }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_platine }
-		OR = {
-			this = global_var:te_cm_by_cm_platine
-			has_variable = te_cm_brought_latin_cm_platine
-		}
+		has_variable = te_cm_brought_latin_cm_platine
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -16024,17 +15842,15 @@ te_cmg_latin_cm_platine_drives = {
 }
 
 # Country scope. This country converts argentine in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_argentine, or te_cm_brought_latin_argentine, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_argentine, set beside the global
+# te_cm_by_argentine and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_argentine_drives = {
 	global_var:te_cm_joined_latin_argentine ?= 1
 	NOT = { has_global_variable = te_cm_switched_argentine }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_argentine }
-		OR = {
-			this = global_var:te_cm_by_argentine
-			has_variable = te_cm_brought_latin_argentine
-		}
+		has_variable = te_cm_brought_latin_argentine
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -16042,17 +15858,15 @@ te_cmg_latin_argentine_drives = {
 }
 
 # Country scope. This country converts uruguayan in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_uruguayan, or te_cm_brought_latin_uruguayan, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_uruguayan, set beside the global
+# te_cm_by_uruguayan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_uruguayan_drives = {
 	global_var:te_cm_joined_latin_uruguayan ?= 1
 	NOT = { has_global_variable = te_cm_switched_uruguayan }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_uruguayan }
-		OR = {
-			this = global_var:te_cm_by_uruguayan
-			has_variable = te_cm_brought_latin_uruguayan
-		}
+		has_variable = te_cm_brought_latin_uruguayan
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -16060,17 +15874,15 @@ te_cmg_latin_uruguayan_drives = {
 }
 
 # Country scope. This country converts chilean in the complete latin merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_chilean, or te_cm_brought_latin_chilean, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_latin_chilean, set beside the global
+# te_cm_by_chilean and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_latin_chilean_drives = {
 	global_var:te_cm_joined_latin_chilean ?= 1
 	NOT = { has_global_variable = te_cm_switched_chilean }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_chilean }
-		OR = {
-			this = global_var:te_cm_by_chilean
-			has_variable = te_cm_brought_latin_chilean
-		}
+		has_variable = te_cm_brought_latin_chilean
 	}
 	trigger_else = {
 		te_cmg_latin_is_starter = yes
@@ -16666,7 +16478,7 @@ te_cmg_pan_slavic_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_bulgarian }
 				}
 				AND = {
-					te_cmg_pan_slavic_outstanding = yes
+					global_var:te_cm_open_pan_slavic ?= 1
 					any_country = { te_cmg_pan_slavic_can_carry_on = yes }
 				}
 			}
@@ -16775,8 +16587,8 @@ te_cmg_pan_slavic_can_carry_on = {
 }
 
 # Any scope. A culture of the pan_slavic merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_pan_slavic.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_pan_slavic.
 te_cmg_pan_slavic_outstanding = {
 	OR = {
 		AND = {
@@ -16819,17 +16631,15 @@ te_cmg_pan_slavic_outstanding = {
 }
 
 # Country scope. This country converts cm_east_slavic in the complete pan_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_east_slavic, or te_cm_brought_pan_slavic_cm_east_slavic, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_slavic_cm_east_slavic, set beside the global
+# te_cm_by_cm_east_slavic and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_slavic_cm_east_slavic_drives = {
 	global_var:te_cm_joined_pan_slavic_cm_east_slavic ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_east_slavic }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_east_slavic }
-		OR = {
-			this = global_var:te_cm_by_cm_east_slavic
-			has_variable = te_cm_brought_pan_slavic_cm_east_slavic
-		}
+		has_variable = te_cm_brought_pan_slavic_cm_east_slavic
 	}
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
@@ -16837,17 +16647,15 @@ te_cmg_pan_slavic_cm_east_slavic_drives = {
 }
 
 # Country scope. This country converts cm_czechoslovak in the complete pan_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_czechoslovak, or te_cm_brought_pan_slavic_cm_czechoslovak, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_slavic_cm_czechoslovak, set beside the global
+# te_cm_by_cm_czechoslovak and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_slavic_cm_czechoslovak_drives = {
 	global_var:te_cm_joined_pan_slavic_cm_czechoslovak ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_czechoslovak }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_czechoslovak }
-		OR = {
-			this = global_var:te_cm_by_cm_czechoslovak
-			has_variable = te_cm_brought_pan_slavic_cm_czechoslovak
-		}
+		has_variable = te_cm_brought_pan_slavic_cm_czechoslovak
 	}
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
@@ -16855,17 +16663,15 @@ te_cmg_pan_slavic_cm_czechoslovak_drives = {
 }
 
 # Country scope. This country converts cm_yugoslav in the complete pan_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_yugoslav, or te_cm_brought_pan_slavic_cm_yugoslav, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_slavic_cm_yugoslav, set beside the global
+# te_cm_by_cm_yugoslav and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_slavic_cm_yugoslav_drives = {
 	global_var:te_cm_joined_pan_slavic_cm_yugoslav ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_yugoslav }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_yugoslav }
-		OR = {
-			this = global_var:te_cm_by_cm_yugoslav
-			has_variable = te_cm_brought_pan_slavic_cm_yugoslav
-		}
+		has_variable = te_cm_brought_pan_slavic_cm_yugoslav
 	}
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
@@ -16873,17 +16679,15 @@ te_cmg_pan_slavic_cm_yugoslav_drives = {
 }
 
 # Country scope. This country converts polish in the complete pan_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_polish, or te_cm_brought_pan_slavic_polish, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_slavic_polish, set beside the global
+# te_cm_by_polish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_slavic_polish_drives = {
 	global_var:te_cm_joined_pan_slavic_polish ?= 1
 	NOT = { has_global_variable = te_cm_switched_polish }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_polish }
-		OR = {
-			this = global_var:te_cm_by_polish
-			has_variable = te_cm_brought_pan_slavic_polish
-		}
+		has_variable = te_cm_brought_pan_slavic_polish
 	}
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
@@ -16891,17 +16695,15 @@ te_cmg_pan_slavic_polish_drives = {
 }
 
 # Country scope. This country converts slovene in the complete pan_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_slovene, or te_cm_brought_pan_slavic_slovene, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_slavic_slovene, set beside the global
+# te_cm_by_slovene and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_slavic_slovene_drives = {
 	global_var:te_cm_joined_pan_slavic_slovene ?= 1
 	NOT = { has_global_variable = te_cm_switched_slovene }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_slovene }
-		OR = {
-			this = global_var:te_cm_by_slovene
-			has_variable = te_cm_brought_pan_slavic_slovene
-		}
+		has_variable = te_cm_brought_pan_slavic_slovene
 	}
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
@@ -16909,17 +16711,15 @@ te_cmg_pan_slavic_slovene_drives = {
 }
 
 # Country scope. This country converts bulgarian in the complete pan_slavic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bulgarian, or te_cm_brought_pan_slavic_bulgarian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_slavic_bulgarian, set beside the global
+# te_cm_by_bulgarian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_slavic_bulgarian_drives = {
 	global_var:te_cm_joined_pan_slavic_bulgarian ?= 1
 	NOT = { has_global_variable = te_cm_switched_bulgarian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bulgarian }
-		OR = {
-			this = global_var:te_cm_by_bulgarian
-			has_variable = te_cm_brought_pan_slavic_bulgarian
-		}
+		has_variable = te_cm_brought_pan_slavic_bulgarian
 	}
 	trigger_else = {
 		te_cmg_pan_slavic_is_starter = yes
@@ -17570,7 +17370,7 @@ te_cmg_pan_turkic_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_uighur }
 				}
 				AND = {
-					te_cmg_pan_turkic_outstanding = yes
+					global_var:te_cm_open_pan_turkic ?= 1
 					any_country = { te_cmg_pan_turkic_can_carry_on = yes }
 				}
 			}
@@ -17693,8 +17493,8 @@ te_cmg_pan_turkic_can_carry_on = {
 }
 
 # Any scope. A culture of the pan_turkic merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_pan_turkic.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_pan_turkic.
 te_cmg_pan_turkic_outstanding = {
 	OR = {
 		AND = {
@@ -17755,17 +17555,15 @@ te_cmg_pan_turkic_outstanding = {
 }
 
 # Country scope. This country converts cm_oghuz_turkic in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_oghuz_turkic, or te_cm_brought_pan_turkic_cm_oghuz_turkic, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_cm_oghuz_turkic, set beside the global
+# te_cm_by_cm_oghuz_turkic and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_cm_oghuz_turkic_drives = {
 	global_var:te_cm_joined_pan_turkic_cm_oghuz_turkic ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_oghuz_turkic }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_oghuz_turkic }
-		OR = {
-			this = global_var:te_cm_by_cm_oghuz_turkic
-			has_variable = te_cm_brought_pan_turkic_cm_oghuz_turkic
-		}
+		has_variable = te_cm_brought_pan_turkic_cm_oghuz_turkic
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17773,17 +17571,15 @@ te_cmg_pan_turkic_cm_oghuz_turkic_drives = {
 }
 
 # Country scope. This country converts uzbek in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_uzbek, or te_cm_brought_pan_turkic_uzbek, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_uzbek, set beside the global
+# te_cm_by_uzbek and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_uzbek_drives = {
 	global_var:te_cm_joined_pan_turkic_uzbek ?= 1
 	NOT = { has_global_variable = te_cm_switched_uzbek }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_uzbek }
-		OR = {
-			this = global_var:te_cm_by_uzbek
-			has_variable = te_cm_brought_pan_turkic_uzbek
-		}
+		has_variable = te_cm_brought_pan_turkic_uzbek
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17791,17 +17587,15 @@ te_cmg_pan_turkic_uzbek_drives = {
 }
 
 # Country scope. This country converts kazak in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_kazak, or te_cm_brought_pan_turkic_kazak, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_kazak, set beside the global
+# te_cm_by_kazak and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_kazak_drives = {
 	global_var:te_cm_joined_pan_turkic_kazak ?= 1
 	NOT = { has_global_variable = te_cm_switched_kazak }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_kazak }
-		OR = {
-			this = global_var:te_cm_by_kazak
-			has_variable = te_cm_brought_pan_turkic_kazak
-		}
+		has_variable = te_cm_brought_pan_turkic_kazak
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17809,17 +17603,15 @@ te_cmg_pan_turkic_kazak_drives = {
 }
 
 # Country scope. This country converts tatar in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_tatar, or te_cm_brought_pan_turkic_tatar, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_tatar, set beside the global
+# te_cm_by_tatar and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_tatar_drives = {
 	global_var:te_cm_joined_pan_turkic_tatar ?= 1
 	NOT = { has_global_variable = te_cm_switched_tatar }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_tatar }
-		OR = {
-			this = global_var:te_cm_by_tatar
-			has_variable = te_cm_brought_pan_turkic_tatar
-		}
+		has_variable = te_cm_brought_pan_turkic_tatar
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17827,17 +17619,15 @@ te_cmg_pan_turkic_tatar_drives = {
 }
 
 # Country scope. This country converts kirgiz in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_kirgiz, or te_cm_brought_pan_turkic_kirgiz, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_kirgiz, set beside the global
+# te_cm_by_kirgiz and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_kirgiz_drives = {
 	global_var:te_cm_joined_pan_turkic_kirgiz ?= 1
 	NOT = { has_global_variable = te_cm_switched_kirgiz }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_kirgiz }
-		OR = {
-			this = global_var:te_cm_by_kirgiz
-			has_variable = te_cm_brought_pan_turkic_kirgiz
-		}
+		has_variable = te_cm_brought_pan_turkic_kirgiz
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17845,17 +17635,15 @@ te_cmg_pan_turkic_kirgiz_drives = {
 }
 
 # Country scope. This country converts bashkir in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_bashkir, or te_cm_brought_pan_turkic_bashkir, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_bashkir, set beside the global
+# te_cm_by_bashkir and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_bashkir_drives = {
 	global_var:te_cm_joined_pan_turkic_bashkir ?= 1
 	NOT = { has_global_variable = te_cm_switched_bashkir }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_bashkir }
-		OR = {
-			this = global_var:te_cm_by_bashkir
-			has_variable = te_cm_brought_pan_turkic_bashkir
-		}
+		has_variable = te_cm_brought_pan_turkic_bashkir
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17863,17 +17651,15 @@ te_cmg_pan_turkic_bashkir_drives = {
 }
 
 # Country scope. This country converts crimean_tatar in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_crimean_tatar, or te_cm_brought_pan_turkic_crimean_tatar, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_crimean_tatar, set beside the global
+# te_cm_by_crimean_tatar and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_crimean_tatar_drives = {
 	global_var:te_cm_joined_pan_turkic_crimean_tatar ?= 1
 	NOT = { has_global_variable = te_cm_switched_crimean_tatar }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_crimean_tatar }
-		OR = {
-			this = global_var:te_cm_by_crimean_tatar
-			has_variable = te_cm_brought_pan_turkic_crimean_tatar
-		}
+		has_variable = te_cm_brought_pan_turkic_crimean_tatar
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17881,17 +17667,15 @@ te_cmg_pan_turkic_crimean_tatar_drives = {
 }
 
 # Country scope. This country converts caucasian_turk in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_caucasian_turk, or te_cm_brought_pan_turkic_caucasian_turk, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_caucasian_turk, set beside the global
+# te_cm_by_caucasian_turk and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_caucasian_turk_drives = {
 	global_var:te_cm_joined_pan_turkic_caucasian_turk ?= 1
 	NOT = { has_global_variable = te_cm_switched_caucasian_turk }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_caucasian_turk }
-		OR = {
-			this = global_var:te_cm_by_caucasian_turk
-			has_variable = te_cm_brought_pan_turkic_caucasian_turk
-		}
+		has_variable = te_cm_brought_pan_turkic_caucasian_turk
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -17899,17 +17683,15 @@ te_cmg_pan_turkic_caucasian_turk_drives = {
 }
 
 # Country scope. This country converts uighur in the complete pan_turkic merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_uighur, or te_cm_brought_pan_turkic_uighur, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_turkic_uighur, set beside the global
+# te_cm_by_uighur and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_turkic_uighur_drives = {
 	global_var:te_cm_joined_pan_turkic_uighur ?= 1
 	NOT = { has_global_variable = te_cm_switched_uighur }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_uighur }
-		OR = {
-			this = global_var:te_cm_by_uighur
-			has_variable = te_cm_brought_pan_turkic_uighur
-		}
+		has_variable = te_cm_brought_pan_turkic_uighur
 	}
 	trigger_else = {
 		te_cmg_pan_turkic_is_starter = yes
@@ -18337,7 +18119,7 @@ te_cmg_pan_malay_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_filipino }
 				}
 				AND = {
-					te_cmg_pan_malay_outstanding = yes
+					global_var:te_cm_open_pan_malay ?= 1
 					any_country = { te_cmg_pan_malay_can_carry_on = yes }
 				}
 			}
@@ -18429,8 +18211,8 @@ te_cmg_pan_malay_can_carry_on = {
 }
 
 # Any scope. A culture of the pan_malay merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_pan_malay.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_pan_malay.
 te_cmg_pan_malay_outstanding = {
 	OR = {
 		AND = {
@@ -18449,17 +18231,15 @@ te_cmg_pan_malay_outstanding = {
 }
 
 # Country scope. This country converts cm_indonesian in the complete pan_malay merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_cm_indonesian, or te_cm_brought_pan_malay_cm_indonesian, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_malay_cm_indonesian, set beside the global
+# te_cm_by_cm_indonesian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_malay_cm_indonesian_drives = {
 	global_var:te_cm_joined_pan_malay_cm_indonesian ?= 1
 	NOT = { has_global_variable = te_cm_switched_cm_indonesian }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_cm_indonesian }
-		OR = {
-			this = global_var:te_cm_by_cm_indonesian
-			has_variable = te_cm_brought_pan_malay_cm_indonesian
-		}
+		has_variable = te_cm_brought_pan_malay_cm_indonesian
 	}
 	trigger_else = {
 		te_cmg_pan_malay_is_starter = yes
@@ -18467,17 +18247,15 @@ te_cmg_pan_malay_cm_indonesian_drives = {
 }
 
 # Country scope. This country converts filipino in the complete pan_malay merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_filipino, or te_cm_brought_pan_malay_filipino, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_pan_malay_filipino, set beside the global
+# te_cm_by_filipino and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_pan_malay_filipino_drives = {
 	global_var:te_cm_joined_pan_malay_filipino ?= 1
 	NOT = { has_global_variable = te_cm_switched_filipino }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_filipino }
-		OR = {
-			this = global_var:te_cm_by_filipino
-			has_variable = te_cm_brought_pan_malay_filipino
-		}
+		has_variable = te_cm_brought_pan_malay_filipino
 	}
 	trigger_else = {
 		te_cmg_pan_malay_is_starter = yes
@@ -19002,7 +18780,7 @@ te_cmg_east_african_census_wanted = {
 					NOT = { has_global_variable = te_cm_switched_kikuyu }
 				}
 				AND = {
-					te_cmg_east_african_outstanding = yes
+					global_var:te_cm_open_east_african ?= 1
 					any_country = { te_cmg_east_african_can_carry_on = yes }
 				}
 			}
@@ -19115,8 +18893,8 @@ te_cmg_east_african_can_carry_on = {
 }
 
 # Any scope. A culture of the east_african merge is still to be had: it has neither joined nor switched, is free of
-# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry
-# and its rows read the census's record of it, the global te_cm_open_east_african.
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_east_african.
 te_cmg_east_african_outstanding = {
 	OR = {
 		AND = {
@@ -19165,17 +18943,15 @@ te_cmg_east_african_outstanding = {
 }
 
 # Country scope. This country converts swahili in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_swahili, or te_cm_brought_east_african_swahili, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_swahili, set beside the global
+# te_cm_by_swahili and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_swahili_drives = {
 	global_var:te_cm_joined_east_african_swahili ?= 1
 	NOT = { has_global_variable = te_cm_switched_swahili }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_swahili }
-		OR = {
-			this = global_var:te_cm_by_swahili
-			has_variable = te_cm_brought_east_african_swahili
-		}
+		has_variable = te_cm_brought_east_african_swahili
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
@@ -19183,17 +18959,15 @@ te_cmg_east_african_swahili_drives = {
 }
 
 # Country scope. This country converts nyamwezi in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_nyamwezi, or te_cm_brought_east_african_nyamwezi, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_nyamwezi, set beside the global
+# te_cm_by_nyamwezi and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_nyamwezi_drives = {
 	global_var:te_cm_joined_east_african_nyamwezi ?= 1
 	NOT = { has_global_variable = te_cm_switched_nyamwezi }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_nyamwezi }
-		OR = {
-			this = global_var:te_cm_by_nyamwezi
-			has_variable = te_cm_brought_east_african_nyamwezi
-		}
+		has_variable = te_cm_brought_east_african_nyamwezi
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
@@ -19201,17 +18975,15 @@ te_cmg_east_african_nyamwezi_drives = {
 }
 
 # Country scope. This country converts sukuma in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_sukuma, or te_cm_brought_east_african_sukuma, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_sukuma, set beside the global
+# te_cm_by_sukuma and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_sukuma_drives = {
 	global_var:te_cm_joined_east_african_sukuma ?= 1
 	NOT = { has_global_variable = te_cm_switched_sukuma }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_sukuma }
-		OR = {
-			this = global_var:te_cm_by_sukuma
-			has_variable = te_cm_brought_east_african_sukuma
-		}
+		has_variable = te_cm_brought_east_african_sukuma
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
@@ -19219,17 +18991,15 @@ te_cmg_east_african_sukuma_drives = {
 }
 
 # Country scope. This country converts yao in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_yao, or te_cm_brought_east_african_yao, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_yao, set beside the global
+# te_cm_by_yao and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_yao_drives = {
 	global_var:te_cm_joined_east_african_yao ?= 1
 	NOT = { has_global_variable = te_cm_switched_yao }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_yao }
-		OR = {
-			this = global_var:te_cm_by_yao
-			has_variable = te_cm_brought_east_african_yao
-		}
+		has_variable = te_cm_brought_east_african_yao
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
@@ -19237,17 +19007,15 @@ te_cmg_east_african_yao_drives = {
 }
 
 # Country scope. This country converts makua in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_makua, or te_cm_brought_east_african_makua, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_makua, set beside the global
+# te_cm_by_makua and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_makua_drives = {
 	global_var:te_cm_joined_east_african_makua ?= 1
 	NOT = { has_global_variable = te_cm_switched_makua }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_makua }
-		OR = {
-			this = global_var:te_cm_by_makua
-			has_variable = te_cm_brought_east_african_makua
-		}
+		has_variable = te_cm_brought_east_african_makua
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
@@ -19255,17 +19023,15 @@ te_cmg_east_african_makua_drives = {
 }
 
 # Country scope. This country converts lacustrine_bantu in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_lacustrine_bantu, or te_cm_brought_east_african_lacustrine_bantu, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_lacustrine_bantu, set beside the global
+# te_cm_by_lacustrine_bantu and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_lacustrine_bantu_drives = {
 	global_var:te_cm_joined_east_african_lacustrine_bantu ?= 1
 	NOT = { has_global_variable = te_cm_switched_lacustrine_bantu }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_lacustrine_bantu }
-		OR = {
-			this = global_var:te_cm_by_lacustrine_bantu
-			has_variable = te_cm_brought_east_african_lacustrine_bantu
-		}
+		has_variable = te_cm_brought_east_african_lacustrine_bantu
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes
@@ -19273,17 +19039,15 @@ te_cmg_east_african_lacustrine_bantu_drives = {
 }
 
 # Country scope. This country converts kikuyu in the complete east_african merge: the culture joined and has not
-# switched, and the country brought it in after completion (te_cm_by_kikuyu, or te_cm_brought_east_african_kikuyu, which a
-# revolution's winner inherits), or, where nobody did, it is the starter.
+# switched, and the country brought it in after completion (te_cm_brought_east_african_kikuyu, set beside the global
+# te_cm_by_kikuyu and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
 te_cmg_east_african_kikuyu_drives = {
 	global_var:te_cm_joined_east_african_kikuyu ?= 1
 	NOT = { has_global_variable = te_cm_switched_kikuyu }
 	trigger_if = {
 		limit = { has_global_variable = te_cm_by_kikuyu }
-		OR = {
-			this = global_var:te_cm_by_kikuyu
-			has_variable = te_cm_brought_east_african_kikuyu
-		}
+		has_variable = te_cm_brought_east_african_kikuyu
 	}
 	trigger_else = {
 		te_cmg_east_african_is_starter = yes

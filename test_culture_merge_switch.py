@@ -1322,8 +1322,10 @@ class ChainTest(unittest.TestCase):
             sim.globals.update({"te_cm_state_french": 0})
         self.assertTrue(self.trig(before, "te_cmg_french_is_candidate", "FRA"))
         self.assertFalse(self.trig(after, "te_cmg_french_is_candidate", "FRA"))
-        # A complete merge keeps its census for late parts (Catalan is still in the world); not once the result switched.
+        # A complete merge keeps its census for late parts (Catalan is still in the world, which the census's head
+        # records as te_cm_open_french); not once the result switched.
         for sim, expect in ((french_world(), True), (self.switched_world(), False)):
+            sim.globals["te_cm_open_french"] = 1
             self.assertEqual(self.trig(sim, "te_cmg_french_census_wanted"), expect)
 
     def test_the_other_merges_stop_the_same_way(self):

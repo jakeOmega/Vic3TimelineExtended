@@ -15805,9 +15805,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The german merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_german }
 				global_var:te_cm_starter_german = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_german = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -15988,9 +15994,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The italian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_italian }
 				global_var:te_cm_starter_italian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_italian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -16152,9 +16164,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The scandinavian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_scandinavian }
 				global_var:te_cm_starter_scandinavian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_scandinavian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -16335,9 +16353,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The east_slavic merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_east_slavic }
 				global_var:te_cm_starter_east_slavic = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_east_slavic = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -16508,9 +16532,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The yugoslav merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_yugoslav }
 				global_var:te_cm_starter_yugoslav = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_yugoslav = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -16719,9 +16749,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The czechoslovak merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_czechoslovak }
 				global_var:te_cm_starter_czechoslovak = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_czechoslovak = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -16856,9 +16892,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The hungarian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_hungarian }
 				global_var:te_cm_starter_hungarian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:hungarian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -16937,9 +16979,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The dutch merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_dutch }
 				global_var:te_cm_starter_dutch = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:dutch = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -17018,9 +17066,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The finnish merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_finnish }
 				global_var:te_cm_starter_finnish = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:finnish = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -17117,9 +17171,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The french merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_french }
 				global_var:te_cm_starter_french = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:french = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -17254,9 +17314,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The british merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_british }
 				global_var:te_cm_starter_british = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:british = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -17353,9 +17419,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The american merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_american }
 				global_var:te_cm_starter_american = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_american = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -17553,9 +17625,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The anglophone merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_anglophone }
 				global_var:te_cm_starter_anglophone = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_anglophone = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -17866,9 +17944,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The brazilian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_brazilian }
 				global_var:te_cm_starter_brazilian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:brazilian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -18086,9 +18170,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The platine merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_platine }
 				global_var:te_cm_starter_platine = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_platine = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -18278,9 +18368,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The andean merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_andean }
 				global_var:te_cm_starter_andean = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_andean = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -18461,9 +18557,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The gran_colombian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_gran_colombian }
 				global_var:te_cm_starter_gran_colombian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_gran_colombian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -18616,9 +18718,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The chinese merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_chinese }
 				global_var:te_cm_starter_chinese = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:han = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -18753,9 +18861,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The japanese merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_japanese }
 				global_var:te_cm_starter_japanese = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:japanese = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -18897,9 +19011,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The arab merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_arab }
 				global_var:te_cm_starter_arab = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_arab = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -19210,9 +19330,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The persian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_persian }
 				global_var:te_cm_starter_persian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:persian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -19421,9 +19547,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The oghuz_turkic merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_oghuz_turkic }
 				global_var:te_cm_starter_oghuz_turkic = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_oghuz_turkic = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -19585,9 +19717,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The hindustani merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_hindustani }
 				global_var:te_cm_starter_hindustani = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:hindustani = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -19777,9 +19915,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The dravidian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_dravidian }
 				global_var:te_cm_starter_dravidian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_dravidian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -19978,9 +20122,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The indonesian merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_indonesian }
 				global_var:te_cm_starter_indonesian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_indonesian = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -20189,9 +20339,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The filipino merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_filipino }
 				global_var:te_cm_starter_filipino = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:filipino = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -20344,9 +20500,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The nguni merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_nguni }
 				global_var:te_cm_starter_nguni = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_nguni = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -20562,9 +20724,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The latin merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_latin }
 				global_var:te_cm_starter_latin = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_latin = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -20940,9 +21108,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The pan_slavic merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_pan_slavic }
 				global_var:te_cm_starter_pan_slavic = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_pan_slavic = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -21233,9 +21407,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The pan_turkic merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_pan_turkic }
 				global_var:te_cm_starter_pan_turkic = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_pan_turkic = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -21547,9 +21727,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The pan_malay merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_pan_malay }
 				global_var:te_cm_starter_pan_malay = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_pan_malay = { save_scope_as = te_cm_ev_result }
 			every_country = {
@@ -21710,9 +21896,15 @@ te_cmg_dominance_all = {
 			limit = { local_var:te_cm_tl_any = 1 }
 			# The east_african merge's tell: the other human countries hear what this pass switched or completed.
 			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
 			if = {
 				limit = { exists = global_var:te_cm_starter_east_african }
 				global_var:te_cm_starter_east_african = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
 			}
 			cu:cm_east_african = { save_scope_as = te_cm_ev_result }
 			every_country = {

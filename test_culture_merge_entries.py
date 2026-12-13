@@ -1729,9 +1729,25 @@ class CarryOnTest(unittest.TestCase):
         # entry the invalid outcome would end at once, every year.
         world = self.world()
         world.globals.update({"te_cm_joined_french_catalan": 1, "te_cm_by_catalan": "B", "te_cm_switched_french": "cu"})
+        world.vars.setdefault("B", set()).add("te_cm_brought_french_catalan")
         self.assertTrue(self.trig(world, "te_cmg_french_drives_any"))
         self.assertFalse(self.trig(world, "te_cmg_french_carries_on"))
         self.assertTrue(holds(invalid_trigger("french"), world))
+
+    def test_nothing_is_on_offer_once_a_higher_merge_has_joined_the_result(self):
+        # R38 I1: once Latin has joined french, join_ready takes no Catalans, so no country carries French on for them:
+        # no census, no entry, no row saying one joins at the next census.
+        world = self.world(open_=False)
+        world.globals["te_cm_in_french"] = 1
+        self.assertFalse(self.trig(world, "te_cmg_french_outstanding"))
+        census = definitions(GEN_EFFECTS)["te_cmg_census_all"].children
+        at = next(i for i, n in enumerate(census) if n.key == "if" and "te_cm_open_french" in text_of_node(n))
+        run_effects(census[at:at + 2], world, None)
+        self.assertNotIn("te_cm_open_french", world.globals)
+        self.assertFalse(self.trig(world, "te_cmg_french_carries_on"))
+        self.assertFalse(self.trig(world, "te_cmg_french_census_wanted"))
+        # A merge whose result no higher merge takes has no such test.
+        self.assertNotIn("te_cm_in_cm_german", block(text_of(GEN_TRIGGERS), "te_cmg_german_outstanding"))
 
     def test_the_country_that_finished_the_merge_carries_it_on_too_and_completes_once(self):
         world = self.world(this="A", starter_alive=True, done=("A",))
@@ -1760,6 +1776,8 @@ class CarryOnTest(unittest.TestCase):
         self.assertTrue(self.trig(world, "te_cmg_french_drives_any"))
         world.this = "C"
         self.assertFalse(self.trig(world, "te_cmg_french_catalan_drives"))
+        # The global is never compared: it may name a deleted country, and that read logs at every evaluation.
+        self.assertNotIn("this = global_var:te_cm_by_", block(text_of(GEN_TRIGGERS), "te_cmg_french_catalan_drives"))
         # A civil war's winner inherits the mark before the census points the global at it.
         world.vars.setdefault("C", set()).add("te_cm_brought_french_catalan")
         self.assertTrue(self.trig(world, "te_cmg_french_catalan_drives"))
@@ -1788,7 +1806,8 @@ class CarryOnTest(unittest.TestCase):
     def test_no_census_for_an_orphaned_merge_nobody_can_carry_on(self):
         self.assertTrue(self.trig(self.world(), "te_cmg_french_census_wanted"))
         self.assertFalse(self.trig(self.world(primary=()), "te_cmg_french_census_wanted"))
-        self.assertFalse(self.trig(self.world(pops={}), "te_cmg_french_census_wanted"))
+        # No culture left: the census's record says so (te_cm_open_french, removed at the head of the census).
+        self.assertFalse(self.trig(self.world(pops={}, open_=False), "te_cmg_french_census_wanted"))
         # A culture still converting under a country keeps it whatever the others can do.
         world = self.world(primary=())
         world.globals["te_cm_joined_french_catalan"] = 1
@@ -2053,7 +2072,10 @@ class StarterFlagTest(unittest.TestCase):
 
     def test_a_part_whose_country_is_gone_is_let_go(self):
         world = self.sponsored_french(alive={"B": False}, starter_alive=True)
+        world.globals["te_cm_home_r_catalan"] = 5
         self.release_merge(world, "french")
+        # A later join, here or in another merge, must not read this merge's old count of the result.
+        self.assertNotIn("te_cm_home_r_catalan", world.globals)
         self.assertNotIn("te_cm_joined_french_catalan", world.globals)
         self.assertNotIn("te_cm_in_catalan", world.globals)
         self.assertNotIn("te_cm_by_catalan", world.globals)

@@ -86,13 +86,25 @@ te_culture_merge.3 = {
 	placement = ROOT
 
 	title = te_culture_merge.3.t
+	# Without scope:te_cm_ev_starter (a complete merge whose starter is gone, owner 2026-12-12) the text names no starter.
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { exists = scope:te_cm_ev_primary }
+				trigger = {
+					exists = scope:te_cm_ev_primary
+					exists = scope:te_cm_ev_starter
+				}
 				desc = te_culture_merge.3.d_primary
 			}
-			desc = te_culture_merge.3.d
+			triggered_desc = {
+				trigger = { exists = scope:te_cm_ev_starter }
+				desc = te_culture_merge.3.d
+			}
+			triggered_desc = {
+				trigger = { exists = scope:te_cm_ev_primary }
+				desc = te_culture_merge.3.d_primary_unnamed
+			}
+			desc = te_culture_merge.3.d_unnamed
 		}
 	}
 	flavor = te_culture_merge.3.f
@@ -104,7 +116,6 @@ te_culture_merge.3 = {
 	duration = 3
 
 	trigger = {
-		exists = scope:te_cm_ev_starter
 		exists = scope:te_cm_ev_result
 		exists = scope:te_cm_ev_own_part
 	}

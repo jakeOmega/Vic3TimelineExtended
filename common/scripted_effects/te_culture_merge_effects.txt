@@ -506,6 +506,12 @@ te_cm_unjoin_part = {
 			limit = { has_variable = te_cm_brought_$MERGE$_$CULTURE$ }
 			remove_variable = te_cm_brought_$MERGE$_$CULTURE$
 		}
+		# The result's pops in the homeland, which only the joined walk writes: a later join, into this merge or
+		# another, would read this merge's old count at its first dominance, before the walk has run for it.
+		if = {
+			limit = { has_global_variable = te_cm_home_r_$CULTURE$ }
+			remove_global_variable = te_cm_home_r_$CULTURE$
+		}
 	}
 }
 

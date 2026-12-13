@@ -627,8 +627,9 @@ status line gives the share itself. At the switch:
 - every country with the culture as a primary culture gains the merged culture as
   one.
 
-If you run the merge, or brought the culture into a complete one, an event
-tells you each time a culture switches.
+The country converting a culture hears of it in an event when that culture
+switches: the one running the merge, or the one that brought the culture into a
+complete merge.
 
 When another country runs a merge, you hear of it if it reaches you: one of
 its cultures is a primary culture of yours, or you hold a homeland of one. An
