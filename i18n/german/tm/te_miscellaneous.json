@@ -37969,7 +37969,7 @@
  },
  "te_jmap_tt_crim_turf": {
   "en": "Turf war: turmoil hits #v +[THIS.GetState.MakeScope.ScriptValue('te_jmap_crim_turf_pct')|0]%#! harder",
-  "de": "Revierkampf: Unruhen wirken sich #v +[THIS.GetState.MakeScope.ScriptValue('te_jmap_crim_turf_pct')|0]%#! stärker aus"
+  "de": "Revierkrieg: Unruhen wirken sich #v +[THIS.GetState.MakeScope.ScriptValue('te_jmap_crim_turf_pct')|0]%#! stärker aus"
  },
  "te_jmap_tt_crim_unlocated": {
   "en": "Unlocated: no task force has found it",
@@ -41685,7 +41685,7 @@
  },
  "te_pa_ca_crim_heat_tt": {
   "en": "#b Heat#!\\nHow much violence the network is using. Each year it moves 34% of the way toward its target:\\nEnforcers: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarized Police: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nPunishing criminal justice: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nTurf war from low Standing: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nArmed: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nLying low: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nIts privileges and liabilities: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nHeat raises turmoil in the states it works.",
-  "de": "#b Gewaltniveau#!\\nWie viel Gewalt das Netzwerk einsetzt. Jedes Jahr bewegt es sich um 34% des Weges auf sein Ziel zu:\\nVollstrecker: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarisierte Polizei: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nStrafrecht mit harten Strafen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nRevierkampf bei niedrigem Ansehen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nBewaffnet: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nUntertauchen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nSeine Privilegien und Auflagen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nDas Gewaltniveau erhöht die Unruhen in den Staaten, in denen es tätig ist."
+  "de": "#b Gewaltniveau#!\\nWie viel Gewalt das Netzwerk einsetzt. Jedes Jahr bewegt es sich um 34% des Weges auf sein Ziel zu:\\nVollstrecker: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_cen')|=+1]#!\\nMilitarisierte Polizei: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_police')|=+1]#!\\nStrafrecht mit harten Strafen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_justice')|=+1]#!\\nRevierkrieg bei niedrigem Ansehen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_turf')|=+1]#!\\nBewaffnet: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_armed')|=+1]#!\\nUntertauchen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_low')|=+1]#!\\nSeine Privilegien und Auflagen: #v [ScriptContainer.GetVariableValue('te_pa_r_crim_ht_pv')|=+1]#!\\n\\nDas Gewaltniveau erhöht die Unruhen in den Staaten, in denen es tätig ist."
  },
  "te_pa_ca_crim_hold_head": {
   "en": "Holdings",
@@ -51129,7 +51129,7 @@
  },
  "te_pa_pv_line_trc_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nThe police leave the network alone. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! lower and the turf war in its states adds #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! of the turmoil it would. Its Rackets' ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! higher, so its states lose more tax. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! authority. Weight 2.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Favor.",
-  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nDie Polizei lässt das Netzwerk in Ruhe. Das Ziel ihres Gewaltniveaus liegt #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! niedriger, und der Revierkampf in ihren Staaten verursacht #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! der Unruhen, die er sonst verursachen würde. Die Obergrenze ihrer Erpressungsgeschäfte liegt #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! höher, sodass ihre Staaten mehr Steuern verlieren. Ihr Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! Autorität. Gewicht 2.\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Gunst."
+  "de": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nDie Polizei lässt das Netzwerk in Ruhe. Das Ziel ihres Gewaltniveaus liegt #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! niedriger, und der Revierkrieg in ihren Staaten verursacht #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! der Unruhen, die er sonst verursachen würde. Die Obergrenze ihrer Erpressungsgeschäfte liegt #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! höher, sodass ihre Staaten mehr Steuern verlieren. Ihr Unterhalt beträgt #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! Autorität. Gewicht 2.\\nEin Widerruf kostet jetzt #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Missstand und #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Gunst."
  },
  "te_pa_pv_line_ufm_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]#!\\nIt makes a bloc's region pay for national programs. The bloc's income is cut to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lb_ufm_income')|%0]#! of its usual, and the region's offices take on work the country's bureaucracy would do. Imposed against its will, it adds to its Burden. Weight 1, lifted free.",
@@ -54193,15 +54193,15 @@
  },
  "te_pa_pvg_trc_heat_tt": {
   "en": "Less violence: the network's turf war and the state's raids both cool.",
-  "de": "Weniger Gewalt: Der Revierkampf des Netzwerks und die Razzien des Staates kühlen beide ab."
+  "de": "Weniger Gewalt: Der Revierkrieg des Netzwerks und die Razzien des Staates kühlen beide ab."
  },
  "te_pa_pvg_trc_turf": {
   "en": "Turf war's turmoil",
-  "de": "Unruhen durch den Revierkampf"
+  "de": "Unruhen durch den Revierkrieg"
  },
  "te_pa_pvg_trc_turf_tt": {
   "en": "The turmoil its turf war adds in each state it works, as a share of what it would be.",
-  "de": "Die Unruhen, die ihr Revierkampf in jedem Staat verursacht, in dem sie tätig ist, als Anteil dessen, was sie sonst wären."
+  "de": "Die Unruhen, die ihr Revierkrieg in jedem Staat verursacht, in dem sie tätig ist, als Anteil dessen, was sie sonst wären."
  },
  "te_pa_pvg_ufm_income": {
   "en": "Its income",

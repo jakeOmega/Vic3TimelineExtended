@@ -38157,7 +38157,7 @@
  },
  "te_jmap_tt_rbs_fc": {
   "en": "A fiscal compact with the capital",
-  "ru": "Фискальное соглашение со столицей"
+  "ru": "Фискальный пакт со столицей"
  },
  "te_jmap_tt_rbs_head": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn the #v [THIS.GetState.GetCustom('te_rb_st_nm_desc')][THIS.GetState.GetCustom('te_rb_st_nm_unit')] [THIS.GetState.GetCustom('te_rb_st_nm_body')]#!, the regional bloc seated in #v [THIS.GetState.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!:",
@@ -41705,7 +41705,7 @@
  },
  "te_pa_ca_rb_fc": {
   "en": "Fiscal compact: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#! months left",
-  "ru": "Фискальное соглашение: осталось месяцев: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#!"
+  "ru": "Фискальный пакт: осталось месяцев: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fc_left')|0]#!"
  },
  "te_pa_ca_rb_fc_perm": {
   "en": "Fiscal settlement: permanent",
@@ -41713,11 +41713,11 @@
  },
  "te_pa_ca_rb_fc_perm_tt": {
   "en": "The bloc won a permanent fiscal compact when it was Entitled: its states keep part of the taxes they raise, and the compact never runs out. Imposing Federal Receivership takes it back.",
-  "ru": "Блок добился бессрочного фискального соглашения, когда находился в состоянии избалованности: его области оставляют себе часть налогов, которые собирают, и соглашение никогда не истекает. «Федеральное внешнее управление» отбирает его обратно."
+  "ru": "Блок добился бессрочного фискального пакта, когда находился в состоянии избалованности: его области оставляют себе часть налогов, которые собирают, и соглашение никогда не истекает. «Федеральное внешнее управление» отбирает его обратно."
  },
  "te_pa_ca_rb_fc_tt": {
   "en": "#b Fiscal Compact#!\\nThe capital and the bloc have settled the bloc's fiscal claims. While the compact holds, the bloc's aim adds nothing to its [concept_te_pa_rb_leverage]. The bloc also begins no Non-Compliance, and its states keep part of their taxes (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! tax capacity).",
-  "ru": "#b Фискальное соглашение#!\\nСтолица и блок урегулировали фискальные притязания блока. Пока соглашение действует, цель блока ничего не добавляет к его [Concept('concept_te_pa_rb_leverage','региональным рычагам')]. Блок также не начинает «Неисполнение», а его области оставляют себе часть налогов (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! налоговой ёмкости)."
+  "ru": "#b Фискальный пакт#!\\nСтолица и блок урегулировали фискальные притязания блока. Пока пакт действует, цель блока ничего не добавляет к его [Concept('concept_te_pa_rb_leverage','региональным рычагам')]. Блок также не начинает «Неисполнение», а его области оставляют себе часть налогов (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! налоговой ёмкости)."
  },
  "te_pa_ca_rb_fx_build": {
   "en": "Construction in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build')|=+%0]#!",
@@ -41785,7 +41785,7 @@
  },
  "te_pa_ca_rb_fx_tax_tt": {
   "en": "#b Tax Capacity in Its States#!\\nEach of the bloc's #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! member states collects this much more or less of its tax capacity:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nNon-Compliance: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nA fiscal compact: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nIts cooperation, while it gives bureaucracy back: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!",
-  "ru": "#b Налоговая ёмкость в его областях#!\\nКаждая из областей блока (всего #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#!) собирает на столько больше или меньше своей налоговой ёмкости:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nНеисполнение: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nФискальное соглашение: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nЕго сотрудничество, пока он возвращает бюрократию: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!"
+  "ru": "#b Налоговая ёмкость в его областях#!\\nКаждая из областей блока (всего #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#!) собирает на столько больше или меньше своей налоговой ёмкости:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nНеисполнение: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nФискальный пакт: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nЕго сотрудничество, пока он возвращает бюрократию: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_up": {
   "en": "Upkeep of its grants: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_up_auth')|0]#! authority, #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_up_bur')|1]#! bureaucracy",
@@ -41917,11 +41917,11 @@
  },
  "te_pa_ca_rb_mr_risk_tt": {
   "en": "#b When It Defies Us#!\\nAt its turn, a bloc with Regional Leverage of #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_lev')|0]#! or more begins Non-Compliance for #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_months')|0]#! months if it cooperates under #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#!, presses an aim, holds no fiscal compact and is under neither [concept_te_pa_pv_cgr] nor [concept_te_pa_pv_rcv]. Its states then collect #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! of their tax capacity less.\\nIts cooperation now: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!.",
-  "ru": "#b Когда он бросает нам вызов#!\\nВ свой ход блок с Региональными рычагами #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_lev')|0]#! или выше начинает Неисполнение на #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_months')|0]#! мес., если его сотрудничество ниже #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#!, он добивается своей цели, не имеет фискального соглашения и не находится ни под [Concept('concept_te_pa_pv_cgr','условными дотациями')], ни под [Concept('concept_te_pa_pv_rcv','федеральным внешним управлением')]. Тогда его области собирают на #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! меньше налоговой ёмкости.\\nЕго сотрудничество сейчас: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!."
+  "ru": "#b Когда он бросает нам вызов#!\\nВ свой ход блок с Региональными рычагами #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_lev')|0]#! или выше начинает Неисполнение на #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_months')|0]#! мес., если его сотрудничество ниже #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#!, он добивается своей цели, не имеет фискального пакта и не находится ни под [Concept('concept_te_pa_pv_cgr','условными дотациями')], ни под [Concept('concept_te_pa_pv_rcv','федеральным внешним управлением')]. Тогда его области собирают на #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! меньше налоговой ёмкости.\\nЕго сотрудничество сейчас: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_coop')|%0]#!."
  },
  "te_pa_ca_rb_mr_tt": {
   "en": "#b Non-Compliance#!\\nThe bloc's officials drag their feet on national law, and its states collect #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! of their tax capacity less. It runs out on its own, ends with a fiscal compact, or is ended by Federal Enforcement.",
-  "ru": "#b Неисполнение#!\\nЧиновники блока саботируют национальный закон, и его области собирают на #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! меньше налоговой ёмкости. Оно прекращается само, с заключением фискального соглашения или по решению Федерального принуждения."
+  "ru": "#b Неисполнение#!\\nЧиновники блока саботируют национальный закон, и его области собирают на #v [ScriptContainer.MakeScope.ScriptValue('te_rb_mr_tax')|%0]#! меньше налоговой ёмкости. Оно прекращается само, с заключением фискального пакта или по решению Федерального принуждения."
  },
  "te_pa_ca_rb_opp": {
   "en": "(out of government)",
@@ -41949,7 +41949,7 @@
  },
  "te_pa_ca_rb_pm_c_tt": {
   "en": "#b What It Pays In#!\\nThe bloc's states produce #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%1]#! of the country's GDP, which stands in for their share of its taxes. Fiscal Autonomy or a fiscal compact lowers it by 10%. A Revenue Clawback or Unfunded Mandates raises it by 5%.",
-  "ru": "#b Что он вносит#!\\nОбласти блока производят #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%1]#! ВВП страны, что заменяет их долю в её налогах. Фискальная автономия или фискальное соглашение снижает её на 10%. Изъятие доходов или Нефинансируемые поручения повышают её на 5%."
+  "ru": "#b Что он вносит#!\\nОбласти блока производят #v [ScriptContainer.GetVariableValue('te_pa_r_rb_pm_c')|%1]#! ВВП страны, что заменяет их долю в её налогах. Фискальная автономия или фискальный пакт снижает её на 10%. Изъятие доходов или Нефинансируемые поручения повышают её на 5%."
  },
  "te_pa_ca_rb_pm_head": {
   "en": "Public Money",
@@ -46541,7 +46541,7 @@
  },
  "te_pa_ledger_verb_803": {
   "en": "accepts a fiscal compact with the capital",
-  "ru": "принимает фискальное соглашение со столицей"
+  "ru": "принимает фискальный пакт со столицей"
  },
  "te_pa_ledger_verb_804": {
   "en": "submits to federal enforcement",
@@ -46553,7 +46553,7 @@
  },
  "te_pa_ledger_verb_806": {
   "en": "sees its fiscal compact lapse",
-  "ru": "видит, как истекает её фискальное соглашение"
+  "ru": "видит, как истекает её фискальный пакт"
  },
  "te_pa_ledger_verb_81": {
   "en": "founds a laboratory in [ScriptContainer.MakeScope.Var('te_pa_l_target').GetState.GetName]",
@@ -50821,7 +50821,7 @@
  },
  "te_pa_pv_line_trc_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nThe police leave the network alone. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! lower and the turf war in its states adds #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! of the turmoil it would. Its Rackets' ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! higher, so its states lose more tax. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! authority. Weight 2.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Favor.",
-  "ru": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nПолиция оставляет сеть в покое. Целевой Накал ниже на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#!, а борьба за территорию в её областях даёт #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! от обычных беспорядков. Потолок её Рэкетов выше на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#!, поэтому её области теряют больше налогов. Её содержание — #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! авторитета. Вес 2.\\nОтзыв сейчас стоит #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Недовольства и #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Расположения."
+  "ru": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nПолиция оставляет сеть в покое. Целевой Накал ниже на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#!, а территориальная война в её областях даёт #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! от обычных беспорядков. Потолок её Рэкетов выше на #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#!, поэтому её области теряют больше налогов. Её содержание — #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! авторитета. Вес 2.\\nОтзыв сейчас стоит #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Недовольства и #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Расположения."
  },
  "te_pa_pv_line_ufm_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]#!\\nIt makes a bloc's region pay for national programs. The bloc's income is cut to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lb_ufm_income')|%0]#! of its usual, and the region's offices take on work the country's bureaucracy would do. Imposed against its will, it adds to its Burden. Weight 1, lifted free.",
@@ -53885,15 +53885,15 @@
  },
  "te_pa_pvg_trc_heat_tt": {
   "en": "Less violence: the network's turf war and the state's raids both cool.",
-  "ru": "Меньше насилия: остывают и борьба сети за территорию, и рейды государства."
+  "ru": "Меньше насилия: остывают и территориальная война сети, и рейды государства."
  },
  "te_pa_pvg_trc_turf": {
   "en": "Turf war's turmoil",
-  "ru": "Беспорядки от борьбы за территорию"
+  "ru": "Беспорядки от территориальной войны"
  },
  "te_pa_pvg_trc_turf_tt": {
   "en": "The turmoil its turf war adds in each state it works, as a share of what it would be.",
-  "ru": "Беспорядки, которые борьба за территорию добавляет в каждой области, где действует сеть, в долях от того, какими они были бы."
+  "ru": "Беспорядки, которые территориальная война добавляет в каждой области, где действует сеть, в долях от того, какими они были бы."
  },
  "te_pa_pvg_ufm_income": {
   "en": "Its income",
@@ -55581,7 +55581,7 @@
  },
  "te_rb_compact_btn_tt": {
   "en": "#b Negotiate a Fiscal Compact#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]",
-  "ru": "#b Заключить фискальный договор#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
+  "ru": "#b Заключить фискальный пакт#!\\n[ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]\\n[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_pa_row', ScriptContainer.MakeScope ).End )]"
  },
  "te_rb_compact_does_tt": {
   "en": "For #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_months')|0]#! months the bloc's states keep part of their taxes, and its aim adds nothing to its [concept_te_pa_rb_leverage]. Its Grievance falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_griev')|0]#!, its Standing rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_stand')|0]#!, and any Non-Compliance ends.",
@@ -55853,7 +55853,7 @@
  },
  "te_rb_ent_concede_tt": {
   "en": "The bloc wins a fiscal compact that never runs out: its states keep part of the taxes they raise. Any Non-Compliance ends, and its Grievance and Standing settle as a compact's do.",
-  "ru": "Блок добивается фискального договора, который не истекает: его области оставляют себе часть собираемых налогов. Любое Неисполнение прекращается, а Недовольство и Репутация блока устанавливаются, как при договоре."
+  "ru": "Блок добивается фискального пакта, который не истекает: его области оставляют себе часть собираемых налогов. Любое Неисполнение прекращается, а Недовольство и Репутация блока устанавливаются, как при договоре."
  },
  "te_rb_ent_refuse_tt": {
   "en": "The bloc's Grievance rises by #v [GetPlayer.MakeScope.ScriptValue('te_rb_ent_refuse_griev')|0]#!, and our Favor with it falls by #v [GetPlayer.MakeScope.ScriptValue('te_rb_ent_refuse_favor')|0]#!.",
@@ -55869,7 +55869,7 @@
  },
  "te_rb_fc_held_tt": {
   "en": "No fiscal compact holds with the bloc",
-  "ru": "С блоком нет действующего фискального договора"
+  "ru": "С блоком нет действующего фискального пакта"
  },
  "te_rb_fc_lev_tt": {
   "en": "The bloc's Regional Leverage is at least #v [GetPlayer.MakeScope.ScriptValue('te_rb_fc_lev_min')|0]#!",

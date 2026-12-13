@@ -30737,7 +30737,7 @@
  },
  "te_crim_pv_trc_grant_does_tt": {
   "en": "We make the network a [concept_te_pa_pv_trc], which tells the police to leave it alone. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! lower and the turf war in its states adds #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! of the turmoil it would. Its Rackets' ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! higher, so its states lose more tax. It is covert: each year it comes to light at a chance the Right to Information law sets, #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_expose_now')|0]#!% a year now, and the scandal costs us legitimacy. Making it earns the network's Favor #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_trc')|0]#!, once in #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years for the same grant.",
-  "es": "Concedemos a la red una [concept_te_pa_pv_trc|l], por la que se ordena a la policía dejarla en paz. El objetivo de su Violencia baja #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! y la guerra de territorios en sus estados añade #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! de la agitación que añadiría. El techo de sus Extorsiones sube #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#!, así que sus estados pierden más impuestos. Es encubierta: cada año sale a la luz con una probabilidad que fija la ley de Derecho a la información, ahora de #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_expose_now')|0]#!% al año, y el escándalo nos cuesta legitimidad. Concederla le reporta a la red #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_trc')|0]#! de Favor, una vez cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! años por la misma concesión."
+  "es": "Concedemos a la red una [concept_te_pa_pv_trc|l], por la que se ordena a la policía dejarla en paz. El objetivo de su Violencia baja #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! y la guerra territorial en sus estados añade #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! de la agitación que añadiría. El techo de sus Extorsiones sube #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#!, así que sus estados pierden más impuestos. Es encubierta: cada año sale a la luz con una probabilidad que fija la ley de Derecho a la información, ahora de #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_expose_now')|0]#!% al año, y el escándalo nos cuesta legitimidad. Concederla le reporta a la red #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_trc')|0]#! de Favor, una vez cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! años por la misma concesión."
  },
  "te_crim_pv_trc_no_mcr_tt": {
   "en": "The network is not under a [concept_te_pa_pv_mcr]",
@@ -50881,7 +50881,7 @@
  },
  "te_pa_pv_line_trc_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nThe police leave the network alone. Its Heat's target is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! lower and the turf war in its states adds #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! of the turmoil it would. Its Rackets' ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! higher, so its states lose more tax. Its upkeep is #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! authority. Weight 2.\\nRevoking it now costs #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! Grievance and #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! Favor.",
-  "es": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nLa policía deja en paz a la red. La meta de su Violencia es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! menor y la guerra de territorios en sus estados suma #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! de la agitación que sumaría. El techo de sus Extorsiones es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! mayor, así que sus estados pierden más impuestos. Su mantenimiento es de #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! de autoridad. Peso 2.\\nRevocarlo ahora cuesta #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! de Agravio y #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! de Favor."
+  "es": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_trc')]#!\\nLa policía deja en paz a la red. La meta de su Violencia es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_heat')|0]#! menor y la guerra territorial en sus estados suma #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_turf')|%0]#! de la agitación que sumaría. El techo de sus Extorsiones es #v [GetPlayer.MakeScope.ScriptValue('te_crim_pv_trc_crk')|0]#! mayor, así que sus estados pierden más impuestos. Su mantenimiento es de #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_up_auth')|0]#! de autoridad. Peso 2.\\nRevocarlo ahora cuesta #v +[ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rg')|1]#! de Agravio y #v [ScriptContainer.GetVariableValue('te_pa_r_pv_trc_rf')|0]#! de Favor."
  },
  "te_pa_pv_line_ufm_tt": {
   "en": "#b [GetPlayer.GetCustom('te_pa_gen_pv_name_ufm')]#!\\nIt makes a bloc's region pay for national programs. The bloc's income is cut to #v [GetPlayer.MakeScope.ScriptValue('te_rb_lb_ufm_income')|%0]#! of its usual, and the region's offices take on work the country's bureaucracy would do. Imposed against its will, it adds to its Burden. Weight 1, lifted free.",
@@ -53945,15 +53945,15 @@
  },
  "te_pa_pvg_trc_heat_tt": {
   "en": "Less violence: the network's turf war and the state's raids both cool.",
-  "es": "Menos violencia: la guerra de territorios de la red y las redadas del Estado se enfrían."
+  "es": "Menos violencia: la guerra territorial de la red y las redadas del Estado se enfrían."
  },
  "te_pa_pvg_trc_turf": {
   "en": "Turf war's turmoil",
-  "es": "Agitación de la guerra de territorios"
+  "es": "Agitación de la guerra territorial"
  },
  "te_pa_pvg_trc_turf_tt": {
   "en": "The turmoil its turf war adds in each state it works, as a share of what it would be.",
-  "es": "La agitación que su guerra de territorios suma en cada estado donde actúa, como proporción de lo que sería."
+  "es": "La agitación que su guerra territorial suma en cada estado donde actúa, como proporción de lo que sería."
  },
  "te_pa_pvg_ufm_income": {
   "en": "Its income",
@@ -56429,7 +56429,7 @@
  },
  "te_rb_pv_fis_grant_does_tt": {
   "en": "We grant the bloc [concept_te_pa_pv_fis], which lets a bloc's states keep more of the taxes they raise. Tax capacity in its states is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_tax')|%0]#!, its [concept_te_pa_rb_admin]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_ceil')|0]#! higher, and while it presses for a larger fiscal share that aim adds no [concept_te_pa_rb_leverage]. Making it earns the bloc's Favor #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_fis')|0]#!, once in #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! years for the same grant.",
-  "es": "Concedemos al bloque [concept_te_pa_pv_fis|l]: los estados de un bloque se quedan con más de los impuestos que recaudan. La capacidad tributaria de sus estados es #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_tax')|%0]#!, el techo de su [concept_te_pa_rb_admin|l] es #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_ceil')|0]#! mayor, y mientras presiona por una mayor parte fiscal, ese objetivo no suma [concept_te_pa_rb_leverage|l]. Hacerlo nos granjea #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_fis')|0]#! de Favor con el bloque, una vez cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! años por la misma concesión."
+  "es": "Concedemos al bloque [concept_te_pa_pv_fis|l]: los estados de un bloque se quedan con más de los impuestos que recaudan. La capacidad tributaria de sus estados es #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_tax')|%0]#!, el techo de su [concept_te_pa_rb_admin|l] es #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_fis_ceil')|0]#! mayor, y mientras presiona por un mayor reparto fiscal, ese objetivo no suma [concept_te_pa_rb_leverage|l]. Hacerlo nos granjea #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_gfv_fis')|0]#! de Favor con el bloque, una vez cada #v [GetPlayer.MakeScope.ScriptValue('te_pa_favor_again_years')|0]#! años por la misma concesión."
  },
  "te_rb_pv_fis_revoke_btn": {
   "en": "Revoke [GetPlayer.GetCustom('te_pa_gen_pv_name_fis')]",
