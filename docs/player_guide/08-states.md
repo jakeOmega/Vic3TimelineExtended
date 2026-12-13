@@ -363,8 +363,12 @@ decides which pops can assimilate, here as everywhere: under Ghettoization only
 those at Provisional or Full Acceptance; under Violent Hostility, Open Prejudice
 and above; under Discrimination and Indifference, Latent Hostility and above;
 under Cultural Assimilation, Protection and Affirmative Action, everyone. Since
-the mod does the moving, a pop's panel doesn't show it as assimilating. AI
-countries follow the same rules.
+the mod does the moving, a pop's panel never shows it assimilating into your
+culture. It may show the pop assimilating into another culture of its own
+heritage group that lives in the state, which the mod still allows. Under
+Unrestricted the mod then moves as many people of that culture to your majority
+culture each year, so the result is the base game's. AI countries follow the
+same rules.
 
 Under Hybrid Cultures, a pop that doesn't speak your majority's language takes
 it up first. Where a culture of the pop's own heritage group already speaks it

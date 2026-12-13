@@ -236,8 +236,8 @@ class GoalConceptTest(unittest.TestCase):
         self.assertIn("text = \"[ScriptContainer.GetCustom('te_pa_row_goal_short')]\"", row)
         self.assertIn("ScriptContainer.GetCustom('te_pa_goal_link')", self.loc["te_pa_aw_goal"])
         self.assertIn("'te_pa_aw_goal'", _type_body(self.gui, "te_pa_page_header"))
-        self.assertEqual(self.loc["te_pa_ov_goal_word"], "[Country.GetCustom('te_pa_ov_goal_short')]")
-        self.assertIn("'te_pa_ov_goal_word'", _type_body(self.gui, "te_pa_overview_panel"))
+        self.assertEqual(self.loc["te_pa_ov_goal_line"], "Goal: [Country.GetCustom('te_pa_ov_goal_short')]")
+        self.assertIn("'te_pa_ov_goal_line'", _type_body(self.gui, "te_pa_overview_panel"))
         goals = _type_body(self.gui, "te_pa_page_goals")
         for g in GOALS:
             self.assertIn(f'text = "te_pa_goal_link_short_{g}"', goals)

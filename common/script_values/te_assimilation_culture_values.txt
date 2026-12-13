@@ -131,7 +131,8 @@ te_hc_one_person = {
 }
 
 # Pop scope. The fraction for the language step, and for joining the host under
-# Unrestricted: the rate, and no less than one person where the rate is above 0.
+# Unrestricted (and the engine's share of a pop it moves, te_hc_pop_flow): the
+# rate, and no less than one person where the rate is above 0.
 # 0 stays 0. change_pop_culture takes a named value here, as the Culture Merges
 # pass theirs.
 te_hc_pop_step = {
@@ -154,6 +155,45 @@ te_hc_pop_cross_step = {
 			te_hc_pop_rate > 0
 			owner = { te_hc_cross_share > 0 }
 		}
+		min = te_hc_one_person
+	}
+	max = 1
+}
+
+# ---- The engine's step within the group (Unrestricted only; #2591) ----
+
+# State scope; reads scope:te_hc_rcand. The culture's acceptance in this state,
+# 0 to 100: the figure the engine ranks cultures by when it picks where a pop
+# assimilates. The value form of the trigger state_cultural_acceptance, as
+# vanilla reads cultural_acceptance_delta; that it reads in a game is the
+# self-check hc_redirect's to show.
+te_hc_rcand_acceptance = {
+	value = "state_cultural_acceptance(scope:te_hc_rcand)"
+}
+
+# Pop scope. The people the engine moves out of this pop in a year: the
+# fraction the pass would convert itself (te_hc_pop_step: the engine's rate,
+# with the one-person floor) times the pop's people.
+te_hc_pop_flow = {
+	value = te_hc_pop_step
+	multiply = total_size
+}
+
+# Pop scope, a pop of a receiver; reads the locals te_hc_flow (the people the
+# engine moved into the group's receivers in this state this year) and
+# te_hc_pool (the receivers' people there, slaves left out, above 0). The
+# fraction of the pop that joins the host, so that the receivers' pops together
+# give up the flow: the flow over the pool, and no less than one person. No cap
+# below the whole: at the yearly pass the pool already holds the year's inflow,
+# so the share is at most about 1 where the flow is right, and a cap would leave
+# part of each year's inflow in a small receiver for good (review, 2026-12-12).
+# It exceeds the inflow only where the flow overestimates, as in the year a
+# source starts assimilating.
+te_hc_redirect_step = {
+	value = local_var:te_hc_flow
+	divide = local_var:te_hc_pool
+	if = {
+		limit = { local_var:te_hc_flow > 0 }
 		min = te_hc_one_person
 	}
 	max = 1
