@@ -6788,3 +6788,12 @@ it (`div_cult_multilingual` 0.5). The faith term and the economic profile are un
       Recognized, ...) keeps its name on one line over them.
 1304. **Aims.** An organization pressing a law reads "Demand: <Law>" in its row, the law legible (shrunk, not cut, for
       most laws); "Demand" opens the aim's concept.
+
+### The polish brief, PR 4: What Our Actors Want (items 1305 to 1307; 2026-12-12)
+
+1305. **Heading.** The column-1 section reads "What Our Actors Want", its count the firms that want something plus
+      the organizations and blocs pressing an aim; it shows while any of them does, even with no firm wanting anything.
+1306. **Organizations and blocs.** Under the firms, each organization pressing an aim other than Defend Its Own, then
+      each bloc pressing an aim, appears by its own name with an arrow to its page and its "Aim:" line, its hover saying
+      where it is answered.
+1307. **National Info.** The section stays on our own tab only.

@@ -2774,6 +2774,33 @@ types te_pa_tab_types
 		}
 	}
 
+	### An organization's or a bloc's name line in What Our Actors Want, as
+	### te_pa_fw_firm_line is a firm's: its name (380, two lines at most) and
+	### at its right its arrow to its page ("aw_open"). No Ask: the asks are
+	### answered from the actor's page (its Requests, or the capital's
+	### actions), which the arrow opens.
+	type te_pa_aw_name_line = widget {
+		size = { 480 26 }
+
+		textbox = {
+			parentanchor = left|vcenter
+			autoresize = yes
+			multiline = yes
+			elide = right
+			maximumsize = { 380 26 }
+			align = left|nobaseline
+			using = te_pa_fontsize_row
+			default_format = "#title"
+			block "aw_name" {}
+		}
+		widget = {
+			parentanchor = right|vcenter
+			size = { 24 24 }
+
+			block "aw_open" {}
+		}
+	}
+
 	type te_pa_wants_panel = flowcontainer {
 		using = te_own_country_only
 		direction = vertical
@@ -2784,7 +2811,7 @@ types te_pa_tab_types
 		### The header and the list show only while a firm wants something (the
 		### owner's brief of 2026-12-12: a section at 0 fragments the column).
 		section_header_button = {
-			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' )]"
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_aw_n'), '(CFixedPoint)0' )]"
 			tooltip = "te_pa_fw_header_tt"
 
 			blockoverride "layout" {
@@ -2811,7 +2838,7 @@ types te_pa_tab_types
 		}
 
 		te_pa_panel = {
-			visible = "[And( GetVariableSystem.Exists('te_pa_fw_open'), GreaterThan_CFixedPoint( Country.MakeScope.Var('te_pa_fw_firms').GetValue, '(CFixedPoint)0' ) )]"
+			visible = "[And( GetVariableSystem.Exists('te_pa_fw_open'), GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_pa_ov_aw_n'), '(CFixedPoint)0' ) )]"
 
 			flowcontainer = {
 				direction = vertical
@@ -2831,6 +2858,75 @@ types te_pa_tab_types
 
 						te_pa_fw_firm_line = {}
 						te_pa_fw_lines = {}
+					}
+				}
+			}
+			### The organizations' asks (the owner's polish brief of 2026-12-12:
+			### "surface active demands/asks across Firms, Organizations, and
+			### Regional Blocs together"): an organization pressing an aim other
+			### than defending its own (te_pa_ov_row_aw_org), its name and
+			### arrow, then its aim, the page's line.
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 8
+				margin_bottom = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ma_rows')]"
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ov_row_aw_org'), '(CFixedPoint)0' )]"
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+
+						te_pa_aw_name_line = {
+							blockoverride "aw_name" {
+								text = "te_pa_org_row_name"
+							}
+							blockoverride "aw_open" {
+								te_pa_ma_open_button = {
+									datacontext = "[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement]"
+								}
+							}
+						}
+						te_pa_line = {
+							tooltip = "te_pa_aw_org_tt"
+							text = "te_pa_org_page_goal"
+						}
+					}
+				}
+			}
+			### The Regional Blocs' asks: a bloc pressing an aim (te_pa_r_rb_aim
+			### above 0), its name and arrow, then its aim, the page's line.
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 8
+				margin_bottom = 4
+				datamodel = "[Country.MakeScope.GetList('te_pa_ca_rows')]"
+
+				item = {
+					flowcontainer = {
+						datacontext = "[Scope.GetScriptContainer]"
+						visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_ov_row_aw_bloc'), '(CFixedPoint)0' )]"
+						direction = vertical
+						ignoreinvisible = yes
+						spacing = 2
+
+						te_pa_aw_name_line = {
+							blockoverride "aw_name" {
+								text = "[ScriptContainer.GetCustom('te_pa_ca_name')]"
+							}
+							blockoverride "aw_open" {
+								te_pa_ca_open_button = {}
+							}
+						}
+						te_pa_line = {
+							tooltip = "te_pa_aw_bloc_tt"
+							text = "te_pa_ca_rb_aim"
+						}
 					}
 				}
 			}
