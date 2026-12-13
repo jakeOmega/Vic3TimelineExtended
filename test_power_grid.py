@@ -175,7 +175,7 @@ class InterconnectorBuildingTest(unittest.TestCase):
     def test_the_construction_ai_leaves_it_to_script(self):
         # Without it, a government building gets the engine's default of 1000.
         self.assertRegex(self.building, r"\bai_value = 0\b")
-        ai = _code(_top_level(_read(EFFECTS), "te_grid_ai_interconnectors_effect"))
+        ai = _code(_top_level(_read(EFFECTS), "te_grid_world_update_effect"))
         self.assertIn("start_building_construction = building_grid_hvdc_interconnector", ai)
         # The pass waits for the building's own technology, no later one.
         tech = _sub(self.building, "unlocking_technologies").split()[0]
@@ -299,9 +299,9 @@ class FlowModifierTest(unittest.TestCase):
         self.assertIn("subtract = local_var:te_grid_other_input", apply)
         self.assertIn("subtract = local_var:te_grid_other_output", apply)
         # The netting reads last month's total before overwriting what was applied.
-        self.assertLess(apply.index("te_grid_read_other_electricity_effect = yes"),
+        self.assertLess(apply.index("set_local_variable = { name = te_grid_other_input value = 0 }"),
                         apply.index("name = te_grid_upload_electricity_mult value"))
-        read = _top_level(effects, "te_grid_read_other_electricity_effect")
+        read = _top_level(effects, "te_grid_apply_station_modifiers_effect")
         self.assertIn("prev.modifier:goods_input_electricity_mult", read)
         self.assertIn("prev.modifier:goods_output_electricity_mult", read)
         self.assertIn("subtract = var:te_grid_upload_electricity_mult", read)
@@ -967,7 +967,7 @@ class AITest(unittest.TestCase):
         # Its own is fresh: the run refreshes it just before the pass.
         run = _code(_top_level(_read(EFFECTS), "te_grid_world_update_effect"))
         self.assertLess(run.index("te_grid_refresh_partners_effect = yes"),
-                        run.index("te_grid_ai_interconnectors_effect = yes"))
+                        run.index("has_technology_researched = transistors"))
 
 
 class CrossMarketTest(unittest.TestCase):
@@ -1099,7 +1099,7 @@ class CableRangeTest(unittest.TestCase):
 
     def test_expansion_walks_the_sea_to_the_longest_cable_of_the_run(self):
         effects = _code(_read(EFFECTS))
-        expand = _top_level(effects, "te_grid_expand_from_effect")
+        expand = _top_level(effects, "te_grid_build_region_effect")
         self.assertIn("te_grid_cable_links_effect = yes", expand)
         self.assertNotIn("every_sea_node_adjacent_state", expand)
         links = _top_level(effects, "te_grid_cable_links_effect")
@@ -1137,7 +1137,7 @@ class CableRangeTest(unittest.TestCase):
         self.assertNotIn("adjacent_state", _top_level(triggers, "te_grid_ai_partner_end"))
 
     def test_the_ai_reckons_its_reach_with_the_method(self):
-        ai = _code(_top_level(_read(EFFECTS), "te_grid_ai_interconnectors_effect"))
+        ai = _code(_top_level(_read(EFFECTS), "te_grid_world_update_effect"))
         self.assertIn("name = te_grid_sea_radius value = te_grid_ai_cable_reach_value", ai)
         reach = _code(_top_level(_read(VALUES), "te_grid_ai_cable_reach_value"))
         self.assertIn("te_grid_lays_cable = no", reach)
@@ -1155,7 +1155,7 @@ class CableRangeTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_grid_ai_hvdc_checked value = yes days = 180 }", ai)
 
     def test_the_ai_builds_one_a_month_and_switches_no_method(self):
-        ai = _code(_top_level(_read(EFFECTS), "te_grid_ai_interconnectors_effect"))
+        ai = _code(_top_level(_read(EFFECTS), "te_grid_world_update_effect"))
         self.assertNotIn("activate_production_method", ai)
         self.assertEqual(ai.count("start_building_construction"), 1)
         self.assertIn("te_grid_state_has_interconnector = no", ai)
@@ -1175,7 +1175,7 @@ class CableRangeTest(unittest.TestCase):
         self.assertIn("clear_variable_list = te_grid_cable_links", run)
         self.assertLess(run.index("clear_variable_list = te_grid_cable_links"), run.index("while"))
         self.assertIn("clear_variable_list = te_grid_cable_links", _top_level(effects, "te_grid_clear_state_effect"))
-        add = _top_level(effects, "te_grid_add_cable_link_effect")
+        add = _top_level(effects, "te_grid_cable_links_effect")
         self.assertEqual(add.count("is_target_in_variable_list = { name = te_grid_cable_links"), 2)
         # A cable within one group is not what joins it.
         links = _top_level(effects, "te_grid_cable_links_effect")
@@ -1183,8 +1183,8 @@ class CableRangeTest(unittest.TestCase):
 
     def test_self_check_reads_the_methods_range(self):
         effects = _code(_read(EFFECTS))
-        self.assertIn("te_grid_cable_range_selfcheck_effect = yes", _top_level(effects, "te_grid_world_update_effect"))
-        check = _top_level(_read(EFFECTS), "te_grid_cable_range_selfcheck_effect")
+        self.assertIn("NOT = { has_global_variable = te_grid_cable_range_checked }", _top_level(effects, "te_grid_world_update_effect"))
+        check = _top_level(_read(EFFECTS), "te_grid_world_update_effect")
         self.assertIn("te_grid_lays_cable = yes", check)
         # Net of technology, so Smart Grids can't pass for the method's line.
         self.assertIn("te_grid_chk_method_range_value >= te_grid_hvdc_method_range", check)
@@ -1216,13 +1216,13 @@ class CableRangeTest(unittest.TestCase):
         self.assertIn("clear_variable_list = te_grid_cable_reach", run)
         self.assertLess(run.index("clear_variable_list = te_grid_cable_reach"), run.index("while"))
         links = _top_level(effects, "te_grid_cable_links_effect")
-        self.assertIn("te_grid_add_cable_reach_effect = yes", links)
+        self.assertIn("save_scope_as = te_grid_reach_owner", links)
         # Any other country's cable in range, partner or not: that is what lets the two sign.
         reach_pass = links[links.rindex("every_in_global_list"):]
         self.assertIn("NOT = { owner = scope:te_grid_link_from.owner }", reach_pass)
         self.assertIn("te_grid_cable_in_range = yes", reach_pass)
         self.assertNotIn("te_grid_sea_link", reach_pass)
-        add = _top_level(effects, "te_grid_add_cable_reach_effect")
+        add = _top_level(effects, "te_grid_cable_links_effect")
         self.assertEqual(add.count("is_target_in_variable_list = { name = te_grid_cable_reach"), 2)
         article = _code(_top_level(_read(ARTICLE), "grid_interconnection_agreement"))
         self.assertIn("is_target_in_variable_list = { name = te_grid_cable_reach target = scope:other_country }",
