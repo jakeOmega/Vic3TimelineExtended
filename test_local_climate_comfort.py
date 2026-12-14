@@ -763,6 +763,15 @@ SHOWN = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty
 HAS_RECORD = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0')"
 
 
+def tooltip_none_gate(key):
+    """The condition under which the tile's hover (TE_STATE_CLIMATE_TT) lists a reading as None: the None rows moved
+    there from the tile in the state panel redesign (2026-12-14), so the tile shows only readings that apply."""
+    for part in loc_value("TE_STATE_CLIMATE_TT").split("[SelectLocalization(")[1:]:
+        if f", '{key}', 'te_pa_empty')]" in part:
+            return part.split(f", '{key}'")[0]
+    return None
+
+
 def tile_rows():
     """The visible-condition part and the whole text of each row (te_state_tile_row) in the Local Climate tile."""
     text = WIDGETS.read_text(encoding="utf-8-sig")
@@ -797,23 +806,23 @@ class Tile(unittest.TestCase):
         self.assertEqual(loc_value("TE_STATE_CLIMATE_ROW_COMFORT"), "Comfort")
 
     def test_comfort_row_waits_for_first_application(self):
-        """Four Comfort rows, one shown at a time: the red cost, the green bonus, None when the climate does
-        neither, and Pending until the state's first monthly application."""
+        """Three Comfort rows, one shown at a time: the red cost, the green bonus, and Pending until the state's
+        first monthly application. When the climate does neither, the hover says None and the row stays hidden."""
         self.assertEqual(values_body("te_climate_penalty_shown"),
                          "value = 0 if = { limit = { has_variable = te_climate_penalty_applied } value = 1 }")
         comfort = [(gate, row) for gate, row in tile_rows() if "TE_STATE_CLIMATE_ROW_COMFORT" in row]
-        self.assertEqual(len(comfort), 4)
+        self.assertEqual(len(comfort), 3)
         # 0.5, the modifiers' own threshold: under it nothing applies, and a whole percent would print -0%.
         cost = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')"
         bonus = "GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')"
         gates = {key: [g for g, r in comfort if f'"{key}"' in r] for key in
                  ("te_state_climate_comfort_value", "te_state_climate_comfort_bonus_value",
-                  "te_state_climate_comfort_none", "te_state_climate_pending")}
+                  "te_state_climate_pending")}
         self.assertEqual({k: len(v) for k, v in gates.items()}, dict.fromkeys(gates, 1))
         self.assertIn(f"And(And({HAS_RECORD}, {SHOWN}), {cost})", gates["te_state_climate_comfort_value"][0])
         self.assertIn(f"And(And({HAS_RECORD}, {SHOWN}), {bonus})", gates["te_state_climate_comfort_bonus_value"][0])
         self.assertIn(f"And(And({HAS_RECORD}, {SHOWN}), And(Not({cost}), Not({bonus})))",
-                      gates["te_state_climate_comfort_none"][0])
+                      tooltip_none_gate("TE_STATE_CLIMATE_TT_COMFORT_NONE"))
         self.assertIn(f"And({HAS_RECORD}, Not({SHOWN}))", gates["te_state_climate_pending"][0])
         for key in ("te_state_climate_comfort_none", "te_state_climate_pending"):
             self.assertIsNotNone(loc_value(key), key)
@@ -865,8 +874,8 @@ class Tile(unittest.TestCase):
 
     def test_rows_gate_on_the_record(self):
         rows = tile_rows()
-        # Comfort's ten, then Harshness's five: Building and Farming (a figure or None), Extreme heat.
-        self.assertEqual(len(rows), 15)
+        # Comfort's nine, then Harshness's three: Building, Farming and Extreme heat (None goes to the hover).
+        self.assertEqual(len(rows), 12)
         for gate, _ in rows:
             self.assertIn(HAS_RECORD, gate)
 

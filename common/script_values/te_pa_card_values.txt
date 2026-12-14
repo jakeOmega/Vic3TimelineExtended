@@ -282,17 +282,3 @@ te_la_pa_locals = {
 		}
 	}
 }
-
-# Country scope, the player: how many of its organizations the government may ask for a local, the rows
-# te_pa_lc_rq_sgui shows a line for (te_pa_lc_rq_row_is), for the card's fold "Ask an Organization to Open a Local".
-te_la_lc_rq_n = {
-	value = 0
-	if = {
-		limit = { has_variable_list = te_pa_ma_rows }
-		every_in_list = {
-			variable = te_pa_ma_rows
-			limit = { te_pa_lc_rq_row_is = yes }
-			add = 1
-		}
-	}
-}

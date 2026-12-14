@@ -336,26 +336,25 @@ class Tile(unittest.TestCase):
             self.assertEqual(loc_value(label), text)
 
     def test_rows_wait_for_the_first_refresh(self):
-        """Building and Farming show a red figure past the modifier's gate and None under it, each with the same
-        hover, from the state's first Harshness refresh; until then the Comfort row's Pending speaks for the tile."""
-        from test_local_climate_comfort import HAS_RECORD, values_body
+        """Building and Farming show a red figure past the modifier's gate, from the state's first Harshness
+        refresh; under the gate the tile's hover lists the reading as None (the row stays hidden), and until the
+        refresh the Comfort row's Pending speaks for the tile."""
+        from test_local_climate_comfort import HAS_RECORD, tooltip_none_gate, values_body
         self.assertEqual(values_body("te_climate_harshness_shown"),
                          "value = 0 if = { limit = { has_variable = te_climate_warming_applied } value = 1 }")
         shown = f"And({HAS_RECORD}, {self.gt('te_climate_harshness_shown', 0)})"
-        for label, value, key, tooltip in (
+        for label, value, key, tooltip, none_key in (
                 ("TE_STATE_CLIMATE_ROW_WORKS", "te_climate_works_now", "te_state_climate_works_value",
-                 "te_state_climate_works_tt"),
+                 "te_state_climate_works_tt", "TE_STATE_CLIMATE_TT_WORKS_NONE"),
                 ("TE_STATE_CLIMATE_ROW_FARM", "te_climate_farm_now", "te_state_climate_farm_value",
-                 "te_state_climate_farm_tt")):
+                 "te_state_climate_farm_tt", "TE_STATE_CLIMATE_TT_FARM_NONE")):
             with self.subTest(row=label):
                 rows = self.rows(label)
-                self.assertEqual(len(rows), 2)
+                self.assertEqual(len(rows), 1)
                 past = self.gt(value, 0.5)
-                figure = [gate for gate, row in rows if f'"{key}"' in row]
-                none = [gate for gate, row in rows if '"te_state_climate_comfort_none"' in row]
-                self.assertEqual((len(figure), len(none)), (1, 1))
-                self.assertIn(f"And({shown}, {past})", figure[0])
-                self.assertIn(f"And({shown}, Not({past}))", none[0])
+                self.assertIn(f'"{key}"', rows[0][1])
+                self.assertIn(f"And({shown}, {past})", rows[0][0])
+                self.assertEqual(tooltip_none_gate(none_key), f"And({shown}, Not({past}))")
                 for _, row in rows:
                     self.assertIn(f'tooltip = "{tooltip}"', row)
 
