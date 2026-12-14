@@ -135,6 +135,14 @@ goods_output_grid_power_add = {
 	percent = no
 }
 
+# Build Works (te_pa_wk_effects.txt): a firm's headquarters makes works_investment, a fixed-price good, to pay back the
+# construction its works buy (te_pa_wk_hq_output).
+goods_output_works_investment_add = {
+	decimals = 1
+	color = good
+	percent = no
+}
+
 goods_input_robotics_add = {
 	decimals = 1
 	color = bad

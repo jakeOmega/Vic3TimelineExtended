@@ -1468,6 +1468,24 @@ government's. Under Cooperative Ownership nothing can be privatized. Each
 transfer goes in the ledger, and the firm's spending on it shows as Buildings
 on its page.
 
+### Build Works
+
+A firm seeking Dominance, Cheaper Inputs or Security Abroad, or a large firm
+with its holdings built up, may build a level of one of its own building types
+that it will own. Dominance looks at home and in its concessions' states, the
+other two only where it holds a concession, and a large firm at both. It pays
+10% of the cost from its Funds above a year's upkeep (15% while Restrained) and
+takes the rest from your investment pool, never more than half of the pool. The
+works run 6 to 24 months, by the building's size, and one state takes one
+firm's works at a time. Under Free Market Construction the firm's headquarters
+buys the construction while they run, and its Works Investment output pays that
+back. The level is placed when the works end, if the state can still take it.
+If it can't, or the state changes hands, the works stop and the money not yet
+spent goes back. A firm's page shows its works under way, and the Investment
+Reduction line on the tab's overview gives, on hover, what your pool spent
+through them over the last year. A firm builds again after two years, or one for
+a firm with room for three or more concessions.
+
 ### Politics at home
 
 Firms take sides on the laws their sectors weigh. A firm with a cartel you know

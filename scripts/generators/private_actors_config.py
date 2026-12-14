@@ -2295,6 +2295,13 @@ COMPATIBLE_VERSIONS = {
     74687: 62,  # Universal Translation appended to the researchable technologies on 2026-12-14 (RESEARCH_APPENDED)
 }
 
+# Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
+# hashes the list): a good no firm makes, buys or is sized by.
+GOODS_NOT_NUMBERED = frozenset({
+    # Build Works' fixed-price good, made only by a headquarters while its firm's works run (te_pa_wk_effects.txt)
+    "works_investment",
+})
+
 # The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
 # in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
 # the version before it gets a COMPATIBLE_VERSIONS entry.

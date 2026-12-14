@@ -72,4 +72,5 @@ te_gdpg_gen_all_goods = {
 	te_gdpg_good = { GOOD = transportation }
 	te_gdpg_good = { GOOD = wine }
 	te_gdpg_good = { GOOD = wood }
+	te_gdpg_good = { GOOD = works_investment }
 }

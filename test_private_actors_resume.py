@@ -55,6 +55,10 @@ NOT_MOVED = {
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",
+    # Build Works: the yearly roll of the pool's spending through works (a roll due while the rule was off comes at the
+    # first quarter back), and a works' end month (the teardown stops every works, te_pa_wk_end_now)
+    "te_pa_wk_roll_at": "the yearly roll of a tally, taken at the first quarter back",
+    "te_pa_wk_end": "a works under way, which the teardown stops (te_pa_wk_end_now)",
     # the Year in Brief's calendar (te_pa_brief_effects.txt): its period's first month, the span the brief on show
     # covers, and the next roll. A brief due while the rule was off is drawn up at the first pulse after it, over the
     # whole span, months off and all, and the next falls in January again: no wait to keep
@@ -126,6 +130,8 @@ SECTIONS = {
                             "te_pa_relief_again"},
     "te_pa_relief_state_resume": {"te_pa_st_lift_q"},
     "te_pa_abroad_resume": {"te_pa_ex_again", "te_pa_cn_again"},
+    # Build Works (te_pa_wk_effects.txt): the wait before a firm looks for another site
+    "te_pa_wk_resume": {"te_pa_wk_again"},
     "te_pa_abroad_state_resume": {"te_pa_c<N>_q", "te_pa_c<N>_bribe", "te_pa_c<N>_force", "te_pa_c<N>_nat",
                                   "te_pa_st_post_q", "te_pa_st_post_back"},
     "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again",
@@ -144,7 +150,7 @@ SECTIONS = {
     "te_pa_org_slots_resume": {"te_pa_mai<P>_since"},
 }
 COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_pv_resume", "te_pa_workforce_resume", "te_pa_tech_resume",
-                   "te_pa_relief_resume", "te_pa_abroad_resume", "te_pa_protect_resume"}
+                   "te_pa_relief_resume", "te_pa_abroad_resume", "te_pa_protect_resume", "te_pa_wk_resume"}
 STATE_RESUMES = {"te_pa_trust_state_resume", "te_pa_workforce_state_resume", "te_pa_relief_state_resume",
                  "te_pa_abroad_state_resume", "te_pa_protect_state_resume"}
 # The sections written into te_pa_resume and te_pa_resume_world's bodies, and what those two move of their own (the

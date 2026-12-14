@@ -4046,6 +4046,18 @@
    "state",
    "is granted government levels"
   ],
+  "263": [
+   "routine",
+   "begins works on a level it will own"
+  ],
+  "264": [
+   "outcome",
+   "completes a level it owns"
+  ],
+  "265": [
+   "outcome",
+   "stops its works, the unspent money refunded"
+  ],
   "340": [
    "chassis",
    "is organized, and collects dues from its supporters"

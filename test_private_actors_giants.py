@@ -333,6 +333,8 @@ class KeepWhatYouHaveTest(unittest.TestCase):
             ("te_pa_core_effects.txt", "set_variable = { name = te_pa_cn_cap_shown value = te_pa_cn_max_firm }"),
             # P3's concession on request: the cap a soft term of its price (§ 9 decision 5), and the hover's figure
             ("te_pa_hreq_values.txt", "subtract = te_pa_cn_max_firm"),
+            # Build Works: a firm with a high concession cap builds again sooner (the brief of 2026-12-14)
+            ("te_pa_wk_values.txt", "limit = { te_pa_cn_max_firm >= te_pa_wk_short_cap }"),
             ("te_pa_hreq_values.txt", "te_pa_hr_act_cn_max = { value = 0 scope:te_pa_act_firm ?= { add = te_pa_cn_max_firm } }"),
         }
         self.assertTrue(uses)

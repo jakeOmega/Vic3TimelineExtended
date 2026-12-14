@@ -272,4 +272,8 @@ te_crim_banned_n = {
 		limit = { is_banning_goods = g:wood }
 		add = 1
 	}
+	if = {
+		limit = { is_banning_goods = g:works_investment }
+		add = 1
+	}
 }

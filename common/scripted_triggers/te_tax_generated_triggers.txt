@@ -388,6 +388,7 @@ te_tax_gen_goods_drift = {
 		has_consumption_tax = g:tanks
 		has_consumption_tax = g:tech_metals
 		has_consumption_tax = g:tools
+		has_consumption_tax = g:works_investment
 	}
 }
 

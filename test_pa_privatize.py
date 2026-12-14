@@ -44,7 +44,7 @@ class GeneratedTest(unittest.TestCase):
                          "python3 scripts/generators/gen_pa_privatize.py")
 
     def test_every_eligible_type_is_scanned_and_given(self):
-        firms, buildings = gen.sectors_and_buildings(state())
+        firms, buildings, _rural = gen.sectors_and_buildings(state())
         index = {b: n for n, b in enumerate(buildings, start=1)}
         src = text(GEN_EFFECTS)
         scan, give = block(src, "te_pa_gen_pz_scan"), block(src, "te_pa_gen_pz_give")

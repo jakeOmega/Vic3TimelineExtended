@@ -3016,6 +3016,11 @@ types te_pa_window_types
 					text = "te_pa_pz_heading_right"
 				}
 			}
+			te_pa_line = {
+				visible = "[GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_r_wk_left'), '(CFixedPoint)0' )]"
+				tooltip = "te_pa_wk_line_tt"
+				text = "te_pa_wk_line"
+			}
 			flowcontainer = {
 				direction = horizontal
 				ignoreinvisible = yes

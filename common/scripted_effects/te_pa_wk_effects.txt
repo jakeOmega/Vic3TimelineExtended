@@ -1,0 +1,446 @@
+﻿# Private Actors' Build Works (the owner's brief of 2026-12-14, Feature 2, Mechanism A; private_actors.md § Build
+# Works). A firm spends its Funds, with the home's investment pool, on a level of one of its building types that it
+# owns, built over months and placed with create_building's company block at the end.
+#
+# The firm's record (company scope) while a works runs:
+#   te_pa_wk_st          the state                      te_pa_wk_owner    its owner at the start
+#   te_pa_wk_bt          its building type, by number (gen_pa_privatize.py's list, te_pa_pz_bt_name)
+#   te_pa_wk_pts         the type's construction points te_pa_wk_months   the months it runs
+#   te_pa_wk_end         the month index it is done     te_pa_wk_fmc      1 under Free Market Construction
+#   te_pa_wk_paid_funds  what its Funds paid            te_pa_wk_paid_pool what the pool paid
+#   te_pa_wk_hq          the headquarters carrying its purchase (building scope), while one does
+# te_pa_wk_again, the month it may look again, outlives it. The state holds te_pa_wk_pending (the firm), timed, so
+# one works at a time a state, gone by itself if the firm dissolves. The home country tallies what its pool paid,
+# te_pa_wk_pool_acc, rolled to te_pa_wk_pool_y each year at the quarter (te_pa_wk_quarter).
+#
+# Ledger: 263 the works begin, 264 the level stands, 265 the works stop (the state changed hands, a cap was reached,
+# the rule went off), with what was refunded.
+#
+# Mechanism A: under Free Market Construction the headquarters buys the works' construction good each week
+# (te_pa_wk_hq_input, goods_input_construction_add) and makes works_investment (te_pa_wk_hq_output), a good at a fixed
+# price nobody buys, whose value pays the purchase back (the owner, 2026-12-14: so the firm is not charged twice). The
+# Funds and the pool pay for the works; the headquarters carries the money into the construction market. Under direct
+# construction there is no such good to buy: the money is taken the same way, and the level comes at the end.
+
+# Company scope, te_pa_act (scope:te_pa_firm the firm, scope:te_pa_home its country; root its country). The search
+# (te_pa_gen_wk_pick, each of its types in order: its concessions abroad, its seat, an incorporated home state, then for
+# a rural type an unincorporated one), then the cost: the firm's share from its Funds above its reserve, the pool's
+# from the pool, no more than half of it. Found and paid, the works begin; otherwise the firm looks again in a year.
+te_pa_do_works = {
+	clear_saved_scope = te_pa_wk_s
+	save_scope_as = te_pa_cn_firm
+	te_pa_drop = { VAR = te_pa_wk_bt }
+	te_pa_gen_wk_pick = yes
+	if = {
+		limit = {
+			exists = scope:te_pa_wk_s
+			has_variable = te_pa_wk_bt
+			te_pa_wk_room_value >= te_pa_wk_funds_value
+			scope:te_pa_home = {
+				investment_pool > 0
+				investment_pool >= scope:te_pa_cn_firm.te_pa_wk_pool_need
+			}
+		}
+		te_pa_spend_funds = { AMOUNT = te_pa_wk_funds_value USE = works }
+	}
+	else = {
+		set_variable = { name = te_pa_spent value = 0 }
+	}
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_wk_paid_funds value = te_pa_wk_funds_value }
+		set_variable = { name = te_pa_wk_paid_pool value = te_pa_wk_pool_value }
+		set_variable = { name = te_pa_wk_months value = te_pa_wk_months_value }
+		set_variable = { name = te_pa_wk_end value = { value = te_history_month_index add = var:te_pa_wk_months } }
+		set_variable = { name = te_pa_wk_st value = scope:te_pa_wk_s }
+		set_variable = { name = te_pa_wk_owner value = scope:te_pa_wk_s.owner }
+		if = {
+			limit = { scope:te_pa_home = { te_free_market_construction_on = yes } }
+			set_variable = { name = te_pa_wk_fmc value = 1 }
+		}
+		else = {
+			te_pa_drop = { VAR = te_pa_wk_fmc }
+		}
+		set_variable = { name = te_pa_wk_again value = { value = te_history_month_index add = te_pa_wk_again_value } }
+		scope:te_pa_home = {
+			add_investment_pool = scope:te_pa_cn_firm.te_pa_wk_pool_debit
+			if = {
+				limit = { NOT = { has_variable = te_pa_wk_pool_acc } }
+				set_variable = { name = te_pa_wk_pool_acc value = 0 }
+			}
+			change_variable = { name = te_pa_wk_pool_acc add = scope:te_pa_cn_firm.var:te_pa_wk_paid_pool }
+		}
+		scope:te_pa_wk_s = {
+			set_variable = { name = te_pa_wk_pending value = scope:te_pa_cn_firm months = 27 }
+		}
+		te_pa_wk_line = { VERB = 263 PAID = te_pa_wk_cost_value }
+	}
+	else = {
+		set_variable = { name = te_pa_wk_again value = { value = te_history_month_index add = te_pa_wk_miss_months } }
+		te_pa_drop = { VAR = te_pa_wk_bt }
+		te_pa_drop = { VAR = te_pa_wk_pts }
+	}
+	clear_saved_scope = te_pa_wk_s
+}
+
+# Company scope (scope:te_pa_home its country), from te_pa_gen_wk_pick, once for each of the firm's types in order (B
+# the type, N its number, R yes for a rural type). Until a site is found: a state of its standing concessions abroad,
+# then its seat, an incorporated home state, and for a rural type an unincorporated one, where te_pa_wk_site_ok holds.
+te_pa_wk_try = {
+	if = {
+		limit = { NOT = { exists = scope:te_pa_wk_s } }
+		if = {
+			limit = {
+				te_pa_wk_abroad_ok = yes
+				has_global_variable_list = te_pa_concession_states
+			}
+			random_in_global_list = {
+				variable = te_pa_concession_states
+				limit = {
+					te_pa_wk_cn_here = yes
+					NOT = { owner ?= scope:te_pa_home }
+					te_pa_wk_site_ok = { B = $B$ }
+				}
+				save_scope_as = te_pa_wk_s
+			}
+		}
+		if = {
+			limit = {
+				NOT = { exists = scope:te_pa_wk_s }
+				te_pa_wk_home_ok = yes
+			}
+			var:te_pa_seat ?= {
+				if = {
+					limit = {
+						owner ?= scope:te_pa_home
+						te_pa_wk_site_ok = { B = $B$ }
+					}
+					save_scope_as = te_pa_wk_s
+				}
+			}
+			if = {
+				limit = { NOT = { exists = scope:te_pa_wk_s } }
+				scope:te_pa_home = {
+					random_scope_state = {
+						limit = {
+							is_incorporated = yes
+							te_pa_wk_site_ok = { B = $B$ }
+						}
+						save_scope_as = te_pa_wk_s
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { exists = scope:te_pa_wk_s }
+					te_pa_wk_rural_$R$ = yes
+				}
+				scope:te_pa_home = {
+					random_scope_state = {
+						limit = {
+							is_incorporated = no
+							te_pa_wk_site_ok = { B = $B$ }
+						}
+						save_scope_as = te_pa_wk_s
+					}
+				}
+			}
+		}
+		if = {
+			limit = { exists = scope:te_pa_wk_s }
+			set_variable = { name = te_pa_wk_bt value = $N$ }
+			set_variable = { name = te_pa_wk_pts value = bt:$B$.required_construction }
+		}
+	}
+}
+
+# Company scope, the firm (root and scope:te_pa_home its country), te_pa_monthly. A works under way: it stops if its
+# state left the owner it began under; it ends at its month, the level placed (te_pa_wk_finish); else, under Free
+# Market Construction, its headquarters' purchase and the output that pays it back are refreshed (their one refresh
+# site; a revolution's winner, which keeps no modifiers, has them back the month after).
+te_pa_wk_monthly = {
+	save_scope_as = te_pa_wk_firm
+	clear_saved_scope = te_pa_wk_s
+	clear_saved_scope = te_pa_wk_o
+	var:te_pa_wk_st ?= {
+		save_scope_as = te_pa_wk_s
+		owner ?= { save_scope_as = te_pa_wk_o }
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = scope:te_pa_wk_s }
+				NOT = { exists = scope:te_pa_wk_o }
+				NOT = { var:te_pa_wk_owner ?= scope:te_pa_wk_o }
+			}
+		}
+		te_pa_wk_stop = yes
+	}
+	else_if = {
+		limit = { te_history_month_index >= var:te_pa_wk_end }
+		te_pa_wk_finish = yes
+	}
+	else = {
+		te_pa_wk_hq_off = yes
+		if = {
+			limit = {
+				var:te_pa_wk_fmc ?= 1
+				scope:te_pa_home = { te_free_market_construction_on = yes }
+			}
+			te_pa_hq_locate = yes
+			scope:te_pa_hq ?= {
+				save_scope_as = te_pa_wk_hq_b
+			}
+			if = {
+				limit = { exists = scope:te_pa_wk_hq_b }
+				set_variable = { name = te_pa_wk_hq value = scope:te_pa_wk_hq_b }
+				set_variable = { name = te_pa_wk_in value = te_pa_wk_in_units }
+				set_variable = { name = te_pa_wk_out value = te_pa_wk_out_units }
+				scope:te_pa_wk_hq_b = {
+					add_modifier = { name = te_pa_wk_hq_input multiplier = scope:te_pa_wk_firm.var:te_pa_wk_in }
+					add_modifier = { name = te_pa_wk_hq_output multiplier = scope:te_pa_wk_firm.var:te_pa_wk_out }
+				}
+				te_pa_wk_sc_input = yes
+			}
+			clear_saved_scope = te_pa_wk_hq_b
+			clear_saved_scope = te_pa_hq
+			clear_saved_scope = te_pa_hq_seat
+		}
+	}
+	clear_saved_scope = te_pa_wk_s
+	clear_saved_scope = te_pa_wk_o
+	clear_saved_scope = te_pa_wk_firm
+}
+
+# Company scope, a works under way: its headquarters' purchase and output come off (before a refresh and at its end).
+te_pa_wk_hq_off = {
+	var:te_pa_wk_hq ?= {
+		remove_modifier = te_pa_wk_hq_input
+		remove_modifier = te_pa_wk_hq_output
+	}
+	te_pa_drop = { VAR = te_pa_wk_hq }
+}
+
+# Company scope, the works' month (scope:te_pa_wk_s its state, scope:te_pa_home): the level is placed if the site can
+# still take it (te_pa_gen_wk_place, te_pa_wk_place_at), line 264; if not, the works stop, line 265.
+te_pa_wk_finish = {
+	te_pa_wk_hq_off = yes
+	root = { set_variable = { name = te_pa_wk_placed value = 0 } }
+	te_pa_gen_wk_place = yes
+	if = {
+		limit = { root.var:te_pa_wk_placed ?= 1 }
+		te_pa_wk_line = { VERB = 264 PAID = te_pa_wk_paid_total_value }
+		te_pa_wk_clear = yes
+	}
+	else = {
+		te_pa_wk_stop = yes
+	}
+	root = { remove_variable = te_pa_wk_placed }
+}
+
+# Company scope, a works stopping (scope:te_pa_home; scope:te_pa_wk_s its state if it stands): what it had not spent
+# goes back, its Funds' share to its Funds and the pool's to the pool (all of it under direct construction, which buys
+# nothing before the level; under Free Market Construction the months left), line 265 with the sum.
+te_pa_wk_stop = {
+	te_pa_wk_hq_off = yes
+	set_variable = { name = te_pa_wk_back_funds value = te_pa_wk_refund_funds_value }
+	set_variable = { name = te_pa_wk_back_pool value = te_pa_wk_refund_pool_value }
+	te_pa_income = { AMOUNT = te_pa_wk_back_funds_value SRC = other }
+	save_scope_as = te_pa_wk_back_firm
+	scope:te_pa_home = {
+		add_investment_pool = scope:te_pa_wk_back_firm.var:te_pa_wk_back_pool
+	}
+	te_pa_wk_line = { VERB = 265 PAID = te_pa_wk_back_value }
+	te_pa_wk_clear = yes
+	te_pa_drop = { VAR = te_pa_wk_back_funds }
+	te_pa_drop = { VAR = te_pa_wk_back_pool }
+	clear_saved_scope = te_pa_wk_back_firm
+}
+
+# Company scope: the works' ledger line (VERB 263, 264 or 265; PAID the sum it names), at home, naming the state and
+# the building.
+te_pa_wk_line = {
+	save_scope_as = te_pa_l_actor
+	save_scope_value_as = { name = te_pa_l_size value = 1 }
+	var:te_pa_wk_st ?= { save_scope_as = te_pa_l_target }
+	set_variable = { name = te_pa_wk_line_paid value = $PAID$ }
+	set_variable = { name = te_pa_wk_line_left value = te_pa_wk_left_value }
+	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+	scope:te_pa_l_new ?= {
+		set_variable = { name = te_pa_pz_bt value = scope:te_pa_l_actor.var:te_pa_wk_bt }
+		set_variable = { name = te_pa_pz_paid value = scope:te_pa_l_actor.var:te_pa_wk_line_paid }
+		set_variable = { name = te_pa_wk_months value = scope:te_pa_l_actor.var:te_pa_wk_months }
+	}
+	te_pa_drop = { VAR = te_pa_wk_line_paid }
+	te_pa_drop = { VAR = te_pa_wk_line_left }
+	clear_saved_scope = te_pa_l_target
+}
+
+# Company scope: a works' record goes, its state's mark with it.
+te_pa_wk_clear = {
+	te_pa_wk_hq_off = yes
+	var:te_pa_wk_st ?= {
+		if = {
+			limit = { has_variable = te_pa_wk_pending }
+			remove_variable = te_pa_wk_pending
+		}
+	}
+	te_pa_drop = { VAR = te_pa_wk_st }
+	te_pa_drop = { VAR = te_pa_wk_owner }
+	te_pa_drop = { VAR = te_pa_wk_bt }
+	te_pa_drop = { VAR = te_pa_wk_pts }
+	te_pa_drop = { VAR = te_pa_wk_months }
+	te_pa_drop = { VAR = te_pa_wk_end }
+	te_pa_drop = { VAR = te_pa_wk_fmc }
+	te_pa_drop = { VAR = te_pa_wk_paid_funds }
+	te_pa_drop = { VAR = te_pa_wk_paid_pool }
+	te_pa_drop = { VAR = te_pa_wk_in }
+	te_pa_drop = { VAR = te_pa_wk_out }
+}
+
+# State scope (the works' state; root and scope:te_pa_home the firm's country), from te_pa_gen_wk_place: one level of B
+# owned by the firm (TYPE), if the site can still take it (te_pa_wk_cap_ok, read again at the end: a cap reached while
+# the works ran stops them). Where the building stands, the firm's count is read in two calls (the brief's Addendum,
+# the probe of 2026-12-14): its block at 1, C = L0 - L1 + 1, then at C + 1; where it does not, its block at 1 builds
+# it. root's te_pa_wk_placed is 1 when the level rose by one.
+#
+# Self-check pa_works_place (once a game, the first placing): the level rose by exactly one. BROKEN names the counts;
+# fallback: place on new sites only (the case read in game in PR #2477, a new site at home and abroad).
+te_pa_wk_place_at = {
+	if = {
+		limit = { te_pa_wk_cap_ok = { B = $B$ } }
+		root = { set_variable = { name = te_pa_wk_l0 value = 0 } }
+		if = {
+			limit = { has_building = $B$ }
+			b:$B$ = { save_scope_as = te_pa_wk_b }
+			root = { set_variable = { name = te_pa_wk_l0 value = scope:te_pa_wk_b.level } }
+		}
+		root = { set_variable = { name = te_pa_pz_fc value = 1 } }
+		te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+		if = {
+			limit = { root.var:te_pa_wk_l0 > 0 }
+			b:$B$ = { save_scope_as = te_pa_wk_b }
+			root = {
+				set_variable = { name = te_pa_pz_c value = { value = var:te_pa_wk_l0 subtract = scope:te_pa_wk_b.level add = 1 } }
+				set_variable = { name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = 1 max = te_pa_pz_f_max } }
+			}
+			te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+		}
+		clear_saved_scope = te_pa_wk_b
+		if = {
+			limit = { has_building = $B$ }
+			b:$B$ = { save_scope_as = te_pa_wk_b }
+			root = {
+				set_variable = { name = te_pa_wk_rise value = { value = scope:te_pa_wk_b.level subtract = var:te_pa_wk_l0 } }
+				if = {
+					limit = { var:te_pa_wk_rise = 1 }
+					set_variable = { name = te_pa_wk_placed value = 1 }
+				}
+				remove_variable = te_pa_wk_rise
+			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_wk_place_done } }
+			set_global_variable = { name = te_pa_sc_wk_place_done value = 1 }
+			set_global_variable = { name = te_pa_sc_wk_l0 value = root.var:te_pa_wk_l0 }
+			set_global_variable = { name = te_pa_sc_wk_l1 value = 0 }
+			scope:te_pa_wk_b ?= { set_global_variable = { name = te_pa_sc_wk_l1 value = level } }
+			if = {
+				limit = { root.var:te_pa_wk_placed ?= 1 }
+				debug_log = "TE_SELF_CHECK OK pa_works_place level=[GetGlobalVariable('te_pa_sc_wk_l0').GetValue|0]->[GetGlobalVariable('te_pa_sc_wk_l1').GetValue|0] (a firm's works placed one level it owns) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN pa_works_place level=[GetGlobalVariable('te_pa_sc_wk_l0').GetValue|0]->[GetGlobalVariable('te_pa_sc_wk_l1').GetValue|0] (the level did not rise by one: the company block or the two-call read went wrong. Fallback: place on new sites only) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_wk_l0
+			remove_global_variable = te_pa_sc_wk_l1
+		}
+		clear_saved_scope = te_pa_wk_b
+		root = {
+			remove_variable = te_pa_wk_l0
+			te_pa_drop = { VAR = te_pa_pz_fc }
+			te_pa_drop = { VAR = te_pa_pz_c }
+		}
+	}
+}
+
+# Company scope, a works' monthly refresh (scope:te_pa_wk_hq_b its headquarters, scope:te_pa_home). Self-check
+# pa_works_hq_input: armed at the first refresh under Free Market Construction, with the construction good's buy orders
+# in the headquarters' market and what the headquarters should add; read at that firm's next refresh. OK when the buy
+# orders rose by half of it or more (other buyers move them too: read the numbers). BROKEN: the input modifier did not
+# reach the market (fallback: a timed country modifier of construction demand on the home, as the brief names).
+te_pa_wk_sc_input = {
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_wk_in_armed
+			global_var:te_pa_sc_wk_in_firm ?= this
+		}
+		set_global_variable = { name = te_pa_sc_wk_in_after value = scope:te_pa_wk_hq_b.state.market.mg:construction.market_goods_buy_orders }
+		if = {
+			limit = {
+				global_var:te_pa_sc_wk_in_after >= {
+					value = global_var:te_pa_sc_wk_in_before
+					add = { value = global_var:te_pa_sc_wk_in_want multiply = 0.5 }
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] (the headquarters' construction input reached its market) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] (the buy orders did not rise by half the headquarters' input: the building modifier missed, or other buyers fell. Fallback: a timed country construction-demand modifier) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_global_variable = te_pa_sc_wk_in_armed
+		remove_global_variable = te_pa_sc_wk_in_firm
+		remove_global_variable = te_pa_sc_wk_in_before
+		remove_global_variable = te_pa_sc_wk_in_after
+		remove_global_variable = te_pa_sc_wk_in_want
+		set_global_variable = { name = te_pa_sc_wk_in_done value = 1 }
+	}
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_pa_sc_wk_in_done }
+			NOT = { has_global_variable = te_pa_sc_wk_in_armed }
+			scope:te_pa_wk_hq_b = { level >= 1 }
+		}
+		set_global_variable = { name = te_pa_sc_wk_in_armed value = 1 }
+		set_global_variable = { name = te_pa_sc_wk_in_firm value = this }
+		set_global_variable = { name = te_pa_sc_wk_in_before value = scope:te_pa_wk_hq_b.state.market.mg:construction.market_goods_buy_orders }
+		set_global_variable = { name = te_pa_sc_wk_in_want value = { value = var:te_pa_wk_in multiply = scope:te_pa_wk_hq_b.level } }
+	}
+}
+
+# Company scope, the rule going off or the firm dissolving (te_pa_teardown, te_pa_clear_firm; scope:te_pa_home): a
+# works under way stops as at te_pa_wk_stop, its money back.
+te_pa_wk_end_now = {
+	if = {
+		limit = { has_variable = te_pa_wk_end }
+		te_pa_wk_stop = yes
+	}
+}
+
+# Country scope, the quarter: the pool's spending through the firms' works over the last year (te_pa_wk_pool_y, the
+# investment hover's line), rolled once a year.
+te_pa_wk_quarter = {
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_variable = te_pa_wk_roll_at }
+				te_history_month_index >= var:te_pa_wk_roll_at
+			}
+		}
+		set_variable = { name = te_pa_wk_roll_at value = { value = te_history_month_index add = 12 } }
+		if = {
+			limit = { has_variable = te_pa_wk_pool_acc }
+			set_variable = { name = te_pa_wk_pool_y value = var:te_pa_wk_pool_acc }
+			set_variable = { name = te_pa_wk_pool_acc value = 0 }
+		}
+	}
+}
+
+# Country scope, te_pa_resume (te_pa_off_gap the months the rule was off; issue #2168): each firm's wait before it looks
+# for another site moves on by the gap. A works under way does not: the teardown stopped it.
+te_pa_wk_resume = {
+	every_company = {
+		limit = { has_variable = te_pa_wk_again }
+		te_pa_month_shift = { VAR = te_pa_wk_again }
+	}
+}

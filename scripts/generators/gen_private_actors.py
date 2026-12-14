@@ -1234,7 +1234,7 @@ def build_plan(mod_state, root: Path = ROOT) -> Plan:
     for ig in cfg.IG_BUSINESS:
         if ig not in igs:
             raise ValueError(f"IG_BUSINESS names {ig}, which is no interest group type")
-    return Plan(sectors, sorted(data.goods), techs, law_catalog(data),
+    return Plan(sectors, sorted(g for g in data.goods if g not in cfg.GOODS_NOT_NUMBERED), techs, law_catalog(data),
                 tuple(data.personality_traits()), tuple(data.character_ideologies()), registered_types(root),
                 entity_loc(root), igs, research, era_costs, buildings,
                 untradeable=frozenset(g for g in data.goods if _unwrap(_body(data.goods, g).get("tradeable")) == "no"),

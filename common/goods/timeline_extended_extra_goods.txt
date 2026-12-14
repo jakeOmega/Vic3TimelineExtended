@@ -181,3 +181,18 @@ grid_power = {
 	tradeable = no
 	fixed_price = yes
 }
+
+# What a firm's headquarters makes while its Build Works run (Private Actors, te_pa_wk_effects.txt; the owner,
+# 2026-12-14): the headquarters buys the works' construction good, and its output of this good, at a fixed price
+# nobody buys, pays it back, so the firm is not charged twice. Its Funds and the home's investment pool pay for the
+# works (te_pa_do_works); the headquarters only carries the purchase into the construction market. Its cost is the
+# construction good's base (TE_CONSTRUCTION_MARKET_SERVICES_PRICE), so a unit of it pays for a unit of construction
+# at base; te_pa_wk_out_units scales the output by the construction good's price in the headquarters' market. A market
+# good at a fixed base price, sold as grid_power is: the sellers are paid for all they sell.
+works_investment = {
+	texture = "gfx/interface/icons/goods_icons/construction_good.dds"
+	cost = 1000
+	category = industrial
+	tradeable = no
+	fixed_price = yes
+}
