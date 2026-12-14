@@ -4243,6 +4243,10 @@ A body with a `$` is a parameterized effect, and a `= yes` call to it is skipped
 
 A quoted string counts. The engine substitutes `$X$` inside strings: `te_aip_default_event` and `te_pb_summit_pay` name their parameter only inside a `debug_log` string, and their callers pass it (`WHAT = default`, `KIND = rally`). A `#` comment does not count. `form_decolonized_country`'s only `$` is `$PARAM$` in a comment, it is called `= yes`, and it formed countries in game on 2026-11-07 and 2026-11-14 (`docs/vanilla/vanilla_known_bugs.md`). The game_qa harness refuses a setup with a `$` outside a comment (`setup_parameterized`, `game_qa.overlay.parameter_lines`).
 
+## `ordered_*` Without `position`, `min` or `max` Runs on Every Element
+
+An `ordered_*` effect that names no `position`, `min` or `max` runs its body on every element, largest first. A `save_scope_as` or `set_variable` inside it is written once per element, so it ends on the **smallest**. The Private Actors Year in Brief named the smallest giver as the one who gave the most: £392K beside £36.4M spent by nine actors, where the firms had given millions each (the owner's save, 2026-12-13; every country's brief in the save showed the same, a top of £250, the spend floor, beside thousands). Eleven other picks had the same slip: regional blocs' seats and seeds, foreign backing's target, resource transition's retirement order, debris, the world war rival, banking's fraternal ally and the AI's nuclear backing. A pick says `max = 1` (or `position = 0`). A pass that is meant to walk every element, as the leaderboards do (`update_nuclear_powers_ranking`, the cultural hegemony board), says so in a comment containing "every element" just above it. `test_ordered_iterators.py` fails on any `ordered_*` with neither.
+
 ## `ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range
 
 For picking distinct top-N elements:
@@ -6936,3 +6940,7 @@ read that. `test_script_value_recursion.py` fails on any such cycle in `common/s
 ## Read a political movement's ideology with `has_core_ideology`, not `has_ideology`
 
 The engine docs list `political_movement` among `has_ideology`'s scopes, but the `od_movement_ideology` self-check, which read a movement's ideology with `has_ideology`, came back BROKEN in every fresh 1836 game (#2560). Vanilla reads the ideology a movement's `on_created` sets (`set_core_ideology`) with `has_core_ideology` everywhere it asks, in `political_movements`, laws, technologies and script values. Use that; keep `has_ideology` for characters and interest groups.
+
+## A scripted effect that shares a script value's name may never run
+
+`te_rb_floor` was both a script value (the regional blocs' 4% floor) and the scripted effect that read it, called as `te_rb_each = { DO = te_rb_floor }`. The game logged nothing, and the effect never ran: the owner's 2026-12-13 save held one-state blocs 115 refreshes old with their counter `te_rb_floor_n` still 0, so no bloc ever dissolved at its floor. Renamed `te_rb_floor_check`. Give an effect a name no script value has; `test_rb_blocs.py`'s `NameClashTest` fails on a new clash and lists the five older ones still unchecked.

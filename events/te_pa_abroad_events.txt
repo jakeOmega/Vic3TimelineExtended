@@ -204,6 +204,7 @@ te_pa.140 = {
 				scope:te_pa_mv_firm = { var:te_pa_posture ?= 1 }
 				te_pa_pr_back_open = no
 			}
+			custom_tooltip = te_pa_pr_default_closed_tt
 			scope:te_pa_mv_firm = {
 				hidden_effect = { set_variable = { name = te_pa_move_why value = 1 } }
 				te_pa_move_stand = { KIND = protection }
@@ -348,6 +349,14 @@ te_pa.143 = {
 	title = te_pa.143.t
 	desc = {
 		first_valid = {
+			# A subject's act: the pledge deals with its top overlord (te_pa_gp_avenge_open), so the text names both.
+			triggered_desc = {
+				trigger = {
+					scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 1 }
+					scope:te_pa_gp_st_now ?= { owner ?= { is_subject = yes NOT = { this = scope:te_pa_gp_other_now } } }
+				}
+				desc = te_pa.143.d_expelled_subject
+			}
 			triggered_desc = {
 				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 1 } }
 				desc = te_pa.143.d_expelled
@@ -355,6 +364,14 @@ te_pa.143 = {
 			triggered_desc = {
 				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 2 } }
 				desc = te_pa.143.d_driven
+			}
+			# A subject's act: the pledge deals with its top overlord (te_pa_gp_avenge_open), so the text names both.
+			triggered_desc = {
+				trigger = {
+					scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 3 }
+					scope:te_pa_gp_st_now ?= { owner ?= { is_subject = yes NOT = { this = scope:te_pa_gp_other_now } } }
+				}
+				desc = te_pa.143.d_nationalized_subject
 			}
 			triggered_desc = {
 				trigger = { scope:te_pa_gp_firm_now = { var:te_pa_gp_cause ?= 3 } }

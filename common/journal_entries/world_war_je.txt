@@ -434,6 +434,7 @@ je_world_war = {
 				ordered_rival_country = {
 					limit = { ww_brink_rival_qualifies = yes }
 					order_by = gdp
+					max = 1
 					root = { set_variable = { name = ww_brink_rival value = prev } }
 				}
 			}

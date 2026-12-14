@@ -676,6 +676,7 @@ update_nuclear_powers_ranking = {
 		}
 	}
 	set_global_variable = { name = nuke_ldr_idx value = 0 }
+	# every element, largest first: no position, min or max, so the pass ranks them all
 	ordered_country = {
 		limit = {
 			nd_believed_armed = yes

@@ -155,6 +155,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `pv_movement_sum` (the privileges spec's U2) | the first organization's quarter at which its movement holds State Media Access's modifier and Rally's and none of the system's others that move its attraction, with a sibling movement of its country holding none (`te_pa_debug_pv_movement_sum`, from `te_pa_osa_quarter`, before the quarter refreshes either) | the movement's `political_movement_pop_attraction_mult` less the sibling's (`own`) is the sum of the two, 0.1 × (`media` + `rally`), within 0.005: two of the frame's modifiers on one movement add up | `own` is 0.1 × the larger rung alone: the engine keeps one copy of the key; `BROKEN ... unread` after five quarters that matched neither: the reading does not see a movement's own modifiers, so read a movement's growth in game instead (item 874) | hold each movement to one of the frame's modifiers at a time, the larger counting |
 | `org_pan_religious_forms` (E, § 7.5) | the first pan-religious movement in a game, at its creation (`te_prm_selfcheck_forms`, from its `on_created`) | its faith is 10% or more of its country's pops (`home=1`) and of two other countries' or more (`abroad`, their count): the selection's walk over every country (`any_country = { count >= 2 … }` with the religion as `root`) reads as written | a movement formed for a faith below 10% of its country or of fewer than two other countries (`home=0` or `abroad` 0 or 1): the walk does not read the religion as `root` | tighten the creation trigger to the state religion's neighbors (the design's § 18 E) |
 | `rb_ring_fill` (Phase 2 a) | the first refresh whose capital anchors bloc 1 (`te_rb_self_checks`) | the capital reads ring 0 and each land neighbour of the same owner ring 0 or 1: `any_neighbouring_state` gives the rings | BROKEN: a neighbour reads no ring, or a higher one | build the rings from the generated adjacency (`scripts/analysis/demographics_state_adjacency.json`) as a literal table |
+| `rb_floor_counts` (2026-12-13) | the first refresh at which a bloc is under the floor (4% of its country's weight, or one state) | the floor's counter moved (`te_rb_floor_check`; as `te_rb_floor` it shared the script value's name and never ran) | missing: no line in a game that shows a bloc "At risk of dissolving" for over a year means the effect still does not run | read `te_rb_floor_n` in the refresh's store instead and end the bloc there |
 | `rb_no_orphans` (Phase 2 a) | the first refresh after 1840 that holds a bloc | every state with a slot names a live bloc of its owner, and every bloc holds a state | BROKEN: a state names a dead or empty slot (the prune or a conquest left it) | clear every state's slot at the start of each refresh (`te_rb_state_clear` on all), so the assignment starts clean |
 | `rb_culture_key` (Phase 2 a) | the first refresh whose bloc 1 stored a culture | the stored culture has people in its anchor: `culture_percent_state` inside a culture walk reads the anchor's plurality | BROKEN: it reads none | drop the culture term (`cult_major` and `cult_minor` to 0 in `rb_weights.py`, then `gen_rb_weights.py`) |
 | `rb_inputs_ready` (Phase 2, 2026-12-10) | the world's first country refresh of its blocs | OK always, with `waited=N`: the months the first refresh waited for the census's people and class counts (`te_rb_inputs_ready`). `waited` above 0 confirms the cause of the 1836 seats on ties | none: a wait is the guard working | if `waited` grows past a few months, the census walk is not running at the start; read `te_demog_events.1` |
@@ -6918,7 +6919,7 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       Back's terms (Involvement, Trouble, relations, the treaty within five years).
 1349. **The entry.** Back a firm: within a month "Pledge: A Protected Concession" appears, naming the firm, the state,
       the country to sign the treaty and the months left (about 60), with Announce Delay and Demand the Treaty. Check
-      that both buttons show (spec § 12: no vanilla entry lists two `scripted_button`s, so this row is the evidence).
+      that both buttons show (vanilla's `je_law_imposition` lists two, `00_impose_law.txt`; this row checks ours).
       The title's kind renders for each kind (law, investment rights, protection), and `error.log` holds no burst of
       `te_pa_pje_kind_name` lines (a custom-loc title like the Banking Cycle's; fallback: a fixed title).
 1350. **Kept by a treaty.** Propose the Corporate Concessions article naming the firm to the grantor in the treaty
@@ -6957,3 +6958,17 @@ pledge", and § Politics at Home, "The pledge's journal entry").
       can sign or would press; an AI home with an AI host signs the article from script (line 135 follows a month later).
 1362. **Old save.** Load a save made before this build with a redress running: it is dropped without error, and
       `error.log` names none of its old variables.
+
+### The protection pledge's follow-ups (items 1363 to 1366; 2026-12-13)
+
+1363. **A subject expels.** Back a concession in a puppet's state, then have the puppet expel it: `te_pa.143` reads
+      "<puppet> has expelled …" and names the overlord as the country our claim lies with; the entry, Press and Demand
+      the Treaty all deal with the overlord, and the play's war goal is the overlord's Corporate Concessions article at
+      half infamy. The same for a nationalization by the puppet.
+1364. **Kept after a drive-out.** Let a rival firm drive a pledged concession out, then get the Corporate Concessions
+      article from the state's owner: line 135 is in our ledger and the owner's, not the rival's home's.
+1365. **The taker annexed.** Move against the taker (phase 3) and annex it in that war: the pledge ends Honored (136
+      in our ledger only), not lapsed. A taker annexed by a third country before we move still lapses (137).
+1366. **Favored without Corporate Charters.** With a firm Favored and Corporate Charters not yet researched, let a
+      protection petition in a country run to its default: the default's tooltip says we favor the firm but stand
+      aside, and the firm stands aside.

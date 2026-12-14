@@ -1901,7 +1901,8 @@ deadline.
 
 If the five years pass without the treaty, or the concession is expelled,
 nationalized or driven out by a rival first, an event gives you two years to
-move against the country responsible: the host, or the rival firm's country.
+move against the country responsible: the host (its overlord, if the host is a
+subject), or the rival firm's country.
 You can press a play at once: for the treaty, or against a rival's country a
 humiliation, with your infamy generation halved for two years. Starting your
 own war or play against that country in time also counts, and the treaty still

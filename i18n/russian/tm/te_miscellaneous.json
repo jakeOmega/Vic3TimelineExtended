@@ -41204,8 +41204,8 @@
   "ru": " Больше всего, #v [ScriptContainer.GetVariableValue('te_pa_br_top')|0]#!, на счету: [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )]."
  },
  "te_pa_brief_lead_money": {
-  "en": " The most, @money!#v [ScriptContainer.GetVariableValue('te_pa_br_top')|K]#!, from [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )].",
-  "ru": " Больше всего, @money!#v [ScriptContainer.GetVariableValue('te_pa_br_top')|K]#!, получено от: [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )]."
+  "en": " The most, @money!#v $te_pa_brief_fig_top$#!, from [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )].",
+  "ru": " Больше всего, @money!#v $te_pa_brief_fig_top$#!, получено от: [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )]."
  },
  "te_pa_brief_line_attack": {
   "en": "#b Attacks and sabotage:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!.",
@@ -41240,12 +41240,12 @@
   "ru": "#b Заговоры с бесхозными боеголовками, осуществлённые частными акторами:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."
  },
  "te_pa_brief_line_pol": {
-  "en": "#b Spent on campaigns, patronage and movements:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!.",
-  "ru": "#b Потрачено на кампании, покровительство и движения:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!."
+  "en": "#b Spent on campaigns, patronage and movements:#! @money!#v $te_pa_brief_fig_n$#!.",
+  "ru": "#b Потрачено на кампании, покровительство и движения:#! @money!#v $te_pa_brief_fig_n$#!."
  },
  "te_pa_brief_line_rob": {
-  "en": "#b Robbed from the treasury:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!.",
-  "ru": "#b Похищено из казны:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!."
+  "en": "#b Robbed from the treasury:#! @money!#v $te_pa_brief_fig_n$#!.",
+  "ru": "#b Похищено из казны:#! @money!#v $te_pa_brief_fig_n$#!."
  },
  "te_pa_brief_line_sanct": {
   "en": "#b Concessions troubled by UN sanctions:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!.",
@@ -41256,8 +41256,8 @@
   "ru": "#b Объявлено забастовок:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!."
  },
  "te_pa_brief_line_tax": {
-  "en": "#b Tax refusals and parallel administrations begun:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!. Tax revenue lost to them and to attacks on tax offices: about @money!#v [ScriptContainer.GetVariableValue('te_pa_br_x')|K]#!.",
-  "ru": "#b Отказы платить налоги и начатые параллельные администрации:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!. Налоговые доходы, потерянные из-за них и нападений на налоговые управления: около @money!#v [ScriptContainer.GetVariableValue('te_pa_br_x')|K]#!."
+  "en": "#b Tax refusals and parallel administrations begun:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!. Tax revenue lost to them and to attacks on tax offices: about @money!#v $te_pa_brief_fig_x$#!.",
+  "ru": "#b Отказы платить налоги и начатые параллельные администрации:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!. Налоговые доходы, потерянные из-за них и нападений на налоговые управления: около @money!#v $te_pa_brief_fig_x$#!."
  },
  "te_pa_brief_line_un": {
   "en": "#b Reactions to the government's votes at the United Nations:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!.",
@@ -41280,8 +41280,8 @@
   "ru": " #v [ScriptContainer.GetVariableValue('te_pa_br_u')|0]#! — от пока неизвестных авторов."
  },
  "te_pa_brief_unknown_money": {
-  "en": " @money!#v [ScriptContainer.GetVariableValue('te_pa_br_u')|K]#! from givers still unknown.",
-  "ru": " @money!#v [ScriptContainer.GetVariableValue('te_pa_br_u')|K]#! — от пока неизвестных дарителей."
+  "en": " @money!#v $te_pa_brief_fig_u$#! from givers still unknown.",
+  "ru": " @money!#v $te_pa_brief_fig_u$#! — от пока неизвестных дарителей."
  },
  "te_pa_brief_who_firm_gone": {
   "en": "#b a firm since dissolved#!",
@@ -49970,6 +49970,10 @@
  "te_pa_pr_broken_word_desc": {
   "en": "We pledged to protect a firm's concession abroad and did not act when it was lost.",
   "ru": "Мы обязались защищать концессию компании за рубежом и не действовали, когда она была потеряна."
+ },
+ "te_pa_pr_default_closed_tt": {
+  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we stand aside.",
+  "ru": "Мы поощряем компанию, но её петицию нельзя поддержать в другой стране, пока мы не изучим [Concept('concept_technology','технологию')] $corporate_charters$, поэтому мы остаёмся в стороне."
  },
  "te_pa_pr_default_colony_tt": {
   "en": "We favor the firm, so its petition is backed. We stake our claim to the land around its trading post and take colonization rights over it, with a ten-year truce, and our Involvement in the region rises.",
@@ -61198,5 +61202,53 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "ru": "Финансирование психического здоровья молодёжи"
+ },
+ "te_pa_brief_fig_n": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]"
+ },
+ "te_pa_brief_fig_n_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]"
+ },
+ "te_pa_brief_fig_n_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]"
+ },
+ "te_pa_brief_fig_top": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]"
+ },
+ "te_pa_brief_fig_top_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]"
+ },
+ "te_pa_brief_fig_top_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]"
+ },
+ "te_pa_brief_fig_u": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]"
+ },
+ "te_pa_brief_fig_u_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]"
+ },
+ "te_pa_brief_fig_u_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]"
+ },
+ "te_pa_brief_fig_x": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]",
+  "ru": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]"
+ },
+ "te_pa_brief_fig_x_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]"
+ },
+ "te_pa_brief_fig_x_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]",
+  "ru": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]"
  }
 }
