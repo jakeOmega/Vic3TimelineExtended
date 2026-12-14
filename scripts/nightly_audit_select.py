@@ -147,6 +147,7 @@ EXCLUDED_REGISTRY_GLOBS = [
     "common/power_bloc_names/te_capital_power_bloc_names_generated.txt",
     "common/cultures/te_merged_cultures.txt",
     "common/discrimination_traits/te_merged_culture_traits.txt",
+    "common/discrimination_trait_groups/te_merged_culture_trait_groups.txt",
     "common/static_modifiers/te_merged_culture_static_modifiers.txt",
     "common/modifier_type_definitions/te_merged_culture_modifier_types.txt",
     "common/scripted_triggers/te_culture_merges_generated_triggers.txt",
