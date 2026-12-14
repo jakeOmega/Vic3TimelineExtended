@@ -27,7 +27,7 @@ SANE = {
     "te_dg_provinces": 40.0, "te_dg_e0": 40.0, "te_dg_cbr": 36.0, "te_dg_cdr": 28.0, "te_dg_net_migration": -20_000.0,
     "te_dg_in_crowd": 0.0, "te_dg_m_inf": 0.86, "te_dg_mb": -0.36, "te_dg_md": -0.73, "te_dg_tb_b": 0.68,
     "te_dg_tb_d": 0.40, "te_dg_os_b": 0.0, "te_dg_os_d": 0.31, "te_dg_q_b": -0.025, "te_dg_q_d": 0.0,
-    "te_dg_rate_clamp_d": 0.0,
+    "te_dg_rate_clamp_d": 0.0, "te_dg_stepped": 1.0,
 }
 # Sindh (F48) in the 1923-01-01 autosave: 1.19 billion people, still in range, with a collapsed life table.
 SINDH = {**SANE, "te_dg_walk_pop": 1_191_971_667.0, "te_dg_walk_pop_prev": 1_279_442_741.0, "te_dg_year": 1922.0,
@@ -192,6 +192,20 @@ class TestTripwire(unittest.TestCase):
         self.assert_quiet({**west_indies, "te_dg_cdr": 1.5})
         # the floor needn't hold now: a window that ran on it and killed almost nobody is the sign
         self.assert_trips({**west_indies, "te_dg_rate_clamp_d": 0.0, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}, 5)
+
+    def test_sign_5_reads_a_step_its_uploads_and_a_life_table_that_says_people_die(self):
+        """The re-review of #1500's fix. At the floor a state dies at the model's rate or above, so deaths under 5 per
+        1,000 there mean a model rate under 5: sane at a late game's long lives, not under a life expectancy of 60."""
+        floored = {**SANE, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}
+        self.assert_trips(floored, 5)
+        # a seed writes no deaths, so its rate reads 0 (a re-seed after a gap, on a state whose last step floored)
+        self.assert_quiet({**floored, "te_dg_stepped": 0.0, "te_dg_cdr": 0.0})
+        # a late game's state at the floor, dying at a few per 1,000 because its people live long
+        self.assert_quiet({**floored, "te_dg_e0": 60.0, "te_dg_cdr": 3.0})
+        self.assert_trips({**floored, "te_dg_e0": 59.9, "te_dg_cdr": 3.0}, 5)
+        # uploaded minds leave the engine as deaths do, and the model's rate counts them
+        self.assert_quiet({**floored, "te_dg_cdr": 3.0, "te_dg_um_rate": 2.5})
+        self.assert_trips({**floored, "te_dg_cdr": 3.0, "te_dg_um_rate": 1.9}, 5)
 
     def test_the_rates_of_a_tiny_state_say_nothing(self):
         for change in ({"te_dg_e0": 0.5}, {"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}, {"te_dg_in_crowd": 9.0},
