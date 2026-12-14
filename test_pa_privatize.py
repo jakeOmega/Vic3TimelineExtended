@@ -193,6 +193,14 @@ class AccountingTest(unittest.TestCase):
                        "te_pa_pz_dom_private_value < te_pa_pz_f_max"):
             self.assertIn(needle, trig)
 
+    def test_a_line_binds_its_container(self):
+        # A list row's datacontext is the scope, not the container: without the binding no line drew in game
+        # (the privatization probe, 2026-12-14).
+        gui = text("gui/te_pa_window.gui")
+        line = gui[gui.index("type te_pa_pz_line"):]
+        line = line[:line.index("\n\t}\n")]
+        self.assertIn('datacontext = "[Scope.GetScriptContainer]"', line)
+
 
 if __name__ == "__main__":
     unittest.main()

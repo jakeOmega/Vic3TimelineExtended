@@ -3066,6 +3066,7 @@ types te_pa_window_types
 	### One line of the list, its container the datacontext: the building,
 	### state and levels, then the three terms.
 	type te_pa_pz_line = flowcontainer {
+		datacontext = "[Scope.GetScriptContainer]"
 		visible = "[GetVariableSystem.HasValue( 'te_pa_actor_focus', ScriptContainer.MakeScope.Var('te_pa_pz_firm').GetCompany.GetNameNoFormatting )]"
 		direction = vertical
 		ignoreinvisible = yes
