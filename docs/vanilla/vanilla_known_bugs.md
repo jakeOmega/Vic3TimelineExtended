@@ -1664,6 +1664,15 @@ Error: remove_variable effect [ This scope does not have variables ]
 
 `je_great_game_control`'s `outcome` block (line 325) ends with `je_great_game_control_cleanup = yes` (00_victoria_cleanup_scripted_effects.txt), whose `hidden_effect` removes `great_game_no_longer_power_bloc_leader_var` and `great_game_subjected_var` in whatever scope the outcome runs it in, and that scope holds no variables. Which scope that is wasn't checked. Two lines, one per variable, 1936.7.14 of a 1931–1938 game (2026-11-12), no mod frame; the two variables stay set wherever they were set.
 
+### `common/journal_entries/06_iberia.txt:296` — the Iberian entry's outcome runs its cleanup in a scope with no variables (1.15)
+- stack: vanilla only
+
+```
+Error: remove_variable effect [ This scope does not have variables ]
+```
+
+The same fault as the Great Game's above. `je_iberia`'s outcome for nobody caring about Iberia (`nobody_cares_about_iberia_tt`) runs `je_iberia_cleanup = yes` (00_victoria_cleanup_scripted_effects.txt), whose `hidden_effect` runs `remove_variable = esperanto_var` in a scope that holds no variables. One line, 1968.10.16 of the owner's game of 2026-12-13, no mod frame. The mod neither overrides nor injects into the entry; its only reads are the culture merges' `has_journal_entry = je_iberia`.
+
 ### `events/russia_events/ip5_favorites_events.txt:267, 268` — a favorite's dismissal adds loyalists in the capital of a country that has none
 - stack: vanilla only
 
@@ -2529,6 +2538,24 @@ Initializing portrait color palettes
 ```
 
 Startup trace. Not an error.
+
+### `portraitmanager.cpp:2198` — a portrait picks the same accessory twice
+- source: `portraitmanager.cpp:2198`
+
+```
+selected multiple times for portrait ID
+```
+
+`Portrait accessory 'male_beard_african_01' selected multiple times for portrait ID '201328666'`: two lines a draw, four in all, while the game was paused at 1967.10.8 of the owner's game of 2026-12-13. The mod defines no genes or portrait accessories (no `common/genes`, no `gfx/portraits`), so the pick is vanilla's own. Cosmetic.
+
+### `pdx_data_callstack.cpp:340` — a fleet's ship-count tooltip gets a const `MilitaryFormation`
+- source: `pdx_data_callstack.cpp:340`
+
+```
+New data types contain a 'MilitaryFormation' data context, but the provided one has the wrong constness
+```
+
+Each comes with `Data error in loc string 'MILITARY_FORMATION_SHIPS_TOOLTIP'` and `FetchData failed` lines for `MilitaryFormation.GetShipList.GetNumShips` and its `AddLocalizationIf(LessThan_int32(MilitaryFormation.GetCommandLimitRaw, …))`, which the cascade entries hide. The string is vanilla's (`ships_l_english.yml`), reached through `MILITARY_FORMATION_TOTAL_NUMBER_OF_UNITS_TOOLTIP` or `FLEET_ENTRY_FORMAT`. The mod overrides two of the files that set that tooltip, `panel_military.gui` and `military_formation_panel.gui`, and keeps vanilla's three widgets as they are (diffed against 1.15.3 on 2026-12-13); the others, `military_panel_formations.gui` and `outliner_pinnable_types.gui`, are vanilla's own, and the mod has no loc for any of the three keys. 33 lines in one second at 1967.6.12 of the owner's game of 2026-12-13, with the game running: a hover over a fleet's ship count. If a mod-only fleet panel turns up near one, read it first.
 
 ### `gui_search_bar.cpp:78` — vanilla search bar without a named edit box
 - source: `gui_search_bar.cpp:78`

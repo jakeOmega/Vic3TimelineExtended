@@ -1005,6 +1005,7 @@ held it.
 
 - In journal entry `status_desc`, `reason`, and custom tooltip loc strings, `ROOT` is the **JournalEntry scope**, not the country.
 - **Correction (2026-09-25): an event fired from a journal entry's pulse, `immediate` or `on_complete` has ROOT = the country, not the JE.** An earlier version of this bullet said the triggered event inherits the JE as ROOT. Vanilla contradicts that in script: `communism.2`, fired from `je_communism`'s `on_complete`, reads `root.bureaucracy > 0` and `c:RUS = ROOT`, and `congo_free_state_events.1`, fired from `je_congo_free_state`'s `immediate`, runs `ruler = { … }` and `create_country = { origin = ROOT }`. The `[ROOT.GetName]` failure that prompted the old claim (f1113cfb) is the loc typing rule below — in *any* event's loc, ROOT needs the `.GetCountry` hop — not evidence that ROOT was the JE. So `relations:root`, `root.var:x` and `owner = ROOT` in a JE-dispatched country event read the country; the `.GetCountry` rule applies only to loc.
+- **An entry's title has no ROOT once the entry has concluded.** The journal's Concluded list draws it with `[ConcludedJournalEntry.GetName]` (vanilla's `journal.gui`), and a title that reads `ROOT.GetCountry` there logs `Promote 'ROOT' returned nullptr` and `Data error in loc string '<key>'` many times a second while the list is on screen: the Private Actors pledge entries' did 5,310 lines in the owner's game of 2026-12-13, about 175 a second for 14 seconds while the game was paused. A title that names something of its country reads it through `GetPlayer` (`je_banking_cycle`'s, the pledges' since), which holds for an entry only a player gets; one any country can hold keeps a fixed title and puts the rest in `status_desc`. `test_journal_entry_shape.py`'s `TitleContextTest` fails on a mod title that reads `ROOT`, `THIS`, `SCOPE` or `JournalEntry`.
 - **Invalid:** `[ROOT.GetName]` — engine logs `Could not find data system function 'GetName' in 'ROOT.GetName'` and the loc string fails to render (everything up to the broken token disappears).
 - **Valid:** `[ROOT.GetCountry.GetName]`, `[ROOT.GetCountry.GetAdjective]`.
 - For script values: vanilla uses `[GetPlayer.MakeScope.ScriptValue('...')]`, though `[ROOT.ScriptValue('...')]` appears to work in some contexts.
@@ -1666,6 +1667,21 @@ Don't apply ministry laws via broad filters like `is_country_type = recognized` 
 
 `is_country_type = recognized` filter does, however, cleanly exclude Japan/Qing China at 1836 (both `unrecognized` in vanilla) — useful when targeting "Western Concert + outliers" institutional baselines that are actually broad enough to apply en masse.
 
+## Copy a Variable Only Behind a `has_variable` on Its Source: an Unset Source Leaves a Copy That Reads as Set
+
+`set_variable = { name = X value = scope:S.var:Y }` with Y unset on S leaves an X that `has_variable = X` takes for
+set and that no read can fetch. A later `has_variable = X  var:X > 0` logs, at the read just after its guard, three
+lines together: `Failed to fetch variable for 'X' due to not being set`, `Event target link 'var' returned an unset
+scope` and `Invalid left side during comparison 'var'`. The Regional Blocs' ledger copied a bloc's name code
+(`te_pa_ledger_effects.txt`) behind a test of its body word, which the monthly pass gives a bloc before its first
+naming. Three of the 35 blocs in the owner's exit save of 2026-12-13 had the word and no name. The bloc-name custom
+loc `te_rb_nm_unit` then logged the three lines 63 times each at its `te_pa_l_rb_nm` read, behind that read's
+`has_variable`. The custom loc's `AND`s stop at their first false child (the sibling branches, with their own `?=`
+first, logged nothing), so the guard passed, and the copy is the explanation that fits. It was not read from a save:
+the ledger lines involved had rotated out. Guard each copy with `has_variable` on the source variable itself, not a
+sibling, as `te_rb_st_name_copy` does; `test_rb_politics.py`'s `NameCopyTest` holds every copy of a bloc's name part
+to that.
+
 ## Guard Scope References in Triggers
 
 - **An event's `title` is read when `trigger_event` queues it, before its `immediate` runs**, even with `days = 7`, in the target's scope. `minor_events_timelineextended.7` set `contagion_crash` in its `immediate` and read `var:contagion_crash` in a `title` `triggered_desc`; every country hit for the first time logged `Failed to fetch variable for 'contagion_crash'` from the title line, framed by the `trigger_event` that queued it (153 lines, 2026-10-10). Its `desc` and `flavor` read the same variable and logged nothing. Guard a `var:` in a `title` trigger with `has_variable`, or set the variable before queueing.
@@ -2104,6 +2120,16 @@ So a rule that swaps methods by flags gets a script pass on the day its setting 
 in a running game. A switch back is left to the weekly tick, since a building on No Maintenance or a
 direct twin for a week costs nothing. The list of building types it walks is held to the buildings
 that carry the groups by `test_maintenance_tiers.py`.
+
+## `activate_production_method` Does Not Hold on a Building Still at Level 0
+
+A building queued for its first level exists at once at level 0, and `any_scope_building` finds it, but a method script
+activates on it does not stay. The AI's Space Program budget pass set the Netherlands' program onto a Mission Limit
+ceiling every month, and the saves of 1968.4.1 and 1968.7.1 still showed it at level 0 on Any Mission, the group's
+default. On 1969.1.20, five weeks after it opened, it was on the ceiling the pass had set (the owner's game of
+2026-12-13; the self-check `sr_ai_mission_ceiling` read BROKEN for it). Whether the switch never took or the opening
+reset it, the saves can't say. A check that a script switch stayed, or anything that reads a switch back, judges only a
+building at `level >= 1`, and a pass that must set a method sets it again once the building opens.
 
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 

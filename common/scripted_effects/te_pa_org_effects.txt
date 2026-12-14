@@ -1058,9 +1058,10 @@ te_pa_org_row_top_terms = {
 	set_variable = { name = te_pa_r_ml_top2 value = 0 }
 	set_variable = { name = te_pa_r_ml_top1_v value = 0 }
 	set_variable = { name = te_pa_r_ml_top2_v value = 0 }
-	# has_variable: the organization page's buttons' tooltips walk this body (te_pa_row_sync) and write nothing, so the
-	# two figures just set, removed below, are unset there; unguarded, a hover logged two lines a term every frame
-	# (5,766 lines in the owner's session of 2026-12-13). Always true when it runs.
+	# has_variable: the organization page's buttons' tooltips, and the options of te_pa_org_events.txt's Inquiry, Terms
+	# and Ban, walk this body (te_pa_row_sync) and write nothing, so the two figures just set, removed below, are unset
+	# there; unguarded, a hover logged two lines a term every frame (5,766 lines in the owner's session of 2026-12-13,
+	# and 5,994 in the next, 4,936 of them from the events' options). Always true when it runs.
 	if = {
 		limit = { has_variable = te_pa_r_ml_top1_v }
 		te_pa_org_row_top_one = { V = te_pa_r_ml_temper CODE = 2 }
