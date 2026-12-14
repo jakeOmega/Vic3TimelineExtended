@@ -7904,6 +7904,44 @@ te_rb_st_nm_body = {
 	}
 }
 
+# A Regional Bloc's whole name on a member state's Regional Bloc tile (TE_STATE_RB_NAME,
+# gui/te_state_panel_widgets.gui), read from the same copies as the map hover's and chosen by the same tests
+# (te_journal_maps.txt): a faith's or a people's name, a trait or compass name, else its seat's. The state view calls it
+# on its own State, so each picked key reads State (unlike the map's hover, which cannot read THIS).
+te_state_rb_name = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			var:te_rb_st_nm ?= 21
+			has_variable = te_rb_st_nm_s
+		}
+		localization_key = te_state_rb_nm_faith
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			var:te_rb_st_nm ?= 22
+			has_variable = te_rb_st_nm_s
+		}
+		localization_key = te_state_rb_nm_people
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			OR = { var:te_rb_st_nm ?= 1 var:te_rb_st_nm ?= 2 var:te_rb_st_nm ?= 3 var:te_rb_st_nm ?= 4 var:te_rb_st_nm ?= 7 var:te_rb_st_nm ?= 8 var:te_rb_st_nm ?= 11 var:te_rb_st_nm ?= 12 var:te_rb_st_nm ?= 13 var:te_rb_st_nm ?= 14 var:te_rb_st_nm ?= 15 var:te_rb_st_nm ?= 16 var:te_rb_st_nm ?= 17 var:te_rb_st_nm ?= 18 var:te_rb_st_nm ?= 19 }
+		}
+		localization_key = te_state_rb_nm_trait
+	}
+	text = {
+		localization_key = te_state_rb_nm_seat
+	}
+}
+
 # A Criminal Network's flavor (te_crim_kind, te_crim_kind_check): read off a row (te_pa_r_crim_kind), a ledger line
 # (te_pa_l_crim_kind) or the network itself (te_crim_kind). A Syndicate where none is read.
 te_crim_kind_name = {

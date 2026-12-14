@@ -823,7 +823,7 @@ works abroad and digs; the buttons, an open opportunity and Interest Group
 Approval are only on your own.
 
 The state panel of a state with a Grand Monument, yours or another country's,
-shows a Grand Monument card above the tourism card: the monument's status, name
+shows a Grand Monument card on its Local Affairs tab: the monument's status, name
 and dedication, its grandeur with a bar toward its next step, its levels and age
 once finished, and the tourism
 output and local effect it gives that state. Hover a line for its
@@ -834,7 +834,8 @@ under construction has a card of its own under it: the levels built, the
 grandeur they come to, whether levels are still being built, and on your own
 state its Dedicate button. A state with more
 than one monument lists the others in the same card, under these details, and a
-state where trophies stand shows a Trophies on Display card under it.
+state where trophies stand shows a Trophies on Display section beside it on
+the state's Local Affairs tab.
 
 The overview at the top is always shown: four boxes, two to a row, each with
 an icon, a caption, a word that turns red when something waits on you, and a
@@ -861,7 +862,7 @@ These sections follow:
 | Awaiting Dedication | Open | Only while one of your Grand Monuments is a construction site: a row for each site, with its levels built, the grandeur they come to and whether levels are still being built, and a Dedicate button under it. |
 | Archaeological Expeditions | Open | Only while you dig a buried site or one is open to you: the digs under way and the innovation they divert each week, each with its state, its weekly innovation and, abroad, its terms; then the sites you can dig, with the levels each will raise, the terms if you would dig it abroad, and a button for each method you can use. |
 | National Effects | Open | The four monument policy buttons first. Then a row for each national effect in force: Prestige and Prestige (%), Legitimacy, Cultural Pull, Education Access under Public Education, each dedication's own effect, such as Authority or Max Innovation, and each [unique dedication](#unique-dedications)'s. Each row's bar shows how far the step now being filled has come. Hover the row for the full effect, the grandeur behind it and where its next step completes. Below them, Interest Group Approval lists each group with a total; hover a group for the monuments it approves of, those it objects to, the contested ones it resents and its fading record. Fading Legitimacy shows what remains from pulling monuments down (The Old Order Torn Down) and from levels finished in hard times (Palaces amid Hardship). Opportunities Seized lists each boon in force with its months left, and each unique dedication you hold for a monument still to come. |
-| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views, as on the Trophies on Display card: Full is these rows; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
+| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views: Full is these rows; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
 | Trophies | Open | Only while you hold a trophy or The Homecoming runs: what your trophies count for, The Homecoming's months left, and a row for each trophy with its monument's picture, what it was, where it came from and when, its worth here, who claims it, and Return It or Bring It Home. Full, Short and Collapsed buttons at the top work as in Our Monuments: Short is one line for each trophy, with what it counts for and Return It or Bring It Home, the rest on hover; Collapsed shows only what your trophies count for and The Homecoming. |
 | Held Abroad | Open | Only while a trophy taken from your lands stands abroad: a row for each, with its holder and where it stands. It has the same three views: Short is one line for each trophy, with its holder; Collapsed shows only how many are abroad. |
 
@@ -949,7 +950,7 @@ The first monument is the grandest: once a new monument raised beside it has
 its dedication and name, the grander of the two stands first. Each of the others
 has its own row in the state's monument card, under the first one's details, and
 under Our Monuments, with its status and grandeur. The card's Also Standing Here
-section has the Full, Short and Collapsed buttons of the Trophies on Display
+section has the Full and Short buttons of the Trophies on Display
 card, for these rows only. A contested one's row, under
 Awaiting a Decision, has Pull Down, Rededicate and Keep as Heritage; rededicating it
 makes it the state's first monument, at half its levels. An army that
@@ -1324,12 +1325,13 @@ one back:
 | Occupation | Occupy the state where it stands in a war. Its Trophies on Display card in the state view has a button for each trophy, and one taken from your lands goes straight home. |
 | Return Cultural Property | A treaty article: the holder returns every trophy taken from your lands. A war can enforce it. |
 
-The Trophies on Display card has three views, chosen by the buttons in its
-header. Full shows each trophy with its picture, where it came from and its
+The Trophies on Display card has two views, chosen by the buttons at its top.
+Full shows each trophy with its picture, where it came from and its
 Grandeur, with aggregated effects on hover. Short is one line for each trophy,
-with the rest on hover. Collapsed shows only how many trophies stand in the
-state and what they count for together. The card opens in Full, and your choice
-lasts until you leave the game.
+with the rest on hover. The section header on the Local Affairs tab folds the
+whole card and shows how many trophies stand in the state and what they count
+for together. The card opens in Full, and your choice lasts until you leave the
+game.
 
 A trophy that comes home goes back where it was taken from, with all the levels
 and years carried off. A piece of the monument standing there rejoins it, as the Quadriga

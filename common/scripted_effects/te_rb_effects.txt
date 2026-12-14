@@ -2322,10 +2322,9 @@ te_rb_politics = {
 }
 
 # Country scope, te_rb_politics: the group at place POS (from 0) among bloc N's over-represented groups, stored as
-# te_rb_top<K> with its gap (_d) and share (_s), or dropped where there is none. K is POS + 1, so the count is the
-# place's guard: a place past the list's end takes its last group again and logs (scripting_best_practices.md §
-# "`ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range"; 46 lines in the owner's
-# session of 2026-12-13, each a bloc whose second or third group repeated the one above it).
+# te_rb_top<K> with its gap (_d) and share (_s), or dropped where there is none. The count guard keeps a place past the
+# end of the list empty: unguarded, the engine clamps position to the last group, and a bloc with two over-represented
+# groups listed its second one twice (Jake, 2026-12-14; scripting_best_practices.md § ordered_scope_state clamps).
 te_rb_pol_top = {
 	scope:te_rb_pb = {
 		te_pa_drop = { VAR = te_rb_top$K$ }
@@ -2335,8 +2334,8 @@ te_rb_pol_top = {
 	if = {
 		limit = {
 			any_interest_group = {
-				var:te_rb_over > 0
 				count >= $K$
+				var:te_rb_over > 0
 			}
 		}
 		ordered_interest_group = {
