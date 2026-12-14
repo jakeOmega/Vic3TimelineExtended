@@ -192,22 +192,6 @@ te_fptp_clear_major_marks = {
 	}
 }
 
-# Country scope, the winner of a civil war (te_civil_war_on_won). A
-# revolution's winner continues the nation: when the nation held first past the
-# post (te_fptp_var, which the merge hands to a winner that lacked it) and the
-# winner's voting law allows it but lacks it, ask whether to keep it, as a
-# change of voting law does. A no-op for a winner that holds it.
-te_fptp_repair_after_civil_war = {
-	if = {
-		limit = {
-			has_variable = te_fptp_var
-			te_fptp_on_allowed_voting_law = yes
-			NOT = { te_fptp_in_force = yes }
-		}
-		trigger_event = { id = te_fptp_events.1 popup = yes }
-	}
-}
-
 # Country scope. Saves scope:te_fptp_sponsor_ig: the group with the most clout
 # in one of the two largest parties, or with the most clout of all when no
 # party is marked.

@@ -4342,8 +4342,11 @@ te_rb_dir_sync = {
 	}
 }
 
-# Container actor scope, a bloc (scope:te_pa_home its country): the issue line of the directive te_rb_dir names.
-te_rb_dir_line = {
+# Container actor scope, a bloc (scope:te_pa_home its country): issue directive D (1 to 4), the bloc holding none.
+# Its issue line, and its Authority charged at once (te_rb_dir_auth_refresh).
+te_rb_dir_issue = {
+	set_variable = { name = te_rb_dir value = $D$ }
+	# Container actor scope, a bloc (scope:te_pa_home its country): the issue line of the directive te_rb_dir names.
 	if = {
 		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
 		if = {
@@ -4363,13 +4366,6 @@ te_rb_dir_line = {
 			te_pa_ledger_firm = { VERB = 732 }
 		}
 	}
-}
-
-# Container actor scope, a bloc (scope:te_pa_home its country): issue directive D (1 to 4), the bloc holding none.
-# Its issue line, and its Authority charged at once (te_rb_dir_auth_refresh).
-te_rb_dir_issue = {
-	set_variable = { name = te_rb_dir value = $D$ }
-	te_rb_dir_line = yes
 	scope:te_pa_home ?= { te_rb_dir_auth_refresh = yes }
 	te_pa_row_sync = yes
 }
@@ -4416,15 +4412,6 @@ te_rb_dir_auth_refresh_now = {
 	}
 	else = {
 		te_pa_drop = { VAR = te_rb_dir_auth_s }
-	}
-}
-
-# Country scope, te_pa_monthly's end (ROOT the country): the month's refresh, after every step that can issue, withdraw,
-# lapse or end a directive. It also charges a save's directives from before 2026-12-13, which were decrees.
-te_rb_dir_auth_month = {
-	if = {
-		limit = { this = root }
-		te_rb_dir_auth_refresh_now = yes
 	}
 }
 

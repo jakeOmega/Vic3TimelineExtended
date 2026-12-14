@@ -359,10 +359,30 @@ te_civil_war_on_won = {
 			te_demog_bills_apply = yes
 		}	# Demographics: the pension setting and the bills
 		te_demog_um_repair_after_civil_war = yes	# Demographics: the nation's uploaded minds and their two modifiers
-		te_fptp_repair_after_civil_war = yes		# First Past the Post: ask whether to keep it
+		# Country scope, the winner of a civil war (te_civil_war_on_won). A
+		# revolution's winner continues the nation: when the nation held first past the
+		# post (te_fptp_var, which the merge hands to a winner that lacked it) and the
+		# winner's voting law allows it but lacks it, ask whether to keep it, as a
+		# change of voting law does. A no-op for a winner that holds it.
+		if = {
+			limit = {
+				has_variable = te_fptp_var
+				te_fptp_on_allowed_voting_law = yes
+				NOT = { te_fptp_in_force = yes }
+			}
+			trigger_event = { id = te_fptp_events.1 popup = yes }
+		}		# First Past the Post: ask whether to keep it
 		te_history_repair_after_civil_war = yes	# #1477: the charts' history stores
 		gw_ai_repair_after_civil_war = yes		# Climate AI: the movement's yearly locks start afresh
-		te_scaling_inherited_selfcheck_mark = yes	# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
+		# Country scope: the winner of a civil war (te_civil_war_on_won), while its
+		# side variables still say who won.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_sc_scaling_inherited_done }
+				var:te_cw_rebels_won ?= 1
+			}
+			trigger_event = { id = te_scaling_selfcheck.1 days = 30 }
+		}	# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 		te_pa_repair_after_civil_war = yes		# Private Actors: probe 8, the firms' records (te_pa_core_effects.txt)
 		te_civil_war_repoint_uprisings = yes
 		te_civil_war_clear = yes

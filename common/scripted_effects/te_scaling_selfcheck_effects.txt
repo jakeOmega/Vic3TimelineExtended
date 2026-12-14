@@ -84,14 +84,3 @@ te_scaling_live_selfcheck_book = {
 	}
 }
 
-# Country scope: the winner of a civil war (te_civil_war_on_won), while its
-# side variables still say who won.
-te_scaling_inherited_selfcheck_mark = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_sc_scaling_inherited_done }
-			var:te_cw_rebels_won ?= 1
-		}
-		trigger_event = { id = te_scaling_selfcheck.1 days = 30 }
-	}
-}

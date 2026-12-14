@@ -72,7 +72,7 @@ class AuthorityTest(unittest.TestCase):
         # one refresh an effect: deferred to the pulse's end inside it, the month's refresh after the osa costs'
         self.assertIn("NOT = { has_variable = te_pa_press_in_pulse }", block(fx, "te_rb_dir_auth_refresh"))
         core = read(CORE)
-        self.assertLess(core.index("remove_variable = te_pa_press_in_pulse"), core.index("te_rb_dir_auth_month = yes"))
+        self.assertLess(core.index("remove_variable = te_pa_press_in_pulse"), core.index("te_rb_dir_auth_refresh_now = yes"))
         for name in ("te_rb_dir_issue", "te_rb_dir_withdraw", "te_rb_dir_sync"):
             self.assertIn("te_rb_dir_auth_refresh = yes", block(fx, name), name)
         self.assertIn("te_rb_dir_auth_refresh = yes", block(fx, "te_rb_end"))

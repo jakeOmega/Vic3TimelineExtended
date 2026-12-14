@@ -367,16 +367,6 @@ te_mon_effect_fx_shock_tt = {
 	}
 }
 
-# §12.3 Devalue: the index is SET (documented exception #1 to "events never
-# write the index"). Replaces the te_mon_peg_devalued timed modifier — same
-# peak, same impulse (§15.2). te_fx_avg is NOT re-seeded: a devaluation is
-# exactly the move against its own average that imported inflation exists to
-# price, on top of te_mon_peg_devaluation_pressure.
-te_mon_effect_fx_devalue_peg = {
-	set_variable = { name = te_fx_index value = te_mon_fx_devalue_index }
-	set_variable = { name = te_fx_devalued_months value = te_mon_fx_devalue_months }
-}
-
 # A new currency (currency reform, §9.2): the old one's history is void, so the
 # average re-seeds and nothing is imported off a comparison with dead money.
 te_mon_effect_fx_reseed_average = {

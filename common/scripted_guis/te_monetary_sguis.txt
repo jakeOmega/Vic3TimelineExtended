@@ -313,19 +313,44 @@ banking_mon_control_sgui = {
 	effect = {
 		if = {
 			limit = { exists = scope:op scope:op = 0 }
-			te_mon_effect_target_step_down = yes
+			hidden_effect = {
+				change_variable = { name = te_policy_rate_target subtract = 1 }
+				clamp_variable = {
+					name = te_policy_rate_target
+					min = te_mon_target_min
+					max = te_mon_target_max
+				}
+			}
+			custom_tooltip = banking_mon_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 1 }
-			te_mon_effect_target_step_up = yes
+			hidden_effect = {
+				change_variable = { name = te_policy_rate_target add = 1 }
+				clamp_variable = {
+					name = te_policy_rate_target
+					min = te_mon_target_min
+					max = te_mon_target_max
+				}
+			}
+			custom_tooltip = banking_mon_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 2 }
-			te_mon_effect_delegate_on = yes
+			# Delegation is free and reversible (§6). Turning it off leaves the target where
+			# the mandate last put it, so the player resumes from the bank's setting rather
+			# than from whatever they had chosen before delegating.
+			hidden_effect = {
+				set_variable = { name = te_mon_delegated value = 1 }
+			}
+			custom_tooltip = banking_mon_delegate_on_tt
 		}
 		else_if = {
 			limit = { scope:op = 3 }
-			te_mon_effect_delegate_off = yes
+			hidden_effect = {
+				set_variable = { name = te_mon_delegated value = 0 }
+			}
+			custom_tooltip = banking_mon_delegate_off_tt
 		}
 		else_if = {
 			limit = { scope:op = 4 }
@@ -349,27 +374,88 @@ banking_mon_control_sgui = {
 		}
 		else_if = {
 			limit = { scope:op = 7 }
-			te_mon_effect_monetisation_step_down = yes
+			# MONETISING THE DEFICIT (§11). The same stepper shape as the rate target, and
+			# for the same reason: the pair writes te_monetisation_level and nothing else,
+			# and step 1b of the next monthly pulse turns the number into minting, into a
+			# risk premium and into inflation pressure. Calling the update from here would
+			# age a month of hidden state per click.
+			#
+			# ELIGIBILITY is te_mon_can_monetise (fiat or digital, a national bank, not
+			# independent, not a command economy, not dollarised), which the dashboard asks
+			# in its `is_valid` so the greyed-out tooltip and the effect can never
+			# disagree — and which step 1b re-asks every month, so a level held through a
+			# law change is taken away on the next pulse rather than lingering.
+			#
+			# The clamp is here as well as in step 1b because a click and the monthly pass
+			# can race across a law change, and clamping twice is free.
+			hidden_effect = {
+				change_variable = { name = te_monetisation_level subtract = 1 }
+				clamp_variable = {
+					name = te_monetisation_level
+					min = 0
+					max = te_mon_monetisation_max
+				}
+			}
+			custom_tooltip = banking_mon_monetise_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 8 }
-			te_mon_effect_monetisation_step_up = yes
+			hidden_effect = {
+				change_variable = { name = te_monetisation_level add = 1 }
+				clamp_variable = {
+					name = te_monetisation_level
+					min = 0
+					max = te_mon_monetisation_max
+				}
+			}
+			custom_tooltip = banking_mon_monetise_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 9 }
-			te_mon_effect_target_fine_down = yes
+			# THE FINE AND THE FAR STEP (ctrl-click and shift-click on the same two
+			# buttons — ops 9-12 of banking_mon_control_sgui). A tenth of a point, because
+			# under a gold standard the dial is now set against a fractional world rate and
+			# a whole point of gap is 0.2% of GDP a month (§12.2); and straight to the
+			# regime's limit, because fifteen clicks is not a decision. Both clamp against
+			# te_mon_target_min / _max like the whole-point step, so neither can leave a
+			# target the next pulse would undo. The target is therefore no longer always an
+			# integer: the three ordinary mandates still round theirs to one, peg defence
+			# rounds to a tenth (step 2), and a manual target is whatever the player set.
+			hidden_effect = {
+				change_variable = { name = te_policy_rate_target subtract = 0.1 }
+				clamp_variable = {
+					name = te_policy_rate_target
+					min = te_mon_target_min
+					max = te_mon_target_max
+				}
+			}
+			custom_tooltip = banking_mon_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 10 }
-			te_mon_effect_target_fine_up = yes
+			hidden_effect = {
+				change_variable = { name = te_policy_rate_target add = 0.1 }
+				clamp_variable = {
+					name = te_policy_rate_target
+					min = te_mon_target_min
+					max = te_mon_target_max
+				}
+			}
+			custom_tooltip = banking_mon_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 11 }
-			te_mon_effect_target_to_min = yes
+			hidden_effect = {
+				set_variable = { name = te_policy_rate_target value = te_mon_target_min }
+			}
+			custom_tooltip = banking_mon_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 12 }
-			te_mon_effect_target_to_max = yes
+			hidden_effect = {
+				set_variable = { name = te_policy_rate_target value = te_mon_target_max }
+			}
+			custom_tooltip = banking_mon_step_tt
 		}
 		else_if = {
 			limit = { scope:op = 13 }
