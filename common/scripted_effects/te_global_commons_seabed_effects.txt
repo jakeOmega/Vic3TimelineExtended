@@ -942,7 +942,31 @@ te_seabed_yearly_pass = {
 	te_seabed_pass_subject_claims = yes
 	# 7c. The rush's newcomers: a country this sharing first gave a share in a
 	# basin, told to the countries already there (seabed claims spec § 7).
-	te_seabed_claimant_notices = yes
+	# No scope, after the sharing's leases and pacts (seabed claims spec § 7): in
+	# each basin, a country this sharing first gives a share (te_seabed_ent at
+	# te_seabed_share_min or more and no te_seabed_claimed mark yet; one licence
+	# while the pools were a fifth of this size) is told to every other player with a
+	# share there since an earlier sharing and coast on the basin (review I2: a
+	# distant share in every basin had a great power hear of each newcomer about
+	# four times; the message group lets a player mute the rest); then every
+	# country with a share is marked, for good, so one that loses its share and
+	# wins it back isn't new.
+	# The first sharing this runs, a new game's first or an old save's first since
+	# the notices came in, only marks: every share is new then.
+	if = {
+		limit = { has_global_variable = te_seabed_claimed_seeded }
+		te_seabed_claimant_notice = { B = pacific }
+		te_seabed_claimant_notice = { B = atlantic }
+		te_seabed_claimant_notice = { B = indian }
+		te_seabed_claimant_notice = { B = arctic }
+		te_seabed_claimant_notice = { B = southern }
+	}
+	te_seabed_mark_claimed = { B = pacific }
+	te_seabed_mark_claimed = { B = atlantic }
+	te_seabed_mark_claimed = { B = indian }
+	te_seabed_mark_claimed = { B = arctic }
+	te_seabed_mark_claimed = { B = southern }
+	set_global_variable = te_seabed_claimed_seeded
 	# 8. A policy that holds influence for a country that can no longer claim.
 	every_country = {
 		limit = {
@@ -3142,34 +3166,6 @@ te_seabed_world_totals = {
 		limit = { has_global_variable = te_seabed_full_$B$ }
 		remove_global_variable = te_seabed_full_$B$
 	}
-}
-
-# No scope, after the sharing's leases and pacts (seabed claims spec § 7): in
-# each basin, a country this sharing first gives a share (te_seabed_ent at
-# te_seabed_share_min or more and no te_seabed_claimed mark yet; one licence
-# while the pools were a fifth of this size) is told to every other player with a
-# share there since an earlier sharing and coast on the basin (review I2: a
-# distant share in every basin had a great power hear of each newcomer about
-# four times; the message group lets a player mute the rest); then every
-# country with a share is marked, for good, so one that loses its share and
-# wins it back isn't new.
-# The first sharing this runs, a new game's first or an old save's first since
-# the notices came in, only marks: every share is new then.
-te_seabed_claimant_notices = {
-	if = {
-		limit = { has_global_variable = te_seabed_claimed_seeded }
-		te_seabed_claimant_notice = { B = pacific }
-		te_seabed_claimant_notice = { B = atlantic }
-		te_seabed_claimant_notice = { B = indian }
-		te_seabed_claimant_notice = { B = arctic }
-		te_seabed_claimant_notice = { B = southern }
-	}
-	te_seabed_mark_claimed = { B = pacific }
-	te_seabed_mark_claimed = { B = atlantic }
-	te_seabed_mark_claimed = { B = indian }
-	te_seabed_mark_claimed = { B = arctic }
-	te_seabed_mark_claimed = { B = southern }
-	set_global_variable = te_seabed_claimed_seeded
 }
 
 # No scope. Each newcomer in basin $B$ in turn is saved as te_seabed_newcomer,

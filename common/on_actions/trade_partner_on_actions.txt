@@ -11,6 +11,8 @@ trade_partner_update_on_action = {
 		is_player = yes
 	}
 	effect = {
-		update_top_trade_partners = yes
+		every_market = {
+			update_market_trade_partners = yes
+		}
 	}
 }

@@ -119,8 +119,3 @@ update_market_trade_partners = {
 # Called from on_monthly_pulse_country (player only)
 # ROOT = player country
 # ============================================================================
-update_top_trade_partners = {
-	every_market = {
-		update_market_trade_partners = yes
-	}
-}
