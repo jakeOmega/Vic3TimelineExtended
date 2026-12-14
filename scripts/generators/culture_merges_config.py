@@ -556,7 +556,193 @@ MERGES: tuple[Merge, ...] = (
         ),
         threshold=Threshold(
             "bakongo", ("heritage_congolese", "heritage_eastern_bantu", "heritage_southern_bantu", "heritage_southwest_bantu"), 3),
-        peers=("south_african",),
+        peers=("south_african", "west_african"),
+    ),
+    # Tier 4 threshold merges (cross-family spec sections 6, 7 and 9.1): one part per roster culture, a lower merge's
+    # result a part of its own, pillars that are language families, and a part outside the lead's heritage group set to
+    # tier 4 by hand, each with its reason. Every one makes a language in a family of its own.
+    # European: the European heritage group without its settler heritages, Australian (both through Anglophone, a part
+    # here and of Pan-American), Boer, and the four Pan-Turkic cultures of European heritage, which go with Middle
+    # Eastern. French leads: the founding language of the European institutions. Peer of Middle Eastern (Armenian) and
+    # of Pan-American (the Anglophone result).
+    Merge(
+        "european", "cm_european", _new("European", 30, 60, 170),
+        core=(),
+        optional=(
+            # Romance
+            _p("french"), _p("occitan"), _p("francoprovencal"), _p("wallonian"), _p("catalan"), _p("spanish"),
+            _p("portuguese"), _p("galician"), _p("aragonese"), _p("asturleonese"), _p("iberian"), _p("north_italian"),
+            _p("south_italian"), _p("corsican"), _p("romanian"),
+            # Germanic
+            _p("north_german"), _p("south_german"), _p("east_german"), _p("alemannic"), _p("dutch"), _p("flemish"),
+            _p("british"), _p("scottish"), _p("danish"), _p("swedish"), _p("norwegian"), _p("icelandic"), _p("ashkenazi"),
+            # Slavic
+            _p("russian"), _p("ukrainian"), _p("byelorussian"), _p("polish"), _p("czech"), _p("slovak"), _p("sorb"),
+            _p("serb"), _p("croat"), _p("bosniak"), _p("slovene"), _p("bulgarian"),
+            # Uralic, Celtic, Baltic, the Caucasus and the rest
+            _p("finnish"), _p("karelian"), _p("estonian"), _p("hungarian"), _p("szekely"), _p("sami"), _p("mari"),
+            _p("mordvin"), _p("udmurt"),
+            _p("irish"), _p("welsh"), _p("scottish_gaelic"), _p("breton"),
+            _p("latvian"), _p("lithuanian"),
+            _p("georgian"), _p("armenian"), _p("ossetian"), _p("dagestani"), _p("chechen"), _p("abkhazian"),
+            _p("circassian"),
+            _p("albanian"), _p("greek"), _p("maltese"), _p("basque"), _p("chuvash"),
+            # Lower results
+            _p("cm_german"), _p("cm_italian"), _p("cm_latin"), _p("cm_scandinavian"), _p("cm_east_slavic"),
+            _p("cm_czechoslovak"), _p("cm_yugoslav"), _p("cm_pan_slavic"), _p("cm_anglophone"), _p("cm_belgian"),
+            _p("cm_swiss"),
+        ),
+        threshold=Threshold("french", ("language_group_romance", "language_group_germanic", "language_group_slavic"), 4),
+        cross_family=True,
+        peers=("middle_eastern", "pan_american"),
+    ),
+    # Indian: the South Asian heritage group, with Pathan (Iranian heritage, an Indo-Aryan language, its homeland in
+    # India) and the three Tibeto-Burman peoples of India's northeast (Southeast Asian heritage) by hand. Hindustani
+    # leads. Peer of Southeast Asian (Manipuri, Lushai, Naga).
+    Merge(
+        "indian", "cm_indian", _new("Indian", 250, 200, 120),
+        core=(),
+        optional=(
+            _p("hindustani"), _p("avadhi"), _p("bundeli"), _p("chhattisgarhi"), _p("bageli"), _p("bihari"),
+            _p("bengali"), _p("oriya"), _p("assamese"), _p("marathi"), _p("deccani"), _p("gujarati"), _p("rajput"),
+            _p("panjabi"), _p("sindi"), _p("kashmiri"), _p("kho"), _p("nepali"), _p("pahari"), _p("sinhala"),
+            _p("pathan", tier=4),  # Iranian heritage; Hindustani-speaking, its homeland in India
+            _p("tamil"), _p("telegu"), _p("kannada"), _p("malayalam"), _p("gondi"),
+            # Southeast Asian heritage, homelands in India's northeast
+            _p("manipuri", tier=4), _p("lushai", tier=4), _p("naga", tier=4),
+            _p("cm_indic"), _p("cm_dravidian"),
+        ),
+        threshold=Threshold("hindustani", ("language_group_indo_aryan", "language_group_dravidian"), 4),
+        cross_family=True,
+        peers=("southeast_asian",),
+    ),
+    # Middle Eastern: the Middle Eastern and Central Asian heritage groups without Pathan, with Armenian (the
+    # Persianate tradition), Sudanese and Haratin (Arabic-speaking, already in the Arab merge) and the four Pan-Turkic
+    # cultures of European heritage. The Central Asian peoples are set to tier 4 too: another heritage group, though
+    # Turkic and Iranic as two of the pillars. Mashriqi leads: Baghdad's House of Wisdom, the translation movement this
+    # merge's technology recalls. Peer of European (Armenian).
+    Merge(
+        "middle_eastern", "cm_middle_eastern", _new("Middle Eastern", 0, 100, 60),
+        core=(),
+        optional=(
+            # Semitic
+            _p("mashriqi"), _p("misri"), _p("maghrebi"), _p("bedouin"), _p("yemenite"), _p("bidan"), _p("assyrian"),
+            _p("sudanese", tier=4), _p("haratin", tier=4),  # Afro-Arab heritage, Arabic-speaking, in the Arab merge
+            # Iranic
+            _p("persian"), _p("luri"), _p("kurdish"), _p("baluchi"), _p("mazanderani"), _p("pashtun"), _p("tajik"),
+            _p("hazara", tier=4),  # Central Asian heritage group
+            # Turkic
+            _p("turkish"), _p("azerbaijani"),
+            _p("turkmen", tier=4), _p("uzbek", tier=4), _p("kazak", tier=4), _p("kirgiz", tier=4),
+            _p("uighur", tier=4),  # Central Asian heritage group
+            # European heritage, in the Pan-Turkic merge
+            _p("tatar", tier=4), _p("bashkir", tier=4), _p("crimean_tatar", tier=4), _p("caucasian_turk", tier=4),
+            # The rest
+            _p("berber"), _p("tuareg"), _p("sephardic"),
+            _p("armenian", tier=4),  # European heritage; the Persianate tradition
+            # Lower results
+            _p("cm_arab"), _p("cm_oghuz_turkic"), _p("cm_pan_turkic"),
+        ),
+        threshold=Threshold("mashriqi", ("language_group_semitic", "language_group_iranic", "language_group_turkic"), 4),
+        cross_family=True,
+        peers=("european",),
+    ),
+    # Ethiopian (the Horn of Africa): the Abyssinian heritage and Somali, Semitic and Kushitic. Amhara leads.
+    Merge(
+        "ethiopian", "cm_ethiopian", _new("Ethiopian", 80, 30, 90),
+        core=(),
+        optional=(
+            _p("amhara"), _p("tigray"), _p("oromo"), _p("afar"), _p("sidama"), _p("beja"), _p("somali"),
+        ),
+        threshold=Threshold("amhara", ("language_group_semitic", "language_group_kushitic"), 4),
+        cross_family=True,
+    ),
+    # Pan-American: the Latin American and North American settler heritages, with the five Afro-American cultures
+    # (African diaspora heritage) by hand, and the results of the American merges, Anglophone among them. Yankee leads.
+    # Peer of European (the Anglophone result, whose homelands span the Atlantic).
+    Merge(
+        "pan_american", "cm_pan_american", _new("Pan-American", 120, 30, 150),
+        core=(),
+        optional=(
+            # Germanic
+            _p("yankee"), _p("dixie"), _p("anglo_canadian"),
+            # Romance
+            _p("franco_canadian"), _p("cajun"), _p("mexican"), _p("central_american"), _p("caribeno"), _p("colombian"),
+            _p("venezuelan"), _p("ecuadorian"), _p("north_andean"), _p("south_andean"), _p("peruvian"), _p("bolivian"),
+            _p("chilean"), _p("platinean"), _p("argentine"), _p("uruguayan"), _p("paraguayan"), _p("brazilian"),
+            _p("nordestino"), _p("paulista"), _p("amazonic"), _p("sulista"),
+            # African diaspora heritage: the Americas are their homeland
+            _p("afro_american", tier=4), _p("afro_caribbean", tier=4), _p("afro_caribeno", tier=4),
+            _p("afro_brazilian", tier=4), _p("afro_antillean", tier=4),
+            # Lower results
+            _p("cm_american"), _p("cm_anglophone"), _p("cm_canadian"), _p("cm_platine"), _p("cm_andean"),
+            _p("cm_gran_colombian"), _p("cm_latin_american"),
+        ),
+        threshold=Threshold("yankee", ("language_group_germanic", "language_group_romance"), 4),
+        cross_family=True,
+        peers=("european",),
+    ),
+    # East Asian: the Sinitic, Japonic and Koreanic peoples, Miao and Yi, with Vietnamese, Zhuang and Manchu (the
+    # Sinosphere tradition) by hand. Tibetan is left out (spec section 10, Q9). Han leads. Peer of Southeast Asian
+    # (Vietnamese, Zhuang).
+    Merge(
+        "east_asian", "cm_east_asian", _new("East Asian", 230, 0, 110),
+        core=(),
+        optional=(
+            _p("han"), _p("yue"), _p("min"), _p("hakka"), _p("japanese"), _p("ryukyuan"), _p("korean"), _p("miao"),
+            _p("yi"),
+            # The Sinosphere tradition: another heritage group
+            _p("vietnamese", tier=4), _p("zhuang", tier=4), _p("manchu", tier=4),
+        ),
+        threshold=Threshold("han", ("language_group_sinitic", "language_group_japonic", "language_group_koreanic"), 4),
+        cross_family=True,
+        peers=("southeast_asian",),
+    ),
+    # Southeast Asian: the Southeast Asian heritage group, Austronesian, Daic and Austroasiatic (and Tibeto-Burman, and
+    # the two Hispanophone Filipino cultures). Javan leads: Indonesia, the largest people. Peer of East Asian
+    # (Vietnamese, Zhuang) and Indian (Manipuri, Lushai, Naga).
+    Merge(
+        "southeast_asian", "cm_southeast_asian", _new("Southeast Asian", 30, 150, 150),
+        core=(),
+        optional=(
+            # Austronesian
+            _p("javan"), _p("malay"), _p("sumatran"), _p("bornean"), _p("balinese"), _p("batak"), _p("dayak"),
+            _p("moluccan"), _p("champa"), _p("filipino"), _p("tagalog"), _p("visayan"), _p("ilocano"), _p("moro"),
+            _p("lumad"),
+            # Daic
+            _p("thai"), _p("lao"), _p("shan"), _p("zhuang"),
+            # Austroasiatic
+            _p("vietnamese"), _p("khmer"), _p("mon"), _p("khmu"),
+            # Tibeto-Burman
+            _p("burmese"), _p("karen"), _p("kachin"), _p("manipuri"), _p("lushai"), _p("naga"),
+            # Hispanophone
+            _p("filipino_hispanophone"), _p("filipino_mestizo"),
+            # Lower results
+            _p("cm_indonesian"), _p("cm_pan_malay"),
+        ),
+        threshold=Threshold("javan", ("language_group_austronesian", "language_group_daic", "language_group_austroasiatic"), 4),
+        cross_family=True,
+        peers=("east_asian", "indian"),
+    ),
+    # West African: the Guinean and Sahelian heritages. Hausa leads: the Sahel's trade language. Peer of Pan-Bantu
+    # (Tiv, Fang).
+    Merge(
+        "west_african", "cm_west_african", _new("West African", 170, 120, 0),
+        core=(),
+        optional=(
+            # Volta-Niger
+            _p("yoruba"), _p("ibo"), _p("edo"), _p("ewe"), _p("fon"),
+            # Mande
+            _p("mande"), _p("bambara"), _p("dyula"),
+            # Chadic
+            _p("hausa"),
+            # The rest
+            _p("akan"), _p("kru"), _p("bassa"), _p("mossi"), _p("fulbe"), _p("wolof"), _p("senufo"), _p("songhai"),
+            _p("kanuri"), _p("teda"), _p("baguirmi"), _p("sara"), _p("ibibio"), _p("kissi"), _p("tiv"), _p("fang"),
+        ),
+        threshold=Threshold("hausa", ("language_group_volta_niger", "language_group_mande", "language_group_chadic"), 4),
+        cross_family=True,
+        peers=("pan_bantu",),
     ),
 )
 

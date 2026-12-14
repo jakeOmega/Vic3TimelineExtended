@@ -395,8 +395,8 @@ United States becomes Afro-American, in New York as in Georgia, while a Britain
 that has taken Georgia makes Afro-Americans there and Anglophone Africans in
 London. Either way the pop now shares your language but not your heritage, so
 it gets the acceptance your Citizenship law gives a shared language. Hybrid
-cultures exist for 71 languages: the most widely spoken in 1836, more of
-Africa's and the Americas', and the twelve new languages culture merges create.
+cultures exist for 79 languages: the most widely spoken in 1836, more of
+Africa's and the Americas', and the twenty new languages culture merges create.
 Where your majority culture's language has none, pops are treated as under
 None.
 
@@ -465,7 +465,7 @@ cultures already in it finish converting.
 
 ### Merges and their cultures
 
-The mod defines 41 merges. A merge's core cultures must all qualify before it
+The mod defines 49 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
 or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as
@@ -554,6 +554,21 @@ that qualify then found the merge, and others join as optional cultures do.
 If the cultures that joined fall below 40%, or a pillar below a quarter, the
 merge stalls: no pop converts until they are back at half with every pillar.
 The merge is complete once every founding culture has switched.
+
+Eight tier 3 merges start on a share the same way, each with a language family
+of its own: European (French leading; Romance, Germanic and Slavic speakers as
+pillars), Indian (Hindustani; Indo-Aryan and Dravidian), Middle Eastern
+(Mashriqi; Semitic, Iranian and Turkic), Ethiopian (Amhara; Semitic and
+Cushitic), Pan-American (Yankee; English and Romance speakers), East Asian (Han;
+Chinese, Japanese and Korean), Southeast Asian (Javan; Austronesian, Tai and
+Austroasiatic) and West African (Hausa; Volta-Niger, Mande and Chadic). Each
+takes in the merges beneath it as cultures of its own: European lists German,
+Latin, Pan-Slavic, Anglophone and the rest. A culture outside the leading
+culture's heritage group joins at tier 3, the rest on their own tier, so
+Spaniards can join European before Universal Translation. Some of these share
+cultures with a neighbor: European with Middle Eastern and Pan-American,
+Southeast Asian with East Asian and Indian, and West African with Pan-Bantu.
+Whichever takes a culture in first keeps it.
 
 Most merges also have a condition of their own: what history says had to be
 settled before these peoples became one. Some need a nation formed, and count

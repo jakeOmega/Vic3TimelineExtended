@@ -84,7 +84,8 @@ def start_tier(merge):
 
 
 # The merges that start at tier 4 and mint a language family of their own (gen_culture_merges.own_family).
-OWN_FAMILY_MERGES = ("canadian", "belgian", "swiss", "south_african")
+OWN_FAMILY_MERGES = ("canadian", "belgian", "swiss", "south_african", "european", "indian", "middle_eastern", "ethiopian",
+                     "pan_american", "east_asian", "southeast_asian", "west_african")
 
 class CommittedFilesTest(unittest.TestCase):
     def test_the_committed_files_are_current(self):
@@ -181,7 +182,7 @@ class CultureTest(unittest.TestCase):
     def test_gendered_surnames_only_where_a_part_has_them(self):
         # Only the East Slavic cultures (and what is built on them) have gendered surnames.
         with_female = {c for c, body in self.cultures.items() if field(body, "female_common_last_names")}
-        self.assertEqual(with_female, {"cm_east_slavic", "cm_pan_slavic"})
+        self.assertEqual(with_female, {"cm_east_slavic", "cm_pan_slavic", "cm_european"})
         # Pan-Slavic's women draw on the Czech, Slovak, Serb ... surnames too (those
         # cultures name their women from the plain list), and on Russian women's own.
         female = field(self.cultures["cm_pan_slavic"], "female_common_last_names")
@@ -234,8 +235,9 @@ class TraitTest(unittest.TestCase):
         starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) >= 3]
         self.assertEqual(
             sorted(m.key for m in starts),
-            ["belgian", "canadian", "east_african", "indic", "latin", "latin_american", "pan_bantu", "pan_malay",
-             "pan_slavic", "pan_turkic", "south_african", "swiss"],
+            ["belgian", "canadian", "east_african", "east_asian", "ethiopian", "european", "indian", "indic", "latin",
+             "latin_american", "middle_eastern", "pan_american", "pan_bantu", "pan_malay", "pan_slavic", "pan_turkic",
+             "south_african", "southeast_asian", "swiss", "west_african"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
         self.assertEqual(languages, {f"language_cm_{m.key}" for m in starts})
@@ -266,8 +268,9 @@ class TraitTest(unittest.TestCase):
                 if len(core_heritages(merge)) > 1:
                     expected.add(f"heritage_cm_{merge.key}")
         self.assertEqual(set(self.traits), expected)
-        # Swiss, South African, Indic and Pan-Bantu mint a heritage; Canadian, Belgian and Latin American share theirs
-        self.assertEqual(len(expected), 19)
+        # Swiss, South African, Indic, Pan-Bantu and the eight tier 4 threshold merges mint a heritage; Canadian, Belgian
+        # and Latin American share theirs
+        self.assertEqual(len(expected), 35)
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -331,7 +334,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 28)
+        self.assertEqual(len(news), 36)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:

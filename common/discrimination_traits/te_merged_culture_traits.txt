@@ -113,3 +113,99 @@ heritage_cm_pan_bantu = {
 	type = heritage
 	trait_group = heritage_group_african
 }
+
+# European
+language_cm_european = {
+	type = language
+	trait_group = language_group_cm_european
+}
+
+# European
+heritage_cm_european = {
+	type = heritage
+	trait_group = heritage_group_european
+}
+
+# Indian
+language_cm_indian = {
+	type = language
+	trait_group = language_group_cm_indian
+}
+
+# Indian
+heritage_cm_indian = {
+	type = heritage
+	trait_group = heritage_group_south_asian
+}
+
+# Middle Eastern
+language_cm_middle_eastern = {
+	type = language
+	trait_group = language_group_cm_middle_eastern
+}
+
+# Middle Eastern
+heritage_cm_middle_eastern = {
+	type = heritage
+	trait_group = heritage_group_middle_eastern
+}
+
+# Ethiopian
+language_cm_ethiopian = {
+	type = language
+	trait_group = language_group_cm_ethiopian
+}
+
+# Ethiopian
+heritage_cm_ethiopian = {
+	type = heritage
+	trait_group = heritage_group_african
+}
+
+# Pan-American
+language_cm_pan_american = {
+	type = language
+	trait_group = language_group_cm_pan_american
+}
+
+# Pan-American
+heritage_cm_pan_american = {
+	type = heritage
+	trait_group = heritage_group_european
+}
+
+# East Asian
+language_cm_east_asian = {
+	type = language
+	trait_group = language_group_cm_east_asian
+}
+
+# East Asian
+heritage_cm_east_asian = {
+	type = heritage
+	trait_group = heritage_group_east_asian
+}
+
+# Southeast Asian
+language_cm_southeast_asian = {
+	type = language
+	trait_group = language_group_cm_southeast_asian
+}
+
+# Southeast Asian
+heritage_cm_southeast_asian = {
+	type = heritage
+	trait_group = heritage_group_southeast_asian
+}
+
+# West African
+language_cm_west_african = {
+	type = language
+	trait_group = language_group_cm_west_african
+}
+
+# West African
+heritage_cm_west_african = {
+	type = heritage
+	trait_group = heritage_group_african
+}

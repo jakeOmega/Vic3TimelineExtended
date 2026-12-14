@@ -285,6 +285,86 @@ cm_pan_bantu_standard_of_living_modifier_negative = {
 	state_cm_pan_bantu_standard_of_living_add = 1
 }
 
+cm_european_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_european_standard_of_living_add = 1
+}
+
+cm_european_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_european_standard_of_living_add = 1
+}
+
+cm_indian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_indian_standard_of_living_add = 1
+}
+
+cm_indian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_indian_standard_of_living_add = 1
+}
+
+cm_middle_eastern_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_middle_eastern_standard_of_living_add = 1
+}
+
+cm_middle_eastern_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_middle_eastern_standard_of_living_add = 1
+}
+
+cm_ethiopian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_ethiopian_standard_of_living_add = 1
+}
+
+cm_ethiopian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_ethiopian_standard_of_living_add = 1
+}
+
+cm_pan_american_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_pan_american_standard_of_living_add = 1
+}
+
+cm_pan_american_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_pan_american_standard_of_living_add = 1
+}
+
+cm_east_asian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_east_asian_standard_of_living_add = 1
+}
+
+cm_east_asian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_east_asian_standard_of_living_add = 1
+}
+
+cm_southeast_asian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_southeast_asian_standard_of_living_add = 1
+}
+
+cm_southeast_asian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_southeast_asian_standard_of_living_add = 1
+}
+
+cm_west_african_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_west_african_standard_of_living_add = 1
+}
+
+cm_west_african_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_west_african_standard_of_living_add = 1
+}
+
 # ---- as vanilla's 10_culture_cultural_acceptance_modifiers.txt ----
 
 cm_german_cultural_acceptance_modifier_positive = {
@@ -567,6 +647,86 @@ cm_pan_bantu_cultural_acceptance_modifier_negative = {
 	country_cm_pan_bantu_cultural_acceptance_add = 1
 }
 
+cm_european_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_european_cultural_acceptance_add = 1
+}
+
+cm_european_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_european_cultural_acceptance_add = 1
+}
+
+cm_indian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_indian_cultural_acceptance_add = 1
+}
+
+cm_indian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_indian_cultural_acceptance_add = 1
+}
+
+cm_middle_eastern_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_middle_eastern_cultural_acceptance_add = 1
+}
+
+cm_middle_eastern_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_middle_eastern_cultural_acceptance_add = 1
+}
+
+cm_ethiopian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_ethiopian_cultural_acceptance_add = 1
+}
+
+cm_ethiopian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_ethiopian_cultural_acceptance_add = 1
+}
+
+cm_pan_american_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_pan_american_cultural_acceptance_add = 1
+}
+
+cm_pan_american_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_pan_american_cultural_acceptance_add = 1
+}
+
+cm_east_asian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_east_asian_cultural_acceptance_add = 1
+}
+
+cm_east_asian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_east_asian_cultural_acceptance_add = 1
+}
+
+cm_southeast_asian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_southeast_asian_cultural_acceptance_add = 1
+}
+
+cm_southeast_asian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_southeast_asian_cultural_acceptance_add = 1
+}
+
+cm_west_african_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_west_african_cultural_acceptance_add = 1
+}
+
+cm_west_african_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_west_african_cultural_acceptance_add = 1
+}
+
 # ---- as vanilla's 11_culture_fervor_target_modifiers.txt ----
 
 cm_german_fervor_target_modifier_positive = {
@@ -847,4 +1007,84 @@ cm_pan_bantu_fervor_target_modifier_positive = {
 cm_pan_bantu_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_cm_pan_bantu_add = 1
+}
+
+cm_european_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_european_add = 1
+}
+
+cm_european_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_european_add = 1
+}
+
+cm_indian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_indian_add = 1
+}
+
+cm_indian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_indian_add = 1
+}
+
+cm_middle_eastern_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_middle_eastern_add = 1
+}
+
+cm_middle_eastern_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_middle_eastern_add = 1
+}
+
+cm_ethiopian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_ethiopian_add = 1
+}
+
+cm_ethiopian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_ethiopian_add = 1
+}
+
+cm_pan_american_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_pan_american_add = 1
+}
+
+cm_pan_american_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_pan_american_add = 1
+}
+
+cm_east_asian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_east_asian_add = 1
+}
+
+cm_east_asian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_east_asian_add = 1
+}
+
+cm_southeast_asian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_southeast_asian_add = 1
+}
+
+cm_southeast_asian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_southeast_asian_add = 1
+}
+
+cm_west_african_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_west_african_add = 1
+}
+
+cm_west_african_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_west_african_add = 1
 }

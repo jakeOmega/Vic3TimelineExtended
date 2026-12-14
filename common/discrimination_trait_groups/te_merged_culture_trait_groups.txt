@@ -19,3 +19,43 @@ language_group_cm_swiss = {
 language_group_cm_south_african = {
 	type = language
 }
+
+# European
+language_group_cm_european = {
+	type = language
+}
+
+# Indian
+language_group_cm_indian = {
+	type = language
+}
+
+# Middle Eastern
+language_group_cm_middle_eastern = {
+	type = language
+}
+
+# Ethiopian
+language_group_cm_ethiopian = {
+	type = language
+}
+
+# Pan-American
+language_group_cm_pan_american = {
+	type = language
+}
+
+# East Asian
+language_group_cm_east_asian = {
+	type = language
+}
+
+# Southeast Asian
+language_group_cm_southeast_asian = {
+	type = language
+}
+
+# West African
+language_group_cm_west_african = {
+	type = language
+}

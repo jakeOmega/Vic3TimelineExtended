@@ -2027,6 +2027,870 @@
   "en": "$hc_cm_east_african_southeast_asian$ Standard of Living",
   "ru": "Уровень жизни: $hc_cm_east_african_southeast_asian$"
  },
+ "hc_cm_east_asian_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_african$"
+ },
+ "hc_cm_east_asian_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_african$"
+ },
+ "hc_cm_east_asian_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_african$"
+ },
+ "hc_cm_east_asian_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_african$"
+ },
+ "hc_cm_east_asian_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_african$"
+ },
+ "hc_cm_east_asian_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_african$"
+ },
+ "hc_cm_east_asian_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_central_asian$"
+ },
+ "hc_cm_east_asian_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_central_asian$"
+ },
+ "hc_cm_east_asian_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_central_asian$"
+ },
+ "hc_cm_east_asian_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_central_asian$"
+ },
+ "hc_cm_east_asian_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_central_asian$"
+ },
+ "hc_cm_east_asian_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_central_asian$"
+ },
+ "hc_cm_east_asian_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_european$"
+ },
+ "hc_cm_east_asian_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_european$"
+ },
+ "hc_cm_east_asian_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_european$"
+ },
+ "hc_cm_east_asian_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_european$"
+ },
+ "hc_cm_east_asian_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_european$"
+ },
+ "hc_cm_east_asian_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_european$"
+ },
+ "hc_cm_east_asian_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_indigenous_american$"
+ },
+ "hc_cm_east_asian_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_indigenous_american$"
+ },
+ "hc_cm_east_asian_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_indigenous_american$"
+ },
+ "hc_cm_east_asian_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_indigenous_american$"
+ },
+ "hc_cm_east_asian_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_indigenous_american$"
+ },
+ "hc_cm_east_asian_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_indigenous_american$"
+ },
+ "hc_cm_east_asian_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_indigenous_oceanic$"
+ },
+ "hc_cm_east_asian_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_indigenous_oceanic$"
+ },
+ "hc_cm_east_asian_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_indigenous_oceanic$"
+ },
+ "hc_cm_east_asian_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_indigenous_oceanic$"
+ },
+ "hc_cm_east_asian_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_indigenous_oceanic$"
+ },
+ "hc_cm_east_asian_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_indigenous_oceanic$"
+ },
+ "hc_cm_east_asian_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_middle_eastern$"
+ },
+ "hc_cm_east_asian_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_middle_eastern$"
+ },
+ "hc_cm_east_asian_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_middle_eastern$"
+ },
+ "hc_cm_east_asian_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_middle_eastern$"
+ },
+ "hc_cm_east_asian_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_middle_eastern$"
+ },
+ "hc_cm_east_asian_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_middle_eastern$"
+ },
+ "hc_cm_east_asian_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_north_asian$"
+ },
+ "hc_cm_east_asian_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_north_asian$"
+ },
+ "hc_cm_east_asian_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_north_asian$"
+ },
+ "hc_cm_east_asian_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_north_asian$"
+ },
+ "hc_cm_east_asian_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_north_asian$"
+ },
+ "hc_cm_east_asian_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_north_asian$"
+ },
+ "hc_cm_east_asian_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_south_asian$"
+ },
+ "hc_cm_east_asian_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_south_asian$"
+ },
+ "hc_cm_east_asian_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_south_asian$"
+ },
+ "hc_cm_east_asian_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_south_asian$"
+ },
+ "hc_cm_east_asian_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_south_asian$"
+ },
+ "hc_cm_east_asian_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_south_asian$"
+ },
+ "hc_cm_east_asian_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_east_asian_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_southeast_asian$"
+ },
+ "hc_cm_east_asian_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_east_asian_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_east_asian_southeast_asian$"
+ },
+ "hc_cm_east_asian_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_east_asian_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_southeast_asian$"
+ },
+ "hc_cm_east_asian_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_east_asian_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_east_asian_southeast_asian$"
+ },
+ "hc_cm_east_asian_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_east_asian_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_southeast_asian$"
+ },
+ "hc_cm_east_asian_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_east_asian_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_east_asian_southeast_asian$"
+ },
+ "hc_cm_ethiopian_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_central_asian$"
+ },
+ "hc_cm_ethiopian_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_central_asian$"
+ },
+ "hc_cm_ethiopian_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_central_asian$"
+ },
+ "hc_cm_ethiopian_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_central_asian$"
+ },
+ "hc_cm_ethiopian_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_central_asian$"
+ },
+ "hc_cm_ethiopian_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_central_asian$"
+ },
+ "hc_cm_ethiopian_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_east_asian$"
+ },
+ "hc_cm_ethiopian_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_east_asian$"
+ },
+ "hc_cm_ethiopian_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_east_asian$"
+ },
+ "hc_cm_ethiopian_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_east_asian$"
+ },
+ "hc_cm_ethiopian_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_east_asian$"
+ },
+ "hc_cm_ethiopian_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_east_asian$"
+ },
+ "hc_cm_ethiopian_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_european$"
+ },
+ "hc_cm_ethiopian_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_european$"
+ },
+ "hc_cm_ethiopian_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_european$"
+ },
+ "hc_cm_ethiopian_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_european$"
+ },
+ "hc_cm_ethiopian_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_european$"
+ },
+ "hc_cm_ethiopian_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_european$"
+ },
+ "hc_cm_ethiopian_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_indigenous_american$"
+ },
+ "hc_cm_ethiopian_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_indigenous_american$"
+ },
+ "hc_cm_ethiopian_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_indigenous_american$"
+ },
+ "hc_cm_ethiopian_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_indigenous_american$"
+ },
+ "hc_cm_ethiopian_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_indigenous_american$"
+ },
+ "hc_cm_ethiopian_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_indigenous_american$"
+ },
+ "hc_cm_ethiopian_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_indigenous_oceanic$"
+ },
+ "hc_cm_ethiopian_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_indigenous_oceanic$"
+ },
+ "hc_cm_ethiopian_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_indigenous_oceanic$"
+ },
+ "hc_cm_ethiopian_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_indigenous_oceanic$"
+ },
+ "hc_cm_ethiopian_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_indigenous_oceanic$"
+ },
+ "hc_cm_ethiopian_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_indigenous_oceanic$"
+ },
+ "hc_cm_ethiopian_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_middle_eastern$"
+ },
+ "hc_cm_ethiopian_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_middle_eastern$"
+ },
+ "hc_cm_ethiopian_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_middle_eastern$"
+ },
+ "hc_cm_ethiopian_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_middle_eastern$"
+ },
+ "hc_cm_ethiopian_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_middle_eastern$"
+ },
+ "hc_cm_ethiopian_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_middle_eastern$"
+ },
+ "hc_cm_ethiopian_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_north_asian$"
+ },
+ "hc_cm_ethiopian_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_north_asian$"
+ },
+ "hc_cm_ethiopian_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_north_asian$"
+ },
+ "hc_cm_ethiopian_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_north_asian$"
+ },
+ "hc_cm_ethiopian_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_north_asian$"
+ },
+ "hc_cm_ethiopian_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_north_asian$"
+ },
+ "hc_cm_ethiopian_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_south_asian$"
+ },
+ "hc_cm_ethiopian_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_south_asian$"
+ },
+ "hc_cm_ethiopian_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_south_asian$"
+ },
+ "hc_cm_ethiopian_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_south_asian$"
+ },
+ "hc_cm_ethiopian_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_south_asian$"
+ },
+ "hc_cm_ethiopian_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_south_asian$"
+ },
+ "hc_cm_ethiopian_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_ethiopian_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_southeast_asian$"
+ },
+ "hc_cm_ethiopian_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_ethiopian_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_ethiopian_southeast_asian$"
+ },
+ "hc_cm_ethiopian_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_ethiopian_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_southeast_asian$"
+ },
+ "hc_cm_ethiopian_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_ethiopian_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_ethiopian_southeast_asian$"
+ },
+ "hc_cm_ethiopian_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_ethiopian_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_southeast_asian$"
+ },
+ "hc_cm_ethiopian_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_ethiopian_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_ethiopian_southeast_asian$"
+ },
+ "hc_cm_european_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_african$"
+ },
+ "hc_cm_european_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_african$"
+ },
+ "hc_cm_european_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_african$"
+ },
+ "hc_cm_european_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_african$"
+ },
+ "hc_cm_european_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_african$"
+ },
+ "hc_cm_european_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_african$"
+ },
+ "hc_cm_european_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_central_asian$"
+ },
+ "hc_cm_european_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_central_asian$"
+ },
+ "hc_cm_european_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_central_asian$"
+ },
+ "hc_cm_european_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_central_asian$"
+ },
+ "hc_cm_european_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_central_asian$"
+ },
+ "hc_cm_european_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_central_asian$"
+ },
+ "hc_cm_european_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_east_asian$"
+ },
+ "hc_cm_european_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_east_asian$"
+ },
+ "hc_cm_european_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_east_asian$"
+ },
+ "hc_cm_european_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_east_asian$"
+ },
+ "hc_cm_european_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_east_asian$"
+ },
+ "hc_cm_european_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_east_asian$"
+ },
+ "hc_cm_european_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_indigenous_american$"
+ },
+ "hc_cm_european_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_indigenous_american$"
+ },
+ "hc_cm_european_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_indigenous_american$"
+ },
+ "hc_cm_european_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_indigenous_american$"
+ },
+ "hc_cm_european_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_indigenous_american$"
+ },
+ "hc_cm_european_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_indigenous_american$"
+ },
+ "hc_cm_european_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_indigenous_oceanic$"
+ },
+ "hc_cm_european_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_indigenous_oceanic$"
+ },
+ "hc_cm_european_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_indigenous_oceanic$"
+ },
+ "hc_cm_european_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_indigenous_oceanic$"
+ },
+ "hc_cm_european_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_indigenous_oceanic$"
+ },
+ "hc_cm_european_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_indigenous_oceanic$"
+ },
+ "hc_cm_european_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_middle_eastern$"
+ },
+ "hc_cm_european_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_middle_eastern$"
+ },
+ "hc_cm_european_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_middle_eastern$"
+ },
+ "hc_cm_european_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_middle_eastern$"
+ },
+ "hc_cm_european_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_middle_eastern$"
+ },
+ "hc_cm_european_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_middle_eastern$"
+ },
+ "hc_cm_european_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_north_asian$"
+ },
+ "hc_cm_european_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_north_asian$"
+ },
+ "hc_cm_european_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_north_asian$"
+ },
+ "hc_cm_european_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_north_asian$"
+ },
+ "hc_cm_european_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_north_asian$"
+ },
+ "hc_cm_european_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_north_asian$"
+ },
+ "hc_cm_european_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_south_asian$"
+ },
+ "hc_cm_european_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_south_asian$"
+ },
+ "hc_cm_european_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_south_asian$"
+ },
+ "hc_cm_european_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_south_asian$"
+ },
+ "hc_cm_european_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_south_asian$"
+ },
+ "hc_cm_european_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_south_asian$"
+ },
+ "hc_cm_european_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_european_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_southeast_asian$"
+ },
+ "hc_cm_european_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_european_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_european_southeast_asian$"
+ },
+ "hc_cm_european_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_european_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_southeast_asian$"
+ },
+ "hc_cm_european_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_european_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_european_southeast_asian$"
+ },
+ "hc_cm_european_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_european_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_southeast_asian$"
+ },
+ "hc_cm_european_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_european_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_european_southeast_asian$"
+ },
+ "hc_cm_indian_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_african$"
+ },
+ "hc_cm_indian_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_african$"
+ },
+ "hc_cm_indian_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_african$"
+ },
+ "hc_cm_indian_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_african$"
+ },
+ "hc_cm_indian_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_african$"
+ },
+ "hc_cm_indian_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_african$"
+ },
+ "hc_cm_indian_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_central_asian$"
+ },
+ "hc_cm_indian_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_central_asian$"
+ },
+ "hc_cm_indian_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_central_asian$"
+ },
+ "hc_cm_indian_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_central_asian$"
+ },
+ "hc_cm_indian_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_central_asian$"
+ },
+ "hc_cm_indian_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_central_asian$"
+ },
+ "hc_cm_indian_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_east_asian$"
+ },
+ "hc_cm_indian_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_east_asian$"
+ },
+ "hc_cm_indian_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_east_asian$"
+ },
+ "hc_cm_indian_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_east_asian$"
+ },
+ "hc_cm_indian_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_east_asian$"
+ },
+ "hc_cm_indian_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_east_asian$"
+ },
+ "hc_cm_indian_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_european$"
+ },
+ "hc_cm_indian_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_european$"
+ },
+ "hc_cm_indian_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_european$"
+ },
+ "hc_cm_indian_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_european$"
+ },
+ "hc_cm_indian_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_european$"
+ },
+ "hc_cm_indian_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_european$"
+ },
+ "hc_cm_indian_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_indigenous_american$"
+ },
+ "hc_cm_indian_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_indigenous_american$"
+ },
+ "hc_cm_indian_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_indigenous_american$"
+ },
+ "hc_cm_indian_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_indigenous_american$"
+ },
+ "hc_cm_indian_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_indigenous_american$"
+ },
+ "hc_cm_indian_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_indigenous_american$"
+ },
+ "hc_cm_indian_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_indigenous_oceanic$"
+ },
+ "hc_cm_indian_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_indigenous_oceanic$"
+ },
+ "hc_cm_indian_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_indigenous_oceanic$"
+ },
+ "hc_cm_indian_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_indigenous_oceanic$"
+ },
+ "hc_cm_indian_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_indigenous_oceanic$"
+ },
+ "hc_cm_indian_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_indigenous_oceanic$"
+ },
+ "hc_cm_indian_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_middle_eastern$"
+ },
+ "hc_cm_indian_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_middle_eastern$"
+ },
+ "hc_cm_indian_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_middle_eastern$"
+ },
+ "hc_cm_indian_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_middle_eastern$"
+ },
+ "hc_cm_indian_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_middle_eastern$"
+ },
+ "hc_cm_indian_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_middle_eastern$"
+ },
+ "hc_cm_indian_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_north_asian$"
+ },
+ "hc_cm_indian_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_north_asian$"
+ },
+ "hc_cm_indian_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_north_asian$"
+ },
+ "hc_cm_indian_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_north_asian$"
+ },
+ "hc_cm_indian_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_north_asian$"
+ },
+ "hc_cm_indian_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_north_asian$"
+ },
+ "hc_cm_indian_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_indian_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_southeast_asian$"
+ },
+ "hc_cm_indian_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_indian_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_indian_southeast_asian$"
+ },
+ "hc_cm_indian_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_indian_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_southeast_asian$"
+ },
+ "hc_cm_indian_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_indian_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_indian_southeast_asian$"
+ },
+ "hc_cm_indian_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_indian_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_southeast_asian$"
+ },
+ "hc_cm_indian_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_indian_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_indian_southeast_asian$"
+ },
  "hc_cm_indic_african_cultural_acceptance_modifier_negative": {
   "en": "$hc_cm_indic_african$ Cultural Acceptance",
   "ru": "Культурное принятие: $hc_cm_indic_african$"
@@ -2674,6 +3538,438 @@
  "hc_cm_latin_southeast_asian_standard_of_living_modifier_positive": {
   "en": "$hc_cm_latin_southeast_asian$ Standard of Living",
   "ru": "Уровень жизни: $hc_cm_latin_southeast_asian$"
+ },
+ "hc_cm_middle_eastern_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_african$"
+ },
+ "hc_cm_middle_eastern_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_african$"
+ },
+ "hc_cm_middle_eastern_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_african$"
+ },
+ "hc_cm_middle_eastern_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_african$"
+ },
+ "hc_cm_middle_eastern_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_african$"
+ },
+ "hc_cm_middle_eastern_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_african$"
+ },
+ "hc_cm_middle_eastern_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_central_asian$"
+ },
+ "hc_cm_middle_eastern_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_central_asian$"
+ },
+ "hc_cm_middle_eastern_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_central_asian$"
+ },
+ "hc_cm_middle_eastern_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_central_asian$"
+ },
+ "hc_cm_middle_eastern_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_central_asian$"
+ },
+ "hc_cm_middle_eastern_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_central_asian$"
+ },
+ "hc_cm_middle_eastern_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_east_asian$"
+ },
+ "hc_cm_middle_eastern_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_east_asian$"
+ },
+ "hc_cm_middle_eastern_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_east_asian$"
+ },
+ "hc_cm_middle_eastern_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_east_asian$"
+ },
+ "hc_cm_middle_eastern_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_east_asian$"
+ },
+ "hc_cm_middle_eastern_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_east_asian$"
+ },
+ "hc_cm_middle_eastern_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_european$"
+ },
+ "hc_cm_middle_eastern_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_european$"
+ },
+ "hc_cm_middle_eastern_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_european$"
+ },
+ "hc_cm_middle_eastern_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_european$"
+ },
+ "hc_cm_middle_eastern_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_european$"
+ },
+ "hc_cm_middle_eastern_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_european$"
+ },
+ "hc_cm_middle_eastern_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_indigenous_american$"
+ },
+ "hc_cm_middle_eastern_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_indigenous_american$"
+ },
+ "hc_cm_middle_eastern_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_indigenous_american$"
+ },
+ "hc_cm_middle_eastern_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_indigenous_american$"
+ },
+ "hc_cm_middle_eastern_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_indigenous_american$"
+ },
+ "hc_cm_middle_eastern_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_indigenous_american$"
+ },
+ "hc_cm_middle_eastern_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_indigenous_oceanic$"
+ },
+ "hc_cm_middle_eastern_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_indigenous_oceanic$"
+ },
+ "hc_cm_middle_eastern_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_indigenous_oceanic$"
+ },
+ "hc_cm_middle_eastern_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_indigenous_oceanic$"
+ },
+ "hc_cm_middle_eastern_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_indigenous_oceanic$"
+ },
+ "hc_cm_middle_eastern_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_indigenous_oceanic$"
+ },
+ "hc_cm_middle_eastern_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_north_asian$"
+ },
+ "hc_cm_middle_eastern_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_north_asian$"
+ },
+ "hc_cm_middle_eastern_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_north_asian$"
+ },
+ "hc_cm_middle_eastern_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_north_asian$"
+ },
+ "hc_cm_middle_eastern_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_north_asian$"
+ },
+ "hc_cm_middle_eastern_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_north_asian$"
+ },
+ "hc_cm_middle_eastern_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_south_asian$"
+ },
+ "hc_cm_middle_eastern_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_south_asian$"
+ },
+ "hc_cm_middle_eastern_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_south_asian$"
+ },
+ "hc_cm_middle_eastern_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_south_asian$"
+ },
+ "hc_cm_middle_eastern_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_south_asian$"
+ },
+ "hc_cm_middle_eastern_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_south_asian$"
+ },
+ "hc_cm_middle_eastern_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_southeast_asian$"
+ },
+ "hc_cm_middle_eastern_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_middle_eastern_southeast_asian$"
+ },
+ "hc_cm_middle_eastern_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_southeast_asian$"
+ },
+ "hc_cm_middle_eastern_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_middle_eastern_southeast_asian$"
+ },
+ "hc_cm_middle_eastern_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_middle_eastern_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_southeast_asian$"
+ },
+ "hc_cm_middle_eastern_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_middle_eastern_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_middle_eastern_southeast_asian$"
+ },
+ "hc_cm_pan_american_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_african$"
+ },
+ "hc_cm_pan_american_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_african$"
+ },
+ "hc_cm_pan_american_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_african$"
+ },
+ "hc_cm_pan_american_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_african$"
+ },
+ "hc_cm_pan_american_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_african$"
+ },
+ "hc_cm_pan_american_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_african$"
+ },
+ "hc_cm_pan_american_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_central_asian$"
+ },
+ "hc_cm_pan_american_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_central_asian$"
+ },
+ "hc_cm_pan_american_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_central_asian$"
+ },
+ "hc_cm_pan_american_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_central_asian$"
+ },
+ "hc_cm_pan_american_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_central_asian$"
+ },
+ "hc_cm_pan_american_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_central_asian$"
+ },
+ "hc_cm_pan_american_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_east_asian$"
+ },
+ "hc_cm_pan_american_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_east_asian$"
+ },
+ "hc_cm_pan_american_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_east_asian$"
+ },
+ "hc_cm_pan_american_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_east_asian$"
+ },
+ "hc_cm_pan_american_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_east_asian$"
+ },
+ "hc_cm_pan_american_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_east_asian$"
+ },
+ "hc_cm_pan_american_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_indigenous_american$"
+ },
+ "hc_cm_pan_american_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_indigenous_american$"
+ },
+ "hc_cm_pan_american_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_indigenous_american$"
+ },
+ "hc_cm_pan_american_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_indigenous_american$"
+ },
+ "hc_cm_pan_american_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_indigenous_american$"
+ },
+ "hc_cm_pan_american_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_indigenous_american$"
+ },
+ "hc_cm_pan_american_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_indigenous_oceanic$"
+ },
+ "hc_cm_pan_american_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_indigenous_oceanic$"
+ },
+ "hc_cm_pan_american_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_indigenous_oceanic$"
+ },
+ "hc_cm_pan_american_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_indigenous_oceanic$"
+ },
+ "hc_cm_pan_american_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_indigenous_oceanic$"
+ },
+ "hc_cm_pan_american_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_indigenous_oceanic$"
+ },
+ "hc_cm_pan_american_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_middle_eastern$"
+ },
+ "hc_cm_pan_american_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_middle_eastern$"
+ },
+ "hc_cm_pan_american_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_middle_eastern$"
+ },
+ "hc_cm_pan_american_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_middle_eastern$"
+ },
+ "hc_cm_pan_american_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_middle_eastern$"
+ },
+ "hc_cm_pan_american_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_middle_eastern$"
+ },
+ "hc_cm_pan_american_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_north_asian$"
+ },
+ "hc_cm_pan_american_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_north_asian$"
+ },
+ "hc_cm_pan_american_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_north_asian$"
+ },
+ "hc_cm_pan_american_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_north_asian$"
+ },
+ "hc_cm_pan_american_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_north_asian$"
+ },
+ "hc_cm_pan_american_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_north_asian$"
+ },
+ "hc_cm_pan_american_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_south_asian$"
+ },
+ "hc_cm_pan_american_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_south_asian$"
+ },
+ "hc_cm_pan_american_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_south_asian$"
+ },
+ "hc_cm_pan_american_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_south_asian$"
+ },
+ "hc_cm_pan_american_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_south_asian$"
+ },
+ "hc_cm_pan_american_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_south_asian$"
+ },
+ "hc_cm_pan_american_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_pan_american_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_southeast_asian$"
+ },
+ "hc_cm_pan_american_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_pan_american_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_pan_american_southeast_asian$"
+ },
+ "hc_cm_pan_american_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_pan_american_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_southeast_asian$"
+ },
+ "hc_cm_pan_american_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_pan_american_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_pan_american_southeast_asian$"
+ },
+ "hc_cm_pan_american_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_pan_american_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_southeast_asian$"
+ },
+ "hc_cm_pan_american_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_pan_american_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_pan_american_southeast_asian$"
  },
  "hc_cm_pan_bantu_central_asian_cultural_acceptance_modifier_negative": {
   "en": "$hc_cm_pan_bantu_central_asian$ Cultural Acceptance",
@@ -3755,6 +5051,222 @@
   "en": "$hc_cm_south_african_southeast_asian$ Standard of Living",
   "ru": "Уровень жизни: $hc_cm_south_african_southeast_asian$"
  },
+ "hc_cm_southeast_asian_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_african$"
+ },
+ "hc_cm_southeast_asian_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_african$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_african$"
+ },
+ "hc_cm_southeast_asian_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_african$"
+ },
+ "hc_cm_southeast_asian_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_african$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_african$"
+ },
+ "hc_cm_southeast_asian_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_african$"
+ },
+ "hc_cm_southeast_asian_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_african$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_african$"
+ },
+ "hc_cm_southeast_asian_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_central_asian$"
+ },
+ "hc_cm_southeast_asian_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_central_asian$"
+ },
+ "hc_cm_southeast_asian_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_central_asian$"
+ },
+ "hc_cm_southeast_asian_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_central_asian$"
+ },
+ "hc_cm_southeast_asian_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_central_asian$"
+ },
+ "hc_cm_southeast_asian_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_central_asian$"
+ },
+ "hc_cm_southeast_asian_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_east_asian$"
+ },
+ "hc_cm_southeast_asian_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_east_asian$"
+ },
+ "hc_cm_southeast_asian_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_east_asian$"
+ },
+ "hc_cm_southeast_asian_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_east_asian$"
+ },
+ "hc_cm_southeast_asian_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_east_asian$"
+ },
+ "hc_cm_southeast_asian_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_east_asian$"
+ },
+ "hc_cm_southeast_asian_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_european$"
+ },
+ "hc_cm_southeast_asian_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_european$"
+ },
+ "hc_cm_southeast_asian_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_european$"
+ },
+ "hc_cm_southeast_asian_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_european$"
+ },
+ "hc_cm_southeast_asian_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_european$"
+ },
+ "hc_cm_southeast_asian_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_european$"
+ },
+ "hc_cm_southeast_asian_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_indigenous_american$"
+ },
+ "hc_cm_southeast_asian_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_indigenous_american$"
+ },
+ "hc_cm_southeast_asian_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_indigenous_american$"
+ },
+ "hc_cm_southeast_asian_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_indigenous_american$"
+ },
+ "hc_cm_southeast_asian_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_indigenous_american$"
+ },
+ "hc_cm_southeast_asian_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_indigenous_american$"
+ },
+ "hc_cm_southeast_asian_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_indigenous_oceanic$"
+ },
+ "hc_cm_southeast_asian_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_indigenous_oceanic$"
+ },
+ "hc_cm_southeast_asian_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_indigenous_oceanic$"
+ },
+ "hc_cm_southeast_asian_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_indigenous_oceanic$"
+ },
+ "hc_cm_southeast_asian_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_indigenous_oceanic$"
+ },
+ "hc_cm_southeast_asian_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_indigenous_oceanic$"
+ },
+ "hc_cm_southeast_asian_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_middle_eastern$"
+ },
+ "hc_cm_southeast_asian_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_middle_eastern$"
+ },
+ "hc_cm_southeast_asian_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_middle_eastern$"
+ },
+ "hc_cm_southeast_asian_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_middle_eastern$"
+ },
+ "hc_cm_southeast_asian_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_middle_eastern$"
+ },
+ "hc_cm_southeast_asian_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_middle_eastern$"
+ },
+ "hc_cm_southeast_asian_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_north_asian$"
+ },
+ "hc_cm_southeast_asian_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_north_asian$"
+ },
+ "hc_cm_southeast_asian_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_north_asian$"
+ },
+ "hc_cm_southeast_asian_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_north_asian$"
+ },
+ "hc_cm_southeast_asian_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_north_asian$"
+ },
+ "hc_cm_southeast_asian_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_north_asian$"
+ },
+ "hc_cm_southeast_asian_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_south_asian$"
+ },
+ "hc_cm_southeast_asian_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_southeast_asian_south_asian$"
+ },
+ "hc_cm_southeast_asian_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_south_asian$"
+ },
+ "hc_cm_southeast_asian_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_southeast_asian_south_asian$"
+ },
+ "hc_cm_southeast_asian_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_southeast_asian_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_south_asian$"
+ },
+ "hc_cm_southeast_asian_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_southeast_asian_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_southeast_asian_south_asian$"
+ },
  "hc_cm_swiss_african_cultural_acceptance_modifier_negative": {
   "en": "$hc_cm_swiss_african$ Cultural Acceptance",
   "ru": "Культурное принятие: $hc_cm_swiss_african$"
@@ -3970,6 +5482,222 @@
  "hc_cm_swiss_southeast_asian_standard_of_living_modifier_positive": {
   "en": "$hc_cm_swiss_southeast_asian$ Standard of Living",
   "ru": "Уровень жизни: $hc_cm_swiss_southeast_asian$"
+ },
+ "hc_cm_west_african_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_central_asian$"
+ },
+ "hc_cm_west_african_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_central_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_central_asian$"
+ },
+ "hc_cm_west_african_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_central_asian$"
+ },
+ "hc_cm_west_african_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_central_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_central_asian$"
+ },
+ "hc_cm_west_african_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_central_asian$"
+ },
+ "hc_cm_west_african_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_central_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_central_asian$"
+ },
+ "hc_cm_west_african_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_east_asian$"
+ },
+ "hc_cm_west_african_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_east_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_east_asian$"
+ },
+ "hc_cm_west_african_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_east_asian$"
+ },
+ "hc_cm_west_african_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_east_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_east_asian$"
+ },
+ "hc_cm_west_african_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_east_asian$"
+ },
+ "hc_cm_west_african_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_east_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_east_asian$"
+ },
+ "hc_cm_west_african_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_european$"
+ },
+ "hc_cm_west_african_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_european$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_european$"
+ },
+ "hc_cm_west_african_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_european$"
+ },
+ "hc_cm_west_african_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_european$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_european$"
+ },
+ "hc_cm_west_african_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_european$"
+ },
+ "hc_cm_west_african_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_european$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_european$"
+ },
+ "hc_cm_west_african_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_indigenous_american$"
+ },
+ "hc_cm_west_african_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_indigenous_american$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_indigenous_american$"
+ },
+ "hc_cm_west_african_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_indigenous_american$"
+ },
+ "hc_cm_west_african_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_indigenous_american$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_indigenous_american$"
+ },
+ "hc_cm_west_african_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_indigenous_american$"
+ },
+ "hc_cm_west_african_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_indigenous_american$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_indigenous_american$"
+ },
+ "hc_cm_west_african_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_indigenous_oceanic$"
+ },
+ "hc_cm_west_african_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_indigenous_oceanic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_indigenous_oceanic$"
+ },
+ "hc_cm_west_african_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_indigenous_oceanic$"
+ },
+ "hc_cm_west_african_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_indigenous_oceanic$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_indigenous_oceanic$"
+ },
+ "hc_cm_west_african_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_indigenous_oceanic$"
+ },
+ "hc_cm_west_african_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_indigenous_oceanic$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_indigenous_oceanic$"
+ },
+ "hc_cm_west_african_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_middle_eastern$"
+ },
+ "hc_cm_west_african_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_middle_eastern$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_middle_eastern$"
+ },
+ "hc_cm_west_african_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_middle_eastern$"
+ },
+ "hc_cm_west_african_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_middle_eastern$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_middle_eastern$"
+ },
+ "hc_cm_west_african_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_middle_eastern$"
+ },
+ "hc_cm_west_african_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_middle_eastern$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_middle_eastern$"
+ },
+ "hc_cm_west_african_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_north_asian$"
+ },
+ "hc_cm_west_african_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_north_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_north_asian$"
+ },
+ "hc_cm_west_african_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_north_asian$"
+ },
+ "hc_cm_west_african_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_north_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_north_asian$"
+ },
+ "hc_cm_west_african_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_north_asian$"
+ },
+ "hc_cm_west_african_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_north_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_north_asian$"
+ },
+ "hc_cm_west_african_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_south_asian$"
+ },
+ "hc_cm_west_african_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_south_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_south_asian$"
+ },
+ "hc_cm_west_african_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_south_asian$"
+ },
+ "hc_cm_west_african_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_south_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_south_asian$"
+ },
+ "hc_cm_west_african_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_south_asian$"
+ },
+ "hc_cm_west_african_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_south_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_south_asian$"
+ },
+ "hc_cm_west_african_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_west_african_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_southeast_asian$"
+ },
+ "hc_cm_west_african_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_west_african_southeast_asian$ Cultural Acceptance",
+  "ru": "Культурное принятие: $hc_cm_west_african_southeast_asian$"
+ },
+ "hc_cm_west_african_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_west_african_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_southeast_asian$"
+ },
+ "hc_cm_west_african_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_west_african_southeast_asian$ Fervor Target",
+  "ru": "Целевой пыл: $hc_cm_west_african_southeast_asian$"
+ },
+ "hc_cm_west_african_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_west_african_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_southeast_asian$"
+ },
+ "hc_cm_west_african_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_west_african_southeast_asian$ Standard of Living",
+  "ru": "Уровень жизни: $hc_cm_west_african_southeast_asian$"
  },
  "hc_dutch_african_cultural_acceptance_modifier_negative": {
   "en": "$hc_dutch_african$ Cultural Acceptance",

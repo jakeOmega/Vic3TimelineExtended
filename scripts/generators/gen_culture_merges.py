@@ -3140,10 +3140,12 @@ def trigger_override_additions(inventory: dict, merges: tuple[cfg.Merge, ...] | 
     additions: dict[str, list[str]] = {}
     for name in ledger.TRIGGER_OVERRIDES:
         listed = inventory["trigger_lists"][name]["cultures"]
+        left_out = ledger.TRIGGER_OVERRIDE_LEFT_OUT.get(name, ())
         gains: list[str] = []
         for culture in listed:
             if culture in parts:
-                gains.extend(c for c in sorted(cfg.successors_of(culture)) if c not in listed and c not in gains)
+                gains.extend(c for c in sorted(cfg.successors_of(culture))
+                             if c not in listed and c not in gains and c not in left_out)
         additions[name] = gains
     return additions
 

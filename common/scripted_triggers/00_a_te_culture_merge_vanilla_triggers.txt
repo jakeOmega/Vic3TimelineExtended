@@ -38,6 +38,7 @@ has_indian_primary_culture = {
 		country_has_primary_culture = cu:naga
 		country_has_primary_culture = cu:deccani
 		country_has_primary_culture = cu:pathan
+		AND = { exists = cu:cm_indian country_has_primary_culture = cu:cm_indian }
 		AND = { exists = cu:cm_indic country_has_primary_culture = cu:cm_indic }
 		AND = { exists = cu:cm_dravidian country_has_primary_culture = cu:cm_dravidian }
 	}

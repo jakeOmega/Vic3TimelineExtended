@@ -4637,6 +4637,7 @@ company_ig_farben = {
 		OR = {
 			country_has_primary_culture = cu:north_german
 			country_has_primary_culture = cu:cm_german
+			country_has_primary_culture = cu:cm_european
 		}
 	}
 	prosperity_modifier = {
@@ -4710,6 +4711,8 @@ company_shell = {
 			country_has_primary_culture = cu:dutch
 			country_has_primary_culture = cu:british
 			country_has_primary_culture = cu:cm_anglophone # owner, 2026-11-09: a company the mod keys on a culture is open to the culture it merges into
+			country_has_primary_culture = cu:cm_european
+			country_has_primary_culture = cu:cm_pan_american
 		}
 	}
 	prosperity_modifier = {
@@ -4776,7 +4779,10 @@ company_jsr = {
 				level >= 3
 			}
 		}
-		country_has_primary_culture = cu:japanese
+		OR = { # owner, 2026-11-09: a company the mod keys on a culture is open to the culture it merges into
+			country_has_primary_culture = cu:japanese
+			country_has_primary_culture = cu:cm_east_asian
+		}
 	}
 	prosperity_modifier = {
 		country_weekly_innovation_mult = 0.05
@@ -4849,6 +4855,7 @@ company_sibur = {
 			country_has_primary_culture = cu:russian
 			country_has_primary_culture = cu:cm_east_slavic
 			country_has_primary_culture = cu:cm_pan_slavic
+			country_has_primary_culture = cu:cm_european
 		}
 	}
 	prosperity_modifier = {

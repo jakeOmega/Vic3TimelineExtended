@@ -875,7 +875,9 @@ class HomelandTieTest(unittest.TestCase):
                     % (part, result, part, part, follow),
                     body, "%s/%s" % (result, part),
                 )
-            self.assertEqual(body.count("remove_homeland"), len(below[result]), result)
+            # One removal per part, and those of a part's own chain inside it.
+            nested = sum(in_place(gen.remove_parts_text(part)).count("remove_homeland") for part in below[result] if part in below)
+            self.assertEqual(body.count("remove_homeland"), len(below[result]) + nested, result)
 
     def test_the_roster_nests_results_one_way_only(self):
         # The chain is generated, not looped: a roster that nested a result inside itself fails generation.
@@ -1347,7 +1349,8 @@ class ChainTest(unittest.TestCase):
                              "has_global_variable = te_cm_switched_%s" % merge.result
                              if gen.result_can_switch(merge, cfg.MERGES) else "always = no", key)
             # Only a result that can switch carries the test in is_candidate (and then in can_start: R36).
-            candidate = squash(block(triggers, "te_cmg_%s_is_candidate" % key))
+            # (A threshold merge's is_candidate is may_reach and its reach: the test sits in may_reach.)
+            candidate = squash(block(triggers, "te_cmg_%s_%s" % (key, "may_reach" if merge.threshold else "is_candidate")))
             self.assertEqual(switched in candidate, gen.result_can_switch(merge, cfg.MERGES), key)
             self.assertIn(switched, squash(block(triggers, "te_cmg_%s_census_wanted" % key)), key)
             self.assertIn("exists = global_var:te_cm_starter_%s %s" % (key, switched), section(yearly, key), key)
@@ -1576,7 +1579,11 @@ class StartGuardTest(unittest.TestCase):
             sorted(["italian", "east_slavic", "czechoslovak", "yugoslav", "oghuz_turkic", "indonesian", "american",
                     "french", "british", "filipino", "platine", "nguni", "hindustani",
                     # The threshold merges' stand-ins (cross-family spec section 9.3).
-                    "andean", "gran_colombian", "brazilian", "east_african"]),
+                    "andean", "gran_colombian", "brazilian", "east_african",
+                    # The tier 4 threshold merges' stand-ins (section 9.1).
+                    "anglophone", "arab", "belgian", "canadian", "chinese", "dravidian", "dutch", "finnish", "german",
+                    "hungarian", "indic", "japanese", "latin", "latin_american", "pan_malay", "pan_slavic",
+                    "pan_turkic", "persian", "scandinavian", "swiss"]),
         )
         for merge in cfg.MERGES:
             listed = any(merge.result in slot_cultures(other) for other in cfg.MERGES if other is not merge)

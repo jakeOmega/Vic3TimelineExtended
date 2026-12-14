@@ -1849,7 +1849,7 @@ class CarryOnTest(unittest.TestCase):
         self.assertFalse(self.trig(world, "te_cmg_french_carries_on"))
         self.assertFalse(self.trig(world, "te_cmg_french_census_wanted"))
         # A merge whose result no higher merge takes has no such test.
-        self.assertNotIn("te_cm_in_cm_german", block(text_of(GEN_TRIGGERS), "te_cmg_german_outstanding"))
+        self.assertNotIn("te_cm_in_cm_european", block(text_of(GEN_TRIGGERS), "te_cmg_european_outstanding"))
 
     def test_the_country_that_finished_the_merge_carries_it_on_too_and_completes_once(self):
         world = self.world(this="A", starter_alive=True, done=("A",))
