@@ -126,7 +126,7 @@ MA_ROOTS = {
     "te_pa_ofv_down": PM,
     "te_pa_ofv_back": PM,
     "te_pa_ofv_gov": PM,
-    "te_pa_ofv_settled@every_political_movement#1": PM,
+    "te_pa_fv_law_settled@every_political_movement#1": PM,
     "te_pa_osa_teardown@every_political_movement#2": PM,
     # Organizations C: the identity slots (te_pa_org_slot_effects.txt). The ranking's walks over the country's movements
     # (the slot found on each with no record, each record's reading), a slot's take (which runs the attach) and the
@@ -135,7 +135,7 @@ MA_ROOTS = {
     "te_pa_org_slots_rank@every_political_movement#2": PM,
     "te_pa_org_slot_take": PM,
     "te_pa_org_slot_challenge": PM,
-    "te_pa_org_slot_evict@every_political_movement#1": PM,
+    "te_pa_org_slot_displace@every_political_movement#1": PM,
 }
 
 CA = "container"

@@ -397,7 +397,9 @@ class GateTest(unittest.TestCase):
                             r"te_pa_arm|te_pa_org_[a-z_]+)\b")
         for path in sorted((ROOT / "common").rglob("*.txt")):
             # (organizations A1b's files, te_pa_osa_*, are the organizations' too: the state's actions write its marks)
-            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_", "te_pa_orgv_")):
+            # (te_pa_pledge_je_effects.txt extends an organization's pledge in place, inlined from te_pa_org_pl_extend)
+            if path.name.startswith(("te_pa_org_", "te_pa_gen_", "te_pa_osa_", "te_pa_orgv_")) or \
+                    path.name == "te_pa_pledge_je_effects.txt":
                 continue
             code = "\n".join(ln.split("#", 1)[0] for ln in path.read_text(encoding="utf-8-sig").splitlines())
             with self.subTest(file=path.name):
