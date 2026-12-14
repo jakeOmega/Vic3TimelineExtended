@@ -162,7 +162,7 @@ class CaptureTests(unittest.TestCase):
         effect = _block(_block(ON_ACTIONS, "st_res_on_state_owner_change"), "effect", top_level=False)
         kept = _block(effect, "else", top_level=False)
         self.assertRegex(kept, r"NOT\s*=\s*\{\s*has_journal_entry\s*=\s*je_strategic_reserve\s*\}")
-        self.assertIn("st_res_idle_hub_flow_modifiers_effect = yes", kept)
+        self.assertIn("st_res_idle_good_flow_modifiers_effect = { GOOD = grain }", kept)
         idle = _block(EFFECTS, "st_res_idle_good_flow_modifiers_effect")
         self.assertEqual(len(re.findall(r"multiplier\s*=\s*-1\b", idle)), 2)
 

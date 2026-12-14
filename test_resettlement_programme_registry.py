@@ -559,8 +559,8 @@ class TransferTests(unittest.TestCase):
 
     def test_month_counters_cover_every_programme(self):
         text = read(EFFECTS)
-        reset = squash(block(text, "resettlement_reset_month_counters"))
-        count = squash(block(text, "resettlement_count_programme_month"))
+        reset = squash(block(text, "resettlement_country_monthly"))
+        count = squash(block(text, "resettlement_run_destination"))
         for p in PROGRAMMES:
             self.assertIn(f"set_variable = {{ name = rs_month_{p.key} value = 0 }}", reset, p.key)
             self.assertIn(f"resettlement_count_one = {{ CODE = {p.code} PROG = {p.key} }}", count, p.key)
@@ -647,7 +647,7 @@ class TransferTests(unittest.TestCase):
         # count stale.
         text = read(EFFECTS)
         allowed = {"resettlement_take_from_source", "resettlement_source_consequences",
-                   "resettlement_land_pressure", "resettlement_touch_pressed_cultures"}
+                   "resettlement_run_destination", "resettlement_touch_pressed_cultures"}
         for effect in ("move_partial_pop", "move_pop", "kill_population_in_state", "kill_population_percent_in_state",
                        "add_radicals_in_state", "add_loyalists_in_state", "create_pop", "change_pop_culture"):
             for name in re.findall(r"^(\w+) = \{", text, re.M):
@@ -676,7 +676,7 @@ class TransferTests(unittest.TestCase):
         self.assertNotIn("round = yes", body)
 
     def test_land_pressure_is_only_a_cost(self):
-        body = squash(block(read(EFFECTS), "resettlement_land_pressure"))
+        body = squash(block(read(EFFECTS), "resettlement_run_destination"))
         self.assertIn("EFFECT = add_radicals_in_state VALUE = resettlement_land_pressure_share", body)
         self.assertNotIn("loyalists", body)
         touch = squash(block(read(EFFECTS), "resettlement_touch_pressed_cultures"))
@@ -839,7 +839,7 @@ class PoliticsTests(unittest.TestCase):
                 self.assertGreaterEqual(value, -10, (p.key, key))
 
     def test_refresh_covers_every_programme_with_politics(self):
-        body = squash(block(read(EFFECTS), "resettlement_refresh_politics"))
+        body = squash(block(read(EFFECTS), "resettlement_country_monthly"))
         called = re.findall(r"resettlement_refresh_programme_politics = \{ PROG = (\w+) \}", body)
         self.assertEqual(called, [p.key for p in WITH_POLITICS])
 
