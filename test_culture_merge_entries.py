@@ -1022,7 +1022,10 @@ class CanStartTest(unittest.TestCase):
             candidate = squash(block(self.triggers, "te_cmg_%s_is_candidate" % key))
             primary = by_text["te_cmg_%s_primary_tt" % key]
             self.assertIn(primary, candidate, key)
-            self.assertIn(by_text["te_cm_tt_tech_%d" % max(tier_of(merge, p.cultures[0]) for p in merge.core)], candidate, key)
+            # The start tier's technology is can_start's own line; is_candidate asks for Pan-nationalism (cross-family spec
+            # section 5).
+            self.assertIn("te_cm_tt_tech_%d" % max(tier_of(merge, p.cultures[0]) for p in merge.core), by_text, key)
+            self.assertIn("te_cm_tier_tech = { TIER = %d }" % gen.CANDIDATE_TIER, candidate, key)
             core_ok = squash(block(self.triggers, "te_cmg_%s_core_ok" % key))
             slots = " ".join(by_text["te_cmg_%s_core_%d_tt" % (key, i)] for i in range(1, len(merge.core) + 1))
             self.assertEqual(slots, core_ok, key)

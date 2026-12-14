@@ -5351,6 +5351,12 @@ je_te_cm_anglophone = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_anglophone_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 2 } }
+				}
+			}
+			triggered_desc = {
 				desc = te_cm_status_ready
 				trigger = {
 					te_cmg_anglophone_can_start = yes
@@ -12731,6 +12737,12 @@ je_te_cm_latin = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_latin_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
 				desc = te_cm_status_ready
 				trigger = {
 					te_cmg_latin_can_start = yes
@@ -13287,6 +13299,12 @@ je_te_cm_pan_slavic = {
 					NOT = {
 						var:te_cm_sol_ok_pan_slavic ?= 1
 					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
 				}
 			}
 			triggered_desc = {
@@ -14038,6 +14056,12 @@ je_te_cm_pan_turkic = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
 				desc = te_cm_status_ready
 				trigger = {
 					te_cmg_pan_turkic_can_start = yes
@@ -14493,6 +14517,12 @@ je_te_cm_pan_malay = {
 					NOT = {
 						var:te_cm_sol_ok_pan_malay ?= 1
 					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
 				}
 			}
 			triggered_desc = {
@@ -15048,6 +15078,12 @@ je_te_cm_east_african = {
 					NOT = {
 						var:te_cm_sol_ok_east_african ?= 1
 					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_east_african_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
 				}
 			}
 			triggered_desc = {

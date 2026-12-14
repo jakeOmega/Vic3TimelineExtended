@@ -1297,6 +1297,10 @@ def _write_start_items(out: "_Script", merge: cfg.Merge, tier: int, tiers: dict[
         with out.block("OR"):
             for culture in _primary_cultures(merge):
                 out.line("country_has_primary_culture = cu:%s" % culture)
+    if tier != CANDIDATE_TIER:
+        # is_candidate's technology, Pan-nationalism, restated out of the list: the start tier's own line below is what
+        # a player waits on, and the button must not pass for a country that is no candidate.
+        out.line("hidden_trigger = { te_cm_tier_tech = { TIER = %d } }" % CANDIDATE_TIER)
     with out.block("custom_tooltip"):
         out.line("text = te_cm_tt_tech_%d" % tier)
         out.line("te_cm_tier_tech = { TIER = %d }" % tier)
@@ -1371,10 +1375,12 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
         if merge.gate:
             _write_gate_ok(out, merge)
         out.line()
-        out.line("# Country scope. Can this country start the %s merge? The system is on, a core culture is" % key)
-        out.line("# primary, the technology of the highest core tier is known, the merge is not complete and, where its result is a")
-        out.line("# part of another merge, that result has not switched into it (R33: then the merge does nothing more). Where")
-        out.line("# another merge can take a core part, that part has not switched there (te_cmg_<m>_core_left, R38).")
+        out.line("# Country scope. Is this country a candidate for the %s merge (its entry shows, its census runs)? The" % key)
+        out.line("# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from")
+        out.line("# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete")
+        out.line("# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge")
+        out.line("# does nothing more). Where another merge can take a core part, that part has not switched there")
+        out.line("# (te_cmg_<m>_core_left, R38).")
         with out.block("te_cmg_%s_is_candidate" % key):
             out.line("te_cm_system_enabled = yes")
             if merge.new is not None:
@@ -1382,7 +1388,7 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
             with out.block("OR"):
                 for culture in _primary_cultures(merge):
                     out.line("country_has_primary_culture = cu:%s" % culture)
-            out.line("te_cm_tier_tech = { TIER = %d }" % tier)
+            out.line("te_cm_tier_tech = { TIER = %d }" % CANDIDATE_TIER)
             out.line("NOT = { global_var:te_cm_state_%s ?= 2 }" % key)
             if result_can_switch(merge, merges):
                 out.line("NOT = { %s }" % _result_switched(merge))
@@ -2886,6 +2892,10 @@ JE_ICON = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
 JE_GROUP = "je_group_te_systems"
 # The technology that opens each tier (te_cm_tier_tech_<tier> in te_culture_merge_triggers.txt).
 TIER_TECH = {1: "pan-nationalism", 2: "mass_media", 3: "television"}
+# The tier whose technology makes a country a candidate, for every merge: the entry shows and the census counts the
+# years together from Pan-nationalism, whatever the start tier (cross-family spec section 5). The start tier's own
+# technology stays in can_start, can_join and carrying a complete merge on.
+CANDIDATE_TIER = 1
 
 
 def _lines(write) -> list[str]:
@@ -3356,6 +3366,16 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
         )
     )
     rows.append(Row("te_cm_status_sol", sol_shut))
+    # The start tier's technology, once every slot and the gap are met: the entry shows from Pan-nationalism (CANDIDATE_TIER)
+    # and the years count from then, so a merge can be ready but for its technology (cross-family spec section 5).
+    if start != CANDIDATE_TIER:
+        rows.append(
+            Row(
+                base + "tech",
+                ["NOT = { te_cm_tier_tech = { TIER = %d } }" % start],
+                "The merge needs $%s$ before it can begin." % TIER_TECH[start],
+            )
+        )
     for part in core_waits(merge):
         culture = part.cultures[0]
         rows.append(
