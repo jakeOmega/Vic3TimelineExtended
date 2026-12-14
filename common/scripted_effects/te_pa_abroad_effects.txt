@@ -268,9 +268,14 @@ te_pa_cn_open = {
 		te_pa_cn_open_log = { N = 2 }
 	}
 	# It opens on a basis (the search's pick, or a pledge kept): one more toward the cap by size. A firm whose quarter
-	# has not tallied them yet starts from every concession it holds (te_pa_v_cn_based_n).
+	# has not tallied them yet starts from every concession it holds (te_pa_v_cn_based_n). has_variable: a tooltip that
+	# walks this (Holding Requests' te_pa_hr_sgui, decolonization_events.9's options) writes nothing, so the basis just
+	# written is unset there (tooltip_walk_variable_audit, 2026-12-13); always true when it runs.
 	if = {
-		limit = { var:te_pa_cn_basis_now > 0 }
+		limit = {
+			has_variable = te_pa_cn_basis_now
+			var:te_pa_cn_basis_now > 0
+		}
 		scope:te_pa_cn_firm = {
 			if = {
 				limit = { NOT = { has_variable = te_pa_cn_based_n } }
@@ -2436,7 +2441,7 @@ te_pa_ab_clear = {
 # Retrenchment's cut (Task 8's hook), a failing firm's Let it fail, decolonization (§ 7.6)
 # ---------------------------------------------------------------------------
 
-# Company scope, te_pa_retrench_concession (Task 8, § 11.1's last cut). Its weakest concession it still pays for out of
+# Company scope, te_pa_retrench_concession_cut (Task 8, § 11.1's last cut). Its weakest concession it still pays for out of
 # its Funds is marked unpaid: its upkeep (te_pa_cn_upkeep_value) reads 0 while the firm retrenches, so it pays nothing
 # and decays unpaid. One that pays for itself is left alone (te_pa_cn_weak_try).
 te_pa_cn_cut_weakest = {

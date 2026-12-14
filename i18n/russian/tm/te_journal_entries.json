@@ -9708,8 +9708,8 @@
   "ru": "Карты мира, составленные по переписи населения и состоянию державы. Выберите карту кнопками выше. Наведите курсор на область, чтобы увидеть её показатель. Карта показывается, только пока эта страница открыта. Глаз в левом верхнем углу делает страницу прозрачной, чтобы за ней была видна карта."
  },
  "je_te_pa_pledge_1": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]",
-  "ru": "Обязательство: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]"
  },
  "je_te_pa_pledge_1_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_1')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9748,8 +9748,8 @@
   "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
  },
  "je_te_pa_pledge_2": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]",
-  "ru": "Обязательство: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]"
  },
  "je_te_pa_pledge_2_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9788,8 +9788,8 @@
   "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
  },
  "je_te_pa_pledge_3": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]",
-  "ru": "Обязательство: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]"
  },
  "je_te_pa_pledge_3_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9828,8 +9828,8 @@
   "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
  },
  "je_te_pa_pledge_4": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]",
-  "ru": "Обязательство: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]"
  },
  "je_te_pa_pledge_4_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9864,8 +9864,8 @@
   "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
  },
  "je_te_pa_pledge_5": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]",
-  "ru": "Обязательство: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]"
  },
  "je_te_pa_pledge_5_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9900,8 +9900,8 @@
   "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
  },
  "je_te_pa_pledge_6": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]",
-  "ru": "Обязательство: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]"
  },
  "je_te_pa_pledge_6_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",

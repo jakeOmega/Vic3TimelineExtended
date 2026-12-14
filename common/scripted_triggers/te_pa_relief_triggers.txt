@@ -31,7 +31,7 @@ te_pa_retrench_due = {
 }
 
 # Task 9's hook, last in the order (§ 11.1: "then its weakest concession"): the firm holds a concession it still
-# pays for (te_pa_cn_paid_n, its last quarter's count; te_pa_abroad_effects.txt). te_pa_retrench_concession is the
+# pays for (te_pa_cn_paid_n, its last quarter's count; te_pa_abroad_effects.txt). te_pa_retrench_concession_cut is the
 # effect.
 te_pa_retrench_has_concession = {
 	te_pa_v_cn_paid_n > 0

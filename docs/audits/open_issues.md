@@ -331,6 +331,27 @@ Filtered from log triage via `docs/audits/mod_known_noise.md`.
 
 **Fix:** remove the migration and `LEGACY_COLONY_VARS` at the next save-breaking cut, as the migration's header says (no release holds colony ships as a count).
 
+### L37. Private Actors: the per-kind cleanup's reads of names some kinds never set
+**Files:** `common/scripted_effects/te_pa_pv_effects.txt` (`te_pa_pv_liab_end`), `common/scripted_effects/te_pa_brief_effects.txt` (`te_pa_brief_roll_one`)
+
+**Problem (2026-12-13):** the engine's load-time validator logs `Variable '<name>' is used but is never set` for 30 `te_pa_pv_<id>_neg/_ask/_out` names and 12 `te_pa_br_<kind>_x` names, once per launch. Both helpers take the kind as a parameter and drop or read all three of a kind's names, whether or not that kind's code ever writes one; the reads are guarded and read false. Filtered from log triage via `docs/audits/mod_known_noise.md`.
+
+**Fix:** none needed. Splitting each helper by which names its kind writes would add scripted effects against the 8,190 ceiling (`docs/guides/scripting_best_practices.md`) to silence 42 notices.
+
+### L38. Private Actors: the investigations' and foreign bids' older-save reads flagged never-set
+**Files:** `common/scripted_effects/te_pa_di_effects.txt` (`te_pa_di_migrate`), `common/scripted_effects/te_pa_fb_effects.txt`
+
+**Problem (2026-12-13, #2604):** the validator logs `te_pa_di_target`, `te_pa_di_pri`, `te_pa_di_power` and the list `iw_fb_seen` as used but never set, once per launch. #2604 replaced a country's single investigation with lists and retired the foreign bid's seen list; only the reads that carry an older save onto the new form are left. Filtered from log triage via `docs/audits/mod_known_noise.md`.
+
+**Fix:** remove `te_pa_di_migrate` and the `iw_fb_seen` clear at the next save-breaking cut, with these signatures.
+
+### L39. The retired retooling cleanup's stub event logged as orphaned
+**Files:** `events/minor_events.txt` (`minor_events_timelineextended.100`)
+
+**Problem (2026-12-13):** `Event minor_events_timelineextended.100 is orphaned` once per launch. The weekly retooling cleanup was retired on 2026-12-08 and its event kept empty, so that a copy an older save has queued still finds it. Filtered from log triage via `docs/audits/mod_known_noise.md`.
+
+**Fix:** delete the stub at the next save-breaking cut, with its signature.
+
 ---
 
 ## Vanilla 1.13.7 patch impact (2026-05-27)

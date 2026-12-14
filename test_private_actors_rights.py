@@ -206,7 +206,9 @@ class NoBasisTest(unittest.TestCase):
         self.assertLess(slot.index("te_pa_cn_save = { N = $N$ }"), slot.index("te_pa_cn_tally = { N = $N$ }"))
         # an opening counts at once, on its basis; the firm's clear drops it
         opened = block(self.abroad, "te_pa_cn_open")
-        self.assertRegex(opened, r"limit = \{ var:te_pa_cn_basis_now > 0 \}\s*scope:te_pa_cn_firm = \{")
+        # has_variable first: a tooltip that walks the opening writes nothing (tooltip_walk_variable_audit)
+        self.assertRegex(opened, r"limit = \{\s*has_variable = te_pa_cn_basis_now\s*var:te_pa_cn_basis_now > 0\s*\}"
+                                 r"\s*scope:te_pa_cn_firm = \{")
         self.assertIn("change_variable = { name = te_pa_cn_based_n add = 1 }", opened)
         self.assertLess(opened.index("te_pa_cn_based_n add = 1"), opened.index("remove_variable = te_pa_cn_basis_now"))
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_based_n }", block(self.abroad, "te_pa_cn_drop_firm"))

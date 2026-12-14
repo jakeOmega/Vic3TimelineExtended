@@ -1005,6 +1005,7 @@ held it.
 
 - In journal entry `status_desc`, `reason`, and custom tooltip loc strings, `ROOT` is the **JournalEntry scope**, not the country.
 - **Correction (2026-09-25): an event fired from a journal entry's pulse, `immediate` or `on_complete` has ROOT = the country, not the JE.** An earlier version of this bullet said the triggered event inherits the JE as ROOT. Vanilla contradicts that in script: `communism.2`, fired from `je_communism`'s `on_complete`, reads `root.bureaucracy > 0` and `c:RUS = ROOT`, and `congo_free_state_events.1`, fired from `je_congo_free_state`'s `immediate`, runs `ruler = { … }` and `create_country = { origin = ROOT }`. The `[ROOT.GetName]` failure that prompted the old claim (f1113cfb) is the loc typing rule below — in *any* event's loc, ROOT needs the `.GetCountry` hop — not evidence that ROOT was the JE. So `relations:root`, `root.var:x` and `owner = ROOT` in a JE-dispatched country event read the country; the `.GetCountry` rule applies only to loc.
+- **An entry's title has no ROOT once the entry has concluded.** The journal's Concluded list draws it with `[ConcludedJournalEntry.GetName]` (vanilla's `journal.gui`), and a title that reads `ROOT.GetCountry` there logs `Promote 'ROOT' returned nullptr` and `Data error in loc string '<key>'` many times a second while the list is on screen: the Private Actors pledge entries' did 5,310 lines in the owner's game of 2026-12-13, about 175 a second for 14 seconds while the game was paused. A title that names something of its country reads it through `GetPlayer` (`je_banking_cycle`'s, the pledges' since), which holds for an entry only a player gets; one any country can hold keeps a fixed title and puts the rest in `status_desc`. `test_journal_entry_shape.py`'s `TitleContextTest` fails on a mod title that reads `ROOT`, `THIS`, `SCOPE` or `JournalEntry`.
 - **Invalid:** `[ROOT.GetName]` — engine logs `Could not find data system function 'GetName' in 'ROOT.GetName'` and the loc string fails to render (everything up to the broken token disappears).
 - **Valid:** `[ROOT.GetCountry.GetName]`, `[ROOT.GetCountry.GetAdjective]`.
 - For script values: vanilla uses `[GetPlayer.MakeScope.ScriptValue('...')]`, though `[ROOT.ScriptValue('...')]` appears to work in some contexts.
@@ -1666,6 +1667,22 @@ Don't apply ministry laws via broad filters like `is_country_type = recognized` 
 
 `is_country_type = recognized` filter does, however, cleanly exclude Japan/Qing China at 1836 (both `unrecognized` in vanilla) — useful when targeting "Western Concert + outliers" institutional baselines that are actually broad enough to apply en masse.
 
+## Copy a Variable Only Behind a `has_variable` on Its Source: an Unset Source Leaves a Copy That Reads as Set
+
+`set_variable = { name = X value = scope:S.var:Y }` with Y unset on S leaves an X that `has_variable = X` takes for
+set and that no read can fetch. A later `has_variable = X  var:X > 0` logs, at the read just after its guard, three
+lines together: `Failed to fetch variable for 'X' due to not being set`, `Event target link 'var' returned an unset
+scope` and `Invalid left side during comparison 'var'`. The Regional Blocs' ledger copied a bloc's name code
+(`te_pa_ledger_effects.txt`) behind a test of its body word, which the monthly pass gives every bloc, named or not.
+Three of the 35 blocs in the owner's exit save of 2026-12-13 had the word and no name: each was its country's fifth,
+which the naming walk (`ordered_in_list` with `max = 4`) never reached. The bloc-name custom
+loc `te_rb_nm_unit` then logged the three lines 63 times each at its `te_pa_l_rb_nm` read, behind that read's
+`has_variable`. The custom loc's `AND`s stop at their first false child (the sibling branches, with their own `?=`
+first, logged nothing), so the guard passed, and the copy is the explanation that fits. The ledger lines involved had
+rotated out of the save, but the three blocs it held unnamed were there. Guard each copy with `has_variable` on the source variable itself, not a
+sibling, as `te_rb_st_name_copy` does; `test_rb_politics.py`'s `NameCopyTest` holds every copy of a bloc's name part
+to that.
+
 ## Guard Scope References in Triggers
 
 - **An event's `title` is read when `trigger_event` queues it, before its `immediate` runs**, even with `days = 7`, in the target's scope. `minor_events_timelineextended.7` set `contagion_crash` in its `immediate` and read `var:contagion_crash` in a `title` `triggered_desc`; every country hit for the first time logged `Failed to fetch variable for 'contagion_crash'` from the title line, framed by the `trigger_event` that queued it (153 lines, 2026-10-10). Its `desc` and `flavor` read the same variable and logged nothing. Guard a `var:` in a `title` trigger with `has_variable`, or set the variable before queueing.
@@ -2104,6 +2121,16 @@ So a rule that swaps methods by flags gets a script pass on the day its setting 
 in a running game. A switch back is left to the weekly tick, since a building on No Maintenance or a
 direct twin for a week costs nothing. The list of building types it walks is held to the buildings
 that carry the groups by `test_maintenance_tiers.py`.
+
+## `activate_production_method` Does Not Hold on a Building Still at Level 0
+
+A building queued for its first level exists at once at level 0, and `any_scope_building` finds it, but a method script
+activates on it does not stay. The AI's Space Program budget pass set the Netherlands' program onto a Mission Limit
+ceiling every month, and the saves of 1968.4.1 and 1968.7.1 still showed it at level 0 on Any Mission, the group's
+default. On 1969.1.20, five weeks after it opened, it was on the ceiling the pass had set (the owner's game of
+2026-12-13; the self-check `sr_ai_mission_ceiling` read BROKEN for it). Whether the switch never took or the opening
+reset it, the saves can't say. A check that a script switch stayed, or anything that reads a switch back, judges only a
+building at `level >= 1`, and a pass that must set a method sets it again once the building opens.
 
 ## The Switch-All Button Misses a Method That Hides When Unavailable
 
@@ -4242,6 +4269,41 @@ Name a scripted trigger or effect apart from any game rule option. The audit rea
 A body with a `$` is a parameterized effect, and a `= yes` call to it is skipped: nothing runs and nothing is logged when it runs. On 2026-11-25 a game_qa setup with a stray `$WHAT$` in it (a placeholder a sed left unfilled) answered `ok` with no lines between its markers; its `debug_log`, its `set_global_variable` lines and its battle did nothing, and error.log was empty (#2070).
 
 A quoted string counts. The engine substitutes `$X$` inside strings: `te_aip_default_event` and `te_pb_summit_pay` name their parameter only inside a `debug_log` string, and their callers pass it (`WHAT = default`, `KIND = rally`). A `#` comment does not count. `form_decolonized_country`'s only `$` is `$PARAM$` in a comment, it is called `= yes`, and it formed countries in game on 2026-11-07 and 2026-11-14 (`docs/vanilla/vanilla_known_bugs.md`). The game_qa harness refuses a setup with a `$` outside a comment (`setup_parameterized`, `game_qa.overlay.parameter_lines`).
+
+## A Scripted Effect or Trigger Must Not Share Its Name With a Script Value
+
+A scripted effect called by its name where a script value of the same name exists may never run. The Regional Blocs
+refresh (#2505, 2026-12-10) dissolved a bloc under the floor through its dispatcher, `te_rb_each = { DO = te_rb_floor }`,
+whose body calls `$DO$ = { N = 1 }` and so on for each bloc; `te_rb_floor` was also the floor's script value
+(`te_rb_weights_generated.txt`). The effect never ran, in any game, for three days: the owner's 1961 save of 2026-12-13
+held every bloc's `te_rb_floor_n` at the 0 its creation sets, with blocs at 0.4% of their country's people still
+standing, and one-state blocs 115 refreshes old. It is `te_rb_floor_check` now (#2612). The only trace was one load-time line per dispatch site, `Unknown effect N at
+common/scripted_effects/te_rb_effects.txt:<line>`: the engine read `te_rb_floor = { N = 1 }` as something other than
+the effect and did not know the key `N` in it. Nothing else is logged when the call runs. Whether a `= yes` call to such
+an effect resolves to it was never read in game; the five other effects that shared a value's name, all called `= yes`,
+were renamed the same day (#2614: `te_demog_um_l100`, `te_pa_orgv_c_parallel_end`, `te_pa_press_discredit`,
+`te_pa_retrench_concession`, `te_seabed_unilateral_relations`).
+
+A scripted trigger is worse off still: where a trigger is read, `name = yes` or `name > 0`, the engine takes the value,
+logs `Left side and right side during comparison were of different types (left was 'value', right was 'boolean')` and
+fails the test. Keep the Peace's AI request failed that way every quarter of a 64-year run (#2209, 2026-12-01).
+
+Vanilla 1.15.3 shares no name between its 1,383 scripted effects or 1,024 scripted triggers and its 822 script values;
+its one effect-and-trigger pair, `assert`, is read in two different contexts. Name the effect for what it does
+(`te_rb_floor_check`, `te_pa_press_discredit_apply`), and keep the noun for the value. `test_script_name_collisions.py`
+fails on a mod effect or trigger that shares a name with any script value, mod or vanilla, and the reverse;
+`test_rb_blocs.py`'s `NameClashTest` checks the mod's effects against the mod's values.
+
+**In a log:** `Unknown effect <PARAM>` at a dispatcher's `$DO$ = { <PARAM> = … }` line, with the key one the callees
+all take, means the name passed as `DO` there is also a script value. It is no harmless load-time notice.
+
+## `modifier:political_movement_pop_attraction_mult` Reads Nothing on a Political Movement
+
+In political-movement scope, `modifier:political_movement_pop_attraction_mult` came back of type `none`: `Value of
+wrong type in '<file>:<line>'. Got value of type 'none'` at each read, and 0 where the value was used (the self-check
+`pv_movement_sum`, 2026-12-13, five quarters of the owner's game; retired for it). A movement's attraction is not readable as a
+modifier sum from script, so a check of how a movement's modifiers stack has to read its effect (a movement's support
+over time) by hand. Another modifier read in movement scope was not tried.
 
 ## `ordered_*` Without `position`, `min` or `max` Runs on Every Element
 
@@ -6804,7 +6866,9 @@ folder and having the owner launch each:
 | `main` less two debug-only effect files (99 effects) | 8,159 | loaded |
 
 The hung log matched 1.15.2's: it stopped about six seconds after the game-rules line, after the template check's
-`Unknown effect N at common/scripted_effects/te_rb_effects.txt:167` lines (harmless: a healthy load logs them too),
+`Unknown effect N at common/scripted_effects/te_rb_effects.txt:167` lines (a healthy load logs them too, so they are no
+sign of the hang; but they were no harmless notice either: § "A Scripted Effect or Trigger Must Not Share Its Name
+With a Script Value"),
 and never reached the `Duplicated event ID 'formation.17'` line a healthy load logs about four seconds later. Nothing
 else was logged; the process stayed up.
 
@@ -6940,7 +7004,3 @@ read that. `test_script_value_recursion.py` fails on any such cycle in `common/s
 ## Read a political movement's ideology with `has_core_ideology`, not `has_ideology`
 
 The engine docs list `political_movement` among `has_ideology`'s scopes, but the `od_movement_ideology` self-check, which read a movement's ideology with `has_ideology`, came back BROKEN in every fresh 1836 game (#2560). Vanilla reads the ideology a movement's `on_created` sets (`set_core_ideology`) with `has_core_ideology` everywhere it asks, in `political_movements`, laws, technologies and script values. Use that; keep `has_ideology` for characters and interest groups.
-
-## A scripted effect that shares a script value's name may never run
-
-`te_rb_floor` was both a script value (the regional blocs' 4% floor) and the scripted effect that read it, called as `te_rb_each = { DO = te_rb_floor }`. The game logged nothing, and the effect never ran: the owner's 2026-12-13 save held one-state blocs 115 refreshes old with their counter `te_rb_floor_n` still 0, so no bloc ever dissolved at its floor. Renamed `te_rb_floor_check`. Give an effect a name no script value has; `test_rb_blocs.py`'s `NameClashTest` fails on any clash; the five others it found the same day (`te_demog_um_l100`, `te_pa_orgv_c_parallel_end`, `te_pa_press_discredit`, `te_pa_retrench_concession`, `te_seabed_unilateral_relations`) had their effects renamed.

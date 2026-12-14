@@ -9824,8 +9824,8 @@
   "de": "Karten der Welt, gezeichnet aus der Volkszählung und dem Zustand des Reiches. Wählen Sie mit den Schaltflächen oben eine Karte. Fahren Sie über einen Staat, um seinen Wert zu sehen. Die Karte erscheint nur, solange diese Seite geöffnet ist. Das Auge oben links blendet die Seite aus, sodass Sie die Karte dahinter sehen können."
  },
  "je_te_pa_pledge_1": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]",
-  "de": "Zusage: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_1')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
+  "de": "Zusage: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]"
  },
  "je_te_pa_pledge_1_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_1')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9864,8 +9864,8 @@
   "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] eine Rechtsgrundlage für seine Konzession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName] zugesagt. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! Monate. Ein Investitionsrechtsabkommen mit dem Land [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] hält die Zusage. Ebenso ein Artikel „$corporate_concessions$“, der das Unternehmen nennt, oder der Besitzer des Staates als unser Klientelland. Besteht bis zur Frist keine Rechtsgrundlage, ist die Zusage gebrochen."
  },
  "je_te_pa_pledge_2": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]",
-  "de": "Zusage: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_2')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]",
+  "de": "Zusage: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]"
  },
  "je_te_pa_pledge_2_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9904,8 +9904,8 @@
   "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] eine Rechtsgrundlage für seine Konzession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName] zugesagt. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! Monate. Ein Investitionsrechtsabkommen mit dem Land [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] hält die Zusage. Ebenso ein Artikel „$corporate_concessions$“, der das Unternehmen nennt, oder der Besitzer des Staates als unser Klientelland. Besteht bis zur Frist keine Rechtsgrundlage, ist die Zusage gebrochen."
  },
  "je_te_pa_pledge_3": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]",
-  "de": "Zusage: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_3')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]",
+  "de": "Zusage: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]"
  },
  "je_te_pa_pledge_3_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9944,8 +9944,8 @@
   "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] eine Rechtsgrundlage für seine Konzession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName] zugesagt. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! Monate. Ein Investitionsrechtsabkommen mit dem Land [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] hält die Zusage. Ebenso ein Artikel „$corporate_concessions$“, der das Unternehmen nennt, oder der Besitzer des Staates als unser Klientelland. Besteht bis zur Frist keine Rechtsgrundlage, ist die Zusage gebrochen."
  },
  "je_te_pa_pledge_4": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]",
-  "de": "Zusage: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_4')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]",
+  "de": "Zusage: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]"
  },
  "je_te_pa_pledge_4_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9980,8 +9980,8 @@
   "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] eine Rechtsgrundlage für seine Konzession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName] zugesagt. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! Monate. Ein Investitionsrechtsabkommen mit dem Land [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] hält die Zusage. Ebenso ein Artikel „$corporate_concessions$“, der das Unternehmen nennt, oder der Besitzer des Staates als unser Klientelland. Besteht bis zur Frist keine Rechtsgrundlage, ist die Zusage gebrochen."
  },
  "je_te_pa_pledge_5": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]",
-  "de": "Zusage: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_5')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]",
+  "de": "Zusage: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]"
  },
  "je_te_pa_pledge_5_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -10016,8 +10016,8 @@
   "de": "Wir haben [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] eine Rechtsgrundlage für seine Konzession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName] zugesagt. Es bleiben #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! Monate. Ein Investitionsrechtsabkommen mit dem Land [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] hält die Zusage. Ebenso ein Artikel „$corporate_concessions$“, der das Unternehmen nennt, oder der Besitzer des Staates als unser Klientelland. Besteht bis zur Frist keine Rechtsgrundlage, ist die Zusage gebrochen."
  },
  "je_te_pa_pledge_6": {
-  "en": "Pledge: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]",
-  "de": "Zusage: [ROOT.GetCountry.GetCustom('te_pa_pje_kind_name_6')]"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]",
+  "de": "Zusage: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]"
  },
  "je_te_pa_pledge_6_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
