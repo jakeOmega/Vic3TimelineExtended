@@ -30051,6 +30051,58 @@
   "en": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\nEach state's [concept_pollution_impact], shown for $building_national_park$ in place of [concept_productivity]. Each staffed level of the park cuts its state's [concept_generated_pollution].\\n\\nThis column can't be sorted.",
   "de": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\n[concept_pollution_impact] jedes Staates, angezeigt für $building_national_park$ anstelle der [concept_productivity]. Jede besetzte Stufe des Parks senkt die [concept_generated_pollution] ihres Staates.\\n\\nDiese Spalte lässt sich nicht sortieren."
  },
+ "te_bulk_build_confirm_everywhere": {
+  "en": "Queue one more level in each state that can take one?",
+  "de": "In jedem Staat, der eine aufnehmen kann, eine weitere Stufe einreihen?"
+ },
+ "te_bulk_build_confirm_missing": {
+  "en": "Queue one level in each state without one?",
+  "de": "In jedem Staat ohne eine Stufe eine einreihen?"
+ },
+ "te_bulk_build_confirm_tt": {
+  "en": "There is no undo. Each queued level must be canceled by hand in the construction queue.",
+  "de": "Das lässt sich nicht rückgängig machen. Jede eingereihte Stufe muss in der Bauwarteschlange von Hand abgebrochen werden."
+ },
+ "te_bulk_build_count_tt": {
+  "en": "The number of your states that would get a level",
+  "de": "Die Zahl eurer Staaten, die eine Stufe erhalten würden"
+ },
+ "te_bulk_build_everywhere": {
+  "en": "Everywhere",
+  "de": "Überall"
+ },
+ "te_bulk_build_everywhere_effect_tt": {
+  "en": "Queues one more level as government construction in each of your states that can take one.",
+  "de": "Reiht in jedem eurer Staaten, der eine weitere Stufe aufnehmen kann, eine weitere Stufe als Regierungsbau ein."
+ },
+ "te_bulk_build_everywhere_tt": {
+  "en": "Queue one more level in each of your states that can take one, whether or not it already has some.",
+  "de": "Reiht in jedem eurer Staaten, der eine weitere Stufe aufnehmen kann, eine weitere Stufe ein, ob er schon welche hat oder nicht."
+ },
+ "te_bulk_build_label": {
+  "en": "Build in every state:",
+  "de": "In jedem Staat bauen:"
+ },
+ "te_bulk_build_label_tt": {
+  "en": "Queues this building as government construction in many of your states with one click. Each button asks you to confirm first, because queued levels can only be canceled one at a time in the construction queue.",
+  "de": "Reiht dieses Gebäude mit einem Klick in vielen eurer Staaten als Regierungsbau ein. Jede Schaltfläche fragt zuerst nach einer Bestätigung, denn eingereihte Stufen lassen sich in der Bauwarteschlange nur einzeln abbrechen."
+ },
+ "te_bulk_build_missing": {
+  "en": "Where Missing",
+  "de": "Wo fehlend"
+ },
+ "te_bulk_build_missing_effect_tt": {
+  "en": "Queues one level as government construction in each of your states that can take one and has none.",
+  "de": "Reiht in jedem eurer Staaten, der eine Stufe aufnehmen kann und keine hat, eine Stufe als Regierungsbau ein."
+ },
+ "te_bulk_build_missing_tt": {
+  "en": "Queue one level in each of your states that can take one and has none, built or queued.",
+  "de": "Reiht in jedem eurer Staaten, der eine Stufe aufnehmen kann und noch keine hat, weder gebaut noch eingereiht, eine Stufe ein."
+ },
+ "te_bulk_build_some_site_tt": {
+  "en": "At least one of your states can take a level",
+  "de": "Mindestens einer eurer Staaten kann eine Stufe aufnehmen"
+ },
  "te_bulk_tariff_effect_cd_export": {
   "en": "[Concept('concept_trade','$concept_exports|q$')] can be set for all [Concept('concept_good','$concept_goods|q$')] again within a week, then not for 3 months",
   "de": "[Concept('concept_trade','$concept_exports|q$')] können innerhalb einer Woche erneut für alle [Concept('concept_good','$concept_goods|q$')] festgelegt werden, danach 3 Monate lang nicht"
