@@ -84,7 +84,7 @@ te_cmg_settle = {
 # that qualify now. Only an idle merge starts: a second click on the same day finds it running.
 # Last, every other human country hears of the start (te_cm_tell_start). The merges that take this one:
 # hungarian, dutch, finnish, anglophone, brazilian, chinese, arab, persian, hindustani, nguni, latin, pan_slavic,
-# pan_turkic, pan_malay, east_african.
+# pan_turkic, pan_malay, east_african, mongol, polynesian.
 te_cmg_start = {
 	if = {
 		limit = { NOR = { global_var:te_cm_state_$MERGE$ ?= 1 global_var:te_cm_state_$MERGE$ ?= 2 } }
@@ -6374,6 +6374,336 @@ te_cmg_east_african_join_ready = {
 	}
 }
 
+# ---- mongol ----
+
+# Country scope: one candidate (or the running merge's starter). Measures every part that hasn't
+# switched, then the standard-of-living gap over the core parts, te_cm_sol_ok_mongol, with hysteresis:
+# it closes above te_cm_sol_gap_close and reopens below te_cm_sol_gap_open, and opens only while every
+# core slot is met (has a figure, or joined and switched). Each optional part then gets its own gate,
+# te_cm_sol_ok_mongol_<culture>, over the core range plus that part; with no core figure left, against the
+# result's (walked only then, and only while an optional part whose own gates are on has not switched, joined or
+# not: the gate of a part that has joined must keep following the result, or one dip would freeze it for good).
+# The status row names the core gap's two ends: te_cm_sol_best_mongol and te_cm_sol_worst_mongol (cultures),
+# te_cm_sol_hi_mongol, te_cm_sol_lo_mongol and te_cm_sol_gap_mongol, removed while no core part has a figure.
+te_cmg_census_mongol_country = {
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_mongol } }
+		te_cm_census_part = { MERGE = mongol CULTURE = mongol RESULT = mongol TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_buryat } }
+		te_cm_census_part = { MERGE = mongol CULTURE = buryat RESULT = mongol TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_kalmyk } }
+		te_cm_census_part = { MERGE = mongol CULTURE = kalmyk RESULT = mongol TIER = 1 }
+	}
+	set_local_variable = { name = te_cm_sg_min value = 999 }
+	set_local_variable = { name = te_cm_sg_max value = -1 }
+	set_local_variable = { name = te_cm_sg_n value = 0 }
+	set_local_variable = { name = te_cm_sg_slots value = 0 }
+	set_local_variable = { name = te_cm_sg_all value = 0 }
+	if = {
+		limit = { te_cmg_mongol_mongol_measured = yes }
+		te_cm_sol_track = { MERGE = mongol CULTURE = mongol }
+	}
+	if = {
+		limit = { te_cmg_mongol_mongol_measured = yes }
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_mongol_buryat_measured = yes }
+		te_cm_sol_track = { MERGE = mongol CULTURE = buryat }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_mongol_buryat_measured = yes
+				te_cmg_mongol_buryat_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { local_var:te_cm_sg_slots = 2 }
+		set_local_variable = { name = te_cm_sg_all value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_cm_sol_ok_mongol } }
+		set_variable = { name = te_cm_sol_ok_mongol value = 0 }
+	}
+	if = {
+		limit = { local_var:te_cm_sg_n > 0 }
+		set_local_variable = { name = te_cm_sg_gap value = local_var:te_cm_sg_max }
+		change_local_variable = { name = te_cm_sg_gap subtract = local_var:te_cm_sg_min }
+		set_variable = { name = te_cm_sol_best_mongol value = local_var:te_cm_sg_best }
+		set_variable = { name = te_cm_sol_worst_mongol value = local_var:te_cm_sg_worst }
+		set_variable = { name = te_cm_sol_hi_mongol value = local_var:te_cm_sg_max }
+		set_variable = { name = te_cm_sol_lo_mongol value = local_var:te_cm_sg_min }
+		set_variable = { name = te_cm_sol_gap_mongol value = local_var:te_cm_sg_gap }
+		if = {
+			limit = { var:te_cm_sol_ok_mongol = 1 }
+			if = {
+				limit = { local_var:te_cm_sg_gap > te_cm_sol_gap_close }
+				set_variable = { name = te_cm_sol_ok_mongol value = 0 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					local_var:te_cm_sg_gap < te_cm_sol_gap_open
+					local_var:te_cm_sg_all = 1
+				}
+				set_variable = { name = te_cm_sol_ok_mongol value = 1 }
+			}
+		}
+	}
+	else = {
+		remove_variable = te_cm_sol_best_mongol
+		remove_variable = te_cm_sol_worst_mongol
+		remove_variable = te_cm_sol_hi_mongol
+		remove_variable = te_cm_sol_lo_mongol
+		remove_variable = te_cm_sol_gap_mongol
+	}
+	set_local_variable = { name = te_cm_sg_ref value = 0 }
+	if = {
+		limit = {
+			local_var:te_cm_sg_n = 0
+			local_var:te_cm_sg_all = 1
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_kalmyk }
+					var:te_cm_ok_mongol_kalmyk ?= 1
+				}
+			}
+		}
+		# Country scope: the candidate (or the running merge's starter). The mongol result's average standard of
+		# living, pop-weighted, over its pops in the sphere's part of the core parts' homeland states (a state
+		# that is the homeland of several counts once). Sets te_cm_sg_ref, 0 when the result has no pops there.
+		# The reference an optional part is held against once no core part has a figure left; run only then.
+		save_temporary_scope_as = te_cm_starter
+		set_local_variable = { name = te_cm_sg_rpops value = 0 }
+		set_local_variable = { name = te_cm_sg_rsolw value = 0 }
+		every_country = {
+			limit = { te_cm_in_sphere = yes }
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = { is_homeland = cu:mongol }
+						state_region = { is_homeland = cu:buryat }
+					}
+				}
+				every_scope_pop = {
+					limit = { culture = cu:mongol }
+					change_local_variable = { name = te_cm_sg_rpops add = total_size }
+					change_local_variable = { name = te_cm_sg_rsolw add = { value = standard_of_living multiply = total_size } }
+				}
+			}
+		}
+		if = {
+			limit = { local_var:te_cm_sg_rpops >= 1 }
+			set_local_variable = {
+				name = te_cm_sg_ref
+				value = {
+					value = local_var:te_cm_sg_rsolw
+					divide = local_var:te_cm_sg_rpops
+				}
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_kalmyk } }
+		te_cm_sol_gate_part = { MERGE = mongol CULTURE = kalmyk }
+	}
+	te_cmg_settle = { MERGE = mongol }
+}
+
+# Country scope. Joins every part of the mongol merge that can join now and isn't waiting on a
+# vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
+# merge's own result has switched into a higher merge's (R33).
+te_cmg_mongol_join_ready = {
+	if = {
+		limit = { NOT = { te_cmg_mongol_result_switched = yes } }
+		if = {
+			limit = {
+				te_cmg_mongol_buryat_can_join = yes
+			}
+			te_cm_join_part = { MERGE = mongol CULTURE = buryat INDEX = 33 }
+		}
+		if = {
+			limit = {
+				te_cmg_mongol_kalmyk_can_join = yes
+			}
+			te_cm_join_part = { MERGE = mongol CULTURE = kalmyk INDEX = 33 }
+		}
+	}
+}
+
+# ---- polynesian ----
+
+# Country scope: one candidate (or the running merge's starter). Measures every part that hasn't
+# switched, then the standard-of-living gap over the core parts, te_cm_sol_ok_polynesian, with hysteresis:
+# it closes above te_cm_sol_gap_close and reopens below te_cm_sol_gap_open, and opens only while every
+# core slot is met (has a figure, or joined and switched). Each optional part then gets its own gate,
+# te_cm_sol_ok_polynesian_<culture>, over the core range plus that part; with no core figure left, against the
+# result's (walked only then, and only while an optional part whose own gates are on has not switched, joined or
+# not: the gate of a part that has joined must keep following the result, or one dip would freeze it for good).
+# The status row names the core gap's two ends: te_cm_sol_best_polynesian and te_cm_sol_worst_polynesian (cultures),
+# te_cm_sol_hi_polynesian, te_cm_sol_lo_polynesian and te_cm_sol_gap_polynesian, removed while no core part has a figure.
+te_cmg_census_polynesian_country = {
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_polynesian } }
+		te_cm_census_part = { MERGE = polynesian CULTURE = polynesian RESULT = polynesian TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_hawaiian } }
+		te_cm_census_part = { MERGE = polynesian CULTURE = hawaiian RESULT = polynesian TIER = 1 }
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_maori } }
+		te_cm_census_part = { MERGE = polynesian CULTURE = maori RESULT = polynesian TIER = 1 }
+	}
+	set_local_variable = { name = te_cm_sg_min value = 999 }
+	set_local_variable = { name = te_cm_sg_max value = -1 }
+	set_local_variable = { name = te_cm_sg_n value = 0 }
+	set_local_variable = { name = te_cm_sg_slots value = 0 }
+	set_local_variable = { name = te_cm_sg_all value = 0 }
+	if = {
+		limit = { te_cmg_polynesian_polynesian_measured = yes }
+		te_cm_sol_track = { MERGE = polynesian CULTURE = polynesian }
+	}
+	if = {
+		limit = { te_cmg_polynesian_polynesian_measured = yes }
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { te_cmg_polynesian_hawaiian_measured = yes }
+		te_cm_sol_track = { MERGE = polynesian CULTURE = hawaiian }
+	}
+	if = {
+		limit = {
+			OR = {
+				te_cmg_polynesian_hawaiian_measured = yes
+				te_cmg_polynesian_hawaiian_switched_in = yes
+			}
+		}
+		change_local_variable = { name = te_cm_sg_slots add = 1 }
+	}
+	if = {
+		limit = { local_var:te_cm_sg_slots = 2 }
+		set_local_variable = { name = te_cm_sg_all value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_cm_sol_ok_polynesian } }
+		set_variable = { name = te_cm_sol_ok_polynesian value = 0 }
+	}
+	if = {
+		limit = { local_var:te_cm_sg_n > 0 }
+		set_local_variable = { name = te_cm_sg_gap value = local_var:te_cm_sg_max }
+		change_local_variable = { name = te_cm_sg_gap subtract = local_var:te_cm_sg_min }
+		set_variable = { name = te_cm_sol_best_polynesian value = local_var:te_cm_sg_best }
+		set_variable = { name = te_cm_sol_worst_polynesian value = local_var:te_cm_sg_worst }
+		set_variable = { name = te_cm_sol_hi_polynesian value = local_var:te_cm_sg_max }
+		set_variable = { name = te_cm_sol_lo_polynesian value = local_var:te_cm_sg_min }
+		set_variable = { name = te_cm_sol_gap_polynesian value = local_var:te_cm_sg_gap }
+		if = {
+			limit = { var:te_cm_sol_ok_polynesian = 1 }
+			if = {
+				limit = { local_var:te_cm_sg_gap > te_cm_sol_gap_close }
+				set_variable = { name = te_cm_sol_ok_polynesian value = 0 }
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					local_var:te_cm_sg_gap < te_cm_sol_gap_open
+					local_var:te_cm_sg_all = 1
+				}
+				set_variable = { name = te_cm_sol_ok_polynesian value = 1 }
+			}
+		}
+	}
+	else = {
+		remove_variable = te_cm_sol_best_polynesian
+		remove_variable = te_cm_sol_worst_polynesian
+		remove_variable = te_cm_sol_hi_polynesian
+		remove_variable = te_cm_sol_lo_polynesian
+		remove_variable = te_cm_sol_gap_polynesian
+	}
+	set_local_variable = { name = te_cm_sg_ref value = 0 }
+	if = {
+		limit = {
+			local_var:te_cm_sg_n = 0
+			local_var:te_cm_sg_all = 1
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_maori }
+					var:te_cm_ok_polynesian_maori ?= 1
+				}
+			}
+		}
+		# Country scope: the candidate (or the running merge's starter). The polynesian result's average standard of
+		# living, pop-weighted, over its pops in the sphere's part of the core parts' homeland states (a state
+		# that is the homeland of several counts once). Sets te_cm_sg_ref, 0 when the result has no pops there.
+		# The reference an optional part is held against once no core part has a figure left; run only then.
+		save_temporary_scope_as = te_cm_starter
+		set_local_variable = { name = te_cm_sg_rpops value = 0 }
+		set_local_variable = { name = te_cm_sg_rsolw value = 0 }
+		every_country = {
+			limit = { te_cm_in_sphere = yes }
+			every_scope_state = {
+				limit = {
+					OR = {
+						state_region = { is_homeland = cu:polynesian }
+						state_region = { is_homeland = cu:hawaiian }
+					}
+				}
+				every_scope_pop = {
+					limit = { culture = cu:polynesian }
+					change_local_variable = { name = te_cm_sg_rpops add = total_size }
+					change_local_variable = { name = te_cm_sg_rsolw add = { value = standard_of_living multiply = total_size } }
+				}
+			}
+		}
+		if = {
+			limit = { local_var:te_cm_sg_rpops >= 1 }
+			set_local_variable = {
+				name = te_cm_sg_ref
+				value = {
+					value = local_var:te_cm_sg_rsolw
+					divide = local_var:te_cm_sg_rpops
+				}
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_variable = te_cm_switched_maori } }
+		te_cm_sol_gate_part = { MERGE = polynesian CULTURE = maori }
+	}
+	te_cmg_settle = { MERGE = polynesian }
+}
+
+# Country scope. Joins every part of the polynesian merge that can join now and isn't waiting on a
+# vanilla entry: when the merge starts, and each census while its starter holds it. Nothing joins once the
+# merge's own result has switched into a higher merge's (R33).
+te_cmg_polynesian_join_ready = {
+	if = {
+		limit = { NOT = { te_cmg_polynesian_result_switched = yes } }
+		if = {
+			limit = {
+				te_cmg_polynesian_hawaiian_can_join = yes
+			}
+			te_cm_join_part = { MERGE = polynesian CULTURE = hawaiian INDEX = 34 }
+		}
+		if = {
+			limit = {
+				te_cmg_polynesian_maori_can_join = yes
+			}
+			te_cm_join_part = { MERGE = polynesian CULTURE = maori INDEX = 34 }
+		}
+	}
+}
+
 # ---- All merges ----
 
 # Any scope. A merge whose starter no longer exists, or is no longer a living country, is picked up by the
@@ -7442,6 +7772,68 @@ te_cmg_release_lost_starters = {
 		te_cm_release_part = { MERGE = east_african CULTURE = lacustrine_bantu INDEX = 32 PART = east_african_lacustrine_bantu }
 		te_cm_release_part = { MERGE = east_african CULTURE = kikuyu INDEX = 32 PART = east_african_kikuyu }
 	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_mongol ?= 1
+				global_var:te_cm_state_mongol ?= 2
+			}
+			te_cmg_mongol_starter_gone = yes
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = te_cm_started_mongol
+			}
+			if = {
+				limit = { te_cmg_mongol_starter_gone = yes }
+				set_global_variable = { name = te_cm_starter_mongol value = this }
+			}
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_mongol ?= 1
+			te_cmg_mongol_starter_gone = yes
+		}
+		te_cm_release_starter = { MERGE = mongol }
+	}
+	if = {
+		limit = { global_var:te_cm_state_mongol ?= 2 }
+		te_cm_release_part = { MERGE = mongol CULTURE = buryat INDEX = 33 PART = mongol_buryat }
+		te_cm_release_part = { MERGE = mongol CULTURE = kalmyk INDEX = 33 PART = mongol_kalmyk }
+	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_polynesian ?= 1
+				global_var:te_cm_state_polynesian ?= 2
+			}
+			te_cmg_polynesian_starter_gone = yes
+		}
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				has_variable = te_cm_started_polynesian
+			}
+			if = {
+				limit = { te_cmg_polynesian_starter_gone = yes }
+				set_global_variable = { name = te_cm_starter_polynesian value = this }
+			}
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_polynesian ?= 1
+			te_cmg_polynesian_starter_gone = yes
+		}
+		te_cm_release_starter = { MERGE = polynesian }
+	}
+	if = {
+		limit = { global_var:te_cm_state_polynesian ?= 2 }
+		te_cm_release_part = { MERGE = polynesian CULTURE = hawaiian INDEX = 34 PART = polynesian_hawaiian }
+		te_cm_release_part = { MERGE = polynesian CULTURE = maori INDEX = 34 PART = polynesian_maori }
+	}
 }
 
 # Any scope. First records, for each complete merge, whether a culture is still to be had (the global
@@ -7834,6 +8226,30 @@ te_cmg_census_all = {
 	else_if = {
 		limit = { has_global_variable = te_cm_open_east_african }
 		remove_global_variable = te_cm_open_east_african
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_mongol ?= 2
+			NOT = { te_cmg_mongol_result_switched = yes }
+			te_cmg_mongol_outstanding = yes
+		}
+		set_global_variable = { name = te_cm_open_mongol value = 1 }
+	}
+	else_if = {
+		limit = { has_global_variable = te_cm_open_mongol }
+		remove_global_variable = te_cm_open_mongol
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_polynesian ?= 2
+			NOT = { te_cmg_polynesian_result_switched = yes }
+			te_cmg_polynesian_outstanding = yes
+		}
+		set_global_variable = { name = te_cm_open_polynesian value = 1 }
+	}
+	else_if = {
+		limit = { has_global_variable = te_cm_open_polynesian }
+		remove_global_variable = te_cm_open_polynesian
 	}
 	if = {
 		limit = {
@@ -9524,6 +9940,72 @@ te_cmg_census_all = {
 		}
 	}
 	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_mongol }
+			te_cmg_mongol_census_wanted = yes
+		}
+		te_cm_census_culture = { CULTURE = mongol }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_buryat }
+			te_cmg_mongol_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_mongol_buryat ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = buryat RESULT = mongol }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = buryat }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_kalmyk }
+			te_cmg_mongol_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_mongol_kalmyk ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = kalmyk RESULT = mongol }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = kalmyk }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_polynesian }
+			te_cmg_polynesian_census_wanted = yes
+		}
+		te_cm_census_culture = { CULTURE = polynesian }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_hawaiian }
+			te_cmg_polynesian_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_polynesian_hawaiian ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = hawaiian RESULT = polynesian }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = hawaiian }
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_switched_maori }
+			te_cmg_polynesian_census_wanted = yes
+		}
+		if = {
+			limit = { global_var:te_cm_joined_polynesian_maori ?= 1 }
+			te_cm_census_culture_joined = { CULTURE = maori RESULT = polynesian }
+		}
+		else = {
+			te_cm_census_culture = { CULTURE = maori }
+		}
+	}
+	if = {
 		limit = { te_cmg_german_census_wanted = yes }
 		te_cmg_census = { MERGE = german }
 	}
@@ -9650,6 +10132,14 @@ te_cmg_census_all = {
 	if = {
 		limit = { te_cmg_east_african_census_wanted = yes }
 		te_cmg_census = { MERGE = east_african }
+	}
+	if = {
+		limit = { te_cmg_mongol_census_wanted = yes }
+		te_cmg_census = { MERGE = mongol }
+	}
+	if = {
+		limit = { te_cmg_polynesian_census_wanted = yes }
+		te_cmg_census = { MERGE = polynesian }
 	}
 }
 
@@ -15724,6 +16214,218 @@ te_cmg_yearly_country = {
 					}
 				}
 				te_cm_convert_part = { MERGE = east_african CULTURE = kikuyu RESULT = cm_east_african TIER = 3 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_mongol ?= 1
+			exists = global_var:te_cm_starter_mongol
+			NOT = { te_cmg_mongol_result_switched = yes }
+		}
+		global_var:te_cm_starter_mongol = { save_temporary_scope_as = te_cm_starter }
+		if = {
+			limit = {
+				scope:te_cm_starter = { is_country_alive = yes }
+				te_cm_in_sphere = yes
+				scope:te_cm_starter = {
+					te_cmg_mongol_core_ok = yes
+					var:te_cm_sol_ok_mongol ?= 1
+				}
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_mongol_buryat ?= 1
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					scope:te_cm_starter = {
+						var:te_cm_ok_mongol_buryat ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = mongol CULTURE = buryat RESULT = mongol TIER = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_mongol_kalmyk ?= 1
+					NOT = { has_global_variable = te_cm_switched_kalmyk }
+					scope:te_cm_starter = {
+						var:te_cm_ok_mongol_kalmyk ?= 1
+						var:te_cm_sol_ok_mongol_kalmyk ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = mongol CULTURE = kalmyk RESULT = mongol TIER = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:te_cm_state_mongol ?= 2
+			NOT = { te_cmg_mongol_result_switched = yes }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_buryat ?= 1
+				NOT = { has_global_variable = te_cm_switched_buryat }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_buryat }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = buryat } } }
+					global_var:te_cm_by_buryat = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_mongol_starter_gone = yes } exists = global_var:te_cm_starter_mongol }
+				global_var:te_cm_starter_mongol = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_mongol_buryat ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = mongol CULTURE = buryat RESULT = mongol TIER = 1 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_kalmyk ?= 1
+				NOT = { has_global_variable = te_cm_switched_kalmyk }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_kalmyk }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = kalmyk } } }
+					global_var:te_cm_by_kalmyk = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_mongol_starter_gone = yes } exists = global_var:te_cm_starter_mongol }
+				global_var:te_cm_starter_mongol = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_mongol_kalmyk ?= 1
+						var:te_cm_sol_ok_mongol_kalmyk ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = mongol CULTURE = kalmyk RESULT = mongol TIER = 1 }
+			}
+		}
+	}
+	if = {
+		limit = {
+			global_var:te_cm_state_polynesian ?= 1
+			exists = global_var:te_cm_starter_polynesian
+			NOT = { te_cmg_polynesian_result_switched = yes }
+		}
+		global_var:te_cm_starter_polynesian = { save_temporary_scope_as = te_cm_starter }
+		if = {
+			limit = {
+				scope:te_cm_starter = { is_country_alive = yes }
+				te_cm_in_sphere = yes
+				scope:te_cm_starter = {
+					te_cmg_polynesian_core_ok = yes
+					var:te_cm_sol_ok_polynesian ?= 1
+				}
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_polynesian_hawaiian ?= 1
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					scope:te_cm_starter = {
+						var:te_cm_ok_polynesian_hawaiian ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = polynesian CULTURE = hawaiian RESULT = polynesian TIER = 1 }
+			}
+			if = {
+				limit = {
+					global_var:te_cm_joined_polynesian_maori ?= 1
+					NOT = { has_global_variable = te_cm_switched_maori }
+					scope:te_cm_starter = {
+						var:te_cm_ok_polynesian_maori ?= 1
+						var:te_cm_sol_ok_polynesian_maori ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = polynesian CULTURE = maori RESULT = polynesian TIER = 1 }
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			global_var:te_cm_state_polynesian ?= 2
+			NOT = { te_cmg_polynesian_result_switched = yes }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_hawaiian ?= 1
+				NOT = { has_global_variable = te_cm_switched_hawaiian }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_hawaiian }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = hawaiian } } }
+					global_var:te_cm_by_hawaiian = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_polynesian_starter_gone = yes } exists = global_var:te_cm_starter_polynesian }
+				global_var:te_cm_starter_polynesian = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_polynesian_hawaiian ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = polynesian CULTURE = hawaiian RESULT = polynesian TIER = 1 }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_maori ?= 1
+				NOT = { has_global_variable = te_cm_switched_maori }
+			}
+			set_local_variable = { name = te_cm_cv_drv value = 0 }
+			if = {
+				limit = { has_global_variable = te_cm_by_maori }
+				if = {
+					limit = { NOT = { te_cm_sponsor_gone = { CULTURE = maori } } }
+					global_var:te_cm_by_maori = { save_temporary_scope_as = te_cm_starter }
+					set_local_variable = { name = te_cm_cv_drv value = 1 }
+				}
+			}
+			else_if = {
+				limit = { NOT = { te_cmg_polynesian_starter_gone = yes } exists = global_var:te_cm_starter_polynesian }
+				global_var:te_cm_starter_polynesian = { save_temporary_scope_as = te_cm_starter }
+				set_local_variable = { name = te_cm_cv_drv value = 1 }
+			}
+			if = {
+				limit = {
+					local_var:te_cm_cv_drv = 1
+					te_cm_in_sphere = yes
+					scope:te_cm_starter = {
+						var:te_cm_ok_polynesian_maori ?= 1
+						var:te_cm_sol_ok_polynesian_maori ?= 1
+					}
+				}
+				te_cm_convert_part = { MERGE = polynesian CULTURE = maori RESULT = polynesian TIER = 1 }
 			}
 		}
 	}
@@ -22125,6 +22827,254 @@ te_cmg_dominance_all = {
 			}
 		}
 	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_mongol ?= 2
+				AND = {
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { te_cmg_mongol_starter_gone = yes }
+				}
+			}
+			NOT = { te_cmg_mongol_result_switched = yes }
+		}
+		set_local_variable = { name = te_cm_tl_any value = 0 }
+		set_local_variable = { name = te_cm_tl_done value = 0 }
+		set_local_variable = { name = te_cm_tl_buryat value = 0 }
+		set_local_variable = { name = te_cm_tl_kalmyk value = 0 }
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_buryat ?= 1
+				NOT = { has_global_variable = te_cm_switched_buryat }
+			}
+			te_cm_census_dominance = { MERGE = mongol CULTURE = buryat }
+			te_cm_switch_part = { MERGE = mongol CULTURE = buryat RESULT = mongol }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_kalmyk ?= 1
+				NOT = { has_global_variable = te_cm_switched_kalmyk }
+			}
+			te_cm_census_dominance = { MERGE = mongol CULTURE = kalmyk }
+			te_cm_switch_part = { MERGE = mongol CULTURE = kalmyk RESULT = mongol }
+		}
+		if = {
+			limit = { local_var:te_cm_tl_any = 1 }
+			# The mongol merge's tell: the other human countries hear what this pass switched or completed.
+			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
+			if = {
+				limit = { exists = global_var:te_cm_starter_mongol }
+				global_var:te_cm_starter_mongol = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
+			}
+			cu:mongol = { save_scope_as = te_cm_ev_result }
+			every_country = {
+				limit = { is_ai = no }
+				if = {
+					limit = {
+						local_var:te_cm_tl_done = 1
+						NOT = { this = scope:te_cm_ev_starter }
+					}
+					if = {
+						limit = { te_cmg_mongol_involves = yes }
+						te_cm_ev_clear_part = yes
+						if = {
+							limit = {
+								local_var:te_cm_tl_buryat = 1
+								country_has_primary_culture = cu:buryat
+							}
+							te_cm_ev_note_part = { CULTURE = buryat }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_kalmyk = 1
+								country_has_primary_culture = cu:kalmyk
+							}
+							te_cm_ev_note_part = { CULTURE = kalmyk }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_buryat = 1
+								te_cm_tied_to = { CULTURE = buryat }
+							}
+							te_cm_ev_note_part = { CULTURE = buryat }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_kalmyk = 1
+								te_cm_tied_to = { CULTURE = kalmyk }
+							}
+							te_cm_ev_note_part = { CULTURE = kalmyk }
+						}
+						te_cm_tell_complete = yes
+					}
+					else = {
+						post_notification = te_cm_merge_complete_notice
+					}
+				}
+				else_if = {
+					limit = { local_var:te_cm_tl_done = 0 }
+					if = {
+						limit = {
+							local_var:te_cm_tl_buryat = 1
+							te_cm_tied_to = { CULTURE = buryat }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_buryat }
+								NOT = { this = global_var:te_cm_by_buryat }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = buryat }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_kalmyk = 1
+							te_cm_tied_to = { CULTURE = kalmyk }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_kalmyk }
+								NOT = { this = global_var:te_cm_by_kalmyk }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = kalmyk }
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_polynesian ?= 2
+				AND = {
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { te_cmg_polynesian_starter_gone = yes }
+				}
+			}
+			NOT = { te_cmg_polynesian_result_switched = yes }
+		}
+		set_local_variable = { name = te_cm_tl_any value = 0 }
+		set_local_variable = { name = te_cm_tl_done value = 0 }
+		set_local_variable = { name = te_cm_tl_hawaiian value = 0 }
+		set_local_variable = { name = te_cm_tl_maori value = 0 }
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_hawaiian ?= 1
+				NOT = { has_global_variable = te_cm_switched_hawaiian }
+			}
+			te_cm_census_dominance = { MERGE = polynesian CULTURE = hawaiian }
+			te_cm_switch_part = { MERGE = polynesian CULTURE = hawaiian RESULT = polynesian }
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_maori ?= 1
+				NOT = { has_global_variable = te_cm_switched_maori }
+			}
+			te_cm_census_dominance = { MERGE = polynesian CULTURE = maori }
+			te_cm_switch_part = { MERGE = polynesian CULTURE = maori RESULT = polynesian }
+		}
+		if = {
+			limit = { local_var:te_cm_tl_any = 1 }
+			# The polynesian merge's tell: the other human countries hear what this pass switched or completed.
+			# The starter may be gone once the merge is complete (owner, 2026-12-12: a complete merge belongs to no one).
+			# A saved scope lasts the whole pass, so without a starter clear the one an earlier merge's tell saved:
+			# te_culture_merge.3 then names no starter.
+			if = {
+				limit = { exists = global_var:te_cm_starter_polynesian }
+				global_var:te_cm_starter_polynesian = { save_scope_as = te_cm_ev_starter }
+			}
+			else_if = {
+				limit = { exists = scope:te_cm_ev_starter }
+				clear_saved_scope = te_cm_ev_starter
+			}
+			cu:polynesian = { save_scope_as = te_cm_ev_result }
+			every_country = {
+				limit = { is_ai = no }
+				if = {
+					limit = {
+						local_var:te_cm_tl_done = 1
+						NOT = { this = scope:te_cm_ev_starter }
+					}
+					if = {
+						limit = { te_cmg_polynesian_involves = yes }
+						te_cm_ev_clear_part = yes
+						if = {
+							limit = {
+								local_var:te_cm_tl_hawaiian = 1
+								country_has_primary_culture = cu:hawaiian
+							}
+							te_cm_ev_note_part = { CULTURE = hawaiian }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_maori = 1
+								country_has_primary_culture = cu:maori
+							}
+							te_cm_ev_note_part = { CULTURE = maori }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_hawaiian = 1
+								te_cm_tied_to = { CULTURE = hawaiian }
+							}
+							te_cm_ev_note_part = { CULTURE = hawaiian }
+						}
+						else_if = {
+							limit = {
+								local_var:te_cm_tl_maori = 1
+								te_cm_tied_to = { CULTURE = maori }
+							}
+							te_cm_ev_note_part = { CULTURE = maori }
+						}
+						te_cm_tell_complete = yes
+					}
+					else = {
+						post_notification = te_cm_merge_complete_notice
+					}
+				}
+				else_if = {
+					limit = { local_var:te_cm_tl_done = 0 }
+					if = {
+						limit = {
+							local_var:te_cm_tl_hawaiian = 1
+							te_cm_tied_to = { CULTURE = hawaiian }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_hawaiian }
+								NOT = { this = global_var:te_cm_by_hawaiian }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = hawaiian }
+					}
+					if = {
+						limit = {
+							local_var:te_cm_tl_maori = 1
+							te_cm_tied_to = { CULTURE = maori }
+							trigger_if = {
+								limit = { has_global_variable = te_cm_by_maori }
+								NOT = { this = global_var:te_cm_by_maori }
+							}
+							trigger_else = {
+								NOT = { this = scope:te_cm_ev_starter }
+							}
+						}
+						te_cm_tell_switch = { CULTURE = maori }
+					}
+				}
+			}
+		}
+	}
 }
 
 # Country scope. Run monthly (on_monthly_pulse_country, behind the rule) and by te_cmg_formed_country: for every
@@ -22611,6 +23561,22 @@ te_cmg_monthly_country = {
 	if = {
 		limit = { has_global_variable = te_cm_switched_kikuyu }
 		te_cm_monthly_switched_culture = { CULTURE = kikuyu }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_buryat }
+		te_cm_monthly_switched_culture = { CULTURE = buryat }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_kalmyk }
+		te_cm_monthly_switched_culture = { CULTURE = kalmyk }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_hawaiian }
+		te_cm_monthly_switched_culture = { CULTURE = hawaiian }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_maori }
+		te_cm_monthly_switched_culture = { CULTURE = maori }
 	}
 }
 
@@ -24031,6 +24997,22 @@ te_cmg_copy_fervor_all = {
 	if = {
 		limit = { has_global_variable = te_cm_switched_kikuyu }
 		te_cm_copy_fervor = { CULTURE = kikuyu }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_buryat }
+		te_cm_copy_fervor = { CULTURE = buryat }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_kalmyk }
+		te_cm_copy_fervor = { CULTURE = kalmyk }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_hawaiian }
+		te_cm_copy_fervor = { CULTURE = hawaiian }
+	}
+	if = {
+		limit = { has_global_variable = te_cm_switched_maori }
+		te_cm_copy_fervor = { CULTURE = maori }
 	}
 	if = {
 		limit = { has_global_variable = te_cm_switched_north_italian }
@@ -26293,6 +27275,70 @@ te_cmg_formed_country = {
 			add_primary_culture = cu:cm_east_african
 		}
 	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_mongol ?= 1
+				global_var:te_cm_state_mongol ?= 2
+			}
+			exists = global_var:te_cm_starter_mongol
+			OR = {
+				has_variable = te_cm_started_mongol
+				AND = {
+					has_variable = te_cm_converted_mongol
+					OR = {
+						AND = {
+							global_var:te_cm_joined_mongol_buryat ?= 1
+							country_has_primary_culture = cu:buryat
+						}
+						AND = {
+							global_var:te_cm_joined_mongol_kalmyk ?= 1
+							country_has_primary_culture = cu:kalmyk
+						}
+					}
+				}
+			}
+			NOT = { country_has_primary_culture = cu:mongol }
+			NOT = { te_cmg_mongol_result_switched = yes }
+		}
+		global_var:te_cm_starter_mongol = { save_temporary_scope_as = te_cm_starter }
+		if = {
+			limit = { te_cm_in_sphere = yes }
+			add_primary_culture = cu:mongol
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_state_polynesian ?= 1
+				global_var:te_cm_state_polynesian ?= 2
+			}
+			exists = global_var:te_cm_starter_polynesian
+			OR = {
+				has_variable = te_cm_started_polynesian
+				AND = {
+					has_variable = te_cm_converted_polynesian
+					OR = {
+						AND = {
+							global_var:te_cm_joined_polynesian_hawaiian ?= 1
+							country_has_primary_culture = cu:hawaiian
+						}
+						AND = {
+							global_var:te_cm_joined_polynesian_maori ?= 1
+							country_has_primary_culture = cu:maori
+						}
+					}
+				}
+			}
+			NOT = { country_has_primary_culture = cu:polynesian }
+			NOT = { te_cmg_polynesian_result_switched = yes }
+		}
+		global_var:te_cm_starter_polynesian = { save_temporary_scope_as = te_cm_starter }
+		if = {
+			limit = { te_cm_in_sphere = yes }
+			add_primary_culture = cu:polynesian
+		}
+	}
 }
 
 # State region scope. Dynamic Homeland Progress has just removed the homeland of scope:te_cm_removed_culture here
@@ -27416,6 +28462,34 @@ te_cmg_remove_switched_part_homelands = {
 		}
 		remove_homeland = cu:kikuyu
 	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_buryat ?= scope:te_cm_removed_culture
+			is_homeland = cu:buryat
+		}
+		remove_homeland = cu:buryat
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_kalmyk ?= scope:te_cm_removed_culture
+			is_homeland = cu:kalmyk
+		}
+		remove_homeland = cu:kalmyk
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_hawaiian ?= scope:te_cm_removed_culture
+			is_homeland = cu:hawaiian
+		}
+		remove_homeland = cu:hawaiian
+	}
+	if = {
+		limit = {
+			global_var:te_cm_switched_maori ?= scope:te_cm_removed_culture
+			is_homeland = cu:maori
+		}
+		remove_homeland = cu:maori
+	}
 }
 
 # ---- The console menu's dump (events/te_debug_cm_events.txt, option D) ----
@@ -27696,5 +28770,17 @@ te_cmg_debug_dump = {
 		te_cm_debug_dump_part = { MERGE = east_african CULTURE = makua SOL_OK = te_cm_sol_ok_east_african_makua }
 		te_cm_debug_dump_part = { MERGE = east_african CULTURE = lacustrine_bantu SOL_OK = te_cm_sol_ok_east_african_lacustrine_bantu }
 		te_cm_debug_dump_part = { MERGE = east_african CULTURE = kikuyu SOL_OK = te_cm_sol_ok_east_african_kikuyu }
+	}
+	if = {
+		limit = { OR = { global_var:te_cm_state_mongol ?= 1 global_var:te_cm_state_mongol ?= 2 te_cmg_mongol_is_candidate = yes } }
+		te_cm_debug_dump_merge = { MERGE = mongol }
+		te_cm_debug_dump_part = { MERGE = mongol CULTURE = buryat SOL_OK = te_cm_sol_ok_mongol }
+		te_cm_debug_dump_part = { MERGE = mongol CULTURE = kalmyk SOL_OK = te_cm_sol_ok_mongol_kalmyk }
+	}
+	if = {
+		limit = { OR = { global_var:te_cm_state_polynesian ?= 1 global_var:te_cm_state_polynesian ?= 2 te_cmg_polynesian_is_candidate = yes } }
+		te_cm_debug_dump_merge = { MERGE = polynesian }
+		te_cm_debug_dump_part = { MERGE = polynesian CULTURE = hawaiian SOL_OK = te_cm_sol_ok_polynesian }
+		te_cm_debug_dump_part = { MERGE = polynesian CULTURE = maori SOL_OK = te_cm_sol_ok_polynesian_maori }
 	}
 }

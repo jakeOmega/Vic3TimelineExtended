@@ -256,6 +256,9 @@ class RosterTest(unittest.TestCase):
                 "andean", "gran_colombian", "chinese", "japanese", "arab", "persian", "oghuz_turkic",
                 "hindustani", "dravidian", "indonesian", "filipino", "nguni", "latin", "pan_slavic",
                 "pan_turkic", "pan_malay", "east_african",
+                # Later merges go at the end: a merge's place is the index te_cm_in_<c> keeps in a save.
+                # Cross-family spec section 9.4, two revival merges.
+                "mongol", "polynesian",
             ],
         )
 

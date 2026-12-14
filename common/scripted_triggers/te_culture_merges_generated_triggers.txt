@@ -20307,9 +20307,859 @@ te_cmg_east_african_can_start = {
 	}
 }
 
+# ---- mongol (mongol, buryat) ----
+
+# Any scope. The mongol merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_mongol_result_switched = {
+	always = no
+}
+
+# Country scope. Is this country a candidate for the mongol merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_mongol_is_candidate = {
+	te_cm_system_enabled = yes
+	OR = {
+		country_has_primary_culture = cu:mongol
+		country_has_primary_culture = cu:buryat
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_mongol ?= 2 }
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_mongol_core_ok = {
+	te_cmg_mongol_mongol_measured = yes
+	OR = {
+		te_cmg_mongol_buryat_measured = yes
+		te_cmg_mongol_buryat_switched_in = yes
+	}
+}
+
+# Any scope. mongol is free for the mongol merge.
+te_cmg_mongol_mongol_available = {
+	always = yes
+}
+
+# Country scope. mongol passes its gates for the mongol merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_mongol_mongol_measured = {
+	var:te_cm_ok_mongol_mongol ?= 1
+	te_cmg_mongol_mongol_available = yes
+	NOT = { has_global_variable = te_cm_switched_mongol }
+}
+
+# Country scope. mongol (tier 1) passes its gates and can join the mongol merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_mongol_mongol_can_join = {
+	var:te_cm_ok_mongol_mongol ?= 1
+	te_cmg_mongol_mongol_available = yes
+	NOT = { global_var:te_cm_joined_mongol_mongol ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_mongol }
+	NOT = { te_cmg_mongol_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. buryat is free for the mongol merge.
+te_cmg_mongol_buryat_available = {
+	always = yes
+}
+
+# Country scope. buryat passes its gates for the mongol merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_mongol_buryat_measured = {
+	var:te_cm_ok_mongol_buryat ?= 1
+	te_cmg_mongol_buryat_available = yes
+	NOT = { has_global_variable = te_cm_switched_buryat }
+}
+
+# Country scope. buryat joined the mongol merge and has switched into its result.
+te_cmg_mongol_buryat_switched_in = {
+	global_var:te_cm_joined_mongol_buryat ?= 1
+	has_global_variable = te_cm_switched_buryat
+}
+
+# Country scope. buryat (tier 1) passes its gates and can join the mongol merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_mongol_buryat_can_join = {
+	var:te_cm_ok_mongol_buryat ?= 1
+	te_cmg_mongol_buryat_available = yes
+	NOT = { global_var:te_cm_joined_mongol_buryat ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_buryat }
+	NOT = { te_cmg_mongol_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. kalmyk is free for the mongol merge.
+te_cmg_mongol_kalmyk_available = {
+	always = yes
+}
+
+# Country scope. kalmyk passes its gates for the mongol merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_mongol_kalmyk_measured = {
+	var:te_cm_ok_mongol_kalmyk ?= 1
+	te_cmg_mongol_kalmyk_available = yes
+	NOT = { has_global_variable = te_cm_switched_kalmyk }
+}
+
+# Country scope. kalmyk joined the mongol merge and has switched into its result.
+te_cmg_mongol_kalmyk_switched_in = {
+	global_var:te_cm_joined_mongol_kalmyk ?= 1
+	has_global_variable = te_cm_switched_kalmyk
+}
+
+# Country scope. kalmyk (tier 1) passes its gates and can join the mongol merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_mongol_kalmyk_can_join = {
+	var:te_cm_ok_mongol_kalmyk ?= 1
+	te_cmg_mongol_kalmyk_available = yes
+	NOT = { global_var:te_cm_joined_mongol_kalmyk ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_kalmyk }
+	NOT = { te_cmg_mongol_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+	var:te_cm_sol_ok_mongol_kalmyk ?= 1
+}
+
+# Any scope. Is the yearly census of the mongol merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_mongol_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_mongol ?= 1 global_var:te_cm_state_mongol ?= 2 }
+			any_country = { te_cmg_mongol_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_mongol ?= 2
+			NOT = { te_cmg_mongol_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_mongol_buryat ?= 1
+					NOT = { has_global_variable = te_cm_switched_buryat }
+				}
+				AND = {
+					global_var:te_cm_joined_mongol_kalmyk ?= 1
+					NOT = { has_global_variable = te_cm_switched_kalmyk }
+				}
+				AND = {
+					global_var:te_cm_open_mongol ?= 1
+					any_country = { te_cmg_mongol_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_mongol ?= 1
+			exists = global_var:te_cm_starter_mongol
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_mongol }
+				global_var:te_cm_starter_mongol = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_mongol_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					any_country = { culture_percent_country = { target = cu:buryat value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_kalmyk }
+					any_country = { culture_percent_country = { target = cu:kalmyk value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The mongol merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_mongol_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_mongol }
+		global_var:te_cm_starter_mongol = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the mongol merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_mongol (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_mongol_is_starter = {
+	OR = {
+		global_var:te_cm_state_mongol ?= 1
+		global_var:te_cm_state_mongol ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_mongol
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_mongol }
+				this = global_var:te_cm_starter_mongol
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_mongol
+			te_cmg_mongol_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The mongol merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_mongol.
+te_cmg_mongol_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_mongol ?= 1
+		global_var:te_cm_state_mongol ?= 2
+	}
+	exists = global_var:te_cm_starter_mongol
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_mongol }
+		global_var:te_cm_starter_mongol = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_mongol }
+	}
+	NOT = { has_variable = te_cm_started_mongol }
+}
+
+# Country scope. Could this country carry the complete mongol merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_mongol_can_carry_on = {
+	te_cm_system_enabled = yes
+	OR = {
+		country_has_primary_culture = cu:mongol
+		country_has_primary_culture = cu:buryat
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	global_var:te_cm_state_mongol ?= 2
+}
+
+# Any scope. A culture of the mongol merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_mongol.
+te_cmg_mongol_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_mongol_buryat ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_buryat }
+			te_cmg_mongol_buryat_available = yes
+			any_country = { culture_percent_country = { target = cu:buryat value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_mongol_kalmyk ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_kalmyk }
+			te_cmg_mongol_kalmyk_available = yes
+			any_country = { culture_percent_country = { target = cu:kalmyk value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts buryat in the complete mongol merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_mongol_buryat, set beside the global
+# te_cm_by_buryat and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_mongol_buryat_drives = {
+	global_var:te_cm_joined_mongol_buryat ?= 1
+	NOT = { has_global_variable = te_cm_switched_buryat }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_buryat }
+		has_variable = te_cm_brought_mongol_buryat
+	}
+	trigger_else = {
+		te_cmg_mongol_is_starter = yes
+	}
+}
+
+# Country scope. This country converts kalmyk in the complete mongol merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_mongol_kalmyk, set beside the global
+# te_cm_by_kalmyk and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_mongol_kalmyk_drives = {
+	global_var:te_cm_joined_mongol_kalmyk ?= 1
+	NOT = { has_global_variable = te_cm_switched_kalmyk }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_kalmyk }
+		has_variable = te_cm_brought_mongol_kalmyk
+	}
+	trigger_else = {
+		te_cmg_mongol_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of buryat in the complete mongol merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_mongol_buryat_converts = {
+	var:te_cm_ok_mongol_buryat ?= 1
+}
+
+# Country scope. As the driver of kalmyk in the complete mongol merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_mongol_kalmyk_converts = {
+	var:te_cm_ok_mongol_kalmyk ?= 1
+	var:te_cm_sol_ok_mongol_kalmyk ?= 1
+}
+
+# Country scope. This country converts a culture in the complete mongol merge.
+te_cmg_mongol_drives_any = {
+	OR = {
+		te_cmg_mongol_buryat_drives = yes
+		te_cmg_mongol_kalmyk_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete mongol merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_mongol, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_mongol_carries_on = {
+	global_var:te_cm_state_mongol ?= 2
+	NOT = { te_cmg_mongol_result_switched = yes }
+	OR = {
+		te_cmg_mongol_drives_any = yes
+		AND = {
+			global_var:te_cm_open_mongol ?= 1
+			te_cmg_mongol_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the mongol merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_mongol_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_mongol_buryat ?= 1
+			NOT = { has_global_variable = te_cm_switched_buryat }
+		}
+		AND = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			NOT = { has_global_variable = te_cm_switched_kalmyk }
+		}
+	}
+}
+
+# Any scope. The mongol merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_mongol_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_mongol_buryat ?= 1
+			has_global_variable = te_cm_switched_buryat
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_mongol_buryat ?= 1
+			NOT = { has_global_variable = te_cm_switched_buryat }
+		}
+	}
+}
+
+# Country scope. Does the mongol merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_mongol_involves = {
+	OR = {
+		country_has_primary_culture = cu:mongol
+		country_has_primary_culture = cu:buryat
+		country_has_primary_culture = cu:kalmyk
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:mongol
+					is_homeland = cu:buryat
+					is_homeland = cu:kalmyk
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the mongol merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_mongol_can_start = {
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_mongol ?= 1 global_var:te_cm_state_mongol ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_mongol_primary_tt
+		OR = {
+			country_has_primary_culture = cu:mongol
+			country_has_primary_culture = cu:buryat
+		}
+	}
+	custom_tooltip = {
+		text = te_cm_tt_tech_1
+		te_cm_tier_tech = { TIER = 1 }
+	}
+	custom_tooltip = {
+		text = te_cmg_mongol_core_1_tt
+		te_cmg_mongol_mongol_measured = yes
+	}
+	custom_tooltip = {
+		text = te_cmg_mongol_core_2_tt
+		OR = {
+			te_cmg_mongol_buryat_measured = yes
+			te_cmg_mongol_buryat_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_mongol }
+		custom_tooltip = {
+			text = te_cmg_mongol_sol_tt
+			var:te_cm_sol_ok_mongol ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_mongol ?= 1
+		}
+	}
+}
+
+# ---- polynesian (polynesian, hawaiian) ----
+
+# Any scope. The polynesian merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_polynesian_result_switched = {
+	always = no
+}
+
+# Country scope. Is this country a candidate for the polynesian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_polynesian_is_candidate = {
+	te_cm_system_enabled = yes
+	OR = {
+		country_has_primary_culture = cu:polynesian
+		country_has_primary_culture = cu:hawaiian
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_polynesian ?= 2 }
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_polynesian_core_ok = {
+	te_cmg_polynesian_polynesian_measured = yes
+	OR = {
+		te_cmg_polynesian_hawaiian_measured = yes
+		te_cmg_polynesian_hawaiian_switched_in = yes
+	}
+}
+
+# Any scope. polynesian is free for the polynesian merge.
+te_cmg_polynesian_polynesian_available = {
+	always = yes
+}
+
+# Country scope. polynesian passes its gates for the polynesian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_polynesian_polynesian_measured = {
+	var:te_cm_ok_polynesian_polynesian ?= 1
+	te_cmg_polynesian_polynesian_available = yes
+	NOT = { has_global_variable = te_cm_switched_polynesian }
+}
+
+# Country scope. polynesian (tier 1) passes its gates and can join the polynesian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_polynesian_polynesian_can_join = {
+	var:te_cm_ok_polynesian_polynesian ?= 1
+	te_cmg_polynesian_polynesian_available = yes
+	NOT = { global_var:te_cm_joined_polynesian_polynesian ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_polynesian }
+	NOT = { te_cmg_polynesian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. hawaiian is free for the polynesian merge.
+te_cmg_polynesian_hawaiian_available = {
+	always = yes
+}
+
+# Country scope. hawaiian passes its gates for the polynesian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_polynesian_hawaiian_measured = {
+	var:te_cm_ok_polynesian_hawaiian ?= 1
+	te_cmg_polynesian_hawaiian_available = yes
+	NOT = { has_global_variable = te_cm_switched_hawaiian }
+}
+
+# Country scope. hawaiian joined the polynesian merge and has switched into its result.
+te_cmg_polynesian_hawaiian_switched_in = {
+	global_var:te_cm_joined_polynesian_hawaiian ?= 1
+	has_global_variable = te_cm_switched_hawaiian
+}
+
+# Country scope. hawaiian (tier 1) passes its gates and can join the polynesian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_polynesian_hawaiian_can_join = {
+	var:te_cm_ok_polynesian_hawaiian ?= 1
+	te_cmg_polynesian_hawaiian_available = yes
+	NOT = { global_var:te_cm_joined_polynesian_hawaiian ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_hawaiian }
+	NOT = { te_cmg_polynesian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. maori is free for the polynesian merge.
+te_cmg_polynesian_maori_available = {
+	always = yes
+}
+
+# Country scope. maori passes its gates for the polynesian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_polynesian_maori_measured = {
+	var:te_cm_ok_polynesian_maori ?= 1
+	te_cmg_polynesian_maori_available = yes
+	NOT = { has_global_variable = te_cm_switched_maori }
+}
+
+# Country scope. maori joined the polynesian merge and has switched into its result.
+te_cmg_polynesian_maori_switched_in = {
+	global_var:te_cm_joined_polynesian_maori ?= 1
+	has_global_variable = te_cm_switched_maori
+}
+
+# Country scope. maori (tier 1) passes its gates and can join the polynesian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_polynesian_maori_can_join = {
+	var:te_cm_ok_polynesian_maori ?= 1
+	te_cmg_polynesian_maori_available = yes
+	NOT = { global_var:te_cm_joined_polynesian_maori ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_maori }
+	NOT = { te_cmg_polynesian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+	var:te_cm_sol_ok_polynesian_maori ?= 1
+}
+
+# Any scope. Is the yearly census of the polynesian merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_polynesian_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_polynesian ?= 1 global_var:te_cm_state_polynesian ?= 2 }
+			any_country = { te_cmg_polynesian_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_polynesian ?= 2
+			NOT = { te_cmg_polynesian_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_polynesian_hawaiian ?= 1
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+				}
+				AND = {
+					global_var:te_cm_joined_polynesian_maori ?= 1
+					NOT = { has_global_variable = te_cm_switched_maori }
+				}
+				AND = {
+					global_var:te_cm_open_polynesian ?= 1
+					any_country = { te_cmg_polynesian_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_polynesian ?= 1
+			exists = global_var:te_cm_starter_polynesian
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_polynesian }
+				global_var:te_cm_starter_polynesian = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_polynesian_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					any_country = { culture_percent_country = { target = cu:hawaiian value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_maori }
+					any_country = { culture_percent_country = { target = cu:maori value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The polynesian merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_polynesian_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_polynesian }
+		global_var:te_cm_starter_polynesian = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the polynesian merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_polynesian (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_polynesian_is_starter = {
+	OR = {
+		global_var:te_cm_state_polynesian ?= 1
+		global_var:te_cm_state_polynesian ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_polynesian
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_polynesian }
+				this = global_var:te_cm_starter_polynesian
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_polynesian
+			te_cmg_polynesian_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The polynesian merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_polynesian.
+te_cmg_polynesian_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_polynesian ?= 1
+		global_var:te_cm_state_polynesian ?= 2
+	}
+	exists = global_var:te_cm_starter_polynesian
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_polynesian }
+		global_var:te_cm_starter_polynesian = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_polynesian }
+	}
+	NOT = { has_variable = te_cm_started_polynesian }
+}
+
+# Country scope. Could this country carry the complete polynesian merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_polynesian_can_carry_on = {
+	te_cm_system_enabled = yes
+	OR = {
+		country_has_primary_culture = cu:polynesian
+		country_has_primary_culture = cu:hawaiian
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	global_var:te_cm_state_polynesian ?= 2
+}
+
+# Any scope. A culture of the polynesian merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_polynesian.
+te_cmg_polynesian_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_polynesian_hawaiian ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_hawaiian }
+			te_cmg_polynesian_hawaiian_available = yes
+			any_country = { culture_percent_country = { target = cu:hawaiian value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_polynesian_maori ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_maori }
+			te_cmg_polynesian_maori_available = yes
+			any_country = { culture_percent_country = { target = cu:maori value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts hawaiian in the complete polynesian merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_polynesian_hawaiian, set beside the global
+# te_cm_by_hawaiian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_polynesian_hawaiian_drives = {
+	global_var:te_cm_joined_polynesian_hawaiian ?= 1
+	NOT = { has_global_variable = te_cm_switched_hawaiian }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_hawaiian }
+		has_variable = te_cm_brought_polynesian_hawaiian
+	}
+	trigger_else = {
+		te_cmg_polynesian_is_starter = yes
+	}
+}
+
+# Country scope. This country converts maori in the complete polynesian merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_polynesian_maori, set beside the global
+# te_cm_by_maori and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_polynesian_maori_drives = {
+	global_var:te_cm_joined_polynesian_maori ?= 1
+	NOT = { has_global_variable = te_cm_switched_maori }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_maori }
+		has_variable = te_cm_brought_polynesian_maori
+	}
+	trigger_else = {
+		te_cmg_polynesian_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of hawaiian in the complete polynesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_polynesian_hawaiian_converts = {
+	var:te_cm_ok_polynesian_hawaiian ?= 1
+}
+
+# Country scope. As the driver of maori in the complete polynesian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_polynesian_maori_converts = {
+	var:te_cm_ok_polynesian_maori ?= 1
+	var:te_cm_sol_ok_polynesian_maori ?= 1
+}
+
+# Country scope. This country converts a culture in the complete polynesian merge.
+te_cmg_polynesian_drives_any = {
+	OR = {
+		te_cmg_polynesian_hawaiian_drives = yes
+		te_cmg_polynesian_maori_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete polynesian merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_polynesian, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_polynesian_carries_on = {
+	global_var:te_cm_state_polynesian ?= 2
+	NOT = { te_cmg_polynesian_result_switched = yes }
+	OR = {
+		te_cmg_polynesian_drives_any = yes
+		AND = {
+			global_var:te_cm_open_polynesian ?= 1
+			te_cmg_polynesian_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the polynesian merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_polynesian_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_polynesian_hawaiian ?= 1
+			NOT = { has_global_variable = te_cm_switched_hawaiian }
+		}
+		AND = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			NOT = { has_global_variable = te_cm_switched_maori }
+		}
+	}
+}
+
+# Any scope. The polynesian merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_polynesian_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_polynesian_hawaiian ?= 1
+			has_global_variable = te_cm_switched_hawaiian
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_polynesian_hawaiian ?= 1
+			NOT = { has_global_variable = te_cm_switched_hawaiian }
+		}
+	}
+}
+
+# Country scope. Does the polynesian merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_polynesian_involves = {
+	OR = {
+		country_has_primary_culture = cu:polynesian
+		country_has_primary_culture = cu:hawaiian
+		country_has_primary_culture = cu:maori
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:polynesian
+					is_homeland = cu:hawaiian
+					is_homeland = cu:maori
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the polynesian merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_polynesian_can_start = {
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_polynesian ?= 1 global_var:te_cm_state_polynesian ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_polynesian_primary_tt
+		OR = {
+			country_has_primary_culture = cu:polynesian
+			country_has_primary_culture = cu:hawaiian
+		}
+	}
+	custom_tooltip = {
+		text = te_cm_tt_tech_1
+		te_cm_tier_tech = { TIER = 1 }
+	}
+	custom_tooltip = {
+		text = te_cmg_polynesian_core_1_tt
+		te_cmg_polynesian_polynesian_measured = yes
+	}
+	custom_tooltip = {
+		text = te_cmg_polynesian_core_2_tt
+		OR = {
+			te_cmg_polynesian_hawaiian_measured = yes
+			te_cmg_polynesian_hawaiian_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_polynesian }
+		custom_tooltip = {
+			text = te_cmg_polynesian_sol_tt
+			var:te_cm_sol_ok_polynesian ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_polynesian ?= 1
+		}
+	}
+}
+
 # ---- Switched parts ----
 
-# Culture scope. This culture is one of the 120 that can switch into a merge's result, and it has.
+# Culture scope. This culture is one of the 124 that can switch into a merge's result, and it has.
 # A test for the flavor patches of spec 7 (party names, formable names ...); nothing reads it yet.
 te_cmg_is_switched_part = {
 	OR = {
@@ -20793,6 +21643,22 @@ te_cmg_is_switched_part = {
 			has_global_variable = te_cm_switched_kikuyu
 			this = cu:kikuyu
 		}
+		AND = {
+			has_global_variable = te_cm_switched_buryat
+			this = cu:buryat
+		}
+		AND = {
+			has_global_variable = te_cm_switched_kalmyk
+			this = cu:kalmyk
+		}
+		AND = {
+			has_global_variable = te_cm_switched_hawaiian
+			this = cu:hawaiian
+		}
+		AND = {
+			has_global_variable = te_cm_switched_maori
+			this = cu:maori
+		}
 	}
 }
 
@@ -20800,7 +21666,7 @@ te_cmg_is_switched_part = {
 # culture's homeland in ROOT alone: it is a part that has switched, and the culture it switched into is
 # a homeland of the state too (owner, 2026-11-07). The part's homeland follows its successor's: once that is removed
 # (te_cmg_remove_switched_part_homelands) the part's goes with it. Not behind the rule: it is about map state.
-# has_global_variable comes first in every clause, so a game with nothing switched prunes all 120 at once.
+# has_global_variable comes first in every clause, so a game with nothing switched prunes all 124 at once.
 te_cmg_switched_part_kept = {
 	OR = {
 		AND = {
@@ -21402,6 +22268,26 @@ te_cmg_switched_part_kept = {
 			has_global_variable = te_cm_switched_kikuyu
 			this = cu:kikuyu
 			ROOT.state_region = { is_homeland = global_var:te_cm_switched_kikuyu }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_buryat
+			this = cu:buryat
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_buryat }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_kalmyk
+			this = cu:kalmyk
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_kalmyk }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_hawaiian
+			this = cu:hawaiian
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_hawaiian }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_maori
+			this = cu:maori
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_maori }
 		}
 	}
 }
@@ -22722,4 +23608,34 @@ te_cmg_part_held_lacustrine_bantu = {
 
 te_cmg_part_held_kikuyu = {
 	always = no
+}
+
+te_cmg_part_held_buryat = {
+	always = no
+}
+
+te_cmg_part_held_kalmyk = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_russia_civil_war
+				has_journal_entry = je_russia_provisional_government
+			}
+		}
+	}
+}
+
+te_cmg_part_held_hawaiian = {
+	always = no
+}
+
+te_cmg_part_held_maori = {
+	OR = {
+		AND = {
+			game_date < 1936.1.1
+			OR = {
+				NOT = { exists = c:AOT }
+			}
+		}
+	}
 }

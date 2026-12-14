@@ -287,3 +287,21 @@ te_cmg_east_african_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+te_cmg_mongol_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_polynesian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

@@ -143,7 +143,7 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 
 ## Culture merge list
 
-The 32 merges from [Culture merges](08-states.md#culture-merges). Tier is the
+The 34 merges from [Culture merges](08-states.md#culture-merges). Tier is the
 tier a merge starts on; a culture marked with another tier joins on that
 tier's conditions. A merge marked existing folds its constituent cultures into a
 culture the game already has. A culture in the last column doesn't join while
@@ -188,6 +188,8 @@ a law or literacy must keep holding, or the merge pauses.
 | Pan-Turkic | Oghuz Turkic, Uzbek, Kazakh (tier 1), Tatar (tier 1b), Kyrgyz (tier 1) | Bashkir (tier 1), Crimean Tatar (tier 1), Caucasian Turk (tier 1b), Uighur (tier 1b) | 2 | The Oghuz Turkic merge complete |
 | Pan-Malay | Indonesian, Pilipino | none | 2 | The Indonesian and Pilipino merges complete |
 | East African | Swahili, Nyamwezi, Sukuma | Yao, Makua, Lacustrine Bantu, Kikuyu | 2 | Public Schools or 60% literacy |
+| Mongol (existing) | Mongol, Buryat | Kalmyk | 1 | none |
+| Polynesian (existing) | Polynesian, Hawaiian | Māori | 1 | none |
 
 ## City-state list
 
