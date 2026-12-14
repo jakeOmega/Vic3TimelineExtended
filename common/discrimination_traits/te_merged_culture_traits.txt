@@ -95,3 +95,21 @@ heritage_cm_indic = {
 	type = heritage
 	trait_group = heritage_group_south_asian
 }
+
+# Latin American
+language_cm_latin_american = {
+	type = language
+	trait_group = language_group_romance
+}
+
+# Pan-Bantu
+language_cm_pan_bantu = {
+	type = language
+	trait_group = language_group_bantu
+}
+
+# Pan-Bantu
+heritage_cm_pan_bantu = {
+	type = heritage
+	trait_group = heritage_group_african
+}

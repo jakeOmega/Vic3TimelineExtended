@@ -145,7 +145,7 @@ class InventoryTest(unittest.TestCase):
         # The start tags: the ones a merged culture is never added to.
         self.assertEqual(
             sorted(tag for tag, formable in self.inventory["formables"].items() if formable["exists_at_start"]),
-            ["CLM", "FRA", "GBR", "MUG", "PAN", "POL", "PRU", "RUS", "SPA", "SWE", "USA"],
+            ["BRZ", "CLM", "FRA", "GBR", "MEX", "MUG", "PAN", "POL", "PRU", "RUS", "SPA", "SWE", "UCA", "USA"],
         )
 
 
@@ -643,7 +643,9 @@ class CandidateTest(unittest.TestCase):
             for name in ("is_candidate", "can_start", "start_basics"):
                 if "te_cmg_%s_%s = {" % (merge.key, name) not in text:
                     continue
-                body = squash(block(text, "te_cmg_%s_%s" % (merge.key, name)))
+                # A threshold merge's candidate test reads may_reach, which names the cultures (cross-family spec section 7).
+                looked = "may_reach" if name == "is_candidate" and merge.threshold is not None else name
+                body = squash(block(text, "te_cmg_%s_%s" % (merge.key, looked)))
                 if name == "can_start" and "te_cmg_%s_start_basics = yes" % merge.key in body:
                     continue
                 self.assertIn("country_has_primary_culture = cu:%s" % merge.result, body, (merge.key, name))

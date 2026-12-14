@@ -4234,11 +4234,6 @@ te_cmg_latin_lowest_dom_all = {
 				global_var:te_cm_joined_latin_spanish ?= 1
 				global_var:te_cm_joined_latin_portuguese ?= 1
 				global_var:te_cm_joined_latin_romanian ?= 1
-				global_var:te_cm_joined_latin_platinean ?= 1
-				global_var:te_cm_joined_latin_cm_platine ?= 1
-				global_var:te_cm_joined_latin_argentine ?= 1
-				global_var:te_cm_joined_latin_uruguayan ?= 1
-				global_var:te_cm_joined_latin_chilean ?= 1
 			}
 		}
 		value = 1
@@ -4302,71 +4297,6 @@ te_cmg_latin_lowest_dom_all = {
 			if = {
 				limit = { has_global_variable = te_cm_dom_latin_romanian }
 				max = global_var:te_cm_dom_latin_romanian
-			}
-			else = {
-				max = 0
-			}
-		}
-		if = {
-			limit = {
-				global_var:te_cm_joined_latin_platinean ?= 1
-				NOT = { has_global_variable = te_cm_switched_platinean }
-			}
-			if = {
-				limit = { has_global_variable = te_cm_dom_latin_platinean }
-				max = global_var:te_cm_dom_latin_platinean
-			}
-			else = {
-				max = 0
-			}
-		}
-		if = {
-			limit = {
-				global_var:te_cm_joined_latin_cm_platine ?= 1
-				NOT = { has_global_variable = te_cm_switched_cm_platine }
-			}
-			if = {
-				limit = { has_global_variable = te_cm_dom_latin_cm_platine }
-				max = global_var:te_cm_dom_latin_cm_platine
-			}
-			else = {
-				max = 0
-			}
-		}
-		if = {
-			limit = {
-				global_var:te_cm_joined_latin_argentine ?= 1
-				NOT = { has_global_variable = te_cm_switched_argentine }
-			}
-			if = {
-				limit = { has_global_variable = te_cm_dom_latin_argentine }
-				max = global_var:te_cm_dom_latin_argentine
-			}
-			else = {
-				max = 0
-			}
-		}
-		if = {
-			limit = {
-				global_var:te_cm_joined_latin_uruguayan ?= 1
-				NOT = { has_global_variable = te_cm_switched_uruguayan }
-			}
-			if = {
-				limit = { has_global_variable = te_cm_dom_latin_uruguayan }
-				max = global_var:te_cm_dom_latin_uruguayan
-			}
-			else = {
-				max = 0
-			}
-		}
-		if = {
-			limit = {
-				global_var:te_cm_joined_latin_chilean ?= 1
-				NOT = { has_global_variable = te_cm_switched_chilean }
-			}
-			if = {
-				limit = { has_global_variable = te_cm_dom_latin_chilean }
-				max = global_var:te_cm_dom_latin_chilean
 			}
 			else = {
 				max = 0
@@ -4455,86 +4385,6 @@ te_cmg_latin_opt_romanian_sol_gap = {
 		}
 		value = var:te_cm_sol_hi_latin
 		subtract = var:te_cm_sol_latin_romanian
-		min = 0
-	}
-}
-
-# Country scope. The standard-of-living gap platinean's own gate reads (te_cm_sol_gate_part): how far it lived
-# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
-# the figures.
-te_cmg_latin_opt_platinean_sol_gap = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_cm_sol_hi_latin
-			has_variable = te_cm_sol_latin_platinean
-		}
-		value = var:te_cm_sol_hi_latin
-		subtract = var:te_cm_sol_latin_platinean
-		min = 0
-	}
-}
-
-# Country scope. The standard-of-living gap cm_platine's own gate reads (te_cm_sol_gate_part): how far it lived
-# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
-# the figures.
-te_cmg_latin_opt_cm_platine_sol_gap = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_cm_sol_hi_latin
-			has_variable = te_cm_sol_latin_cm_platine
-		}
-		value = var:te_cm_sol_hi_latin
-		subtract = var:te_cm_sol_latin_cm_platine
-		min = 0
-	}
-}
-
-# Country scope. The standard-of-living gap argentine's own gate reads (te_cm_sol_gate_part): how far it lived
-# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
-# the figures.
-te_cmg_latin_opt_argentine_sol_gap = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_cm_sol_hi_latin
-			has_variable = te_cm_sol_latin_argentine
-		}
-		value = var:te_cm_sol_hi_latin
-		subtract = var:te_cm_sol_latin_argentine
-		min = 0
-	}
-}
-
-# Country scope. The standard-of-living gap uruguayan's own gate reads (te_cm_sol_gate_part): how far it lived
-# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
-# the figures.
-te_cmg_latin_opt_uruguayan_sol_gap = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_cm_sol_hi_latin
-			has_variable = te_cm_sol_latin_uruguayan
-		}
-		value = var:te_cm_sol_hi_latin
-		subtract = var:te_cm_sol_latin_uruguayan
-		min = 0
-	}
-}
-
-# Country scope. The standard-of-living gap chilean's own gate reads (te_cm_sol_gate_part): how far it lived
-# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
-# the figures.
-te_cmg_latin_opt_chilean_sol_gap = {
-	value = 0
-	if = {
-		limit = {
-			has_variable = te_cm_sol_hi_latin
-			has_variable = te_cm_sol_latin_chilean
-		}
-		value = var:te_cm_sol_hi_latin
-		subtract = var:te_cm_sol_latin_chilean
 		min = 0
 	}
 }
@@ -7096,6 +6946,2572 @@ te_cmg_indic_opt_pathan_sol_gap = {
 		}
 		value = var:te_cm_sol_hi_indic
 		subtract = var:te_cm_sol_indic_pathan
+		min = 0
+	}
+}
+
+# ---- latin_american ----
+
+# Country scope (the starter). The smallest result share among the core parts of the latin_american merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_latin_american_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_latin_american_mexican ?= 1
+				global_var:te_cm_joined_latin_american_central_american ?= 1
+				global_var:te_cm_joined_latin_american_caribeno ?= 1
+				global_var:te_cm_joined_latin_american_colombian ?= 1
+				global_var:te_cm_joined_latin_american_venezuelan ?= 1
+				global_var:te_cm_joined_latin_american_ecuadorian ?= 1
+				global_var:te_cm_joined_latin_american_north_andean ?= 1
+				global_var:te_cm_joined_latin_american_south_andean ?= 1
+				global_var:te_cm_joined_latin_american_peruvian ?= 1
+				global_var:te_cm_joined_latin_american_bolivian ?= 1
+				global_var:te_cm_joined_latin_american_chilean ?= 1
+				global_var:te_cm_joined_latin_american_platinean ?= 1
+				global_var:te_cm_joined_latin_american_argentine ?= 1
+				global_var:te_cm_joined_latin_american_uruguayan ?= 1
+				global_var:te_cm_joined_latin_american_paraguayan ?= 1
+				global_var:te_cm_joined_latin_american_brazilian ?= 1
+				global_var:te_cm_joined_latin_american_nordestino ?= 1
+				global_var:te_cm_joined_latin_american_paulista ?= 1
+				global_var:te_cm_joined_latin_american_amazonic ?= 1
+				global_var:te_cm_joined_latin_american_sulista ?= 1
+				global_var:te_cm_joined_latin_american_cm_platine ?= 1
+				global_var:te_cm_joined_latin_american_cm_andean ?= 1
+				global_var:te_cm_joined_latin_american_cm_gran_colombian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_mexican ?= 1
+				NOT = { has_global_variable = te_cm_switched_mexican }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_mexican }
+				max = global_var:te_cm_dom_latin_american_mexican
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_central_american ?= 1
+				NOT = { has_global_variable = te_cm_switched_central_american }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_central_american }
+				max = global_var:te_cm_dom_latin_american_central_american
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_caribeno ?= 1
+				NOT = { has_global_variable = te_cm_switched_caribeno }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_caribeno }
+				max = global_var:te_cm_dom_latin_american_caribeno
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_colombian ?= 1
+				NOT = { has_global_variable = te_cm_switched_colombian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_colombian }
+				max = global_var:te_cm_dom_latin_american_colombian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_venezuelan ?= 1
+				NOT = { has_global_variable = te_cm_switched_venezuelan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_venezuelan }
+				max = global_var:te_cm_dom_latin_american_venezuelan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_ecuadorian ?= 1
+				NOT = { has_global_variable = te_cm_switched_ecuadorian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_ecuadorian }
+				max = global_var:te_cm_dom_latin_american_ecuadorian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_north_andean ?= 1
+				NOT = { has_global_variable = te_cm_switched_north_andean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_north_andean }
+				max = global_var:te_cm_dom_latin_american_north_andean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_south_andean ?= 1
+				NOT = { has_global_variable = te_cm_switched_south_andean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_south_andean }
+				max = global_var:te_cm_dom_latin_american_south_andean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_peruvian ?= 1
+				NOT = { has_global_variable = te_cm_switched_peruvian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_peruvian }
+				max = global_var:te_cm_dom_latin_american_peruvian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_bolivian ?= 1
+				NOT = { has_global_variable = te_cm_switched_bolivian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_bolivian }
+				max = global_var:te_cm_dom_latin_american_bolivian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_chilean ?= 1
+				NOT = { has_global_variable = te_cm_switched_chilean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_chilean }
+				max = global_var:te_cm_dom_latin_american_chilean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_platinean ?= 1
+				NOT = { has_global_variable = te_cm_switched_platinean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_platinean }
+				max = global_var:te_cm_dom_latin_american_platinean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_argentine ?= 1
+				NOT = { has_global_variable = te_cm_switched_argentine }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_argentine }
+				max = global_var:te_cm_dom_latin_american_argentine
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_uruguayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_uruguayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_uruguayan }
+				max = global_var:te_cm_dom_latin_american_uruguayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_paraguayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_paraguayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_paraguayan }
+				max = global_var:te_cm_dom_latin_american_paraguayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_brazilian ?= 1
+				NOT = { has_global_variable = te_cm_switched_brazilian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_brazilian }
+				max = global_var:te_cm_dom_latin_american_brazilian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_nordestino ?= 1
+				NOT = { has_global_variable = te_cm_switched_nordestino }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_nordestino }
+				max = global_var:te_cm_dom_latin_american_nordestino
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_paulista ?= 1
+				NOT = { has_global_variable = te_cm_switched_paulista }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_paulista }
+				max = global_var:te_cm_dom_latin_american_paulista
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_amazonic ?= 1
+				NOT = { has_global_variable = te_cm_switched_amazonic }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_amazonic }
+				max = global_var:te_cm_dom_latin_american_amazonic
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_sulista ?= 1
+				NOT = { has_global_variable = te_cm_switched_sulista }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_sulista }
+				max = global_var:te_cm_dom_latin_american_sulista
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_cm_platine ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_platine }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_cm_platine }
+				max = global_var:te_cm_dom_latin_american_cm_platine
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_cm_andean ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_andean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_cm_andean }
+				max = global_var:te_cm_dom_latin_american_cm_andean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_cm_gran_colombian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_gran_colombian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_cm_gran_colombian }
+				max = global_var:te_cm_dom_latin_american_cm_gran_colombian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_latin_american_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_latin_american_mexican ?= 1
+				global_var:te_cm_joined_latin_american_central_american ?= 1
+				global_var:te_cm_joined_latin_american_caribeno ?= 1
+				global_var:te_cm_joined_latin_american_colombian ?= 1
+				global_var:te_cm_joined_latin_american_venezuelan ?= 1
+				global_var:te_cm_joined_latin_american_ecuadorian ?= 1
+				global_var:te_cm_joined_latin_american_north_andean ?= 1
+				global_var:te_cm_joined_latin_american_south_andean ?= 1
+				global_var:te_cm_joined_latin_american_peruvian ?= 1
+				global_var:te_cm_joined_latin_american_bolivian ?= 1
+				global_var:te_cm_joined_latin_american_chilean ?= 1
+				global_var:te_cm_joined_latin_american_platinean ?= 1
+				global_var:te_cm_joined_latin_american_argentine ?= 1
+				global_var:te_cm_joined_latin_american_uruguayan ?= 1
+				global_var:te_cm_joined_latin_american_paraguayan ?= 1
+				global_var:te_cm_joined_latin_american_brazilian ?= 1
+				global_var:te_cm_joined_latin_american_nordestino ?= 1
+				global_var:te_cm_joined_latin_american_paulista ?= 1
+				global_var:te_cm_joined_latin_american_amazonic ?= 1
+				global_var:te_cm_joined_latin_american_sulista ?= 1
+				global_var:te_cm_joined_latin_american_cm_platine ?= 1
+				global_var:te_cm_joined_latin_american_cm_andean ?= 1
+				global_var:te_cm_joined_latin_american_cm_gran_colombian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_mexican ?= 1
+				NOT = { has_global_variable = te_cm_switched_mexican }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_mexican }
+				max = global_var:te_cm_dom_latin_american_mexican
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_central_american ?= 1
+				NOT = { has_global_variable = te_cm_switched_central_american }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_central_american }
+				max = global_var:te_cm_dom_latin_american_central_american
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_caribeno ?= 1
+				NOT = { has_global_variable = te_cm_switched_caribeno }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_caribeno }
+				max = global_var:te_cm_dom_latin_american_caribeno
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_colombian ?= 1
+				NOT = { has_global_variable = te_cm_switched_colombian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_colombian }
+				max = global_var:te_cm_dom_latin_american_colombian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_venezuelan ?= 1
+				NOT = { has_global_variable = te_cm_switched_venezuelan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_venezuelan }
+				max = global_var:te_cm_dom_latin_american_venezuelan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_ecuadorian ?= 1
+				NOT = { has_global_variable = te_cm_switched_ecuadorian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_ecuadorian }
+				max = global_var:te_cm_dom_latin_american_ecuadorian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_north_andean ?= 1
+				NOT = { has_global_variable = te_cm_switched_north_andean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_north_andean }
+				max = global_var:te_cm_dom_latin_american_north_andean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_south_andean ?= 1
+				NOT = { has_global_variable = te_cm_switched_south_andean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_south_andean }
+				max = global_var:te_cm_dom_latin_american_south_andean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_peruvian ?= 1
+				NOT = { has_global_variable = te_cm_switched_peruvian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_peruvian }
+				max = global_var:te_cm_dom_latin_american_peruvian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_bolivian ?= 1
+				NOT = { has_global_variable = te_cm_switched_bolivian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_bolivian }
+				max = global_var:te_cm_dom_latin_american_bolivian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_chilean ?= 1
+				NOT = { has_global_variable = te_cm_switched_chilean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_chilean }
+				max = global_var:te_cm_dom_latin_american_chilean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_platinean ?= 1
+				NOT = { has_global_variable = te_cm_switched_platinean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_platinean }
+				max = global_var:te_cm_dom_latin_american_platinean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_argentine ?= 1
+				NOT = { has_global_variable = te_cm_switched_argentine }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_argentine }
+				max = global_var:te_cm_dom_latin_american_argentine
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_uruguayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_uruguayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_uruguayan }
+				max = global_var:te_cm_dom_latin_american_uruguayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_paraguayan ?= 1
+				NOT = { has_global_variable = te_cm_switched_paraguayan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_paraguayan }
+				max = global_var:te_cm_dom_latin_american_paraguayan
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_brazilian ?= 1
+				NOT = { has_global_variable = te_cm_switched_brazilian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_brazilian }
+				max = global_var:te_cm_dom_latin_american_brazilian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_nordestino ?= 1
+				NOT = { has_global_variable = te_cm_switched_nordestino }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_nordestino }
+				max = global_var:te_cm_dom_latin_american_nordestino
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_paulista ?= 1
+				NOT = { has_global_variable = te_cm_switched_paulista }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_paulista }
+				max = global_var:te_cm_dom_latin_american_paulista
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_amazonic ?= 1
+				NOT = { has_global_variable = te_cm_switched_amazonic }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_amazonic }
+				max = global_var:te_cm_dom_latin_american_amazonic
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_sulista ?= 1
+				NOT = { has_global_variable = te_cm_switched_sulista }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_sulista }
+				max = global_var:te_cm_dom_latin_american_sulista
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_cm_platine ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_platine }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_cm_platine }
+				max = global_var:te_cm_dom_latin_american_cm_platine
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_cm_andean ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_andean }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_cm_andean }
+				max = global_var:te_cm_dom_latin_american_cm_andean
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_latin_american_cm_gran_colombian ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_gran_colombian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_latin_american_cm_gran_colombian }
+				max = global_var:te_cm_dom_latin_american_cm_gran_colombian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the latin_american merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_latin_american_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_latin_american ?= 2 }
+		value = te_cmg_latin_american_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_latin_american_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_latin_american_bar_pct = {
+	value = te_cmg_latin_american_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap mexican's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_mexican_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_mexican
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_mexican
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap central_american's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_central_american_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_central_american
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_central_american
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap caribeno's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_caribeno_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_caribeno
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_caribeno
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap colombian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_colombian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_colombian
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_colombian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap venezuelan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_venezuelan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_venezuelan
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_venezuelan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap ecuadorian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_ecuadorian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_ecuadorian
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_ecuadorian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap north_andean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_north_andean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_north_andean
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_north_andean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap south_andean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_south_andean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_south_andean
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_south_andean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap peruvian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_peruvian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_peruvian
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_peruvian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap bolivian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_bolivian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_bolivian
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_bolivian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap chilean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_chilean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_chilean
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_chilean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap platinean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_platinean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_platinean
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_platinean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap argentine's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_argentine_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_argentine
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_argentine
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap uruguayan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_uruguayan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_uruguayan
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_uruguayan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap paraguayan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_paraguayan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_paraguayan
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_paraguayan
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap brazilian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_brazilian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_brazilian
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_brazilian
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap nordestino's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_nordestino_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_nordestino
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_nordestino
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap paulista's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_paulista_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_paulista
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_paulista
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap amazonic's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_amazonic_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_amazonic
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_amazonic
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sulista's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_sulista_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_sulista
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_sulista
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_platine's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_cm_platine_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_cm_platine
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_cm_platine
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_andean's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_cm_andean_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_cm_andean
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_cm_andean
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_gran_colombian's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_latin_american_opt_cm_gran_colombian_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_latin_american
+			has_variable = te_cm_sol_latin_american_cm_gran_colombian
+		}
+		value = var:te_cm_sol_ref_latin_american
+		subtract = var:te_cm_sol_latin_american_cm_gran_colombian
+		min = 0
+	}
+}
+
+# ---- pan_bantu ----
+
+# Country scope (the starter). The smallest result share among the core parts of the pan_bantu merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_pan_bantu_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_pan_bantu_bakongo ?= 1
+				global_var:te_cm_joined_pan_bantu_luba ?= 1
+				global_var:te_cm_joined_pan_bantu_lunda ?= 1
+				global_var:te_cm_joined_pan_bantu_mongo ?= 1
+				global_var:te_cm_joined_pan_bantu_equatorial_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_fluvian_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_swahili ?= 1
+				global_var:te_cm_joined_pan_bantu_nyamwezi ?= 1
+				global_var:te_cm_joined_pan_bantu_sukuma ?= 1
+				global_var:te_cm_joined_pan_bantu_baganda ?= 1
+				global_var:te_cm_joined_pan_bantu_kikuyu ?= 1
+				global_var:te_cm_joined_pan_bantu_ruanda ?= 1
+				global_var:te_cm_joined_pan_bantu_rundi ?= 1
+				global_var:te_cm_joined_pan_bantu_lacustrine_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_chewa ?= 1
+				global_var:te_cm_joined_pan_bantu_lomwe ?= 1
+				global_var:te_cm_joined_pan_bantu_makua ?= 1
+				global_var:te_cm_joined_pan_bantu_yao ?= 1
+				global_var:te_cm_joined_pan_bantu_nguni ?= 1
+				global_var:te_cm_joined_pan_bantu_zulu ?= 1
+				global_var:te_cm_joined_pan_bantu_xhosa ?= 1
+				global_var:te_cm_joined_pan_bantu_sotho ?= 1
+				global_var:te_cm_joined_pan_bantu_tswana ?= 1
+				global_var:te_cm_joined_pan_bantu_shona ?= 1
+				global_var:te_cm_joined_pan_bantu_sena ?= 1
+				global_var:te_cm_joined_pan_bantu_tonga ?= 1
+				global_var:te_cm_joined_pan_bantu_herero ?= 1
+				global_var:te_cm_joined_pan_bantu_ovimbundu ?= 1
+				global_var:te_cm_joined_pan_bantu_kavango_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_tiv ?= 1
+				global_var:te_cm_joined_pan_bantu_fang ?= 1
+				global_var:te_cm_joined_pan_bantu_cm_east_african ?= 1
+				global_var:te_cm_joined_pan_bantu_cm_nguni ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_bakongo ?= 1
+				NOT = { has_global_variable = te_cm_switched_bakongo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_bakongo }
+				max = global_var:te_cm_dom_pan_bantu_bakongo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_luba ?= 1
+				NOT = { has_global_variable = te_cm_switched_luba }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_luba }
+				max = global_var:te_cm_dom_pan_bantu_luba
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_lunda ?= 1
+				NOT = { has_global_variable = te_cm_switched_lunda }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_lunda }
+				max = global_var:te_cm_dom_pan_bantu_lunda
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_mongo ?= 1
+				NOT = { has_global_variable = te_cm_switched_mongo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_mongo }
+				max = global_var:te_cm_dom_pan_bantu_mongo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_equatorial_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_equatorial_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_equatorial_bantu }
+				max = global_var:te_cm_dom_pan_bantu_equatorial_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_fluvian_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_fluvian_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_fluvian_bantu }
+				max = global_var:te_cm_dom_pan_bantu_fluvian_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_swahili ?= 1
+				NOT = { has_global_variable = te_cm_switched_swahili }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_swahili }
+				max = global_var:te_cm_dom_pan_bantu_swahili
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_nyamwezi ?= 1
+				NOT = { has_global_variable = te_cm_switched_nyamwezi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_nyamwezi }
+				max = global_var:te_cm_dom_pan_bantu_nyamwezi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_sukuma ?= 1
+				NOT = { has_global_variable = te_cm_switched_sukuma }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_sukuma }
+				max = global_var:te_cm_dom_pan_bantu_sukuma
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_baganda ?= 1
+				NOT = { has_global_variable = te_cm_switched_baganda }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_baganda }
+				max = global_var:te_cm_dom_pan_bantu_baganda
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_kikuyu ?= 1
+				NOT = { has_global_variable = te_cm_switched_kikuyu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_kikuyu }
+				max = global_var:te_cm_dom_pan_bantu_kikuyu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_ruanda ?= 1
+				NOT = { has_global_variable = te_cm_switched_ruanda }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_ruanda }
+				max = global_var:te_cm_dom_pan_bantu_ruanda
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_rundi ?= 1
+				NOT = { has_global_variable = te_cm_switched_rundi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_rundi }
+				max = global_var:te_cm_dom_pan_bantu_rundi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_lacustrine_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_lacustrine_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_lacustrine_bantu }
+				max = global_var:te_cm_dom_pan_bantu_lacustrine_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_chewa ?= 1
+				NOT = { has_global_variable = te_cm_switched_chewa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_chewa }
+				max = global_var:te_cm_dom_pan_bantu_chewa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_lomwe ?= 1
+				NOT = { has_global_variable = te_cm_switched_lomwe }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_lomwe }
+				max = global_var:te_cm_dom_pan_bantu_lomwe
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_makua ?= 1
+				NOT = { has_global_variable = te_cm_switched_makua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_makua }
+				max = global_var:te_cm_dom_pan_bantu_makua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_yao ?= 1
+				NOT = { has_global_variable = te_cm_switched_yao }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_yao }
+				max = global_var:te_cm_dom_pan_bantu_yao
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_nguni }
+				max = global_var:te_cm_dom_pan_bantu_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_zulu ?= 1
+				NOT = { has_global_variable = te_cm_switched_zulu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_zulu }
+				max = global_var:te_cm_dom_pan_bantu_zulu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_xhosa ?= 1
+				NOT = { has_global_variable = te_cm_switched_xhosa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_xhosa }
+				max = global_var:te_cm_dom_pan_bantu_xhosa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_sotho ?= 1
+				NOT = { has_global_variable = te_cm_switched_sotho }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_sotho }
+				max = global_var:te_cm_dom_pan_bantu_sotho
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_tswana ?= 1
+				NOT = { has_global_variable = te_cm_switched_tswana }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_tswana }
+				max = global_var:te_cm_dom_pan_bantu_tswana
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_shona ?= 1
+				NOT = { has_global_variable = te_cm_switched_shona }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_shona }
+				max = global_var:te_cm_dom_pan_bantu_shona
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_sena ?= 1
+				NOT = { has_global_variable = te_cm_switched_sena }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_sena }
+				max = global_var:te_cm_dom_pan_bantu_sena
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_tonga ?= 1
+				NOT = { has_global_variable = te_cm_switched_tonga }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_tonga }
+				max = global_var:te_cm_dom_pan_bantu_tonga
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_herero ?= 1
+				NOT = { has_global_variable = te_cm_switched_herero }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_herero }
+				max = global_var:te_cm_dom_pan_bantu_herero
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_ovimbundu ?= 1
+				NOT = { has_global_variable = te_cm_switched_ovimbundu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_ovimbundu }
+				max = global_var:te_cm_dom_pan_bantu_ovimbundu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_kavango_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_kavango_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_kavango_bantu }
+				max = global_var:te_cm_dom_pan_bantu_kavango_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_tiv ?= 1
+				NOT = { has_global_variable = te_cm_switched_tiv }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_tiv }
+				max = global_var:te_cm_dom_pan_bantu_tiv
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_fang ?= 1
+				NOT = { has_global_variable = te_cm_switched_fang }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_fang }
+				max = global_var:te_cm_dom_pan_bantu_fang
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_cm_east_african ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_east_african }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_cm_east_african }
+				max = global_var:te_cm_dom_pan_bantu_cm_east_african
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_cm_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_cm_nguni }
+				max = global_var:te_cm_dom_pan_bantu_cm_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_pan_bantu_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_pan_bantu_bakongo ?= 1
+				global_var:te_cm_joined_pan_bantu_luba ?= 1
+				global_var:te_cm_joined_pan_bantu_lunda ?= 1
+				global_var:te_cm_joined_pan_bantu_mongo ?= 1
+				global_var:te_cm_joined_pan_bantu_equatorial_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_fluvian_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_swahili ?= 1
+				global_var:te_cm_joined_pan_bantu_nyamwezi ?= 1
+				global_var:te_cm_joined_pan_bantu_sukuma ?= 1
+				global_var:te_cm_joined_pan_bantu_baganda ?= 1
+				global_var:te_cm_joined_pan_bantu_kikuyu ?= 1
+				global_var:te_cm_joined_pan_bantu_ruanda ?= 1
+				global_var:te_cm_joined_pan_bantu_rundi ?= 1
+				global_var:te_cm_joined_pan_bantu_lacustrine_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_chewa ?= 1
+				global_var:te_cm_joined_pan_bantu_lomwe ?= 1
+				global_var:te_cm_joined_pan_bantu_makua ?= 1
+				global_var:te_cm_joined_pan_bantu_yao ?= 1
+				global_var:te_cm_joined_pan_bantu_nguni ?= 1
+				global_var:te_cm_joined_pan_bantu_zulu ?= 1
+				global_var:te_cm_joined_pan_bantu_xhosa ?= 1
+				global_var:te_cm_joined_pan_bantu_sotho ?= 1
+				global_var:te_cm_joined_pan_bantu_tswana ?= 1
+				global_var:te_cm_joined_pan_bantu_shona ?= 1
+				global_var:te_cm_joined_pan_bantu_sena ?= 1
+				global_var:te_cm_joined_pan_bantu_tonga ?= 1
+				global_var:te_cm_joined_pan_bantu_herero ?= 1
+				global_var:te_cm_joined_pan_bantu_ovimbundu ?= 1
+				global_var:te_cm_joined_pan_bantu_kavango_bantu ?= 1
+				global_var:te_cm_joined_pan_bantu_tiv ?= 1
+				global_var:te_cm_joined_pan_bantu_fang ?= 1
+				global_var:te_cm_joined_pan_bantu_cm_east_african ?= 1
+				global_var:te_cm_joined_pan_bantu_cm_nguni ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_bakongo ?= 1
+				NOT = { has_global_variable = te_cm_switched_bakongo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_bakongo }
+				max = global_var:te_cm_dom_pan_bantu_bakongo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_luba ?= 1
+				NOT = { has_global_variable = te_cm_switched_luba }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_luba }
+				max = global_var:te_cm_dom_pan_bantu_luba
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_lunda ?= 1
+				NOT = { has_global_variable = te_cm_switched_lunda }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_lunda }
+				max = global_var:te_cm_dom_pan_bantu_lunda
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_mongo ?= 1
+				NOT = { has_global_variable = te_cm_switched_mongo }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_mongo }
+				max = global_var:te_cm_dom_pan_bantu_mongo
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_equatorial_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_equatorial_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_equatorial_bantu }
+				max = global_var:te_cm_dom_pan_bantu_equatorial_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_fluvian_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_fluvian_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_fluvian_bantu }
+				max = global_var:te_cm_dom_pan_bantu_fluvian_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_swahili ?= 1
+				NOT = { has_global_variable = te_cm_switched_swahili }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_swahili }
+				max = global_var:te_cm_dom_pan_bantu_swahili
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_nyamwezi ?= 1
+				NOT = { has_global_variable = te_cm_switched_nyamwezi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_nyamwezi }
+				max = global_var:te_cm_dom_pan_bantu_nyamwezi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_sukuma ?= 1
+				NOT = { has_global_variable = te_cm_switched_sukuma }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_sukuma }
+				max = global_var:te_cm_dom_pan_bantu_sukuma
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_baganda ?= 1
+				NOT = { has_global_variable = te_cm_switched_baganda }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_baganda }
+				max = global_var:te_cm_dom_pan_bantu_baganda
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_kikuyu ?= 1
+				NOT = { has_global_variable = te_cm_switched_kikuyu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_kikuyu }
+				max = global_var:te_cm_dom_pan_bantu_kikuyu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_ruanda ?= 1
+				NOT = { has_global_variable = te_cm_switched_ruanda }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_ruanda }
+				max = global_var:te_cm_dom_pan_bantu_ruanda
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_rundi ?= 1
+				NOT = { has_global_variable = te_cm_switched_rundi }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_rundi }
+				max = global_var:te_cm_dom_pan_bantu_rundi
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_lacustrine_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_lacustrine_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_lacustrine_bantu }
+				max = global_var:te_cm_dom_pan_bantu_lacustrine_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_chewa ?= 1
+				NOT = { has_global_variable = te_cm_switched_chewa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_chewa }
+				max = global_var:te_cm_dom_pan_bantu_chewa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_lomwe ?= 1
+				NOT = { has_global_variable = te_cm_switched_lomwe }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_lomwe }
+				max = global_var:te_cm_dom_pan_bantu_lomwe
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_makua ?= 1
+				NOT = { has_global_variable = te_cm_switched_makua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_makua }
+				max = global_var:te_cm_dom_pan_bantu_makua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_yao ?= 1
+				NOT = { has_global_variable = te_cm_switched_yao }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_yao }
+				max = global_var:te_cm_dom_pan_bantu_yao
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_nguni }
+				max = global_var:te_cm_dom_pan_bantu_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_zulu ?= 1
+				NOT = { has_global_variable = te_cm_switched_zulu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_zulu }
+				max = global_var:te_cm_dom_pan_bantu_zulu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_xhosa ?= 1
+				NOT = { has_global_variable = te_cm_switched_xhosa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_xhosa }
+				max = global_var:te_cm_dom_pan_bantu_xhosa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_sotho ?= 1
+				NOT = { has_global_variable = te_cm_switched_sotho }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_sotho }
+				max = global_var:te_cm_dom_pan_bantu_sotho
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_tswana ?= 1
+				NOT = { has_global_variable = te_cm_switched_tswana }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_tswana }
+				max = global_var:te_cm_dom_pan_bantu_tswana
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_shona ?= 1
+				NOT = { has_global_variable = te_cm_switched_shona }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_shona }
+				max = global_var:te_cm_dom_pan_bantu_shona
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_sena ?= 1
+				NOT = { has_global_variable = te_cm_switched_sena }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_sena }
+				max = global_var:te_cm_dom_pan_bantu_sena
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_tonga ?= 1
+				NOT = { has_global_variable = te_cm_switched_tonga }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_tonga }
+				max = global_var:te_cm_dom_pan_bantu_tonga
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_herero ?= 1
+				NOT = { has_global_variable = te_cm_switched_herero }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_herero }
+				max = global_var:te_cm_dom_pan_bantu_herero
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_ovimbundu ?= 1
+				NOT = { has_global_variable = te_cm_switched_ovimbundu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_ovimbundu }
+				max = global_var:te_cm_dom_pan_bantu_ovimbundu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_kavango_bantu ?= 1
+				NOT = { has_global_variable = te_cm_switched_kavango_bantu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_kavango_bantu }
+				max = global_var:te_cm_dom_pan_bantu_kavango_bantu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_tiv ?= 1
+				NOT = { has_global_variable = te_cm_switched_tiv }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_tiv }
+				max = global_var:te_cm_dom_pan_bantu_tiv
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_fang ?= 1
+				NOT = { has_global_variable = te_cm_switched_fang }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_fang }
+				max = global_var:te_cm_dom_pan_bantu_fang
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_cm_east_african ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_east_african }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_cm_east_african }
+				max = global_var:te_cm_dom_pan_bantu_cm_east_african
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_pan_bantu_cm_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_pan_bantu_cm_nguni }
+				max = global_var:te_cm_dom_pan_bantu_cm_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the pan_bantu merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_pan_bantu_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_pan_bantu ?= 2 }
+		value = te_cmg_pan_bantu_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_pan_bantu_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_pan_bantu_bar_pct = {
+	value = te_cmg_pan_bantu_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap bakongo's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_bakongo_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_bakongo
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_bakongo
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap luba's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_luba_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_luba
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_luba
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap lunda's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_lunda_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_lunda
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_lunda
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap mongo's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_mongo_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_mongo
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_mongo
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap equatorial_bantu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_equatorial_bantu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_equatorial_bantu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_equatorial_bantu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap fluvian_bantu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_fluvian_bantu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_fluvian_bantu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_fluvian_bantu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap swahili's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_swahili_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_swahili
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_swahili
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap nyamwezi's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_nyamwezi_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_nyamwezi
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_nyamwezi
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sukuma's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_sukuma_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_sukuma
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_sukuma
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap baganda's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_baganda_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_baganda
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_baganda
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap kikuyu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_kikuyu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_kikuyu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_kikuyu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap ruanda's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_ruanda_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_ruanda
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_ruanda
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap rundi's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_rundi_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_rundi
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_rundi
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap lacustrine_bantu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_lacustrine_bantu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_lacustrine_bantu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_lacustrine_bantu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap chewa's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_chewa_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_chewa
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_chewa
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap lomwe's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_lomwe_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_lomwe
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_lomwe
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap makua's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_makua_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_makua
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_makua
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap yao's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_yao_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_yao
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_yao
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap nguni's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_nguni_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_nguni
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_nguni
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap zulu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_zulu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_zulu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_zulu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap xhosa's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_xhosa_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_xhosa
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_xhosa
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sotho's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_sotho_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_sotho
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_sotho
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tswana's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_tswana_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_tswana
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_tswana
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap shona's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_shona_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_shona
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_shona
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap sena's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_sena_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_sena
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_sena
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tonga's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_tonga_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_tonga
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_tonga
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap herero's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_herero_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_herero
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_herero
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap ovimbundu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_ovimbundu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_ovimbundu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_ovimbundu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap kavango_bantu's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_kavango_bantu_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_kavango_bantu
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_kavango_bantu
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap tiv's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_tiv_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_tiv
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_tiv
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap fang's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_fang_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_fang
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_fang
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_east_african's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_cm_east_african_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_cm_east_african
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_cm_east_african
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap cm_nguni's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_pan_bantu_opt_cm_nguni_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_ref_pan_bantu
+			has_variable = te_cm_sol_pan_bantu_cm_nguni
+		}
+		value = var:te_cm_sol_ref_pan_bantu
+		subtract = var:te_cm_sol_pan_bantu_cm_nguni
 		min = 0
 	}
 }

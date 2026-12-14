@@ -608,6 +608,8 @@ CULTURE_MERGE_RESULT_KEYS = (
     "cm_swiss", "language_cm_swiss", "language_group_cm_swiss", "heritage_cm_swiss",
     "cm_south_african", "language_cm_south_african", "language_group_cm_south_african", "heritage_cm_south_african",
     "cm_indic", "language_cm_indic", "heritage_cm_indic",
+    "cm_latin_american", "language_cm_latin_american",
+    "cm_pan_bantu", "language_cm_pan_bantu", "heritage_cm_pan_bantu",
 )
 
 # Ordered list of output categories.

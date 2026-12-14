@@ -162,6 +162,14 @@ te_cm_core_names = {
 		localization_key = te_cmg_indic_core_names
 	}
 	text = {
+		trigger = { cu:cm_latin_american ?= this }
+		localization_key = te_cmg_latin_american_core_names
+	}
+	text = {
+		trigger = { cu:cm_pan_bantu ?= this }
+		localization_key = te_cmg_pan_bantu_core_names
+	}
+	text = {
 		localization_key = te_cmg_core_names_none
 	}
 }
@@ -324,6 +332,14 @@ te_cm_core_switched = {
 	text = {
 		trigger = { cu:cm_indic ?= this }
 		localization_key = te_cmg_indic_core_switched
+	}
+	text = {
+		trigger = { cu:cm_latin_american ?= this }
+		localization_key = te_cmg_latin_american_core_switched
+	}
+	text = {
+		trigger = { cu:cm_pan_bantu ?= this }
+		localization_key = te_cmg_pan_bantu_core_switched
 	}
 	text = {
 		localization_key = te_cmg_core_switched_none

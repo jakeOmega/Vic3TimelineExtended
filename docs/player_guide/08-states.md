@@ -395,8 +395,8 @@ United States becomes Afro-American, in New York as in Georgia, while a Britain
 that has taken Georgia makes Afro-Americans there and Anglophone Africans in
 London. Either way the pop now shares your language but not your heritage, so
 it gets the acceptance your Citizenship law gives a shared language. Hybrid
-cultures exist for 69 languages: the most widely spoken in 1836, more of
-Africa's and the Americas', and the ten new languages culture merges create.
+cultures exist for 71 languages: the most widely spoken in 1836, more of
+Africa's and the Americas', and the twelve new languages culture merges create.
 Where your majority culture's language has none, pops are treated as under
 None.
 
@@ -465,7 +465,7 @@ cultures already in it finish converting.
 
 ### Merges and their cultures
 
-The mod defines 39 merges. A merge's core cultures must all qualify before it
+The mod defines 41 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
 or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as
@@ -481,7 +481,7 @@ marked with another tier joins on that tier's conditions.
 | French (existing) | French, Occitan | Wallonian, Catalan (tier 2) | 1 |
 | American | Yankee, Dixie | Afro-American (tier 1b) | 1 |
 | Anglophone | English, Yankee (American once that merge is complete) | Anglo-Canadian (tier 1), Australian (tier 1), Scottish (tier 1), Dixie (tier 1), Afro-American | 1b |
-| Latin | French, Italian, Spanish, Portuguese | Romanian, Platinean (tier 1b; Platine once that merge is complete), Argentine (tier 1b), Uruguayan (tier 1b), Chilean (tier 1b) | 2 |
+| Latin | French, Italian, Spanish, Portuguese | Romanian | 2 |
 
 Every merge is in the [Culture merge list](20-appendix-reference-lists.md#culture-merge-list).
 
@@ -538,6 +538,22 @@ Four tier 3 merges share a culture with another merge that neither builds on
 nor is built on: Anglo-Canadian is in Anglophone and Canadian, Flemish in Dutch
 and Belgian, Wallonian in French and Belgian, and Alemannic in German and Swiss.
 Whichever of the two takes the culture in first keeps it.
+
+Two tier 2 merges have no core cultures and start on a share instead: Latin
+American, the Spanish- and Portuguese-speaking cultures of the Americas, and
+Pan-Bantu, the Bantu-speaking cultures of central, eastern and southern Africa.
+Their entry appears once one of their cultures is a primary culture of yours,
+you have Pan-nationalism and your sphere holds at least 30% of all their
+cultures' pops. Each culture qualifies on its own, held, accepted, with its
+50 years and a standard of living no more than 3 below the qualifying
+cultures' average, and the merge can start once the cultures that qualify
+hold at least half of all the roster's homeland pops and at least a quarter of
+each pillar's: Spanish and Portuguese speakers for Latin American; the Congolese,
+Eastern, Southern and Southwestern Bantu heritages for Pan-Bantu. The cultures
+that qualify then found the merge, and others join as optional cultures do.
+If the cultures that joined fall below 40%, or a pillar below a quarter, the
+merge stalls: no pop converts until they are back at half with every pillar.
+The merge is complete once every founding culture has switched.
 
 Most merges also have a condition of their own: what history says had to be
 settled before these peoples became one. Some need a nation formed, and count

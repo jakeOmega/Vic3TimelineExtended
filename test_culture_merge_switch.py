@@ -31,6 +31,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
 import culture_merges_config as cfg  # noqa: E402
+
+# The merges with a core; a threshold merge (cross-family spec section 7) has its own tests.
+CORE_MERGES = tuple(m for m in cfg.MERGES if m.threshold is None)
 import gen_culture_merges as gen  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
 from test_culture_merge_census import block, call_body, in_place, slot_cultures, squash, text_of, tier_of  # noqa: E402
@@ -352,7 +355,7 @@ class YearlyConversionTest(unittest.TestCase):
     def test_the_whole_merge_stalls_on_the_core_while_it_runs_only(self):
         # The brief and R23: core_ok and the core-only te_cm_sol_ok_<m> stall the merge. A complete merge has no
         # core part left to stall it, and te_cm_sol_ok_<m> keeps its last value once no core part has a figure.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             running, complete = self.halves(key)
             self.assertIn("scope:te_cm_starter = { te_cmg_%s_core_ok = yes var:te_cm_sol_ok_%s ?= 1 }" % (key, key), running, key)
@@ -627,7 +630,7 @@ class SwitchTest(unittest.TestCase):
 
     def test_core_switched_is_every_joined_core_part_and_at_least_one(self):
         triggers = definitions(GEN_TRIGGERS)
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             core = [c for part in merge.core for c in part.cultures if not _absorb_result(merge, c)]
             node = triggers["te_cmg_%s_core_switched" % key]
@@ -1571,7 +1574,9 @@ class StartGuardTest(unittest.TestCase):
         self.assertEqual(
             sorted(m.key for m in self.switchable_results),
             sorted(["italian", "east_slavic", "czechoslovak", "yugoslav", "oghuz_turkic", "indonesian", "american",
-                    "french", "british", "filipino", "platine", "nguni", "hindustani"]),
+                    "french", "british", "filipino", "platine", "nguni", "hindustani",
+                    # The threshold merges' stand-ins (cross-family spec section 9.3).
+                    "andean", "gran_colombian", "brazilian", "east_african"]),
         )
         for merge in cfg.MERGES:
             listed = any(merge.result in slot_cultures(other) for other in cfg.MERGES if other is not merge)
@@ -1615,6 +1620,11 @@ class StartGuardTest(unittest.TestCase):
             key = merge.key
             can_start = self.can_start_text(key)
             statements = top_level_statements(block(self.triggers, "te_cmg_%s_is_candidate" % key))
+            if merge.threshold is not None:
+                # A threshold merge's candidate test is may_reach and the census's sphere-size test.
+                self.assertEqual(statements, ["te_cmg_%s_may_reach = yes" % key, "var:te_cm_reach_%s ?= 1" % key], key)
+                self.assertIn(statements[1], can_start, key)
+                statements = top_level_statements(block(self.triggers, "te_cmg_%s_may_reach" % key))
             self.assertGreaterEqual(len(statements), 4, key)
             for stmt in statements:
                 if stmt in ("te_cm_system_enabled = yes", "te_cm_cross_family_on = yes"):

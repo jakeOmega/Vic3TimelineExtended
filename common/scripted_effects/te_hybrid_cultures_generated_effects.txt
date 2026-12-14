@@ -1120,4 +1120,36 @@ te_hcg_save_targets = {
 		cu:hc_cm_indic_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
 		set_local_variable = { name = te_hc_has_targets value = 1 }
 	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_latin_american }
+			exists = cu:hc_cm_latin_american_african
+		}
+		cu:hc_cm_latin_american_african = { save_temporary_scope_as = te_hc_t_african }
+		cu:hc_cm_latin_american_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_latin_american_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_latin_american_indigenous_american = { save_temporary_scope_as = te_hc_t_indigenous_american }
+		cu:hc_cm_latin_american_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_latin_american_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_latin_american_north_asian = { save_temporary_scope_as = te_hc_t_north_asian }
+		cu:hc_cm_latin_american_south_asian = { save_temporary_scope_as = te_hc_t_south_asian }
+		cu:hc_cm_latin_american_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_pan_bantu }
+			exists = cu:hc_cm_pan_bantu_central_asian
+		}
+		cu:hc_cm_pan_bantu_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_pan_bantu_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_pan_bantu_european = { save_temporary_scope_as = te_hc_t_european }
+		cu:hc_cm_pan_bantu_indigenous_american = { save_temporary_scope_as = te_hc_t_indigenous_american }
+		cu:hc_cm_pan_bantu_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_pan_bantu_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_pan_bantu_north_asian = { save_temporary_scope_as = te_hc_t_north_asian }
+		cu:hc_cm_pan_bantu_south_asian = { save_temporary_scope_as = te_hc_t_south_asian }
+		cu:hc_cm_pan_bantu_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
 }
