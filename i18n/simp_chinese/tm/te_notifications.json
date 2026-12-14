@@ -125,7 +125,7 @@
  },
  "alert_sr_colony_break_ahead_desc": {
   "en": "The [concept_sr_colony_autonomy] of [GetPlayer.GetCustom('sr_aut_alert_break_name')] is #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!, and at today's pressure it reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! within #v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#! months, when the colony declares itself free and keeps its people and modules.[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]",
-  "zh": "[GetPlayer.GetCustom('sr_aut_alert_break_name')]的[concept_sr_colony_autonomy]为#v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!，按目前的压力，将在#v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#!个月内达到#v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!，届时该殖民地将宣布自由，并保有其人口和舱段。[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]"
+  "zh": "[GetPlayer.GetCustom('sr_aut_alert_break_name')]的[concept_sr_colony_autonomy]为#v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_break_now')|0]#!，按目前的压力，将在#v [GetPlayer.MakeScope.ScriptValue('sr_aut_alert_months')|0]#!个月内达到#v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!，届时该殖民地将宣布自由，并保有其人口和模块。[GetPlayer.GetCustom('sr_aut_alert_break_hold_line')][GetPlayer.GetCustom('sr_aut_alert_break_more_line')]"
  },
  "alert_sr_colony_break_ahead_name": {
   "en": "A Colony Nears Independence",
@@ -177,7 +177,7 @@
  },
  "alert_sr_module_queue_empty_name": {
   "en": "No Colony Modules Queued",
-  "zh": "没有殖民舱段在排队"
+  "zh": "没有殖民模块在排队"
  },
  "alert_sr_module_stock_full_desc": {
   "en": "Our module stock is full at #v [GetPlayer.MakeScope.ScriptValue('sr_disp_fab_stock_cap')|0]#! points and our [concept_sr_module] queue is empty, so the #v [GetPlayer.MakeScope.ScriptValue('sr_disp_fab_rate')|1]#! points our module fabrication makes each month are lost.",
@@ -189,7 +189,7 @@
  },
  "alert_sr_module_stock_full_name": {
   "en": "Colony Module Stock Full",
-  "zh": "殖民舱段库存已满"
+  "zh": "殖民模块库存已满"
  },
  "alert_sr_pers_unfilled_action": {
   "en": "$je_space_race_widget_sc_header$ in $je_space_race_widget_tab_fleets$ on the $te_window_tab_space_race$ tab of the $te_systems_window_title$ window",
@@ -3777,11 +3777,11 @@
  },
  "sr_module_queue_empty_setting_name": {
   "en": "Colony Module Queue Empty",
-  "zh": "殖民舱段队列为空"
+  "zh": "殖民模块队列为空"
  },
  "sr_module_stock_full_setting_name": {
   "en": "Colony Module Stock Full",
-  "zh": "殖民舱段库存已满"
+  "zh": "殖民模块库存已满"
  },
  "sr_pers_unfilled_setting_name": {
   "en": "Hulls or Marines Waiting for Personnel",

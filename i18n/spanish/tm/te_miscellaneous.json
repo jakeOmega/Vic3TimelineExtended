@@ -4099,9 +4099,17 @@
   "en": "#b Ocean Basin#!\\nThis state's coast faces the $TE_STATE_SEABED_BASIN_NAME$ Ocean. Its $building_ocean_mine$ levels take a $TE_STATE_SEABED_BASIN_NAME$ [concept_seabed_licence] first, and the state adds to our claim weight there.",
   "es": "#b Cuenca oceánica#!\\nLa costa de este estado da al océano $TE_STATE_SEABED_BASIN_NAME$. Sus niveles de $building_ocean_mine$ toman primero una [concept_seabed_licence|l] del $TE_STATE_SEABED_BASIN_NAME$, y el estado suma al peso de nuestra reclamación allí."
  },
+ "TE_STATE_SEABED_ROW_CLAIMS": {
+  "en": "[Concept('concept_seabed_claim','Claims')]",
+  "es": "[Concept('concept_seabed_claim','Reclamaciones')]"
+ },
  "TE_STATE_SEABED_ROW_CLAIMS_TT": {
   "en": "#b Our Claims in the $TE_STATE_SEABED_BASIN_NAME$#!\\nOur unused [concept_seabed_claim]s in this state's basin. A new $building_ocean_mine$ level here takes one and works at full throughput. With none left, it takes another basin's license and works at #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. These figures are as of the last monthly update.",
   "es": "#b Nuestras reclamaciones en la $TE_STATE_SEABED_BASIN_NAME$#!\\nNuestras [concept_seabed_claim|l]s sin usar en la cuenca de este estado. Un nuevo nivel de $building_ocean_mine$ aquí toma una y trabaja a pleno rendimiento. Si no queda ninguna, toma la licencia de otra cuenca y trabaja al #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. Estas cifras corresponden a la última actualización mensual."
+ },
+ "TE_STATE_SEABED_ROW_LICENCES": {
+  "en": "[Concept('concept_seabed_licence','Licenses')]",
+  "es": "[Concept('concept_seabed_licence','Licencias')]"
  },
  "TE_STATE_SEABED_ROW_LICENCES_TT": {
   "en": "#b Licenses Here#!\\nThis state has #v [State.MakeScope.ScriptValue('te_seabed_state_levels')|0]#! $building_ocean_mine$ levels: #v [State.MakeScope.ScriptValue('te_seabed_state_built_levels')|0]#! built and #v [State.MakeScope.ScriptValue('te_seabed_state_queued_levels')|0]#! queued. [concept_seabed_licence]s on them: #v [State.MakeScope.ScriptValue('te_seabed_state_records')|0]#!, #v [State.MakeScope.ScriptValue('te_seabed_state_local_records')|0]#! from its own basin and #v [State.MakeScope.ScriptValue('te_seabed_state_distant_records')|0]#! from others.[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_unrecorded'), '(CFixedPoint)0'), 'TE_STATE_SEABED_LICENCES_WAITING')]\\n\\nA license stays with its level for good, and passes with the state if it changes hands.",
@@ -4122,6 +4130,10 @@
  "TE_STATE_SEABED_ROW_WEIGHT_TT": {
   "en": "#b Claim Weight Here#!\\nWhat this state adds to our claim weight in the $TE_STATE_SEABED_BASIN_NAME$ now:\\nCoast: #v [State.MakeScope.ScriptValue('te_seabed_state_coast_term_disp')|0]#! ([State.MakeScope.ScriptValue('te_seabed_coast_weight')|0] for a coastal state, half that if unincorporated)\\nPort levels: #v [State.MakeScope.ScriptValue('te_seabed_state_port_levels')|0]#!\\nNaval share: #v [State.MakeScope.ScriptValue('te_seabed_state_navy_share_disp')|1]#! (our [Concept('concept_naval_power_projection','naval power projection')] ÷ [State.GetOwner.MakeScope.ScriptValue('te_seabed_power_projection_scale')|0], doubled under Unilateral Licensing or the $te_seabed_regime_name_3$ regime, spread over our coast)\\n× #v [State.MakeScope.ScriptValue('te_seabed_state_owner_factor_disp')|2]#! for our policy\\n\\n[AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_weight_counts'), '(CFixedPoint)0'), 'TE_STATE_SEABED_WEIGHT_NONE')]Our weight in the $TE_STATE_SEABED_BASIN_NAME$ at the last sharing: #v [State.MakeScope.ScriptValue('te_seabed_state_basin_weight_disp')|1]#!. Each January's sharing counts it again.",
   "es": "#b Peso de la reclamación aquí#!\\nLo que este estado suma ahora al peso de nuestra reclamación en el $TE_STATE_SEABED_BASIN_NAME$:\\nCosta: #v [State.MakeScope.ScriptValue('te_seabed_state_coast_term_disp')|0]#! ([State.MakeScope.ScriptValue('te_seabed_coast_weight')|0] por un estado costero, la mitad si no está incorporado)\\nNiveles de puerto: #v [State.MakeScope.ScriptValue('te_seabed_state_port_levels')|0]#!\\nParte naval: #v [State.MakeScope.ScriptValue('te_seabed_state_navy_share_disp')|1]#! (nuestra [Concept('concept_naval_power_projection','proyección de poder naval')] ÷ [State.GetOwner.MakeScope.ScriptValue('te_seabed_power_projection_scale')|0], duplicada con Licencias unilaterales o con el régimen $te_seabed_regime_name_3$, repartida a lo largo de nuestra costa)\\n× #v [State.MakeScope.ScriptValue('te_seabed_state_owner_factor_disp')|2]#! por nuestra política\\n\\n[AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_weight_counts'), '(CFixedPoint)0'), 'TE_STATE_SEABED_WEIGHT_NONE')]Nuestro peso en el $TE_STATE_SEABED_BASIN_NAME$ en el último reparto: #v [State.MakeScope.ScriptValue('te_seabed_state_basin_weight_disp')|1]#!. El reparto de cada enero lo cuenta de nuevo."
+ },
+ "TE_STATE_SEABED_STATUS": {
+  "en": "[Concept('concept_seabed_licence', 'Seabed Licenses')]",
+  "es": "[Concept('concept_seabed_licence', 'Licencias del lecho marino')]"
  },
  "TE_STATE_SEABED_TT": {
   "en": "#bold [concept_seabed_licence]s#!\\nAcross the country: #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_held_total')|0]#! in use of our #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_entitled_total')|0]#!, #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_distant_total')|0]#! of them from other basins\\nRoom to build: #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_room_shown')|0]#!\\nEach basin's licenses and claims: the Seabed tab of the $te_systems_window_title$ window.",
@@ -5439,6 +5451,10 @@
   "en": "#header Points Free#!\\n#variable [Country.MakeScope.ScriptValue('banking_display_points_free')|0]#! points can still be spent. An intervention can be switched on only while its cost fits in what is free, so at 0 none can be switched on until one is switched off or a law raises the budget.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('banking_dash_budget_total_note')][Country.GetModifier.GetValueWithBreakdownFor('country_banking_intervention_max_add')]",
   "es": "#header Puntos libres#!\\nTodavía pueden gastarse #variable [Country.MakeScope.ScriptValue('banking_display_points_free')|0]#! puntos. Una intervención solo puede activarse mientras su coste quepa en lo que está libre, así que con 0 no se puede activar ninguna hasta que se desactive una o una ley aumente el presupuesto.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('banking_dash_budget_total_note')][Country.GetModifier.GetValueWithBreakdownFor('country_banking_intervention_max_add')]"
  },
+ "banking_dash_budget_label": {
+  "en": "[Concept('concept_banking_intervention_budget','Budget')]",
+  "es": "[Concept('concept_banking_intervention_budget','Presupuesto')]"
+ },
  "banking_dash_budget_total_behind": {
   "en": "The total below does not include the latest changes yet. They appear once a day or two has passed.\\n",
   "es": "El total de abajo todavía no incluye los últimos cambios. Aparecen cuando pasa un día o dos.\\n"
@@ -5787,6 +5803,10 @@
   "en": "The cycle value is climbing fast. In a Boom or Frenzy this lights the crash-risk warning on [concept_bubble_pressure]. Momentum loses 10% of itself each month, so only a steady push keeps it here.",
   "es": "El valor del ciclo sube con rapidez. En un Auge o un Frenesí, esto enciende la alerta de riesgo de colapso en la [concept_bubble_pressure|l]. El impulso pierde el 10% de sí mismo cada mes, así que solo un empuje constante lo mantiene aquí."
  },
+ "banking_dash_momentum_label": {
+  "en": "[Concept('concept_banking_momentum','Momentum')]",
+  "es": "[Concept('concept_banking_momentum','Impulso')]"
+ },
  "banking_dash_momentum_tt": {
   "en": "#header Momentum#!\\nThe panel shows momentum's direction and rough strength, not the figure.\\n$TOOLTIP_DELIMITER$\\n#title Pushed each month by:#!\\nA steady decay towards zero (10% of current momentum)\\n#variable [Country.MakeScope.ScriptValue('banking_display_momentum_monthly_add')|+=1]#! from active policies, laws and events\\nThe policy stance, currently [Country.GetCustom('te_mon_stance_band_name')]: [Country.GetCustom('te_mon_stance_momentum_effect')], on the central bank's own estimate of what the economy can bear\\n#lore Plus a monthly random nudge that pulls the cycle back towards the middle of its range. The further from the middle, the stronger the pull.#!",
   "es": "#header Impulso#!\\nEl panel muestra la dirección y la fuerza aproximada del impulso, no la cifra exacta.\\n$TOOLTIP_DELIMITER$\\n#title Lo que lo empuja cada mes:#!\\nUn desgaste constante hacia cero (el 10% del impulso actual)\\n#variable [Country.MakeScope.ScriptValue('banking_display_momentum_monthly_add')|+=1]#! de las políticas, leyes y eventos activos\\nLa postura de política, actualmente [Country.GetCustom('te_mon_stance_band_name')]: [Country.GetCustom('te_mon_stance_momentum_effect')], según la estimación del propio banco central sobre lo que puede soportar la economía\\n#lore A ello se suma un empujón aleatorio mensual que devuelve el ciclo hacia el centro de su rango. Cuanto más lejos del centro, más fuerte es el tirón.#!"
@@ -5846,6 +5866,10 @@
  "banking_dash_mon_anchor_tt": {
   "en": "#header Monetary Anchor#!\\n#v $banking_dash_mon_fx_effect_label$#! shows how far the country has drifted from the currency it borrowed.\\n$TOOLTIP_DELIMITER$\\n#title Credit standing from arrangements now:#! #G −[Country.MakeScope.ScriptValue('te_mon_arr_standing_display')|2]#![Country.GetCustom('te_mon_reserve_floor_note')]",
   "es": "#header Ancla monetaria#!\\n#v $banking_dash_mon_fx_effect_label$#! muestra cuánto se ha alejado el país de la moneda que tomó prestada.\\n$TOOLTIP_DELIMITER$\\n#title Solvencia crediticia por los acuerdos actuales:#! #G −[Country.MakeScope.ScriptValue('te_mon_arr_standing_display')|2]#![Country.GetCustom('te_mon_reserve_floor_note')]"
+ },
+ "banking_dash_mon_anchoring_label": {
+  "en": "[Concept('concept_banking_inflation_anchoring','Anchoring')]",
+  "es": "[Concept('concept_banking_inflation_anchoring','Anclaje')]"
  },
  "banking_dash_mon_anchoring_tt": {
   "en": "#header $country_inflation_anchoring_add$#!\\n$country_inflation_anchoring_add_desc$\\n$TOOLTIP_DELIMITER$\\nAbsorbing #v [Country.MakeScope.ScriptValue('te_mon_pressure_anchoring')|1]%#! of the wage and price pressure above, out of #v [Country.MakeScope.ScriptValue('te_mon_anchoring_capacity_display')|1]%#! it could.\\n#title Where it comes from:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_anchoring_add')]",
@@ -6091,6 +6115,10 @@
   "en": "#header Delegation#!\\nWhen the government takes the dial back, the target stays where the bank left it.[Country.GetCustom('te_mon_delegation_purchase_hint')]\\n$TOOLTIP_DELIMITER$\\n$law_central_bank_independence$ hands the dial to the bank for good. The government can neither overrule the bank nor have it print for the treasury, though the bank still buys assets on its own account at its floor. In return, lenders believe its mandate.",
   "es": "#header Delegación#!\\nCuando el gobierno recupera el mando, el objetivo se queda donde lo dejó el banco.[Country.GetCustom('te_mon_delegation_purchase_hint')]\\n$TOOLTIP_DELIMITER$\\n$law_central_bank_independence$ entrega el mando al banco para siempre. El gobierno no puede desautorizar al banco ni pedirle que imprima dinero para la tesorería, aunque el banco sigue comprando activos por cuenta propia en su suelo. A cambio, los prestamistas creen en su mandato."
  },
+ "banking_dash_mon_expected_label": {
+  "en": "[Concept('concept_banking_expected_inflation','Expected')]",
+  "es": "[Concept('concept_banking_expected_inflation','Esperada')]"
+ },
  "banking_dash_mon_expected_tt": {
   "en": "#header Expected Inflation#!\\nLenders charge at least the $banking_dash_mon_world_label$ plus this figure, however low the country's own rate goes.\\n$TOOLTIP_DELIMITER$\\nThe bank's target: #v [Country.MakeScope.ScriptValue('te_mon_inflation_anchor')|0]%#!. More than #v [Country.MakeScope.ScriptValue('te_mon_unanchored_tolerance')|0]%#! from it, lenders add a premium for the doubt, in #v $banking_dash_mon_premium_label$#!.",
   "es": "#header Inflación esperada#!\\nLos prestamistas cobran al menos el $banking_dash_mon_world_label$ más esta cifra, por bajo que ponga el propio tipo del país.\\n$TOOLTIP_DELIMITER$\\nEl objetivo del banco: #v [Country.MakeScope.ScriptValue('te_mon_inflation_anchor')|0]%#!. A más de #v [Country.MakeScope.ScriptValue('te_mon_unanchored_tolerance')|0]%#! de él, los prestamistas añaden una prima por la duda, en #v $banking_dash_mon_premium_label$#!."
@@ -6107,6 +6135,10 @@
   "en": "exports #v [Country.MakeScope.ScriptValue('te_mon_fx_export_edge_pct')|+=1]%#! · prices #v [Country.MakeScope.ScriptValue('te_mon_fx_imported_display')|+=1]#! pts",
   "es": "exportaciones #v [Country.MakeScope.ScriptValue('te_mon_fx_export_edge_pct')|+=1]%#! · precios #v [Country.MakeScope.ScriptValue('te_mon_fx_imported_display')|+=1]#! pts"
  },
+ "banking_dash_mon_fx_effect_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Trade and Prices')]",
+  "es": "[Concept('concept_banking_exchange_rate','Comercio y precios')]"
+ },
  "banking_dash_mon_fx_effect_none": {
   "en": "#lore none — the currency does not trade#!",
   "es": "#lore ninguno — la moneda no cotiza#!"
@@ -6122,6 +6154,14 @@
  "banking_dash_mon_fx_effect_tt": {
   "en": "#header Trade and Prices#!\\nEvery point under par is #G +1.25%#! $state_export_advantage_mult$ and #R −1.25%#! $state_import_advantage_mult$ in every state, and every point over par the reverse.\\n$TOOLTIP_DELIMITER$\\nPrices are measured against the currency's average of the last three years: #v [Country.MakeScope.ScriptValue('te_mon_fx_avg_display')|1]#!.\\nUnder a fixed parity, where it would float: #v [Country.MakeScope.ScriptValue('te_mon_fx_shadow_display')|1]#!.",
   "es": "#header Comercio y precios#!\\nCada punto por debajo de la par supone #G +1,25%#! de $state_export_advantage_mult$ y #R −1,25%#! de $state_import_advantage_mult$ en todos los estados, y cada punto por encima de la par, lo contrario.\\n$TOOLTIP_DELIMITER$\\nLos precios se miden frente a la media de la moneda de los últimos tres años: #v [Country.MakeScope.ScriptValue('te_mon_fx_avg_display')|1]#!.\\nCon una paridad fija, dónde flotaría: #v [Country.MakeScope.ScriptValue('te_mon_fx_shadow_display')|1]#!."
+ },
+ "banking_dash_mon_fx_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Exchange Rate')]",
+  "es": "[Concept('concept_banking_exchange_rate','Tipo de cambio')]"
+ },
+ "banking_dash_mon_fx_state_anchored": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!'s",
+  "es": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — de #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!"
  },
  "banking_dash_mon_fx_state_command": {
   "en": "#v Par#! (inconvertible)",
@@ -6154,6 +6194,10 @@
  "banking_dash_mon_goldflow_value": {
   "en": "@money!#v [Country.MakeScope.Var('te_gold_flow').GetValue|D+]#! a month",
   "es": "@money!#v [Country.MakeScope.Var('te_gold_flow').GetValue|D+]#! al mes"
+ },
+ "banking_dash_mon_goldgap_label": {
+  "en": "[Concept('concept_banking_world_rate','World Rate Gap')]",
+  "es": "[Concept('concept_banking_world_rate','Brecha del tipo mundial')]"
  },
  "banking_dash_mon_goldgap_tt": {
   "en": "#header World Rate Gap#!\\nThe policy rate less the #v $banking_dash_mon_worldrate_label$#!.\\n$TOOLTIP_DELIMITER$\\nEach point of gap moves gold worth #v 0.2%#! of GDP a month: #G into#! the central bank's reserve when the country pays more than the world, #R out of#! it when it pays less. Nothing beyond #v 5#! points moves it any faster.",
@@ -6190,6 +6234,10 @@
  "banking_dash_mon_monetise_buttons": {
   "en": " The buttons say which is missing.",
   "es": " Los botones indican cuál falta."
+ },
+ "banking_dash_mon_monetise_label": {
+  "en": "[Concept('concept_banking_monetisation','Monetize Deficit')]",
+  "es": "[Concept('concept_banking_monetisation','Monetizar el déficit')]"
  },
  "banking_dash_mon_monetise_tt": {
   "en": "#header Monetizing the Deficit#!\\nIt needs a currency the state can create, a national bank to create it through, and a bank that still takes the government's instructions.[SelectLocalization( Country.IsLocalPlayer, 'banking_dash_mon_monetise_buttons', 'banking_dash_empty' )]\\n$TOOLTIP_DELIMITER$\\n#title Each step, while it runs:#!\\n[GetStaticModifier('te_mon_monetisation_step').GetDesc]",
@@ -6291,9 +6339,17 @@
   "en": "#header Risk Premium#!\\n#title Computed from the country's position:#!\\n#v [Country.MakeScope.ScriptValue('te_mon_scaled_debt_premium')|1]%#! debt load, from 25% of the credit limit up to #v +4.0%#! at the limit\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_unanchored')|1]%#! unanchored expectations, 0.25 points for every point past 3 from the target\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_monetisation')|1]%#! monetization, 0.5 points for every level of printing\\n$TOOLTIP_DELIMITER$\\n#title From the cycle, the banking tools and events:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_risk_premium_add')]",
   "es": "#header Prima de riesgo#!\\n#title Calculado a partir de la situación del país:#!\\n#v [Country.MakeScope.ScriptValue('te_mon_scaled_debt_premium')|1]%#! de carga de deuda, desde el 25% del límite de crédito hasta #v +4,0%#! en el límite\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_unanchored')|1]%#! de expectativas desancladas, 0,25 puntos por cada punto que pasa de 3 respecto del objetivo\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_monetisation')|1]%#! de monetización, 0,5 puntos por cada nivel de emisión de dinero\\n$TOOLTIP_DELIMITER$\\n#title Del ciclo, las herramientas bancarias y los eventos:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_risk_premium_add')]"
  },
+ "banking_dash_mon_pressure_label": {
+  "en": "[Concept('concept_banking_price_pressure','Price Pressure')]",
+  "es": "[Concept('concept_banking_price_pressure','Presión de precios')]"
+ },
  "banking_dash_mon_pressure_tt": {
   "en": "#header $country_inflation_pressure_add$#!\\nHow far above expectations inflation settles for as long as each source lasts, not an amount added every month. The rules are under [concept_banking_price_pressure].\\n$TOOLTIP_DELIMITER$\\n#title What is pushing right now:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_pressure_add')]\\n$TOOLTIP_DELIMITER$\\nAsset purchases by the central bank are not modifiers, so they are not listed here. While there are any, they have a row of their own below.",
   "es": "#header $country_inflation_pressure_add$#!\\nCuánto por encima de las expectativas se asienta la inflación mientras dura cada fuente, no una cantidad que se suma cada mes. Las reglas están en [concept_banking_price_pressure|l].\\n$TOOLTIP_DELIMITER$\\n#title Lo que empuja ahora mismo:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_pressure_add')]\\n$TOOLTIP_DELIMITER$\\nLas compras de activos del banco central no son modificadores, así que no figuran aquí. Mientras las haya, tienen su propia fila más abajo."
+ },
+ "banking_dash_mon_purchases_label": {
+  "en": "[Concept('concept_banking_asset_purchases','Asset Purchases')]",
+  "es": "[Concept('concept_banking_asset_purchases','Compra de activos')]"
  },
  "banking_dash_mon_purchases_tt": {
   "en": "#header Asset Purchases#!\\n#title Right now:#!\\n$CB_OPEN_MARKET_OPS$: #v [Country.MakeScope.ScriptValue('te_mon_omo_pressure_display')|=+1]%#!\\nThe bank's own purchases: #v [Country.MakeScope.ScriptValue('te_mon_bank_purchase_display')|=+1]%#![Country.GetCustom('te_mon_virtual_rate_note')]\\n$TOOLTIP_DELIMITER$\\nCounted on their own, not in the $banking_dash_mon_pressure_label$ list, so the bank's Inflation Anchoring does not absorb it.",
@@ -6358,6 +6414,10 @@
  "banking_dash_mon_sub_rates": {
   "en": "The Rate",
   "es": "El tipo"
+ },
+ "banking_dash_mon_target_label": {
+  "en": "[Concept('concept_banking_rate_target','Target')]",
+  "es": "[Concept('concept_banking_rate_target','Objetivo')]"
  },
  "banking_dash_mon_target_tt": {
   "en": "#header Rate Target#!\\nEach month the rate closes #v [Country.MakeScope.ScriptValue('te_mon_drift_gap_share_pct')|0]%#! of the gap or of how far inflation is from its own target, whichever is less, and never less than #v [Country.MakeScope.ScriptValue('te_mon_drift_step')|2]#! of a point. A central bank running its mandate makes that least step #v [Country.MakeScope.ScriptValue('te_mon_emergency_cut_factor')|0]×#! as large when it cuts in #yellow Stagnation#! or worse.\\n$TOOLTIP_DELIMITER$\\n#title The monetary law allows:#! #v [Country.MakeScope.ScriptValue('te_mon_target_min')|1]%#! to #v [Country.MakeScope.ScriptValue('te_mon_target_max')|1]%#!\\n[Country.GetCustom('te_mon_dial_range_note')]",
@@ -6539,6 +6599,10 @@
   "en": "#lore The country has adopted the common currency of its power bloc, and #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! sets its rate. There is no rate of its own to set. Leaving the common currency is possible, but expensive.#!",
   "es": "#lore El país ha adoptado la moneda común de su bloque de poder, y #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! fija su tipo. No hay tipo propio que fijar. Abandonar la moneda común es posible, pero caro.#!"
  },
+ "banking_dash_mon_world_label": {
+  "en": "[Concept('concept_banking_reference_rate','Reference Rate')]",
+  "es": "[Concept('concept_banking_reference_rate','Tipo de referencia')]"
+ },
  "banking_dash_mon_world_tt": {
   "en": "#header Reference Rate#!\\nNobody lends to any government below this figure plus the inflation they expect of it: it is the floor under the #v $banking_dash_mon_paid_label$#!.\\n$TOOLTIP_DELIMITER$\\nThe #v $banking_dash_mon_worldrate_label$#! falls back to it while no great power sets a rate of its own.",
   "es": "#header Tipo de referencia#!\\nNadie presta a ningún gobierno por debajo de esta cifra más la inflación que espera de él: es el suelo del #v $banking_dash_mon_paid_label$#!.\\n$TOOLTIP_DELIMITER$\\nEl #v $banking_dash_mon_worldrate_label$#! vuelve a esta cifra mientras ninguna gran potencia fije un tipo propio."
@@ -6667,6 +6731,10 @@
   "en": "$banking_dash_mon_inflation_value$ a year",
   "es": "$banking_dash_mon_inflation_value$ al año"
  },
+ "banking_dash_ov_rate_line": {
+  "en": "[Concept('concept_banking_policy_rate','Rate')]: $banking_dash_mon_rate_value$",
+  "es": "[Concept('concept_banking_policy_rate','Tipo')]: $banking_dash_mon_rate_value$"
+ },
  "banking_dash_phase_boom_value": {
   "en": "#blue Boom#!",
   "es": "#blue Auge#!"
@@ -6787,6 +6855,10 @@
   "en": "#header [GetStaticModifier('financial_cycle_phase_stagnation_coop').GetName]#!\\n$TOOLTIP_DELIMITER$\\n#title While this phase lasts:#!\\n[GetStaticModifier('financial_cycle_phase_stagnation_coop').GetDesc]\\n$TOOLTIP_DELIMITER$\\n#title Crash risk:#!\\n$banking_dash_phase_crash_low$",
   "es": "#header [GetStaticModifier('financial_cycle_phase_stagnation_coop').GetName]#!\\n$TOOLTIP_DELIMITER$\\n#title Mientras dura esta fase:#!\\n[GetStaticModifier('financial_cycle_phase_stagnation_coop').GetDesc]\\n$TOOLTIP_DELIMITER$\\n#title Riesgo de colapso:#!\\n$banking_dash_phase_crash_low$"
  },
+ "banking_dash_phase_label": {
+  "en": "[Concept('concept_banking_cycle','Cycle Phase')]",
+  "es": "[Concept('concept_banking_cycle','Fase del ciclo')]"
+ },
  "banking_dash_phase_panic_value": {
   "en": "#red Panic#!",
   "es": "#red Pánico#!"
@@ -6886,6 +6958,10 @@
  "banking_dash_ro_entry_name": {
   "en": "[Country.GetCustom('te_banking_cycle_title')]",
   "es": "[Country.GetCustom('te_banking_cycle_title')]"
+ },
+ "banking_dash_ro_fx_state_anchored": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!'s",
+  "es": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — de #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!"
  },
  "banking_dash_ro_fx_state_devalued": {
   "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! (devalued)",
@@ -7771,6 +7847,10 @@
   "en": "#title [concept_cultural_pull_components]#! — $ch_board_row_name$[SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_art'), '(CFixedPoint)0' ), 'ch_board_tt_art', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_prs'), '(CFixedPoint)0' ), 'ch_board_tt_prs', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_sol'), '(CFixedPoint)0' ), 'ch_board_tt_sol', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_tech'), '(CFixedPoint)0' ), 'ch_board_tt_tech', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mon'), '(CFixedPoint)0' ), 'ch_board_tt_mon', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mega'), '(CFixedPoint)0' ), 'ch_board_tt_mega', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mods'), '(CFixedPoint)0' ), 'ch_board_tt_mods', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_infamy'), '(CFixedPoint)0' ), 'ch_board_tt_infamy', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_instab'), '(CFixedPoint)0' ), 'ch_board_tt_instab', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_bonus'), '(CFixedPoint)0' ), 'ch_board_tt_bonus', 'te_tt_blank' )]\\n[concept_cultural_pull_raw_score]: #v [ScriptContainer.GetVariableValue('ch_board_raw')|1]#!\\n#lore As of the last recount. Lines that add nothing are left out.#!",
   "es": "#title [concept_cultural_pull_components]#! — $ch_board_row_name$[SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_art'), '(CFixedPoint)0' ), 'ch_board_tt_art', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_prs'), '(CFixedPoint)0' ), 'ch_board_tt_prs', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_sol'), '(CFixedPoint)0' ), 'ch_board_tt_sol', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_tech'), '(CFixedPoint)0' ), 'ch_board_tt_tech', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mon'), '(CFixedPoint)0' ), 'ch_board_tt_mon', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mega'), '(CFixedPoint)0' ), 'ch_board_tt_mega', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mods'), '(CFixedPoint)0' ), 'ch_board_tt_mods', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_infamy'), '(CFixedPoint)0' ), 'ch_board_tt_infamy', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_instab'), '(CFixedPoint)0' ), 'ch_board_tt_instab', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_bonus'), '(CFixedPoint)0' ), 'ch_board_tt_bonus', 'te_tt_blank' )]\\n[concept_cultural_pull_raw_score]: #v [ScriptContainer.GetVariableValue('ch_board_raw')|1]#!\\n#lore Según el último recuento. Las líneas que no suman nada se omiten.#!"
  },
+ "ch_board_tt_bonus": {
+  "en": "\\n[Concept('concept_ch_modifier_bonus','Pull Multiplier')]: [ScriptContainer.GetVariableValue('ch_board_bonus')|+=0]%",
+  "es": "\\n[Concept('concept_ch_modifier_bonus','Multiplicador de atractivo')]: [ScriptContainer.GetVariableValue('ch_board_bonus')|+=0]%"
+ },
  "ch_brain_drain_remittances": {
   "en": "Brain Drain",
   "es": "Fuga de cerebros"
@@ -7862,6 +7942,10 @@
  "ch_model_communist_tt": {
   "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ not under $law_anarchy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes it $ch_model_fascist$ instead.",
   "es": "#title $ch_model_communist$#!\\nUna $law_council_republic$ que no esté bajo $law_anarchy$, o un $law_single_party_state$ con $law_command_economy$ cuyo grupo de interés más fuerte en el gobierno tenga la ideología $ideology_communist$ o $ideology_vanguardist$, incluso con $law_national_supremacy$. Con $law_ethnostate$ pasa a ser $ch_model_fascist$ en su lugar."
+ },
+ "ch_model_corporatist_tt": {
+  "en": "#title $ch_model_corporatist$#!\\nA $law_corporate_state$.",
+  "es": "#title $ch_model_corporatist$#!\\nUn país bajo $law_corporate_state$."
  },
  "ch_model_developmentalist_junta": {
   "en": "Developmentalist Junta",
@@ -13603,6 +13687,10 @@
   "en": "#b Construction Sites#!\\nReady to dedicate: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_ready')|0]#!\\nLevels still being built: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_building')|0]#!\\nA site gives nothing until its Dedicate button holds its ceremony, under Awaiting Dedication or on its state's card.",
   "es": "#b Obras de construcción#!\\nListas para dedicar: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_ready')|0]#!\\nNiveles aún en construcción: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_building')|0]#!\\nUna obra no da nada hasta que su botón Dedicar celebra la ceremonia, en Pendientes de dedicación o en la tarjeta de su estado."
  },
+ "gm_je_ov_contested_label": {
+  "en": "[Concept('concept_contested_monument','Contested')]",
+  "es": "[Concept('concept_contested_monument','En disputa')]"
+ },
  "gm_je_ov_contested_none": {
   "en": "None",
   "es": "Ninguno"
@@ -13638,6 +13726,10 @@
  "gm_je_ov_hard_times_tt": {
   "en": "#b Hard Times#!\\nThe country is in default, in famine or in recession. Finishing a monument level now turns part of its state radical and costs legitimacy for about two years. Pause monument construction until the country recovers.",
   "es": "#b Tiempos difíciles#!\\nEl país está en suspensión de pagos, en hambruna o en recesión. Terminar ahora un nivel de monumento radicaliza a parte de los colectivos de su estado y cuesta legitimidad durante unos dos años. Conviene pausar la construcción de monumentos hasta que el país se recupere."
+ },
+ "gm_je_ov_heritage": {
+  "en": "[Concept('concept_heritage_monument','Heritage')] #v [Country.MakeScope.ScriptValue('gm_disp_count_heritage')|0]#!",
+  "es": "[Concept('concept_heritage_monument','Patrimoniales')] #v [Country.MakeScope.ScriptValue('gm_disp_count_heritage')|0]#!"
  },
  "gm_je_ov_monuments_label_ours": {
   "en": "Our Monuments",
@@ -15607,6 +15699,14 @@
   "en": "New name: #b [Country.MakeScope.Var('gm_name_carrier').GetCompany.GetNameNoFormatting]#!",
   "es": "Nombre nuevo: #b [Country.MakeScope.Var('gm_name_carrier').GetCompany.GetNameNoFormatting]#!"
  },
+ "gm_name_ruler_evt": {
+  "en": "[ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ROOT.GetState.GetCustom('gm_form_name')]",
+  "es": "[ROOT.GetState.GetCustom('gm_form_name')] de [ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]"
+ },
+ "gm_name_ruler_row": {
+  "en": "[State.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [State.GetCustom('gm_form_name')]",
+  "es": "[State.GetCustom('gm_form_name')] de [State.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]"
+ },
  "gm_name_skin_evt": {
   "en": "the [ROOT.GetState.GetCustom('gm_skin_name')]",
   "es": "[ROOT.GetState.GetCustom('gm_skin_name')]"
@@ -17211,9 +17311,17 @@
   "en": "#b Short#!\\nOne line for each trophy, with what it counts for. Hover a line for the rest.",
   "es": "#b Breve#!\\nUna línea por trofeo, con lo que supone. Pasa el ratón por una línea para ver el resto."
  },
+ "gm_status_contested": {
+  "en": "#R [Concept('concept_contested_monument','Contested')]#!",
+  "es": "#R [Concept('concept_contested_monument','En disputa')]#!"
+ },
  "gm_status_fits": {
   "en": "#G Upheld#!",
   "es": "#G Vigente#!"
+ },
+ "gm_status_heritage": {
+  "en": "[Concept('concept_heritage_monument','Heritage')]",
+  "es": "[Concept('concept_heritage_monument','Patrimonial')]"
  },
  "gm_status_undedicated": {
   "en": "Undedicated",
@@ -17270,6 +17378,10 @@
  "gm_tr_name_honours": {
   "en": "The [ScriptContainer.GetCustom('gm_tr_form_name')] of [ScriptContainer.GetCustom('gm_tr_honours_name')]",
   "es": "[ScriptContainer.GetCustom('gm_tr_form_name')] de [ScriptContainer.GetCustom('gm_tr_honours_name')]"
+ },
+ "gm_tr_name_ruler": {
+  "en": "[ScriptContainer.MakeScope.Var('gm_tr_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ScriptContainer.GetCustom('gm_tr_form_name')]",
+  "es": "[ScriptContainer.GetCustom('gm_tr_form_name')] de [ScriptContainer.MakeScope.Var('gm_tr_name_char').GetCharacter.GetFirstNameNoFormatting]"
  },
  "gm_tr_name_space_interstellar_probe": {
   "en": "The [ScriptContainer.GetCustom('gm_tr_form_name')] of the Interstellar Voyage",
@@ -18067,6 +18179,10 @@
   "en": "Their Share",
   "es": "Su cuota"
  },
+ "gw_ov_temp_label": {
+  "en": "[Concept('concept_temperature_anomaly','Temperature')]",
+  "es": "[Concept('concept_temperature_anomaly','Temperatura')]"
+ },
  "gw_ov_temp_pending": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C #lore (no rate yet)#!",
   "es": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C #lore (aún sin ritmo)#!"
@@ -18107,6 +18223,10 @@
   "en": "In about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_years_to_next')|1]#! years at last year's rate.",
   "es": "Dentro de unos #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_years_to_next')|1]#! años al ritmo del año pasado."
  },
+ "gw_ov_tier_caption": {
+  "en": "[Concept('concept_temperature_anomaly','Warming')]",
+  "es": "[Concept('concept_temperature_anomaly','Calentamiento')]"
+ },
  "gw_ov_tier_next_at": {
   "en": "Next at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_next_threshold')|1] °C#!",
   "es": "Siguiente en #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_next_threshold')|1] °C#!"
@@ -18118,6 +18238,10 @@
  "gw_ov_tier_tt": {
   "en": "[JournalEntry.GetCountry.GetCustom('gw_severity_text')]\\n\\n#lore The tiers begin at 0.1, 0.5, 1, 2, 3 and 4 °C.#!",
   "es": "[JournalEntry.GetCountry.GetCustom('gw_severity_text')]\\n\\n#lore Los niveles empiezan en 0,1, 0,5, 1, 2, 3 y 4 °C.#!"
+ },
+ "gw_ov_treaty_caption": {
+  "en": "[Concept('concept_emissions_reduction_treaty','Treaty')]",
+  "es": "[Concept('concept_emissions_reduction_treaty','Tratado')]"
  },
  "gw_ov_treaty_third": {
   "en": "Repeals locked",
@@ -20463,9 +20587,21 @@
   "en": "#tooltip_header Crew Strain#!\\n$TOOLTIP_DELIMITER$\\nOfficers object to crews kept at High Alert once their strain reaches 50.",
   "es": "#tooltip_header Tensión de las dotaciones#!\\n$TOOLTIP_DELIMITER$\\nLos oficiales se oponen a que se mantenga a las dotaciones en Alerta máxima una vez que su tensión llega a 50."
  },
+ "nd_home_view_1": {
+  "en": "[Concept('concept_posture_militarist', 'militarist')]",
+  "es": "[Concept('concept_posture_militarist', 'militarista')]"
+ },
+ "nd_home_view_10": {
+  "en": "[Concept('concept_posture_business', 'business')]",
+  "es": "[Concept('concept_posture_business', 'empresarial')]"
+ },
  "nd_home_view_2": {
   "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
   "es": "[Concept('concept_posture_militarist', 'militarista')] (leve)"
+ },
+ "nd_home_view_3": {
+  "en": "[Concept('concept_posture_restraint', 'restraint')]",
+  "es": "[Concept('concept_posture_restraint', 'contención')]"
  },
  "nd_home_view_4": {
   "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
@@ -20478,6 +20614,10 @@
  "nd_home_view_6": {
   "en": "[Concept('concept_posture_officers', 'officers')], restrained",
   "es": "[Concept('concept_posture_officers', 'oficiales')], moderada"
+ },
+ "nd_home_view_7": {
+  "en": "[Concept('concept_posture_officers', 'officers')]",
+  "es": "[Concept('concept_posture_officers', 'oficiales')]"
  },
  "nd_home_view_8": {
   "en": "[Concept('concept_posture_business', 'business')], hawkish",
@@ -22572,8 +22712,8 @@
   "es": "#tooltip_header Represalia automática#!\\n$TOOLTIP_DELIMITER$\\nUn sistema que responde por sí solo a un ataque nuclear sobre nuestro territorio, con hasta tres ojivas, quede o no alguien para dar la orden. Una alerta temprana sigue llegando al gobierno, que puede esperar a tener pruebas. Un ataque contra nuestra capital no puede aislar nuestro mando.[Country.GetCustom('nd_authority_strike_4')]\\n\\n[GetStaticModifier('nd_authority_terms_4').GetDesc]"
  },
  "nd_w_authority_label": {
-  "en": "Launch authority",
-  "es": "Autoridad de lanzamiento"
+  "en": "[Concept('concept_launch_authority','Launch Authority')]",
+  "es": "[Concept('concept_launch_authority','Autoridad de lanzamiento')]"
  },
  "nd_w_authority_legend": {
   "en": "Launch authority can be changed once a year. Delegation needs radar; launch on warning needs missiles as well; automatic retaliation also needs mainframe computers.",
@@ -22767,6 +22907,10 @@
   "en": "#tooltip_header Next Pressure#!\\n$TOOLTIP_DELIMITER$\\nFrom the Confrontation stage on, the threatened government is asked again every #v 6#! weeks whether to concede. Open talks pause it.",
   "es": "#tooltip_header Próxima presión#!\\n$TOOLTIP_DELIMITER$\\nA partir de la fase de confrontación, se pregunta de nuevo al gobierno amenazado cada #v 6#! semanas si cede. Abrir conversaciones lo detiene."
  },
+ "nd_w_crisis_outcomes_head_credibility": {
+  "en": "[Concept('concept_nuclear_credibility','Credibility')]",
+  "es": "[Concept('concept_nuclear_credibility','Credibilidad')]"
+ },
  "nd_w_crisis_outcomes_head_effect": {
   "en": "What happens",
   "es": "Qué ocurre"
@@ -22900,8 +23044,8 @@
   "es": "#tooltip_header Combate nuclear#!\\n$TOOLTIP_DELIMITER$\\nLas armas nucleares son un instrumento de cualquier guerra que libremos. No hay prueba de supervivencia: solo la represalia, el sentido militar y el precio que el mundo nos haga pagar.\\n\\n[GetStaticModifier('nd_doctrine_mod_5').GetDesc]"
  },
  "nd_w_doctrine_label": {
-  "en": "Doctrine",
-  "es": "Doctrina"
+  "en": "[Concept('concept_nuclear_doctrine','Doctrine')]",
+  "es": "[Concept('concept_nuclear_doctrine','Doctrina')]"
  },
  "nd_w_doctrine_legend": {
   "en": "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_doctrine_months_left'), '(CFixedPoint)0' ), 'nd_w_doctrine_change_later', 'nd_w_doctrine_change_now' )] Leaving No First Use repudiates a public pledge.",
@@ -23104,8 +23248,8 @@
   "es": "#tooltip_header Mantenimiento#!\\n$TOOLTIP_DELIMITER$\\nLo que costaría a la semana todo el elemento de disuasión en cada nivel: custodia del arsenal, la propia alerta, salvaguardas y endurecimiento."
  },
  "nd_w_readiness_label": {
-  "en": "Readiness",
-  "es": "Preparación"
+  "en": "[Concept('concept_nuclear_readiness','Readiness')]",
+  "es": "[Concept('concept_nuclear_readiness','Preparación')]"
  },
  "nd_w_readiness_legend": {
   "en": "Readiness moves one step every two weeks toward the level ordered. An agreed or conceded stand-down holds it at Routine or below for two years.",
@@ -32847,6 +32991,10 @@
   "en": "Gini Coefficient",
   "es": "Coeficiente de Gini"
  },
+ "te_demog_ov_gini_third": {
+  "en": "[Concept('concept_inheritance_concentration','Wealth')] #v [Country.MakeScope.ScriptValue('te_inh_concentration_display')|0]#! → #v [Country.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!",
+  "es": "[Concept('concept_inheritance_concentration','Riqueza')] #v [Country.MakeScope.ScriptValue('te_inh_concentration_display')|0]#! → #v [Country.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!"
+ },
  "te_demog_ov_gini_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the people of every state together, from 0, everyone alike, towards 1. Britain in 1836 stands at about 0.55.\\nBeneath it, [concept_inheritance_concentration]: now, and the target it is heading for. Wealth, below, shows what sets it.",
   "es": "#b Coeficiente de Gini#!\\nCuán desigualmente se reparten los ingresos entre la población de todos los estados juntos, desde 0, todos iguales, hacia 1. Gran Bretaña en 1836 ronda el 0,55.\\nDebajo, la [concept_inheritance_concentration|l]: ahora, y el objetivo hacia el que se dirige. Riqueza, más abajo, muestra qué la fija."
@@ -33982,6 +34130,10 @@
  "te_demog_st_gini_cell_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1.\\nBeneath it, [concept_inheritance_concentration]: the state's score now, and the target it is heading for. Wealth, below, shows more.",
   "es": "#b Coeficiente de Gini#!\\nCuán desigualmente se reparten los ingresos entre la población propia del estado, desde 0, todos iguales, hacia 1.\\nDebajo, la [concept_inheritance_concentration|l]: la puntuación actual del estado y el objetivo hacia el que se dirige. Riqueza, más abajo, muestra más."
+ },
+ "te_demog_st_gini_third": {
+  "en": "[Concept('concept_inheritance_concentration','Wealth')] #v [State.MakeScope.Var('te_dg_wc').GetValue|0]#! → #v [State.MakeScope.ScriptValue('te_demog_wc_target')|0]#!",
+  "es": "[Concept('concept_inheritance_concentration','Riqueza')] #v [State.MakeScope.Var('te_dg_wc').GetValue|0]#! → #v [State.MakeScope.ScriptValue('te_demog_wc_target')|0]#!"
  },
  "te_demog_st_gini_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1.",
@@ -38251,6 +38403,10 @@
   "en": "$concept_te_pa_pv_rcl$ on the bloc",
   "es": "$concept_te_pa_pv_rcl$ en el bloque"
  },
+ "te_jmap_tt_rbs_sez": {
+  "en": "A $concept_te_pa_pv_sez$",
+  "es": "Una $concept_te_pa_pv_sez$"
+ },
  "te_jmap_tt_reach_also_subs": {
   "en": "Your missile submarines reach this coast too.",
   "es": "Tus submarinos con misiles también alcanzan esta costa."
@@ -40023,6 +40179,10 @@
   "en": "Concessions are positions a firm holds in another country's state, or among the peoples of a frontier, on a legal basis its home country holds there. The host pays each concession a subsidy, and the firm's kinds of building go up faster in the concession's state. Each quarter a concession also adds to its home country's Involvement in the region. As a result, the home may find itself with an interest there that it never chose.",
   "es": "Las concesiones son posiciones que una empresa tiene en un estado de otro país, o entre los pueblos de una frontera, sobre una base legal que su país de origen tiene allí. El anfitrión paga una subvención a cada concesión, y los tipos de edificio de la empresa se construyen más rápido en el estado de la concesión. Cada trimestre, una concesión suma también a la Implicación de su país de origen en la región. Por ello, el país de origen puede verse con un interés allí que nunca eligió."
  },
+ "te_pa_ab_here_line2": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_here')]",
+  "es": "[Concept('concept_te_pa_basis','Base')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_here')]"
+ },
  "te_pa_ab_here_none": {
   "en": "No foreign firm holds a concession here.",
   "es": "Ninguna empresa extranjera tiene aquí una concesión."
@@ -40107,6 +40267,10 @@
   "en": " A firm of another country contests it, and the stronger of the two takes strength from the other each quarter.",
   "es": " Una empresa de otro país la disputa, y la más fuerte de las dos quita fuerza a la otra cada trimestre."
  },
+ "te_pa_ab_out_line2": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_out')]",
+  "es": "[Concept('concept_te_pa_basis','Base')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_out')]"
+ },
  "te_pa_ab_out_none": {
   "en": "No firm of this country holds a concession abroad.",
   "es": "Ninguna empresa de este país tiene una concesión en el extranjero."
@@ -40114,6 +40278,10 @@
  "te_pa_ab_out_none_tt": {
   "en": "A firm seeking cheaper inputs or a larger share of its market opens one when it has Funds to spare. It opens one in a state that makes its input or works its own trade, or on a frontier.",
   "es": "Una empresa que busca insumos más baratos o una mayor parte de su mercado abre una cuando le sobran Fondos. La abre en un estado que produce su insumo o trabaja su propio comercio, o en una frontera."
+ },
+ "te_pa_ab_out_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_ab_host').GetCountry.GetName], [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]: [ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany.GetName], [Concept('concept_te_pa_strength','strength')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!, [concept_te_pa_trouble] #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!",
+  "es": "[ScriptContainer.MakeScope.Var('te_pa_ab_host').GetCountry.GetName], [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]: [ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany.GetName], [Concept('concept_te_pa_strength','fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!, [concept_te_pa_trouble] #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!"
  },
  "te_pa_ab_out_sub": {
   "en": "This Country's Concessions Abroad",
@@ -40307,6 +40475,10 @@
   "en": "#b Ceiling: #v [ScriptContainer.GetVariableValue('te_pa_r_town_ceil')|0]#!#!\\nBesides the firm's posture, its share of its seat's building levels: #v [ScriptContainer.GetVariableValue('te_pa_r_town_emp')|+0]#!, the full #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_max')|+0]#! at #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_full')|%0]#! of them or more. A harsh town is held lower under $law_worker_protections$ or $law_right_to_associate$.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' ), 'te_pa_rv_ceil_town_tt', 'te_pa_empty' )]",
   "es": "#b Techo: #v [ScriptContainer.GetVariableValue('te_pa_r_town_ceil')|0]#!#!\\nAdemás de la postura de la empresa, su parte de los niveles de edificio de su sede: #v [ScriptContainer.GetVariableValue('te_pa_r_town_emp')|+0]#!, los #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_max')|+0]#! completos con #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_full')|%0]#! de ellos o más. Un poblado duro se mantiene más bajo con $law_worker_protections$ o $law_right_to_associate$.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' ), 'te_pa_rv_ceil_town_tt', 'te_pa_empty' )]"
  },
+ "te_pa_aw_cn_basis": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]",
+  "es": "[Concept('concept_te_pa_basis','Base')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]"
+ },
  "te_pa_aw_cn_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! abroad",
   "es": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! en el extranjero"
@@ -40319,9 +40491,17 @@
   "en": "Its host has declared it will expel it",
   "es": "Su anfitrión ha declarado que la expulsará"
  },
+ "te_pa_aw_cn_row_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!"
+ },
  "te_pa_aw_cn_row_tt": {
   "en": "#b A Concession in [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]#!\\nThe concession's strength sets how much it yields while it has a legal basis:\\n• a subsidy from the host, or a trading post's trade\\n• investment drawn to the firm's kinds of building, or a colony's growth\\n• Involvement for the home country",
   "es": "#b Una concesión en [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]#!\\nLa fuerza de la concesión determina cuánto rinde mientras tiene una base legal:\\n• una subvención del anfitrión, o el comercio de un puesto comercial\\n• inversión atraída hacia los tipos de edificio de la empresa, o el crecimiento de una colonia\\n• Implicación para el país de origen"
+ },
+ "te_pa_aw_cn_sf": {
+  "en": "[Concept('concept_te_pa_privilege','Pays for Itself')]",
+  "es": "[Concept('concept_te_pa_privilege','Se autofinancia')]"
  },
  "te_pa_aw_cn_trouble_tt": {
   "en": "#b Trouble: #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!#!\\nHow badly this concession stands with its host, of 100.",
@@ -40515,6 +40695,10 @@
   "en": "#b Hold#!\\nHold is the firm's share of what its market consumes. The firm holds #v [ScriptContainer.GetVariableValue('te_pa_r_held_levels')|0]#! of the #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! levels of its building types in its market. Hold is then reduced by the market's imports of its good, which are #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! of what the market consumes.\\nThe firm owns #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! levels of these building types, #v [ScriptContainer.GetVariableValue('te_pa_r_in_levels')|0]#! of them in its market. Where the country's firms together own more of a building type than the market has, each firm's count of it is cut in proportion.",
   "es": "#b Cuota#!\\nLa Cuota es la parte de la empresa de lo que consume su mercado. La empresa tiene #v [ScriptContainer.GetVariableValue('te_pa_r_held_levels')|0]#! de los #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! niveles de sus tipos de edificio en su mercado. Después, la Cuota se reduce por las importaciones del mercado de su bien, que son el #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! de lo que consume el mercado.\\nLa empresa posee #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! niveles de estos tipos de edificio, #v [ScriptContainer.GetVariableValue('te_pa_r_in_levels')|0]#! de ellos en su mercado. Donde las empresas del país poseen juntas más de un tipo de edificio del que tiene el mercado, el recuento de cada empresa se recorta en proporción."
  },
+ "te_pa_aw_holding_cn": {
+  "en": "Concessions",
+  "es": "Concesiones"
+ },
  "te_pa_aw_holdings_count": {
   "en": "#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')|0]#! held",
   "es": "#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')|0]#! en su poder"
@@ -40627,6 +40811,10 @@
   "en": "Funds Accrue",
   "es": "Acumulación de fondos"
  },
+ "te_pa_aw_l_conc": {
+  "en": "[Concept('concept_te_pa_privilege','Concessions')]",
+  "es": "[Concept('concept_te_pa_privilege','Concesiones')]"
+ },
  "te_pa_aw_l_draw": {
   "en": "Construction",
   "es": "Construcción"
@@ -40683,6 +40871,10 @@
   "en": "Gained",
   "es": "Obtenido"
  },
+ "te_pa_aw_l_hold": {
+  "en": "[Concept('concept_te_pa_hold','Hold')]",
+  "es": "[Concept('concept_te_pa_hold','Cuota')]"
+ },
  "te_pa_aw_l_lab_research": {
   "en": "Research",
   "es": "Investigación"
@@ -40694,6 +40886,10 @@
  "te_pa_aw_l_other": {
   "en": "Other",
   "es": "Otros"
+ },
+ "te_pa_aw_l_point": {
+  "en": "[Concept('concept_te_pa_strength','Next Point')]",
+  "es": "[Concept('concept_te_pa_strength','Siguiente punto')]"
  },
  "te_pa_aw_l_points": {
   "en": "Points Bought",
@@ -40714,6 +40910,10 @@
  "te_pa_aw_l_priv": {
   "en": "Subsidy",
   "es": "Subvención"
+ },
+ "te_pa_aw_l_reach": {
+  "en": "[Concept('concept_te_pa_market_power','Reach')]",
+  "es": "[Concept('concept_te_pa_market_power','Alcance')]"
  },
  "te_pa_aw_l_reach_adv": {
   "en": "Trade Advantage",
@@ -40786,6 +40986,14 @@
  "te_pa_aw_l_town_sol": {
   "en": "Radicalism",
   "es": "Radicalismo"
+ },
+ "te_pa_aw_l_trade": {
+  "en": "[Concept('concept_te_pa_privilege','Frontier Trade')]",
+  "es": "[Concept('concept_te_pa_privilege','Comercio fronterizo')]"
+ },
+ "te_pa_aw_l_upkeep": {
+  "en": "[Concept('concept_te_pa_strength','Upkeep')]",
+  "es": "[Concept('concept_te_pa_strength','Mantenimiento')]"
  },
  "te_pa_aw_lab_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! held",
@@ -41079,6 +41287,50 @@
   "en": "Unpaid",
   "es": "Sin pagar"
  },
+ "te_pa_aw_str_cartel": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!"
+ },
+ "te_pa_aw_str_cn": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Más fuerte')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!"
+ },
+ "te_pa_aw_str_cn_one": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!"
+ },
+ "te_pa_aw_str_found": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!"
+ },
+ "te_pa_aw_str_found_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Más fuerte')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!"
+ },
+ "te_pa_aw_str_lab": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!"
+ },
+ "te_pa_aw_str_lab_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Más fuerte')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!"
+ },
+ "te_pa_aw_str_press": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!"
+ },
+ "te_pa_aw_str_reg": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!"
+ },
+ "te_pa_aw_str_town": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
+ },
+ "te_pa_aw_str_town_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Más fuerte')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
+ },
  "te_pa_aw_town_conn_tt": {
   "en": "#b Connections#!\\nWhat the town adds to the firm's Connections each year.",
   "es": "#b Contactos#!\\nLo que el poblado suma cada año a los Contactos de la empresa."
@@ -41238,6 +41490,54 @@
  "te_pa_box_opp_none": {
   "en": "No [concept_political_movement] with #v [Country.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')] or more opposes it.",
   "es": "Ningún [concept_political_movement|l] con #v [Country.MakeScope.ScriptValue('te_pa_camp_mv_min')|%0]#! de [Concept('concept_political_movement_support','$concept_political_movement_support_short|q$')|l] o más se opone."
+ },
+ "te_pa_brief_fig_n": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]",
+  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]"
+ },
+ "te_pa_brief_fig_n_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]"
+ },
+ "te_pa_brief_fig_n_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]"
+ },
+ "te_pa_brief_fig_top": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]",
+  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]"
+ },
+ "te_pa_brief_fig_top_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]"
+ },
+ "te_pa_brief_fig_top_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]"
+ },
+ "te_pa_brief_fig_u": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]",
+  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]"
+ },
+ "te_pa_brief_fig_u_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]"
+ },
+ "te_pa_brief_fig_u_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]"
+ },
+ "te_pa_brief_fig_x": {
+  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]",
+  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]"
+ },
+ "te_pa_brief_fig_x_k": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]"
+ },
+ "te_pa_brief_fig_x_n": {
+  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]",
+  "es": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]"
  },
  "te_pa_brief_first": {
   "en": "The first brief is drawn up in January, from the deeds of the months before it.",
@@ -44331,6 +44631,10 @@
   "en": "Colony Growth",
   "es": "Crecimiento de la colonia"
  },
+ "te_pa_k_l_cost": {
+  "en": "[Concept('concept_te_pa_privilege','Cost a Week')]",
+  "es": "[Concept('concept_te_pa_privilege','Coste semanal')]"
+ },
  "te_pa_k_l_lc_radicals": {
   "en": "Radicals",
   "es": "Radicales"
@@ -44386,6 +44690,10 @@
  "te_pa_k_post_tt": {
   "en": "#b Colony Growth#!\\nHow much faster the colony grows.",
   "es": "#b Crecimiento de la colonia#!\\nCuánto más deprisa crece la colonia."
+ },
+ "te_pa_k_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')]: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!"
  },
  "te_pa_k_str_tt": {
   "en": "#b Strength: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#! of 100#!\\nThe holding's effects here grow with its strength.",
@@ -44476,8 +44784,8 @@
   "es": "Dinero aportado abiertamente: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#!"
  },
  "te_pa_lawtip_header": {
-  "en": "Your firms, by what it does to them:",
-  "es": "Tus empresas, según lo que les hace:"
+  "en": "#title [Concept('concept_company','Firms')]:#!",
+  "es": "#title [Concept('concept_company','Empresas')]:#!"
  },
  "te_pa_lawtip_lead": {
   "en": "Leading firm: [THIS.GetCompany.GetNameNoFormatting] ($te_pa_aw_power$ #v [THIS.ScriptValue('te_pa_tip_power_points')|0]#!)",
@@ -44507,6 +44815,10 @@
   "en": "The organization holds no local yet.",
   "es": "La organización aún no tiene ninguna sección local."
  },
+ "te_pa_lc_page_one": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!"
+ },
  "te_pa_lc_page_title": {
   "en": "Locals",
   "es": "Secciones locales"
@@ -44514,6 +44826,10 @@
  "te_pa_lc_page_title_tt": {
   "en": "#b Locals#!\\nThe organization's branches in our states. Each lowers the radicals from political movements in its state and raises its movement's support there. Both grow with the local's strength.",
   "es": "#b Secciones locales#!\\nLas secciones de la organización en nuestros estados. Cada una reduce los radicales de los movimientos políticos de su estado y aumenta allí el apoyo a su movimiento. Ambos efectos crecen con la fuerza de la sección local."
+ },
+ "te_pa_lc_page_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Más fuerte')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!"
  },
  "te_pa_lc_page_top_where": {
   "en": "The strongest is in #b [ScriptContainer.MakeScope.Var('te_pa_r_lc_top_st').GetState.GetName]#!",
@@ -44530,6 +44846,10 @@
  "te_pa_lc_row_price_tt": {
   "en": "#b The Next Point#!\\nWhat one more point of the local's strength costs from the organization's Funds. A point costs half what one of the organization's own strength does, times #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! for the locals it holds.",
   "es": "#b El siguiente punto#!\\nLo que cuesta, de los Fondos de la organización, un punto más de fuerza de la sección local. Un punto cuesta la mitad de lo que cuesta uno de la fuerza propia de la organización, multiplicado por #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! por las secciones locales que tiene."
+ },
+ "te_pa_lc_row_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!",
+  "es": "[Concept('concept_te_pa_strength','Fuerza')] #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!"
  },
  "te_pa_lc_row_tt": {
   "en": "#b A Local#!\\nThe organization buys points of the local's strength from its Funds, up to the local's ceiling. Its effects grow with its strength.",
@@ -47131,6 +47451,10 @@
   "en": "acts",
   "es": "actúa"
  },
+ "te_pa_link_cn": {
+  "en": "[Concept('concept_te_pa_concession','Concessions')]",
+  "es": "[Concept('concept_te_pa_concession','Concesiones')]"
+ },
  "te_pa_ma_aw_petition_mark_tt": {
   "en": "#b A Petition#!\\nThe organization has petitioned the government, and awaits its answer. Its page shows what it asks for and answers it.",
   "es": "#b Una petición#!\\nLa organización ha presentado una petición al gobierno y espera su respuesta. Su página muestra lo que pide y le da respuesta."
@@ -48279,6 +48603,10 @@
   "en": "Defend Its Own",
   "es": "Defender a los suyos"
  },
+ "te_pa_org_goal_row_demand_law": {
+  "en": "[Concept('concept_te_pa_org_goal_demand','Demand')]: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]",
+  "es": "[Concept('concept_te_pa_org_goal_demand','Demanda')]: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]"
+ },
  "te_pa_org_goal_tt": {
   "en": "#b Its Aim#!\\nWhat the organization works toward this year, chosen at its yearly turn from what presses on it. Its aim decides which of its actions it takes, one a year.",
   "es": "#b Su objetivo#!\\nAquello hacia lo que trabaja la organización este año, elegido en su turno anual de entre lo que la presiona. Su objetivo decide qué acciones emprende, una al año."
@@ -48362,6 +48690,10 @@
  "te_pa_org_l_ml_foreign": {
   "en": "Foreign money",
   "es": "Moneda extranjera"
+ },
+ "te_pa_org_l_ml_friction": {
+  "en": "[Concept('concept_cultural_friction','Friction')]",
+  "es": "[Concept('concept_cultural_friction','Fricción')]"
  },
  "te_pa_org_l_ml_grant": {
   "en": "Patronage",
@@ -48846,6 +49178,10 @@
  "te_pa_org_revulsion_desc": {
   "en": "The movement's organization killed the head of state, and many who listened to it now turn away.",
   "es": "La organización del movimiento mató al jefe de Estado, y muchos que la escuchaban ahora le dan la espalda."
+ },
+ "te_pa_org_row_demand_word": {
+  "en": "[Concept('concept_te_pa_org_goal_demand','Demand')]",
+  "es": "[Concept('concept_te_pa_org_goal_demand','Demanda')]"
  },
  "te_pa_org_row_h_arm_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_org_h_arm_c')]#!\\nStrength #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#!. Its page in the Private Actors window gives its ceiling and what it does.",
@@ -52619,6 +52955,10 @@
   "en": "Connections a year",
   "es": "Contactos al año"
  },
+ "te_pa_pvg_adm_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "es": "[Concept('concept_te_pa_militancy','Combatividad')]"
+ },
  "te_pa_pvg_adm_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#! lower",
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#! inferior"
@@ -52691,6 +53031,10 @@
   "en": "With its governors named by the capital, the bloc has less to bargain with, so its Regional Leverage is lower while it holds.",
   "es": "Con sus gobernadores nombrados por la capital, el bloque tiene menos con lo que negociar, así que su Influencia regional es menor mientras dure."
  },
+ "te_pa_pvg_asm_arm": {
+  "en": "[Concept('concept_te_pa_armed_wing','Armed wing')]",
+  "es": "[Concept('concept_te_pa_armed_wing','Brazo armado')]"
+ },
  "te_pa_pvg_asm_arm_tt": {
   "en": "A paramilitary's militia drills in the open from Militant. Under the restrictions its armed wing has no ceiling until the organization is Armed, so the militia wears away, and the wing it raises then is [Concept('concept_te_pa_unlocated','Unlocated')] until exposed, as another organization's is.",
   "es": "La milicia de un grupo paramilitar instruye a la vista de todos desde Militante. Con las restricciones, su brazo armado no tiene techo hasta que la organización está Armada, así que la milicia se desgasta, y el brazo que forma entonces está [Concept('concept_te_pa_unlocated','sin localizar')] hasta que se expone, como el de cualquier otra organización."
@@ -52750,6 +53094,10 @@
  "te_pa_pvg_ban_lift_v": {
   "en": "Nothing. The first lifting in ten years earns #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Favor, and the legitimacy the ban cost ends.",
   "es": "Nada. El primer levantamiento en diez años concede #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! de Favor, y termina el coste en legitimidad de la prohibición."
+ },
+ "te_pa_pvg_ban_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "es": "[Concept('concept_te_pa_militancy','Combatividad')]"
  },
  "te_pa_pvg_ban_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_repress_banned')|0]#! higher",
@@ -52943,6 +53291,10 @@
   "en": "The throughput of the ports in each coastal state the network works: inspections slow honest trade too.",
   "es": "El rendimiento de los puertos de cada estado costero donde actúa la red: las inspecciones frenan también el comercio honrado."
  },
+ "te_pa_pvg_dep_arm": {
+  "en": "[Concept('concept_te_pa_armed_wing','Armed wing')]",
+  "es": "[Concept('concept_te_pa_armed_wing','Brazo armado')]"
+ },
  "te_pa_pvg_dep_arm_tt": {
   "en": "Its armed wing stands in the open at any stage as a lawful auxiliary, so the wing is never [Concept('concept_te_pa_unlocated','Unlocated')].",
   "es": "Su brazo armado actúa a la vista de todos en cualquier fase como auxiliar legal, así que el brazo nunca está [Concept('concept_te_pa_unlocated','sin localizar')]."
@@ -53002,6 +53354,10 @@
  "te_pa_pvg_excl_dues": {
   "en": "Dues",
   "es": "Cuotas"
+ },
+ "te_pa_pvg_excl_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "es": "[Concept('concept_te_pa_militancy','Combatividad')]"
  },
  "te_pa_pvg_excl_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
@@ -53094,6 +53450,10 @@
  "te_pa_pvg_frz_price_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_frz_price_mult')|%0]#! of the usual",
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_frz_price_mult')|%0]#! del habitual"
+ },
+ "te_pa_pvg_fund_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "es": "[Concept('concept_te_pa_militancy','Combatividad')]"
  },
  "te_pa_pvg_fund_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fund_mil')|0]#! lower",
@@ -53727,6 +54087,10 @@
   "en": "Connections a year",
   "es": "Contactos al año"
  },
+ "te_pa_pvg_pat_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "es": "[Concept('concept_te_pa_militancy','Combatividad')]"
+ },
  "te_pa_pvg_pat_mil_tt": {
   "en": "Its leaders hold posts in the state, so the organization is calmer, and so is its movement.",
   "es": "Sus dirigentes ocupan cargos en el Estado, así que la organización está más calmada, y su movimiento también."
@@ -53859,6 +54223,10 @@
   "en": "Connections",
   "es": "Contactos"
  },
+ "te_pa_pvg_recog_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "es": "[Concept('concept_te_pa_militancy','Combatividad')]"
+ },
  "te_pa_pvg_recog_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#! lower",
   "es": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#! inferior"
@@ -53890,6 +54258,14 @@
  "te_pa_pvg_rest_tt": {
   "en": "The Favor an actor settles toward rises with its [concept_te_pa_pv_entr]. The first figure is today's, and the second is the figure with this privilege in force.",
   "es": "El Favor hacia el que tiende un agente sube con su [concept_te_pa_pv_entr|l]. La primera cifra es la de hoy, y la segunda es la cifra con este privilegio en vigor."
+ },
+ "te_pa_pvg_row_liab": {
+  "en": "[Concept('concept_te_pa_pv_liability','Liabilities')]",
+  "es": "[Concept('concept_te_pa_pv_liability','Restricciones')]"
+ },
+ "te_pa_pvg_row_priv": {
+  "en": "[Concept('concept_te_pa_pv_privilege','Privileges')]",
+  "es": "[Concept('concept_te_pa_pv_privilege','Privilegios')]"
  },
  "te_pa_pvg_rsg_audit": {
   "en": "Audit the Regulator",
@@ -54630,6 +55006,10 @@
  "te_pa_rp_box_interest_via": {
   "en": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]",
   "es": "[concept_te_pa_reach_no_interest] en [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]"
+ },
+ "te_pa_rp_box_reach": {
+  "en": "[Concept('concept_te_pa_reach','Reach')]: [Country.GetCustom('te_pa_rp_box_word')]",
+  "es": "[Concept('concept_te_pa_reach','Alcance')]: [Country.GetCustom('te_pa_rp_box_word')]"
  },
  "te_pa_rp_box_sheltered": {
   "en": "[concept_te_pa_reach_sheltered] by [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetPowerBloc.GetLeader.GetName]",
@@ -61294,53 +61674,5 @@
  "youth_mental_health_funding_modifier": {
   "en": "Youth Mental Health Funding",
   "es": "Financiación de la salud mental juvenil"
- },
- "te_pa_brief_fig_n": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]",
-  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_n') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_n_n', 'te_pa_brief_fig_n_k' )]"
- },
- "te_pa_brief_fig_n_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_n')|K]"
- },
- "te_pa_brief_fig_n_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_n')|0]"
- },
- "te_pa_brief_fig_top": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]",
-  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_top') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_top_n', 'te_pa_brief_fig_top_k' )]"
- },
- "te_pa_brief_fig_top_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_top')|K]"
- },
- "te_pa_brief_fig_top_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_top')|0]"
- },
- "te_pa_brief_fig_u": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]",
-  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_u') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_u_n', 'te_pa_brief_fig_u_k' )]"
- },
- "te_pa_brief_fig_u_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_u')|K]"
- },
- "te_pa_brief_fig_u_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_u')|0]"
- },
- "te_pa_brief_fig_x": {
-  "en": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]",
-  "es": "[SelectLocalization( LessThan_CFixedPoint( Abs_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_br_x') ), '(CFixedPoint)1000' ), 'te_pa_brief_fig_x_n', 'te_pa_brief_fig_x_k' )]"
- },
- "te_pa_brief_fig_x_k": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_x')|K]"
- },
- "te_pa_brief_fig_x_n": {
-  "en": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]",
-  "es": "[ScriptContainer.GetVariableValue('te_pa_br_x')|0]"
  }
 }
