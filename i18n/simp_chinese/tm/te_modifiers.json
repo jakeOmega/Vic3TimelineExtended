@@ -1019,6 +1019,10 @@
   "en": "Added, in points, to the government's chance of winning its case against a firm exposed hiring men to break its workers' strikes. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%.",
   "zh": "在政府对被揭露雇人破坏工人罢工的企业提起的案件中，为其胜诉概率增加（以点数计）。无论[concept_judicial_independence]如何，该加成都全额生效，且胜诉概率保持在5%至95%之间。"
  },
+ "country_legislative_override_capacity_add": {
+  "en": "[Concept('concept_legislative_override_capacity','Legislative Override Capacity')]",
+  "zh": "[Concept('concept_legislative_override_capacity','立法推翻能力')]"
+ },
  "country_legislative_override_capacity_add_desc": {
   "en": "How easily this regime can bypass the normal legislative process. At 2 or more, the regime can decisively push laws through despite [Concept('concept_interest_group','Interest Group')] opposition. At 4 or more, the regime can force laws through outright.\\n\\nEach point also trims the [concept_authority] cost. The trim is modest below +5 (about -3% at +2 and -9% at +4) and steep beyond it (about -20% at +5, -50% at +8 and -75% at +16).\\n\\nForcing a law temporarily depletes capacity, which recovers over about five years. Capacity above a threshold therefore acts as a buffer that lets the regime act again sooner and at higher tiers.\\n\\nAuthoritarian governance, suppressive policies, centralized state structures, surveillance technology, state institutions (policing, thought control, propaganda) and certain power bloc principles raise capacity. Democratic suffrage, decentralization, feudal arrangements and protected liberties lower it.",
   "zh": "该政权绕过正常立法程序的难易程度。达到2或以上时，政权可以不顾[Concept('concept_interest_group','利益集团')]的反对，果断推行法律。达到4或以上时，政权可以直接强行通过法律。\\n\\n每一点还会略微降低[concept_authority]成本。+5以下降幅不大（+2时约为-3%，+4时约为-9%），超过之后则十分陡峭（+5时约为-20%，+8时约为-50%，+16时约为-75%）。\\n\\n强行通过法律会暂时耗尽能力，约五年后恢复。因此超出某一门槛的能力相当于缓冲，让政权能更快、并以更高档次再次行动。\\n\\n威权式治理、压制性政策、中央集权的国家结构、监控科技、国家机构（警务、思想控制、宣传）以及某些国家集团原则会提高能力。民主选举权、权力下放、封建安排和受保护的自由会降低能力。"
@@ -1577,27 +1581,27 @@
  },
  "country_sr_module_fabrication_add": {
   "en": "Colony Module Fabrication per Month",
-  "zh": "每月殖民舱段制造"
+  "zh": "每月殖民模块制造"
  },
  "country_sr_module_fabrication_add_desc": {
   "en": "Points a month toward our queued colony modules, under the Simple and Full Colonies settings of the Space Race rule. Each module costs 100.",
-  "zh": "在太空竞赛规则的简易和完整殖民设置下，每月为我们排队中的殖民舱段累积的点数。每个舱段耗费100点。"
+  "zh": "在太空竞赛规则的简易和完整殖民设置下，每月为我们排队中的殖民模块累积的点数。每个模块耗费100点。"
  },
  "country_sr_module_fabrication_mult": {
   "en": "Colony Module Fabrication",
-  "zh": "殖民舱段制造"
+  "zh": "殖民模块制造"
  },
  "country_sr_module_fabrication_mult_desc": {
   "en": "More colony module fabrication points from every source, under the Simple and Full Colonies settings of the Space Race rule: the Space Program's method, the $sr_colony_imbrium_massdriver$ and each $sr_mq_module_yard$. At +100% the points a module costs come in twice as fast.",
-  "zh": "在太空竞赛规则的简易和完整殖民设置下，来自各个来源的殖民舱段制造点数增加：太空计划的方法、$sr_colony_imbrium_massdriver$和每个$sr_mq_module_yard$。在+100%时，一个舱段所需点数的积累速度翻倍。"
+  "zh": "在太空竞赛规则的简易和完整殖民设置下，来自各个来源的殖民模块制造点数增加：太空计划的方法、$sr_colony_imbrium_massdriver$和每个$sr_mq_module_yard$。在+100%时，一个模块所需点数的积累速度翻倍。"
  },
  "country_sr_module_storage_add": {
   "en": "Colony Module Storage",
-  "zh": "殖民舱段存储"
+  "zh": "殖民模块存储"
  },
  "country_sr_module_storage_add_desc": {
   "en": "Fabrication points our colony module stock holds beyond its base and a year of fabrication, under the Simple and Full Colonies settings of the Space Race rule.",
-  "zh": "在太空竞赛规则的简易和完整殖民设置下，我们的殖民舱段库存除基础值和一年制造量之外还能容纳的制造点数。"
+  "zh": "在太空竞赛规则的简易和完整殖民设置下，我们的殖民模块库存除基础值和一年制造量之外还能容纳的制造点数。"
  },
  "country_st_res_aeroplanes_capacity_add": {
   "en": "$aeroplanes$ Reserve Capacity",
@@ -6393,7 +6397,7 @@
  },
  "state_sr_space_personnel_add_desc": {
   "en": "People this state's $building_space_forces_base$ trains to crew its owner's fleets, fight as its marines and staff its colonies' personnel modules: a point of fleet strength needs #v 100#!, a marine battalion or a module level #v 1,000#!. They count while the state is occupied too, since they are already in orbit.",
-  "zh": "该地区的$building_space_forces_base$所培训的人员，用于为所有者的舰队配备船员、充当海军陆战队作战，以及为其殖民地的人员舱段配备人手：每点舰队实力需要#v 100#!，每个陆战营或每个舱段等级需要#v 1,000#!。即使地区被占领，他们也照常计入，因为他们已经在轨道上了。"
+  "zh": "该地区的$building_space_forces_base$所培训的人员，用于为所有者的舰队配备船员、充当海军陆战队作战，以及为其殖民地的人员模块配备人手：每点舰队实力需要#v 100#!，每个陆战营或每个模块等级需要#v 1,000#!。即使地区被占领，他们也照常计入，因为他们已经在轨道上了。"
  },
  "state_urban_fertility_relief_add": {
   "en": "Family Housing in Cities[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",

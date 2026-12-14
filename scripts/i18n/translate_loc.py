@@ -113,11 +113,18 @@ def load_english(english_dir: str = ENGLISH_DIR) -> list[Entry]:
     return entries
 
 
+# A concept link with its own display text: `[Concept('concept_x', 'Text')]`.
+_CONCEPT_TEXT = re.compile(r"\[Concept\(\s*'[^']*'\s*,\s*'([^']*)'\s*\)(?:\|[A-Za-z0-9+=\-%]*)?\]")
+
+
 def plain_text(value: str) -> str:
     """The translatable words of a value, markup removed. A tag header goes
     whether a space, a `;` or the end of the value follows it, and with every
     plain name it combines (`#bold;yellow x` keeps only `x`; a value that is
-    only a tag, `"#blue_value"`, has no words)."""
+    only a tag, `"#blue_value"`, has no words). A concept link's own display
+    text is words: 104 labels made of one (`[Concept('concept_x','Funding')]`)
+    shipped as English in every language until 2026-12-14."""
+    value = _CONCEPT_TEXT.sub(lambda m: f" {m.group(1)} ", value)
     return re.sub(r"\$[^$]*\$|\[[^\]]*\]|#[a-zA-Z_]+(?:;[a-zA-Z_]+)*(?:[ ;]|$)|#!|@\w+!|\\n", " ", value)
 
 
@@ -125,9 +132,20 @@ def word_count(value: str) -> int:
     return len(plain_text(value).split())
 
 
+# English grammar a value can carry with no word of its own: a possessive or
+# plural ending on a splice ("[name]'s [form]", "[concept_x|E]s"), a lone
+# article ("A $law_x$."), a decade ("1930s"). Skipped as markup, each shipped
+# as English in every language until 2026-12-14.
+_GRAMMAR_TOKEN = re.compile(r"['’]?s|an?|['’]?\d+s", re.IGNORECASE)
+
+
 def needs_translation(value: str) -> bool:
-    """False for values with nothing to translate (empty, or only markup)."""
-    return bool(re.search(r"[A-Za-z]{2}", plain_text(value)))
+    """False for values with nothing to translate (empty, only markup, or
+    markup with figures and unit symbols such as °C, h or x)."""
+    text = plain_text(value)
+    if re.search(r"[A-Za-z]{2}", text):
+        return True
+    return any(_GRAMMAR_TOKEN.fullmatch(token.strip(".,:;!?()")) for token in text.split())
 
 
 # --------------------------------------------------------------------------
@@ -584,7 +602,9 @@ def _mentions(term: str, text: str) -> bool:
     matches in any case ("diplomatic play" is the "Diplomatic Play"); a lone
     word only as written, since its lowercase form is often another word."""
     flags = re.IGNORECASE if " " in term else 0
-    return bool(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, flags))
+    # Not after a hyphen: "Exchange-Rate Target" is not the "Rate Target",
+    # nor "state-directed credit" the "Directed Credit".
+    return bool(re.search(r"(?<![\w-])" + re.escape(term) + r"(?!\w)", text, flags))
 
 
 def chunk_glossary(chunk: list[Entry], tm: dict[str, dict], vanilla: VanillaTerms | None,
@@ -1188,12 +1208,27 @@ MIN_STEM = {"ru": 3}
 UNINFLECTED = {"zh"}
 
 
-def term_mismatches(tm: dict[str, dict], terms: dict[str, str], field: str) -> list[tuple[str, str, str]]:
+def load_accepted(language: str) -> dict[str, dict[str, str]]:
+    """`i18n/<language>/terms_accepted.json`: key -> {English term: why}, the
+    lines check-terms flags whose rendering a review kept on purpose (the
+    term used as ordinary prose, a treaty's official name). Without it, each
+    pass reviews them again and `prepare-fixes` would force the term on them."""
+    path = os.path.join(language_dirs(language)[0], "terms_accepted.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def term_mismatches(tm: dict[str, dict], terms: dict[str, str], field: str,
+                    accepted: dict[str, dict[str, str]] | None = None) -> list[tuple[str, str, str]]:
     """(key, English term, expected rendering) for each translated line whose
     English uses a listed term but whose translation lacks that rendering.
     Inflection is allowed: each word of the rendering need only appear by its
     stem (all but its last three letters, at least four; three in Russian).
-    Chinese renderings must appear whole."""
+    Chinese renderings must appear whole. A (key, term) in `accepted` is left
+    out."""
+    accepted = accepted or {}
     def fold(text: str) -> str:
         return text.casefold().replace("ё", "е")  # Russian writes е for ё at will
 
@@ -1205,7 +1240,7 @@ def term_mismatches(tm: dict[str, dict], terms: dict[str, str], field: str) -> l
         else:
             stems = [fold(w[: max(shortest, len(w) - 3)]) for w in re.findall(r"\w+", rendering) if len(w) >= 4]
         for key, record in tm.items():
-            if "base" in record or not _mentions(en_term, record["en"]):
+            if "base" in record or en_term in accepted.get(key, {}) or not _mentions(en_term, record["en"]):
                 continue
             text = fold(record[field])
             if not all(stem in text for stem in stems):
@@ -1214,7 +1249,8 @@ def term_mismatches(tm: dict[str, dict], terms: dict[str, str], field: str) -> l
 
 
 def cmd_check_terms(args) -> int:
-    mismatches = term_mismatches(load_tm(args.language), load_terms(args.language), args.field)
+    mismatches = term_mismatches(load_tm(args.language), load_terms(args.language), args.field,
+                                 load_accepted(args.language))
     for key, en_term, rendering in mismatches:
         print(f"{key}: {en_term!r} should read {rendering!r}")
     print(f"{len(mismatches)} line(s) render a listed term differently.")
@@ -1237,7 +1273,7 @@ def cmd_prepare_fixes(args) -> int:
     language, lang_field = args.language, args.field
     tm = load_tm(language)
     notes: dict[str, list[str]] = defaultdict(list)
-    for key, en_term, rendering in term_mismatches(tm, load_terms(language), lang_field):
+    for key, en_term, rendering in term_mismatches(tm, load_terms(language), lang_field, load_accepted(language)):
         notes[key].append(f"'{en_term}' must read '{rendering}' (inflected as needed)")
     for spec in args.key_note or []:
         key, _, note = spec.partition("=")

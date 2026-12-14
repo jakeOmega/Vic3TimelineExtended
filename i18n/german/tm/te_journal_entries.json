@@ -71,6 +71,10 @@
   "en": "Place at the last recount. The arrow marks the country's own row.",
   "de": "Platz bei der letzten Neuzählung. Der Pfeil markiert die Zeile des eigenen Landes."
  },
+ "je_ch_board_head_share": {
+  "en": "[Concept('concept_cultural_pull_share','Share')]",
+  "de": "[Concept('concept_cultural_pull_share','Anteil')]"
+ },
  "je_ch_how_benchmark": {
   "en": "A country with this journal entry whose share trails the leading cultural power's by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against the leader's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The leader never carries it. While we do, the overview shows it.",
   "de": "Ein Land mit diesem Journaleintrag, dessen Anteil um mehr als ein paar Punkte hinter dem der führenden Kulturmacht zurückbleibt, trägt den [Concept('concept_foreign_cultural_benchmark', 'Ausländischen Kultur-Vergleichswert')]: Seine Bevölkerung misst die eigene Regierung an der des Spitzenreiters, und die [concept_legitimacy] sinkt. Je größer der Abstand, desto größer der Verlust. Der Spitzenreiter trägt ihn nie. Solange wir ihn tragen, zeigt die Übersicht ihn an."
@@ -360,8 +364,8 @@
   "de": "#title [concept_ch_monuments]#!\\n#lore Der Balken ist bei [Country.MakeScope.ScriptValue('ch_bar_monuments_max')|0] voll, bei zwanzig Monumenten.#!"
  },
  "je_ch_widget_bd_mult_label": {
-  "en": "Pull multiplier",
-  "de": "Anziehungsmultiplikator"
+  "en": "[Concept('concept_ch_modifier_bonus','Pull Multiplier')]",
+  "de": "[Concept('concept_ch_modifier_bonus','Anziehungsmultiplikator')]"
  },
  "je_ch_widget_bd_mult_tt": {
   "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].",
@@ -1151,6 +1155,10 @@
   "en": "#header $je_colonial_empire_row_assimilation$#!\\n#G Running#! at level #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! of 3",
   "de": "#header $je_colonial_empire_row_assimilation$#!\\n#G Läuft#! auf Stufe #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! von 3"
  },
+ "je_colonial_empire_ov_band_label": {
+  "en": "[Concept('concept_colonial_band','Band')]",
+  "de": "[Concept('concept_colonial_band','Band')]"
+ },
  "je_colonial_empire_ov_band_tt": {
   "en": "[Concept('concept_colonial_band','Band')]: [Country.GetCustom('colonial_empire_tier_name')]\\n[Country.GetCustom('colonial_empire_status_custom')]\\n$TOOLTIP_DELIMITER$\\n#title While in this band:#!\\n[Country.GetCustom('colonial_empire_phase_modifier')]",
   "de": "[Concept('concept_colonial_band', 'Band')]: [Country.GetCustom('colonial_empire_tier_name')]\\n[Country.GetCustom('colonial_empire_status_custom')]\\n$TOOLTIP_DELIMITER$\\n#title Solange wir in diesem Band sind:#!\\n[Country.GetCustom('colonial_empire_phase_modifier')]"
@@ -1182,6 +1190,10 @@
  "je_colonial_empire_ov_gp_calm": {
   "en": "No escalation",
   "de": "Keine Eskalation"
+ },
+ "je_colonial_empire_ov_gp_label": {
+  "en": "[Concept('concept_great_power','Great Powers')]",
+  "de": "[Concept('concept_great_power','Großmächte')]"
  },
  "je_colonial_empire_ov_gp_net": {
   "en": "[Country.MakeScope.ScriptValue('colonial_empire_disp_d_gp')|=+2]/mo",
@@ -1310,6 +1322,10 @@
  "je_colonial_empire_ov_programmes_tt_theirs": {
   "en": "#header $je_colonial_empire_programmes_header$#!\\n$je_colonial_empire_row_invest_short$: level #v [Country.MakeScope.ScriptValue('colonial_invest_level_value')|0]#! of 3\\n$je_colonial_empire_row_garrison_short$: level #v [Country.MakeScope.ScriptValue('colonial_garrison_level_value')|0]#! of 3\\n$je_colonial_empire_row_assimilation_short$: level #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! of 3\\nTogether they add #v [Country.MakeScope.ScriptValue('colonial_stability_drift_policies')|=+2]#! [concept_colonial_stability] a month. Colonial Programs, below, lists each one.",
   "de": "#header $je_colonial_empire_programmes_header$#!\\n$je_colonial_empire_row_invest_short$: Stufe #v [Country.MakeScope.ScriptValue('colonial_invest_level_value')|0]#! von 3\\n$je_colonial_empire_row_garrison_short$: Stufe #v [Country.MakeScope.ScriptValue('colonial_garrison_level_value')|0]#! von 3\\n$je_colonial_empire_row_assimilation_short$: Stufe #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! von 3\\nZusammen bringen sie #v [Country.MakeScope.ScriptValue('colonial_stability_drift_policies')|=+2]#! [concept_colonial_stability] im Monat. „Kolonialprogramme“ weiter unten listet jedes einzeln auf."
+ },
+ "je_colonial_empire_ov_stability_label": {
+  "en": "[Concept('concept_colonial_stability','Stability')]",
+  "de": "[Concept('concept_colonial_stability','Stabilität')]"
  },
  "je_colonial_empire_ov_stability_value": {
   "en": "#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%0]#! ([Country.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]/mo)",
@@ -2223,6 +2239,10 @@
   "en": "The $concept_journal_entry$ timed out with the debate #b unsettled#!",
   "de": "Der $concept_journal_entry$ lief mit #b unentschiedener#! Debatte ab"
  },
+ "je_iw_capacity_header": {
+  "en": "[Concept('concept_intelligence_capacity','Capacity')]",
+  "de": "[Concept('concept_intelligence_capacity','Kapazität')]"
+ },
  "je_iw_capacity_total": {
   "en": "Total: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! - #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_relative_display')|0]%#! of the global best (#v [JournalEntry.GetCountry.MakeScope.ScriptValue('global_max_ic_display')|0]#!)",
   "de": "Gesamt: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_display')|0]#! - #v [JournalEntry.GetCountry.MakeScope.ScriptValue('intelligence_capacity_relative_display')|0]%#! des weltweiten Bestwerts (#v [JournalEntry.GetCountry.MakeScope.ScriptValue('global_max_ic_display')|0]#!)"
@@ -2315,6 +2335,10 @@
   "en": "#bold Detection Risk#!",
   "de": "#bold Aufdeckungsrisiko#!"
  },
+ "je_iw_fund_tbl_head_capacity": {
+  "en": "[Concept('concept_intelligence_capacity','Capacity')]",
+  "de": "[Concept('concept_intelligence_capacity','Kapazität')]"
+ },
  "je_iw_fund_tbl_head_cost": {
   "en": "Cost/week",
   "de": "Kosten/Woche"
@@ -2322,6 +2346,10 @@
  "je_iw_fund_tbl_head_level": {
   "en": "Level",
   "de": "Stufe"
+ },
+ "je_iw_fund_tbl_head_stealth": {
+  "en": "[Concept('concept_funding_stealth','Stealth')]",
+  "de": "[Concept('concept_funding_stealth','Tarnung')]"
  },
  "je_iw_fund_tbl_row_0_tt": {
   "en": "Nothing runs, and no operation can be launched.",
@@ -3167,6 +3195,10 @@
   "en": "The [concept_nuclear_taboo] measures how unthinkable nuclear weapons have become, as one score for the whole world, from 0 to 100. Each month the score moves a little toward a target set by the state of the world. Hover the score for the target's parts. The score falls when the bomb is used or brandished and rises with restraint. The higher it stands, the more a first use, a battlefield use or a public ultimatum costs. From 40 up, holding warheads is itself a burden.",
   "de": "Das [concept_nuclear_taboo] misst, wie undenkbar Nuklearwaffen geworden sind, als ein einziger Wert für die ganze Welt, von 0 bis 100. Jeden Monat bewegt sich der Wert ein Stück auf ein Ziel zu, das der Zustand der Welt vorgibt. Fahren Sie mit der Maus über den Wert, um die Bestandteile des Ziels zu sehen. Der Wert sinkt, wenn die Bombe eingesetzt oder zur Schau gestellt wird, und steigt mit Zurückhaltung. Je höher er steht, desto mehr kostet ein Ersteinsatz, ein Einsatz auf dem Schlachtfeld oder ein öffentliches Ultimatum. Ab 40 ist schon das Halten von Sprengköpfen eine Last."
  },
+ "je_nuclear_ov_authority_caption": {
+  "en": "[Concept('concept_launch_authority','Launch Authority')]",
+  "de": "[Concept('concept_launch_authority','Einsatzbefugnis')]"
+ },
  "je_nuclear_ov_authority_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_authority_months_left')|0]#! mo",
   "de": "Änderung in #v [Country.MakeScope.ScriptValue('nd_display_authority_months_left')|0]#! Mon."
@@ -3178,6 +3210,10 @@
  "je_nuclear_ov_change_now": {
   "en": "Can change now",
   "de": "Jetzt änderbar"
+ },
+ "je_nuclear_ov_credibility_caption": {
+  "en": "[Concept('concept_nuclear_credibility','Credibility')]",
+  "de": "[Concept('concept_nuclear_credibility','Glaubwürdigkeit')]"
  },
  "je_nuclear_ov_credibility_label": {
   "en": "#v [Country.MakeScope.ScriptValue('nd_display_credibility')|0]#! of 100",
@@ -3210,6 +3246,10 @@
  "je_nuclear_ov_delivery_tt_theirs": {
   "en": "#tooltip_header Delivery: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nHow their warheads would reach a target. The world sees missile tests and boats at sea, so this is public.\\n\\nBombers: the states next to them, to one of their subjects or to a host of their weapons, and every state in a strategic region where one of them holds one.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]",
   "de": "#tooltip_header Trägersystem: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nWie ihre Sprengköpfe ein Ziel erreichen würden. Die Welt sieht Raketentests und Boote auf See, daher ist das öffentlich.\\n\\nBomber: die Staaten neben ihnen, die Staaten neben einem Klientelland oder Gastland ihrer Waffen und jeder Staat in einer strategischen Region, in der eines davon einen hält.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]"
+ },
+ "je_nuclear_ov_doctrine_caption": {
+  "en": "[Concept('concept_nuclear_doctrine','Doctrine')]",
+  "de": "[Concept('concept_nuclear_doctrine','Doktrin')]"
  },
  "je_nuclear_ov_doctrine_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_doctrine_months_left')|0]#! mo",
@@ -3275,6 +3315,10 @@
   "en": "ICBM Project",
   "de": "ICBM-Projekt"
  },
+ "je_nuclear_ov_prog_caption": {
+  "en": "[Concept('concept_nuclear_program','Program')]",
+  "de": "[Concept('concept_nuclear_program','Programm')]"
+ },
  "je_nuclear_ov_prog_tt": {
   "en": "#tooltip_header Program#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nuclear_program_status_line')]",
   "de": "#tooltip_header Programm#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nuclear_program_status_line')]"
@@ -3299,6 +3343,10 @@
   "en": "The world believes the country holds no warheads: it has made no nuclear test, or has given its arsenal up.",
   "de": "Die Welt glaubt, dass das Land keine Sprengköpfe besitzt: Es hat keinen Nukleartest durchgeführt oder sein Arsenal aufgegeben."
  },
+ "je_nuclear_ov_readiness_caption": {
+  "en": "[Concept('concept_nuclear_readiness','Readiness')]",
+  "de": "[Concept('concept_nuclear_readiness','Bereitschaft')]"
+ },
  "je_nuclear_ov_readiness_upkeep": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('nd_display_upkeep_weekly')|D]#! a week",
   "de": "@money!#v [Country.MakeScope.ScriptValue('nd_display_upkeep_weekly')|D]#! pro Woche"
@@ -3307,9 +3355,17 @@
   "en": "The pale stretch is the change still to come. It is neither green nor red: a stronger taboo is two-sided.",
   "de": "Der blasse Abschnitt ist die noch ausstehende Veränderung. Er ist weder grün noch rot: Ein stärkeres Tabu wirkt in beide Richtungen."
  },
+ "je_nuclear_ov_taboo_label": {
+  "en": "[Concept('concept_nuclear_taboo','Taboo')]",
+  "de": "[Concept('concept_nuclear_taboo','Tabu')]"
+ },
  "je_nuclear_ov_taboo_value": {
   "en": "#v [Country.MakeScope.ScriptValue('nd_disp_taboo')|0]#! → [Country.MakeScope.ScriptValue('nd_disp_taboo_target')|0] ([Country.MakeScope.ScriptValue('nd_disp_taboo_step')|+2]/mo)",
   "de": "#v [Country.MakeScope.ScriptValue('nd_disp_taboo')|0]#! → [Country.MakeScope.ScriptValue('nd_disp_taboo_target')|0] ([Country.MakeScope.ScriptValue('nd_disp_taboo_step')|+2]/Monat)"
+ },
+ "je_nuclear_ov_warheads_caption": {
+  "en": "[Concept('concept_nuclear_stockpile','Warheads')]",
+  "de": "[Concept('concept_nuclear_stockpile','Sprengköpfe')]"
  },
  "je_nuclear_ov_warheads_figure": {
   "en": "#lore World est. [Country.MakeScope.ScriptValue('nd_display_public_estimate')|0]#!",
@@ -4963,6 +5019,10 @@
   "en": "#header Dispatch#!\\nHow the Space Program sends our colony ships under Full Colonies. A change applies from the next month. Colony fleets already up keep their orders.",
   "de": "#header Entsendung#!\\nWie das Raumfahrtprogramm unsere Kolonieschiffe bei „Volle Kolonien“ losschickt. Eine Änderung gilt ab dem nächsten Monat. Bereits gestartete Kolonieflotten behalten ihre Befehle."
  },
+ "je_space_race_widget_cf_drive_label": {
+  "en": "[Concept('concept_sr_drive','Drive')]",
+  "de": "[Concept('concept_sr_drive','Antrieb')]"
+ },
  "je_space_race_widget_cf_fleet_at_earth": {
   "en": "used first by our next launch",
   "de": "wird vom nächsten Start zuerst genutzt"
@@ -6464,8 +6524,8 @@
   "de": "Ziel der Flotte"
  },
  "je_space_race_widget_funding_label": {
-  "en": "#bold Programme funding#! (each level draws on innovation)",
-  "de": "#bold Programmfinanzierung#! (jede Stufe zehrt von der Innovation)"
+  "en": "[Concept('concept_sr_funding','Funding')]",
+  "de": "[Concept('concept_sr_funding','Finanzierung')]"
  },
  "je_space_race_widget_fw_1_disband_ledger": {
   "en": "#header Disband Fleet I#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_dead')|0]#!",
@@ -10456,8 +10516,8 @@
   "de": "#lore Jede erfasste Stimme, gemeinsam mit jeder zugesagten Stimme. Eine Zusage ist ein Versprechen, keine Stimme — sie fließt nie in die Auszählung oben ein.#!"
  },
  "je_un_chamber_binding_not_vetoed": {
-  "en": "  [concept_un_resolution_binding] — any [concept_un_permanent_member] may still [concept_un_veto] it.",
-  "de": "  [concept_un_resolution_binding] — jedes [concept_un_permanent_member] kann noch ein [concept_un_veto] einlegen."
+  "en": "[concept_un_resolution_binding] — [Concept('concept_un_veto','Vetoable')]",
+  "de": "[concept_un_resolution_binding] — [Concept('concept_un_veto','Veto möglich')]"
  },
  "je_un_chamber_ceasefire_bound": {
   "en": "#bold Binding Ceasefire:#! #R the Assembly has ordered us to cease fire#! for #v [THIS.ScriptValue('un_disp_cf_months_left')|0]#! more months. Each month we fight on against a member costs us #R [THIS.ScriptValue('un_disp_cf_drain')|1]#! war support in that war.",
@@ -14116,8 +14176,8 @@
   "de": "#bold Unsere Stimme:#! [SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)0' ), 'je_un_our_vote_0', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)1' ), 'je_un_our_vote_1', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)2' ), 'je_un_our_vote_2', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)3' ), 'je_un_our_vote_3', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)4' ), 'je_un_our_vote_4', 'je_un_our_vote_5' ) ) ) ) )]"
  },
  "je_un_ov_agencies_label": {
-  "en": "Agencies",
-  "de": "Organisationen"
+  "en": "[Concept('concept_un_specialized_agencies','Agencies')]",
+  "de": "[Concept('concept_un_specialized_agencies','Sonderorganisationen')]"
  },
  "je_un_ov_agency_ats_tt": {
   "en": "#b ATS#!: Antarctic Treaty Secretariat, for the Antarctic Treaty[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_ats'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_antarctic #bold Its terms#!#!",
@@ -14251,6 +14311,10 @@
   "en": "Owe @money!#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_owed')|D]#!",
   "de": "Schuld @money!#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_owed')|D]#!"
  },
+ "je_un_ov_enforcement": {
+  "en": "[Concept('concept_un_enforcement','Enforcement')] #v ×[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_enforcement')|1]#!",
+  "de": "[Concept('concept_un_enforcement','Durchsetzung')] #v ×[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_enforcement')|1]#!"
+ },
  "je_un_ov_member_0": {
   "en": "#v No UN#!",
   "de": "#v Keine UN#!"
@@ -14278,6 +14342,10 @@
  "je_un_ov_member_6": {
   "en": "#R Suspended#!",
   "de": "#R Ausgesetzt#!"
+ },
+ "je_un_ov_member_caption": {
+  "en": "[Concept('concept_un_general_assembly','Membership')]",
+  "de": "[Concept('concept_un_general_assembly','Mitgliedschaft')]"
  },
  "je_un_ov_member_conference": {
   "en": "Opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_conference_months_left')|0]#! mo",
@@ -14383,6 +14451,10 @@
   "en": "#R A mandate#!",
   "de": "#R Ein Mandat#!"
  },
+ "je_un_ov_record_caption": {
+  "en": "[Concept('concept_un_case','Case Against Us')]",
+  "de": "[Concept('concept_un_case','Fall gegen uns')]"
+ },
  "je_un_ov_record_fig": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_case_strength')|1]#! of 100",
   "de": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_case_strength')|1]#! von 100"
@@ -14418,6 +14490,10 @@
  "je_un_ov_standing_6": {
   "en": "#blue_value Exemplary#!",
   "de": "#blue_value Vorbildlich#!"
+ },
+ "je_un_ov_standing_caption": {
+  "en": "[Concept('concept_un_standing','Standing')]",
+  "de": "[Concept('concept_un_standing','Ansehen')]"
  },
  "je_un_ov_standing_fig": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_standing')|0]#! of 100",

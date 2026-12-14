@@ -63,3 +63,13 @@ Run with no game install, before the release. The pass translated about 4,000 ke
 |---|---|---|
 | **Regional bloc names.** A country with several regional blocs (the United States after 1900, Germany after unification): the Private Actors tab's bloc pages, and the Regional Blocs map mode's hover on a member state. A bloc is named for a trait or a compass point, for a faith or a people, or for its seat. | The body first: «Liga de estados agrícolas», «Bloque de provincias del norte», «Liga de Baviera». A faith or people name follows the body as vanilla spells it. No «The», no doubled or missing space. | The order is `te_pa_ca_name_2` and the `te_jmap_tt_rb_nm*` lines; the pieces are `te_rb_nm_d_*`, `te_rb_nm_u_*` and `te_rb_nm_b_*` in `i18n/spanish/tm/te_miscellaneous.json`, each with its leading space. A faith or people word whose gender doesn't match the body («Liga católico»): vanilla's word can't agree, so switch `te_rb_nm_d_faith_line` and `te_rb_nm_d_people_line` to the colon form the Russian uses («Liga: Católico»). |
 | **State-power laws by name.** The Regional Commissioner directive's effects and the Bureaucracy Given Back line in a bloc's tooltip. | The three laws read exactly as in the laws panel (Sistema federal, Administración descentralizada, Vasallaje tradicional). | Report the key; the line prints them with `$law_*$` references. |
+
+## Labels that shipped English (2026-12-14)
+
+Run with no game install. The pass translated the 104 dashboard and panel labels made of one concept link with its own display text (`[Concept('concept_x','Funding')]`), which the translation script had skipped, and the possessive monument names, the anchored exchange rate and the decade labels, which it had also skipped.
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **Labels fit.** The Banking dashboard's Monetary page (Tipo de cambio, Brecha del tipo mundial), the Nuclear and UN overview captions, the tax overview's Proyecto aprobado, the Private Actors chips and rows (Fuerza, Más fuerte, Se autofinancia). | Each label fits its box, in Spanish. | Shorten the label's `"es"` in `i18n/spanish/tm/<file>.json`, keeping its `"en"`. |
+| **Monument named for a ruler.** Name a Grand Monument after the ruler in its naming event. | «Gran mezquita de Mehmed»: the form, then «de» and the first name. | Report the key (`gm_name_ruler_row`, `gm_name_ruler_evt`, `gm_tr_name_ruler`, `monument_events.25.ruler`). |
+| **Anchored exchange rate.** A country whose currency is anchored to another's: the Banking dashboard's exchange-rate row. | The index, then «— de» and the anchor's name. | Report the key (`banking_dash_mon_fx_state_anchored`). |

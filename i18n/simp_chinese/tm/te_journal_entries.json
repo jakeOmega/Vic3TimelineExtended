@@ -71,6 +71,10 @@
   "en": "Place at the last recount. The arrow marks the country's own row.",
   "zh": "上一次重新统计时的名次。箭头标出该国自己所在的一行。"
  },
+ "je_ch_board_head_share": {
+  "en": "[Concept('concept_cultural_pull_share','Share')]",
+  "zh": "[Concept('concept_cultural_pull_share','份额')]"
+ },
  "je_ch_how_benchmark": {
   "en": "A country with this journal entry whose share trails the leading cultural power's by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against the leader's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The leader never carries it. While we do, the overview shows it.",
   "zh": "拥有此日志条目的国家，若份额落后于领先文化强国数个百分点以上，就会背负[concept_foreign_cultural_benchmark]：其人民会拿本国政府与领先者的政府相比，[concept_legitimacy]随之下降。差距越大，损失越大。领先者自身不会背负。当我们背负它时，概览会显示出来。"
@@ -358,6 +362,10 @@
  "je_ch_widget_bd_monuments_tt": {
   "en": "#title [concept_ch_monuments]#!\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_monuments_max')|0], twenty monuments.#!",
   "zh": "#title [concept_ch_monuments]#!\\n#lore 进度条在[Country.MakeScope.ScriptValue('ch_bar_monuments_max')|0]时满格，即二十座奇观。#!"
+ },
+ "je_ch_widget_bd_mult_label": {
+  "en": "[Concept('concept_ch_modifier_bonus','Pull Multiplier')]",
+  "zh": "[Concept('concept_ch_modifier_bonus','吸引力倍率')]"
  },
  "je_ch_widget_bd_mult_tt": {
   "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].",
@@ -1119,6 +1127,10 @@
   "en": "#header $je_colonial_empire_row_assimilation$#!\\n#G Running#! at level #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! of 3",
   "zh": "#header $je_colonial_empire_row_assimilation$#!\\n#G 运行中#!，等级#v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#!／3"
  },
+ "je_colonial_empire_ov_band_label": {
+  "en": "[Concept('concept_colonial_band','Band')]",
+  "zh": "[Concept('concept_colonial_band','区间')]"
+ },
  "je_colonial_empire_ov_band_tt": {
   "en": "[Concept('concept_colonial_band','Band')]: [Country.GetCustom('colonial_empire_tier_name')]\\n[Country.GetCustom('colonial_empire_status_custom')]\\n$TOOLTIP_DELIMITER$\\n#title While in this band:#!\\n[Country.GetCustom('colonial_empire_phase_modifier')]",
   "zh": "[Concept('concept_colonial_band','区间')]：[Country.GetCustom('colonial_empire_tier_name')]\\n[Country.GetCustom('colonial_empire_status_custom')]\\n$TOOLTIP_DELIMITER$\\n#title 处于此区间时：#!\\n[Country.GetCustom('colonial_empire_phase_modifier')]"
@@ -1146,6 +1158,10 @@
  "je_colonial_empire_ov_gp_calm": {
   "en": "No escalation",
   "zh": "无升级"
+ },
+ "je_colonial_empire_ov_gp_label": {
+  "en": "[Concept('concept_great_power','Great Powers')]",
+  "zh": "[Concept('concept_great_power','列强')]"
  },
  "je_colonial_empire_ov_gp_net": {
   "en": "[Country.MakeScope.ScriptValue('colonial_empire_disp_d_gp')|=+2]/mo",
@@ -1266,6 +1282,10 @@
  "je_colonial_empire_ov_programmes_tt_theirs": {
   "en": "#header $je_colonial_empire_programmes_header$#!\\n$je_colonial_empire_row_invest_short$: level #v [Country.MakeScope.ScriptValue('colonial_invest_level_value')|0]#! of 3\\n$je_colonial_empire_row_garrison_short$: level #v [Country.MakeScope.ScriptValue('colonial_garrison_level_value')|0]#! of 3\\n$je_colonial_empire_row_assimilation_short$: level #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! of 3\\nTogether they add #v [Country.MakeScope.ScriptValue('colonial_stability_drift_policies')|=+2]#! [concept_colonial_stability] a month. Colonial Programs, below, lists each one.",
   "zh": "#header $je_colonial_empire_programmes_header$#!\\n$je_colonial_empire_row_invest_short$：等级#v [Country.MakeScope.ScriptValue('colonial_invest_level_value')|0]#!／3\\n$je_colonial_empire_row_garrison_short$：等级#v [Country.MakeScope.ScriptValue('colonial_garrison_level_value')|0]#!／3\\n$je_colonial_empire_row_assimilation_short$：等级#v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#!／3\\n它们合计每月增加#v [Country.MakeScope.ScriptValue('colonial_stability_drift_policies')|=+2]#![concept_colonial_stability]。下方的殖民项目列出了每一项。"
+ },
+ "je_colonial_empire_ov_stability_label": {
+  "en": "[Concept('concept_colonial_stability','Stability')]",
+  "zh": "[Concept('concept_colonial_stability','稳定度')]"
  },
  "je_colonial_empire_ov_stability_value": {
   "en": "#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%0]#! ([Country.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]/mo)",
@@ -2135,6 +2155,10 @@
   "en": "The $concept_journal_entry$ timed out with the debate #b unsettled#!",
   "zh": "$concept_journal_entry$因超时而告终，争论#b悬而未决#!"
  },
+ "je_iw_capacity_header": {
+  "en": "[Concept('concept_intelligence_capacity','Capacity')]",
+  "zh": "[Concept('concept_intelligence_capacity','能力')]"
+ },
  "je_iw_catch_policy_label": {
   "en": "Caught foreign operations",
   "zh": "已查获的外国行动"
@@ -2219,6 +2243,10 @@
   "en": "#G -[JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_funding_detection_reduction_display')|0]#! points",
   "zh": "#G -[JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_funding_detection_reduction_display')|0]#!点"
  },
+ "je_iw_fund_tbl_head_capacity": {
+  "en": "[Concept('concept_intelligence_capacity','Capacity')]",
+  "zh": "[Concept('concept_intelligence_capacity','能力')]"
+ },
  "je_iw_fund_tbl_head_cost": {
   "en": "Cost/week",
   "zh": "费用/周"
@@ -2226,6 +2254,10 @@
  "je_iw_fund_tbl_head_level": {
   "en": "Level",
   "zh": "等级"
+ },
+ "je_iw_fund_tbl_head_stealth": {
+  "en": "[Concept('concept_funding_stealth','Stealth')]",
+  "zh": "[Concept('concept_funding_stealth','隐蔽')]"
  },
  "je_iw_fund_tbl_row_0_tt": {
   "en": "Nothing runs, and no operation can be launched.",
@@ -3055,6 +3087,10 @@
   "en": "The [concept_nuclear_taboo] measures how unthinkable nuclear weapons have become, as one score for the whole world, from 0 to 100. Each month the score moves a little toward a target set by the state of the world. Hover the score for the target's parts. The score falls when the bomb is used or brandished and rises with restraint. The higher it stands, the more a first use, a battlefield use or a public ultimatum costs. From 40 up, holding warheads is itself a burden.",
   "zh": "[concept_nuclear_taboo]衡量核武器变得多么不可想象，是整个世界共用的一个分数，范围从0到100。分数每月朝世界局势设定的目标略微移动。悬停分数可查看目标的各个组成部分。使用或炫耀核弹会使分数下降，克制则使其上升。分数越高，首次使用、战场使用或公开最后通牒的代价就越大。从40起，持有弹头本身就是一种负担。"
  },
+ "je_nuclear_ov_authority_caption": {
+  "en": "[Concept('concept_launch_authority','Launch Authority')]",
+  "zh": "[Concept('concept_launch_authority','发射权限')]"
+ },
  "je_nuclear_ov_authority_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_authority_months_left')|0]#! mo",
   "zh": "#v [Country.MakeScope.ScriptValue('nd_display_authority_months_left')|0]#!个月后可变更"
@@ -3066,6 +3102,10 @@
  "je_nuclear_ov_change_now": {
   "en": "Can change now",
   "zh": "现可变更"
+ },
+ "je_nuclear_ov_credibility_caption": {
+  "en": "[Concept('concept_nuclear_credibility','Credibility')]",
+  "zh": "[Concept('concept_nuclear_credibility','可信度')]"
  },
  "je_nuclear_ov_credibility_label": {
   "en": "#v [Country.MakeScope.ScriptValue('nd_display_credibility')|0]#! of 100",
@@ -3098,6 +3138,10 @@
  "je_nuclear_ov_delivery_tt_theirs": {
   "en": "#tooltip_header Delivery: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nHow their warheads would reach a target. The world sees missile tests and boats at sea, so this is public.\\n\\nBombers: the states next to them, to one of their subjects or to a host of their weapons, and every state in a strategic region where one of them holds one.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]",
   "zh": "#tooltip_header 投送方式：[Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\n其弹头将如何抵达目标。世界看得到导弹试射和海上的潜艇，因此这是公开的。\\n\\n轰炸机：与其接壤的地区、其某个附属国或其武器驻扎国所在的地区，以及其中任何一方持有地区所在战略区域内的每个地区。[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]"
+ },
+ "je_nuclear_ov_doctrine_caption": {
+  "en": "[Concept('concept_nuclear_doctrine','Doctrine')]",
+  "zh": "[Concept('concept_nuclear_doctrine','战略')]"
  },
  "je_nuclear_ov_doctrine_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_doctrine_months_left')|0]#! mo",
@@ -3163,6 +3207,10 @@
   "en": "ICBM Project",
   "zh": "洲际导弹项目"
  },
+ "je_nuclear_ov_prog_caption": {
+  "en": "[Concept('concept_nuclear_program','Program')]",
+  "zh": "[Concept('concept_nuclear_program','计划')]"
+ },
  "je_nuclear_ov_prog_tt": {
   "en": "#tooltip_header Program#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nuclear_program_status_line')]",
   "zh": "#tooltip_header 核计划#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nuclear_program_status_line')]"
@@ -3187,6 +3235,10 @@
   "en": "The world believes the country holds no warheads: it has made no nuclear test, or has given its arsenal up.",
   "zh": "世界认为该国没有弹头：它从未进行过核试验，或已放弃其核武库。"
  },
+ "je_nuclear_ov_readiness_caption": {
+  "en": "[Concept('concept_nuclear_readiness','Readiness')]",
+  "zh": "[Concept('concept_nuclear_readiness','战备')]"
+ },
  "je_nuclear_ov_readiness_upkeep": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('nd_display_upkeep_weekly')|D]#! a week",
   "zh": "每周@money!#v [Country.MakeScope.ScriptValue('nd_display_upkeep_weekly')|D]#!"
@@ -3195,9 +3247,17 @@
   "en": "The pale stretch is the change still to come. It is neither green nor red: a stronger taboo is two-sided.",
   "zh": "浅色部分是尚未到来的变化。它既非绿色也非红色：更强的禁忌是一把双刃剑。"
  },
+ "je_nuclear_ov_taboo_label": {
+  "en": "[Concept('concept_nuclear_taboo','Taboo')]",
+  "zh": "[Concept('concept_nuclear_taboo','禁忌')]"
+ },
  "je_nuclear_ov_taboo_value": {
   "en": "#v [Country.MakeScope.ScriptValue('nd_disp_taboo')|0]#! → [Country.MakeScope.ScriptValue('nd_disp_taboo_target')|0] ([Country.MakeScope.ScriptValue('nd_disp_taboo_step')|+2]/mo)",
   "zh": "#v [Country.MakeScope.ScriptValue('nd_disp_taboo')|0]#! → [Country.MakeScope.ScriptValue('nd_disp_taboo_target')|0]（[Country.MakeScope.ScriptValue('nd_disp_taboo_step')|+2]/月）"
+ },
+ "je_nuclear_ov_warheads_caption": {
+  "en": "[Concept('concept_nuclear_stockpile','Warheads')]",
+  "zh": "[Concept('concept_nuclear_stockpile','弹头')]"
  },
  "je_nuclear_ov_warheads_figure": {
   "en": "#lore World est. [Country.MakeScope.ScriptValue('nd_display_public_estimate')|0]#!",
@@ -4835,6 +4895,10 @@
   "en": "#header Dispatch#!\\nHow the Space Program sends our colony ships under Full Colonies. A change applies from the next month. Colony fleets already up keep their orders.",
   "zh": "#header 派遣#!\\n在“完整殖民”下，太空计划派出我们殖民飞船的方式。更改自下月起生效。已经升空的殖民舰队维持原有命令。"
  },
+ "je_space_race_widget_cf_drive_label": {
+  "en": "[Concept('concept_sr_drive','Drive')]",
+  "zh": "[Concept('concept_sr_drive','推进器')]"
+ },
  "je_space_race_widget_cf_fleet_at_earth": {
   "en": "used first by our next launch",
   "zh": "由下次发射优先使用"
@@ -5445,7 +5509,7 @@
  },
  "je_space_race_widget_ebase_tt": {
   "en": "#header Extraplanetary Mine Room#!\\nWith $asteroid_mining$, the $sr_site_name_near_earth$ give room for 10 $building_space_mine$ levels. Each colony we hold adds its own room, from 50 levels up to 300 at $sr_site_name_psyche$. Each staffed level of a colony's Mining Complexes adds 50 more. A level works at its site's [concept_sr_base_grade], and makes the goods that site's [concept_sr_ground_type] holds. The Colonies section's Mines view sets which site each level works. A level past capacity works at −75%. Our levels now work at [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% throughput on average.",
-  "zh": "#header 外星矿井舱室#!\\n凭借$asteroid_mining$，$sr_site_name_near_earth$提供10级$building_space_mine$的空间。我们持有的每处殖民地各自增加空间，从50级起，在$sr_site_name_psyche$最高可达300级。殖民地的采矿综合体每有一级满员运转，再增加50级。每级按其据点的[concept_sr_base_grade]工作，生产该据点的[concept_sr_ground_type]所蕴藏的商品。“殖民地”栏的矿场视图可设定每级在哪个据点工作。超出容量的等级只能按−75%工作。我们的等级目前平均以 [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% 的吞吐量工作。"
+  "zh": "#header 外星矿场空间#!\\n凭借$asteroid_mining$，$sr_site_name_near_earth$提供10级$building_space_mine$的空间。我们持有的每处殖民地各自增加空间，从50级起，在$sr_site_name_psyche$最高可达300级。殖民地的采矿综合体每有一级满员运转，再增加50级。每级按其据点的[concept_sr_base_grade]工作，生产该据点的[concept_sr_ground_type]所蕴藏的商品。“殖民地”栏的矿场视图可设定每级在哪个据点工作。超出容量的等级只能按−75%工作。我们的等级目前平均以 [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]% 的吞吐量工作。"
  },
  "je_space_race_widget_effects_header": {
   "en": "Program Effects",
@@ -6334,6 +6398,10 @@
  "je_space_race_widget_ft_title": {
   "en": "Fleet Target",
   "zh": "舰队目标"
+ },
+ "je_space_race_widget_funding_label": {
+  "en": "[Concept('concept_sr_funding','Funding')]",
+  "zh": "[Concept('concept_sr_funding','资金')]"
  },
  "je_space_race_widget_fw_1_disband_ledger": {
   "en": "#header Disband Fleet I#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_dead')|0]#!",
@@ -7713,7 +7781,7 @@
  },
  "je_space_race_widget_ovc_ebase_cap": {
   "en": "Mine Room",
-  "zh": "矿场余量"
+  "zh": "矿场空间"
  },
  "je_space_race_widget_ovc_ebase_fig_past": {
   "en": "next at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|0]%#!",
@@ -7721,7 +7789,7 @@
  },
  "je_space_race_widget_ovc_ebase_tt": {
   "en": "#header Extraplanetary Mine Room#!\\n#v [Country.MakeScope.ScriptValue('sr_disp_ebase_levels')|0]#! levels built and #v [Country.MakeScope.ScriptValue('sr_disp_ebase_queued')|0]#! queued, against room for #v [Country.MakeScope.ScriptValue('sr_disp_ebase_room')|0]#!. The cell shows their sum once the figures are too long to show apart. The cell turns red once built and queued levels pass the room. Our levels now work at #v [Country.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]%#! throughput on average.\\n\\n[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_ebase_next_past'), '(CFixedPoint)1' ), 'je_space_race_widget_ovc_ebase_tt_past' )][AddLocalizationIf( Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_ebase_next_past'), '(CFixedPoint)1' ) ), 'je_space_race_widget_ovc_ebase_tt_next' )]\\n\\nThe cell's last line names where the next level goes. The Colonies section's Mines view shows where each level works, and sets where the levels go.",
-  "zh": "#header 外星矿井舱室#!\\n已建成 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_levels')|0]#! 级，排队中 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_queued')|0]#! 级，空间为 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_room')|0]#! 级。数字过长无法分开显示时，单元格显示两者之和。已建成和排队的等级超过空间时，单元格变红。我们的等级目前平均以 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]%#! 的吞吐量工作。\\n\\n[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_ebase_next_past'), '(CFixedPoint)1' ), 'je_space_race_widget_ovc_ebase_tt_past' )][AddLocalizationIf( Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_ebase_next_past'), '(CFixedPoint)1' ) ), 'je_space_race_widget_ovc_ebase_tt_next' )]\\n\\n单元格的最后一行指明下一级去往何处。“殖民地”栏的矿场视图显示每级在何处工作，并设定各级的去向。"
+  "zh": "#header 外星矿场空间#!\\n已建成 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_levels')|0]#! 级，排队中 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_queued')|0]#! 级，空间为 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_room')|0]#! 级。数字过长无法分开显示时，单元格显示两者之和。已建成和排队的等级超过空间时，单元格变红。我们的等级目前平均以 #v [Country.MakeScope.ScriptValue('sr_disp_ebase_grade')|+1]%#! 的吞吐量工作。\\n\\n[AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_ebase_next_past'), '(CFixedPoint)1' ), 'je_space_race_widget_ovc_ebase_tt_past' )][AddLocalizationIf( Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('sr_disp_ebase_next_past'), '(CFixedPoint)1' ) ), 'je_space_race_widget_ovc_ebase_tt_next' )]\\n\\n单元格的最后一行指明下一级去往何处。“殖民地”栏的矿场视图显示每级在何处工作，并设定各级的去向。"
  },
  "je_space_race_widget_ovc_ebase_tt_next": {
   "en": "#b The next level#!, queued levels counted, goes to #b [Country.GetCustom('sr_eb_place_next')]#!:\\n[concept_sr_ground_type]: [Country.GetCustom('sr_eb_place_next_type')]\\n[concept_sr_base_grade]: #v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_grade')|+0]%#!\\nProfit a level: @money!#v [Country.MakeScope.ScriptValue('sr_disp_ebase_next_profit')|D]#! a week at today's prices",
@@ -7865,7 +7933,7 @@
  },
  "je_space_race_widget_page_bases": {
   "en": "Mine Room",
-  "zh": "矿场余量"
+  "zh": "矿场空间"
  },
  "je_space_race_widget_page_resorts": {
   "en": "Resort Room",
@@ -8309,7 +8377,7 @@
  },
  "je_space_race_widget_sc_crewed_tt": {
   "en": "#header Crewed#!\\nThe share of our fleets, marines and colony modules our [concept_sr_space_personnel] can man: the personnel trained against those in service, at most all of them. Below full, every fleet fires, every marine battalion fights and every Spaceport, Defenses, Black Site, Training Ground and Nuclear Command Center works at this share, and taking a colony needs that many more marines. It is set at the end of each month.",
-  "zh": "#header 配员率#!\\n我们的[concept_sr_space_personnel]能够配齐的舰队、海军陆战队和殖民舱段所占的比例：即已训练的人员与在役所需人员之比，最高为全部配齐。未满时，每支舰队、每个海军陆战营队，以及每个航天港、防御设施、秘密基地、训练场和核指挥中心，都按此比例运作，而占领殖民地所需的海军陆战队也相应增加。该比例在每月月底确定。"
+  "zh": "#header 配员率#!\\n我们的[concept_sr_space_personnel]能够配齐的舰队、海军陆战队和殖民模块所占的比例：即已训练的人员与在役所需人员之比，最高为全部配齐。未满时，每支舰队、每个海军陆战营队，以及每个航天港、防御设施、秘密基地、训练场和核指挥中心，都按此比例运作，而占领殖民地所需的海军陆战队也相应增加。该比例在每月月底确定。"
  },
  "je_space_race_widget_sc_fleets_carrier_tt": {
   "en": "#header $je_space_race_widget_fl_role_carrier$#!\\nIn our fleets now: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_role_carrier')|0]#!\\nIn our fleets at full: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_fl_role_carrier_full')|0]#!\\nIn the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_reserve_carrier')|0]#!",
@@ -8401,7 +8469,7 @@
  },
  "je_space_race_widget_sc_personnel_tt_plain": {
   "en": "#header Space Forces Personnel#!\\nIn service: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_in_service')|0]#! of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_capacity')|0]#!.\\n• Fleet crews take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_crews')|0]#!, #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_per_point')|0]#! a point of strength at full.\\n• Marines take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_marines_aboard')|0]#! aboard and #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_marines_garrison')|0]#! in garrisons, #v 1,000#! a battalion.\\n• Colony modules take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_modules')|0]#!, #v 1,000#! for each of #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_module_levels')|0]#! levels of Spaceport, Defenses, Black Site, Training Ground and Nuclear Command Center.\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_levels')|0]#! levels of $building_space_forces_base$ train #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_capacity_bases')|0]#! at their staffing, occupied states included.\\n\\nThe ground reserve needs no crew until it launches. #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_reserve_waiting')|0]#! of its hulls await crews. $spacers_no_icon$ killed in the last year: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_killed_year')|0]#!.",
-  "zh": "#header 太空部队人员#!\\n在役：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_in_service')|0]#!，上限#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_capacity')|0]#!。\\n• 舰队乘员占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_crews')|0]#!，满编时每点实力占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_per_point')|0]#!。\\n• 海军陆战队在舰上占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_marines_aboard')|0]#!，在驻军中占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_marines_garrison')|0]#!，每个营队#v 1,000#!人。\\n• 殖民舱段占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_modules')|0]#!，航天港、防御设施、秘密基地、训练场和核指挥中心共#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_module_levels')|0]#!级，每级#v 1,000#!人。\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_levels')|0]#!级$building_space_forces_base$按其人员配置可训练#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_capacity_bases')|0]#!人，被占领的地区也计算在内。\\n\\n地面储备在发射之前不需要乘员。其中有#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_reserve_waiting')|0]#!艘舰体正在等待乘员。过去一年中阵亡的$spacers_no_icon$：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_killed_year')|0]#!。"
+  "zh": "#header 太空部队人员#!\\n在役：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_in_service')|0]#!，上限#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_capacity')|0]#!。\\n• 舰队乘员占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_crews')|0]#!，满编时每点实力占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_per_point')|0]#!。\\n• 海军陆战队在舰上占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_marines_aboard')|0]#!，在驻军中占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_marines_garrison')|0]#!，每个营队#v 1,000#!人。\\n• 殖民模块占用#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_modules')|0]#!，航天港、防御设施、秘密基地、训练场和核指挥中心共#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_module_levels')|0]#!级，每级#v 1,000#!人。\\n#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_levels')|0]#!级$building_space_forces_base$按其人员配置可训练#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_capacity_bases')|0]#!人，被占领的地区也计算在内。\\n\\n地面储备在发射之前不需要乘员。其中有#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_reserve_waiting')|0]#!艘舰体正在等待乘员。过去一年中阵亡的$spacers_no_icon$：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_killed_year')|0]#!。"
  },
  "je_space_race_widget_sc_rate_idle_tt": {
   "en": "#header Fleet Strength Built a Month#!\\nNothing. The yards build Orders Only, and nothing is on order. Idle yards buy no $launch_capacity$, $advanced_materials$ or $electricity$, as when paused. A new order starts them again at the next month's construction, which builds nothing. Building resumes the month after.",
@@ -8445,7 +8513,7 @@
  },
  "je_space_race_widget_sc_site_lost_note": {
   "en": "#R Our launch site is occupied.#! Nothing leaves Earth, no module is fabricated and the reserve can't launch until we control the state of our $building_space_program$ again.",
-  "zh": "#R 我们的发射场被占领。#!在我们重新控制$building_space_program$所在的地区之前，没有任何东西能离开地球，无法制造舱段，储备也无法发射。"
+  "zh": "#R 我们的发射场被占领。#!在我们重新控制$building_space_program$所在的地区之前，没有任何东西能离开地球，无法制造模块，储备也无法发射。"
  },
  "je_space_race_widget_sc_strength_tt": {
   "en": "#header Fleet Strength#!\\nAll our fleets' strength now, and at full. Damage is repaired at a dock while we have a $building_space_command$: #v 20%#! of the gap a month at Earth, #v 10%#! a Spaceport level at a colony.",
@@ -8461,7 +8529,7 @@
  },
  "je_space_race_widget_settlers_crews_tt": {
   "en": "The crews the colony's modules use, against the crews its people make: one for every 10,000 people, or 5,000 with $artificial_intelligence$. Every module except the Habitat needs a crew, and the founding specialization runs without one.\\n#G Green#!: crews to spare, counting the modules queued and on their way. #bold;yellow Yellow#!: just enough for them. #R Red#!: too few for them all. When a colony is short of crews, every crewed module runs at a share.",
-  "zh": "殖民地舱段所用的乘员，与其居民所能提供的乘员之比：每10,000人提供一名，有$artificial_intelligence$时每5,000人提供一名。除居住舱外，每个舱段都需要乘员，而创立时的专长无需乘员即可运转。\\n#G 绿色#!：乘员有富余，已计入排队中和在途的舱段。#bold;yellow 黄色#!：刚好够用。#R 红色#!：不足以配齐所有舱段。殖民地乘员不足时，每个需要乘员的舱段都只按一定比例运转。"
+  "zh": "殖民地模块所用的乘员，与其居民所能提供的乘员之比：每10,000人提供一名，有$artificial_intelligence$时每5,000人提供一名。除居住舱外，每个模块都需要乘员，而创立时的专长无需乘员即可运转。\\n#G 绿色#!：乘员有富余，已计入排队中和在途的模块。#bold;yellow 黄色#!：刚好够用。#R 红色#!：不足以配齐所有模块。殖民地乘员不足时，每个需要乘员的模块都只按一定比例运转。"
  },
  "je_space_race_widget_settlers_people_tt": {
   "en": "The colony's people, and the room it has for them. The figure changes color as the people fill the room.\\n#G Green#!: the people fill less than 75% of the room. White: the people fill 75% to 95% of the room. #bold;yellow Yellow#!: the people fill 95% or more of the room, so the colony needs more room. A Habitat adds it.",
@@ -8473,7 +8541,7 @@
  },
  "je_space_race_widget_shipments_tt": {
   "en": "#header Module Shipments#!\\nA module for a site with launch windows is built only once its window is near. It waits at Earth for the window to open. With a fusion torch or antimatter drive, it leaves at once. The module lands after the transit our drive buys, and is installed for whoever then holds the site. Eight modules can wait or fly at once. A slot frees up when its module lands. While all eight are taken, the queue waits. A module for the Moon takes no slot: it is installed the month it is built.",
-  "zh": "#header 舱段运输#!\\n前往设有发射窗口的地点的舱段，只在窗口临近时才会建造。它会在地球等待窗口开启。如果有聚变火炬或反物质推进器，它会立即出发。舱段在我们的推进器所决定的航程结束后着陆，并交由届时占据该地点的一方安装。同一时间最多有八个舱段在等待或飞行。舱段着陆后，其栏位随即腾出。八个栏位全部占满时，队列需要等待。前往月球的舱段不占用栏位：它在建成当月即完成安装。"
+  "zh": "#header 模块运输#!\\n前往设有发射窗口的地点的模块，只在窗口临近时才会建造。它会在地球等待窗口开启。如果有聚变火炬或反物质推进器，它会立即出发。模块在我们的推进器所决定的航程结束后着陆，并交由届时占据该地点的一方安装。同一时间最多有八个模块在等待或飞行。模块着陆后，其栏位随即腾出。八个栏位全部占满时，队列需要等待。前往月球的模块不占用栏位：它在建成当月即完成安装。"
  },
  "je_space_race_widget_solar_system_header": {
   "en": "Solar System",
@@ -8493,7 +8561,7 @@
  },
  "je_space_race_widget_space_fleets_short": {
   "en": "#R Short of Space Forces Personnel:#! our fleets are crewed at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_share_pct')|0]%#!, so they fire, their marines fight and our colonies' personnel modules work at that share. More levels of $building_space_forces_base$, or fewer ships, marines and modules, restore them.",
-  "zh": "#R 太空部队人员不足：#!我们的舰队配员率为#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_share_pct')|0]%#!，因此其火力、海军陆战队的战斗力，以及我们殖民地的人员舱段，都只按该比例运作。增加$building_space_forces_base$的等级，或减少舰船、海军陆战队和舱段，即可恢复。"
+  "zh": "#R 太空部队人员不足：#!我们的舰队配员率为#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_pers_share_pct')|0]%#!，因此其火力、海军陆战队的战斗力，以及我们殖民地的人员模块，都只按该比例运作。增加$building_space_forces_base$的等级，或减少舰船、海军陆战队和模块，即可恢复。"
  },
  "je_space_race_widget_ss_all": {
   "en": "All [GetPlayer.MakeScope.ScriptValue('sr_sites_world_count')|0] sites shown",
@@ -8509,27 +8577,27 @@
  },
  "je_space_race_widget_ss_bases_tt_carbonaceous": {
   "en": "#header Extraplanetary Mine Room#!\\nThe levels of $building_space_mine$ this site gives its holder room for, with the throughput a level there works at (its [concept_sr_base_grade]) and the goods its ground holds (its [concept_sr_ground_type]). Each staffed level of a colony's Mining Complexes adds #v 50#! levels. A site that is blockaded or occupied gives none.\\nThis site's ground is #b $sr_ground_carbonaceous$#!. $sr_ground_carbonaceous_desc$",
-  "zh": "#header 外星矿井舱室#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_carbonaceous$#!。$sr_ground_carbonaceous_desc$"
+  "zh": "#header 外星矿场空间#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_carbonaceous$#!。$sr_ground_carbonaceous_desc$"
  },
  "je_space_race_widget_ss_bases_tt_hydrocarbon": {
   "en": "#header Extraplanetary Mine Room#!\\nThe levels of $building_space_mine$ this site gives its holder room for, with the throughput a level there works at (its [concept_sr_base_grade]) and the goods its ground holds (its [concept_sr_ground_type]). Each staffed level of a colony's Mining Complexes adds #v 50#! levels. A site that is blockaded or occupied gives none.\\nThis site's ground is #b $sr_ground_hydrocarbon$#!. $sr_ground_hydrocarbon_desc$",
-  "zh": "#header 外星矿井舱室#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_hydrocarbon$#!。$sr_ground_hydrocarbon_desc$"
+  "zh": "#header 外星矿场空间#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_hydrocarbon$#!。$sr_ground_hydrocarbon_desc$"
  },
  "je_space_race_widget_ss_bases_tt_icy": {
   "en": "#header Extraplanetary Mine Room#!\\nThe levels of $building_space_mine$ this site gives its holder room for, with the throughput a level there works at (its [concept_sr_base_grade]) and the goods its ground holds (its [concept_sr_ground_type]). Each staffed level of a colony's Mining Complexes adds #v 50#! levels. A site that is blockaded or occupied gives none.\\nThis site's ground is #b $sr_ground_icy$#!. $sr_ground_icy_desc$",
-  "zh": "#header 外星矿井舱室#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_icy$#!。$sr_ground_icy_desc$"
+  "zh": "#header 外星矿场空间#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_icy$#!。$sr_ground_icy_desc$"
  },
  "je_space_race_widget_ss_bases_tt_metallic": {
   "en": "#header Extraplanetary Mine Room#!\\nThe levels of $building_space_mine$ this site gives its holder room for, with the throughput a level there works at (its [concept_sr_base_grade]) and the goods its ground holds (its [concept_sr_ground_type]). Each staffed level of a colony's Mining Complexes adds #v 50#! levels. A site that is blockaded or occupied gives none.\\nThis site's ground is #b $sr_ground_metallic$#!. $sr_ground_metallic_desc$",
-  "zh": "#header 外星矿井舱室#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_metallic$#!。$sr_ground_metallic_desc$"
+  "zh": "#header 外星矿场空间#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_metallic$#!。$sr_ground_metallic_desc$"
  },
  "je_space_race_widget_ss_bases_tt_rocky": {
   "en": "#header Extraplanetary Mine Room#!\\nThe levels of $building_space_mine$ this site gives its holder room for, with the throughput a level there works at (its [concept_sr_base_grade]) and the goods its ground holds (its [concept_sr_ground_type]). Each staffed level of a colony's Mining Complexes adds #v 50#! levels. A site that is blockaded or occupied gives none.\\nThis site's ground is #b $sr_ground_rocky$#!. $sr_ground_rocky_desc$",
-  "zh": "#header 外星矿井舱室#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_rocky$#!。$sr_ground_rocky_desc$"
+  "zh": "#header 外星矿场空间#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_rocky$#!。$sr_ground_rocky_desc$"
  },
  "je_space_race_widget_ss_bases_tt_sulfurous": {
   "en": "#header Extraplanetary Mine Room#!\\nThe levels of $building_space_mine$ this site gives its holder room for, with the throughput a level there works at (its [concept_sr_base_grade]) and the goods its ground holds (its [concept_sr_ground_type]). Each staffed level of a colony's Mining Complexes adds #v 50#! levels. A site that is blockaded or occupied gives none.\\nThis site's ground is #b $sr_ground_sulfurous$#!. $sr_ground_sulfurous_desc$",
-  "zh": "#header 外星矿井舱室#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_sulfurous$#!。$sr_ground_sulfurous_desc$"
+  "zh": "#header 外星矿场空间#!\\n该地点可供其持有者建造的$building_space_mine$等级，以及该地一级矿场的吞吐量（其[concept_sr_base_grade]）和地面所蕴含的商品（其[concept_sr_ground_type]）。殖民地的采矿综合体每级有人员配置的建筑可增加#v 50#!级。被封锁或被占领的地点没有余量。\\n该地点的地面为#b $sr_ground_sulfurous$#!。$sr_ground_sulfurous_desc$"
  },
  "je_space_race_widget_ss_filtered": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('sr_disp_ss_filtered')|0]#! of [GetPlayer.MakeScope.ScriptValue('sr_sites_world_count')|0] sites shown",
@@ -8945,7 +9013,7 @@
  },
  "je_space_race_widget_ss_slots_tt": {
   "en": "#header Habitat Cap#!\\nThe Habitats a colony here holds before each further one costs more: the one [concept_sr_module] with a cap, set by the world's size. Every other module needs only a crew to run.",
-  "zh": "#header 居住舱上限#!\\n殖民地在此可建造的居住舱数量，超过该数量后每多建一个成本都会上升：居住舱是唯一设有上限的[concept_sr_module]，上限由天体的大小决定。其他每个舱段只需要乘员即可运转。"
+  "zh": "#header 居住舱上限#!\\n殖民地在此可建造的居住舱数量，超过该数量后每多建一个成本都会上升：居住舱是唯一设有上限的[concept_sr_module]，上限由天体的大小决定。其他每个模块只需要乘员即可运转。"
  },
  "je_space_race_widget_ss_target": {
   "en": "Our target",
@@ -10298,6 +10366,10 @@
  "je_un_chamber_ballot_intro": {
   "en": "#lore Every ballot on the record, side by side with any pledged vote. A pledge is an undertaking, not a vote — it is never counted in the tally above.#!",
   "zh": "#lore 记录在案的每一次投票，与任何承诺的投票并列。承诺只是一项保证，而非投票——它绝不计入上方的计票。#!"
+ },
+ "je_un_chamber_binding_not_vetoed": {
+  "en": "[concept_un_resolution_binding] — [Concept('concept_un_veto','Vetoable')]",
+  "zh": "[concept_un_resolution_binding] — [Concept('concept_un_veto','可否决')]"
  },
  "je_un_chamber_ceasefire_bound": {
   "en": "#bold Binding Ceasefire:#! #R the Assembly has ordered us to cease fire#! for #v [THIS.ScriptValue('un_disp_cf_months_left')|0]#! more months. Each month we fight on against a member costs us #R [THIS.ScriptValue('un_disp_cf_drain')|1]#! war support in that war.",
@@ -13895,6 +13967,10 @@
   "en": "#bold Our Vote:#! [SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)0' ), 'je_un_our_vote_0', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)1' ), 'je_un_our_vote_1', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)2' ), 'je_un_our_vote_2', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)3' ), 'je_un_our_vote_3', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)4' ), 'je_un_our_vote_4', 'je_un_our_vote_5' ) ) ) ) )]",
   "zh": "#bold 我们的投票：#![SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)0' ), 'je_un_our_vote_0', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)1' ), 'je_un_our_vote_1', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)2' ), 'je_un_our_vote_2', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)3' ), 'je_un_our_vote_3', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)4' ), 'je_un_our_vote_4', 'je_un_our_vote_5' ) ) ) ) )]"
  },
+ "je_un_ov_agencies_label": {
+  "en": "[Concept('concept_un_specialized_agencies','Agencies')]",
+  "zh": "[Concept('concept_un_specialized_agencies','机构')]"
+ },
  "je_un_ov_agency_ats_tt": {
   "en": "#b ATS#!: Antarctic Treaty Secretariat, for the Antarctic Treaty[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_ats'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_antarctic #bold Its terms#!#!",
   "zh": "#b ATS#!：南极条约秘书处，对应南极条约[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_ats'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_antarctic #bold 条款内容#!#!"
@@ -14027,6 +14103,10 @@
   "en": "Owe @money!#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_owed')|D]#!",
   "zh": "拖欠@money!#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_owed')|D]#!"
  },
+ "je_un_ov_enforcement": {
+  "en": "[Concept('concept_un_enforcement','Enforcement')] #v ×[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_enforcement')|1]#!",
+  "zh": "[Concept('concept_un_enforcement','强制执行')] #v ×[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_enforcement')|1]#!"
+ },
  "je_un_ov_member_0": {
   "en": "#v No UN#!",
   "zh": "#v 无联合国#!"
@@ -14054,6 +14134,10 @@
  "je_un_ov_member_6": {
   "en": "#R Suspended#!",
   "zh": "#R 已中止#!"
+ },
+ "je_un_ov_member_caption": {
+  "en": "[Concept('concept_un_general_assembly','Membership')]",
+  "zh": "[Concept('concept_un_general_assembly','成员')]"
  },
  "je_un_ov_member_conference": {
   "en": "Opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_conference_months_left')|0]#! mo",
@@ -14159,6 +14243,10 @@
   "en": "#R A mandate#!",
   "zh": "#R 授权#!"
  },
+ "je_un_ov_record_caption": {
+  "en": "[Concept('concept_un_case','Case Against Us')]",
+  "zh": "[Concept('concept_un_case','针对我国的案件')]"
+ },
  "je_un_ov_record_fig": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_case_strength')|1]#! of 100",
   "zh": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_case_strength')|1]#!/100"
@@ -14194,6 +14282,10 @@
  "je_un_ov_standing_6": {
   "en": "#blue_value Exemplary#!",
   "zh": "#blue_value 楷模#!"
+ },
+ "je_un_ov_standing_caption": {
+  "en": "[Concept('concept_un_standing','Standing')]",
+  "zh": "[Concept('concept_un_standing','声誉')]"
  },
  "je_un_ov_standing_fig": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_standing')|0]#! of 100",
