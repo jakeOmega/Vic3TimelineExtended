@@ -1379,6 +1379,438 @@
   "en": "$hc_burmic_south_asian$ Standard of Living",
   "de": "Lebensstandard: $hc_burmic_south_asian$"
  },
+ "hc_cm_belgian_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_african$"
+ },
+ "hc_cm_belgian_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_african$"
+ },
+ "hc_cm_belgian_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_african$"
+ },
+ "hc_cm_belgian_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_african$"
+ },
+ "hc_cm_belgian_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_african$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_african$"
+ },
+ "hc_cm_belgian_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_african$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_african$"
+ },
+ "hc_cm_belgian_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_central_asian$"
+ },
+ "hc_cm_belgian_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_central_asian$"
+ },
+ "hc_cm_belgian_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_central_asian$"
+ },
+ "hc_cm_belgian_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_central_asian$"
+ },
+ "hc_cm_belgian_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_central_asian$"
+ },
+ "hc_cm_belgian_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_central_asian$"
+ },
+ "hc_cm_belgian_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_east_asian$"
+ },
+ "hc_cm_belgian_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_east_asian$"
+ },
+ "hc_cm_belgian_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_east_asian$"
+ },
+ "hc_cm_belgian_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_east_asian$"
+ },
+ "hc_cm_belgian_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_east_asian$"
+ },
+ "hc_cm_belgian_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_east_asian$"
+ },
+ "hc_cm_belgian_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_indigenous_american$"
+ },
+ "hc_cm_belgian_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_indigenous_american$"
+ },
+ "hc_cm_belgian_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_indigenous_american$"
+ },
+ "hc_cm_belgian_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_indigenous_american$"
+ },
+ "hc_cm_belgian_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_indigenous_american$"
+ },
+ "hc_cm_belgian_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_indigenous_american$"
+ },
+ "hc_cm_belgian_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_indigenous_oceanic$"
+ },
+ "hc_cm_belgian_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_indigenous_oceanic$"
+ },
+ "hc_cm_belgian_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_indigenous_oceanic$"
+ },
+ "hc_cm_belgian_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_indigenous_oceanic$"
+ },
+ "hc_cm_belgian_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_indigenous_oceanic$"
+ },
+ "hc_cm_belgian_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_indigenous_oceanic$"
+ },
+ "hc_cm_belgian_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_middle_eastern$"
+ },
+ "hc_cm_belgian_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_middle_eastern$"
+ },
+ "hc_cm_belgian_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_middle_eastern$"
+ },
+ "hc_cm_belgian_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_middle_eastern$"
+ },
+ "hc_cm_belgian_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_middle_eastern$"
+ },
+ "hc_cm_belgian_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_middle_eastern$"
+ },
+ "hc_cm_belgian_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_north_asian$"
+ },
+ "hc_cm_belgian_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_north_asian$"
+ },
+ "hc_cm_belgian_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_north_asian$"
+ },
+ "hc_cm_belgian_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_north_asian$"
+ },
+ "hc_cm_belgian_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_north_asian$"
+ },
+ "hc_cm_belgian_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_north_asian$"
+ },
+ "hc_cm_belgian_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_south_asian$"
+ },
+ "hc_cm_belgian_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_south_asian$"
+ },
+ "hc_cm_belgian_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_south_asian$"
+ },
+ "hc_cm_belgian_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_south_asian$"
+ },
+ "hc_cm_belgian_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_south_asian$"
+ },
+ "hc_cm_belgian_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_south_asian$"
+ },
+ "hc_cm_belgian_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_belgian_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_southeast_asian$"
+ },
+ "hc_cm_belgian_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_belgian_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_belgian_southeast_asian$"
+ },
+ "hc_cm_belgian_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_belgian_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_southeast_asian$"
+ },
+ "hc_cm_belgian_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_belgian_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_belgian_southeast_asian$"
+ },
+ "hc_cm_belgian_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_belgian_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_southeast_asian$"
+ },
+ "hc_cm_belgian_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_belgian_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_belgian_southeast_asian$"
+ },
+ "hc_cm_canadian_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_african$"
+ },
+ "hc_cm_canadian_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_african$"
+ },
+ "hc_cm_canadian_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_african$"
+ },
+ "hc_cm_canadian_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_african$"
+ },
+ "hc_cm_canadian_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_african$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_african$"
+ },
+ "hc_cm_canadian_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_african$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_african$"
+ },
+ "hc_cm_canadian_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_central_asian$"
+ },
+ "hc_cm_canadian_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_central_asian$"
+ },
+ "hc_cm_canadian_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_central_asian$"
+ },
+ "hc_cm_canadian_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_central_asian$"
+ },
+ "hc_cm_canadian_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_central_asian$"
+ },
+ "hc_cm_canadian_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_central_asian$"
+ },
+ "hc_cm_canadian_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_east_asian$"
+ },
+ "hc_cm_canadian_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_east_asian$"
+ },
+ "hc_cm_canadian_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_east_asian$"
+ },
+ "hc_cm_canadian_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_east_asian$"
+ },
+ "hc_cm_canadian_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_east_asian$"
+ },
+ "hc_cm_canadian_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_east_asian$"
+ },
+ "hc_cm_canadian_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_indigenous_american$"
+ },
+ "hc_cm_canadian_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_indigenous_american$"
+ },
+ "hc_cm_canadian_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_indigenous_american$"
+ },
+ "hc_cm_canadian_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_indigenous_american$"
+ },
+ "hc_cm_canadian_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_indigenous_american$"
+ },
+ "hc_cm_canadian_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_indigenous_american$"
+ },
+ "hc_cm_canadian_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_indigenous_oceanic$"
+ },
+ "hc_cm_canadian_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_indigenous_oceanic$"
+ },
+ "hc_cm_canadian_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_indigenous_oceanic$"
+ },
+ "hc_cm_canadian_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_indigenous_oceanic$"
+ },
+ "hc_cm_canadian_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_indigenous_oceanic$"
+ },
+ "hc_cm_canadian_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_indigenous_oceanic$"
+ },
+ "hc_cm_canadian_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_middle_eastern$"
+ },
+ "hc_cm_canadian_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_middle_eastern$"
+ },
+ "hc_cm_canadian_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_middle_eastern$"
+ },
+ "hc_cm_canadian_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_middle_eastern$"
+ },
+ "hc_cm_canadian_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_middle_eastern$"
+ },
+ "hc_cm_canadian_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_middle_eastern$"
+ },
+ "hc_cm_canadian_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_north_asian$"
+ },
+ "hc_cm_canadian_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_north_asian$"
+ },
+ "hc_cm_canadian_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_north_asian$"
+ },
+ "hc_cm_canadian_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_north_asian$"
+ },
+ "hc_cm_canadian_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_north_asian$"
+ },
+ "hc_cm_canadian_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_north_asian$"
+ },
+ "hc_cm_canadian_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_south_asian$"
+ },
+ "hc_cm_canadian_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_south_asian$"
+ },
+ "hc_cm_canadian_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_south_asian$"
+ },
+ "hc_cm_canadian_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_south_asian$"
+ },
+ "hc_cm_canadian_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_south_asian$"
+ },
+ "hc_cm_canadian_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_south_asian$"
+ },
+ "hc_cm_canadian_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_canadian_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_southeast_asian$"
+ },
+ "hc_cm_canadian_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_canadian_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_canadian_southeast_asian$"
+ },
+ "hc_cm_canadian_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_canadian_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_southeast_asian$"
+ },
+ "hc_cm_canadian_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_canadian_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_canadian_southeast_asian$"
+ },
+ "hc_cm_canadian_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_canadian_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_southeast_asian$"
+ },
+ "hc_cm_canadian_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_canadian_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_canadian_southeast_asian$"
+ },
  "hc_cm_east_african_central_asian_cultural_acceptance_modifier_negative": {
   "en": "$hc_cm_east_african_central_asian$ Cultural Acceptance",
   "de": "Kulturelle Akzeptanz: $hc_cm_east_african_central_asian$"
@@ -2458,6 +2890,438 @@
  "hc_cm_pan_turkic_southeast_asian_standard_of_living_modifier_positive": {
   "en": "$hc_cm_pan_turkic_southeast_asian$ Standard of Living",
   "de": "Lebensstandard: $hc_cm_pan_turkic_southeast_asian$"
+ },
+ "hc_cm_south_african_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_central_asian$"
+ },
+ "hc_cm_south_african_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_central_asian$"
+ },
+ "hc_cm_south_african_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_central_asian$"
+ },
+ "hc_cm_south_african_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_central_asian$"
+ },
+ "hc_cm_south_african_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_central_asian$"
+ },
+ "hc_cm_south_african_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_central_asian$"
+ },
+ "hc_cm_south_african_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_east_asian$"
+ },
+ "hc_cm_south_african_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_east_asian$"
+ },
+ "hc_cm_south_african_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_east_asian$"
+ },
+ "hc_cm_south_african_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_east_asian$"
+ },
+ "hc_cm_south_african_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_east_asian$"
+ },
+ "hc_cm_south_african_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_east_asian$"
+ },
+ "hc_cm_south_african_european_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_european$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_european$"
+ },
+ "hc_cm_south_african_european_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_european$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_european$"
+ },
+ "hc_cm_south_african_european_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_european$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_european$"
+ },
+ "hc_cm_south_african_european_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_european$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_european$"
+ },
+ "hc_cm_south_african_european_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_european$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_european$"
+ },
+ "hc_cm_south_african_european_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_european$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_european$"
+ },
+ "hc_cm_south_african_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_indigenous_american$"
+ },
+ "hc_cm_south_african_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_indigenous_american$"
+ },
+ "hc_cm_south_african_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_indigenous_american$"
+ },
+ "hc_cm_south_african_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_indigenous_american$"
+ },
+ "hc_cm_south_african_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_indigenous_american$"
+ },
+ "hc_cm_south_african_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_indigenous_american$"
+ },
+ "hc_cm_south_african_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_indigenous_oceanic$"
+ },
+ "hc_cm_south_african_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_indigenous_oceanic$"
+ },
+ "hc_cm_south_african_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_indigenous_oceanic$"
+ },
+ "hc_cm_south_african_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_indigenous_oceanic$"
+ },
+ "hc_cm_south_african_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_indigenous_oceanic$"
+ },
+ "hc_cm_south_african_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_indigenous_oceanic$"
+ },
+ "hc_cm_south_african_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_middle_eastern$"
+ },
+ "hc_cm_south_african_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_middle_eastern$"
+ },
+ "hc_cm_south_african_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_middle_eastern$"
+ },
+ "hc_cm_south_african_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_middle_eastern$"
+ },
+ "hc_cm_south_african_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_middle_eastern$"
+ },
+ "hc_cm_south_african_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_middle_eastern$"
+ },
+ "hc_cm_south_african_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_north_asian$"
+ },
+ "hc_cm_south_african_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_north_asian$"
+ },
+ "hc_cm_south_african_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_north_asian$"
+ },
+ "hc_cm_south_african_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_north_asian$"
+ },
+ "hc_cm_south_african_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_north_asian$"
+ },
+ "hc_cm_south_african_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_north_asian$"
+ },
+ "hc_cm_south_african_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_south_asian$"
+ },
+ "hc_cm_south_african_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_south_asian$"
+ },
+ "hc_cm_south_african_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_south_asian$"
+ },
+ "hc_cm_south_african_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_south_asian$"
+ },
+ "hc_cm_south_african_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_south_asian$"
+ },
+ "hc_cm_south_african_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_south_asian$"
+ },
+ "hc_cm_south_african_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_south_african_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_southeast_asian$"
+ },
+ "hc_cm_south_african_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_south_african_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_south_african_southeast_asian$"
+ },
+ "hc_cm_south_african_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_south_african_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_southeast_asian$"
+ },
+ "hc_cm_south_african_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_south_african_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_south_african_southeast_asian$"
+ },
+ "hc_cm_south_african_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_south_african_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_southeast_asian$"
+ },
+ "hc_cm_south_african_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_south_african_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_south_african_southeast_asian$"
+ },
+ "hc_cm_swiss_african_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_african$"
+ },
+ "hc_cm_swiss_african_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_african$"
+ },
+ "hc_cm_swiss_african_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_african$"
+ },
+ "hc_cm_swiss_african_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_african$"
+ },
+ "hc_cm_swiss_african_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_african$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_african$"
+ },
+ "hc_cm_swiss_african_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_african$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_african$"
+ },
+ "hc_cm_swiss_central_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_central_asian$"
+ },
+ "hc_cm_swiss_central_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_central_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_central_asian$"
+ },
+ "hc_cm_swiss_central_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_central_asian$"
+ },
+ "hc_cm_swiss_central_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_central_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_central_asian$"
+ },
+ "hc_cm_swiss_central_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_central_asian$"
+ },
+ "hc_cm_swiss_central_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_central_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_central_asian$"
+ },
+ "hc_cm_swiss_east_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_east_asian$"
+ },
+ "hc_cm_swiss_east_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_east_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_east_asian$"
+ },
+ "hc_cm_swiss_east_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_east_asian$"
+ },
+ "hc_cm_swiss_east_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_east_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_east_asian$"
+ },
+ "hc_cm_swiss_east_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_east_asian$"
+ },
+ "hc_cm_swiss_east_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_east_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_east_asian$"
+ },
+ "hc_cm_swiss_indigenous_american_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_indigenous_american$"
+ },
+ "hc_cm_swiss_indigenous_american_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_indigenous_american$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_indigenous_american$"
+ },
+ "hc_cm_swiss_indigenous_american_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_indigenous_american$"
+ },
+ "hc_cm_swiss_indigenous_american_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_indigenous_american$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_indigenous_american$"
+ },
+ "hc_cm_swiss_indigenous_american_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_indigenous_american$"
+ },
+ "hc_cm_swiss_indigenous_american_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_indigenous_american$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_indigenous_american$"
+ },
+ "hc_cm_swiss_indigenous_oceanic_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_indigenous_oceanic$"
+ },
+ "hc_cm_swiss_indigenous_oceanic_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_indigenous_oceanic$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_indigenous_oceanic$"
+ },
+ "hc_cm_swiss_indigenous_oceanic_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_indigenous_oceanic$"
+ },
+ "hc_cm_swiss_indigenous_oceanic_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_indigenous_oceanic$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_indigenous_oceanic$"
+ },
+ "hc_cm_swiss_indigenous_oceanic_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_indigenous_oceanic$"
+ },
+ "hc_cm_swiss_indigenous_oceanic_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_indigenous_oceanic$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_indigenous_oceanic$"
+ },
+ "hc_cm_swiss_middle_eastern_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_middle_eastern$"
+ },
+ "hc_cm_swiss_middle_eastern_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_middle_eastern$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_middle_eastern$"
+ },
+ "hc_cm_swiss_middle_eastern_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_middle_eastern$"
+ },
+ "hc_cm_swiss_middle_eastern_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_middle_eastern$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_middle_eastern$"
+ },
+ "hc_cm_swiss_middle_eastern_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_middle_eastern$"
+ },
+ "hc_cm_swiss_middle_eastern_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_middle_eastern$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_middle_eastern$"
+ },
+ "hc_cm_swiss_north_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_north_asian$"
+ },
+ "hc_cm_swiss_north_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_north_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_north_asian$"
+ },
+ "hc_cm_swiss_north_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_north_asian$"
+ },
+ "hc_cm_swiss_north_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_north_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_north_asian$"
+ },
+ "hc_cm_swiss_north_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_north_asian$"
+ },
+ "hc_cm_swiss_north_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_north_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_north_asian$"
+ },
+ "hc_cm_swiss_south_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_south_asian$"
+ },
+ "hc_cm_swiss_south_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_south_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_south_asian$"
+ },
+ "hc_cm_swiss_south_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_south_asian$"
+ },
+ "hc_cm_swiss_south_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_south_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_south_asian$"
+ },
+ "hc_cm_swiss_south_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_south_asian$"
+ },
+ "hc_cm_swiss_south_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_south_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_south_asian$"
+ },
+ "hc_cm_swiss_southeast_asian_cultural_acceptance_modifier_negative": {
+  "en": "$hc_cm_swiss_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_southeast_asian$"
+ },
+ "hc_cm_swiss_southeast_asian_cultural_acceptance_modifier_positive": {
+  "en": "$hc_cm_swiss_southeast_asian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $hc_cm_swiss_southeast_asian$"
+ },
+ "hc_cm_swiss_southeast_asian_fervor_target_modifier_negative": {
+  "en": "$hc_cm_swiss_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_southeast_asian$"
+ },
+ "hc_cm_swiss_southeast_asian_fervor_target_modifier_positive": {
+  "en": "$hc_cm_swiss_southeast_asian$ Fervor Target",
+  "de": "Eifer-Zielwert: $hc_cm_swiss_southeast_asian$"
+ },
+ "hc_cm_swiss_southeast_asian_standard_of_living_modifier_negative": {
+  "en": "$hc_cm_swiss_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_southeast_asian$"
+ },
+ "hc_cm_swiss_southeast_asian_standard_of_living_modifier_positive": {
+  "en": "$hc_cm_swiss_southeast_asian$ Standard of Living",
+  "de": "Lebensstandard: $hc_cm_swiss_southeast_asian$"
  },
  "hc_dutch_african_cultural_acceptance_modifier_negative": {
   "en": "$hc_dutch_african$ Cultural Acceptance",

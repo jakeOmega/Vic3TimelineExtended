@@ -143,7 +143,7 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 
 ## Culture merge list
 
-The 34 merges from [Culture merges](08-states.md#culture-merges). Tier is the
+The 38 merges from [Culture merges](08-states.md#culture-merges). Tier is the
 tier a merge starts on; a culture marked with another tier joins on that
 tier's conditions. A merge marked existing folds its constituent cultures into a
 culture the game already has. A culture in the last column doesn't join while
@@ -190,6 +190,10 @@ a law or literacy must keep holding, or the merge pauses.
 | East African | Swahili, Nyamwezi, Sukuma | Yao, Makua, Lacustrine Bantu, Kikuyu | 2 | Public Schools or 60% literacy |
 | Mongol (existing) | Mongol, Buryat | Kalmyk | 1 | none |
 | Polynesian (existing) | Polynesian, Hawaiian | Māori | 1 | none |
+| Canadian | Anglo-Canadian, Franco-Canadian | none | 3 | The Cross-Family Culture Merges rule. Shares Anglo-Canadian with Anglophone: whichever runs first takes it |
+| Belgian | Flemish, Wallonian | none | 3 | The Cross-Family Culture Merges rule. Shares Flemish with Dutch and Wallonian with French: whichever runs first takes it |
+| Swiss | Alemannic, Franco-Provençal | none | 3 | The Cross-Family Culture Merges rule. Shares Alemannic with German: whichever runs first takes it |
+| South African | Zulu (tier 2; Greater Nguni once that merge is complete), Sotho (tier 1), Tswana (tier 1), Boer | Xhosa (tier 1), Nguni (tier 1), Griqua (tier 1b), Khoisan | 3 | The Cross-Family Culture Merges rule |
 
 ## City-state list
 

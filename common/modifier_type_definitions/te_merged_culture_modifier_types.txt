@@ -175,6 +175,38 @@ state_cm_east_african_standard_of_living_add = {
 	}
 }
 
+state_cm_canadian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_cm_belgian_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_cm_swiss_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_cm_south_african_standard_of_living_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 10_country_cultural_acceptance_culture_modifier_types.txt ----
 
 country_cm_german_cultural_acceptance_add = {
@@ -345,6 +377,38 @@ country_cm_east_african_cultural_acceptance_add = {
 	}
 }
 
+country_cm_canadian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_cm_belgian_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_cm_swiss_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_cm_south_african_cultural_acceptance_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
 # ---- as vanilla's 11_country_fervor_taget_culture_modifier_types.txt ----
 
 country_fervor_target_cm_german_add = {
@@ -508,6 +572,38 @@ country_fervor_target_cm_pan_malay_add = {
 }
 
 country_fervor_target_cm_east_african_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_canadian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_belgian_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_swiss_add = {
+	decimals = 1
+	color = good
+	game_data = {
+		ai_value = 0
+	}
+}
+
+country_fervor_target_cm_south_african_add = {
 	decimals = 1
 	color = good
 	game_data = {

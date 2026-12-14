@@ -305,3 +305,39 @@ te_cmg_polynesian_bar = {
 	min_value = 0
 	max_value = 100
 }
+
+te_cmg_canadian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_belgian_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_swiss_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_cmg_south_african_bar = {
+	name = "te_cm_bar_name"
+	desc = "te_cm_bar_desc"
+	default_green = yes
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

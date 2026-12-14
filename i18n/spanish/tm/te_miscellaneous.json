@@ -30115,6 +30115,10 @@
   "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
   "es": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nNuestros colectivos de la fusión se convierten tanto más rápido. Los colectivos de un súbdito o un miembro del bloque se convierten según la cifra propia de ese país. $law_public_schools$, el $institution_ministry_of_culture$ (cada nivel), $radio$, $film$ y $mass_propaganda$ la aumentan. La alfabetización de un colectivo y la urbanización de su estado la aceleran también, más o menos tanto como todos estos juntos."
  },
+ "te_cm_status_cross_rule_off": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",
+  "es": "La regla de partida $rule_culture_merges_cross_family_rule$ está desactivada. No puede empezar ninguna fusión entre familias lingüísticas, y ninguna cultura que necesite la tecnología $universal_translation$ se une a una, hasta que se vuelva a activar."
+ },
  "te_cm_status_elsewhere": {
   "en": "Another country has started this merge.",
   "es": "Otro país ha iniciado esta fusión."
@@ -30150,6 +30154,10 @@
  "te_cm_tt_carries_on": {
   "en": "The merge is complete, and we carry it on: a culture that joined under us is still converting, or one listed below can still join under us.",
   "es": "La fusión está completa y la continuamos: una cultura que se unió bajo nosotros sigue convirtiéndose, o una de las que figuran abajo aún puede unirse bajo nosotros."
+ },
+ "te_cm_tt_cross_rule_on": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is on.",
+  "es": "La regla de partida $rule_culture_merges_cross_family_rule$ está activada."
  },
  "te_cm_tt_dlc_off_rp1_content": {
   "en": "The $dlc008$ content is off. With it on, the base game's own $je_brazilian_nation_building$ entry merges these cultures instead.",
@@ -30190,6 +30198,10 @@
  "te_cm_tt_tech_3": {
   "en": "$television$ is researched.",
   "es": "Se ha investigado la tecnología $television$."
+ },
+ "te_cm_tt_tech_4": {
+  "en": "$universal_translation$ is researched.",
+  "es": "Se ha investigado la tecnología $universal_translation$."
  },
  "te_construction_market_bg": {
   "en": "Construction Sites",

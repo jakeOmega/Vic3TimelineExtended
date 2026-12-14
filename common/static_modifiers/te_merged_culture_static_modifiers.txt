@@ -215,6 +215,46 @@ cm_east_african_standard_of_living_modifier_negative = {
 	state_cm_east_african_standard_of_living_add = 1
 }
 
+cm_canadian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_canadian_standard_of_living_add = 1
+}
+
+cm_canadian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_canadian_standard_of_living_add = 1
+}
+
+cm_belgian_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_belgian_standard_of_living_add = 1
+}
+
+cm_belgian_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_belgian_standard_of_living_add = 1
+}
+
+cm_swiss_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_swiss_standard_of_living_add = 1
+}
+
+cm_swiss_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_swiss_standard_of_living_add = 1
+}
+
+cm_south_african_standard_of_living_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	state_cm_south_african_standard_of_living_add = 1
+}
+
+cm_south_african_standard_of_living_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	state_cm_south_african_standard_of_living_add = 1
+}
+
 # ---- as vanilla's 10_culture_cultural_acceptance_modifiers.txt ----
 
 cm_german_cultural_acceptance_modifier_positive = {
@@ -427,6 +467,46 @@ cm_east_african_cultural_acceptance_modifier_negative = {
 	country_cm_east_african_cultural_acceptance_add = 1
 }
 
+cm_canadian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_canadian_cultural_acceptance_add = 1
+}
+
+cm_canadian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_canadian_cultural_acceptance_add = 1
+}
+
+cm_belgian_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_belgian_cultural_acceptance_add = 1
+}
+
+cm_belgian_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_belgian_cultural_acceptance_add = 1
+}
+
+cm_swiss_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_swiss_cultural_acceptance_add = 1
+}
+
+cm_swiss_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_swiss_cultural_acceptance_add = 1
+}
+
+cm_south_african_cultural_acceptance_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_cm_south_african_cultural_acceptance_add = 1
+}
+
+cm_south_african_cultural_acceptance_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_cm_south_african_cultural_acceptance_add = 1
+}
+
 # ---- as vanilla's 11_culture_fervor_target_modifiers.txt ----
 
 cm_german_fervor_target_modifier_positive = {
@@ -637,4 +717,44 @@ cm_east_african_fervor_target_modifier_positive = {
 cm_east_african_fervor_target_modifier_negative = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
 	country_fervor_target_cm_east_african_add = 1
+}
+
+cm_canadian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_canadian_add = 1
+}
+
+cm_canadian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_canadian_add = 1
+}
+
+cm_belgian_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_belgian_add = 1
+}
+
+cm_belgian_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_belgian_add = 1
+}
+
+cm_swiss_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_swiss_add = 1
+}
+
+cm_swiss_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_swiss_add = 1
+}
+
+cm_south_african_fervor_target_modifier_positive = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds"
+	country_fervor_target_cm_south_african_add = 1
+}
+
+cm_south_african_fervor_target_modifier_negative = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds"
+	country_fervor_target_cm_south_african_add = 1
 }

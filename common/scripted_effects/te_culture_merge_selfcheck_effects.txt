@@ -3,7 +3,7 @@
 # (docs/testing/culture-merges-playtest.md, "Self-checks"; the on_actions file of the same name
 # lists the hooks and the rows)
 # ============================================================================
-# Fourteen engine facts the culture merges rest on that nobody has verified. Each check logs
+# Fifteen engine facts the culture merges rest on that nobody has verified. Each check logs
 # `TE_SELF_CHECK OK|BROKEN <name>` with its numbers, once a game, behind a latch global
 # (te_cm_chk_<name without cm_>_done), and leaves out inputs that would make OK a false pass.
 # Every value it prints is copied into a te_cm_chk_* global first and read back with
@@ -35,6 +35,7 @@
 #                                 te_cm_chk_strip_verify     read at that country's next strip pass
 #   cm_tradition_carried          te_cm_chk_traditions       the monthly passes of te_cmg_carry_traditions
 #   cm_definition_inject          te_cm_chk_definition_inject   GER's definition, at the first global pulse
+#   cm_own_family                 te_cm_chk_own_family       cm_canadian's minted language family, at the first global pulse
 #   cm_community_lift             te_cm_chk_lift_before      the first lift of a new community's penalty, read on the
 #                                 te_cm_chk_lift_after       global pulse 30 days later
 #                                 te_cm_chk_lift
@@ -862,6 +863,38 @@ te_cm_chk_definition_inject = {
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN cm_definition_inject merged=no date=[TimeKeeper.GetCurrentDate.GetString] (GER's definition does not list cm_german: the INJECT did not apply)"
+		}
+	}
+}
+
+# ----------------------------------------------------------------------------
+# cm_own_family: a cross-family result's language family of its own
+# ----------------------------------------------------------------------------
+
+# A tier 4 merge's result speaks language_cm_<m>, whose trait_group is a family the mod mints,
+# language_group_cm_<m> (common/discrimination_trait_groups/te_merged_culture_trait_groups.txt; cross-family spec
+# section 6). No vanilla culture belongs to a family with one member, so whether the engine reads it is unverified.
+# Canadian stands for all of them: at the first global pulse, rule on or off,
+#   OK      cm_canadian has language_group_cm_canadian, does not have Anglo-Canadian's Germanic family, and
+#           Anglo-Canadian does not have the minted one: the family is the result's own.
+#   BROKEN  any of the three fails. Fallback: the lead culture's family (gen_culture_merges._traits_for).
+te_cm_chk_own_family = {
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_cm_chk_own_family_done }
+			exists = cu:cm_canadian
+		}
+		set_global_variable = { name = te_cm_chk_own_family_done value = yes }
+		if = {
+			limit = {
+				cu:cm_canadian = { has_discrimination_trait_group = language_group_cm_canadian }
+				NOT = { cu:cm_canadian = { has_discrimination_trait_group = language_group_germanic } }
+				NOT = { cu:anglo_canadian = { has_discrimination_trait_group = language_group_cm_canadian } }
+			}
+			debug_log = "TE_SELF_CHECK OK cm_own_family date=[TimeKeeper.GetCurrentDate.GetString] (cm_canadian reads language_group_cm_canadian and not Germanic; Anglo-Canadian does not read the minted family)"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN cm_own_family date=[TimeKeeper.GetCurrentDate.GetString] (the minted family language_group_cm_canadian is not cm_canadian's alone: give a tier 4 result's language the lead culture's family in gen_culture_merges._traits_for)"
 		}
 	}
 }

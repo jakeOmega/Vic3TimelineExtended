@@ -592,7 +592,7 @@ te_cmg_start_nguni_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_nguni_effect_tt
-			te_cmg_start = { MERGE = nguni RESULT = cm_nguni }
+			te_cmg_start_switchable = { MERGE = nguni RESULT = cm_nguni }
 		}
 	}
 }
@@ -747,6 +747,110 @@ te_cmg_start_polynesian_button = {
 		custom_tooltip = {
 			text = te_cmg_start_polynesian_effect_tt
 			te_cmg_start = { MERGE = polynesian RESULT = polynesian }
+		}
+	}
+}
+
+te_cmg_start_canadian_button = {
+	name = "te_cmg_start_canadian_button"
+	desc = "te_cmg_start_canadian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_canadian ?= 1 global_var:te_cm_state_canadian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_canadian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_canadian_effect_tt
+			te_cmg_start = { MERGE = canadian RESULT = cm_canadian }
+		}
+	}
+}
+
+te_cmg_start_belgian_button = {
+	name = "te_cmg_start_belgian_button"
+	desc = "te_cmg_start_belgian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_belgian ?= 1 global_var:te_cm_state_belgian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_belgian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_belgian_effect_tt
+			te_cmg_start = { MERGE = belgian RESULT = cm_belgian }
+		}
+	}
+}
+
+te_cmg_start_swiss_button = {
+	name = "te_cmg_start_swiss_button"
+	desc = "te_cmg_start_swiss_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_swiss ?= 1 global_var:te_cm_state_swiss ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_swiss_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_swiss_effect_tt
+			te_cmg_start = { MERGE = swiss RESULT = cm_swiss }
+		}
+	}
+}
+
+te_cmg_start_south_african_button = {
+	name = "te_cmg_start_south_african_button"
+	desc = "te_cmg_start_south_african_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_south_african ?= 1 global_var:te_cm_state_south_african ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		custom_tooltip = {
+			text = te_cm_tt_cross_rule_on
+			te_cm_cross_family_on = yes
+		}
+		te_cmg_south_african_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_south_african_effect_tt
+			te_cmg_start = { MERGE = south_african RESULT = cm_south_african }
 		}
 	}
 }

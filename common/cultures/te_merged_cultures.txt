@@ -2826,3 +2826,392 @@ cm_east_african = {
 	}
 	seal_and_signature_texture = "gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_middle_east.dds"
 }
+
+# Canadian: anglo_canadian, franco_canadian
+cm_canadian = {
+	color = rgb{ 200 30 45 }
+	religion = protestant
+	heritage = heritage_north_american_settler
+	language = language_cm_canadian
+	obsessions = {
+		tea
+	}
+	traditions = { }
+	male_common_first_names = {
+		Albert Alexander Alfred Angus Archibald Arthur Absalom Bartholomew Benjamin Charles Christopher
+		Colin David Donald Edmund Emerson Ely Frederick Francis George Gordon Hugh Herbert Hamilton
+		Hiram James John Joseph Jonas Mackenzie Mark Matthew Michael Marshall Milo Nicholas Norman Oscar
+		Oliver Patrick Paul Peter Robert Randolph Reuben Samuel Simon Sydney Solomon Thomas William
+		Zacheus Adolphe Alain Alphonse Athanase Auguste-Real Charles-Seraphin CE_saire Clerbaud
+		Denis-Benjamin Dionel Elzear Etienne-Paschal Eustache Francois-Edouard Georges Gilles Guillaume
+		Guillaume-Alphonse Hector-Louis Henri Honore Jacques Jean Jean-Baptiste Jean-Docile Jean-Paul
+		Joseph-Oscar Joseph-Remi Jacques-Guillaume Joseph-MoI_se Laurent-Olivier Leandre Louis-Adelard
+		Louis-Joseph Louis-Olivier Louis-Philippe Louis-Rodrigue Marcel Mathieu Michel ME_dE_ric
+		Marc-Pascal Narcisse-Fortunat Napoleon Nicolas Olivier Olivier-Napoleon Pierre Pierre-Aurele
+		Pierre-Stanislas PraxE_de Paul-Augustin RenE_-E_douard Simon-Napoleon Telesphore ThE_odore
+		Theophile Ulric-Joseph Valmont
+	}
+	female_common_first_names = {
+		Agnes Alice Amelia Anne Berengera Caroline Charlotte Clara Clementina Constance Edith Eleanor
+		Eliza Ellen Emily Ethelwyn Florence Frances Georgina Grizelda Harriet Helena Henriette Hortense
+		Jane Josephine Julia Katie Lily Louisa Lucy Margaret Martha Mary Matilda Pamelia Pauline Pearl
+		Rebecca Rhoda Rosanna Sarah Victoria Virna Andrea Anne-Marie Antonia Antonine Azelie Agathe
+		Blanche Catherine Cora Denise Dina Edith_2 Elise Elizabeth Elmire Esther Grace Helene_2 Isabelle
+		Jacqueline Jeanne Julie Louise Marcia Marie Marie-Amable Marie-Anne Marie-Louise Marinda
+		Marjolaine Maxime Marie-GeneviE_ve Madeleine Pierrette Philloma Raymonde Sophie Yvette
+	}
+	noble_last_names = {
+		Abbott Acheson Allan Bishop Byng Baby Boulton Bowen Colborne Clark Clarkson Crookshanks Dickson
+		Duncan Elmsley FitzGibbon Galt Gates Hamilton-Temple-Blackwood Hagerman Heward Jarvis Jones
+		Kempt Lambton Lansdowne Lennox Lisgar Lorne Macdonald Monck Macaulay MacNab McGill McGillivray
+		Mountain Munro Nichol Osgoode Preston Powell Robinson Stanley Shaw Sherwood Smith Strachan
+		Sewell Stewart Thomson Whitworth-Aylmer Young Bedard Bellemare Boucher_de_Niverville Bureau
+		Bigot Le_Blanc Bissot Bruneau Boucher_de_Boucherville Bizard Bergier Cartier
+		Chartier_de_LotbiniE_re Coulon_de_Villiers Crevier_de_Saint-FranC_ois Chomedey_de_Maisonneuve
+		Chapis Casgrain Charest Le_Gardeur_de_Courtmanche Couillard-DesprE_s ChA_tellerault Crisafy
+		Chassegros_de_LE_ry Coffin David Dubuisson Dumoulin Denoncourt Dancause Deschamps Dionne DubE_
+		Drapeau Dizy_de_Montplaisir E_mond Fraser Faribault Gagnon-Belzile de_Gonzague_BaillairgE_ Gugy
+		Guy HE_tu Hertel_de_Rouville Hertel_de_La_FresniE_re Juchereau_de_Maur Juchereau_de_Saint-Denis
+		Jarret_de_VerchE_res Lajoie Lavoie Lebel Letellier LE_vesque Lizotte Lacroix Lesueur
+		Lepage_de_Saint-Claire de_LanouguE_re Leneuf_du_HE_risson Legardeur_de_Repentigny de_Lessard
+		Malhiot Michaud Miville-DeschE_nes Martineau Masson Margane_de_Lavaltrie Le_Moyne_de_Longueuil
+		Mauvide Normand Le_Noblet_Duplessis NoE_l Ouellet Papineau Polette Panneton Pozer Pelletier
+		Plourde PE_Caudy_de_Contrecoeur de_Puiseaux Richer_LaflE_che Roger de_Rastel_de_Rocheblave
+		de_Roybon_d_Allonne de_Ramezay Surrette Sabrevois Soucy de_Saint-Ours de_Saint-PE_re Senet
+		Simonnet de_Sabrevois_de_Bleury de_Sales_LaterriE_re Turcotte Taschereau Thiboutot Turgeon
+		Trotain Trottier_DesriviE_res_Beaubien Wurtele
+	}
+	common_last_names = {
+		Atkinson Affleck Armour Alway Armstrong Bates Beavan Beckwith Bernard Bethune Bishop Blewett
+		Bowell Bradford Brown Beattie Bennett Bowes Beard Beaty Boswell Burke Beasley Bidwell Beardsley
+		Burnham Burritt Burwell Calder Campbell Caron Churchill Clark Coleman Conan Corrigan Crawford
+		Currie Curzon Cushing Coulebourn Cameron Coventry Cleary Clay Croll Coatsworth Church Crysler
+		Cumming Cook Caldwell Chisholm Cornwall Cartwright Deeks Dickey Diggs Dougall Duncan Davis Drake
+		Dunlop Detlor Duncombe Ewing Elliott Field Fleming Foster Fothergill Ferrie Garner Graham
+		Guthrie Gurnett Geary Gordon Gowan Harrison Hayes Herbert Holmes Hughes Horne Hanna Howell
+		Harman Howland Hocken Hiltz Hornor Hagerman Hunter Hotham Ingersoll Jennings Jones Jackson
+		Jarvis Katzmann Kemp Kennedy King Kearns Langton Lawson Lefevre Leprohon Lefferty Mackenzie
+		MacNab Maitland McDonald McIlwraith McIsaac McKellar Merrick Mewburn Mitchell Montgomery Moodie
+		Morin Mountcastle Murray MacDonell McGregor Mason Morrison Medcalf Manning Morris McMurrich
+		Maguire McBride Macdonell Matthews McCall McLean Malloch Marks Mathewson McCarger Merritt Murney
+		Manahan McCrae McMicking Moore Neil Newhall Norton Oliver Panet Parke Patterson Piers Pope
+		Pottinger Perry Peterson Playter Prince Rae Robertson Rogers Ross Richards Robinson Read Randal
+		Rolph Rykert Ruttan Sedgewick Shaw Sheard Sivell Smith Strong Scott Smythe Shepard Sullivan
+		Simpson Scollick Shaver Shade Salmon Thompson Tisdale Tonge Traill Trenholme Tworney Tuson
+		Thomson Thorburn Urquhart Vail Vining Walker Walshe Wetherald White Wigle Winter Wilson Wemp
+		Wilkinson Walsh Willson Wells Woodruff Alleyn Angers Asselin Achim Archambeault Babineau Belleau
+		Brosseau Beaubien Biroleau BE_chard Bergevin Bellerose Blanchet Blais Benoit Beaudreau Bachand
+		Bessette Cauchon Coursol Coupal Catudal Chapais ClE_ment Chauveau CoutlE_e Chapleau Craig
+		Dumouchel Duval Dugal Dufresne David Dorion Desaulniers Dugas Dumoulin DE_silet Faucher Fremont
+		Fortier Fortin Gallant Garneau Gault Goyer Gendron Gaudet GE_linas Garon Hamel Hebert Jalbert
+		JettE_ Jodoin Langelier Langevin Laviolette Leblanc Lemesurier Loughry Lacerte LE_pine Lanctot
+		Laberge Lecavalier LavallE_e Lafontaine Larue Marchand Masson Meloche Mercier Morrin Manseau
+		Major Merrill Monet Moll Molleur Mailloux Mauvide Nantel Nadeau Ouimet Painchaud Parent Peladeau
+		Pellerin Pelletier Paradis Panneton Poirier Pozer Poupore Robitaille Rodier Roque Roy RhE_aume
+		Robert Senecal Simard Sainte-Marie SE_nE_cal Tache Taillon Tanguay Tessier Thibeault Turcotte
+		Tremblay ThE_rien Vallieres Viger Verreault
+	}
+	graphics = european
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# Belgian: flemish, wallonian
+cm_belgian = {
+	color = rgb{ 230 190 20 }
+	religion = catholic
+	heritage = heritage_netherlandish
+	language = language_cm_belgian
+	obsessions = {
+		coffee
+	}
+	traditions = { }
+	male_common_first_names = {
+		Adolf Adolphe Adriaan Albert Alexander Alexandre Alfons Alphonse Andries Antoine Auguste
+		Bonifaas Boudewijn Camille Charles Constant David Diederik Desire Edmond Emmanuel Etienne Eugene
+		Ferdinand Filip Frans Francois Frederik Felix Guillaume Gustave Hendrik Henri Herman Ignaas
+		Ignace Jan Jean Jean-Baptiste Jean_Francois Jean-Jacques Jean-Louis Jochem Joseph Josse Jozef
+		Jules Karel Laurens Leopold Louis Lucien Leon LE_onard Manfred Mathias Nicolas Nikolaas Olivier
+		Paul Philippe Philippe-Joseph Pierre Pieter Robert Sylvain Theodoor Victor Vincent Werner Willem
+		Alexis Andre Barthelemy Baudouin Blaise Clement Damien Didier Fernand Feullien Florent Frederic
+		Georges Gilles Gerard_2 Hercule Hubert Isidore Jacques Lambert Laurent Leopold_2 Mathieu Maxime
+		Maximilien Pascal Patrice Pierre-Guillaume Sebastien Theophile Edouard Emile
+	}
+	female_common_first_names = {
+		Clementine Charlotte Christine Hendrika Henrieette Josepha Josephine Leocadie Louise Marie
+		Mathilde Nathalie Stefanie Alix Amelie Andree Catherine Cecilia_2 Francoise Helene Jeanne
+		Marguerite Madeleine Merie-Alix Sophie Vincentia Yvonne
+	}
+	noble_last_names = {
+		van_Asseliers van_Boisschot du_Bois_de_Vroylande Coomans_de_Brachene de_Croeser
+		Coopieters_-t_Wallant De_Deurwaerder Goddyn Van_Huele de_Jaegher de_Kerchove_de_Denterghem
+		De_Munck_Moerman van_der_Noot Van_Naemen De_Smedt de_Watervliet van_Zuylen_van_Nyevelt
+		Quarles_van_Ufford Annez_de_Zillebroeck Boucqueau_de_Villeraye Desmanet_de_Biesme
+		Surlet_de_Chokier Surmont_de_Volsberghe de_Jonghe_d_Ardoye de_Meer_de_Moorsel
+		de_Theux_de_Meylandt Vilain_XIIII de_Croy Goubau d_Harscamp de_Laguiche de_Merode
+		de_Thezan_Poujol d_Ursel d_Udekem de_Selys_Longchamps de_Coppin_de_Falaen du_Val_de_Beaulieu
+	}
+	common_last_names = {
+		Andries Barbanson Barthelemy Beaucarne Beernaert Berthels Bethune Beyts Bischoff Blomme Bosmans
+		Buylaert Buyse Claes Claus Cogels Cols Coppens Coppieters Corten Cruts Dayeneux Delberke
+		Delehaye Delwarde Destouvelles Deswert Devaux Dhanis Domis Fransman Gelders Geudens Goethals
+		Hennequin Huysman_d_Annecroix Jacobs Janssens Joos Jottrand Kockaert Ledeganck Lefebvre Liedts
+		Marcq Meeus Morel Moyersoen Mulle Nypels Ooms Osy Peemans Peeters Petens Rodenbach Roels Rosseuw
+		Rouppe Rutten Schollaert Serruys Simons Speelman Struye Terlinden Teuwens Thienpont Tilkens
+		Vandive Verbeke Vercruysse Verduyn Vergauwen Verseyden_de_Varick Verwilghen Wallaert Wannaar
+		Werbrouck Wyvekens d_Ansembourg d_Arschot_Schoonhoven d_Hanens de_Brouckere de_Celles de_Coninck
+		de_Decker de_Foere de_Gaesebeke de_Ghellink de_Grez de_Haerne de_Jonghe de_Langhe de_Leeuw
+		de_Leuze de_Man de_Meester de_Muelenaere de_Merode de_Pelichy de_Renesse de_Robiano de_Rodes
+		de_Roo de_Ryckere de_Smet de_Tiecken de_Viron de_Woelmont du_Bois van_Caloen van_Casteel
+		van_Crombrugghe van_Dievoet van_Dorpe van_Havre van_Hoobrouck van_Innis van_Meenen van_Neste
+		van_Snick van_Tongerloo van_Volden_de_Lombeke van_Zeeland van_de_Kerchove
+		van_de_Werve_de_Vorselaar van_de_Weyer van_den_Broucke van_den_Hove van_der_Belen
+		van_der_Bruggen van_der_Burch van_der_Eecken van_der_Linden van_der_Linden_d_Hooghvorst
+		van_der_Looy Allard Baugniet Berger Biver Blargnies Bredart Brialmont Cauvin Clerix Collet
+		Coquilhat David Davignon Defacqz Deguise Delacroix Desmanet_de_Biesme Destriveaux Dethier
+		Deville Dewandre Dreze Dumont Fallon Fendius Figeys Fleury-Dubay Fleussu Forgeur Frison Fuchs
+		Gendebien Goffint Henry Heusghem Jacques Lahure Lardinois Lebeau Leclercq Leman Malou Marlet
+		Masbourg Nagelmackers Nalinne Nothomb Orban Picquet Pirmez Pirson Petillon Raikem Roeser Rogier
+		Rouen Seron Thonus Thorn Tiberghien Wahis Wangermee Zoude d_Arenberg d_Huart d_Omalius d_Oreye
+		d_Oultremont de_Baillet de_Beaufort de_Behr de_Bocarme de_Bousies de_Broqueville de_Burlet
+		de_Chasteler de_Dixmude de_Gerlache de_Hemptinne de_Labbeville de_Lannoy de_Ligne de_Melin
+		de_Quarre de_Riquet de_Robaulx de_Rouille de_Sauvage de_Stassart de_Stockem de_Secus
+		de_Trazegnies de_Trooz de_Waha du_Bus du_Pont le_Cocq le_Hon
+	}
+	male_regal_first_names = {
+		Albert Boudewijn Karel Leopold Filip Baudouin Charles Leopold_2 Lucien Philippe
+	}
+	female_regal_first_names = {
+		Charlotte Clementine Elisabeth Louise Marie Maria_Hendrika Mathilde Stefanie ClE_mentine
+		Marie_Henriette Stephanie
+	}
+	graphics = european
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# Swiss: alemannic, francoprovencal
+cm_swiss = {
+	color = rgb{ 230 70 90 }
+	religion = protestant
+	heritage = heritage_cm_swiss
+	language = language_cm_swiss
+	obsessions = {
+		meat
+	}
+	traditions = { tradition_helvetic }
+	male_common_first_names = {
+		Adolf Alexander Anton Augustus Albert Andreas Ambros Alois Benedicht Carl Christoph Christian
+		Constant CA_sar Carl-Friedrich Dominik Damian Eduard Ernst Eugen Emil Ernst_August Friedrich
+		Franz Florian Franz_Xaver Gall Gabriel Gustav Gottfried Georg Gottlieb Hermann Heinrich Imbert
+		Johann Jakob Joseph Johann_Baptist Johann_Konrad Johann_Peter Jakob_Christoph Kaspar Klemens
+		Kajetan Konrad Ludwig Leo Manfred Martin Moritz Nazar Nikolaus Otto Oswald Peter Placidus
+		Philipp Rudolf Samuel Stephan Silvan Severin Theodor Ulrich Wolfgang Walter Wilhelm Xavier
+		AmE_dE_ AntouE_no Anjo Adrien Armand Andre BarthE_lemy BernA_rd ChA_rlo CE_sA_r E_douard
+		E_manuE_l Ercole Ernest E_tiE_no Franc_E_s Felipo Fabien FE_rnand GaspA_r GllO_do GuelyO_mo
+		Gaston Henri Hildebrand Hugo Hiacinte Jian Justo JosE_t JosE_t-Marie Jules JA_que JO_rjo
+		Jian-E_tiE_no Louis Laurence LE_O_ Michel MO_ris Marc Marius NicolA_s O_gusto PO_l Pierro
+		Roberto RenE_ Rogi_E_r Simon Sandro Tom_A_s Victor VA_rtiE_r
+	}
+	female_common_first_names = {
+		Anna Barbara Emilie Gertrud Germaine Henriette Isabelle Johanna Julie Lydia Maria Rosalie
+		Adelayida Ana BE_atriz Bianca BE_rta Cristina Denise FE_dE_rica FelibE_rta GabriE_la GllO_dina
+		Guila JiA_na Louise LE_onora LO_ra MargarE_ta O_rE_lie Sara Yolanda
+	}
+	noble_last_names = {
+		von_Bonstetten von_BU_ren von_Bergmann von_Donatz Effinger von_Erlach von_Frisching
+		von_Graffenried von_Hettlingen Lentulus Lombach von_Ligerz May von_Muelinen von_Muralt
+		von_Reding-Biberegg von_RU_pplin von_Salis-Soglio von_Steiger von_Schorno von_Streng von_Tavel
+		von_Thurn von_Wattenwyl von_Weber Zehender
+	}
+	common_last_names = {
+		Ador Anderwert Angehrn Altwegg Aepli Brenner BA_chtold Bacher BlO_sch Barblan Balmer Bodenheimer
+		Bitzius Burren Benzinger BU_eler Bachmann Bamert Bettschart Binzegger Calonder Corrodi Castell
+		Camenzind Deucher DA_hler Dieth Dinkelmann DU_rrenmatt DU_ggelin Dumelin Enderlin ElsA_sser
+		Eggenschwyler Eggli Eberle Etter Egloff Fornerod Funk Fassbind Freyenmuth Haab Herzog Haller
+		HU_gelberger Henggeler Hegglin Iten Jaggi Knusel Kuoni Kurz KlA_y KO_nitzer KU_ndig KA_lin
+		Leinert Loosli Lindt Lienhard Lohner Litschi Loser Labhardt Leutenegger Motta Munzinger Meyer
+		Morel Marti Minder Morgenthaler Moser Mettler Moos Merz MO_rikofer Naff Nussbaumer Oethiker
+		Ochsner RA_z Ritschard Ruoss Rogenmoser Ruckstuhl Reutlinger Roth Schneider de_Staeel
+		Siegwart-Muller Stutz Streiff StA_mpfli Stockmar Schurer SchA_r Simonin Stutzer Steinegger
+		Styger Sidler Schwerzmann Sulzberger Scherb Tschudi Tschiemer Theiler Trinkler Usteri ValA_r
+		Villiger Wille Wyss Wynistorf Willi Winet Wiss Zeni Zeerleder Ziltener ZU_rcher Ansermet
+		Anthonioz Addor Aynard Ambuel Asperlin Agodino Auberjonois Aeby Blavignac Berlioz Burdet Baud
+		Balavoine Boissonnas Bret Beller Bornens Brand Bal Baizelon Berthoz Bornichet Buffat BiO_rd
+		Blatter BurcA_rd Chappuis Chappaz Combaz Choisy Christen Charvaz Catagnolaz Cattin Calliaz
+		Chatagnat Cognac Colletaz Corchier Curtenaz Curial CO_rtecuisse Clerc Chaudet Comtesse Dunant
+		Deletraz Deruaz Ducroz Dupraz Darier Destraz Denkinger Duckert Dorz Decurninge Desgrande DiE_moz
+		Demotz Dufour Elzingre Epelly Esquillan Eigler Fritz Fabri Fournier Ferrier Franchet Fumaz
+		Fogliardi Girardin Gotteland Gaillard Goth Genequand Guillot Gonnet Gaydioz Godet Gustaz Grainez
+		Gachet Gendre Goddet Gonod Guonoz GO_chat Guisan Hugonnin Hirschgartner Jaquet Jacottet Jacquier
+		Josseron Journal Justiniani Jardinier Jost Jordan Jans Jeanjaquet Jolissaint Keller Lenoir Lucas
+		Lacombe Laplace Laperiere Laravoire Lucendre LE_pine LiotA_rd Morand Mugnier Martin Matossi
+		Maystre Muller Mermillod Machard Maillet Messiez Metraz Michard Molaz Mortmard Moyriaz
+		ME_rmelyO_d Nicoud Neyret Ostervald Pernoud Personnaz Poulin PagE_t Parenthoux Pellet Pernod
+		Pochon Quillot Ronjat Riond Rivollet Roehrich Rochat Roten Ruffinen Rosand Roloz Ramuz Ruchet
+		Ruchonnet Saillet Samoens SursE_x SolA_r Sache Saunier Sermet Squilian Sonzhon Thomas Tronchin
+		Tissot Taninge Tasso Tappolet Truffier Vittoz Vaucher Vulliet Vallette VeiniE_ Vincent Vionnet
+		Viviant Voisin
+	}
+	graphics = european
+	ethnicities = {
+		1 = caucasian
+	}
+}
+
+# South African: zulu/cm_nguni, sotho, tswana, boer (optional: xhosa, nguni, griqua, khoisan)
+cm_south_african = {
+	color = rgb{ 0 122 77 }
+	religion = animist
+	heritage = heritage_cm_south_african
+	language = language_cm_south_african
+	traditions = { }
+	male_common_first_names = {
+		Cetshwayo Dabulamanzi Dingiswayo Gawozi Hamu Hehlokazulu Mahubulwana Manyonyoba Mavumengwana
+		Mbilini Mgojana Mkhosana Mnyamana Ntshingwayo Sekethwayo Sekhukhune Senzagkhona Sigujana Sihayo
+		Sikukuni Somopho Zibhebhu Atepa Chakoma Chapwanya Ebabruma Fambaltate Kapola Kapungu Kindunda
+		Kinjalla Kinjikitile Kiwanga Magobi Mahengu Makhado Matola Mbemchapa Mbulaeni Mburu
+		Mhavanginonya Mputa Namkina Ngosingosi Rinyizea Rjoroza Schabruma Sekonyela Sentambandu Songea
+		Tshilidzi Uawula Ulanga Wasesse Mthuthuzeli Nolizwe Nonceba Paki Sipliwo Thandiwe Themba Uuka
+		Amadi Andikan Aren Averey Bahari Bakari Bash Bayode Bitalo Chane Chata Dakarai Davu Dume Fabunni
+		Gamba Genet Guban Hajari Haruni Ife Ilo Issay Jabari Jabilo Jaguan Kabili Kamwimbile Kasim Kenyi
+		Khairi Letsie Makalo Mansa Morathi Musawenkosi Raimi Razi Reth Baruti Bathoen Boipelu Gaone
+		Kabelo Kedikilwe Kefentse Khama Moetapele Molefi Morwe Mosegi Mothudi Mowen Sebele Tale Thabo
+		Turnelo Abraham Adrianus Andries Arnoldus Antonie Adam Adolf Alwyn Alexander Abel
+		Abraham_Stephanus Adriaan_Gerhardus Andries_Hendrik Andries_Jacobus Abel_Jacobus
+		Andries_Albertus Abraham_Paulus Abel_Albertus Barend Bernardus Benjamin Barnabas Bartholomeus
+		Bastiaan Barend_Jacobus Bernardus_Hermanus Barend_Samuel Casper Christiaan Cornelis Christoffel
+		Carol Clemens Cornelis_Petrus Christiaan_Johannes Christoffel_Jacobus Coenraad_Frederik Daniel
+		Dirkie Drikus Dietlof Diederik David Daniel_Cornelius David_Johannes Dirk_Johannes
+		Daniel_Jacobus David_Hermanus Daniel_Petrus Daniel_Arnoldus Dirk Dirk_Arnoldus Eugene_2 Ernst
+		Evert Engelbertus Emil Esaias Elias Erasmus Francois_2 Frans Frederik Floris Frederik_Jakobus
+		Frans_Hendrik Frederik_Johannes Frederik_Petrus Frederik_Jacobus Francois_Daniel
+		Francois_Johannes Gerrit Gerhardus Godliep Gysbert Gideon Gabriel Gustav George
+		Gerhardus_Lourens Gerhardus_Jacobus Gert_Petrus Gideon_Michael Gert_Cornelius
+		Gerhardus_Stephanus Hendrik Hermanus Hercules Hendrik_Stephanus Hendrik_Schalk Hercules_Albertus
+		Hermanus_Christoffel Hermanus_Gerhardus Hendrik_Johannes Henning Helgaard Henning_Jacobus
+		Hermanus_Carel Izak Izak_Jacobus Izak_Stephanus Ignatius_Michael Jacobus Jan Johannes Joachim
+		Justus Josias Jeremias Joshua Johannes_Petrus Johannes_Mattheus Johannes_Hendrik Jan_Albert
+		Jacobus_Frederik Johannes_Daniel Johannes_Martinus Joseph_Albertus Johannes_Christoffel
+		Jacobus_Christoffel Johannes_Lodevikus Johannes_Jacobus Jan_Stephanus Jacobus_Hendrik
+		Jacobus_Ignatius Joachim_Petrus Joachim_Johannes Josephus_Johannes Johannes_Gysbertus Koos Louis
+		Lukas Lambertus Leonardus Lucas_Cornelius Martinus Marinus Michiel Matthys Marthinus_Jacobus
+		Mathinus_Wessel Matthys_Wynand Michiel_Petrus Mynaart Nicolaas Nicolaas_Cornelius
+		Nicolaas_Johannes Octavius Ockert Paul Petrus Piet Pieter Phillipus Petrus_Stephanus
+		Pieter_Frederik Pieter_Cornelius Petrus_Zacharias Pieter_Gideon Phillipus_Arnoldus Pieter_Willem
+		Petrus_Johannes Pieter_Hendrik Rudolf Reuben Renier Roelof Rudolf_Petrus Renier_Jacobus Roland
+		Roland_Willem Sarel Siener Simeon Stephanus Samuel Septimus Salomon Schalk Salomon_Gerhardus
+		Sarel_Johannes Schalk_Willem Sibart Theunis Tjaard Thomas Theodorus Tobias Theophilus Tielman
+		Willem Wessel Wynant Wouter Willem_Petrus Willem_Schalk Willem_Tobias Willem_Jacobus
+		Willem_Adriaan Willem_Gerhardus Wessel_Bernardus Willem_Frederik Zacharias Alfred Albert Conrad
+		Cornelius Carl Christian Eduard Gert Isaak Joseph Jan_Philip Jakobus Klaas Lodewyk Moses Aruseb
+		Autshumato Gabeb Gaob Gorakhab Hab Hanab Khaub Khomab Na-khom Nanseb Naresib O-Naib Oasib Tsawub
+		Xamseb
+	}
+	female_common_first_names = {
+		Mabamba Magogo Mkabayi Mthaniya Nandi Ngqumbazi Mthethwa Sibusile Fulu Matodzi Mmanthatisi
+		Nthatisi Ntlo-Kholo Tsakane Bukelwa Nogaweni Nolitha Noloyiso Nolusapho Nondwe Nontathu Nozamile
+		Thobeka Vuyiswa Arabang Khalo Mantsebo Nomaka Nthomeng Senate Thandi Tshepo Adriana Anna Alida
+		Aletta Belinda Brenda Cezanne Charlise Cornelia Danelle Elizabeth Elmarie Elsje Evelyn Gezina
+		Geradina Gysberta Gertruida Heiletje Jacoba Johanna Jeannette Lizelle Louisa Maria Norma
+		Petronella Rachel Rosina Saartjie Sarah Sophia Susanna Wilhelmina Yolandi Amelia Catharina
+		Cecilia Dorothy Grietje Hendrina Magdalena Margaritta Martha Saartje Inaviposa Kamboi Kanuni
+		Krotoa Penehupifo
+	}
+	noble_last_names = {
+		Buthelezei kaDinuzulu kaJama kaMaphitha kaNdaba kaSenzangakhona Sibiya Bakgatla kaLanga kaXaba
+		Ntombazi Vzasenzi kaGcaleka kaHintsa kaPhalo Sigcawu Bamokoteli Masupha Moshoeshoe Nkoebe
+		Kgosiemang Mogale Garoeb Goeseb Guxanus
+	}
+	common_last_names = {
+		Entabeni KaMdlela Khoza kaMahole kaMaphitha kaMpande kaMvundlana kaSihayo kaZikhala waMswati
+		Amari Chimai Farhenga Hanga Kwira Mbano Mtemi Mwanawalifa Ngwale Behle Dlamini Dosini Gqunu
+		Gxarha Hegebe Khawatu Khumalo Kwayi Maduna Mpemvu Ncuthu Qadi Rhadebe Sikhosana Xesibe Zangwa
+		Leabua Lerotholi Mamohato Masopha Matsaba Moerane Moshoeshoe Bakalaka Bakgalakgadi Bakgatla
+		Bakwna Balete Bamangwato Bangwaketse Barolong Batawana Batlokwa Batsapong Ackerman Adendorff
+		Alberts Anderson Appelgryn Aucamp van_Aardt van_As van_Aswegen Bosman Botha de_Beer de_Bruyn
+		Burgers van_den_Berg Badenhorst Bakeberg Bakker Balt Barkhuizen Barends Barnard Basson Barnhoorn
+		Barnardt Bauermeister Bekker Beeslaar Beetge Bester van_Baalen Bezuidenhout Blignaut Bierman
+		Bloem Bodenstein Booysen Boshoff Botes Bouwer Brandt Breytenbach Breet Bredenkamp Brits
+		Briedenhann Brink Bronkhorst Broodryk Brummelkamp Buitendag Burger Buys Buytendorp Byleveld
+		Du_Bruyn Du_Buisson van_Belkum van_Biljon van_Blerk van_Blommestein van_der_Berg van_der_Bijl
+		Cilliers Coetzee Cronje Conradie Calitz Campher Carelse Cederstrom Cenijm Charslund Cheere
+		Claassens Cloete Coerman Coetzer Colyn Combrinck Cordier Cornelissen Cornelius Cornforth Couzyn
+		Crafford Crause Cromhout Croukamp Cullis Cuyler de_Clercq van_Coller Duquesne Daffue Dannhauser
+		Dauth Davel Davidtz Dekker Degenaar Delaquerre Delport Deysel Diedericks Dijksterhuis Dippenaar
+		Doman Dittberner Dorfling Dreyer Durieux Duvenhage van_Dam van_Deventer van_Drimmelen van_Dyk
+		Erasmus Ebersohn Eckhout Edeling Eksteen Eloff Els Engelbrecht Enslin Erlank Esterhuizen Esselen
+		Eyssell van_Eden van_Eyk Faber de_Fortier Faure Ferreira Fick Flemming Flindthoff Flynn Fouche
+		Forsterling Fourie Francis Fraser Fritz Froneman Furstenberg Gaarkeuken Geel Geeringh Geertsma
+		Geldenhuys Gelderman Gerber Gericke Germishuys Gey_van_Pittius Geyer Geyser Gildenhuys Gilfillan
+		Goldschagg Gombart Goosen Goss Gouws Graaff Greeff Grennebach Grevenstuk Grey Greyling
+		Greyvenstein Griesel Grimbeek Grissel Grobbelaar Grobler Groenewald Groenenstein Gronum Grothaus
+		Grove Gyselman Gunter Grundling van_der_Groot van_Graan van_Greuning Haarhoff de_Haas Haasbroek
+		Halgryn Hamman Hancke Harmse Hartman Hartzenburg Hattingh Hauptfliesch Havenga Heenop Henderson
+		Hellemans Henning Herbst Herholdt Herselman Heukelman Heydenrich Heymans Heyneke Hildebrandt
+		Hinze Hoffman Hofstra Holl Hollenbach Holtzhausen Homan Hoon Horn Howell Human Huijser Huyzers
+		van_der_Heever van_der_Horst van_der_Hoff van_Heerden van_Helsdingen van_Hysteen Ihlen Immelman
+		van_Ingen Joubert Jacobszoon de_Jager de_Jong Jacobs Janeke Janse_van_Rensburg Jansen Jelliman
+		Jerling Jonker Jooste Jordaan van_Jaarsveld Kachelhoffer de_Kock de_Klerk de_Kersauson de_Koker
+		Kamffer Kasselman Keet Keyser Kemp Kellerman Keulder Keuzenkamp Kielland Kiesling Kilian
+		Kirstein Klazinga Kleynhans Kleinenberg Klopper Klootwijk Knoetze Klynsmith Koch Koekemoer
+		Koeleman Koen Kolbe Korf Kolver Koster Kotze Krause Kriel Kritzinger Krogh Kroukamp Kruger
+		Kruyshaar Kuhn van_Kerken van_Kraayenberg Labuschagne de_Lange de_Leeuw Laas Lamprecht Landman
+		Landsberg Langenhoven Lanser Laubscher Launspach le_Grange le_Roux Lemmer Leonard Lessing
+		Liebenberg Lichthart Lighthelm Lindbloh Lindeque Linder Liversage Lochrenberg Lock Loggenberg
+		Lombard Loots Lotter Lottering Lourens Lotz Louw Lubbe Ludick Ludorf Luitingh Luyt van_der_Linde
+		van_der_Loo van_Leersum van_Lingen van_Loggerenberg Malan Maritz de_Meillon de_Meyer de_Mol
+		van_der_Merwe Maartens Magnus Malherbe Mammoszer Manders Mangold Marais Mare Marnewick Marx
+		Massyn Mathijsen Meintjes Meester Mentz Mennigke Mellquist Meyer Mienie Minnaar Mijnhardt Moller
+		Moltzer Momberg Moerdijk Moolman Mortassague Mostert Mulder Myburgh van_Malitz Nagel van_Niekerk
+		de_Necker de_Nysschen Naude Neethling Nel Neser Nettmann Neveling Niehaus Nieman Niemandt
+		Nienaber Nieuhenhuizen Nieuwoudt Noeth Nolte Norden Nortje Nortman Nothnagel van_Nieuwenhuizen
+		Oberholzer Obermeyer Odendaal Oelofse Oelrich Oldewage Olivier Ollewagen Oosthuizen Onsum
+		Opperman Otto van_Onselen van_Os van_Oudtshoorn Potgieter Du_Plessis du_Preez Pienaar du_Plooy
+		Papenfus Parsons Paulsen Peens Pelser Pentz Petersen Petzer Peyper Piek Pieters Pieterse
+		Pistorius Pietersen Poen Plantinga Posthumus Pratt Preller Pretorius Prinsloo Putter van_Pletzen
+		Rossouw de_la_Rey van_Rensburg de_Ree de_Reuck de_Ridder de_Risschen de_Roos de_Roubaix de_Roy
+		Retief Raath Rademan Rademeyer Ras Raubenheimer Rautenbach Redelinghuys Reijneke Reinstorf Reitz
+		Retier Reyneke Rheeder Richter Riekert Robbertse Robbetze Roeland Roelofse Roets Roggeband
+		Roodman Roodt Roos Roscher Rothman Roux Ruthven Ruytenberg Rykaart van_der_Riet van_Reenen
+		van_Rooyen van_Ryneveld Schoeman Smit Struben Steyn Sauer Swart Saayman Sandberg Sauerman
+		Sassenberg Schabort Scheepers Schaeffer Schalkwyk Scheurkogel Schikkerling Schlebusch Schmidt
+		Scholtz Schonfeldt Schreyer Schultz Schutte Seegers Senekal Serfontein Sevenster Siebert
+		Siemssen Slabbert Smal Slegtkamp Smalberger Smorenburg Smuts Snyder Snyman Soderstrom
+		Spangenberg Spies Spruyt Stapelburg Stassen Steenberg Steenkamp Steijn Steinberg Stiglingh Stolp
+		Stoltz Stoop Storm Strauss Strydom Stroh Struweg Swanepoel Swanevelder Symington van_der_Sandt
+		van_der_Schyff van_Schalkwyk van_Schalk van_Schermbeek van_Selm van_Sittert van_Staden Theron
+		du_Toit Taljaard Tempel Terblanche Ten_Cate Terreblanche Theunissen Thiart Toerien Timmerman
+		Tredoux Trichardt Triegaardt Troskie Truter Trumpelmann van_Tonder Uys Ueckermann Uhlenbroek
+		Uitenweerde Ungerer Uytenhoudt van_Utenhove Viljoen de_Villiers de_Vos de_Vries Vallentgoed
+		van_der_Vyver van_Velden van_Vreden van_Vuuren van_Vollenhoven Varenkamp Veenhuizen Veldman
+		Venter Verceuil Vermaak Vermeulen Vermooten Verster Versveld Victor Visagie Visser Viviers Vlok
+		Vollhardt Vogelzang Volschenk Voorendyk Vorsatz Vorster Vosloo Vrey Wessels de_Wet
+		van_der_Westhuizen van_Wyk de_Waal de_Winnaar de_Winter de_Witt van_der_Walt van_Wattingen
+		van_Wyngaard Wagner Waldeck Wannenburg Wasserman Wassenaar Watermeyer Weber Wehmeyer Weideman
+		Welgemoed Welgens Welman Weldhagen Wentzen Wepenaar Weyers Westmans Wiese Wilken Willemse
+		Wilsenach Wolfaardt Wolhuter Woller Wolmarans Wolvaardt Wouda Yssel Yzelle van_Zyl van_der_Zandt
+		van_Zuylen Zeilinga Zerbst Zerwick Zevensten Zietsman Zinn Zwarts Zystra Adamson Allard Angman
+		Aling Arnot Adrian Aylward Brophy Bees Beukes Bezeudenhout Boag Britz Burmeister Beggs Boucher
+		de_Brayn Busse de_Bouin Cusins Cairnthers Crube Cowie Cathcart Doonan Delbies Dorning Diesel
+		Dewet Domings Donngo Diergaardt Durandt Daines Demmer Dolke Dyason Ehlert Ede Earley Ekron
+		Epelboum Etchills Framjee Ferrar Fischer Goch Gordall Gringle Gast Glofse Goliath Groblaar
+		Grossman Gust Gardner Gilson Grouse Hooyman Hinton Hauser Hendricks Hansen Hodson Hogge Hutt
+		Hack Hearn Holder Hannell Huch Idensohn Impey Jeppe Jubber Jiegler van_Jarsueldt Junius Jagger
+		Joyner Kok Kayot Kearney Klynhans Kromhoat Kritschener Keversage Kyd Ling Lowe Lupke Lindros
+		Lambert Link Ludik Marks Marko Molstrom Myburg Mamming McNab Menne Nittmarney Nourse Okeden
+		Osselair Oesttingen Oosthinzsen Orlofse Parkin du_Prez Palvie Phillips Pfeiffer Pitout
+		Posthinzen Pringle Pyke Roper Runchman Routledge Raw Ray Rutters Reid Slatter Seitz Sims
+		Suckermeyer Scard Seelig Sparkling Studd Semell Seyman Siegruhm Stadd Salter Schroeter Strachen
+		Tonkin Tyndell Tarr Thompson Thirk Trollip Tibot Taaibosch Vanaardt Vanheerden Vinnicombe
+		Vlermuis Whelan Wentzel Wollfer Winter Wollenschlager Witvoet Zennenberg Zeitoman Gamab Hamab
+		Hanamab Khaumab Khomaa Manassee Nakhomab O-Naimab Oasmab
+	}
+	graphics = african
+	ethnicities = {
+		1 = african
+	}
+	seal_and_signature_texture = "gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds"
+}

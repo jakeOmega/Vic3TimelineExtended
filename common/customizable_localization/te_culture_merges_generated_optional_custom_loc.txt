@@ -10239,3 +10239,885 @@ te_cmg_polynesian_opt_maori = {
 		localization_key = te_cmg_polynesian_opt_maori_ready
 	}
 }
+
+te_cmg_south_african_opt_xhosa = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_south_african_xhosa_switched_in = yes
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_xhosa
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			NOT = { te_cmg_south_african_xhosa_drives = yes }
+			has_global_variable = te_cm_dom_south_african_xhosa
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			NOT = { te_cmg_south_african_xhosa_drives = yes }
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_xhosa
+			has_variable = te_cm_held_south_african_xhosa
+			NOT = {
+				var:te_cm_ok_south_african_xhosa ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			has_variable = te_cm_held_south_african_xhosa
+			NOT = {
+				var:te_cm_ok_south_african_xhosa ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_xhosa
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			has_global_variable = te_cm_dom_south_african_xhosa
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_south_african_xhosa_available = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 1 }
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_south_african_xhosa
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_xhosa ?= 1
+			}
+			has_variable = te_cm_held_south_african_xhosa
+			var:te_cm_held_south_african_xhosa < te_cm_hold_open
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_xhosa ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_accept
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_south_african_zulu_measured = yes
+						te_cmg_south_african_cm_nguni_measured = yes
+						te_cmg_south_african_zulu_switched_in = yes
+						te_cmg_south_african_cm_nguni_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_sotho_measured = yes
+						te_cmg_south_african_sotho_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_tswana_measured = yes
+						te_cmg_south_african_tswana_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_boer_measured = yes
+						te_cmg_south_african_boer_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_xhosa
+			te_cmg_south_african_opt_xhosa_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_xhosa
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+			has_variable = te_cm_sol_south_african_xhosa
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_xhosa ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_south_african ?= 1
+					te_cmg_south_african_is_starter = yes
+				}
+				te_cmg_south_african_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_xhosa_ready_running
+	}
+	text = {
+		localization_key = te_cmg_south_african_opt_xhosa_ready
+	}
+}
+
+te_cmg_south_african_opt_nguni = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_south_african_nguni_switched_in = yes
+		}
+		localization_key = te_cmg_south_african_opt_nguni_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_nguni
+		}
+		localization_key = te_cmg_south_african_opt_nguni_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			NOT = { te_cmg_south_african_nguni_drives = yes }
+			has_global_variable = te_cm_dom_south_african_nguni
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			NOT = { te_cmg_south_african_nguni_drives = yes }
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_nguni
+			has_variable = te_cm_held_south_african_nguni
+			NOT = {
+				var:te_cm_ok_south_african_nguni ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			has_variable = te_cm_held_south_african_nguni
+			NOT = {
+				var:te_cm_ok_south_african_nguni ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_nguni
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			has_global_variable = te_cm_dom_south_african_nguni
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+		}
+		localization_key = te_cmg_south_african_opt_nguni_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_south_african_nguni_available = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 1 }
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_south_african_nguni
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_nguni ?= 1
+			}
+			has_variable = te_cm_held_south_african_nguni
+			var:te_cm_held_south_african_nguni < te_cm_hold_open
+		}
+		localization_key = te_cmg_south_african_opt_nguni_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_nguni ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_accept
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_south_african_zulu_measured = yes
+						te_cmg_south_african_cm_nguni_measured = yes
+						te_cmg_south_african_zulu_switched_in = yes
+						te_cmg_south_african_cm_nguni_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_sotho_measured = yes
+						te_cmg_south_african_sotho_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_tswana_measured = yes
+						te_cmg_south_african_tswana_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_boer_measured = yes
+						te_cmg_south_african_boer_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_nguni
+			te_cmg_south_african_opt_nguni_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_south_african_opt_nguni_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_nguni
+		}
+		localization_key = te_cmg_south_african_opt_nguni_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+			has_variable = te_cm_sol_south_african_nguni
+		}
+		localization_key = te_cmg_south_african_opt_nguni_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_nguni ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_south_african ?= 1
+					te_cmg_south_african_is_starter = yes
+				}
+				te_cmg_south_african_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_nguni_ready_running
+	}
+	text = {
+		localization_key = te_cmg_south_african_opt_nguni_ready
+	}
+}
+
+te_cmg_south_african_opt_griqua = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_south_african_griqua_switched_in = yes
+		}
+		localization_key = te_cmg_south_african_opt_griqua_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_griqua
+		}
+		localization_key = te_cmg_south_african_opt_griqua_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			NOT = { te_cmg_south_african_griqua_drives = yes }
+			has_global_variable = te_cm_dom_south_african_griqua
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			NOT = { te_cmg_south_african_griqua_drives = yes }
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_griqua
+			has_variable = te_cm_held_south_african_griqua
+			NOT = {
+				var:te_cm_ok_south_african_griqua ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			has_variable = te_cm_held_south_african_griqua
+			NOT = {
+				var:te_cm_ok_south_african_griqua ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_griqua
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			has_global_variable = te_cm_dom_south_african_griqua
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+		}
+		localization_key = te_cmg_south_african_opt_griqua_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_south_african_griqua_available = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 2 }
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_south_african_griqua
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_griqua ?= 1
+			}
+			has_variable = te_cm_held_south_african_griqua
+			var:te_cm_held_south_african_griqua < te_cm_hold_open
+		}
+		localization_key = te_cmg_south_african_opt_griqua_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_griqua ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_south_african_griqua
+			NOT = {
+				te_cmg_south_african_griqua_years_met = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_south_african_zulu_measured = yes
+						te_cmg_south_african_cm_nguni_measured = yes
+						te_cmg_south_african_zulu_switched_in = yes
+						te_cmg_south_african_cm_nguni_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_sotho_measured = yes
+						te_cmg_south_african_sotho_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_tswana_measured = yes
+						te_cmg_south_african_tswana_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_boer_measured = yes
+						te_cmg_south_african_boer_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_griqua
+			te_cmg_south_african_opt_griqua_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_south_african_opt_griqua_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_griqua
+		}
+		localization_key = te_cmg_south_african_opt_griqua_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+			has_variable = te_cm_sol_south_african_griqua
+		}
+		localization_key = te_cmg_south_african_opt_griqua_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_griqua ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_south_african ?= 1
+					te_cmg_south_african_is_starter = yes
+				}
+				te_cmg_south_african_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_griqua_ready_running
+	}
+	text = {
+		localization_key = te_cmg_south_african_opt_griqua_ready
+	}
+}
+
+te_cmg_south_african_opt_khoisan = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_south_african_khoisan_switched_in = yes
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_khoisan
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			NOT = { te_cmg_south_african_khoisan_drives = yes }
+			has_global_variable = te_cm_dom_south_african_khoisan
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_south_african ?= 2
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			NOT = { te_cmg_south_african_khoisan_drives = yes }
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_khoisan
+			has_variable = te_cm_held_south_african_khoisan
+			NOT = {
+				var:te_cm_ok_south_african_khoisan ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			has_variable = te_cm_held_south_african_khoisan
+			NOT = {
+				var:te_cm_ok_south_african_khoisan ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			global_var:te_cm_state_south_african ?= 2
+			has_global_variable = te_cm_idle_khoisan
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			has_global_variable = te_cm_dom_south_african_khoisan
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_south_african_khoisan_available = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 4 }
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_south_african_khoisan
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_khoisan ?= 1
+			}
+			has_variable = te_cm_held_south_african_khoisan
+			var:te_cm_held_south_african_khoisan < te_cm_hold_open
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_south_african_khoisan ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_accept
+	}
+	text = {
+		trigger = {
+			has_variable = te_cm_years_south_african_khoisan
+			NOT = {
+				te_cmg_south_african_khoisan_years_met = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_years
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+			NOT = {
+				AND = {
+					OR = {
+						te_cmg_south_african_zulu_measured = yes
+						te_cmg_south_african_cm_nguni_measured = yes
+						te_cmg_south_african_zulu_switched_in = yes
+						te_cmg_south_african_cm_nguni_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_sotho_measured = yes
+						te_cmg_south_african_sotho_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_tswana_measured = yes
+						te_cmg_south_african_tswana_switched_in = yes
+					}
+					OR = {
+						te_cmg_south_african_boer_measured = yes
+						te_cmg_south_african_boer_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_khoisan
+			te_cmg_south_african_opt_khoisan_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_lo_south_african
+			has_variable = te_cm_sol_south_african_khoisan
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+			has_variable = te_cm_sol_south_african_khoisan
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_south_african_khoisan ?= 1
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_south_african ?= 1
+					te_cmg_south_african_is_starter = yes
+				}
+				te_cmg_south_african_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_south_african_opt_khoisan_ready_running
+	}
+	text = {
+		localization_key = te_cmg_south_african_opt_khoisan_ready
+	}
+}

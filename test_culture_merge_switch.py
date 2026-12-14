@@ -1571,7 +1571,7 @@ class StartGuardTest(unittest.TestCase):
         self.assertEqual(
             sorted(m.key for m in self.switchable_results),
             sorted(["italian", "east_slavic", "czechoslovak", "yugoslav", "oghuz_turkic", "indonesian", "american",
-                    "french", "british", "filipino", "platine"]),
+                    "french", "british", "filipino", "platine", "nguni"]),
         )
         for merge in cfg.MERGES:
             listed = any(merge.result in slot_cultures(other) for other in cfg.MERGES if other is not merge)
@@ -1617,7 +1617,7 @@ class StartGuardTest(unittest.TestCase):
             statements = top_level_statements(block(self.triggers, "te_cmg_%s_is_candidate" % key))
             self.assertGreaterEqual(len(statements), 4, key)
             for stmt in statements:
-                if stmt == "te_cm_system_enabled = yes":
+                if stmt in ("te_cm_system_enabled = yes", "te_cm_cross_family_on = yes"):
                     continue
                 if stmt == "NOT = { global_var:te_cm_state_%s ?= 2 }" % key:
                     self.assertIn(

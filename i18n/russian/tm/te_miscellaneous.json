@@ -30071,6 +30071,10 @@
   "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
   "ru": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nНаши группы населения, входящие в слияние, преобразуются настолько быстрее. Группы населения зависимого государства или члена блока преобразуются по собственному показателю этой страны. Скорость повышают: $law_public_schools$, $institution_ministry_of_culture$ (каждый уровень), $radio$, $film$ и $mass_propaganda$. Грамотность группы населения и урбанизация её области тоже ускоряют слияние, примерно настолько же, насколько все перечисленное вместе."
  },
+ "te_cm_status_cross_rule_off": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",
+  "ru": "Игровое правило $rule_culture_merges_cross_family_rule$ отключено. Ни одно слияние культур разных языковых семей не может начаться, и ни одна культура, которой нужна технология $universal_translation$, не присоединяется к слиянию, пока оно не будет включено снова."
+ },
  "te_cm_status_elsewhere": {
   "en": "Another country has started this merge.",
   "ru": "Другая страна уже начала это слияние."
@@ -30106,6 +30110,10 @@
  "te_cm_tt_carries_on": {
   "en": "The merge is complete, and we carry it on: a culture that joined under us is still converting, or one listed below can still join under us.",
   "ru": "Слияние завершено, и мы его продолжаем: культура, присоединившаяся к нам, всё ещё преобразуется, или одна из перечисленных ниже ещё может к нам присоединиться."
+ },
+ "te_cm_tt_cross_rule_on": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is on.",
+  "ru": "Игровое правило $rule_culture_merges_cross_family_rule$ включено."
  },
  "te_cm_tt_dlc_off_rp1_content": {
   "en": "The $dlc008$ content is off. With it on, the base game's own $je_brazilian_nation_building$ entry merges these cultures instead.",
@@ -30146,6 +30154,10 @@
  "te_cm_tt_tech_3": {
   "en": "$television$ is researched.",
   "ru": "Технология $television$ изучена."
+ },
+ "te_cm_tt_tech_4": {
+  "en": "$universal_translation$ is researched.",
+  "ru": "Технология $universal_translation$ изучена."
  },
  "te_construction_market_bg": {
   "en": "Construction Sites",
