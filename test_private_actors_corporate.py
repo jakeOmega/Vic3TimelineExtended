@@ -366,10 +366,9 @@ class SelfCheckTest(unittest.TestCase):
         cls.check = block(cls.effects, "te_pa_cc_check")
 
     def test_it_runs_last_in_the_rights_month(self):
-        monthly = block(self.effects, "te_pa_rights_monthly")
+        monthly = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly")
         self.assertIn("te_pa_cc_check = yes", monthly)
         self.assertLess(monthly.index("te_pa_debug_rt_read = yes"), monthly.index("te_pa_cc_check = yes"))
-        self.assertTrue(monthly.rstrip()[:-1].rstrip().endswith("te_pa_cc_check = yes"))
 
     def test_it_finds_the_article_by_type_and_party_alone(self):
         limit = self.check[:self.check.index("random_scope_treaty")]

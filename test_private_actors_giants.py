@@ -455,7 +455,7 @@ class DiversifyTest(unittest.TestCase):
                 self.assertEqual(got, ready)
 
     def test_one_kind_at_home_a_turn_in_order_then_a_concession(self):
-        do = block(self.effects, "te_pa_do_diversify")
+        do = block(self.effects, "te_pa_act")
         order = re.findall(r"(if|else_if) = \{\s*limit = \{ (te_pa_dv_can_\w+) = yes \}\s*(te_pa_do_\w+) = yes", do)
         self.assertEqual(order, [("if", "te_pa_dv_can_lab", "te_pa_do_found_lab"),
                                  ("else_if", "te_pa_dv_can_found", "te_pa_do_endow"),
@@ -492,7 +492,7 @@ class DiversifyTest(unittest.TestCase):
         at = act.index("limit = { te_pa_can_diversify = yes }")
         self.assertLess(act.index("limit = { te_pa_can_open_concession = yes }"), at)
         self.assertLess(at, act.index("te_pa_can_undercut"))
-        self.assertRegex(act, r"limit = \{ te_pa_can_diversify = yes \}\s*te_pa_do_diversify = yes")
+        self.assertRegex(act, r"limit = \{ te_pa_can_diversify = yes \}(?:\s*#[^\n]*)*\s*if = \{\s*limit = \{ te_pa_dv_can_lab = yes \}")
         # Money with no better use: nothing is saved up for it.
         self.assertNotIn("te_pa_note_short = { VERB = diversify }", act)
 
@@ -501,7 +501,7 @@ class DiversifyTest(unittest.TestCase):
                                              "te_pa_dv_ready", "te_pa_dv_first",
                                              "te_pa_dv_can_lab", "te_pa_dv_can_found", "te_pa_dv_can_town",
                                              "te_pa_dv_can_concession", "te_pa_can_diversify")),
-                           (TRUST_EFFECTS, ("te_pa_do_diversify",)),
+                           (TRUST_EFFECTS, ("te_pa_act",)),
                            (CORE_EFFECTS, ("te_pa_size_read",)),
                            (ABROAD_VALUES, ("te_pa_cn_max_firm", "te_pa_cn_again_months_value"))):
             source = text(rel)

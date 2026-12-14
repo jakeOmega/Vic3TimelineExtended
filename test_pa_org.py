@@ -710,8 +710,8 @@ class MilitancyTest(unittest.TestCase):
         frozen in an uprising; set at founding and on a record that has none. Lasting, a month stamp (moved at an attach
         and a resume: a movement that did not exist for decades comes back with the years it had, not those decades)."""
         quarter = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_quarter"))
-        self.assertLess(quarter.index("te_pa_org_shut_quarter = yes"), quarter.index("te_pa_org_mil_write = yes"))
-        shut = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_shut_quarter"))
+        self.assertLess(quarter.index("te_pa_org_frozen = yes"), quarter.index("te_pa_org_mil_write = yes"))
+        shut = re.sub(r"\s+", " ", block(ORG_EFFECTS, "te_pa_org_quarter"))
         self.assertIn("limit = { te_pa_org_frozen = yes has_variable = te_pa_org_shut_since } change_variable = { "
                       "name = te_pa_org_shut_since add = te_pa_org_shut_quarter_months }", shut)
         self.assertIn("OR = { NOT = { has_variable = te_pa_org_shut_since } te_pa_org_not_shut = yes } } "
@@ -1036,7 +1036,7 @@ class UprisingTest(unittest.TestCase):
             called |= {n for n in re.findall(r"\b(te_pa_\w+) = (?:yes|\{)", text(rel)) if n in defined}
         self.assertGreaterEqual(called, {"te_pa_osa_inquiry", "te_pa_osa_recognize", "te_pa_osa_revoke",
                                          "te_pa_osa_ban", "te_pa_osa_lift", "te_pa_osa_prosecute", "te_pa_osa_sweep",
-                                         "te_pa_osa_terms", "te_pa_osa_em_on", "te_pa_osa_em_off", "te_pa_ofv_hold",
+                                         "te_pa_osa_terms", "te_pa_osa_em_on", "te_pa_ofv_hold",
                                          "te_pa_ofv_open", "te_pa_ofv_arms", "te_pa_osa_posture_cmd"})
         for name in sorted(called):
             with self.subTest(effect=name):
@@ -1044,6 +1044,10 @@ class UprisingTest(unittest.TestCase):
                 self.assertIn("te_pa_row_sync = yes", body)
                 # after the last write it makes: nothing but closing braces follows the sync
                 self.assertRegex(body, r"te_pa_row_sync = yes (?:\} ?)*$")
+        # Emergency Measures lifted by hand: te_pa_osa_em_off's body, written into its button's effect
+        off = re.sub(r"\s+", " ", block("common/scripted_guis/te_pa_osa_sguis.txt", "te_pa_osa_em_off_sgui"))
+        self.assertIn("remove_variable = te_pa_c_emergency", off)
+        self.assertRegex(off, r"te_pa_row_sync = yes (?:\} ?)*$")
 
     def test_the_militancy_terms_are_colored_as_costs(self):
         # Play-test item 469 (2026-12-02): `|+1` drew the terms that raise militancy green. Militancy is a figure the

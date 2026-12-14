@@ -442,7 +442,7 @@ class WiringTest(unittest.TestCase):
                               "te_pa_org_demand value = te_pa_gen_od_best } if = { limit = { var:te_pa_org_demand < 1 "
                               "} te_pa_drop = { VAR = te_pa_org_demand } } }")
         self.assertLess(gate, fallback)
-        self.assertLess(fallback, turn.index("te_pa_orgv_od_selfcheck = yes"))
+        self.assertLess(fallback, turn.index("NOT = { has_global_variable = te_pa_sc_od_ideology }"))
         self.assertLess(fallback, turn.index("te_pa_orgv_choose_goal = yes"))
 
     def test_the_cost_reads_the_demand(self):
@@ -508,7 +508,7 @@ class WiringTest(unittest.TestCase):
 
 class SelfCheckTest(unittest.TestCase):
     def test_the_self_check_can_fail(self):
-        body = one_line(ORGV_EFFECTS, "te_pa_orgv_od_selfcheck")
+        body = one_line(ORGV_EFFECTS, "te_pa_orgv_turn")
         self.assertIn("NOT = { has_global_variable = te_pa_sc_od_ideology } te_pa_gen_od_ideology_several = yes", body)
         self.assertIn("te_pa_gen_od_ideology_read = yes NOT = { has_core_ideology = ideology:ideology_labor_movement }", body)
         self.assertIn("TE_SELF_CHECK OK od_movement_ideology", body)

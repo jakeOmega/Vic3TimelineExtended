@@ -65,10 +65,43 @@ te_pa_strength_step = {
 	set_variable = { name = te_pa_$H$_st value = 0 }
 	if = {
 		limit = { te_pa_$H$_in_conn > 0 }
-		te_pa_strength_pay_conn = { H = $H$ }
+		# Company scope, the step: the upkeep in Connections (the captured regulator); unpaid, the holding loses its unpaid
+		# rate. Funds are never touched.
+		set_variable = { name = te_pa_st_amt value = te_pa_$H$_upkeep_value }
+		if = {
+			limit = {
+				te_pa_v_st_amt > 0
+				te_pa_v_conn >= te_pa_v_st_amt
+			}
+			# Second pass: the captured regulator's upkeep is a secret until it is exposed (te_pa_conn_secret_acc, the
+			# firm's own; once known it counts as spent).
+			if = {
+				limit = { te_pa_st_hidden = { H = $H$ } }
+				te_pa_conn_set = { TO = te_pa_conn_after_st WHY = secret }
+			}
+			else = {
+				te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
+			}
+		}
+		else = {
+			te_pa_strength_unpaid = { H = $H$ }
+		}
 	}
 	else = {
-		te_pa_strength_pay_funds = { H = $H$ }
+		# Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
+		# rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
+		# Second pass: a holding the state doesn't know (te_pa_st_hidden: a captured regulator not exposed) pays as a secret spend.
+		if = {
+			limit = { te_pa_st_hidden = { H = $H$ } }
+			te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
+		}
+		if = {
+			limit = { NOT = { var:te_pa_spent ?= 1 } }
+			te_pa_strength_unpaid = { H = $H$ }
+		}
 	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
@@ -82,47 +115,6 @@ te_pa_strength_step = {
 	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_$H$_price value = te_pa_$H$_price_value }
-}
-
-# Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
-# rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
-te_pa_strength_pay_funds = {
-	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a captured regulator not exposed) pays as a secret spend.
-	if = {
-		limit = { te_pa_st_hidden = { H = $H$ } }
-		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
-	}
-	else = {
-		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
-	}
-	if = {
-		limit = { NOT = { var:te_pa_spent ?= 1 } }
-		te_pa_strength_unpaid = { H = $H$ }
-	}
-}
-
-# Company scope, the step: the upkeep in Connections (the captured regulator); unpaid, the holding loses its unpaid
-# rate. Funds are never touched.
-te_pa_strength_pay_conn = {
-	set_variable = { name = te_pa_st_amt value = te_pa_$H$_upkeep_value }
-	if = {
-		limit = {
-			te_pa_v_st_amt > 0
-			te_pa_v_conn >= te_pa_v_st_amt
-		}
-		# Second pass: the captured regulator's upkeep is a secret until it is exposed (te_pa_conn_secret_acc, the
-		# firm's own; once known it counts as spent).
-		if = {
-			limit = { te_pa_st_hidden = { H = $H$ } }
-			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = secret }
-		}
-		else = {
-			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
-		}
-	}
-	else = {
-		te_pa_strength_unpaid = { H = $H$ }
-	}
 }
 
 # Company scope. The holding went unpaid this quarter.

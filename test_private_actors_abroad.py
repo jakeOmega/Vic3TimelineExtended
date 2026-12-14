@@ -361,7 +361,7 @@ class TiesTest(unittest.TestCase):
         trigger = block(text("common/scripted_triggers/te_pa_relief_triggers.txt"), "te_pa_retrench_has_concession")
         self.assertNotIn("always = no", trigger)
         self.assertIn("te_pa_v_cn_paid_n > 0", trigger)
-        effect = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_retrench_concession_cut")
+        effect = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_retrench_step")
         self.assertIn("te_pa_cn_cut_weakest = yes", effect)
         upkeep = block(text(VALUES), "te_pa_cn_upkeep_value")
         self.assertIn("te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession }", upkeep)
@@ -741,7 +741,7 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("te_pa_ab_row_stands = yes",
                       block(text("common/scripted_triggers/te_pa_protect_triggers.txt"), "te_pa_ab_can_inquire_row"))
         self.assertIn("te_pa_ab_row_stands = yes", block(self.fx, "te_pa_cmd_expel"))
-        self.assertIn("te_pa_ab_row_stands = yes", block(self.protect, "te_pa_cmd_inquire"))
+        self.assertIn("te_pa_ab_row_stands = yes", block((ROOT / "common/scripted_guis/te_pa_sguis.txt").read_text(encoding="utf-8-sig"), "te_pa_ab_inquire_sgui"))
         is_row = block(self.tr, "te_pa_ab_slot_is_row")
         for part in ("var:te_pa_c$N$_str > 0", "var:te_pa_c$N$_home ?= scope:te_pa_ab_row_home_t",
                      "var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type"):

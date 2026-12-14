@@ -191,27 +191,31 @@ te_pa_rights_ai_treaty = {
 			}
 		}
 		te_pa_rights_line = { VERB = 165 }
-		te_pa_debug_rt_arm = yes
-	}
-}
-
-# Company scope, the petitioner (scope:te_pa_home its country, scope:te_pa_mv_target the state): an AI government's
-# answer, before it reads te_pa_ai_withhold_rights (te_pa_move_ai_stage). The scopes Grant would save (the firm, the
-# state, its owner now, its grantor) and those its legal bases read (te_pa_cn_basis_scopes), so the lean reads the
-# grantor and the withholding can ask whether a basis stands there or the government could make the treaty now. Saves
-# scopes only.
-te_pa_rights_ai_scopes = {
-	save_scope_as = te_pa_cn_firm
-	clear_saved_scope = te_pa_rp_st
-	clear_saved_scope = te_pa_rp_host_now
-	clear_saved_scope = te_pa_cn_bstate
-	clear_saved_scope = te_pa_cn_bhost
-	clear_saved_scope = te_pa_rp_grantor
-	scope:te_pa_mv_target ?= {
-		save_scope_as = te_pa_rp_st
-		owner ?= { save_scope_as = te_pa_rp_host_now }
-		te_pa_cn_basis_scopes = yes
-		te_pa_rp_grantor_save = yes
+		# rights_treaty (spec § 7 fact 2). Armed at the first treaty an AI government signs for a pledge, once its guard
+		# passed (company scope, te_pa_rights_ai_treaty: the host, the home and the month), and read at once at the home: OK
+		# when the host holds a foreign_investment_rights article with the home (source the host, target the home,
+		# te_pa_cn_rights's form), so create_treaty from a pulse makes the treaty in force without the host's acceptance. Not
+		# there at once (the engine may make it later in the day), it is read again at the home's monthly pulse
+		# te_pa_sc_rt_months later: OK as above; BROKEN when it holds none (not made, made as a draft, or left for the host to
+		# accept). Degenerate cases say nothing, so the check disarms and re-arms at the next such treaty: the home gone (no
+		# pulse of its would read it: any country's pulse disarms it), and, at the later read, the host gone (annexed), the
+		# two at war, or one now the other's subject, any of which can end the article within the month. An article ended
+		# otherwise in its first month (the host breaking a five-year treaty at once) can still read BROKEN. Fallback (the
+		# design's): an AI's Grant weighed only where the home outranks the host, and the right held in script as a state
+		# variable read as a seventh basis licensing a concession only. Since the third pass (R2) the treaty is with the state's
+		# grantor, so "the host" here is the grantor: the state's owner, or the top overlord that grants a puppet's rights.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_rt_done }
+				NOT = { has_global_variable = te_pa_sc_rt_armed }
+			}
+			set_global_variable = { name = te_pa_sc_rt_armed value = 1 }
+			set_global_variable = { name = te_pa_sc_rt_host value = scope:te_pa_rp_grantor }
+			set_global_variable = { name = te_pa_sc_rt_home value = scope:te_pa_home }
+			set_global_variable = { name = te_pa_sc_rt_month value = te_history_month_index }
+			# Read at once: a treaty in force the moment it is made is the fact, and nothing that ends it later hides it.
+			scope:te_pa_home = { te_pa_debug_rt_read = yes }
+		}
 	}
 }
 
@@ -260,21 +264,6 @@ te_pa_rp_page_write = {
 # The pledge (country scope, te_pa_monthly after te_pa_politics_monthly; scope:te_pa_home the country)
 # ---------------------------------------------------------------------------
 
-# The month: a petition declared this month tells those it concerns; each pledge is read; the self-checks (C6's
-# cc_names_firm last, plan P25).
-te_pa_rights_monthly = {
-	te_pa_rights_mark_declared = yes
-	every_company = {
-		limit = {
-			has_variable = te_pa_rp_state
-			owner = root
-		}
-		te_pa_rights_pledge_monthly = yes
-	}
-	te_pa_debug_rt_read = yes
-	te_pa_cc_check = yes
-}
-
 # Company scope, a firm holding a pledge. In order: the state changed hands (its owner is not the host the pledge was
 # given about), so it lapses (164); a basis there now (any basis, P18), so it is kept (162); its deadline come, so it is
 # broken (163); or six months before it, a player's government reminded once. An AI home with no basis there yet tries
@@ -292,7 +281,9 @@ te_pa_rights_pledge_monthly = {
 	var:te_pa_rp_host ?= { save_scope_as = te_pa_rp_host_now }
 	if = {
 		limit = { te_pa_rp_stands = no }
-		te_pa_rights_lapse = yes
+		# Company scope. The state changed hands (or is gone): the pledge lapses, at no cost to anyone.
+		te_pa_rights_done = yes
+		te_pa_rights_line = { VERB = 164 }
 	}
 	else = {
 		scope:te_pa_rp_st = { te_pa_rp_grantor_save = yes }
@@ -315,7 +306,21 @@ te_pa_rights_pledge_monthly = {
 				has_variable = te_pa_rp_until
 				te_history_month_index >= var:te_pa_rp_until
 			}
-			te_pa_rights_break = yes
+			# Company scope, as te_pa_rights_keep. Broken (P21: what a broken law pledge costs, a refusal): the pledge goes first;
+			# Grievance +1, Connections -10, the refusal's five years' wait, the line and a player's notice.
+			te_pa_pje_end = { KIND = 3 HOW = 2 }
+			te_pa_rights_done = yes
+			change_variable = { name = te_pa_griev add = 1 }
+			te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
+			te_pa_fv_pledge_broken = yes
+			set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
+			te_pa_rights_line = { VERB = 163 }
+			if = {
+				limit = { scope:te_pa_home = { is_ai = no } }
+				save_scope_as = te_pa_note_firm
+				scope:te_pa_rp_st ?= { save_scope_as = te_pa_note_state }
+				scope:te_pa_home = { post_notification = te_pa_rights_broken }
+			}
 		}
 		else_if = {
 			limit = {
@@ -385,30 +390,6 @@ te_pa_rights_open = {
 		}
 	}
 	clear_saved_scope = te_pa_cn_pick
-}
-
-# Company scope, as te_pa_rights_keep. Broken (P21: what a broken law pledge costs, a refusal): the pledge goes first;
-# Grievance +1, Connections -10, the refusal's five years' wait, the line and a player's notice.
-te_pa_rights_break = {
-	te_pa_pje_end = { KIND = 3 HOW = 2 }
-	te_pa_rights_done = yes
-	change_variable = { name = te_pa_griev add = 1 }
-	te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }
-	te_pa_fv_pledge_broken = yes
-	set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }
-	te_pa_rights_line = { VERB = 163 }
-	if = {
-		limit = { scope:te_pa_home = { is_ai = no } }
-		save_scope_as = te_pa_note_firm
-		scope:te_pa_rp_st ?= { save_scope_as = te_pa_note_state }
-		scope:te_pa_home = { post_notification = te_pa_rights_broken }
-	}
-}
-
-# Company scope. The state changed hands (or is gone): the pledge lapses, at no cost to anyone.
-te_pa_rights_lapse = {
-	te_pa_rights_done = yes
-	te_pa_rights_line = { VERB = 164 }
 }
 
 # Company scope (scope:te_pa_rp_host_now the host the pledge was given about). Every ending's drop: the pledge's four
@@ -534,61 +515,9 @@ te_pa_rights_teardown = {
 	te_pa_drop = { VAR = te_pa_rights_marked }
 }
 
-# Country scope, te_pa_resume (the rule on again after a teardown; scope:te_pa_home saved, te_pa_off_gap the months it
-# was off), under the politics line and before te_pa_rights_monthly reads a pledge. Every firm's pledge of rights,
-# kept across the rule-off, gets those months back, so its months left are what they were when the rule went off: its
-# deadline (te_pa_rp_until) is the one pledge variable that holds a month index. Its state, its host and its reminder
-# (te_pa_rp_state, _host, _reminded) stay as they are. A state that changed hands while the rule was off lapses the
-# pledge at the first month back, as it would have then. Issue #2168: the wait before a firm petitions for rights
-# again (te_pa_rights_again) moves too, as the law's own wait does (te_pa_actions_resume's te_pa_law_again).
-te_pa_rights_resume = {
-	every_company = {
-		limit = { has_variable = te_pa_rp_state }
-		te_pa_month_shift = { VAR = te_pa_rp_until }
-	}
-	every_company = {
-		limit = { has_variable = te_pa_rights_again }
-		te_pa_month_shift = { VAR = te_pa_rights_again }
-	}
-}
-
-# Company scope, te_pa_clear_firm (the company disbanded): its pledge and its wait go.
-te_pa_rights_clear = {
-	te_pa_rp_drop = yes
-	te_pa_drop = { VAR = te_pa_rights_again }
-}
-
 # ---------------------------------------------------------------------------
 # The self-check (CLAUDE.md, "In-game checks"; docs/testing/private-actors-playtest.md's Self-checks)
 # ---------------------------------------------------------------------------
-
-# rights_treaty (spec § 7 fact 2). Armed at the first treaty an AI government signs for a pledge, once its guard
-# passed (company scope, te_pa_rights_ai_treaty: the host, the home and the month), and read at once at the home: OK
-# when the host holds a foreign_investment_rights article with the home (source the host, target the home,
-# te_pa_cn_rights's form), so create_treaty from a pulse makes the treaty in force without the host's acceptance. Not
-# there at once (the engine may make it later in the day), it is read again at the home's monthly pulse
-# te_pa_sc_rt_months later: OK as above; BROKEN when it holds none (not made, made as a draft, or left for the host to
-# accept). Degenerate cases say nothing, so the check disarms and re-arms at the next such treaty: the home gone (no
-# pulse of its would read it: any country's pulse disarms it), and, at the later read, the host gone (annexed), the
-# two at war, or one now the other's subject, any of which can end the article within the month. An article ended
-# otherwise in its first month (the host breaking a five-year treaty at once) can still read BROKEN. Fallback (the
-# design's): an AI's Grant weighed only where the home outranks the host, and the right held in script as a state
-# variable read as a seventh basis licensing a concession only. Since the third pass (R2) the treaty is with the state's
-# grantor, so "the host" here is the grantor: the state's owner, or the top overlord that grants a puppet's rights.
-te_pa_debug_rt_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_rt_done }
-			NOT = { has_global_variable = te_pa_sc_rt_armed }
-		}
-		set_global_variable = { name = te_pa_sc_rt_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_rt_host value = scope:te_pa_rp_grantor }
-		set_global_variable = { name = te_pa_sc_rt_home value = scope:te_pa_home }
-		set_global_variable = { name = te_pa_sc_rt_month value = te_history_month_index }
-		# Read at once: a treaty in force the moment it is made is the fact, and nothing that ends it later hides it.
-		scope:te_pa_home = { te_pa_debug_rt_read = yes }
-	}
-}
 
 # Country scope: every country's monthly pulse (te_pa_rights_monthly), and the home's at the arming. See above.
 te_pa_debug_rt_read = {

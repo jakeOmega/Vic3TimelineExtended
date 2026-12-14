@@ -145,7 +145,18 @@ te_pa_osa_em_off_sgui = {
 	effect = {
 		save_scope_as = te_pa_home
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
-		te_pa_osa_em_off = yes
+		# Lifted by hand: its benefits end at once; its costs end at the next refresh, so a month set is a month paid.
+		custom_tooltip = {
+			text = te_pa_osa_em_off_does_tt
+			remove_variable = te_pa_c_emergency
+			te_pa_drop = { VAR = te_pa_c_em_none_since }
+		}
+		hidden_effect = {
+			scope:te_pa_act_firm ?= {
+				te_pa_ledger_firm = { VERB = 382 }
+				te_pa_row_sync = yes
+			}
+		}
 	}
 }
 

@@ -120,7 +120,7 @@ class RefreshTest(unittest.TestCase):
 
     def test_the_three_clicks_refresh_behind_a_marker(self):
         expel = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_cmd_expel")
-        inquire = _txt_block(_no_comments(_read(PROTECT_FX)), "te_pa_cmd_inquire")
+        inquire = _txt_block(_no_comments(_read(SGUIS)), "te_pa_ab_inquire_sgui")
         town = _txt_block(_no_comments(_read(SGUIS)), "te_pa_sa_break_town_sgui")
         for name, body in (("expel", expel), ("inquire", inquire), ("break_town", town)):
             with self.subTest(click=name):
@@ -384,7 +384,7 @@ class AbroadButtonsTest(unittest.TestCase):
         read = set()
         for name, source in (("te_pa_ab_can_expel_row", triggers), ("te_pa_ab_row_stands", triggers),
                              ("te_pa_ab_slot_is_row", triggers), ("te_pa_ab_can_inquire_row", triggers),
-                             ("te_pa_cmd_expel", fx), ("te_pa_cmd_inquire", fx)):
+                             ("te_pa_cmd_expel", fx), ("te_pa_ab_inquire_sgui", _no_comments(_read(SGUIS)))):
             read |= set(re.findall(r"var:(te_pa_ab_\w+)", _txt_block(source, name)))
         self.assertLessEqual({"te_pa_ab_state", "te_pa_ab_n", "te_pa_ab_home", "te_pa_ab_type", "te_pa_ab_inq"}, read)
         fill = _txt_block(_no_comments(_read(ABROAD_FX)), "te_pa_ab_row_fill")

@@ -379,7 +379,21 @@ amendment_petition_events.4 = {
 		set_variable = { name = te_ap_recent_petition years = 5 }
 		active_law:lawgroup_antitrust ?= { save_scope_as = petition_law }
 		ig:ig_industrialists ?= { save_scope_as = petition_sponsor_ig }
-		te_pa_save_largest_cartel = { NAME = petition_firm }
+		# Country scope. Saves the firm with the strongest cartel (always known, pa7) as scope:<NAME>, with the rule on, and
+		# leaves it unset otherwise: "Too Large to Break" names it (amendment_petition_events.4, § 6.7: raised by the largest
+		# cartel's firm).
+		clear_saved_scope = petition_firm
+		if = {
+			limit = { te_pa_holds_cartels = yes }
+			ordered_in_list = {
+				variable = te_pa_cartels
+				limit = { te_pa_holds_cartel = yes }
+				order_by = te_pa_v_cartel
+				position = 0
+				check_range_bounds = no
+				save_scope_as = petition_firm
+			}
+		}
 	}
 
 	cancellation_trigger = {

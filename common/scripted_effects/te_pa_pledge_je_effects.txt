@@ -33,43 +33,6 @@
 # On the firm, te_pa_pl_ext, te_pa_rp_ext or te_pa_gp_ext, and on the organization, te_pa_org_pl_ext: the pledge was
 # extended (once a pledge; what its keeping pays is halved, te_pa_pl_ext_fv_mult).
 
-# Country scope, te_pa_monthly after the pledges' own months (te_pa_politics_monthly, te_pa_rights_monthly,
-# te_pa_pr_monthly; scope:te_pa_home this): each slot's copy refreshed, then a pledge no slot tracks takes the first
-# free slot. A player's country only: an AI government answers no entry.
-te_pa_pje_month = {
-	if = {
-		limit = { is_ai = no }
-		te_pa_pje_refresh = { N = 1 }
-		te_pa_pje_refresh = { N = 2 }
-		te_pa_pje_refresh = { N = 3 }
-		te_pa_pje_refresh = { N = 4 }
-		te_pa_pje_refresh = { N = 5 }
-		te_pa_pje_refresh = { N = 6 }
-		every_company = {
-			limit = { var:te_pa_pl_kind ?= 1 }
-			te_pa_pje_take = { KIND = 1 }
-		}
-		every_political_movement = {
-			limit = { has_variable = te_pa_org_pl_law }
-			te_pa_pje_take = { KIND = 2 }
-		}
-		every_company = {
-			limit = {
-				has_variable = te_pa_rp_state
-				owner = root
-			}
-			te_pa_pje_take = { KIND = 3 }
-		}
-		every_company = {
-			limit = {
-				has_variable = te_pa_gp_until
-				owner = root
-			}
-			te_pa_pje_take = { KIND = 4 }
-		}
-	}
-}
-
 # A firm's (KIND 1, 3, 4) or an organization's (KIND 2) scope holding a pledge, scope:te_pa_home its country.
 te_pa_pje_take = {
 	save_scope_as = te_pa_pje_who

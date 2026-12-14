@@ -136,7 +136,7 @@ class AutonomyTest(unittest.TestCase):
     def test_the_bands_read_state_by_state(self):
         values = {k: CEval({}).value(k) for k in ("te_pa_p_o_auton_hi", "te_pa_p_o_auton_mid", "te_pa_p_o_auton_lo")}
         self.assertEqual(list(values.values()), [60, 40, 20])
-        for name, test in (("te_pa_orgv_c_auton_culture", "state_cultural_acceptance"),
+        for name, test in (("te_pa_orgv_c_turn", "state_cultural_acceptance"),
                            ("te_pa_orgv_c_auton_faith", "state_religious_acceptance")):
             steps = ladder(C_EFFECTS, name, test)
             with self.subTest(ladder=name):
@@ -148,19 +148,21 @@ class AutonomyTest(unittest.TestCase):
                     self.assertEqual(run_ladder(steps, values, accs), bands_model(accs))
 
     def test_the_turn_reads_its_people_before_its_goals(self):
-        read = flat(C_EFFECTS, "te_pa_orgv_c_auton_read")
+        read = flat(C_EFFECTS, "te_pa_orgv_c_turn")
         # 0 first, so a cause's organization (people 0) and a turn whose states pass no band read 0, and no organization
         # reads another's reading (a local lives on through the country's walk)
         self.assertTrue(read.startswith("set_local_variable = { name = te_pa_orgv_af value = 0 }"))
+        # the culture's ladder (te_pa_orgv_c_auton_culture's body) runs in each homeland state
         self.assertIn("limit = { te_pa_gen_org_people = 1 } owner = { every_scope_state = { limit = { state_region = "
-                      "{ is_homeland = scope:te_pa_orgv_mv.culture } } te_pa_orgv_c_auton_culture = yes } }", read)
+                      "{ is_homeland = scope:te_pa_orgv_mv.culture } } if = { limit = { local_var:te_pa_orgv_af < "
+                      "te_pa_p_o_auton_hi state_cultural_acceptance = {", read)
         self.assertIn("limit = { te_pa_gen_org_people = 2 } owner = { ordered_scope_state = { limit = { is_incorporated "
                       "= yes } order_by = te_pa_orgv_st_turmoil min = 0 max = 3 check_range_bounds = no "
                       "te_pa_orgv_c_auton_faith = yes } }", read)
         turn = flat(ORGV_EFFECTS, "te_pa_orgv_turn")
         self.assertIn("if = { limit = { te_pa_gen_org_arch = 3 } te_pa_orgv_c_turn = yes }", turn)
         self.assertLess(turn.index("te_pa_orgv_c_turn = yes"), turn.index("te_pa_orgv_choose_goal = yes"))
-        self.assertTrue(flat(C_EFFECTS, "te_pa_orgv_c_turn").startswith("te_pa_orgv_c_auton_read = yes"))
+        self.assertTrue(flat(C_EFFECTS, "te_pa_orgv_c_turn").startswith("set_local_variable = { name = te_pa_orgv_af value = 0 }"))
 
 
 # ---------------------------------------------------------------------------
@@ -191,7 +193,7 @@ class SizesTest(unittest.TestCase):
                 got = CEval({"te_pa_funds_year": year, "te_pa_funds_room": room}).value("te_pa_orgv_c_parallel_income")
                 self.assertEqual(got, max(0, min(0.5 * year, room)))
         # it pays at its setting up and at each turn while its state is still its country's and still holds it
-        pay = flat(C_EFFECTS, "te_pa_orgv_c_parallel_pay")
+        pay = flat(C_EFFECTS, "te_pa_orgv_c_turn")
         self.assertIn("owner ?= scope:te_pa_home", pay)
         self.assertIn("has_variable = te_pa_st_parallel_by", pay)
         self.assertIn("te_pa_orgv_c_parallel_take = yes", flat(C_EFFECTS, "te_pa_orgv_do_parallel"))
@@ -311,7 +313,8 @@ class FormTest(unittest.TestCase):
         for k in ("p", "w", "s", "n"):
             self.assertIn(f"te_pa_{k}_o_auton", cfg.MA_DERIVED_FIELDS)
         # the state's marks move with the months the rule was off, and the walk that shifts them finds them
-        resume = flat(C_EFFECTS, "te_pa_orgv_c_state_resume")
+        # te_pa_orgv_c_state_resume's body, written into the state's resume
+        resume = flat(ORGV_EFFECTS, "te_pa_orgv_state_resume")
         core = text("common/scripted_effects/te_pa_core_effects.txt")
         for var in ("te_pa_st_cboy_until", "te_pa_st_csab_until"):
             with self.subTest(stamp=var):
@@ -319,13 +322,15 @@ class FormTest(unittest.TestCase):
                 self.assertIn(f"has_variable = {var}", core)
 
     def test_the_sweep_and_the_teardown_end_it(self):
-        self.assertIn("te_pa_orgv_c_parallel_break = yes", block("common/scripted_effects/te_pa_osa_effects.txt",
+        self.assertIn("exists = var:te_pa_org_parallel_at", block("common/scripted_effects/te_pa_osa_effects.txt",
                                                                "te_pa_osa_sweep"))
-        end = flat(C_EFFECTS, "te_pa_orgv_c_parallel_break")
+        # the break (te_pa_orgv_c_parallel_break's body, written into the sweep)
+        end = flat("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_sweep")
         self.assertIn("te_pa_ledger_firm = { VERB = 443 }", end)
         self.assertIn("remove_variable = te_pa_org_parallel_at", end)
-        self.assertIn("te_pa_orgv_c_teardown = yes", block(ORGV_EFFECTS, "te_pa_orgv_teardown"))
-        teardown = flat(C_EFFECTS, "te_pa_orgv_c_teardown")
+        self.assertIn("has_variable = te_pa_st_disobey_by", block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown"))
+        # te_pa_orgv_c_teardown's body, written into the organizations' teardown
+        teardown = flat("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_teardown")
         for name in ("te_pa_org_disobey", "te_pa_org_parallel"):
             self.assertIn(f"MODIFIER = {name}", teardown)
 

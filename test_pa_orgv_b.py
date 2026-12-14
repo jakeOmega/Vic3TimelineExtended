@@ -223,13 +223,13 @@ class FormTest(unittest.TestCase):
         self.assertLess(last_drop, kill.index("kill_character = { hidden = yes }"))
 
     def test_the_self_check_can_fail(self):
-        read = block(B_EFFECTS, "te_pa_orgv_selfcheck_regicide_read")
+        read = block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_monthly")
         self.assertIn("TE_SELF_CHECK OK org_regicide_succession", read)
         self.assertIn("TE_SELF_CHECK BROKEN org_regicide_succession", read)
         self.assertIn("te_pa_orgv_victim", read)
 
     def test_an_ai_governments_answer_takes_each_action_behind_its_test(self):
-        ai = block(B_EFFECTS, "te_pa_org_regicide_ai")
+        ai = block(B_EFFECTS, "te_pa_org_regicide_answer")
         for test, act in (("te_pa_osa_can_prosecute", "te_pa_osa_prosecute = yes"),
                           ("te_pa_osa_can_ban", "te_pa_osa_ban = yes"),
                           ("te_pa_osa_can_sweep", "te_pa_osa_sweep = yes"),

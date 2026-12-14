@@ -1210,7 +1210,7 @@ class WiringTest(unittest.TestCase):
         "te_pa_lc_state_monthly": {"te_pa_state_monthly"},
         "te_pa_lc_cw_take": {"te_pa_repair_after_civil_war"},
         "te_pa_lc_turn": {"te_pa_orgv_turn"},
-        "te_pa_lc_rv_turn": {"te_pa_orgv_rv_turn"},
+        "te_pa_lc_rv_turn": {"te_pa_org_turn"},           # te_pa_orgv_rv_turn's body, written into the turn
         "te_pa_lc_stage_at": {"te_pa_orgv_pick", "te_pa_orgv_do_boycott_rl"},     # the league's own pick (slice D)
         "te_pa_lc_sb_press": {"te_pa_orgv_sb_hit"},
         "te_pa_lc_teardown": {"te_pa_osa_teardown"},
@@ -1269,7 +1269,7 @@ class WiringTest(unittest.TestCase):
         w = World()
         a = w.local("A", 50, rv=12)
         w.mv.vars["te_pa_lc_n"] = 1.0
-        runner(w).run("te_pa_orgv_rv_turn = yes", w.mv)
+        runner(w).run("te_pa_org_turn = yes", w.mv)
         self.assertEqual(a.vars[st("rv")], 7.0)
 
     def test_the_quarter_prunes_a_deleted_state(self):

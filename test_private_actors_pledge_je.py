@@ -175,14 +175,16 @@ class EntryTest(unittest.TestCase):
 
     def test_the_effects_cover_every_slot(self):
         src = text(EFFECTS)
-        for name in ("te_pa_pje_month", "te_pa_pje_take", "te_pa_pje_end"):
-            body = block(src, name)
+        core = text(ROOT / "common/scripted_effects/te_pa_core_effects.txt")
+        # the month's (te_pa_pje_month's body, written into te_pa_monthly)
+        for name, source in (("te_pa_monthly", core), ("te_pa_pje_take", src), ("te_pa_pje_end", src)):
+            body = block(source, name)
             for n in SLOTS:
                 self.assertRegex(body, rf"\b{n}\b", (name, n))
         self.assertIn("add_journal_entry = { type = je_te_pa_pledge_$N$ }", block(src, "te_pa_pje_open"))
 
     def test_every_kind_is_taken(self):
-        month = block(text(EFFECTS), "te_pa_pje_month")
+        month = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly")
         self.assertRegex(month, r"limit = \{\s*has_variable = te_pa_rp_state\s*owner = root\s*\}\s*"
                                 r"te_pa_pje_take = \{ KIND = 3 \}")
         self.assertRegex(month, r"limit = \{\s*has_variable = te_pa_gp_until\s*owner = root\s*\}\s*"
@@ -281,15 +283,25 @@ class HookTest(unittest.TestCase):
     def test_rights_and_protection_mark_their_ends(self):
         rights = text(ROOT / "common/scripted_effects/te_pa_rights_effects.txt")
         self.assertIn("te_pa_pje_end = { KIND = 3 HOW = 1 }", block(rights, "te_pa_rights_keep"))
-        self.assertIn("te_pa_pje_end = { KIND = 3 HOW = 2 }", block(rights, "te_pa_rights_break"))
+        self.assertIn("te_pa_pje_end = { KIND = 3 HOW = 2 }", block(rights, "te_pa_rights_pledge_monthly"))
         # a lapse is no end the entry shows: its hidden invalid outcome
-        self.assertNotIn("te_pa_pje_end", block(rights, "te_pa_rights_lapse"))
+        monthly = block(rights, "te_pa_rights_pledge_monthly")
+        lapse = monthly[monthly.index("limit = { te_pa_rp_stands = no }"):monthly.index("else = {")]
+        self.assertIn("te_pa_rights_line = { VERB = 164 }", lapse)
+        self.assertNotIn("te_pa_pje_end", lapse)
         protect = text(ROOT / "common/scripted_effects/te_pa_protect_effects.txt")
-        for name, how in (("te_pa_gp_keep", 1), ("te_pa_gp_break", 2), ("te_pa_gp_honor", 3)):
-            body = block(protect, name)
-            self.assertIn(f"te_pa_pje_end = {{ KIND = 4 HOW = {how} }}", body)
-            self.assertLess(body.index("te_pa_pje_end"), body.index("te_pa_gp_drop = yes"))
-        self.assertNotIn("te_pa_pje_end", block(protect, "te_pa_gp_lapse"))
+        # the month's keep and lapse branches (te_pa_gp_keep's and te_pa_gp_lapse's bodies, written into it)
+        gp = block(protect, "te_pa_gp_monthly")
+        lapse = gp[gp.index("limit = { te_pa_gp_lapses = yes }"):gp.index("limit = { te_pa_gp_kept_now = yes }")]
+        keep = gp[gp.index("limit = { te_pa_gp_kept_now = yes }"):gp.index("limit = { var:te_pa_gp_phase ?= 1 }",
+                                                                     gp.index("te_pa_gp_kept_now = yes"))]
+        for name, how, body in (("keep", 1, keep), ("te_pa_gp_break", 2, block(protect, "te_pa_gp_break")),
+                                ("te_pa_gp_avenge_month", 3, block(protect, "te_pa_gp_avenge_month"))):
+            end = f"te_pa_pje_end = {{ KIND = 4 HOW = {how} }}"
+            self.assertIn(end, body, name)
+            self.assertIn("te_pa_gp_drop = yes", body[body.index(end):], name)
+        self.assertIn("te_pa_gp_drop = yes", lapse)
+        self.assertNotIn("te_pa_pje_end", lapse)
 
     def test_a_firms_pledge_marks_its_ends(self):
         body = block(text(POLITICS), "te_pa_pledge_law_monthly")
@@ -310,8 +322,8 @@ class HookTest(unittest.TestCase):
 
     def test_the_month_runs_after_both_pledges(self):
         body = block(text(CORE), "te_pa_monthly")
-        self.assertLess(body.index("te_pa_org_monthly = yes"), body.index("te_pa_pje_month = yes"))
-        self.assertLess(body.index("te_pa_politics_monthly = yes"), body.index("te_pa_pje_month = yes"))
+        self.assertLess(body.index("te_pa_org_monthly = yes"), body.index("te_pa_pje_refresh = { N = 1 }"))
+        self.assertLess(body.index("te_pa_debug_tariff_read = yes"), body.index("te_pa_pje_refresh = { N = 1 }"))
 
 
 if __name__ == "__main__":

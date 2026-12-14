@@ -233,7 +233,6 @@ class TeardownTest(unittest.TestCase):
 
     def test_the_teardown_takes_the_towns_and_strikebreaking(self):
         removed, seen = self.reached("te_pa_teardown")
-        self.assertIn("te_pa_workforce_teardown", seen)
         self.assertIn("te_pa_gen_town_remove_all", seen)
         mods = set(parse(gen.STATIC_MODIFIERS_OUT)) | set(parse("common/static_modifiers/te_pa_modifiers.txt"))
         towns = {m for m in mods if m.startswith((gen.TOWN_MILD_PREFIX, gen.TOWN_HARSH_PREFIX))}
@@ -243,30 +242,34 @@ class TeardownTest(unittest.TestCase):
         self.assertEqual(ours - removed, set())
 
     def test_the_teardown_walks_the_index_not_every_state(self):
-        body = self.effects["te_pa_workforce_teardown"][1]
+        # te_pa_workforce_teardown's body, written into te_pa_teardown
+        body = self.effects["te_pa_teardown"][1]
         lists = [dict(items(v)).get("variable") for k, v in walk(body) if k == "every_in_global_list"]
-        self.assertEqual(lists, ["te_pa_wf_states"])
+        self.assertIn("te_pa_wf_states", lists)
         self.assertFalse(any(k in ("every_state", "every_scope_state") for k in keys(body)))
         # the world latch is cleared when the rule is back on, as the foundations' is
         self.assertIn("remove_global_variable = te_pa_wf_torn", block("common/scripted_effects/te_pa_core_effects.txt",
                                                                      "te_pa_monthly"))
 
     def test_the_records_stay(self):
-        removed_vars = {v for k, v in walk(self.effects["te_pa_workforce_teardown"][1]) if k == "remove_variable"}
+        removed_vars = {v for k, v in walk(self.effects["te_pa_teardown"][1]) if k == "remove_variable"}
         self.assertFalse(removed_vars & {"te_pa_town", "te_pa_town_harsh", "te_pa_st_town_str", "te_pa_st_sb_until"})
 
     def test_the_clear_takes_the_town(self):
         _removed, seen = self.reached("te_pa_clear_firm")
-        self.assertIn("te_pa_workforce_clear", seen)
         self.assertIn("te_pa_town_drop", seen)
 
 
 class SpendTest(unittest.TestCase):
     def test_every_pound_goes_through_the_spend(self):
         effects = parse(WF_EFFECTS)
-        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak", "te_pa_arb_pay"):
+        for name in ("te_pa_do_welfare", "te_pa_do_strikebreak"):
             with self.subTest(effect=name):
                 self.assertIn("te_pa_spend_funds", keys(effects[name][1]))
+        # the quarter's arbitration bill (te_pa_arb_pay's body, written into the chassis's te_pa_quarter)
+        quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
+        arb = quarter[quarter.index("limit = { has_variable = te_pa_arb_due }"):]
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_arb_cost_value USE = labor }", arb[:arb.index("\n\t\t}")])
         # second pass § 6.3: the town's upkeep is spent by its strength step
         self.assertIn("te_pa_strength_step", keys(effects["te_pa_town_quarter"][1]))
         body = text(WF_EFFECTS)
@@ -281,7 +284,7 @@ class SpendTest(unittest.TestCase):
         # te_pa_spend_amt unset)
         self.assertNotIn("te_pa_spend_funds", block(WF_EFFECTS, "te_pa_sa_arbitrate"))
         self.assertIn("te_pa_arb_due", block(WF_EFFECTS, "te_pa_sa_arbitrate"))
-        self.assertIn("te_pa_arb_pay = yes", block(WF_EFFECTS, "te_pa_workforce_firm_quarter"))
+        self.assertIn("remove_variable = te_pa_arb_due", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
 
 
 class GeneratedTownTest(unittest.TestCase):
@@ -343,13 +346,18 @@ class VerbTest(unittest.TestCase):
 
     def test_labor_peace_dispatches_to_its_list(self):
         act = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
-        self.assertIn("var:te_pa_goal ?= 6 }\n\t\tte_pa_act_labor = yes", act)
+        # Labor Peace's list (te_pa_act_labor's body), written into its goal's branch
+        self.assertRegex(act, r"else_if = \{\n\t\tlimit = \{ var:te_pa_goal \?= 6 \}\n(\t\t#[^\n]*\n)*"
+                              r"\t\tte_pa_note_short = \{ VERB = welfare \}")
         # the count and the labor law are read before the dispatch
-        self.assertLess(act.index("te_pa_workforce_turn = yes"), act.index("te_pa_act_inputs = yes"))
+        self.assertLess(act.index("has_variable = te_pa_sb_town_owed"), act.index("te_pa_note_short = { VERB = press_cartel }"))
 
     def test_the_list_order(self):
-        body = self.effects["te_pa_act_labor"][1]
-        order = [k for k in keys(body) if k.startswith("te_pa_do_")]
+        # Labor Peace's list (te_pa_act_labor's body), written into te_pa_act's goal 6 branch
+        act = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
+        body = act[act.index("else_if = {\n\t\tlimit = { var:te_pa_goal ?= 6 }"):]
+        body = body[:body.index("\n\t}")]
+        order = re.findall(r"\b(te_pa_do_\w+) = yes", body)
         # the third pass's laws track: a labor law it campaigns for gets its money before its law at stake
         self.assertEqual(order, ["te_pa_do_declare_law", "te_pa_do_stall", "te_pa_do_welfare", "te_pa_do_strikebreak",
                                  "te_pa_do_law_campaign", "te_pa_do_campaign"])
@@ -371,11 +379,11 @@ class VerbTest(unittest.TestCase):
                                                       "te_pa_exposure_costs"))
 
     def test_secret_strikebreaking_is_rolled_and_exposed(self):
-        rolls = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_expose_rolls")
+        rolls = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")
         self.assertIn("te_pa_expose_sb = yes", rolls)
         expose = block(WF_EFFECTS, "te_pa_expose_sb")
         for line in ("te_pa_ledger_reveal = { WHICH = sb }", "te_pa_exposure_costs = yes",
-                     "te_pa_stand_after_sb_exposed", "te_pa_labor_case_begin = yes"):
+                     "te_pa_stand_after_sb_exposed", "set_variable = { name = te_pa_case_end value = te_pa_case_end_value }"):
             self.assertIn(line, expose)
         self.assertIn("te_pa_ledger_verb_of_sb", parse(WF_TRIGGERS))
 
@@ -406,8 +414,8 @@ class VerbTest(unittest.TestCase):
         self.assertLess(blood.index("te_pa_expose_sb = yes"), blood.index("te_pa_rec_walk = { H = town DO = bloodshed"))
         self.assertIn("te_pa_town_after_bloodshed", block(WF_EFFECTS, "te_pa_rec_do_bloodshed"))
         # a forgotten secret owes nothing, and the clear drops the debt
-        self.assertIn("te_pa_sb_secret_open = no", block(WF_EFFECTS, "te_pa_workforce_turn"))
-        self.assertIn("te_pa_drop = { VAR = te_pa_sb_town_owed }", block(WF_EFFECTS, "te_pa_workforce_clear"))
+        self.assertIn("te_pa_sb_secret_open = no", block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_sb_town_owed }", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_clear_firm"))
 
     def test_a_labor_case_has_its_own_verdict(self):
         monthly = block("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_monthly")
@@ -471,7 +479,7 @@ class PetitionTest(unittest.TestCase):
         self.assertEqual([t.arg for t in whens], [("automatable_firm", "labor_held")])
         self.assertIn("te_pa_labor_years", cfg.CONDITIONS["labor_held"])
         self.assertEqual(cfg.NUMBERS["labor_held_years"], 5)
-        turn = block(WF_EFFECTS, "te_pa_workforce_turn")
+        turn = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
         self.assertIn("name = te_pa_labor_years value = te_pa_labor_years_next", turn)
         self.assertIn("te_pa_drop = { VAR = te_pa_labor_years }", turn)
 
@@ -572,6 +580,8 @@ class ActionsTest(unittest.TestCase):
 class LedgerAndChecksTest(unittest.TestCase):
     def test_the_codes_sit_in_task_6s_block(self):
         verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text(WF_EFFECTS))}
+        # the privileges' company-town line (te_pa_pv_lcd_soften's body, 582) is written into the town's quarter
+        verbs -= set(range(480, 600))
         self.assertTrue(verbs)
         self.assertLessEqual(verbs, set(range(60, 80)))
         custom = text(CUSTOM_LOC)

@@ -221,15 +221,15 @@ class RetainTest(unittest.TestCase):
 class OutsideMoneyTest(unittest.TestCase):
     def test_relief_and_compensation_skip_the_pool(self):
         for rel, name, src in ((RELIEF_EFFECTS, "te_pa_relief_credit", "relief"),
-                               (PROTECT_EFFECTS, "te_pa_pp_comp_credit", "other")):
+                               (PROTECT_EFFECTS, "te_pa_pp_compensated", "other")):
             body = code(block(rel, name))
             self.assertNotIn("add_investment_pool", body, name)
             self.assertRegex(body, r"te_pa_income = \{ AMOUNT = \S+ SRC = %s \}" % src, name)
         self.assertNotIn("add_investment_pool", code(read(RELIEF_EFFECTS)))
         self.assertNotIn("add_investment_pool", code(read(PROTECT_EFFECTS)))
         # the treasury still pays: a panic's two years at once, and a compensation
-        self.assertIn("add_treasury = te_pa_rl_treasury_hit", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
-        self.assertIn("add_treasury = te_pa_pp_comp_treasury", block(PROTECT_EFFECTS, "te_pa_pp_comp_credit"))
+        self.assertIn("add_treasury = te_pa_rl_treasury_hit", block(RELIEF_EFFECTS, "te_pa_relief_line_grant"))
+        self.assertIn("add_treasury = te_pa_pp_comp_treasury", block(PROTECT_EFFECTS, "te_pa_pp_compensated"))
         # and the relief line's payment still raises the cap for the quarter after (te_pa_rl_cap_due)
         credit = code(block(RELIEF_EFFECTS, "te_pa_relief_credit"))
         self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }", credit)
@@ -261,7 +261,7 @@ class TallyTest(unittest.TestCase):
         turn = code(block(CORE_EFFECTS, "te_pa_turn"))
         self.assertIn("te_pa_tally_year = yes", turn)
         self.assertLess(turn.index("te_pa_strength_rollover = yes"), turn.index("te_pa_tally_year = yes"))
-        self.assertLess(turn.index("te_pa_tally_year = yes"), turn.index("te_pa_row_sync = yes"))
+        self.assertLess(turn.index("te_pa_tally_year = yes"), turn.rindex("te_pa_row_sync = yes"))
         tally = code(block(CORE_EFFECTS, "te_pa_tally_year"))
         for src in SOURCES:
             self.assertIn(f"te_pa_tally_move = {{ K = inc_{src} }}", tally)

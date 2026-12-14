@@ -375,7 +375,12 @@ te_pa_act_abroad = {
 	te_pa_note_short = { VERB = cm_abroad }
 	if = {
 		limit = { te_pa_can_declare_protection = yes }
-		te_pa_do_declare_protection = yes
+		# Company scope, the turn (first in te_pa_act_abroad). Its most troubled concession's state is the move's target;
+		# its rank is its goal score with its executive's group and its posture's weight (step 8 of the frame).
+		te_pa_move_ask_clear = yes
+		var:te_pa_cn_worst ?= { save_scope_as = te_pa_move_nom_target }
+		set_variable = { name = te_pa_move_nom_rank value = te_pa_pr_rank_value }
+		te_pa_move_nominate = { KIND = protection }
 	}
 	else_if = {
 		limit = { te_pa_can_hire_force = yes }

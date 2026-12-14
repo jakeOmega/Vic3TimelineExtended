@@ -195,7 +195,7 @@ class WriterTest(unittest.TestCase):
         # the privileges spec (§ 5.4): Favored's point builds to the actor's own resting level
         self.assertIn("var:te_pa_posture ?= 1 te_pa_v_fv < te_pa_fv_rest_value", turn)
         core_turn = flat(block(CORE_EFFECTS, "te_pa_turn"))
-        self.assertLess(core_turn.index("te_pa_politics_turn = yes"), core_turn.index("te_pa_fv_turn = yes"))
+        self.assertLess(core_turn.index("te_pa_drop = { VAR = te_pa_cm_open_year }"), core_turn.index("te_pa_fv_turn = yes"))
 
 
 class FadeGraceTest(unittest.TestCase):
@@ -308,7 +308,7 @@ class EarnTest(unittest.TestCase):
         # kept once, through the law pledge's rule (in force); the journal entry's mark sits between
         self.assertEqual(law_monthly.count("te_pa_fv_pledge_kept = yes te_pa_pje_end = { KIND = 1 HOW = 1 } "
                                            "te_pa_pledge_drop = yes"), 1)
-        tariff_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_tariff_monthly"))
+        tariff_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_monthly"))
         self.assertEqual(tariff_monthly.count("te_pa_fv_pledge_kept = yes"), 1)
         self.assertIn("te_pa_pledge_line = { VERB = 53 } te_pa_fv_pledge_kept = yes", tariff_monthly)
         # broken: -20 and the record goes
@@ -388,9 +388,9 @@ class EarnTest(unittest.TestCase):
         # a country's pledge settles its own Favor: kept pays (te_pa_gp_keep), broken costs (te_pa_fv_gp_broken),
         # honored or lapsed drops
         protect = "common/scripted_effects/te_pa_protect_effects.txt"
-        self.assertIn("te_pa_fv_back_kept = yes", flat(block(protect, "te_pa_gp_keep")))
-        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_honor")))
-        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_lapse")))
+        self.assertIn("te_pa_fv_back_kept = yes", flat(block(protect, "te_pa_gp_monthly")))
+        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_avenge_month")))
+        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_monthly")))
         self.assertNotIn("te_pa_fv_", flat(block(protect, "te_pa_pr_lost")))
         quarter = flat(block(FX, "te_pa_fv_firm_quarter"))
         self.assertIn("has_variable = te_pa_fv_bk_until "
@@ -435,7 +435,7 @@ class EarnTest(unittest.TestCase):
         hooks = {
             ("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_refuse"): "te_pa_fv_refused = yes",
             ("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_stand"): "te_pa_fv_stand_tt = yes",
-            ("common/scripted_effects/te_pa_rights_effects.txt", "te_pa_rights_break"): "te_pa_fv_pledge_broken = yes",
+            ("common/scripted_effects/te_pa_rights_effects.txt", "te_pa_rights_pledge_monthly"): "te_pa_fv_pledge_broken = yes",
             ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_gp_break"): "te_pa_fv_gp_broken = yes",
             ("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_end"): "te_pa_fv_relief_end_$VERB$ = yes",
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_begin"): "te_pa_fv_sued = yes",
@@ -786,7 +786,7 @@ class MarkAndScandalTest(unittest.TestCase):
         for name in ("te_pa_ofv_back_spend", "te_pa_ofv_gov"):
             self.assertIn("limit = { var:te_pa_spent ?= 1 } te_pa_fv_cm_mark = yes", flat(block(org, name)))
         for path in te_files("common"):
-            if path.name in ("te_pa_favor_effects.txt", "te_pa_org_pt_effects.txt"):
+            if path.name in ("te_pa_favor_effects.txt", "te_pa_org_pt_effects.txt", "te_pa_osa_effects.txt"):
                 continue
             self.assertNotIn("te_pa_fv_cm_mark", path.read_text(encoding="utf-8-sig"), path.name)
 

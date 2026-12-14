@@ -901,7 +901,7 @@ class HoldByTypeTest(unittest.TestCase):
         self.assertLess(seed, monthly.index("te_pa_turn = yes"))
         self.assertLess(monthly.index("te_pa_make_record = yes"), seed)
         quarter = block(effects, "te_pa_quarter")
-        self.assertLess(quarter.index("te_pa_hold_sums_rebuild = yes"), quarter.index("every_company = {"))
+        self.assertLess(quarter.index("te_pa_hold_sums_rebuild = yes"), quarter.index("te_pa_accrue = yes"))
 
     def test_the_row_and_the_hover_show_what_hold_counts(self):
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")

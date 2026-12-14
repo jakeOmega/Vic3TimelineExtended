@@ -696,7 +696,7 @@ class MinistryTest(unittest.TestCase):
         self.assertIn("add = te_pa_case_labor_ministry_term",
                       no_comments(block(ACTIONS_VALUES, "te_pa_case_chance_part")))
         # the ledger's line 72 prints the shown chance after the case's mark is set, so the term is in it
-        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_labor_case_begin"))
+        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_expose_sb"))
         self.assertLess(begin.index("name = te_pa_case_labor value = 1"), begin.index("te_pa_case_chance_shown_value"))
 
 
@@ -1120,7 +1120,7 @@ class PressureTest(unittest.TestCase):
         monthly = self.monthly()
         press = monthly.index("te_pa_press_month = yes")
         for step in ("te_pa_case_monthly = yes", "te_pa_quarter = yes", "te_pa_move_monthly = yes",
-                     "te_pa_move_settle = yes", "te_pa_relief_monthly = yes", "te_pa_pr_monthly = yes"):
+                     "te_pa_move_settle = yes", "has_variable = te_pa_move_firm", "te_pa_pr_monthly = yes"):
             with self.subTest(step=step):
                 self.assertLess(monthly.index(step), press)
 

@@ -391,7 +391,9 @@ class WalkTest(unittest.TestCase):
             "te_pa_ma_turn = yes",
             "}",
         ])
-        self.assertEqual(monthly.count("every_political_movement ="), 2)
+        # the month's own two walks (the pledges' te_pa_pje_month, written in after them, walks its own)
+        own = monthly[:monthly.index("te_pa_pje_refresh = { N = 1 }")]
+        self.assertEqual(own.count("every_political_movement ="), 2)
 
     def test_the_host_walks_the_movements_after_the_firms_records_and_before_their_turns(self):
         """S4 (§ 7.4): the host's walk attaches a hosted movement with no record and suspends, with no mirror write, a
@@ -426,10 +428,11 @@ class WalkTest(unittest.TestCase):
 
     def test_the_quarter_walks_the_movements_after_the_firms_and_before_the_sweep(self):
         quarter = block(CORE_EFFECTS, "te_pa_quarter")
-        at = quarter.index("every_political_movement =")
+        # the movement actors' walk (the politics quarter's own walks, written into the quarter, come before it)
+        at = quarter.rindex("every_political_movement =", 0, quarter.index("te_pa_ma_quarter_one = yes"))
         self.assertLess(quarter.index("te_pa_abroad_firm_quarter = yes"), at)
         self.assertLess(at, quarter.index("te_pa_rows_sweep = yes"))
-        self.assertEqual(lines(sub_block(quarter, "every_political_movement =")),
+        self.assertEqual(lines(sub_block(quarter[at:], "every_political_movement =")),
                          ["limit = {", "has_variable = te_pa_init", "te_pa_is_ma = yes", "}",
                           "te_pa_ma_quarter_one = yes"])
 
@@ -444,6 +447,8 @@ class WalkTest(unittest.TestCase):
         self.assertIn("remove_list_variable = { name = te_pa_ma_rows target = scope:te_pa_row_dead }", sweep)
         teardown = block(CORE_EFFECTS, "te_pa_teardown")
         self.assertIn("clear_variable_list = te_pa_ma_rows", teardown)
+        # the rows' walk, after the list's clearing (the modules' teardowns, written in before it, walk their own)
+        teardown = teardown[teardown.index("clear_variable_list = te_pa_ma_rows"):]
         self.assertIn("remove_variable = te_pa_row", sub_block(teardown, "every_political_movement ="))
         # the records stay, as the firms' do (the rule's off pauses, on resumes)
         for kept in ("te_pa_init", "te_pa_turn_in", "te_pa_kind", "te_pa_funds"):
@@ -586,7 +591,7 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(self.make.count("add_to_variable_list"), 3)
 
     def test_a_firms_figures_are_copied_for_a_firm_alone(self):
-        firm_end = self.sync.index("else = {")
+        firm_end = self.sync.index("\n\telse = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
         # Phase 1's container host: the shown figures' gate holds a container actor out too, and its row is its own
         # branch (te_pa_ca_row_copy) before the firm's
@@ -625,7 +630,7 @@ class RowsTest(unittest.TestCase):
         TallyTest, test_private_actors_favor.py, test_private_actors.py RowsTest and the rest) would pass with the firm's
         own line gone and the movement's left, so each line the movement branch holds, but its dues, its support, its
         group and its open acts, stands in the firm's branch too."""
-        firm_end = self.sync.index("else = {")
+        firm_end = self.sync.index("\n\telse = {")
         firm, movement = self.sync[:firm_end], self.sync[firm_end:]
         own = {"te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_inc_dues_y TO = te_pa_r_inc_dues }",
                # the chassis S3: its support at its last turn, which its page shows

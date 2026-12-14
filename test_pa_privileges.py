@@ -415,7 +415,8 @@ class ReadersTest(unittest.TestCase):
         self.assertIn("has_amendment = amendment_type:amendment_national_champion_exemption", law)
         month = flat(block(PV_EFFECTS, "te_pa_pv_month"))
         self.assertIn("te_pa_pv_champ_law = no any_company = { has_variable = te_pa_pv_champ }", month)
-        self.assertIn("te_pa_pv_champ_end = { VERB = 483 }", month)
+        # the champion's end (te_pa_pv_champ_end's body)
+        self.assertIn("te_pa_drop = { VAR = te_pa_pv_champ } te_pa_ledger_firm = { VERB = 483 }", month)
         self.assertTrue(month.endswith("te_pa_pv_refresh_now = yes"))
         laws = flat(text("common/laws/extra_laws.txt"))
         self.assertIn("country_pv_champ_cost_mult = -0.25", laws)
@@ -598,11 +599,11 @@ class UpkeepTest(unittest.TestCase):
                       flat(text(GEN_VALUES)))
 
     def test_the_teardown_takes_everything_off(self):
-        down = flat(block(PV_EFFECTS, "te_pa_pv_teardown"))
+        down = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         for axis in AXES:
             self.assertIn(f"MODIFIER = te_pa_pv_{axis}", down)
         self.assertIn("MODIFIER = te_pa_pv_resented", down)
-        self.assertIn("te_pa_pv_teardown = yes", flat(block(CORE_EFFECTS, "te_pa_teardown")))
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }", flat(block(CORE_EFFECTS, "te_pa_teardown")))
 
 
 class ReadingsTest(unittest.TestCase):
@@ -709,7 +710,9 @@ class SurfacesTest(unittest.TestCase):
             with self.subTest(verb=verb):
                 self.assertRegex(custom, rf"var:te_pa_lg_verb_\$N\$ ?\?= {verb}\b|te_pa_ledger_verb_{verb}\b")
                 self.assertRegex(loc, rf"(?m)^ te_pa_ledger_verb_{verb}:0 ")
-        effects = flat(text(PV_EFFECTS) + text(SGUIS) + text("common/scripted_effects/te_pa_osa_effects.txt"))
+        # the buttons', the quarter's and the company town's lines are written into the sguis, the chassis and Labor
+        effects = flat(text(PV_EFFECTS) + text(SGUIS) + text("common/scripted_effects/te_pa_osa_effects.txt")
+                       + text(CORE_EFFECTS) + text("common/scripted_effects/te_pa_workforce_effects.txt"))
         for verb in verbs:
             self.assertIn(f"VERB = {verb}", effects)
 
@@ -869,7 +872,7 @@ class PackageTwoTest(unittest.TestCase):
                       "te_pa_pv_grant_end = { VAR = te_pa_pv_seat VERB = 489 } }", month)
         self.assertIn("te_pa_pv_proc_end = { VERB = 490 }", month)
         self.assertIn("VAR = te_pa_pv_pat VERB = 493", month)
-        self.assertIn("te_pa_pv_pat_lapse = yes", flat(block("common/scripted_effects/te_pa_osa_effects.txt",
+        self.assertIn("te_pa_pv_grant_end = { VAR = te_pa_pv_pat VERB = 493 }", flat(block("common/scripted_effects/te_pa_osa_effects.txt",
                                                              "te_pa_osa_ban")))
         # a banned organization can't be given patronage
         self.assertIn("te_pa_osa_row_isnt", flat(block(PV_TRIGGERS, "te_pa_pv_can_pat_row")))
@@ -941,19 +944,21 @@ class PackageTwoTest(unittest.TestCase):
         mods = values(MODIFIERS)
         self.assertEqual(mods["te_pa_pv_patron"][1]["interest_group_approval_add"][1], "1")
         self.assertEqual(mods["te_pa_pv_seat_calm"][1]["political_movement_radicalism_add"][1], "-0.1")
-        ladder = flat(block(PV_EFFECTS, "te_pa_pv_patron_ladder"))
-        self.assertTrue(ladder.startswith("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_patron }"))
+        ladder = flat(block(PV_EFFECTS, "te_pa_pv_refresh_now"))
+        # the ladder (te_pa_pv_patron_ladder's body): the old rung off before a new one goes on
+        self.assertLess(ladder.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_patron }"),
+                        ladder.index("add_modifier = { name = te_pa_pv_patron"))
         rungs = re.findall(r"var:te_pa_pv_pat_ig >= (\d+) \} add_modifier = \{ name = te_pa_pv_patron "
                            r"multiplier = (\d+) \}", ladder)
         self.assertEqual([(int(a), int(b)) for a, b in rungs], [(3, 3), (2, 2), (1, 1)])
-        self.assertIn("te_pa_pv_patron_refresh = yes", flat(block(PV_EFFECTS, "te_pa_pv_refresh_now")))
+        self.assertIn("set_variable = { name = te_pa_pv_pat_ig value = 0 }", flat(block(PV_EFFECTS, "te_pa_pv_refresh_now")))
         quarter = flat(block(PV_EFFECTS, "te_pa_pv_org_quarter"))
         self.assertIn("NOT = { has_modifier = te_pa_pv_seat_calm } } add_modifier = { name = te_pa_pv_seat_calm }",
                       quarter)
         self.assertIn("else = { remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm } }", quarter)
         self.assertIn("te_pa_pv_org_quarter = yes",
                       flat(block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_osa_quarter")))
-        down = flat(block(PV_EFFECTS, "te_pa_pv_teardown"))
+        down = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         for mod in ("te_pa_pv_patron", "te_pa_pv_seat_calm"):
             self.assertIn(f"MODIFIER = {mod}", down)
 
@@ -997,7 +1002,7 @@ class PackageTwoTest(unittest.TestCase):
         self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_pv_$ID$_credit }", settle)
         self.assertTrue(settle.endswith("remove_variable = te_pa_pv_$ID$_credit }"))
         quarter = flat(text(CORE_EFFECTS))
-        self.assertLess(quarter.index("te_pa_pv_proc_quarter = yes"), quarter.index("te_pa_relief_firm_quarter = yes"))
+        self.assertLess(quarter.index("te_pa_pv_proc_settle = yes"), quarter.index("te_pa_drop = { VAR = te_pa_rl_cap_raise }"))
         end = flat(block(PV_EFFECTS, "te_pa_pv_proc_end"))
         self.assertLess(end.index("te_pa_pv_proc_settle = yes"), end.index("te_pa_drop = { VAR = te_pa_pv_proc_paid }"))
         resume = flat(block(PV_EFFECTS, "te_pa_pv_resume"))
@@ -1102,7 +1107,7 @@ class PackageThreeTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_pv_$ID$_ask value = 1 }", charge)
         # every agreed liability is charged at its actor's turn and has the Favor read the charge names: the
         # read is undefined if missed, and three of the 2026-12-08 liabilities first shipped without it
-        turns = {"firm": flat(block(PV_EFFECTS, "te_pa_pv_neg_turn")),
+        turns = {"firm": flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")),
                  "org": flat(block(self.OSA_EFFECTS, "te_pa_org_turn"))}
         agreed = [g for g in cfg.PV_GRANTS if g.side == "liability" and "negotiated" in g.modes]
         self.assertTrue({"ovs", "gold", "ovo", "scr", "util", "lcd"} <= {g.id for g in agreed})
@@ -1112,7 +1117,7 @@ class PackageThreeTest(unittest.TestCase):
                 self.assertIn(f"te_pa_pv_neg_charge = {{ ID = {g} VAR = te_pa_pv_{g} }}", turns[grant.kind])
                 self.assertEqual(flat(block(PV_VALUES, f"te_pa_fv_by_pv_{g}_neg")),
                                  f"value = te_pa_gen_pv_{g}_neg_favor multiply = -1")
-        self.assertIn("te_pa_pv_neg_turn = yes", flat(block(PV_EFFECTS, "te_pa_pv_turn")))
+        self.assertIn("te_pa_pv_neg_charge = { ID = ovs VAR = te_pa_pv_ovs }", flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")))
         org_turn = flat(block(self.OSA_EFFECTS, "te_pa_org_turn"))
         self.assertIn("te_pa_pv_neg_charge = { ID = ovo VAR = te_pa_pv_ovo }", org_turn)
         self.assertIn("te_pa_pv_cov_roll = { ID = ovo VERB = 515 }", org_turn)
@@ -1138,7 +1143,10 @@ class PackageThreeTest(unittest.TestCase):
         self.assertIn("after = { te_pa_drop = { VAR = te_pa_pv_ask_actor } te_pa_drop = { VAR = te_pa_pv_ask_id } }",
                       ev)
         self.assertIn("event_image", ev)
-        ask = flat(block(PV_EFFECTS, "te_pa_pv_ask_month"))
+        # the month's asks (te_pa_pv_ask_month's body, written into te_pa_pv_month before the scandal's refresh)
+        ask = flat(block(PV_EFFECTS, "te_pa_pv_month"))
+        ask = ask[ask.index("if = { limit = { has_variable = te_pa_pv_ask_actor NOT"):
+                  ask.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }")]
         self.assertIn("limit = { NOT = { has_variable = te_pa_pv_ask_actor } }", ask)
         # an AI country left holding an agreement gets the event too, and lets it lapse
         self.assertNotIn("is_ai", ask)
@@ -1149,7 +1157,11 @@ class PackageThreeTest(unittest.TestCase):
                         "a staged ask whose event never fired is cleared first")
         self.assertIn("trigger_event = { id = te_pa.480 popup = yes }", flat(block(PV_EFFECTS, "te_pa_pv_ask_stage")))
         month = flat(block(PV_EFFECTS, "te_pa_pv_month"))
-        self.assertIn("te_pa_pv_ask_month = yes te_pa_pv_scandal_refresh = yes te_pa_pv_refresh_now = yes", month)
+        # the asks, then the scandal's refresh, then the refresh (their bodies written into the month)
+        asks = month.index("if = { limit = { has_variable = te_pa_pv_ask_actor NOT")
+        scandal = month.index("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }", asks)
+        self.assertLess(scandal, month.index("te_pa_pv_refresh_now = yes", scandal))
+        self.assertTrue(month.endswith("te_pa_pv_refresh_now = yes"))
 
     def test_the_gates_and_what_ends_a_liability(self):
         for g in ("ovs", "gold"):
@@ -1251,11 +1263,11 @@ class PackageThreeTest(unittest.TestCase):
         sites = [p.name for p in (ROOT / "common").rglob("*.txt")
                  if "name = te_pa_pv_scandal }" in flat(p.read_text(encoding="utf-8-sig"))]
         self.assertEqual(sites, ["te_pa_pv_effects.txt"])
-        self.assertEqual(flat(block(PV_EFFECTS, "te_pa_pv_scandal_refresh")).count("add_modifier"), 1)
+        self.assertEqual(flat(block(PV_EFFECTS, "te_pa_pv_month")).count("add_modifier"), 1)
         self.assertEqual(values(MODIFIERS)["te_pa_pv_scandal"][1]["country_legitimacy_base_add"][1], "-5")
         self.assertEqual(numbers(PV_VALUES)["te_pa_pv_scandal_months"], 60)
         self.assertIn("te_pa_month_shift = { VAR = te_pa_pv_scandal_until }", flat(block(PV_EFFECTS, "te_pa_pv_resume")))
-        self.assertIn("MODIFIER = te_pa_pv_scandal", flat(block(PV_EFFECTS, "te_pa_pv_teardown")))
+        self.assertIn("MODIFIER = te_pa_pv_scandal", flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")))
         # a covert one shows on its own government's page only
         tile = picker_tile("ovo")
         self.assertIn("Country.IsLocalPlayer", tile)
@@ -1267,11 +1279,11 @@ class PackageThreeTest(unittest.TestCase):
         self.assertEqual(flat(block(PV_VALUES, "te_pa_pv_gold_quarter_value")),
                          "value = te_pa_funds_quarter divide = te_pa_cartel_funds_factor multiply = "
                          "te_pa_pv_gold_share max = te_pa_v_funds min = 0")
-        quarter = flat(block(PV_EFFECTS, "te_pa_pv_gold_quarter"))
+        quarter = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pv_gold_quarter_value USE = other }", quarter)
         self.assertIn("add_treasury = var:te_pa_pv_gold_take", quarter)
-        trust = flat(block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_trust_quarter"))
-        self.assertLess(trust.index("te_pa_levy_quarter = yes"), trust.index("te_pa_pv_gold_quarter = yes"))
+        trust = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
+        self.assertLess(trust.index("te_pa_levy_quarter = yes"), trust.index("save_scope_as = te_pa_gold_firm"))
         bold = flat(block("common/script_values/te_pa_protect_values.txt", "te_pa_ladder_bold_value"))
         self.assertIn("add = te_pa_bd_gold_value", bold)
         self.assertIn("subtract = te_pa_bd_gold_points", flat(block(PV_VALUES, "te_pa_bd_gold_value")))
@@ -1337,7 +1349,7 @@ class PackageFourTest(unittest.TestCase):
             with self.subTest(verb=verb):
                 self.assertIn(sgui, flat(block(SGUIS, "te_pa_pv_ip_neg_sgui" if verb == 520 else
                                                "te_pa_pv_ip_imp_sgui")))
-        self.assertIn("te_pa_pv_neg_charge = { ID = ip VAR = te_pa_pv_ip }", flat(block(PV_EFFECTS, "te_pa_pv_neg_turn")))
+        self.assertIn("te_pa_pv_neg_charge = { ID = ip VAR = te_pa_pv_ip }", flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")))
         self.assertEqual(flat(block(PV_VALUES, "te_pa_fv_by_pv_ip_neg")),
                          "value = te_pa_gen_pv_ip_neg_favor multiply = -1")
         # the event asks about an agreement no longer paid for, as for the other three
@@ -1407,11 +1419,13 @@ class PackageFourTest(unittest.TestCase):
                           if "te_pa_pv_media_apply = {" in flat(p.read_text(encoding="utf-8-sig"))],
                          ["te_pa_pv_effects.txt"])
         # a click shows at once; a ban, a suspension or the teardown take both off
-        for eff in ("te_pa_pv_media_grant", "te_pa_pv_media_revoke", "te_pa_pv_thr_impose", "te_pa_pv_thr_lift"):
-            self.assertIn("hidden_effect = { te_pa_pv_org_quarter = yes }", flat(block(PV_EFFECTS, eff)), eff)
+        # the clicks' effects are written into their buttons
+        for eff in ("te_pa_pv_media_grant_sgui", "te_pa_pv_media_revoke_sgui", "te_pa_pv_thr_imp_sgui",
+                    "te_pa_pv_thr_lift_sgui"):
+            self.assertIn("hidden_effect = { te_pa_pv_org_quarter = yes }", flat(block(SGUIS, eff)), eff)
         self.assertIn("te_pa_pv_media_lapse = yes", flat(block(self.OSA_EFFECTS, "te_pa_osa_ban")))
         self.assertIn("te_pa_pv_media_clear = yes", flat(block(self.OSA_EFFECTS, "te_pa_org_suspend")))
-        self.assertIn("te_pa_pv_media_clear = yes", flat(block(PV_EFFECTS, "te_pa_pv_teardown")))
+        self.assertIn("te_pa_pv_media_clear = yes", flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")))
         lapse = flat(block(PV_EFFECTS, "te_pa_pv_media_lapse"))
         for verb in (528, 532):
             self.assertIn(f"VERB = {verb}", lapse)
@@ -1572,7 +1586,7 @@ class PackageFiveTest(unittest.TestCase):
                "if = { limit = { te_pa_gen_od_entry_barred = { VAR = te_pa_org_demand } } "
                "set_variable = { name = te_pa_org_demand value = local_var:te_pa_orgv_od_near } } }")
         self.assertIn(far, turn)
-        self.assertLess(turn.index(far), turn.index("te_pa_orgv_od_selfcheck = yes"))
+        self.assertLess(turn.index(far), turn.index("NOT = { has_global_variable = te_pa_sc_od_ideology }"))
         gen = no_comments(text(GEN_VALUES))
         odf = dict(re.findall(r"(?m)^(te_pa_gen_odf_\w+) = \{(.*?)^\}", gen, re.S))
         self.assertTrue(odf)
@@ -1641,7 +1655,7 @@ class PackageFiveTest(unittest.TestCase):
                       "law_type:law_worker_protections value < neutral } }", against)
         self.assertEqual(against.count("AND = {"), len(cfg.ORG_DEMAND_LAWS))
         # the teardown takes it off
-        teardown = flat(block(PV_EFFECTS, "te_pa_pv_teardown"))
+        teardown = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }", teardown)
 
     def test_the_ledger_line_and_the_notice(self):
@@ -1708,8 +1722,10 @@ class OrganizationPrivilegesTest(unittest.TestCase):
 
     def test_the_group_marks_and_the_clout_from_the_refresh(self):
         now = flat(block(PV_EFFECTS, "te_pa_pv_refresh_now"))
-        self.assertIn("te_pa_pv_ig_marks = yes te_pa_pv_rsv_refresh = yes", now)
-        rsv = flat(block(PV_EFFECTS, "te_pa_pv_rsv_refresh"))
+        # the marks, then the clout's refresh (te_pa_pv_rsv_refresh's body)
+        self.assertIn("te_pa_pv_ig_marks = yes every_interest_group = { set_variable = { name = te_pa_pv_rsv_ig value = 0 } }",
+                      now)
+        rsv = flat(block(PV_EFFECTS, "te_pa_pv_refresh_now"))
         self.assertIn("add_modifier = { name = te_pa_pv_rsv_clout }", rsv)
         self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }", rsv)
         # a recognition made or ended moves the marks at once, not only at the month
@@ -1740,8 +1756,11 @@ class OrganizationPrivilegesTest(unittest.TestCase):
         # Public Funding settles what it owes before it ends
         self.assertIn("te_pa_pv_fund_end = { VERB = 588 }", ends)
         self.assertIn("te_pa_pv_fund_settle = yes", flat(block(PV_EFFECTS, "te_pa_pv_fund_end")))
-        for name in ("te_pa_osa_revoke", "te_pa_osa_recog_lapse", "te_pa_osa_ban", "te_pa_osa_stage_after"):
+        for name in ("te_pa_osa_revoke", "te_pa_osa_recog_lapse", "te_pa_osa_ban"):
             self.assertIn("te_pa_pv_org_fit_ends = yes", flat(block(self.OSA_EFFECTS, name)), name)
+        # te_pa_osa_stage_after's body, written into the stage's setter
+        self.assertIn("te_pa_pv_org_fit_ends = yes",
+                      flat(block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_stage_set")))
         self.assertIn("te_pa_pv_org_fit_ends = yes", flat(block(PV_EFFECTS, "te_pa_pv_month")))
 
 
@@ -1936,7 +1955,7 @@ class IssueTwentyFourFiftyFiveTest(unittest.TestCase):
         champ = flat(block(PV_EFFECTS, "te_pa_pv_champ_set"))
         self.assertIn("limit = { always = $PAY$ } te_pa_pv_grant_pay = { VAR = te_pa_pv_champ ID = champ }", champ)
         self.assertLess(champ.index("te_pa_pv_grant_pay"), champ.index("te_pa_row_sync"))
-        effects = flat(text(PV_EFFECTS))
+        effects = flat(text(PV_EFFECTS) + text(SGUIS))      # the button's grant is written into its button
         self.assertEqual(effects.count("te_pa_pv_champ_set = { VERB = 484 PAY = no }"), 1)
         self.assertEqual(effects.count("te_pa_pv_champ_set = { VERB = 480 PAY = yes }"), 2)   # the button's, the AI's
         for gid, var, verb in (("seat", "te_pa_pv_seat", 485), ("pat", "te_pa_pv_pat", 491),

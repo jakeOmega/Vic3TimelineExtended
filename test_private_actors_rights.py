@@ -155,17 +155,28 @@ class AskTest(unittest.TestCase):
 
     def test_rights_sits_in_both_lists(self):
         trust = text(TRUST_EFFECTS)
-        inputs = block(trust, "te_pa_act_inputs")
+        # the goals' lists, written into te_pa_act's goal branches: Secure Inputs (1) and Dominance (5)
+        act = block(trust, "te_pa_act")
+
+        def goal(n):
+            m = re.search(rf"\t(?:else_)?if = \{{\n\t\tlimit = \{{ var:te_pa_goal \?= {n} \}}\n(\t\t#[^\n]*\n)*"
+                          rf"\t\tte_pa_note_short", act)
+            return act[m.start():act.index("\n\t}", m.start())]
+        inputs = goal(1)
         self.assertLess(inputs.index("te_pa_do_declare_law = yes"), inputs.index("te_pa_do_declare_rights = yes"))
-        self.assertLess(inputs.index("te_pa_do_declare_rights = yes"), inputs.index("te_pa_do_press_cartel = yes"))
-        dominance = block(trust, "te_pa_act_dominance")
+        self.assertLess(inputs.index("te_pa_do_declare_rights = yes"), inputs.index("clear_saved_scope = te_pa_buyer_target"))
+        dominance = goal(5)
         self.assertLess(dominance.index("te_pa_do_declare_charter = yes"),
                         dominance.index("te_pa_do_declare_rights = yes"))
         self.assertLess(dominance.index("te_pa_do_declare_rights = yes"), dominance.index("te_pa_do_form_cartel = yes"))
         effects = te_pa("common/scripted_effects")
-        listed = {name for name, (_op, body) in effects.items() if name.startswith("te_pa_act_")
+        listed = {name for name, (_op, body) in effects.items() if name.startswith("te_pa_act")
                   and any(k == "te_pa_do_declare_rights" for k, _o, _v in walk(body))}
-        self.assertEqual(listed, {"te_pa_act_inputs", "te_pa_act_dominance"})
+        self.assertEqual(listed, {"te_pa_act"})
+        # in those two lists alone
+        self.assertEqual(sum(goal(n).count("te_pa_do_declare_rights = yes") for n in range(1, 9)
+                             if re.search(rf"limit = \{{ var:te_pa_goal \?= {n} \}}\n(\t\t#[^\n]*\n)*\t\tte_pa_note_short", act)),
+                         act.count("te_pa_do_declare_rights = yes"))
 
 
 ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
@@ -332,7 +343,7 @@ class GrantTest(unittest.TestCase):
         refuse = block(self.effects, "te_pa_answer_rights_refuse")
         self.assertRegex(refuse, r"custom_tooltip = \{\s*text = te_pa_move_refuse_conn_tt\s*"
                                  r"te_pa_conn_set = \{ TO = te_pa_conn_after_refuse WHY = ev \}\s*\}")
-        brk = block(self.effects, "te_pa_rights_break")
+        brk = block(self.effects, "te_pa_rights_pledge_monthly")
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }", brk)
         politics = text("common/script_values/te_pa_politics_values.txt")
         self.assertIn("te_pa_conn_after_pt_refuse = {\n\tvalue = te_pa_conn_after_refuse\n}", politics)
@@ -350,20 +361,20 @@ class PledgeTest(unittest.TestCase):
         cls.values = parse(RIGHTS_VALUES)
 
     def test_the_month_walks_the_pledges(self):
-        monthly = block(self.effects, "te_pa_rights_monthly")
+        monthly = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly")
         self.assertRegex(monthly, r"every_company = \{\s*limit = \{\s*has_variable = te_pa_rp_state\s*owner = root\s*\}"
                                   r"\s*te_pa_rights_pledge_monthly = yes")
         core = text(CORE_EFFECTS)
         pulse = block(core, "te_pa_monthly")
-        self.assertLess(pulse.index("te_pa_politics_monthly = yes"), pulse.index("te_pa_rights_monthly = yes"))
-        self.assertLess(pulse.index("te_pa_move_settle = yes"), pulse.index("te_pa_rights_monthly = yes"))
+        self.assertLess(pulse.index("te_pa_debug_tariff_read = yes"), pulse.index("te_pa_rights_mark_declared = yes"))
+        self.assertLess(pulse.index("te_pa_move_settle = yes"), pulse.index("te_pa_rights_mark_declared = yes"))
 
     def test_the_pledge_is_kept_broken_or_lapses(self):
         month = block(self.effects, "te_pa_rights_pledge_monthly")
         # lapse first, then keep, then break, then the reminder
-        lapse = month.index("te_pa_rights_lapse = yes")
+        lapse = month.index("te_pa_rights_done = yes")
         keep = month.index("te_pa_rights_keep = yes")
-        brk = month.index("te_pa_rights_break = yes")
+        brk = month.index("te_pa_pje_end = { KIND = 3 HOW = 2 }")
         remind = month.index("post_notification = te_pa_rights_due")
         self.assertLess(lapse, keep)
         self.assertLess(keep, brk)
@@ -386,7 +397,7 @@ class PledgeTest(unittest.TestCase):
         call = month.index("te_pa_rights_ai_treaty = yes")
         keep = month.index("te_pa_rights_keep = yes")
         # after the lapse, with no basis there yet, before the keep reads the basis again
-        self.assertLess(month.index("te_pa_rights_lapse = yes"), first_read)
+        self.assertLess(month.index("te_pa_rights_done = yes"), first_read)
         self.assertLess(first_read, call)
         self.assertLess(call, keep)
         guard = month[month.rindex("limit = {", 0, call):call]
@@ -402,7 +413,7 @@ class PledgeTest(unittest.TestCase):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", done)
         drop = block(self.effects, "te_pa_rp_drop")
         self.assertEqual(re.findall(r"te_pa_drop = \{ VAR = (\w+) \}", drop), PLEDGE + PLEDGE_PAGE)
-        for name, verb in (("te_pa_rights_keep", 162), ("te_pa_rights_break", 163), ("te_pa_rights_lapse", 164)):
+        for name, verb in (("te_pa_rights_keep", 162), ("te_pa_rights_pledge_monthly", 163), ("te_pa_rights_pledge_monthly", 164)):
             with self.subTest(ending=name):
                 body = block(self.effects, name)
                 # the pledge goes first, so an ending runs once a pledge
@@ -425,7 +436,7 @@ class PledgeTest(unittest.TestCase):
         self.assertLess(grant.index("save_scope_as = te_pa_rp_host_now"), grant.index("te_pa_rights_keep = yes"))
         month = block(self.effects, "te_pa_rights_pledge_monthly")
         self.assertLess(month.index("var:te_pa_rp_host ?= { save_scope_as = te_pa_rp_host_now }"),
-                        month.index("te_pa_rights_lapse = yes"))
+                        month.index("te_pa_rights_done = yes"))
 
     def test_a_kept_pledge_reads_the_site_again(self):
         # the ask may be years old: the opening reads te_pa_cn_site_has again, with the firm's type's buildings
@@ -488,14 +499,18 @@ class PledgeTest(unittest.TestCase):
         self.assertIn("scope:te_pa_rp_st = { save_scope_as = te_pa_cn_pick }", opened)
 
     def test_broken_counts_as_a_refusal(self):
-        brk = block(self.effects, "te_pa_rights_break")
+        # the break and the lapse (te_pa_rights_break's and te_pa_rights_lapse's bodies), the month's branches
+        brk = block(self.effects, "te_pa_rights_pledge_monthly")
+        brk = brk[brk.index("te_pa_pje_end = { KIND = 3 HOW = 2 }"):]
+        brk = brk[:brk.index("else_if")]
         self.assertIn("change_variable = { name = te_pa_griev add = 1 }", brk)
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_pt_refuse WHY = ev }", brk)
         self.assertIn("te_pa_rights_line = { VERB = 163 }", brk)
         self.assertIn("post_notification = te_pa_rights_broken", brk)
         self.assertIn("set_variable = { name = te_pa_rights_again value = te_pa_move_again_until }", brk)
         self.assertIn("is_ai = no", brk[:brk.index("post_notification")])
-        lapse = block(self.effects, "te_pa_rights_lapse")
+        lapse = block(self.effects, "te_pa_rights_pledge_monthly")
+        lapse = lapse[lapse.index("limit = { te_pa_rp_stands = no }"):lapse.index("else = {")]
         self.assertNotIn("te_pa_griev", lapse)
         self.assertIn("te_pa_rights_line = { VERB = 164 }", lapse)
 
@@ -537,7 +552,7 @@ class TreatyTest(unittest.TestCase):
         # the line and the self-check's arming in the same block, after the treaty
         whole = block(self.effects, "te_pa_rights_ai_treaty")
         self.assertLess(whole.index("create_treaty = {"), whole.index("te_pa_rights_line = { VERB = 165 }"))
-        self.assertLess(whole.index("create_treaty = {"), whole.index("te_pa_debug_rt_arm = yes"))
+        self.assertLess(whole.index("create_treaty = {"), whole.index("NOT = { has_global_variable = te_pa_sc_rt_done }"))
         self.assertIn("# Keep identical to the can_create_treaty in te_pa_rp_treaty_ok", whole)
         self.assertIn("# Keep identical to the create_treaty in te_pa_rights_ai_treaty", text(RIGHTS_TRIGGERS))
 
@@ -596,8 +611,9 @@ class WithholdTest(unittest.TestCase):
         self.assertEqual(first.group(1), "te_pa_move_ai_stage = { KIND = $KIND$ }")
         stage = block(self.moves, "te_pa_move_ai_stage")
         self.assertRegex(stage, r"limit = \{\s*te_pa_move_code_\$KIND\$ >= te_pa_move_code_rights\s*"
-                                r"te_pa_move_code_\$KIND\$ <= te_pa_move_code_rights\s*\}\s*te_pa_rights_ai_scopes = yes")
-        scopes = block(self.effects, "te_pa_rights_ai_scopes")
+                                r"te_pa_move_code_\$KIND\$ <= te_pa_move_code_rights\s*\}\s*(#[^\n]*\s*)*"
+                                r"save_scope_as = te_pa_cn_firm")    # te_pa_rights_ai_scopes's body
+        scopes = block((ROOT / "common/scripted_effects/te_pa_moves_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_move_ai_stage")
         for line in ("save_scope_as = te_pa_cn_firm", "save_scope_as = te_pa_rp_st",
                      "owner ?= { save_scope_as = te_pa_rp_host_now }", "te_pa_cn_basis_scopes = yes"):
             self.assertIn(line, scopes)
@@ -663,9 +679,8 @@ class LeanTest(unittest.TestCase):
         moves = text("common/scripted_effects/te_pa_moves_effects.txt")
         answer = block(moves, "te_pa_move_ai_answer")
         self.assertLess(answer.index("te_pa_move_ai_stage"), answer.index("te_pa_ai_lean_$KIND$"))
-        self.assertIn("te_pa_rights_ai_scopes = yes", block(moves, "te_pa_move_ai_stage"))
-        effects = text(RIGHTS_EFFECTS)
-        self.assertIn("te_pa_rp_grantor_save = yes", block(effects, "te_pa_rights_ai_scopes"))
+        self.assertIn("save_scope_as = te_pa_cn_firm", block(moves, "te_pa_move_ai_stage"))
+        self.assertIn("te_pa_rp_grantor_save = yes", block((ROOT / "common/scripted_effects/te_pa_moves_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_move_ai_stage"))
 
     def test_the_reason_is_the_term_that_pointed_the_answer(self):
         why = block(self.text, "te_pa_ai_why_rights")
@@ -763,8 +778,8 @@ class HostToldTest(unittest.TestCase):
         self.assertLess(mark.index("set_variable = { name = te_pa_rights_marked value = 1 }"),
                         mark.index("te_pa_fm_mark_all"))
         self.assertIn("remove_variable = te_pa_rights_marked", mark)
-        monthly = block(self.effects, "te_pa_rights_monthly")
-        self.assertLess(monthly.index("te_pa_rights_mark_declared = yes"), monthly.index("every_company"))
+        monthly = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly")
+        self.assertLess(monthly.index("te_pa_rights_mark_declared = yes"), monthly.index("te_pa_rights_pledge_monthly = yes"))
 
     def test_the_mark_has_its_text(self):
         fm = self.custom["te_pa_fm_kind_now"][1]
@@ -819,9 +834,8 @@ class TeardownTest(unittest.TestCase):
     def test_the_clear_takes_the_pledge(self):
         core = text(CORE_EFFECTS)
         self.assertIn("te_pa_rights_teardown = yes", block(core, "te_pa_teardown"))
-        self.assertIn("te_pa_rights_clear = yes", block(core, "te_pa_clear_firm"))
-        effects = text(RIGHTS_EFFECTS)
-        clear = block(effects, "te_pa_rights_clear")
+        self.assertIn("te_pa_rp_drop = yes", block(core, "te_pa_clear_firm"))
+        clear = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_clear_firm")
         self.assertIn("te_pa_rp_drop = yes", clear)
         self.assertIn("te_pa_drop = { VAR = te_pa_rights_again }", clear)
 
@@ -878,31 +892,32 @@ class RightsKeptTest(unittest.TestCase):
                             sv.get("value") == "te_history_month_index" or sv.get("value") in from_month):
                         stamped.add(sv["name"])
         self.assertEqual(stamped, RIGHTS_MONTHS)
-        resume = self.effects["te_pa_rights_resume"][1]
+        # te_pa_rights_resume's body, written into te_pa_resume: its own shifts
+        resume = self.effects["te_pa_resume"][1]
         shifted = {dict((kk, vv) for kk, _o, vv in items(v))["VAR"] for k, _op, v in walk(resume)
                    if k == "te_pa_month_shift"}
+        shifted = {s for s in shifted if s.startswith(("te_pa_rp_", "te_pa_rights_"))}
         # and, issue #2168, the wait before a firm's next ask (te_pa_rights_again: the rule off pauses it too)
         self.assertEqual(shifted, RIGHTS_MONTHS | {"te_pa_rights_again"})
         self.assertLessEqual(RIGHTS_MONTHS, RIGHTS_KEPT)
-        body = block(text(RIGHTS_EFFECTS), "te_pa_rights_resume")
+        body = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_resume")
+        body = body[body.index("every_company = {\n\t\tlimit = { has_variable = te_pa_rp_state }"):
+                    body.index("te_pa_favor_resume = yes")]
         self.assertNotIn("set_variable", body)
         self.assertNotIn("te_pa_drop", body)
         self.assertIn("limit = { has_variable = te_pa_rp_state }", body)
 
     def test_the_resume_runs_under_the_politics_line_before_the_month(self):
         resume = block(text(CORE_EFFECTS), "te_pa_resume")
-        self.assertLess(resume.index("save_scope_as = te_pa_home"), resume.index("te_pa_rights_resume = yes"))
-        self.assertLess(resume.index("te_pa_politics_resume = yes"), resume.index("te_pa_rights_resume = yes"))
-        callers = {name for name, (_op, body) in self.effects.items()
-                   if any(k == "te_pa_rights_resume" for k, _o, _v in walk(body))}
-        self.assertEqual(callers, {"te_pa_resume"})
+        self.assertLess(resume.index("save_scope_as = te_pa_home"), resume.index("te_pa_month_shift = { VAR = te_pa_rp_until }"))
+        self.assertLess(resume.index("has_variable = te_pa_pl_kind"), resume.index("te_pa_month_shift = { VAR = te_pa_rp_until }"))
         monthly = block(text(CORE_EFFECTS), "te_pa_monthly")
         on = monthly[monthly.index("else_if"):]
-        self.assertLess(on.index("te_pa_resume = yes"), on.index("te_pa_rights_monthly = yes"))
+        self.assertLess(on.index("te_pa_resume = yes"), on.index("te_pa_rights_mark_declared = yes"))
         # the pledge is read only by the month, which comes after the resume
         readers = {name for name, (_op, body) in self.effects.items()
                    if any(k == "te_pa_rights_pledge_monthly" for k, _o, _v in walk(body))}
-        self.assertEqual(readers, {"te_pa_rights_monthly"})
+        self.assertEqual(readers, {"te_pa_monthly"})        # te_pa_rights_monthly's body, written into it
 
 
 class SelfCheckTest(unittest.TestCase):
@@ -914,8 +929,8 @@ class SelfCheckTest(unittest.TestCase):
         self.assertIn("has_type = foreign_investment_rights", read)
         self.assertIn("source_country = scope:te_pa_sc_rt_host_now", read)
         self.assertIn("target_country = scope:te_pa_sc_rt_home_now", read)
-        self.assertIn("te_pa_debug_rt_read = yes", block(effects, "te_pa_rights_monthly"))
-        arm = block(effects, "te_pa_debug_rt_arm")
+        self.assertIn("te_pa_debug_rt_read = yes", block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_monthly"))
+        arm = block(effects, "te_pa_rights_ai_treaty")
         self.assertIn("NOT = { has_global_variable = te_pa_sc_rt_done }", arm)
         playtest = (ROOT / PLAYTEST).read_text(encoding="utf-8")
         self.assertIn("| `rights_treaty`", playtest)
@@ -926,7 +941,7 @@ class SelfCheckTest(unittest.TestCase):
         at its making is OK whatever ends it within the month."""
         effects = text(RIGHTS_EFFECTS)
         parsed = parse(RIGHTS_EFFECTS)
-        arm = block(effects, "te_pa_debug_rt_arm")
+        arm = block(effects, "te_pa_rights_ai_treaty")
         self.assertLess(arm.index("set_global_variable = { name = te_pa_sc_rt_month"),
                         arm.index("scope:te_pa_home = { te_pa_debug_rt_read = yes }"))
         disarm = block(effects, "te_pa_debug_rt_disarm")
@@ -1043,7 +1058,7 @@ class GrantorTest(unittest.TestCase):
         moves = text(MOVES_EFFECTS)
         events = text(EVENTS)
         for where, body in (("te_pa_answer_rights_grant", block(self.effects, "te_pa_answer_rights_grant")),
-                            ("te_pa_rights_ai_scopes", block(self.effects, "te_pa_rights_ai_scopes")),
+                            ("te_pa_rights_ai_scopes", block((ROOT / "common/scripted_effects/te_pa_moves_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_move_ai_stage")),
                             ("te_pa_rights_pledge_monthly", block(self.effects, "te_pa_rights_pledge_monthly")),
                             ("te_pa_rights_mark_declared", block(self.effects, "te_pa_rights_mark_declared")),
                             ("te_pa_move_log_from", block(moves, "te_pa_move_log_from")),

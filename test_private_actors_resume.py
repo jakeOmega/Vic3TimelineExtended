@@ -132,7 +132,7 @@ SECTIONS = {
                              "te_pa_gp_until", "te_pa_gp_pressed"},
     "te_pa_protect_state_resume": {"te_pa_c<N>_back", "te_pa_c<N>_pledge", "te_pa_c<N>_cm", "te_pa_c<N>_cm_x",
                                    "te_pa_c<N>_inq"},
-    "te_pa_politics_waits_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
+    "te_pa_politics_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",
                                     "te_pa_bet_until"},
     "te_pa_rights_resume": {"te_pa_rp_until", "te_pa_rights_again"},
     # Organizations A1b: Emergency Measures' month, the clock of their lapse, and the underground alert's month
@@ -147,6 +147,19 @@ COUNTRY_RESUMES = {"te_pa_trust_resume", "te_pa_pv_resume", "te_pa_workforce_res
                    "te_pa_relief_resume", "te_pa_abroad_resume", "te_pa_protect_resume"}
 STATE_RESUMES = {"te_pa_trust_state_resume", "te_pa_workforce_state_resume", "te_pa_relief_state_resume",
                  "te_pa_abroad_state_resume", "te_pa_protect_state_resume"}
+# The sections written into te_pa_resume and te_pa_resume_world's bodies, and what those two move of their own (the
+# rivals', the politics waits' and the organizations' strike and sabotage stamps, sections the list above never named)
+INLINED_INTO = {
+    "te_pa_trust_resume": "te_pa_resume", "te_pa_workforce_resume": "te_pa_resume", "te_pa_tech_resume": "te_pa_resume",
+    "te_pa_relief_resume": "te_pa_resume", "te_pa_protect_resume": "te_pa_resume",
+    "te_pa_politics_resume": "te_pa_resume", "te_pa_rights_resume": "te_pa_resume", "te_pa_osa_resume": "te_pa_resume",
+    "te_pa_workforce_state_resume": "te_pa_resume_world", "te_pa_protect_state_resume": "te_pa_resume_world",
+}
+HOST_OWN = {
+    "te_pa_resume": {"te_pa_pl_back_until", "te_pa_pl_set_month", "te_pa_pl_speed_month", "te_pa_pl_until",
+                     "te_pa_press_disc_month", "te_pa_rv_again"},
+    "te_pa_resume_world": {"te_pa_st_cboy_until", "te_pa_st_csab_until", "te_pa_st_strike_until"},
+}
 
 
 def text(rel) -> str:
@@ -447,18 +460,28 @@ class SectionResumeTest(unittest.TestCase):
         cls.effects = load("common/scripted_effects")
 
     def test_each_section_moves_its_list(self):
+        merged = {}
         for name, expected in SECTIONS.items():
+            if name in INLINED_INTO:
+                merged.setdefault(INLINED_INTO[name], set()).update(expected)
+                continue
             with self.subTest(resume=name):
                 self.assertEqual(shifted(self.effects, name), expected)
+        # a section written into its resume's body moves its list there, beside the sections that resume still calls
+        for host, expected in merged.items():
+            calls = {k for k, _o, _v in walk(self.effects[host]) if k in self.effects}
+            for name in calls:
+                expected = expected | shifted(self.effects, name)
+            with self.subTest(resume=host):
+                self.assertEqual(shifted(self.effects, host), expected | HOST_OWN[host])
 
     def test_each_is_called_from_its_resume(self):
         country = {k for k, _o, _v in items(self.effects["te_pa_resume"])}
-        self.assertLessEqual(COUNTRY_RESUMES | {"te_pa_politics_resume", "te_pa_rights_resume",
-                                                "te_pa_actions_resume", "te_pa_favor_resume", "te_pa_camp_resume"},
+        self.assertLessEqual({n for n in COUNTRY_RESUMES | {"te_pa_actions_resume", "te_pa_favor_resume",
+                                                            "te_pa_camp_resume"} if n not in INLINED_INTO},
                              country)
         world = {k for k, _o, _v in walk(self.effects["te_pa_resume_world"])}
-        self.assertLessEqual(STATE_RESUMES, world)
-        self.assertIn("te_pa_politics_waits_resume", {k for k, _o, _v in items(self.effects["te_pa_politics_resume"])})
+        self.assertLessEqual(STATE_RESUMES - set(INLINED_INTO), world)
 
     def test_the_teardown_drops_nothing_a_resume_moves(self):
         gone = dropped(self.effects, "te_pa_teardown")
@@ -469,11 +492,11 @@ class SectionResumeTest(unittest.TestCase):
                 self.assertFalse(kept_whole & gone)
 
     def test_a_firms_resume_walks_firms_and_a_states_resume_names_no_firm(self):
-        for name in COUNTRY_RESUMES:
+        for name in {INLINED_INTO.get(n, n) for n in COUNTRY_RESUMES}:
             with self.subTest(resume=name):
                 self.assertIn("every_company", {k for k, _o, _v in walk(self.effects[name])})
                 self.assertNotIn("te_pa_month_shift_state", {k for k, _o, _v in walk(self.effects[name])})
-        for name in STATE_RESUMES:
+        for name in {INLINED_INTO.get(n, n) for n in STATE_RESUMES}:
             with self.subTest(resume=name):
                 keys = {k for k, _o, _v in walk(self.effects[name])}
                 self.assertNotIn("te_pa_month_shift", keys)
@@ -491,7 +514,7 @@ class SectionResumeTest(unittest.TestCase):
             for var in moved:
                 counts[var] = counts.get(var, 0) + 1
         # te_pa_politics_resume reaches te_pa_politics_waits_resume, so its waits count twice there
-        twice = {var for var, n in counts.items() if n > 1} - SECTIONS["te_pa_politics_waits_resume"]
+        twice = {var for var, n in counts.items() if n > 1} - SECTIONS["te_pa_politics_resume"]
         self.assertEqual(twice, set(), "a stamp moved by two resumes moves twice")
 
 

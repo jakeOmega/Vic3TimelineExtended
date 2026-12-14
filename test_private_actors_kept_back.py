@@ -208,7 +208,7 @@ class QuarterTest(unittest.TestCase):
 
     def test_the_walk_starts_the_sums_at_0(self):
         body = no_comments(block(CORE_EFFECTS, "te_pa_quarter"))
-        walk = body.index("every_company")
+        walk = body.index("te_pa_accrue = yes")
         for var in ("te_pa_kb_q", "te_pa_kb_rent_q"):
             self.assertLess(body.index(f"set_variable = {{ name = {var} value = 0 }}"), walk, var)
 

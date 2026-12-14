@@ -514,7 +514,7 @@ class RowSecrecyTest(unittest.TestCase):
                 effects[name] = body
         for name, amount in (("te_pa_do_bribe", "te_pa_cn_bribe_cost_value"),
                              ("te_pa_do_cm_abroad", "te_pa_pr_cm_cost_value"),
-                             ("te_pa_do_steal", "te_pa_spy_cost_value")):
+                             ("te_pa_act_tech", "te_pa_spy_cost_value")):
             with self.subTest(spend=name):
                 self.assertIn(f"te_pa_spend_funds = {{ AMOUNT = {amount} USE = secret }}", effects[name])
         self.assertIn("te_pa_spend_reclass = { AMOUNT = var:te_pa_cm_hidden FROM = camp TO = secret }",
@@ -522,7 +522,7 @@ class RowSecrecyTest(unittest.TestCase):
         sb = effects["te_pa_do_strikebreak"]
         secret_branch = sb[sb.index("te_pa_sb_secret_law = yes"):sb.index("VERB = 61 KNOWN = 0")]
         self.assertIn("te_pa_spend_reclass = { AMOUNT = var:te_pa_spend_amt FROM = labor TO = secret }", secret_branch)
-        for name in ("te_pa_strength_pay_funds", "te_pa_strength_buy"):
+        for name in ("te_pa_strength_step", "te_pa_strength_buy"):
             with self.subTest(holding=name):
                 self.assertRegex(effects[name], r"limit = \{ te_pa_st_hidden = \{ H = \$H\$ \} \}\n\t+te_pa_spend_funds"
                                                 r" = \{ AMOUNT = \S+ USE = secret \}")
@@ -564,7 +564,7 @@ class RowSecrecyTest(unittest.TestCase):
         # The regulator's Connections never reach the row's spent while it is unknown: its capture, upkeep and points
         # go to the secret tally, and only a known regulator's to spent.
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_capture WHY = secret }", effects["te_pa_do_capture_reg"])
-        for name in ("te_pa_strength_pay_conn", "te_pa_strength_buy_conn"):
+        for name in ("te_pa_strength_step", "te_pa_strength_buy_conn"):
             with self.subTest(regulator=name):
                 body = effects[name]
                 m = re.search(r"limit = \{ te_pa_st_hidden = \{ H = \$H\$ \} \}\n\t+te_pa_conn_set = \{ TO = (\w+) WHY = secret \}"

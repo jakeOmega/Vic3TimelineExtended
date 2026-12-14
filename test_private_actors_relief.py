@@ -108,7 +108,7 @@ class RetrenchmentTest(unittest.TestCase):
                           step)
         self.assertEqual(cuts, [("press", "100"), ("found", "101"), ("lab", "102"), ("concession", "103")])
         # Task 9's hook comes last and is the one named effect it fills
-        self.assertGreater(step.index("te_pa_retrench_concession_cut = yes"), step.index("STAGE = te_pa_retrench_lab"))
+        self.assertGreater(step.index("set_variable = { name = te_pa_retrench_month value = te_history_month_index }"), step.index("STAGE = te_pa_retrench_lab"))
         self.assertIn("te_pa_retrench_has_concession = yes", step)
 
     def test_each_holdings_upkeep_reads_its_stage_last(self):
@@ -129,14 +129,14 @@ class RetrenchmentTest(unittest.TestCase):
     def test_retrenchment_begins_and_ends_with_the_goal(self):
         turn = block(RELIEF_EFFECTS, "te_pa_relief_turn")
         self.assertIn("limit = { var:te_pa_goal ?= 8 }", turn)
-        self.assertLess(turn.index("te_pa_retrench_begin = yes"), turn.index("te_pa_retrench_end = yes"))
+        self.assertLess(turn.index("te_pa_rec_walk = { H = found DO = uncut_found ORDER = made }"), turn.index("te_pa_retrench_end = yes"))
         core = block(CORE_EFFECTS, "te_pa_turn")
         self.assertLess(core.index("te_pa_choose_goal = yes"), core.index("te_pa_relief_turn = yes"))
         self.assertLess(core.index("te_pa_relief_turn = yes"), core.index("te_pa_act = yes"))
         # the quarter cuts the next, before the holdings' upkeep in the same walk
         quarter = block(CORE_EFFECTS, "te_pa_quarter")
-        self.assertLess(quarter.index("te_pa_relief_firm_quarter = yes"), quarter.index("te_pa_trust_quarter = yes"))
-        self.assertIn("te_pa_retrench_due = yes", block(RELIEF_EFFECTS, "te_pa_relief_firm_quarter"))
+        self.assertLess(quarter.index("te_pa_drop = { VAR = te_pa_rl_cap_raise }"), quarter.index("te_pa_cartel_quarter = yes"))
+        self.assertIn("te_pa_retrench_due = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
         # a relief line stops it at once
         self.assertIn("te_pa_retrench_end = yes", block(RELIEF_EFFECTS, "te_pa_relief_line_grant"))
 
@@ -147,10 +147,11 @@ class RetrenchmentTest(unittest.TestCase):
             self.assertIn(("te_pa_retrenching", "no"), list(items(triggers[f"{name}_but_money"][1])), name)
 
     def test_the_flag_goes_with_the_teardown_and_the_clear(self):
-        for name in ("te_pa_relief_teardown", "te_pa_relief_clear"):
-            self.assertIn("te_pa_retrench", block(RELIEF_EFFECTS, name))
-        self.assertIn("te_pa_relief_teardown = yes", block(CORE_EFFECTS, "te_pa_teardown"))
-        self.assertIn("te_pa_relief_clear = yes", block(CORE_EFFECTS, "te_pa_clear_firm"))
+        # te_pa_relief_teardown's and te_pa_relief_clear's bodies, written into the chassis's teardown and clear
+        for name in ("te_pa_teardown", "te_pa_clear_firm"):
+            self.assertIn("te_pa_retrench", block(CORE_EFFECTS, name))
+        self.assertIn("save_scope_as = te_pa_home", block(CORE_EFFECTS, "te_pa_teardown"))
+        self.assertIn("te_pa_relief_settle = yes", block(CORE_EFFECTS, "te_pa_clear_firm"))
 
 
 class PetitionTest(unittest.TestCase):
@@ -163,9 +164,12 @@ class PetitionTest(unittest.TestCase):
         self.assertEqual(parse("common/script_values/te_pa_moves_values.txt")["te_pa_move_code_relief"][1], "4")
         self.assertRegex(block(MOVES_EFFECTS, "te_pa_move_end"),
                          r"var:te_pa_move_kind \?= 4 \}\s*te_pa_move_close = \{ KIND = relief EVENT = te_pa\.100 \}")
-        self.assertIn("te_pa_do_declare_relief", block(RELIEF_EFFECTS, "te_pa_act_survival"))
+        self.assertIn("te_pa_do_declare_relief", block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
         act = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
-        self.assertRegex(act, r"var:te_pa_goal \?= 8 \}\s*te_pa_act_survival = yes")
+        # Survival's list (te_pa_act_survival's body, written into its goal's branch): the petition its one verb
+        survival = act[act.index("var:te_pa_goal ?= 8 }"):]
+        survival = survival[:survival.index("\n\t}")]
+        self.assertRegex(survival, r"limit = \{ te_pa_can_declare_relief = yes \}\s*te_pa_do_declare_relief = yes\s*\}$")
 
     def test_who_declares(self):
         can = dict(items(self.triggers["te_pa_can_declare_relief"][1]))
@@ -190,8 +194,8 @@ class PetitionTest(unittest.TestCase):
         self.assertIn("te_pa_pt_ask_output_tariff = yes", block(RELIEF_TRIGGERS, "te_pa_relief_asks_tariff"))
         # its code is 5b's for the same ask, so the record and the pledge read it as theirs
         self.assertEqual(self.values["te_pa_relief_ask_tariff"][1], "2")
-        self.assertIn("te_pa_pt_open = yes", block(RELIEF_EFFECTS, "te_pa_relief_monthly"))
-        grant = block(RELIEF_EFFECTS, "te_pa_relief_grant_ask")
+        self.assertIn("te_pa_pt_open = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
+        grant = block(RELIEF_EFFECTS, "te_pa_answer_relief_grant")
         self.assertIn("te_pa_relief_tariff_takeable = yes", grant)
         self.assertIn("te_pa_pt_take_tariff = yes", grant)
         self.assertIn("te_pa_pt_tariff_takeable = yes", block(RELIEF_TRIGGERS, "te_pa_relief_tariff_takeable"))
@@ -221,20 +225,19 @@ class PetitionTest(unittest.TestCase):
         self.assertRegex(turn, r"limit = \{ te_pa_relief_wants = yes \}\s*"
                                r"set_variable = \{ name = te_pa_rl_stand value = te_pa_relief_rank_value \}")
         self.assertIn("te_pa_drop = { VAR = te_pa_rl_stand }", turn)
-        standing = block(RELIEF_EFFECTS, "te_pa_relief_nominate_standing")
+        standing = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertIn("limit = { te_pa_move_slot_open = yes }", standing)
         self.assertRegex(standing, r"limit = \{ te_pa_can_declare_relief = yes \}\s*te_pa_do_declare_relief = yes")
         self.assertIn("remove_variable = te_pa_rl_stand", standing)
         # on the month's own ballot: after the countdown, before the settlement, which is the frame's, unchanged
         monthly = block(CORE_EFFECTS, "te_pa_monthly")
-        self.assertLess(monthly.index("te_pa_move_monthly = yes"), monthly.index("te_pa_relief_nominate_standing = yes"))
-        self.assertLess(monthly.index("te_pa_relief_nominate_standing = yes"), monthly.index("te_pa_move_settle = yes"))
-        self.assertEqual(callers("te_pa_relief_nominate_standing"), {"te_pa_monthly"})
+        self.assertLess(monthly.index("te_pa_move_monthly = yes"), monthly.index("te_pa_do_declare_relief = yes"))
+        self.assertLess(monthly.index("te_pa_do_declare_relief = yes"), monthly.index("te_pa_move_settle = yes"))
         # declared, it has done its work; the teardown and the clear drop it
-        self.assertRegex(block(RELIEF_EFFECTS, "te_pa_relief_monthly"),
+        self.assertRegex(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"),
                          r"var:te_pa_move_kind \?= 4 \}\s*var:te_pa_move_firm \?= \{ te_pa_drop = \{ VAR = te_pa_rl_stand \} \}")
-        self.assertIn("remove_variable = te_pa_rl_stand", block(RELIEF_EFFECTS, "te_pa_relief_teardown"))
-        self.assertIn("te_pa_drop = { VAR = te_pa_rl_stand }", block(RELIEF_EFFECTS, "te_pa_relief_clear"))
+        self.assertIn("remove_variable = te_pa_rl_stand", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_rl_stand }", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_clear_firm"))
 
     def test_every_answer_closes_the_record(self):
         for shape in ("grant", "stand", "refuse"):
@@ -269,7 +272,8 @@ class LineTest(unittest.TestCase):
         self.assertEqual((weekly["value"], weekly["divide"]), ("te_pa_rl_year_value", "te_pa_weeks_a_year"))
         # the multiplier is set from that value or 0, nowhere else
         writes = set()
-        for top, (_op, body) in parse(RELIEF_EFFECTS).items():
+        # the quarter's (te_pa_relief_firm_quarter's body) is written into the chassis's te_pa_quarter
+        for top, (_op, body) in {**parse(RELIEF_EFFECTS), **parse(CORE_EFFECTS)}.items():
             for key, value in walk(body):
                 if key == "set_variable" and dict(items(value)).get("name") == "te_pa_rl_weekly":
                     writes.add(dict(items(value))["value"])
@@ -278,8 +282,7 @@ class LineTest(unittest.TestCase):
         self.assertIn("scope:te_pa_gen_relief_firm.var:te_pa_rl_weekly", apply)
 
     def test_the_cost_is_refreshed_from_the_quarter_only(self):
-        self.assertEqual(callers("te_pa_gen_relief_apply"), {"te_pa_relief_firm_quarter"})
-        self.assertEqual(callers("te_pa_relief_firm_quarter"), {"te_pa_quarter"})
+        self.assertEqual(callers("te_pa_gen_relief_apply"), {"te_pa_quarter"})   # te_pa_relief_firm_quarter's body
         apply = block("common/scripted_effects/te_pa_gen_effects.txt", "te_pa_gen_relief_apply")
         self.assertLess(apply.index("remove_modifier"), apply.index("add_modifier"))
 
@@ -306,7 +309,7 @@ class LineTest(unittest.TestCase):
         self.assertIn("multiply = var:te_pa_rl_weekly", since)
         self.assertIn("subtract = var:te_pa_rl_paid_month", since)
         # a panic's two years leave the treasury once, the sum the firm and the pool receive
-        prepay = block(RELIEF_EFFECTS, "te_pa_relief_prepay")
+        prepay = block(RELIEF_EFFECTS, "te_pa_relief_line_grant")
         self.assertIn("add_treasury = te_pa_rl_treasury_hit", prepay)
         self.assertLess(prepay.index("add_treasury"), prepay.index("te_pa_relief_credit = yes"))
         self.assertEqual(self.values["te_pa_relief_panic_years"][1], "2")
@@ -330,29 +333,31 @@ class LineTest(unittest.TestCase):
                                                       "te_pa_retain_value"))
         credit = block(RELIEF_EFFECTS, "te_pa_relief_credit")
         self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }", credit)
-        quarter = block(RELIEF_EFFECTS, "te_pa_relief_firm_quarter")
+        quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         self.assertLess(quarter.index("te_pa_drop = { VAR = te_pa_rl_cap_raise }"), quarter.index("te_pa_relief_settle"))
         self.assertLess(quarter.index("te_pa_relief_settle"),
                         quarter.index("set_variable = { name = te_pa_rl_cap_raise value = var:te_pa_rl_cap_due }"))
         # the panic's payment goes through the same credit, so its quarter's accrual holds it too
-        self.assertIn("te_pa_relief_credit = yes", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
+        self.assertIn("te_pa_relief_credit = yes", block(RELIEF_EFFECTS, "te_pa_relief_line_grant"))
         # Second pass § 6.3: the accrual runs first in the walk (income before the holdings' buying), so the raise a
         # quarter's credit sets is read at the next quarter's accrual, before that quarter's relief drops it.
         walk_ = block(CORE_EFFECTS, "te_pa_quarter")
-        self.assertLess(walk_.index("te_pa_accrue = yes"), walk_.index("te_pa_relief_firm_quarter = yes"))
+        self.assertLess(walk_.index("te_pa_accrue = yes"), walk_.index("te_pa_drop = { VAR = te_pa_rl_cap_raise }"))
         self.assertEqual(walk_.count("te_pa_accrue = yes"), 1)
         # and what was credited since the last relief quarter (a panic's payment) is held above the cap as well
         self.assertIn("add = var:te_pa_rl_cap_due", block("common/script_values/te_pa_relief_values.txt",
                                                            "te_pa_rl_cap_raise_value"))
-        clear = block(RELIEF_EFFECTS, "te_pa_relief_clear")
+        clear = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_clear_firm")
         for var in ("te_pa_rl_cap_due", "te_pa_rl_cap_raise"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", clear)
 
     def test_the_lift_is_applied_only_from_the_state_pulse(self):
-        self.assertEqual(callers("te_pa_gen_lift_apply"), {"te_pa_relief_state_monthly"})
-        self.assertEqual(callers("te_pa_relief_state_monthly"), {"te_pa_state_monthly"})
+        # te_pa_relief_state_monthly's body, written into the state pulse behind its gate
+        self.assertEqual(callers("te_pa_gen_lift_apply"), {"te_pa_state_monthly"})
         state = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_state_monthly")
-        self.assertRegex(state, r"has_variable = te_pa_st_lift_type\s*te_pa_on = yes\s*\}\s*te_pa_relief_state_monthly")
+        self.assertRegex(state, r"has_variable = te_pa_st_lift_type\s*te_pa_on = yes\s*\}\s*(#[^\n]*\s*)*if = \{")
+        gate = state.index("has_variable = te_pa_st_lift_type")
+        self.assertLess(gate, state.index("te_pa_gen_lift_apply = yes", gate))
         on_actions = text("common/on_actions/te_pa_on_actions.txt")
         self.assertIn("te_pa_state_monthly = yes", on_actions)
 
@@ -392,7 +397,7 @@ class AnswersTest(unittest.TestCase):
         cls.events = parse(RELIEF_EVENTS)
 
     def test_rescue(self):
-        rescue = block(RELIEF_EFFECTS, "te_pa_relief_rescue")
+        rescue = block(RELIEF_EFFECTS, "te_pa_answer_relief_grant")
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_rescue WHY = ev }", rescue)
         self.assertEqual(self.values["te_pa_relief_conn"][1], "10")
         self.assertIn("change_variable = { name = te_pa_griev add = -1 }", rescue)
@@ -423,7 +428,7 @@ class AnswersTest(unittest.TestCase):
         for holding in ("cartel", "reg", "press", "town", "lab", "found"):
             self.assertIn(f"H = {holding} ", scale)
         # the state ending a line early is Let it fail at half strength, with its price at half
-        sa = block(RELIEF_EFFECTS, "te_pa_sa_end_relief")
+        sa = block("common/scripted_guis/te_pa_sguis.txt", "te_pa_sa_end_relief_sgui")
         self.assertIn("te_pa_relief_end = { VERB = 106 }", sa)
         self.assertIn("te_pa_relief_let_fail = { SIZE = half }", sa)
         sgui = block("common/scripted_guis/te_pa_sguis.txt", "te_pa_sa_end_relief_sgui")
@@ -450,7 +455,7 @@ class AnswersTest(unittest.TestCase):
         self.assertEqual(dict(items(dict(items(self.events["te_pa.101"][1]))["trigger"])).get("te_pa_on"), "yes")
 
     def test_an_ai_names_no_term(self):
-        self.assertNotIn("te_pa_relief_terms", block(RELIEF_EFFECTS, "te_pa_relief_rescue"))
+        self.assertNotIn("te_pa_relief_terms", block(RELIEF_EFFECTS, "te_pa_answer_relief_grant"))
 
 
 class LedgerAndTeardownTest(unittest.TestCase):
@@ -464,11 +469,12 @@ class LedgerAndTeardownTest(unittest.TestCase):
 
     def test_the_teardown_takes_every_relief_and_lift_modifier(self):
         effects = {**te_pa("common/scripted_effects")}
-        teardown = block(RELIEF_EFFECTS, "te_pa_relief_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_gen_relief_remove_all = yes", teardown)
-        lists = [dict(items(v)).get("variable") for k, v in walk(effects["te_pa_relief_teardown"][1])
+        # te_pa_relief_teardown's body, written into te_pa_teardown
+        lists = [dict(items(v)).get("variable") for k, v in walk(effects["te_pa_teardown"][1])
                  if k == "every_in_global_list"]
-        self.assertEqual(lists, ["te_pa_lift_states"])
+        self.assertIn("te_pa_lift_states", lists)
         modifiers = set(parse(gen.STATIC_MODIFIERS_OUT))
         relief = {n for n in modifiers if n.startswith(gen.RELIEF_PREFIX)}
         removed = set()
@@ -481,7 +487,7 @@ class LedgerAndTeardownTest(unittest.TestCase):
 
     def test_the_teardown_drops_the_events_figures(self):
         # Review C 8: the events' staged figures go; the swing and the types' multipliers stay, said in § The Rule.
-        teardown = block(RELIEF_EFFECTS, "te_pa_relief_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         for var in ("te_pa_rl_ev_cost", "te_pa_rl_ev_bold", "te_pa_rl_terms_firm"):
             self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", teardown)
         rule = text("docs/systems/mod_systems/private_actors.md").split("## The Rule", 1)[1]
@@ -489,14 +495,15 @@ class LedgerAndTeardownTest(unittest.TestCase):
             self.assertIn(var, rule)
 
     def test_the_clear_settles_and_takes_its_own(self):
-        clear = block(RELIEF_EFFECTS, "te_pa_relief_clear")
+        clear = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_clear_firm")
         for call in ("te_pa_relief_settle = yes", "te_pa_gen_relief_remove = yes", "te_pa_relief_lift_off = yes"):
             self.assertIn(call, clear)
 
     def test_the_self_check_has_its_row(self):
         self.assertIn("| `relief_line_cost`", text(PLAYTEST))
-        self.assertIn("TE_SELF_CHECK OK relief_line_cost", text(RELIEF_EFFECTS))
-        self.assertIn("TE_SELF_CHECK BROKEN relief_line_cost", text(RELIEF_EFFECTS))
+        # the read (te_pa_relief_debug_read's body) is written into the chassis's te_pa_monthly
+        self.assertIn("TE_SELF_CHECK OK relief_line_cost", text(CORE_EFFECTS))
+        self.assertIn("TE_SELF_CHECK BROKEN relief_line_cost", text(CORE_EFFECTS))
 
     def test_too_large_to_break_takes_a_second_rescue(self):
         events = text("events/amendment_petition_events.txt")

@@ -67,7 +67,12 @@ on_election_campaign_end = {
 
 te_pa_election_end_on_action = {
 	effect = {
-		te_pa_election_end = yes
+		# Country scope, a campaign's end. Its month is marked; the wagers are read a month later (te_pa_politics_monthly),
+		# once the new government has formed.
+		if = {
+			limit = { te_pa_on = yes }
+			set_variable = { name = te_pa_elect_end value = te_history_month_index }
+		}
 	}
 }
 

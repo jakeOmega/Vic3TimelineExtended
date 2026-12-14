@@ -38,8 +38,8 @@ ABROAD_EFFECTS = "common/scripted_effects/te_pa_abroad_effects.txt"
 HOLDINGS = {
     "cartel": ("te_pa_trust_values.txt", "te_pa_trust_effects.txt", "te_pa_cartel_quarter"),
     "reg": ("te_pa_trust_values.txt", "te_pa_trust_effects.txt", "te_pa_reg_quarter"),
-    "found": ("te_pa_trust_values.txt", "te_pa_trust_effects.txt", "te_pa_found_quarter"),
-    "press": ("te_pa_politics_values.txt", "te_pa_politics_effects.txt", "te_pa_press_quarter"),
+    "found": ("te_pa_trust_values.txt", "te_pa_rec_effects.txt", "te_pa_rec_q_found"),
+    "press": ("te_pa_politics_values.txt", "te_pa_politics_effects.txt", "te_pa_politics_firm_quarter"),
     "lab": ("te_pa_tech_values.txt", "te_pa_tech_effects.txt", "te_pa_lab_quarter"),
     "town": ("te_pa_workforce_values.txt", "te_pa_workforce_effects.txt", "te_pa_town_quarter"),
 }
@@ -195,7 +195,7 @@ class HoldingsTest(unittest.TestCase):
                 for suffix in ("ceiling_value", "base_price", "base_upkeep", "price_value", "upkeep_value",
                                "unpaid_quarter", "in_conn"):
                     self.assertIn(f"te_pa_{h}_{suffix}", values)
-                body = block(read(f"common/scripted_effects/{efile}"), quarter)
+                body = re.sub(r"#[^\n]*", "", block(read(f"common/scripted_effects/{efile}"), quarter))
                 self.assertIn(f"te_pa_strength_step = {{ H = {h} }}", body)
                 self.assertNotIn("te_pa_spend_funds", body, "the step pays the upkeep")
         # The first version's growth is gone, and nothing reads it.
@@ -363,10 +363,10 @@ class BuyingTest(unittest.TestCase):
 
     def test_income_comes_before_the_holdings(self):
         walk = block(read(CORE_EFFECTS), "te_pa_quarter")
-        walk = inner(walk, walk.index("every_company = {"))
-        order = ["te_pa_accrue = yes", "te_pa_strength_quarter_start = yes", "te_pa_relief_firm_quarter = yes",
-                 "te_pa_trust_quarter = yes", "te_pa_politics_firm_quarter = yes", "te_pa_tech_firm_quarter = yes",
-                 "te_pa_workforce_firm_quarter = yes", "te_pa_strength_buy_quarter = yes",
+        walk = inner(walk, walk.rfind("every_company = {", 0, walk.index("te_pa_accrue = yes")))
+        order = ["te_pa_accrue = yes", "te_pa_strength_quarter_start = yes", "te_pa_drop = { VAR = te_pa_rl_cap_raise }",
+                 "te_pa_cartel_quarter = yes", "te_pa_politics_firm_quarter = yes", "te_pa_tech_firm_quarter = yes",
+                 "te_pa_spend_funds = { AMOUNT = te_pa_arb_cost_value USE = labor }", "te_pa_strength_buy_quarter = yes",
                  "te_pa_abroad_firm_quarter = yes", "te_pa_row_sync = yes"]
         at = [walk.index(line) for line in order]
         self.assertEqual(at, sorted(at))
@@ -412,10 +412,11 @@ class BuyingTest(unittest.TestCase):
             with self.subTest(holding=h):
                 self.assertEqual(values[f"te_pa_{h}_in_conn"][1], "1" if h == "reg" else "0")
         step = block(self.text, "te_pa_strength_step")
-        m = re.search(r"limit = \{ te_pa_\$H\$_in_conn > 0 \}\n\t\tte_pa_strength_pay_conn = \{ H = \$H\$ \}", step)
-        self.assertIsNotNone(m)
-        for name in ("te_pa_strength_pay_conn", "te_pa_strength_buy_conn"):
-            body = block(self.text, name)
+        conn = inner(step, step.rfind("if = {", 0, step.index("limit = { te_pa_$H$_in_conn > 0 }")))
+        self.assertIn("set_variable = { name = te_pa_st_amt value = te_pa_$H$_upkeep_value }", conn)
+        conn = conn[:conn.index("\n\telse = {")] if "\n\telse = {" in conn else conn
+        for name, body in (("te_pa_strength_step", conn), ("te_pa_strength_buy_conn",
+                                                           block(self.text, "te_pa_strength_buy_conn"))):
             with self.subTest(effect=name):
                 self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_st", body)
                 self.assertNotIn("te_pa_funds", body)

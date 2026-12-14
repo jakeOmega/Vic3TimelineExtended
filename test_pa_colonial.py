@@ -63,7 +63,7 @@ class WiringTest(unittest.TestCase):
         quarter = body(CORE, "te_pa_quarter")
         start, firm = quarter.index("te_pa_ce_start = yes"), quarter.index("te_pa_ce_firm_add = yes")
         end = quarter.index("te_pa_ce_end = yes")
-        self.assertLess(start, quarter.index("every_company = {"))
+        self.assertLess(start, quarter.rfind("every_company = {", 0, firm))
         self.assertLess(start, firm)
         self.assertLess(quarter.index("te_pa_ca_quarter = yes"), end)
         ma = body("common/scripted_effects/te_pa_ma_effects.txt", "te_pa_ma_quarter_one")
@@ -86,8 +86,8 @@ class WiringTest(unittest.TestCase):
     def test_the_culture_is_read_at_the_turn(self):
         # the organizations' identity rule: the people are read only as a test's value, at the turn
         turn = body("common/scripted_effects/te_pa_orgv_c_effects.txt", "te_pa_orgv_c_turn")
-        self.assertIn("te_pa_orgv_c_colony_read = yes", turn)
-        read_ = body("common/scripted_effects/te_pa_orgv_c_effects.txt", "te_pa_orgv_c_colony_read")
+        self.assertIn("te_pa_gen_org_people = 1", turn)
+        read_ = body("common/scripted_effects/te_pa_orgv_c_effects.txt", "te_pa_orgv_c_turn")
         self.assertIn("is_homeland = scope:te_pa_orgv_mv.culture", read_)
         self.assertIn("te_jmap_ce_colony = yes", read_)
         self.assertIn("te_pa_ce_col_people", cfg.MA_MIRROR_FIELDS)
@@ -323,7 +323,7 @@ class WarTest(unittest.TestCase):
         self.assertEqual((constant("te_pa_ce_iw_pool_each"), constant("te_pa_ce_iw_pool_cap")), (10, 20))
 
     def test_the_homeland_rises_first(self):
-        read_ = body("common/scripted_effects/te_pa_orgv_c_effects.txt", "te_pa_orgv_c_colony_read")
+        read_ = body("common/scripted_effects/te_pa_orgv_c_effects.txt", "te_pa_orgv_c_turn")
         self.assertIn("set_variable = { name = te_pa_ce_armed_home days = 400 }", read_)
         self.assertLess(read_.index("te_pa_v_stage >= 4"), read_.index("te_pa_ce_armed_home"))
         order = body("common/script_values/decolonization_war_values.txt", "decol_iw_rise_order")
@@ -332,25 +332,26 @@ class WarTest(unittest.TestCase):
 
     def test_joining(self):
         month = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_month")
-        self.assertLess(month.index("te_pa_orgv_c_iw_month = yes"), month.index("te_pa_org_in_uprising = yes"))
-        self.assertEqual(month.count("NOT = { has_variable = te_pa_ce_iw_rebels }"), 2)
+        self.assertLess(month.index("has_variable = te_pa_ce_iw_rebels"), month.index("te_pa_org_in_uprising = yes"))
+        # its two, and the independence war's month's own (te_pa_orgv_c_iw_month's body, written into it)
+        self.assertEqual(month.count("NOT = { has_variable = te_pa_ce_iw_rebels }"), 3)
         join = body(OC, "te_pa_orgv_c_iw_join")
         for test in ("country_has_primary_culture = scope:te_pa_org_mv.culture", "is_country_alive = yes",
                      "name = te_pa_org_cw value = 1", "VERB = 446", "change_variable = { name = te_pa_ce_iw_wing"):
             self.assertIn(test, join)
-        gate = body(OC, "te_pa_orgv_c_iw_month")
+        gate = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_month")
         self.assertIn("var:te_pa_ce_side ?= 1", gate)
         self.assertIn("te_pa_v_stage >= 4", gate)
         self.assertIn("te_pa_ce_iw_rebels", cfg.ORG_RECORD_LASTING)
 
     def test_the_ends(self):
-        gate = body(OC, "te_pa_orgv_c_iw_month")
-        free = gate.index("te_pa_orgv_c_iw_stand_down = yes")
+        gate = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_month")
+        free = gate.index("remove_variable = te_pa_ce_iw_rebels")
         self.assertLess(gate.index("var:te_pa_ce_iw_rebels ?= { is_country_alive = yes }"), free)
         self.assertLess(free, gate.index("te_pa_org_uprising_lost = yes"))
         self.assertIn("var:decol_iw_metropole ?= scope:te_pa_home",
                       body("common/scripted_triggers/te_pa_ce_triggers.txt", "te_pa_ce_iw_fighting"))
-        down = body(OC, "te_pa_orgv_c_iw_stand_down")
+        down = body("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_month")
         for test in ("te_pa_org_stage_set = { TO = 1 WHY = 4 }", "te_pa_org_h_zero = { H = arm }",
                      "name = te_pa_griev value = 0", "VERB = 448", "remove_variable = te_pa_org_cw"):
             self.assertIn(test, down)

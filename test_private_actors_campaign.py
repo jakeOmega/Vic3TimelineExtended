@@ -46,6 +46,13 @@ def text(rel) -> str:
     return (ROOT / rel).read_text(encoding="utf-8-sig")
 
 
+def _goal_list(n: int) -> str:
+    """te_pa_act's branch for goal n: the goal's list of verbs."""
+    act = block(TRUST_EFFECTS, "te_pa_act")
+    start = act.index(f"\n\telse_if = {{\n\t\tlimit = {{ var:te_pa_goal ?= {n} }}")
+    return act[start:act.index("\n\t}", start + 1)]
+
+
 def block(rel: str, name: str) -> str:
     body = text(rel)
     start = body.index(f"\n{name} = {{")
@@ -208,8 +215,8 @@ class ChanceReadTest(unittest.TestCase):
 class CampaignStateTest(unittest.TestCase):
     def test_the_turn_reads_it_before_the_goals_verbs(self):
         act = block(TRUST_EFFECTS, "te_pa_act")
-        self.assertLess(act.index("te_pa_workforce_turn = yes"), act.index("te_pa_camp_turn = yes"))
-        self.assertLess(act.index("te_pa_camp_turn = yes"), act.index("te_pa_act_inputs = yes"))
+        self.assertLess(act.index("has_variable = te_pa_sb_town_owed"), act.index("te_pa_camp_turn = yes"))
+        self.assertLess(act.index("te_pa_camp_turn = yes"), act.index("te_pa_note_short = { VERB = press_cartel }"))
 
     def test_it_begins_only_where_the_firm_cannot_petition_now(self):
         turn = block(CAMP_EFFECTS, "te_pa_camp_turn")
@@ -257,9 +264,9 @@ class CampaignStateTest(unittest.TestCase):
                 self.assertIn(f"te_pa_drop = {{ VAR = {var} }}", drop)
 
     def test_the_campaigns_money_comes_before_the_goals_own(self):
-        for rel, name in ((POLITICS_EFFECTS, "te_pa_act_law"), (WF_EFFECTS, "te_pa_act_labor"),
-                          (TRUST_EFFECTS, "te_pa_act_inputs")):
-            body = block(rel, name)
+        # the law and labor goals' lists sit in te_pa_act's dispatch, each its goal's branch
+        for name, body in (("te_pa_act_law", _goal_list(4)), ("te_pa_act_labor", _goal_list(6)),
+                           ("te_pa_act", block(TRUST_EFFECTS, "te_pa_act"))):
             with self.subTest(list=name):
                 self.assertIn("te_pa_note_short = { VERB = law_campaign }", body)
                 self.assertLess(body.index("te_pa_do_declare_law"), body.index("te_pa_do_law_campaign"))
@@ -334,7 +341,7 @@ class LaborPeaceTest(unittest.TestCase):
             self.assertIn(f"set_variable = {{ name = te_pa_g_labor_{name} value = 0 }}", whole)
         self.assertIn("te_pa_v_labor_best > 0", block(WF_TRIGGERS, "te_pa_pt_ask_labor"))
         # dropped with the rest when the goal is not Labor Peace
-        turn = block(WF_EFFECTS, "te_pa_workforce_turn")
+        turn = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
         for name in ("te_pa_g_labor_best_score", "te_pa_g_labor_best_chance"):
             self.assertIn(f"te_pa_drop = {{ VAR = {name} }}", turn)
 
@@ -450,7 +457,7 @@ class SurfacesTest(unittest.TestCase):
         value = block(CAMP_VALUES, "te_pa_pt_box_law_value")
         self.assertIn("te_pa_pt_running = yes", value)
         self.assertIn("te_pa_pt_asks_law = yes", value)
-        self.assertIn("te_pa_pt_read = yes", block(POLITICS_EFFECTS, "te_pa_pt_monthly"))
+        self.assertIn("te_pa_pt_read = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
         self.assertIn("te_pa_pt_read = yes", block(POLITICS_EFFECTS, "te_pa_pt_open"))
         close = block(POLITICS_EFFECTS, "te_pa_pt_close")
         for var in ("te_pa_pt_opp_mv", "te_pa_pt_opp_mood"):
@@ -530,8 +537,8 @@ class MovementMoneyTest(unittest.TestCase):
         # its one caller, the country's quarter, beside patronage's
         callers = [p.name for p in script if re.search(
             r"(?m)^\s*te_pa_gen_mvm_quarter = yes", p.read_text(encoding="utf-8-sig"))]
-        self.assertEqual(callers, ["te_pa_politics_effects.txt"])
-        politics_quarter = block(POLITICS_EFFECTS, "te_pa_politics_quarter")
+        self.assertEqual(callers, ["te_pa_core_effects.txt"])
+        politics_quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         self.assertLess(politics_quarter.index("te_pa_gen_patronage_quarter"), politics_quarter.index("te_pa_gen_mvm_quarter"))
         # the total changes only in its three helpers, signed: decay toward 0, gone within the floor either way,
         # the multiplier the total over its full figure, -1 to 1
@@ -642,7 +649,7 @@ class MovementMoneyTest(unittest.TestCase):
             self.assertIn("te_pa_ledger_mv", re.search(rf'(?m)^ te_pa_ledger_verb_{verb}:0 "(.*)"$', loc).group(1))
 
     def test_the_rule_off_and_the_rows(self):
-        teardown = block(POLITICS_EFFECTS, "te_pa_politics_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_camp_teardown = yes", teardown)
         down = block(CAMP_EFFECTS, "te_pa_camp_teardown")
         self.assertIn("te_pa_gen_mvm_remove_all = yes", down)

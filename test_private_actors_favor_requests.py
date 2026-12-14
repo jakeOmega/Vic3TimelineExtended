@@ -648,15 +648,15 @@ class ReviewFixesTest(unittest.TestCase):
     def test_the_welfare_text_says_what_the_spend_does(self):
         # finding 7: the spend founds or grows a company town (te_pa_welfare_paid runs te_pa_town_from_welfare), and the
         # welfare in place of strikebreaking is a Labor Peace firm's (only te_pa_act_labor breaks strikes or pays it)
-        self.assertIn("te_pa_town_from_welfare = yes", block(WF_FX, "te_pa_welfare_paid"))
+        self.assertIn("clear_saved_scope = te_pa_town_pick", block(WF_FX, "te_pa_welfare_paid"))
         strings = loc()
         self.assertIn("company town", strings["te_pa_fv_peace_welfare_tt"])
         does = strings["te_pa_fv_peace_does_tt"]
         self.assertIn("[concept_te_pa_goal_labor]", does)
         self.assertNotIn("its own turn gives its workers welfare instead", does)
         dispatch = flat(code(read("common/scripted_effects/te_pa_trust_effects.txt")))
-        self.assertEqual(dispatch.count("te_pa_act_labor = yes"), 1)
-        self.assertTrue(dispatch[:dispatch.index("te_pa_act_labor = yes")].endswith("limit = { var:te_pa_goal ?= 6 } "))
+        self.assertEqual(dispatch.count("te_pa_note_short = { VERB = welfare }"), 1)
+        self.assertTrue(dispatch[:dispatch.index("te_pa_note_short = { VERB = welfare }")].endswith("limit = { var:te_pa_goal ?= 6 } "))
 
 if __name__ == "__main__":
     unittest.main()

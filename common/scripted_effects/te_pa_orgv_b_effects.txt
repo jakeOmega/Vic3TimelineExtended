@@ -299,21 +299,6 @@ te_pa_orgv_mark_state_monthly = {
 	te_pa_orgv_mark_end = { VAR = te_pa_st_attacked_by MOD = te_pa_org_attacked }
 	te_pa_orgv_mark_end = { VAR = te_pa_st_sabotaged_infra_by MOD = te_pa_org_sabotaged_infra }
 }
-# Country scope, te_pa_orgv_teardown (the rule switched off): the marks go, not given back.
-te_pa_orgv_b_teardown = {
-	every_scope_state = {
-		limit = {
-			OR = {
-				has_variable = te_pa_st_attacked_by
-				has_variable = te_pa_st_sabotaged_infra_by
-			}
-		}
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_attacked }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged_infra }
-		te_pa_drop = { VAR = te_pa_st_attacked_by }
-		te_pa_drop = { VAR = te_pa_st_sabotaged_infra_by }
-	}
-}
 te_pa_orgv_mark_end = {
 	if = {
 		limit = { has_variable = $VAR$ }
@@ -693,7 +678,32 @@ te_pa_org_regicide_answer = {
 			trigger_event = { id = $EVENT$ popup = yes }
 		}
 		else = {
-			te_pa_org_regicide_ai = yes
+			# Country scope (scope:te_pa_org_ev_mv the organization): an AI government answers at once, each where it can (the
+			# A1b actions' own tests): it Prosecutes, Bans, Sweeps (its wing exposed by the attempt, so a Sweep is open where the
+			# police law allows one: te_pa_osa_police_can_sweep, the AI quarter's step 4) and, where an organization of the country
+			# is Armed, declares Emergency Measures. The year of public anger halves what the first three cost (§ 10.10).
+			scope:te_pa_org_ev_mv ?= {
+				if = {
+					limit = { te_pa_osa_can_prosecute = yes }
+					te_pa_osa_prosecute = yes
+				}
+				if = {
+					limit = { te_pa_osa_can_ban = yes }
+					te_pa_osa_ban = yes
+				}
+				if = {
+					limit = {
+						te_pa_osa_can_sweep = yes
+						owner = { te_pa_osa_police_can_sweep = yes }
+					}
+					te_pa_osa_sweep = yes
+				}
+			}
+			if = {
+				limit = { te_pa_osa_can_em_set = yes }
+				scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
+				te_pa_osa_em_on = yes
+			}
 		}
 	}
 }
@@ -838,131 +848,15 @@ te_pa_org_march_line = {
 # The Favored rival rule by side (§ 10.1, § 11.2): a Favored organization's opposite organizations lose Connections
 # ---------------------------------------------------------------------------
 
-# Movement scope, an organization at its quarter, not frozen: where the government Favors an organization of the other
-# side (te_pa_orgv_side_favored: the Union and the Vanguard flavor against the Paramilitary), its Connections fall by the
-# firms' te_pa_favored_rival_conn (2 a quarter), held at 0 or more; once a quarter whatever the number of Favored
-# rivals. The Legitimist has no side, so none. Standing until the privileges spec (§ 4.5, call 24): access, not the
-# public's regard.
-te_pa_orgv_favored_rival_quarter = {
-	if = {
-		limit = {
-			OR = {
-				AND = {
-					te_pa_orgv_left = yes
-					te_pa_orgv_side_favored = { SIDE = te_pa_orgv_right }
-				}
-				AND = {
-					te_pa_orgv_right = yes
-					te_pa_orgv_side_favored = { SIDE = te_pa_orgv_left }
-				}
-			}
-		}
-		te_pa_conn_set = { TO = te_pa_conn_after_favored_rival WHY = ev }
-	}
-}
-
 # ---------------------------------------------------------------------------
 # Its untimed movement modifiers (§ 21.9): kept to their stamps at its quarter, their one refresh site
 # ---------------------------------------------------------------------------
-
-# Movement scope, te_pa_osa_quarter: te_pa_org_march while Let It March's year runs (te_pa_org_march_until), and
-# te_pa_org_revulsion while the revulsion's two years run (te_pa_org_revulsion_until); each stamp dropped once past.
-# A re-formed movement gets them back here while they run (the stamps wait in the mirror, te_pa_org_suspend).
-te_pa_orgv_b_quarter = {
-	if = {
-		limit = { te_pa_orgv_v_march_until > te_history_month_index }
-		if = {
-			limit = { NOT = { has_modifier = te_pa_org_march } }
-			add_modifier = { name = te_pa_org_march }
-		}
-	}
-	else = {
-		remove_modifier = te_pa_org_march
-		te_pa_drop = { VAR = te_pa_org_march_until }
-	}
-	if = {
-		limit = { te_pa_orgv_v_revulsion > te_history_month_index }
-		if = {
-			limit = { NOT = { has_modifier = te_pa_org_revulsion } }
-			add_modifier = { name = te_pa_org_revulsion }
-		}
-	}
-	else = {
-		remove_modifier = te_pa_org_revulsion
-		te_pa_drop = { VAR = te_pa_org_revulsion_until }
-	}
-	# te_pa_org_anger_until is kept past its year: a case opened in it reads it at its verdict (te_pa_osa_case_anger).
-}
 
 # ---------------------------------------------------------------------------
 # The government's answer to an attempt on the head of state or the heir (§ 10.10), an AI's
 # ---------------------------------------------------------------------------
 
-# Country scope (scope:te_pa_org_ev_mv the organization): an AI government answers at once, each where it can (the
-# A1b actions' own tests): it Prosecutes, Bans, Sweeps (its wing exposed by the attempt, so a Sweep is open where the
-# police law allows one: te_pa_osa_police_can_sweep, the AI quarter's step 4) and, where an organization of the country
-# is Armed, declares Emergency Measures. The year of public anger halves what the first three cost (§ 10.10).
-te_pa_org_regicide_ai = {
-	scope:te_pa_org_ev_mv ?= {
-		if = {
-			limit = { te_pa_osa_can_prosecute = yes }
-			te_pa_osa_prosecute = yes
-		}
-		if = {
-			limit = { te_pa_osa_can_ban = yes }
-			te_pa_osa_ban = yes
-		}
-		if = {
-			limit = {
-				te_pa_osa_can_sweep = yes
-				owner = { te_pa_osa_police_can_sweep = yes }
-			}
-			te_pa_osa_sweep = yes
-		}
-	}
-	if = {
-		limit = { te_pa_osa_can_em_set = yes }
-		scope:te_pa_org_ev_mv ?= { save_scope_as = te_pa_act_firm }
-		te_pa_osa_em_on = yes
-	}
-}
-
 # ---------------------------------------------------------------------------
 # Self-check org_regicide_succession (docs/testing/private-actors-playtest.md § Self-checks)
 # ---------------------------------------------------------------------------
 
-# Country scope, te_pa_org_monthly: the verdict, a month after the arm.
-te_pa_orgv_selfcheck_regicide_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_org_regicide_month
-			NOT = { has_global_variable = te_pa_sc_org_regicide_read }
-			global_var:te_pa_sc_org_regicide_month < te_history_month_index
-		}
-		if = {
-			limit = { exists = global_var:te_pa_sc_org_regicide_country }
-			set_global_variable = { name = te_pa_sc_org_regicide_read value = 1 }
-			global_var:te_pa_sc_org_regicide_country = { save_scope_as = te_pa_sc_regicide_country }
-			if = {
-				limit = {
-					scope:te_pa_sc_regicide_country = {
-						ruler ?= { NOT = { has_variable = te_pa_orgv_victim } }
-					}
-				}
-				debug_log = "TE_SELF_CHECK OK org_regicide_succession country=[SCOPE.sCountry('te_pa_sc_regicide_country').GetNameNoFormatting] (kill_character took the head of state and the engine named a successor) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN org_regicide_succession country=[SCOPE.sCountry('te_pa_sc_regicide_country').GetNameNoFormatting] (a month after the kill the country has no ruler, or still the marked one; fallback: drop the head of state from te_pa_orgv_regicide_open) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			remove_global_variable = te_pa_sc_org_regicide_country
-		}
-		else = {
-			# the country gone before the reading: the check waits for the next kill
-			remove_global_variable = te_pa_sc_org_regicide_month
-			if = {
-				limit = { has_global_variable = te_pa_sc_org_regicide_country }
-				remove_global_variable = te_pa_sc_org_regicide_country
-			}
-		}
-	}
-}

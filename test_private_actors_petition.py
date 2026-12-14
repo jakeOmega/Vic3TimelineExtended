@@ -130,7 +130,7 @@ class KindTest(unittest.TestCase):
         for var in ("ask", "law", "good", "level"):
             self.assertIn(f"name = te_pa_l_{var} value = scope:te_pa_mv_ask_firm.var:te_pa_move_{var}", note)
         # an ask left from a nomination that lost goes at the firm's next turn, unless its move is under way
-        turn = block(POLITICS_EFFECTS, "te_pa_politics_turn")
+        turn = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_turn")
         self.assertIn("te_pa_move_ask_clear = yes", turn)
         self.assertIn("te_pa_is_move_firm = no", turn)
         self.assertIn("var:te_pa_move_firm = scope:te_pa_firm", block(POLITICS_TRIGGERS, "te_pa_is_move_firm"))
@@ -195,7 +195,9 @@ class AskTest(unittest.TestCase):
         pick = text("common/scripted_effects/te_pa_gen_effects.txt")
         self.assertIn("set_variable = { name = te_pa_g_labor_enacting value = te_pa_v_law_enacting }", pick)
         # a firm that stops seeking Labor Peace, or is cleared, drops it with the pick
-        wf = text("common/scripted_effects/te_pa_workforce_effects.txt")
+        # the turn's (te_pa_workforce_turn's body, in te_pa_act) and the clear's (in te_pa_clear_firm)
+        wf = "".join(text(f"common/scripted_effects/{f}") for f in
+                     ("te_pa_workforce_effects.txt", "te_pa_trust_effects.txt", "te_pa_core_effects.txt"))
         self.assertEqual(wf.count("te_pa_drop = { VAR = te_pa_g_labor_enacting }"), 2)
 
     def test_each_ask_writes_its_law_or_its_good_and_level(self):
@@ -223,11 +225,14 @@ class AskTest(unittest.TestCase):
             self.assertIn(line, can)
 
     def test_the_declaring_verb_sits_in_the_goals_that_ask(self):
-        effects = te_pa("common/scripted_effects")
-        for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_law", "te_pa_act_labor"):
-            with self.subTest(list=name):
-                calls = [k for k, _ in walk(effects[name][1])]
-                self.assertIn("te_pa_do_declare_law", calls)
+        # the goals' lists, written into te_pa_act's goal branches: Secure Inputs (1), A Protected Market (2), the
+        # law (4) and Labor Peace (6)
+        act = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
+        for goal in (1, 2, 4, 6):
+            with self.subTest(goal=goal):
+                m = re.search(rf"\t(?:else_)?if = \{{\n\t\tlimit = \{{ var:te_pa_goal \?= {goal} \}}\n(\t\t#[^\n]*\n)*"
+                              rf"\t\tte_pa_note_short", act)
+                self.assertIn("te_pa_do_declare_law = yes", act[m.start():act.index("\n\t}", m.start())])
 
 
 class PledgeTest(unittest.TestCase):
@@ -242,12 +247,12 @@ class PledgeTest(unittest.TestCase):
         effects = te_pa("common/scripted_effects")
         callers = {name for name, (_op, body) in effects.items()
                    if any(k == "te_pa_pledge_break" for k, _ in walk(body))}
-        self.assertEqual(callers, {"te_pa_pledge_law_monthly", "te_pa_pledge_tariff_monthly"})
-        monthly = block(POLITICS_EFFECTS, "te_pa_politics_monthly")
+        self.assertEqual(callers, {"te_pa_pledge_law_monthly", "te_pa_pledge_monthly"})
+        monthly = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertRegex(monthly, r"limit = \{ has_variable = te_pa_pl_kind \}\s*te_pa_pledge_monthly = yes")
         # one branch a month: the law's and the tariff's checks are if / else_if chains, so a month breaks a
         # pledge at most once, and the drop removes the kind the walk needs
-        for name in ("te_pa_pledge_law_monthly", "te_pa_pledge_tariff_monthly"):
+        for name in ("te_pa_pledge_law_monthly", "te_pa_pledge_monthly"):
             body = block(POLITICS_EFFECTS, name)
             self.assertEqual(body.count("te_pa_pledge_break"), 1, name)
 
@@ -270,7 +275,7 @@ class PledgeTest(unittest.TestCase):
                     self.assertNotIn("start_enactment", body)
                     self.assertNotIn("te_pa_pledge_start", body)
                     self.assertNotIn("te_pa_pl_started", body)
-        take = block(POLITICS_EFFECTS, "te_pa_pt_take_law")
+        take = block(POLITICS_EFFECTS, "te_pa_answer_law_grant")
         self.assertNotIn("is_ai", take)
         law = block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly")
         self.assertNotIn("is_ai = yes", law)
@@ -448,14 +453,13 @@ class PledgeKeptTest(unittest.TestCase):
 
     def test_the_teardown_keeps_every_pledge_variable(self):
         reached = self.reach("te_pa_teardown")
-        self.assertIn("te_pa_politics_teardown", reached)
         self.assertNotIn("te_pa_pledge_drop", reached)
         gone = set()
         for name in reached:
             gone |= {v for k, v in walk(self.effects[name][1]) if k in ("VAR", "remove_variable")}
         self.assertFalse(gone & PLEDGE_KEPT, "kept: te_pa_pl_kind, te_pa_pl_until and the rest of the pledge")
         # the ask and the petition's record still go; a firm disbanded still drops its pledge and its backing
-        teardown = block(POLITICS_EFFECTS, "te_pa_politics_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_pt_close = yes", teardown)
         self.assertIn("te_pa_move_ask_clear = yes", teardown)
         clear = block(POLITICS_EFFECTS, "te_pa_politics_clear")
@@ -477,11 +481,14 @@ class PledgeKeptTest(unittest.TestCase):
                             sv.get("value") == "te_history_month_index" or sv.get("value") in from_month):
                         stamped.add(sv["name"])
         self.assertEqual(stamped, PLEDGE_MONTHS)
-        resume = self.effects["te_pa_politics_resume"][1]
+        # te_pa_politics_resume's body, written into te_pa_resume: its own shifts
+        resume = self.effects["te_pa_resume"][1]
         shifted = {dict(items(v))["VAR"] for k, v in walk(resume) if k == "te_pa_month_shift"}
+        shifted = {s for s in shifted if s.startswith("te_pa_pl_")}
         self.assertEqual(shifted, PLEDGE_MONTHS)
         self.assertLessEqual(PLEDGE_MONTHS, PLEDGE_KEPT)
-        body = block(POLITICS_EFFECTS, "te_pa_politics_resume")
+        body = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_resume")
+        body = body[body.index("has_variable = te_pa_pl_kind"):body.index("te_pa_actions_resume = yes")]
         self.assertNotIn("set_variable", body)
         self.assertNotIn("te_pa_drop", body)
         self.assertRegex(body, r"has_variable = te_pa_pl_kind\s*has_variable = te_pa_pl_back\s*\}")
@@ -496,7 +503,7 @@ class PledgeKeptTest(unittest.TestCase):
             with self.subTest(header=name):
                 self.assertIn("te_pa_<section>_resume", header)
         resume_top = block(CORE_EFFECTS, "te_pa_resume")
-        self.assertLess(resume_top.index("save_scope_as = te_pa_home"), resume_top.index("te_pa_politics_resume = yes"))
+        self.assertLess(resume_top.index("save_scope_as = te_pa_home"), resume_top.index("has_variable = te_pa_pl_kind"))
 
     def test_the_gap_is_the_months_off_and_zero_in_the_same_month(self):
         gap = block(CORE_VALUES, "te_pa_off_gap_value")
@@ -522,7 +529,7 @@ class PledgeKeptTest(unittest.TestCase):
         self.assertLess(on.index("save_scope_as = te_pa_home"), resume)
         self.assertLess(on.index("set_variable = { name = te_pa_off_gap value = te_pa_off_gap_value }"), resume)
         for later in ("te_pa_gen_ver_check = yes", "te_pa_rows_check = yes", "te_pa_turn = yes",
-                      "te_pa_quarter = yes", "te_pa_politics_monthly = yes", "te_pa_relief_monthly = yes"):
+                      "te_pa_quarter = yes", "te_pa_debug_tariff_read = yes", "has_variable = te_pa_move_firm"):
             with self.subTest(later=later):
                 self.assertLess(resume, on.index(later))
         self.assertLess(resume, on.index("remove_variable = te_pa_off_month"))
@@ -530,7 +537,7 @@ class PledgeKeptTest(unittest.TestCase):
         # te_pa_pledge_monthly is reached only through te_pa_politics_monthly, which comes after the resume
         callers = {name for name, (_op, body) in self.effects.items()
                    if any(k == "te_pa_pledge_monthly" for k, _ in walk(body))}
-        self.assertEqual(callers, {"te_pa_politics_monthly"})
+        self.assertEqual(callers, {"te_pa_monthly"})        # te_pa_politics_monthly's body, written into it
         self.assertEqual({name for name, (_op, body) in self.effects.items()
                           if any(k == "te_pa_resume" for k, _ in walk(body))}, {"te_pa_monthly"})
 
@@ -577,7 +584,9 @@ class TariffTest(unittest.TestCase):
         self.assertIn("te_pa_tariffs_settable = yes", block(POLITICS_TRIGGERS, "te_pa_pl_tariff_reassert"))
         take = block(POLITICS_EFFECTS, "te_pa_pt_take_tariff")
         self.assertLess(take.index("te_pa_pt_tariff_takeable = yes"), take.index("te_pa_gen_tariff_set"))
-        monthly = block(POLITICS_EFFECTS, "te_pa_pledge_tariff_monthly")
+        # the tariff's month (te_pa_pledge_tariff_monthly's body), its branch of the pledge's month
+        monthly = block(POLITICS_EFFECTS, "te_pa_pledge_monthly")
+        monthly = re.sub(r"#[^\n]*", "", monthly[monthly.index("var:te_pa_pl_kind ?= 2"):])
         self.assertLess(monthly.index("te_pa_tariffs_settable = no"), monthly.index("te_pa_pl_tariff_reassert"))
         self.assertLess(monthly.index("te_pa_pl_tariff_reassert = yes"), monthly.index("te_pa_gen_tariff_set"))
 
@@ -661,7 +670,7 @@ class SelfCheckTest(unittest.TestCase):
                        "retired"):
             self.assertIn(needed, row)
         # probe 14's read comes before any pledge's re-assert in the month
-        monthly = block(POLITICS_EFFECTS, "te_pa_politics_monthly")
+        monthly = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertLess(monthly.index("te_pa_debug_tariff_read"), monthly.index("te_pa_pledge_monthly"))
 
     def test_the_tariff_check_counts_a_level_beyond_the_ask_as_held(self):

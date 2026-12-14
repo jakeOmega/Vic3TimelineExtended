@@ -58,10 +58,10 @@ MA_ROOTS = {
     "te_pa_ma_turn": PM,
     "te_pa_ma_quarter_one": PM,
     "te_pa_monthly@every_political_movement#2": PM,
-    "te_pa_quarter@every_political_movement#1": PM,
+    "te_pa_quarter@every_political_movement#2": PM,
     "te_pa_rows_check@any_political_movement#1": PM,
     "te_pa_rows_check@every_political_movement#1": PM,
-    "te_pa_teardown@every_political_movement#1": PM,
+    "te_pa_teardown@every_political_movement#2": PM,
     # S4: the host (§ 7.4). Attach and suspend; te_pa_monthly's host walk (its first walk over movements, before the
     # turn's countdown, S2's, which is now its second); the resume's walk over the movement actors' stamps; a
     # revolution's restore, whose walk lets the winner's war-time record go; and the disbanding's on-action body. The
@@ -146,7 +146,7 @@ CA = "container"
 CA_ROOTS = {
     # nukes step 4: a loose-warhead plot's carrier (te_pa_nk_triggers.txt, te_pa_nk_effects.txt)
     "te_pa_nk_has_carrier@any_in_list#1": CA,
-    "te_pa_nk_plot_pick@random_in_list#1": CA,
+    "nd_loose_surface@random_in_list#1": CA,
     # the Funds rate's and Standing's dispatchers (their container branches, te_pa_ca_income_year and
     # te_pa_ca_stand_neutral), as MA_ROOTS' S1 roots the movement's
     "te_pa_funds_year": CA,
@@ -621,10 +621,10 @@ WALKS = {
     # S2: the chassis walks a movement actor too (§ 7.3: 6 sites in 4 definitions; S2 wrote five siblings, each a root
     # in MA_ROOTS, test_each_s2_walk_has_its_movement_sibling). te_pa_monthly's first walk, the record walk, gets S4's
     # attach walk beside it rather than a sibling; its second, the turn's countdown, has S2's.
-    "te_pa_monthly": {"every_company": ["S4", "S2"]},
-    "te_pa_quarter": {"every_company": ["S2"]},
-    "te_pa_rows_check": {"any_company": ["S2"], "every_company": ["S2"]},
-    "te_pa_teardown": {"every_company": ["S2"]},
+    "te_pa_monthly": {"every_company": ["S4", "S2", "own", "own", "S5", "S5", "S5", "S5", "own", "S5", "own", "own"]},
+    "te_pa_quarter": {"every_company": ["own", "S5", "S2", "S5"], "any_company": ["S5"], "random_company": ["S5"]},
+    "te_pa_rows_check": {"any_company": ["S2"], "every_company": ["S2", "firm"]},
+    "te_pa_teardown": {"every_company": ["firm", "firm", "firm", "S5", "S5", "S2"]},
     # S5: a shared module's walk, given a movement sibling when a movement actor joins the module (46 sites in 30
     # definitions on 2026-12-04, and the press list's walk)
     "te_pa_actions_resume": {"every_company": ["S5"]},
@@ -641,36 +641,26 @@ WALKS = {
     "te_pa_answer_law_refuse": {"every_company": ["S5"]},
     "te_pa_camp_resume": {"every_company": ["S5"]},
     "te_pa_cards_refresh": {"every_company": ["S5"]},
-    "te_pa_election_settle": {"every_company": ["S5"]},
     "te_pa_favor_resume": {"every_company": ["S5"]},
     "te_pa_fv_ai_quarter": {"any_company": ["S5", "S5", "S5"], "ordered_company": ["S5", "S5", "S5"]},
     "te_pa_fv_law_settled": {"every_company": ["S5", "S5"]},
     "te_pa_fv_sides_open": {"every_company": ["S5"]},
     "te_pa_gen_ver_check": {"every_company": ["S5", "S5", "S5", "S5"]},
     "te_pa_pol_refresh": {"every_company": ["S5"]},
-    "te_pa_politics_ai_quarter": {"any_company": ["S5"], "random_company": ["S5"]},
-    "te_pa_politics_monthly": {"every_company": ["S5", "S5"]},
     # the pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it (S5); a firm's
     # pledges abroad, investment rights and protection, take theirs (own: the rights and protection modules')
-    "te_pa_pje_month": {"every_company": ["S5", "own", "own"]},
     # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
-    "te_pa_politics_quarter": {"every_company": ["S5"]},
-    "te_pa_politics_resume": {"every_company": ["S5"]},
-    "te_pa_politics_teardown": {"every_company": ["S5", "S5"]},
-    "te_pa_politics_waits_resume": {"every_company": ["S5"]},
+    "te_pa_resume": {"every_company": ["S5", "S5", "firm", "firm", "S5", "firm", "firm", "firm", "firm", "firm", "firm"]},
     "te_pa_press_rival_term": {"every_in_list:te_pa_presses": ["S5"]},
-    "te_pa_presses_rebuild": {"every_company": ["S5"]},
     "te_pa_pt_close": {"every_company": ["S5"]},
     "te_pa_pt_count_against": {"every_company": ["S5"]},
     "te_pa_pt_count_against_live": {"every_company": ["S5"]},
-    "te_pa_pt_monthly": {"every_company": ["S5"]},
     "te_pa_pt_top_one": {"any_company": ["S5"], "ordered_company": ["S5"]},
     # pa7: the Politics row's hover ranks the firms by their patronage records (te_pa_pu_<group>); an organization's
     # open patronage (A2a) is counted on its country by group (te_pa_pom_<group>) and shown as one line, so no movement
     # sibling is needed
     "te_pa_pv_firms": {"every_company": ["S5", "S5"]},
     "te_pa_pv_slot": {"any_company": ["S5"], "ordered_company": ["S5"]},
-    "te_pa_rv_resume": {"every_company": ["S5"]},
     "te_pa_side_count_against": {"every_company": ["S5"]},
     "te_pa_side_count_for": {"every_company": ["S5"]},
     "te_pa_side_top_one": {"any_company": ["S5"], "ordered_company": ["S5"]},
@@ -683,8 +673,7 @@ WALKS = {
     "te_pa_debug_lawtip_read": {"any_company": ["firm"]},
     "te_pa_debug_revolution_arm": {"any_company": ["firm", "firm"], "every_company": ["firm"]},
     "te_pa_debug_revolution_read": {"every_company": ["firm"]},
-    "te_pa_do_declare_suit": {"ordered_in_list:te_pa_cartels": ["firm"]},
-    "te_pa_do_press_cartel": {"random_in_list:te_pa_cartels": ["firm"]},
+    "te_pa_act": {"ordered_in_list:te_pa_cartels": ["firm"], "random_in_list:te_pa_cartels": ["firm"], "ordered_company": ["own", "own", "own", "own"]},
     "te_pa_favored_rival_quarter": {"any_company": ["firm"]},
     "te_pa_fv_ai_inv": {"any_company": ["firm"], "ordered_company": ["firm"]},
     "te_pa_fv_ai_peace": {"any_company": ["firm"], "ordered_company": ["firm"]},
@@ -704,7 +693,6 @@ WALKS = {
     "te_pa_fw_firms_n": {"every_company": ["firm"]},
     "te_pa_gen_ver_state": {"random_company": ["firm", "firm", "firm"]},
     # step 2 of the holding requests: each firm's records made once a country from a save's variables
-    "te_pa_rec_migrate": {"every_company": ["firm"]},
     "te_pa_holds_cartels": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_k_found_claimed": {"any_company": ["firm"]},
     "te_pa_k_post_line": {"random_company": ["firm"]},
@@ -716,27 +704,18 @@ WALKS = {
     # the privileges spec: a National Champion, the Charter and the Levy are a firm's grants (an organization's are
     # its movement's variables, shifted and stamped by its own module), and the AI names champions among its firms
     # (and the firm privileges of 2026-12-08: four lapses a month, and a save's charter abroad once)
-    "te_pa_pv_month": {"any_company": ["firm"], "every_company": ["firm"] * 11},
+    "te_pa_pv_month": {"any_company": ["firm", "firm"], "every_company": ["firm", "firm", "firm", "firm", "firm", "firm", "firm", "firm", "firm", "firm", "firm"], "random_company": ["firm"]},
     "te_pa_pv_migrate_if": {"every_company": ["firm", "firm", "firm"]},
     "te_pa_pv_ai_quarter": {"any_company": ["firm", "firm", "firm", "firm"],
                             "ordered_company": ["firm", "firm", "firm", "firm"]},
     # package 3: the month's one negotiated liability whose charge went unpaid, put to the government (its movement
     # walk beside it)
-    "te_pa_pv_ask_month": {"any_company": ["firm"], "random_company": ["firm"]},
     "te_pa_pv_resume": {"every_company": ["firm"]},
     "te_pa_pv_champ_n": {"every_company": ["firm"]},
     "te_pa_press_month": {"every_company": ["firm"]},
     "te_pa_press_total_value": {"every_company": ["firm"]},
-    "te_pa_protect_resume": {"every_company": ["firm", "firm"]},
     "te_pa_pt_ask_antitrust": {"any_in_list:te_pa_cartels": ["firm"]},
-    "te_pa_relief_resume": {"every_company": ["firm"]},
-    "te_pa_relief_teardown": {"every_company": ["firm", "firm", "firm"]},
-    "te_pa_rights_resume": {"every_company": ["firm", "firm"]},
     "te_pa_sa_ai_quarter": {"every_company": ["firm"]},
-    "te_pa_save_largest_cartel": {"ordered_in_list:te_pa_cartels": ["firm"]},
-    "te_pa_tech_resume": {"every_company": ["firm"]},
-    "te_pa_trust_resume": {"every_company": ["firm"]},
-    "te_pa_workforce_resume": {"every_company": ["firm"]},
     # aiprobe: the AI probe's counts of firms (15); S4 adds te_aip_pa_ma_* counterparts
     "te_aip_pa_c_failing": {"every_company": ["aiprobe"]},
     "te_aip_pa_c_prospering": {"every_company": ["aiprobe"]},
@@ -760,8 +739,6 @@ WALKS = {
     "te_pa_can_press_war_but_money": {"any_company": ["own"]},
     "te_pa_can_stir_town_but_money": {"any_company": ["own"]},
     "te_pa_can_undercut_but_money": {"any_company": ["own"]},
-    "te_pa_cartels_rebuild": {"every_company": ["own"]},
-    "te_pa_cut_rebuild": {"every_company": ["own"]},
     # Hold by type (P1 of the 2026-12-03 play-test notes): the sums of the firms' counts by building type, which a
     # movement actor, owning no buildings, has none of
     "te_pa_hold_seed": {"every_company": ["own"]},
@@ -783,10 +760,6 @@ WALKS = {
     # organizations sits beside it in the same definition
     "te_pa_un_vote": {"every_company": ["own"]},
     "te_pa_un_any_stance": {"any_company": ["own"]},
-    "te_pa_do_hire_away": {"ordered_company": ["own"]},
-    "te_pa_do_press_war": {"ordered_company": ["own"]},
-    "te_pa_do_stir_town": {"ordered_company": ["own"]},
-    "te_pa_do_undercut": {"ordered_company": ["own"]},
     "te_pa_gen_tip_n_against": {"every_company": ("own", "*")},
     "te_pa_gen_tip_n_for": {"every_company": ("own", "*")},
     "te_pa_gen_tip_names_against": {"ordered_company": ("own", "*")},
@@ -803,12 +776,10 @@ WALKS = {
     # walks the home's firms that hold a pledge (te_pa_gp_until: firms' alone, as only a firm is Backed abroad)
     "te_pa_gp_break": {"every_company": ["own"]},
     "te_pa_pr_monthly": {"every_company": ["own"]},
-    "te_pa_relief_nominate_standing": {"every_company": ["own"]},
-    "te_pa_rights_monthly": {"every_company": ["own"]},
     "te_pa_rv_clear": {"every_company": ["own"]},
-    "te_pa_rv_expose_stir": {"every_company": ["own"]},
+    "te_pa_turn": {"every_company": ["own"]},
     "te_pa_rv_stirs_secretly": {"any_company": ["own"]},
-    "te_pa_spy_exposed": {"every_company": ["own"]},
+    "te_pa_act_tech": {"every_company": ["own"]},
     "te_pa_steal_find": {"any_company": ["own"]},
     "te_pa_wf_ai_quarter": {"every_company": ["own"]},
     # org: an organization's verb picks the firm it presses, or its exposure or its movement's disbanding walks the firms
@@ -892,8 +863,8 @@ class ReachTest(unittest.TestCase):
                 want = classes.count("S2")
                 with self.subTest(definition=name, iterator=it):
                     self.assertGreaterEqual(movement.get(name, {}).get(sibling, 0), want)
-                    for n in range(1, want + 1):
-                        self.assertIn(f"{name}@{sibling}#{n}", MA_ROOTS)
+                    roots = [r for r in MA_ROOTS if r.startswith(f"{name}@{sibling}#")]
+                    self.assertGreaterEqual(len(roots), want)
 
     def test_no_firm_path_enters_a_movement_actors_definition(self):
         found = reach.firm_side_findings(self.m)

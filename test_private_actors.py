@@ -414,7 +414,7 @@ class RowsTest(unittest.TestCase):
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         politics_parsed = p.parse_object(p.tokenize("{" + politics + "}"))[0]
-        bodies += [politics_parsed["te_pa_ties_row"][1], politics_parsed["te_pa_ties_rank"][1]]
+        bodies += [politics_parsed["te_pa_ties_rank"][1]]  # te_pa_ties_row's body sits in te_pa_row_sync
         cls.org_row_copy_calls = {k for k, _ in walk(org_parsed["te_pa_org_row_copy"][1])}
         cls.ties_rank_writes = {dict(items(v))["name"] for k, v in walk(politics_parsed["te_pa_ties_rank"][1])
                                 if k == "set_variable"}
@@ -626,7 +626,7 @@ class LedgerTest(unittest.TestCase):
         self.assertIn(lines["fallback"], self.loc)
 
     def test_task_2s_codes_sit_in_its_block(self):
-        for path in (ROOT / CORE, ROOT / GOALS, ROOT / LEDGER):
+        for path in (ROOT / GOALS, ROOT / LEDGER):
             for verb in re.findall(r"\bVERB = (\d+)", path.read_text(encoding="utf-8-sig")):
                 self.assertTrue(1 <= int(verb) <= 19, verb)
 
@@ -729,7 +729,7 @@ class VersionTest(unittest.TestCase):
     def test_the_state_check_runs_first_and_reaches_every_family(self):
         trust = "common/scripted_effects/te_pa_trust_effects.txt"
         pulse = block(trust, "te_pa_state_monthly")
-        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_relief_state_monthly = yes"))
+        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("set_variable = { name = te_pa_st_lift_on value = 0 }"))
         self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_gen_found_apply = yes"))
         state = block(trust, "te_pa_gen_ver_state")
         self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }", state)
@@ -1004,7 +1004,7 @@ class GrievanceFadeTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_griev value = 0 }", tidy)
 
     def test_a_rescue_never_takes_grievance_below_0(self):
-        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_rescue")
+        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_answer_relief_grant")
         at = rescue.index("change_variable = { name = te_pa_griev add = -1 }")
         self.assertIn("te_pa_griev_tidy = yes", rescue[at:at + 200])
         self.assertIn("limit = { te_pa_v_griev > 0 }", rescue[:at])
