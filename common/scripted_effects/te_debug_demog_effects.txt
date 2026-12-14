@@ -848,10 +848,16 @@ te_debug_demog_cause_deaths_selfcheck = {
 #      one whose births made up a quarter of the rise at most, and a runaway of births still trips. The signs after
 #      it still read the state
 #   4  life expectancy under te_demog_k_rate_guard_e0, 5 (sane states: 26 or more)
-#   5  the deaths term at its floor (te_dg_rate_clamp_d 1: the census asked for fewer deaths than none), except in a
-#      census where net migration is three quarters or more of a rise in people (#1500): there the year's births and
-#      deaths were counted against a base the arrivals have swamped, so the rates read near 0 and floor the term for
-#      that year. The three trips seen read 0.97 to 1.02 (Amhara 2018, a merge, 1,051,054 of 1,032,549; Sachsen 1859,
+#   5  the window this census measured ran with the deaths term at its floor (te_dg_ed_clamp_d 1: the census asked
+#      for fewer deaths than the floor allows) and its deaths came to under 5 per 1,000: the engine killed almost
+#      nobody there. The floor alone is no sign (#1500, 2026-12-13). It binds where mild hunger's line alone kills more
+#      than the model's rate, or a state line takes the read past -1, and a floored state dies at the model's rate or
+#      above it, never below. West Indies (D71) floored in 1959 with 19.99 deaths per 1,000, no migration and sane
+#      rates, and four more states of that game's 1961 save had the term at -0.95 or below. Since the guards (#1476),
+#      Sindh's road to the floor, a model death rate below 0, hands the state to the engine's rates (guard 3, why 8),
+#      so what is left for 5 is a floor at which the engine kills nobody. Also skipped in a census where net migration
+#      is three quarters or more of a rise in people: there the year's births and deaths were counted against a base
+#      the arrivals have swamped, so the rates read near 0 for that year. The three trips seen read 0.97 to 1.02 (Amhara 2018, a merge, 1,051,054 of 1,032,549; Sachsen 1859,
 #      a merge, 2,453,762 of 2,464,737; Nauru 1907, no province change, 17,437 of 17,910). A runaway's own rise is
 #      births and too few deaths, so it is skipped only where arrivals are three times its natural increase, and the
 #      skip spends nothing: the next census reads the state afresh
@@ -958,7 +964,11 @@ te_debug_demog_runaway_selfcheck = {
 			else_if = {
 				limit = {
 					NOT = { has_variable = te_dg_rate_guard }
-					var:te_dg_rate_clamp_d = 1
+					# the window measured ran at the floor, and almost nobody died in it (#1500: the floor alone is
+					# no sign)
+					has_variable = te_dg_ed_clamp_d
+					var:te_dg_ed_clamp_d = 1
+					var:te_dg_cdr < 5
 					# not a census whose rise is mostly arrivals (#1500)
 					NOT = {
 						AND = {
@@ -1005,7 +1015,7 @@ te_debug_demog_runaway_selfcheck = {
 			set_variable = { name = te_dg_chk_runaway value = local_var:te_dg_rw_why }
 			# the census year beside the code: debug.log rolls over in minutes in a long run, a save keeps both
 			set_variable = { name = te_dg_chk_runaway_year value = var:te_dg_year }
-			debug_log = "TE_SELF_CHECK BROKEN demog_runaway why=[THIS.Var('te_dg_chk_runaway').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] year=[THIS.Var('te_dg_year').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] prev=[THIS.Var('te_dg_walk_pop_prev').GetValue|0] provinces=[THIS.Var('te_dg_provinces').GetValue|0] e0=[THIS.Var('te_dg_e0').GetValue|2] cbr=[THIS.Var('te_dg_cbr').GetValue|2] cdr=[THIS.Var('te_dg_cdr').GetValue|2] mig=[THIS.Var('te_dg_net_migration').GetValue|0] mb=[THIS.Var('te_dg_mb').GetValue|3] md=[THIS.Var('te_dg_md').GetValue|3] tb_b=[THIS.Var('te_dg_tb_b').GetValue|3] tb_d=[THIS.Var('te_dg_tb_d').GetValue|3] os_b=[THIS.Var('te_dg_os_b').GetValue|3] os_d=[THIS.Var('te_dg_os_d').GetValue|3] q_b=[THIS.Var('te_dg_q_b').GetValue|3] q_d=[THIS.Var('te_dg_q_d').GetValue|3] floor_d=[THIS.Var('te_dg_rate_clamp_d').GetValue|0] crowd=[THIS.Var('te_dg_in_crowd').GetValue|3] m_inf=[THIS.Var('te_dg_m_inf').GetValue|3] (why: 1 the people's sum wrapped, 2 over 500 million, 3 tenfold in a year with no province change, under three quarters migration, 4 life expectancy under 5, 5 the deaths term at its floor, in a census whose rise is under three quarters migration, 6 crowding over 5, 7 the births term at its ceiling of 10; docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN demog_runaway why=[THIS.Var('te_dg_chk_runaway').GetValue|0] state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] year=[THIS.Var('te_dg_year').GetValue|0] people=[THIS.Var('te_dg_walk_pop').GetValue|0] prev=[THIS.Var('te_dg_walk_pop_prev').GetValue|0] provinces=[THIS.Var('te_dg_provinces').GetValue|0] e0=[THIS.Var('te_dg_e0').GetValue|2] cbr=[THIS.Var('te_dg_cbr').GetValue|2] cdr=[THIS.Var('te_dg_cdr').GetValue|2] mig=[THIS.Var('te_dg_net_migration').GetValue|0] mb=[THIS.Var('te_dg_mb').GetValue|3] md=[THIS.Var('te_dg_md').GetValue|3] tb_b=[THIS.Var('te_dg_tb_b').GetValue|3] tb_d=[THIS.Var('te_dg_tb_d').GetValue|3] os_b=[THIS.Var('te_dg_os_b').GetValue|3] os_d=[THIS.Var('te_dg_os_d').GetValue|3] q_b=[THIS.Var('te_dg_q_b').GetValue|3] q_d=[THIS.Var('te_dg_q_d').GetValue|3] floor_d=[THIS.Var('te_dg_rate_clamp_d').GetValue|0] crowd=[THIS.Var('te_dg_in_crowd').GetValue|3] m_inf=[THIS.Var('te_dg_m_inf').GetValue|3] (why: 1 the people's sum wrapped, 2 over 500 million, 3 tenfold in a year with no province change, under three quarters migration, 4 life expectancy under 5, 5 the window measured ran with the deaths term at its floor and killed under 5 per 1,000, in a census whose rise is under three quarters migration, 6 crowding over 5, 7 the births term at its ceiling of 10; docs/testing/demographics-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 			debug_log_scopes = yes
 		}
 	}

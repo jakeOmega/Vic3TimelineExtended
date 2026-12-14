@@ -133,7 +133,7 @@ class TestTripwire(unittest.TestCase):
         self.assert_trips({**mindanao, "te_dg_e0": 4.9}, 4)
 
     def test_each_sign_on_its_own(self):
-        for change, why in (({"te_dg_e0": 4.9}, 4), ({"te_dg_rate_clamp_d": 1.0}, 5),
+        for change, why in (({"te_dg_e0": 4.9}, 4), ({"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 4.9}, 5),
                             ({"te_dg_in_crowd": 5.1}, 6), ({"te_dg_mb": 10.5}, 7)):
             with self.subTest(change=change):
                 self.assert_trips({**SANE, **change}, why)
@@ -141,13 +141,13 @@ class TestTripwire(unittest.TestCase):
     def test_sign_5_skips_a_census_whose_rise_is_mostly_migration(self):
         """#1500: the deaths term floors for one census where arrivals swamp the base the year's deaths were counted
         against. The three trips the observer games logged, at their figures: each rise is 97-102% migration."""
-        floored = {**SANE, "te_dg_rate_clamp_d": 1.0}
+        floored = {**SANE, "te_dg_rate_clamp_d": 1.0, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 2.0}
         amhara = {**floored, "te_dg_walk_pop": 1_155_272.0, "te_dg_walk_pop_prev": 122_723.0,
-                  "te_dg_net_migration": 1_051_054.0, "te_dg_provinces": 19.0}
+                  "te_dg_net_migration": 1_051_054.0, "te_dg_provinces": 19.0, "te_dg_cdr": 2.54}
         sachsen = {**floored, "te_dg_walk_pop": 2_552_270.0, "te_dg_walk_pop_prev": 87_533.0,
-                   "te_dg_net_migration": 2_453_762.0, "te_dg_provinces": 10.0}
+                   "te_dg_net_migration": 2_453_762.0, "te_dg_provinces": 10.0, "te_dg_cdr": 1.06}
         nauru = {**floored, "te_dg_walk_pop": 17_911.0, "te_dg_walk_pop_prev": 1.0, "te_dg_net_migration": 17_437.0,
-                 "te_dg_provinces": 1.0}
+                 "te_dg_provinces": 1.0, "te_dg_cdr": 0.0}
         # Amhara and Sachsen were merges (sign 3 stands aside); Nauru kept its one province but grew from one person
         for state, prov_step in ((amhara, 1.0), (sachsen, 5.0), (nauru, 0.0)):
             with self.subTest(people=state["te_dg_walk_pop"]):
@@ -169,8 +169,33 @@ class TestTripwire(unittest.TestCase):
         eng.call(CHECK)
         self.assertEqual(eng.vars.get("te_dg_chk_runaway"), 5)
 
+    def test_sign_5_needs_a_floored_window_in_which_almost_nobody_died(self):
+        """#1500, reopened 2026-12-13: the floor alone is no sign. It binds where mild hunger's line alone kills more
+        than the model's rate, and a floored state dies at the model's rate or above. The owner's game logged West
+        Indies (D71) in 1959 with no migration and sane rates, at its line's figures."""
+        west_indies = {**SANE, "te_dg_walk_pop": 581_929.0, "te_dg_walk_pop_prev": 581_004.0, "te_dg_year": 1959.0,
+                       "te_dg_provinces": 3.0, "te_dg_e0": 51.87, "te_dg_cbr": 24.37, "te_dg_cdr": 19.99,
+                       "te_dg_net_migration": 0.0, "te_dg_mb": -0.093, "te_dg_md": -1.011, "te_dg_tb_b": 0.535,
+                       "te_dg_tb_d": 0.225, "te_dg_os_b": -0.063, "te_dg_os_d": 0.011, "te_dg_q_b": 0.0,
+                       "te_dg_q_d": 0.0, "te_dg_rate_clamp_d": 1.0, "te_dg_in_crowd": 0.212, "te_dg_m_inf": 0.436}
+        # floored now, and whether or not the window it measured was: it died at 20 per 1,000
+        self.assert_quiet(west_indies)
+        self.assert_quiet({**west_indies, "te_dg_ed_clamp_d": 0.0})
+        self.assert_quiet({**west_indies, "te_dg_ed_clamp_d": 1.0})
+        # the same state had the floored window killed almost nobody
+        self.assert_trips({**west_indies, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 4.9}, 5)
+        # 5 per 1,000 is the bound
+        self.assert_quiet({**west_indies, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 5.0})
+        # a low death rate in a window that ran off the floor is a young state, not a runaway
+        self.assert_quiet({**west_indies, "te_dg_ed_clamp_d": 0.0, "te_dg_cdr": 1.5})
+        # nor does it read a window with no record of the floor (the first step after a seed)
+        self.assert_quiet({**west_indies, "te_dg_cdr": 1.5})
+        # the floor needn't hold now: a window that ran on it and killed almost nobody is the sign
+        self.assert_trips({**west_indies, "te_dg_rate_clamp_d": 0.0, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}, 5)
+
     def test_the_rates_of_a_tiny_state_say_nothing(self):
-        for change in ({"te_dg_e0": 0.5}, {"te_dg_rate_clamp_d": 1.0}, {"te_dg_in_crowd": 9.0}, {"te_dg_mb": 20.0}):
+        for change in ({"te_dg_e0": 0.5}, {"te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 1.0}, {"te_dg_in_crowd": 9.0},
+                       {"te_dg_mb": 20.0}):
             with self.subTest(change=change):
                 self.assert_quiet({**SANE, "te_dg_walk_pop": 9_000.0, "te_dg_walk_pop_prev": 9_100.0, **change})
 
