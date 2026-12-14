@@ -69,7 +69,7 @@ DEV_ONLY_FILES = {"te_debug_tax_l_english.yml"}
 COUNTRY_FORMS = {"german": ("NOM", "GEN", "DAT", "AKK", "VON", "IN", "NACH")}
 
 # The translation-memory field holding each language's text.
-TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru"}
+TM_FIELDS = {"german": "de", "spanish": "es", "russian": "ru", "simp_chinese": "zh"}
 
 
 def country_forms(language: str) -> tuple[str, ...]:
@@ -370,6 +370,12 @@ def markup_profile(value: str) -> dict[str, Counter]:
     }
 
 
+# The range of translated/English length (in characters) that passes without a
+# warning. Chinese writes a word in one or two characters, so its text runs
+# about a third the length of the English.
+LENGTH_RATIO = {"simp_chinese": (0.12, 1.0)}
+
+
 def check_translation(en: str, translated: str, language: str = "german") -> tuple[list[str], list[str]]:
     """(errors, warnings) for one translated value against its English."""
     errors, warnings = [], []
@@ -398,9 +404,10 @@ def check_translation(en: str, translated: str, language: str = "german") -> tup
     # Characters, not words: German fuses compounds ("Ministry of Health" is
     # three words, "Gesundheitsministerium" one).
     en_plain, tr_plain = plain_text(en).strip(), plain_text(translated).strip()
+    low, high = LENGTH_RATIO.get(language, (0.6, 2.2))
     if word_count(en) >= 4 and en_plain == tr_plain:
         warnings.append("identical to English")
-    elif len(en_plain) >= 20 and tr_plain and not 0.6 <= len(tr_plain) / len(en_plain) <= 2.2:
+    elif len(en_plain) >= 20 and tr_plain and not low <= len(tr_plain) / len(en_plain) <= high:
         warnings.append(f"length ratio {len(tr_plain) / len(en_plain):.2f}")
     return errors, warnings
 
@@ -415,7 +422,7 @@ THOUSANDS_SEPARATOR = {
     "french": " ", "spanish": " ", "polish": " ", "russian": " ",
 }
 # Languages whose official loc mostly writes 10%, not 10 %.
-CLOSED_PERCENT = {"german", "spanish", "russian"}
+CLOSED_PERCENT = {"german", "spanish", "russian", "simp_chinese"}
 _MARKUP = re.compile(r"\[[^\[\]]*\]|\$[^$]*\$|#[a-zA-Z_]+(?::\S*)?|@\w+!")
 _EN_DECIMAL = re.compile(r"(?<![\w.,])\d+\.\d+(?![.,]?\d)")
 _EN_THOUSANDS = re.compile(r"(?<![\w.,])\d{1,3}(?:,\d{3})+(?![.,]?\d)")
@@ -466,11 +473,14 @@ def localize_numbers(en: str, translated: str, language: str) -> str:
 
 # (outer open, outer close, inner open, inner close) as the official
 # translation writes them.
-QUOTES = {"german": ("„", "“", "‚", "‘"), "spanish": ("«", "»", "“", "”"), "russian": ("«", "»", "„", "“")}
+QUOTES = {"german": ("„", "“", "‚", "‘"), "spanish": ("«", "»", "“", "”"), "russian": ("«", "»", "„", "“"),
+          "simp_chinese": ("“", "”", "‘", "’")}
 # The marks a translator may type to open and to close a quotation. German's
 # “ closes („…“) where Spanish's opens (“…”); Spanish leaves out ‘’, since
 # its ’ is an apostrophe. Russian nests „…“ inside «…», so its “ closes too.
-QUOTE_MARKS = {"german": ("„‚", "“”‘"), "spanish": ("«“", "»”"), "russian": ("«„", "»“”")}
+# Chinese writes “…” with ‘…’ inside, as the base game does.
+QUOTE_MARKS = {"german": ("„‚", "“”‘"), "spanish": ("«“", "»”"), "russian": ("«„", "»“”"),
+               "simp_chinese": ("“‘", "”’")}
 
 
 def localize_quotes(value: str, language: str) -> str:
@@ -1173,20 +1183,27 @@ def cmd_prompt(args) -> int:
 # Russian inflects a short noun in its last letter (силы, сил; игра, игру), so
 # a four-letter stem would miss the other cases.
 MIN_STEM = {"ru": 3}
+# Chinese doesn't inflect, and \w+ reads a whole Chinese clause as one word:
+# its renderings must appear as written.
+UNINFLECTED = {"zh"}
 
 
 def term_mismatches(tm: dict[str, dict], terms: dict[str, str], field: str) -> list[tuple[str, str, str]]:
     """(key, English term, expected rendering) for each translated line whose
     English uses a listed term but whose translation lacks that rendering.
     Inflection is allowed: each word of the rendering need only appear by its
-    stem (all but its last three letters, at least four; three in Russian)."""
+    stem (all but its last three letters, at least four; three in Russian).
+    Chinese renderings must appear whole."""
     def fold(text: str) -> str:
         return text.casefold().replace("ё", "е")  # Russian writes е for ё at will
 
     shortest = MIN_STEM.get(field, 4)
     out = []
     for en_term, rendering in terms.items():
-        stems = [fold(w[: max(shortest, len(w) - 3)]) for w in re.findall(r"\w+", rendering) if len(w) >= 4]
+        if field in UNINFLECTED:
+            stems = [fold(w) for w in rendering.split()]
+        else:
+            stems = [fold(w[: max(shortest, len(w) - 3)]) for w in re.findall(r"\w+", rendering) if len(w) >= 4]
         for key, record in tm.items():
             if "base" in record or not _mentions(en_term, record["en"]):
                 continue

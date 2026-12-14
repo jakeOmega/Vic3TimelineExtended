@@ -1,0 +1,626 @@
+{
+ "country_te_budget_expense_banking_add": {
+  "en": "Breakdown: Banking",
+  "zh": "明细：银行业"
+ },
+ "country_te_budget_expense_banking_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Banking.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入银行业。"
+ },
+ "country_te_budget_expense_climate_add": {
+  "en": "Breakdown: Climate Policy",
+  "zh": "明细：气候政策"
+ },
+ "country_te_budget_expense_climate_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Climate Policy.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入气候政策。"
+ },
+ "country_te_budget_expense_colonial_add": {
+  "en": "Breakdown: Colonial Development",
+  "zh": "明细：殖民地开发"
+ },
+ "country_te_budget_expense_colonial_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Colonial Development.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入殖民地开发。"
+ },
+ "country_te_budget_expense_covert_add": {
+  "en": "Breakdown: Covert Actions",
+  "zh": "明细：秘密行动"
+ },
+ "country_te_budget_expense_covert_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Covert Actions.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入秘密行动。"
+ },
+ "country_te_budget_expense_culture_add": {
+  "en": "Breakdown: Cultural Hegemony",
+  "zh": "明细：文化霸权"
+ },
+ "country_te_budget_expense_culture_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Cultural Hegemony.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入文化霸权。"
+ },
+ "country_te_budget_expense_drugs_add": {
+  "en": "Breakdown: Drug Shortage Response",
+  "zh": "明细：药物短缺应对"
+ },
+ "country_te_budget_expense_drugs_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Drug Shortage Response.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入药物短缺应对。"
+ },
+ "country_te_budget_expense_energy_industry_add": {
+  "en": "Breakdown: Energy and Industry Programs",
+  "zh": "明细：能源与工业计划"
+ },
+ "country_te_budget_expense_energy_industry_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Energy and Industry Programs.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入能源与工业计划。"
+ },
+ "country_te_budget_expense_family_add": {
+  "en": "Breakdown: Family Policy",
+  "zh": "明细：家庭政策"
+ },
+ "country_te_budget_expense_family_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Family Policy.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入家庭政策。"
+ },
+ "country_te_budget_expense_nuclear_add": {
+  "en": "Breakdown: Nuclear Program",
+  "zh": "明细：核计划"
+ },
+ "country_te_budget_expense_nuclear_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Nuclear Program.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入核计划。"
+ },
+ "country_te_budget_expense_nuclear_taboo_add": {
+  "en": "Breakdown: Nuclear Civil Defense",
+  "zh": "明细：核民防"
+ },
+ "country_te_budget_expense_nuclear_taboo_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Nuclear Civil Defense.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入核民防。"
+ },
+ "country_te_budget_expense_pensions_add": {
+  "en": "Breakdown: Old-Age Pensions",
+  "zh": "明细：养老金"
+ },
+ "country_te_budget_expense_pensions_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Old-Age Pensions.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入养老金。"
+ },
+ "country_te_budget_expense_privileges_add": {
+  "en": "Breakdown: Privileges",
+  "zh": "明细：特权"
+ },
+ "country_te_budget_expense_privileges_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Privileges.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入特权。"
+ },
+ "country_te_budget_expense_space_add": {
+  "en": "Breakdown: Space Race",
+  "zh": "明细：太空竞赛"
+ },
+ "country_te_budget_expense_space_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Space Race.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入太空竞赛。"
+ },
+ "country_te_budget_expense_un_add": {
+  "en": "Breakdown: United Nations",
+  "zh": "明细：联合国"
+ },
+ "country_te_budget_expense_un_add_desc": {
+  "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
+  "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入联合国。"
+ },
+ "country_te_budget_income_pension_reform_add": {
+  "en": "Breakdown: Pension Reform",
+  "zh": "明细：养老金改革"
+ },
+ "country_te_budget_income_pension_reform_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Pension Reform.",
+  "zh": "并非重复收入：$country_tax_income_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入养老金改革。"
+ },
+ "country_te_budget_income_reserve_add": {
+  "en": "Breakdown: Strategic Reserve Sales",
+  "zh": "明细：战略储备出售"
+ },
+ "country_te_budget_income_reserve_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Strategic Reserve Sales.",
+  "zh": "并非重复收入：$country_tax_income_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入战略储备出售。"
+ },
+ "country_te_budget_income_tax_code_add": {
+  "en": "Breakdown: Spectrum Auctions",
+  "zh": "明细：频谱拍卖"
+ },
+ "country_te_budget_income_tax_code_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Spectrum Auctions.",
+  "zh": "并非重复收入：$country_tax_income_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入频谱拍卖。"
+ },
+ "country_te_budget_income_un_add": {
+  "en": "Breakdown: United Nations",
+  "zh": "明细：联合国"
+ },
+ "country_te_budget_income_un_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
+  "zh": "并非重复收入：$country_tax_income_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入联合国。"
+ },
+ "country_te_budget_income_war_tax_add": {
+  "en": "Breakdown: War Profit Tax",
+  "zh": "明细：战争利润税"
+ },
+ "country_te_budget_income_war_tax_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under War Profit Tax.",
+  "zh": "并非重复收入：$country_tax_income_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入战争利润税。"
+ },
+ "te_budget_chart_additional_expense": {
+  "en": "Other Additional Expenses",
+  "zh": "其他额外支出"
+ },
+ "te_budget_chart_additional_expense_tt": {
+  "en": "Additional expenses no row above claims.",
+  "zh": "上述各行均未涵盖的额外支出。"
+ },
+ "te_budget_chart_additional_income": {
+  "en": "Other Additional Income",
+  "zh": "其他额外收入"
+ },
+ "te_budget_chart_additional_income_tt": {
+  "en": "Additional income no row above claims.",
+  "zh": "上述各行均未涵盖的额外收入。"
+ },
+ "te_budget_chart_administration": {
+  "en": "General Administration",
+  "zh": "一般行政"
+ },
+ "te_budget_chart_administration_group": {
+  "en": "Administration",
+  "zh": "行政"
+ },
+ "te_budget_chart_administration_group_tt": {
+  "en": "#b $te_budget_chart_administration_group$#!\\nGovernment Administration's weekly cost, split between your institutions and General Administration.\\n$TOOLTIP_DELIMITER$\\nAdministration cost: @money![TopScope.ScriptValue('te_budget_administration_cost')|D]\\nBureaucracy produced: @bur![TopScope.ScriptValue('te_budget_produced_bureaucracy')|D]\\nInstitution bureaucracy use: @bur![GetPlayer.GetInstitutionInvestmentBureaucracyCost|D]\\nInstitution pool: @money![TopScope.ScriptValue('te_budget_institution_pool')|D]",
+  "zh": "#b $te_budget_chart_administration_group$#!\\n政府行政机构的每周成本，在你的各机构与一般行政之间分摊。\\n$TOOLTIP_DELIMITER$\\n行政成本：@money![TopScope.ScriptValue('te_budget_administration_cost')|D]\\n产生的行政力：@bur![TopScope.ScriptValue('te_budget_produced_bureaucracy')|D]\\n机构行政力使用量：@bur![GetPlayer.GetInstitutionInvestmentBureaucracyCost|D]\\n机构分摊池：@money![TopScope.ScriptValue('te_budget_institution_pool')|D]"
+ },
+ "te_budget_chart_administration_tt": {
+  "en": "Government Administration's cost that no institution takes: unused capacity and bureaucracy used outside institutions.",
+  "zh": "政府行政机构的成本中没有被任何机构分走的部分：闲置产能，以及机构之外使用的行政力。"
+ },
+ "te_budget_chart_army": {
+  "en": "Army",
+  "zh": "陆军"
+ },
+ "te_budget_chart_civil": {
+  "en": "Other Civil Buildings",
+  "zh": "其他民用建筑"
+ },
+ "te_budget_chart_civil_tt": {
+  "en": "Wages and goods of universities, ports and other civil buildings. Government Administration is split among your institutions under Administration, and the Space Program is under Program Costs.",
+  "zh": "大学、港口和其他民用建筑的工资与商品。政府行政机构的成本在行政项下分摊给你的各机构，太空计划则归入计划成本。"
+ },
+ "te_budget_chart_construction_tt": {
+  "en": "Goods for the government's construction. The Investment Pool Transfer, which funds private construction, is left out.",
+  "zh": "政府建设所用的商品。为私人建设提供资金的投资池划转不计入。"
+ },
+ "te_budget_chart_diplomacy_expense": {
+  "en": "Diplomatic Payments",
+  "zh": "外交支付"
+ },
+ "te_budget_chart_diplomacy_income": {
+  "en": "Diplomatic Income",
+  "zh": "外交收入"
+ },
+ "te_budget_chart_expand_tt": {
+  "en": "Show or hide the rows inside.",
+  "zh": "显示或隐藏其中的各行。"
+ },
+ "te_budget_chart_expense": {
+  "en": "Weekly Expenses",
+  "zh": "每周支出"
+ },
+ "te_budget_chart_group_tt": {
+  "en": "Includes the indented rows below it.",
+  "zh": "包含其下方缩进的各行。"
+ },
+ "te_budget_chart_how": {
+  "en": "How the Breakdown Works",
+  "zh": "明细的计算方式"
+ },
+ "te_budget_chart_how_admin": {
+  "en": "Government Administration produces bureaucracy and tax capacity rather than goods for sale. Its weekly operating deficit is the cost of its wages and input goods, including any slave upkeep.\\n\\nThe share allocated to institutions is their current bureaucracy use divided by all bureaucracy produced, capped at 100%. Each institution receives that pool in proportion to its current level, including institutions with reduced bureaucracy costs; targets still being implemented do not count. General Administration receives the remainder, including unused capacity and bureaucracy used outside institutions. With no production or no institution levels, all administration costs stay there.\\n\\nThe budget predicts wages while administration buildings report their latest weekly balance, so the allocation is capped at the government's civil wage, goods and slave-upkeep total.",
+  "zh": "政府行政机构产生的是行政力和税收容量，而不是用于出售的商品。它每周的运营赤字就是其工资与投入品的成本，包括奴隶维护费。\\n\\n分配给各机构的份额，等于它们当前的行政力使用量除以所产生的全部行政力，上限为100%。每个机构按其当前等级所占比例获得这笔分摊额，包括行政力成本已降低的机构；仍在实施中的目标不计入。其余部分归一般行政，包括闲置产能和机构之外使用的行政力。若没有产出或没有机构等级，所有行政成本都留在一般行政项下。\\n\\n预算预测的是工资，而行政建筑报告的是其最近一周的收支，因此分摊额以政府的民用工资、商品和奴隶维护费总额为上限。"
+ },
+ "te_budget_chart_how_charts": {
+  "en": "Income and expense totals leave out the Investment Pool Transfer. A share counts positive amounts only: a refund stays in the list with its sign and a zero share, so expanding a group never changes the whole, and a group whose costs and refunds cancel can still be expanded. Other Income and Other Expenses reconcile the listed rows to the budget's totals, including temporary flows and uncategorized items.",
+  "zh": "收入和支出总额不含投资池划转。占比只计正数金额：退款会带着符号和零占比留在列表中，因此展开某一组不会改变总数，成本与退款相互抵消的组也仍可展开。其他收入和其他支出把所列各行与预算总额对齐，包括临时流量和未分类项目。"
+ },
+ "te_budget_chart_how_civil": {
+  "en": "Universities, ports and other civil buildings stay under Other Civil Buildings, except the Space Program: its weekly operating deficit, its wages and Launch Capacity, appears under Program Costs as part of Space Race, capped at what the civil total holds after administration. Construction Goods leaves out the Investment Pool Transfer, which funds private construction.",
+  "zh": "大学、港口和其他民用建筑归入其他民用建筑，太空计划除外：其每周运营赤字、工资和发射能力，作为太空竞赛的一部分列入计划成本，上限为扣除行政后民用总额所余的数额。建造商品不含为私人建设提供资金的投资池划转。"
+ },
+ "te_budget_chart_how_journal": {
+  "en": "Banking, Covert Actions, Cultural Hegemony, the United Nations and other systems have rows of their own, each listing the sources applied now, with their multipliers and any decay. Their amounts are taken out of Additional Expenses or Income once, and only the unattributed remainder stays there. One-time treasury payments and costs in other resources are outside the weekly budget.",
+  "zh": "银行业、秘密行动、文化霸权、联合国和其他系统各有自己的行，每行列出当前生效的来源及其乘数和衰减。它们的金额只从额外支出或收入中扣除一次，只有无法归属的余额留在原处。一次性国库支付和其他资源的成本不属于每周预算。"
+ },
+ "te_budget_chart_how_military": {
+  "en": "Military includes army and navy wages, goods, slave upkeep, warship construction and warship maintenance; Shipping covers supply ships and port connections. Each branch's wages are its forecast total less its goods. Materials and Support is its goods plus the whole operating deficit of logistics centers and naval fortifications, their wages, goods and slave upkeep together. Barracks, conscription and naval administration are already in the branch forecast and are not added again. Navy also includes warship construction and maintenance. Weekly operating balances can differ from wage forecasts, and Other Military Costs reconciles the difference.",
+  "zh": "军事包括陆军和海军的工资、商品、奴隶维护费、战舰建造和战舰维护；航运涵盖补给船和港口连接。各军种的工资等于其预测总额减去其商品。物资与支援等于其商品，加上后勤中心和海防要塞的全部运营赤字，即它们的工资、商品和奴隶维护费之和。兵营、征兵和海军部门已包含在军种预测中，不会重复计入。海军还包括战舰建造和维护。每周运营收支可能与工资预测不同，其他军事成本用来补上这一差额。"
+ },
+ "te_budget_chart_how_sub_admin": {
+  "en": "Administration",
+  "zh": "行政"
+ },
+ "te_budget_chart_how_sub_charts": {
+  "en": "Totals and Shares",
+  "zh": "总额与占比"
+ },
+ "te_budget_chart_how_sub_civil": {
+  "en": "Other Civil Buildings",
+  "zh": "其他民用建筑"
+ },
+ "te_budget_chart_how_sub_journal": {
+  "en": "Journal Systems",
+  "zh": "日志系统"
+ },
+ "te_budget_chart_how_sub_military": {
+  "en": "Military",
+  "zh": "军事"
+ },
+ "te_budget_chart_income": {
+  "en": "Weekly Income",
+  "zh": "每周收入"
+ },
+ "te_budget_chart_institution_colonial_affairs_tt": {
+  "en": "#b $institution_colonial_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_colonial_affairs$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_colonial_affairs')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_colonial_affairs')|D]。"
+ },
+ "te_budget_chart_institution_health_system_tt": {
+  "en": "#b $institution_health_system$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_health_system')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_health_system$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_health_system')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_health_system')|D]。"
+ },
+ "te_budget_chart_institution_home_affairs_tt": {
+  "en": "#b $institution_home_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_home_affairs$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_home_affairs')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_home_affairs')|D]。"
+ },
+ "te_budget_chart_institution_migration_controls_tt": {
+  "en": "#b $institution_migration_controls$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_migration_controls$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_migration_controls')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_migration_controls')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_commerce_tt": {
+  "en": "#b $institution_ministry_of_commerce$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_commerce$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_commerce')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_commerce')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_consumer_protection_tt": {
+  "en": "#b $institution_ministry_of_consumer_protection$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_consumer_protection$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_consumer_protection')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_consumer_protection')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_culture_tt": {
+  "en": "#b $institution_ministry_of_culture$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_culture$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_culture')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_culture')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_foreign_affairs_tt": {
+  "en": "#b $institution_ministry_of_foreign_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_foreign_affairs$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_foreign_affairs')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_foreign_affairs')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_intelligence_and_security_tt": {
+  "en": "#b $institution_ministry_of_intelligence_and_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_intelligence_and_security$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_intelligence_and_security')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_intelligence_and_security')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_international_aid_tt": {
+  "en": "#b $institution_ministry_of_international_aid$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_international_aid$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_international_aid')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_international_aid')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_labor_tt": {
+  "en": "#b $institution_ministry_of_labor$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_labor$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_labor')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_labor')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_propaganda_tt": {
+  "en": "#b $institution_ministry_of_propaganda$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_propaganda$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_propaganda')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_propaganda')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_refugee_affairs_tt": {
+  "en": "#b $institution_ministry_of_refugee_affairs$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_refugee_affairs$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_refugee_affairs')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_refugee_affairs')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_religion_tt": {
+  "en": "#b $institution_ministry_of_religion$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_religion$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_religion')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_science_tt": {
+  "en": "#b $institution_ministry_of_science$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_science$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_science')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_the_environment_tt": {
+  "en": "#b $institution_ministry_of_the_environment$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_the_environment$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_the_environment')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_thought_control_tt": {
+  "en": "#b $institution_ministry_of_thought_control$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_thought_control$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_thought_control')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_urban_planning_tt": {
+  "en": "#b $institution_ministry_of_urban_planning$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_urban_planning$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_urban_planning')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning')|D]。"
+ },
+ "te_budget_chart_institution_ministry_of_war_tt": {
+  "en": "#b $institution_ministry_of_war$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_ministry_of_war$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_ministry_of_war')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war')|D]。"
+ },
+ "te_budget_chart_institution_national_bank_tt": {
+  "en": "#b $institution_national_bank$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_national_bank')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_national_bank$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_national_bank')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_national_bank')|D]。"
+ },
+ "te_budget_chart_institution_police_tt": {
+  "en": "#b $institution_police$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_police')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_police')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_police$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_police')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_police')|D]。"
+ },
+ "te_budget_chart_institution_schools_tt": {
+  "en": "#b $institution_schools$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_schools')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_schools$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_schools')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_schools')|D]。"
+ },
+ "te_budget_chart_institution_social_security_tt": {
+  "en": "#b $institution_social_security$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_social_security')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_social_security$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_social_security')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_social_security')|D]。"
+ },
+ "te_budget_chart_institution_workplace_safety_tt": {
+  "en": "#b $institution_workplace_safety$#!\\nLevel [TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0] of [TopScope.ScriptValue('te_budget_institution_levels')|0] institution levels: @money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D] of the @money![TopScope.ScriptValue('te_budget_institution_pool')|D] institution pool.",
+  "zh": "#b $institution_workplace_safety$#!\\n共[TopScope.ScriptValue('te_budget_institution_levels')|0]个机构等级，其中占第[TopScope.ScriptValue('te_budget_level_institution_workplace_safety')|0]级：占@money![TopScope.ScriptValue('te_budget_institution_pool')|D]机构分摊池中的@money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety')|D]。"
+ },
+ "te_budget_chart_materials": {
+  "en": "Materials and Support",
+  "zh": "物资与支援"
+ },
+ "te_budget_chart_materials_tt": {
+  "en": "Branch goods, plus the upkeep of logistics centers and naval fortifications. Navy also includes warship construction and maintenance.",
+  "zh": "各军种的商品，加上后勤中心和海防要塞的维护费。海军还包括战舰建造和维护。"
+ },
+ "te_budget_chart_military": {
+  "en": "Military",
+  "zh": "军事"
+ },
+ "te_budget_chart_military_adjustment": {
+  "en": "Other Military Costs",
+  "zh": "其他军事成本"
+ },
+ "te_budget_chart_military_adjustment_tt": {
+  "en": "The difference between the military total and its army and navy parts, from weekly balances that differ from wage forecasts.",
+  "zh": "军事总额与其陆军、海军部分之差，源自与工资预测不同的每周收支。"
+ },
+ "te_budget_chart_navy": {
+  "en": "Navy",
+  "zh": "海军"
+ },
+ "te_budget_chart_no_expense": {
+  "en": "No positive expenses this week.",
+  "zh": "本周没有正数支出。"
+ },
+ "te_budget_chart_no_income": {
+  "en": "No positive income this week.",
+  "zh": "本周没有正数收入。"
+ },
+ "te_budget_chart_other_expense": {
+  "en": "Other Expenses",
+  "zh": "其他支出"
+ },
+ "te_budget_chart_other_expense_tt": {
+  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
+  "zh": "上述各行未涵盖的预算每周支出：临时流量和未分类项目。"
+ },
+ "te_budget_chart_other_income": {
+  "en": "Other Income",
+  "zh": "其他收入"
+ },
+ "te_budget_chart_other_income_tt": {
+  "en": "What the rows above leave of the budget's weekly income: temporary flows and uncategorized items.",
+  "zh": "上述各行未涵盖的预算每周收入：临时流量和未分类项目。"
+ },
+ "te_budget_chart_pie_tt": {
+  "en": "Each color matches a row below. Expand a group to split its slice.",
+  "zh": "每种颜色对应下方的一行。展开某一组即可拆分其扇区。"
+ },
+ "te_budget_chart_port_connections": {
+  "en": "Port Connections",
+  "zh": "港口连接"
+ },
+ "te_budget_chart_port_connections_tt": {
+  "en": "The upkeep of port connections.",
+  "zh": "港口连接的维护费。"
+ },
+ "te_budget_chart_programmes": {
+  "en": "Program Costs",
+  "zh": "计划成本"
+ },
+ "te_budget_chart_shipping": {
+  "en": "Shipping and Connections",
+  "zh": "航运与连接"
+ },
+ "te_budget_chart_source_expense_banking": {
+  "en": "Banking",
+  "zh": "银行业"
+ },
+ "te_budget_chart_source_expense_banking_tt": {
+  "en": "#b Banking#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_banking')|D]\\nBought for the bank's gold reserve this month, outside the weekly budget: @money![GetPlayer.MakeScope.ScriptValue('banking_external_surrender_purchase_display')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_banking_add')]",
+  "zh": "#b 银行业#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_banking')|D]\\n本月为银行黄金储备购入、不计入每周预算的部分：@money![GetPlayer.MakeScope.ScriptValue('banking_external_surrender_purchase_display')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_banking_add')]"
+ },
+ "te_budget_chart_source_expense_climate": {
+  "en": "Climate Policy",
+  "zh": "气候政策"
+ },
+ "te_budget_chart_source_expense_climate_tt": {
+  "en": "#b Climate Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]",
+  "zh": "#b 气候政策#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_climate')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_climate_add')]"
+ },
+ "te_budget_chart_source_expense_colonial": {
+  "en": "Colonial Development",
+  "zh": "殖民地开发"
+ },
+ "te_budget_chart_source_expense_colonial_tt": {
+  "en": "#b Colonial Development#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_colonial')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_colonial_add')]",
+  "zh": "#b 殖民地开发#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_colonial')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_colonial_add')]"
+ },
+ "te_budget_chart_source_expense_covert": {
+  "en": "Covert Actions",
+  "zh": "秘密行动"
+ },
+ "te_budget_chart_source_expense_covert_tt": {
+  "en": "#b Covert Actions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_covert')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_covert_add')]",
+  "zh": "#b 秘密行动#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_covert')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_covert_add')]"
+ },
+ "te_budget_chart_source_expense_culture": {
+  "en": "Cultural Hegemony",
+  "zh": "文化霸权"
+ },
+ "te_budget_chart_source_expense_culture_tt": {
+  "en": "#b Cultural Hegemony#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]",
+  "zh": "#b 文化霸权#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_culture')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_culture_add')]"
+ },
+ "te_budget_chart_source_expense_drugs": {
+  "en": "Drug Shortage Response",
+  "zh": "药物短缺应对"
+ },
+ "te_budget_chart_source_expense_drugs_tt": {
+  "en": "#b Drug Shortage Response#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_drugs')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_drugs_add')]",
+  "zh": "#b 药物短缺应对#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_drugs')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_drugs_add')]"
+ },
+ "te_budget_chart_source_expense_energy_industry": {
+  "en": "Energy and Industry Programs",
+  "zh": "能源与工业计划"
+ },
+ "te_budget_chart_source_expense_energy_industry_tt": {
+  "en": "#b Energy and Industry Programs#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_energy_industry')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_energy_industry_add')]",
+  "zh": "#b 能源与工业计划#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_energy_industry')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_energy_industry_add')]"
+ },
+ "te_budget_chart_source_expense_family": {
+  "en": "Family Policy",
+  "zh": "家庭政策"
+ },
+ "te_budget_chart_source_expense_family_tt": {
+  "en": "#b Family Policy#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_family')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_family_add')]",
+  "zh": "#b 家庭政策#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_family')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_family_add')]"
+ },
+ "te_budget_chart_source_expense_nuclear": {
+  "en": "Nuclear Program",
+  "zh": "核计划"
+ },
+ "te_budget_chart_source_expense_nuclear_taboo": {
+  "en": "Nuclear Civil Defense",
+  "zh": "核民防"
+ },
+ "te_budget_chart_source_expense_nuclear_taboo_tt": {
+  "en": "#b Nuclear Civil Defense#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]",
+  "zh": "#b 核民防#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_taboo_add')]"
+ },
+ "te_budget_chart_source_expense_nuclear_tt": {
+  "en": "#b Nuclear Program#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]",
+  "zh": "#b 核计划#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_nuclear')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_nuclear_add')]"
+ },
+ "te_budget_chart_source_expense_pensions": {
+  "en": "Old-Age Pensions",
+  "zh": "养老金"
+ },
+ "te_budget_chart_source_expense_pensions_tt": {
+  "en": "#b Old-Age Pensions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_pensions')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_pensions_add')]",
+  "zh": "#b 养老金#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_pensions')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_pensions_add')]"
+ },
+ "te_budget_chart_source_expense_privileges": {
+  "en": "Privileges",
+  "zh": "特权"
+ },
+ "te_budget_chart_source_expense_privileges_tt": {
+  "en": "#b Privileges#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]",
+  "zh": "#b 特权#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_privileges')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_privileges_add')]"
+ },
+ "te_budget_chart_source_expense_space": {
+  "en": "Space Race",
+  "zh": "太空竞赛"
+ },
+ "te_budget_chart_source_expense_space_tt": {
+  "en": "#b Space Race#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_space')|D]\\nSpace Program: @money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\nThe Space Program's wages and input goods, moved here from Other Civil Buildings.\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]",
+  "zh": "#b 太空竞赛#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_space')|D]\\n太空计划：@money![TopScope.ScriptValue('te_budget_space_program_cost')|D]\\n太空计划的工资和投入品，从其他民用建筑转入此处。\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_space_add')]"
+ },
+ "te_budget_chart_source_expense_un": {
+  "en": "United Nations",
+  "zh": "联合国"
+ },
+ "te_budget_chart_source_expense_un_tt": {
+  "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]",
+  "zh": "#b 联合国#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]"
+ },
+ "te_budget_chart_source_income_pension_reform": {
+  "en": "Pension Reform",
+  "zh": "养老金改革"
+ },
+ "te_budget_chart_source_income_pension_reform_tt": {
+  "en": "#b Pension Reform#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_pension_reform')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_pension_reform_add')]",
+  "zh": "#b 养老金改革#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_income_pension_reform')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_pension_reform_add')]"
+ },
+ "te_budget_chart_source_income_reserve": {
+  "en": "Strategic Reserve Sales",
+  "zh": "战略储备出售"
+ },
+ "te_budget_chart_source_income_reserve_tt": {
+  "en": "#b Strategic Reserve Sales#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]",
+  "zh": "#b 战略储备出售#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_income_reserve')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_reserve_add')]"
+ },
+ "te_budget_chart_source_income_tax_code": {
+  "en": "Spectrum Auctions",
+  "zh": "频谱拍卖"
+ },
+ "te_budget_chart_source_income_tax_code_tt": {
+  "en": "#b Spectrum Auctions#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_tax_code')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_tax_code_add')]",
+  "zh": "#b 频谱拍卖#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_income_tax_code')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_tax_code_add')]"
+ },
+ "te_budget_chart_source_income_un": {
+  "en": "United Nations",
+  "zh": "联合国"
+ },
+ "te_budget_chart_source_income_un_tt": {
+  "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_un_add')]",
+  "zh": "#b 联合国#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_income_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_un_add')]"
+ },
+ "te_budget_chart_source_income_war_tax": {
+  "en": "War Profit Tax",
+  "zh": "战争利润税"
+ },
+ "te_budget_chart_source_income_war_tax_tt": {
+  "en": "#b War Profit Tax#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_war_tax')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_war_tax_add')]",
+  "zh": "#b 战争利润税#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_income_war_tax')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_war_tax_add')]"
+ },
+ "te_budget_chart_supply_construction": {
+  "en": "Supply Ship Construction",
+  "zh": "补给船建造"
+ },
+ "te_budget_chart_supply_construction_tt": {
+  "en": "Building supply ships.",
+  "zh": "建造补给船。"
+ },
+ "te_budget_chart_supply_maintenance": {
+  "en": "Supply Ship Maintenance",
+  "zh": "补给船维护"
+ },
+ "te_budget_chart_supply_maintenance_tt": {
+  "en": "Keeping supply ships at sea.",
+  "zh": "让补给船保持在海上。"
+ },
+ "te_budget_chart_tab": {
+  "en": "Breakdown",
+  "zh": "明细"
+ },
+ "te_budget_chart_tab_tt": {
+  "en": "Weekly public income and expenses as pies and itemized amounts. Government Administration costs are allocated among your institutions.",
+  "zh": "以饼图和分项金额呈现每周的公共收入与支出。政府行政机构的成本在你的各机构之间分摊。"
+ },
+ "te_budget_chart_taxes": {
+  "en": "Taxes",
+  "zh": "赋税"
+ },
+ "te_budget_chart_wages": {
+  "en": "Wages",
+  "zh": "工资"
+ },
+ "te_budget_chart_wages_army_tt": {
+  "en": "The army's wages: its forecast total less its goods.",
+  "zh": "陆军的工资：其预测总额减去其商品。"
+ },
+ "te_budget_chart_wages_navy_tt": {
+  "en": "The navy's wages: its forecast total less its goods.",
+  "zh": "海军的工资：其预测总额减去其商品。"
+ }
+}

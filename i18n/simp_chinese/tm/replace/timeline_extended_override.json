@@ -1,0 +1,566 @@
+{
+ "ARTICLE_DRAFT_WAR_GOAL_SOURCE_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetTarget.GetAdjective] modifiers:#!",
+  "zh": "#title [WarGoal.GetTarget.GetAdjective]修正：#!"
+ },
+ "ARTICLE_DRAFT_WAR_GOAL_TARGET_MODIFIERS_TITLE": {
+  "en": "#title [WarGoal.GetHolder.GetAdjective] modifiers:#!",
+  "zh": "#title [WarGoal.GetHolder.GetAdjective]修正：#!"
+ },
+ "CAN_EXPAND_BUILDING_TOOLTIP": {
+  "en": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName] in [STATE.GetName]#! (Size: [BUILDING.GetExpansionLevelBreakdownDesc])\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#! Predicted [SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction] ($CONSTRUCTION_COST_CHANGE$)\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\nAvailable Labor: [State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$",
+  "zh": "#header $BUILD_OR_EXPAND$ [BUILDING_TYPE.GetName]（[STATE.GetName]）#!（规模：[BUILDING.GetExpansionLevelBreakdownDesc]）\\n[AddLocalizationIf( Not(STATE.GetOwner.IsLocalPlayer), 'CAN_EXPAND_BUILDING_TOOLTIP_FOREIGN' )]#tooltippable #tooltip:[GetRawTextTooltipTag('$PROFIT_IMPACT_DESC|q$')] #v @money!$PROFIT_IMPACT|K+=$#!#!#!预计每周[SelectLocalization(Or(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), BUILDING.GetBuildingType.IsMilitaryBuilding), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]\\n[ConcatIfNeitherEmpty('$PRODUCTIVITY|q$', '\\n')][ConcatIfNeitherEmpty('$QUALIFICATIONS|q$', '\\n')][SelectLocalization( LessThan_CFixedPoint(State.GetConstructionEfficiencyForBuildingType(BUILDING.GetBuildingType), '(CFixedPoint)0'), 'CONSTRUCTION_QUEUE_STATE_CONSTRUCTION_EFFICIENCY_WARNING', '')]$TOOLTIP_DELIMITER$\\n@construction! $REQUIRED_CONSTRUCTION|v0$ [concept_construction]（$CONSTRUCTION_COST_CHANGE$）\\n$EXPAND_BUILDING_TT_NATIONAL_MAINTENANCE$\\n\\n$PRODUCTION_BREAKDOWN$\\n\\n[STATE.GetMarketAccessStatus]\\n可用劳动力：[State.GetNumSubsistenceWorkingAdults|Dv] [GetPopType('peasants').GetName] [SelectLocalization( GreaterThan_int64(State.GetNumUnemployedWorkingAdults, '(int64)0'), 'AND_UNEMPLOYED', '' )][ConcatIfNeitherEmpty('$PORT_INFO|q$', '\\n')]$DATA_BUILDING_TYPE_DESCRIPTION_TOOLTIP_LORE_SECTION$\\n\\n$KEY_MODIFIER_INSTRUCTIONS$"
+ },
+ "CULTURAL_COMMUNITY_DECAYING_ACCEPTANCE_DELTA_DESC": {
+  "en": "$VALUE|0+=$ from Cultural Integration (will increase by [CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')] per year)",
+  "zh": "$VALUE|0+=$来自文化融合（每年将增加[CulturalCommunity.GetState.MakeScope.ScriptValue('total_state_yearly_cultural_acceptance_add')]）"
+ },
+ "EXPANSION_PROFIT_IMPACT": {
+  "en": "#header Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] of new level#!\\n#v @money!$VAL|K+=$#! Predicted [SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')] / week\\n(Excluding [Concept('concept_building_wage','$concept_building_wages|q$')])\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$",
+  "zh": "#header 新增等级的预计每周[SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]#!\\n#v @money!$VAL|K+=$#!预计每周[SelectLocalization(ObjectsEqual(BUILDING.GetBuildingType, GetBuildingType('building_government_administration').Self), 'BUILDING_UPKEEP_HEADER', 'BUILDING_EARNINGS_HEADER')]\\n（不含[Concept('concept_building_wage','$concept_building_wages|q$')]）\\n$TOOLTIP_DELIMITER$\\n$IMPACT_DETAILS$\\n\\n$BUILDING_PREDICTION_DISCLAIMER$"
+ },
+ "GOODS_PRICE_DESC_FIXED": {
+  "en": "[GOODS.GetName] has a fixed price of @money![GOODS.GetBasePrice|1v] that will never change.",
+  "zh": "[GOODS.GetName]的价格固定为@money![GOODS.GetBasePrice|1v]，永远不会改变。"
+ },
+ "POP_BROWSER": {
+  "en": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]National Info",
+  "zh": "[AddLocalizationIf(Not(Country.IsLocalPlayer), Concatenate(Country.GetAdjective, ' '))]国家信息"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_3_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 3#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "zh": "当你的[concept_power_bloc]拥有#v 3#!个[concept_power_bloc_principle]栏位时可用。初始为#v 2#!个；[concept_power_bloc_rank]达到#v ##5#!或更高且至少有#v 5#![Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')]时增加#v 1#!个，排名达到#v ##3#!或更高且至少有#v 10#!个时再增加#v 1#!个。[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_4_DURING_FORMATION": {
+  "en": "Available when your [concept_power_bloc] has #v 4#! [concept_power_bloc_principle] slots. It starts with #v 2#! and gains #v 1#! at [concept_power_bloc_rank] #v ##5#! or better with at least #v 5#! [Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')] and #v 1#! more at rank #v ##3#! or better with at least #v 10#!.[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "zh": "当你的[concept_power_bloc]拥有#v 4#!个[concept_power_bloc_principle]栏位时可用。初始为#v 2#!个；[concept_power_bloc_rank]达到#v ##5#!或更高且至少有#v 5#![Concept('concept_power_bloc_member', '$concept_power_bloc_members_short|q$')]时增加#v 1#!个，排名达到#v ##3#!或更高且至少有#v 10#!个时再增加#v 1#!个。[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "TOOLTIP_LOCKED_PRINCIPLE_SLOT_DURING_FORMATION": {
+  "en": "More [concept_power_bloc_principle] slots will become available as your [concept_power_bloc] achieves a higher [concept_power_bloc_rank] and acquires more [Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')].[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]",
+  "zh": "随着你的[concept_power_bloc]获得更高的[concept_power_bloc_rank]并获得更多[Concept('concept_power_bloc_member','$concept_power_bloc_members_short|q$')]，将解锁更多[concept_power_bloc_principle]栏位。[AddLocalizationIf( GreaterThan_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_pb_principle_slots_max'), '(CFixedPoint)4' ), 'te_pb_slot_techs_sentence' )]"
+ },
+ "academics_desc": {
+  "en": "Researchers, doctors, lawyers and other educated professionals, especially those studying and teaching in academic institutions. Politically, they are at the forefront of the Intelligentsia.",
+  "zh": "研究人员、医生、律师和其他受过教育的专业人士，尤其是在学术机构中求学和任教的人。在政治上，他们处于知识分子的前列。"
+ },
+ "building_art_academy": {
+  "en": "Creative Industry",
+  "zh": "创意产业"
+ },
+ "building_chemical_plant": {
+  "en": "Chemical Plants",
+  "zh": "化工厂"
+ },
+ "building_electrics_industry": {
+  "en": "Wired Telecommunications Industries",
+  "zh": "有线通信工业"
+ },
+ "building_synthetics_plant": {
+  "en": "Synthetic Dyes Industries",
+  "zh": "合成染料工业"
+ },
+ "coal": {
+  "en": "Energy and Carbon Minerals",
+  "zh": "能源与碳素矿物"
+ },
+ "company_basic_electrics": {
+  "en": "Telecommunications",
+  "zh": "电信"
+ },
+ "company_basic_electrics_dynamic_name_tag_plural": {
+  "en": "Telecommunications",
+  "zh": "电信"
+ },
+ "company_basic_electrics_dynamic_name_tag_singular": {
+  "en": "Telecommunication",
+  "zh": "电信"
+ },
+ "concept_harvest_condition": {
+  "en": "Local Condition",
+  "zh": "地方状况"
+ },
+ "concept_harvest_condition_desc": {
+  "en": "A $concept_harvest_condition$ is an occurrence that affects a [Concept('concept_country','$concept_country_possessive|q$')] local economy with a variable [Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')], duration, and range. It is generally a natural phenomenon and can have either #g positive#! or #r negative#! effects on the [Concept('concept_state','$concept_states|q$')] it affects. $concept_harvest_conditions$ will mostly affect the [concept_throughput] of agricultural [Concept('concept_building','$concept_buildings|q$')], but they can also have an effect on your [Concept('concept_pop','$concept_population|q$')] and $concept_states$ in other ways, such as reducing available [concept_infrastructure].\\n\\n$concept_harvest_conditions$ will often affect $concept_states$ surrounding their #b epicenter#!. In such cases, the [concept_harvest_condition_intensity] will generally decrease as the distance to the #b epicenter#! increases.\\n\\n#title Potential $concept_harvest_conditions$:#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!",
+  "zh": "$concept_harvest_condition$是影响[Concept('concept_country','$concept_country_possessive|q$')]地方经济的事件，其[Concept('concept_harvest_condition_intensity','$concept_harvest_condition_intensity_short|q$')]、持续时间和范围各不相同。它通常是自然现象，可能对所影响的[Concept('concept_state','$concept_states|q$')]产生#g 正面#!或#r 负面#!效果。$concept_harvest_conditions$主要影响农业[Concept('concept_building','$concept_buildings|q$')]的[concept_throughput]，但也会以其他方式影响你的[Concept('concept_pop','$concept_population|q$')]和$concept_states$，例如减少可用的[concept_infrastructure]。\\n\\n$concept_harvest_conditions$往往会影响其#b 震中#!周边的$concept_states$。这种情况下，[concept_harvest_condition_intensity]一般会随着与#b 震中#!距离的增加而减弱。\\n\\n#title 可能出现的$concept_harvest_conditions$：#!#indent_newline:3 \\n[GetHarvestConditionTypesList]#!"
+ },
+ "concept_harvest_condition_intensity": {
+  "en": "Intensity",
+  "zh": "强度"
+ },
+ "concept_harvest_conditions": {
+  "en": "Local Conditions",
+  "zh": "地方状况"
+ },
+ "concept_migration_target_desc": {
+  "en": "A [concept_state] selected as a suitable target for a [concept_mass_migration]. Surrounding $concept_states$ may also see some degree of $concept_immigration$ from a $concept_mass_migration$.\\n\\nTo be $concept_mass_migration_eligible$ for $concept_mass_migrations$ a state needs to be [Concept('concept_incorporated_state', '$concept_incorporated|q$')] and have at least #b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#! [concept_market_access]. Additionally, the $concept_state$ cannot already be the target of a different $concept_mass_migration$ and the $concept_country$'s [GetLawGroup('lawgroup_migration').GetName] and [GetLawGroup('lawgroup_citizenship').GetName] [Concept('concept_law', '$concept_laws|q$')] need to allow $concept_migration$ to happen. A harsh [concept_local_climate] makes a state a less likely target.",
+  "zh": "被选为[concept_mass_migration]合适目标的[concept_state]。周边的$concept_states$也可能因$concept_mass_migration$而出现一定程度的$concept_immigration$。\\n\\n要$concept_mass_migration_eligible$$concept_mass_migrations$，地区必须是[Concept('concept_incorporated_state', '$concept_incorporated|q$')]，且[concept_market_access]至少达到#b [GetDefine('NPops','MASS_MIGRATION_STATE_MIN_MARKET_ACCESS')|0%]#!。此外，该$concept_state$不能已经是另一次$concept_mass_migration$的目标，且该$concept_country$的[GetLawGroup('lawgroup_migration').GetName]和[GetLawGroup('lawgroup_citizenship').GetName][Concept('concept_law', '$concept_laws|q$')]必须允许$concept_migration$。恶劣的[concept_local_climate]会降低地区成为目标的可能性。"
+ },
+ "concept_power_bloc_principle_group_desc": {
+  "en": "Groups of five tiers of [Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')] that support the same theme.",
+  "zh": "围绕同一主题的、各有五个层级的[Concept('concept_power_bloc_principle','$concept_power_bloc_principles|q$')]组。"
+ },
+ "copper": {
+  "en": "Conductive Metals",
+  "zh": "导电金属"
+ },
+ "country_institution_cost_institution_home_affairs_mult": {
+  "en": "@bur![Nbsp][concept_bureaucracy] Cost of [GetInstitutionType('institution_home_affairs').GetName]",
+  "zh": "@bur![Nbsp][concept_bureaucracy][GetInstitutionType('institution_home_affairs').GetName]成本"
+ },
+ "country_institution_cost_institution_home_affairs_mult_desc": {
+  "en": "An increase or reduction to the @bur![Nbsp][concept_bureaucracy] cost of the [GetInstitutionType('institution_home_affairs').GetName] [concept_institution]",
+  "zh": "[GetInstitutionType('institution_home_affairs').GetName][concept_institution]的@bur![Nbsp][concept_bureaucracy]消耗的增加或减少"
+ },
+ "cultural_erasure": {
+  "en": "Latent Hostility",
+  "zh": "潜在敌意"
+ },
+ "fertilizer": {
+  "en": "Chemicals",
+  "zh": "化学品"
+ },
+ "fine_art": {
+  "en": "Art and Entertainment",
+  "zh": "艺术与娱乐"
+ },
+ "glass": {
+  "en": "Glass and Plastics",
+  "zh": "玻璃与塑料"
+ },
+ "goods_input_coal_add": {
+  "en": "@coal! $coal$ input",
+  "zh": "@coal! $coal$投入"
+ },
+ "goods_input_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ consumed by buildings",
+  "zh": "建筑所消耗的@coal! $coal$数量"
+ },
+ "goods_input_copper_add": {
+  "en": "@copper! $copper$ input",
+  "zh": "@copper! $copper$投入"
+ },
+ "goods_input_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ consumed by buildings",
+  "zh": "建筑所消耗的@copper! $copper$数量"
+ },
+ "goods_input_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Input",
+  "zh": "@fertilizer! $fertilizer$投入"
+ },
+ "goods_input_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ consumed by buildings",
+  "zh": "建筑所消耗的@fertilizer! $fertilizer$数量"
+ },
+ "goods_input_glass_add": {
+  "en": "@glass! $glass$ input",
+  "zh": "@glass! $glass$投入"
+ },
+ "goods_input_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ consumed by buildings",
+  "zh": "建筑所消耗的@glass! $glass$数量"
+ },
+ "goods_input_iron_add": {
+  "en": "@iron! $iron$ input",
+  "zh": "@iron! $iron$投入"
+ },
+ "goods_input_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ consumed by buildings",
+  "zh": "建筑所消耗的@iron! $iron$数量"
+ },
+ "goods_input_lead_add": {
+  "en": "@lead! $lead$ input",
+  "zh": "@lead! $lead$投入"
+ },
+ "goods_input_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ consumed by buildings",
+  "zh": "建筑所消耗的@lead! $lead$数量"
+ },
+ "goods_input_opium_add": {
+  "en": "@opium! $opium$ input",
+  "zh": "@opium! $opium$投入"
+ },
+ "goods_input_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ consumed by buildings",
+  "zh": "建筑所消耗的@opium! $opium$数量"
+ },
+ "goods_input_radios_add": {
+  "en": "@radios! $radios$ input",
+  "zh": "@radios! $radios$投入"
+ },
+ "goods_input_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ consumed by buildings",
+  "zh": "建筑所消耗的@radios! $radios$数量"
+ },
+ "goods_input_radios_mult": {
+  "en": "@radios![Nbsp]$radios$ input",
+  "zh": "@radios![Nbsp]$radios$投入"
+ },
+ "goods_input_radios_mult_desc": {
+  "en": "The amount of @radios![Nbsp]$radios$ consumed by buildings",
+  "zh": "建筑所消耗的@radios![Nbsp]$radios$数量"
+ },
+ "goods_input_sulfur_add": {
+  "en": "@sulfur! $sulfur$ input",
+  "zh": "@sulfur! $sulfur$投入"
+ },
+ "goods_input_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ consumed by buildings",
+  "zh": "建筑所消耗的@sulfur! $sulfur$数量"
+ },
+ "goods_input_telephones_add": {
+  "en": "@telephones! $telephones$ input",
+  "zh": "@telephones! $telephones$投入"
+ },
+ "goods_input_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ consumed by buildings",
+  "zh": "建筑所消耗的@telephones! $telephones$数量"
+ },
+ "goods_input_transportation_add": {
+  "en": "@transportation! $transportation$ input",
+  "zh": "@transportation! $transportation$投入"
+ },
+ "goods_input_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ consumed by buildings",
+  "zh": "建筑所消耗的@transportation! $transportation$数量"
+ },
+ "goods_output_coal_add": {
+  "en": "@coal! $coal$ output",
+  "zh": "@coal! $coal$产出"
+ },
+ "goods_output_coal_add_desc": {
+  "en": "The amount of @coal! $coal$ produced by buildings",
+  "zh": "建筑所生产的@coal! $coal$数量"
+ },
+ "goods_output_copper_add": {
+  "en": "@copper! $copper$ output",
+  "zh": "@copper! $copper$产出"
+ },
+ "goods_output_copper_add_desc": {
+  "en": "The amount of @copper! $copper$ produced by buildings",
+  "zh": "建筑所生产的@copper! $copper$数量"
+ },
+ "goods_output_fertilizer_add": {
+  "en": "@fertilizer! $fertilizer$ Output",
+  "zh": "@fertilizer! $fertilizer$产出"
+ },
+ "goods_output_fertilizer_add_desc": {
+  "en": "The amount of @fertilizer! $fertilizer$ produced by buildings",
+  "zh": "建筑所生产的@fertilizer! $fertilizer$数量"
+ },
+ "goods_output_fertilizer_mult": {
+  "en": "Building @fertilizer! $fertilizer$ output",
+  "zh": "建筑@fertilizer! $fertilizer$产出"
+ },
+ "goods_output_fertilizer_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fertilizer! $fertilizer$ produced by buildings",
+  "zh": "建筑所生产的@fertilizer! $fertilizer$数量的加成或减益"
+ },
+ "goods_output_fine_art_add": {
+  "en": "@fine_art! $fine_art$ output",
+  "zh": "@fine_art! $fine_art$产出"
+ },
+ "goods_output_fine_art_add_desc": {
+  "en": "The amount of @fine_art! $fine_art$ produced by buildings",
+  "zh": "建筑所生产的@fine_art! $fine_art$数量"
+ },
+ "goods_output_fine_art_mult": {
+  "en": "Building @fine_art! $fine_art$ output",
+  "zh": "建筑@fine_art! $fine_art$产出"
+ },
+ "goods_output_fine_art_mult_desc": {
+  "en": "A bonus or penalty to the amount of @fine_art! $fine_art$ produced by buildings",
+  "zh": "建筑所生产的@fine_art! $fine_art$数量的加成或减益"
+ },
+ "goods_output_glass_add": {
+  "en": "@glass! $glass$ output",
+  "zh": "@glass! $glass$产出"
+ },
+ "goods_output_glass_add_desc": {
+  "en": "The amount of @glass! $glass$ produced by buildings",
+  "zh": "建筑所生产的@glass! $glass$数量"
+ },
+ "goods_output_iron_add": {
+  "en": "@iron! $iron$ output",
+  "zh": "@iron! $iron$产出"
+ },
+ "goods_output_iron_add_desc": {
+  "en": "The amount of @iron! $iron$ produced by buildings",
+  "zh": "建筑所生产的@iron! $iron$数量"
+ },
+ "goods_output_lead_add": {
+  "en": "@lead! $lead$ output",
+  "zh": "@lead! $lead$产出"
+ },
+ "goods_output_lead_add_desc": {
+  "en": "The amount of @lead! $lead$ produced by buildings",
+  "zh": "建筑所生产的@lead! $lead$数量"
+ },
+ "goods_output_opium_add": {
+  "en": "@opium! $opium$ output",
+  "zh": "@opium! $opium$产出"
+ },
+ "goods_output_opium_add_desc": {
+  "en": "The amount of @opium! $opium$ produced by buildings",
+  "zh": "建筑所生产的@opium! $opium$数量"
+ },
+ "goods_output_radios_add": {
+  "en": "@radios! $radios$ output",
+  "zh": "@radios! $radios$产出"
+ },
+ "goods_output_radios_add_desc": {
+  "en": "The amount of @radios! $radios$ produced by buildings",
+  "zh": "建筑所生产的@radios! $radios$数量"
+ },
+ "goods_output_radios_mult": {
+  "en": "Building @radios! $radios$ output",
+  "zh": "建筑@radios! $radios$产出"
+ },
+ "goods_output_radios_mult_desc": {
+  "en": "A bonus or penalty to the amount of @radios! $radios$ produced by buildings",
+  "zh": "建筑所生产的@radios! $radios$数量的加成或减益"
+ },
+ "goods_output_sulfur_add": {
+  "en": "@sulfur! $sulfur$ output",
+  "zh": "@sulfur! $sulfur$产出"
+ },
+ "goods_output_sulfur_add_desc": {
+  "en": "The amount of @sulfur! $sulfur$ produced by buildings",
+  "zh": "建筑所生产的@sulfur! $sulfur$数量"
+ },
+ "goods_output_telephones_add": {
+  "en": "@telephones! $telephones$ output",
+  "zh": "@telephones! $telephones$产出"
+ },
+ "goods_output_telephones_add_desc": {
+  "en": "The amount of @telephones! $telephones$ produced by buildings",
+  "zh": "建筑所生产的@telephones! $telephones$数量"
+ },
+ "goods_output_transportation_add": {
+  "en": "@transportation! $transportation$ output",
+  "zh": "@transportation! $transportation$产出"
+ },
+ "goods_output_transportation_add_desc": {
+  "en": "The amount of @transportation! $transportation$ produced by buildings",
+  "zh": "建筑所生产的@transportation! $transportation$数量"
+ },
+ "institution_health_system": {
+  "en": "Ministry of Health",
+  "zh": "卫生部"
+ },
+ "institution_police": {
+  "en": "Ministry of Public Safety",
+  "zh": "公共安全部"
+ },
+ "institution_police_desc": {
+  "en": "The public agencies that police the country or, under [GetLawType('law_private_policing').GetName], license the private firms that do and back them up.",
+  "zh": "负责维持国内治安的公共机构；在[GetLawType('law_private_policing').GetName]下，则负责向承担治安的私营企业发放许可并为其撑腰。"
+ },
+ "institution_schools": {
+  "en": "Ministry of Education",
+  "zh": "教育部"
+ },
+ "iron": {
+  "en": "Structural Metals",
+  "zh": "结构金属"
+ },
+ "law_cultural_exclusion": {
+  "en": "Assimilatory Citizenship",
+  "zh": "同化型公民权"
+ },
+ "law_cultural_exclusion_desc": {
+  "en": "The state is open to all who are willing to merge into the national identity. Naturalization is a process of cultural adoption, requiring the abandonment of outside traditions.",
+  "zh": "国家向所有愿意融入民族认同的人敞开大门。入籍是文化同化的过程，要求放弃外来传统。"
+ },
+ "law_dedicated_police_desc": {
+  "en": "A national police force of career officers with standardized training and a professional chain of command, paid from the national budget and answerable to the government.",
+  "zh": "由职业警官组成的国家警察力量，培训标准化，指挥系统专业化，经费来自国家预算，对政府负责。"
+ },
+ "law_ethnostate": {
+  "en": "Ancestral Citizenship",
+  "zh": "血统公民权"
+ },
+ "law_ethnostate_desc": {
+  "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
+  "zh": "公民权是源自“血统权”的不可改变的特征。只有核心祖先血脉的后裔才被承认为国家的合法成员。"
+ },
+ "law_local_police_desc": {
+  "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
+  "zh": "城镇和郡县自行招募警员和巡夜人，经费来自地方税，由地方官和当地名流监督。这支力量属于公共性质，但地方精英决定它做什么。"
+ },
+ "law_militarized_police_desc": {
+  "en": "A national police organized along military lines, with military ranks, equipment and training. It answers to the government as an instrument of its will, which it carries out more effectively and more violently.",
+  "zh": "按军队模式组建的国家警察，设有军衔，配备军事装备并接受军事训练。它作为政府意志的工具对政府负责，执行起来更有效，也更暴力。"
+ },
+ "law_multicultural": {
+  "en": "Universal Citizenship",
+  "zh": "普遍公民权"
+ },
+ "law_multicultural_desc": {
+  "en": "Citizenship is a matter of residency and the 'Right of Soil.' Every resident born within the borders is a full member of the nation, regardless of heritage or creed.",
+  "zh": "公民权取决于居住地和“属地权”。每一位在国境内出生的居民都是国家的正式成员，无论其出身或信仰如何。"
+ },
+ "law_national_supremacy": {
+  "en": "Cultural Citizenship",
+  "zh": "文化公民权"
+ },
+ "law_national_supremacy_desc": {
+  "en": "Membership in the nation is determined by adherence to its primary spirit. Citizenship is reserved for those who share the language, traditions, and heritage of the dominant culture.",
+  "zh": "国家成员资格取决于对其主体精神的认同。公民权仅限于与主体文化共享语言、传统和遗产的人。"
+ },
+ "law_no_police_desc": {
+  "en": "No structured police force exists. Communities, landlords and, in the last resort, the army keep what order there is.",
+  "zh": "没有成体系的警察力量。社区、地主，以及最后手段下的军队维持着仅有的秩序。"
+ },
+ "law_racial_segregation": {
+  "en": "Racialized Citizenship",
+  "zh": "种族化公民权"
+ },
+ "law_racial_segregation_desc": {
+  "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
+  "zh": "公民权按照所认定的种族或祖先亲疏分出等级。无论文化或语言上是否同化，特定血脉都享有优待。"
+ },
+ "law_subjecthood": {
+  "en": "Sovereign Subjecthood",
+  "zh": "主权臣民身份"
+ },
+ "law_subjecthood_desc": {
+  "en": "The state defines its people foremostly as subjects of a sovereign. Legal identity is tied to local tradition and community loyalty rather than a centralized national status.",
+  "zh": "国家首先将其人民定义为君主的臣民。法律身份与地方传统和社区忠诚相联系，而非集中统一的国民身份。"
+ },
+ "lawgroup_policing_desc": {
+  "en": "Who provides ordinary law enforcement, who pays for it, and to whom it answers.",
+  "zh": "由谁提供日常执法、由谁出资，以及对谁负责。"
+ },
+ "lead": {
+  "en": "Base Metals",
+  "zh": "基础金属"
+ },
+ "no_veterancy": {
+  "en": "Recruit",
+  "zh": "新兵"
+ },
+ "opium": {
+  "en": "Drugs",
+  "zh": "药物"
+ },
+ "pm_artificial_fertilizers": {
+  "en": "Basic Chemical Production",
+  "zh": "基础化学生产"
+ },
+ "pm_film_art": {
+  "en": "Moving Pictures",
+  "zh": "电影"
+ },
+ "pm_improved_fertilizer": {
+  "en": "Refined Chemical Processes",
+  "zh": "精制化学工艺"
+ },
+ "pm_nitrogen_fixation": {
+  "en": "Synthetic Nitrogen Production",
+  "zh": "合成氮生产"
+ },
+ "pm_no_maintenance": {
+  "en": "No Maintenance",
+  "zh": "无维护"
+ },
+ "pm_photographic_art": {
+  "en": "Photography",
+  "zh": "摄影"
+ },
+ "pmg_fencing": {
+  "en": "Herd Management",
+  "zh": "畜群管理"
+ },
+ "pmg_fertilizer_production": {
+  "en": "Chemicals Production",
+  "zh": "化学品生产"
+ },
+ "pmg_passenger_trains": {
+  "en": "Rolling Stock",
+  "zh": "铁路车辆"
+ },
+ "prestige_good_brunn_type_engines": {
+  "en": "High-Performance Engines",
+  "zh": "高性能发动机"
+ },
+ "prestige_good_generic_fertilizer": {
+  "en": "Specialty Reagents",
+  "zh": "特种试剂"
+ },
+ "prestige_good_generic_opium": {
+  "en": "Potent Formulations",
+  "zh": "高效制剂"
+ },
+ "prestige_good_radiola_radios": {
+  "en": "Precision Wireless Gear",
+  "zh": "精密无线设备"
+ },
+ "principle_advanced_research_1_desc": {
+  "en": "The bloc cultivates a class of engineers and scientific thinkers, drawing the intelligentsia toward member states.",
+  "zh": "集团培养工程师和科学思想家阶层，使知识分子倾向于成员国。"
+ },
+ "principle_advanced_research_2_desc": {
+  "en": "Research output picks up: innovation capacity grows and engineers gain political weight.",
+  "zh": "研究产出提升：创新能力增长，工程师获得更大的政治分量。"
+ },
+ "principle_advanced_research_3_desc": {
+  "en": "Directed research accelerates across all tech trees, with academics gaining visible political influence.",
+  "zh": "定向研究在所有科技树中加速推进，学者获得显著的政治影响力。"
+ },
+ "radios": {
+  "en": "Wireless Telecommunication Gear",
+  "zh": "无线通信设备"
+ },
+ "second_rate_citizen": {
+  "en": "Provisional Acceptance",
+  "zh": "暂时接纳"
+ },
+ "setting_free_construction_scaled_player_exemption": {
+  "en": "No Effect",
+  "zh": "无效果"
+ },
+ "setting_free_construction_scaled_player_exemption_desc": {
+  "en": "Does nothing in Timeline Extended, which removes the base [concept_construction] this rule scales. Base construction comes from the $rule_free_market_construction_rule$ rule instead: a flat 10 a week with it disabled. With it enabled, construction is bought on the market.",
+  "zh": "在Timeline Extended中不起作用，因为该模组移除了此规则所缩放的基础[concept_construction]。基础建造力改由$rule_free_market_construction_rule$规则提供：禁用时每周固定为10；启用时，建造力需在市场上购买。"
+ },
+ "state_building_construction_sector_max_level_add_desc": {
+  "en": "Each point lets a [concept_state] house #v 1,000#! more people before [concept_migration_crowding] cuts its [concept_migration_pull], however little [concept_arable_land] it has. The state's $state_migration_crowding_density_mult$ multiplies these people as it does its land.",
+  "zh": "每点可使一个[concept_state]多容纳#v 1,000#!人，之后[concept_migration_crowding]才会削弱其[concept_migration_pull]，无论其[concept_arable_land]多寡。该地区的$state_migration_crowding_density_mult$对这些人口的作用与对其土地的作用相同。"
+ },
+ "stockpile_navy_requirement_coal_add": {
+  "en": "Navy @coal! $coal$ Consumption",
+  "zh": "海军@coal! $coal$消耗"
+ },
+ "stockpile_navy_requirement_coal_add_desc": {
+  "en": "Increases how much @coal! $coal$ the navy consumes",
+  "zh": "提高海军所消耗的@coal! $coal$数量"
+ },
+ "sulfur": {
+  "en": "Chemical and Industrial Minerals",
+  "zh": "化工与工业矿物"
+ },
+ "telephones": {
+  "en": "Wired Telecommunication Gear",
+  "zh": "有线通信设备"
+ },
+ "veterancy0": {
+  "en": "Green",
+  "zh": "生疏"
+ },
+ "veterancy1": {
+  "en": "Regular",
+  "zh": "正规"
+ },
+ "veterancy2": {
+  "en": "Disciplined",
+  "zh": "纪律严明"
+ },
+ "veterancy3": {
+  "en": "Hardened",
+  "zh": "久经沙场"
+ },
+ "veterancy4": {
+  "en": "Seasoned",
+  "zh": "训练有素"
+ }
+}

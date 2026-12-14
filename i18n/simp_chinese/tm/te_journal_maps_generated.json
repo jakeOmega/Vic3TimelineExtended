@@ -1,0 +1,514 @@
+{
+ "te_jmap_pick_class_academics_count": {
+  "en": "Academics",
+  "zh": "学者"
+ },
+ "te_jmap_pick_class_academics_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅粉色到高值的酒红色。没有学者的地区为浅色。"
+ },
+ "te_jmap_pick_class_academics_count_desc": {
+  "en": "Color each state by its Academics, in people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的学者着色。大学和有文化的城市人口会吸引他们。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_academics_share": {
+  "en": "Academics",
+  "zh": "学者"
+ },
+ "te_jmap_pick_class_academics_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale pink at the low end to wine at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅粉色到高值的酒红色。"
+ },
+ "te_jmap_pick_class_academics_share_desc": {
+  "en": "Color each state by its Academics as a share of its people. Universities and a literate, urban people draw them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的学者着色。大学和有文化的城市人口会吸引他们。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_academics_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_academics_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_aristocrats_count": {
+  "en": "Aristocrats",
+  "zh": "贵族"
+ },
+ "te_jmap_pick_class_aristocrats_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale blue at the low end to deep blue at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅蓝色到高值的深蓝色。没有贵族的地区为浅色。"
+ },
+ "te_jmap_pick_class_aristocrats_count_desc": {
+  "en": "Color each state by its Aristocrats, in people. Landed estates and serfdom keep them many; land reform and industry thin them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_aristocrats_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的贵族着色。地产庄园和农奴制使其数量众多；土地改革和工业则使其减少。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_aristocrats_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_aristocrats_share": {
+  "en": "Aristocrats",
+  "zh": "贵族"
+ },
+ "te_jmap_pick_class_aristocrats_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale blue at the low end to deep blue at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅蓝色到高值的深蓝色。"
+ },
+ "te_jmap_pick_class_aristocrats_share_desc": {
+  "en": "Color each state by its Aristocrats as a share of its people. Landed estates and serfdom keep them many; land reform and industry thin them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_aristocrats_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的贵族着色。地产庄园和农奴制使其数量众多；土地改革和工业则使其减少。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_aristocrats_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_aristocrats_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_bureaucrats_count": {
+  "en": "Bureaucrats",
+  "zh": "官僚"
+ },
+ "te_jmap_pick_class_bureaucrats_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale sage at the low end to olive at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅灰绿色到高值的橄榄色。没有官僚的地区为浅色。"
+ },
+ "te_jmap_pick_class_bureaucrats_count_desc": {
+  "en": "Color each state by its Bureaucrats, in people. Government administration employs them, so capitals and well-run states hold the most. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_bureaucrats_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的官僚着色。政府行政机构雇佣他们，因此首都和治理良好的地区最多。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_bureaucrats_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_bureaucrats_share": {
+  "en": "Bureaucrats",
+  "zh": "官僚"
+ },
+ "te_jmap_pick_class_bureaucrats_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale sage at the low end to olive at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅灰绿色到高值的橄榄色。"
+ },
+ "te_jmap_pick_class_bureaucrats_share_desc": {
+  "en": "Color each state by its Bureaucrats as a share of its people. Government administration employs them, so capitals and well-run states hold the most. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_bureaucrats_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的官僚着色。政府行政机构雇佣他们，因此首都和治理良好的地区最多。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_bureaucrats_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_bureaucrats_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_capitalists_count": {
+  "en": "Capitalists",
+  "zh": "资本家"
+ },
+ "te_jmap_pick_class_capitalists_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale aqua at the low end to teal at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅水蓝色到高值的蓝绿色。没有资本家的地区为浅色。"
+ },
+ "te_jmap_pick_class_capitalists_count_desc": {
+  "en": "Color each state by its Capitalists, in people. They gather where industry and finance do, so a few great cities hold most of them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_capitalists_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的资本家着色。他们聚集在工业和金融所在之处，因此少数大城市集中了其中的大多数。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_capitalists_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_capitalists_share": {
+  "en": "Capitalists",
+  "zh": "资本家"
+ },
+ "te_jmap_pick_class_capitalists_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale aqua at the low end to teal at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅水蓝色到高值的蓝绿色。"
+ },
+ "te_jmap_pick_class_capitalists_share_desc": {
+  "en": "Color each state by its Capitalists as a share of its people. They gather where industry and finance do, so a few great cities hold most of them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_capitalists_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的资本家着色。他们聚集在工业和金融所在之处，因此少数大城市集中了其中的大多数。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_capitalists_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_capitalists_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_clergymen_count": {
+  "en": "Clergymen",
+  "zh": "教士"
+ },
+ "te_jmap_pick_class_clergymen_count_colors": {
+  "en": "$te_jmap_color_text_own$ From cream at the low end to gold at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的奶油色到高值的金色。没有教士的地区为浅色。"
+ },
+ "te_jmap_pick_class_clergymen_count_desc": {
+  "en": "Color each state by its Clergymen, in people. A state church and devout people keep them many. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clergymen_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的教士着色。国教和虔诚的民众使其数量众多。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clergymen_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_clergymen_share": {
+  "en": "Clergymen",
+  "zh": "教士"
+ },
+ "te_jmap_pick_class_clergymen_share_colors": {
+  "en": "$te_jmap_color_text_own$ From cream at the low end to gold at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的奶油色到高值的金色。"
+ },
+ "te_jmap_pick_class_clergymen_share_desc": {
+  "en": "Color each state by its Clergymen as a share of its people. A state church and devout people keep them many. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clergymen_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的教士着色。国教和虔诚的民众使其数量众多。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clergymen_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clergymen_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_clerks_count": {
+  "en": "Clerks",
+  "zh": "职员"
+ },
+ "te_jmap_pick_class_clerks_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale green at the low end to forest green at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅绿色到高值的森林绿。没有职员的地区为浅色。"
+ },
+ "te_jmap_pick_class_clerks_count_desc": {
+  "en": "Color each state by its Clerks, in people. Offices, shops, railways and services employ them, more as an economy grows. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clerks_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的职员着色。办公室、商店、铁路和服务业雇佣他们，经济越发展越多。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clerks_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_clerks_share": {
+  "en": "Clerks",
+  "zh": "职员"
+ },
+ "te_jmap_pick_class_clerks_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale green at the low end to forest green at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅绿色到高值的森林绿。"
+ },
+ "te_jmap_pick_class_clerks_share_desc": {
+  "en": "Color each state by its Clerks as a share of its people. Offices, shops, railways and services employ them, more as an economy grows. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clerks_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的职员着色。办公室、商店、铁路和服务业雇佣他们，经济越发展越多。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_clerks_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_clerks_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_engineers_count": {
+  "en": "Engineers",
+  "zh": "工程师"
+ },
+ "te_jmap_pick_class_engineers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale peach at the low end to burnt orange at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅桃色到高值的焦橙色。没有工程师的地区为浅色。"
+ },
+ "te_jmap_pick_class_engineers_count_desc": {
+  "en": "Color each state by its Engineers, in people. Modern industry and its research employ them, so they follow the factories. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_engineers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的工程师着色。现代工业及其研究雇佣他们，因此他们追随工厂。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_engineers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_engineers_share": {
+  "en": "Engineers",
+  "zh": "工程师"
+ },
+ "te_jmap_pick_class_engineers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale peach at the low end to burnt orange at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅桃色到高值的焦橙色。"
+ },
+ "te_jmap_pick_class_engineers_share_desc": {
+  "en": "Color each state by its Engineers as a share of its people. Modern industry and its research employ them, so they follow the factories. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_engineers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的工程师着色。现代工业及其研究雇佣他们，因此他们追随工厂。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_engineers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_engineers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_farmers_count": {
+  "en": "Farmers",
+  "zh": "农民"
+ },
+ "te_jmap_pick_class_farmers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale sky blue at the low end to deep cerulean at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅天蓝色到高值的深天青色。没有农民的地区为浅色。"
+ },
+ "te_jmap_pick_class_farmers_count_desc": {
+  "en": "Color each state by its Farmers, in people. Commercial farms and ranches keep them, where the land feeds a market rather than a household. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_farmers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的农民着色。商业农场和牧场留住他们，在这些地方，土地供养的是市场而非家庭。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_farmers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_farmers_share": {
+  "en": "Farmers",
+  "zh": "农民"
+ },
+ "te_jmap_pick_class_farmers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale sky blue at the low end to deep cerulean at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅天蓝色到高值的深天青色。"
+ },
+ "te_jmap_pick_class_farmers_share_desc": {
+  "en": "Color each state by its Farmers as a share of its people. Commercial farms and ranches keep them, where the land feeds a market rather than a household. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_farmers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的农民着色。商业农场和牧场留住他们，在这些地方，土地供养的是市场而非家庭。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_farmers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_farmers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_laborers_count": {
+  "en": "Laborers",
+  "zh": "劳工"
+ },
+ "te_jmap_pick_class_laborers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale rose at the low end to brick red at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅玫瑰色到高值的砖红色。没有劳工的地区为浅色。"
+ },
+ "te_jmap_pick_class_laborers_count_desc": {
+  "en": "Color each state by its Laborers, in people. Mines, plantations, ports and the first factories employ them; machines and better methods thin them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_laborers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的劳工着色。矿山、种植园、港口和早期工厂雇佣他们；机器和更好的方法使其减少。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_laborers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_laborers_share": {
+  "en": "Laborers",
+  "zh": "劳工"
+ },
+ "te_jmap_pick_class_laborers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale rose at the low end to brick red at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅玫瑰色到高值的砖红色。"
+ },
+ "te_jmap_pick_class_laborers_share_desc": {
+  "en": "Color each state by its Laborers as a share of its people. Mines, plantations, ports and the first factories employ them; machines and better methods thin them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_laborers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的劳工着色。矿山、种植园、港口和早期工厂雇佣他们；机器和更好的方法使其减少。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_laborers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_laborers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_machinists_count": {
+  "en": "Machinists",
+  "zh": "技工"
+ },
+ "te_jmap_pick_class_machinists_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale pink at the low end to raspberry at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅粉色到高值的覆盆子红。没有技工的地区为浅色。"
+ },
+ "te_jmap_pick_class_machinists_count_desc": {
+  "en": "Color each state by its Machinists, in people. Factories and mechanized industry employ them, more as the machines spread. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_machinists_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的技工着色。工厂和机械化工业雇佣他们，机器越普及越多。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_machinists_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_machinists_share": {
+  "en": "Machinists",
+  "zh": "技工"
+ },
+ "te_jmap_pick_class_machinists_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale pink at the low end to raspberry at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅粉色到高值的覆盆子红。"
+ },
+ "te_jmap_pick_class_machinists_share_desc": {
+  "en": "Color each state by its Machinists as a share of its people. Factories and mechanized industry employ them, more as the machines spread. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_machinists_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的技工着色。工厂和机械化工业雇佣他们，机器越普及越多。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_machinists_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_knee_20_50', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_machinists_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_officers_count": {
+  "en": "Officers",
+  "zh": "军官"
+ },
+ "te_jmap_pick_class_officers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to bronze at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅麦黄色到高值的青铜色。没有军官的地区为浅色。"
+ },
+ "te_jmap_pick_class_officers_count_desc": {
+  "en": "Color each state by its Officers, in people. Barracks and naval bases employ them to lead the soldiers. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_officers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的军官着色。兵营和海军基地雇佣他们来统领士兵。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_officers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_officers_share": {
+  "en": "Officers",
+  "zh": "军官"
+ },
+ "te_jmap_pick_class_officers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale straw at the low end to bronze at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅麦黄色到高值的青铜色。"
+ },
+ "te_jmap_pick_class_officers_share_desc": {
+  "en": "Color each state by its Officers as a share of its people. Barracks and naval bases employ them to lead the soldiers. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_officers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的军官着色。兵营和海军基地雇佣他们来统领士兵。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_officers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_officers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_peasants_count": {
+  "en": "Peasants",
+  "zh": "自给农"
+ },
+ "te_jmap_pick_class_peasants_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale blue at the low end to steel blue at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅蓝色到高值的钢蓝色。没有自给农的地区为浅色。"
+ },
+ "te_jmap_pick_class_peasants_count_desc": {
+  "en": "Color each state by its Peasants, in people. Subsistence farming keeps them, outside the market economy; work elsewhere draws them off the land. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_peasants_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的自给农着色。自给农业使他们留在市场经济之外；其他地方的工作则把他们从土地上吸引走。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_peasants_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_peasants_share": {
+  "en": "Peasants",
+  "zh": "自给农"
+ },
+ "te_jmap_pick_class_peasants_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale blue at the low end to steel blue at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅蓝色到高值的钢蓝色。"
+ },
+ "te_jmap_pick_class_peasants_share_desc": {
+  "en": "Color each state by its Peasants as a share of its people. Subsistence farming keeps them, outside the market economy; work elsewhere draws them off the land. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_peasants_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的自给农着色。自给农业使他们留在市场经济之外；其他地方的工作则把他们从土地上吸引走。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_peasants_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_peasants_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_shopkeepers_count": {
+  "en": "Shopkeepers",
+  "zh": "店主"
+ },
+ "te_jmap_pick_class_shopkeepers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale mint at the low end to emerald at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅薄荷色到高值的祖母绿。没有店主的地区为浅色。"
+ },
+ "te_jmap_pick_class_shopkeepers_count_desc": {
+  "en": "Color each state by its Shopkeepers, in people. Towns and trade keep them, selling what the farms and the factories make. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_shopkeepers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的店主着色。城镇和贸易留住他们，他们出售农场和工厂的产品。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_shopkeepers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_shopkeepers_share": {
+  "en": "Shopkeepers",
+  "zh": "店主"
+ },
+ "te_jmap_pick_class_shopkeepers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale mint at the low end to emerald at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅薄荷色到高值的祖母绿。"
+ },
+ "te_jmap_pick_class_shopkeepers_share_desc": {
+  "en": "Color each state by its Shopkeepers as a share of its people. Towns and trade keep them, selling what the farms and the factories make. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_shopkeepers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的店主着色。城镇和贸易留住他们，他们出售农场和工厂的产品。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_shopkeepers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_shopkeepers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_slaves_count": {
+  "en": "Slaves",
+  "zh": "奴隶"
+ },
+ "te_jmap_pick_class_slaves_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale sand at the low end to umber at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅沙色到高值的赭褐色。没有奴隶的地区为浅色。"
+ },
+ "te_jmap_pick_class_slaves_count_desc": {
+  "en": "Color each state by its Slaves, in people. Only where the law allows slavery: plantations, mines and households hold them. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_slaves_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的奴隶着色。仅限法律允许奴隶制的地方：种植园、矿山和家庭持有他们。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_slaves_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_slaves_share": {
+  "en": "Slaves",
+  "zh": "奴隶"
+ },
+ "te_jmap_pick_class_slaves_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale sand at the low end to umber at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅沙色到高值的赭褐色。"
+ },
+ "te_jmap_pick_class_slaves_share_desc": {
+  "en": "Color each state by its Slaves as a share of its people. Only where the law allows slavery: plantations, mines and households hold them. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_slaves_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的奴隶着色。仅限法律允许奴隶制的地方：种植园、矿山和家庭持有他们。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_slaves_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_slaves_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_soldiers_count": {
+  "en": "Soldiers",
+  "zh": "士兵"
+ },
+ "te_jmap_pick_class_soldiers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale lilac at the low end to plum at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅丁香色到高值的李紫色。没有士兵的地区为浅色。"
+ },
+ "te_jmap_pick_class_soldiers_count_desc": {
+  "en": "Color each state by its Soldiers, in people. Barracks and naval bases employ them; Armed Forces counts them with their Officers. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的士兵着色。兵营和海军基地雇佣他们；军队将他们与军官一并统计。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_soldiers_share": {
+  "en": "Soldiers",
+  "zh": "士兵"
+ },
+ "te_jmap_pick_class_soldiers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale lilac at the low end to plum at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅丁香色到高值的李紫色。"
+ },
+ "te_jmap_pick_class_soldiers_share_desc": {
+  "en": "Color each state by its Soldiers as a share of its people. Barracks and naval bases employ them; Armed Forces counts them with their Officers. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的士兵着色。兵营和海军基地雇佣他们；军队将他们与军官一并统计。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_soldiers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_soldiers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_pick_class_spacers_count": {
+  "en": "Spacers",
+  "zh": "太空居民"
+ },
+ "te_jmap_pick_class_spacers_count_colors": {
+  "en": "$te_jmap_color_text_own$ From pale periwinkle at the low end to indigo at the high. A state with none is pale.",
+  "zh": "$te_jmap_color_text_own$从低值的浅长春花蓝到高值的靛蓝色。没有太空居民的地区为浅色。"
+ },
+ "te_jmap_pick_class_spacers_count_desc": {
+  "en": "Color each state by its Spacers, in people. Only Space Forces Bases employ them, to crew the fleets and fight as marines, so few states hold any. Counted once a year. Map Options' Classes row colors them by their share of the people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_lo')|K]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_hi')|K]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_count_colors', 'te_jmap_color_in_force_none' )]",
+  "zh": "按人数为每个地区的太空居民着色。只有太空部队基地雇佣他们，担任舰队船员并作为海军陆战队作战，因此很少有地区拥有。每年统计一次。地图选项中的“阶层”一行则改为按其占人口的比例着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_lo')|K]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_hi')|K]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_doubling', 'te_jmap_scale_in_force_doubling' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_count_colors', 'te_jmap_color_in_force_none' )]"
+ },
+ "te_jmap_pick_class_spacers_share": {
+  "en": "Spacers",
+  "zh": "太空居民"
+ },
+ "te_jmap_pick_class_spacers_share_colors": {
+  "en": "$te_jmap_color_text_own$ From pale periwinkle at the low end to indigo at the high.",
+  "zh": "$te_jmap_color_text_own$从低值的浅长春花蓝到高值的靛蓝色。"
+ },
+ "te_jmap_pick_class_spacers_share_desc": {
+  "en": "Color each state by its Spacers as a share of its people. Only Space Forces Bases employ them, to crew the fleets and fight as marines, so few states hold any. Counted once a year. Map Options' Classes row colors them by their people instead.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_lo')|%1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_hi')|%1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_share_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按占人口的比例为每个地区的太空居民着色。只有太空部队基地雇佣他们，担任舰队船员并作为海军陆战队作战，因此很少有地区拥有。每年统计一次。地图选项中的“阶层”一行则改为按人数着色。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_lo')|%1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_class_spacers_share_hi')|%1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_class_spacers_share_colors', 'te_jmap_color_in_force' )]"
+ },
+ "te_jmap_tt_class_academics": {
+  "en": "#b [THIS.GetState.GetName]#!\\nAcademics: #v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n学者：#v [THIS.GetState.MakeScope.Var('te_dg_cls_academics').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_academics')|%1]#!"
+ },
+ "te_jmap_tt_class_academics_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Academics.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有学者。"
+ },
+ "te_jmap_tt_class_aristocrats": {
+  "en": "#b [THIS.GetState.GetName]#!\\nAristocrats: #v [THIS.GetState.MakeScope.Var('te_dg_cls_aristocrats').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_aristocrats')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n贵族：#v [THIS.GetState.MakeScope.Var('te_dg_cls_aristocrats').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_aristocrats')|%1]#!"
+ },
+ "te_jmap_tt_class_aristocrats_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Aristocrats.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有贵族。"
+ },
+ "te_jmap_tt_class_bureaucrats": {
+  "en": "#b [THIS.GetState.GetName]#!\\nBureaucrats: #v [THIS.GetState.MakeScope.Var('te_dg_cls_bureaucrats').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_bureaucrats')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n官僚：#v [THIS.GetState.MakeScope.Var('te_dg_cls_bureaucrats').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_bureaucrats')|%1]#!"
+ },
+ "te_jmap_tt_class_bureaucrats_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Bureaucrats.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有官僚。"
+ },
+ "te_jmap_tt_class_capitalists": {
+  "en": "#b [THIS.GetState.GetName]#!\\nCapitalists: #v [THIS.GetState.MakeScope.Var('te_dg_cls_capitalists').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_capitalists')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n资本家：#v [THIS.GetState.MakeScope.Var('te_dg_cls_capitalists').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_capitalists')|%1]#!"
+ },
+ "te_jmap_tt_class_capitalists_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Capitalists.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有资本家。"
+ },
+ "te_jmap_tt_class_clergymen": {
+  "en": "#b [THIS.GetState.GetName]#!\\nClergymen: #v [THIS.GetState.MakeScope.Var('te_dg_cls_clergymen').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_clergymen')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n教士：#v [THIS.GetState.MakeScope.Var('te_dg_cls_clergymen').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_clergymen')|%1]#!"
+ },
+ "te_jmap_tt_class_clergymen_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Clergymen.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有教士。"
+ },
+ "te_jmap_tt_class_clerks": {
+  "en": "#b [THIS.GetState.GetName]#!\\nClerks: #v [THIS.GetState.MakeScope.Var('te_dg_cls_clerks').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_clerks')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n职员：#v [THIS.GetState.MakeScope.Var('te_dg_cls_clerks').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_clerks')|%1]#!"
+ },
+ "te_jmap_tt_class_clerks_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Clerks.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有职员。"
+ },
+ "te_jmap_tt_class_engineers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nEngineers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_engineers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_engineers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n工程师：#v [THIS.GetState.MakeScope.Var('te_dg_cls_engineers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_engineers')|%1]#!"
+ },
+ "te_jmap_tt_class_engineers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Engineers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有工程师。"
+ },
+ "te_jmap_tt_class_farmers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nFarmers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_farmers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_farmers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n农民：#v [THIS.GetState.MakeScope.Var('te_dg_cls_farmers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_farmers')|%1]#!"
+ },
+ "te_jmap_tt_class_farmers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Farmers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有农民。"
+ },
+ "te_jmap_tt_class_laborers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nLaborers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_laborers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_laborers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n劳工：#v [THIS.GetState.MakeScope.Var('te_dg_cls_laborers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_laborers')|%1]#!"
+ },
+ "te_jmap_tt_class_laborers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Laborers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有劳工。"
+ },
+ "te_jmap_tt_class_machinists": {
+  "en": "#b [THIS.GetState.GetName]#!\\nMachinists: #v [THIS.GetState.MakeScope.Var('te_dg_cls_machinists').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_machinists')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n技工：#v [THIS.GetState.MakeScope.Var('te_dg_cls_machinists').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_machinists')|%1]#!"
+ },
+ "te_jmap_tt_class_machinists_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Machinists.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有技工。"
+ },
+ "te_jmap_tt_class_officers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nOfficers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_officers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_officers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n军官：#v [THIS.GetState.MakeScope.Var('te_dg_cls_officers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_officers')|%1]#!"
+ },
+ "te_jmap_tt_class_officers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Officers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有军官。"
+ },
+ "te_jmap_tt_class_peasants": {
+  "en": "#b [THIS.GetState.GetName]#!\\nPeasants: #v [THIS.GetState.MakeScope.Var('te_dg_cls_peasants').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_peasants')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n自给农：#v [THIS.GetState.MakeScope.Var('te_dg_cls_peasants').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_peasants')|%1]#!"
+ },
+ "te_jmap_tt_class_peasants_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Peasants.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有自给农。"
+ },
+ "te_jmap_tt_class_shopkeepers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nShopkeepers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_shopkeepers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_shopkeepers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n店主：#v [THIS.GetState.MakeScope.Var('te_dg_cls_shopkeepers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_shopkeepers')|%1]#!"
+ },
+ "te_jmap_tt_class_shopkeepers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Shopkeepers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有店主。"
+ },
+ "te_jmap_tt_class_slaves": {
+  "en": "#b [THIS.GetState.GetName]#!\\nSlaves: #v [THIS.GetState.MakeScope.Var('te_dg_cls_slaves').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_slaves')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n奴隶：#v [THIS.GetState.MakeScope.Var('te_dg_cls_slaves').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_slaves')|%1]#!"
+ },
+ "te_jmap_tt_class_slaves_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Slaves.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有奴隶。"
+ },
+ "te_jmap_tt_class_soldiers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nSoldiers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_soldiers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_soldiers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n士兵：#v [THIS.GetState.MakeScope.Var('te_dg_cls_soldiers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_soldiers')|%1]#!"
+ },
+ "te_jmap_tt_class_soldiers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Soldiers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有士兵。"
+ },
+ "te_jmap_tt_class_spacers": {
+  "en": "#b [THIS.GetState.GetName]#!\\nSpacers: #v [THIS.GetState.MakeScope.Var('te_dg_cls_spacers').GetValue|K]#!, #v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_spacers')|%1]#! of its people",
+  "zh": "#b [THIS.GetState.GetName]#!\\n太空居民：#v [THIS.GetState.MakeScope.Var('te_dg_cls_spacers').GetValue|K]#!，占其人口的#v [THIS.GetState.MakeScope.ScriptValue('te_jmap_share_spacers')|%1]#!"
+ },
+ "te_jmap_tt_class_spacers_none": {
+  "en": "#b [THIS.GetState.GetName]#!\\nNo Spacers.",
+  "zh": "#b [THIS.GetState.GetName]#!\\n没有太空居民。"
+ }
+}

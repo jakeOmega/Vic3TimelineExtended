@@ -1,0 +1,322 @@
+{
+ "power_bloc_banking_union_bool": {
+  "en": "[concept_banking_common_currency] Banking Union",
+  "zh": "[concept_banking_common_currency]银行联盟"
+ },
+ "power_bloc_banking_union_bool_desc": {
+  "en": "One supervisor and one deposit guarantee for the banks of every country using the currency, under any banking law but $law_unregulated_banking$. A [concept_banking_crash] spreads down the shared currency far less readily, and the leader pays a supervision cost for each adopter.",
+  "zh": "对使用该货币的每个国家的银行实行统一监管和统一存款担保，适用于除$law_unregulated_banking$以外的任何银行业法律。[concept_banking_crash]沿共同货币传导的可能性大大降低，领导者要为每个采用国承担监管成本。"
+ },
+ "power_bloc_can_enact_decree_cultural_emigration_initiative_bool": {
+  "en": "Can Enact Cultural Emigration Initiative [Concept('concept_decree', 'Decree')]",
+  "zh": "可颁布文化移民倡议[Concept('concept_decree', '法令')]"
+ },
+ "power_bloc_can_enact_decree_cultural_emigration_initiative_bool_desc": {
+  "en": "Can enact the Cultural Emigration Initiative [concept_decree], which encourages emigration of non-[concept_primary_cultures] to other countries.",
+  "zh": "可颁布文化移民倡议[concept_decree]，鼓励非[concept_primary_cultures]的人向其他国家移民。"
+ },
+ "power_bloc_can_enact_greenest_grass_campaign_bool": {
+  "en": "Can Enact Greenest Grass Campaign",
+  "zh": "可颁布青草更绿运动"
+ },
+ "power_bloc_can_enact_greenest_grass_campaign_bool_desc": {
+  "en": "Can enact the Greenest Grass Campaign [concept_decree], an upgraded version of the Greener Grass Campaign decree.",
+  "zh": "可颁布青草更绿运动[concept_decree]，它是青草运动法令的升级版。"
+ },
+ "power_bloc_can_give_development_aid_bool": {
+  "en": "Members Can Give Development Assistance",
+  "zh": "成员可提供发展援助"
+ },
+ "power_bloc_can_give_development_aid_bool_desc": {
+  "en": "Can give development assistance to another country, at the cost of [concept_authority], raising the [concept_sol] of its poorest and increasing its dependence on the donor.",
+  "zh": "可向另一国提供发展援助，代价是[concept_authority]，提高其最贫困者的[concept_sol]，并加深其对援助国的依赖。"
+ },
+ "power_bloc_can_give_education_aid_bool": {
+  "en": "Members Can Give Education Aid",
+  "zh": "成员可提供教育援助"
+ },
+ "power_bloc_can_give_education_aid_bool_desc": {
+  "en": "Can give educational assistance to another country, at the cost of [concept_bureaucracy], increasing [concept_education_access] in the target country.",
+  "zh": "可向另一国提供教育援助，代价是[concept_bureaucracy]，提高目标国的[concept_education_access]。"
+ },
+ "power_bloc_can_give_healthcare_aid_bool": {
+  "en": "Members Can Give Healthcare Aid",
+  "zh": "成员可提供医疗援助"
+ },
+ "power_bloc_can_give_healthcare_aid_bool_desc": {
+  "en": "Can give healthcare aid to another country, at the cost of [concept_bureaucracy], widening [concept_health_care_access], decreasing mortality and increasing [concept_sol] in the target country.",
+  "zh": "可向另一国提供医疗援助，代价是[concept_bureaucracy]，扩大目标国的[concept_health_care_access]，降低死亡率并提高其[concept_sol]。"
+ },
+ "power_bloc_can_give_humanitarian_aid_bool": {
+  "en": "Members Can Give Humanitarian Aid",
+  "zh": "成员可提供人道主义援助"
+ },
+ "power_bloc_can_give_humanitarian_aid_bool_desc": {
+  "en": "Can give humanitarian aid to assist the poor in another country, increasing [concept_influence] and improving relations.",
+  "zh": "可提供人道主义援助来帮助另一国的穷人，从而提高[concept_influence]并改善关系。"
+ },
+ "power_bloc_can_give_science_aid_2_bool": {
+  "en": "Members Can Give Large Science Aid",
+  "zh": "成员可提供大规模科学援助"
+ },
+ "power_bloc_can_give_science_aid_2_bool_desc": {
+  "en": "Can give science aid to another country, spending [concept_innovation], increasing [concept_technology_spread] in the target country.",
+  "zh": "可向另一国提供科学援助，消耗[concept_innovation]，提高目标国的[concept_technology_spread]。"
+ },
+ "power_bloc_can_give_science_aid_bool": {
+  "en": "Members Can Give Science Aid",
+  "zh": "成员可提供科学援助"
+ },
+ "power_bloc_can_give_science_aid_bool_desc": {
+  "en": "Can give science aid to another country, spending [concept_innovation], increasing [concept_technology_spread] in the target country.",
+  "zh": "可向另一国提供科学援助，消耗[concept_innovation]，提高目标国的[concept_technology_spread]。"
+ },
+ "power_bloc_can_give_security_aid_bool": {
+  "en": "Members Can Give Security Aid",
+  "zh": "成员可提供安全援助"
+ },
+ "power_bloc_can_give_security_aid_bool_desc": {
+  "en": "Can give security aid to another country, at the cost of [concept_bureaucracy], decreasing [concept_turmoil] in the target country.",
+  "zh": "可向另一国提供安全援助，代价是[concept_bureaucracy]，降低目标国的[concept_turmoil]。"
+ },
+ "power_bloc_can_use_crisis_resolution_bool": {
+  "en": "Leader Can Use Crisis Resolution [concept_diplomatic_action]",
+  "zh": "领导者可使用危机化解[concept_diplomatic_action]"
+ },
+ "power_bloc_can_use_crisis_resolution_bool_desc": {
+  "en": "Leader can use the Crisis Resolution [concept_diplomatic_action] to resolve crises and stabilize [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')], at the cost of [concept_authority].",
+  "zh": "领导者可使用危机化解[concept_diplomatic_action]来化解危机并稳定[Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]，代价是[concept_authority]。"
+ },
+ "power_bloc_can_use_extend_influence_bool": {
+  "en": "Can Use Extend Influence [concept_diplomatic_action]",
+  "zh": "可使用扩大影响[concept_diplomatic_action]"
+ },
+ "power_bloc_can_use_extend_influence_bool_desc": {
+  "en": "Can use the Extend Influence [concept_diplomatic_action] to increase the leverage of the [concept_power_bloc] in a [concept_country].",
+  "zh": "可使用扩大影响[concept_diplomatic_action]，增强[concept_power_bloc]在某个[concept_country]的筹码。"
+ },
+ "power_bloc_can_use_join_united_nations_bool": {
+  "en": "Leader Can Require UN Membership",
+  "zh": "领导者可要求加入联合国"
+ },
+ "power_bloc_can_use_join_united_nations_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can add the Require UN Membership article to treaties, binding another country into the United Nations.",
+  "zh": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]可以在条约中加入要求加入联合国条款，将另一国绑定进联合国。"
+ },
+ "power_bloc_can_use_technology_embargo_bool": {
+  "en": "Leader Can Use Technology Embargo [concept_diplomatic_action]",
+  "zh": "领导者可使用科技禁运[concept_diplomatic_action]"
+ },
+ "power_bloc_can_use_technology_embargo_bool_desc": {
+  "en": "The [concept_power_bloc_leader] can place one [concept_country] outside the [concept_power_bloc] at a time under a $te_rc_technology_embargo$, cutting its [concept_technology_spread].",
+  "zh": "[concept_power_bloc_leader]可以同时使一个处于[concept_power_bloc]之外的[concept_country]受到$te_rc_technology_embargo$，削减其[concept_technology_spread]。"
+ },
+ "power_bloc_debt_administration_bool": {
+  "en": "Leader Guarantees Member Debts",
+  "zh": "领导者为成员债务提供担保"
+ },
+ "power_bloc_debt_administration_bool_desc": {
+  "en": "Under the [concept_consortium_guarantee], the leader takes part of each member's debt-load [concept_banking_risk_premium] off it, and is called on when a member defaults.",
+  "zh": "在[concept_consortium_guarantee]之下，领导者为每个成员分担一部分债务负担[concept_banking_risk_premium]，并在成员违约时被要求出面。"
+ },
+ "power_bloc_fiscal_backstop_bool": {
+  "en": "Leader Is Lender of Last Resort to Adopters",
+  "zh": "领导者是采用国的最后贷款人"
+ },
+ "power_bloc_fiscal_backstop_bool_desc": {
+  "en": "The leader backs every adopter's debts: it takes part of each one's debt-load [concept_banking_risk_premium] off it, and pays for that in premium of its own, scaled by the adopter's GDP beside its own. A default calls the guarantee.",
+  "zh": "领导者为每个采用国的债务提供支持：分担其各自一部分债务负担[concept_banking_risk_premium]，并为此承担自己的溢价，按采用国的GDP与自身GDP的比值缩放。违约会触发该担保。"
+ },
+ "power_bloc_grid_interconnection_bool": {
+  "en": "Members’ Power Grids Interconnect",
+  "zh": "成员的电网互联"
+ },
+ "power_bloc_grid_interconnection_bool_desc": {
+  "en": "Members' $building_grid_transfer_station$s join where they border, and their undersea cables where either one's range reaches the other, as under a $grid_interconnection_agreement$.",
+  "zh": "成员的$building_grid_transfer_station$在接壤处连接，其海底电缆在任一方的覆盖范围触及另一方之处连接，如同签订了$grid_interconnection_agreement$。"
+ },
+ "power_bloc_leader_can_force_cultural_acceptance_bool": {
+  "en": "Leader Can Force Cultural Acceptance",
+  "zh": "领导者可强制文化接纳"
+ },
+ "power_bloc_leader_can_force_cultural_acceptance_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can force [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')] to add the leader's [concept_primary_cultures] to their primary cultures.",
+  "zh": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]可以强制[Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]把领导者的[concept_primary_cultures]加入其主流文化。"
+ },
+ "power_bloc_leader_can_force_cultural_adoption_bool": {
+  "en": "Leader Can Force Cultural Adoption",
+  "zh": "领导者可强制文化采纳"
+ },
+ "power_bloc_leader_can_force_cultural_adoption_bool_desc": {
+  "en": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')] can force [Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')] to replace their [concept_primary_cultures] with the leader's primary cultures.",
+  "zh": "[Concept('concept_power_bloc_leader', '$concept_power_bloc_leader_short|q$')]可以强制[Concept('concept_power_bloc_member', '$concept_power_bloc_members|q$')]用领导者的主流文化取代其[concept_primary_cultures]。"
+ },
+ "power_bloc_research_pool_bool": {
+  "en": "Members’ Research Goes to the Leader",
+  "zh": "成员的研究归领导者所有"
+ },
+ "power_bloc_research_pool_bool_desc": {
+  "en": "Members other than the [concept_power_bloc_leader] research nothing themselves. Each member sends the leader 75% of its weekly [concept_innovation], counted before its multipliers and after what its own programs spend. The leader's innovation cap rises by 10% of what the members send. Every member is given each [concept_technology] another member knows, once a month and whenever one acquires a new one.",
+  "zh": "除[concept_power_bloc_leader]以外的成员自身不进行任何研究。每个成员把其每周[concept_innovation]的75%交给领导者，该值在计入其乘数之前、扣除其自身项目开支之后计算。领导者的创新力上限提高成员所交数额的10%。每个成员每月都会获得其他成员所掌握的每一项[concept_technology]，另有成员获得新科技时也会立即获得。"
+ },
+ "power_bloc_reserve_currency_bool": {
+  "en": "[concept_banking_common_currency] Is a Reserve Currency",
+  "zh": "[concept_banking_common_currency]是储备货币"
+ },
+ "power_bloc_reserve_currency_bool_desc": {
+  "en": "Once a member has adopted, every country anchored on the leader's money counts toward its [concept_banking_currency_reach], treaty peggers included, and the most the world's holdings can take off the leader's [concept_banking_credit_standing] is doubled.",
+  "zh": "一旦有成员采用，每个以领导者货币为锚的国家，包括条约挂钩国，都计入其[concept_banking_currency_reach]，而世界持有量最多能从领导者[concept_banking_credit_standing]中扣除的数额加倍。"
+ },
+ "power_bloc_shared_currency_bool": {
+  "en": "Members May Adopt the [concept_banking_common_currency]",
+  "zh": "成员可采用[concept_banking_common_currency]"
+ },
+ "power_bloc_shared_currency_bool_desc": {
+  "en": "Any member may give up its own money for the leader's. How Banking Works, in the Banking tab, lists what adopting requires and what leaving costs.",
+  "zh": "任何成员都可以放弃本国货币，改用领导者的货币。银行标签页中的银行业运作方式一栏列出了采用的要求和退出的代价。"
+ },
+ "power_bloc_technology_controls_bool": {
+  "en": "No $science_aid$ Outside the Bloc",
+  "zh": "集团之外无$science_aid$"
+ },
+ "power_bloc_technology_controls_bool_desc": {
+  "en": "Members can't propose $science_aid$ or $science_aid_2$ to a [concept_country] outside the [concept_power_bloc]. Treaties already signed are not affected.",
+  "zh": "成员不能向[concept_power_bloc]之外的[concept_country]提议$science_aid$或$science_aid_2$。已签署的条约不受影响。"
+ },
+ "principle_group_artistic_expression": {
+  "en": "Artistic Expression",
+  "zh": "艺术表达"
+ },
+ "principle_group_artistic_expression_desc": {
+  "en": "The [concept_power_bloc] encourages artistic expression and the development of culture.",
+  "zh": "[concept_power_bloc]鼓励艺术表达和文化发展。"
+ },
+ "principle_group_conditionality": {
+  "en": "Conditionality",
+  "zh": "附加条件"
+ },
+ "principle_group_conditionality_desc": {
+  "en": "The terms on which the [concept_power_bloc] rescues a member that defaults: how much of its government the leader takes over, and for how long.",
+  "zh": "[concept_power_bloc]在成员违约时施以救助的条件：领导者接管其多少政府职能，以及接管多久。"
+ },
+ "principle_group_cultural_plurality": {
+  "en": "Cultural Plurality",
+  "zh": "文化多元"
+ },
+ "principle_group_cultural_plurality_desc": {
+  "en": "The [concept_power_bloc] encourages cultural plurality and understanding throughout its territories.",
+  "zh": "[concept_power_bloc]在其全境鼓励文化多元与相互理解。"
+ },
+ "principle_group_cultural_unity": {
+  "en": "Cultural Unity",
+  "zh": "文化统一"
+ },
+ "principle_group_cultural_unity_desc": {
+  "en": "The [concept_power_bloc] enforces cultural unity among its members in the public sphere.",
+  "zh": "[concept_power_bloc]在公共领域强制其成员保持文化统一。"
+ },
+ "principle_group_development_lending": {
+  "en": "Development Lending",
+  "zh": "发展贷款"
+ },
+ "principle_group_development_lending_desc": {
+  "en": "The [concept_power_bloc]'s richer members lend to its poorer ones: part of their private investment goes to build up the rest of the bloc.",
+  "zh": "[concept_power_bloc]中较富裕的成员向较贫穷的成员放贷：其部分私人投资用于建设集团的其余部分。"
+ },
+ "principle_group_education": {
+  "en": "Education",
+  "zh": "教育"
+ },
+ "principle_group_education_desc": {
+  "en": "The [concept_power_bloc] encourages education and intellectual development.",
+  "zh": "[concept_power_bloc]鼓励教育和智力发展。"
+ },
+ "principle_group_engineering_and_logistics": {
+  "en": "Engineering and Logistics",
+  "zh": "工程与后勤"
+ },
+ "principle_group_engineering_and_logistics_desc": {
+  "en": "The [concept_power_bloc] encourages military engineering and logistics development.",
+  "zh": "[concept_power_bloc]鼓励军事工程与后勤的发展。"
+ },
+ "principle_group_environmental_sustainability": {
+  "en": "Environmental Sustainability",
+  "zh": "环境可持续性"
+ },
+ "principle_group_environmental_sustainability_desc": {
+  "en": "The [concept_power_bloc] encourages environmental sustainability and the protection of the environment.",
+  "zh": "[concept_power_bloc]鼓励环境可持续性和环境保护。"
+ },
+ "principle_group_global_security": {
+  "en": "Global Security",
+  "zh": "全球安全"
+ },
+ "principle_group_global_security_desc": {
+  "en": "The [concept_power_bloc] encourages global security and views its mandate as a protector of international peace.",
+  "zh": "[concept_power_bloc]鼓励全球安全，并以国际和平守护者的使命自居。"
+ },
+ "principle_group_healthcare": {
+  "en": "Healthcare",
+  "zh": "医疗保健"
+ },
+ "principle_group_healthcare_desc": {
+  "en": "The [concept_power_bloc] encourages healthcare and the well-being of its citizens.",
+  "zh": "[concept_power_bloc]鼓励医疗保健和公民福祉。"
+ },
+ "principle_group_military_training": {
+  "en": "Military Training",
+  "zh": "军事训练"
+ },
+ "principle_group_military_training_desc": {
+  "en": "The [concept_power_bloc] encourages military training and the development of military technology.",
+  "zh": "[concept_power_bloc]鼓励军事训练和军事科技的发展。"
+ },
+ "principle_group_monetary_union": {
+  "en": "Monetary Union",
+  "zh": "货币联盟"
+ },
+ "principle_group_monetary_union_desc": {
+  "en": "The [concept_power_bloc] binds its members' money together — first their central banks, then their currency, and at last their debts.",
+  "zh": "[concept_power_bloc]把成员的货币绑在一起——先是中央银行，然后是货币，最后是债务。"
+ },
+ "principle_group_multilateral_institutions": {
+  "en": "Multilateral Institutions",
+  "zh": "多边机构"
+ },
+ "principle_group_multilateral_institutions_desc": {
+  "en": "The [concept_power_bloc] anchors itself in the international order, building up the United Nations and binding its members through a web of treaties and institutions.",
+  "zh": "[concept_power_bloc]在国际秩序中扎根，壮大联合国，并通过由条约和机构构成的网络约束其成员。"
+ },
+ "principle_group_rural": {
+  "en": "Rural Development",
+  "zh": "农村发展"
+ },
+ "principle_group_rural_desc": {
+  "en": "The [concept_power_bloc] encourages rural development and the improvement of rural [concept_infrastructure].",
+  "zh": "[concept_power_bloc]鼓励农村发展和农村[concept_infrastructure]的改善。"
+ },
+ "principle_group_technology_controls": {
+  "en": "Technology Controls",
+  "zh": "科技管制"
+ },
+ "principle_group_technology_controls_desc": {
+  "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
+  "zh": "[concept_power_bloc]把成员所知的一切留在成员之间：$science_aid$不会流出集团，成员保护其研究免受外国间谍窥探，从三级起，领导者还可以削减对手的[concept_technology_spread]。"
+ },
+ "principle_group_urban_planning": {
+  "en": "Urban Planning",
+  "zh": "城镇规划"
+ },
+ "principle_group_urban_planning_desc": {
+  "en": "The [concept_power_bloc] encourages urban planning and the development of cities.",
+  "zh": "[concept_power_bloc]鼓励城镇规划和城市发展。"
+ },
+ "principle_group_welfare": {
+  "en": "Welfare",
+  "zh": "社会福利"
+ },
+ "principle_group_welfare_desc": {
+  "en": "The [concept_power_bloc] encourages welfare and the well-being of its citizens.",
+  "zh": "[concept_power_bloc]鼓励福利和公民福祉。"
+ }
+}

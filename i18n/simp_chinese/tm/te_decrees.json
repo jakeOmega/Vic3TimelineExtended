@@ -1,0 +1,142 @@
+{
+ "decree_antiterrorism_campaign": {
+  "en": "Anti-Terrorism Campaign",
+  "zh": "反恐运动"
+ },
+ "decree_antiterrorism_campaign_desc": {
+  "en": "Anti-Terrorism Campaign allows the government to increase security measures and reduce the risk of terrorist attacks.",
+  "zh": "反恐运动使政府能够加强安保措施，降低发生恐怖袭击的风险。"
+ },
+ "decree_bureaucracy_reform": {
+  "en": "Bureaucratic Reform",
+  "zh": "官僚改革"
+ },
+ "decree_bureaucracy_reform_desc": {
+  "en": "Bureaucratic Reform allows the government to streamline the [concept_bureaucracy] and reduce corruption.",
+  "zh": "官僚改革使政府能够精简[concept_bureaucracy]并减少腐败。"
+ },
+ "decree_cultural_emigration_initiative": {
+  "en": "Cultural Emigration Initiative",
+  "zh": "文化移民倡议"
+ },
+ "decree_cultural_emigration_initiative_desc": {
+  "en": "Cultural Emigration Initiative allows the government to encourage citizens to emigrate to other countries.",
+  "zh": "文化移民倡议使政府能够鼓励公民移居其他国家。"
+ },
+ "decree_cultural_integration": {
+  "en": "Cultural Integration",
+  "zh": "文化融合"
+ },
+ "decree_cultural_integration_desc": {
+  "en": "Cultural Integration speeds up the process of integrating cultures, increasing cultural acceptance.",
+  "zh": "文化融合加快各文化的整合进程，提高文化接受度。"
+ },
+ "decree_encourage_emigration": {
+  "en": "Encourage Emigration",
+  "zh": "鼓励向外移民"
+ },
+ "decree_encourage_emigration_desc": {
+  "en": "Promote emigration to reduce population pressure through media campaigns and incentives.",
+  "zh": "通过媒体宣传和激励措施推动移民外迁，以缓解人口压力。"
+ },
+ "decree_greenest_grass_campaign": {
+  "en": "Greenest Grass Campaign",
+  "zh": "青草更绿运动"
+ },
+ "decree_greenest_grass_campaign_desc": {
+  "en": "A highly effective campaign to encourage migration to a region.",
+  "zh": "一场鼓励向某一地区迁移的高效运动。"
+ },
+ "decree_medical_outreach": {
+  "en": "Medical Outreach",
+  "zh": "医疗外展"
+ },
+ "decree_medical_outreach_behind_tt": {
+  "en": "This state's medicine is still behind what our technology and laws allow, and the next yearly count won't close the gap on its own",
+  "zh": "该地区的医疗水平仍落后于我国科技和法律所允许的水平，下一次年度统计不会自行弥合这一差距"
+ },
+ "decree_medical_outreach_desc": {
+  "en": "Doctors and nurses go out to train this state's practitioners and staff its clinics, so the newest treatments and the reach of our health system arrive here years sooner.",
+  "zh": "医生和护士前往培训该地区的从业者并充实当地诊所，使最新疗法和我国卫生系统的覆盖范围提前数年抵达此地。"
+ },
+ "decree_migration_invalid_tooltip": {
+  "en": "In a [concept_power_bloc] allowing forced migration.",
+  "zh": "处于允许强制移民的[concept_power_bloc]中。"
+ },
+ "decree_natalism_initiative": {
+  "en": "Natalism Initiative",
+  "zh": "鼓励生育倡议"
+ },
+ "decree_natalism_initiative_desc": {
+  "en": "Natalism Initiative allows the government to encourage citizens to have more children.",
+  "zh": "鼓励生育倡议使政府能够鼓励公民多生育子女。"
+ },
+ "decree_political_patronage": {
+  "en": "Political Patronage",
+  "zh": "政治扶持"
+ },
+ "decree_political_patronage_desc": {
+  "en": "Political Patronage allows the government to appoint political allies to key positions in the government.",
+  "zh": "政治扶持使政府能够任命政治盟友担任政府要职。"
+ },
+ "decree_pollution_control": {
+  "en": "Pollution Control",
+  "zh": "污染治理"
+ },
+ "decree_pollution_control_desc": {
+  "en": "[concept_pollution_system] Control reduces pollution generation in a state.",
+  "zh": "[concept_pollution_system]控制可减少地区内的污染产生。"
+ },
+ "decree_promote_tourism": {
+  "en": "Promote Tourism",
+  "zh": "推广旅游"
+ },
+ "decree_promote_tourism_desc": {
+  "en": "Through advertising and investment in [concept_infrastructure], we can increase the number of tourists visiting our [concept_state].",
+  "zh": "通过广告宣传和对[concept_infrastructure]的投资，我们可以增加前往我国[concept_state]的游客数量。"
+ },
+ "decree_resettlement_recruitment_drive": {
+  "en": "Resettlement Recruitment Drive",
+  "zh": "移居招募运动"
+ },
+ "decree_resettlement_recruitment_drive_desc": {
+  "en": "Recruiters for our Settlement Authorities concentrate here. Every Settlement Authority recruits from this state before any other, and may take twice as many of its eligible people each month.",
+  "zh": "我国安置管理局的招募人员集中到此地。每个安置管理局都会优先从该地区招募，然后才轮到其他地区，且每月可招收的符合条件人口增加一倍。"
+ },
+ "decree_resettlement_recruitment_drive_needs_authority_tt": {
+  "en": "We run at least one Settlement Authority",
+  "zh": "我们至少运营一个安置管理局"
+ },
+ "decree_subsidize_immigration": {
+  "en": "Subsidize Immigration",
+  "zh": "补贴移民"
+ },
+ "decree_subsidize_immigration_desc": {
+  "en": "Subsidize Immigration provides financial assistance to immigrants, encouraging them to settle in our [concept_state].",
+  "zh": "补贴移民向移民提供经济援助，鼓励他们在我国[concept_state]定居。"
+ },
+ "decree_tax_breaks": {
+  "en": "Tax Breaks",
+  "zh": "税收减免"
+ },
+ "decree_tax_breaks_desc": {
+  "en": "Tax Breaks allows the government to reduce taxes locally, increasing approval.",
+  "zh": "税收减免使政府能够在当地降低税收，提高支持度。"
+ },
+ "decree_trade_reform": {
+  "en": "Trade Reform",
+  "zh": "贸易改革"
+ },
+ "decree_trade_reform_desc": {
+  "en": "Trade Reform allows the government to reduce [concept_tariffs] and increase trade with other countries.",
+  "zh": "贸易改革使政府能够降低[concept_tariffs]，增加与其他国家的贸易。"
+ },
+ "decree_war_propaganda": {
+  "en": "War Propaganda",
+  "zh": "战争宣传"
+ },
+ "decree_war_propaganda_desc": {
+  "en": "War Propaganda allows the government to increase [concept_war_support].",
+  "zh": "战争宣传使政府能够提高[concept_war_support]。"
+ }
+}
