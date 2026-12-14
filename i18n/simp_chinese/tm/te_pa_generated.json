@@ -5295,21 +5295,1633 @@
   "en": "$company_zastava$ $te_pa_holding_concession$",
   "zh": "$company_zastava$$te_pa_holding_concession$"
  },
+ "te_pa_cut_building_advanced_material_fabricator": {
+  "en": "$te_pa_cut_word$ $building_advanced_material_fabricator$",
+  "zh": "$te_pa_cut_word$$building_advanced_material_fabricator$"
+ },
+ "te_pa_cut_building_aerospace_industry": {
+  "en": "$te_pa_cut_word$ $building_aerospace_industry$",
+  "zh": "$te_pa_cut_word$$building_aerospace_industry$"
+ },
+ "te_pa_cut_building_afghan_nassaji_kabul_mills": {
+  "en": "$te_pa_cut_word$ $building_afghan_nassaji_kabul_mills$",
+  "zh": "$te_pa_cut_word$$building_afghan_nassaji_kabul_mills$"
+ },
+ "te_pa_cut_building_airbus_lagardere_plant": {
+  "en": "$te_pa_cut_word$ $building_airbus_lagardere_plant$",
+  "zh": "$te_pa_cut_word$$building_airbus_lagardere_plant$"
+ },
+ "te_pa_cut_building_airport": {
+  "en": "$te_pa_cut_word$ $building_airport$",
+  "zh": "$te_pa_cut_word$$building_airport$"
+ },
+ "te_pa_cut_building_ajinomoto_kawasaki_plant": {
+  "en": "$te_pa_cut_word$ $building_ajinomoto_kawasaki_plant$",
+  "zh": "$te_pa_cut_word$$building_ajinomoto_kawasaki_plant$"
+ },
+ "te_pa_cut_building_aker_oslo_shipyard": {
+  "en": "$te_pa_cut_word$ $building_aker_oslo_shipyard$",
+  "zh": "$te_pa_cut_word$$building_aker_oslo_shipyard$"
+ },
+ "te_pa_cut_building_alibaba_cainiao_park": {
+  "en": "$te_pa_cut_word$ $building_alibaba_cainiao_park$",
+  "zh": "$te_pa_cut_word$$building_alibaba_cainiao_park$"
+ },
+ "te_pa_cut_building_allatini_thessaloniki_flour_mill": {
+  "en": "$te_pa_cut_word$ $building_allatini_thessaloniki_flour_mill$",
+  "zh": "$te_pa_cut_word$$building_allatini_thessaloniki_flour_mill$"
+ },
+ "te_pa_cut_building_alpine_donawitz_steelworks": {
+  "en": "$te_pa_cut_word$ $building_alpine_donawitz_steelworks$",
+  "zh": "$te_pa_cut_word$$building_alpine_donawitz_steelworks$"
+ },
+ "te_pa_cut_building_altos_hornos_baracaldo_furnaces": {
+  "en": "$te_pa_cut_word$ $building_altos_hornos_baracaldo_furnaces$",
+  "zh": "$te_pa_cut_word$$building_altos_hornos_baracaldo_furnaces$"
+ },
+ "te_pa_cut_building_amazon_fulfillment_center": {
+  "en": "$te_pa_cut_word$ $building_amazon_fulfillment_center$",
+  "zh": "$te_pa_cut_word$$building_amazon_fulfillment_center$"
+ },
+ "te_pa_cut_building_anglo_persian_abadan_refinery": {
+  "en": "$te_pa_cut_word$ $building_anglo_persian_abadan_refinery$",
+  "zh": "$te_pa_cut_word$$building_anglo_persian_abadan_refinery$"
+ },
+ "te_pa_cut_building_anglo_sicilian_licata_wharf": {
+  "en": "$te_pa_cut_word$ $building_anglo_sicilian_licata_wharf$",
+  "zh": "$te_pa_cut_word$$building_anglo_sicilian_licata_wharf$"
+ },
+ "te_pa_cut_building_ansaldo_sestri_ponente_works": {
+  "en": "$te_pa_cut_word$ $building_ansaldo_sestri_ponente_works$",
+  "zh": "$te_pa_cut_word$$building_ansaldo_sestri_ponente_works$"
+ },
+ "te_pa_cut_building_antimatter_engine": {
+  "en": "$te_pa_cut_word$ $building_antimatter_engine$",
+  "zh": "$te_pa_cut_word$$building_antimatter_engine$"
+ },
  "te_pa_cut_building_anzin_colliery": {
   "en": "$te_pa_cut_word$ Mines d’Anzin Colliery",
   "zh": "$te_pa_cut_word$安赞矿业煤矿"
+ },
+ "te_pa_cut_building_ap_moller_copenhagen_wharf": {
+  "en": "$te_pa_cut_word$ $building_ap_moller_copenhagen_wharf$",
+  "zh": "$te_pa_cut_word$$building_ap_moller_copenhagen_wharf$"
+ },
+ "te_pa_cut_building_apple_park": {
+  "en": "$te_pa_cut_word$ $building_apple_park$",
+  "zh": "$te_pa_cut_word$$building_apple_park$"
+ },
+ "te_pa_cut_building_argentinian_wine_mendoza_bodega": {
+  "en": "$te_pa_cut_word$ $building_argentinian_wine_mendoza_bodega$",
+  "zh": "$te_pa_cut_word$$building_argentinian_wine_mendoza_bodega$"
+ },
+ "te_pa_cut_building_arms_industry": {
+  "en": "$te_pa_cut_word$ $building_arms_industry$",
+  "zh": "$te_pa_cut_word$$building_arms_industry$"
+ },
+ "te_pa_cut_building_armstrong_elswick_works": {
+  "en": "$te_pa_cut_word$ $building_armstrong_elswick_works$",
+  "zh": "$te_pa_cut_word$$building_armstrong_elswick_works$"
+ },
+ "te_pa_cut_building_art_academy": {
+  "en": "$te_pa_cut_word$ $building_art_academy$",
+  "zh": "$te_pa_cut_word$$building_art_academy$"
+ },
+ "te_pa_cut_building_artillery_foundry": {
+  "en": "$te_pa_cut_word$ $building_artillery_foundry$",
+  "zh": "$te_pa_cut_word$$building_artillery_foundry$"
+ },
+ "te_pa_cut_building_asml_veldhoven_campus": {
+  "en": "$te_pa_cut_word$ $building_asml_veldhoven_campus$",
+  "zh": "$te_pa_cut_word$$building_asml_veldhoven_campus$"
+ },
+ "te_pa_cut_building_assam_company_nazira_tea_estate": {
+  "en": "$te_pa_cut_word$ $building_assam_company_nazira_tea_estate$",
+  "zh": "$te_pa_cut_word$$building_assam_company_nazira_tea_estate$"
+ },
+ "te_pa_cut_building_automotive_industry": {
+  "en": "$te_pa_cut_word$ $building_automotive_industry$",
+  "zh": "$te_pa_cut_word$$building_automotive_industry$"
+ },
+ "te_pa_cut_building_axiom_space_hq": {
+  "en": "$te_pa_cut_word$ $building_axiom_space_hq$",
+  "zh": "$te_pa_cut_word$$building_axiom_space_hq$"
+ },
+ "te_pa_cut_building_b_grimm_bangkok_warehouse": {
+  "en": "$te_pa_cut_word$ $building_b_grimm_bangkok_warehouse$",
+  "zh": "$te_pa_cut_word$$building_b_grimm_bangkok_warehouse$"
+ },
+ "te_pa_cut_building_bacardi_santiago_distillery": {
+  "en": "$te_pa_cut_word$ $building_bacardi_santiago_distillery$",
+  "zh": "$te_pa_cut_word$$building_bacardi_santiago_distillery$"
+ },
+ "te_pa_cut_building_bae_samlesbury_aerodrome": {
+  "en": "$te_pa_cut_word$ $building_bae_samlesbury_aerodrome$",
+  "zh": "$te_pa_cut_word$$building_bae_samlesbury_aerodrome$"
+ },
+ "te_pa_cut_building_banana_plantation": {
+  "en": "$te_pa_cut_word$ $building_banana_plantation$",
+  "zh": "$te_pa_cut_word$$building_banana_plantation$"
+ },
+ "te_pa_cut_building_basf_ludwigshafen_plant": {
+  "en": "$te_pa_cut_word$ $building_basf_ludwigshafen_plant$",
+  "zh": "$te_pa_cut_word$$building_basf_ludwigshafen_plant$"
+ },
+ "te_pa_cut_building_basileiades_piraeus_works": {
+  "en": "$te_pa_cut_word$ $building_basileiades_piraeus_works$",
+  "zh": "$te_pa_cut_word$$building_basileiades_piraeus_works$"
+ },
+ "te_pa_cut_building_bauxite_mine": {
+  "en": "$te_pa_cut_word$ $building_bauxite_mine$",
+  "zh": "$te_pa_cut_word$$building_bauxite_mine$"
+ },
+ "te_pa_cut_building_bayer_leverkusen_plant": {
+  "en": "$te_pa_cut_word$ $building_bayer_leverkusen_plant$",
+  "zh": "$te_pa_cut_word$$building_bayer_leverkusen_plant$"
+ },
+ "te_pa_cut_building_bengal_coal_raniganj_mine": {
+  "en": "$te_pa_cut_word$ $building_bengal_coal_raniganj_mine$",
+  "zh": "$te_pa_cut_word$$building_bengal_coal_raniganj_mine$"
+ },
+ "te_pa_cut_building_bgi_national_genebank": {
+  "en": "$te_pa_cut_word$ $building_bgi_national_genebank$",
+  "zh": "$te_pa_cut_word$$building_bgi_national_genebank$"
+ },
+ "te_pa_cut_building_bhp_broken_hill_mine": {
+  "en": "$te_pa_cut_word$ $building_bhp_broken_hill_mine$",
+  "zh": "$te_pa_cut_word$$building_bhp_broken_hill_mine$"
+ },
+ "te_pa_cut_building_bhp_mount_whaleback_mine": {
+  "en": "$te_pa_cut_word$ $building_bhp_mount_whaleback_mine$",
+  "zh": "$te_pa_cut_word$$building_bhp_mount_whaleback_mine$"
+ },
+ "te_pa_cut_building_biocon_park": {
+  "en": "$te_pa_cut_word$ $building_biocon_park$",
+  "zh": "$te_pa_cut_word$$building_biocon_park$"
+ },
+ "te_pa_cut_building_biontech_mainz_campus": {
+  "en": "$te_pa_cut_word$ $building_biontech_mainz_campus$",
+  "zh": "$te_pa_cut_word$$building_biontech_mainz_campus$"
+ },
+ "te_pa_cut_building_blackberry_rim_campus": {
+  "en": "$te_pa_cut_word$ $building_blackberry_rim_campus$",
+  "zh": "$te_pa_cut_word$$building_blackberry_rim_campus$"
+ },
+ "te_pa_cut_building_boeing_everett_factory": {
+  "en": "$te_pa_cut_word$ $building_boeing_everett_factory$",
+  "zh": "$te_pa_cut_word$$building_boeing_everett_factory$"
+ },
+ "te_pa_cut_building_bolckow_eston_ironworks": {
+  "en": "$te_pa_cut_word$ $building_bolckow_eston_ironworks$",
+  "zh": "$te_pa_cut_word$$building_bolckow_eston_ironworks$"
+ },
+ "te_pa_cut_building_bombay_burmah_rangoon_timber_depot": {
+  "en": "$te_pa_cut_word$ $building_bombay_burmah_rangoon_timber_depot$",
+  "zh": "$te_pa_cut_word$$building_bombay_burmah_rangoon_timber_depot$"
+ },
+ "te_pa_cut_building_bombay_dyeing_spring_mills": {
+  "en": "$te_pa_cut_word$ $building_bombay_dyeing_spring_mills$",
+  "zh": "$te_pa_cut_word$$building_bombay_dyeing_spring_mills$"
+ },
+ "te_pa_cut_building_boston_dynamics_ai_institute": {
+  "en": "$te_pa_cut_word$ $building_boston_dynamics_ai_institute$",
+  "zh": "$te_pa_cut_word$$building_boston_dynamics_ai_institute$"
+ },
+ "te_pa_cut_building_bp_refinery_complex": {
+  "en": "$te_pa_cut_word$ $building_bp_refinery_complex$",
+  "zh": "$te_pa_cut_word$$building_bp_refinery_complex$"
+ },
+ "te_pa_cut_building_bunge_born_buenos_aires_grain_silo": {
+  "en": "$te_pa_cut_word$ $building_bunge_born_buenos_aires_grain_silo$",
+  "zh": "$te_pa_cut_word$$building_bunge_born_buenos_aires_grain_silo$"
+ },
+ "te_pa_cut_building_bytedance_data_fortress": {
+  "en": "$te_pa_cut_word$ $building_bytedance_data_fortress$",
+  "zh": "$te_pa_cut_word$$building_bytedance_data_fortress$"
+ },
+ "te_pa_cut_building_calcutta_electric_victoria_house": {
+  "en": "$te_pa_cut_word$ $building_calcutta_electric_victoria_house$",
+  "zh": "$te_pa_cut_word$$building_calcutta_electric_victoria_house$"
+ },
+ "te_pa_cut_building_caribbean_petroleum_maracaibo_depot": {
+  "en": "$te_pa_cut_word$ $building_caribbean_petroleum_maracaibo_depot$",
+  "zh": "$te_pa_cut_word$$building_caribbean_petroleum_maracaibo_depot$"
+ },
+ "te_pa_cut_building_carnegie_homestead_mill": {
+  "en": "$te_pa_cut_word$ $building_carnegie_homestead_mill$",
+  "zh": "$te_pa_cut_word$$building_carnegie_homestead_mill$"
+ },
+ "te_pa_cut_building_catl_gigafactory": {
+  "en": "$te_pa_cut_word$ $building_catl_gigafactory$",
+  "zh": "$te_pa_cut_word$$building_catl_gigafactory$"
+ },
+ "te_pa_cut_building_ccci_leopoldville_depot": {
+  "en": "$te_pa_cut_word$ $building_ccci_leopoldville_depot$",
+  "zh": "$te_pa_cut_word$$building_ccci_leopoldville_depot$"
+ },
+ "te_pa_cut_building_cfr_bucharest_railway_works": {
+  "en": "$te_pa_cut_word$ $building_cfr_bucharest_railway_works$",
+  "zh": "$te_pa_cut_word$$building_cfr_bucharest_railway_works$"
+ },
+ "te_pa_cut_building_cgv_haut_brion_estate": {
+  "en": "$te_pa_cut_word$ $building_cgv_haut_brion_estate$",
+  "zh": "$te_pa_cut_word$$building_cgv_haut_brion_estate$"
+ },
+ "te_pa_cut_building_chemical_plant": {
+  "en": "$te_pa_cut_word$ $building_chemical_plant$",
+  "zh": "$te_pa_cut_word$$building_chemical_plant$"
+ },
+ "te_pa_cut_building_chr_hansen_copenhagen_laboratory": {
+  "en": "$te_pa_cut_word$ $building_chr_hansen_copenhagen_laboratory$",
+  "zh": "$te_pa_cut_word$$building_chr_hansen_copenhagen_laboratory$"
+ },
+ "te_pa_cut_building_chromium_mine": {
+  "en": "$te_pa_cut_word$ $building_chromium_mine$",
+  "zh": "$te_pa_cut_word$$building_chromium_mine$"
+ },
+ "te_pa_cut_building_coal_mine": {
+  "en": "$te_pa_cut_word$ $building_coal_mine$",
+  "zh": "$te_pa_cut_word$$building_coal_mine$"
+ },
+ "te_pa_cut_building_coats_ferguslie_mills": {
+  "en": "$te_pa_cut_word$ $building_coats_ferguslie_mills$",
+  "zh": "$te_pa_cut_word$$building_coats_ferguslie_mills$"
+ },
+ "te_pa_cut_building_cochlear_global_hq": {
+  "en": "$te_pa_cut_word$ $building_cochlear_global_hq$",
+  "zh": "$te_pa_cut_word$$building_cochlear_global_hq$"
+ },
+ "te_pa_cut_building_cockerill_seraing_works": {
+  "en": "$te_pa_cut_word$ $building_cockerill_seraing_works$",
+  "zh": "$te_pa_cut_word$$building_cockerill_seraing_works$"
+ },
+ "te_pa_cut_building_coffee_plantation": {
+  "en": "$te_pa_cut_word$ $building_coffee_plantation$",
+  "zh": "$te_pa_cut_word$$building_coffee_plantation$"
+ },
+ "te_pa_cut_building_colt_hartford_armory": {
+  "en": "$te_pa_cut_word$ $building_colt_hartford_armory$",
+  "zh": "$te_pa_cut_word$$building_colt_hartford_armory$"
+ },
+ "te_pa_cut_building_construction_sector": {
+  "en": "$te_pa_cut_word$ $building_construction_sector$",
+  "zh": "$te_pa_cut_word$$building_construction_sector$"
+ },
+ "te_pa_cut_building_copper_mine": {
+  "en": "$te_pa_cut_word$ $building_copper_mine$",
+  "zh": "$te_pa_cut_word$$building_copper_mine$"
+ },
+ "te_pa_cut_building_cordoba_railway_alta_gracia_works": {
+  "en": "$te_pa_cut_word$ $building_cordoba_railway_alta_gracia_works$",
+  "zh": "$te_pa_cut_word$$building_cordoba_railway_alta_gracia_works$"
+ },
+ "te_pa_cut_building_cotton_plantation": {
+  "en": "$te_pa_cut_word$ $building_cotton_plantation$",
+  "zh": "$te_pa_cut_word$$building_cotton_plantation$"
+ },
+ "te_pa_cut_building_cramp_philadelphia_shipyard": {
+  "en": "$te_pa_cut_word$ $building_cramp_philadelphia_shipyard$",
+  "zh": "$te_pa_cut_word$$building_cramp_philadelphia_shipyard$"
+ },
+ "te_pa_cut_building_csfa_sicilian_sulfur_depot": {
+  "en": "$te_pa_cut_word$ $building_csfa_sicilian_sulfur_depot$",
+  "zh": "$te_pa_cut_word$$building_csfa_sicilian_sulfur_depot$"
+ },
+ "te_pa_cut_building_dassault_merignac_plant": {
+  "en": "$te_pa_cut_word$ $building_dassault_merignac_plant$",
+  "zh": "$te_pa_cut_word$$building_dassault_merignac_plant$"
+ },
+ "te_pa_cut_building_de_beers_sorting_office": {
+  "en": "$te_pa_cut_word$ $building_de_beers_sorting_office$",
+  "zh": "$te_pa_cut_word$$building_de_beers_sorting_office$"
+ },
+ "te_pa_cut_building_disney_world": {
+  "en": "$te_pa_cut_word$ $building_disney_world$",
+  "zh": "$te_pa_cut_word$$building_disney_world$"
+ },
+ "te_pa_cut_building_dmc_mulhouse_mills": {
+  "en": "$te_pa_cut_word$ $building_dmc_mulhouse_mills$",
+  "zh": "$te_pa_cut_word$$building_dmc_mulhouse_mills$"
+ },
+ "te_pa_cut_building_douro_wine_lodge": {
+  "en": "$te_pa_cut_word$ $building_douro_wine_lodge$",
+  "zh": "$te_pa_cut_word$$building_douro_wine_lodge$"
+ },
+ "te_pa_cut_building_dupont_experimental_station": {
+  "en": "$te_pa_cut_word$ $building_dupont_experimental_station$",
+  "zh": "$te_pa_cut_word$$building_dupont_experimental_station$"
+ },
+ "te_pa_cut_building_duro_la_felguera_steelworks": {
+  "en": "$te_pa_cut_word$ $building_duro_la_felguera_steelworks$",
+  "zh": "$te_pa_cut_word$$building_duro_la_felguera_steelworks$"
+ },
+ "te_pa_cut_building_dye_plantation": {
+  "en": "$te_pa_cut_word$ $building_dye_plantation$",
+  "zh": "$te_pa_cut_word$$building_dye_plantation$"
+ },
+ "te_pa_cut_building_eea_dock_sud_power_station": {
+  "en": "$te_pa_cut_word$ $building_eea_dock_sud_power_station$",
+  "zh": "$te_pa_cut_word$$building_eea_dock_sud_power_station$"
+ },
+ "te_pa_cut_building_egyptian_rail_cairo_central": {
+  "en": "$te_pa_cut_word$ $building_egyptian_rail_cairo_central$",
+  "zh": "$te_pa_cut_word$$building_egyptian_rail_cairo_central$"
+ },
+ "te_pa_cut_building_eic_trading_house": {
+  "en": "$te_pa_cut_word$ $building_eic_trading_house$",
+  "zh": "$te_pa_cut_word$$building_eic_trading_house$"
+ },
+ "te_pa_cut_building_el_aguila_tampico_refinery": {
+  "en": "$te_pa_cut_word$ $building_el_aguila_tampico_refinery$",
+  "zh": "$te_pa_cut_word$$building_el_aguila_tampico_refinery$"
+ },
+ "te_pa_cut_building_electricidad_caracas_power_house": {
+  "en": "$te_pa_cut_word$ $building_electricidad_caracas_power_house$",
+  "zh": "$te_pa_cut_word$$building_electricidad_caracas_power_house$"
+ },
+ "te_pa_cut_building_electrics_industry": {
+  "en": "$te_pa_cut_word$ $building_electrics_industry$",
+  "zh": "$te_pa_cut_word$$building_electrics_industry$"
+ },
+ "te_pa_cut_building_electrics_industry_appliances": {
+  "en": "$te_pa_cut_word$ $building_electrics_industry_appliances$",
+  "zh": "$te_pa_cut_word$$building_electrics_industry_appliances$"
+ },
+ "te_pa_cut_building_electrics_industry_radio": {
+  "en": "$te_pa_cut_word$ $building_electrics_industry_radio$",
+  "zh": "$te_pa_cut_word$$building_electrics_industry_radio$"
+ },
+ "te_pa_cut_building_electronic_components_and_semiconductor_industry": {
+  "en": "$te_pa_cut_word$ $building_electronic_components_and_semiconductor_industry$",
+  "zh": "$te_pa_cut_word$$building_electronic_components_and_semiconductor_industry$"
+ },
+ "te_pa_cut_building_elso_budapesti_steam_mill": {
+  "en": "$te_pa_cut_word$ $building_elso_budapesti_steam_mill$",
+  "zh": "$te_pa_cut_word$$building_elso_budapesti_steam_mill$"
+ },
+ "te_pa_cut_building_eni_palazzo": {
+  "en": "$te_pa_cut_word$ $building_eni_palazzo$",
+  "zh": "$te_pa_cut_word$$building_eni_palazzo$"
+ },
+ "te_pa_cut_building_ericsson_telefonplan": {
+  "en": "$te_pa_cut_word$ $building_ericsson_telefonplan$",
+  "zh": "$te_pa_cut_word$$building_ericsson_telefonplan$"
+ },
+ "te_pa_cut_building_erste_brunner_maschinenwerk": {
+  "en": "$te_pa_cut_word$ $building_erste_brunner_maschinenwerk$",
+  "zh": "$te_pa_cut_word$$building_erste_brunner_maschinenwerk$"
+ },
+ "te_pa_cut_building_espana_industrial_sants_mills": {
+  "en": "$te_pa_cut_word$ $building_espana_industrial_sants_mills$",
+  "zh": "$te_pa_cut_word$$building_espana_industrial_sants_mills$"
+ },
+ "te_pa_cut_building_estaleiro_maua_niteroi_dockyard": {
+  "en": "$te_pa_cut_word$ $building_estaleiro_maua_niteroi_dockyard$",
+  "zh": "$te_pa_cut_word$$building_estaleiro_maua_niteroi_dockyard$"
+ },
+ "te_pa_cut_building_estanifera_llallagua_tin_concentrator": {
+  "en": "$te_pa_cut_word$ $building_estanifera_llallagua_tin_concentrator$",
+  "zh": "$te_pa_cut_word$$building_estanifera_llallagua_tin_concentrator$"
+ },
+ "te_pa_cut_building_ethiopian_railway_dire_dawa_depot": {
+  "en": "$te_pa_cut_word$ $building_ethiopian_railway_dire_dawa_depot$",
+  "zh": "$te_pa_cut_word$$building_ethiopian_railway_dire_dawa_depot$"
+ },
+ "te_pa_cut_building_explosives_factory": {
+  "en": "$te_pa_cut_word$ $building_explosives_factory$",
+  "zh": "$te_pa_cut_word$$building_explosives_factory$"
+ },
+ "te_pa_cut_building_famae_santiago_arsenal": {
+  "en": "$te_pa_cut_word$ $building_famae_santiago_arsenal$",
+  "zh": "$te_pa_cut_word$$building_famae_santiago_arsenal$"
+ },
+ "te_pa_cut_building_fanuc_forest": {
+  "en": "$te_pa_cut_word$ $building_fanuc_forest$",
+  "zh": "$te_pa_cut_word$$building_fanuc_forest$"
+ },
+ "te_pa_cut_building_fcm_la_seyne_shipyard": {
+  "en": "$te_pa_cut_word$ $building_fcm_la_seyne_shipyard$",
+  "zh": "$te_pa_cut_word$$building_fcm_la_seyne_shipyard$"
+ },
+ "te_pa_cut_building_ferranti_hollinwood_works": {
+  "en": "$te_pa_cut_word$ $building_ferranti_hollinwood_works$",
+  "zh": "$te_pa_cut_word$$building_ferranti_hollinwood_works$"
+ },
+ "te_pa_cut_building_ferrari_maranello_factory": {
+  "en": "$te_pa_cut_word$ $building_ferrari_maranello_factory$",
+  "zh": "$te_pa_cut_word$$building_ferrari_maranello_factory$"
+ },
+ "te_pa_cut_building_fiat_lingotto_factory": {
+  "en": "$te_pa_cut_word$ $building_fiat_lingotto_factory$",
+  "zh": "$te_pa_cut_word$$building_fiat_lingotto_factory$"
+ },
+ "te_pa_cut_building_fishing_wharf": {
+  "en": "$te_pa_cut_word$ $building_fishing_wharf$",
+  "zh": "$te_pa_cut_word$$building_fishing_wharf$"
+ },
+ "te_pa_cut_building_foochow_mawei_dockyard": {
+  "en": "$te_pa_cut_word$ $building_foochow_mawei_dockyard$",
+  "zh": "$te_pa_cut_word$$building_foochow_mawei_dockyard$"
+ },
+ "te_pa_cut_building_food_industry": {
+  "en": "$te_pa_cut_word$ $building_food_industry$",
+  "zh": "$te_pa_cut_word$$building_food_industry$"
+ },
+ "te_pa_cut_building_ford_rouge_plant": {
+  "en": "$te_pa_cut_word$ $building_ford_rouge_plant$",
+  "zh": "$te_pa_cut_word$$building_ford_rouge_plant$"
+ },
+ "te_pa_cut_building_franco_belge_raismes_works": {
+  "en": "$te_pa_cut_word$ $building_franco_belge_raismes_works$",
+  "zh": "$te_pa_cut_word$$building_franco_belge_raismes_works$"
+ },
+ "te_pa_cut_building_fundicao_ipanema_sorocaba_foundry": {
+  "en": "$te_pa_cut_word$ $building_fundicao_ipanema_sorocaba_foundry$",
+  "zh": "$te_pa_cut_word$$building_fundicao_ipanema_sorocaba_foundry$"
+ },
+ "te_pa_cut_building_fundidora_monterrey_blast_furnace": {
+  "en": "$te_pa_cut_word$ $building_fundidora_monterrey_blast_furnace$",
+  "zh": "$te_pa_cut_word$$building_fundidora_monterrey_blast_furnace$"
+ },
+ "te_pa_cut_building_furniture_manufactory": {
+  "en": "$te_pa_cut_word$ $building_furniture_manufactory$",
+  "zh": "$te_pa_cut_word$$building_furniture_manufactory$"
+ },
+ "te_pa_cut_building_galician_boryslaw_oil_field": {
+  "en": "$te_pa_cut_word$ $building_galician_boryslaw_oil_field$",
+  "zh": "$te_pa_cut_word$$building_galician_boryslaw_oil_field$"
+ },
+ "te_pa_cut_building_gavrilovic_petrinja_meatworks": {
+  "en": "$te_pa_cut_word$ $building_gavrilovic_petrinja_meatworks$",
+  "zh": "$te_pa_cut_word$$building_gavrilovic_petrinja_meatworks$"
+ },
+ "te_pa_cut_building_gazprom_lakhta_center": {
+  "en": "$te_pa_cut_word$ $building_gazprom_lakhta_center$",
+  "zh": "$te_pa_cut_word$$building_gazprom_lakhta_center$"
+ },
+ "te_pa_cut_building_ge_schenectady_works": {
+  "en": "$te_pa_cut_word$ $building_ge_schenectady_works$",
+  "zh": "$te_pa_cut_word$$building_ge_schenectady_works$"
+ },
+ "te_pa_cut_building_genentech_dna_way_campus": {
+  "en": "$te_pa_cut_word$ $building_genentech_dna_way_campus$",
+  "zh": "$te_pa_cut_word$$building_genentech_dna_way_campus$"
+ },
+ "te_pa_cut_building_generic_arsenal": {
+  "en": "$te_pa_cut_word$ $building_generic_arsenal$",
+  "zh": "$te_pa_cut_word$$building_generic_arsenal$"
+ },
+ "te_pa_cut_building_generic_assay_office": {
+  "en": "$te_pa_cut_word$ $building_generic_assay_office$",
+  "zh": "$te_pa_cut_word$$building_generic_assay_office$"
+ },
+ "te_pa_cut_building_generic_chem_works": {
+  "en": "$te_pa_cut_word$ $building_generic_chem_works$",
+  "zh": "$te_pa_cut_word$$building_generic_chem_works$"
+ },
+ "te_pa_cut_building_generic_cold_storage": {
+  "en": "$te_pa_cut_word$ $building_generic_cold_storage$",
+  "zh": "$te_pa_cut_word$$building_generic_cold_storage$"
+ },
+ "te_pa_cut_building_generic_colonial_depot": {
+  "en": "$te_pa_cut_word$ $building_generic_colonial_depot$",
+  "zh": "$te_pa_cut_word$$building_generic_colonial_depot$"
+ },
+ "te_pa_cut_building_generic_data_fortress": {
+  "en": "$te_pa_cut_word$ $building_generic_data_fortress$",
+  "zh": "$te_pa_cut_word$$building_generic_data_fortress$"
+ },
+ "te_pa_cut_building_generic_dry_dock": {
+  "en": "$te_pa_cut_word$ $building_generic_dry_dock$",
+  "zh": "$te_pa_cut_word$$building_generic_dry_dock$"
+ },
+ "te_pa_cut_building_generic_dye_fiber_park": {
+  "en": "$te_pa_cut_word$ $building_generic_dye_fiber_park$",
+  "zh": "$te_pa_cut_word$$building_generic_dye_fiber_park$"
+ },
+ "te_pa_cut_building_generic_electronics_lab": {
+  "en": "$te_pa_cut_word$ $building_generic_electronics_lab$",
+  "zh": "$te_pa_cut_word$$building_generic_electronics_lab$"
+ },
+ "te_pa_cut_building_generic_export_warehouse": {
+  "en": "$te_pa_cut_word$ $building_generic_export_warehouse$",
+  "zh": "$te_pa_cut_word$$building_generic_export_warehouse$"
+ },
+ "te_pa_cut_building_generic_fish_market": {
+  "en": "$te_pa_cut_word$ $building_generic_fish_market$",
+  "zh": "$te_pa_cut_word$$building_generic_fish_market$"
+ },
+ "te_pa_cut_building_generic_foundry_complex": {
+  "en": "$te_pa_cut_word$ $building_generic_foundry_complex$",
+  "zh": "$te_pa_cut_word$$building_generic_foundry_complex$"
+ },
+ "te_pa_cut_building_generic_furniture_showroom": {
+  "en": "$te_pa_cut_word$ $building_generic_furniture_showroom$",
+  "zh": "$te_pa_cut_word$$building_generic_furniture_showroom$"
+ },
+ "te_pa_cut_building_generic_granary_complex": {
+  "en": "$te_pa_cut_word$ $building_generic_granary_complex$",
+  "zh": "$te_pa_cut_word$$building_generic_granary_complex$"
+ },
+ "te_pa_cut_building_generic_industrial_zone": {
+  "en": "$te_pa_cut_word$ $building_generic_industrial_zone$",
+  "zh": "$te_pa_cut_word$$building_generic_industrial_zone$"
+ },
+ "te_pa_cut_building_generic_logistics_hub": {
+  "en": "$te_pa_cut_word$ $building_generic_logistics_hub$",
+  "zh": "$te_pa_cut_word$$building_generic_logistics_hub$"
+ },
+ "te_pa_cut_building_generic_lumber_yard": {
+  "en": "$te_pa_cut_word$ $building_generic_lumber_yard$",
+  "zh": "$te_pa_cut_word$$building_generic_lumber_yard$"
+ },
+ "te_pa_cut_building_generic_machine_shop": {
+  "en": "$te_pa_cut_word$ $building_generic_machine_shop$",
+  "zh": "$te_pa_cut_word$$building_generic_machine_shop$"
+ },
+ "te_pa_cut_building_generic_materials_lab": {
+  "en": "$te_pa_cut_word$ $building_generic_materials_lab$",
+  "zh": "$te_pa_cut_word$$building_generic_materials_lab$"
+ },
+ "te_pa_cut_building_generic_media_hq": {
+  "en": "$te_pa_cut_word$ $building_generic_media_hq$",
+  "zh": "$te_pa_cut_word$$building_generic_media_hq$"
+ },
+ "te_pa_cut_building_generic_mineral_refinery": {
+  "en": "$te_pa_cut_word$ $building_generic_mineral_refinery$",
+  "zh": "$te_pa_cut_word$$building_generic_mineral_refinery$"
+ },
+ "te_pa_cut_building_generic_motor_works": {
+  "en": "$te_pa_cut_word$ $building_generic_motor_works$",
+  "zh": "$te_pa_cut_word$$building_generic_motor_works$"
+ },
+ "te_pa_cut_building_generic_ordnance_depot": {
+  "en": "$te_pa_cut_word$ $building_generic_ordnance_depot$",
+  "zh": "$te_pa_cut_word$$building_generic_ordnance_depot$"
+ },
+ "te_pa_cut_building_generic_ore_processing": {
+  "en": "$te_pa_cut_word$ $building_generic_ore_processing$",
+  "zh": "$te_pa_cut_word$$building_generic_ore_processing$"
+ },
+ "te_pa_cut_building_generic_paper_mill_complex": {
+  "en": "$te_pa_cut_word$ $building_generic_paper_mill_complex$",
+  "zh": "$te_pa_cut_word$$building_generic_paper_mill_complex$"
+ },
+ "te_pa_cut_building_generic_power_hub": {
+  "en": "$te_pa_cut_word$ $building_generic_power_hub$",
+  "zh": "$te_pa_cut_word$$building_generic_power_hub$"
+ },
+ "te_pa_cut_building_generic_proving_grounds": {
+  "en": "$te_pa_cut_word$ $building_generic_proving_grounds$",
+  "zh": "$te_pa_cut_word$$building_generic_proving_grounds$"
+ },
+ "te_pa_cut_building_generic_rd_complex": {
+  "en": "$te_pa_cut_word$ $building_generic_rd_complex$",
+  "zh": "$te_pa_cut_word$$building_generic_rd_complex$"
+ },
+ "te_pa_cut_building_generic_resource_depository": {
+  "en": "$te_pa_cut_word$ $building_generic_resource_depository$",
+  "zh": "$te_pa_cut_word$$building_generic_resource_depository$"
+ },
+ "te_pa_cut_building_generic_robotics_institute": {
+  "en": "$te_pa_cut_word$ $building_generic_robotics_institute$",
+  "zh": "$te_pa_cut_word$$building_generic_robotics_institute$"
+ },
+ "te_pa_cut_building_generic_silk_exchange": {
+  "en": "$te_pa_cut_word$ $building_generic_silk_exchange$",
+  "zh": "$te_pa_cut_word$$building_generic_silk_exchange$"
+ },
+ "te_pa_cut_building_generic_tank_farm": {
+  "en": "$te_pa_cut_word$ $building_generic_tank_farm$",
+  "zh": "$te_pa_cut_word$$building_generic_tank_farm$"
+ },
+ "te_pa_cut_building_generic_textile_depot": {
+  "en": "$te_pa_cut_word$ $building_generic_textile_depot$",
+  "zh": "$te_pa_cut_word$$building_generic_textile_depot$"
  },
  "te_pa_cut_building_generic_vintner_hall": {
   "en": "$te_pa_cut_word$ Vintner’s Hall",
   "zh": "$te_pa_cut_word$葡萄酒商会馆"
  },
+ "te_pa_cut_building_getzner_bludenz_textile_works": {
+  "en": "$te_pa_cut_word$ $building_getzner_bludenz_textile_works$",
+  "zh": "$te_pa_cut_word$$building_getzner_bludenz_textile_works$"
+ },
+ "te_pa_cut_building_glassworks": {
+  "en": "$te_pa_cut_word$ $building_glassworks$",
+  "zh": "$te_pa_cut_word$$building_glassworks$"
+ },
+ "te_pa_cut_building_gold_mine": {
+  "en": "$te_pa_cut_word$ $building_gold_mine$",
+  "zh": "$te_pa_cut_word$$building_gold_mine$"
+ },
+ "te_pa_cut_building_googleplex": {
+  "en": "$te_pa_cut_word$ $building_googleplex$",
+  "zh": "$te_pa_cut_word$$building_googleplex$"
+ },
+ "te_pa_cut_building_gotaverken_gothenburg_shipyard": {
+  "en": "$te_pa_cut_word$ $building_gotaverken_gothenburg_shipyard$",
+  "zh": "$te_pa_cut_word$$building_gotaverken_gothenburg_shipyard$"
+ },
+ "te_pa_cut_building_gran_azucarera_aranjuez_refinery": {
+  "en": "$te_pa_cut_word$ $building_gran_azucarera_aranjuez_refinery$",
+  "zh": "$te_pa_cut_word$$building_gran_azucarera_aranjuez_refinery$"
+ },
+ "te_pa_cut_building_graphite_mine": {
+  "en": "$te_pa_cut_word$ $building_graphite_mine$",
+  "zh": "$te_pa_cut_word$$building_graphite_mine$"
+ },
+ "te_pa_cut_building_great_indian_railway_jamalpur_works": {
+  "en": "$te_pa_cut_word$ $building_great_indian_railway_jamalpur_works$",
+  "zh": "$te_pa_cut_word$$building_great_indian_railway_jamalpur_works$"
+ },
  "te_pa_cut_building_guinness_st_james_gate_brewery": {
   "en": "$te_pa_cut_word$ Guinness St. James’s Gate Brewery",
   "zh": "$te_pa_cut_word$健力士圣詹姆斯之门啤酒厂"
  },
+ "te_pa_cut_building_guthrie_singapore_agency": {
+  "en": "$te_pa_cut_word$ $building_guthrie_singapore_agency$",
+  "zh": "$te_pa_cut_word$$building_guthrie_singapore_agency$"
+ },
+ "te_pa_cut_building_gwr_swindon_works": {
+  "en": "$te_pa_cut_word$ $building_gwr_swindon_works$",
+  "zh": "$te_pa_cut_word$$building_gwr_swindon_works$"
+ },
+ "te_pa_cut_building_hanka_precision_hq": {
+  "en": "$te_pa_cut_word$ $building_hanka_precision_hq$",
+  "zh": "$te_pa_cut_word$$building_hanka_precision_hq$"
+ },
+ "te_pa_cut_building_hanseong_jeongi_gwanghwamun_station": {
+  "en": "$te_pa_cut_word$ $building_hanseong_jeongi_gwanghwamun_station$",
+  "zh": "$te_pa_cut_word$$building_hanseong_jeongi_gwanghwamun_station$"
+ },
+ "te_pa_cut_building_hanyang_arsenal_iron_works": {
+  "en": "$te_pa_cut_word$ $building_hanyang_arsenal_iron_works$",
+  "zh": "$te_pa_cut_word$$building_hanyang_arsenal_iron_works$"
+ },
  "te_pa_cut_building_hbc_york_factory": {
   "en": "$te_pa_cut_word$ Hudson’s Bay York Factory",
   "zh": "$te_pa_cut_word$哈得孙湾约克法克特里"
+ },
+ "te_pa_cut_building_highway": {
+  "en": "$te_pa_cut_word$ $building_highway$",
+  "zh": "$te_pa_cut_word$$building_highway$"
+ },
+ "te_pa_cut_building_hispano_suiza_barcelona_factory": {
+  "en": "$te_pa_cut_word$ $building_hispano_suiza_barcelona_factory$",
+  "zh": "$te_pa_cut_word$$building_hispano_suiza_barcelona_factory$"
+ },
+ "te_pa_cut_building_hp_labs": {
+  "en": "$te_pa_cut_word$ $building_hp_labs$",
+  "zh": "$te_pa_cut_word$$building_hp_labs$"
+ },
+ "te_pa_cut_building_huawei_ox_horn_campus": {
+  "en": "$te_pa_cut_word$ $building_huawei_ox_horn_campus$",
+  "zh": "$te_pa_cut_word$$building_huawei_ox_horn_campus$"
+ },
+ "te_pa_cut_building_hughes_yuzovka_steelworks": {
+  "en": "$te_pa_cut_word$ $building_hughes_yuzovka_steelworks$",
+  "zh": "$te_pa_cut_word$$building_hughes_yuzovka_steelworks$"
+ },
+ "te_pa_cut_building_hydro_plant": {
+  "en": "$te_pa_cut_word$ $building_hydro_plant$",
+  "zh": "$te_pa_cut_word$$building_hydro_plant$"
+ },
+ "te_pa_cut_building_hyundai_ulsan_factory": {
+  "en": "$te_pa_cut_word$ $building_hyundai_ulsan_factory$",
+  "zh": "$te_pa_cut_word$$building_hyundai_ulsan_factory$"
+ },
+ "te_pa_cut_building_ig_farben_buna_werke": {
+  "en": "$te_pa_cut_word$ $building_ig_farben_buna_werke$",
+  "zh": "$te_pa_cut_word$$building_ig_farben_buna_werke$"
+ },
+ "te_pa_cut_building_ikea_almhult_campus": {
+  "en": "$te_pa_cut_word$ $building_ikea_almhult_campus$",
+  "zh": "$te_pa_cut_word$$building_ikea_almhult_campus$"
+ },
+ "te_pa_cut_building_ilva_bagnoli_steelworks": {
+  "en": "$te_pa_cut_word$ $building_ilva_bagnoli_steelworks$",
+  "zh": "$te_pa_cut_word$$building_ilva_bagnoli_steelworks$"
+ },
+ "te_pa_cut_building_imperial_arsenal_golden_horn": {
+  "en": "$te_pa_cut_word$ $building_imperial_arsenal_golden_horn$",
+  "zh": "$te_pa_cut_word$$building_imperial_arsenal_golden_horn$"
+ },
+ "te_pa_cut_building_imperial_tobacco_wills_factory": {
+  "en": "$te_pa_cut_word$ $building_imperial_tobacco_wills_factory$",
+  "zh": "$te_pa_cut_word$$building_imperial_tobacco_wills_factory$"
+ },
+ "te_pa_cut_building_industrial_mineral_salt_mine": {
+  "en": "$te_pa_cut_word$ $building_industrial_mineral_salt_mine$",
+  "zh": "$te_pa_cut_word$$building_industrial_mineral_salt_mine$"
+ },
+ "te_pa_cut_building_infosys_mysore_campus": {
+  "en": "$te_pa_cut_word$ $building_infosys_mysore_campus$",
+  "zh": "$te_pa_cut_word$$building_infosys_mysore_campus$"
+ },
+ "te_pa_cut_building_ingen_biological_preserve": {
+  "en": "$te_pa_cut_word$ $building_ingen_biological_preserve$",
+  "zh": "$te_pa_cut_word$$building_ingen_biological_preserve$"
+ },
+ "te_pa_cut_building_ingolstadt_power_station": {
+  "en": "$te_pa_cut_word$ $building_ingolstadt_power_station$",
+  "zh": "$te_pa_cut_word$$building_ingolstadt_power_station$"
+ },
+ "te_pa_cut_building_intel_ronler_acres": {
+  "en": "$te_pa_cut_word$ $building_intel_ronler_acres$",
+  "zh": "$te_pa_cut_word$$building_intel_ronler_acres$"
+ },
+ "te_pa_cut_building_iranian_state_railway_veresk_station": {
+  "en": "$te_pa_cut_word$ $building_iranian_state_railway_veresk_station$",
+  "zh": "$te_pa_cut_word$$building_iranian_state_railway_veresk_station$"
+ },
+ "te_pa_cut_building_iron_mine": {
+  "en": "$te_pa_cut_word$ $building_iron_mine$",
+  "zh": "$te_pa_cut_word$$building_iron_mine$"
+ },
+ "te_pa_cut_building_izhevsk_arms_factory": {
+  "en": "$te_pa_cut_word$ $building_izhevsk_arms_factory$",
+  "zh": "$te_pa_cut_word$$building_izhevsk_arms_factory$"
+ },
+ "te_pa_cut_building_jardine_princeps_house": {
+  "en": "$te_pa_cut_word$ $building_jardine_princeps_house$",
+  "zh": "$te_pa_cut_word$$building_jardine_princeps_house$"
+ },
+ "te_pa_cut_building_jiangnan_nanjing_brocade_hall": {
+  "en": "$te_pa_cut_word$ $building_jiangnan_nanjing_brocade_hall$",
+  "zh": "$te_pa_cut_word$$building_jiangnan_nanjing_brocade_hall$"
+ },
+ "te_pa_cut_building_jingdezhen_imperial_kiln": {
+  "en": "$te_pa_cut_word$ $building_jingdezhen_imperial_kiln$",
+  "zh": "$te_pa_cut_word$$building_jingdezhen_imperial_kiln$"
+ },
+ "te_pa_cut_building_john_brown_clydebank_yard": {
+  "en": "$te_pa_cut_word$ $building_john_brown_clydebank_yard$",
+  "zh": "$te_pa_cut_word$$building_john_brown_clydebank_yard$"
+ },
+ "te_pa_cut_building_john_holt_lagos_trading_house": {
+  "en": "$te_pa_cut_word$ $building_john_holt_lagos_trading_house$",
+  "zh": "$te_pa_cut_word$$building_john_holt_lagos_trading_house$"
+ },
+ "te_pa_cut_building_jsr_yokkaichi_complex": {
+  "en": "$te_pa_cut_word$ $building_jsr_yokkaichi_complex$",
+  "zh": "$te_pa_cut_word$$building_jsr_yokkaichi_complex$"
+ },
+ "te_pa_cut_building_jsw_vijayanagar_works": {
+  "en": "$te_pa_cut_word$ $building_jsw_vijayanagar_works$",
+  "zh": "$te_pa_cut_word$$building_jsw_vijayanagar_works$"
+ },
+ "te_pa_cut_building_kablin_zarate_paper_mill": {
+  "en": "$te_pa_cut_word$ $building_kablin_zarate_paper_mill$",
+  "zh": "$te_pa_cut_word$$building_kablin_zarate_paper_mill$"
+ },
+ "te_pa_cut_building_kaiping_tangshan_colliery": {
+  "en": "$te_pa_cut_word$ $building_kaiping_tangshan_colliery$",
+  "zh": "$te_pa_cut_word$$building_kaiping_tangshan_colliery$"
+ },
+ "te_pa_cut_building_kinkozan_kiyomizu_kiln": {
+  "en": "$te_pa_cut_word$ $building_kinkozan_kiyomizu_kiln$",
+  "zh": "$te_pa_cut_word$$building_kinkozan_kiyomizu_kiln$"
+ },
+ "te_pa_cut_building_kirgizian_copper_smelter": {
+  "en": "$te_pa_cut_word$ $building_kirgizian_copper_smelter$",
+  "zh": "$te_pa_cut_word$$building_kirgizian_copper_smelter$"
+ },
+ "te_pa_cut_building_klanicko_belgrade_slaughterhouse": {
+  "en": "$te_pa_cut_word$ $building_klanicko_belgrade_slaughterhouse$",
+  "zh": "$te_pa_cut_word$$building_klanicko_belgrade_slaughterhouse$"
+ },
+ "te_pa_cut_building_klein_galician_paper_mill": {
+  "en": "$te_pa_cut_word$ $building_klein_galician_paper_mill$",
+  "zh": "$te_pa_cut_word$$building_klein_galician_paper_mill$"
+ },
+ "te_pa_cut_building_kouppas_piraeus_foundry": {
+  "en": "$te_pa_cut_word$ $building_kouppas_piraeus_foundry$",
+  "zh": "$te_pa_cut_word$$building_kouppas_piraeus_foundry$"
+ },
+ "te_pa_cut_building_krupp_essen_works": {
+  "en": "$te_pa_cut_word$ $building_krupp_essen_works$",
+  "zh": "$te_pa_cut_word$$building_krupp_essen_works$"
+ },
+ "te_pa_cut_building_la_rosada_buenos_aires_arsenal": {
+  "en": "$te_pa_cut_word$ $building_la_rosada_buenos_aires_arsenal$",
+  "zh": "$te_pa_cut_word$$building_la_rosada_buenos_aires_arsenal$"
+ },
+ "te_pa_cut_building_lanfang_pontianak_kongsi_house": {
+  "en": "$te_pa_cut_word$ $building_lanfang_pontianak_kongsi_house$",
+  "zh": "$te_pa_cut_word$$building_lanfang_pontianak_kongsi_house$"
+ },
+ "te_pa_cut_building_lead_mine": {
+  "en": "$te_pa_cut_word$ $building_lead_mine$",
+  "zh": "$te_pa_cut_word$$building_lead_mine$"
+ },
+ "te_pa_cut_building_lee_wilson_plantation_depot": {
+  "en": "$te_pa_cut_word$ $building_lee_wilson_plantation_depot$",
+  "zh": "$te_pa_cut_word$$building_lee_wilson_plantation_depot$"
+ },
+ "te_pa_cut_building_lilpop_warsaw_metalworks": {
+  "en": "$te_pa_cut_word$ $building_lilpop_warsaw_metalworks$",
+  "zh": "$te_pa_cut_word$$building_lilpop_warsaw_metalworks$"
+ },
+ "te_pa_cut_building_lithium_mine": {
+  "en": "$te_pa_cut_word$ $building_lithium_mine$",
+  "zh": "$te_pa_cut_word$$building_lithium_mine$"
+ },
+ "te_pa_cut_building_livestock_ranch": {
+  "en": "$te_pa_cut_word$ $building_livestock_ranch$",
+  "zh": "$te_pa_cut_word$$building_livestock_ranch$"
+ },
+ "te_pa_cut_building_lkab_kiruna_mine": {
+  "en": "$te_pa_cut_word$ $building_lkab_kiruna_mine$",
+  "zh": "$te_pa_cut_word$$building_lkab_kiruna_mine$"
+ },
+ "te_pa_cut_building_lockheed_skunk_works": {
+  "en": "$te_pa_cut_word$ $building_lockheed_skunk_works$",
+  "zh": "$te_pa_cut_word$$building_lockheed_skunk_works$"
+ },
+ "te_pa_cut_building_logging_camp": {
+  "en": "$te_pa_cut_word$ $building_logging_camp$",
+  "zh": "$te_pa_cut_word$$building_logging_camp$"
+ },
+ "te_pa_cut_building_madura_mills_madurai_complex": {
+  "en": "$te_pa_cut_word$ $building_madura_mills_madurai_complex$",
+  "zh": "$te_pa_cut_word$$building_madura_mills_madurai_complex$"
+ },
+ "te_pa_cut_building_maize_farm": {
+  "en": "$te_pa_cut_word$ $building_maize_farm$",
+  "zh": "$te_pa_cut_word$$building_maize_farm$"
+ },
+ "te_pa_cut_building_manfred_weiss_csepel_works": {
+  "en": "$te_pa_cut_word$ $building_manfred_weiss_csepel_works$",
+  "zh": "$te_pa_cut_word$$building_manfred_weiss_csepel_works$"
+ },
+ "te_pa_cut_building_manganese_mine": {
+  "en": "$te_pa_cut_word$ $building_manganese_mine$",
+  "zh": "$te_pa_cut_word$$building_manganese_mine$"
+ },
+ "te_pa_cut_building_mantero_como_silk_mill": {
+  "en": "$te_pa_cut_word$ $building_mantero_como_silk_mill$",
+  "zh": "$te_pa_cut_word$$building_mantero_como_silk_mill$"
+ },
+ "te_pa_cut_building_mantetsu_dalian_railway_hub": {
+  "en": "$te_pa_cut_word$ $building_mantetsu_dalian_railway_hub$",
+  "zh": "$te_pa_cut_word$$building_mantetsu_dalian_railway_hub$"
+ },
+ "te_pa_cut_building_maple_tottenham_court_showroom": {
+  "en": "$te_pa_cut_word$ $building_maple_tottenham_court_showroom$",
+  "zh": "$te_pa_cut_word$$building_maple_tottenham_court_showroom$"
+ },
+ "te_pa_cut_building_markwald_bangkok_rice_mill": {
+  "en": "$te_pa_cut_word$ $building_markwald_bangkok_rice_mill$",
+  "zh": "$te_pa_cut_word$$building_markwald_bangkok_rice_mill$"
+ },
+ "te_pa_cut_building_massey_harris_toronto_implement_works": {
+  "en": "$te_pa_cut_word$ $building_massey_harris_toronto_implement_works$",
+  "zh": "$te_pa_cut_word$$building_massey_harris_toronto_implement_works$"
+ },
+ "te_pa_cut_building_mav_budapest_locomotive_works": {
+  "en": "$te_pa_cut_word$ $building_mav_budapest_locomotive_works$",
+  "zh": "$te_pa_cut_word$$building_mav_budapest_locomotive_works$"
+ },
+ "te_pa_cut_building_megastructure_consortium_hq": {
+  "en": "$te_pa_cut_word$ $building_megastructure_consortium_hq$",
+  "zh": "$te_pa_cut_word$$building_megastructure_consortium_hq$"
+ },
+ "te_pa_cut_building_meissen_porcelain_manufactory": {
+  "en": "$te_pa_cut_word$ $building_meissen_porcelain_manufactory$",
+  "zh": "$te_pa_cut_word$$building_meissen_porcelain_manufactory$"
+ },
+ "te_pa_cut_building_mfo_oerlikon_works": {
+  "en": "$te_pa_cut_word$ $building_mfo_oerlikon_works$",
+  "zh": "$te_pa_cut_word$$building_mfo_oerlikon_works$"
+ },
+ "te_pa_cut_building_michelin_clermont_ferrand": {
+  "en": "$te_pa_cut_word$ $building_michelin_clermont_ferrand$",
+  "zh": "$te_pa_cut_word$$building_michelin_clermont_ferrand$"
+ },
+ "te_pa_cut_building_microsoft_redmond_campus": {
+  "en": "$te_pa_cut_word$ $building_microsoft_redmond_campus$",
+  "zh": "$te_pa_cut_word$$building_microsoft_redmond_campus$"
+ },
+ "te_pa_cut_building_millet_farm": {
+  "en": "$te_pa_cut_word$ $building_millet_farm$",
+  "zh": "$te_pa_cut_word$$building_millet_farm$"
+ },
+ "te_pa_cut_building_mind_upload_nexus": {
+  "en": "$te_pa_cut_word$ $building_mind_upload_nexus$",
+  "zh": "$te_pa_cut_word$$building_mind_upload_nexus$"
+ },
+ "te_pa_cut_building_misr_mahalla_textile_complex": {
+  "en": "$te_pa_cut_word$ $building_misr_mahalla_textile_complex$",
+  "zh": "$te_pa_cut_word$$building_misr_mahalla_textile_complex$"
+ },
+ "te_pa_cut_building_mitsubishi_nagasaki_shipyard": {
+  "en": "$te_pa_cut_word$ $building_mitsubishi_nagasaki_shipyard$",
+  "zh": "$te_pa_cut_word$$building_mitsubishi_nagasaki_shipyard$"
+ },
+ "te_pa_cut_building_mitsui_trading_house": {
+  "en": "$te_pa_cut_word$ $building_mitsui_trading_house$",
+  "zh": "$te_pa_cut_word$$building_mitsui_trading_house$"
+ },
+ "te_pa_cut_building_mokta_el_hadid_beni_saf_mine": {
+  "en": "$te_pa_cut_word$ $building_mokta_el_hadid_beni_saf_mine$",
+  "zh": "$te_pa_cut_word$$building_mokta_el_hadid_beni_saf_mine$"
+ },
+ "te_pa_cut_building_monsanto_chesterfield_center": {
+  "en": "$te_pa_cut_word$ $building_monsanto_chesterfield_center$",
+  "zh": "$te_pa_cut_word$$building_monsanto_chesterfield_center$"
+ },
+ "te_pa_cut_building_morozov_orekhovo_zuevo_mills": {
+  "en": "$te_pa_cut_word$ $building_morozov_orekhovo_zuevo_mills$",
+  "zh": "$te_pa_cut_word$$building_morozov_orekhovo_zuevo_mills$"
+ },
+ "te_pa_cut_building_moscow_irrigation_cotton_depot": {
+  "en": "$te_pa_cut_word$ $building_moscow_irrigation_cotton_depot$",
+  "zh": "$te_pa_cut_word$$building_moscow_irrigation_cotton_depot$"
+ },
+ "te_pa_cut_building_moser_karlsbad_glass_works": {
+  "en": "$te_pa_cut_word$ $building_moser_karlsbad_glass_works$",
+  "zh": "$te_pa_cut_word$$building_moser_karlsbad_glass_works$"
+ },
+ "te_pa_cut_building_motor_industry": {
+  "en": "$te_pa_cut_word$ $building_motor_industry$",
+  "zh": "$te_pa_cut_word$$building_motor_industry$"
+ },
+ "te_pa_cut_building_mozambique_company_beira_concession": {
+  "en": "$te_pa_cut_word$ $building_mozambique_company_beira_concession$",
+  "zh": "$te_pa_cut_word$$building_mozambique_company_beira_concession$"
+ },
+ "te_pa_cut_building_munition_plant": {
+  "en": "$te_pa_cut_word$ $building_munition_plant$",
+  "zh": "$te_pa_cut_word$$building_munition_plant$"
+ },
+ "te_pa_cut_building_nam_dinh_textile_plant": {
+  "en": "$te_pa_cut_word$ $building_nam_dinh_textile_plant$",
+  "zh": "$te_pa_cut_word$$building_nam_dinh_textile_plant$"
+ },
+ "te_pa_cut_building_nanofabrication_center": {
+  "en": "$te_pa_cut_word$ $building_nanofabrication_center$",
+  "zh": "$te_pa_cut_word$$building_nanofabrication_center$"
+ },
+ "te_pa_cut_building_nederlandse_petroleum_pangkalan_depot": {
+  "en": "$te_pa_cut_word$ $building_nederlandse_petroleum_pangkalan_depot$",
+  "zh": "$te_pa_cut_word$$building_nederlandse_petroleum_pangkalan_depot$"
+ },
+ "te_pa_cut_building_netflix_animation_studios": {
+  "en": "$te_pa_cut_word$ $building_netflix_animation_studios$",
+  "zh": "$te_pa_cut_word$$building_netflix_animation_studios$"
+ },
+ "te_pa_cut_building_network_infrastructure": {
+  "en": "$te_pa_cut_word$ $building_network_infrastructure$",
+  "zh": "$te_pa_cut_word$$building_network_infrastructure$"
+ },
+ "te_pa_cut_building_neurovault_hq": {
+  "en": "$te_pa_cut_word$ $building_neurovault_hq$",
+  "zh": "$te_pa_cut_word$$building_neurovault_hq$"
+ },
+ "te_pa_cut_building_nhm_factorij_batavia": {
+  "en": "$te_pa_cut_word$ $building_nhm_factorij_batavia$",
+  "zh": "$te_pa_cut_word$$building_nhm_factorij_batavia$"
+ },
+ "te_pa_cut_building_nickel_cobalt_mine": {
+  "en": "$te_pa_cut_word$ $building_nickel_cobalt_mine$",
+  "zh": "$te_pa_cut_word$$building_nickel_cobalt_mine$"
+ },
+ "te_pa_cut_building_nintendo_development_center": {
+  "en": "$te_pa_cut_word$ $building_nintendo_development_center$",
+  "zh": "$te_pa_cut_word$$building_nintendo_development_center$"
+ },
+ "te_pa_cut_building_nioc_masjed_soleyman_field": {
+  "en": "$te_pa_cut_word$ $building_nioc_masjed_soleyman_field$",
+  "zh": "$te_pa_cut_word$$building_nioc_masjed_soleyman_field$"
+ },
+ "te_pa_cut_building_nobel_baku_refinery": {
+  "en": "$te_pa_cut_word$ $building_nobel_baku_refinery$",
+  "zh": "$te_pa_cut_word$$building_nobel_baku_refinery$"
+ },
+ "te_pa_cut_building_noda_shoyu_goyogura": {
+  "en": "$te_pa_cut_word$ $building_noda_shoyu_goyogura$",
+  "zh": "$te_pa_cut_word$$building_noda_shoyu_goyogura$"
+ },
+ "te_pa_cut_building_nokia_cable_works": {
+  "en": "$te_pa_cut_word$ $building_nokia_cable_works$",
+  "zh": "$te_pa_cut_word$$building_nokia_cable_works$"
+ },
+ "te_pa_cut_building_norsk_hydro_rjukan_plant": {
+  "en": "$te_pa_cut_word$ $building_norsk_hydro_rjukan_plant$",
+  "zh": "$te_pa_cut_word$$building_norsk_hydro_rjukan_plant$"
+ },
+ "te_pa_cut_building_novo_nordisk_kalundborg_plant": {
+  "en": "$te_pa_cut_word$ $building_novo_nordisk_kalundborg_plant$",
+  "zh": "$te_pa_cut_word$$building_novo_nordisk_kalundborg_plant$"
+ },
+ "te_pa_cut_building_nuclear_plant": {
+  "en": "$te_pa_cut_word$ $building_nuclear_plant$",
+  "zh": "$te_pa_cut_word$$building_nuclear_plant$"
+ },
+ "te_pa_cut_building_nvidia_endeavor_campus": {
+  "en": "$te_pa_cut_word$ $building_nvidia_endeavor_campus$",
+  "zh": "$te_pa_cut_word$$building_nvidia_endeavor_campus$"
+ },
+ "te_pa_cut_building_ocean_mine": {
+  "en": "$te_pa_cut_word$ $building_ocean_mine$",
+  "zh": "$te_pa_cut_word$$building_ocean_mine$"
+ },
+ "te_pa_cut_building_ocmc_unsan_gold_mines": {
+  "en": "$te_pa_cut_word$ $building_ocmc_unsan_gold_mines$",
+  "zh": "$te_pa_cut_word$$building_ocmc_unsan_gold_mines$"
+ },
+ "te_pa_cut_building_ocp_khouribga_mine": {
+  "en": "$te_pa_cut_word$ $building_ocp_khouribga_mine$",
+  "zh": "$te_pa_cut_word$$building_ocp_khouribga_mine$"
+ },
+ "te_pa_cut_building_oevg_steyr_arms_works": {
+  "en": "$te_pa_cut_word$ $building_oevg_steyr_arms_works$",
+  "zh": "$te_pa_cut_word$$building_oevg_steyr_arms_works$"
+ },
+ "te_pa_cut_building_oil_rig": {
+  "en": "$te_pa_cut_word$ $building_oil_rig$",
+  "zh": "$te_pa_cut_word$$building_oil_rig$"
+ },
+ "te_pa_cut_building_ong_lung_sheng_tea_warehouse": {
+  "en": "$te_pa_cut_word$ $building_ong_lung_sheng_tea_warehouse$",
+  "zh": "$te_pa_cut_word$$building_ong_lung_sheng_tea_warehouse$"
+ },
+ "te_pa_cut_building_openai_research_lab": {
+  "en": "$te_pa_cut_word$ $building_openai_research_lab$",
+  "zh": "$te_pa_cut_word$$building_openai_research_lab$"
+ },
+ "te_pa_cut_building_opium_ghazipur_factory": {
+  "en": "$te_pa_cut_word$ $building_opium_ghazipur_factory$",
+  "zh": "$te_pa_cut_word$$building_opium_ghazipur_factory$"
+ },
+ "te_pa_cut_building_opium_plantation": {
+  "en": "$te_pa_cut_word$ $building_opium_plantation$",
+  "zh": "$te_pa_cut_word$$building_opium_plantation$"
+ },
+ "te_pa_cut_building_oracle_cloud_data_center": {
+  "en": "$te_pa_cut_word$ $building_oracle_cloud_data_center$",
+  "zh": "$te_pa_cut_word$$building_oracle_cloud_data_center$"
+ },
+ "te_pa_cut_building_orient_express_sirkeci_terminal": {
+  "en": "$te_pa_cut_word$ $building_orient_express_sirkeci_terminal$",
+  "zh": "$te_pa_cut_word$$building_orient_express_sirkeci_terminal$"
+ },
+ "te_pa_cut_building_oriental_dev_kunsan_granary": {
+  "en": "$te_pa_cut_word$ $building_oriental_dev_kunsan_granary$",
+  "zh": "$te_pa_cut_word$$building_oriental_dev_kunsan_granary$"
+ },
+ "te_pa_cut_building_panama_company_culebra_cut": {
+  "en": "$te_pa_cut_word$ $building_panama_company_culebra_cut$",
+  "zh": "$te_pa_cut_word$$building_panama_company_culebra_cut$"
+ },
+ "te_pa_cut_building_paper_mill": {
+  "en": "$te_pa_cut_word$ $building_paper_mill$",
+  "zh": "$te_pa_cut_word$$building_paper_mill$"
+ },
+ "te_pa_cut_building_paradox_kvarnholmen_studio": {
+  "en": "$te_pa_cut_word$ $building_paradox_kvarnholmen_studio$",
+  "zh": "$te_pa_cut_word$$building_paradox_kvarnholmen_studio$"
+ },
+ "te_pa_cut_building_pedro_domecq_jerez_bodega": {
+  "en": "$te_pa_cut_word$ $building_pedro_domecq_jerez_bodega$",
+  "zh": "$te_pa_cut_word$$building_pedro_domecq_jerez_bodega$"
+ },
+ "te_pa_cut_building_pernambuco_recife_cotton_mill": {
+  "en": "$te_pa_cut_word$ $building_pernambuco_recife_cotton_mill$",
+  "zh": "$te_pa_cut_word$$building_pernambuco_recife_cotton_mill$"
+ },
+ "te_pa_cut_building_perskhlopok_cotton_combines": {
+  "en": "$te_pa_cut_word$ $building_perskhlopok_cotton_combines$",
+  "zh": "$te_pa_cut_word$$building_perskhlopok_cotton_combines$"
+ },
+ "te_pa_cut_building_persshelk_silk_reeling_house": {
+  "en": "$te_pa_cut_word$ $building_persshelk_silk_reeling_house$",
+  "zh": "$te_pa_cut_word$$building_persshelk_silk_reeling_house$"
+ },
+ "te_pa_cut_building_peruvian_amazon_iquitos_depot": {
+  "en": "$te_pa_cut_word$ $building_peruvian_amazon_iquitos_depot$",
+  "zh": "$te_pa_cut_word$$building_peruvian_amazon_iquitos_depot$"
+ },
+ "te_pa_cut_building_petrobras_cenpes_center": {
+  "en": "$te_pa_cut_word$ $building_petrobras_cenpes_center$",
+  "zh": "$te_pa_cut_word$$building_petrobras_cenpes_center$"
+ },
+ "te_pa_cut_building_pfizer_rd_campus": {
+  "en": "$te_pa_cut_word$ $building_pfizer_rd_campus$",
+  "zh": "$te_pa_cut_word$$building_pfizer_rd_campus$"
+ },
+ "te_pa_cut_building_philips_eindhoven_natlab": {
+  "en": "$te_pa_cut_word$ $building_philips_eindhoven_natlab$",
+  "zh": "$te_pa_cut_word$$building_philips_eindhoven_natlab$"
+ },
+ "te_pa_cut_building_phosphate_mine": {
+  "en": "$te_pa_cut_word$ $building_phosphate_mine$",
+  "zh": "$te_pa_cut_word$$building_phosphate_mine$"
+ },
+ "te_pa_cut_building_pirelli_bicocca_plant": {
+  "en": "$te_pa_cut_word$ $building_pirelli_bicocca_plant$",
+  "zh": "$te_pa_cut_word$$building_pirelli_bicocca_plant$"
+ },
+ "te_pa_cut_building_platinum_group_metals_mine": {
+  "en": "$te_pa_cut_word$ $building_platinum_group_metals_mine$",
+  "zh": "$te_pa_cut_word$$building_platinum_group_metals_mine$"
+ },
+ "te_pa_cut_building_port": {
+  "en": "$te_pa_cut_word$ $building_port$",
+  "zh": "$te_pa_cut_word$$building_port$"
+ },
+ "te_pa_cut_building_portalis_lyon_silk_house": {
+  "en": "$te_pa_cut_word$ $building_portalis_lyon_silk_house$",
+  "zh": "$te_pa_cut_word$$building_portalis_lyon_silk_house$"
+ },
+ "te_pa_cut_building_potash_mine": {
+  "en": "$te_pa_cut_word$ $building_potash_mine$",
+  "zh": "$te_pa_cut_word$$building_potash_mine$"
+ },
+ "te_pa_cut_building_power_plant": {
+  "en": "$te_pa_cut_word$ $building_power_plant$",
+  "zh": "$te_pa_cut_word$$building_power_plant$"
+ },
+ "te_pa_cut_building_precious_minor_base_metal_mine": {
+  "en": "$te_pa_cut_word$ $building_precious_minor_base_metal_mine$",
+  "zh": "$te_pa_cut_word$$building_precious_minor_base_metal_mine$"
+ },
+ "te_pa_cut_building_prussian_railway_directorate": {
+  "en": "$te_pa_cut_word$ $building_prussian_railway_directorate$",
+  "zh": "$te_pa_cut_word$$building_prussian_railway_directorate$"
+ },
+ "te_pa_cut_building_putilov_works": {
+  "en": "$te_pa_cut_word$ $building_putilov_works$",
+  "zh": "$te_pa_cut_word$$building_putilov_works$"
+ },
+ "te_pa_cut_building_rac_sitka_trading_post": {
+  "en": "$te_pa_cut_word$ $building_rac_sitka_trading_post$",
+  "zh": "$te_pa_cut_word$$building_rac_sitka_trading_post$"
+ },
+ "te_pa_cut_building_railway": {
+  "en": "$te_pa_cut_word$ $building_railway$",
+  "zh": "$te_pa_cut_word$$building_railway$"
+ },
+ "te_pa_cut_building_ralli_odessa_grain_elevator": {
+  "en": "$te_pa_cut_word$ $building_ralli_odessa_grain_elevator$",
+  "zh": "$te_pa_cut_word$$building_ralli_odessa_grain_elevator$"
+ },
+ "te_pa_cut_building_ramirez_vila_real_cannery": {
+  "en": "$te_pa_cut_word$ $building_ramirez_vila_real_cannery$",
+  "zh": "$te_pa_cut_word$$building_ramirez_vila_real_cannery$"
+ },
+ "te_pa_cut_building_rare_earth_metals_mine": {
+  "en": "$te_pa_cut_word$ $building_rare_earth_metals_mine$",
+  "zh": "$te_pa_cut_word$$building_rare_earth_metals_mine$"
+ },
+ "te_pa_cut_building_rejoovenesense_compound": {
+  "en": "$te_pa_cut_word$ $building_rejoovenesense_compound$",
+  "zh": "$te_pa_cut_word$$building_rejoovenesense_compound$"
+ },
+ "te_pa_cut_building_rekal_hq": {
+  "en": "$te_pa_cut_word$ $building_rekal_hq$",
+  "zh": "$te_pa_cut_word$$building_rekal_hq$"
+ },
+ "te_pa_cut_building_reliance_jamnagar_refinery": {
+  "en": "$te_pa_cut_word$ $building_reliance_jamnagar_refinery$",
+  "zh": "$te_pa_cut_word$$building_reliance_jamnagar_refinery$"
+ },
+ "te_pa_cut_building_renault_billancourt_plant": {
+  "en": "$te_pa_cut_word$ $building_renault_billancourt_plant$",
+  "zh": "$te_pa_cut_word$$building_renault_billancourt_plant$"
+ },
+ "te_pa_cut_building_renewable_energy_plant": {
+  "en": "$te_pa_cut_word$ $building_renewable_energy_plant$",
+  "zh": "$te_pa_cut_word$$building_renewable_energy_plant$"
+ },
+ "te_pa_cut_building_rheinmetall_unterluss_proving_ground": {
+  "en": "$te_pa_cut_word$ $building_rheinmetall_unterluss_proving_ground$",
+  "zh": "$te_pa_cut_word$$building_rheinmetall_unterluss_proving_ground$"
+ },
+ "te_pa_cut_building_rice_farm": {
+  "en": "$te_pa_cut_word$ $building_rice_farm$",
+  "zh": "$te_pa_cut_word$$building_rice_farm$"
+ },
+ "te_pa_cut_building_ricordi_galleria_vittorio_emanuele": {
+  "en": "$te_pa_cut_word$ $building_ricordi_galleria_vittorio_emanuele$",
+  "zh": "$te_pa_cut_word$$building_ricordi_galleria_vittorio_emanuele$"
+ },
+ "te_pa_cut_building_robotics_industry": {
+  "en": "$te_pa_cut_word$ $building_robotics_industry$",
+  "zh": "$te_pa_cut_word$$building_robotics_industry$"
+ },
+ "te_pa_cut_building_roche_tower": {
+  "en": "$te_pa_cut_word$ $building_roche_tower$",
+  "zh": "$te_pa_cut_word$$building_roche_tower$"
+ },
+ "te_pa_cut_building_rodriguez_arguelles_havana_tobacco_house": {
+  "en": "$te_pa_cut_word$ $building_rodriguez_arguelles_havana_tobacco_house$",
+  "zh": "$te_pa_cut_word$$building_rodriguez_arguelles_havana_tobacco_house$"
+ },
+ "te_pa_cut_building_rolls_royce_derby_works": {
+  "en": "$te_pa_cut_word$ $building_rolls_royce_derby_works$",
+  "zh": "$te_pa_cut_word$$building_rolls_royce_derby_works$"
+ },
+ "te_pa_cut_building_romanian_star_ploiesti_refinery": {
+  "en": "$te_pa_cut_word$ $building_romanian_star_ploiesti_refinery$",
+  "zh": "$te_pa_cut_word$$building_romanian_star_ploiesti_refinery$"
+ },
+ "te_pa_cut_building_rosatom_mayak_association": {
+  "en": "$te_pa_cut_word$ $building_rosatom_mayak_association$",
+  "zh": "$te_pa_cut_word$$building_rosatom_mayak_association$"
+ },
+ "te_pa_cut_building_roscosmos_vostochny_cosmodrome": {
+  "en": "$te_pa_cut_word$ $building_roscosmos_vostochny_cosmodrome$",
+  "zh": "$te_pa_cut_word$$building_roscosmos_vostochny_cosmodrome$"
+ },
+ "te_pa_cut_building_rosen_association_hq": {
+  "en": "$te_pa_cut_word$ $building_rosen_association_hq$",
+  "zh": "$te_pa_cut_word$$building_rosen_association_hq$"
+ },
+ "te_pa_cut_building_rossi_sao_leopoldo_arms_factory": {
+  "en": "$te_pa_cut_word$ $building_rossi_sao_leopoldo_arms_factory$",
+  "zh": "$te_pa_cut_word$$building_rossi_sao_leopoldo_arms_factory$"
+ },
+ "te_pa_cut_building_rubber_plantation": {
+  "en": "$te_pa_cut_word$ $building_rubber_plantation$",
+  "zh": "$te_pa_cut_word$$building_rubber_plantation$"
+ },
+ "te_pa_cut_building_rye_farm": {
+  "en": "$te_pa_cut_word$ $building_rye_farm$",
+  "zh": "$te_pa_cut_word$$building_rye_farm$"
+ },
+ "te_pa_cut_building_saint_etienne_arms_manufactory": {
+  "en": "$te_pa_cut_word$ $building_saint_etienne_arms_manufactory$",
+  "zh": "$te_pa_cut_word$$building_saint_etienne_arms_manufactory$"
+ },
+ "te_pa_cut_building_samsung_digital_city": {
+  "en": "$te_pa_cut_word$ $building_samsung_digital_city$",
+  "zh": "$te_pa_cut_word$$building_samsung_digital_city$"
+ },
+ "te_pa_cut_building_san_miguel_manila_brewery": {
+  "en": "$te_pa_cut_word$ $building_san_miguel_manila_brewery$",
+  "zh": "$te_pa_cut_word$$building_san_miguel_manila_brewery$"
+ },
+ "te_pa_cut_building_sandford_newcastle_natal_ironworks": {
+  "en": "$te_pa_cut_word$ $building_sandford_newcastle_natal_ironworks$",
+  "zh": "$te_pa_cut_word$$building_sandford_newcastle_natal_ironworks$"
+ },
+ "te_pa_cut_building_sansinena_avellaneda_frigorifico": {
+  "en": "$te_pa_cut_word$ $building_sansinena_avellaneda_frigorifico$",
+  "zh": "$te_pa_cut_word$$building_sansinena_avellaneda_frigorifico$"
+ },
+ "te_pa_cut_building_sao_paulo_railway_paranapiacaba_workshop": {
+  "en": "$te_pa_cut_word$ $building_sao_paulo_railway_paranapiacaba_workshop$",
+  "zh": "$te_pa_cut_word$$building_sao_paulo_railway_paranapiacaba_workshop$"
+ },
+ "te_pa_cut_building_sap_headquarters": {
+  "en": "$te_pa_cut_word$ $building_sap_headquarters$",
+  "zh": "$te_pa_cut_word$$building_sap_headquarters$"
+ },
+ "te_pa_cut_building_sassoon_bombay_docks": {
+  "en": "$te_pa_cut_word$ $building_sassoon_bombay_docks$",
+  "zh": "$te_pa_cut_word$$building_sassoon_bombay_docks$"
+ },
+ "te_pa_cut_building_saudi_aramco_abqaiq_plant": {
+  "en": "$te_pa_cut_word$ $building_saudi_aramco_abqaiq_plant$",
+  "zh": "$te_pa_cut_word$$building_saudi_aramco_abqaiq_plant$"
+ },
+ "te_pa_cut_building_schichau_elbing_shipyard": {
+  "en": "$te_pa_cut_word$ $building_schichau_elbing_shipyard$",
+  "zh": "$te_pa_cut_word$$building_schichau_elbing_shipyard$"
+ },
+ "te_pa_cut_building_schneider_le_creusot": {
+  "en": "$te_pa_cut_word$ $building_schneider_le_creusot$",
+  "zh": "$te_pa_cut_word$$building_schneider_le_creusot$"
+ },
+ "te_pa_cut_building_secn_ferrol_shipyard": {
+  "en": "$te_pa_cut_word$ $building_secn_ferrol_shipyard$",
+  "zh": "$te_pa_cut_word$$building_secn_ferrol_shipyard$"
+ },
+ "te_pa_cut_building_sfct_hon_gai_collieries": {
+  "en": "$te_pa_cut_word$ $building_sfct_hon_gai_collieries$",
+  "zh": "$te_pa_cut_word$$building_sfct_hon_gai_collieries$"
+ },
+ "te_pa_cut_building_shell_pernis_refinery": {
+  "en": "$te_pa_cut_word$ $building_shell_pernis_refinery$",
+  "zh": "$te_pa_cut_word$$building_shell_pernis_refinery$"
+ },
+ "te_pa_cut_building_sherkat_shemali_cotton_gin": {
+  "en": "$te_pa_cut_word$ $building_sherkat_shemali_cotton_gin$",
+  "zh": "$te_pa_cut_word$$building_sherkat_shemali_cotton_gin$"
+ },
+ "te_pa_cut_building_sherkate_eslamiya_isfahan_mill": {
+  "en": "$te_pa_cut_word$ $building_sherkate_eslamiya_isfahan_mill$",
+  "zh": "$te_pa_cut_word$$building_sherkate_eslamiya_isfahan_mill$"
+ },
+ "te_pa_cut_building_shipyard": {
+  "en": "$te_pa_cut_word$ $building_shipyard$",
+  "zh": "$te_pa_cut_word$$building_shipyard$"
+ },
+ "te_pa_cut_building_shopify_fulfillment_hub": {
+  "en": "$te_pa_cut_word$ $building_shopify_fulfillment_hub$",
+  "zh": "$te_pa_cut_word$$building_shopify_fulfillment_hub$"
+ },
+ "te_pa_cut_building_siam_electric_wat_liab_station": {
+  "en": "$te_pa_cut_word$ $building_siam_electric_wat_liab_station$",
+  "zh": "$te_pa_cut_word$$building_siam_electric_wat_liab_station$"
+ },
+ "te_pa_cut_building_sibur_tobolsk_complex": {
+  "en": "$te_pa_cut_word$ $building_sibur_tobolsk_complex$",
+  "zh": "$te_pa_cut_word$$building_sibur_tobolsk_complex$"
+ },
+ "te_pa_cut_building_siemens_erlangen_campus": {
+  "en": "$te_pa_cut_word$ $building_siemens_erlangen_campus$",
+  "zh": "$te_pa_cut_word$$building_siemens_erlangen_campus$"
+ },
+ "te_pa_cut_building_silk_plantation": {
+  "en": "$te_pa_cut_word$ $building_silk_plantation$",
+  "zh": "$te_pa_cut_word$$building_silk_plantation$"
+ },
+ "te_pa_cut_building_skoda_pilsen_works": {
+  "en": "$te_pa_cut_word$ $building_skoda_pilsen_works$",
+  "zh": "$te_pa_cut_word$$building_skoda_pilsen_works$"
+ },
+ "te_pa_cut_building_softbank_vision_fund_hq": {
+  "en": "$te_pa_cut_word$ $building_softbank_vision_fund_hq$",
+  "zh": "$te_pa_cut_word$$building_softbank_vision_fund_hq$"
+ },
+ "te_pa_cut_building_software_industry": {
+  "en": "$te_pa_cut_word$ $building_software_industry$",
+  "zh": "$te_pa_cut_word$$building_software_industry$"
+ },
+ "te_pa_cut_building_sony_pictures_studios": {
+  "en": "$te_pa_cut_word$ $building_sony_pictures_studios$",
+  "zh": "$te_pa_cut_word$$building_sony_pictures_studios$"
+ },
+ "te_pa_cut_building_space_elevator": {
+  "en": "$te_pa_cut_word$ $building_space_elevator$",
+  "zh": "$te_pa_cut_word$$building_space_elevator$"
+ },
+ "te_pa_cut_building_space_mine": {
+  "en": "$te_pa_cut_word$ $building_space_mine$",
+  "zh": "$te_pa_cut_word$$building_space_mine$"
+ },
+ "te_pa_cut_building_space_resort": {
+  "en": "$te_pa_cut_word$ $building_space_resort$",
+  "zh": "$te_pa_cut_word$$building_space_resort$"
+ },
+ "te_pa_cut_building_spacex_starbase": {
+  "en": "$te_pa_cut_word$ $building_spacex_starbase$",
+  "zh": "$te_pa_cut_word$$building_spacex_starbase$"
+ },
+ "te_pa_cut_building_specialty_alloy_metal_mine": {
+  "en": "$te_pa_cut_word$ $building_specialty_alloy_metal_mine$",
+  "zh": "$te_pa_cut_word$$building_specialty_alloy_metal_mine$"
+ },
+ "te_pa_cut_building_standard_oil_refinery": {
+  "en": "$te_pa_cut_word$ $building_standard_oil_refinery$",
+  "zh": "$te_pa_cut_word$$building_standard_oil_refinery$"
+ },
+ "te_pa_cut_building_steel_brothers_syriam_depot": {
+  "en": "$te_pa_cut_word$ $building_steel_brothers_syriam_depot$",
+  "zh": "$te_pa_cut_word$$building_steel_brothers_syriam_depot$"
+ },
+ "te_pa_cut_building_steel_mill": {
+  "en": "$te_pa_cut_word$ $building_steel_mill$",
+  "zh": "$te_pa_cut_word$$building_steel_mill$"
+ },
+ "te_pa_cut_building_stf_fiume_torpedo_works": {
+  "en": "$te_pa_cut_word$ $building_stf_fiume_torpedo_works$",
+  "zh": "$te_pa_cut_word$$building_stf_fiume_torpedo_works$"
+ },
+ "te_pa_cut_building_stt_haskoy_shipyard": {
+  "en": "$te_pa_cut_word$ $building_stt_haskoy_shipyard$",
+  "zh": "$te_pa_cut_word$$building_stt_haskoy_shipyard$"
+ },
+ "te_pa_cut_building_sudamericana_valparaiso_pier": {
+  "en": "$te_pa_cut_word$ $building_sudamericana_valparaiso_pier$",
+  "zh": "$te_pa_cut_word$$building_sudamericana_valparaiso_pier$"
+ },
+ "te_pa_cut_building_suez_company_ismailia_hq": {
+  "en": "$te_pa_cut_word$ $building_suez_company_ismailia_hq$",
+  "zh": "$te_pa_cut_word$$building_suez_company_ismailia_hq$"
+ },
+ "te_pa_cut_building_sugar_plantation": {
+  "en": "$te_pa_cut_word$ $building_sugar_plantation$",
+  "zh": "$te_pa_cut_word$$building_sugar_plantation$"
+ },
+ "te_pa_cut_building_sulfur_mine": {
+  "en": "$te_pa_cut_word$ $building_sulfur_mine$",
+  "zh": "$te_pa_cut_word$$building_sulfur_mine$"
+ },
+ "te_pa_cut_building_sumitomo_besshi_mine": {
+  "en": "$te_pa_cut_word$ $building_sumitomo_besshi_mine$",
+  "zh": "$te_pa_cut_word$$building_sumitomo_besshi_mine$"
+ },
+ "te_pa_cut_building_sunhwaguk_seoul_tobacco_factory": {
+  "en": "$te_pa_cut_word$ $building_sunhwaguk_seoul_tobacco_factory$",
+  "zh": "$te_pa_cut_word$$building_sunhwaguk_seoul_tobacco_factory$"
+ },
+ "te_pa_cut_building_synthetics_plant": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant$"
+ },
+ "te_pa_cut_building_synthetics_plant_biomass": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_biomass$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_biomass$"
+ },
+ "te_pa_cut_building_synthetics_plant_drinks": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_drinks$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_drinks$"
+ },
+ "te_pa_cut_building_synthetics_plant_fruit": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_fruit$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_fruit$"
+ },
+ "te_pa_cut_building_synthetics_plant_meat": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_meat$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_meat$"
+ },
+ "te_pa_cut_building_synthetics_plant_oil": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_oil$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_oil$"
+ },
+ "te_pa_cut_building_synthetics_plant_opium": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_opium$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_opium$"
+ },
+ "te_pa_cut_building_synthetics_plant_rubber": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_rubber$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_rubber$"
+ },
+ "te_pa_cut_building_synthetics_plant_silk": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_silk$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_silk$"
+ },
+ "te_pa_cut_building_synthetics_plant_sugar": {
+  "en": "$te_pa_cut_word$ $building_synthetics_plant_sugar$",
+  "zh": "$te_pa_cut_word$$building_synthetics_plant_sugar$"
+ },
+ "te_pa_cut_building_tashkent_railroad_workshops": {
+  "en": "$te_pa_cut_word$ $building_tashkent_railroad_workshops$",
+  "zh": "$te_pa_cut_word$$building_tashkent_railroad_workshops$"
+ },
+ "te_pa_cut_building_tata_jamshedpur_works": {
+  "en": "$te_pa_cut_word$ $building_tata_jamshedpur_works$",
+  "zh": "$te_pa_cut_word$$building_tata_jamshedpur_works$"
+ },
+ "te_pa_cut_building_tea_plantation": {
+  "en": "$te_pa_cut_word$ $building_tea_plantation$",
+  "zh": "$te_pa_cut_word$$building_tea_plantation$"
+ },
+ "te_pa_cut_building_tencent_seafront_towers": {
+  "en": "$te_pa_cut_word$ $building_tencent_seafront_towers$",
+  "zh": "$te_pa_cut_word$$building_tencent_seafront_towers$"
+ },
+ "te_pa_cut_building_tessier_ashpool_hq": {
+  "en": "$te_pa_cut_word$ $building_tessier_ashpool_hq$",
+  "zh": "$te_pa_cut_word$$building_tessier_ashpool_hq$"
+ },
+ "te_pa_cut_building_textile_mill": {
+  "en": "$te_pa_cut_word$ $building_textile_mill$",
+  "zh": "$te_pa_cut_word$$building_textile_mill$"
+ },
+ "te_pa_cut_building_thonet_bystrice_bentwood_factory": {
+  "en": "$te_pa_cut_word$ $building_thonet_bystrice_bentwood_factory$",
+  "zh": "$te_pa_cut_word$$building_thonet_bystrice_bentwood_factory$"
+ },
+ "te_pa_cut_building_thyssen_steelworks": {
+  "en": "$te_pa_cut_word$ $building_thyssen_steelworks$",
+  "zh": "$te_pa_cut_word$$building_thyssen_steelworks$"
+ },
+ "te_pa_cut_building_tobacco_plantation": {
+  "en": "$te_pa_cut_word$ $building_tobacco_plantation$",
+  "zh": "$te_pa_cut_word$$building_tobacco_plantation$"
+ },
+ "te_pa_cut_building_tobacco_regie_cibali_factory": {
+  "en": "$te_pa_cut_word$ $building_tobacco_regie_cibali_factory$",
+  "zh": "$te_pa_cut_word$$building_tobacco_regie_cibali_factory$"
+ },
+ "te_pa_cut_building_tokyo_electric_asakusa_station": {
+  "en": "$te_pa_cut_word$ $building_tokyo_electric_asakusa_station$",
+  "zh": "$te_pa_cut_word$$building_tokyo_electric_asakusa_station$"
+ },
+ "te_pa_cut_building_tooling_workshop": {
+  "en": "$te_pa_cut_word$ $building_tooling_workshop$",
+  "zh": "$te_pa_cut_word$$building_tooling_workshop$"
+ },
+ "te_pa_cut_building_tourism_industry": {
+  "en": "$te_pa_cut_word$ $building_tourism_industry$",
+  "zh": "$te_pa_cut_word$$building_tourism_industry$"
+ },
+ "te_pa_cut_building_toyota_kaikan_plant": {
+  "en": "$te_pa_cut_word$ $building_toyota_kaikan_plant$",
+  "zh": "$te_pa_cut_word$$building_toyota_kaikan_plant$"
+ },
+ "te_pa_cut_building_trade_center": {
+  "en": "$te_pa_cut_word$ $building_trade_center$",
+  "zh": "$te_pa_cut_word$$building_trade_center$"
+ },
+ "te_pa_cut_building_trubia_cannon_foundry": {
+  "en": "$te_pa_cut_word$ $building_trubia_cannon_foundry$",
+  "zh": "$te_pa_cut_word$$building_trubia_cannon_foundry$"
+ },
+ "te_pa_cut_building_tsmc_fab_18": {
+  "en": "$te_pa_cut_word$ $building_tsmc_fab_18$",
+  "zh": "$te_pa_cut_word$$building_tsmc_fab_18$"
+ },
+ "te_pa_cut_building_turkish_petroleum_kirkuk_depot": {
+  "en": "$te_pa_cut_word$ $building_turkish_petroleum_kirkuk_depot$",
+  "zh": "$te_pa_cut_word$$building_turkish_petroleum_kirkuk_depot$"
+ },
+ "te_pa_cut_building_tycho_manufacturing_hq": {
+  "en": "$te_pa_cut_word$ $building_tycho_manufacturing_hq$",
+  "zh": "$te_pa_cut_word$$building_tycho_manufacturing_hq$"
+ },
+ "te_pa_cut_building_uniao_fabril_barreiro_plant": {
+  "en": "$te_pa_cut_word$ $building_uniao_fabril_barreiro_plant$",
+  "zh": "$te_pa_cut_word$$building_uniao_fabril_barreiro_plant$"
+ },
+ "te_pa_cut_building_united_fruit_great_white_fleet_terminal": {
+  "en": "$te_pa_cut_word$ $building_united_fruit_great_white_fleet_terminal$",
+  "zh": "$te_pa_cut_word$$building_united_fruit_great_white_fleet_terminal$"
+ },
+ "te_pa_cut_building_united_tobacco_moscow_plant": {
+  "en": "$te_pa_cut_word$ $building_united_tobacco_moscow_plant$",
+  "zh": "$te_pa_cut_word$$building_united_tobacco_moscow_plant$"
+ },
+ "te_pa_cut_building_universal_studios_hollywood": {
+  "en": "$te_pa_cut_word$ $building_universal_studios_hollywood$",
+  "zh": "$te_pa_cut_word$$building_universal_studios_hollywood$"
+ },
+ "te_pa_cut_building_ursus_warsaw_tractor_plant": {
+  "en": "$te_pa_cut_word$ $building_ursus_warsaw_tractor_plant$",
+  "zh": "$te_pa_cut_word$$building_ursus_warsaw_tractor_plant$"
+ },
+ "te_pa_cut_building_vale_carajas_mine": {
+  "en": "$te_pa_cut_word$ $building_vale_carajas_mine$",
+  "zh": "$te_pa_cut_word$$building_vale_carajas_mine$"
+ },
+ "te_pa_cut_building_van_vlissingen_oostenburg_works": {
+  "en": "$te_pa_cut_word$ $building_van_vlissingen_oostenburg_works$",
+  "zh": "$te_pa_cut_word$$building_van_vlissingen_oostenburg_works$"
+ },
+ "te_pa_cut_building_verizon_building": {
+  "en": "$te_pa_cut_word$ $building_verizon_building$",
+  "zh": "$te_pa_cut_word$$building_verizon_building$"
+ },
+ "te_pa_cut_building_vineyard": {
+  "en": "$te_pa_cut_word$ $building_vineyard$",
+  "zh": "$te_pa_cut_word$$building_vineyard$"
+ },
+ "te_pa_cut_building_vodka_monopoly_warehouse": {
+  "en": "$te_pa_cut_word$ $building_vodka_monopoly_warehouse$",
+  "zh": "$te_pa_cut_word$$building_vodka_monopoly_warehouse$"
+ },
+ "te_pa_cut_building_volkswagen_autostadt": {
+  "en": "$te_pa_cut_word$ $building_volkswagen_autostadt$",
+  "zh": "$te_pa_cut_word$$building_volkswagen_autostadt$"
+ },
+ "te_pa_cut_building_wadia_bombay_dockyard": {
+  "en": "$te_pa_cut_word$ $building_wadia_bombay_dockyard$",
+  "zh": "$te_pa_cut_word$$building_wadia_bombay_dockyard$"
+ },
+ "te_pa_cut_building_west_ural_oil_depot": {
+  "en": "$te_pa_cut_word$ $building_west_ural_oil_depot$",
+  "zh": "$te_pa_cut_word$$building_west_ural_oil_depot$"
+ },
+ "te_pa_cut_building_whaling_station": {
+  "en": "$te_pa_cut_word$ $building_whaling_station$",
+  "zh": "$te_pa_cut_word$$building_whaling_station$"
+ },
+ "te_pa_cut_building_wheat_farm": {
+  "en": "$te_pa_cut_word$ $building_wheat_farm$",
+  "zh": "$te_pa_cut_word$$building_wheat_farm$"
+ },
+ "te_pa_cut_building_white_star_albion_house": {
+  "en": "$te_pa_cut_word$ $building_white_star_albion_house$",
+  "zh": "$te_pa_cut_word$$building_white_star_albion_house$"
+ },
+ "te_pa_cut_building_witkowitzer_ostrava_ironworks": {
+  "en": "$te_pa_cut_word$ $building_witkowitzer_ostrava_ironworks$",
+  "zh": "$te_pa_cut_word$$building_witkowitzer_ostrava_ironworks$"
+ },
+ "te_pa_cut_building_worth_rue_de_la_paix_atelier": {
+  "en": "$te_pa_cut_word$ $building_worth_rue_de_la_paix_atelier$",
+  "zh": "$te_pa_cut_word$$building_worth_rue_de_la_paix_atelier$"
+ },
+ "te_pa_cut_building_yasuda_atosanupuri_mine": {
+  "en": "$te_pa_cut_word$ $building_yasuda_atosanupuri_mine$",
+  "zh": "$te_pa_cut_word$$building_yasuda_atosanupuri_mine$"
+ },
+ "te_pa_cut_building_ynchausti_manila_trading_house": {
+  "en": "$te_pa_cut_word$ $building_ynchausti_manila_trading_house$",
+  "zh": "$te_pa_cut_word$$building_ynchausti_manila_trading_house$"
+ },
+ "te_pa_cut_building_yoyodyne_propulsion_hq": {
+  "en": "$te_pa_cut_word$ $building_yoyodyne_propulsion_hq$",
+  "zh": "$te_pa_cut_word$$building_yoyodyne_propulsion_hq$"
+ },
+ "te_pa_cut_building_zastava_kragujevac_arsenal": {
+  "en": "$te_pa_cut_word$ $building_zastava_kragujevac_arsenal$",
+  "zh": "$te_pa_cut_word$$building_zastava_kragujevac_arsenal$"
  },
  "te_pa_found_company_a_markwald_and_company": {
   "en": "$company_a_markwald_and_company$ $te_pa_holding_found$",

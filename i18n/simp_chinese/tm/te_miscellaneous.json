@@ -41088,8 +41088,8 @@
   "zh": "最多的是#v [ScriptContainer.GetVariableValue('te_pa_br_top')|0]#!次，由[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )]所为。"
  },
  "te_pa_brief_lead_money": {
-  "en": " The most, @money!#v [ScriptContainer.GetVariableValue('te_pa_br_top')|K]#!, from [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )].",
-  "zh": "最多的是@money!#v [ScriptContainer.GetVariableValue('te_pa_br_top')|K]#!，来自[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )]。"
+  "en": " The most, @money!#v $te_pa_brief_fig_top$#!, from [SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )].",
+  "zh": "最多的是@money!#v $te_pa_brief_fig_top$#!，来自[SelectLocalization( LessThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), 'te_pa_brief_who_ca', SelectLocalization( ScriptContainer.HasVariable('te_pa_l_oname'), 'te_pa_brief_who_org', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_l_is_ma_value'), '(CFixedPoint)0' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetPoliticalMovement.IsValid, 'te_pa_brief_who_ma', 'te_pa_brief_who_ma_gone' ), SelectLocalization( ScriptContainer.MakeScope.Var('te_pa_l_actor').GetCompany.IsValid, 'te_pa_brief_who_firm', 'te_pa_brief_who_firm_gone' ) ) ) )]。"
  },
  "te_pa_brief_line_attack": {
   "en": "#b Attacks and sabotage:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!.",
@@ -41124,12 +41124,12 @@
   "zh": "#b 民间势力实施的失控核弹头阴谋：#!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!起。"
  },
  "te_pa_brief_line_pol": {
-  "en": "#b Spent on campaigns, patronage and movements:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!.",
-  "zh": "#b 花在竞选、恩惠和运动上的钱：#!@money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!。"
+  "en": "#b Spent on campaigns, patronage and movements:#! @money!#v $te_pa_brief_fig_n$#!.",
+  "zh": "#b 花在竞选、恩庇和运动上的钱：#!@money!#v $te_pa_brief_fig_n$#!。"
  },
  "te_pa_brief_line_rob": {
-  "en": "#b Robbed from the treasury:#! @money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!.",
-  "zh": "#b 从国库中劫走的钱：#!@money!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|K]#!。"
+  "en": "#b Robbed from the treasury:#! @money!#v $te_pa_brief_fig_n$#!.",
+  "zh": "#b 从国库中劫走的钱：#!@money!#v $te_pa_brief_fig_n$#!。"
  },
  "te_pa_brief_line_sanct": {
   "en": "#b Concessions troubled by UN sanctions:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!.",
@@ -41140,8 +41140,8 @@
   "zh": "#b 发起的罢工：#!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!次。"
  },
  "te_pa_brief_line_tax": {
-  "en": "#b Tax refusals and parallel administrations begun:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!. Tax revenue lost to them and to attacks on tax offices: about @money!#v [ScriptContainer.GetVariableValue('te_pa_br_x')|K]#!.",
-  "zh": "#b 开始的拒税和平行行政机构：#!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!起。因它们以及对税务机关的袭击而损失的税收：约@money!#v [ScriptContainer.GetVariableValue('te_pa_br_x')|K]#!。"
+  "en": "#b Tax refusals and parallel administrations begun:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!. Tax revenue lost to them and to attacks on tax offices: about @money!#v $te_pa_brief_fig_x$#!.",
+  "zh": "#b 开始的拒税和平行行政机构：#!#v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!起。因它们以及对税务机关的袭击而损失的税收：约@money!#v $te_pa_brief_fig_x$#!。"
  },
  "te_pa_brief_line_un": {
   "en": "#b Reactions to the government's votes at the United Nations:#! #v [ScriptContainer.GetVariableValue('te_pa_br_n')|0]#!.",
@@ -41164,8 +41164,8 @@
   "zh": "其中#v [ScriptContainer.GetVariableValue('te_pa_br_u')|0]#!次出自仍未查明的幕后之人。"
  },
  "te_pa_brief_unknown_money": {
-  "en": " @money!#v [ScriptContainer.GetVariableValue('te_pa_br_u')|K]#! from givers still unknown.",
-  "zh": "其中@money!#v [ScriptContainer.GetVariableValue('te_pa_br_u')|K]#!来自仍未查明的出资人。"
+  "en": " @money!#v $te_pa_brief_fig_u$#! from givers still unknown.",
+  "zh": "其中@money!#v $te_pa_brief_fig_u$#!来自仍未查明的出资人。"
  },
  "te_pa_brief_who_firm_gone": {
   "en": "#b a firm since dissolved#!",
@@ -49842,6 +49842,10 @@
  "te_pa_pr_broken_word_desc": {
   "en": "We pledged to protect a firm's concession abroad and did not act when it was lost.",
   "zh": "我们曾承诺保护一家企业的海外特许权，却在它丧失时没有行动。"
+ },
+ "te_pa_pr_default_closed_tt": {
+  "en": "We favor the firm, but its petition cannot be backed in a country until we have researched [concept_technology] $corporate_charters$, so we stand aside.",
+  "zh": "我们支持该企业，但在我们研究出[concept_technology]$corporate_charters$之前，无法在一国支持它的议案，因此我们不介入。"
  },
  "te_pa_pr_default_colony_tt": {
   "en": "We favor the firm, so its petition is backed. We stake our claim to the land around its trading post and take colonization rights over it, with a ten-year truce, and our Involvement in the region rises.",
