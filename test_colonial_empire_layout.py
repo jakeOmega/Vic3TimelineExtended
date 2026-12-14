@@ -1199,7 +1199,7 @@ class TerritoryListTest(unittest.TestCase):
         start = self.refresh.index("clear_variable_list = colonial_empire_blocs")
         chunk = self.refresh[start:self.refresh.index("clear_variable_list = colonial_empire_subject_capitals")]
         self.assertIn("is_player = yes", chunk)
-        self.assertIn("colonial_empire_mark_release_blocs = yes", chunk)
+        self.assertIn("has_variable = colonial_bloc_seed", chunk)
         self.assertRegex(chunk, r"ordered_scope_state = \{\s*limit = \{ has_variable = colonial_bloc_seed \}\s*"
                                 r"order_by = colonial_bloc_disp_gdp\s*max = \d+\s*check_range_bounds = no\s*owner = \{\s*"
                                 r"add_to_variable_list = \{ name = colonial_empire_blocs target = prev \}")
@@ -1299,7 +1299,7 @@ class ReleaseBlocTest(unittest.TestCase):
     def setUpClass(cls):
         cls.display = _read(DISPLAY)
         cls.values = _read(VALUES)
-        cls.mark = _block(cls.display, "colonial_empire_mark_release_blocs")
+        cls.mark = _block(cls.display, "colonial_empire_refresh_display")
         cls.seed = _block(cls.display, "colonial_bloc_seed_here")
         cls.member = _block(cls.display, "colonial_bloc_add_member")
         cls.clear = _block(cls.display, "colonial_bloc_clear_state")

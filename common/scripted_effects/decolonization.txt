@@ -1739,16 +1739,6 @@ colonial_programme_after_step = {
 	}
 }
 
-colonial_empire_effect_invest_up = {
-	colonial_programme_invest_up = yes
-	colonial_programme_after_step = yes
-}
-
-colonial_empire_effect_invest_down = {
-	colonial_programme_invest_down = yes
-	colonial_programme_after_step = yes
-}
-
 colonial_empire_effect_garrison_up = {
 	colonial_programme_garrison_up = yes
 	colonial_programme_after_step = yes
@@ -1768,21 +1758,6 @@ colonial_empire_effect_garrison_up = {
 			set_variable = { name = colonial_garrison_pending_levels value = 1 days = 7 }
 		}
 	}
-}
-
-colonial_empire_effect_garrison_down = {
-	colonial_programme_garrison_down = yes
-	colonial_programme_after_step = yes
-}
-
-colonial_empire_effect_assimilation_up = {
-	colonial_programme_assimilation_up = yes
-	colonial_programme_after_step = yes
-}
-
-colonial_empire_effect_assimilation_down = {
-	colonial_programme_assimilation_down = yes
-	colonial_programme_after_step = yes
 }
 
 # Caches the yearly GDP of our overseas colonial states, which Investment's
