@@ -2,7 +2,7 @@
 
 What the next play-test should look at for the assimilation cultures. In-game checks do not gate a merge: a PR lands on the offline gate (CI, the audits, the tests) and adds here what only the game can show.
 
-Design: `docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md`. Mechanics: `docs/systems/mod_systems/assimilation_cultures.md`.
+Design: `docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md`. Mechanics: `docs/systems/mod_systems/assimilation_cultures.md`.
 
 ## How to run
 

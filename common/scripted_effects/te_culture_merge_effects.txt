@@ -1,6 +1,6 @@
 ﻿# ============================================================================
 # CULTURE MERGES: the yearly census helpers
-# (docs/superpowers/specs/2026-11-07-culture-merges-design.md sections 3-4;
+# (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md sections 3-4;
 # plan Task 4). The per-merge calls are generated into
 # te_culture_merges_generated_effects.txt by scripts/generators/gen_culture_merges.py.
 #

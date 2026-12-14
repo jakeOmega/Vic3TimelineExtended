@@ -2,7 +2,7 @@
 
 What the next play-test of the culture merges should look at. Since 2026-10-12 the owner's in-game checks no longer gate a merge: a PR lands on the offline gate (CI, the audits, the tests), adds what only the game can show here, and the play-test before a release works through the list. Where a build rests on an engine fact nobody has verified, it ships the preferred version with a `TE_SELF_CHECK` line in `debug.log` and names its fallback below; a BROKEN line means swap the fallback in.
 
-Design: `docs/superpowers/specs/2026-11-07-culture-merges-design.md`. Mechanics, by task: `.superpowers/sdd/2026-11-07-culture-merges/` (not committed) and `docs/systems/mod_systems/culture_merges.md`.
+Design: `docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md`. Mechanics, by task: `.superpowers/sdd/2026-11-07-culture-merges/` (not committed) and `docs/systems/mod_systems/culture_merges.md`.
 
 ## How to run
 

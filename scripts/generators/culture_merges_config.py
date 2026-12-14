@@ -1,7 +1,7 @@
 """The roster of culture merges: which cultures merge into which, and how closely.
 
 A merge turns a set of closely related cultures (North and South German) into
-one national culture (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+one national culture (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
 This module is the single source the generator and the dispatch script read.
 
 Conventions

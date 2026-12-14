@@ -8,7 +8,7 @@
 
 **Tech Stack:** Paradox Clausewitz script (Victoria 3 1.15), Python 3.11/3.12 generator and `unittest` tests, `organize_loc.py`, the mod's offline audits.
 
-**Spec:** `docs/superpowers/specs/2026-11-07-culture-merges-design.md` (read it first; this plan argues from it).
+**Spec:** `docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md` (read it first; this plan argues from it).
 
 ## Global Constraints
 
@@ -71,8 +71,8 @@ A country's **sphere** is the country itself, its subjects at any depth (`every_
 ### Task 0: Worktree and spec
 
 - [ ] **Step 1:** Create the sparse worktree: `git worktree add --no-checkout -b culture-merges ../Vic3TimelineExtended-cm origin/main && cd ../Vic3TimelineExtended-cm && git sparse-checkout set --no-cone '/*' '!/gfx/' && git checkout culture-merges`.
-- [ ] **Step 2:** Move the untracked spec and this plan from the main checkout (`docs/superpowers/specs/2026-11-07-culture-merges-design.md`, `docs/superpowers/plans/2026-11-07-culture-merges.md`) into the worktree at the same paths, and delete them from the main checkout.
-- [ ] **Step 3:** Commit both: `git add docs/superpowers/specs/2026-11-07-culture-merges-design.md docs/superpowers/plans/2026-11-07-culture-merges.md && git commit -m "Culture merges: design and implementation plan"`.
+- [ ] **Step 2:** Move the untracked spec and this plan from the main checkout (`docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md`, `docs/superpowers/archive/plans/2026-11-07-culture-merges.md`) into the worktree at the same paths, and delete them from the main checkout.
+- [ ] **Step 3:** Commit both: `git add docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md docs/superpowers/archive/plans/2026-11-07-culture-merges.md && git commit -m "Culture merges: design and implementation plan"`.
 
 Use the main checkout's venv throughout: `/home/jakef/src/Vic3TimelineExtended/.venv/bin/python`.
 

@@ -1,5 +1,5 @@
 ﻿# Culture Merges: the rule gate, the technology that opens each tier, and the
-# sphere test (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+# sphere test (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
 
 # The system runs only when the rule is switched on. Named positively on
 # purpose: a save that stored no value for the rule (a campaign begun before it

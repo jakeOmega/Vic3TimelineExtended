@@ -8,7 +8,7 @@
 
 **Tech Stack:** Paradox script (Victoria 3 1.15.2), Python 3.11/3.12 generators and `unittest` tests run under pytest, `organize_loc.py`, `scripts/preflight.py`.
 
-**Spec:** `docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md`. Read it first: this plan argues from it and does not repeat its reasons.
+**Spec:** `docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md`. Read it first: this plan argues from it and does not repeat its reasons.
 
 **Who does what** (the owner's instruction): the coordinating session writes the script of Tasks 4, 5 and 6 itself. Tasks 1 to 3, the tests of Task 5 and Task 7 go to Opus subagents, one task each, and the coordinator reads what each returns against the script before relying on it. Each subagent writes its report to a file under the scratch folder before returning.
 

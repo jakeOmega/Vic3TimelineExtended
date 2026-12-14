@@ -8,7 +8,7 @@
 
 **Tech Stack:** Paradox script (Victoria 3 1.15.3), Python 3.12 generator, unittest/pytest.
 
-**Spec:** `docs/superpowers/specs/2026-12-12-culture-merge-carry-on-design.md`
+**Spec:** `docs/superpowers/archive/specs/2026-12-12-culture-merge-carry-on-design.md`
 
 ## Global Constraints
 

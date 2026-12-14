@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # ASSIMILATION CULTURES: the yearly pass
 # (docs/systems/mod_systems/assimilation_cultures.md;
-#  docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md)
+#  docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md)
 # ============================================================================
 # The define ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP (extra_defines.txt) keeps
 # the engine's assimilation inside a pop's heritage group, in every game. This
