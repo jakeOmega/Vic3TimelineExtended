@@ -902,11 +902,60 @@ minor_events_timelineextended.7 = {
 		if = {
 			limit = { banking_contagion_own_roll_crashed = yes }
 			# Track this crash in the crisis wave (Great Depression mechanic)
-			banking_crisis_wave_increment = yes
+			# Increment wave tracking when a contagion crash triggers in a target country.
+			# Called from event .7 after block when its own roll crashed (banking_contagion_own_roll_crashed).
+			if = {
+				limit = { NOT = { has_variable = banking_crisis_wave_counted } }
+				set_variable = { name = banking_crisis_wave_counted value = 1 }
+				if = {
+					limit = { has_global_variable = great_depression_wave_count }
+					change_global_variable = { name = great_depression_wave_count add = 1 }
+					change_global_variable = { name = great_depression_wave_gdp add = this_country_gdp_value }
+				}
+			}
 			save_scope_as = banking_crash_origin_country
 			banking_cycle_spread_contagion = yes
 			# Check if enough countries have crashed for Great Depression
-			banking_crisis_wave_check_great_depression = yes
+			# Check if the crisis wave has reached Great Depression thresholds.
+			# Requirements:
+			#   - No Great Depression yet this game (great_depression_occurred)
+			#   - 10+ countries crashed in the wave
+			#   - Wave GDP >= 50% of global GDP (great_depression_gdp_threshold)
+			# If triggered, fires the Great Depression event for all countries with banking systems.
+			#
+			# ONCE PER GAME. The flag is set when the event is queued, not when it fires:
+			# the event waits three days, and every further crash in the wave runs this
+			# check again, so without it a crash landing in those three days queued a
+			# second Great Depression. The only guard before was the modifier check below,
+			# which let a new one start once the last country's modifier ran out (ten
+			# years, long_modifier_time).
+			if = {
+				limit = {
+					NOT = { has_global_variable = great_depression_occurred }
+					has_global_variable = great_depression_wave_count
+					global_var:great_depression_wave_count >= 10
+					global_var:great_depression_wave_gdp >= great_depression_gdp_threshold
+					# A save from before great_depression_occurred existed: no new
+					# Great Depression while one it already had is still running.
+					NOT = {
+						any_country = {
+							OR = {
+								has_modifier = great_depression_modifier
+								has_modifier = great_depression_bystander_modifier
+								has_modifier = great_depression_isolated_modifier
+							}
+						}
+					}
+				}
+				set_global_variable = { name = great_depression_occurred value = yes }
+				# Fire Great Depression event for every country whose cycle runs
+				every_country = {
+					limit = {
+						te_banking_cycle_running = yes
+					}
+					trigger_event = { id = minor_events_timelineextended.8 days = 3 }
+				}
+			}
 		}
 		banking_cycle_post_event_refresh = yes
 		# The outcome is this event's alone. Removed every time, even while another copy is open: the

@@ -481,28 +481,6 @@ banking_strip_tool = {
 	}
 }
 
-remove_banking_planning_modifiers_effect = {
-	banking_strip_tool = { MODIFIER = planning_plan_revision          MARK = off_ce_plan_revision }
-	banking_strip_tool = { MODIFIER = planning_emergency_allocation   MARK = off_ce_emergency_allocation }
-	banking_strip_tool = { MODIFIER = planning_target_reduction       MARK = off_ce_target_reduction }
-	banking_strip_tool = { MODIFIER = planning_strategic_stockpile    MARK = off_ce_strategic_stockpile }
-	banking_strip_tool = { MODIFIER = planning_distribution_upgrade   MARK = off_ce_distribution_upgrade }
-	banking_strip_tool = { MODIFIER = planning_admin_campaign         MARK = off_ce_admin_campaign }
-	banking_strip_tool = { MODIFIER = planning_coordination_protocol  MARK = off_ce_coordination_protocol }
-	banking_strip_tool = { MODIFIER = planning_consolidation_order    MARK = off_ce_consolidation_order }
-}
-
-remove_banking_cooperative_modifiers_effect = {
-	banking_strip_tool = { MODIFIER = cooperative_dividend_restraint   MARK = off_cw_dividend_restraint }
-	banking_strip_tool = { MODIFIER = cooperative_mutual_aid           MARK = off_cw_mutual_aid_fund }
-	banking_strip_tool = { MODIFIER = cooperative_capital_plan         MARK = off_cw_capital_plan }
-	banking_strip_tool = { MODIFIER = cooperative_solidarity_campaign  MARK = off_cw_solidarity_campaign }
-	banking_strip_tool = { MODIFIER = cooperative_credit_expansion     MARK = off_cw_credit_expansion }
-	banking_strip_tool = { MODIFIER = cooperative_consumption_ceiling  MARK = off_cw_consumption_ceiling }
-	banking_strip_tool = { MODIFIER = cooperative_council_directive    MARK = off_cw_council_directive }
-	banking_strip_tool = { MODIFIER = cooperative_worker_buyout        MARK = off_cw_worker_buyout }
-}
-
 remove_banking_market_modifiers_effect = {
 	banking_strip_tool = { MODIFIER = banking_open_market_ops                  MARK = off_cb_open_market_ops }
 	banking_strip_tool = { MODIFIER = banking_countercyclical_capital_buffer   MARK = off_cb_countercyclical_buffer }
@@ -554,46 +532,6 @@ remove_banking_market_modifiers_effect = {
 		remove_variable = banking_bank_holiday_reopening
 	}
 	banking_strip_tool = { MODIFIER = banking_bail_in_regime                   MARK = off_cb_bail_in_regime }
-}
-
-# The command-economy cascade (banking_law_cascade_on_law_activated,
-# extra_on_actions.txt), run again on an uprising once its laws are built.
-# ROOT = the country it rose against, scope:target = the uprising; called from
-# te_civil_war_on_start (on_revolution_start and on_secession_start), where the
-# uprising's law list is whole: vanilla's own on_revolution_start reads it.
-#
-# The engine builds an uprising's laws group by group, each firing
-# on_law_activated, and copies the origin's law into a group it has not reached
-# yet after the cascade has already written there. Kalat's socialist uprising
-# (1978.10.4, save read 2026-11-19): Economic System went Agrarianism (copied)
-# to Command Economy (the movement's), the cascade then enacted State-Owned
-# Banking, and Financial Regulation's later copy put Kalat's Narrow Banking back
-# over it. So a Command Economy the uprising has and its origin lacks is new,
-# and the cascade's law is owed it here. An origin's own Command Economy, copied
-# with whatever banking law it has since enacted, is left as it is.
-banking_law_cascade_on_uprising = {
-	if = {
-		limit = {
-			NOT = { has_law = law_type:law_command_economy }
-			scope:target = {
-				has_law = law_type:law_command_economy
-				NOT = { has_law = law_type:law_state_owned_banking }
-			}
-		}
-		scope:target = {
-			debug_log = "TE_BANKING: the uprising [THIS.GetCountry.GetNameNoFormatting] came out of its build with Command Economy and no State-Owned Banking; enacting it date=[TimeKeeper.GetCurrentDate.GetString]"
-			set_variable = te_law_sweep_replacing	# te_law_replaced_notice
-			activate_law = law_type:law_state_owned_banking
-			remove_variable = te_law_sweep_replacing
-			# Self-check, once a game: is the law still there a week on? That
-			# this hook runs after the build's last copy is read from vanilla's
-			# on_revolution_start, not measured (te_debug_banking.2).
-			if = {
-				limit = { NOT = { has_global_variable = te_sc_cw_sob_logged } }
-				trigger_event = { id = te_debug_banking.2 days = 7 }
-			}
-		}
-	}
 }
 
 # State scope, around a strike's kill: the state's people as the day's
