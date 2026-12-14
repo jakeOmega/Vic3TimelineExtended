@@ -397,7 +397,8 @@ class TestTheTripwireSeesAGuardedState(unittest.TestCase):
         self.assertIn("4 known kills of a third or more of its people in the step's window", lines[0])
 
     def test_an_unguarded_state_keeps_its_line(self):
-        eng, lines = self.tripwire({**SANE, "te_dg_rate_clamp_d": 1.0})
+        # sign 5 (#1500): a window that ran at the deaths floor and killed under 5 per 1,000
+        eng, lines = self.tripwire({**SANE, "te_dg_rate_clamp_d": 1.0, "te_dg_ed_clamp_d": 1.0, "te_dg_cdr": 2.0})
         self.assertEqual(eng.vars["te_dg_chk_runaway"], 5)
         self.assertNotIn("guard=", lines[0])
         self.assertIn("te_dg_mb", lines[0])
