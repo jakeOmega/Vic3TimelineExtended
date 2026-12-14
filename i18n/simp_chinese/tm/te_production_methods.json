@@ -4965,7 +4965,7 @@
  },
  "pm_chemical_launch_building_space_mine_desc": {
   "en": "Crews, habitats and equipment ride chemical rockets to orbit, and the mine pays for every tonne in Launch Capacity.",
-  "zh": "人员、居住舱和设备搭乘化学火箭进入轨道，矿场为运送的每一吨货物消耗发射容量。"
+  "zh": "人员、居住舱和设备搭乘化学火箭进入轨道，矿场为运送的每一吨货物消耗发射能力。"
  },
  "pm_chemical_rockets": {
   "en": "Chemical Rockets",
@@ -8093,7 +8093,7 @@
  },
  "pm_resettlement_land_grants_desc": {
   "en": "Free land for those willing to work it. Recruits the unemployed and peasants of the lower strata who are at least second-class citizens. Peasants cannot leave under Serfdom.$resettlement_programme_bonus_pm_line$",
-  "zh": "把土地免费交给愿意耕种的人。招募下等阶层中至少为二等公民的失业者和农民。在农奴制下，农民无法离开。$resettlement_programme_bonus_pm_line$"
+  "zh": "把土地免费交给愿意耕种的人。招募下等阶层中至少为二等公民的失业者和自给农。在农奴制下，自给农无法离开。$resettlement_programme_bonus_pm_line$"
  },
  "pm_resettlement_managed_retreat": {
   "en": "Managed Retreat",
@@ -8565,7 +8565,7 @@
  },
  "pm_sr_fabrication_fusion_shipyards_desc": {
   "en": "Orbital yards run on fusion power turn out colony modules by the dozen. Only under the Simple and Full Colonies settings of the Space Race rule.",
-  "zh": "以聚变能源驱动的轨道船坞成批造出殖民舱段。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
+  "zh": "以聚变能源驱动的轨道船坞成批造出殖民模块。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
  },
  "pm_sr_fabrication_lunar_foundries": {
   "en": "Orbital Foundries",
@@ -8573,7 +8573,7 @@
  },
  "pm_sr_fabrication_lunar_foundries_desc": {
   "en": "Foundries in orbit cast module frames from metal mined beyond Earth, which never has to be lifted out of its gravity well. Only under the Simple and Full Colonies settings of the Space Race rule.",
-  "zh": "轨道上的铸造厂用地球之外开采的金属铸造舱段框架，这些金属无需从引力井中吊出。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
+  "zh": "轨道上的铸造厂用地球之外开采的金属铸造模块框架，这些金属无需从引力井中吊出。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
  },
  "pm_sr_fabrication_none": {
   "en": "No Module Fabrication",
@@ -8581,7 +8581,7 @@
  },
  "pm_sr_fabrication_none_desc": {
   "en": "The program builds no modules for our colonies.",
-  "zh": "该计划不为我们的殖民地建造任何舱段。"
+  "zh": "该计划不为我们的殖民地建造任何模块。"
  },
  "pm_sr_fabrication_orbital_assembly": {
   "en": "Orbital Assembly",
@@ -8589,7 +8589,7 @@
  },
  "pm_sr_fabrication_orbital_assembly_desc": {
   "en": "Modules for our colonies are assembled in Earth orbit from parts lifted one launch at a time. Only under the Simple and Full Colonies settings of the Space Race rule.",
-  "zh": "我们殖民地所需的舱段在地球轨道上组装，零件则每次发射一批送上去。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
+  "zh": "我们殖民地所需的模块在地球轨道上组装，零件则每次发射一批送上去。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
  },
  "pm_sr_mission_ceiling_deep_space": {
   "en": "Up to $pm_deep_space_exploration$",
@@ -8673,15 +8673,15 @@
  },
  "pm_sr_storage_component_depot_desc": {
   "en": "Climate-controlled hangars at the launch site keep finished module parts until their launch window opens. Only under the Simple and Full Colonies settings of the Space Race rule.",
-  "zh": "发射场的恒温机库存放成品舱段部件，直到发射窗口开启。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
+  "zh": "发射场的恒温机库存放成品模块部件，直到发射窗口开启。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
  },
  "pm_sr_storage_none": {
   "en": "No Module Storage",
-  "zh": "无舱段存储"
+  "zh": "无模块存储"
  },
  "pm_sr_storage_none_desc": {
   "en": "Finished colony modules wait only in the program's own stores.",
-  "zh": "成品殖民舱段只能存放在该计划自己的库房里。"
+  "zh": "成品殖民模块只能存放在该计划自己的库房里。"
  },
  "pm_sr_storage_orbital_depot": {
   "en": "Orbital Depot",
@@ -8689,7 +8689,7 @@
  },
  "pm_sr_storage_orbital_depot_desc": {
   "en": "Finished modules wait in a depot in Earth orbit until their launch window opens. Only under the Simple and Full Colonies settings of the Space Race rule.",
-  "zh": "成品舱段存放在地球轨道上的仓库中，直到发射窗口开启。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
+  "zh": "成品模块存放在地球轨道上的仓库中，直到发射窗口开启。仅在太空竞赛规则的“简单殖民”和“完整殖民”设定下可用。"
  },
  "pm_st_res_hub_reserve": {
   "en": "Reserve Control",

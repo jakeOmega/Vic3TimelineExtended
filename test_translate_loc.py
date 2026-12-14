@@ -188,6 +188,32 @@ class PlainTextTests(unittest.TestCase):
         entries = [t.Entry("a_l_english.yml", "fragment", "#blue_value")]
         self.assertEqual([e.key for e in t.classify(entries, {})["skip"]], ["fragment"])
 
+    def test_english_grammar_around_markup_needs_translation(self):
+        """A possessive, a plural ending, an article or a decade is English
+        however little of it there is: 27 such values shipped untranslated
+        in every language (2026-12-14)."""
+        for value in ("[SCOPE.sCharacter('x').GetFirstNameNoFormatting]'s [State.GetCustom('f')]",
+                      "[concept_interest_group|E]s", "#v 5#! — #v [Country.GetName]#!'s",
+                      "#title $law_x$#!\\nA $law_corporate_state$.", "A $concept_x$", "1930s"):
+            with self.subTest(value=value):
+                self.assertTrue(t.needs_translation(value))
+
+    def test_a_concept_link_s_display_text_is_words(self):
+        """104 labels made of one such link shipped as English (2026-12-14).
+        A display text that is a `$key$` the game translates itself is not."""
+        self.assertEqual(t.plain_text("[Concept('concept_sr_funding','Funding')]").split(), ["Funding"])
+        self.assertEqual(t.plain_text("[Concept('concept_x', 'Seabed Licenses')|E]: #v 3#!").split(),
+                         ["Seabed", "Licenses", ":", "3"])
+        self.assertTrue(t.needs_translation("[Concept('concept_un_standing','Standing')]"))
+        self.assertFalse(t.needs_translation("[Concept('concept_interest_group', '$concept_interest_groups|q$')]"))
+
+    def test_figures_and_unit_symbols_need_no_translation(self):
+        for value in ("#v [GetPlayer.MakeScope.ScriptValue('t')|1]#!°C", "#v [X.ScriptValue('h')|1]#! h",
+                      "v[Country.MakeScope.ScriptValue('v')|0]", "#P x[GetPlayer.MakeScope.ScriptValue('m')|1]#!",
+                      "I", "#v 10K+#!", "—", "#G +10%#! [concept_innovation]"):
+            with self.subTest(value=value):
+                self.assertFalse(t.needs_translation(value))
+
 
 class NumberFormatTests(unittest.TestCase):
     def test_decimal_and_thousands_swapped_in_prose(self):
@@ -264,6 +290,37 @@ class TermCheckTests(unittest.TestCase):
         }
         self.assertEqual(t.term_mismatches(tm, {"Tradecraft": "Spionagehandwerk"}, "de"),
                          [("b", "Tradecraft", "Spionagehandwerk")])
+
+    def test_a_term_after_a_hyphen_is_another_word(self):
+        """"Exchange-Rate Target" is not the Rate Target (2026-12-14)."""
+        tm = {"a": {"en": "Exchange-Rate Target, at Most", "de": "Wechselkursziel, höchstens"},
+              "b": {"en": "Moves the rate target", "de": "Verschiebt den Leitzins"}}
+        self.assertEqual(t.term_mismatches(tm, {"Rate Target": "Zielzins"}, "de"),
+                         [("b", "Rate Target", "Zielzins")])
+
+    def test_an_accepted_line_is_left_out_for_that_term_only(self):
+        tm = {"a": {"en": "— Treaty on the Non-Proliferation of Nuclear Weapons, Tradecraft",
+                    "de": "— Atomwaffensperrvertrag, Handwerk"}}
+        terms = {"Nuclear Weapons": "Nuklearwaffen", "Tradecraft": "Spionagehandwerk"}
+        accepted = {"a": {"Nuclear Weapons": "the treaty's official German name"}}
+        self.assertEqual(t.term_mismatches(tm, terms, "de", accepted),
+                         [("a", "Tradecraft", "Spionagehandwerk")])
+
+    def test_every_accepted_entry_names_a_line_and_a_listed_term(self):
+        """An entry outlives its line if the key is renamed or the term
+        dropped from terms.json; then it hides nothing and only misleads."""
+        for language in t.TM_FIELDS:
+            accepted = t.load_accepted(language)
+            if not accepted:
+                continue
+            tm, terms = t.load_tm(language), t.load_terms(language)
+            for key, reasons in accepted.items():
+                with self.subTest(language=language, key=key):
+                    self.assertIn(key, tm)
+                    for term, why in reasons.items():
+                        self.assertIn(term, terms)
+                        self.assertTrue(t._mentions(term, tm[key]["en"]), term)
+                        self.assertTrue(why.strip())
 
 
 class RussianTermCheckTests(unittest.TestCase):

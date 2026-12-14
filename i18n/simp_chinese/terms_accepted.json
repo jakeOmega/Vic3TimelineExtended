@@ -1,0 +1,20 @@
+{
+ "decolonization_events.75.f": {
+  "Armed Forces": "the Armed Forces Movement (Portugal, 1974), whose Chinese name is 武装力量运动"
+ },
+ "iw_op_exposed_desc_military_espionage": {
+  "Armed Forces": "\"a country's armed forces\" in prose, not the interest group"
+ },
+ "lgbtq_military_inclusion_modifier_desc": {
+  "Armed Forces": "\"our armed forces\" in prose, rendered 我军"
+ },
+ "ruler_exceptional_commander_desc": {
+  "Armed Forces": "\"across the armed forces\" in prose, rendered 全军"
+ },
+ "un_events.42.d": {
+  "Convention on the Settlement of Outer Space": "\"a convention on the settlement of outer space\" describes the proposal before it has its name"
+ },
+ "world_war_events.11.d": {
+  "Armed Forces": "\"the armed forces\" in prose, rendered 军方"
+ }
+}

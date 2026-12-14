@@ -12915,6 +12915,10 @@
   "en": "Its historical name, $gm_name_landmark_evt$",
   "ru": "Его историческое название: $gm_name_landmark_evt$"
  },
+ "monument_events.25.ruler": {
+  "en": "[SCOPE.sCharacter('gm_name_ruler_now').GetFirstNameNoFormatting]'s [SCOPE.sState('monument_state').GetCustom('gm_form_name')]",
+  "ru": "[SCOPE.sState('monument_state').GetCustom('gm_form_name')]: [SCOPE.sCharacter('gm_name_ruler_now').GetFirstNameNoFormatting]"
+ },
  "monument_events.25.state": {
   "en": "The [SCOPE.sState('monument_state').GetNameNoFormatting] [SCOPE.sState('monument_state').GetCustom('gm_form_name')]",
   "ru": "[SCOPE.sState('monument_state').GetCustom('gm_form_name')] города [SCOPE.sState('monument_state').GetNameNoFormatting]"

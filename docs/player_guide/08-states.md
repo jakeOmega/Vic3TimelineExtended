@@ -17,14 +17,25 @@ heritage groups](#assimilation-across-heritage-groups)).
 ## State panel additions
 
 The mod adds tiles to the state panel's Overview, in two columns of their own
-after the game's tiles and decrees: Arable Land heads the left column and Local
-Climate the right in every state, with the tiles that show only in some states
-below them. After the tiles come a Grand Monument card, in a state with one, and
-the tourism card. Each tile is titled with a game concept you can hover for an
-explanation, and its tooltip breaks the numbers down. GDP per Capita, at the head
+after the game's tiles and decrees: Local Climate and Arable Land head the left
+column in every state, and the tiles that show only in some states follow,
+Regional Bloc, Power Grid, Migration Crowding and Homeland Dynamics on the
+right. Each tile is titled with a game concept you can hover for an
+explanation, and its tooltip breaks the numbers down. The round map button at
+the corner of Local Climate, Dynastic Wealth, Migration Crowding, Power Grid
+and Regional Bloc opens the Map Room on that tile's map. On your own states,
+the arrow beside it on Power Grid opens the Power Grids tab, and on Regional
+Bloc the bloc's page in the Private Actors window. GDP per Capita, at the head
 of the game's own tiles, gives the state's figure and the country's.
 
-![A state panel's Overview scrolled to its end: the game's tiles, then the mod's in two columns with Arable Land and Local Climate at their heads, and the tourism card last.](images/state_panel.png)
+A sixth tab, **Local Affairs**, holds the mod's larger cards: Private Actors,
+Grand Monuments, Trophies on Display and Tourism. Each starts folded to one
+line with a summary, such as how many firms and locals the state holds or its
+tourism output and throughput; click the header to open it. Grand Monuments
+holds the monument card, the construction site card and the monuments standing
+beside it.
+
+![A state panel's Overview scrolled to its end: the game's tiles, then the mod's in two columns.](images/state_panel.png)
 
 From the 1930s technologies on, the picture at the top of the panel shows the
 state as it would look in the decade of its owner's technology: its city, by
@@ -38,17 +49,17 @@ urban terrain, so two states with similar cities can show a street and a farm.
 | Homeland Dynamics | Where a culture could gain or lose a homeland, even while changes are paused | Which cultures are gaining or losing homeland status here, with a progress bar for each, or why progress is paused. |
 | Arable Land | Always | Total arable land, how much technologies and other regional effects add to the geographic base, and the arable-land multiplier. |
 | Migration Crowding | While the state is over its crowding threshold | Population, crowding threshold, crowding ratio with a bar, and the migration pull penalty. |
-| Local Climate | Always | The climate where most of the region's people live: its hottest days, summer humidity, winter temperature, winter sunshine, water and malaria, and Comfort, what the climate costs or adds to the state's migration pull. |
+| Local Climate | Always | The climate where most of the region's people live: its hottest days, summer humidity, winter temperature, winter sunshine, water and malaria, and Comfort, what the climate costs or adds to the state's migration pull. A cost the climate doesn't impose here is left off the tile and listed as None in its tooltip. |
 | Dynastic Wealth | While the state carries a modifier from its Dynastic Wealth or the inheritance law | The state's score heading for its target, and the modifiers it carries from them (Concentrated or Dispersed Property, Land Hunger, and the inheritance law's farming effect), which the state's modifier icons leave out; see [Who inherits](06-politics.md#who-inherits). |
-| Regional Bloc | With Private Actors on, in a state of a regional bloc or carrying one of the blocs' or Regional Diversity's modifiers | The bloc the state belongs to and the modifiers it carries from the blocs and Regional Diversity (a Development Board, a State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic Zone, a Revenue Clawback, relief, an outlier's drag), which the state's modifier icons leave out; see [Regional blocs](03-economy.md#regional-blocs). |
+| Regional Bloc | With Private Actors on, in a state of a regional bloc or carrying one of the blocs' or Regional Diversity's modifiers | The name of the bloc the state belongs to and the modifiers it carries from the blocs and Regional Diversity (a Development Board, a State Guard, Non-Compliance, a fiscal compact, Fiscal Autonomy, a Special Economic Zone, a Revenue Clawback, relief, an outlier's drag), which the state's modifier icons leave out; see [Regional blocs](03-economy.md#regional-blocs). |
 | Solar Collector | In a state with a Solar Collector or a Solar Receiver | Your country's receiver slots available and generated (3 per staffed level); a receiver's build tooltip also gives the free slots. A megaproject; see [The extended timeline](02-timeline.md). |
 | Antimatter Facility | In a state with the Facility, an engine or a warhead plant | Your country's engine and warhead-plant slots available and generated (5 per staffed level). |
 | Seabed Licenses | On a coastal state, once your country has had its first share of seabed licenses | The state's ocean basin, the licenses its Deep-Sea Mine levels hold and how many are long-haul, your unused claims in that basin and the claim weight the state adds there; see [Seabed licenses](02-timeline.md#seabed-licenses). |
 | Ocean Basin | On a coastal state without the Seabed Licenses tile (another country's, or one that never shared licenses), once you have researched Abyssal Plain Mining | The ocean basin the state faces, whose license pool its mines and ports would count in. |
 | UN Mission | While a UN mission works in the state | The mission's type, months, strength and progress; see [The United Nations](10-united-nations.md). |
-| Tourism card | Always | Tourism output and throughput from each source, with a bar toward each source's cap. |
-| Grand Monument card | While a Grand Monument stands in the state, yours or another country's | The monument's status, name and dedication, its grandeur with a bar toward its next step, its levels and age once finished, and what it gives the state: tourism output and its dedication's local effect. A contested monument also names its Old Supporters and the group it is Resented By. On your own state, while six monuments stand there, the least grand has Clear It Away, and the arrow at its corner opens the Grand Monuments tab of the Timeline Extended window; see [The extended timeline](02-timeline.md#grand-monuments). |
-| Grand Monument (Under Construction) card | While a Grand Monument is being built in the state | The levels built, the grandeur they come to, what a level finished now adds, whether levels are still being built, and on your own state the Dedicate button. |
+| Tourism card (Local Affairs) | Always | Tourism output and throughput from each source, with a bar toward each source's cap. |
+| Grand Monument card (Local Affairs) | While a Grand Monument stands in the state, yours or another country's | The monument's status, name and dedication, its grandeur with a bar toward its next step, its levels and age once finished, and what it gives the state: tourism output and its dedication's local effect. A contested monument also names its Old Supporters and the group it is Resented By. On your own state, while six monuments stand there, the least grand has Clear It Away, and the arrow at its corner opens the Grand Monuments tab of the Timeline Extended window; see [The extended timeline](02-timeline.md#grand-monuments). |
+| Grand Monument (Under Construction) card (Local Affairs) | While a Grand Monument is being built in the state | The levels built, the grandeur they come to, what a level finished now adds, whether levels are still being built, and on your own state the Dedicate button. |
 
 In every version of the mod, the birth, death and workforce effects of laws,
 technologies and institutions appear in the birth rate, mortality and workforce

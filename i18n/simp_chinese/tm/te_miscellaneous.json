@@ -3944,8 +3944,8 @@
   "zh": "建筑"
  },
  "TE_STATE_CLIMATE_TT": {
-  "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.",
-  "zh": "#bold [concept_local_climate]#!\\n该地域大多数居民所处的气候。被分割的地域中，每一部分都共享该地域的气候。舒适度指它使该地区损失的[concept_migration_pull]。\\n\\n将鼠标悬停在某项读数上，可查看它衡量什么及其代价。"
+  "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.[SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')))), 'TE_STATE_CLIMATE_TT_COMFORT_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_WORKS_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_FARM_NONE', 'te_pa_empty')]",
+  "zh": "#bold [concept_local_climate]#!\\n该地域大多数居民所处的气候。被分割的地域中，每一部分都共享该地域的气候。舒适度指它使该地区损失的[concept_migration_pull]。\\n\\n将鼠标悬停在某项读数上，可查看它衡量什么及其代价。[SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')))), 'TE_STATE_CLIMATE_TT_COMFORT_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_WORKS_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_FARM_NONE', 'te_pa_empty')]"
  },
  "TE_STATE_CROWDING_ROW_POP": {
   "en": "Population",
@@ -4063,13 +4063,13 @@
   "en": "Generated",
   "zh": "已产生"
  },
- "TE_STATE_RB_IN_BLOC": {
-  "en": "In the regional bloc seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
-  "zh": "属于以#v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!为所在地的地区集团"
- },
  "TE_STATE_RB_NO_BLOC": {
   "en": "In no bloc",
   "zh": "不属于任何集团"
+ },
+ "TE_STATE_RB_SEAT_TT": {
+  "en": "Seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
+  "zh": "所在地为#v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!"
  },
  "TE_STATE_RB_STATUS": {
   "en": "Regional Bloc",
@@ -4099,9 +4099,17 @@
   "en": "#b Ocean Basin#!\\nThis state's coast faces the $TE_STATE_SEABED_BASIN_NAME$ Ocean. Its $building_ocean_mine$ levels take a $TE_STATE_SEABED_BASIN_NAME$ [concept_seabed_licence] first, and the state adds to our claim weight there.",
   "zh": "#b 海盆#!\\n该地区的海岸面向$TE_STATE_SEABED_BASIN_NAME$。其$building_ocean_mine$等级优先使用$TE_STATE_SEABED_BASIN_NAME$的[concept_seabed_licence]，且该地区会增加我们在当地的主张权重。"
  },
+ "TE_STATE_SEABED_ROW_CLAIMS": {
+  "en": "[Concept('concept_seabed_claim','Claims')]",
+  "zh": "[Concept('concept_seabed_claim','主张')]"
+ },
  "TE_STATE_SEABED_ROW_CLAIMS_TT": {
   "en": "#b Our Claims in the $TE_STATE_SEABED_BASIN_NAME$#!\\nOur unused [concept_seabed_claim]s in this state's basin. A new $building_ocean_mine$ level here takes one and works at full throughput. With none left, it takes another basin's license and works at #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. These figures are as of the last monthly update.",
   "zh": "#b 我们在$TE_STATE_SEABED_BASIN_NAME$的主张#!\\n我们在该地区所属海盆中尚未使用的[concept_seabed_claim]。此地新增一级$building_ocean_mine$会占用一项，并以满吞吐量运作。若已无余项，则占用其他海盆的许可，并以#R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!的效率运作。这些数字截至上次月度更新。"
+ },
+ "TE_STATE_SEABED_ROW_LICENCES": {
+  "en": "[Concept('concept_seabed_licence','Licenses')]",
+  "zh": "[Concept('concept_seabed_licence','许可')]"
  },
  "TE_STATE_SEABED_ROW_LICENCES_TT": {
   "en": "#b Licenses Here#!\\nThis state has #v [State.MakeScope.ScriptValue('te_seabed_state_levels')|0]#! $building_ocean_mine$ levels: #v [State.MakeScope.ScriptValue('te_seabed_state_built_levels')|0]#! built and #v [State.MakeScope.ScriptValue('te_seabed_state_queued_levels')|0]#! queued. [concept_seabed_licence]s on them: #v [State.MakeScope.ScriptValue('te_seabed_state_records')|0]#!, #v [State.MakeScope.ScriptValue('te_seabed_state_local_records')|0]#! from its own basin and #v [State.MakeScope.ScriptValue('te_seabed_state_distant_records')|0]#! from others.[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_unrecorded'), '(CFixedPoint)0'), 'TE_STATE_SEABED_LICENCES_WAITING')]\\n\\nA license stays with its level for good, and passes with the state if it changes hands.",
@@ -4122,6 +4130,10 @@
  "TE_STATE_SEABED_ROW_WEIGHT_TT": {
   "en": "#b Claim Weight Here#!\\nWhat this state adds to our claim weight in the $TE_STATE_SEABED_BASIN_NAME$ now:\\nCoast: #v [State.MakeScope.ScriptValue('te_seabed_state_coast_term_disp')|0]#! ([State.MakeScope.ScriptValue('te_seabed_coast_weight')|0] for a coastal state, half that if unincorporated)\\nPort levels: #v [State.MakeScope.ScriptValue('te_seabed_state_port_levels')|0]#!\\nNaval share: #v [State.MakeScope.ScriptValue('te_seabed_state_navy_share_disp')|1]#! (our [Concept('concept_naval_power_projection','naval power projection')] ÷ [State.GetOwner.MakeScope.ScriptValue('te_seabed_power_projection_scale')|0], doubled under Unilateral Licensing or the $te_seabed_regime_name_3$ regime, spread over our coast)\\n× #v [State.MakeScope.ScriptValue('te_seabed_state_owner_factor_disp')|2]#! for our policy\\n\\n[AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_weight_counts'), '(CFixedPoint)0'), 'TE_STATE_SEABED_WEIGHT_NONE')]Our weight in the $TE_STATE_SEABED_BASIN_NAME$ at the last sharing: #v [State.MakeScope.ScriptValue('te_seabed_state_basin_weight_disp')|1]#!. Each January's sharing counts it again.",
   "zh": "#b 此地的主张权重#!\\n该地区目前为我们在$TE_STATE_SEABED_BASIN_NAME$的主张权重所增加的部分：\\n海岸：#v [State.MakeScope.ScriptValue('te_seabed_state_coast_term_disp')|0]#!（沿海地区为[State.MakeScope.ScriptValue('te_seabed_coast_weight')|0]，未整合地区减半）\\n港口等级：#v [State.MakeScope.ScriptValue('te_seabed_state_port_levels')|0]#!\\n海军份额：#v [State.MakeScope.ScriptValue('te_seabed_state_navy_share_disp')|1]#!（我们的[Concept('concept_naval_power_projection','海军力量投射')] ÷ [State.GetOwner.MakeScope.ScriptValue('te_seabed_power_projection_scale')|0]，在单边许可或$te_seabed_regime_name_3$体制下翻倍，再分摊到我们的海岸上）\\n× #v [State.MakeScope.ScriptValue('te_seabed_state_owner_factor_disp')|2]#!（我们的政策系数）\\n\\n[AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_weight_counts'), '(CFixedPoint)0'), 'TE_STATE_SEABED_WEIGHT_NONE')]上次分配时，我们在$TE_STATE_SEABED_BASIN_NAME$的权重：#v [State.MakeScope.ScriptValue('te_seabed_state_basin_weight_disp')|1]#!。每年一月的分配都会重新计算。"
+ },
+ "TE_STATE_SEABED_STATUS": {
+  "en": "[Concept('concept_seabed_licence', 'Seabed Licenses')]",
+  "zh": "[Concept('concept_seabed_licence', '海床许可')]"
  },
  "TE_STATE_SEABED_TT": {
   "en": "#bold [concept_seabed_licence]s#!\\nAcross the country: #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_held_total')|0]#! in use of our #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_entitled_total')|0]#!, #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_distant_total')|0]#! of them from other basins\\nRoom to build: #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_room_shown')|0]#!\\nEach basin's licenses and claims: the Seabed tab of the $te_systems_window_title$ window.",
@@ -5439,6 +5451,10 @@
   "en": "#header Points Free#!\\n#variable [Country.MakeScope.ScriptValue('banking_display_points_free')|0]#! points can still be spent. An intervention can be switched on only while its cost fits in what is free, so at 0 none can be switched on until one is switched off or a law raises the budget.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('banking_dash_budget_total_note')][Country.GetModifier.GetValueWithBreakdownFor('country_banking_intervention_max_add')]",
   "zh": "#header 可用点数#!\\n还可以花费#variable [Country.MakeScope.ScriptValue('banking_display_points_free')|0]#!点。只有当干预措施的花费不超过可用点数时才能启用，因此点数为0时，在停用某一项或有法律提高预算之前，都无法再启用任何措施。\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('banking_dash_budget_total_note')][Country.GetModifier.GetValueWithBreakdownFor('country_banking_intervention_max_add')]"
  },
+ "banking_dash_budget_label": {
+  "en": "[Concept('concept_banking_intervention_budget','Budget')]",
+  "zh": "[Concept('concept_banking_intervention_budget','预算')]"
+ },
  "banking_dash_budget_total_behind": {
   "en": "The total below does not include the latest changes yet. They appear once a day or two has passed.\\n",
   "zh": "下方的总数尚未包含最新的变化。一两天后才会显示出来。\\n"
@@ -5787,6 +5803,10 @@
   "en": "The cycle value is climbing fast. In a Boom or Frenzy this lights the crash-risk warning on [concept_bubble_pressure]. Momentum loses 10% of itself each month, so only a steady push keeps it here.",
   "zh": "周期值正在快速攀升。在繁荣或狂热阶段，这会点亮[concept_bubble_pressure]上的崩溃风险警告。势头每月损失其自身的10%，因此只有持续的推动才能让它保持在这一水平。"
  },
+ "banking_dash_momentum_label": {
+  "en": "[Concept('concept_banking_momentum','Momentum')]",
+  "zh": "[Concept('concept_banking_momentum','势头')]"
+ },
  "banking_dash_momentum_tt": {
   "en": "#header Momentum#!\\nThe panel shows momentum's direction and rough strength, not the figure.\\n$TOOLTIP_DELIMITER$\\n#title Pushed each month by:#!\\nA steady decay towards zero (10% of current momentum)\\n#variable [Country.MakeScope.ScriptValue('banking_display_momentum_monthly_add')|+=1]#! from active policies, laws and events\\nThe policy stance, currently [Country.GetCustom('te_mon_stance_band_name')]: [Country.GetCustom('te_mon_stance_momentum_effect')], on the central bank's own estimate of what the economy can bear\\n#lore Plus a monthly random nudge that pulls the cycle back towards the middle of its range. The further from the middle, the stronger the pull.#!",
   "zh": "#header 势头#!\\n面板显示的是势头的方向和大致强度，而非具体数值。\\n$TOOLTIP_DELIMITER$\\n#title 每月受以下因素推动：#!\\n向零稳步衰减（当前势头的10%）\\n来自生效政策、法律和事件的#variable [Country.MakeScope.ScriptValue('banking_display_momentum_monthly_add')|+=1]#!\\n政策立场，当前为[Country.GetCustom('te_mon_stance_band_name')]：[Country.GetCustom('te_mon_stance_momentum_effect')]，依据央行自己对经济承受能力的估计\\n#lore 外加每月一次的随机扰动，把周期拉回其区间的中部。离中部越远，拉力越强。#!"
@@ -5846,6 +5866,10 @@
  "banking_dash_mon_anchor_tt": {
   "en": "#header Monetary Anchor#!\\n#v $banking_dash_mon_fx_effect_label$#! shows how far the country has drifted from the currency it borrowed.\\n$TOOLTIP_DELIMITER$\\n#title Credit standing from arrangements now:#! #G −[Country.MakeScope.ScriptValue('te_mon_arr_standing_display')|2]#![Country.GetCustom('te_mon_reserve_floor_note')]",
   "zh": "#header 货币锚#!\\n#v $banking_dash_mon_fx_effect_label$#!显示该国偏离其所借用货币的程度。\\n$TOOLTIP_DELIMITER$\\n#title 当前各项安排带来的信用地位：#! #G −[Country.MakeScope.ScriptValue('te_mon_arr_standing_display')|2]#![Country.GetCustom('te_mon_reserve_floor_note')]"
+ },
+ "banking_dash_mon_anchoring_label": {
+  "en": "[Concept('concept_banking_inflation_anchoring','Anchoring')]",
+  "zh": "[Concept('concept_banking_inflation_anchoring','锚定')]"
  },
  "banking_dash_mon_anchoring_tt": {
   "en": "#header $country_inflation_anchoring_add$#!\\n$country_inflation_anchoring_add_desc$\\n$TOOLTIP_DELIMITER$\\nAbsorbing #v [Country.MakeScope.ScriptValue('te_mon_pressure_anchoring')|1]%#! of the wage and price pressure above, out of #v [Country.MakeScope.ScriptValue('te_mon_anchoring_capacity_display')|1]%#! it could.\\n#title Where it comes from:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_anchoring_add')]",
@@ -6087,6 +6111,10 @@
   "en": "#header Delegation#!\\nWhen the government takes the dial back, the target stays where the bank left it.[Country.GetCustom('te_mon_delegation_purchase_hint')]\\n$TOOLTIP_DELIMITER$\\n$law_central_bank_independence$ hands the dial to the bank for good. The government can neither overrule the bank nor have it print for the treasury, though the bank still buys assets on its own account at its floor. In return, lenders believe its mandate.",
   "zh": "#header 委托#!\\n政府收回调节盘时，目标会保持在银行离开时的位置。[Country.GetCustom('te_mon_delegation_purchase_hint')]\\n$TOOLTIP_DELIMITER$\\n$law_central_bank_independence$会把调节盘永久交给银行。政府既不能推翻银行，也不能要求它为国库印钞，不过银行在触及下限时仍会以自有账户购买资产。作为回报，放贷者会相信它的授权。"
  },
+ "banking_dash_mon_expected_label": {
+  "en": "[Concept('concept_banking_expected_inflation','Expected')]",
+  "zh": "[Concept('concept_banking_expected_inflation','预期')]"
+ },
  "banking_dash_mon_expected_tt": {
   "en": "#header Expected Inflation#!\\nLenders charge at least the $banking_dash_mon_world_label$ plus this figure, however low the country's own rate goes.\\n$TOOLTIP_DELIMITER$\\nThe bank's target: #v [Country.MakeScope.ScriptValue('te_mon_inflation_anchor')|0]%#!. More than #v [Country.MakeScope.ScriptValue('te_mon_unanchored_tolerance')|0]%#! from it, lenders add a premium for the doubt, in #v $banking_dash_mon_premium_label$#!.",
   "zh": "#header 预期通胀#!\\n无论该国自身的利率降得多低，放贷者收取的利率至少是$banking_dash_mon_world_label$加上此数值。\\n$TOOLTIP_DELIMITER$\\n银行的目标：#v [Country.MakeScope.ScriptValue('te_mon_inflation_anchor')|0]%#!。偏离目标超过#v [Country.MakeScope.ScriptValue('te_mon_unanchored_tolerance')|0]%#!时，放贷者会因疑虑而加收溢价，计入#v $banking_dash_mon_premium_label$#!。"
@@ -6103,6 +6131,10 @@
   "en": "exports #v [Country.MakeScope.ScriptValue('te_mon_fx_export_edge_pct')|+=1]%#! · prices #v [Country.MakeScope.ScriptValue('te_mon_fx_imported_display')|+=1]#! pts",
   "zh": "出口#v [Country.MakeScope.ScriptValue('te_mon_fx_export_edge_pct')|+=1]%#! · 物价#v [Country.MakeScope.ScriptValue('te_mon_fx_imported_display')|+=1]#!点"
  },
+ "banking_dash_mon_fx_effect_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Trade and Prices')]",
+  "zh": "[Concept('concept_banking_exchange_rate','贸易与物价')]"
+ },
  "banking_dash_mon_fx_effect_none": {
   "en": "#lore none — the currency does not trade#!",
   "zh": "#lore 无 —— 该货币不参与交易#!"
@@ -6118,6 +6150,14 @@
  "banking_dash_mon_fx_effect_tt": {
   "en": "#header Trade and Prices#!\\nEvery point under par is #G +1.25%#! $state_export_advantage_mult$ and #R −1.25%#! $state_import_advantage_mult$ in every state, and every point over par the reverse.\\n$TOOLTIP_DELIMITER$\\nPrices are measured against the currency's average of the last three years: #v [Country.MakeScope.ScriptValue('te_mon_fx_avg_display')|1]#!.\\nUnder a fixed parity, where it would float: #v [Country.MakeScope.ScriptValue('te_mon_fx_shadow_display')|1]#!.",
   "zh": "#header 贸易与物价#!\\n每低于平价一点，每个地区的$state_export_advantage_mult$为#G +1.25%#!，$state_import_advantage_mult$为#R −1.25%#!，每高于平价一点则相反。\\n$TOOLTIP_DELIMITER$\\n物价以该货币过去三年的平均值为基准衡量：#v [Country.MakeScope.ScriptValue('te_mon_fx_avg_display')|1]#!。\\n在固定平价下，若其自由浮动：#v [Country.MakeScope.ScriptValue('te_mon_fx_shadow_display')|1]#!。"
+ },
+ "banking_dash_mon_fx_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Exchange Rate')]",
+  "zh": "[Concept('concept_banking_exchange_rate','汇率')]"
+ },
+ "banking_dash_mon_fx_state_anchored": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!'s",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — 锚定#v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!"
  },
  "banking_dash_mon_fx_state_command": {
   "en": "#v Par#! (inconvertible)",
@@ -6150,6 +6190,10 @@
  "banking_dash_mon_goldflow_value": {
   "en": "@money!#v [Country.MakeScope.Var('te_gold_flow').GetValue|D+]#! a month",
   "zh": "每月@money!#v [Country.MakeScope.Var('te_gold_flow').GetValue|D+]#!"
+ },
+ "banking_dash_mon_goldgap_label": {
+  "en": "[Concept('concept_banking_world_rate','World Rate Gap')]",
+  "zh": "[Concept('concept_banking_world_rate','世界利率差')]"
  },
  "banking_dash_mon_goldgap_tt": {
   "en": "#header World Rate Gap#!\\nThe policy rate less the #v $banking_dash_mon_worldrate_label$#!.\\n$TOOLTIP_DELIMITER$\\nEach point of gap moves gold worth #v 0.2%#! of GDP a month: #G into#! the central bank's reserve when the country pays more than the world, #R out of#! it when it pays less. Nothing beyond #v 5#! points moves it any faster.",
@@ -6186,6 +6230,10 @@
  "banking_dash_mon_monetise_buttons": {
   "en": " The buttons say which is missing.",
   "zh": "按钮会指出缺少哪一项。"
+ },
+ "banking_dash_mon_monetise_label": {
+  "en": "[Concept('concept_banking_monetisation','Monetize Deficit')]",
+  "zh": "[Concept('concept_banking_monetisation','赤字货币化')]"
  },
  "banking_dash_mon_monetise_tt": {
   "en": "#header Monetizing the Deficit#!\\nIt needs a currency the state can create, a national bank to create it through, and a bank that still takes the government's instructions.[SelectLocalization( Country.IsLocalPlayer, 'banking_dash_mon_monetise_buttons', 'banking_dash_empty' )]\\n$TOOLTIP_DELIMITER$\\n#title Each step, while it runs:#!\\n[GetStaticModifier('te_mon_monetisation_step').GetDesc]",
@@ -6287,9 +6335,17 @@
   "en": "#header Risk Premium#!\\n#title Computed from the country's position:#!\\n#v [Country.MakeScope.ScriptValue('te_mon_scaled_debt_premium')|1]%#! debt load, from 25% of the credit limit up to #v +4.0%#! at the limit\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_unanchored')|1]%#! unanchored expectations, 0.25 points for every point past 3 from the target\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_monetisation')|1]%#! monetization, 0.5 points for every level of printing\\n$TOOLTIP_DELIMITER$\\n#title From the cycle, the banking tools and events:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_risk_premium_add')]",
   "zh": "#header 风险溢价#!\\n#title 依据该国状况计算：#!\\n#v [Country.MakeScope.ScriptValue('te_mon_scaled_debt_premium')|1]%#!债务负担，从信贷上限的25%起，到达上限时最高为#v +4.0%#!\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_unanchored')|1]%#!预期失锚，偏离目标超过3点后，每多一点加0.25点\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_monetisation')|1]%#!赤字货币化，每印钞一级加0.5点\\n$TOOLTIP_DELIMITER$\\n#title 来自周期、银行业工具和事件：#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_risk_premium_add')]"
  },
+ "banking_dash_mon_pressure_label": {
+  "en": "[Concept('concept_banking_price_pressure','Price Pressure')]",
+  "zh": "[Concept('concept_banking_price_pressure','物价压力')]"
+ },
  "banking_dash_mon_pressure_tt": {
   "en": "#header $country_inflation_pressure_add$#!\\nHow far above expectations inflation settles for as long as each source lasts, not an amount added every month. The rules are under [concept_banking_price_pressure].\\n$TOOLTIP_DELIMITER$\\n#title What is pushing right now:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_pressure_add')]\\n$TOOLTIP_DELIMITER$\\nAsset purchases by the central bank are not modifiers, so they are not listed here. While there are any, they have a row of their own below.",
   "zh": "#header $country_inflation_pressure_add$#!\\n在各来源持续期间，通胀会稳定在高于预期多少的水平，而不是每月累加的数额。规则见[concept_banking_price_pressure]。\\n$TOOLTIP_DELIMITER$\\n#title 当前的推动因素：#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_pressure_add')]\\n$TOOLTIP_DELIMITER$\\n央行的资产购买不是修正，因此不在此列出。只要存在资产购买，下方就会有单独的一行。"
+ },
+ "banking_dash_mon_purchases_label": {
+  "en": "[Concept('concept_banking_asset_purchases','Asset Purchases')]",
+  "zh": "[Concept('concept_banking_asset_purchases','资产购买')]"
  },
  "banking_dash_mon_purchases_tt": {
   "en": "#header Asset Purchases#!\\n#title Right now:#!\\n$CB_OPEN_MARKET_OPS$: #v [Country.MakeScope.ScriptValue('te_mon_omo_pressure_display')|=+1]%#!\\nThe bank's own purchases: #v [Country.MakeScope.ScriptValue('te_mon_bank_purchase_display')|=+1]%#![Country.GetCustom('te_mon_virtual_rate_note')]\\n$TOOLTIP_DELIMITER$\\nCounted on their own, not in the $banking_dash_mon_pressure_label$ list, so the bank's Inflation Anchoring does not absorb it.",
@@ -6354,6 +6410,10 @@
  "banking_dash_mon_sub_rates": {
   "en": "The Rate",
   "zh": "利率"
+ },
+ "banking_dash_mon_target_label": {
+  "en": "[Concept('concept_banking_rate_target','Target')]",
+  "zh": "[Concept('concept_banking_rate_target','目标')]"
  },
  "banking_dash_mon_target_tt": {
   "en": "#header Rate Target#!\\nEach month the rate closes #v [Country.MakeScope.ScriptValue('te_mon_drift_gap_share_pct')|0]%#! of the gap or of how far inflation is from its own target, whichever is less, and never less than #v [Country.MakeScope.ScriptValue('te_mon_drift_step')|2]#! of a point. A central bank running its mandate makes that least step #v [Country.MakeScope.ScriptValue('te_mon_emergency_cut_factor')|0]×#! as large when it cuts in #yellow Stagnation#! or worse.\\n$TOOLTIP_DELIMITER$\\n#title The monetary law allows:#! #v [Country.MakeScope.ScriptValue('te_mon_target_min')|1]%#! to #v [Country.MakeScope.ScriptValue('te_mon_target_max')|1]%#!\\n[Country.GetCustom('te_mon_dial_range_note')]",
@@ -6535,6 +6595,10 @@
   "en": "#lore The country has adopted the common currency of its power bloc, and #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! sets its rate. There is no rate of its own to set. Leaving the common currency is possible, but expensive.#!",
   "zh": "#lore 该国已采用其国家集团的共同货币，由#v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!设定其利率。没有自己的利率可以设定。退出共同货币是可行的，但代价高昂。#!"
  },
+ "banking_dash_mon_world_label": {
+  "en": "[Concept('concept_banking_reference_rate','Reference Rate')]",
+  "zh": "[Concept('concept_banking_reference_rate','基准利率')]"
+ },
  "banking_dash_mon_world_tt": {
   "en": "#header Reference Rate#!\\nNobody lends to any government below this figure plus the inflation they expect of it: it is the floor under the #v $banking_dash_mon_paid_label$#!.\\n$TOOLTIP_DELIMITER$\\nThe #v $banking_dash_mon_worldrate_label$#! falls back to it while no great power sets a rate of its own.",
   "zh": "#header 基准利率#!\\n没有人会以低于此数值加上其预期通胀的利率向任何政府放贷：它是#v $banking_dash_mon_paid_label$#!的下限。\\n$TOOLTIP_DELIMITER$\\n在没有列强设定自己的利率期间，#v $banking_dash_mon_worldrate_label$#!会回落到此水平。"
@@ -6654,6 +6718,10 @@
  "banking_dash_ov_inflation_line": {
   "en": "$banking_dash_mon_inflation_value$ a year",
   "zh": "每年$banking_dash_mon_inflation_value$"
+ },
+ "banking_dash_ov_rate_line": {
+  "en": "[Concept('concept_banking_policy_rate','Rate')]: $banking_dash_mon_rate_value$",
+  "zh": "[Concept('concept_banking_policy_rate','利率')]：$banking_dash_mon_rate_value$"
  },
  "banking_dash_phase_boom_value": {
   "en": "#blue Boom#!",
@@ -6775,6 +6843,10 @@
   "en": "#header [GetStaticModifier('financial_cycle_phase_stagnation_coop').GetName]#!\\n$TOOLTIP_DELIMITER$\\n#title While this phase lasts:#!\\n[GetStaticModifier('financial_cycle_phase_stagnation_coop').GetDesc]\\n$TOOLTIP_DELIMITER$\\n#title Crash risk:#!\\n$banking_dash_phase_crash_low$",
   "zh": "#header [GetStaticModifier('financial_cycle_phase_stagnation_coop').GetName]#!\\n$TOOLTIP_DELIMITER$\\n#title 该阶段持续期间：#!\\n[GetStaticModifier('financial_cycle_phase_stagnation_coop').GetDesc]\\n$TOOLTIP_DELIMITER$\\n#title 崩溃风险：#!\\n$banking_dash_phase_crash_low$"
  },
+ "banking_dash_phase_label": {
+  "en": "[Concept('concept_banking_cycle','Cycle Phase')]",
+  "zh": "[Concept('concept_banking_cycle','周期阶段')]"
+ },
  "banking_dash_phase_panic_value": {
   "en": "#red Panic#!",
   "zh": "#red 恐慌#!"
@@ -6870,6 +6942,10 @@
  "banking_dash_ro_anchorpeg_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#!",
   "zh": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#!／#v 100#!"
+ },
+ "banking_dash_ro_fx_state_anchored": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!'s",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — 锚定#v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!"
  },
  "banking_dash_ro_fx_state_devalued": {
   "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! (devalued)",
@@ -7321,11 +7397,11 @@
  },
  "banking_mon_delegate_off_tt": {
   "en": "Takes the rate target back from the central bank. It stays where the bank last left it until you move it.",
-  "zh": "从央行收回利率目标。在你调整之前，它会保持在银行最后留下的位置。"
+  "zh": "从央行收回目标利率。在你调整之前，它会保持在银行最后留下的位置。"
  },
  "banking_mon_delegate_on_tt": {
   "en": "Hands the rate target to the central bank, which will set it from its mandate at each monthly update.",
-  "zh": "把利率目标交给央行，央行将在每次月度更新时依据其授权设定目标。"
+  "zh": "把目标利率交给央行，央行将在每次月度更新时依据其授权设定目标。"
  },
  "banking_mon_mandate_cost_tt": {
   "en": "From the next monthly update, the mandate is fixed for a year. A looser rule than the bank runs now costs this for each step looser:\\n[GetStaticModifier('te_mon_mandate_loosen_step').GetDesc]\\n#lore The cost fades over two years. $banking_dash_mon_mandate_inflation$, the $banking_dash_mon_mandate_dual$ and $banking_dash_mon_mandate_growth$ run from tightest to loosest. A tighter rule earns nothing at once.#!",
@@ -7333,7 +7409,7 @@
  },
  "banking_mon_mandate_peg_set_tt": {
   "en": "#b $banking_dash_mon_mandate_peg$#! holds the rate target on the [concept_banking_world_rate], in steps of 0.1 points, so that gold does not drain away. While the vault is short of gold, the target may stand up to a point above the world rate. The bank ignores your own cycle while the mandate holds. From the next monthly update, the mandate is fixed for a year.",
-  "zh": "#b $banking_dash_mon_mandate_peg$#! 把利率目标维持在[concept_banking_world_rate]的水平，以0.1点为步长，以免黄金流失。金库缺金期间，目标最多可比世界利率高出一个点。授权生效期间，银行不理会你自己的周期。从下一次月度更新起，授权将固定一年。"
+  "zh": "#b $banking_dash_mon_mandate_peg$#! 把目标利率维持在[concept_banking_world_rate]的水平，以0.1点为步长，以免黄金流失。金库缺金期间，目标最多可比世界利率高出一个点。授权生效期间，银行不理会你自己的周期。从下一次月度更新起，授权将固定一年。"
  },
  "banking_mon_mandate_set_dual_tt": {
   "en": "#b The $banking_dash_mon_mandate_dual$#! reacts to inflation as hard as $banking_dash_mon_mandate_inflation$ and leans against the [concept_banking_cycle] with its full weight: tightening into a boom, hard into a frenzy, and cutting hard in a panic. It reads where the cycle is heading, not where it stands. Every bank starts on it.\\n$banking_mon_mandate_cost_tt$",
@@ -7747,6 +7823,10 @@
   "en": "#title [concept_cultural_pull_components]#! — $ch_board_row_name$[SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_art'), '(CFixedPoint)0' ), 'ch_board_tt_art', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_prs'), '(CFixedPoint)0' ), 'ch_board_tt_prs', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_sol'), '(CFixedPoint)0' ), 'ch_board_tt_sol', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_tech'), '(CFixedPoint)0' ), 'ch_board_tt_tech', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mon'), '(CFixedPoint)0' ), 'ch_board_tt_mon', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mega'), '(CFixedPoint)0' ), 'ch_board_tt_mega', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mods'), '(CFixedPoint)0' ), 'ch_board_tt_mods', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_infamy'), '(CFixedPoint)0' ), 'ch_board_tt_infamy', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_instab'), '(CFixedPoint)0' ), 'ch_board_tt_instab', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_bonus'), '(CFixedPoint)0' ), 'ch_board_tt_bonus', 'te_tt_blank' )]\\n[concept_cultural_pull_raw_score]: #v [ScriptContainer.GetVariableValue('ch_board_raw')|1]#!\\n#lore As of the last recount. Lines that add nothing are left out.#!",
   "zh": "#title [concept_cultural_pull_components]#! —— $ch_board_row_name$[SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_art'), '(CFixedPoint)0' ), 'ch_board_tt_art', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_prs'), '(CFixedPoint)0' ), 'ch_board_tt_prs', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_sol'), '(CFixedPoint)0' ), 'ch_board_tt_sol', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_tech'), '(CFixedPoint)0' ), 'ch_board_tt_tech', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mon'), '(CFixedPoint)0' ), 'ch_board_tt_mon', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mega'), '(CFixedPoint)0' ), 'ch_board_tt_mega', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mods'), '(CFixedPoint)0' ), 'ch_board_tt_mods', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_infamy'), '(CFixedPoint)0' ), 'ch_board_tt_infamy', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_instab'), '(CFixedPoint)0' ), 'ch_board_tt_instab', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_bonus'), '(CFixedPoint)0' ), 'ch_board_tt_bonus', 'te_tt_blank' )]\\n[concept_cultural_pull_raw_score]：#v [ScriptContainer.GetVariableValue('ch_board_raw')|1]#!\\n#lore 截至上次统计。没有贡献的项目已省略。#!"
  },
+ "ch_board_tt_bonus": {
+  "en": "\\n[Concept('concept_ch_modifier_bonus','Pull Multiplier')]: [ScriptContainer.GetVariableValue('ch_board_bonus')|+=0]%",
+  "zh": "\\n[Concept('concept_ch_modifier_bonus','吸引力倍率')]：[ScriptContainer.GetVariableValue('ch_board_bonus')|+=0]%"
+ },
  "ch_brain_drain_remittances": {
   "en": "Brain Drain",
   "zh": "人才外流"
@@ -7838,6 +7918,10 @@
  "ch_model_communist_tt": {
   "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ not under $law_anarchy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes it $ch_model_fascist$ instead.",
   "zh": "#title $ch_model_communist$#!\\n处于$law_council_republic$而不处于$law_anarchy$的国家，或处于$law_single_party_state$与$law_command_economy$、且执政的最强利益集团持有$ideology_communist$或$ideology_vanguardist$意识形态的国家，即便其实行$law_national_supremacy$。$law_ethnostate$会使其改为$ch_model_fascist$。"
+ },
+ "ch_model_corporatist_tt": {
+  "en": "#title $ch_model_corporatist$#!\\nA $law_corporate_state$.",
+  "zh": "#title $ch_model_corporatist$#!\\n实行$law_corporate_state$的国家。"
  },
  "ch_model_developmentalist_junta": {
   "en": "Developmentalist Junta",
@@ -13559,6 +13643,10 @@
   "en": "#b Construction Sites#!\\nReady to dedicate: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_ready')|0]#!\\nLevels still being built: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_building')|0]#!\\nA site gives nothing until its Dedicate button holds its ceremony, under Awaiting Dedication or on its state's card.",
   "zh": "#b 工地#!\\n可献礼：#v [Country.MakeScope.ScriptValue('gm_disp_count_sites_ready')|0]#!\\n仍在建造的等级：#v [Country.MakeScope.ScriptValue('gm_disp_count_sites_building')|0]#!\\n工地在其举行献礼按钮主持典礼之前不带来任何东西，该按钮位于等待献礼之下或其地区的卡片上。"
  },
+ "gm_je_ov_contested_label": {
+  "en": "[Concept('concept_contested_monument','Contested')]",
+  "zh": "[Concept('concept_contested_monument','争议')]"
+ },
  "gm_je_ov_contested_none": {
   "en": "None",
   "zh": "无"
@@ -13594,6 +13682,10 @@
  "gm_je_ov_hard_times_tt": {
   "en": "#b Hard Times#!\\nThe country is in default, in famine or in recession. Finishing a monument level now turns part of its state radical and costs legitimacy for about two years. Pause monument construction until the country recovers.",
   "zh": "#b 艰难时期#!\\n国家正处于违约、饥荒或衰退。现在完成奇观等级，会使其所在地区的部分人群变为激进派，并在约两年内损失合法性。请暂停奇观建造，直到国家恢复。"
+ },
+ "gm_je_ov_heritage": {
+  "en": "[Concept('concept_heritage_monument','Heritage')] #v [Country.MakeScope.ScriptValue('gm_disp_count_heritage')|0]#!",
+  "zh": "[Concept('concept_heritage_monument','遗产')] #v [Country.MakeScope.ScriptValue('gm_disp_count_heritage')|0]#!"
  },
  "gm_je_ov_monuments_label_ours": {
   "en": "Our Monuments",
@@ -15503,6 +15595,14 @@
   "en": "New name: #b [Country.MakeScope.Var('gm_name_carrier').GetCompany.GetNameNoFormatting]#!",
   "zh": "新名称：#b [Country.MakeScope.Var('gm_name_carrier').GetCompany.GetNameNoFormatting]#!"
  },
+ "gm_name_ruler_evt": {
+  "en": "[ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ROOT.GetState.GetCustom('gm_form_name')]",
+  "zh": "[ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting][ROOT.GetState.GetCustom('gm_form_name')]"
+ },
+ "gm_name_ruler_row": {
+  "en": "[State.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [State.GetCustom('gm_form_name')]",
+  "zh": "[State.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting][State.GetCustom('gm_form_name')]"
+ },
  "gm_name_skin_evt": {
   "en": "the [ROOT.GetState.GetCustom('gm_skin_name')]",
   "zh": "[ROOT.GetState.GetCustom('gm_skin_name')]"
@@ -17015,14 +17115,6 @@
   "en": "#v 1#! more monument, adding #v [State.MakeScope.ScriptValue('gm_state_secondary_grandeur')|0]#! of the building's #v [State.MakeScope.ScriptValue('gm_state_grandeur')|0]#! [concept_grandeur]",
   "zh": "另有#v 1#!座宏伟奇观，贡献了建筑#v [State.MakeScope.ScriptValue('gm_state_grandeur')|0]#![concept_grandeur]中的#v [State.MakeScope.ScriptValue('gm_state_secondary_grandeur')|0]#!"
  },
- "gm_state_mon_view_collapsed": {
-  "en": "Collapsed",
-  "zh": "折叠"
- },
- "gm_state_mon_view_collapsed_tt": {
-  "en": "#b Collapsed#!\\nOnly how many more monuments stand here and what they add to the building.",
-  "zh": "#b 折叠#!\\n只显示此处还有多少座宏伟奇观，以及它们为建筑增加了什么。"
- },
  "gm_state_mon_view_full": {
   "en": "Full",
   "zh": "完整"
@@ -17079,14 +17171,6 @@
   "en": "#b What they count for#!\\nEach trophy counts for half the grandeur carried off, its levels and its years, rounded up, in the standing [concept_grandeur] of whoever holds this state, #v [State.GetOwner.GetName]#!. That raises their [concept_prestige] and [concept_cultural_pull], and the Armed Forces approve of it.",
   "zh": "#b 它们的计入方式#!\\n每件战利品按其所带走的宏伟度、等级和年份的一半（向上取整），计入占有本地区者#v [State.GetOwner.GetName]#!的[concept_grandeur]。这会提高其[concept_prestige]与[concept_cultural_pull]，并令军队满意。"
  },
- "gm_state_tr_view_collapsed": {
-  "en": "Collapsed",
-  "zh": "折叠"
- },
- "gm_state_tr_view_collapsed_tt": {
-  "en": "#b Collapsed#!\\nOnly how many trophies stand here and what they count for together.",
-  "zh": "#b 折叠#!\\n只显示此处有多少件战利品，以及它们合计的计入值。"
- },
  "gm_state_tr_view_full": {
   "en": "Full",
   "zh": "完整"
@@ -17103,9 +17187,17 @@
   "en": "#b Short#!\\nOne line for each trophy, with what it counts for. Hover a line for the rest.",
   "zh": "#b 简略#!\\n每件战利品一行，附其作用。将鼠标悬停在一行上可查看其余内容。"
  },
+ "gm_status_contested": {
+  "en": "#R [Concept('concept_contested_monument','Contested')]#!",
+  "zh": "#R [Concept('concept_contested_monument','争议')]#!"
+ },
  "gm_status_fits": {
   "en": "#G Upheld#!",
   "zh": "#G 受认可#!"
+ },
+ "gm_status_heritage": {
+  "en": "[Concept('concept_heritage_monument','Heritage')]",
+  "zh": "[Concept('concept_heritage_monument','遗产')]"
  },
  "gm_status_undedicated": {
   "en": "Undedicated",
@@ -17162,6 +17254,10 @@
  "gm_tr_name_honours": {
   "en": "The [ScriptContainer.GetCustom('gm_tr_form_name')] of [ScriptContainer.GetCustom('gm_tr_honours_name')]",
   "zh": "[ScriptContainer.GetCustom('gm_tr_honours_name')][ScriptContainer.GetCustom('gm_tr_form_name')]"
+ },
+ "gm_tr_name_ruler": {
+  "en": "[ScriptContainer.MakeScope.Var('gm_tr_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ScriptContainer.GetCustom('gm_tr_form_name')]",
+  "zh": "[ScriptContainer.MakeScope.Var('gm_tr_name_char').GetCharacter.GetFirstNameNoFormatting][ScriptContainer.GetCustom('gm_tr_form_name')]"
  },
  "gm_tr_name_space_interstellar_probe": {
   "en": "The [ScriptContainer.GetCustom('gm_tr_form_name')] of the Interstellar Voyage",
@@ -17869,7 +17965,7 @@
  },
  "gw_how_policies_2": {
   "en": "Every policy needs 0.5 °C of warming, except Fossil-Fuel Divestment, which needs 1.0 °C, and Aerosol Injection, which needs 1.0 °C beneath any haze. A policy that depends on something you must be able to build also needs its technology:\\n• [GetTechnology('clean_energy_technologies').GetName] for Renewable Investment and Green Building Codes\\n• [GetTechnology('pollution_control').GetName] for Emission Standards\\n• [GetTechnology('modern_urban_planning').GetName] for Public Transit\\n• [GetTechnology('carbon_capture_and_storage').GetName] for Carbon Removal Support\\n• [GetTechnology('geoengineering').GetName] for Aerosol Injection\\n\\nMost policies cost [concept_authority] for as long as they are in force. Renewable Investment also costs 0.5% of GDP a year, and Aerosol Injection costs 1%. A national policy in force calms the Environmental Movement, as its tooltip shows. Each policy you could adopt but haven't stirs the movement by #v 10%#!. A grayed control's tooltip lists each condition with a tick or a cross, then what the control would do.",
-  "zh": "每项政策都需要0.5 °C的升温，但化石燃料撤资需要1.0 °C，气溶胶注入则需要在任何雾霾之下再升温1.0 °C。依赖于你必须能够建造之物的政策，还需要相应科技：\\n• 可再生能源投资和绿色建筑规范需要[GetTechnology('clean_energy_technologies').GetName]\\n• 排放标准需要[GetTechnology('pollution_control').GetName]\\n• 公共交通需要[GetTechnology('modern_urban_planning').GetName]\\n• 碳清除支持需要[GetTechnology('carbon_capture_and_storage').GetName]\\n• 气溶胶注入需要[GetTechnology('geoengineering').GetName]\\n\\n大多数政策在生效期间都要消耗[concept_authority]。可再生能源投资每年还要花费国内生产总值的0.5%，气溶胶注入则为1%。生效中的国家政策会安抚环保运动，详见其提示。你每有一项本可采用却未采用的政策，就会使该运动的情绪上升#v 10%#!。灰色控件的提示会逐条列出各项条件的满足与否，然后说明该控件的作用。"
+  "zh": "每项政策都需要0.5 °C的升温，但化石燃料撤资需要1.0 °C，气溶胶注入则需要在任何雾霾之下再升温1.0 °C。依赖于你必须能够建造之物的政策，还需要相应科技：\\n• 可再生能源投资和绿色建筑规范需要[GetTechnology('clean_energy_technologies').GetName]\\n• 排放标准需要[GetTechnology('pollution_control').GetName]\\n• 公共交通需要[GetTechnology('modern_urban_planning').GetName]\\n• 碳清除支持需要[GetTechnology('carbon_capture_and_storage').GetName]\\n• 气溶胶注入需要[GetTechnology('geoengineering').GetName]\\n\\n大多数政策在生效期间都要消耗[concept_authority]。可再生能源投资每年还要花费GDP的0.5%，气溶胶注入则为1%。生效中的国家政策会安抚环保运动，详见其提示。你每有一项本可采用却未采用的政策，就会使该运动的情绪上升#v 10%#!。灰色控件的提示会逐条列出各项条件的满足与否，然后说明该控件的作用。"
  },
  "gw_how_policies_3": {
   "en": "One country can bind another to cut its emissions with an [Concept('concept_emissions_reduction_treaty','Emissions Reduction')] treaty article, whether or not the bound country leads its market.",
@@ -17959,6 +18055,10 @@
   "en": "Their Share",
   "zh": "其占比"
  },
+ "gw_ov_temp_label": {
+  "en": "[Concept('concept_temperature_anomaly','Temperature')]",
+  "zh": "[Concept('concept_temperature_anomaly','气温')]"
+ },
  "gw_ov_temp_pending": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C #lore (no rate yet)#!",
   "zh": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C #lore （暂无变化速率）#!"
@@ -17999,6 +18099,10 @@
   "en": "In about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_years_to_next')|1]#! years at last year's rate.",
   "zh": "按去年的速率约需#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_years_to_next')|1]#!年。"
  },
+ "gw_ov_tier_caption": {
+  "en": "[Concept('concept_temperature_anomaly','Warming')]",
+  "zh": "[Concept('concept_temperature_anomaly','变暖')]"
+ },
  "gw_ov_tier_next_at": {
   "en": "Next at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_next_threshold')|1] °C#!",
   "zh": "下一档位：#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_next_threshold')|1] °C#!"
@@ -18010,6 +18114,10 @@
  "gw_ov_tier_tt": {
   "en": "[JournalEntry.GetCountry.GetCustom('gw_severity_text')]\\n\\n#lore The tiers begin at 0.1, 0.5, 1, 2, 3 and 4 °C.#!",
   "zh": "[JournalEntry.GetCountry.GetCustom('gw_severity_text')]\\n\\n#lore 各档位从0.1、0.5、1、2、3和4 °C开始。#!"
+ },
+ "gw_ov_treaty_caption": {
+  "en": "[Concept('concept_emissions_reduction_treaty','Treaty')]",
+  "zh": "[Concept('concept_emissions_reduction_treaty','条约')]"
  },
  "gw_ov_treaty_third": {
   "en": "Repeals locked",
@@ -19685,7 +19793,7 @@
  },
  "nd_concession_long_6": {
   "en": "The side that concedes pays reparations for its nuclear strike, 10% of a year's income and at most 10% of the struck country's GDP. It also opens its arsenal to inspection for #v 20#! years, taking Custody Inspections (#R −5#! legitimacy, fading over ten years).",
-  "zh": "让步的一方为其核打击支付赔款，数额为一年收入的10%，且至多为被打击国国内生产总值的10%。它还将其军火库向核查开放#v 20#!年，并获得“保管核查”（#R −5#!合法性，十年内逐渐消退）。"
+  "zh": "让步的一方为其核打击支付赔款，数额为一年收入的10%，且至多为被打击国GDP的10%。它还将其军火库向核查开放#v 20#!年，并获得“保管核查”（#R −5#!合法性，十年内逐渐消退）。"
  },
  "nd_concession_long_7": {
   "en": "The side that concedes leaves every treaty holding its #v Nuclear Basing#! article in, or its nuclear guarantee over, a country next to the other side. It also switches off its missile defense in states bordering the other side's. It makes none of these again for #v 10#! years. The treaty is left whole, so its other articles end too. Leaving it carries no penalty for breaking it.",
@@ -20355,9 +20463,21 @@
   "en": "#tooltip_header Crew Strain#!\\n$TOOLTIP_DELIMITER$\\nOfficers object to crews kept at High Alert once their strain reaches 50.",
   "zh": "#tooltip_header 乘员压力#!\\n$TOOLTIP_DELIMITER$\\n乘员压力达到50后，军官们反对让乘员保持高度戒备。"
  },
+ "nd_home_view_1": {
+  "en": "[Concept('concept_posture_militarist', 'militarist')]",
+  "zh": "[Concept('concept_posture_militarist', '军国主义')]"
+ },
+ "nd_home_view_10": {
+  "en": "[Concept('concept_posture_business', 'business')]",
+  "zh": "[Concept('concept_posture_business', '商界')]"
+ },
  "nd_home_view_2": {
   "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
   "zh": "[Concept('concept_posture_militarist', '军国主义')]（温和）"
+ },
+ "nd_home_view_3": {
+  "en": "[Concept('concept_posture_restraint', 'restraint')]",
+  "zh": "[Concept('concept_posture_restraint', '克制')]"
  },
  "nd_home_view_4": {
   "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
@@ -20370,6 +20490,10 @@
  "nd_home_view_6": {
   "en": "[Concept('concept_posture_officers', 'officers')], restrained",
   "zh": "[Concept('concept_posture_officers', '军官')]，克制"
+ },
+ "nd_home_view_7": {
+  "en": "[Concept('concept_posture_officers', 'officers')]",
+  "zh": "[Concept('concept_posture_officers', '军官')]"
  },
  "nd_home_view_8": {
   "en": "[Concept('concept_posture_business', 'business')], hawkish",
@@ -22463,6 +22587,10 @@
   "en": "#tooltip_header Automatic Retaliation#!\\n$TOOLTIP_DELIMITER$\\nA system that answers a nuclear strike on our territory by itself, up to three warheads, whether or not anyone is left to give the order. An early warning still goes to the government, which can wait for proof. A strike on our capital cannot cut off our command.[Country.GetCustom('nd_authority_strike_4')]\\n\\n[GetStaticModifier('nd_authority_terms_4').GetDesc]",
   "zh": "#tooltip_header 自动报复#!\\n$TOOLTIP_DELIMITER$\\n一套系统在我国领土遭到核打击时自行回应，至多三枚弹头，无论是否还有人能下达命令。早期预警仍会传达给政府，政府可以等待证实。对我国首都的打击无法切断我们的指挥。[Country.GetCustom('nd_authority_strike_4')]\\n\\n[GetStaticModifier('nd_authority_terms_4').GetDesc]"
  },
+ "nd_w_authority_label": {
+  "en": "[Concept('concept_launch_authority','Launch Authority')]",
+  "zh": "[Concept('concept_launch_authority','发射权限')]"
+ },
  "nd_w_authority_strike_1": {
   "en": "\\nUnder it, a full strike by [Country.MakeScope.Var('nd_main_rival_capital').GetState.GetCountry.GetNameNoFormatting] would destroy #tooltippable;tooltip:nd_tt_worlds_estimate about#! #v [Country.MakeScope.Var('nd_lost_main_auth_1').GetValue|1]#! of our #v [Country.MakeScope.ScriptValue('nd_display_stockpile')|0]#! warheads.",
   "zh": "\\n在此授权下，[Country.MakeScope.Var('nd_main_rival_capital').GetState.GetCountry.GetNameNoFormatting]的一次全面打击将摧毁我们#v [Country.MakeScope.ScriptValue('nd_display_stockpile')|0]#!枚弹头中的#tooltippable;tooltip:nd_tt_worlds_estimate 约#!#v [Country.MakeScope.Var('nd_lost_main_auth_1').GetValue|1]#!枚。"
@@ -22651,6 +22779,10 @@
   "en": "#tooltip_header Next Pressure#!\\n$TOOLTIP_DELIMITER$\\nFrom the Confrontation stage on, the threatened government is asked again every #v 6#! weeks whether to concede. Open talks pause it.",
   "zh": "#tooltip_header 下次施压#!\\n$TOOLTIP_DELIMITER$\\n从对峙阶段起，受威胁的政府每#v 6#!周会被再次询问是否让步。开启谈判会暂停这一过程。"
  },
+ "nd_w_crisis_outcomes_head_credibility": {
+  "en": "[Concept('concept_nuclear_credibility','Credibility')]",
+  "zh": "[Concept('concept_nuclear_credibility','可信度')]"
+ },
  "nd_w_crisis_outcomes_head_effect": {
   "en": "What happens",
   "zh": "后果"
@@ -22782,6 +22914,10 @@
  "nd_w_doctrine_choice_5_tt": {
   "en": "#tooltip_header Nuclear Warfighting#!\\n$TOOLTIP_DELIMITER$\\nNuclear weapons are an instrument of any war we fight. There is no survival test — only retaliation, military sense and the price the world will make us pay.\\n\\n[GetStaticModifier('nd_doctrine_mod_5').GetDesc]",
   "zh": "#tooltip_header 核战争打赢#!\\n$TOOLTIP_DELIMITER$\\n核武器是我们所打任何战争的工具。没有生存检验——只有报复、军事上的考量，以及世界迫使我们付出的代价。\\n\\n[GetStaticModifier('nd_doctrine_mod_5').GetDesc]"
+ },
+ "nd_w_doctrine_label": {
+  "en": "[Concept('concept_nuclear_doctrine','Doctrine')]",
+  "zh": "[Concept('concept_nuclear_doctrine','战略')]"
  },
  "nd_w_doctrine_legend": {
   "en": "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_doctrine_months_left'), '(CFixedPoint)0' ), 'nd_w_doctrine_change_later', 'nd_w_doctrine_change_now' )] Leaving No First Use repudiates a public pledge.",
@@ -22982,6 +23118,10 @@
  "nd_w_readiness_head_upkeep_tt": {
   "en": "#tooltip_header Upkeep#!\\n$TOOLTIP_DELIMITER$\\nWhat the whole deterrent would cost a week at each level: custody of the arsenal, the alert itself, safeguards and hardening.",
   "zh": "#tooltip_header 维护费#!\\n$TOOLTIP_DELIMITER$\\n在每个等级下，整个威慑力量每周的花费：核武库保管、戒备本身、安保措施和加固。"
+ },
+ "nd_w_readiness_label": {
+  "en": "[Concept('concept_nuclear_readiness','Readiness')]",
+  "zh": "[Concept('concept_nuclear_readiness','战备')]"
  },
  "nd_w_readiness_locked": {
   "en": "#R A stand-down holds readiness at Routine or below#! for #v [Country.MakeScope.ScriptValue('nd_display_readiness_lock_months')|0]#! more months.",
@@ -25941,7 +26081,7 @@
  },
  "sr_ebase_room_bonus": {
   "en": "Extraplanetary Mine Room",
-  "zh": "外星矿井舱室"
+  "zh": "外星矿场空间"
  },
  "sr_ebase_room_full_tt": {
   "en": "Our Extraplanetary Mine levels, built and queued, are within our room: 10 levels from the near-Earth asteroids with $asteroid_mining$, and the room of each colony we hold",
@@ -25949,7 +26089,7 @@
  },
  "sr_ebase_room_penalty": {
   "en": "Extraplanetary Mine Room",
-  "zh": "外星矿井舱室"
+  "zh": "外星矿场空间"
  },
  "sr_emig_at_lowest_tt": {
   "en": "Emigration is not already off",
@@ -32771,6 +32911,10 @@
   "en": "Gini Coefficient",
   "zh": "基尼系数"
  },
+ "te_demog_ov_gini_third": {
+  "en": "[Concept('concept_inheritance_concentration','Wealth')] #v [Country.MakeScope.ScriptValue('te_inh_concentration_display')|0]#! → #v [Country.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!",
+  "zh": "[Concept('concept_inheritance_concentration','财富')] #v [Country.MakeScope.ScriptValue('te_inh_concentration_display')|0]#! → #v [Country.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!"
+ },
  "te_demog_ov_gini_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the people of every state together, from 0, everyone alike, towards 1. Britain in 1836 stands at about 0.55.\\nBeneath it, [concept_inheritance_concentration]: now, and the target it is heading for. Wealth, below, shows what sets it.",
   "zh": "#b 基尼系数#!\\n收入在所有地区的全体人口中分配得有多不平等，从0（人人相同）趋向1。1836年的英国约为0.55。\\n其下方是[concept_inheritance_concentration]：当前值，以及它所趋向的目标。下方的财富显示了决定它的因素。"
@@ -33906,6 +34050,10 @@
  "te_demog_st_gini_cell_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1.\\nBeneath it, [concept_inheritance_concentration]: the state's score now, and the target it is heading for. Wealth, below, shows more.",
   "zh": "#b 基尼系数#!\\n收入在该地区居民之间的分配有多不平等，从0（人人相同）趋向1。\\n其下为[concept_inheritance_concentration]：该地区当前的得分及其趋向的目标。下方的“财富”有更多说明。"
+ },
+ "te_demog_st_gini_third": {
+  "en": "[Concept('concept_inheritance_concentration','Wealth')] #v [State.MakeScope.Var('te_dg_wc').GetValue|0]#! → #v [State.MakeScope.ScriptValue('te_demog_wc_target')|0]#!",
+  "zh": "[Concept('concept_inheritance_concentration','财富')] #v [State.MakeScope.Var('te_dg_wc').GetValue|0]#! → #v [State.MakeScope.ScriptValue('te_demog_wc_target')|0]#!"
  },
  "te_demog_st_gini_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1.",
@@ -37431,6 +37579,14 @@
   "en": "#b Show on the Map#!\\nOpens the Map Room on the ocean basins, each coastal state in its basin's color. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "zh": "#b 在地图上显示#!\\n在地图室中打开海洋盆地地图，每个沿海地区按其所在盆地的颜色着色。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
  },
+ "te_jmap_tile_crowding_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on crowding, each state colored by its population against its crowding threshold. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n在地图室中打开拥挤地图，每个地区按其人口相对于拥挤阈值的比例着色。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
+ },
+ "te_jmap_tile_wealth_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Dynastic Wealth, each state colored by how concentrated its wealth is. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "zh": "#b 在地图上显示#!\\n在地图室中打开王朝财富地图，每个地区按其财富的集中程度着色。地图在其页面打开期间显示。页面左上角的眼睛图标可使页面淡化，从而显示完整的地图。"
+ },
  "te_jmap_trim_default": {
   "en": "Trim 4 Each End",
   "zh": "两端各裁去4"
@@ -38159,6 +38315,10 @@
   "en": "$concept_te_pa_pv_rcl$ on the bloc",
   "zh": "对该集团的$concept_te_pa_pv_rcl$"
  },
+ "te_jmap_tt_rbs_sez": {
+  "en": "A $concept_te_pa_pv_sez$",
+  "zh": "$concept_te_pa_pv_sez$"
+ },
  "te_jmap_tt_reach_also_subs": {
   "en": "Your missile submarines reach this coast too.",
   "zh": "你的导弹潜艇也能到达这片海岸。"
@@ -38466,6 +38626,42 @@
  "te_jud_votes_legitimacy": {
   "en": "Supremacy of Statute",
   "zh": "成文法至上"
+ },
+ "te_la_gm_header": {
+  "en": "Grand Monuments",
+  "zh": "宏伟奇观"
+ },
+ "te_la_gm_header_tt": {
+  "en": "#b Grand Monuments#!\\nThe Grand Monument that stands in this state, the monuments beside it and a construction site, with what each gives the state. Its header gives how many stand here and the building's [concept_grandeur].",
+  "zh": "#b 宏伟奇观#!\\n矗立在该地区的宏伟奇观、其旁的奇观以及建设工地，各自附有它们给予该地区的效果。标题显示此处矗立的数量以及该建筑的[concept_grandeur]。"
+ },
+ "te_la_gm_sum_site": {
+  "en": "Construction site",
+  "zh": "建设工地"
+ },
+ "te_la_pa_sum_firms": {
+  "en": "Firms #v [State.MakeScope.ScriptValue('te_la_pa_firms')|0]#!",
+  "zh": "企业 #v [State.MakeScope.ScriptValue('te_la_pa_firms')|0]#!"
+ },
+ "te_la_pa_sum_locals": {
+  "en": "Locals #v [State.MakeScope.ScriptValue('te_la_pa_locals')|0]#!",
+  "zh": "地方分部 #v [State.MakeScope.ScriptValue('te_la_pa_locals')|0]#!"
+ },
+ "te_la_pa_sum_none": {
+  "en": "No holdings",
+  "zh": "无产业"
+ },
+ "te_la_tour_header": {
+  "en": "Tourism",
+  "zh": "旅游"
+ },
+ "te_la_tour_header_tt": {
+  "en": "#b Tourism#!\\nWhere this state's [concept_tourism_output] and [concept_tourism_throughput] come from, each source with a bar toward its cap, and the modifiers on the state now.",
+  "zh": "#b 旅游#!\\n该地区的[concept_tourism_output]和[concept_tourism_throughput]来自何处，每个来源附有一条通向其上限的进度条，以及该地区当前的修正。"
+ },
+ "te_la_tour_summary": {
+  "en": "Output #v [State.MakeScope.ScriptValue('total_tourism_output_bonus_percent')|+=0%]#! · Throughput #v [State.MakeScope.ScriptValue('total_tourism_throughput_bonus_percent')|+=0%]#!",
+  "zh": "产出 #v [State.MakeScope.ScriptValue('total_tourism_output_bonus_percent')|+=0%]#! · 吞吐量 #v [State.MakeScope.ScriptValue('total_tourism_throughput_bonus_percent')|+=0%]#!"
  },
  "te_law_tax_delta_effects": {
   "en": "#tooltippable #tooltip:[Law.GetTooltipTag],te_law_tax_delta_effects_tt $te_law_tax_delta_effects_label$#!#!",
@@ -39927,6 +40123,10 @@
   "en": "Concessions are positions a firm holds in another country's state, or among the peoples of a frontier, on a legal basis its home country holds there. The host pays each concession a subsidy, and the firm's kinds of building go up faster in the concession's state. Each quarter a concession also adds to its home country's Involvement in the region. As a result, the home may find itself with an interest there that it never chose.",
   "zh": "特许权是企业在另一国的某个地区，或边疆各民族之中所占据的据点，依托的是其母国在当地拥有的法律依据。东道国向每项特许权支付补贴，企业各类建筑在该特许权所在地区建得更快。每个季度，特许权还会增加其母国在该区域的介入程度。因此，母国可能发现自己在那里有了一项从未主动选择的利益。"
  },
+ "te_pa_ab_here_line2": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_here')]",
+  "zh": "[Concept('concept_te_pa_basis','依据')]：[ScriptContainer.GetCustom('te_pa_cn_basis_name')]。[ScriptContainer.GetCustom('te_pa_cn_pay_here')]"
+ },
  "te_pa_ab_here_none": {
   "en": "No foreign firm holds a concession here.",
   "zh": "没有外国企业在此持有特许权。"
@@ -40011,6 +40211,10 @@
   "en": " A firm of another country contests it, and the stronger of the two takes strength from the other each quarter.",
   "zh": "另一国的企业与它争夺，两者中较强的一方每个季度都会夺走另一方的控制力度。"
  },
+ "te_pa_ab_out_line2": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_out')]",
+  "zh": "[Concept('concept_te_pa_basis','依据')]：[ScriptContainer.GetCustom('te_pa_cn_basis_name')]。[ScriptContainer.GetCustom('te_pa_cn_pay_out')]"
+ },
  "te_pa_ab_out_none": {
   "en": "No firm of this country holds a concession abroad.",
   "zh": "本国没有企业在海外持有特许权。"
@@ -40018,6 +40222,10 @@
  "te_pa_ab_out_none_tt": {
   "en": "A firm seeking cheaper inputs or a larger share of its market opens one when it has Funds to spare. It opens one in a state that makes its input or works its own trade, or on a frontier.",
   "zh": "寻求更廉价投入品或更大市场份额的企业，在有余裕的资金时会开设特许权。它会在生产其所需投入品或经营其自身贸易的地区，或者在边疆开设。"
+ },
+ "te_pa_ab_out_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_ab_host').GetCountry.GetName], [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]: [ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany.GetName], [Concept('concept_te_pa_strength','strength')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!, [concept_te_pa_trouble] #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!",
+  "zh": "[ScriptContainer.MakeScope.Var('te_pa_ab_host').GetCountry.GetName]，[ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]：[ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany.GetName]，[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!，[concept_te_pa_trouble] #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!"
  },
  "te_pa_ab_out_sub": {
   "en": "This Country's Concessions Abroad",
@@ -40183,6 +40391,10 @@
   "en": " Base: #v [ScriptContainer.MakeScope.ScriptValue('te_pa_case_base')|0]#!\\n The case's strength: [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_strength')|+0][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_ministry'), '(CFixedPoint)0' ), 'te_pa_aw_case_ministry', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_ministry_idle'), '(CFixedPoint)0' ), 'te_pa_aw_case_ministry_idle', 'te_pa_empty' ) )]\\n The firm's influence: [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_influence')|+0][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_conn_weight'), '(CFixedPoint)0' ), 'te_pa_aw_case_conn_weight', 'te_pa_empty' )]\\n Our pressure so far: [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_press')|+0][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_more'), '(CFixedPoint)0' ), 'te_pa_aw_case_more', 'te_pa_empty' )]\\nThe higher our [concept_judicial_independence], the less either side can sway the court. At ours, influence and pressure count at #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_sway')|%0]#!. A regulator captured in secret would lower the real chance.",
   "zh": "基础值：#v [ScriptContainer.MakeScope.ScriptValue('te_pa_case_base')|0]#!\\n 案件的强度：[ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_strength')|+0][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_ministry'), '(CFixedPoint)0' ), 'te_pa_aw_case_ministry', SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_ministry_idle'), '(CFixedPoint)0' ), 'te_pa_aw_case_ministry_idle', 'te_pa_empty' ) )]\\n 该企业的影响：[ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_influence')|+0][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_conn_weight'), '(CFixedPoint)0' ), 'te_pa_aw_case_conn_weight', 'te_pa_empty' )]\\n 我们目前的压力：[ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_press')|+0][SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_more'), '(CFixedPoint)0' ), 'te_pa_aw_case_more', 'te_pa_empty' )]\\n我们的[concept_judicial_independence]越高，双方就越难左右法院。在我们的水平下，影响和压力的权重为#v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_case_sway')|%0]#!。若监管机构已被秘密俘获，实际胜算会更低。"
  },
+ "te_pa_aw_cn_basis": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]",
+  "zh": "[Concept('concept_te_pa_basis','依据')]：[ScriptContainer.GetCustom('te_pa_cn_basis_name')]"
+ },
  "te_pa_aw_cn_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! abroad",
   "zh": "海外#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#!项"
@@ -40195,9 +40407,17 @@
   "en": "Its host has declared it will expel it",
   "zh": "其东道国已宣布将驱逐它"
  },
+ "te_pa_aw_cn_row_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!"
+ },
  "te_pa_aw_cn_row_tt": {
   "en": "#b A Concession in [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]#!\\nThe concession's strength sets how much it yields while it has a legal basis:\\n• a subsidy from the host, or a trading post's trade\\n• investment drawn to the firm's kinds of building, or a colony's growth\\n• Involvement for the home country",
   "zh": "#b [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]的一项特许权#!\\n特许权的控制力度决定了它在具有法律依据期间的产出：\\n• 东道国的补贴，或贸易站的贸易\\n• 引来企业各类建筑的投资，或殖民地的增长\\n• 母国的介入程度"
+ },
+ "te_pa_aw_cn_sf": {
+  "en": "[Concept('concept_te_pa_privilege','Pays for Itself')]",
+  "zh": "[Concept('concept_te_pa_privilege','自负盈亏')]"
  },
  "te_pa_aw_cn_trouble_tt": {
   "en": "#b Trouble: #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!#!\\nHow badly this concession stands with its host, of 100.",
@@ -40391,6 +40611,10 @@
   "en": "#b Hold#!\\nHold is the firm's share of what its market consumes. The firm holds #v [ScriptContainer.GetVariableValue('te_pa_r_held_levels')|0]#! of the #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! levels of its building types in its market. Hold is then reduced by the market's imports of its good, which are #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! of what the market consumes.\\nThe firm owns #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! levels of these building types, #v [ScriptContainer.GetVariableValue('te_pa_r_in_levels')|0]#! of them in its market. Where the country's firms together own more of a building type than the market has, each firm's count of it is cut in proportion.",
   "zh": "#b 份额#!\\n份额是该企业占其市场消费量的比例。该企业在其市场中持有其各类建筑共#v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#!级中的#v [ScriptContainer.GetVariableValue('te_pa_r_held_levels')|0]#!级。随后，份额会因市场对其商品的进口而降低，进口占市场消费量的#v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#!。\\n该企业拥有这些建筑类型共#v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#!级，其中#v [ScriptContainer.GetVariableValue('te_pa_r_in_levels')|0]#!级在其市场中。当该国各企业合计拥有的某类建筑超过市场所拥有的数量时，每家企业对该类建筑的计数会按比例削减。"
  },
+ "te_pa_aw_holding_cn": {
+  "en": "Concessions",
+  "zh": "特许权"
+ },
  "te_pa_aw_holdings_count": {
   "en": "#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')|0]#! held",
   "zh": "持有#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')|0]#!"
@@ -40503,6 +40727,10 @@
   "en": "Funds Accrue",
   "zh": "资金增长"
  },
+ "te_pa_aw_l_conc": {
+  "en": "[Concept('concept_te_pa_privilege','Concessions')]",
+  "zh": "[Concept('concept_te_pa_privilege','特许权')]"
+ },
  "te_pa_aw_l_draw": {
   "en": "Construction",
   "zh": "建造"
@@ -40559,6 +40787,10 @@
   "en": "Gained",
   "zh": "获得"
  },
+ "te_pa_aw_l_hold": {
+  "en": "[Concept('concept_te_pa_hold','Hold')]",
+  "zh": "[Concept('concept_te_pa_hold','份额')]"
+ },
  "te_pa_aw_l_lab_research": {
   "en": "Research",
   "zh": "研究"
@@ -40570,6 +40802,10 @@
  "te_pa_aw_l_other": {
   "en": "Other",
   "zh": "其他"
+ },
+ "te_pa_aw_l_point": {
+  "en": "[Concept('concept_te_pa_strength','Next Point')]",
+  "zh": "[Concept('concept_te_pa_strength','下一点')]"
  },
  "te_pa_aw_l_points": {
   "en": "Points Bought",
@@ -40590,6 +40826,10 @@
  "te_pa_aw_l_priv": {
   "en": "Subsidy",
   "zh": "补贴"
+ },
+ "te_pa_aw_l_reach": {
+  "en": "[Concept('concept_te_pa_market_power','Reach')]",
+  "zh": "[Concept('concept_te_pa_market_power','触及范围')]"
  },
  "te_pa_aw_l_reach_adv": {
   "en": "Trade Advantage",
@@ -40662,6 +40902,14 @@
  "te_pa_aw_l_town_sol": {
   "en": "Radicalism",
   "zh": "激进程度"
+ },
+ "te_pa_aw_l_trade": {
+  "en": "[Concept('concept_te_pa_privilege','Frontier Trade')]",
+  "zh": "[Concept('concept_te_pa_privilege','边疆贸易')]"
+ },
+ "te_pa_aw_l_upkeep": {
+  "en": "[Concept('concept_te_pa_strength','Upkeep')]",
+  "zh": "[Concept('concept_te_pa_strength','维持费')]"
  },
  "te_pa_aw_lab_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! held",
@@ -40954,6 +41202,50 @@
  "te_pa_aw_status_unpaid": {
   "en": "Unpaid",
   "zh": "未支付"
+ },
+ "te_pa_aw_str_cartel": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!"
+ },
+ "te_pa_aw_str_cn": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','最强')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!"
+ },
+ "te_pa_aw_str_cn_one": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!"
+ },
+ "te_pa_aw_str_found": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!"
+ },
+ "te_pa_aw_str_found_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','最强')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!"
+ },
+ "te_pa_aw_str_lab": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!"
+ },
+ "te_pa_aw_str_lab_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','最强')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!"
+ },
+ "te_pa_aw_str_press": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!"
+ },
+ "te_pa_aw_str_reg": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!"
+ },
+ "te_pa_aw_str_town": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
+ },
+ "te_pa_aw_str_town_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','最强')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
  },
  "te_pa_aw_town_conn_tt": {
   "en": "#b Connections#!\\nWhat the town adds to the firm's Connections each year.",
@@ -44207,6 +44499,10 @@
   "en": "Colony Growth",
   "zh": "殖民地增长"
  },
+ "te_pa_k_l_cost": {
+  "en": "[Concept('concept_te_pa_privilege','Cost a Week')]",
+  "zh": "[Concept('concept_te_pa_privilege','每周花费')]"
+ },
  "te_pa_k_l_lc_radicals": {
   "en": "Radicals",
   "zh": "激进派"
@@ -44218,10 +44514,6 @@
  "te_pa_k_l_trouble": {
   "en": "Trouble",
   "zh": "麻烦"
- },
- "te_pa_k_lab_note": {
-  "en": "Its throughput counts in the whole country.",
-  "zh": "其吞吐量在全国范围内计算。"
  },
  "te_pa_k_lab_note_tt": {
   "en": "The laboratory's throughput is the country's: it reaches the firm's building types in every state, not this one alone.",
@@ -44241,7 +44533,7 @@
  },
  "te_pa_k_lift_tt": {
   "en": "#b $te_pa_relief_lift_word$#!\\nThe throughput of the firm's building types in this state, while its relief works run here.",
-  "zh": "#b $te_pa_relief_lift_word$#!\\n该企业的纾困工程在此地进行期间，其建筑类型在该地区的吞吐量。"
+  "zh": "#b $te_pa_relief_lift_word$#!\\n该企业的以工代赈项目在此地进行期间，其建筑类型在该地区的吞吐量。"
  },
  "te_pa_k_local_tt": {
   "en": "#b The Local's Strength#!\\nThe local stands at strength #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#! of 100. Its effects grow with its strength. The local closes when its organization goes Underground or Armed, or is banned.",
@@ -44262,6 +44554,10 @@
  "te_pa_k_post_tt": {
   "en": "#b Colony Growth#!\\nHow much faster the colony grows.",
   "zh": "#b 殖民地增长#!\\n殖民地增长加快的程度。"
+ },
+ "te_pa_k_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')]：#v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!"
  },
  "te_pa_k_str_tt": {
   "en": "#b Strength: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#! of 100#!\\nThe holding's effects here grow with its strength.",
@@ -44351,6 +44647,10 @@
   "en": "Money given openly: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#!",
   "zh": "公开提供的资金：@money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#!"
  },
+ "te_pa_lawtip_header": {
+  "en": "#title [Concept('concept_company','Firms')]:#!",
+  "zh": "#title [Concept('concept_company','企业')]：#!"
+ },
  "te_pa_lawtip_lead": {
   "en": "Leading firm: [THIS.GetCompany.GetNameNoFormatting] ($te_pa_aw_power$ #v [THIS.ScriptValue('te_pa_tip_power_points')|0]#!)",
   "zh": "领头企业：[THIS.GetCompany.GetNameNoFormatting]（$te_pa_aw_power$#v [THIS.ScriptValue('te_pa_tip_power_points')|0]#!）"
@@ -44379,6 +44679,10 @@
   "en": "The organization holds no local yet.",
   "zh": "该组织尚未持有任何地方分部。"
  },
+ "te_pa_lc_page_one": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!"
+ },
  "te_pa_lc_page_title": {
   "en": "Locals",
   "zh": "地方分部"
@@ -44386,6 +44690,10 @@
  "te_pa_lc_page_title_tt": {
   "en": "#b Locals#!\\nThe organization's branches in our states. Each lowers the radicals from political movements in its state and raises its movement's support there. Both grow with the local's strength.",
   "zh": "#b 地方分部#!\\n该组织在我国各地区的分支。每个分部都减少所在地区政治运动产生的激进派，并提高该运动在当地的支持度。两者都随地方分部的力度增长。"
+ },
+ "te_pa_lc_page_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','最强')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!"
  },
  "te_pa_lc_page_top_where": {
   "en": "The strongest is in #b [ScriptContainer.MakeScope.Var('te_pa_r_lc_top_st').GetState.GetName]#!",
@@ -44402,6 +44710,10 @@
  "te_pa_lc_row_price_tt": {
   "en": "#b The Next Point#!\\nWhat one more point of the local's strength costs from the organization's Funds. A point costs half what one of the organization's own strength does, times #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! for the locals it holds.",
   "zh": "#b 下一点#!\\n地方分部的力度再提高一点，要从该组织的资金中支付多少。一点的价格是该组织自身力度一点的一半，再乘以其所持地方分部数量对应的#v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#!。"
+ },
+ "te_pa_lc_row_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!",
+  "zh": "[Concept('concept_te_pa_strength','力度')] #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!"
  },
  "te_pa_lc_row_tt": {
   "en": "#b A Local#!\\nThe organization buys points of the local's strength from its Funds, up to the local's ceiling. Its effects grow with its strength.",
@@ -47003,6 +47315,10 @@
   "en": "acts",
   "zh": "采取行动"
  },
+ "te_pa_link_cn": {
+  "en": "[Concept('concept_te_pa_concession','Concessions')]",
+  "zh": "[Concept('concept_te_pa_concession','特许权')]"
+ },
  "te_pa_ma_aw_petition_mark_tt": {
   "en": "#b A Petition#!\\nThe organization has petitioned the government, and awaits its answer. Its page shows what it asks for and answers it.",
   "zh": "#b 请愿#!\\n该组织已向政府请愿，正等待答复。其页面显示其诉求，并可在页面上作出答复。"
@@ -48151,6 +48467,10 @@
   "en": "Defend Its Own",
   "zh": "保护自己人"
  },
+ "te_pa_org_goal_row_demand_law": {
+  "en": "[Concept('concept_te_pa_org_goal_demand','Demand')]: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]",
+  "zh": "[Concept('concept_te_pa_org_goal_demand','诉求')]：[ScriptContainer.GetCustom('te_pa_od_law_rdm')]"
+ },
  "te_pa_org_goal_tt": {
   "en": "#b Its Aim#!\\nWhat the organization works toward this year, chosen at its yearly turn from what presses on it. Its aim decides which of its actions it takes, one a year.",
   "zh": "#b 其目标#!\\n该组织今年努力的方向，在其年度回合时根据所受压力选定。其目标决定它每年采取哪一项行动。"
@@ -48234,6 +48554,10 @@
  "te_pa_org_l_ml_foreign": {
   "en": "Foreign money",
   "zh": "外币"
+ },
+ "te_pa_org_l_ml_friction": {
+  "en": "[Concept('concept_cultural_friction','Friction')]",
+  "zh": "[Concept('concept_cultural_friction','摩擦')]"
  },
  "te_pa_org_l_ml_grant": {
   "en": "Patronage",
@@ -48714,6 +49038,10 @@
  "te_pa_org_revulsion_desc": {
   "en": "The movement's organization killed the head of state, and many who listened to it now turn away.",
   "zh": "该运动的组织杀害了国家元首，许多听从它的人如今转身离去。"
+ },
+ "te_pa_org_row_demand_word": {
+  "en": "[Concept('concept_te_pa_org_goal_demand','Demand')]",
+  "zh": "[Concept('concept_te_pa_org_goal_demand','诉求')]"
  },
  "te_pa_org_row_h_arm_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_org_h_arm_c')]#!\\nStrength #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#!. Its page in the Private Actors window gives its ceiling and what it does.",
@@ -52483,6 +52811,10 @@
   "en": "Connections a year",
   "zh": "每年人脉"
  },
+ "te_pa_pvg_adm_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "zh": "[Concept('concept_te_pa_militancy','激进程度')]"
+ },
  "te_pa_pvg_adm_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#! lower",
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!"
@@ -52555,6 +52887,10 @@
   "en": "With its governors named by the capital, the bloc has less to bargain with, so its Regional Leverage is lower while it holds.",
   "zh": "总督由首都任命，该集团可用于讨价还价的筹码更少，因此生效期间其地区杠杆更低。"
  },
+ "te_pa_pvg_asm_arm": {
+  "en": "[Concept('concept_te_pa_armed_wing','Armed wing')]",
+  "zh": "[Concept('concept_te_pa_armed_wing','武装派别')]"
+ },
  "te_pa_pvg_asm_arm_tt": {
   "en": "A paramilitary's militia drills in the open from Militant. Under the restrictions its armed wing has no ceiling until the organization is Armed, so the militia wears away, and the wing it raises then is [Concept('concept_te_pa_unlocated','Unlocated')] until exposed, as another organization's is.",
   "zh": "准军事组织的民兵自激进阶段起便在公开场合操练。在这些限制之下，其武装派别在组织进入武装阶段之前没有上限，民兵因此逐渐消散；此后它组建的武装派别在败露之前一直是[Concept('concept_te_pa_unlocated','未定位')]，与其他组织的情形相同。"
@@ -52614,6 +52950,10 @@
  "te_pa_pvg_ban_lift_v": {
   "en": "Nothing. The first lifting in ten years earns #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Favor, and the legitimacy the ban cost ends.",
   "zh": "无。十年内首次解除可获得#G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#!好感，且禁令造成的合法性损失随之终止。"
+ },
+ "te_pa_pvg_ban_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "zh": "[Concept('concept_te_pa_militancy','激进程度')]"
  },
  "te_pa_pvg_ban_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_repress_banned')|0]#! higher",
@@ -52807,6 +53147,10 @@
   "en": "The throughput of the ports in each coastal state the network works: inspections slow honest trade too.",
   "zh": "网络所在各沿海地区港口的吞吐量：检查也会拖慢正当贸易。"
  },
+ "te_pa_pvg_dep_arm": {
+  "en": "[Concept('concept_te_pa_armed_wing','Armed wing')]",
+  "zh": "[Concept('concept_te_pa_armed_wing','武装派别')]"
+ },
  "te_pa_pvg_dep_arm_tt": {
   "en": "Its armed wing stands in the open at any stage as a lawful auxiliary, so the wing is never [Concept('concept_te_pa_unlocated','Unlocated')].",
   "zh": "其武装派别在任何阶段都作为合法辅助力量公开活动，因此该派别永远不会是[Concept('concept_te_pa_unlocated','未定位')]。"
@@ -52866,6 +53210,10 @@
  "te_pa_pvg_excl_dues": {
   "en": "Dues",
   "zh": "会费"
+ },
+ "te_pa_pvg_excl_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "zh": "[Concept('concept_te_pa_militancy','激进程度')]"
  },
  "te_pa_pvg_excl_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
@@ -52958,6 +53306,10 @@
  "te_pa_pvg_frz_price_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_frz_price_mult')|%0]#! of the usual",
   "zh": "通常价格的#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_frz_price_mult')|%0]#!"
+ },
+ "te_pa_pvg_fund_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "zh": "[Concept('concept_te_pa_militancy','激进程度')]"
  },
  "te_pa_pvg_fund_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fund_mil')|0]#! lower",
@@ -53591,6 +53943,10 @@
   "en": "Connections a year",
   "zh": "每年人脉"
  },
+ "te_pa_pvg_pat_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "zh": "[Concept('concept_te_pa_militancy','激进程度')]"
+ },
  "te_pa_pvg_pat_mil_tt": {
   "en": "Its leaders hold posts in the state, so the organization is calmer, and so is its movement.",
   "zh": "其领导人在国家机关中担任职务，因此该组织及其运动都更为平静。"
@@ -53723,6 +54079,10 @@
   "en": "Connections",
   "zh": "人脉"
  },
+ "te_pa_pvg_recog_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "zh": "[Concept('concept_te_pa_militancy','激进程度')]"
+ },
  "te_pa_pvg_recog_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#! lower",
   "zh": "低#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#!"
@@ -53754,6 +54114,14 @@
  "te_pa_pvg_rest_tt": {
   "en": "The Favor an actor settles toward rises with its [concept_te_pa_pv_entr]. The first figure is today's, and the second is the figure with this privilege in force.",
   "zh": "势力趋向的好感会随其[concept_te_pa_pv_entr]上升。第一个数字为当前值，第二个数字为此项特权生效后的数值。"
+ },
+ "te_pa_pvg_row_liab": {
+  "en": "[Concept('concept_te_pa_pv_liability','Liabilities')]",
+  "zh": "[Concept('concept_te_pa_pv_liability','责任')]"
+ },
+ "te_pa_pvg_row_priv": {
+  "en": "[Concept('concept_te_pa_pv_privilege','Privileges')]",
+  "zh": "[Concept('concept_te_pa_pv_privilege','特权')]"
  },
  "te_pa_pvg_rsg_audit": {
   "en": "Audit the Regulator",
@@ -54494,6 +54862,10 @@
  "te_pa_rp_box_interest_via": {
   "en": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]",
   "zh": "[concept_te_pa_reach_no_interest]（[Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]）"
+ },
+ "te_pa_rp_box_reach": {
+  "en": "[Concept('concept_te_pa_reach','Reach')]: [Country.GetCustom('te_pa_rp_box_word')]",
+  "zh": "[Concept('concept_te_pa_reach','触及范围')]：[Country.GetCustom('te_pa_rp_box_word')]"
  },
  "te_pa_rp_box_sheltered": {
   "en": "[concept_te_pa_reach_sheltered] by [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetPowerBloc.GetLeader.GetName]",
@@ -57723,6 +58095,30 @@
   "en": "Your cultural pull, your programs and where you stand.",
   "zh": "你的文化吸引力、你的项目，以及你所处的位置。"
  },
+ "te_sp_tt_e_1930s": {
+  "en": "1930s",
+  "zh": "1930年代"
+ },
+ "te_sp_tt_e_1960s": {
+  "en": "1960s",
+  "zh": "1960年代"
+ },
+ "te_sp_tt_e_1980s": {
+  "en": "1980s",
+  "zh": "1980年代"
+ },
+ "te_sp_tt_e_1990s": {
+  "en": "1990s",
+  "zh": "1990年代"
+ },
+ "te_sp_tt_e_2000s": {
+  "en": "2000s",
+  "zh": "2000年代"
+ },
+ "te_sp_tt_e_2020s": {
+  "en": "2020s",
+  "zh": "2020年代"
+ },
  "te_sp_tt_e_2030s": {
   "en": "Near Future",
   "zh": "不远的未来"
@@ -58103,10 +58499,6 @@
   "en": "#v None#!",
   "zh": "#v 无#!"
  },
- "te_state_climate_comfort_none_tt": {
-  "en": "#bold Comfort#!\\nThis climate neither costs the state [concept_migration_pull] nor adds any.",
-  "zh": "#bold 舒适度#!\\n这种气候既不使该地区损失[concept_migration_pull]，也不增加。"
- },
  "te_state_climate_comfort_tt": {
   "en": "#bold Comfort#!\\nWhat this climate does to the state's [concept_migration_pull]: [State.MakeScope.ScriptValue('te_climate_effect_now')|+=0]%, worked out again once a year. Now: heat #R -[State.MakeScope.ScriptValue('te_climate_heat_term')|0]%#!, frost #R -[State.MakeScope.ScriptValue('te_climate_cold_term')|0]%#!, winter [State.MakeScope.ScriptValue('te_climate_winter_draw')|+=0]%, sunshine [State.MakeScope.ScriptValue('te_climate_sun_draw')|+=1]%, dry land #R -[State.MakeScope.ScriptValue('te_climate_dry_term')|0]%#!, malaria #R -[State.MakeScope.ScriptValue('te_climate_disease_term')|0]%#!. The parts are today's. The total follows at the next yearly update. A cost is at most [State.MakeScope.ScriptValue('te_climate_penalty_max')|0]%, and the best climate, a mild, sunny winter after a mild summer, draws [State.MakeScope.ScriptValue('te_climate_comfort_best')|+=0]%. The owner's technologies move each part toward the best, and the last of them bring every state there.",
   "zh": "#bold 舒适度#!\\n这种气候对该地区[concept_migration_pull]的影响：[State.MakeScope.ScriptValue('te_climate_effect_now')|+=0]%，每年重新计算一次。当前：酷热#R -[State.MakeScope.ScriptValue('te_climate_heat_term')|0]%#!，严寒#R -[State.MakeScope.ScriptValue('te_climate_cold_term')|0]%#!，冬季[State.MakeScope.ScriptValue('te_climate_winter_draw')|+=0]%，日照[State.MakeScope.ScriptValue('te_climate_sun_draw')|+=1]%，干旱土地#R -[State.MakeScope.ScriptValue('te_climate_dry_term')|0]%#!，疟疾#R -[State.MakeScope.ScriptValue('te_climate_disease_term')|0]%#!。这些分项是当前值，总计在下次年度更新时跟上。代价至多[State.MakeScope.ScriptValue('te_climate_penalty_max')|0]%，而最佳气候，即夏季温和之后的温和晴朗冬季，吸引[State.MakeScope.ScriptValue('te_climate_comfort_best')|+=0]%。所有者的科技使每一分项趋向最佳，最后几项科技让每个地区都达到那里。"
@@ -58154,6 +58546,10 @@
  "te_state_climate_works_tt": {
   "en": "#bold Building#!\\nHow much this climate slows [concept_construction] and weakens [concept_infrastructure] here: #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#! each. It is worked out once a year, or sooner once the world's temperature moves [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C. Hard frost and scarce water both count.\\n\\nThe coldest month has #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! degrees of frost now. The owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! of it, and each degree left past [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] costs [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, up to [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#! now. Scarce water costs [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, and the owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! of it: #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#! now. These parts are today's, and the total catches up at the next update.",
   "zh": "#bold 建筑#!\\n这种气候使此处[concept_construction]减慢多少、[concept_infrastructure]削弱多少：各#R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#!。每年计算一次，或在世界气温每变动[State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C时提前计算。严寒和缺水都计入。\\n\\n最冷月份目前有#v [State.MakeScope.ScriptValue('te_climate_frost')|0]#!度霜冻。所有者的科技缓解其中#v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#!，其余超过[State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0]的每度花费[State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%，至多[State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%：当前#R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#!。缺水花费[State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%，所有者的科技缓解其中#v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#!：当前#R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#!。这些分项是当前值，总计在下次更新时跟上。"
+ },
+ "te_state_grid_open_tab_tt": {
+  "en": "#b View Power Grids#!\\nOpens the Power Grids tab of the Timeline Extended window, with this grid and its stations.",
+  "zh": "#b 查看电网#!\\n打开Timeline Extended窗口的电网页面，显示该电网及其站点。"
  },
  "te_state_pa_card_title_tt": {
   "en": "#b $te_pa_system_name$#!\\nWhat the firms hold in this state and what each holding does here. A holding kept secret is not listed. The lines are brought up to date each quarter.",
@@ -58251,6 +58647,14 @@
   "en": "Open a Local Here",
   "zh": "在此设立地方分部"
  },
+ "te_state_pa_lc_head": {
+  "en": "Ask an Organization to Open a Local",
+  "zh": "请求组织设立地方分部"
+ },
+ "te_state_pa_lc_head_tt": {
+  "en": "#b Ask an Organization to Open a Local#!\\nThe organizations the government may ask to open a local in this state. Open the list to choose one and ask it.",
+  "zh": "#b 请求组织设立地方分部#!\\n政府可以请求在该地区设立地方分部的组织。打开列表以选择一个并向其提出请求。"
+ },
  "te_state_pa_lc_who": {
   "en": "Our [ScriptContainer.GetCustom('te_pa_org_name_c')]",
   "zh": "我们的[ScriptContainer.GetCustom('te_pa_org_name_c')]"
@@ -58258,6 +58662,34 @@
  "te_state_pa_lc_who_tt": {
   "en": "#b $te_state_pa_lc_btn$#!\\nWe may ask the [ScriptContainer.GetCustom('te_pa_org_name_c')], the organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting], for a local branch in this state, paid in its [concept_te_pa_favor]. Each of our organizations that opens locals has its own line.",
   "zh": "#b $te_state_pa_lc_btn$#!\\n我们可以请求[ScriptContainer.GetCustom('te_pa_org_name_c')]，即[ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]的组织，在此地区设立地方分部，以其[concept_te_pa_favor]支付。我们每个设立地方分部的组织各有一行。"
+ },
+ "te_state_rb_nm_faith": {
+  "en": "The [State.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting] [State.GetCustom('te_rb_st_nm_body')]",
+  "zh": "[State.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting][State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_nm_people": {
+  "en": "The [State.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting] [State.GetCustom('te_rb_st_nm_body')]",
+  "zh": "[State.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting][State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_nm_seat": {
+  "en": "The [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName] [State.GetCustom('te_rb_st_nm_body')]",
+  "zh": "[State.MakeScope.Var('te_rb_anchor_st').GetState.GetName][State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_nm_trait": {
+  "en": "The [State.GetCustom('te_rb_st_nm_desc')][State.GetCustom('te_rb_st_nm_unit')] [State.GetCustom('te_rb_st_nm_body')]",
+  "zh": "[State.GetCustom('te_rb_st_nm_desc')][State.GetCustom('te_rb_st_nm_unit')][State.GetCustom('te_rb_st_nm_body')]"
+ },
+ "te_state_rb_open_tt": {
+  "en": "#b Open the Bloc's Page#!\\nOpens this regional bloc's page in the Private Actors window.",
+  "zh": "#b 打开集团页面#!\\n在民间势力窗口中打开该地区集团的页面。"
+ },
+ "te_state_tab_local_affairs": {
+  "en": "Local Affairs",
+  "zh": "地方事务"
+ },
+ "te_state_tab_local_affairs_tt": {
+  "en": "#b Local Affairs#!\\nWhat the firms and organizations hold in this state, the Grand Monuments and trophies that stand here, and its tourism. Each section opens from its header.",
+  "zh": "#b 地方事务#!\\n企业和组织在该地区拥有的产业、矗立于此的宏伟奇观和战利品，以及该地区的旅游。每个部分可从其标题展开。"
  },
  "te_state_tourism_appeal_moved_line": {
   "en": "\\n\\n#v [State.MakeScope.ScriptValue('tourism_heritage_moved')|0%]#! of it is counted in its monuments instead (Monuments below, and a $building_grand_monument$'s line in #bold All modifiers#!), or in ruins still to be dug, and goes with them.",

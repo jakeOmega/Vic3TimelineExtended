@@ -3944,8 +3944,8 @@
   "ru": "Строительство"
  },
  "TE_STATE_CLIMATE_TT": {
-  "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.",
-  "ru": "#bold [concept_local_climate]#!\\nКлимат там, где живёт большинство людей этого региона. Все части разделённого региона разделяют климат региона. Комфорт — это потери области в [Concept('concept_migration_pull','миграционном притяжении')].\\n\\nНаведите на показатель, чтобы увидеть, что он измеряет и чего стоит."
+  "en": "#bold [concept_local_climate]#!\\nThe climate where most of this region's people live. Every part of a split region shares the region's climate. Comfort is what it costs the state in [concept_migration_pull].\\n\\nHover a reading for what it measures and costs.[SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')))), 'TE_STATE_CLIMATE_TT_COMFORT_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_WORKS_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_FARM_NONE', 'te_pa_empty')]",
+  "ru": "#bold [concept_local_climate]#!\\nКлимат там, где живёт большинство людей этого региона. Все части разделённого региона разделяют климат региона. Комфорт — это потери области в [Concept('concept_migration_pull','миграционном притяжении')].\\n\\nНаведите на показатель, чтобы увидеть, что он измеряет и чего стоит.[SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_shown'), '(CFixedPoint)0')), And(Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_penalty_now'), '(CFixedPoint)0.5')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_bonus_now'), '(CFixedPoint)0.5')))), 'TE_STATE_CLIMATE_TT_COMFORT_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_works_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_WORKS_NONE', 'te_pa_empty')][SelectLocalization(And(And(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_has_record'), '(CFixedPoint)0'), GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_harshness_shown'), '(CFixedPoint)0')), Not(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_climate_farm_now'), '(CFixedPoint)0.5'))), 'TE_STATE_CLIMATE_TT_FARM_NONE', 'te_pa_empty')]"
  },
  "TE_STATE_CROWDING_ROW_POP": {
   "en": "Population",
@@ -4063,13 +4063,13 @@
   "en": "Generated",
   "ru": "Получено"
  },
- "TE_STATE_RB_IN_BLOC": {
-  "en": "In the regional bloc seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
-  "ru": "В региональном блоке с центром в области #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!"
- },
  "TE_STATE_RB_NO_BLOC": {
   "en": "In no bloc",
   "ru": "Ни в одном блоке"
+ },
+ "TE_STATE_RB_SEAT_TT": {
+  "en": "Seated in #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!",
+  "ru": "С центром в области #v [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]#!"
  },
  "TE_STATE_RB_STATUS": {
   "en": "Regional Bloc",
@@ -4099,9 +4099,17 @@
   "en": "#b Ocean Basin#!\\nThis state's coast faces the $TE_STATE_SEABED_BASIN_NAME$ Ocean. Its $building_ocean_mine$ levels take a $TE_STATE_SEABED_BASIN_NAME$ [concept_seabed_licence] first, and the state adds to our claim weight there.",
   "ru": "#b Океанический бассейн#!\\nПобережье этой области омывает $TE_STATE_SEABED_BASIN_NAME$ океан. Уровни здания $building_ocean_mine$ здесь в первую очередь получают [Concept('concept_seabed_licence', 'лицензию на морское дно')] этого бассейна ($TE_STATE_SEABED_BASIN_NAME$ океан), а область добавляет к нашему весу притязания в нём."
  },
+ "TE_STATE_SEABED_ROW_CLAIMS": {
+  "en": "[Concept('concept_seabed_claim','Claims')]",
+  "ru": "[Concept('concept_seabed_claim','Претензии')]"
+ },
  "TE_STATE_SEABED_ROW_CLAIMS_TT": {
   "en": "#b Our Claims in the $TE_STATE_SEABED_BASIN_NAME$#!\\nOur unused [concept_seabed_claim]s in this state's basin. A new $building_ocean_mine$ level here takes one and works at full throughput. With none left, it takes another basin's license and works at #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. These figures are as of the last monthly update.",
   "ru": "#b Наши претензии: $TE_STATE_SEABED_BASIN_NAME$ океан#!\\nНаши неиспользованные [Concept('concept_seabed_claim', 'претензии на морское дно')] в бассейне этой области. Новый уровень здания $building_ocean_mine$ здесь занимает одну из них и работает на полную мощность. Если свободных нет, он берёт лицензию другого бассейна и работает на #R -[State.MakeScope.ScriptValue('te_seabed_long_haul_penalty_pct')|0]%#!. Эти цифры — по состоянию на последнее ежемесячное обновление."
+ },
+ "TE_STATE_SEABED_ROW_LICENCES": {
+  "en": "[Concept('concept_seabed_licence','Licenses')]",
+  "ru": "[Concept('concept_seabed_licence','Лицензии')]"
  },
  "TE_STATE_SEABED_ROW_LICENCES_TT": {
   "en": "#b Licenses Here#!\\nThis state has #v [State.MakeScope.ScriptValue('te_seabed_state_levels')|0]#! $building_ocean_mine$ levels: #v [State.MakeScope.ScriptValue('te_seabed_state_built_levels')|0]#! built and #v [State.MakeScope.ScriptValue('te_seabed_state_queued_levels')|0]#! queued. [concept_seabed_licence]s on them: #v [State.MakeScope.ScriptValue('te_seabed_state_records')|0]#!, #v [State.MakeScope.ScriptValue('te_seabed_state_local_records')|0]#! from its own basin and #v [State.MakeScope.ScriptValue('te_seabed_state_distant_records')|0]#! from others.[AddLocalizationIf(GreaterThan_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_unrecorded'), '(CFixedPoint)0'), 'TE_STATE_SEABED_LICENCES_WAITING')]\\n\\nA license stays with its level for good, and passes with the state if it changes hands.",
@@ -4122,6 +4130,10 @@
  "TE_STATE_SEABED_ROW_WEIGHT_TT": {
   "en": "#b Claim Weight Here#!\\nWhat this state adds to our claim weight in the $TE_STATE_SEABED_BASIN_NAME$ now:\\nCoast: #v [State.MakeScope.ScriptValue('te_seabed_state_coast_term_disp')|0]#! ([State.MakeScope.ScriptValue('te_seabed_coast_weight')|0] for a coastal state, half that if unincorporated)\\nPort levels: #v [State.MakeScope.ScriptValue('te_seabed_state_port_levels')|0]#!\\nNaval share: #v [State.MakeScope.ScriptValue('te_seabed_state_navy_share_disp')|1]#! (our [Concept('concept_naval_power_projection','naval power projection')] ÷ [State.GetOwner.MakeScope.ScriptValue('te_seabed_power_projection_scale')|0], doubled under Unilateral Licensing or the $te_seabed_regime_name_3$ regime, spread over our coast)\\n× #v [State.MakeScope.ScriptValue('te_seabed_state_owner_factor_disp')|2]#! for our policy\\n\\n[AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_weight_counts'), '(CFixedPoint)0'), 'TE_STATE_SEABED_WEIGHT_NONE')]Our weight in the $TE_STATE_SEABED_BASIN_NAME$ at the last sharing: #v [State.MakeScope.ScriptValue('te_seabed_state_basin_weight_disp')|1]#!. Each January's sharing counts it again.",
   "ru": "#b Вес притязания здесь#!\\nЧто эта область сейчас добавляет к нашему весу притязания в бассейне ($TE_STATE_SEABED_BASIN_NAME$ океан):\\nПобережье: #v [State.MakeScope.ScriptValue('te_seabed_state_coast_term_disp')|0]#! ([State.MakeScope.ScriptValue('te_seabed_coast_weight')|0] для прибрежной области, вдвое меньше, если она не включена)\\nУровни порта: #v [State.MakeScope.ScriptValue('te_seabed_state_port_levels')|0]#!\\nДоля флота: #v [State.MakeScope.ScriptValue('te_seabed_state_navy_share_disp')|1]#! (наша [Concept('concept_naval_power_projection','проекция морской мощи')] ÷ [State.GetOwner.MakeScope.ScriptValue('te_seabed_power_projection_scale')|0], вдвое больше при Одностороннем лицензировании или режиме «$te_seabed_regime_name_3$», распределяется по нашему побережью)\\n× #v [State.MakeScope.ScriptValue('te_seabed_state_owner_factor_disp')|2]#! за нашу политику\\n\\n[AddLocalizationIf(EqualTo_CFixedPoint(State.MakeScope.ScriptValue('te_seabed_state_weight_counts'), '(CFixedPoint)0'), 'TE_STATE_SEABED_WEIGHT_NONE')]Наш вес в бассейне ($TE_STATE_SEABED_BASIN_NAME$ океан) при последнем распределении: #v [State.MakeScope.ScriptValue('te_seabed_state_basin_weight_disp')|1]#!. Каждый январь распределение учитывает его заново."
+ },
+ "TE_STATE_SEABED_STATUS": {
+  "en": "[Concept('concept_seabed_licence', 'Seabed Licenses')]",
+  "ru": "[Concept('concept_seabed_licence', 'Лицензии на морское дно')]"
  },
  "TE_STATE_SEABED_TT": {
   "en": "#bold [concept_seabed_licence]s#!\\nAcross the country: #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_held_total')|0]#! in use of our #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_entitled_total')|0]#!, #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_distant_total')|0]#! of them from other basins\\nRoom to build: #v [State.GetOwner.MakeScope.ScriptValue('te_seabed_room_shown')|0]#!\\nEach basin's licenses and claims: the Seabed tab of the $te_systems_window_title$ window.",
@@ -5439,6 +5451,10 @@
   "en": "#header Points Free#!\\n#variable [Country.MakeScope.ScriptValue('banking_display_points_free')|0]#! points can still be spent. An intervention can be switched on only while its cost fits in what is free, so at 0 none can be switched on until one is switched off or a law raises the budget.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('banking_dash_budget_total_note')][Country.GetModifier.GetValueWithBreakdownFor('country_banking_intervention_max_add')]",
   "ru": "#header Свободные очки#!\\n#variable [Country.MakeScope.ScriptValue('banking_display_points_free')|0]#! очков ещё можно потратить. Интервенцию можно включить, только пока её стоимость укладывается в свободное, поэтому при 0 ничего нельзя включить, пока не отключена другая или закон не повысит бюджет.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('banking_dash_budget_total_note')][Country.GetModifier.GetValueWithBreakdownFor('country_banking_intervention_max_add')]"
  },
+ "banking_dash_budget_label": {
+  "en": "[Concept('concept_banking_intervention_budget','Budget')]",
+  "ru": "[Concept('concept_banking_intervention_budget','Бюджет')]"
+ },
  "banking_dash_budget_total_behind": {
   "en": "The total below does not include the latest changes yet. They appear once a day or two has passed.\\n",
   "ru": "Итог ниже пока не учитывает последние изменения. Они появятся через день-два.\\n"
@@ -5787,6 +5803,10 @@
   "en": "The cycle value is climbing fast. In a Boom or Frenzy this lights the crash-risk warning on [concept_bubble_pressure]. Momentum loses 10% of itself each month, so only a steady push keeps it here.",
   "ru": "Значение цикла быстро растёт. При Буме или Ажиотаже это включает предупреждение о риске краха у показателя [concept_bubble_pressure|l]. Импульс теряет 10% себя каждый месяц, поэтому удержать его здесь может только постоянный толчок."
  },
+ "banking_dash_momentum_label": {
+  "en": "[Concept('concept_banking_momentum','Momentum')]",
+  "ru": "[Concept('concept_banking_momentum','Импульс')]"
+ },
  "banking_dash_momentum_tt": {
   "en": "#header Momentum#!\\nThe panel shows momentum's direction and rough strength, not the figure.\\n$TOOLTIP_DELIMITER$\\n#title Pushed each month by:#!\\nA steady decay towards zero (10% of current momentum)\\n#variable [Country.MakeScope.ScriptValue('banking_display_momentum_monthly_add')|+=1]#! from active policies, laws and events\\nThe policy stance, currently [Country.GetCustom('te_mon_stance_band_name')]: [Country.GetCustom('te_mon_stance_momentum_effect')], on the central bank's own estimate of what the economy can bear\\n#lore Plus a monthly random nudge that pulls the cycle back towards the middle of its range. The further from the middle, the stronger the pull.#!",
   "ru": "#header Импульс#!\\nПанель показывает направление и приблизительную силу импульса, а не само число.\\n$TOOLTIP_DELIMITER$\\n#title Ежемесячно сдвигают:#!\\nПостоянное затухание к нулю (10% текущего импульса)\\n#variable [Country.MakeScope.ScriptValue('banking_display_momentum_monthly_add')|+=1]#! от действующих политик, законов и событий\\nКурс политики, сейчас [Country.GetCustom('te_mon_stance_band_name')]: [Country.GetCustom('te_mon_stance_momentum_effect')], по собственной оценке центрального банка того, что способна выдержать экономика\\n#lore Плюс ежемесячный случайный толчок, возвращающий цикл к середине его диапазона. Чем дальше от середины, тем он сильнее.#!"
@@ -5846,6 +5866,10 @@
  "banking_dash_mon_anchor_tt": {
   "en": "#header Monetary Anchor#!\\n#v $banking_dash_mon_fx_effect_label$#! shows how far the country has drifted from the currency it borrowed.\\n$TOOLTIP_DELIMITER$\\n#title Credit standing from arrangements now:#! #G −[Country.MakeScope.ScriptValue('te_mon_arr_standing_display')|2]#![Country.GetCustom('te_mon_reserve_floor_note')]",
   "ru": "#header Денежный якорь#!\\n#v $banking_dash_mon_fx_effect_label$#! показывает, насколько страна отклонилась от валюты, которую заимствовала.\\n$TOOLTIP_DELIMITER$\\n#title Кредитоспособность по действующим соглашениям:#! #G −[Country.MakeScope.ScriptValue('te_mon_arr_standing_display')|2]#![Country.GetCustom('te_mon_reserve_floor_note')]"
+ },
+ "banking_dash_mon_anchoring_label": {
+  "en": "[Concept('concept_banking_inflation_anchoring','Anchoring')]",
+  "ru": "[Concept('concept_banking_inflation_anchoring','Закрепление')]"
  },
  "banking_dash_mon_anchoring_tt": {
   "en": "#header $country_inflation_anchoring_add$#!\\n$country_inflation_anchoring_add_desc$\\n$TOOLTIP_DELIMITER$\\nAbsorbing #v [Country.MakeScope.ScriptValue('te_mon_pressure_anchoring')|1]%#! of the wage and price pressure above, out of #v [Country.MakeScope.ScriptValue('te_mon_anchoring_capacity_display')|1]%#! it could.\\n#title Where it comes from:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_anchoring_add')]",
@@ -6091,6 +6115,10 @@
   "en": "#header Delegation#!\\nWhen the government takes the dial back, the target stays where the bank left it.[Country.GetCustom('te_mon_delegation_purchase_hint')]\\n$TOOLTIP_DELIMITER$\\n$law_central_bank_independence$ hands the dial to the bank for good. The government can neither overrule the bank nor have it print for the treasury, though the bank still buys assets on its own account at its floor. In return, lenders believe its mandate.",
   "ru": "#header Делегирование#!\\nКогда правительство забирает регулятор обратно, цель остаётся там, где её оставил банк.[Country.GetCustom('te_mon_delegation_purchase_hint')]\\n$TOOLTIP_DELIMITER$\\n$law_central_bank_independence$ передаёт регулятор банку насовсем. Правительство не может ни отменить решение банка, ни заставить его печатать деньги для казны, хотя на нижнем пределе банк по-прежнему покупает активы за свой счёт. Взамен кредиторы верят в его мандат."
  },
+ "banking_dash_mon_expected_label": {
+  "en": "[Concept('concept_banking_expected_inflation','Expected')]",
+  "ru": "[Concept('concept_banking_expected_inflation','Ожидаемая')]"
+ },
  "banking_dash_mon_expected_tt": {
   "en": "#header Expected Inflation#!\\nLenders charge at least the $banking_dash_mon_world_label$ plus this figure, however low the country's own rate goes.\\n$TOOLTIP_DELIMITER$\\nThe bank's target: #v [Country.MakeScope.ScriptValue('te_mon_inflation_anchor')|0]%#!. More than #v [Country.MakeScope.ScriptValue('te_mon_unanchored_tolerance')|0]%#! from it, lenders add a premium for the doubt, in #v $banking_dash_mon_premium_label$#!.",
   "ru": "#header Ожидаемая инфляция#!\\nКредиторы берут не меньше, чем $banking_dash_mon_world_label$ плюс эта величина, как бы низко ни опустилась собственная ставка страны.\\n$TOOLTIP_DELIMITER$\\nЦель банка: #v [Country.MakeScope.ScriptValue('te_mon_inflation_anchor')|0]%#!. При отклонении от неё более чем на #v [Country.MakeScope.ScriptValue('te_mon_unanchored_tolerance')|0]%#! кредиторы добавляют премию за сомнения в показателе #v $banking_dash_mon_premium_label$#!."
@@ -6107,6 +6135,10 @@
   "en": "exports #v [Country.MakeScope.ScriptValue('te_mon_fx_export_edge_pct')|+=1]%#! · prices #v [Country.MakeScope.ScriptValue('te_mon_fx_imported_display')|+=1]#! pts",
   "ru": "экспорт #v [Country.MakeScope.ScriptValue('te_mon_fx_export_edge_pct')|+=1]%#! · цены #v [Country.MakeScope.ScriptValue('te_mon_fx_imported_display')|+=1]#! пп."
  },
+ "banking_dash_mon_fx_effect_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Trade and Prices')]",
+  "ru": "[Concept('concept_banking_exchange_rate','Торговля и цены')]"
+ },
  "banking_dash_mon_fx_effect_none": {
   "en": "#lore none — the currency does not trade#!",
   "ru": "#lore нет — валюта не торгуется#!"
@@ -6122,6 +6154,14 @@
  "banking_dash_mon_fx_effect_tt": {
   "en": "#header Trade and Prices#!\\nEvery point under par is #G +1.25%#! $state_export_advantage_mult$ and #R −1.25%#! $state_import_advantage_mult$ in every state, and every point over par the reverse.\\n$TOOLTIP_DELIMITER$\\nPrices are measured against the currency's average of the last three years: #v [Country.MakeScope.ScriptValue('te_mon_fx_avg_display')|1]#!.\\nUnder a fixed parity, where it would float: #v [Country.MakeScope.ScriptValue('te_mon_fx_shadow_display')|1]#!.",
   "ru": "#header Торговля и цены#!\\nКаждый пункт ниже паритета даёт #G +1,25%#! к $state_export_advantage_mult$ и #R −1,25%#! к $state_import_advantage_mult$ в каждой области, а каждый пункт выше паритета — наоборот.\\n$TOOLTIP_DELIMITER$\\nЦены измеряются относительно среднего значения валюты за последние три года: #v [Country.MakeScope.ScriptValue('te_mon_fx_avg_display')|1]#!.\\nПри фиксированном паритете, там, где валюта плавала бы: #v [Country.MakeScope.ScriptValue('te_mon_fx_shadow_display')|1]#!."
+ },
+ "banking_dash_mon_fx_label": {
+  "en": "[Concept('concept_banking_exchange_rate','Exchange Rate')]",
+  "ru": "[Concept('concept_banking_exchange_rate','Обменный курс')]"
+ },
+ "banking_dash_mon_fx_state_anchored": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!'s",
+  "ru": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — индекс страны #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!"
  },
  "banking_dash_mon_fx_state_command": {
   "en": "#v Par#! (inconvertible)",
@@ -6154,6 +6194,10 @@
  "banking_dash_mon_goldflow_value": {
   "en": "@money!#v [Country.MakeScope.Var('te_gold_flow').GetValue|D+]#! a month",
   "ru": "@money!#v [Country.MakeScope.Var('te_gold_flow').GetValue|D+]#! в месяц"
+ },
+ "banking_dash_mon_goldgap_label": {
+  "en": "[Concept('concept_banking_world_rate','World Rate Gap')]",
+  "ru": "[Concept('concept_banking_world_rate','Разрыв мировой ставки')]"
  },
  "banking_dash_mon_goldgap_tt": {
   "en": "#header World Rate Gap#!\\nThe policy rate less the #v $banking_dash_mon_worldrate_label$#!.\\n$TOOLTIP_DELIMITER$\\nEach point of gap moves gold worth #v 0.2%#! of GDP a month: #G into#! the central bank's reserve when the country pays more than the world, #R out of#! it when it pays less. Nothing beyond #v 5#! points moves it any faster.",
@@ -6190,6 +6234,10 @@
  "banking_dash_mon_monetise_buttons": {
   "en": " The buttons say which is missing.",
   "ru": " Кнопки показывают, чего не хватает."
+ },
+ "banking_dash_mon_monetise_label": {
+  "en": "[Concept('concept_banking_monetisation','Monetize Deficit')]",
+  "ru": "[Concept('concept_banking_monetisation','Монетизация дефицита')]"
  },
  "banking_dash_mon_monetise_tt": {
   "en": "#header Monetizing the Deficit#!\\nIt needs a currency the state can create, a national bank to create it through, and a bank that still takes the government's instructions.[SelectLocalization( Country.IsLocalPlayer, 'banking_dash_mon_monetise_buttons', 'banking_dash_empty' )]\\n$TOOLTIP_DELIMITER$\\n#title Each step, while it runs:#!\\n[GetStaticModifier('te_mon_monetisation_step').GetDesc]",
@@ -6291,9 +6339,17 @@
   "en": "#header Risk Premium#!\\n#title Computed from the country's position:#!\\n#v [Country.MakeScope.ScriptValue('te_mon_scaled_debt_premium')|1]%#! debt load, from 25% of the credit limit up to #v +4.0%#! at the limit\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_unanchored')|1]%#! unanchored expectations, 0.25 points for every point past 3 from the target\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_monetisation')|1]%#! monetization, 0.5 points for every level of printing\\n$TOOLTIP_DELIMITER$\\n#title From the cycle, the banking tools and events:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_risk_premium_add')]",
   "ru": "#header Премия за риск#!\\n#title Рассчитывается по положению страны:#!\\n#v [Country.MakeScope.ScriptValue('te_mon_scaled_debt_premium')|1]%#! долговая нагрузка: от 25% кредитного лимита и до #v +4,0%#! на пределе\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_unanchored')|1]%#! незакреплённые ожидания: 0,25 пункта за каждый пункт сверх 3 от цели\\n#v [Country.MakeScope.ScriptValue('te_mon_premium_monetisation')|1]%#! монетизация: 0,5 пункта за каждый уровень печати денег\\n$TOOLTIP_DELIMITER$\\n#title От цикла, банковских инструментов и событий:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_risk_premium_add')]"
  },
+ "banking_dash_mon_pressure_label": {
+  "en": "[Concept('concept_banking_price_pressure','Price Pressure')]",
+  "ru": "[Concept('concept_banking_price_pressure','Ценовое давление')]"
+ },
  "banking_dash_mon_pressure_tt": {
   "en": "#header $country_inflation_pressure_add$#!\\nHow far above expectations inflation settles for as long as each source lasts, not an amount added every month. The rules are under [concept_banking_price_pressure].\\n$TOOLTIP_DELIMITER$\\n#title What is pushing right now:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_pressure_add')]\\n$TOOLTIP_DELIMITER$\\nAsset purchases by the central bank are not modifiers, so they are not listed here. While there are any, they have a row of their own below.",
   "ru": "#header $country_inflation_pressure_add$#!\\nНа сколько выше ожиданий устанавливается инфляция, пока действует каждый источник; это не сумма, добавляемая каждый месяц. Правила описаны в разделе [Concept('concept_banking_price_pressure','ценового давления')].\\n$TOOLTIP_DELIMITER$\\n#title Что давит сейчас:#!\\n[Country.GetModifier.GetValueWithBreakdownFor('country_inflation_pressure_add')]\\n$TOOLTIP_DELIMITER$\\nПокупки активов центральным банком не являются модификаторами, поэтому здесь не перечисляются. Если они есть, для них ниже отведена отдельная строка."
+ },
+ "banking_dash_mon_purchases_label": {
+  "en": "[Concept('concept_banking_asset_purchases','Asset Purchases')]",
+  "ru": "[Concept('concept_banking_asset_purchases','Покупка активов')]"
  },
  "banking_dash_mon_purchases_tt": {
   "en": "#header Asset Purchases#!\\n#title Right now:#!\\n$CB_OPEN_MARKET_OPS$: #v [Country.MakeScope.ScriptValue('te_mon_omo_pressure_display')|=+1]%#!\\nThe bank's own purchases: #v [Country.MakeScope.ScriptValue('te_mon_bank_purchase_display')|=+1]%#![Country.GetCustom('te_mon_virtual_rate_note')]\\n$TOOLTIP_DELIMITER$\\nCounted on their own, not in the $banking_dash_mon_pressure_label$ list, so the bank's Inflation Anchoring does not absorb it.",
@@ -6358,6 +6414,10 @@
  "banking_dash_mon_sub_rates": {
   "en": "The Rate",
   "ru": "Ставка"
+ },
+ "banking_dash_mon_target_label": {
+  "en": "[Concept('concept_banking_rate_target','Target')]",
+  "ru": "[Concept('concept_banking_rate_target','Цель')]"
  },
  "banking_dash_mon_target_tt": {
   "en": "#header Rate Target#!\\nEach month the rate closes #v [Country.MakeScope.ScriptValue('te_mon_drift_gap_share_pct')|0]%#! of the gap or of how far inflation is from its own target, whichever is less, and never less than #v [Country.MakeScope.ScriptValue('te_mon_drift_step')|2]#! of a point. A central bank running its mandate makes that least step #v [Country.MakeScope.ScriptValue('te_mon_emergency_cut_factor')|0]×#! as large when it cuts in #yellow Stagnation#! or worse.\\n$TOOLTIP_DELIMITER$\\n#title The monetary law allows:#! #v [Country.MakeScope.ScriptValue('te_mon_target_min')|1]%#! to #v [Country.MakeScope.ScriptValue('te_mon_target_max')|1]%#!\\n[Country.GetCustom('te_mon_dial_range_note')]",
@@ -6539,6 +6599,10 @@
   "en": "#lore The country has adopted the common currency of its power bloc, and #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#! sets its rate. There is no rate of its own to set. Leaving the common currency is possible, but expensive.#!",
   "ru": "#lore Страна приняла общую валюту своего силового блока, и её ставку задаёт страна #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!. Собственной ставки нет. Выйти из общей валюты можно, но это дорого.#!"
  },
+ "banking_dash_mon_world_label": {
+  "en": "[Concept('concept_banking_reference_rate','Reference Rate')]",
+  "ru": "[Concept('concept_banking_reference_rate','Референсная ставка')]"
+ },
  "banking_dash_mon_world_tt": {
   "en": "#header Reference Rate#!\\nNobody lends to any government below this figure plus the inflation they expect of it: it is the floor under the #v $banking_dash_mon_paid_label$#!.\\n$TOOLTIP_DELIMITER$\\nThe #v $banking_dash_mon_worldrate_label$#! falls back to it while no great power sets a rate of its own.",
   "ru": "#header Референсная ставка#!\\nНикто не кредитует правительство ниже этой величины плюс инфляция, которую от него ожидают: это нижний предел для #v $banking_dash_mon_paid_label$#!.\\n$TOOLTIP_DELIMITER$\\nК ней возвращается #v $banking_dash_mon_worldrate_label$#!, пока ни одна великая держава не устанавливает собственную ставку."
@@ -6658,6 +6722,10 @@
  "banking_dash_ov_inflation_line": {
   "en": "$banking_dash_mon_inflation_value$ a year",
   "ru": "$banking_dash_mon_inflation_value$ в год"
+ },
+ "banking_dash_ov_rate_line": {
+  "en": "[Concept('concept_banking_policy_rate','Rate')]: $banking_dash_mon_rate_value$",
+  "ru": "[Concept('concept_banking_policy_rate','Ставка')]: $banking_dash_mon_rate_value$"
  },
  "banking_dash_phase_boom_value": {
   "en": "#blue Boom#!",
@@ -6779,6 +6847,10 @@
   "en": "#header [GetStaticModifier('financial_cycle_phase_stagnation_coop').GetName]#!\\n$TOOLTIP_DELIMITER$\\n#title While this phase lasts:#!\\n[GetStaticModifier('financial_cycle_phase_stagnation_coop').GetDesc]\\n$TOOLTIP_DELIMITER$\\n#title Crash risk:#!\\n$banking_dash_phase_crash_low$",
   "ru": "#header [GetStaticModifier('financial_cycle_phase_stagnation_coop').GetName]#!\\n$TOOLTIP_DELIMITER$\\n#title Пока длится эта фаза:#!\\n[GetStaticModifier('financial_cycle_phase_stagnation_coop').GetDesc]\\n$TOOLTIP_DELIMITER$\\n#title Риск краха:#!\\n$banking_dash_phase_crash_low$"
  },
+ "banking_dash_phase_label": {
+  "en": "[Concept('concept_banking_cycle','Cycle Phase')]",
+  "ru": "[Concept('concept_banking_cycle','Фаза цикла')]"
+ },
  "banking_dash_phase_panic_value": {
   "en": "#red Panic#!",
   "ru": "#red Паника#!"
@@ -6874,6 +6946,10 @@
  "banking_dash_ro_anchorpeg_value": {
   "en": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! of #v 100#!",
   "ru": "#v [Country.MakeScope.Var('te_peg_confidence').GetValue|0]#! из #v 100#!"
+ },
+ "banking_dash_ro_fx_state_anchored": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!'s",
+  "ru": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! — индекс страны #v [Country.MakeScope.Var('te_mon_anchor').GetCountry.GetName]#!"
  },
  "banking_dash_ro_fx_state_devalued": {
   "en": "#v [Country.MakeScope.ScriptValue('te_mon_fx_index_display')|1]#! (devalued)",
@@ -7751,6 +7827,10 @@
   "en": "#title [concept_cultural_pull_components]#! — $ch_board_row_name$[SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_art'), '(CFixedPoint)0' ), 'ch_board_tt_art', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_prs'), '(CFixedPoint)0' ), 'ch_board_tt_prs', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_sol'), '(CFixedPoint)0' ), 'ch_board_tt_sol', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_tech'), '(CFixedPoint)0' ), 'ch_board_tt_tech', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mon'), '(CFixedPoint)0' ), 'ch_board_tt_mon', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mega'), '(CFixedPoint)0' ), 'ch_board_tt_mega', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mods'), '(CFixedPoint)0' ), 'ch_board_tt_mods', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_infamy'), '(CFixedPoint)0' ), 'ch_board_tt_infamy', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_instab'), '(CFixedPoint)0' ), 'ch_board_tt_instab', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_bonus'), '(CFixedPoint)0' ), 'ch_board_tt_bonus', 'te_tt_blank' )]\\n[concept_cultural_pull_raw_score]: #v [ScriptContainer.GetVariableValue('ch_board_raw')|1]#!\\n#lore As of the last recount. Lines that add nothing are left out.#!",
   "ru": "#title [concept_cultural_pull_components]#! — $ch_board_row_name$[SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_art'), '(CFixedPoint)0' ), 'ch_board_tt_art', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_prs'), '(CFixedPoint)0' ), 'ch_board_tt_prs', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_sol'), '(CFixedPoint)0' ), 'ch_board_tt_sol', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_tech'), '(CFixedPoint)0' ), 'ch_board_tt_tech', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mon'), '(CFixedPoint)0' ), 'ch_board_tt_mon', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mega'), '(CFixedPoint)0' ), 'ch_board_tt_mega', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_mods'), '(CFixedPoint)0' ), 'ch_board_tt_mods', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_infamy'), '(CFixedPoint)0' ), 'ch_board_tt_infamy', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_instab'), '(CFixedPoint)0' ), 'ch_board_tt_instab', 'te_tt_blank' )][SelectLocalization( NotEqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_bonus'), '(CFixedPoint)0' ), 'ch_board_tt_bonus', 'te_tt_blank' )]\\n[concept_cultural_pull_raw_score]: #v [ScriptContainer.GetVariableValue('ch_board_raw')|1]#!\\n#lore По последнему пересчёту. Строки, ничего не добавляющие, опущены.#!"
  },
+ "ch_board_tt_bonus": {
+  "en": "\\n[Concept('concept_ch_modifier_bonus','Pull Multiplier')]: [ScriptContainer.GetVariableValue('ch_board_bonus')|+=0]%",
+  "ru": "\\n[Concept('concept_ch_modifier_bonus','Множитель притяжения')]: [ScriptContainer.GetVariableValue('ch_board_bonus')|+=0]%"
+ },
  "ch_brain_drain_remittances": {
   "en": "Brain Drain",
   "ru": "Утечка мозгов"
@@ -7842,6 +7922,10 @@
  "ch_model_communist_tt": {
   "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ not under $law_anarchy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes it $ch_model_fascist$ instead.",
   "ru": "#title $ch_model_communist$#!\\nСтрана с законом «$law_council_republic$», но без «$law_anarchy$», либо с законами «$law_single_party_state$» и «$law_command_economy$», где сильнейшая группа интересов в правительстве придерживается идеологии «$ideology_communist$» или «$ideology_vanguardist$», в том числе при законе «$law_national_supremacy$». Закон «$law_ethnostate$» относит её к модели «$ch_model_fascist$»."
+ },
+ "ch_model_corporatist_tt": {
+  "en": "#title $ch_model_corporatist$#!\\nA $law_corporate_state$.",
+  "ru": "#title $ch_model_corporatist$#!\\nСтрана, где действует закон «$law_corporate_state$»."
  },
  "ch_model_developmentalist_junta": {
   "en": "Developmentalist Junta",
@@ -13567,6 +13651,10 @@
   "en": "#b Construction Sites#!\\nReady to dedicate: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_ready')|0]#!\\nLevels still being built: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_building')|0]#!\\nA site gives nothing until its Dedicate button holds its ceremony, under Awaiting Dedication or on its state's card.",
   "ru": "#b Стройки#!\\nГотовы к посвящению: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_ready')|0]#!\\nУровней ещё строится: #v [Country.MakeScope.ScriptValue('gm_disp_count_sites_building')|0]#!\\nСтройка ничего не даёт, пока кнопка «Посвятить» не проведёт церемонию — в разделе «Ожидают посвящения» или на карточке её области."
  },
+ "gm_je_ov_contested_label": {
+  "en": "[Concept('concept_contested_monument','Contested')]",
+  "ru": "[Concept('concept_contested_monument','Спорный')]"
+ },
  "gm_je_ov_contested_none": {
   "en": "None",
   "ru": "Нет"
@@ -13602,6 +13690,10 @@
  "gm_je_ov_hard_times_tt": {
   "en": "#b Hard Times#!\\nThe country is in default, in famine or in recession. Finishing a monument level now turns part of its state radical and costs legitimacy for about two years. Pause monument construction until the country recovers.",
   "ru": "#b Трудные времена#!\\nСтрана в дефолте, в голоде или в рецессии. Достройка уровня монумента сейчас делает часть населения области радикальной и стоит легитимности около двух лет. Приостановите строительство монументов, пока страна не оправится."
+ },
+ "gm_je_ov_heritage": {
+  "en": "[Concept('concept_heritage_monument','Heritage')] #v [Country.MakeScope.ScriptValue('gm_disp_count_heritage')|0]#!",
+  "ru": "[Concept('concept_heritage_monument','Наследие')] #v [Country.MakeScope.ScriptValue('gm_disp_count_heritage')|0]#!"
  },
  "gm_je_ov_monuments_label_ours": {
   "en": "Our Monuments",
@@ -15571,6 +15663,14 @@
   "en": "New name: #b [Country.MakeScope.Var('gm_name_carrier').GetCompany.GetNameNoFormatting]#!",
   "ru": "Новое название: #b [Country.MakeScope.Var('gm_name_carrier').GetCompany.GetNameNoFormatting]#!"
  },
+ "gm_name_ruler_evt": {
+  "en": "[ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ROOT.GetState.GetCustom('gm_form_name')]",
+  "ru": "[ROOT.GetState.GetCustom('gm_form_name')]: [ROOT.GetState.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]"
+ },
+ "gm_name_ruler_row": {
+  "en": "[State.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]'s [State.GetCustom('gm_form_name')]",
+  "ru": "[State.GetCustom('gm_form_name')]: [State.MakeScope.Var('gm_name_char').GetCharacter.GetFirstNameNoFormatting]"
+ },
  "gm_name_skin_evt": {
   "en": "the [ROOT.GetState.GetCustom('gm_skin_name')]",
   "ru": "[ROOT.GetState.GetCustom('gm_skin_name')]"
@@ -17087,14 +17187,6 @@
   "en": "#v 1#! more monument, adding #v [State.MakeScope.ScriptValue('gm_state_secondary_grandeur')|0]#! of the building's #v [State.MakeScope.ScriptValue('gm_state_grandeur')|0]#! [concept_grandeur]",
   "ru": "Ещё #v 1#! памятник, добавляет #v [State.MakeScope.ScriptValue('gm_state_secondary_grandeur')|0]#! из #v [State.MakeScope.ScriptValue('gm_state_grandeur')|0]#! ед. [Concept('concept_grandeur','величия')] здания"
  },
- "gm_state_mon_view_collapsed": {
-  "en": "Collapsed",
-  "ru": "Свёрнуто"
- },
- "gm_state_mon_view_collapsed_tt": {
-  "en": "#b Collapsed#!\\nOnly how many more monuments stand here and what they add to the building.",
-  "ru": "#b Свёрнуто#!\\nТолько число остальных монументов, стоящих здесь, и то, что они добавляют зданию."
- },
  "gm_state_mon_view_full": {
   "en": "Full",
   "ru": "Полное"
@@ -17151,14 +17243,6 @@
   "en": "#b What they count for#!\\nEach trophy counts for half the grandeur carried off, its levels and its years, rounded up, in the standing [concept_grandeur] of whoever holds this state, #v [State.GetOwner.GetName]#!. That raises their [concept_prestige] and [concept_cultural_pull], and the Armed Forces approve of it.",
   "ru": "#b Что они дают#!\\nКаждый трофей засчитывается за половину вывезенного величия, его уровней и лет, с округлением вверх, в [Concept('concept_grandeur','величие')] того, кто владеет этой областью, — #v [State.GetOwner.GetName]#!. Это повышает его [Concept('concept_prestige','престиж')] и [Concept('concept_cultural_pull','культурное притяжение')], и Вооружённые силы это одобряют."
  },
- "gm_state_tr_view_collapsed": {
-  "en": "Collapsed",
-  "ru": "Свёрнуто"
- },
- "gm_state_tr_view_collapsed_tt": {
-  "en": "#b Collapsed#!\\nOnly how many trophies stand here and what they count for together.",
-  "ru": "#b Свёрнуто#!\\nТолько число трофеев, стоящих здесь, и что они дают вместе."
- },
  "gm_state_tr_view_full": {
   "en": "Full",
   "ru": "Полное"
@@ -17175,9 +17259,17 @@
   "en": "#b Short#!\\nOne line for each trophy, with what it counts for. Hover a line for the rest.",
   "ru": "#b Кратко#!\\nПо одной строке на трофей с тем, что он даёт. Наведите на строку, чтобы увидеть остальное."
  },
+ "gm_status_contested": {
+  "en": "#R [Concept('concept_contested_monument','Contested')]#!",
+  "ru": "#R [Concept('concept_contested_monument','Спорный')]#!"
+ },
  "gm_status_fits": {
   "en": "#G Upheld#!",
   "ru": "#G Поддерживается#!"
+ },
+ "gm_status_heritage": {
+  "en": "[Concept('concept_heritage_monument','Heritage')]",
+  "ru": "[Concept('concept_heritage_monument','Наследие')]"
  },
  "gm_status_undedicated": {
   "en": "Undedicated",
@@ -17234,6 +17326,10 @@
  "gm_tr_name_honours": {
   "en": "The [ScriptContainer.GetCustom('gm_tr_form_name')] of [ScriptContainer.GetCustom('gm_tr_honours_name')]",
   "ru": "[ScriptContainer.GetCustom('gm_tr_form_name')]: [ScriptContainer.GetCustom('gm_tr_honours_name')]"
+ },
+ "gm_tr_name_ruler": {
+  "en": "[ScriptContainer.MakeScope.Var('gm_tr_name_char').GetCharacter.GetFirstNameNoFormatting]'s [ScriptContainer.GetCustom('gm_tr_form_name')]",
+  "ru": "[ScriptContainer.GetCustom('gm_tr_form_name')]: [ScriptContainer.MakeScope.Var('gm_tr_name_char').GetCharacter.GetFirstNameNoFormatting]"
  },
  "gm_tr_name_space_interstellar_probe": {
   "en": "The [ScriptContainer.GetCustom('gm_tr_form_name')] of the Interstellar Voyage",
@@ -18031,6 +18127,10 @@
   "en": "Their Share",
   "ru": "Их доля"
  },
+ "gw_ov_temp_label": {
+  "en": "[Concept('concept_temperature_anomaly','Temperature')]",
+  "ru": "[Concept('concept_temperature_anomaly','Температура')]"
+ },
  "gw_ov_temp_pending": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C #lore (no rate yet)#!",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('temperature_anomaly_display')|2]#! °C #lore (скорости пока нет)#!"
@@ -18071,6 +18171,10 @@
   "en": "In about #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_years_to_next')|1]#! years at last year's rate.",
   "ru": "Примерно через #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_years_to_next')|1]#! г. при прошлогодних темпах."
  },
+ "gw_ov_tier_caption": {
+  "en": "[Concept('concept_temperature_anomaly','Warming')]",
+  "ru": "[Concept('concept_temperature_anomaly','Потепление')]"
+ },
  "gw_ov_tier_next_at": {
   "en": "Next at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_next_threshold')|1] °C#!",
   "ru": "Следующая при #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_disp_next_threshold')|1] °C#!"
@@ -18082,6 +18186,10 @@
  "gw_ov_tier_tt": {
   "en": "[JournalEntry.GetCountry.GetCustom('gw_severity_text')]\\n\\n#lore The tiers begin at 0.1, 0.5, 1, 2, 3 and 4 °C.#!",
   "ru": "[JournalEntry.GetCountry.GetCustom('gw_severity_text')]\\n\\n#lore Ступени начинаются с 0,1, 0,5, 1, 2, 3 и 4 °C.#!"
+ },
+ "gw_ov_treaty_caption": {
+  "en": "[Concept('concept_emissions_reduction_treaty','Treaty')]",
+  "ru": "[Concept('concept_emissions_reduction_treaty','Договор')]"
  },
  "gw_ov_treaty_third": {
   "en": "Repeals locked",
@@ -20427,9 +20535,21 @@
   "en": "#tooltip_header Crew Strain#!\\n$TOOLTIP_DELIMITER$\\nOfficers object to crews kept at High Alert once their strain reaches 50.",
   "ru": "#tooltip_header Нагрузка на расчёты#!\\n$TOOLTIP_DELIMITER$\\nОфицеры возражают против того, чтобы расчёты держали на «Повышенной готовности», когда их нагрузка достигает 50."
  },
+ "nd_home_view_1": {
+  "en": "[Concept('concept_posture_militarist', 'militarist')]",
+  "ru": "[Concept('concept_posture_militarist', 'милитаристы')]"
+ },
+ "nd_home_view_10": {
+  "en": "[Concept('concept_posture_business', 'business')]",
+  "ru": "[Concept('concept_posture_business', 'бизнес')]"
+ },
  "nd_home_view_2": {
   "en": "[Concept('concept_posture_militarist', 'militarist')] (mild)",
   "ru": "[Concept('concept_posture_militarist', 'позиция милитаристов')] (умеренная)"
+ },
+ "nd_home_view_3": {
+  "en": "[Concept('concept_posture_restraint', 'restraint')]",
+  "ru": "[Concept('concept_posture_restraint', 'сдержанность')]"
  },
  "nd_home_view_4": {
   "en": "[Concept('concept_posture_restraint', 'restraint')] (mild)",
@@ -20442,6 +20562,10 @@
  "nd_home_view_6": {
   "en": "[Concept('concept_posture_officers', 'officers')], restrained",
   "ru": "[Concept('concept_posture_officers', 'позиция офицеров')], сдержанная"
+ },
+ "nd_home_view_7": {
+  "en": "[Concept('concept_posture_officers', 'officers')]",
+  "ru": "[Concept('concept_posture_officers', 'офицеры')]"
  },
  "nd_home_view_8": {
   "en": "[Concept('concept_posture_business', 'business')], hawkish",
@@ -22535,6 +22659,10 @@
   "en": "#tooltip_header Automatic Retaliation#!\\n$TOOLTIP_DELIMITER$\\nA system that answers a nuclear strike on our territory by itself, up to three warheads, whether or not anyone is left to give the order. An early warning still goes to the government, which can wait for proof. A strike on our capital cannot cut off our command.[Country.GetCustom('nd_authority_strike_4')]\\n\\n[GetStaticModifier('nd_authority_terms_4').GetDesc]",
   "ru": "#tooltip_header Автоматическое возмездие#!\\n$TOOLTIP_DELIMITER$\\nСистема, которая сама отвечает на ядерный удар по нашей территории, до трёх боеголовок, независимо от того, остался ли кто-то отдать приказ. Раннее предупреждение всё равно идёт правительству, которое может дождаться доказательств. Удар по нашей столице не может отрезать наше командование.[Country.GetCustom('nd_authority_strike_4')]\\n\\n[GetStaticModifier('nd_authority_terms_4').GetDesc]"
  },
+ "nd_w_authority_label": {
+  "en": "[Concept('concept_launch_authority','Launch Authority')]",
+  "ru": "[Concept('concept_launch_authority','Право на запуск')]"
+ },
  "nd_w_authority_strike_1": {
   "en": "\\nUnder it, a full strike by [Country.MakeScope.Var('nd_main_rival_capital').GetState.GetCountry.GetNameNoFormatting] would destroy #tooltippable;tooltip:nd_tt_worlds_estimate about#! #v [Country.MakeScope.Var('nd_lost_main_auth_1').GetValue|1]#! of our #v [Country.MakeScope.ScriptValue('nd_display_stockpile')|0]#! warheads.",
   "ru": "\\nПри нём полный удар страны [Country.MakeScope.Var('nd_main_rival_capital').GetState.GetCountry.GetNameNoFormatting] уничтожил бы #tooltippable;tooltip:nd_tt_worlds_estimate около#! #v [Country.MakeScope.Var('nd_lost_main_auth_1').GetValue|1]#! из #v [Country.MakeScope.ScriptValue('nd_display_stockpile')|0]#! наших боеголовок."
@@ -22723,6 +22851,10 @@
   "en": "#tooltip_header Next Pressure#!\\n$TOOLTIP_DELIMITER$\\nFrom the Confrontation stage on, the threatened government is asked again every #v 6#! weeks whether to concede. Open talks pause it.",
   "ru": "#tooltip_header Следующее давление#!\\n$TOOLTIP_DELIMITER$\\nНачиная со стадии Противостояния, правительство, которому угрожают, каждые #v 6#! нед. снова должно решать, уступать ли. Открытые переговоры приостанавливают это."
  },
+ "nd_w_crisis_outcomes_head_credibility": {
+  "en": "[Concept('concept_nuclear_credibility','Credibility')]",
+  "ru": "[Concept('concept_nuclear_credibility','Убедительность')]"
+ },
  "nd_w_crisis_outcomes_head_effect": {
   "en": "What happens",
   "ru": "Что происходит"
@@ -22854,6 +22986,10 @@
  "nd_w_doctrine_choice_5_tt": {
   "en": "#tooltip_header Nuclear Warfighting#!\\n$TOOLTIP_DELIMITER$\\nNuclear weapons are an instrument of any war we fight. There is no survival test — only retaliation, military sense and the price the world will make us pay.\\n\\n[GetStaticModifier('nd_doctrine_mod_5').GetDesc]",
   "ru": "#tooltip_header Ведение ядерной войны#!\\n$TOOLTIP_DELIMITER$\\nЯдерное оружие — орудие любой нашей войны. Нет проверки на выживание — только возмездие, военный смысл и цена, которую заставит заплатить мир.\\n\\n[GetStaticModifier('nd_doctrine_mod_5').GetDesc]"
+ },
+ "nd_w_doctrine_label": {
+  "en": "[Concept('concept_nuclear_doctrine','Doctrine')]",
+  "ru": "[Concept('concept_nuclear_doctrine','Доктрина')]"
  },
  "nd_w_doctrine_legend": {
   "en": "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('nd_display_doctrine_months_left'), '(CFixedPoint)0' ), 'nd_w_doctrine_change_later', 'nd_w_doctrine_change_now' )] Leaving No First Use repudiates a public pledge.",
@@ -23054,6 +23190,10 @@
  "nd_w_readiness_head_upkeep_tt": {
   "en": "#tooltip_header Upkeep#!\\n$TOOLTIP_DELIMITER$\\nWhat the whole deterrent would cost a week at each level: custody of the arsenal, the alert itself, safeguards and hardening.",
   "ru": "#tooltip_header Содержание#!\\n$TOOLTIP_DELIMITER$\\nВо что обойдётся всё сдерживание за неделю на каждом уровне: хранение арсенала, сама боеготовность, меры безопасности и укрепление."
+ },
+ "nd_w_readiness_label": {
+  "en": "[Concept('concept_nuclear_readiness','Readiness')]",
+  "ru": "[Concept('concept_nuclear_readiness','Готовность')]"
  },
  "nd_w_readiness_locked": {
   "en": "#R A stand-down holds readiness at Routine or below#! for #v [Country.MakeScope.ScriptValue('nd_display_readiness_lock_months')|0]#! more months.",
@@ -32843,6 +32983,10 @@
   "en": "Gini Coefficient",
   "ru": "Коэффициент Джини"
  },
+ "te_demog_ov_gini_third": {
+  "en": "[Concept('concept_inheritance_concentration','Wealth')] #v [Country.MakeScope.ScriptValue('te_inh_concentration_display')|0]#! → #v [Country.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!",
+  "ru": "[Concept('concept_inheritance_concentration','Богатство')] #v [Country.MakeScope.ScriptValue('te_inh_concentration_display')|0]#! → #v [Country.MakeScope.ScriptValue('te_inh_concentration_target')|0]#!"
+ },
  "te_demog_ov_gini_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the people of every state together, from 0, everyone alike, towards 1. Britain in 1836 stands at about 0.55.\\nBeneath it, [concept_inheritance_concentration]: now, and the target it is heading for. Wealth, below, shows what sets it.",
   "ru": "#b Коэффициент Джини#!\\nНасколько неравномерно распределён доход между людьми всех областей вместе — от 0 (все равны) к 1. Британия в 1836 году — около 0,55.\\nПод ним — [concept_inheritance_concentration|l]: сейчас и цель, к которой она движется. Что её определяет, показано в разделе «Богатство» ниже."
@@ -33978,6 +34122,10 @@
  "te_demog_st_gini_cell_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1.\\nBeneath it, [concept_inheritance_concentration]: the state's score now, and the target it is heading for. Wealth, below, shows more.",
   "ru": "#b Коэффициент Джини#!\\nНасколько неравномерно распределён доход между людьми самой области, от 0 (все равны) к 1.\\nПод ним — [concept_inheritance_concentration|l]: показатель области сейчас и цель, к которой он движется. Подробнее — в разделе «Богатство» ниже."
+ },
+ "te_demog_st_gini_third": {
+  "en": "[Concept('concept_inheritance_concentration','Wealth')] #v [State.MakeScope.Var('te_dg_wc').GetValue|0]#! → #v [State.MakeScope.ScriptValue('te_demog_wc_target')|0]#!",
+  "ru": "[Concept('concept_inheritance_concentration','Богатство')] #v [State.MakeScope.Var('te_dg_wc').GetValue|0]#! → #v [State.MakeScope.ScriptValue('te_demog_wc_target')|0]#!"
  },
  "te_demog_st_gini_tt": {
   "en": "#b Gini Coefficient#!\\nHow unequally income is spread over the state's own people, from 0, everyone alike, towards 1.",
@@ -37519,6 +37667,14 @@
   "en": "#b Show on the Map#!\\nOpens the Map Room on the ocean basins, each coastal state in its basin's color. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
   "ru": "#b Показать на карте#!\\nОткрывает Зал карт на океанических бассейнах, каждая прибрежная область — в цвете своего бассейна. Карта видна, пока открыта её страница. Глаз в левом верхнем углу страницы делает страницу прозрачной, чтобы была видна вся карта."
  },
+ "te_jmap_tile_crowding_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on crowding, each state colored by its population against its crowding threshold. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ru": "#b Показать на карте#!\\nОткрывает Зал карт на тесноте: каждая область окрашена по её населению относительно порога тесноты. Карта видна, пока открыта её страница. Глаз в левом верхнем углу страницы делает страницу прозрачной, чтобы была видна вся карта."
+ },
+ "te_jmap_tile_wealth_tt": {
+  "en": "#b Show on the Map#!\\nOpens the Map Room on Dynastic Wealth, each state colored by how concentrated its wealth is. The map shows while its page is open. The eye at the page's top left fades the page, so the whole map shows.",
+  "ru": "#b Показать на карте#!\\nОткрывает Зал карт на династическом богатстве: каждая область окрашена по тому, насколько сосредоточено её богатство. Карта видна, пока открыта её страница. Глаз в левом верхнем углу страницы делает страницу прозрачной, чтобы была видна вся карта."
+ },
  "te_jmap_trim_default": {
   "en": "Trim 4 Each End",
   "ru": "Отсечь по 4 с каждого края"
@@ -38247,6 +38403,10 @@
   "en": "$concept_te_pa_pv_rcl$ on the bloc",
   "ru": "$concept_te_pa_pv_rcl$ в отношении блока"
  },
+ "te_jmap_tt_rbs_sez": {
+  "en": "A $concept_te_pa_pv_sez$",
+  "ru": "$concept_te_pa_pv_sez$"
+ },
  "te_jmap_tt_reach_also_subs": {
   "en": "Your missile submarines reach this coast too.",
   "ru": "Ваши ракетные подлодки тоже достают до этого побережья."
@@ -38554,6 +38714,42 @@
  "te_jud_votes_legitimacy": {
   "en": "Supremacy of Statute",
   "ru": "Верховенство закона"
+ },
+ "te_la_gm_header": {
+  "en": "Grand Monuments",
+  "ru": "Великие монументы"
+ },
+ "te_la_gm_header_tt": {
+  "en": "#b Grand Monuments#!\\nThe Grand Monument that stands in this state, the monuments beside it and a construction site, with what each gives the state. Its header gives how many stand here and the building's [concept_grandeur].",
+  "ru": "#b Великие монументы#!\\nВеликий монумент, стоящий в этой области, монументы рядом с ним и стройплощадка — каждый с тем, что он даёт области. В заголовке указано, сколько их здесь стоит, и [concept_grandeur] здания."
+ },
+ "te_la_gm_sum_site": {
+  "en": "Construction site",
+  "ru": "Стройплощадка"
+ },
+ "te_la_pa_sum_firms": {
+  "en": "Firms #v [State.MakeScope.ScriptValue('te_la_pa_firms')|0]#!",
+  "ru": "Компании #v [State.MakeScope.ScriptValue('te_la_pa_firms')|0]#!"
+ },
+ "te_la_pa_sum_locals": {
+  "en": "Locals #v [State.MakeScope.ScriptValue('te_la_pa_locals')|0]#!",
+  "ru": "Местные отделения #v [State.MakeScope.ScriptValue('te_la_pa_locals')|0]#!"
+ },
+ "te_la_pa_sum_none": {
+  "en": "No holdings",
+  "ru": "Нет владений"
+ },
+ "te_la_tour_header": {
+  "en": "Tourism",
+  "ru": "Туризм"
+ },
+ "te_la_tour_header_tt": {
+  "en": "#b Tourism#!\\nWhere this state's [concept_tourism_output] and [concept_tourism_throughput] come from, each source with a bar toward its cap, and the modifiers on the state now.",
+  "ru": "#b Туризм#!\\nОткуда берутся [concept_tourism_output] и [concept_tourism_throughput] этой области: каждый источник с полосой до его предела, и модификаторы, действующие на область сейчас."
+ },
+ "te_la_tour_summary": {
+  "en": "Output #v [State.MakeScope.ScriptValue('total_tourism_output_bonus_percent')|+=0%]#! · Throughput #v [State.MakeScope.ScriptValue('total_tourism_throughput_bonus_percent')|+=0%]#!",
+  "ru": "Продукт #v [State.MakeScope.ScriptValue('total_tourism_output_bonus_percent')|+=0%]#! · Пропускная способность #v [State.MakeScope.ScriptValue('total_tourism_throughput_bonus_percent')|+=0%]#!"
  },
  "te_law_tax_delta_effects": {
   "en": "#tooltippable #tooltip:[Law.GetTooltipTag],te_law_tax_delta_effects_tt $te_law_tax_delta_effects_label$#!#!",
@@ -40015,6 +40211,10 @@
   "en": "Concessions are positions a firm holds in another country's state, or among the peoples of a frontier, on a legal basis its home country holds there. The host pays each concession a subsidy, and the firm's kinds of building go up faster in the concession's state. Each quarter a concession also adds to its home country's Involvement in the region. As a result, the home may find itself with an interest there that it never chose.",
   "ru": "Концессии — это позиции, которые компания занимает в области другой страны или среди народов фронтира на правовой основе, которой владеет там её страна происхождения. Принимающая страна выплачивает каждой концессии субсидию, а здания тех видов, что у компании, быстрее строятся в области концессии. Каждый квартал концессия также добавляет к Вовлечённости страны происхождения в регионе. В результате у страны происхождения может оказаться интерес, которого она не выбирала."
  },
+ "te_pa_ab_here_line2": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_here')]",
+  "ru": "[Concept('concept_te_pa_basis','Основа')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_here')]"
+ },
  "te_pa_ab_here_none": {
   "en": "No foreign firm holds a concession here.",
   "ru": "Ни одна иностранная компания не держит здесь концессию."
@@ -40099,6 +40299,10 @@
   "en": " A firm of another country contests it, and the stronger of the two takes strength from the other each quarter.",
   "ru": " Её оспаривает компания другой страны, и более сильная из двух каждый квартал отнимает силу у другой."
  },
+ "te_pa_ab_out_line2": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_out')]",
+  "ru": "[Concept('concept_te_pa_basis','Основа')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]. [ScriptContainer.GetCustom('te_pa_cn_pay_out')]"
+ },
  "te_pa_ab_out_none": {
   "en": "No firm of this country holds a concession abroad.",
   "ru": "Ни одна компания этой страны не держит концессию за рубежом."
@@ -40106,6 +40310,10 @@
  "te_pa_ab_out_none_tt": {
   "en": "A firm seeking cheaper inputs or a larger share of its market opens one when it has Funds to spare. It opens one in a state that makes its input or works its own trade, or on a frontier.",
   "ru": "Компания, ищущая дешёвое сырьё или большую долю своего рынка, открывает концессию, когда у неё есть свободные Средства. Она открывает её в области, производящей её сырьё или ведущей её собственную торговлю, либо на фронтире."
+ },
+ "te_pa_ab_out_row": {
+  "en": "[ScriptContainer.MakeScope.Var('te_pa_ab_host').GetCountry.GetName], [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]: [ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany.GetName], [Concept('concept_te_pa_strength','strength')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!, [concept_te_pa_trouble] #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!",
+  "ru": "[ScriptContainer.MakeScope.Var('te_pa_ab_host').GetCountry.GetName], [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]: [ScriptContainer.MakeScope.Var('te_pa_ab_firm').GetCompany.GetName], [Concept('concept_te_pa_strength','сила')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!, [concept_te_pa_trouble] #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!"
  },
  "te_pa_ab_out_sub": {
   "en": "This Country's Concessions Abroad",
@@ -40299,6 +40507,10 @@
   "en": "#b Ceiling: #v [ScriptContainer.GetVariableValue('te_pa_r_town_ceil')|0]#!#!\\nBesides the firm's posture, its share of its seat's building levels: #v [ScriptContainer.GetVariableValue('te_pa_r_town_emp')|+0]#!, the full #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_max')|+0]#! at #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_full')|%0]#! of them or more. A harsh town is held lower under $law_worker_protections$ or $law_right_to_associate$.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' ), 'te_pa_rv_ceil_town_tt', 'te_pa_empty' )]",
   "ru": "#b Потолок: #v [ScriptContainer.GetVariableValue('te_pa_r_town_ceil')|0]#!#!\\nПомимо позиции компании, её доля уровней зданий в области её штаб-квартиры: #v [ScriptContainer.GetVariableValue('te_pa_r_town_emp')|+0]#!, полные #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_max')|+0]#! при #v [GetPlayer.MakeScope.ScriptValue('te_pa_town_employ_full')|%0]#! их или более. Жёсткий посёлок удерживается ниже при законах $law_worker_protections$ или $law_right_to_associate$.[SelectLocalization( GreaterThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rv_town'), '(CFixedPoint)0' ), 'te_pa_rv_ceil_town_tt', 'te_pa_empty' )]"
  },
+ "te_pa_aw_cn_basis": {
+  "en": "[Concept('concept_te_pa_basis','Basis')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]",
+  "ru": "[Concept('concept_te_pa_basis','Основа')]: [ScriptContainer.GetCustom('te_pa_cn_basis_name')]"
+ },
  "te_pa_aw_cn_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! abroad",
   "ru": "#v [ScriptContainer.GetVariableValue('te_pa_r_cn_n')|0]#! за рубежом"
@@ -40311,9 +40523,17 @@
   "en": "Its host has declared it will expel it",
   "ru": "Принимающая страна объявила, что изгонит её"
  },
+ "te_pa_aw_cn_row_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_ab_str')|0]#!"
+ },
  "te_pa_aw_cn_row_tt": {
   "en": "#b A Concession in [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]#!\\nThe concession's strength sets how much it yields while it has a legal basis:\\n• a subsidy from the host, or a trading post's trade\\n• investment drawn to the firm's kinds of building, or a colony's growth\\n• Involvement for the home country",
   "ru": "#b Концессия в области [ScriptContainer.MakeScope.Var('te_pa_ab_state').GetState.GetName]#!\\nСила концессии определяет, сколько она приносит, пока у неё есть правовая основа:\\n• субсидия от принимающей страны или торговля торгового поста\\n• инвестиции, привлекаемые в здания тех видов, что у компании, или рост колонии\\n• Вовлечённость для страны происхождения"
+ },
+ "te_pa_aw_cn_sf": {
+  "en": "[Concept('concept_te_pa_privilege','Pays for Itself')]",
+  "ru": "[Concept('concept_te_pa_privilege','Самоокупается')]"
  },
  "te_pa_aw_cn_trouble_tt": {
   "en": "#b Trouble: #v [ScriptContainer.GetVariableValue('te_pa_ab_trouble')|0]#!#!\\nHow badly this concession stands with its host, of 100.",
@@ -40507,6 +40727,10 @@
   "en": "#b Hold#!\\nHold is the firm's share of what its market consumes. The firm holds #v [ScriptContainer.GetVariableValue('te_pa_r_held_levels')|0]#! of the #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! levels of its building types in its market. Hold is then reduced by the market's imports of its good, which are #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! of what the market consumes.\\nThe firm owns #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! levels of these building types, #v [ScriptContainer.GetVariableValue('te_pa_r_in_levels')|0]#! of them in its market. Where the country's firms together own more of a building type than the market has, each firm's count of it is cut in proportion.",
   "ru": "#b Доля#!\\nДоля — это доля компании в том, что потребляет её рынок. Компания удерживает #v [ScriptContainer.GetVariableValue('te_pa_r_held_levels')|0]#! из #v [ScriptContainer.GetVariableValue('te_pa_r_mkt_levels')|0]#! уровней зданий своих типов на её рынке. Затем Доля уменьшается на импорт её товара рынком, составляющий #v [ScriptContainer.GetVariableValue('te_pa_r_imp_share')|%0]#! от потребляемого рынком.\\nКомпании принадлежит #v [ScriptContainer.GetVariableValue('te_pa_r_own_levels')|0]#! уровней этих типов зданий, #v [ScriptContainer.GetVariableValue('te_pa_r_in_levels')|0]#! из них — на её рынке. Если компании страны вместе владеют большим числом зданий какого-то типа, чем есть на рынке, счёт каждой компании по нему сокращается пропорционально."
  },
+ "te_pa_aw_holding_cn": {
+  "en": "Concessions",
+  "ru": "Концессии"
+ },
  "te_pa_aw_holdings_count": {
   "en": "#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')|0]#! held",
   "ru": "#v [ScriptContainer.MakeScope.ScriptValue('te_pa_row_holdings_count')|0]#! во владении"
@@ -40619,6 +40843,10 @@
   "en": "Funds Accrue",
   "ru": "Рост Средств"
  },
+ "te_pa_aw_l_conc": {
+  "en": "[Concept('concept_te_pa_privilege','Concessions')]",
+  "ru": "[Concept('concept_te_pa_privilege','Концессии')]"
+ },
  "te_pa_aw_l_draw": {
   "en": "Construction",
   "ru": "Строительство"
@@ -40675,6 +40903,10 @@
   "en": "Gained",
   "ru": "Получено"
  },
+ "te_pa_aw_l_hold": {
+  "en": "[Concept('concept_te_pa_hold','Hold')]",
+  "ru": "[Concept('concept_te_pa_hold','Доля')]"
+ },
  "te_pa_aw_l_lab_research": {
   "en": "Research",
   "ru": "Исследования"
@@ -40686,6 +40918,10 @@
  "te_pa_aw_l_other": {
   "en": "Other",
   "ru": "Прочее"
+ },
+ "te_pa_aw_l_point": {
+  "en": "[Concept('concept_te_pa_strength','Next Point')]",
+  "ru": "[Concept('concept_te_pa_strength','Следующее очко')]"
  },
  "te_pa_aw_l_points": {
   "en": "Points Bought",
@@ -40706,6 +40942,10 @@
  "te_pa_aw_l_priv": {
   "en": "Subsidy",
   "ru": "Субсидия"
+ },
+ "te_pa_aw_l_reach": {
+  "en": "[Concept('concept_te_pa_market_power','Reach')]",
+  "ru": "[Concept('concept_te_pa_market_power','Охват')]"
  },
  "te_pa_aw_l_reach_adv": {
   "en": "Trade Advantage",
@@ -40778,6 +41018,14 @@
  "te_pa_aw_l_town_sol": {
   "en": "Radicalism",
   "ru": "Радикализм"
+ },
+ "te_pa_aw_l_trade": {
+  "en": "[Concept('concept_te_pa_privilege','Frontier Trade')]",
+  "ru": "[Concept('concept_te_pa_privilege','Торговля на фронтире')]"
+ },
+ "te_pa_aw_l_upkeep": {
+  "en": "[Concept('concept_te_pa_strength','Upkeep')]",
+  "ru": "[Concept('concept_te_pa_strength','Содержание')]"
  },
  "te_pa_aw_lab_count": {
   "en": "#v [ScriptContainer.GetVariableValue('te_pa_r_lab_n')|0]#! of #v [ScriptContainer.MakeScope.ScriptValue('te_pa_page_rec_max_lab')|0]#! held",
@@ -41070,6 +41318,50 @@
  "te_pa_aw_status_unpaid": {
   "en": "Unpaid",
   "ru": "Не оплачено"
+ },
+ "te_pa_aw_str_cartel": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_cartel')|0]#!"
+ },
+ "te_pa_aw_str_cn": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сильнейшая')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!"
+ },
+ "te_pa_aw_str_cn_one": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_cn_top')|0]#!"
+ },
+ "te_pa_aw_str_found": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!"
+ },
+ "te_pa_aw_str_found_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сильнейшая')] #v [ScriptContainer.GetVariableValue('te_pa_r_found')|0]#!"
+ },
+ "te_pa_aw_str_lab": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!"
+ },
+ "te_pa_aw_str_lab_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сильнейшая')] #v [ScriptContainer.GetVariableValue('te_pa_r_lab')|0]#!"
+ },
+ "te_pa_aw_str_press": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_press')|0]#!"
+ },
+ "te_pa_aw_str_reg": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_reg')|0]#!"
+ },
+ "te_pa_aw_str_town": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
+ },
+ "te_pa_aw_str_town_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сильнейшая')] #v [ScriptContainer.GetVariableValue('te_pa_r_town')|0]#!"
  },
  "te_pa_aw_town_conn_tt": {
   "en": "#b Connections#!\\nWhat the town adds to the firm's Connections each year.",
@@ -44371,6 +44663,10 @@
   "en": "Colony Growth",
   "ru": "Рост колонии"
  },
+ "te_pa_k_l_cost": {
+  "en": "[Concept('concept_te_pa_privilege','Cost a Week')]",
+  "ru": "[Concept('concept_te_pa_privilege','Стоимость в неделю')]"
+ },
  "te_pa_k_l_lc_radicals": {
   "en": "Radicals",
   "ru": "Радикалы"
@@ -44382,10 +44678,6 @@
  "te_pa_k_l_trouble": {
   "en": "Trouble",
   "ru": "Проблемы"
- },
- "te_pa_k_lab_note": {
-  "en": "Its throughput counts in the whole country.",
-  "ru": "Её пропускная способность учитывается во всей стране."
  },
  "te_pa_k_lab_note_tt": {
   "en": "The laboratory's throughput is the country's: it reaches the firm's building types in every state, not this one alone.",
@@ -44426,6 +44718,10 @@
  "te_pa_k_post_tt": {
   "en": "#b Colony Growth#!\\nHow much faster the colony grows.",
   "ru": "#b Рост колонии#!\\nНа сколько быстрее растёт колония."
+ },
+ "te_pa_k_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')]: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')]: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!"
  },
  "te_pa_k_str_tt": {
   "en": "#b Strength: #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#! of 100#!\\nThe holding's effects here grow with its strength.",
@@ -44516,8 +44812,8 @@
   "ru": "Деньги, отданные открыто: @money!#v [Country.MakeScope.ScriptValue('te_pa_pol_for')|K]#!"
  },
  "te_pa_lawtip_header": {
-  "en": "Your firms, by what it does to them:",
-  "ru": "Ваши компании, по тому, что закон с ними делает:"
+  "en": "#title [Concept('concept_company','Firms')]:#!",
+  "ru": "#title [Concept('concept_company','Компании')]:#!"
  },
  "te_pa_lawtip_lead": {
   "en": "Leading firm: [THIS.GetCompany.GetNameNoFormatting] ($te_pa_aw_power$ #v [THIS.ScriptValue('te_pa_tip_power_points')|0]#!)",
@@ -44547,6 +44843,10 @@
   "en": "The organization holds no local yet.",
   "ru": "У организации пока нет местных отделений."
  },
+ "te_pa_lc_page_one": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!"
+ },
  "te_pa_lc_page_title": {
   "en": "Locals",
   "ru": "Местные отделения"
@@ -44554,6 +44854,10 @@
  "te_pa_lc_page_title_tt": {
   "en": "#b Locals#!\\nThe organization's branches in our states. Each lowers the radicals from political movements in its state and raises its movement's support there. Both grow with the local's strength.",
   "ru": "#b Местные отделения#!\\nОтделения организации в наших областях. Каждое снижает число радикалов из политических движений в своей области и повышает там поддержку её движения. Оба эффекта растут с силой местного отделения."
+ },
+ "te_pa_lc_page_top": {
+  "en": "[Concept('concept_te_pa_strength','Strongest')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сильнейшая')] #v [ScriptContainer.GetVariableValue('te_pa_r_lc_top')|0]#!"
  },
  "te_pa_lc_page_top_where": {
   "en": "The strongest is in #b [ScriptContainer.MakeScope.Var('te_pa_r_lc_top_st').GetState.GetName]#!",
@@ -44570,6 +44874,10 @@
  "te_pa_lc_row_price_tt": {
   "en": "#b The Next Point#!\\nWhat one more point of the local's strength costs from the organization's Funds. A point costs half what one of the organization's own strength does, times #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! for the locals it holds.",
   "ru": "#b Следующее очко#!\\nСколько стоит ещё одно очко силы местного отделения из Средств организации. Очко стоит вдвое меньше, чем очко собственной силы организации, умноженное на #v [ScriptContainer.GetVariableValue('te_pa_k_span')|2]#! для удерживаемых отделений."
+ },
+ "te_pa_lc_row_str": {
+  "en": "[Concept('concept_te_pa_strength','Strength')] #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!",
+  "ru": "[Concept('concept_te_pa_strength','Сила')] #v [ScriptContainer.GetVariableValue('te_pa_k_str')|0]#!"
  },
  "te_pa_lc_row_tt": {
   "en": "#b A Local#!\\nThe organization buys points of the local's strength from its Funds, up to the local's ceiling. Its effects grow with its strength.",
@@ -47171,6 +47479,10 @@
   "en": "acts",
   "ru": "действует"
  },
+ "te_pa_link_cn": {
+  "en": "[Concept('concept_te_pa_concession','Concessions')]",
+  "ru": "[Concept('concept_te_pa_concession','Концессии')]"
+ },
  "te_pa_ma_aw_petition_mark_tt": {
   "en": "#b A Petition#!\\nThe organization has petitioned the government, and awaits its answer. Its page shows what it asks for and answers it.",
   "ru": "#b Петиция#!\\nОрганизация подала петицию правительству и ждёт ответа. Её страница показывает, о чём она просит, и отвечает на петицию."
@@ -48319,6 +48631,10 @@
   "en": "Defend Its Own",
   "ru": "Защита своих"
  },
+ "te_pa_org_goal_row_demand_law": {
+  "en": "[Concept('concept_te_pa_org_goal_demand','Demand')]: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]",
+  "ru": "[Concept('concept_te_pa_org_goal_demand','Требование')]: [ScriptContainer.GetCustom('te_pa_od_law_rdm')]"
+ },
  "te_pa_org_goal_tt": {
   "en": "#b Its Aim#!\\nWhat the organization works toward this year, chosen at its yearly turn from what presses on it. Its aim decides which of its actions it takes, one a year.",
   "ru": "#b Её цель#!\\nК чему организация стремится в этом году; выбирается на её годовом ходу из того, что на неё давит. Цель определяет, какие действия она предпринимает, по одному в год."
@@ -48402,6 +48718,10 @@
  "te_pa_org_l_ml_foreign": {
   "en": "Foreign money",
   "ru": "Иностранные деньги"
+ },
+ "te_pa_org_l_ml_friction": {
+  "en": "[Concept('concept_cultural_friction','Friction')]",
+  "ru": "[Concept('concept_cultural_friction','Трение')]"
  },
  "te_pa_org_l_ml_grant": {
   "en": "Patronage",
@@ -48886,6 +49206,10 @@
  "te_pa_org_revulsion_desc": {
   "en": "The movement's organization killed the head of state, and many who listened to it now turn away.",
   "ru": "Организация движения убила главу государства, и многие, кто её слушал, теперь отворачиваются."
+ },
+ "te_pa_org_row_demand_word": {
+  "en": "[Concept('concept_te_pa_org_goal_demand','Demand')]",
+  "ru": "[Concept('concept_te_pa_org_goal_demand','Требование')]"
  },
  "te_pa_org_row_h_arm_tt": {
   "en": "#b [ScriptContainer.GetCustom('te_pa_org_h_arm_c')]#!\\nStrength #v [ScriptContainer.GetVariableValue('te_pa_r_arm')|0]#!. Its page in the Private Actors window gives its ceiling and what it does.",
@@ -52659,6 +52983,10 @@
   "en": "Connections a year",
   "ru": "Связи в год"
  },
+ "te_pa_pvg_adm_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "ru": "[Concept('concept_te_pa_militancy','Воинственность')]"
+ },
  "te_pa_pvg_adm_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#! lower",
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_adm_mil')|0]#!"
@@ -52731,6 +53059,10 @@
   "en": "With its governors named by the capital, the bloc has less to bargain with, so its Regional Leverage is lower while it holds.",
   "ru": "Когда губернаторов назначает столица, у блока меньше предмета для торга, поэтому его Региональные рычаги ниже, пока она действует."
  },
+ "te_pa_pvg_asm_arm": {
+  "en": "[Concept('concept_te_pa_armed_wing','Armed wing')]",
+  "ru": "[Concept('concept_te_pa_armed_wing','Вооружённое крыло')]"
+ },
  "te_pa_pvg_asm_arm_tt": {
   "en": "A paramilitary's militia drills in the open from Militant. Under the restrictions its armed wing has no ceiling until the organization is Armed, so the militia wears away, and the wing it raises then is [Concept('concept_te_pa_unlocated','Unlocated')] until exposed, as another organization's is.",
   "ru": "Милиция военизированной организации открыто проводит строевую подготовку начиная с уровня «Воинственная». При ограничениях у её вооружённого крыла нет потолка, пока организация не станет «Вооружённой», поэтому милиция сходит на нет, а созданное затем крыло [Concept('concept_te_pa_unlocated','не выявлено')] до разоблачения, как и у другой организации."
@@ -52790,6 +53122,10 @@
  "te_pa_pvg_ban_lift_v": {
   "en": "Nothing. The first lifting in ten years earns #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Favor, and the legitimacy the ban cost ends.",
   "ru": "Ничего. Первое снятие запрета за десять лет приносит #G +[GetPlayer.MakeScope.ScriptValue('te_pa_osa_lift_fv')|0]#! Расположения, а потеря легитимности из-за запрета прекращается."
+ },
+ "te_pa_pvg_ban_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "ru": "[Concept('concept_te_pa_militancy','Воинственность')]"
  },
  "te_pa_pvg_ban_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_repress_banned')|0]#! higher",
@@ -52983,6 +53319,10 @@
   "en": "The throughput of the ports in each coastal state the network works: inspections slow honest trade too.",
   "ru": "Пропускная способность портов в каждой прибрежной области, где действует сеть: досмотры тормозят и честную торговлю."
  },
+ "te_pa_pvg_dep_arm": {
+  "en": "[Concept('concept_te_pa_armed_wing','Armed wing')]",
+  "ru": "[Concept('concept_te_pa_armed_wing','Вооружённое крыло')]"
+ },
  "te_pa_pvg_dep_arm_tt": {
   "en": "Its armed wing stands in the open at any stage as a lawful auxiliary, so the wing is never [Concept('concept_te_pa_unlocated','Unlocated')].",
   "ru": "Её вооружённое крыло действует открыто на любой стадии как законная вспомогательная сила, поэтому крыло никогда не бывает [Concept('concept_te_pa_unlocated','не выявлено')]."
@@ -53042,6 +53382,10 @@
  "te_pa_pvg_excl_dues": {
   "en": "Dues",
   "ru": "Взносы"
+ },
+ "te_pa_pvg_excl_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "ru": "[Concept('concept_te_pa_militancy','Воинственность')]"
  },
  "te_pa_pvg_excl_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_excl_mil')|0]#! lower",
@@ -53134,6 +53478,10 @@
  "te_pa_pvg_frz_price_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_frz_price_mult')|%0]#! of the usual",
   "ru": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_frz_price_mult')|%0]#! от обычной"
+ },
+ "te_pa_pvg_fund_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "ru": "[Concept('concept_te_pa_militancy','Воинственность')]"
  },
  "te_pa_pvg_fund_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_fund_mil')|0]#! lower",
@@ -53767,6 +54115,10 @@
   "en": "Connections a year",
   "ru": "Связи в год"
  },
+ "te_pa_pvg_pat_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "ru": "[Concept('concept_te_pa_militancy','Воинственность')]"
+ },
  "te_pa_pvg_pat_mil_tt": {
   "en": "Its leaders hold posts in the state, so the organization is calmer, and so is its movement.",
   "ru": "Её лидеры занимают посты в государстве, поэтому организация спокойнее, как и её движение."
@@ -53899,6 +54251,10 @@
   "en": "Connections",
   "ru": "Связи"
  },
+ "te_pa_pvg_recog_mil": {
+  "en": "[Concept('concept_te_pa_militancy','Militancy')]",
+  "ru": "[Concept('concept_te_pa_militancy','Воинственность')]"
+ },
  "te_pa_pvg_recog_mil_v": {
   "en": "#v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#! lower",
   "ru": "ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_ml_recog_pts')|0]#!"
@@ -53930,6 +54286,14 @@
  "te_pa_pvg_rest_tt": {
   "en": "The Favor an actor settles toward rises with its [concept_te_pa_pv_entr]. The first figure is today's, and the second is the figure with this privilege in force.",
   "ru": "Расположение, к которому стремится актор, растёт вместе с его [Concept('concept_te_pa_pv_entr','укоренённостью')]. Первое число — сегодняшнее, второе — при действующей привилегии."
+ },
+ "te_pa_pvg_row_liab": {
+  "en": "[Concept('concept_te_pa_pv_liability','Liabilities')]",
+  "ru": "[Concept('concept_te_pa_pv_liability','Обременения')]"
+ },
+ "te_pa_pvg_row_priv": {
+  "en": "[Concept('concept_te_pa_pv_privilege','Privileges')]",
+  "ru": "[Concept('concept_te_pa_pv_privilege','Привилегии')]"
  },
  "te_pa_pvg_rsg_audit": {
   "en": "Audit the Regulator",
@@ -54670,6 +55034,10 @@
  "te_pa_rp_box_interest_via": {
   "en": "[concept_te_pa_reach_no_interest] in [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]",
   "ru": "[concept_te_pa_reach_no_interest] в регионе [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetTopOverlord.GetCapital.GetStateRegion.GetStrategicRegion.GetName]"
+ },
+ "te_pa_rp_box_reach": {
+  "en": "[Concept('concept_te_pa_reach','Reach')]: [Country.GetCustom('te_pa_rp_box_word')]",
+  "ru": "[Concept('concept_te_pa_reach','Охват')]: [Country.GetCustom('te_pa_rp_box_word')]"
  },
  "te_pa_rp_box_sheltered": {
   "en": "[concept_te_pa_reach_sheltered] by [Country.MakeScope.Var('te_pa_move_target').GetState.GetOwner.GetPowerBloc.GetLeader.GetName]",
@@ -57935,6 +58303,30 @@
   "en": "Your cultural pull, your programs and where you stand.",
   "ru": "Ваше культурное притяжение, ваши программы и ваше положение."
  },
+ "te_sp_tt_e_1930s": {
+  "en": "1930s",
+  "ru": "1930-е"
+ },
+ "te_sp_tt_e_1960s": {
+  "en": "1960s",
+  "ru": "1960-е"
+ },
+ "te_sp_tt_e_1980s": {
+  "en": "1980s",
+  "ru": "1980-е"
+ },
+ "te_sp_tt_e_1990s": {
+  "en": "1990s",
+  "ru": "1990-е"
+ },
+ "te_sp_tt_e_2000s": {
+  "en": "2000s",
+  "ru": "2000-е"
+ },
+ "te_sp_tt_e_2020s": {
+  "en": "2020s",
+  "ru": "2020-е"
+ },
  "te_sp_tt_e_2030s": {
   "en": "Near Future",
   "ru": "Ближайшее будущее"
@@ -58315,10 +58707,6 @@
   "en": "#v None#!",
   "ru": "#v Нет#!"
  },
- "te_state_climate_comfort_none_tt": {
-  "en": "#bold Comfort#!\\nThis climate neither costs the state [concept_migration_pull] nor adds any.",
-  "ru": "#bold Комфорт#!\\nДля области этот климат не даёт ни минуса, ни плюса к показателю: [concept_migration_pull|l]."
- },
  "te_state_climate_comfort_tt": {
   "en": "#bold Comfort#!\\nWhat this climate does to the state's [concept_migration_pull]: [State.MakeScope.ScriptValue('te_climate_effect_now')|+=0]%, worked out again once a year. Now: heat #R -[State.MakeScope.ScriptValue('te_climate_heat_term')|0]%#!, frost #R -[State.MakeScope.ScriptValue('te_climate_cold_term')|0]%#!, winter [State.MakeScope.ScriptValue('te_climate_winter_draw')|+=0]%, sunshine [State.MakeScope.ScriptValue('te_climate_sun_draw')|+=1]%, dry land #R -[State.MakeScope.ScriptValue('te_climate_dry_term')|0]%#!, malaria #R -[State.MakeScope.ScriptValue('te_climate_disease_term')|0]%#!. The parts are today's. The total follows at the next yearly update. A cost is at most [State.MakeScope.ScriptValue('te_climate_penalty_max')|0]%, and the best climate, a mild, sunny winter after a mild summer, draws [State.MakeScope.ScriptValue('te_climate_comfort_best')|+=0]%. The owner's technologies move each part toward the best, and the last of them bring every state there.",
   "ru": "#bold Комфорт#!\\nКак этот климат влияет на показатель «[concept_migration_pull|l]» области: [State.MakeScope.ScriptValue('te_climate_effect_now')|+=0]%, пересчитывается раз в год. Сейчас: жара #R -[State.MakeScope.ScriptValue('te_climate_heat_term')|0]%#!, мороз #R -[State.MakeScope.ScriptValue('te_climate_cold_term')|0]%#!, зима [State.MakeScope.ScriptValue('te_climate_winter_draw')|+=0]%, солнце [State.MakeScope.ScriptValue('te_climate_sun_draw')|+=1]%, сухая земля #R -[State.MakeScope.ScriptValue('te_climate_dry_term')|0]%#!, малярия #R -[State.MakeScope.ScriptValue('te_climate_disease_term')|0]%#!. Эти части актуальны на сегодня. Итог обновится при следующем ежегодном обновлении. Штраф составляет не более [State.MakeScope.ScriptValue('te_climate_penalty_max')|0]%, а лучший климат — мягкая солнечная зима после мягкого лета — даёт [State.MakeScope.ScriptValue('te_climate_comfort_best')|+=0]%. Технологии владельца приближают каждую часть к лучшему значению, а последние из них доводят до него каждую область."
@@ -58366,6 +58754,10 @@
  "te_state_climate_works_tt": {
   "en": "#bold Building#!\\nHow much this climate slows [concept_construction] and weakens [concept_infrastructure] here: #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#! each. It is worked out once a year, or sooner once the world's temperature moves [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C. Hard frost and scarce water both count.\\n\\nThe coldest month has #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#! degrees of frost now. The owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! of it, and each degree left past [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] costs [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, up to [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#! now. Scarce water costs [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, and the owner's technologies ease #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! of it: #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#! now. These parts are today's, and the total catches up at the next update.",
   "ru": "#bold Строительство#!\\nНасколько местный климат замедляет [concept_construction|l] и ослабляет [Concept('concept_infrastructure','инфраструктуру')] в этой области: #R -[State.MakeScope.ScriptValue('te_climate_works_now')|0]%#! каждое. Значение пересчитывается раз в год или раньше, когда температура в мире меняется на [State.MakeScope.ScriptValue('te_climate_refresh_step')|2]°C. Учитываются и сильные морозы, и дефицит воды.\\n\\nГрадусов мороза в самый холодный месяц сейчас: #v [State.MakeScope.ScriptValue('te_climate_frost')|0]#!. Технологии владельца смягчают #v [State.MakeScope.ScriptValue('te_climate_relief_cold')|%0]#! этого, а каждый оставшийся градус сверх [State.MakeScope.ScriptValue('te_climate_works_cold_knee')|0] стоит [State.MakeScope.ScriptValue('te_climate_works_cold_per_degree')|1]%, до [State.MakeScope.ScriptValue('te_climate_works_cold_max')|0]%: сейчас #R -[State.MakeScope.ScriptValue('te_climate_works_cold')|0]%#!. Дефицит воды стоит [State.MakeScope.ScriptValue('te_climate_works_dry_scarce')|0]%, и технологии владельца смягчают #v [State.MakeScope.ScriptValue('te_climate_relief_water')|%0]#! этого: сейчас #R -[State.MakeScope.ScriptValue('te_climate_works_dry')|0]%#!. Эти части отражают сегодняшнее состояние, а итог догонит их при следующем обновлении."
+ },
+ "te_state_grid_open_tab_tt": {
+  "en": "#b View Power Grids#!\\nOpens the Power Grids tab of the Timeline Extended window, with this grid and its stations.",
+  "ru": "#b Просмотреть энергосети#!\\nОткрывает вкладку «Энергосети» окна Timeline Extended с этой сетью и её станциями."
  },
  "te_state_pa_card_title_tt": {
   "en": "#b $te_pa_system_name$#!\\nWhat the firms hold in this state and what each holding does here. A holding kept secret is not listed. The lines are brought up to date each quarter.",
@@ -58463,6 +58855,14 @@
   "en": "Open a Local Here",
   "ru": "Открыть здесь местное отделение"
  },
+ "te_state_pa_lc_head": {
+  "en": "Ask an Organization to Open a Local",
+  "ru": "Попросить организацию открыть местное отделение"
+ },
+ "te_state_pa_lc_head_tt": {
+  "en": "#b Ask an Organization to Open a Local#!\\nThe organizations the government may ask to open a local in this state. Open the list to choose one and ask it.",
+  "ru": "#b Попросить организацию открыть местное отделение#!\\nОрганизации, которые правительство может попросить открыть местное отделение в этой области. Откройте список, чтобы выбрать одну из них и попросить её."
+ },
  "te_state_pa_lc_who": {
   "en": "Our [ScriptContainer.GetCustom('te_pa_org_name_c')]",
   "ru": "Наша организация: [ScriptContainer.GetCustom('te_pa_org_name_c')]"
@@ -58470,6 +58870,34 @@
  "te_state_pa_lc_who_tt": {
   "en": "#b $te_state_pa_lc_btn$#!\\nWe may ask the [ScriptContainer.GetCustom('te_pa_org_name_c')], the organization of the [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting], for a local branch in this state, paid in its [concept_te_pa_favor]. Each of our organizations that opens locals has its own line.",
   "ru": "#b $te_state_pa_lc_btn$#!\\nМы можем попросить организацию [ScriptContainer.GetCustom('te_pa_org_name_c')] (движение: [ScriptContainer.MakeScope.Var('te_pa_r_firm').GetPoliticalMovement.GetNameNoFormatting]) открыть в этой области местное отделение за счёт её [Concept('concept_te_pa_favor','расположения')]. У каждой нашей организации, открывающей местные отделения, своя строка."
+ },
+ "te_state_rb_nm_faith": {
+  "en": "The [State.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting] [State.GetCustom('te_rb_st_nm_body')]",
+  "ru": "[State.GetCustom('te_rb_st_nm_body')]: [State.MakeScope.Var('te_rb_st_nm_s').GetReligion.GetNameNoFormatting]"
+ },
+ "te_state_rb_nm_people": {
+  "en": "The [State.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting] [State.GetCustom('te_rb_st_nm_body')]",
+  "ru": "[State.GetCustom('te_rb_st_nm_body')]: [State.MakeScope.Var('te_rb_st_nm_s').GetCulture.GetNameNoFormatting]"
+ },
+ "te_state_rb_nm_seat": {
+  "en": "The [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName] [State.GetCustom('te_rb_st_nm_body')]",
+  "ru": "[State.GetCustom('te_rb_st_nm_body')] [State.MakeScope.Var('te_rb_anchor_st').GetState.GetName]"
+ },
+ "te_state_rb_nm_trait": {
+  "en": "The [State.GetCustom('te_rb_st_nm_desc')][State.GetCustom('te_rb_st_nm_unit')] [State.GetCustom('te_rb_st_nm_body')]",
+  "ru": "[State.GetCustom('te_rb_st_nm_body')][State.GetCustom('te_rb_st_nm_desc')][State.GetCustom('te_rb_st_nm_unit')]"
+ },
+ "te_state_rb_open_tt": {
+  "en": "#b Open the Bloc's Page#!\\nOpens this regional bloc's page in the Private Actors window.",
+  "ru": "#b Открыть страницу блока#!\\nОткрывает страницу этого регионального блока в окне «Частные акторы»."
+ },
+ "te_state_tab_local_affairs": {
+  "en": "Local Affairs",
+  "ru": "Местные дела"
+ },
+ "te_state_tab_local_affairs_tt": {
+  "en": "#b Local Affairs#!\\nWhat the firms and organizations hold in this state, the Grand Monuments and trophies that stand here, and its tourism. Each section opens from its header.",
+  "ru": "#b Местные дела#!\\nЧем владеют компании и организации в этой области, Великие монументы и трофеи, стоящие здесь, и её туризм. Каждый раздел открывается по его заголовку."
  },
  "te_state_tourism_appeal_moved_line": {
   "en": "\\n\\n#v [State.MakeScope.ScriptValue('tourism_heritage_moved')|0%]#! of it is counted in its monuments instead (Monuments below, and a $building_grand_monument$'s line in #bold All modifiers#!), or in ruins still to be dug, and goes with them.",

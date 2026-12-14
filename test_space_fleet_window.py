@@ -572,7 +572,9 @@ class TextTest(unittest.TestCase):
             with self.subTest(role=role):
                 text = self.loc[f"je_space_race_widget_fw_role_{role}_tt"]
                 self.assertIn(f"$concept_sr_role_{concept}_desc$", text)
-                self.assertTrue(text.startswith(f"#header $concept_sr_role_{concept}$s#!\\n"))
+                # The row's own plural label, not the concept's name with an "s" glued on,
+                # which no translation can inflect (i18n/README.md § "Text a translation can't reach").
+                self.assertTrue(text.startswith(f"#header $je_space_race_widget_fw_role_{role}$#!\\n"))
 
     def test_the_fire_hovers_name_what_the_script_multiplies(self):
         """sr_fleet_quality's three technologies by their own keys, the crewed
