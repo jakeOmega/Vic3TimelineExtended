@@ -1123,6 +1123,14 @@ class PassTest(unittest.TestCase):
         self.script.month(c, 3)
         self.assertEqual(self.script.log, [])
         self.assertEqual((c.mission, c.ceiling), (2, 2))
+        # a save from before the level test: the unbuilt program's reviews had marked Any Mission once
+        c = Country(income_for(0.05, self.units(2)), mission=1, level=0)
+        c.vars["sr_ai_mission_none_seen"] = "yes"
+        self.script.month(c, 2)
+        self.assertNotIn("sr_ai_mission_none_seen", c.vars)
+        c.level = 1
+        self.script.month(c)
+        self.assertEqual(self.script.log, [])
 
     def test_nothing_reads_a_variable_it_has_not_set(self):
         # The evaluator fails on an unguarded var: read; a fresh program, a player's and a

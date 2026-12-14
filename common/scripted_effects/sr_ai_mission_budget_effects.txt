@@ -497,4 +497,10 @@ sr_ai_mission_self_check = {
 			}
 		}
 	}
+	# and a mark of Any Mission that an unbuilt program set (a save from before the level test) goes, or the first
+	# review after it opens would read it as a second Any Mission in a row
+	else_if = {
+		limit = { has_variable = sr_ai_mission_none_seen }
+		remove_variable = sr_ai_mission_none_seen
+	}
 }
