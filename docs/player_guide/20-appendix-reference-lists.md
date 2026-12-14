@@ -143,7 +143,7 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 
 ## Culture merge list
 
-The 39 merges from [Culture merges](08-states.md#culture-merges). Tier is the
+The 41 merges from [Culture merges](08-states.md#culture-merges). Tier is the
 tier a merge starts on; a culture marked with another tier joins on that
 tier's conditions. A merge marked existing folds its constituent cultures into a
 culture the game already has. A culture in the last column doesn't join while
@@ -183,7 +183,7 @@ a law or literacy must keep holding, or the merge pauses.
 | Indonesian | Javan, Malay, Sumatran, Bornean | Balinese | 1 | Indonesia formed |
 | Pilipino (existing) | Pilipino, Visayan, Tagalog, Ilocano | none | 1 | none |
 | Greater Nguni | Nguni, Zulu, Xhosa | none | 1 | none |
-| Latin | French, Italian, Spanish, Portuguese | Romanian, Platinean (tier 1b; Platine once that merge is complete), Argentine (tier 1b), Uruguayan (tier 1b), Chilean (tier 1b) | 2 | The French and Italian merges complete |
+| Latin | French, Italian, Spanish, Portuguese | Romanian | 2 | The French and Italian merges complete |
 | Pan-Slavic | East Slavic, Czechoslovak, Yugoslav | Polish (tier 1), Slovene, Bulgarian | 2 | The East Slavic, Czechoslovak and Yugoslav merges complete |
 | Pan-Turkic | Oghuz Turkic, Uzbek, Kazakh (tier 1), Tatar (tier 1b), Kyrgyz (tier 1) | Bashkir (tier 1), Crimean Tatar (tier 1), Caucasian Turk (tier 1b), Uighur (tier 1b) | 2 | The Oghuz Turkic merge complete |
 | Pan-Malay | Indonesian, Pilipino | none | 2 | The Indonesian and Pilipino merges complete |
@@ -195,6 +195,8 @@ a law or literacy must keep holding, or the merge pauses.
 | Swiss | Alemannic, Franco-Provençal | none | 3 | The Cross-Family Culture Merges rule. Shares Alemannic with German: whichever runs first takes it |
 | South African | Zulu (tier 2; Greater Nguni once that merge is complete), Sotho (tier 1), Tswana (tier 1), Boer | Xhosa (tier 1), Nguni (tier 1), Griqua (tier 1b), Khoisan | 3 | The Cross-Family Culture Merges rule |
 | Indic | Hindustani, Bihari (tier 1), Marathi, Gujarati (tier 1b), Rajput (tier 1b), Oriya (tier 1) | Bengali (tier 1), Panjabi, Sindhi, Assamese, Kashmiri, Kho, Nepali, Pahari, Sinhala (tier 1b), Deccani (tier 1b), Pathan (tier 1b) | 2 | The Hindustani merge complete |
+| Latin American | none: starts on a share (see [Culture merges](08-states.md#starting-a-culture-merge)) | Mexican, Central American, Caribeño, Colombian, Venezuelan, Ecuadorian, North Andean, South Andean, Peruvian, Bolivian, Chilean, Platinean, Argentine, Uruguayan, Paraguayan, Brazilian, Nordestino, Paulista, Amazonic, Sulista, and the Platine, Andean and Gran Colombian cultures | 2 | Half the roster's homeland pops qualifying, a quarter of the Spanish and of the Portuguese speakers' |
+| Pan-Bantu | none: starts on a share | Bakongo, Luba, Lunda, Mongo, Equatorial Bantu, Fluvial Bantu, Swahili, Nyamwezi, Sukuma, Baganda, Kikuyu, Ruanda, Rundi, Lacustrine Bantu, Chewa, Lomwe, Makua, Yao, Nguni, Zulu, Xhosa, Sotho, Tswana, Shona, Sena, Tonga, Herero, Ovimbundu, Kavango Bantu, Tiv, Fang, and the East African and Greater Nguni cultures | 2 | Half the roster's homeland pops qualifying, a quarter of each of the four Bantu heritages'. Shares its cultures with South African: whichever runs first takes them |
 
 ## City-state list
 

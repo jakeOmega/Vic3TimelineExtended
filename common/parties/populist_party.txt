@@ -98,7 +98,7 @@ populist_party = {
 			triggered_desc = {
 				desc = party_lei_e_ordem
 				trigger = {
-					country_has_primary_culture = cu:brazilian
+					country_has_primary_culture = cu:brazilian # REVIEWED 2026-12-14 (culture_merge_ref): cm_latin_american left out: Lei e Ordem is a Brazilian party, and Mexico or Argentina would take the name
 				}
 			}
 			triggered_desc = {

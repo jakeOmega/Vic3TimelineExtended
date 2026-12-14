@@ -437,6 +437,38 @@ te_cm_sol_gate_part = {
 	}
 }
 
+# Country scope: a country that may reach an idle threshold merge (cross-family spec section 7). $MERGE$ = a merge
+# key. Sets te_cm_reach_<m> to 1 where the sphere's population (the country, its subjects and, for a bloc leader,
+# the bloc: te_cm_in_sphere) is at least te_cm_th_reach_share of the roster's homeland population, which the census
+# has just set in te_cm_roster_<m>; else 0. Only a country it reaches is a candidate, so the census measures the
+# roster for few countries (without it every country with a roster culture as a primary culture would).
+te_cm_th_reach = {
+	save_temporary_scope_as = te_cm_starter
+	set_local_variable = { name = te_cm_rc_pop value = 0 }
+	every_country = {
+		limit = { te_cm_in_sphere = yes }
+		change_local_variable = { name = te_cm_rc_pop add = te_cm_country_pop }
+	}
+	set_variable = { name = te_cm_reach_$MERGE$ value = 0 }
+	if = {
+		limit = {
+			has_global_variable = te_cm_roster_$MERGE$
+			global_var:te_cm_roster_$MERGE$ > 0
+		}
+		set_local_variable = {
+			name = te_cm_rc_need
+			value = {
+				value = global_var:te_cm_roster_$MERGE$
+				multiply = te_cm_th_reach_share
+			}
+		}
+		if = {
+			limit = { local_var:te_cm_rc_pop >= local_var:te_cm_rc_need }
+			set_variable = { name = te_cm_reach_$MERGE$ value = 1 }
+		}
+	}
+}
+
 # ============================================================================
 # STARTING, JOINING AND RELEASING (plan Task 5)
 # The generated entries, buttons and census call these

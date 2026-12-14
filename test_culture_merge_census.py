@@ -23,6 +23,9 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
 import culture_merges_config as cfg  # noqa: E402
+
+# The merges with a core; a threshold merge (cross-family spec section 7) has its own tests.
+CORE_MERGES = tuple(m for m in cfg.MERGES if m.threshold is None)
 import gen_culture_merges as gen  # noqa: E402
 import vanilla_parsed  # noqa: E402
 
@@ -218,7 +221,7 @@ class CensusRunsOnlyWhenNeededTest(unittest.TestCase):
         # Every te_cmg_census_<m> call sits under te_cmg_<m>_census_wanted, which is true only for an idle
         # merge with a candidate or a running or complete one with its starter.
         census_all = squash(block(self.effects, "te_cmg_census_all"))
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = squash(block(self.triggers, "te_cmg_%s_census_wanted" % merge.key))
             key = merge.key
             self.assertIn(
@@ -509,7 +512,7 @@ class SolGateTest(unittest.TestCase):
         cls.helpers = text_of(EFFECTS)
 
     def test_sol_gate_has_hysteresis(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
             key = merge.key
             self.assertIn("te_cm_sol_gap_close", body, key)
@@ -529,7 +532,7 @@ class SolGateTest(unittest.TestCase):
 
     def test_the_merge_wide_gap_is_over_core_cultures_that_pass_their_gates(self):
         # R23: the optional parts have gates of their own, so no optional part is in the merge-wide gap.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
             optional = {c for part in merge.optional for c in part.cultures}
             for culture in slot_cultures(merge):
@@ -546,7 +549,7 @@ class SolGateTest(unittest.TestCase):
     def test_the_merge_wide_gate_opens_only_when_every_core_slot_is_met(self):
         # M2: a slot is met when one of its alternatives has a figure, or joined and switched. The gate
         # opens only if all of them are.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
             self.assertIn("if = { limit = { local_var:te_cm_sg_slots = %d } set_local_variable = { name = te_cm_sg_all value = 1 } }" % len(merge.core), body)
             self.assertEqual(body.count("change_local_variable = { name = te_cm_sg_slots add = 1 }"), len(merge.core))
@@ -561,7 +564,7 @@ class SolGateTest(unittest.TestCase):
     def test_each_optional_part_has_a_gate_of_its_own(self):
         # R23: the part's shortfall below the best-off core culture, open below te_cm_sol_gap_open, closed above
         # te_cm_sol_gap_close. Skipped once the part has switched.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
             optional = [c for part in merge.optional for c in part.cultures]
             for culture in optional:
@@ -630,7 +633,7 @@ class SolGateTest(unittest.TestCase):
     def test_the_result_walk_sits_under_its_needed_limit(self):
         # R26: walk only while it is needed: no measured core figure, every core slot met, and some optional
         # part neither joined nor switched. A merge with no optional part never walks.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = squash(block(self.effects, "te_cmg_census_%s_country" % merge.key))
             optional = [c for part in merge.optional for c in part.cultures]
             # The walk, written in place where it is needed (te_cmg_<m>_result_sol until 2026-12-11).
@@ -655,7 +658,7 @@ class SolGateTest(unittest.TestCase):
             self.assertLess(body.index(call), body.index("te_cm_sol_gate_part"))
 
     def test_the_result_reference_is_the_results_sol_in_the_cores_homeland_states_in_the_sphere(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             optional = [c for part in merge.optional for c in part.cultures]
             if not optional:
                 continue
@@ -691,7 +694,7 @@ class SolGateTest(unittest.TestCase):
             "set_local_variable = { name = te_cm_sg_max value = var:te_cm_sol_$MERGE$_$CULTURE$ } "
             "set_local_variable = { name = te_cm_sg_best value = cu:$CULTURE$ }", track,
         )
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             key = merge.key
             body = squash(block(self.effects, "te_cmg_census_%s_country" % key))
             kept = " ".join(
@@ -759,7 +762,7 @@ class TriggerShapeTest(unittest.TestCase):
         self.assertNotIn("core_left", self.trig("te_cmg_german_is_candidate"))
 
     def test_candidate_needs_the_tech_of_the_highest_core_tier(self):
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             # A candidate needs Pan-nationalism whatever the start tier, so the years together count from it (cross-family
             # spec section 5); the start tier's technology is can_start's.
             tier = gen.start_tier(merge, vanilla(), cfg.MERGES)
@@ -792,7 +795,7 @@ class TriggerShapeTest(unittest.TestCase):
     def test_core_ok_wants_every_core_slot_met_through_an_alternative(self):
         # R21 + R24: a slot is met by an alternative that passes its gates now (and, at tier 1b or 2, has its
         # years), or by one that joined this merge and has switched.
-        for merge in cfg.MERGES:
+        for merge in CORE_MERGES:
             body = self.trig("te_cmg_%s_core_ok" % merge.key)
             key = merge.key
             start = max(tier_of(merge, p.cultures[0]) for p in merge.core)
@@ -925,10 +928,16 @@ class TriggerShapeTest(unittest.TestCase):
         names = set(re.findall(r"^(te_cmg_\w+) = \{", self.triggers, re.M))
         expected = set()
         for merge in cfg.MERGES:
+            threshold = merge.threshold is not None
+            # A threshold merge (cross-family spec section 7) has no core_ok; may_reach is its candidate test before the
+            # census's sphere-size test, and each culture has qualifies, for the threshold and the pillars.
+            expected.update("te_cmg_%s_%s" % (merge.key, suffix) for suffix in (("may_reach",) if threshold else ("core_ok",)))
+            if threshold:
+                expected.update("te_cmg_%s_%s_qualifies" % (merge.key, c) for c in slot_cultures(merge))
             expected.update(
                 "te_cmg_%s_%s" % (merge.key, suffix)
                 for suffix in (
-                    "is_candidate", "core_ok", "census_wanted", "is_starter", "has_other_starter", "can_start",
+                    "is_candidate", "census_wanted", "is_starter", "has_other_starter", "can_start",
                     "starter_gone", "all_switched", "core_switched", "result_switched",
                     # The notices (2026-11-14): does the merge reach this country.
                     "involves",
@@ -1031,8 +1040,12 @@ class StateIsVariablesTest(unittest.TestCase):
         # standard-of-living figures the status row prints, taken away when no core part has one: they are for display
         # only (the gate is te_cm_sol_ok_<m>, never removed), and with the rule off no census runs to touch them.
         removed = set(re.findall(r"remove_variable = (\w+)", census_only(EFFECTS) + census_only(GEN_EFFECTS)))
-        shown = {"te_cm_sol_%s_%s" % (name, merge.key) for name in SOL_SHOWN for merge in cfg.MERGES}
-        self.assertEqual(removed, {"te_cm_tmp_cnt"} | shown)
+        shown = {"te_cm_sol_%s_%s" % (name, merge.key) for name in SOL_SHOWN for merge in CORE_MERGES}
+        # A threshold merge's (cross-family spec section 7): its standard-of-living reference, shown alone, and its run
+        # gate on a country that is not the running merge's starter, so a later start begins open.
+        threshold = {name % merge.key for name in ("te_cm_sol_ref_%s", "te_cm_th_run_%s")
+                     for merge in cfg.MERGES if merge.threshold is not None}
+        self.assertEqual(removed, {"te_cm_tmp_cnt"} | shown | threshold)
         written = set(re.findall(r"set_global_variable = \{ name = ([\w$]+)", census_only(EFFECTS) + census_only(ON_ACTIONS)))
         self.assertEqual(written, {"te_cm_census_lock", "te_cm_census_year"} | {"te_cm_home_$CULTURE$", "te_cm_home_r_$CULTURE$"})
 

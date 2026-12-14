@@ -489,7 +489,7 @@ UNA = {
 			coa_def_monarchy_flag_trigger = yes
 			scope:actor ?= {
 				ruler ?= {
-					has_culture = cu:mexican
+					has_culture = cu:mexican # REVIEWED 2026-12-14 (culture_merge_ref): cm_latin_american left out: the imperial name is Mexico's own, and a Latin American ruler need not be Mexican
 				}
 			}
 		}

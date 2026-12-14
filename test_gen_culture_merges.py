@@ -72,11 +72,13 @@ def _vanilla_fields(body):
 
 
 def core_heritages(merge):
-    """The heritage traits of the merge's core parts."""
-    return {cfg.culture_traits(part.cultures[0], vanilla(), cfg.MERGES)[0] for part in merge.core}
+    """The heritage traits of the merge's core parts (a threshold merge's every part)."""
+    return {cfg.culture_traits(part.cultures[0], vanilla(), cfg.MERGES)[0] for part in gen.lead_parts(merge)}
 
 
 def start_tier(merge):
+    if merge.threshold is not None:
+        return merge.threshold.tier
     return max(cfg.derive_tier(merge, part.cultures[0], vanilla()) for part in merge.core)
 
 
@@ -198,7 +200,7 @@ class CultureTest(unittest.TestCase):
         seal = field(unwrap(self.vanilla["french"]), "seal_and_signature_texture")
         self.assertEqual(field(self.cultures["cm_latin"], "seal_and_signature_texture"), seal)
         for result, body in self.cultures.items():
-            first = cfg.merge_by_key(result.removeprefix("cm_")).core[0].cultures[0]
+            first = cfg.first_culture(cfg.merge_by_key(result.removeprefix("cm_")))
             first_body = unwrap(self.vanilla[first]) if first in self.vanilla else self.cultures[first]
             self.assertEqual("name_format" in body, "name_format" in first_body, result)
             self.assertEqual("seal_and_signature_texture" in body, "seal_and_signature_texture" in first_body, result)
@@ -232,8 +234,8 @@ class TraitTest(unittest.TestCase):
         starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) >= 3]
         self.assertEqual(
             sorted(m.key for m in starts),
-            ["belgian", "canadian", "east_african", "indic", "latin", "pan_malay", "pan_slavic", "pan_turkic",
-             "south_african", "swiss"],
+            ["belgian", "canadian", "east_african", "indic", "latin", "latin_american", "pan_bantu", "pan_malay",
+             "pan_slavic", "pan_turkic", "south_african", "swiss"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
         self.assertEqual(languages, {f"language_cm_{m.key}" for m in starts})
@@ -264,7 +266,8 @@ class TraitTest(unittest.TestCase):
                 if len(core_heritages(merge)) > 1:
                     expected.add(f"heritage_cm_{merge.key}")
         self.assertEqual(set(self.traits), expected)
-        self.assertEqual(len(expected), 16)  # Swiss, South African and Indic mint a heritage, Canadian and Belgian share theirs
+        # Swiss, South African, Indic and Pan-Bantu mint a heritage; Canadian, Belgian and Latin American share theirs
+        self.assertEqual(len(expected), 19)
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -328,7 +331,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 26)
+        self.assertEqual(len(news), 28)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:
@@ -465,7 +468,7 @@ class EthnicitiesTest(unittest.TestCase):
 
     def test_each_result_keeps_its_first_core_parts_ethnicities_repeats_included(self):
         for merge in cfg.MERGES:
-            if merge.new is not None:
+            if merge.new is not None and merge.threshold is None:
                 self.assertEqual(
                     flat_ethnicities(self.cultures[merge.result]),
                     flat_ethnicities(self.first_core_body(merge)),
@@ -596,7 +599,7 @@ class TraditionsTest(unittest.TestCase):
         for merge in cfg.MERGES:
             if merge.new is None:
                 continue
-            core = [unwrap(vanilla()[p.cultures[0]]) if p.cultures[0] in vanilla() else None for p in merge.core]
+            core = [unwrap(vanilla()[p.cultures[0]]) if p.cultures[0] in vanilla() else None for p in gen.lead_parts(merge)]
             if None in core:
                 continue  # a core part that is itself a result: covered by the build
             shared = set.intersection(*(set(unwrap(c.get("traditions")) or []) for c in core))

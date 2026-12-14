@@ -44,6 +44,39 @@ te_cm_debug_dump_merge_waiting = {
 	te_cm_debug_dump_merge_line = { MERGE = $MERGE$ }
 }
 
+# Country scope. The form for a threshold merge (no core, so no core_ok or sol_ok): its start share, run gate and reach in
+# their place. e is te_cm_th_run_<m> (unset, -1, counts as open), g the qualifying share, j the reach flag.
+te_cm_debug_dump_merge_threshold = {
+	te_cm_dbg_global = { SLOT = a NAME = te_cm_state_$MERGE$ }
+	set_global_variable = { name = te_cm_dbg_b value = 0 }
+	if = {
+		limit = { exists = global_var:te_cm_starter_$MERGE$ }
+		set_global_variable = { name = te_cm_dbg_b value = 1 }
+	}
+	set_global_variable = { name = te_cm_dbg_c value = 0 }
+	if = {
+		limit = { te_cmg_$MERGE$_is_starter = yes }
+		set_global_variable = { name = te_cm_dbg_c value = 1 }
+	}
+	set_global_variable = { name = te_cm_dbg_d value = 0 }
+	if = {
+		limit = { te_cmg_$MERGE$_is_candidate = yes }
+		set_global_variable = { name = te_cm_dbg_d value = 1 }
+	}
+	set_global_variable = { name = te_cm_dbg_f value = 0 }
+	if = {
+		limit = { te_cmg_$MERGE$_can_start = yes }
+		set_global_variable = { name = te_cm_dbg_f value = 1 }
+	}
+	te_cm_dbg_var = { SLOT = e NAME = te_cm_th_run_$MERGE$ }
+	te_cm_dbg_var = { SLOT = g NAME = te_cm_th_share_$MERGE$ }
+	te_cm_dbg_var = { SLOT = h NAME = te_cm_started_$MERGE$ }
+	te_cm_dbg_var = { SLOT = i NAME = te_cm_bar_$MERGE$ }
+	te_cm_dbg_var = { SLOT = j NAME = te_cm_reach_$MERGE$ }
+	te_cm_dbg_var = { SLOT = k NAME = te_cm_converted_$MERGE$ }
+	debug_log = "TE_CM_DEBUG merge $MERGE$ country=[THIS.GetCountry.GetTagName] state=[GetGlobalVariable('te_cm_dbg_a').GetValue|0] starter_exists=[GetGlobalVariable('te_cm_dbg_b').GetValue|0] we_are_starter=[GetGlobalVariable('te_cm_dbg_c').GetValue|0] candidate=[GetGlobalVariable('te_cm_dbg_d').GetValue|0] can_start=[GetGlobalVariable('te_cm_dbg_f').GetValue|0] reach=[GetGlobalVariable('te_cm_dbg_j').GetValue|0] share=[GetGlobalVariable('te_cm_dbg_g').GetValue|2] run_gate=[GetGlobalVariable('te_cm_dbg_e').GetValue|0] started=[GetGlobalVariable('te_cm_dbg_h').GetValue|0] bar=[GetGlobalVariable('te_cm_dbg_i').GetValue|0] converted=[GetGlobalVariable('te_cm_dbg_k').GetValue|0] (-1 = not set)"
+}
+
 # Country scope. Every slot of the merge line but j (the wait counter).
 te_cm_debug_dump_merge_slots = {
 	te_cm_dbg_global = { SLOT = a NAME = te_cm_state_$MERGE$ }

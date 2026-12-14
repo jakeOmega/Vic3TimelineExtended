@@ -47,6 +47,12 @@ Conventions
 * **Peers** (cross-family spec section 8): two merges that share a culture are a lower
   and a higher one, or declared peers on both sides (``Merge.peers``): then the first
   merge to join the shared culture keeps it, and neither's result stands in for it.
+* **Threshold** merges (cross-family spec section 7, ``Merge.threshold``) have no core: every roster culture is an
+  optional part, one culture to a part, with a lower merge's result as a part of its own (Latin American lists
+  ``cm_platine`` beside Platinean, Argentine and Uruguayan). The merge starts once the cultures that qualify hold half
+  the roster's homeland population and every pillar (a language, heritage or language family) is met; the cultures
+  that qualify then are its founders, and it is complete once they have all switched. ``Threshold.lead`` supplies what
+  one culture must (religion, graphics, name format), and every part of a threshold merge has the merge's tier.
 
 Hand-set tiers (spec section 3: vanilla's traits sometimes disagree with history):
 * tier 1: Occitan, Walloon (heritage Netherlandish, not Gallic), French (which
@@ -107,6 +113,22 @@ class NewCulture:
 
 
 @dataclass(frozen=True)
+class Threshold:
+    """A threshold merge's shape (cross-family spec section 7): no core, a population threshold and pillars.
+
+    ``lead`` is the roster culture that supplies what one culture must: religion, graphics, name format, seal and
+    assimilation rate (and the minted heritage's group). ``pillars`` are trait keys, each a language
+    (``language_hispanophone``), a heritage (``heritage_congolese``) or a language family (``language_group_romance``):
+    a part belongs to the pillars its traits name (a result part counts as its first culture's traits). Every pillar
+    must be met to start: its qualifying cultures hold a quarter of its homeland population. ``tier`` is every part's,
+    unless the roster sets a part's by hand."""
+
+    lead: str
+    pillars: tuple[str, ...]
+    tier: int
+
+
+@dataclass(frozen=True)
 class Merge:
     key: str
     result: str
@@ -122,6 +144,14 @@ class Merge:
     # Merges this one shares a culture with where neither is above the other (cross-family spec section 8): the first to
     # join the shared culture keeps it, and neither's result stands in for it in the other. Declared on both sides.
     peers: tuple[str, ...] = ()
+    # A threshold merge (cross-family spec section 7): no core, a roster of optional parts, a population threshold and
+    # pillars. None for a merge with a core.
+    threshold: Threshold | None = None
+
+
+def first_culture(merge: "Merge") -> str:
+    """The culture a merge's result takes its traits from: its first core part, or a threshold merge's lead."""
+    return merge.threshold.lead if merge.threshold is not None else merge.core[0].cultures[0]
 
 
 def _p(*cultures: str, tier: int | None = None, wait_for: tuple[str, ...] = (), gate: Gate | None = None) -> Part:
@@ -402,11 +432,9 @@ MERGES: tuple[Merge, ...] = (
     Merge(
         "latin", "cm_latin", _new("Latin", 170, 110, 200),
         core=(_p("french"), _p("cm_italian"), _p("spanish"), _p("portuguese")),
-        # cm_platine stands for Platinean, Argentine and Uruguayan once the Platine merge has switched them
-        # (spec section 3); a culture fills one slot, so it sits in the first of the three.
-        optional=(
-            _p("romanian"), _p("platinean", "cm_platine"), _p("argentine"), _p("uruguayan"), _p("chilean"),
-        ),
+        # Latin is Europe's Romance cultures and Romanian: the Americas' go through Latin American (cross-family spec
+        # section 9.3, Q8), which took Platinean (with cm_platine), Argentine, Uruguayan and Chilean from here.
+        optional=(_p("romanian"),),
         components=("french", "italian"),
     ),
     Merge(
@@ -480,6 +508,7 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("zulu", "cm_nguni"), _p("sotho"), _p("tswana"), _p("boer", tier=4)),
         optional=(_p("xhosa"), _p("nguni"), _p("griqua"), _p("khoisan")),
         cross_family=True,
+        peers=("pan_bantu",),
     ),
     # Tier 3 (cross-family spec section 9.3): the Indo-Aryan peoples of India around Hindustani, a new culture rather
     # than Hindustani absorbing the rest (after the Bengali Language Movement and the anti-Hindi agitations, that would
@@ -493,6 +522,41 @@ MERGES: tuple[Merge, ...] = (
             _p("pahari"), _p("sinhala"), _p("deccani"), _p("pathan"),
         ),
         components=("hindustani",),
+    ),
+    # Tier 3 threshold merges (cross-family spec sections 7 and 9.3): no core, one part per roster culture, a lower
+    # merge's result a part of its own. Latin American is the Latin American settler heritage, 15 Hispanophone and 5
+    # Lusophone cultures, with the Platine, Andean and Gran Colombian results and Brazilian (an absorb result, already a
+    # roster culture); its pillars are the two languages. Mexican leads: the largest Hispanophone people.
+    Merge(
+        "latin_american", "cm_latin_american", _new("Latin American", 200, 60, 60),
+        core=(),
+        optional=(
+            _p("mexican"), _p("central_american"), _p("caribeno"), _p("colombian"), _p("venezuelan"), _p("ecuadorian"),
+            _p("north_andean"), _p("south_andean"), _p("peruvian"), _p("bolivian"), _p("chilean"), _p("platinean"),
+            _p("argentine"), _p("uruguayan"), _p("paraguayan"),
+            _p("brazilian"), _p("nordestino"), _p("paulista"), _p("amazonic"), _p("sulista"),
+            _p("cm_platine"), _p("cm_andean"), _p("cm_gran_colombian"),
+        ),
+        threshold=Threshold("mexican", ("language_hispanophone", "language_lusophone"), 3),
+    ),
+    # Every culture speaking a Bantu language: four Bantu heritages as pillars, and Tiv and Fang (Guinean heritage)
+    # besides. The East African and Greater Nguni results are parts of their own. Peer of South African, which shares the
+    # Nguni cultures, Sotho and Tswana. Bakongo leads: the old kingdom at the centre of the Bantu world.
+    Merge(
+        "pan_bantu", "cm_pan_bantu", _new("Pan-Bantu", 135, 85, 10),
+        core=(),
+        optional=(
+            _p("bakongo"), _p("luba"), _p("lunda"), _p("mongo"), _p("equatorial_bantu"), _p("fluvian_bantu"),
+            _p("swahili"), _p("nyamwezi"), _p("sukuma"), _p("baganda"), _p("kikuyu"), _p("ruanda"), _p("rundi"),
+            _p("lacustrine_bantu"), _p("chewa"), _p("lomwe"), _p("makua"), _p("yao"),
+            _p("nguni"), _p("zulu"), _p("xhosa"), _p("sotho"), _p("tswana"), _p("shona"), _p("sena"), _p("tonga"),
+            _p("herero"), _p("ovimbundu"), _p("kavango_bantu"),
+            _p("tiv"), _p("fang"),
+            _p("cm_east_african"), _p("cm_nguni"),
+        ),
+        threshold=Threshold(
+            "bakongo", ("heritage_congolese", "heritage_eastern_bantu", "heritage_southern_bantu", "heritage_southwest_bantu"), 3),
+        peers=("south_african",),
     ),
 )
 
@@ -590,7 +654,7 @@ def culture_traits(culture, cultures, merges, depth=0):
     if depth < _MAX_RESULT_CHAIN:
         for m in merges:
             if m.new is not None and m.result == culture:
-                return culture_traits(m.core[0].cultures[0], cultures, merges, depth + 1)
+                return culture_traits(first_culture(m), cultures, merges, depth + 1)
     return None
 
 
@@ -632,6 +696,10 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
     slot = _slot_of(merge, culture)
     if slot.tier is not None:
         return slot.tier
+    if merge.threshold is not None:
+        # Every part of a threshold merge has the merge's tier (cross-family spec section 7): its cultures qualify on
+        # one rule, as one roster, and a part's closeness to some other part means nothing without a core.
+        return merge.threshold.tier
     refs = [c for p in merge.core if p is not slot for c in p.cultures]
     mine = culture_traits(culture, cultures, merges)
     if mine is None:
@@ -657,6 +725,17 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
     return tier
 
 
+def pillars_of(culture: str, cultures: dict, merges: tuple[Merge, ...] | None = None) -> set[str]:
+    """The trait keys a culture can stand for as a threshold merge's pillar: its language, its heritage and its
+    language family (a result counts as its first culture, ``culture_traits``)."""
+    merges = MERGES if merges is None else merges
+    traits = culture_traits(culture, cultures, merges)
+    if traits is None:
+        return set()
+    heritage, language = traits
+    return {t for t in (heritage, language, trait_group(language, cultures)) if t}
+
+
 # ---------------------------------------------------------------------------
 # Validation
 # ---------------------------------------------------------------------------
@@ -680,7 +759,23 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
 
     for m in merges:
         where = m.key
-        if not m.core or any(not p.cultures for p in m.core + m.optional):
+        if m.threshold is not None:
+            th = m.threshold
+            if m.core or not m.optional or m.new is None:
+                errors.append("%s: a threshold merge makes a new culture from optional parts alone, with no core" % where)
+                continue
+            if th.lead not in {c for p in m.optional for c in p.cultures}:
+                errors.append("%s: lead %s is not a part of the merge" % (where, th.lead))
+            if th.tier not in (3, 4) or not th.pillars:
+                errors.append("%s: a threshold merge needs tier 3 or 4 and at least one pillar" % where)
+            if any(len(p.cultures) != 1 for p in m.optional):
+                errors.append("%s: a threshold merge's part is one culture; a lower result is a part of its own" % where)
+            if m.components or any(p.wait_for for p in m.optional):
+                errors.append("%s: a threshold merge has no components and no waits" % where)
+            for pillar in th.pillars:
+                if not any(pillar in pillars_of(c, cultures, merges) for p in m.optional for c in p.cultures):
+                    errors.append("%s: no part belongs to pillar %s" % (where, pillar))
+        elif not m.core or any(not p.cultures for p in m.core + m.optional):
             errors.append("%s: core parts, and every part's cultures, must not be empty" % where)
             continue
 
@@ -731,6 +826,18 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
             elif comp == m.key:
                 errors.append("%s: a merge can't be its own component" % where)
 
+        # A threshold merge's parts share the lead's language family at tier 3, its heritage group at tier 4.
+        if m.threshold is not None:
+            lead = culture_traits(m.threshold.lead, cultures, merges)
+            for part in m.optional:
+                for c in part.cultures:
+                    traits = culture_traits(c, cultures, merges)
+                    if lead is None or traits is None or part.tier == 4:
+                        continue
+                    index = 1 if m.threshold.tier == 3 else 0
+                    if trait_group(traits[index], cultures) != trait_group(lead[index], cultures):
+                        errors.append("%s: %s shares no %s with the lead %s" % (
+                            where, c, "language family" if index else "heritage group", m.threshold.lead))
         # A part with no language group in common with a core part is cross-family: tier 4 when it shares a heritage
         # group with one, or is set to tier 4 by hand; an error otherwise.
         for part in m.core + m.optional:
@@ -758,7 +865,7 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
 
         # The second rule pauses exactly the merges that start at tier 4.
         try:
-            starts = max(derive_tier(m, p.cultures[0], cultures, merges) for p in m.core)
+            starts = m.threshold.tier if m.threshold else max(derive_tier(m, p.cultures[0], cultures, merges) for p in m.core)
         except ValueError:
             starts = None  # reported above
         if starts is not None and m.cross_family != (starts == 4):

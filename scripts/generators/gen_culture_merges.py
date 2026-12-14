@@ -368,6 +368,25 @@ def _ethnicities(fields: dict) -> list[tuple[str, str]]:
     return entries
 
 
+# A threshold merge's culture is drawn with the largest few of its roster's ethnicities (cross-family spec section 7).
+ROSTER_ETHNICITIES = 4
+
+
+def roster_ethnicities(fields: list[dict]) -> list[tuple[str, str]]:
+    """A threshold merge's ethnicities: every roster culture's, each culture weighing the same (its own weights scaled
+    to sum to one), the largest ``ROSTER_ETHNICITIES`` kept, as whole weights out of ten in order of weight, the lead's
+    order breaking ties. The spec weighs by 1836 population, which the vanilla snapshot does not hold."""
+    totals: dict[str, float] = {}
+    for body in fields:
+        entries = _ethnicities(body)
+        whole = sum(float(w) for w, _ in entries) or 1.0
+        for weight, ethnicity in entries:
+            totals[ethnicity] = totals.get(ethnicity, 0.0) + float(weight) / whole
+    kept = sorted(totals, key=lambda e: -totals[e])[:ROSTER_ETHNICITIES]
+    top = sum(totals[e] for e in kept) or 1.0
+    return [(str(max(1, round(10 * totals[e] / top))), e) for e in kept]
+
+
 def shared_traditions(core_fields: list[dict]) -> list[str]:
     """The traditions every core part has, in the first core part's order."""
     shared = _list(core_fields[0], "traditions")
@@ -397,14 +416,31 @@ def _has(ids, list_name: str, cultures: dict) -> bool:
 
 
 def start_tier(merge: cfg.Merge, cultures: dict, merges) -> int:
-    """The highest tier among the merge's core parts."""
+    """The highest tier among the merge's core parts; a threshold merge's own tier."""
+    if is_threshold(merge):
+        return merge.threshold.tier
     return max(cfg.derive_tier(merge, part.cultures[0], cultures, merges) for part in merge.core)
 
 
+def is_threshold(merge: cfg.Merge) -> bool:
+    """A threshold merge (cross-family spec section 7): no core, a population threshold and pillars."""
+    return merge.threshold is not None
+
+
+def lead_parts(merge: cfg.Merge) -> tuple[cfg.Part, ...]:
+    """The parts a new culture is built from as its core: the core parts, or a threshold merge's lead first and then its
+    other parts (a threshold merge's culture is the whole roster's)."""
+    if not is_threshold(merge):
+        return merge.core
+    lead = cfg.first_culture(merge)
+    return tuple(p for p in merge.optional if lead in p.cultures) + tuple(p for p in merge.optional if lead not in p.cultures)
+
+
 def _core_traits(merge: cfg.Merge, cultures: dict, merges) -> list[tuple]:
-    """(heritage, language) of each core part (a result part counts as its first core part)."""
+    """(heritage, language) of each core part (a result part counts as its first core part); a threshold merge's every
+    part, its lead first."""
     traits = []
-    for part in merge.core:
+    for part in lead_parts(merge):
         found = culture_traits(part.cultures[0], cultures, merges)
         if found is None:
             raise ValueError(f"{merge.key}: no traits for {part.cultures[0]}")
@@ -419,6 +455,9 @@ def _group_of_core_parts(merge: cfg.Merge, cultures: dict, merges, index: int, w
     ``strict`` and the first core part's group without.
     """
     groups = [trait_group(traits[index], cultures) for traits in _core_traits(merge, cultures, merges)]
+    if is_threshold(merge):
+        # The lead's: validate holds every part to the lead's family at tier 3, and a minted heritage takes the lead's group.
+        strict = False
     if None in groups:
         raise ValueError(f"{merge.key}: a core part has no {what} group")
     if len(set(groups)) == 1 or not strict:
@@ -480,7 +519,7 @@ def build_plan(cultures: dict, merges: tuple[cfg.Merge, ...] | None = None) -> l
                 build(culture)
 
         traits = _traits_for(merge, cultures, merges)
-        first_id = merge.core[0].cultures[0]
+        first_id = cfg.first_culture(merge)
         first = _fields(pool[first_id])
         who = f"{merge.key}'s first core part {first_id}"
         fields = {
@@ -488,10 +527,11 @@ def build_plan(cultures: dict, merges: tuple[cfg.Merge, ...] | None = None) -> l
             "heritage": _single(first, "heritage", who),
             "language": _single(first, "language", who),
             "graphics": _single(first, "graphics", who),
-            "ethnicities": _ethnicities(first),
+            "ethnicities": (roster_ethnicities([_fields(pool[p.cultures[0]]) for p in lead_parts(merge)])
+                            if is_threshold(merge) else _ethnicities(first)),
             "obsessions": _list(first, "obsessions"),
             "taboos": _list(first, "taboos"),
-            "traditions": shared_traditions([_fields(pool[p.cultures[0]]) for p in merge.core]),
+            "traditions": shared_traditions([_fields(pool[p.cultures[0]]) for p in lead_parts(merge)]),
         }
         for name in OPTIONAL_SCALARS:
             if name in first:
@@ -570,7 +610,7 @@ def _part_names(parts) -> str:
 
 def render_culture(entry: Built) -> str:
     merge = entry.merge
-    comment = f"# {merge.new.name}: {_part_names(merge.core)}"
+    comment = f"# {merge.new.name}: {_part_names(lead_parts(merge))}"
     if merge.optional:
         comment += f" (optional: {_part_names(merge.optional)})"
     return render_culture_block(merge.result, comment, merge.new.color, entry.fields)
@@ -813,7 +853,7 @@ def _primary_cultures(merge: cfg.Merge) -> list[str]:
     result. A core part that has switched is removed from the primary cultures (te_cm_monthly_switched_culture), so
     after a merge returned to idle with its starter gone, the result is all a country may have left of them. No
     country has an untouched merge's result (te_cmg_strip_untouched_results), so the result opens nothing early."""
-    cultures = _core_cultures(merge)
+    cultures = _core_cultures(merge) if not is_threshold(merge) else _joinable_slot_cultures(merge)
     return cultures if merge.result in cultures else cultures + [merge.result]
 
 
@@ -1371,6 +1411,90 @@ def _write_start_items(out: "_Script", merge: cfg.Merge, tier: int, tiers: dict[
             out.line("global_var:te_cm_state_%s ?= 2" % component)
 
 
+def pillar_cultures(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) -> list[list[str]]:
+    """For each pillar of a threshold merge, in order, the parts that belong to it (``cfg.pillars_of``)."""
+    return [[c for c in _joinable_slot_cultures(merge) if pillar in cfg.pillars_of(c, vanilla, merges)]
+            for pillar in merge.threshold.pillars]
+
+
+def share_var(key: str) -> str:
+    """The share of a threshold merge's roster homeland population its qualifying cultures hold, set by the census."""
+    return "te_cm_th_share_%s" % key
+
+
+def pillar_var(key: str, index: int) -> str:
+    """The share of one pillar's homeland population its qualifying cultures hold (index from 1)."""
+    return "te_cm_th_p%d_%s" % (index, key)
+
+
+def run_share_var(key: str) -> str:
+    """A running threshold merge's share of the roster homeland population held by cultures that joined and are held
+    or switched: the whole-merge stall reads it."""
+    return "te_cm_th_rshare_%s" % key
+
+
+def run_pillar_var(key: str, index: int) -> str:
+    return "te_cm_th_rp%d_%s" % (index, key)
+
+
+def _at_least(var: str, bar: str) -> str:
+    """A country variable at or over a named value, false while it is unset."""
+    return "trigger_if = { limit = { has_variable = %s } var:%s >= %s }" % (var, var, bar)
+
+
+def threshold_met_lines(merge: cfg.Merge) -> list[list[str]]:
+    """The threshold's start conditions, each a list of clauses: the share, then each pillar."""
+    key = merge.key
+    rows = [["has_variable = %s" % share_var(key), _at_least(share_var(key), "te_cm_th_start_share")]]
+    for index in range(1, len(merge.threshold.pillars) + 1):
+        rows.append(["has_variable = %s" % pillar_var(key, index), _at_least(pillar_var(key, index), "te_cm_th_pillar_share")])
+    return rows
+
+
+def _write_threshold_start_items(out: "_Script", merge: cfg.Merge, tier: int, merges: tuple[cfg.Merge, ...]) -> None:
+    """A threshold merge's start conditions (cross-family spec section 7), each its own custom_tooltip: is_candidate's
+    (the merge idle, its result not switched, the skipped DLC absent, a roster culture or the result primary, a sphere
+    large enough, Pan-nationalism, then the merge's technology), its own gate, then the share of the roster's homeland
+    population that qualifies and each pillar."""
+    key = merge.key
+    with out.block("hidden_trigger"):
+        out.line(_result_exists(merge))
+    with out.block("custom_tooltip"):
+        out.line("text = te_cm_tt_idle")
+        out.line(_state_idle(key))
+    if result_can_switch(merge, merges):
+        with out.block("custom_tooltip"):
+            out.line("text = te_cm_tt_result_not_merged_on")
+            out.line("NOT = { %s }" % _result_switched(merge))
+    if merge.skip_if_dlc:
+        with out.block("custom_tooltip"):
+            out.line("text = te_cm_tt_dlc_off_%s" % merge.skip_if_dlc)
+            out.line("NOT = { has_dlc_feature = %s }" % merge.skip_if_dlc)
+    with out.block("custom_tooltip"):
+        out.line("text = te_cmg_%s_primary_tt" % key)
+        with out.block("OR"):
+            for culture in _primary_cultures(merge):
+                out.line("country_has_primary_culture = cu:%s" % culture)
+    with out.block("custom_tooltip"):
+        out.line("text = te_cmg_%s_reach_tt" % key)
+        out.line("var:te_cm_reach_%s ?= 1" % key)
+    if tier != CANDIDATE_TIER:
+        out.line("hidden_trigger = { te_cm_tier_tech = { TIER = %d } }" % CANDIDATE_TIER)
+    with out.block("custom_tooltip"):
+        out.line("text = te_cm_tt_tech_%d" % tier)
+        out.line("te_cm_tier_tech = { TIER = %d }" % tier)
+    if merge.gate:
+        with out.block("custom_tooltip"):
+            out.line("text = te_cmg_%s_gate_tt" % key)
+            out.line(_gate_ok(merge))
+    names = ["share"] + ["pillar_%d" % i for i in range(1, len(merge.threshold.pillars) + 1)]
+    for name, clauses in zip(names, threshold_met_lines(merge)):
+        with out.block("custom_tooltip"):
+            out.line("text = te_cmg_%s_%s_tt" % (key, name))
+            for clause in clauses:
+                out.line(clause)
+
+
 def _write_wait_items(out: "_Script", merge: cfg.Merge) -> None:
     """One custom_tooltip per wait: its vanilla entries are closed in every country, or the
     merge has waited long enough."""
@@ -1422,7 +1546,11 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
         out.line("# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge")
         out.line("# does nothing more). Where another merge can take a core part, that part has not switched there")
         out.line("# (te_cmg_<m>_core_left, R38).")
-        with out.block("te_cmg_%s_is_candidate" % key):
+        if is_threshold(merge):
+            out.line("# A threshold merge (cross-family spec section 7): only a country whose sphere's population is at least")
+            out.line("# te_cm_th_reach_share of the roster's homeland population could ever start it, so only such a country is a")
+            out.line("# candidate (te_cm_reach_%s, set each year by te_cm_th_reach for every country that may reach it)." % key)
+        with out.block("te_cmg_%s_%s" % (key, "may_reach" if is_threshold(merge) else "is_candidate")):
             out.line(_on(merge))
             if merge.new is not None:
                 out.line(_result_exists(merge))
@@ -1437,12 +1565,20 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
                 out.line("te_cmg_%s_core_left = yes" % key)
             if merge.skip_if_dlc:
                 out.line("NOT = { has_dlc_feature = %s }" % merge.skip_if_dlc)
-        out.line()
-        out.line("# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or")
-        out.line("# tier 2, has its years together), or one that joined this merge and has switched.")
-        with out.block("te_cmg_%s_core_ok" % key):
-            for part in merge.core:
-                _write_routes(out, _slot_routes(merge, part, tiers))
+        if is_threshold(merge):
+            out.line()
+            out.line("# Country scope. A candidate for the %s merge: it may reach it, and its sphere is large enough (the" % key)
+            out.line("# census's te_cm_reach_%s)." % key)
+            with out.block("te_cmg_%s_is_candidate" % key):
+                out.line("te_cmg_%s_may_reach = yes" % key)
+                out.line("var:te_cm_reach_%s ?= 1" % key)
+        else:
+            out.line()
+            out.line("# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or")
+            out.line("# tier 2, has its years together), or one that joined this merge and has switched.")
+            with out.block("te_cmg_%s_core_ok" % key):
+                for part in merge.core:
+                    _write_routes(out, _slot_routes(merge, part, tiers))
         for culture in slot_cultures(merge):
             ctier = tiers[culture]
             out.line()
@@ -1494,6 +1630,15 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
                 part_gate = _part_of(merge, culture).gate
                 if part_gate:
                     out.line("%s = yes" % part_gate.trigger)
+            if is_threshold(merge):
+                out.line()
+                out.line("# Country scope. %s qualifies for the %s merge, for its threshold and pillars: held, accepted, free" % (culture, key))
+                out.line("# for it, unswitched, its years together and its standard of living close enough to the reference.")
+                with out.block("te_cmg_%s_%s_qualifies" % (key, culture)):
+                    out.line("te_cmg_%s_%s_measured = yes" % (key, culture))
+                    if ctier > 1:
+                        out.line("te_cmg_%s_%s_years_met = yes" % (key, culture))
+                    out.line("var:te_cm_sol_ok_%s_%s ?= 1" % (key, culture))
             wait_for = _part_of(merge, culture).wait_for
             if wait_for and not _is_absorb_result(merge, culture):
                 out.line()
@@ -1514,7 +1659,7 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
             with out.block("OR"):
                 with out.block("AND"):
                     out.line(_state_idle(key))
-                    out.line("any_country = { te_cmg_%s_is_candidate = yes }" % key)
+                    out.line("any_country = { te_cmg_%s_%s = yes }" % (key, "may_reach" if is_threshold(merge) else "is_candidate"))
                 with out.block("AND"):
                     out.line("global_var:te_cm_state_%s ?= 2" % key)
                     out.line("NOT = { %s }" % _result_switched(merge))
@@ -1593,16 +1738,25 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
         out.line("# Any scope. The %s merge's core is switched: no core part that joined is left unswitched, and at least one" % key)
         out.line("# has switched. The second clause keeps an optional part that switches first from completing a merge whose core")
         out.line("# has not begun. te_cm_switch_part sets the merge's state to 2 on this.")
+        if is_threshold(merge):
+            out.line("# A threshold merge has no core: its founders (te_cm_founder_%s_<c>, every culture that joined at the" % key)
+            out.line("# start) stand for it, so here no founder that joined is left unswitched, and at least one has switched.")
         with out.block("te_cmg_%s_core_switched" % key):
             joinable_core = [c for c in _core_cultures(merge) if not _is_absorb_result(merge, c)]
+            if is_threshold(merge):
+                joinable_core = _joinable_slot_cultures(merge)
             with out.block("OR"):
                 for culture in joinable_core:
                     with out.block("AND"):
+                        if is_threshold(merge):
+                            out.line("has_global_variable = te_cm_founder_%s_%s" % (key, culture))
                         out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
                         out.line("has_global_variable = te_cm_switched_%s" % culture)
             with out.block("NOR"):
                 for culture in joinable_core:
                     with out.block("AND"):
+                        if is_threshold(merge):
+                            out.line("has_global_variable = te_cm_founder_%s_%s" % (key, culture))
                         out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
                         out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
         _write_involves(out, merge)
@@ -1621,6 +1775,8 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
         with out.block("te_cmg_%s_can_start" % key):
             if waits:
                 out.line("te_cmg_%s_start_basics = yes" % key)
+            elif is_threshold(merge):
+                _write_threshold_start_items(out, merge, tier, merges)
             else:
                 _write_start_items(out, merge, tier, tiers, merges)
             _write_wait_items(out, merge)
@@ -1824,6 +1980,12 @@ def _write_join_ready(out: "_Script", merge: cfg.Merge, merges: tuple[cfg.Merge,
                         if _part_of(merge, culture).wait_for:
                             out.line("NOT = { te_cmg_%s_%s_waiting = yes }" % (key, culture))
                     out.line("te_cm_join_part = { MERGE = %s CULTURE = %s INDEX = %d }" % (key, culture, index))
+                    if is_threshold(merge):
+                        # A culture that joins as the merge starts (the start effect's te_cm_starting) is a founder: the
+                        # merge is complete once every founder has switched (te_cmg_<m>_core_switched).
+                        with out.block("if"):
+                            out.line("limit = { has_local_variable = te_cm_starting }")
+                            out.line("set_global_variable = { name = te_cm_founder_%s_%s value = 1 }" % (key, culture))
 
 
 def _write_start(out: "_Script", merge, switch: bool, gate: bool) -> None:
@@ -1837,6 +1999,8 @@ def _write_start(out: "_Script", merge, switch: bool, gate: bool) -> None:
         else:
             out.line("limit = { %s }" % _state_idle(key))
         out.line("te_cm_start_merge = { MERGE = %s RESULT = %s }" % (key, merge.result))
+        # Read by a threshold merge's join_ready: the cultures that join now are its founders.
+        out.line("set_local_variable = { name = te_cm_starting value = 1 }")
         if gate:
             # can_start held, so the milestone did: latch it, as the census would.
             out.line("set_variable = { name = %s value = 1 }" % gate_latch(merge))
@@ -2000,6 +2164,147 @@ def result_sol_text(merge: cfg.Merge) -> str:
     return out.text()
 
 
+def _write_th_pop(out: "_Script", merge: cfg.Merge, culture: str) -> None:
+    """Sets local te_cm_th_pop to one roster culture's homeland population, as the census last counted it, inside an
+    ``if`` the caller opens: the culture's own pops in its homeland (te_cm_home_<c>), and, once it has joined this
+    merge, the result's pops there too (te_cm_home_r_<c>), so a pop that converts keeps counting. A culture that has
+    switched keeps the figures of its last census when it switched here, and counts for nothing when it switched into
+    another merge's culture (a lower one's result is a part of its own)."""
+    key = merge.key
+    out.line("set_local_variable = { name = te_cm_th_pop value = global_var:te_cm_home_%s }" % culture)
+    with out.block("if"):
+        with out.block("limit"):
+            out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
+            out.line("has_global_variable = te_cm_home_r_%s" % culture)
+        out.line("change_local_variable = { name = te_cm_th_pop add = global_var:te_cm_home_r_%s }" % culture)
+
+
+def _th_counted(merge: cfg.Merge, culture: str) -> list[str]:
+    """The limit under which a roster culture's homeland population counts: censused, and not switched elsewhere."""
+    key = merge.key
+    return ["has_global_variable = te_cm_home_%s" % culture,
+            "OR = { NOT = { has_global_variable = te_cm_switched_%s } global_var:te_cm_joined_%s_%s ?= 1 }" % (culture, key, culture)]
+
+
+def _write_roster_pop(out: "_Script", merge: cfg.Merge) -> None:
+    """Sets local te_cm_th_all to the roster's homeland population (``_write_th_pop`` over every roster culture)."""
+    out.line("set_local_variable = { name = te_cm_th_all value = 0 }")
+    for culture in _joinable_slot_cultures(merge):
+        with out.block("if"):
+            with out.block("limit"):
+                for line in _th_counted(merge, culture):
+                    out.line(line)
+            _write_th_pop(out, merge, culture)
+            out.line("change_local_variable = { name = te_cm_th_all add = local_var:te_cm_th_pop }")
+
+
+def _write_share(out: "_Script", var: str, num: str, den: str) -> None:
+    """Sets the country variable ``var`` to local ``num`` over local ``den``, 0 when ``den`` is 0."""
+    out.line("set_variable = { name = %s value = 0 }" % var)
+    with out.block("if"):
+        out.line("limit = { local_var:%s > 0 }" % den)
+        out.line("set_variable = { name = %s value = { value = local_var:%s divide = local_var:%s max = 1 } }" % (var, num, den))
+
+
+def _write_threshold_census(out: "_Script", merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) -> None:
+    """A threshold merge's census after its parts are measured (cross-family spec section 7), country scope (the
+    candidate, or the running merge's starter).
+
+    1. The standard-of-living reference, te_cm_sol_ref_<m>: the average of the cultures that pass the hold and
+       acceptance, weighted by their homeland population. Each part's own gate (te_cm_sol_gate_part) is held against
+       it, so a culture better off always passes; with no culture passing there is no reference and the gates stay.
+    2. The shares: of the roster's homeland population, what its qualifying cultures hold (te_cm_th_share_<m>), and
+       per pillar (te_cm_th_p<i>_<m>); the start reads both.
+    3. For the starter of a running merge, the run gate te_cm_th_run_<m>: the same shares over the cultures that joined
+       and are held or switched (te_cm_th_rshare_<m>, te_cm_th_rp<i>_<m>). It shuts below te_cm_th_stall_share or with a
+       pillar under te_cm_th_pillar_share, and opens again at te_cm_th_start_share with every pillar met; progress is
+       kept while it is shut. Removed on any other country, so a later start begins open.
+    """
+    key = merge.key
+    cultures = _joinable_slot_cultures(merge)
+    pillars = pillar_cultures(merge, vanilla, merges)
+    out.line("# The standard-of-living reference: the qualifying cultures' average, weighted by homeland population.")
+    out.line("set_local_variable = { name = te_cm_th_w value = 0 }")
+    out.line("set_local_variable = { name = te_cm_th_sw value = 0 }")
+    for culture in cultures:
+        with out.block("if"):
+            with out.block("limit"):
+                out.line("te_cmg_%s_%s_measured = yes" % (key, culture))
+                out.line("has_global_variable = te_cm_home_%s" % culture)
+            out.line("change_local_variable = { name = te_cm_th_w add = global_var:te_cm_home_%s }" % culture)
+            out.line("change_local_variable = { name = te_cm_th_sw add = { value = var:te_cm_sol_%s_%s multiply = global_var:te_cm_home_%s } }"
+                     % (key, culture, culture))
+    out.line("set_local_variable = { name = te_cm_sg_ref value = 0 }")
+    with out.block("if"):
+        out.line("limit = { local_var:te_cm_th_w > 0 }")
+        out.line("set_local_variable = { name = te_cm_sg_ref value = { value = local_var:te_cm_th_sw divide = local_var:te_cm_th_w } }")
+        out.line("set_variable = { name = te_cm_sol_ref_%s value = local_var:te_cm_sg_ref }" % key)
+    with out.block("else_if"):
+        out.line("limit = { has_variable = te_cm_sol_ref_%s }" % key)
+        out.line("remove_variable = te_cm_sol_ref_%s" % key)
+    out.line("set_local_variable = { name = te_cm_sg_n value = 0 }")
+    out.line("set_local_variable = { name = te_cm_sg_all value = 1 }")
+    for culture in cultures:
+        with out.block("if"):
+            out.line("limit = { NOT = { has_global_variable = te_cm_switched_%s } }" % culture)
+            out.line("te_cm_sol_gate_part = { MERGE = %s CULTURE = %s }" % (key, culture))
+    out.line("# The shares of the roster's homeland population: all (te_cm_th_all), qualifying (_q) and, for the run gate,")
+    out.line("# joined and held or switched (_r); the same per pillar (_a<i>, _q<i>, _r<i>).")
+    locals_ = ["te_cm_th_all", "te_cm_th_q", "te_cm_th_r"]
+    for index in range(1, len(pillars) + 1):
+        locals_ += ["te_cm_th_a%d" % index, "te_cm_th_q%d" % index, "te_cm_th_r%d" % index]
+    for name in locals_:
+        out.line("set_local_variable = { name = %s value = 0 }" % name)
+    for culture in cultures:
+        mine = [i for i, members in enumerate(pillars, start=1) if culture in members]
+        with out.block("if"):
+            with out.block("limit"):
+                for line in _th_counted(merge, culture):
+                    out.line(line)
+            _write_th_pop(out, merge, culture)
+            for suffix in [""] + ["%d" % i for i in mine]:
+                out.line("change_local_variable = { name = te_cm_th_a%s add = local_var:te_cm_th_pop }" % suffix
+                         if suffix else "change_local_variable = { name = te_cm_th_all add = local_var:te_cm_th_pop }")
+            with out.block("if"):
+                out.line("limit = { te_cmg_%s_%s_qualifies = yes }" % (key, culture))
+                for suffix in [""] + ["%d" % i for i in mine]:
+                    out.line("change_local_variable = { name = te_cm_th_q%s add = local_var:te_cm_th_pop }" % suffix)
+            with out.block("if"):
+                with out.block("limit"):
+                    out.line("global_var:te_cm_joined_%s_%s ?= 1" % (key, culture))
+                    out.line("OR = { has_global_variable = te_cm_switched_%s var:te_cm_ok_%s_%s ?= 1 }" % (culture, key, culture))
+                for suffix in [""] + ["%d" % i for i in mine]:
+                    out.line("change_local_variable = { name = te_cm_th_r%s add = local_var:te_cm_th_pop }" % suffix)
+    _write_share(out, share_var(key), "te_cm_th_q", "te_cm_th_all")
+    for index in range(1, len(pillars) + 1):
+        _write_share(out, pillar_var(key, index), "te_cm_th_q%d" % index, "te_cm_th_a%d" % index)
+    with out.block("if"):
+        with out.block("limit"):
+            out.line("global_var:te_cm_state_%s ?= 1" % key)
+            out.line("te_cmg_%s_is_starter = yes" % key)
+        _write_share(out, run_share_var(key), "te_cm_th_r", "te_cm_th_all")
+        for index in range(1, len(pillars) + 1):
+            _write_share(out, run_pillar_var(key, index), "te_cm_th_r%d" % index, "te_cm_th_a%d" % index)
+        with out.block("if"):
+            out.line("limit = { var:te_cm_th_run_%s ?= 0 }" % key)
+            with out.block("if"):
+                with out.block("limit"):
+                    out.line("var:%s >= te_cm_th_start_share" % run_share_var(key))
+                    for index in range(1, len(pillars) + 1):
+                        out.line("var:%s >= te_cm_th_pillar_share" % run_pillar_var(key, index))
+                out.line("set_variable = { name = te_cm_th_run_%s value = 1 }" % key)
+        with out.block("else_if"):
+            with out.block("limit"):
+                with out.block("OR"):
+                    out.line("var:%s < te_cm_th_stall_share" % run_share_var(key))
+                    for index in range(1, len(pillars) + 1):
+                        out.line("var:%s < te_cm_th_pillar_share" % run_pillar_var(key, index))
+            out.line("set_variable = { name = te_cm_th_run_%s value = 0 }" % key)
+    with out.block("else_if"):
+        out.line("limit = { has_variable = te_cm_th_run_%s }" % key)
+        out.line("remove_variable = te_cm_th_run_%s" % key)
+
+
 def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> str:
     """The per-merge census effects and te_cmg_census_all, after the effects the merges share."""
     merges = cfg.MERGES if merges is None else merges
@@ -2038,75 +2343,78 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
                         "te_cm_census_part = { MERGE = %s CULTURE = %s RESULT = %s TIER = %d }"
                         % (key, culture, merge.result, tier)
                     )
-            out.line("set_local_variable = { name = te_cm_sg_min value = 999 }")
-            out.line("set_local_variable = { name = te_cm_sg_max value = -1 }")
-            out.line("set_local_variable = { name = te_cm_sg_n value = 0 }")
-            out.line("set_local_variable = { name = te_cm_sg_slots value = 0 }")
-            out.line("set_local_variable = { name = te_cm_sg_all value = 0 }")
-            for part in merge.core:
-                for culture in part.cultures:
+            if is_threshold(merge):
+                _write_threshold_census(out, merge, vanilla, merges)
+            else:
+                out.line("set_local_variable = { name = te_cm_sg_min value = 999 }")
+                out.line("set_local_variable = { name = te_cm_sg_max value = -1 }")
+                out.line("set_local_variable = { name = te_cm_sg_n value = 0 }")
+                out.line("set_local_variable = { name = te_cm_sg_slots value = 0 }")
+                out.line("set_local_variable = { name = te_cm_sg_all value = 0 }")
+                for part in merge.core:
+                    for culture in part.cultures:
+                        with out.block("if"):
+                            out.line("limit = { te_cmg_%s_%s_measured = yes }" % (key, culture))
+                            out.line("te_cm_sol_track = { MERGE = %s CULTURE = %s }" % (key, culture))
+                    met = ["te_cmg_%s_%s_measured = yes" % (key, c) for c in part.cultures]
+                    met += ["te_cmg_%s_%s_switched_in = yes" % (key, c) for c in part.cultures if not _is_absorb_result(merge, c)]
                     with out.block("if"):
-                        out.line("limit = { te_cmg_%s_%s_measured = yes }" % (key, culture))
-                        out.line("te_cm_sol_track = { MERGE = %s CULTURE = %s }" % (key, culture))
-                met = ["te_cmg_%s_%s_measured = yes" % (key, c) for c in part.cultures]
-                met += ["te_cmg_%s_%s_switched_in = yes" % (key, c) for c in part.cultures if not _is_absorb_result(merge, c)]
+                        if len(met) == 1:
+                            out.line("limit = { %s }" % met[0])
+                        else:
+                            with out.block("limit"):
+                                with out.block("OR"):
+                                    for clause in met:
+                                        out.line(clause)
+                        out.line("change_local_variable = { name = te_cm_sg_slots add = 1 }")
                 with out.block("if"):
-                    if len(met) == 1:
-                        out.line("limit = { %s }" % met[0])
-                    else:
-                        with out.block("limit"):
-                            with out.block("OR"):
-                                for clause in met:
-                                    out.line(clause)
-                    out.line("change_local_variable = { name = te_cm_sg_slots add = 1 }")
-            with out.block("if"):
-                out.line("limit = { local_var:te_cm_sg_slots = %d }" % len(merge.core))
-                out.line("set_local_variable = { name = te_cm_sg_all value = 1 }")
-            with out.block("if"):
-                out.line("limit = { NOT = { has_variable = te_cm_sol_ok_%s } }" % key)
-                out.line("set_variable = { name = te_cm_sol_ok_%s value = 0 }" % key)
-            # The figures the gate reads, kept for the status row: the best- and worst-off core cultures (culture
-            # scopes), their standards of living and the gap. None while no core part has a figure.
-            kept = (("best", "te_cm_sg_best"), ("worst", "te_cm_sg_worst"), ("hi", "te_cm_sg_max"),
-                    ("lo", "te_cm_sg_min"), ("gap", "te_cm_sg_gap"))
-            with out.block("if"):
-                out.line("limit = { local_var:te_cm_sg_n > 0 }")
-                out.line("set_local_variable = { name = te_cm_sg_gap value = local_var:te_cm_sg_max }")
-                out.line("change_local_variable = { name = te_cm_sg_gap subtract = local_var:te_cm_sg_min }")
-                for name, local in kept:
-                    out.line("set_variable = { name = te_cm_sol_%s_%s value = local_var:%s }" % (name, key, local))
+                    out.line("limit = { local_var:te_cm_sg_slots = %d }" % len(merge.core))
+                    out.line("set_local_variable = { name = te_cm_sg_all value = 1 }")
                 with out.block("if"):
-                    out.line("limit = { var:te_cm_sol_ok_%s = 1 }" % key)
+                    out.line("limit = { NOT = { has_variable = te_cm_sol_ok_%s } }" % key)
+                    out.line("set_variable = { name = te_cm_sol_ok_%s value = 0 }" % key)
+                # The figures the gate reads, kept for the status row: the best- and worst-off core cultures (culture
+                # scopes), their standards of living and the gap. None while no core part has a figure.
+                kept = (("best", "te_cm_sg_best"), ("worst", "te_cm_sg_worst"), ("hi", "te_cm_sg_max"),
+                        ("lo", "te_cm_sg_min"), ("gap", "te_cm_sg_gap"))
+                with out.block("if"):
+                    out.line("limit = { local_var:te_cm_sg_n > 0 }")
+                    out.line("set_local_variable = { name = te_cm_sg_gap value = local_var:te_cm_sg_max }")
+                    out.line("change_local_variable = { name = te_cm_sg_gap subtract = local_var:te_cm_sg_min }")
+                    for name, local in kept:
+                        out.line("set_variable = { name = te_cm_sol_%s_%s value = local_var:%s }" % (name, key, local))
                     with out.block("if"):
-                        out.line("limit = { local_var:te_cm_sg_gap > te_cm_sol_gap_close }")
-                        out.line("set_variable = { name = te_cm_sol_ok_%s value = 0 }" % key)
+                        out.line("limit = { var:te_cm_sol_ok_%s = 1 }" % key)
+                        with out.block("if"):
+                            out.line("limit = { local_var:te_cm_sg_gap > te_cm_sol_gap_close }")
+                            out.line("set_variable = { name = te_cm_sol_ok_%s value = 0 }" % key)
+                    with out.block("else"):
+                        with out.block("if"):
+                            with out.block("limit"):
+                                out.line("local_var:te_cm_sg_gap < te_cm_sol_gap_open")
+                                out.line("local_var:te_cm_sg_all = 1")
+                            out.line("set_variable = { name = te_cm_sol_ok_%s value = 1 }" % key)
                 with out.block("else"):
+                    for name, _ in kept:
+                        out.line("remove_variable = te_cm_sol_%s_%s" % (name, key))
+                if optional:
+                    # The walk only feeds te_cm_sol_gate_part, which reads its figure only for a part whose own gates are on
+                    # (R38 M1): no walk for a finished merge whose optional parts don't qualify.
+                    out.line("set_local_variable = { name = te_cm_sg_ref value = 0 }")
                     with out.block("if"):
                         with out.block("limit"):
-                            out.line("local_var:te_cm_sg_gap < te_cm_sol_gap_open")
+                            out.line("local_var:te_cm_sg_n = 0")
                             out.line("local_var:te_cm_sg_all = 1")
-                        out.line("set_variable = { name = te_cm_sol_ok_%s value = 1 }" % key)
-            with out.block("else"):
-                for name, _ in kept:
-                    out.line("remove_variable = te_cm_sol_%s_%s" % (name, key))
-            if optional:
-                # The walk only feeds te_cm_sol_gate_part, which reads its figure only for a part whose own gates are on
-                # (R38 M1): no walk for a finished merge whose optional parts don't qualify.
-                out.line("set_local_variable = { name = te_cm_sg_ref value = 0 }")
-                with out.block("if"):
-                    with out.block("limit"):
-                        out.line("local_var:te_cm_sg_n = 0")
-                        out.line("local_var:te_cm_sg_all = 1")
-                        with out.block("OR"):
-                            for culture in optional:
-                                with out.block("AND"):
-                                    out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
-                                    out.line("var:te_cm_ok_%s_%s ?= 1" % (key, culture))
-                    _write_result_sol(out, merge)
-            for culture in optional:
-                with out.block("if"):
-                    out.line("limit = { NOT = { has_global_variable = te_cm_switched_%s } }" % culture)
-                    out.line("te_cm_sol_gate_part = { MERGE = %s CULTURE = %s }" % (key, culture))
+                            with out.block("OR"):
+                                for culture in optional:
+                                    with out.block("AND"):
+                                        out.line("NOT = { has_global_variable = te_cm_switched_%s }" % culture)
+                                        out.line("var:te_cm_ok_%s_%s ?= 1" % (key, culture))
+                        _write_result_sol(out, merge)
+                for culture in optional:
+                    with out.block("if"):
+                        out.line("limit = { NOT = { has_global_variable = te_cm_switched_%s } }" % culture)
+                        out.line("te_cm_sol_gate_part = { MERGE = %s CULTURE = %s }" % (key, culture))
             _write_settle_tail(out, merge)
         _write_join_ready(out, merge, merges)
 
@@ -2192,6 +2500,20 @@ def render_effects(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -
                         out.line("te_cm_census_culture = { CULTURE = %s }" % culture)
                 else:
                     out.line("te_cm_census_culture = { CULTURE = %s }" % culture)
+        # A threshold merge that is idle: the roster's homeland population, then which countries' spheres reach it
+        # (te_cm_th_reach, the candidate test), before the census reads is_candidate.
+        for merge in merges:
+            if not is_threshold(merge):
+                continue
+            with out.block("if"):
+                with out.block("limit"):
+                    out.line(_state_idle(merge.key))
+                    out.line("any_country = { te_cmg_%s_may_reach = yes }" % merge.key)
+                _write_roster_pop(out, merge)
+                out.line("set_global_variable = { name = te_cm_roster_%s value = local_var:te_cm_th_all }" % merge.key)
+                with out.block("every_country"):
+                    out.line("limit = { te_cmg_%s_may_reach = yes }" % merge.key)
+                    out.line("te_cm_th_reach = { MERGE = %s }" % merge.key)
         for merge in merges:
             with out.block("if"):
                 out.line("limit = { te_cmg_%s_census_wanted = yes }" % merge.key)
@@ -2223,7 +2545,9 @@ def _write_debug_dump(out: "_Script", merges: tuple[cfg.Merge, ...]) -> None:
                     "limit = { OR = { global_var:te_cm_state_%s ?= 1 global_var:te_cm_state_%s ?= 2 te_cmg_%s_is_candidate = yes } }"
                     % (key, key, key)
                 )
-                if core_waits(merge):
+                if is_threshold(merge):
+                    out.line("te_cm_debug_dump_merge_threshold = { MERGE = %s }" % key)
+                elif core_waits(merge):
                     out.line("te_cm_debug_dump_merge_waiting = { MERGE = %s }" % key)
                 else:
                     out.line("te_cm_debug_dump_merge = { MERGE = %s }" % key)
@@ -2363,7 +2687,7 @@ def _write_conversion_effects(out: "_Script", vanilla: dict, merges: tuple[cfg.M
                         out.line("scope:te_cm_starter = { is_country_alive = yes }")
                         out.line("te_cm_in_sphere = yes")
                         with out.block("scope:te_cm_starter"):
-                            for line in running_gate_lines(key):
+                            for line in running_gate_lines(merge):
                                 out.line(line)
                         if standing_gate(merge):
                             out.line("scope:te_cm_starter = { %s }" % _gate_ok(merge))
@@ -2603,8 +2927,9 @@ def own_traditions(culture: str, vanilla: dict, merges: tuple[cfg.Merge, ...]) -
     """The traditions a culture is defined with: vanilla's, or for a new result the ones every core part shares."""
     for merge in merges:
         if merge.new is not None and merge.result == culture:
-            shared = own_traditions(merge.core[0].cultures[0], vanilla, merges)
-            for part in merge.core[1:]:
+            parts = lead_parts(merge)
+            shared = own_traditions(parts[0].cultures[0], vanilla, merges)
+            for part in parts[1:]:
                 have = own_traditions(part.cultures[0], vanilla, merges)
                 shared = [t for t in shared if t in have]
             return shared
@@ -3032,7 +3357,9 @@ def render_values(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) ->
         out.line()
         out.line("# Country scope (the starter). The smallest result share among the core parts of the %s merge that joined and" % key)
         out.line("# haven't switched: 0 until one has joined, 1 once every joined one has switched.")
-        _write_lowest(out, key, "te_cmg_%s_lowest_dom" % key, _joinable_core(merge))
+        # A threshold merge has no core: every culture that joined stands for it.
+        _write_lowest(out, key, "te_cmg_%s_lowest_dom" % key,
+                      _joinable_slot_cultures(merge) if is_threshold(merge) else _joinable_core(merge))
         out.line()
         out.line("# Country scope (the starter). The same over every part that joined, optional and late ones included.")
         _write_lowest(out, key, "te_cmg_%s_lowest_dom_all" % key, _joinable_slot_cultures(merge))
@@ -3079,7 +3406,9 @@ def render_values(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) ->
                     out.line("limit = { has_variable = %s }" % counter)
                     out.line("value = var:%s" % counter)
         for culture in optional_cultures(merge):
-            hi, own = "te_cm_sol_hi_%s" % key, "te_cm_sol_%s_%s" % (key, culture)
+            # A threshold merge's reference is the qualifying cultures' average (te_cm_sol_ref_<m>), not the best-off core.
+            hi = ("te_cm_sol_ref_%s" if is_threshold(merge) else "te_cm_sol_hi_%s") % key
+            own = "te_cm_sol_%s_%s" % (key, culture)
             out.line()
             out.line("# Country scope. The standard-of-living gap %s's own gate reads (te_cm_sol_gate_part): how far it lived" % culture)
             out.line("# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without")
@@ -3162,9 +3491,14 @@ def _negated(lines: list[str]) -> list[str]:
     return ["NOT = {"] + ["\t" + line for line in lines] + ["}"]
 
 
-def running_gate_lines(key: str) -> list[str]:
+def running_gate_lines(merge: cfg.Merge) -> list[str]:
     """The starter-side conditions a running merge converts under (the whole-merge stall): every core slot met, and the
-    standard-of-living gap open. The yearly conversion and the entry's stalled rows both read these."""
+    standard-of-living gap open; for a threshold merge, its run gate (te_cm_th_run_<m>, which the census shuts below
+    te_cm_th_stall_share or a lost pillar and opens again at the start's figures; unset until the first census after
+    the start, which counts as open). The yearly conversion and the entry's stalled rows both read these."""
+    key = merge.key
+    if is_threshold(merge):
+        return ["NOT = { var:te_cm_th_run_%s ?= 0 }" % key]
     return ["te_cmg_%s_core_ok = yes" % key, "var:te_cm_sol_ok_%s ?= 1" % key]
 
 
@@ -3176,6 +3510,8 @@ def _stalled_rows(merge: cfg.Merge, tiers: dict, not_done: list[str], sv: str) -
     key = merge.key
     base = "je_te_cm_%s_status_stalled_" % key
     stalled = ["te_cmg_%s_is_starter = yes" % key, "global_var:te_cm_state_%s ?= 1" % key] + not_done
+    if is_threshold(merge):
+        return _threshold_stalled_rows(merge, base, stalled, sv)
     rows = []
     for part in merge.core:
         unmet = _negated(_lines(lambda s, part=part: _write_routes(s, _slot_routes(merge, part, tiers))))
@@ -3216,7 +3552,85 @@ def _stalled_rows(merge: cfg.Merge, tiers: dict, not_done: list[str], sv: str) -
         )
     )
     rows.append(Row("te_cm_status_stalled", stalled + ["NOT = {", "\tAND = {"]
-                    + ["\t\t" + line for line in running_gate_lines(key)] + ["\t}", "}"]))
+                    + ["\t\t" + line for line in running_gate_lines(merge)] + ["\t}", "}"]))
+    return rows
+
+
+def _pillar_name(pillar: str) -> str:
+    """A pillar's name for the player: its trait's own name (vanilla's loc for a language, heritage or family)."""
+    return "$%s$" % pillar
+
+
+def _threshold_stalled_rows(merge: cfg.Merge, base: str, stalled: list[str], sv: str) -> list[Row]:
+    """A running threshold merge whose run gate is shut (te_cm_th_run_<m> = 0), and why: the joined cultures' share
+    of the roster, or a pillar, from the last census."""
+    key = merge.key
+    shut = ["var:te_cm_th_run_%s ?= 0" % key]
+    var = "[ROOT.GetCountry.MakeScope.Var('{}').GetValue|%0]"
+    rows = [
+        Row(base + "share",
+            stalled + shut + ["has_variable = %s" % run_share_var(key), "var:%s < te_cm_th_start_share" % run_share_var(key)],
+            "The merge is stalled: no culture converts while the cultures that joined and are still held make up only %s "
+            "of the roster's homeland population. It fell below %s, and conversion resumes at %s with every pillar met."
+            % (var.format(run_share_var(key)), sv.format("te_cm_th_stall_share", "%0"), sv.format("te_cm_th_start_share", "%0"))),
+    ]
+    for index, pillar in enumerate(merge.threshold.pillars, start=1):
+        rows.append(
+            Row(base + "pillar_%d" % index,
+                stalled + shut + ["has_variable = %s" % run_pillar_var(key, index),
+                                  "var:%s < te_cm_th_pillar_share" % run_pillar_var(key, index)],
+                "The merge is stalled: no culture converts while the %s cultures that joined and are still held make up only "
+                "%s of their homeland population, and %s is needed."
+                % (_pillar_name(pillar), var.format(run_pillar_var(key, index)), sv.format("te_cm_th_pillar_share", "%0"))))
+    rows.append(Row("te_cm_status_stalled", stalled + shut))
+    return rows
+
+
+def threshold_status_rows(merge: cfg.Merge, base: str, sv: str) -> list[Row]:
+    """An idle threshold merge's own rows, after its gate: the share of the roster that qualifies, then each pillar."""
+    key = merge.key
+    var = "[ROOT.GetCountry.MakeScope.Var('{}').GetValue|%0]"
+    met = threshold_met_lines(merge)
+    rows = [
+        Row(base + "share", _negated(["AND = {"] + ["\t" + line for line in met[0]] + ["}"]),
+            "The cultures that qualify hold %s of the roster's homeland population, and %s is needed to begin. A culture "
+            "qualifies once our sphere holds most of its homeland, gives it $full_acceptance$ for %s years, and its standard "
+            "of living is within %s of the qualifying cultures' average or above it."
+            % (var.format(share_var(key)), sv.format("te_cm_th_start_share", "%0"), sv.format(_years_clause(merge.threshold.tier), "0"),
+               sv.format("te_cm_sol_gap_open", "0"))),
+    ]
+    for index, pillar in enumerate(merge.threshold.pillars, start=1):
+        rows.append(
+            Row(base + "pillar_%d" % index, _negated(["AND = {"] + ["\t" + line for line in met[index]] + ["}"]),
+                "The %s cultures that qualify hold only %s of their homeland population, and every pillar of the merge needs "
+                "%s to begin." % (_pillar_name(pillar), var.format(pillar_var(key, index)), sv.format("te_cm_th_pillar_share", "%0"))))
+    return rows
+
+
+def _core_sol_rows(merge: cfg.Merge, base: str, sol_shut: list[str], var: str, sv: str) -> list[Row]:
+    """The core cultures' standard-of-living gap, the start's last measured condition: too wide, closed but not yet
+    counted, else the shared row."""
+    key = merge.key
+    rows = []
+    rows.append(
+        Row(
+            base + "sol_wide",
+            sol_shut + ["has_variable = te_cm_sol_gap_%s" % key, "var:te_cm_sol_gap_%s >= te_cm_sol_gap_open" % key],
+            "The core cultures live at standards of living too far apart: %s pops are the best off, at %s, and %s pops the "
+            "worst off, at %s. The gap of %s must be under %s to begin."
+            % (var % ("best", ".GetCulture.GetName"), var % ("hi", ".GetValue|1"), var % ("worst", ".GetCulture.GetName"),
+               var % ("lo", ".GetValue|1"), var % ("gap", ".GetValue|1"), sv.format("te_cm_sol_gap_open", "0")),
+        )
+    )
+    rows.append(
+        Row(
+            base + "sol_close",
+            sol_shut + ["has_variable = te_cm_sol_gap_%s" % key],
+            "The core cultures' standards of living are close enough now: the gap between the best and the worst off is %s, "
+            "under %s. The next yearly census will count it." % (var % ("gap", ".GetValue|1"), sv.format("te_cm_sol_gap_open", "0")),
+        )
+    )
+    rows.append(Row("te_cm_status_sol", sol_shut))
     return rows
 
 
@@ -3239,7 +3653,7 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
     result = "$%s$" % merge.result
     tiers = {c: cfg.derive_tier(merge, c, vanilla, merges) for c in slot_cultures(merge)}
     sv = "[ROOT.GetCountry.MakeScope.ScriptValue('{}')|{}]"
-    start = max(tiers[p.cultures[0]] for p in merge.core)
+    start = start_tier(merge, vanilla, merges)
     # The figure alone read as arbitrary (2026-11-08): hovering it gives the modifier's breakdown by source and what raises it.
     speed = "#tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +%s#!" % sv.format(
         "te_cm_speed_display", "%0")
@@ -3309,7 +3723,8 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
         ),
         Row("te_cm_status_elsewhere", ["te_cmg_%s_has_other_starter = yes" % key]),
         Row("te_cm_status_not_candidate", _negated(["te_cmg_%s_is_candidate = yes" % key])),
-        Row("te_cm_status_unmeasured", _negated(["has_variable = te_cm_ok_%s_%s" % (key, _core_cultures(merge)[0])])),
+        Row("te_cm_status_unmeasured", _negated(["has_variable = %s" % (
+            share_var(key) if is_threshold(merge) else "te_cm_ok_%s_%s" % (key, _core_cultures(merge)[0]))])),
     ]
     # A component merge that hasn't finished comes before any slot: its result isn't available to join until it has.
     for component in merge.components:
@@ -3394,27 +3809,11 @@ def status_rows(merge: cfg.Merge, vanilla: dict, merges: tuple[cfg.Merge, ...]) 
     # The gap's two ends and the gap itself, from the last census (2026-11-09: "too wide" alone left the player to find which
     # cultures). A gap already under the open value with the gate shut means a slot was unmet at that census and is met now;
     # the generic row is left for no figure at all (no core part measured, or a save from before the figures were kept).
+    if is_threshold(merge):
+        rows += threshold_status_rows(merge, base, sv)
     sol_shut = _negated(["var:te_cm_sol_ok_%s ?= 1" % key])
     var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
-    rows.append(
-        Row(
-            base + "sol_wide",
-            sol_shut + ["has_variable = te_cm_sol_gap_%s" % key, "var:te_cm_sol_gap_%s >= te_cm_sol_gap_open" % key],
-            "The core cultures live at standards of living too far apart: %s pops are the best off, at %s, and %s pops the "
-            "worst off, at %s. The gap of %s must be under %s to begin."
-            % (var % ("best", ".GetCulture.GetName"), var % ("hi", ".GetValue|1"), var % ("worst", ".GetCulture.GetName"),
-               var % ("lo", ".GetValue|1"), var % ("gap", ".GetValue|1"), sv.format("te_cm_sol_gap_open", "0")),
-        )
-    )
-    rows.append(
-        Row(
-            base + "sol_close",
-            sol_shut + ["has_variable = te_cm_sol_gap_%s" % key],
-            "The core cultures' standards of living are close enough now: the gap between the best and the worst off is %s, "
-            "under %s. The next yearly census will count it." % (var % ("gap", ".GetValue|1"), sv.format("te_cm_sol_gap_open", "0")),
-        )
-    )
-    rows.append(Row("te_cm_status_sol", sol_shut))
+    rows += [] if is_threshold(merge) else _core_sol_rows(merge, base, sol_shut, var, sv)
     # The start tier's technology, once every slot and the gap are met: the entry shows from Pan-nationalism (CANDIDATE_TIER)
     # and the years count from then, so a merge can be ready but for its technology (cross-family spec section 5).
     if start != CANDIDATE_TIER:
@@ -3592,9 +3991,24 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
     # counts only a shortfall: a culture better off than the core is never kept out.
     sol_shut = _negated(["var:%s ?= 1" % sol_ok])
     gap = sv.format(optional_sol_gap_value(merge, culture), "1")
+    if is_threshold(merge):
+        ref = "te_cm_sol_ref_%s" % key
+        rows += [
+            Row(base + "sol_wide", sol_shut + ["has_variable = %s" % ref, "has_variable = %s" % sol,
+                                               "%s >= te_cm_sol_gap_open" % optional_sol_gap_value(merge, culture)],
+                "%s pops live too far below the qualifying cultures' average standard of living: theirs is %s and the "
+                "average %s, a gap of %s where under %s is needed."
+                % (name, var.format(sol, "1"), var.format(ref, "1"), gap, sv.format("te_cm_sol_gap_open", "0"))),
+            Row(base + "sol_close", sol_shut + ["has_variable = %s" % ref, "has_variable = %s" % sol],
+                "%s pops' standard of living, %s, is close enough to the qualifying cultures' average (%s) now: the next "
+                "yearly census counts it." % (name, var.format(sol, "1"), var.format(ref, "1"))),
+            Row(base + "sol", sol_shut,
+                "%s pops' standard of living is too far below the qualifying cultures' average: the gap must be under %s."
+                % (name, sv.format("te_cm_sol_gap_open", "0"))),
+        ]
     core_range = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_%s').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_%s').GetValue|1]" % (key, key)
     figures = ["has_variable = te_cm_sol_hi_%s" % key, "has_variable = te_cm_sol_lo_%s" % key, "has_variable = %s" % sol]
-    rows += [
+    rows += [] if is_threshold(merge) else [
         Row(base + "sol_core", sol_shut + _negated(["AND = {"] + ["\t" + line for line in _core_slots_counted(merge)] + ["}"]),
             "%s pops are held and accepted. Their standard of living is compared with the core cultures' once every core "
             "culture is held and accepted too." % name),
@@ -3629,6 +4043,14 @@ def optional_rows(merge: cfg.Merge, culture: str, vanilla: dict, merges: tuple[c
     for row in rows:
         assert row.text.startswith(name), row.key
         row.text = "#b %s#!%s" % (name, row.text[len(name):])
+    if is_threshold(merge):
+        # A threshold merge's list has a line only for a culture whose homeland our sphere holds some of, or that has
+        # joined (cross-family spec section 7: European's would run to 67). Each line brings its own blank line, so a
+        # culture left out leaves no gap.
+        for row in rows:
+            row.text = "\\n\\n" + row.text
+        rows.insert(0, Row(base + "none", ["NOT = { %s }" % joined, "NOT = { has_global_variable = te_cm_switched_%s }" % culture,
+                                           "NOT = { AND = { has_variable = %s var:%s > 0 } }" % (held, held)], ""))
     return rows
 
 
@@ -3637,6 +4059,9 @@ def optional_list_text(merge: cfg.Merge) -> str:
     blank line parts the entries, since each runs to two or three lines in the entry's text box and, one to a line,
     they read as one block (owner, 2026-11-20)."""
     lines = ["[ROOT.GetCountry.GetCustom('%s')]" % optional_status_name(merge, c) for c in optional_cultures(merge)]
+    if is_threshold(merge):
+        # Each line brings its own blank line, and a culture whose homeland our sphere holds none of has none.
+        return "\\n\\n#b Where each culture whose homeland we hold stands:#!" + "".join(lines)
     return "\\n\\n#b Where each optional culture stands:#!\\n\\n" + "\\n\\n".join(lines)
 
 
@@ -3834,7 +4259,16 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
         # A cross-family merge's peoples are not closely related: they share a country and a history, not a language.
         opening = ("Peoples whose languages belong to different families can still come to see themselves as one nation."
                    if merge.cross_family else "Closely related peoples can come to see themselves as one nation.")
-        if merge.new is not None:
+        if is_threshold(merge):
+            reason = (
+                opening + " This merge has no core: it begins once the cultures of its roster that qualify hold %s of the "
+                "roster's homeland population, with %s of each of its pillars, %s. Those cultures found it, and over the "
+                "decades their pops become %s; once it holds most of a culture's homeland, every remaining pop of that "
+                "culture follows. Other cultures of the roster join once they qualify."
+                % (sv.format("te_cm_th_start_share", "%0"), sv.format("te_cm_th_pillar_share", "%0"),
+                   _names([p.strip("$") for p in map(_pillar_name, merge.threshold.pillars)]), result)
+            )
+        elif merge.new is not None:
             reason = (
                 opening + " The core of this merge is %s. Over the "
                 "decades their pops become %s, and once it holds most of a constituent culture's homeland, every remaining pop "
@@ -3847,7 +4281,7 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
                 "homeland, every remaining pop of that culture follows."
                 % (_part_labels([p for p in merge.core if p.cultures[0] != merge.result]), result)
             )
-        if optional:
+        if optional and not is_threshold(merge):
             reason += " %s pops can join once they qualify as well" % optional
             gated = [part for part in merge.optional if part.gate]
             if gated and len(merge.optional) == 1:
@@ -3871,15 +4305,20 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
         out[entry + "_reason"] = reason
         # The complete outcome's middle condition: the merge's state is 2 once every core slot has switched. An absorb
         # merge's result is one of its core cultures, and it doesn't switch into itself.
-        out["te_cmg_%s_done_core_tt" % key] = "%s pops have all switched to %s." % (
-            _part_labels([p for p in merge.core if p.cultures[0] != merge.result]), result)
-        # The cultures the merge folds into its result, for the notices' "to merge <these> into <result>"
-        # (te_cm_core_names, the generated custom loc keyed on the result).
         folded = [p for p in merge.core if p.cultures[0] != merge.result]
-        out[core_names_key(merge)] = _part_labels(folded)
-        # The same cultures, and the verb their number takes, for the completion's "<these> have all switched to
-        # <result>": an absorb merge with one other core culture reads "$occitan$ has switched".
-        out[core_switched_key(merge)] = _core_switched_phrase(folded)
+        if is_threshold(merge):
+            # No core: the founders, the cultures that qualified when it began, stand for it.
+            out["te_cmg_%s_done_core_tt" % key] = "The cultures that founded the merge have all switched to %s." % result
+            out[core_names_key(merge)] = "the cultures of its roster"
+            out[core_switched_key(merge)] = "the cultures that founded it have all switched"
+        else:
+            out["te_cmg_%s_done_core_tt" % key] = "%s pops have all switched to %s." % (_part_labels(folded), result)
+            # The cultures the merge folds into its result, for the notices' "to merge <these> into <result>"
+            # (te_cm_core_names, the generated custom loc keyed on the result).
+            out[core_names_key(merge)] = _part_labels(folded)
+            # The same cultures, and the verb their number takes, for the completion's "<these> have all switched to
+            # <result>": an absorb merge with one other core culture reads "$occitan$ has switched".
+            out[core_switched_key(merge)] = _core_switched_phrase(folded)
         out[entry + "_complete_conclusion_desc"] = (
             "The merge is complete. %s is the national culture across the sphere, and the cultures it brought in are one people." % result
         )
@@ -3893,16 +4332,33 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
             "to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture "
             "that qualifies later joins then. Once %s holds %s of a culture's homeland, every remaining pop of that culture "
             "switches at once."
-            % (core, result, "" if merge.new is not None else " if it isn't one already", result,
-               sv.format("te_cm_switch_share", "%0"))
+            % ("the qualifying cultures of its roster" if is_threshold(merge) else core, result,
+               "" if merge.new is not None else " if it isn't one already", result, sv.format("te_cm_switch_share", "%0"))
         )
         out["te_cmg_start_%s_effect_tt" % key] = (
             "%s becomes a primary culture here%s and the merge begins. Each constituent culture we hold that qualifies starts to "
             "assimilate into it."
             % (result, "" if merge.new is not None else " if it isn't one already")
         )
-        out["te_cmg_%s_primary_tt" % key] = "A core culture of the merge, or its result, is a primary culture here: %s." % _either(_primary_cultures(merge))
-        start = max(tiers[p.cultures[0]] for p in merge.core)
+        if is_threshold(merge):
+            out["te_cmg_%s_primary_tt" % key] = "A culture of the merge's roster, or its result %s, is a primary culture here." % result
+            var = "[ROOT.GetCountry.MakeScope.Var('{}').GetValue|%0]"
+            out["te_cmg_%s_reach_tt" % key] = (
+                "Our sphere's population is at least %s of the roster's homeland population, the least a sphere that could "
+                "begin the merge holds." % sv.format("te_cm_th_reach_share", "%0"))
+            out["te_cmg_%s_share_tt" % key] = (
+                "The cultures that qualify hold at least %s of the roster's homeland population: our sphere holds most of each "
+                "one's homeland and gives it $full_acceptance$ for %s years, and its standard of living is within %s of the "
+                "qualifying cultures' average or above it. At the last census they held %s."
+                % (sv.format("te_cm_th_start_share", "%0"), sv.format(_years_clause(merge.threshold.tier), "0"),
+                   sv.format("te_cm_sol_gap_open", "0"), var.format(share_var(key))))
+            for index, pillar in enumerate(merge.threshold.pillars, start=1):
+                out["te_cmg_%s_pillar_%d_tt" % (key, index)] = (
+                    "The %s cultures that qualify hold at least %s of their homeland population. At the last census they "
+                    "held %s." % (_pillar_name(pillar), sv.format("te_cm_th_pillar_share", "%0"), var.format(pillar_var(key, index))))
+        else:
+            out["te_cmg_%s_primary_tt" % key] = "A core culture of the merge, or its result, is a primary culture here: %s." % _either(_primary_cultures(merge))
+        start = start_tier(merge, vanilla, merges)
         for index, part in enumerate(merge.core, start=1):
             tier = tiers[part.cultures[0]]
             head = "%s pops are" % _either(part.cultures)
@@ -3923,7 +4379,7 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
                 tail += " " + _years_so_far_text(key, counted, tiers, sv)
             out["te_cmg_%s_core_%d_tt" % (key, index)] = "%s %s" % (head, tail)
         var = "[ROOT.GetCountry.MakeScope.Var('te_cm_sol_%s_" + key + "')%s]"
-        out["te_cmg_%s_sol_tt" % key] = (
+        out["te_cmg_%s_sol_tt" % key] = None if is_threshold(merge) else (
             "The core cultures live at similar standards of living: the gap between the best and the worst off is under %s "
             "to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes %s. "
             "At the last census, %s pops were the best off, at %s, and %s pops the worst off, at %s: a gap of %s."
@@ -3931,6 +4387,8 @@ def entry_loc(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None) -> dic
                var % ("best", ".GetCulture.GetName"), var % ("hi", ".GetValue|1"),
                var % ("worst", ".GetCulture.GetName"), var % ("lo", ".GetValue|1"), var % ("gap", ".GetValue|1"))
         )
+        if is_threshold(merge):
+            del out["te_cmg_%s_sol_tt" % key]  # no core gap: the threshold's own conditions stand in its place
         for component in merge.components:
             out["te_cmg_%s_comp_%s_tt" % (key, component)] = "The %s merge is complete." % _names([merge_by_key(component).result])
         for part in core_waits(merge):

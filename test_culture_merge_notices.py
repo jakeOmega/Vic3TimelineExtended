@@ -500,6 +500,10 @@ class GeneratedTest(unittest.TestCase):
         self.assertEqual(LOC["te_cmg_core_switched_none"], "its constituent cultures have all switched")
         singles = []
         for merge in cfg.MERGES:
+            if merge.threshold is not None:
+                # No core: its founders stand for it (cross-family spec section 7).
+                self.assertEqual(LOC["te_cmg_%s_core_switched" % merge.key], "the cultures that founded it have all switched")
+                continue
             folded = [p for p in merge.core if p.cultures[0] != merge.result]
             names = LOC["te_cmg_%s_core_names" % merge.key]
             phrase = LOC["te_cmg_%s_core_switched" % merge.key]

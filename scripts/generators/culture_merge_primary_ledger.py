@@ -107,7 +107,7 @@ def restated_government_types(inventory: dict | None = None) -> dict[str, list[s
     for name in inventory.get("government_types", {}):
         results = [
             merge.result for merge in cfg.MERGES
-            if merge.new is not None and all(any(c in named[name] for c in slot.cultures) for slot in merge.core)
+            if merge.new is not None and merge.core and all(any(c in named[name] for c in slot.cultures) for slot in merge.core)
         ]
         if results:
             found[name] = results
@@ -186,7 +186,7 @@ CASES: dict[str, Case] = {
         "One-off events that fire from a yearly or monthly pulse or an on-action, each for one culture: four historical "
         "agitators (Lassalle for North German, Dickens and two more for British), the Emu War (Australian), Sweden's "
         "two Bernadotte events, the Halloween event (Romanian), Zanzibar's change of ruler (Bedouin), Spain's monarchs, "
-        "the Polish rebellion and independence, and the trigger that pairs a slave-holding people with the enslaved "
+        "the Polish rebellion and independence, Brazil's Carnaval, and the trigger that pairs a slave-holding people with the enslaved "
         "(Yankee and Dixie with Afro-American, Uzbek with Persian). The owner, shown that North German was held for an "
         "agitator event and one other read: \"Holding for just these two means the hold is way too strict.\" The "
         "rest of the list is filed by the same reasoning, which is the designer's reading.",
@@ -297,6 +297,8 @@ _ENTITIES: dict[str, Disposition] = {
     "on_become_independent_poland_effect": Disposition(CASE, case="one_off_events"),
     "on_secession_start_polish_rebellion_effect": Disposition(CASE, case="one_off_events"),
     "culture_is_intuitive_slave_revolt_culture": Disposition(CASE, case="one_off_events"),
+    # Brazil's Carnaval (Latin American, cross-family spec section 9.3): a yearly flavor event, filed by the same reasoning.
+    "bp1_misc.1": Disposition(CASE, case="one_off_events"),
     # decisions
     "aus_organise_trialism": Disposition(CASE, case="trialism"),
     "austria_trialism.2": Disposition(CASE, case="trialism"),

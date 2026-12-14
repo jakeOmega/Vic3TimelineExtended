@@ -306,7 +306,7 @@ te_cmg_start_brazilian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_brazilian_effect_tt
-			te_cmg_start = { MERGE = brazilian RESULT = brazilian }
+			te_cmg_start_switchable = { MERGE = brazilian RESULT = brazilian }
 		}
 	}
 }
@@ -350,7 +350,7 @@ te_cmg_start_andean_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_andean_effect_tt
-			te_cmg_start_gated = { MERGE = andean RESULT = cm_andean }
+			te_cmg_start_switchable_gated = { MERGE = andean RESULT = cm_andean }
 		}
 	}
 }
@@ -372,7 +372,7 @@ te_cmg_start_gran_colombian_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_gran_colombian_effect_tt
-			te_cmg_start_gated = { MERGE = gran_colombian RESULT = cm_gran_colombian }
+			te_cmg_start_switchable_gated = { MERGE = gran_colombian RESULT = cm_gran_colombian }
 		}
 	}
 }
@@ -702,7 +702,7 @@ te_cmg_start_east_african_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_east_african_effect_tt
-			te_cmg_start = { MERGE = east_african RESULT = cm_east_african }
+			te_cmg_start_switchable = { MERGE = east_african RESULT = cm_east_african }
 		}
 	}
 }
@@ -873,6 +873,50 @@ te_cmg_start_indic_button = {
 		custom_tooltip = {
 			text = te_cmg_start_indic_effect_tt
 			te_cmg_start = { MERGE = indic RESULT = cm_indic }
+		}
+	}
+}
+
+te_cmg_start_latin_american_button = {
+	name = "te_cmg_start_latin_american_button"
+	desc = "te_cmg_start_latin_american_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_latin_american ?= 1 global_var:te_cm_state_latin_american ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_latin_american_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_latin_american_effect_tt
+			te_cmg_start = { MERGE = latin_american RESULT = cm_latin_american }
+		}
+	}
+}
+
+te_cmg_start_pan_bantu_button = {
+	name = "te_cmg_start_pan_bantu_button"
+	desc = "te_cmg_start_pan_bantu_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_pan_bantu ?= 1 global_var:te_cm_state_pan_bantu ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_pan_bantu_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_pan_bantu_effect_tt
+			te_cmg_start = { MERGE = pan_bantu RESULT = cm_pan_bantu }
 		}
 	}
 }

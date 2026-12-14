@@ -74,6 +74,7 @@ AFU = {
 		cm_east_african
 		cm_nguni
 		cm_south_african
+		cm_pan_bantu
 	}
 	capital = STATE_OROMIA
 }
@@ -137,6 +138,7 @@ EAF = {
 		# Merged cultures (culture merges): what the cultures above become, so that a country whose parts have
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_east_african
+		cm_pan_bantu
 	}
 	capital = STATE_KENYA
 }
@@ -222,6 +224,7 @@ UNA = {
 		cm_american
 		cm_anglophone
 		cm_canadian
+		cm_latin_american
 	}
 	capital = STATE_DISTRICT_OF_COLUMBIA
 }
@@ -458,6 +461,8 @@ UNE = {
 		cm_canadian
 		cm_south_african
 		cm_indic
+		cm_latin_american
+		cm_pan_bantu
 	}
 	capital = STATE_WEST_SWITZERLAND
 }
@@ -510,6 +515,7 @@ DAR = {
 		cm_indonesian
 		cm_pan_malay
 		cm_indic
+		cm_pan_bantu
 	}
 	capital = STATE_HEDJAZ
 }

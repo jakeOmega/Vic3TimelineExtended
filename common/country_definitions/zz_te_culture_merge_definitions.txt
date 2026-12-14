@@ -23,6 +23,10 @@ INJECT:AST = {
 	cultures = { cm_anglophone }
 }
 
+INJECT:ATL = {
+	cultures = { cm_latin_american }
+}
+
 INJECT:BGL = {
 	cultures = { cm_indic }
 }
@@ -60,7 +64,7 @@ INJECT:ENG = {
 }
 
 INJECT:FND = {
-	cultures = { cm_andean }
+	cultures = { cm_andean cm_latin_american }
 }
 
 INJECT:FSA = {
@@ -72,7 +76,7 @@ INJECT:GAL = {
 }
 
 INJECT:GCO = {
-	cultures = { cm_andean }
+	cultures = { cm_andean cm_latin_american }
 }
 
 INJECT:GER = {
@@ -136,7 +140,7 @@ INJECT:PAK = {
 }
 
 INJECT:PEU = {
-	cultures = { cm_andean }
+	cultures = { cm_andean cm_latin_american }
 }
 
 INJECT:PLC = {
@@ -144,7 +148,7 @@ INJECT:PLC = {
 }
 
 INJECT:PLT = {
-	cultures = { cm_latin cm_platine }
+	cultures = { cm_latin_american cm_platine }
 }
 
 INJECT:RAJ = {
@@ -188,5 +192,5 @@ INJECT:YUG = {
 }
 
 INJECT:ZIM = {
-	cultures = { cm_nguni cm_south_african }
+	cultures = { cm_pan_bantu cm_nguni cm_south_african }
 }
