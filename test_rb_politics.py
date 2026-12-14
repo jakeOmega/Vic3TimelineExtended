@@ -169,5 +169,29 @@ class NameTest(unittest.TestCase):
                 self.assertIsNone(re.search(r"var:te_rb_nm(_s)?\b", bare(text(path))))
 
 
+class NameCopyTest(unittest.TestCase):
+    """A copy of a bloc's name part is guarded by that part. The monthly te_rb_nm_ub_n gives a bloc its unit and body
+    words before its first naming, so te_rb_nm_b stood for a name that wasn't there yet: the ledger copied the unset
+    te_rb_nm into a variable has_variable sees and no read can fetch, and te_rb_nm_unit logged 189 lines (the owner's
+    game of 2026-12-13, three of 35 blocs unnamed at the exit save)."""
+
+    COPY = re.compile(r"value\s*=\s*scope:(\w+)\.var:(te_rb_nm\w*)\s*\}")
+    # te_rb_nm_dedupe walks the list te_rb_name_one has just named, with the same limit, so every bloc there has one
+    NAMED_JUST_BEFORE = {("te_rb_effects.txt", "te_rb_nm_dedupe", "te_rb_nm")}
+
+    def test_each_copy_is_guarded_by_its_part(self):
+        seen = 0
+        for path in ROOT.joinpath("common").rglob("*.txt"):
+            for name, body in top_level(path).items():
+                for m in self.COPY.finditer(body):
+                    seen += 1
+                    if (path.name, name, m.group(2)) in self.NAMED_JUST_BEFORE:
+                        continue
+                    with self.subTest(file=path.name, effect=name, var=m.group(2)):
+                        before = body[max(0, m.start() - 600):m.start()]
+                        self.assertRegex(before, r"has_variable\s*=\s*" + m.group(2) + r"\b")
+        self.assertGreaterEqual(seen, 8)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -376,9 +376,19 @@ te_pa_ledger_actor_fields = {
 			limit = { scope:te_pa_l_actor = { has_variable = te_rb_anchor } }
 			set_variable = { name = te_pa_l_rb_anchor value = scope:te_pa_l_actor.var:te_rb_anchor }
 		}
-		# and its name as it stood (te_rb_name_all), where it had one yet
+		# and its name as it stood (te_rb_name_all), where it had one yet. te_rb_nm is the test: the monthly
+		# te_rb_nm_ub_n gives a bloc its unit and body words before its first naming, and a copy of the unset
+		# te_rb_nm made a variable has_variable sees and no read can fetch (te_rb_nm_unit, 189 lines in the
+		# owner's game of 2026-12-13; three of its 35 blocs were unnamed at the exit save).
 		if = {
-			limit = { scope:te_pa_l_actor = { has_variable = te_rb_nm_b var:te_rb_nm_b > 0 } }
+			limit = {
+				scope:te_pa_l_actor = {
+					has_variable = te_rb_nm
+					has_variable = te_rb_nm_u
+					has_variable = te_rb_nm_b
+					var:te_rb_nm_b > 0
+				}
+			}
 			set_variable = { name = te_pa_l_rb_nm value = scope:te_pa_l_actor.var:te_rb_nm }
 			set_variable = { name = te_pa_l_rb_nm_u value = scope:te_pa_l_actor.var:te_rb_nm_u }
 			set_variable = { name = te_pa_l_rb_nm_b value = scope:te_pa_l_actor.var:te_rb_nm_b }
