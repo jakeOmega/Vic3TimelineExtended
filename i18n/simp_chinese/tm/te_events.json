@@ -12915,6 +12915,10 @@
   "en": "Its historical name, $gm_name_landmark_evt$",
   "zh": "它的历史名称：$gm_name_landmark_evt$"
  },
+ "monument_events.25.ruler": {
+  "en": "[SCOPE.sCharacter('gm_name_ruler_now').GetFirstNameNoFormatting]'s [SCOPE.sState('monument_state').GetCustom('gm_form_name')]",
+  "zh": "[SCOPE.sCharacter('gm_name_ruler_now').GetFirstNameNoFormatting][SCOPE.sState('monument_state').GetCustom('gm_form_name')]"
+ },
  "monument_events.25.state": {
   "en": "The [SCOPE.sState('monument_state').GetNameNoFormatting] [SCOPE.sState('monument_state').GetCustom('gm_form_name')]",
   "zh": "[SCOPE.sState('monument_state').GetNameNoFormatting][SCOPE.sState('monument_state').GetCustom('gm_form_name')]"
@@ -21249,7 +21253,7 @@
  },
  "space_race_events.51.f": {
   "en": "The prospectus that a space tour company has sent to investors lists what it means to sell:\\n\\nA suborbital flight with a few minutes of weightlessness, for passengers who pass a two-day medical. The flights would use rockets the program already flies, so no new vehicle is needed.\\nA week in orbit aboard a module the company will lease, for those who can afford the longer training. The company says most of its waiting list has asked for this.\\nA passenger's name carried on the next scientific payload, for those who cannot fly. The company expects this to pay for its advertising.\\nA share of every ticket paid to the space program, in return for the use of the program's launch sites. The size of the share is left for negotiation.",
-  "zh": "一家太空旅游公司发给投资者的募股说明书列出了它打算出售的内容：\\n\\n亚轨道飞行，含几分钟失重体验，面向通过两天体检的乘客。飞行将使用计划已在飞行的火箭，因此无需新的飞行器。\\n在公司租用的舱段上进行为期一周的轨道停留，面向负担得起较长训练的人。公司称它的候补名单上大多数人都要求这一项。\\n为无法飞行的人，把他们的名字搭载在下一次科学载荷上。公司预计这一项能抵付它的广告费用。\\n每张门票的一部分付给太空计划，作为使用计划发射场的回报。分成比例留待谈判。"
+  "zh": "一家太空旅游公司发给投资者的募股说明书列出了它打算出售的内容：\\n\\n亚轨道飞行，含几分钟失重体验，面向通过两天体检的乘客。飞行将使用计划已在飞行的火箭，因此无需新的飞行器。\\n在公司租用的模块上进行为期一周的轨道停留，面向负担得起较长训练的人。公司称它的候补名单上大多数人都要求这一项。\\n为无法飞行的人，把他们的名字搭载在下一次科学载荷上。公司预计这一项能抵付它的广告费用。\\n每张门票的一部分付给太空计划，作为使用计划发射场的回报。分成比例留待谈判。"
  },
  "space_race_events.51.t": {
   "en": "Tickets to the Stars",
@@ -24737,7 +24741,7 @@
  },
  "te_debug_space_race.4.d": {
   "en": "Console-only shortcuts for testing colony modules and Extraplanetary Mine room under Simple and Full Colonies. The lines go to debug.log as TE_SR_MODULES.",
-  "zh": "仅限控制台的快捷操作，用于测试简易殖民与完整殖民下的殖民地模块和外星矿场余量。日志行以TE_SR_MODULES写入debug.log。"
+  "zh": "仅限控制台的快捷操作，用于测试简易殖民与完整殖民下的殖民地模块和外星矿场空间。日志行以TE_SR_MODULES写入debug.log。"
  },
  "te_debug_space_race.4.e": {
   "en": "Land every one of our module shipments now",
@@ -24749,7 +24753,7 @@
  },
  "te_debug_space_race.4.g": {
   "en": "Recompute our Extraplanetary Mine room now",
-  "zh": "立即重新计算我们的外星矿场余量"
+  "zh": "立即重新计算我们的外星矿场空间"
  },
  "te_debug_space_race.4.h": {
   "en": "Finish every module level we are taking down now",
@@ -28633,7 +28637,7 @@
  },
  "un_events.38.f": {
   "en": "\\\"Each of the Parties to the Treaty undertakes to pursue negotiations in good faith on effective measures relating to cessation of the nuclear arms race at an early date and to nuclear disarmament, and on a treaty on general and complete disarmament under strict and effective international control.\\\"\\n\\n— Treaty on the Non-Proliferation of Nuclear Weapons, Article VI",
-  "zh": "“条约各缔约国承诺就及早停止核军备竞赛和核裁军方面的有效措施，以及就在严格有效的国际监督下的全面彻底裁军条约，真诚地进行谈判。”\\n\\n——《不扩散条约》，第六条"
+  "zh": "“条约各缔约国承诺就及早停止核军备竞赛和核裁军方面的有效措施，以及就在严格有效的国际监督下的全面彻底裁军条约，真诚地进行谈判。”\\n\\n——《不扩散核武器条约》，第六条"
  },
  "un_events.38.t": {
   "en": "Prohibition of Nuclear Weapons",
@@ -28889,7 +28893,7 @@
  },
  "un_events.9.d": {
   "en": "Delegations at the United Nations are pressing for a convention to protect sites of outstanding cultural and natural heritage, with a UN agency to keep watch over them. Nothing is before the General Assembly yet: we could table it. Its parties would gain [concept_prestige], and those with great monuments more visitors, at the price of slower building at home; and once it stands, carrying off another nation's monuments in war would cost twice the [concept_infamy].",
-  "zh": "联合国各代表团正在推动订立一项公约，保护具有突出价值的文化与自然遗产地，并设立一个联合国机构对其加以监督。大会尚未收到任何提案：我们可以提交。缔约国将获得[concept_prestige]，拥有宏伟奇观的缔约国将迎来更多游客，代价是国内的建设速度放缓；公约一旦生效，在战争中掠走他国的奇观将招致两倍的[concept_infamy]。"
+  "zh": "联合国各代表团正在推动订立一项公约，保护具有突出价值的文化与自然遗产地，并设立一个联合国机构对其加以监督。联合国大会尚未收到任何提案：我们可以提交。缔约国将获得[concept_prestige]，拥有宏伟奇观的缔约国将迎来更多游客，代价是国内的建设速度放缓；公约一旦生效，在战争中掠走他国的奇观将招致两倍的[concept_infamy]。"
  },
  "un_events.9.f": {
   "en": "\\\"I have looked after the old walls for thirty years, and I am glad the delegation from the heritage committee has come to see them. You will have noticed the scaffolding on the east side. That is where the stones began to fall, after the road below was widened. The town would rather have the road than the walls, and I understand why, because people use the road every day and come up to the walls only when there are visitors to show. If the convention lists this place, someone outside the town will have said that it matters, and the town will have to ask before it builds here. I have made a survey of every stone that has moved, and the committee may take a copy with it.\\\"",
