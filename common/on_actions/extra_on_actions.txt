@@ -670,26 +670,12 @@ te_banking_economy_law_cleanup = {
 				# Not (or no longer) a command economy → remove all planning_* modifiers
 				if = {
 					limit = { NOT = { has_law = law_type:law_command_economy } }
-					banking_strip_tool = { MODIFIER = planning_plan_revision          MARK = off_ce_plan_revision }
-					banking_strip_tool = { MODIFIER = planning_emergency_allocation   MARK = off_ce_emergency_allocation }
-					banking_strip_tool = { MODIFIER = planning_target_reduction       MARK = off_ce_target_reduction }
-					banking_strip_tool = { MODIFIER = planning_strategic_stockpile    MARK = off_ce_strategic_stockpile }
-					banking_strip_tool = { MODIFIER = planning_distribution_upgrade   MARK = off_ce_distribution_upgrade }
-					banking_strip_tool = { MODIFIER = planning_admin_campaign         MARK = off_ce_admin_campaign }
-					banking_strip_tool = { MODIFIER = planning_coordination_protocol  MARK = off_ce_coordination_protocol }
-					banking_strip_tool = { MODIFIER = planning_consolidation_order    MARK = off_ce_consolidation_order }
+					remove_banking_planning_modifiers_effect = yes
 				}
 				# Not (or no longer) cooperative ownership → remove all cooperative_* modifiers
 				if = {
 					limit = { NOT = { has_law = law_type:law_cooperative_ownership } }
-					banking_strip_tool = { MODIFIER = cooperative_dividend_restraint   MARK = off_cw_dividend_restraint }
-					banking_strip_tool = { MODIFIER = cooperative_mutual_aid           MARK = off_cw_mutual_aid_fund }
-					banking_strip_tool = { MODIFIER = cooperative_capital_plan         MARK = off_cw_capital_plan }
-					banking_strip_tool = { MODIFIER = cooperative_solidarity_campaign  MARK = off_cw_solidarity_campaign }
-					banking_strip_tool = { MODIFIER = cooperative_credit_expansion     MARK = off_cw_credit_expansion }
-					banking_strip_tool = { MODIFIER = cooperative_consumption_ceiling  MARK = off_cw_consumption_ceiling }
-					banking_strip_tool = { MODIFIER = cooperative_council_directive    MARK = off_cw_council_directive }
-					banking_strip_tool = { MODIFIER = cooperative_worker_buyout        MARK = off_cw_worker_buyout }
+					remove_banking_cooperative_modifiers_effect = yes
 				}
 				# Command economy or cooperative → remove all market CB-tool modifiers
 				if = {
