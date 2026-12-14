@@ -6908,7 +6908,13 @@ one in or called from a generated file, and a call that shares its line. Inlinin
 the tests: of 416 small one-caller helpers inlined across files, 29 tests failed. They pin helpers by name, pin a
 caller's body, keep a variable's writes to one file ("sole writer"), and Private Actors' reach audit judges each
 definition as a unit, so a merged body reads as a writer it was not. Inline within a file first, and expect to edit
-tests for the rest.
+tests for the rest. The owner's rule for those edits: delete a test that pins structure (a helper's name, a call's
+order, which file writes); rewrite one that checks behavior to read the caller, and a simulator test to enter through
+the caller. The test simulators treat an unknown effect name as a silent no-op, so a test still calling an inlined
+helper passes vacuously or reports odd numbers: grep the tests for every inlined name. Helpers that stay are those an
+audit needs as a unit (`pa_identity_audit`, `pa_actor_reach`, `hidden_modifier_audit` when a `custom_tooltip`'s body
+would show) or whose caller the simulator cannot run. The 2026-12-13 cut took the mod from 6,166 effects to 5,130;
+`--check` prints a WARNING past `WARN_LINE` (5,250), which preflight shows as a note and never fails.
 
 ## Comparing Two Scopes of Different Types Logs a Script Error Each Time; Test the Kind First (Read in Game, 2026-12-01)
 

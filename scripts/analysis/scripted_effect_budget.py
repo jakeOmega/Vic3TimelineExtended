@@ -21,7 +21,8 @@ Fold a family of effects that differ only in a key into one parameterized effect
 however many argument sets call it. `--families` lists the families whose bodies are already identical.
 
     python3 scripts/analysis/scripted_effect_budget.py             # the count, the budget, the largest files
-    python3 scripts/analysis/scripted_effect_budget.py --check     # exit 1 over budget (preflight, CI)
+    python3 scripts/analysis/scripted_effect_budget.py --check     # exit 1 over budget (preflight, CI); a WARNING
+                                                                    # line, still exit 0, past WARN_LINE
     python3 scripts/analysis/scripted_effect_budget.py --families  # families one parameterized effect could replace
 
 The lesson: docs/guides/scripting_best_practices.md, "The Game Hangs on Load Once Vanilla and Its Mods Define About
@@ -54,6 +55,11 @@ MEASURED_ON = "1.15.3"
 MEASURED_LOADS = 70000
 MEASURED_HANGS = None    # kept None: the harness hung at 8,199 (2026-12-12) below totals that loaded, so no figure
                          # past which it always hangs is known (game_qa reads this; #2554)
+
+# A lower line, never a failure (owner, 2026-12-14): past it `--check` still passes but prints a WARNING line, which
+# preflight shows as a note. The 2026-12-13 cut took the mod from 6,166 effects to about 5,130; this keeps growth back
+# to it visible long before the budget fails a merge.
+WARN_LINE = 5250
 
 # History: the 1.15.2 probe's figures, which effect_ceiling_probe.py reads.
 LOADED_ON_1_15_2 = 8189
@@ -214,6 +220,10 @@ def main(argv=None) -> int:
     if args.check and total(by_file) > mod_budget():
         print("\n" + FIX)
         return 1
+    if total(by_file) > WARN_LINE:
+        print(f"\nWARNING: {total(by_file):,} scripted effects is past the warning line of {WARN_LINE:,} (not a "
+              "failure). Inline a one-caller helper or fold a family before adding more: "
+              "python3 scripts/analysis/scripted_effect_inventory.py lists the candidates.")
     return 0
 
 
