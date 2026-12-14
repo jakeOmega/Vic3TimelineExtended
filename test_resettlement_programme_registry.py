@@ -618,8 +618,8 @@ class TransferTests(unittest.TestCase):
         # drops every count. Exact only while all three hold.
         walk = squash(block(read(EFFECTS), "resettlement_run_destination"))
         # has_variable first: the debug console's tooltip walks this with nothing written (tooltip_walk_variable_audit)
-        self.assertIn("limit = { OR = { NOT = { has_variable = rs_elig_code } "
-                      "NOT = { var:rs_elig_code = scope:rs_destination.var:rs_programme } } } "
+        self.assertIn("limit = { has_variable = rs_elig_code "
+                      "NOT = { var:rs_elig_code = scope:rs_destination.var:rs_programme } } "
                       "every_scope_state = { limit = { has_variable = rs_elig } remove_variable = rs_elig } "
                       "set_variable = { name = rs_elig_code value = scope:rs_destination.var:rs_programme }", walk)
         self.assertIn("NOT = { has_variable = rs_elig } } "

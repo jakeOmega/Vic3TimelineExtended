@@ -3974,8 +3974,10 @@ te_rb_name_all = {
 				has_variable = te_rb_anchor
 			}
 			order_by = te_rb_nm_order
+			# every bloc: max is a count (min = 0 max = N runs on N), and a country holds at most te_rb_cap_max, 5.
+			# At 4 a country's fifth bloc was never named (DAR, RUS and UNA in the owner's game of 2026-12-13)
 			min = 0
-			max = 4
+			max = 5
 			check_range_bounds = no
 			te_rb_name_one = yes
 		}
@@ -4001,8 +4003,10 @@ te_rb_nm_dedupe = {
 				has_variable = te_rb_anchor
 			}
 			order_by = te_rb_nm_order
+			# every bloc: max is a count (min = 0 max = N runs on N), and a country holds at most te_rb_cap_max, 5.
+			# At 4 a country's fifth bloc was never named (DAR, RUS and UNA in the owner's game of 2026-12-13)
 			min = 0
-			max = 4
+			max = 5
 			check_range_bounds = no
 			save_scope_as = te_rb_nm_me
 			if = {

@@ -1673,12 +1673,13 @@ Don't apply ministry laws via broad filters like `is_country_type = recognized` 
 set and that no read can fetch. A later `has_variable = X  var:X > 0` logs, at the read just after its guard, three
 lines together: `Failed to fetch variable for 'X' due to not being set`, `Event target link 'var' returned an unset
 scope` and `Invalid left side during comparison 'var'`. The Regional Blocs' ledger copied a bloc's name code
-(`te_pa_ledger_effects.txt`) behind a test of its body word, which the monthly pass gives a bloc before its first
-naming. Three of the 35 blocs in the owner's exit save of 2026-12-13 had the word and no name. The bloc-name custom
+(`te_pa_ledger_effects.txt`) behind a test of its body word, which the monthly pass gives every bloc, named or not.
+Three of the 35 blocs in the owner's exit save of 2026-12-13 had the word and no name: each was its country's fifth,
+which the naming walk (`ordered_in_list` with `max = 4`) never reached. The bloc-name custom
 loc `te_rb_nm_unit` then logged the three lines 63 times each at its `te_pa_l_rb_nm` read, behind that read's
 `has_variable`. The custom loc's `AND`s stop at their first false child (the sibling branches, with their own `?=`
-first, logged nothing), so the guard passed, and the copy is the explanation that fits. It was not read from a save:
-the ledger lines involved had rotated out. Guard each copy with `has_variable` on the source variable itself, not a
+first, logged nothing), so the guard passed, and the copy is the explanation that fits. The ledger lines involved had
+rotated out of the save, but the three blocs it held unnamed were there. Guard each copy with `has_variable` on the source variable itself, not a
 sibling, as `te_rb_st_name_copy` does; `test_rb_politics.py`'s `NameCopyTest` holds every copy of a bloc's name part
 to that.
 

@@ -169,9 +169,27 @@ class NameTest(unittest.TestCase):
                 self.assertIsNone(re.search(r"var:te_rb_nm(_s)?\b", bare(text(path))))
 
 
+class NamingWalkTest(unittest.TestCase):
+    """Both naming walks reach every bloc a country can hold. An ordered_ walk's max is a count (min = 0 max = N runs
+    on N elements, measured in game 2026-11-28), and at max = 4 with te_rb_cap_max at 5 a country's fifth bloc was
+    never named: DAR, RUS and UNA each had one in the owner's exit save of 2026-12-13."""
+
+    def test_the_walks_reach_the_cap(self):
+        cap = re.search(r"^te_rb_cap_max = (\d+)", text(ROOT / "common/script_values/te_rb_weights_generated.txt"),
+                        re.M)
+        self.assertIsNotNone(cap)
+        effects = top_level(EFFECTS)
+        for name in ("te_rb_name_all", "te_rb_nm_dedupe"):
+            with self.subTest(effect=name):
+                walk = re.search(r"ordered_in_list = \{.*?\bmax = (\d+)", effects[name], re.S)
+                self.assertIsNotNone(walk)
+                self.assertGreaterEqual(int(walk.group(1)), int(cap.group(1)))
+
+
 class NameCopyTest(unittest.TestCase):
-    """A copy of a bloc's name part is guarded by that part. The monthly te_rb_nm_ub_n gives a bloc its unit and body
-    words before its first naming, so te_rb_nm_b stood for a name that wasn't there yet: the ledger copied the unset
+    """A copy of a bloc's name part is guarded by that part. The monthly te_rb_nm_ub_n gives every bloc its unit and
+    body words, named or not (a country's fifth bloc went unnamed while the naming walk ran on four), so te_rb_nm_b
+    stood for a name that wasn't there: the ledger copied the unset
     te_rb_nm into a variable has_variable sees and no read can fetch, and te_rb_nm_unit logged 189 lines (the owner's
     game of 2026-12-13, three of 35 blocs unnamed at the exit save)."""
 
