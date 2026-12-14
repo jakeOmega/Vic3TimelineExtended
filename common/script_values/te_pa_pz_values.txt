@@ -1,0 +1,118 @@
+﻿# Private Actors: Directed Privatization's numbers (docs/systems/mod_systems/private_actors.md § Directed
+# Privatization). Every figure is a first guess (the owner's brief of 2026-12-14 leaves the tuning to the builder).
+
+# A discounted sale's share of the market cost.
+te_pa_pz_disc_share = 0.5
+# Favor a level earns, a level being te_pa_pz_unit_pts construction points (a medium building's), and the most one
+# transfer earns: none at the market rate, some at a discount, more as a grant. Earned Favor, so it restarts the fade's
+# grace (te_pa_fv_why_restarts_earned).
+te_pa_pz_unit_pts = 400
+te_pa_pz_fv_disc_per = 2
+te_pa_pz_fv_disc_cap = 15
+te_pa_pz_fv_grant_per = 5
+te_pa_pz_fv_grant_cap = 30
+
+# Country scope. A construction point's price: the construction good's (te_construction_market_price: its market price,
+# scaled as construction costs are), or under direct construction, which has no market for it, its base price scaled the
+# same way.
+te_pa_pz_point_price = {
+	value = TE_CONSTRUCTION_MARKET_SERVICES_PRICE
+	multiply = te_construction_market_goods_per_point
+	if = {
+		limit = {
+			te_free_market_construction_on = yes
+			exists = market
+		}
+		value = te_construction_market_price
+	}
+}
+
+# Building scope. The government's levels in it (the fraction it owns of the level, rounded), its levels queued, and
+# the levels its country's private investors own (the country's and its investors' less the government's).
+te_pa_pz_g_value = {
+	value = country_ownership_fraction
+	multiply = level
+	round = yes
+}
+te_pa_pz_queued_value = {
+	value = level_after_queued_constructions
+	subtract = level
+}
+te_pa_pz_dom_private_value = {
+	value = "levels_owned_by_country(scope:te_pa_home)"
+	subtract = te_pa_pz_g_value
+}
+
+# A line's scope (te_pa_pz_effects.txt: var:te_pa_pz_firm, _state, _bt, _lv, _g, _pts, _cost, stored at the list's
+# click). What the firm can spend (its Funds above its reserve, te_pa_st_reserve_value), and the levels each tier moves:
+# all the government's (no more than te_pa_pz_k_max) as a grant, and as many as its Funds buy at the market rate or at
+# the discount.
+te_pa_pz_room = {
+	value = var:te_pa_pz_firm.te_pa_v_funds
+	subtract = var:te_pa_pz_firm.te_pa_st_reserve_value
+	min = 0
+}
+te_pa_pz_k_grant = {
+	value = var:te_pa_pz_g
+	max = te_pa_pz_k_max
+}
+# The most levels one transfer moves (the firm's block can write no more than te_pa_pz_f_max, its own count included:
+# te_pa_pz_move takes fewer where the firm already holds many).
+te_pa_pz_k_max = 50
+te_pa_pz_k_market = {
+	value = te_pa_pz_room
+	divide = {
+		value = var:te_pa_pz_cost
+		min = 1
+	}
+	floor = yes
+	max = te_pa_pz_k_grant
+}
+te_pa_pz_k_disc = {
+	value = te_pa_pz_room
+	divide = {
+		value = var:te_pa_pz_cost
+		multiply = te_pa_pz_disc_share
+		min = 1
+	}
+	floor = yes
+	max = te_pa_pz_k_grant
+}
+# What each tier costs the firm, and the Favor it earns.
+te_pa_pz_pay_market = {
+	value = te_pa_pz_k_market
+	multiply = var:te_pa_pz_cost
+}
+te_pa_pz_pay_disc = {
+	value = te_pa_pz_k_disc
+	multiply = var:te_pa_pz_cost
+	multiply = te_pa_pz_disc_share
+}
+te_pa_pz_pay_grant = 0
+te_pa_pz_fv_market = 0
+te_pa_pz_fv_disc = {
+	value = te_pa_pz_k_disc
+	multiply = var:te_pa_pz_pts
+	divide = te_pa_pz_unit_pts
+	multiply = te_pa_pz_fv_disc_per
+	max = te_pa_pz_fv_disc_cap
+	round = yes
+}
+te_pa_pz_fv_grant = {
+	value = te_pa_pz_k_grant
+	multiply = var:te_pa_pz_pts
+	divide = te_pa_pz_unit_pts
+	multiply = te_pa_pz_fv_grant_per
+	max = te_pa_pz_fv_grant_cap
+	round = yes
+}
+# A level's market cost at the discount, for the hover of a tier the Funds cannot reach.
+te_pa_pz_cost_disc = {
+	value = var:te_pa_pz_cost
+	multiply = te_pa_pz_disc_share
+}
+
+# Company scope (the firm, root the country), a transfer's payment: the sum te_pa_pz_do staged on the country.
+te_pa_pz_pay_value = {
+	value = root.var:te_pa_pz_pay
+}

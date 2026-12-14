@@ -1,0 +1,51 @@
+﻿# Private Actors: Directed Privatization (docs/systems/mod_systems/private_actors.md § Directed Privatization). The
+# owner's brief of 2026-12-14, Feature 1. The values are in te_pa_pz_values.txt, the effects in te_pa_pz_effects.txt,
+# the generated dispatch in te_pa_gen_pz_effects.txt (scripts/generators/gen_pa_privatize.py).
+
+# Country scope. The government may hand its buildings to its firms: the rule is on, and a company may own buildings
+# here. Command Economy leaves privatization to companies (country_disable_non_company_privatization_bool), so it is
+# open there; Cooperative Ownership collectivizes private holdings, so it is closed.
+te_pa_pz_law_open = {
+	te_pa_on = yes
+	custom_tooltip = {
+		text = te_pa_pz_law_tt
+		NOT = { has_law = law_type:law_cooperative_ownership }
+	}
+}
+
+# Building scope. Levels queued for construction: a government level queued at the transfer would finish the
+# government's, so a site with any is not listed.
+te_pa_pz_no_queue = {
+	te_pa_pz_queued_value < 1
+}
+
+# State scope (scope:te_pa_home the government). B, a building type of a firm's. The site may be handed to the firm: the
+# building stands, the government owns a level of it and no more than the dispatch can write (te_pa_pz_g_max), nothing
+# is queued, and its country's private investors hold fewer than te_pa_pz_f_max levels, so the firm's count, read at the
+# transfer (te_pa_pz_move), and the levels it takes fit the firm's block.
+te_pa_pz_site_ok = {
+	b:$B$ ?= {
+		level >= 1
+		te_pa_pz_g_value >= 1
+		te_pa_pz_g_value <= te_pa_pz_g_max
+		te_pa_pz_no_queue = yes
+		te_pa_pz_dom_private_value < te_pa_pz_f_max
+	}
+}
+
+# Country scope (the player), scope:te_pa_pz_line a line. Its firm stands, its state is still ours, and the TIER's
+# count of levels (te_pa_pz_k_<TIER>) is one or more: for a sale, the Funds above its reserve buy at least a level.
+te_pa_pz_can_line = {
+	te_pa_pz_law_open = yes
+	custom_tooltip = {
+		text = te_pa_pz_gone_tt
+		scope:te_pa_pz_line ?= {
+			var:te_pa_pz_firm ?= { has_variable = te_pa_init }
+			var:te_pa_pz_state ?= { owner ?= root }
+		}
+	}
+	custom_tooltip = {
+		text = te_pa_pz_funds_$TIER$_tt
+		scope:te_pa_pz_line ?= { te_pa_pz_k_$TIER$ >= 1 }
+	}
+}

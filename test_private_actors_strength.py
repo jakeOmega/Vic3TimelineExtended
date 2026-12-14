@@ -45,7 +45,7 @@ HOLDINGS = {
 }
 # secret: a spend the state doesn't know of (second pass, the row's secrecy), on no row field.
 # "rival": issue #2160, pressing a rival openly (test_private_actors_rivals.py).
-USES = {"points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "secret", "rival"}
+USES = {"points", "upkeep", "found", "camp", "tech", "labor", "abroad", "other", "secret", "rival", "works"}
 
 
 def read(rel) -> str:

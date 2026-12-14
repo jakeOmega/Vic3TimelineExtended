@@ -638,6 +638,10 @@ PA_LEDGER = {
     255: ("state", "loses its monopoly charter: a law forbids monopolies"),
     256: ("state", "keeps its monopoly charter ten more years under a law that forbids monopolies"),
     257: ("outcome", "loses its monopoly charter: its ten years under a law that forbids monopolies are out"),
+    # Directed Privatization (te_pa_pz_effects.txt; 260-262): the government sells, discounts or grants a firm its levels.
+    260: ("state", "buys government levels at the market rate"),
+    261: ("state", "buys government levels at a discount"),
+    262: ("state", "is granted government levels"),
     # The actor chassis S3, a movement actor's own lines (te_pa_ma_effects.txt; 340-359 the chassis's): its record
     # attached, re-formed and suspended (S4's), and a new voice, the record's own events; its condition weakening, a
     # threshold crossed. Its goals' (301-339, S5) are added when they land; the organizations' (360 and up) below.

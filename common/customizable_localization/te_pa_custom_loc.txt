@@ -756,6 +756,19 @@ te_pa_ledger_line = {
 		trigger = { var:te_pa_l_verb ?= 257 }
 		localization_key = te_pa_ledger_verb_257
 	}
+	# Directed Privatization (te_pa_pz_effects.txt): bought at the market rate, at a discount, granted.
+	text = {
+		trigger = { var:te_pa_l_verb ?= 260 }
+		localization_key = te_pa_ledger_verb_260
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 261 }
+		localization_key = te_pa_ledger_verb_261
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 262 }
+		localization_key = te_pa_ledger_verb_262
+	}
 	# A movement actor's own lines (the chassis design § 7.6; te_pa_ledger_effects.txt lists them), written after the
 	# movement's name: 340-342 its host's (S4's attach and suspend), 343 and 344 its turn's (te_pa_ma_turn).
 	text = {

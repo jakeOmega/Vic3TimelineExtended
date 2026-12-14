@@ -148265,6 +148265,10 @@ te_pa_gen_ma_mirror_write = {
 		else_if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_other_y } } set_variable = { name = te_pa_mam_out_other_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_other_y } }
 		else_if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_works_acc } } set_variable = { name = te_pa_mam_out_works_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_works_acc } }
+		else_if = { limit = { has_variable = te_pa_mam_out_works_acc_$MV$ } remove_variable = te_pa_mam_out_works_acc_$MV$ }
+		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_works_y } } set_variable = { name = te_pa_mam_out_works_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_works_y } }
+		else_if = { limit = { has_variable = te_pa_mam_out_works_y_$MV$ } remove_variable = te_pa_mam_out_works_y_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_rival_acc } } set_variable = { name = te_pa_mam_out_rival_acc_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_rival_acc } }
 		else_if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
 		if = { limit = { scope:te_pa_mam_actor = { has_variable = te_pa_out_rival_y } } set_variable = { name = te_pa_mam_out_rival_y_$MV$ value = scope:te_pa_mam_actor.var:te_pa_out_rival_y } }
@@ -148713,6 +148717,10 @@ te_pa_gen_ma_mirror_read = {
 	else_if = { limit = { has_variable = te_pa_out_other_acc } remove_variable = te_pa_out_other_acc }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_other_y_$MV$ } } set_variable = { name = te_pa_out_other_y value = scope:te_pa_home.var:te_pa_mam_out_other_y_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_out_other_y } remove_variable = te_pa_out_other_y }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_works_acc_$MV$ } } set_variable = { name = te_pa_out_works_acc value = scope:te_pa_home.var:te_pa_mam_out_works_acc_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_works_acc } remove_variable = te_pa_out_works_acc }
+	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_works_y_$MV$ } } set_variable = { name = te_pa_out_works_y value = scope:te_pa_home.var:te_pa_mam_out_works_y_$MV$ } }
+	else_if = { limit = { has_variable = te_pa_out_works_y } remove_variable = te_pa_out_works_y }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_rival_acc_$MV$ } } set_variable = { name = te_pa_out_rival_acc value = scope:te_pa_home.var:te_pa_mam_out_rival_acc_$MV$ } }
 	else_if = { limit = { has_variable = te_pa_out_rival_acc } remove_variable = te_pa_out_rival_acc }
 	if = { limit = { scope:te_pa_home = { has_variable = te_pa_mam_out_rival_y_$MV$ } } set_variable = { name = te_pa_out_rival_y value = scope:te_pa_home.var:te_pa_mam_out_rival_y_$MV$ } }
@@ -149126,6 +149134,8 @@ te_pa_gen_ma_mirror_drop = {
 	if = { limit = { has_variable = te_pa_mam_out_abroad_y_$MV$ } remove_variable = te_pa_mam_out_abroad_y_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_works_acc_$MV$ } remove_variable = te_pa_mam_out_works_acc_$MV$ }
+	if = { limit = { has_variable = te_pa_mam_out_works_y_$MV$ } remove_variable = te_pa_mam_out_works_y_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_out_rival_y_$MV$ } remove_variable = te_pa_mam_out_rival_y_$MV$ }
 	if = { limit = { has_variable = te_pa_mam_out_secret_acc_$MV$ } remove_variable = te_pa_mam_out_secret_acc_$MV$ }
@@ -149415,6 +149425,10 @@ te_pa_gen_ma_cw_restore = {
 		else_if = { limit = { has_variable = te_pa_mam_out_other_acc_$MV$ } remove_variable = te_pa_mam_out_other_acc_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_other_y_$MV$ } } set_variable = { name = te_pa_mam_out_other_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_other_y_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_out_other_y_$MV$ } remove_variable = te_pa_mam_out_other_y_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_works_acc_$MV$ } } set_variable = { name = te_pa_mam_out_works_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_works_acc_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_works_acc_$MV$ } remove_variable = te_pa_mam_out_works_acc_$MV$ }
+		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_works_y_$MV$ } } set_variable = { name = te_pa_mam_out_works_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_works_y_$MV$ } }
+		else_if = { limit = { has_variable = te_pa_mam_out_works_y_$MV$ } remove_variable = te_pa_mam_out_works_y_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_rival_acc_$MV$ } } set_variable = { name = te_pa_mam_out_rival_acc_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_rival_acc_$MV$ } }
 		else_if = { limit = { has_variable = te_pa_mam_out_rival_acc_$MV$ } remove_variable = te_pa_mam_out_rival_acc_$MV$ }
 		if = { limit = { scope:te_cw_loser = { has_variable = te_pa_mam_out_rival_y_$MV$ } } set_variable = { name = te_pa_mam_out_rival_y_$MV$ value = scope:te_cw_loser.var:te_pa_mam_out_rival_y_$MV$ } }

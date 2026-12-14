@@ -708,6 +708,7 @@ te_pa_page_funds_read = {
 				AND = { has_variable = te_pa_r_out_labor var:te_pa_r_out_labor > 0 }
 				AND = { has_variable = te_pa_r_out_abroad var:te_pa_r_out_abroad > 0 }
 				AND = { has_variable = te_pa_r_out_other var:te_pa_r_out_other > 0 }
+				AND = { has_variable = te_pa_r_out_works var:te_pa_r_out_works > 0 }
 				# Issue #2160: pressing its rivals openly.
 				AND = { has_variable = te_pa_r_out_rival var:te_pa_r_out_rival > 0 }
 			}

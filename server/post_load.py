@@ -55,6 +55,7 @@ POST_LOAD_REGENERATORS = [
     ("gen_assimilation_cultures",     "scripts.generators.gen_assimilation_cultures"),
     ("gen_private_actors",            "scripts.generators.gen_private_actors"),
     ("gen_pa_concession_pull",            "scripts.generators.gen_pa_concession_pull"),
+    ("gen_pa_privatize",              "scripts.generators.gen_pa_privatize"),
     ("organize_loc",                  "organize_loc"),
     ("gen_event_inventory",           "gen_event_inventory"),
     # Keep LAST: prepend UTF-8 BOM to any mod .txt the generators above (or a

@@ -1,0 +1,238 @@
+﻿# Private Actors: Directed Privatization (docs/systems/mod_systems/private_actors.md § Directed Privatization; the
+# owner's brief of 2026-12-14, Feature 1). On a firm's page the player lists the buildings of the firm's types whose
+# government levels may be handed to it (te_pa_pz_list_open), and hands one to it at the market rate, at a discount or
+# as a grant (te_pa_pz_do). The move is the generated te_pa_gen_pz_give (scripts/generators/gen_pa_privatize.py): two
+# create_building calls that set the firm's count to k and the government's to G - k, with the building's level,
+# staff, methods and cash kept (read in game, 2026-12-14, PR #2634).
+# The firm may hold levels of the building already: its count is read at the transfer (te_pa_pz_move).
+#
+# A line is a script container (tag te_pa_pz, parent its state) on the player's list te_pa_pz_rows: te_pa_pz_firm,
+# te_pa_pz_state, te_pa_pz_bt (the building type's number, te_pa_pz_bt_name), te_pa_pz_lv (its level), te_pa_pz_g (the
+# government's levels), te_pa_pz_pts (its construction points a level) and te_pa_pz_cost (a level's market cost),
+# stored at the click: the figures describe the site as it was then, and the transfer reads it again. The country's
+# te_pa_pz_open_firm names the firm listed. Ledger lines 260 (sold at the market rate), 261 (at a discount), 262
+# (granted); the Funds spent count as works (te_pa_out_works).
+
+# State scope (ROOT and scope:te_pa_home the government, scope:te_pa_act_firm the firm), from te_pa_gen_pz_scan: a
+# line for building type B, numbered N, in this state.
+te_pa_pz_line_new = {
+	save_scope_as = te_pa_pz_new_st
+	b:$B$ ?= { save_scope_as = te_pa_pz_b }
+	clear_saved_scope = te_pa_pz_new
+	create_container = {
+		tags = { te_pa_pz }
+		parent = scope:te_pa_pz_new_st
+		save_scope_as = te_pa_pz_new
+	}
+	scope:te_pa_pz_new ?= {
+		set_variable = { name = te_pa_pz_firm value = scope:te_pa_act_firm }
+		set_variable = { name = te_pa_pz_state value = scope:te_pa_pz_new_st }
+		set_variable = { name = te_pa_pz_bt value = $N$ }
+		set_variable = { name = te_pa_pz_lv value = scope:te_pa_pz_b.level }
+		set_variable = { name = te_pa_pz_g value = scope:te_pa_pz_b.te_pa_pz_g_value }
+		set_variable = { name = te_pa_pz_pts value = bt:$B$.required_construction }
+		set_variable = { name = te_pa_pz_cost value = { value = bt:$B$.required_construction multiply = root.te_pa_pz_point_price } }
+		root = { add_to_variable_list = { name = te_pa_pz_rows target = scope:te_pa_pz_new } }
+	}
+	clear_saved_scope = te_pa_pz_new
+	clear_saved_scope = te_pa_pz_b
+	clear_saved_scope = te_pa_pz_new_st
+}
+
+# State scope (the line's state; ROOT and scope:te_pa_home the government, scope:te_pa_act_firm the firm), from
+# te_pa_gen_pz_give: firm type TYPE, building type B. The site is read again (te_pa_pz_site_ok). Then the firm's count C
+# and the government's G are read in two calls each (the brief's Addendum; the probe in docs/testing/probes/pa_two_call/
+# passed on 2026-12-14): the firm's block set to 1 moves the level by 1 - C, so C = L0 - L1 + 1, and the government's
+# the same. The firm takes k, root's te_pa_pz_k_want or fewer (no more than G, nor than te_pa_pz_f_max - C), and the two
+# blocks are written as C + k and G - k; with k 0 they are written back as C and G. The building keeps its level, staff,
+# methods and cash through the four calls (read in game). Sets root's te_pa_pz_moved to k, 0 when none moved.
+#
+# Self-check pa_privatize_transfer (once a game, the first transfer): read in the same effect, the building's level is
+# the one before and the government's levels are G - k. BROKEN names the counts; fallback: list only buildings the
+# government owns whole and write the firm's block as k (the case read in game on 2026-12-14, PR #2634).
+te_pa_pz_move = {
+	root = { set_variable = { name = te_pa_pz_moved value = 0 } }
+	if = {
+		limit = {
+			owner ?= root
+			te_pa_pz_site_ok = { B = $B$ }
+		}
+		b:$B$ = { save_scope_as = te_pa_pz_b }
+		root = {
+			set_variable = { name = te_pa_pz_l0 value = scope:te_pa_pz_b.level }
+			set_variable = { name = te_pa_pz_fc value = 1 }
+		}
+		te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+		b:$B$ = { save_scope_as = te_pa_pz_b }
+		root = {
+			set_variable = { name = te_pa_pz_l1 value = scope:te_pa_pz_b.level }
+			set_variable = { name = te_pa_pz_c value = { value = var:te_pa_pz_l0 subtract = var:te_pa_pz_l1 add = 1 } }
+			set_variable = { name = te_pa_pz_gc value = 1 }
+		}
+		te_pa_pz_gov_to = { B = $B$ }
+		b:$B$ = { save_scope_as = te_pa_pz_b }
+		root = {
+			set_variable = { name = te_pa_pz_l2 value = scope:te_pa_pz_b.level }
+			set_variable = { name = te_pa_pz_g0 value = { value = var:te_pa_pz_l1 subtract = var:te_pa_pz_l2 add = 1 } }
+			set_variable = { name = te_pa_pz_k value = { value = te_pa_pz_f_max subtract = var:te_pa_pz_c } }
+			set_variable = { name = te_pa_pz_k value = { value = var:te_pa_pz_k_want max = var:te_pa_pz_g0 max = var:te_pa_pz_k min = 0 } }
+			set_variable = { name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = var:te_pa_pz_k } }
+			set_variable = { name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k } }
+		}
+		te_pa_pz_firm_to = { TYPE = $TYPE$ B = $B$ }
+		te_pa_pz_gov_to = { B = $B$ }
+		if = {
+			limit = { root.var:te_pa_pz_k >= 1 }
+			root = { set_variable = { name = te_pa_pz_moved value = var:te_pa_pz_k } }
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_pa_sc_pz_done } }
+			set_global_variable = { name = te_pa_sc_pz_done value = 1 }
+			set_global_variable = { name = te_pa_sc_pz_l0 value = root.var:te_pa_pz_l0 }
+			set_global_variable = { name = te_pa_sc_pz_gl value = root.var:te_pa_pz_gc }
+			set_global_variable = { name = te_pa_sc_pz_c value = root.var:te_pa_pz_c }
+			set_global_variable = { name = te_pa_sc_pz_k value = root.var:te_pa_pz_k }
+			set_global_variable = { name = te_pa_sc_pz_l1 value = -1 }
+			set_global_variable = { name = te_pa_sc_pz_g1 value = -1 }
+			b:$B$ ?= {
+				set_global_variable = { name = te_pa_sc_pz_l1 value = level }
+				set_global_variable = { name = te_pa_sc_pz_g1 value = te_pa_pz_g_value }
+			}
+			if = {
+				limit = {
+					global_var:te_pa_sc_pz_l1 = global_var:te_pa_sc_pz_l0
+					global_var:te_pa_sc_pz_g1 = global_var:te_pa_sc_pz_gl
+				}
+				debug_log = "TE_SELF_CHECK OK pa_privatize_transfer level=[GetGlobalVariable('te_pa_sc_pz_l0').GetValue|0]->[GetGlobalVariable('te_pa_sc_pz_l1').GetValue|0] firm_had=[GetGlobalVariable('te_pa_sc_pz_c').GetValue|0] moved=[GetGlobalVariable('te_pa_sc_pz_k').GetValue|0] gov=[GetGlobalVariable('te_pa_sc_pz_g1').GetValue|0] want_gov=[GetGlobalVariable('te_pa_sc_pz_gl').GetValue|0] (the counts read in two calls, then the levels moved in place) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN pa_privatize_transfer level=[GetGlobalVariable('te_pa_sc_pz_l0').GetValue|0]->[GetGlobalVariable('te_pa_sc_pz_l1').GetValue|0] firm_had=[GetGlobalVariable('te_pa_sc_pz_c').GetValue|0] moved=[GetGlobalVariable('te_pa_sc_pz_k').GetValue|0] gov=[GetGlobalVariable('te_pa_sc_pz_g1').GetValue|0] want_gov=[GetGlobalVariable('te_pa_sc_pz_gl').GetValue|0] (the level moved, or the government kept another count: the two-call read or the in-place write went wrong. Fallback: list only buildings the government owns whole and write the firm's block as k) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_global_variable = te_pa_sc_pz_l0
+			remove_global_variable = te_pa_sc_pz_l1
+			remove_global_variable = te_pa_sc_pz_g1
+			remove_global_variable = te_pa_sc_pz_gl
+			remove_global_variable = te_pa_sc_pz_c
+			remove_global_variable = te_pa_sc_pz_k
+		}
+		clear_saved_scope = te_pa_pz_b
+	}
+}
+
+# Country scope (the player; scope:te_pa_row the firm's row, or scope:te_pa_act_firm the firm), the list's click or a
+# transfer's: the old list goes, and the firm's lines are made. Behind a click-only marker: a button's tooltip walk
+# makes and destroys nothing.
+te_pa_pz_list_open = {
+	set_variable = te_pa_pz_click
+	if = {
+		limit = { has_variable = te_pa_pz_click }
+		remove_variable = te_pa_pz_click
+		te_pa_pz_list_clear = yes
+		save_scope_as = te_pa_home
+		scope:te_pa_row ?= { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
+		if = {
+			limit = {
+				exists = scope:te_pa_act_firm
+				te_pa_pz_law_open = yes
+			}
+			set_variable = { name = te_pa_pz_open_firm value = scope:te_pa_act_firm }
+			te_pa_gen_pz_scan = yes
+		}
+	}
+}
+
+# Country scope. The lines go: onto a temporary list, then destroyed (a list is never edited while it is walked). The
+# list's Close, a new list, and the rule's teardown.
+te_pa_pz_list_clear = {
+	if = {
+		limit = { has_variable_list = te_pa_pz_rows }
+		every_in_list = {
+			variable = te_pa_pz_rows
+			add_to_temporary_list = te_pa_pz_gone
+		}
+		clear_variable_list = te_pa_pz_rows
+		every_in_list = {
+			list = te_pa_pz_gone
+			destroy_container = yes
+		}
+	}
+	te_pa_drop = { VAR = te_pa_pz_open_firm }
+}
+
+# Country scope (the player), scope:te_pa_pz_line the line: a line's Sell (TIER market), Discount (disc) or Grant
+# (grant), its ledger line VERB. The firm takes the tier's levels (te_pa_pz_k_<TIER>, read from its Funds now), pays the tier's price into the
+# treasury from its Funds (te_pa_spend_funds, USE works) and earns the tier's Favor (earned); a ledger line (VERB: 260,
+# 261, 262) names the building, the state, the levels and the terms. Then the list is made again, since the site has
+# changed. Behind a click-only marker.
+te_pa_pz_do = {
+	custom_tooltip = te_pa_pz_does_$TIER$_tt
+	set_variable = te_pa_pz_click2
+	if = {
+		limit = { has_variable = te_pa_pz_click2 }
+		remove_variable = te_pa_pz_click2
+		save_scope_as = te_pa_home
+		clear_saved_scope = te_pa_act_firm
+		scope:te_pa_pz_line = {
+			var:te_pa_pz_firm ?= { save_scope_as = te_pa_act_firm }
+			var:te_pa_pz_state ?= { save_scope_as = te_pa_pz_st }
+		}
+		set_variable = { name = te_pa_pz_bt_n value = scope:te_pa_pz_line.var:te_pa_pz_bt }
+		set_variable = { name = te_pa_pz_k_want value = scope:te_pa_pz_line.te_pa_pz_k_$TIER$ }
+		set_variable = { name = te_pa_pz_unit_pay value = { value = scope:te_pa_pz_line.te_pa_pz_pay_$TIER$ divide = { value = var:te_pa_pz_k_want min = 1 } } }
+		set_variable = { name = te_pa_pz_moved value = 0 }
+		if = {
+			limit = {
+				exists = scope:te_pa_act_firm
+				exists = scope:te_pa_pz_st
+				var:te_pa_pz_k_want >= 1
+			}
+			te_pa_gen_pz_give = yes
+		}
+		if = {
+			limit = { var:te_pa_pz_moved >= 1 }
+			set_variable = { name = te_pa_pz_pay value = { value = var:te_pa_pz_unit_pay multiply = var:te_pa_pz_moved } }
+			set_variable = { name = te_pa_pz_fv value = { value = scope:te_pa_pz_line.te_pa_pz_fv_$TIER$ multiply = var:te_pa_pz_moved divide = { value = var:te_pa_pz_k_want min = 1 } round = yes } }
+			scope:te_pa_act_firm = {
+				if = {
+					limit = { root.var:te_pa_pz_pay > 0 }
+					te_pa_spend_funds = { AMOUNT = te_pa_pz_pay_value USE = works }
+					if = {
+						limit = { var:te_pa_spent ?= 1 }
+						root = { add_treasury = var:te_pa_pz_pay }
+					}
+				}
+				if = {
+					limit = { root.var:te_pa_pz_fv > 0 }
+					te_pa_favor_set = { BY = root.var:te_pa_pz_fv WHY = earned }
+				}
+				save_scope_as = te_pa_l_actor
+				save_scope_value_as = { name = te_pa_l_size value = root.var:te_pa_pz_moved }
+				scope:te_pa_pz_st = { save_scope_as = te_pa_l_target }
+				scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 } }
+				scope:te_pa_l_new ?= {
+					set_variable = { name = te_pa_pz_bt value = root.var:te_pa_pz_bt_n }
+					set_variable = { name = te_pa_pz_paid value = root.var:te_pa_pz_pay }
+					set_variable = { name = te_pa_pz_fv value = root.var:te_pa_pz_fv }
+				}
+				te_pa_row_sync = yes
+			}
+			te_pa_pz_list_open = yes
+		}
+		te_pa_drop = { VAR = te_pa_pz_bt_n }
+		te_pa_drop = { VAR = te_pa_pz_k_want }
+		te_pa_drop = { VAR = te_pa_pz_unit_pay }
+		te_pa_drop = { VAR = te_pa_pz_moved }
+		te_pa_drop = { VAR = te_pa_pz_pay }
+		te_pa_drop = { VAR = te_pa_pz_fv }
+		te_pa_drop = { VAR = te_pa_pz_k }
+		te_pa_drop = { VAR = te_pa_pz_fc }
+		te_pa_drop = { VAR = te_pa_pz_gc }
+		te_pa_drop = { VAR = te_pa_pz_c }
+		te_pa_drop = { VAR = te_pa_pz_l0 }
+		te_pa_drop = { VAR = te_pa_pz_l1 }
+		te_pa_drop = { VAR = te_pa_pz_l2 }
+		te_pa_drop = { VAR = te_pa_pz_g0 }
+		clear_saved_scope = te_pa_pz_st
+		clear_saved_scope = te_pa_l_target
+	}
+}

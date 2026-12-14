@@ -1,0 +1,198 @@
+"""Private Actors' Directed Privatization (private_actors.md § Directed Privatization; the owner's brief of 2026-12-14,
+Feature 1): the generated dispatch is current and covers every firm type's eligible building types, the ladders write
+every count they can be asked for, the two-call read-and-set gives the counts it should under the engine's per-owner
+rule (read in game, PR #2634 and the probe in docs/testing/probes/pa_two_call/), and the money and Favor go where the
+brief says, behind the rule and the law."""
+from __future__ import annotations
+
+import re
+import sys
+import unittest
+
+from test_private_actors_basis import ROOT, block, parse, text
+
+sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+import gen_pa_privatize as gen  # noqa: E402
+import gen_private_actors as pa  # noqa: E402
+
+EFFECTS = "common/scripted_effects/te_pa_pz_effects.txt"
+GEN_EFFECTS = str(gen.EFFECTS_OUT)
+TRIGGERS = "common/scripted_triggers/te_pa_pz_triggers.txt"
+VALUES = "common/script_values/te_pa_pz_values.txt"
+SGUIS = "common/scripted_guis/te_pa_pz_sguis.txt"
+LOC = "localization/english/te_miscellaneous_l_english.yml"
+
+_STATE = None
+
+
+def state():
+    global _STATE
+    if _STATE is None:
+        _STATE = pa.load_state()
+    return _STATE
+
+
+def tearDownModule():
+    global _STATE
+    _STATE = None
+
+
+class GeneratedTest(unittest.TestCase):
+    def test_generated_files_are_current(self):
+        result = gen.regenerate(state(), dry_run=True)
+        self.assertFalse(result["changed"], f"stale: {result['changed_files']}; rerun "
+                         "python3 scripts/generators/gen_pa_privatize.py")
+
+    def test_every_eligible_type_is_scanned_and_given(self):
+        firms, buildings = gen.sectors_and_buildings(state())
+        index = {b: n for n, b in enumerate(buildings, start=1)}
+        src = text(GEN_EFFECTS)
+        scan, give = block(src, "te_pa_gen_pz_scan"), block(src, "te_pa_gen_pz_give")
+        for company, types in firms:
+            for b in types:
+                self.assertIn(f"te_pa_pz_line_new = {{ B = {b} N = {index[b]} }}", scan)
+                self.assertIn(f"var:te_pa_pz_bt_n ?= {index[b]} }} scope:te_pa_pz_st = {{ te_pa_pz_move = "
+                              f"{{ TYPE = {company} B = {b} }}", give)
+        for b in gen.EXCLUDED:
+            self.assertNotIn(f"B = {b} ", src, f"{b} is excluded ({gen.EXCLUDED[b]})")
+
+    def test_ladders_write_every_count(self):
+        src = text(GEN_EFFECTS)
+        firm = [int(n) for n in re.findall(r"root\.var:te_pa_pz_fc \?= (\d+) \}", block(src, "te_pa_pz_firm_to"))]
+        gov = [int(n) for n in re.findall(r"root\.var:te_pa_pz_gc \?= (\d+) \}", block(src, "te_pa_pz_gov_to"))]
+        self.assertEqual(firm, list(range(0, gen.F_MAX + 1)))
+        self.assertEqual(gov, list(range(0, gen.G_MAX + 1)))
+        for n in firm:
+            self.assertIn(f"type = $TYPE$ country = scope:te_pa_home levels = {n} }}", src)
+        for n in gov:
+            self.assertIn(f"country = {{ country = scope:te_pa_home levels = {n} }}", src)
+
+    def test_bounds_agree(self):
+        values = parse(str(gen.VALUES_OUT))
+        self.assertEqual(values["te_pa_pz_f_max"][1], str(gen.F_MAX))
+        self.assertEqual(values["te_pa_pz_g_max"][1], str(gen.G_MAX))
+        # a transfer's most fits the firm's block with room for one level it already holds
+        self.assertLess(int(parse(VALUES)["te_pa_pz_k_max"][1]), gen.F_MAX)
+
+
+class Building:
+    """The engine's rule read in game (PR #2634): each ownership block sets its owner's count, and the level is the
+    sum of the counts."""
+
+    def __init__(self, **owners):
+        self.owners = dict(owners)
+
+    @property
+    def level(self):
+        return sum(self.owners.values())
+
+    def block(self, owner, n):
+        self.owners[owner] = n
+
+
+def move(b: Building, k_want: int, f_max=gen.F_MAX):
+    """te_pa_pz_move's arithmetic, step for step."""
+    l0 = b.level
+    b.block("firm", 1)
+    l1 = b.level
+    c = l0 - l1 + 1
+    b.block("gov", 1)
+    l2 = b.level
+    g0 = l1 - l2 + 1
+    k = max(0, min(k_want, g0, f_max - c))
+    b.block("firm", c + k)
+    b.block("gov", g0 - k)
+    return c, g0, k
+
+
+class ReadAndSetTest(unittest.TestCase):
+    def test_counts_read_and_written(self):
+        for firm in (0, 1, 2, 7):
+            for gov in (1, 3, 12):
+                for other in (0, 4):
+                    for want in (1, 2, 50):
+                        b = Building(firm=firm, gov=gov, other=other)
+                        level = b.level
+                        c, g, k = move(b, want)
+                        self.assertEqual((c, g), (firm, gov))
+                        self.assertEqual(k, min(want, gov))
+                        self.assertEqual(b.level, level)
+                        self.assertEqual(b.owners, {"firm": firm + k, "gov": gov - k, "other": other})
+
+    def test_the_firms_block_is_never_overrun(self):
+        b = Building(firm=gen.F_MAX - 2, gov=10)
+        c, g, k = move(b, 10)
+        self.assertEqual(k, 2)
+        self.assertEqual(b.owners["firm"], gen.F_MAX)
+
+    def test_the_script_follows_the_model(self):
+        src = block(text(EFFECTS), "te_pa_pz_move")
+        for needle in ("name = te_pa_pz_fc value = 1 }",
+                       "name = te_pa_pz_c value = { value = var:te_pa_pz_l0 subtract = var:te_pa_pz_l1 add = 1 }",
+                       "name = te_pa_pz_gc value = 1 }",
+                       "name = te_pa_pz_g0 value = { value = var:te_pa_pz_l1 subtract = var:te_pa_pz_l2 add = 1 }",
+                       "value = var:te_pa_pz_k_want max = var:te_pa_pz_g0 max = var:te_pa_pz_k min = 0",
+                       "name = te_pa_pz_fc value = { value = var:te_pa_pz_c add = var:te_pa_pz_k }",
+                       "name = te_pa_pz_gc value = { value = var:te_pa_pz_g0 subtract = var:te_pa_pz_k }"):
+            self.assertIn(needle, src)
+        # the reads come after the calls they read, in order
+        order = [src.index(s) for s in ("te_pa_pz_l0 value", "te_pa_pz_firm_to", "te_pa_pz_l1 value",
+                                          "te_pa_pz_gov_to", "te_pa_pz_l2 value")]
+        self.assertEqual(order, sorted(order))
+        self.assertIn("te_pa_pz_site_ok = { B = $B$ }", src)
+
+
+class AccountingTest(unittest.TestCase):
+    def test_money_and_favor(self):
+        src = block(text(EFFECTS), "te_pa_pz_do")
+        self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_pz_pay_value USE = works }", src)
+        # the treasury takes only what was spent
+        spent = src.index("var:te_pa_spent ?= 1")
+        self.assertGreater(src.index("add_treasury = var:te_pa_pz_pay"), spent)
+        self.assertIn("te_pa_favor_set = { BY = root.var:te_pa_pz_fv WHY = earned }", src)
+        self.assertIn("te_pa_ledger_add = { VERB = $VERB$ KNOWN = 1 }", src)
+        # the move behind a click-only marker
+        self.assertLess(src.index("has_variable = te_pa_pz_click2"), src.index("te_pa_gen_pz_give = yes"))
+
+    def test_tiers(self):
+        sguis = parse(SGUIS)
+        values = parse(VALUES)
+        tiers = {"market": 260, "disc": 261, "grant": 262}
+        for tier, verb in tiers.items():
+            body = text(SGUIS)
+            self.assertIn(f"te_pa_pz_do = {{ TIER = {tier} VERB = {verb} }}", body)
+            self.assertIn(f"te_pa_pz_can_line = {{ TIER = {tier} }}", body)
+            self.assertIn(f"te_pa_pz_{tier}_sgui", sguis)
+            for v in (f"te_pa_pz_k_{tier}", f"te_pa_pz_pay_{tier}", f"te_pa_pz_fv_{tier}"):
+                self.assertIn(v, values)
+        self.assertEqual(values["te_pa_pz_pay_grant"][1], "0")
+        self.assertEqual(values["te_pa_pz_fv_market"][1], "0")
+        loc = text(LOC)
+        custom = text("common/customizable_localization/te_pa_custom_loc.txt")
+        for verb in tiers.values():
+            self.assertIn(f" te_pa_ledger_verb_{verb}:0 ", loc)
+            self.assertIn(f"var:te_pa_l_verb ?= {verb} }}", custom)
+
+    def test_gated(self):
+        trig = block(text(TRIGGERS), "te_pa_pz_law_open")
+        self.assertIn("te_pa_on = yes", trig)
+        self.assertIn("law_cooperative_ownership", trig)
+        self.assertNotIn("law_command_economy", trig)
+        self.assertIn("te_pa_pz_law_open = yes", block(text(TRIGGERS), "te_pa_pz_can_line"))
+        self.assertIn("te_pa_pz_law_open = yes", block(text(SGUIS), "te_pa_pz_list_sgui"))
+        gui = text("gui/te_pa_window.gui")
+        section = gui[gui.index("type te_pa_page_privatize"):gui.index("type te_pa_pz_line")]
+        self.assertIn("using = te_own_country_only", section)
+        self.assertIn("te_pa_page_privatize = {}", gui)
+        self.assertIn("te_pa_pz_list_clear = yes", block(text("common/scripted_effects/te_pa_core_effects.txt"),
+                                                          "te_pa_teardown"))
+
+    def test_site_needs_no_queue_and_fits_the_blocks(self):
+        trig = block(text(TRIGGERS), "te_pa_pz_site_ok")
+        for needle in ("te_pa_pz_no_queue = yes", "te_pa_pz_g_value >= 1", "te_pa_pz_g_value <= te_pa_pz_g_max",
+                       "te_pa_pz_dom_private_value < te_pa_pz_f_max"):
+            self.assertIn(needle, trig)
+
+
+if __name__ == "__main__":
+    unittest.main()
