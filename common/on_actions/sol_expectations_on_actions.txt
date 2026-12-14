@@ -8,7 +8,41 @@ on_monthly_pulse_country = {
 
 sol_expectations_monthly_on_action = {
 	effect = {
-		sol_expectations_monthly_update = yes
+		# Initialize shift variable if it doesn't exist yet (start at 0 = no adjustment)
+		if = {
+			limit = { NOT = { has_variable = sol_expectations_shift } }
+			set_variable = { name = sol_expectations_shift value = 0 }
+		}
+
+		# Cache the gap BEFORE removing the modifier.
+		# average_expected_sol won't recalculate mid-effect after modifier removal.
+		# Gap = (average_sol + target_add) - average_expected_sol.
+		# Gap > 0 means expectations are below target; gap < 0 means above.
+		set_variable = { name = sol_expectations_gap_cached value = sol_expectations_gap_value }
+
+		# Nudge the shift to close the gap: shift += gap * rate
+		change_variable = {
+			name = sol_expectations_shift
+			add = {
+				value = var:sol_expectations_gap_cached
+				multiply = sol_expectations_adaptation_rate_value
+			}
+		}
+
+		# Apply persistent monthly bias from modifiers (laws, techs, buildings, etc.)
+		# Positive = expectations rise (people expect more), negative = lower expectations.
+		change_variable = {
+			name = sol_expectations_shift
+			add = modifier:country_sol_expectations_shift_add
+		}
+
+		# Clamp shift to configured [min, max] bounds.
+		# Default: [0, 50] (effectively unlimited). Welfare laws raise the floor;
+		# people are unhappy starving regardless of how long it's persisted.
+		set_variable = { name = sol_expectations_shift value = sol_expectations_shift_clamped_value }
+
+		# Apply per-class shift modifiers (adaptive shift + class offset for each stratum).
+		sol_expectations_apply_strata_shifts = yes
 		# Reads the gap the update just cached.
 		# Algorithmic Governance's legitimacy from results (law_algorithmic_governance):
 		# re-applies algorithmic_mandate with multiplier algorithmic_mandate_value. Its

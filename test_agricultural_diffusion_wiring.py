@@ -41,7 +41,7 @@ TECHS = {
 }
 
 BACKFILL = "agdiff_backfill_diffusion_for_country"
-COPY = "agdiff_copy_diffusion_from_root"
+COPY = "agdiff_on_uprising"
 MARKER = "agdiff_cw_copied"
 
 # Hooks whose new country is scope:target and ROOT its parent. Released

@@ -24,8 +24,16 @@ minor_events_timelineextended.1 = {
 					value = 0
 				}
 			}
-			add_arable_land_effect = {
-				AMOUNT = state_arable_land_add_script_value
+			set_variable = {
+				name = cached_amount
+				value = state_arable_land_add_script_value
+			}
+			state_region = {
+				add_arable_land = PREV.state_arable_land_add_script_value
+			}
+			change_variable = {
+				name = arable_land_added
+				add = var:cached_amount
 			}
 		}
 	}

@@ -204,22 +204,6 @@ space_elevator_halt_restore = {
 	}
 }
 
-# State scope, from on_monthly_pulse_state (ROOT is the state). Reads the
-# state's own value, so the national grants (the Ministry of Thought Control)
-# reach every incorporated state and a building's state_modifiers grant only
-# its own.
-thought_control_loyalists_update = {
-	if = {
-		limit = {
-			is_incorporated = yes
-			modifier:state_monthly_loyalists_add > 0
-		}
-		add_loyalists_in_state = {
-			value = modifier:state_monthly_loyalists_add
-		}
-	}
-}
-
 expand_building_private_construction = {
 	if = {
 		limit = { is_building_type = building_textile_mill }
@@ -1188,20 +1172,6 @@ trigger_mass_migration = {
 	}
 }
 
-add_arable_land_effect = {
-	set_variable = {
-		name = cached_amount
-		value = $AMOUNT$
-	}
-	state_region = {
-		add_arable_land = PREV.$AMOUNT$
-	}
-	change_variable = {
-		name = arable_land_added
-		add = var:cached_amount
-	}
-}
-
 # Every interest-group ideology, vanilla's and the mod's: not the character
 # ideologies (an interest group never holds one) or the movements' own
 # (*_movement). test_remove_all_ideologies.py fails when one is missing or
@@ -1578,43 +1548,6 @@ gw_fire_cooling_threshold_event = {
 			trigger_event = { id = $EVENT_ID$ }
 		}
 	}
-}
-
-# Remove all language reform modifiers and variables.
-# Called when the country no longer has the state-led language reform law.
-# Amendments are automatically removed when the law changes;
-# this only cleans up transition cost modifiers and legacy variables.
-remove_all_langreform_modifiers = {
-	remove_modifier = langreform_transition_cost
-	remove_modifier = langreform_intensive_transition_cost
-	remove_modifier = langreform_minimal_transition_cost
-	remove_modifier = langreform_ministry_transition_cost
-	# Legacy modifier cleanup (for saves that still have the old modifiers)
-	remove_modifier = langreform_revival
-	remove_modifier = langreform_revived_latin
-	remove_modifier = langreform_revived_hebrew
-	remove_modifier = langreform_revived_sanskrit
-	remove_modifier = langreform_revived_geez
-	remove_modifier = langreform_revived_slavonic
-	remove_modifier = langreform_revived_pali
-	remove_modifier = langreform_revived_avestan
-	remove_modifier = langreform_revived_arabic
-	remove_modifier = langreform_revived_chinese
-	remove_modifier = langreform_revived_greek
-	remove_modifier = langreform_revived_irish
-	remove_modifier = langreform_revived_coptic
-	remove_modifier = langreform_revived_nahuatl
-	remove_modifier = langreform_revived_norse
-	remove_modifier = langreform_revived_gothic
-	remove_modifier = langreform_revived_mayan
-	remove_modifier = langreform_revived_prussian
-	remove_modifier = langreform_revived_aramaic
-	remove_modifier = langreform_constructed
-	remove_modifier = langreform_simplification
-	remove_modifier = langreform_powerful_academy
-	remove_modifier = langreform_advisory_panel
-	remove_modifier = langreform_minority_protection
-	remove_modifier = langreform_national_focus
 }
 
 #==================================================
