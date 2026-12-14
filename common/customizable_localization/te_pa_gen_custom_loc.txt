@@ -5550,62 +5550,66 @@ te_pa_ledger_tech = {
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 355 }
-		localization_key = unmanned_aerial_vehicles
+		localization_key = universal_translation
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 356 }
-		localization_key = urban_planning
+		localization_key = unmanned_aerial_vehicles
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 357 }
-		localization_key = urbanization
+		localization_key = urban_planning
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 358 }
-		localization_key = vactrains
+		localization_key = urbanization
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 359 }
-		localization_key = vacuum_canning
+		localization_key = vactrains
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 360 }
-		localization_key = video_games
+		localization_key = vacuum_canning
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 361 }
-		localization_key = virtual_reality
+		localization_key = video_games
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 362 }
-		localization_key = von_neumann_machines
+		localization_key = virtual_reality
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 363 }
-		localization_key = vulcanization
+		localization_key = von_neumann_machines
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 364 }
-		localization_key = war_propaganda
+		localization_key = vulcanization
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 365 }
-		localization_key = wargaming
+		localization_key = war_propaganda
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 366 }
-		localization_key = watertube_boiler
+		localization_key = wargaming
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 367 }
-		localization_key = wireless_internet
+		localization_key = watertube_boiler
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 368 }
-		localization_key = world_wide_web
+		localization_key = wireless_internet
 	}
 	text = {
 		trigger = { var:te_pa_l_tech ?= 369 }
+		localization_key = world_wide_web
+	}
+	text = {
+		trigger = { var:te_pa_l_tech ?= 370 }
 		localization_key = zeppelins
 	}
 	text = {
@@ -8378,62 +8382,66 @@ te_pa_fw_tech_name = {
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 355 }
-		localization_key = unmanned_aerial_vehicles
+		localization_key = universal_translation
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 356 }
-		localization_key = urban_planning
+		localization_key = unmanned_aerial_vehicles
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 357 }
-		localization_key = urbanization
+		localization_key = urban_planning
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 358 }
-		localization_key = vactrains
+		localization_key = urbanization
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 359 }
-		localization_key = vacuum_canning
+		localization_key = vactrains
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 360 }
-		localization_key = video_games
+		localization_key = vacuum_canning
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 361 }
-		localization_key = virtual_reality
+		localization_key = video_games
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 362 }
-		localization_key = von_neumann_machines
+		localization_key = virtual_reality
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 363 }
-		localization_key = vulcanization
+		localization_key = von_neumann_machines
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 364 }
-		localization_key = war_propaganda
+		localization_key = vulcanization
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 365 }
-		localization_key = wargaming
+		localization_key = war_propaganda
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 366 }
-		localization_key = watertube_boiler
+		localization_key = wargaming
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 367 }
-		localization_key = wireless_internet
+		localization_key = watertube_boiler
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 368 }
-		localization_key = world_wide_web
+		localization_key = wireless_internet
 	}
 	text = {
 		trigger = { var:te_pa_r_fw_tech ?= 369 }
+		localization_key = world_wide_web
+	}
+	text = {
+		trigger = { var:te_pa_r_fw_tech ?= 370 }
 		localization_key = zeppelins
 	}
 	text = {
@@ -10140,62 +10148,66 @@ te_pa_rs_last_tech_name = {
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 355 }
-		localization_key = unmanned_aerial_vehicles
+		localization_key = universal_translation
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 356 }
-		localization_key = urban_planning
+		localization_key = unmanned_aerial_vehicles
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 357 }
-		localization_key = urbanization
+		localization_key = urban_planning
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 358 }
-		localization_key = vactrains
+		localization_key = urbanization
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 359 }
-		localization_key = vacuum_canning
+		localization_key = vactrains
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 360 }
-		localization_key = video_games
+		localization_key = vacuum_canning
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 361 }
-		localization_key = virtual_reality
+		localization_key = video_games
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 362 }
-		localization_key = von_neumann_machines
+		localization_key = virtual_reality
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 363 }
-		localization_key = vulcanization
+		localization_key = von_neumann_machines
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 364 }
-		localization_key = war_propaganda
+		localization_key = vulcanization
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 365 }
-		localization_key = wargaming
+		localization_key = war_propaganda
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 366 }
-		localization_key = watertube_boiler
+		localization_key = wargaming
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 367 }
-		localization_key = wireless_internet
+		localization_key = watertube_boiler
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 368 }
-		localization_key = world_wide_web
+		localization_key = wireless_internet
 	}
 	text = {
 		trigger = { var:te_pa_r_rs_last_tech ?= 369 }
+		localization_key = world_wide_web
+	}
+	text = {
+		trigger = { var:te_pa_r_rs_last_tech ?= 370 }
 		localization_key = zeppelins
 	}
 	text = {

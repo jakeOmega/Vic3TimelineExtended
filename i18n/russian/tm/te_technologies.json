@@ -1522,5 +1522,13 @@
  "world_wide_web_desc": {
   "en": "The World Wide Web has transformed the way we access and share information. It has created a global platform for collaboration and innovation, connecting us all in a vast network of knowledge.",
   "ru": "Всемирная паутина изменила то, как мы получаем доступ к информации и делимся ею. Она создала глобальную платформу для сотрудничества и инноваций, связав всех нас в обширную сеть знаний."
+ },
+ "universal_translation": {
+  "en": "Universal Translation",
+  "ru": "Универсальный перевод"
+ },
+ "universal_translation_desc": {
+  "en": "Real-time translation in every earpiece and on every screen, cheap enough that the language a person was raised in no longer decides whom they can work, study or argue with. A farmer in Anatolia reads the Basque press, and a nurse from Kerala takes a shift in Tamil Nadu without learning a word of Tamil. Peoples kept apart for centuries by grammar can now meet as neighbors.",
+  "ru": "Перевод в реальном времени в каждом наушнике и на каждом экране, настолько дешёвый, что родной язык человека больше не решает, с кем он может работать, учиться или спорить. Крестьянин в Анатолии читает баскскую прессу, а медсестра из Кералы выходит на смену в Тамилнаде, не выучив ни слова по-тамильски. Народы, которых грамматика веками держала порознь, теперь могут встретиться как соседи."
  }
 }
