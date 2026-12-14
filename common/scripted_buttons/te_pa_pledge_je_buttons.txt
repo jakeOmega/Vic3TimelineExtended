@@ -1,6 +1,8 @@
-﻿# Private Actors: the law pledges' journal entries' one button each (je_te_pa_pledge_<N>, te_pa_pledge_je_effects.txt):
-# vanilla's Announce Delay (negotiation_extension_button), three more years once a pledge, the Favor its keeping pays
-# halved. Only a player's country holds the entries, so the AI never presses it.
+﻿# Private Actors: the pledges' journal entries' buttons (je_te_pa_pledge_<N>, te_pa_pledge_je_effects.txt), two a
+# slot. Announce Delay (te_pa_pje_extend_<N>): vanilla's negotiation_extension_button, three more years once a pledge,
+# what its keeping pays halved; a protection pledge's only in its treaty clock. Demand the Treaty (te_pa_pje_demand_<N>,
+# a protection pledge's only; the 2026-12-13 pledges design § 9): the play its own month would press, now. Only a
+# player's country holds the entries, so the AI never presses either.
 
 te_pa_pje_extend_1 = {
 	name = te_pa_pje_extend
@@ -16,6 +18,28 @@ te_pa_pje_extend_1 = {
 
 	effect = {
 		te_pa_pje_extend = { N = 1 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_demand_1 = {
+	name = te_pa_pje_demand
+	desc = te_pa_pje_demand_desc
+
+	visible = {
+		has_variable = te_pa_pje_1
+		var:te_pa_pje_kind_1 ?= 4
+	}
+
+	possible = {
+		te_pa_pje_can_demand = { N = 1 }
+	}
+
+	effect = {
+		te_pa_pje_demand = { N = 1 }
 	}
 
 	ai_chance = {
@@ -44,6 +68,28 @@ te_pa_pje_extend_2 = {
 	}
 }
 
+te_pa_pje_demand_2 = {
+	name = te_pa_pje_demand
+	desc = te_pa_pje_demand_desc
+
+	visible = {
+		has_variable = te_pa_pje_2
+		var:te_pa_pje_kind_2 ?= 4
+	}
+
+	possible = {
+		te_pa_pje_can_demand = { N = 2 }
+	}
+
+	effect = {
+		te_pa_pje_demand = { N = 2 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
 te_pa_pje_extend_3 = {
 	name = te_pa_pje_extend
 	desc = te_pa_pje_extend_desc
@@ -58,6 +104,157 @@ te_pa_pje_extend_3 = {
 
 	effect = {
 		te_pa_pje_extend = { N = 3 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_demand_3 = {
+	name = te_pa_pje_demand
+	desc = te_pa_pje_demand_desc
+
+	visible = {
+		has_variable = te_pa_pje_3
+		var:te_pa_pje_kind_3 ?= 4
+	}
+
+	possible = {
+		te_pa_pje_can_demand = { N = 3 }
+	}
+
+	effect = {
+		te_pa_pje_demand = { N = 3 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_extend_4 = {
+	name = te_pa_pje_extend
+	desc = te_pa_pje_extend_desc
+
+	visible = {
+		has_variable = te_pa_pje_4
+	}
+
+	possible = {
+		te_pa_pje_can_extend = { N = 4 }
+	}
+
+	effect = {
+		te_pa_pje_extend = { N = 4 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_demand_4 = {
+	name = te_pa_pje_demand
+	desc = te_pa_pje_demand_desc
+
+	visible = {
+		has_variable = te_pa_pje_4
+		var:te_pa_pje_kind_4 ?= 4
+	}
+
+	possible = {
+		te_pa_pje_can_demand = { N = 4 }
+	}
+
+	effect = {
+		te_pa_pje_demand = { N = 4 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_extend_5 = {
+	name = te_pa_pje_extend
+	desc = te_pa_pje_extend_desc
+
+	visible = {
+		has_variable = te_pa_pje_5
+	}
+
+	possible = {
+		te_pa_pje_can_extend = { N = 5 }
+	}
+
+	effect = {
+		te_pa_pje_extend = { N = 5 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_demand_5 = {
+	name = te_pa_pje_demand
+	desc = te_pa_pje_demand_desc
+
+	visible = {
+		has_variable = te_pa_pje_5
+		var:te_pa_pje_kind_5 ?= 4
+	}
+
+	possible = {
+		te_pa_pje_can_demand = { N = 5 }
+	}
+
+	effect = {
+		te_pa_pje_demand = { N = 5 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_extend_6 = {
+	name = te_pa_pje_extend
+	desc = te_pa_pje_extend_desc
+
+	visible = {
+		has_variable = te_pa_pje_6
+	}
+
+	possible = {
+		te_pa_pje_can_extend = { N = 6 }
+	}
+
+	effect = {
+		te_pa_pje_extend = { N = 6 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}
+
+te_pa_pje_demand_6 = {
+	name = te_pa_pje_demand
+	desc = te_pa_pje_demand_desc
+
+	visible = {
+		has_variable = te_pa_pje_6
+		var:te_pa_pje_kind_6 ?= 4
+	}
+
+	possible = {
+		te_pa_pje_can_demand = { N = 6 }
+	}
+
+	effect = {
+		te_pa_pje_demand = { N = 6 }
 	}
 
 	ai_chance = {

@@ -266,17 +266,72 @@ te_pa_cn_b_bloc = {
 	}
 }
 
-# A Corporate Concessions article in force, source the host, target the home, naming this firm: two firms of one home
-# in one state read it apart (the concession's firm is the slot's, saved by its quarter).
+# A Corporate Concessions article in force, target the home, naming this firm, granted by the host or, for a subject
+# host, by its top overlord (te_pa_cn_cc_held): two firms of one home in one state read it apart (the concession's firm
+# is the slot's, saved by its quarter).
 te_pa_cn_b_cc = {
-	scope:te_pa_cn_bhost = {
+	te_pa_cn_cc_held = { HOST = scope:te_pa_cn_bhost HOME = scope:te_pa_home FIRM = scope:te_pa_cn_firm }
+}
+
+# Any scope; HOST and HOME country scopes, FIRM a company scope (a saved scope each). A Corporate Concessions article
+# naming FIRM is in force from HOST to HOME, or, where HOST is a subject, from its top overlord to HOME: read as
+# investment rights are (te_pa_cn_rights_held), so one grant covers the overlord's subjects (the 2026-12-13 pledges
+# design, designer's call 11). Basis 4 (te_pa_cn_b_cc), a concession's protection (te_pa_cn_protected) and a
+# protection pledge's keeping (te_pa_gp_kept_now) read it.
+te_pa_cn_cc_held = {
+	OR = {
+		te_pa_cn_cc_own = { HOST = $HOST$ HOME = $HOME$ FIRM = $FIRM$ }
+		te_pa_cn_cc_via_overlord = { HOST = $HOST$ HOME = $HOME$ FIRM = $FIRM$ }
+	}
+}
+
+# HOST granted HOME the article naming FIRM itself.
+te_pa_cn_cc_own = {
+	$HOST$ = {
 		any_scope_treaty = {
 			any_scope_article = {
 				has_type = corporate_concessions
-				source_country = scope:te_pa_cn_bhost
-				target_country = scope:te_pa_home
-				input_company ?= scope:te_pa_cn_firm
+				source_country = $HOST$
+				target_country = $HOME$
+				input_company ?= $FIRM$
 			}
+		}
+	}
+}
+
+# HOST is a subject, and its top overlord (not HOME, which would make HOST its subject: basis 1) granted HOME the
+# article naming FIRM, on the overlord's treaties (te_pa_cn_rights_via_overlord's form).
+te_pa_cn_cc_via_overlord = {
+	$HOST$ = {
+		is_subject = yes
+		top_overlord ?= {
+			NOT = { this = $HOME$ }
+			any_scope_treaty = {
+				any_scope_article = {
+					has_type = corporate_concessions
+					source_country = $HOST$.top_overlord
+					target_country = $HOME$
+					input_company ?= $FIRM$
+				}
+			}
+		}
+	}
+}
+
+# State scope, a concession's state, slot N. The concession is protected (the 2026-12-13 pledges design § 6): its host
+# is its home's subject, or a Corporate Concessions article naming its firm is in force from the host (or its top
+# overlord) to its home. A protected concession cannot be expelled (te_pa_ab_can_expel_row, te_pa_ex_weigh,
+# te_pa_ex_protected), a rival takes half its strength and never its last point (te_pa_cn_str_minus_take_N), and its
+# firm never petitions for protection (te_pa_pr_slot_asks). The firm's scope is saved inside the read of its variable,
+# so a slot with none never reads a scope another slot saved.
+te_pa_cn_protected = {
+	owner ?= { save_temporary_scope_as = te_pa_cnp_host }
+	var:te_pa_c$N$_home ?= { save_temporary_scope_as = te_pa_cnp_home }
+	OR = {
+		scope:te_pa_cnp_host = { is_subject_of = scope:te_pa_cnp_home }
+		var:te_pa_c$N$_firm ?= {
+			save_temporary_scope_as = te_pa_cnp_firm
+			te_pa_cn_cc_held = { HOST = scope:te_pa_cnp_host HOME = scope:te_pa_cnp_home FIRM = scope:te_pa_cnp_firm }
 		}
 	}
 }
@@ -542,6 +597,21 @@ te_pa_ab_can_expel_row = {
 		text = te_pa_ab_expel_open_tt
 		te_pa_ex_slot_open = yes
 	}
+	custom_tooltip = {
+		text = te_pa_ab_expel_treaty_tt
+		scope:te_pa_ab_row ?= {
+			OR = {
+				AND = {
+					var:te_pa_ab_n ?= 1
+					var:te_pa_ab_state ?= { NOT = { te_pa_cn_protected = { N = 1 } } }
+				}
+				AND = {
+					var:te_pa_ab_n ?= 2
+					var:te_pa_ab_state ?= { NOT = { te_pa_cn_protected = { N = 2 } } }
+				}
+			}
+		}
+	}
 }
 
 # Any scope, scope:te_pa_ab_row an Abroad row. The concession the row names still stands in its slot: slot te_pa_ab_n of
@@ -575,6 +645,22 @@ te_pa_ab_slot_is_row = {
 	has_variable = te_pa_c$N$_type
 	var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type
 	var:te_pa_c$N$_type <= scope:te_pa_ab_row.var:te_pa_ab_type
+}
+
+# Country scope, a host with an expulsion declared. Its concession has become protected since (te_pa_cn_protected: a
+# Corporate Concessions article naming its firm came into force, or the host became its home's subject), so the
+# expulsion ends at the host's next month (te_pa_ex_monthly).
+te_pa_ex_protected = {
+	OR = {
+		AND = {
+			var:te_pa_ex_n ?= 1
+			var:te_pa_ex_state ?= { te_pa_cn_protected = { N = 1 } }
+		}
+		AND = {
+			var:te_pa_ex_n ?= 2
+			var:te_pa_ex_state ?= { te_pa_cn_protected = { N = 2 } }
+		}
+	}
 }
 
 # Country scope, the host with an expulsion under way. Its concession still stands where it was declared: the slot at

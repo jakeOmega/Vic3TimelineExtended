@@ -556,6 +556,38 @@ class OtherCodeTests(unittest.TestCase):
         self.assertEqual(r.flags, [])
 
 
+class CallerRemovesTests(unittest.TestCase):
+    """te_pa_org_row_top_terms (2026-12-13): the effect sets two running
+    maxima, calls te_pa_org_row_top_one once a term, and removes them. The
+    callee writes the same names, and its write counted as keeping them set,
+    so the read in the callee went unflagged and logged 5,766 lines from the
+    organization page's buttons. A callee's write is a scratch write when
+    every caller removes the name after its call."""
+
+    TERMS = ("x_terms = {\n\tset_variable = { name = x_top value = 0 }\n"
+             "\tx_one = { V = x_a }\n\tx_one = { V = x_b }\n\tremove_variable = x_top\n}\n"
+             "x_one = {\n\tif = {\n\t\tlimit = { var:$V$ > var:x_top }\n"
+             "\t\tset_variable = { name = x_top value = var:$V$ }\n\t}\n}\n")
+
+    def test_a_callee_write_every_caller_removes_is_scratch(self):
+        r = _run({SGUIS: _sgui("\t\tx_terms = yes"), EFFECTS: self.TERMS, **_pulse("x_terms")})
+        self.assertEqual(_flags(r), [(EFFECTS, 9, "var:x_top")])
+        self.assertEqual(r.flags[0].set_at, f"{EFFECTS}:2")
+
+    def test_a_caller_that_leaves_it_set_keeps_it(self):
+        keep = "x_keep = {\n\tx_one = { V = x_a }\n}\n"
+        r = _run({SGUIS: _sgui("\t\tx_terms = yes"), EFFECTS: self.TERMS + keep,
+                  ON_ACTIONS: "on_monthly_pulse_country = {\n\teffect = { x_terms = yes x_keep = yes }\n}\n"})
+        self.assertEqual(r.flags, [])
+
+    def test_the_guarded_form_is_clean(self):
+        terms = self.TERMS.replace("\tx_one = { V = x_a }\n\tx_one = { V = x_b }\n",
+                                   "\tif = {\n\t\tlimit = { has_variable = x_top }\n"
+                                   "\t\tx_one = { V = x_a }\n\t\tx_one = { V = x_b }\n\t}\n")
+        r = _run({SGUIS: _sgui("\t\tx_terms = yes"), EFFECTS: terms, **_pulse("x_terms")})
+        self.assertEqual(r.flags, [])
+
+
 class RootTests(unittest.TestCase):
     def test_an_option_is_a_root_and_its_trigger_is_not(self):
         r = _run({EVENTS: (

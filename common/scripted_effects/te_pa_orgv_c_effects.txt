@@ -354,7 +354,7 @@ te_pa_orgv_mark_disobey = {
 # state's bureaucracy cost +10%), the state and the end kept on its record (one at a time); a quarter's dues, secret
 # while its author is unknown.
 # Its Funds gain half a year's dues at its next turn while it stands (te_pa_orgv_c_parallel_pay); a Sweep of it ends
-# it (te_pa_orgv_c_parallel_end). Its line (438 with its network known, 439 with its author unknown) and a notice. Its
+# it (te_pa_orgv_c_parallel_break). Its line (438 with its network known, 439 with its author unknown) and a notice. Its
 # Funds gain its first half-year's dues at once (te_pa_orgv_c_parallel_take), so its two years pay twice.
 te_pa_orgv_do_parallel = {
 	te_pa_orgv_c_pick = { V = parallel }
@@ -441,7 +441,7 @@ te_pa_orgv_c_parallel_take = {
 }
 # A Sweep of the organization (te_pa_osa_sweep, after its own line) breaks up its Parallel Administration: the modifier
 # off its state, the state's mark and the record's fields gone, and its line (443, the state named).
-te_pa_orgv_c_parallel_end = {
+te_pa_orgv_c_parallel_break = {
 	if = {
 		limit = { has_variable = te_pa_org_parallel_at }
 		if = {

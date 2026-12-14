@@ -1,7 +1,8 @@
 """Regional blocs' directives (2026-12-11, step 3 of the agreed spending and Authority design,
 https://claude.ai/artifact/3GFhzEiztR82iK75U3GAdW; docs/systems/mod_systems/private_actors.md § Regional Blocs,
-"Directives"): four decrees, each at a bloc's seat, whose Authority is the decree's own cost, and whose effects are
-read bloc-wide off te_rb_dir."""
+"Directives"): four directives issued from a bloc's page, whose effects are read bloc-wide off te_rb_dir. They were
+decrees at the bloc's seat until 2026-12-13 (the owner: they cluttered the decree screen); now one country modifier,
+te_rb_dir_auth, holds their Authority at their summed cost."""
 
 import re
 import sys
@@ -12,7 +13,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators" / "data"))
 import rb_weights  # noqa: E402
 
-DECREES = ROOT / "common" / "decrees" / "te_rb_decrees.txt"
+DECREES = ROOT / "common" / "decrees"
+CORE = ROOT / "common" / "scripted_effects" / "te_pa_core_effects.txt"
 EFFECTS = ROOT / "common" / "scripted_effects" / "te_rb_effects.txt"
 TRIGGERS = ROOT / "common" / "scripted_triggers" / "te_rb_triggers.txt"
 VALUES = ROOT / "common" / "script_values" / "te_rb_hold_values.txt"
@@ -43,28 +45,48 @@ def loc_keys():
     return keys
 
 
-class DecreeTest(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.dec = read(DECREES)
+class AuthorityTest(unittest.TestCase):
+    def test_no_decree_is_left(self):
+        for p in DECREES.glob("*.txt"):
+            self.assertNotIn("te_rb_", read(p), p.name)
+        for p in (EFFECTS, TRIGGERS, SGUIS):
+            self.assertNotIn("decree_te_rb_", read(p), p.name)
+            self.assertNotIn("add_decree", read(p), p.name)
 
-    def test_each_is_a_seat_decree_at_the_agreed_cost(self):
-        for _, d, name in DIRS:
-            with self.subTest(directive=name):
-                body = block(self.dec, f"decree_te_rb_{name}")
-                self.assertIn(f"cost = {COSTS[d]}", body)
-                self.assertEqual(rb_weights.value(f"dir_{d}_cost"), COSTS[d])
-                self.assertIn(f"te_rb_dir_seat_fits = {{ D = {d} }}", body)
-                # the AI issues them from te_rb_ai_quarter, never from the engine's decree weights
-                self.assertRegex(body, r"ai_weight = \{\s*value = 0\s*\}")
+    def test_the_agreed_costs(self):
+        for _, d, _ in DIRS:
+            self.assertEqual(rb_weights.value(f"dir_{d}_cost"), COSTS[d])
 
-    def test_the_seat_and_the_fit(self):
-        trig = read(TRIGGERS)
-        seat = block(trig, "te_rb_dir_seat_fits")
-        self.assertIn("has_variable = te_rb_is_anchor", seat)
-        self.assertIn("te_pa_on = yes", seat)
+    def test_one_country_modifier_at_the_summed_cost(self):
+        self.assertIn("country_authority_cost_add = 1", block(read(MODIFIERS), "te_rb_dir_auth"))
+        total = block(read(VALUES), "te_rb_dir_auth_total")
         for n in range(1, 6):
-            self.assertIn(f"owner.var:te_rb_b{n} ?= {{ te_rb_dir_fits_$D$ = yes }}", seat)
+            for k, d, _ in DIRS:
+                self.assertIn(f"if = {{ limit = {{ var:te_rb_b{n} ?= {{ var:te_rb_dir ?= {k} }} }} add = te_rb_dir_{d}_cost }}",
+                              total)
+        fx = read(EFFECTS)
+        now = block(fx, "te_rb_dir_auth_refresh_now")
+        self.assertLess(now.index("remove_modifier_if_exists_effect = { MODIFIER = te_rb_dir_auth }"),
+                        now.index("add_modifier = { name = te_rb_dir_auth multiplier = var:te_rb_dir_auth_s }"))
+        self.assertIn("te_pa_on = yes", now)
+        # one refresh an effect: deferred to the pulse's end inside it, the month's refresh after the osa costs'
+        self.assertIn("NOT = { has_variable = te_pa_press_in_pulse }", block(fx, "te_rb_dir_auth_refresh"))
+        core = read(CORE)
+        self.assertLess(core.index("remove_variable = te_pa_press_in_pulse"), core.index("te_rb_dir_auth_month = yes"))
+        for name in ("te_rb_dir_issue", "te_rb_dir_withdraw", "te_rb_dir_sync"):
+            self.assertIn("te_rb_dir_auth_refresh = yes", block(fx, name), name)
+        self.assertIn("te_rb_dir_auth_refresh = yes", block(fx, "te_rb_end"))
+        teardown = block(fx, "te_rb_teardown")
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_rb_dir_auth }", teardown)
+        self.assertIn("te_rb_each = { DO = te_rb_dir_drop }", teardown)
+
+    def test_the_fit(self):
+        trig = read(TRIGGERS)
+        holds = block(trig, "te_rb_dir_holds")
+        self.assertIn("var:te_rb_anchor ?= { owner ?= scope:te_pa_home }", holds)
+        for k, d, _ in DIRS:
+            self.assertIn(f"var:te_rb_dir ?= {k}\n\t\t\tte_rb_dir_fits_{d} = yes",
+                          holds)
         self.assertIn("has_variable = te_pa_pv_apg", block(trig, "te_rb_dir_fits_com"))
         gar = block(trig, "te_rb_dir_fits_gar")
         self.assertIn("te_rb_mr_on = yes", gar)
@@ -115,17 +137,12 @@ class EffectsTest(unittest.TestCase):
 
     def test_it_is_synced_moved_and_ended(self):
         self.assertIn("te_rb_dir_sync = yes", block(self.fx, "te_rb_quarter"))
-        move = block(self.fx, "te_rb_anchor_move")
-        self.assertLess(move.index("te_rb_dir_sync = yes"), move.index("te_rb_dir_strip = yes"))
-        self.assertTrue(move.rstrip().endswith("te_rb_dir_put = yes"))
-        self.assertIn("te_rb_dir_strip = yes", block(self.fx, "te_rb_end"))
-        self.assertIn("change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }", block(self.fx, "te_rb_turn"))
+        self.assertIn("te_rb_dir_holds = no", block(self.fx, "te_rb_dir_sync"))
+        # it stays with the bloc when the seat moves, once the sync has lapsed one it no longer holds by right
+        self.assertIn("te_rb_dir_sync = yes", block(self.fx, "te_rb_anchor_move"))
+        self.assertIn("te_pa_drop = { VAR = te_rb_dir }", block(self.fx, "te_rb_end"))
+        self.assertIn("te_pa_pv_griev_add = { BY = te_rb_dir_com_griev }", block(self.fx, "te_rb_turn"))
         self.assertIn("te_rb_dir_ai = yes", block(self.fx, "te_rb_quarter"))
-        self.assertIn("NOT = { has_global_variable = te_rb_sc_dir_done }", block(self.fx, "te_rb_self_checks"))
-        strip = block(self.fx, "te_rb_dir_strip")
-        for _, _, name in DIRS:
-            self.assertIn(f"remove_decree = decree_te_rb_{name}", strip)
-            self.assertIn(f"add_decree = decree_te_rb_{name}", block(self.fx, "te_rb_dir_put"))
 
     def test_the_ledger_lines(self):
         custom = read(CUSTOM)
@@ -146,15 +163,16 @@ class PageTest(unittest.TestCase):
                 self.assertIn("saved_scopes = { te_pa_row }", body)
                 self.assertIn("ai_is_valid = { always = no }", body)
                 self.assertIn(f"te_rb_can_dir = {{ D = {d} }}", body)
-                self.assertIn(f"te_rb_dir_issue = {{ D = {n} COST = te_rb_dir_{d}_cost }}", body)
+                self.assertIn(f"te_rb_dir_issue = {{ D = {n} }}", body)
                 self.assertIn(f"GetScriptedGui('te_rb_dir_{d}_sgui')", gui)
-                for key in (f"decree_te_rb_{name}", f"decree_te_rb_{name}_desc", f"te_rb_dir_{d}_effects",
+                for key in (f"te_rb_dir_{d}_name", f"te_rb_dir_{d}_cost_tt", f"te_rb_dir_{d}_effects",
                             f"te_rb_dir_{d}_btn", f"te_rb_dir_{d}_btn_tt", f"te_rb_dir_{d}_does_tt",
                             f"te_rb_dir_auth_{d}_tt", f"te_rb_dir_fits_{d}_tt"):
                     self.assertIn(key, keys)
         self.assertIn("te_rb_dir_withdraw = yes", block(sguis, "te_rb_dir_withdraw_sgui"))
         for key in ("te_pa_ca_rb_dir_head", "te_pa_ca_rb_dir", "te_pa_ca_rb_dir_tt", "te_pa_ca_rb_dir_none",
-                    "te_pa_ca_rb_dir_none_tt", "te_rb_dir_one_tt", "te_rb_dir_seat_tt", "te_rb_dir_none_tt"):
+                    "te_pa_ca_rb_dir_none_tt", "te_rb_dir_one_tt", "te_rb_dir_seat_tt", "te_rb_dir_none_tt",
+                    "te_rb_dir_auth", "te_rb_dir_auth_desc"):
             self.assertIn(key, keys)
 
     def test_the_row_carries_it(self):

@@ -29,6 +29,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
 import culture_merges_config as cfg  # noqa: E402
+from private_actors_config import PLEDGE_JE_SLOTS  # noqa: E402
 from je_multiplier_scope_audit import parse_text  # noqa: E402
 from paradox_file_parser import ParadoxFileParser  # noqa: E402
 
@@ -74,10 +75,10 @@ RIGHTS_ENTRIES = frozenset({
 })
 # The mod's own entries that stay in a vanilla group: The Gathering Storm, State Collapse and Create New Religion,
 # and the Map Room, which is contextless and listed in no journal.
-# The Private Actors' law pledges (je_te_pa_pledge_<N>) sit with vanilla's own promises of a law, in Internal Affairs
+# The Private Actors' pledges (je_te_pa_pledge_<N>, PLEDGE_JE_SLOTS of them) sit with vanilla's own promises of a law, in Internal Affairs
 # (je_government_petition and the negotiation's), as the owner asked them tracked "via the same mechanism".
-OUTSIDE = frozenset({"je_world_war", "je_state_collapse", "je_create_new_religion", "je_te_map_room",
-                     "je_te_pa_pledge_1", "je_te_pa_pledge_2", "je_te_pa_pledge_3"})
+OUTSIDE = frozenset({"je_world_war", "je_state_collapse", "je_create_new_religion", "je_te_map_room"}
+                    | {"je_te_pa_pledge_%d" % n for n in range(1, PLEDGE_JE_SLOTS + 1)})
 
 
 def merge_entries() -> frozenset[str]:
@@ -178,7 +179,7 @@ class JournalEntryGroupTest(unittest.TestCase):
 
     def test_counts(self):
         self.assertEqual(len(SYSTEM_ENTRIES | merge_entries()), len(SYSTEM_ENTRIES) + len(cfg.MERGES))
-        self.assertEqual((len(SYSTEM_ENTRIES), len(RIGHTS_ENTRIES), len(OUTSIDE)), (21, 6, 7))
+        self.assertEqual((len(SYSTEM_ENTRIES), len(RIGHTS_ENTRIES), len(OUTSIDE)), (21, 6, 4 + PLEDGE_JE_SLOTS))
 
 
 if __name__ == "__main__":

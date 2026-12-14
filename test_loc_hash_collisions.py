@@ -26,6 +26,9 @@ from mod_state import iter_loc_files, iter_loc_lines
 
 ROOT = Path(__file__).resolve().parent
 VANILLA_LOC = ROOT / "vanilla_parsed" / "localization_english.json"
+# the engine libraries' keys (jomini/, clausewitz/), which the game loads beside its own: the Local Affairs tab's
+# te_la_gm_sum_site shared a hash with the Paradox account screen's POPS_LOGIN_RESET_PASSWORD_EMAIL_SENT (2026-12-13)
+ENGINE_LOC = ROOT / "vanilla_parsed" / "localization_engine_english_keys.json"
 MOD_LOC = ROOT / "localization" / "english"
 
 # hash -> the keys allowed to share it, with why. Empty: every pair found so far was renamed or dropped.
@@ -80,6 +83,7 @@ def _mod_keys() -> set:
 def collisions():
     """{hash: sorted keys} for each hash two or more keys share, where one of them is the mod's."""
     vanilla = set(json.loads(VANILLA_LOC.read_text(encoding="utf-8")))
+    vanilla |= set(json.loads(ENGINE_LOC.read_text(encoding="utf-8")))
     mod = _mod_keys()
     by_hash = defaultdict(set)
     for key in vanilla | mod:
@@ -93,6 +97,7 @@ class TestLocHashCollisions(unittest.TestCase):
         logged = {
             36017217: ("Ricchieri", "extra_law_events.42.f"),
             1528721154: ("state_building_thyssen_steelworks_max_level_add_desc", "TRIGGER_GOVERNMENT_LEGITIMACY_NOT"),
+            505068998: ("te_la_gm_sum_site", "POPS_LOGIN_RESET_PASSWORD_EMAIL_SENT"),   # 2026-12-13, an engine key
         }
         for value, keys in logged.items():
             for key in keys:
@@ -101,6 +106,7 @@ class TestLocHashCollisions(unittest.TestCase):
 
     def test_no_mod_key_shares_a_hash(self):
         self.assertTrue(VANILLA_LOC.is_file(), "vanilla_parsed/localization_english.json is missing")
+        self.assertTrue(ENGINE_LOC.is_file(), "vanilla_parsed/localization_engine_english_keys.json is missing")
         found = collisions()
         new = {h: keys for h, keys in found.items() if h not in KNOWN}
         self.assertEqual(new, {}, "a mod loc key shares the engine's hash with another key, so one of the two "

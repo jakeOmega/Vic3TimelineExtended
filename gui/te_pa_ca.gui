@@ -919,6 +919,12 @@ types te_pa_ca_types
 			tooltip = "te_pa_ca_page_rb_states_tt"
 			text = "te_pa_ca_page_rb_states"
 		}
+		### Under the floor (te_rb_floor, or one state): it dissolves at the next yearly redraw if still under
+		te_pa_line = {
+			visible = "[And( EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)2' ), Or( LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_share'), ScriptContainer.MakeScope.ScriptValue('te_rb_floor') ), LessThan_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_rb_states_n'), '(CFixedPoint)1.5' ) ) )]"
+			tooltip = "te_pa_ca_rb_under_floor_tt"
+			text = "te_pa_ca_rb_under_floor"
+		}
 		te_pa_line = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_pa_r_ca_type'), '(CFixedPoint)3' )]"
 			tooltip = "te_pa_ca_page_crim_head_tt"

@@ -48,7 +48,8 @@ CUSTOM_LOC = "common/customizable_localization/te_pa_custom_loc.txt"
 MESSAGES = "common/messages/te_pa_messages.txt"
 EVENTS = "events/te_pa_abroad_events.txt"
 PLAYTEST = "docs/testing/private-actors-playtest.md"
-PLEDGE = ["te_pa_rp_state", "te_pa_rp_host", "te_pa_rp_until", "te_pa_rp_reminded"]
+# te_pa_rp_ext: its journal entry announced a delay (te_pa_pje_extend; the 2026-12-13 pledges design § 9)
+PLEDGE = ["te_pa_rp_state", "te_pa_rp_host", "te_pa_rp_until", "te_pa_rp_reminded", "te_pa_rp_ext"]
 # The third pass (R4): the firm's page's monthly copy of who grants and the reach, dropped with the pledge
 PLEDGE_PAGE = ["te_pa_rp_grantor", "te_pa_rp_word", "te_pa_rp_shelter"]
 
@@ -205,7 +206,9 @@ class NoBasisTest(unittest.TestCase):
         self.assertLess(slot.index("te_pa_cn_save = { N = $N$ }"), slot.index("te_pa_cn_tally = { N = $N$ }"))
         # an opening counts at once, on its basis; the firm's clear drops it
         opened = block(self.abroad, "te_pa_cn_open")
-        self.assertRegex(opened, r"limit = \{ var:te_pa_cn_basis_now > 0 \}\s*scope:te_pa_cn_firm = \{")
+        # has_variable first: a tooltip that walks the opening writes nothing (tooltip_walk_variable_audit)
+        self.assertRegex(opened, r"limit = \{\s*has_variable = te_pa_cn_basis_now\s*var:te_pa_cn_basis_now > 0\s*\}"
+                                 r"\s*scope:te_pa_cn_firm = \{")
         self.assertIn("change_variable = { name = te_pa_cn_based_n add = 1 }", opened)
         self.assertLess(opened.index("te_pa_cn_based_n add = 1"), opened.index("remove_variable = te_pa_cn_basis_now"))
         self.assertIn("te_pa_drop = { VAR = te_pa_cn_based_n }", block(self.abroad, "te_pa_cn_drop_firm"))
@@ -460,8 +463,16 @@ class PledgeTest(unittest.TestCase):
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_rp_kept WHY = ev }", keep)
         self.assertIn("te_pa_rights_open = yes", keep)
         self.assertEqual(self.values["te_pa_rp_kept_conn"][1], "10")
-        after = [(k, v) for k, _o, v in items(self.values["te_pa_conn_after_rp_kept"][1])]
-        self.assertEqual(after, [("value", "te_pa_v_conn"), ("add", "te_pa_rp_kept_conn"), ("max", "100")])
+        # the gain halved once the pledge's journal entry announced a delay (te_pa_pje_extend), then added to the
+        # firm's Connections; read before the pledge goes (te_pa_rights_done drops te_pa_rp_ext)
+        self.assertEqual([k for k, _o, _v in items(self.values["te_pa_conn_after_rp_kept"][1])],
+                         ["value", "if", "add", "max"])
+        self.assertEqual(get(self.values["te_pa_conn_after_rp_kept"][1], "value"), "te_pa_rp_kept_conn")
+        halve = get(self.values["te_pa_conn_after_rp_kept"][1], "if")
+        self.assertEqual(get(halve, "limit"), {"has_variable": ("=", "te_pa_rp_ext")})
+        self.assertEqual(get(halve, "multiply"), "te_pa_pl_ext_fv_mult")
+        self.assertEqual(get(self.values["te_pa_conn_after_rp_kept"][1], "add"), "te_pa_v_conn")
+        self.assertLess(keep.index("te_pa_conn_set = { TO = te_pa_conn_after_rp_kept"), keep.index("te_pa_rights_done"))
         opened = block(self.effects, "te_pa_rights_open")
         # P20: the wait since its last look goes, so a firm that cannot open now looks at its next turn
         drop = opened.index("te_pa_drop = { VAR = te_pa_cn_again }")
@@ -577,7 +588,7 @@ class WithholdTest(unittest.TestCase):
         self.assertNotRegex(text(MOVES_VALUES), r"(?m)^te_pa_ai_withhold_rights = ")
         listing = text(MOVES_VALUES)
         self.assertRegex(listing, r"#\s+22 no investment rights treaty it could sign with the host now")
-        self.assertIn("Later tasks add theirs from 24.", listing)
+        self.assertIn("Later tasks add theirs from 26.", listing)
 
     def test_the_answer_saves_what_the_withholding_reads_first(self):
         answer = block(self.moves, "te_pa_move_ai_answer")

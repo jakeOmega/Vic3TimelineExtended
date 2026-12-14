@@ -994,6 +994,7 @@ ch_yearly_global_update = {
 		# its own 1-based position in ch_rank_self, which is what the journal
 		# entry's "Rank N of M" line reads. ch_ranked_total is the M.
 		set_global_variable = { name = ch_ldr_idx value = 0 }
+		# every element, largest first: no position, min or max, so the pass ranks them all
 		ordered_country = {
 			limit = { cultural_pull_raw >= 0.01 }
 			order_by = cultural_pull_raw

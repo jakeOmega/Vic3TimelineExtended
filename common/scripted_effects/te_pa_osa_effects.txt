@@ -426,7 +426,7 @@ te_pa_osa_sweep = {
 		te_pa_ledger_firm = { VERB = 378 }
 		# Slice C: a National organization's Parallel Administration is broken up, its own line after the Sweep's
 		# (te_pa_orgv_c_effects.txt).
-		te_pa_orgv_c_parallel_end = yes
+		te_pa_orgv_c_parallel_break = yes
 		scope:te_pa_home = { add_radicals = { value = te_pa_osa_sweep_radicals } }
 	}
 	custom_tooltip = te_pa_osa_sweep_authority_cost_tt
@@ -781,7 +781,8 @@ te_pa_org_turn = {
 # Rally (§ 10.3): its movement's attraction +0.10 x its open body's reach (te_pa_org_reach_org, 0.2 to 1.5) for a year,
 # one copy, untimed with its end stamp (§ 21.9: the quarter removes it, te_pa_osa_quarter), for half a year's dues. Its
 # multiplier is a literal rung (a movement's modifier resolves its multiplier against ROOT, the country), kept as
-# te_pa_org_rally_m for the privileges' pv_movement_sum self-check.
+# te_pa_org_rally_m, so a save shows the rung for a reading by hand of how Rally and State Media Access add up (the
+# self-check pv_movement_sum could not read it and was retired, owner 2026-12-13).
 te_pa_orgv_rally = {
 	te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }
 	if = {
@@ -847,9 +848,6 @@ te_pa_osa_quarter = {
 	# enactment that has ended.
 	te_pa_org_cm_secret_quarter = yes
 	te_pa_ofv_quarter = yes
-	# The privileges spec's U2 (package 4): before Rally and the media pair are refreshed, so both were applied in an
-	# earlier pulse.
-	te_pa_debug_pv_movement_sum = yes
 	if = {
 		limit = { te_pa_osa_v_rally > te_history_month_index }
 		if = {

@@ -223,10 +223,6 @@ ALLOW = {
     # S2. The strength module's quarter and the roll-over (te_pa_ma_quarter_one, te_pa_ma_turn) read what only a firm's
     # own modules write. Each read is guarded and reads 0 or nothing on a movement actor, which holds no holding, no
     # concession and no verb until S5.
-    ("databound", "te_pa_v_cn_upk_sum", "var:te_pa_cn_upk_sum"):
-        "What a firm's concessions need of its Funds (te_pa_cn_strength_step): read through its guarded value, and only "
-        "behind te_pa_v_cn_n > 0 in te_pa_st_reserve_value. A movement actor holds no concession (chassis § 7.5: "
-        "abroad is the firm's own), so the reserve reads none.",
     ("databound", "te_pa_strength_rollover", "var:te_pa_short_of_funds"):
         "The turn's shortage mark (te_pa_note_short), set only in a firm's verb lists: read as has_variable. A movement "
         "actor takes no verb until S5, so it is never short and its roll-over runs, buying nothing while it holds no "
@@ -407,8 +403,6 @@ REF_KINDS = {
     ("scope", "te_pa_act_firm"): "either",
     ("scope", "te_pa_org_ev_mv"): "movement",
     ("scope", "te_pa_sc_supp_mv"): "movement",
-    # the privileges spec's U2: the pv_movement_sum self-check's movement (te_pa_debug_pv_movement_sum)
-    ("scope", "te_pa_sc_pvms_mv"): "movement",
     # the privileges spec's package 5: counter-polarization's overmighty organization and rival movement
     # (te_pa_pv_counter_quarter, te_pa_pv_counter_note), the notice's organization, and a ledger line's other movement
     ("scope", "te_pa_pv_cr_org"): "movement",
@@ -656,8 +650,9 @@ WALKS = {
     "te_pa_pol_refresh": {"every_company": ["S5"]},
     "te_pa_politics_ai_quarter": {"any_company": ["S5"], "random_company": ["S5"]},
     "te_pa_politics_monthly": {"every_company": ["S5", "S5"]},
-    # the law pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it
-    "te_pa_pje_month": {"every_company": ["S5"]},
+    # the pledges' journal entries: a firm's law pledge takes a slot, an organization's beside it (S5); a firm's
+    # pledges abroad, investment rights and protection, take theirs (own: the rights and protection modules')
+    "te_pa_pje_month": {"every_company": ["S5", "own", "own"]},
     # pa7: each firm's own patronage records fade with the groups' totals (te_pa_gen_pu_quarter)
     "te_pa_politics_quarter": {"every_company": ["S5"]},
     "te_pa_politics_resume": {"every_company": ["S5"]},
@@ -701,8 +696,6 @@ WALKS = {
     # P2 of the play-test notes of 2026-12-03: Favor's three more routes and What Our Firms Want are firms' alone (a
     # movement actor exports nothing, researches nothing and holds no concession)
     "te_pa_fv_mk_monthly": {"every_company": ["firm", "firm"]},
-    "te_pa_fv_rd_broken": {"every_company": ["firm"]},
-    "te_pa_fv_rd_kept": {"every_company": ["firm"]},
     "te_pa_fv_req2_resume": {"every_company": ["firm"]},
     "te_pa_fv_sued": {"every_company": ["firm"], "ordered_in_list:te_pa_fv_buyers": ["firm"]},
     "te_pa_fv_rights_line": {"every_company": ["firm"]},
@@ -734,7 +727,7 @@ WALKS = {
     "te_pa_pv_champ_n": {"every_company": ["firm"]},
     "te_pa_press_month": {"every_company": ["firm"]},
     "te_pa_press_total_value": {"every_company": ["firm"]},
-    "te_pa_protect_resume": {"every_company": ["firm"]},
+    "te_pa_protect_resume": {"every_company": ["firm", "firm"]},
     "te_pa_pt_ask_antitrust": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_relief_resume": {"every_company": ["firm"]},
     "te_pa_relief_teardown": {"every_company": ["firm", "firm", "firm"]},
@@ -806,7 +799,10 @@ WALKS = {
     # movement actor researches nothing)
     "te_pa_rs_country_firms_value": {"every_company": ["own"]},
     "te_pa_rs_country_year_value": {"every_company": ["own"]},
-    "te_pa_rd_break": {"every_company": ["own"]},
+    # the 2026-12-13 pledges design: a protection pledge broken costs every firm of the home Connections; the month
+    # walks the home's firms that hold a pledge (te_pa_gp_until: firms' alone, as only a firm is Backed abroad)
+    "te_pa_gp_break": {"every_company": ["own"]},
+    "te_pa_pr_monthly": {"every_company": ["own"]},
     "te_pa_relief_nominate_standing": {"every_company": ["own"]},
     "te_pa_rights_monthly": {"every_company": ["own"]},
     "te_pa_rv_clear": {"every_company": ["own"]},

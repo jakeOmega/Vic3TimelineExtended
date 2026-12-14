@@ -46,6 +46,12 @@ def _make_vanilla(root, version="1.13.9"):
            "l_english:\n law_x:0 \"Law X\"\n mod_a: \"Modifier \\\"A\\\"\"\n")
     _write(os.path.join(root, "game/localization/english/map/states_l_english.yml"),
            "l_english:\n STATE_X:0 \"State X\"\n")
+    # The engine libraries' loc, beside the game's: keys only, English only.
+    _write(os.path.join(root, "jomini/localization/pdx_account/acct_l_english.yml"),
+           "l_english:\n ENGINE_KEY_A:0 \"A\"\n ENGINE_KEY_B: \"B\"\n")
+    _write(os.path.join(root, "jomini/localization/pdx_account/acct_l_german.yml"),
+           "l_german:\n ENGINE_KEY_DE:0 \"De\"\n")
+    _write(os.path.join(root, "clausewitz/localization/cw_l_english.yml"), "l_english:\n CW_KEY:0 \"C\"\n")
     # The start map: effect script that the entity tables cannot hold (#901).
     _write(os.path.join(root, "game/common/history/states/00_states.txt"),
            "STATES = {\n\ts:STATE_X = {\n"
@@ -153,6 +159,15 @@ class BuildLoadTests(unittest.TestCase):
         with open(os.path.join(self.out, vp.LOC_FILES_FILE), encoding="utf-8") as f:
             on_disk = json.load(f)
         self.assertIn("STATE_X", on_disk["map/states_l_english.yml"])
+
+    def test_build_keeps_the_engine_libraries_loc_keys(self):
+        manifest = vp.build(self.game, self.out)
+        self.assertEqual(manifest["localization_engine"]["file"], vp.ENGINE_LOC_FILE)
+        self.assertEqual(vp.load_engine_loc_keys(self.out), ["CW_KEY", "ENGINE_KEY_A", "ENGINE_KEY_B"])
+        self.assertIn("jomini/localization/pdx_account/acct_l_english.yml", manifest["sources"])
+        self.assertNotIn("jomini/localization/pdx_account/acct_l_german.yml", manifest["sources"])
+        # not the game's own loc: the live load and the snapshot's localization leave them out
+        self.assertNotIn("CW_KEY", vp.load(self.out).localization)
 
     def test_state_history_is_stored_beside_the_entity_types(self):
         manifest = vp.build(self.game, self.out)

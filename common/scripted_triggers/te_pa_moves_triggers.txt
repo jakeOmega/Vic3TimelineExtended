@@ -26,6 +26,22 @@ te_pa_wait_over = {
 	}
 }
 
+# Country scope, the move under way: a Grant is open. Only a petition for protection in a country is gated: its Back
+# needs Corporate Charters (te_pa_pr_back_open's rule, read here on the move's own variables for the early-answer
+# button, te_pa_move_grant_sgui).
+te_pa_move_can_grant = {
+	trigger_if = {
+		limit = {
+			var:te_pa_move_kind ?= 5
+			NOT = { var:te_pa_move_target ?= { owner ?= { is_country_type = decentralized } } }
+		}
+		custom_tooltip = {
+			text = te_pa_pr_back_charters_tt
+			has_technology_researched = corporate_charters
+		}
+	}
+}
+
 # Country scope, the petition box's three buttons (te_pa_move_<grant|stand|refuse>_sgui, te_pa_sguis.txt; the second
 # pass's Task W1, spec § 6.6). A move is under way, and its firm is still one of this country's (a firm gone or sold
 # lets its move lapse at the next countdown, te_pa_move_monthly). One custom_tooltip, so a grayed button says why. A

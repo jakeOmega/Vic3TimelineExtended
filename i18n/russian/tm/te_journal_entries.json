@@ -71,6 +71,10 @@
   "en": "Place at the last recount. The arrow marks the country's own row.",
   "ru": "Место при последнем пересчёте. Стрелка отмечает строку самой страны."
  },
+ "je_ch_board_head_share": {
+  "en": "[Concept('concept_cultural_pull_share','Share')]",
+  "ru": "[Concept('concept_cultural_pull_share','Доля')]"
+ },
  "je_ch_how_benchmark": {
   "en": "A country with this journal entry whose share trails the leading cultural power's by more than a few points carries the [concept_foreign_cultural_benchmark]: its people measure their government against the leader's, and [concept_legitimacy] falls. The wider the gap, the larger the loss. The leader never carries it. While we do, the overview shows it.",
   "ru": "Страна с этой записью журнала, чья доля отстаёт от доли ведущей культурной державы больше чем на несколько пунктов, несёт [concept_foreign_cultural_benchmark|l]: её народ сравнивает своё правительство с правительством лидера, и [concept_legitimacy] падает. Чем шире разрыв, тем больше потеря. Лидер его никогда не несёт. Пока он у нас, обзор показывает его."
@@ -358,6 +362,10 @@
  "je_ch_widget_bd_monuments_tt": {
   "en": "#title [concept_ch_monuments]#!\\n#lore The bar is full at [Country.MakeScope.ScriptValue('ch_bar_monuments_max')|0], twenty monuments.#!",
   "ru": "#title [concept_ch_monuments]#!\\n#lore Шкала заполнена при [Country.MakeScope.ScriptValue('ch_bar_monuments_max')|0] — двадцать памятников.#!"
+ },
+ "je_ch_widget_bd_mult_label": {
+  "en": "[Concept('concept_ch_modifier_bonus','Pull Multiplier')]",
+  "ru": "[Concept('concept_ch_modifier_bonus','Множитель притяжения')]"
  },
  "je_ch_widget_bd_mult_tt": {
   "en": "#title [Concept('concept_ch_modifier_bonus','Pull Multiplier')]#!\\nThis raises the sum of the components above by this much. The result is the [concept_cultural_pull_raw_score].",
@@ -1119,6 +1127,10 @@
   "en": "#header $je_colonial_empire_row_assimilation$#!\\n#G Running#! at level #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! of 3",
   "ru": "#header $je_colonial_empire_row_assimilation$#!\\n#G Работает#! на уровне #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! из 3"
  },
+ "je_colonial_empire_ov_band_label": {
+  "en": "[Concept('concept_colonial_band','Band')]",
+  "ru": "[Concept('concept_colonial_band','Диапазон')]"
+ },
  "je_colonial_empire_ov_band_tt": {
   "en": "[Concept('concept_colonial_band','Band')]: [Country.GetCustom('colonial_empire_tier_name')]\\n[Country.GetCustom('colonial_empire_status_custom')]\\n$TOOLTIP_DELIMITER$\\n#title While in this band:#!\\n[Country.GetCustom('colonial_empire_phase_modifier')]",
   "ru": "[Concept('concept_colonial_band','Диапазон')]: [Country.GetCustom('colonial_empire_tier_name')]\\n[Country.GetCustom('colonial_empire_status_custom')]\\n$TOOLTIP_DELIMITER$\\n#title В этом диапазоне:#!\\n[Country.GetCustom('colonial_empire_phase_modifier')]"
@@ -1146,6 +1158,10 @@
  "je_colonial_empire_ov_gp_calm": {
   "en": "No escalation",
   "ru": "Без обострения"
+ },
+ "je_colonial_empire_ov_gp_label": {
+  "en": "[Concept('concept_great_power','Great Powers')]",
+  "ru": "[Concept('concept_great_power','Великие державы')]"
  },
  "je_colonial_empire_ov_gp_net": {
   "en": "[Country.MakeScope.ScriptValue('colonial_empire_disp_d_gp')|=+2]/mo",
@@ -1266,6 +1282,10 @@
  "je_colonial_empire_ov_programmes_tt_theirs": {
   "en": "#header $je_colonial_empire_programmes_header$#!\\n$je_colonial_empire_row_invest_short$: level #v [Country.MakeScope.ScriptValue('colonial_invest_level_value')|0]#! of 3\\n$je_colonial_empire_row_garrison_short$: level #v [Country.MakeScope.ScriptValue('colonial_garrison_level_value')|0]#! of 3\\n$je_colonial_empire_row_assimilation_short$: level #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! of 3\\nTogether they add #v [Country.MakeScope.ScriptValue('colonial_stability_drift_policies')|=+2]#! [concept_colonial_stability] a month. Colonial Programs, below, lists each one.",
   "ru": "#header $je_colonial_empire_programmes_header$#!\\n$je_colonial_empire_row_invest_short$: уровень #v [Country.MakeScope.ScriptValue('colonial_invest_level_value')|0]#! из 3\\n$je_colonial_empire_row_garrison_short$: уровень #v [Country.MakeScope.ScriptValue('colonial_garrison_level_value')|0]#! из 3\\n$je_colonial_empire_row_assimilation_short$: уровень #v [Country.MakeScope.ScriptValue('colonial_assim_level_value')|0]#! из 3\\nВместе они добавляют #v [Country.MakeScope.ScriptValue('colonial_stability_drift_policies')|=+2]#! [Concept('concept_colonial_stability','колониальной стабильности')] в месяц. «Колониальные программы» ниже перечисляют каждую."
+ },
+ "je_colonial_empire_ov_stability_label": {
+  "en": "[Concept('concept_colonial_stability','Stability')]",
+  "ru": "[Concept('concept_colonial_stability','Стабильность')]"
  },
  "je_colonial_empire_ov_stability_value": {
   "en": "#v [JournalEntry.GetCurrentBarProgress(ScriptedProgressBar.Self)|%0]#! ([Country.MakeScope.ScriptValue('colonial_stability_drift_total_display')|=+2]/mo)",
@@ -2135,6 +2155,10 @@
   "en": "The $concept_journal_entry$ timed out with the debate #b unsettled#!",
   "ru": "$concept_journal_entry$ завершилась по истечении срока: спор остался #b неразрешённым#!"
  },
+ "je_iw_capacity_header": {
+  "en": "[Concept('concept_intelligence_capacity','Capacity')]",
+  "ru": "[Concept('concept_intelligence_capacity','Потенциал')]"
+ },
  "je_iw_catch_policy_label": {
   "en": "Caught foreign operations",
   "ru": "Пойманные иностранные операции"
@@ -2219,6 +2243,10 @@
   "en": "#G -[JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_funding_detection_reduction_display')|0]#! points",
   "ru": "#G -[JournalEntry.GetCountry.MakeScope.ScriptValue('covert_ops_funding_detection_reduction_display')|0]#! п.п."
  },
+ "je_iw_fund_tbl_head_capacity": {
+  "en": "[Concept('concept_intelligence_capacity','Capacity')]",
+  "ru": "[Concept('concept_intelligence_capacity','Потенциал')]"
+ },
  "je_iw_fund_tbl_head_cost": {
   "en": "Cost/week",
   "ru": "Стоимость/нед."
@@ -2226,6 +2254,10 @@
  "je_iw_fund_tbl_head_level": {
   "en": "Level",
   "ru": "Уровень"
+ },
+ "je_iw_fund_tbl_head_stealth": {
+  "en": "[Concept('concept_funding_stealth','Stealth')]",
+  "ru": "[Concept('concept_funding_stealth','Скрытность')]"
  },
  "je_iw_fund_tbl_row_0_tt": {
   "en": "Nothing runs, and no operation can be launched.",
@@ -3055,6 +3087,10 @@
   "en": "The [concept_nuclear_taboo] measures how unthinkable nuclear weapons have become, as one score for the whole world, from 0 to 100. Each month the score moves a little toward a target set by the state of the world. Hover the score for the target's parts. The score falls when the bomb is used or brandished and rises with restraint. The higher it stands, the more a first use, a battlefield use or a public ultimatum costs. From 40 up, holding warheads is itself a burden.",
   "ru": "[concept_nuclear_taboo] — единый показатель для всего мира, от 0 до 100, того, насколько немыслимым стало ядерное оружие. Каждый месяц он немного сдвигается к цели, заданной состоянием мира. Наведите на показатель, чтобы увидеть части цели. Он падает, когда бомбу применяют или ею бряцают, и растёт со сдержанностью. Чем он выше, тем дороже обходятся первое применение, применение на поле боя или публичный ультиматум. С 40 и выше само владение боезарядами становится бременем."
  },
+ "je_nuclear_ov_authority_caption": {
+  "en": "[Concept('concept_launch_authority','Launch Authority')]",
+  "ru": "[Concept('concept_launch_authority','Право на запуск')]"
+ },
  "je_nuclear_ov_authority_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_authority_months_left')|0]#! mo",
   "ru": "Смена через #v [Country.MakeScope.ScriptValue('nd_display_authority_months_left')|0]#! мес."
@@ -3066,6 +3102,10 @@
  "je_nuclear_ov_change_now": {
   "en": "Can change now",
   "ru": "Можно сменить сейчас"
+ },
+ "je_nuclear_ov_credibility_caption": {
+  "en": "[Concept('concept_nuclear_credibility','Credibility')]",
+  "ru": "[Concept('concept_nuclear_credibility','Убедительность')]"
  },
  "je_nuclear_ov_credibility_label": {
   "en": "#v [Country.MakeScope.ScriptValue('nd_display_credibility')|0]#! of 100",
@@ -3098,6 +3138,10 @@
  "je_nuclear_ov_delivery_tt_theirs": {
   "en": "#tooltip_header Delivery: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nHow their warheads would reach a target. The world sees missile tests and boats at sea, so this is public.\\n\\nBombers: the states next to them, to one of their subjects or to a host of their weapons, and every state in a strategic region where one of them holds one.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]",
   "ru": "#tooltip_header Доставка: [Country.GetCustom('nd_delivery_word')]#!\\n$TOOLTIP_DELIMITER$\\nКак их боезаряды достигли бы цели. Мир видит испытания ракет и лодки в море, поэтому это известно всем.\\n\\nБомбардировщики: области, граничащие с ними, с одним из их зависимых государств или с принимающей страной их оружия, и каждая область в стратегическом регионе, где область есть у одного из них.[Country.GetCustom('nd_delivery_icbm_line')][Country.GetCustom('nd_delivery_subs_line')]"
+ },
+ "je_nuclear_ov_doctrine_caption": {
+  "en": "[Concept('concept_nuclear_doctrine','Doctrine')]",
+  "ru": "[Concept('concept_nuclear_doctrine','Доктрина')]"
  },
  "je_nuclear_ov_doctrine_change_in": {
   "en": "Change in #v [Country.MakeScope.ScriptValue('nd_display_doctrine_months_left')|0]#! mo",
@@ -3163,6 +3207,10 @@
   "en": "ICBM Project",
   "ru": "Проект МБР"
  },
+ "je_nuclear_ov_prog_caption": {
+  "en": "[Concept('concept_nuclear_program','Program')]",
+  "ru": "[Concept('concept_nuclear_program','Программа')]"
+ },
  "je_nuclear_ov_prog_tt": {
   "en": "#tooltip_header Program#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nuclear_program_status_line')]",
   "ru": "#tooltip_header Программа#!\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('nuclear_program_status_line')]"
@@ -3187,6 +3235,10 @@
   "en": "The world believes the country holds no warheads: it has made no nuclear test, or has given its arsenal up.",
   "ru": "Мир считает, что у страны нет боезарядов: она не проводила ядерных испытаний или отказалась от своего арсенала."
  },
+ "je_nuclear_ov_readiness_caption": {
+  "en": "[Concept('concept_nuclear_readiness','Readiness')]",
+  "ru": "[Concept('concept_nuclear_readiness','Готовность')]"
+ },
  "je_nuclear_ov_readiness_upkeep": {
   "en": "@money!#v [Country.MakeScope.ScriptValue('nd_display_upkeep_weekly')|D]#! a week",
   "ru": "@money!#v [Country.MakeScope.ScriptValue('nd_display_upkeep_weekly')|D]#! в неделю"
@@ -3195,9 +3247,17 @@
   "en": "The pale stretch is the change still to come. It is neither green nor red: a stronger taboo is two-sided.",
   "ru": "Светлый участок — это изменение, которое ещё впереди. Он не зелёный и не красный: более сильное табу двояко."
  },
+ "je_nuclear_ov_taboo_label": {
+  "en": "[Concept('concept_nuclear_taboo','Taboo')]",
+  "ru": "[Concept('concept_nuclear_taboo','Табу')]"
+ },
  "je_nuclear_ov_taboo_value": {
   "en": "#v [Country.MakeScope.ScriptValue('nd_disp_taboo')|0]#! → [Country.MakeScope.ScriptValue('nd_disp_taboo_target')|0] ([Country.MakeScope.ScriptValue('nd_disp_taboo_step')|+2]/mo)",
   "ru": "#v [Country.MakeScope.ScriptValue('nd_disp_taboo')|0]#! → [Country.MakeScope.ScriptValue('nd_disp_taboo_target')|0] ([Country.MakeScope.ScriptValue('nd_disp_taboo_step')|+2]/мес.)"
+ },
+ "je_nuclear_ov_warheads_caption": {
+  "en": "[Concept('concept_nuclear_stockpile','Warheads')]",
+  "ru": "[Concept('concept_nuclear_stockpile','Боезаряды')]"
  },
  "je_nuclear_ov_warheads_figure": {
   "en": "#lore World est. [Country.MakeScope.ScriptValue('nd_display_public_estimate')|0]#!",
@@ -4843,6 +4903,10 @@
   "en": "#header Dispatch#!\\nHow the Space Program sends our colony ships under Full Colonies. A change applies from the next month. Colony fleets already up keep their orders.",
   "ru": "#header Отправка#!\\nКак Космическая программа отправляет наши колониальные корабли при полноценных колониях. Изменение действует со следующего месяца. Уже поднятые колониальные флоты сохраняют свои приказы."
  },
+ "je_space_race_widget_cf_drive_label": {
+  "en": "[Concept('concept_sr_drive','Drive')]",
+  "ru": "[Concept('concept_sr_drive','Двигатель')]"
+ },
  "je_space_race_widget_cf_fleet_at_earth": {
   "en": "used first by our next launch",
   "ru": "будет задействован первым при нашем следующем пуске"
@@ -6342,6 +6406,10 @@
  "je_space_race_widget_ft_title": {
   "en": "Fleet Target",
   "ru": "Цель флота"
+ },
+ "je_space_race_widget_funding_label": {
+  "en": "[Concept('concept_sr_funding','Funding')]",
+  "ru": "[Concept('concept_sr_funding','Финансирование')]"
  },
  "je_space_race_widget_fw_1_disband_ledger": {
   "en": "#header Disband Fleet I#!\\nBack into the ground reserve: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_reserve')|0]#! ships\\nScrapped: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_scrapped')|0]#! ships\\nColony ship strength lost: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_colony_strength_value')|0]#!\\nCrews and marines killed: #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_fl_1_disband_dead')|0]#!",
@@ -9640,8 +9708,8 @@
   "ru": "Карты мира, составленные по переписи населения и состоянию державы. Выберите карту кнопками выше. Наведите курсор на область, чтобы увидеть её показатель. Карта показывается, только пока эта страница открыта. Глаз в левом верхнем углу делает страницу прозрачной, чтобы за ней была видна карта."
  },
  "je_te_pa_pledge_1": {
-  "en": "Pledge: Promised Enactment",
-  "ru": "Обязательство: обещанное принятие"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]"
  },
  "je_te_pa_pledge_1_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_1')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9659,13 +9727,29 @@
   "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_1')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_1')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
   "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_1')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_1')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
  },
+ "je_te_pa_pledge_1_protect": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] to protect its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. While the pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. To keep the pledge, we must win a $corporate_concessions$ treaty from [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] that names the company. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. We may propose the treaty to [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName], or demand it in a diplomatic play at half the usual infamy. If the concession is lost first, or no treaty is signed in time, we must move against the country responsible or break our word.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] защищать её концессию в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. Пока обязательство действует, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Чтобы выполнить обязательство, мы должны добиться от страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] договора со статьёй «$corporate_concessions$», в которой названа компания. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! мес. Мы можем предложить договор стране [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] или потребовать его в дипломатической игре за половину обычной дурной славы. Если концессия будет потеряна раньше или договор не будет подписан вовремя, мы должны будем выступить против виновной страны или нарушить своё слово."
+ },
+ "je_te_pa_pledge_1_protect_avenge": {
+  "en": "The concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_1')]. We pledged to protect it. Therefore we must move against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] within #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months, by war or by a diplomatic play we lead. If we do nothing by then, the pledge is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge.",
+  "ru": "Концессия компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_1')]. Мы обязались защищать её. Поэтому в течение #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! мес. мы должны выступить против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] — войной или дипломатической игрой, которую возглавим мы. Если к тому времени мы ничего не предпримем, обязательство нарушено. Договор со статьёй «$corporate_concessions$», в которой названа компания, всё равно позволит выполнить обязательство."
+ },
+ "je_te_pa_pledge_1_protect_wait": {
+  "en": "We moved against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] over the concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName], as we pledged. When the war or the play ends, the pledge is honored. If the company holds a $corporate_concessions$ treaty by then, the pledge is kept instead.",
+  "ru": "Как мы и обязались, мы выступили против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] из-за концессии компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. Когда война или дипломатическая игра закончится, обязательство будет соблюдено. Если к тому времени у компании будет договор со статьёй «$corporate_concessions$», обязательство вместо этого будет выполнено."
+ },
  "je_te_pa_pledge_1_reason": {
   "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
   "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
  },
+ "je_te_pa_pledge_1_rights": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] a legal basis for its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! months are left. An investment rights treaty with [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] keeps the pledge. So does a $corporate_concessions$ article that names the company, or the state's owner as our subject. If no basis holds by the deadline, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_1').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_1').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_1').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_1').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
+ },
  "je_te_pa_pledge_2": {
-  "en": "Pledge: Promised Enactment",
-  "ru": "Обязательство: обещанное принятие"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_2')]"
  },
  "je_te_pa_pledge_2_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_2')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9683,13 +9767,29 @@
   "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
   "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_2')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_2')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
  },
+ "je_te_pa_pledge_2_protect": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] to protect its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. While the pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. To keep the pledge, we must win a $corporate_concessions$ treaty from [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] that names the company. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. We may propose the treaty to [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName], or demand it in a diplomatic play at half the usual infamy. If the concession is lost first, or no treaty is signed in time, we must move against the country responsible or break our word.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] защищать её концессию в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. Пока обязательство действует, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Чтобы выполнить обязательство, мы должны добиться от страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] договора со статьёй «$corporate_concessions$», в которой названа компания. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! мес. Мы можем предложить договор стране [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] или потребовать его в дипломатической игре за половину обычной дурной славы. Если концессия будет потеряна раньше или договор не будет подписан вовремя, мы должны будем выступить против виновной страны или нарушить своё слово."
+ },
+ "je_te_pa_pledge_2_protect_avenge": {
+  "en": "The concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_2')]. We pledged to protect it. Therefore we must move against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] within #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months, by war or by a diplomatic play we lead. If we do nothing by then, the pledge is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge.",
+  "ru": "Концессия компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_2')]. Мы обязались защищать её. Поэтому в течение #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! мес. мы должны выступить против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] — войной или дипломатической игрой, которую возглавим мы. Если к тому времени мы ничего не предпримем, обязательство нарушено. Договор со статьёй «$corporate_concessions$», в которой названа компания, всё равно позволит выполнить обязательство."
+ },
+ "je_te_pa_pledge_2_protect_wait": {
+  "en": "We moved against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] over the concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName], as we pledged. When the war or the play ends, the pledge is honored. If the company holds a $corporate_concessions$ treaty by then, the pledge is kept instead.",
+  "ru": "Как мы и обязались, мы выступили против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] из-за концессии компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. Когда война или дипломатическая игра закончится, обязательство будет соблюдено. Если к тому времени у компании будет договор со статьёй «$corporate_concessions$», обязательство вместо этого будет выполнено."
+ },
  "je_te_pa_pledge_2_reason": {
   "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
   "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
  },
+ "je_te_pa_pledge_2_rights": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] a legal basis for its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! months are left. An investment rights treaty with [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] keeps the pledge. So does a $corporate_concessions$ article that names the company, or the state's owner as our subject. If no basis holds by the deadline, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_2').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_2').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_2').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_2').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
+ },
  "je_te_pa_pledge_3": {
-  "en": "Pledge: Promised Enactment",
-  "ru": "Обязательство: обещанное принятие"
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_3')]"
  },
  "je_te_pa_pledge_3_firm": {
   "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_3')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
@@ -9707,13 +9807,141 @@
   "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
   "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_3')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_3')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
  },
+ "je_te_pa_pledge_3_protect": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] to protect its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. While the pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. To keep the pledge, we must win a $corporate_concessions$ treaty from [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] that names the company. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. We may propose the treaty to [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName], or demand it in a diplomatic play at half the usual infamy. If the concession is lost first, or no treaty is signed in time, we must move against the country responsible or break our word.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] защищать её концессию в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. Пока обязательство действует, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Чтобы выполнить обязательство, мы должны добиться от страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] договора со статьёй «$corporate_concessions$», в которой названа компания. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! мес. Мы можем предложить договор стране [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] или потребовать его в дипломатической игре за половину обычной дурной славы. Если концессия будет потеряна раньше или договор не будет подписан вовремя, мы должны будем выступить против виновной страны или нарушить своё слово."
+ },
+ "je_te_pa_pledge_3_protect_avenge": {
+  "en": "The concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_3')]. We pledged to protect it. Therefore we must move against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] within #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months, by war or by a diplomatic play we lead. If we do nothing by then, the pledge is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge.",
+  "ru": "Концессия компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_3')]. Мы обязались защищать её. Поэтому в течение #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! мес. мы должны выступить против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] — войной или дипломатической игрой, которую возглавим мы. Если к тому времени мы ничего не предпримем, обязательство нарушено. Договор со статьёй «$corporate_concessions$», в которой названа компания, всё равно позволит выполнить обязательство."
+ },
+ "je_te_pa_pledge_3_protect_wait": {
+  "en": "We moved against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] over the concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName], as we pledged. When the war or the play ends, the pledge is honored. If the company holds a $corporate_concessions$ treaty by then, the pledge is kept instead.",
+  "ru": "Как мы и обязались, мы выступили против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] из-за концессии компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. Когда война или дипломатическая игра закончится, обязательство будет соблюдено. Если к тому времени у компании будет договор со статьёй «$corporate_concessions$», обязательство вместо этого будет выполнено."
+ },
  "je_te_pa_pledge_3_reason": {
   "en": "We took up a petition from one of the country's private actors and made a [concept_te_pa_pledge] to enact the law it asked for. Keeping the pledge earns its Favor. Breaking it counts as a refusal of the petition.",
   "ru": "Мы приняли к рассмотрению петицию одного из частных акторов страны и дали [concept_te_pa_pledge|l] принять закон, которого он просил. Выполнение обязательства приносит его Расположение. Нарушение засчитывается как отказ в петиции."
  },
+ "je_te_pa_pledge_3_rights": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] a legal basis for its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! months are left. An investment rights treaty with [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] keeps the pledge. So does a $corporate_concessions$ article that names the company, or the state's owner as our subject. If no basis holds by the deadline, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_3').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_3').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_3').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_3').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
+ },
+ "je_te_pa_pledge_4": {
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_4')]"
+ },
+ "je_te_pa_pledge_4_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_4_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_4')], как обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName]. Раз в год компания ускоряет его без затрат. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_4_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_4')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_4')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_4')], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_4')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_4_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_4')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_4')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_4')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_4')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_4_protect": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] to protect its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. While the pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. To keep the pledge, we must win a $corporate_concessions$ treaty from [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] that names the company. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. We may propose the treaty to [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName], or demand it in a diplomatic play at half the usual infamy. If the concession is lost first, or no treaty is signed in time, we must move against the country responsible or break our word.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] защищать её концессию в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. Пока обязательство действует, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Чтобы выполнить обязательство, мы должны добиться от страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] договора со статьёй «$corporate_concessions$», в которой названа компания. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! мес. Мы можем предложить договор стране [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] или потребовать его в дипломатической игре за половину обычной дурной славы. Если концессия будет потеряна раньше или договор не будет подписан вовремя, мы должны будем выступить против виновной страны или нарушить своё слово."
+ },
+ "je_te_pa_pledge_4_protect_avenge": {
+  "en": "The concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_4')]. We pledged to protect it. Therefore we must move against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] within #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months, by war or by a diplomatic play we lead. If we do nothing by then, the pledge is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge.",
+  "ru": "Концессия компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_4')]. Мы обязались защищать её. Поэтому в течение #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! мес. мы должны выступить против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] — войной или дипломатической игрой, которую возглавим мы. Если к тому времени мы ничего не предпримем, обязательство нарушено. Договор со статьёй «$corporate_concessions$», в которой названа компания, всё равно позволит выполнить обязательство."
+ },
+ "je_te_pa_pledge_4_protect_wait": {
+  "en": "We moved against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] over the concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName], as we pledged. When the war or the play ends, the pledge is honored. If the company holds a $corporate_concessions$ treaty by then, the pledge is kept instead.",
+  "ru": "Как мы и обязались, мы выступили против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] из-за концессии компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. Когда война или дипломатическая игра закончится, обязательство будет соблюдено. Если к тому времени у компании будет договор со статьёй «$corporate_concessions$», обязательство вместо этого будет выполнено."
+ },
+ "je_te_pa_pledge_4_rights": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] a legal basis for its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! months are left. An investment rights treaty with [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] keeps the pledge. So does a $corporate_concessions$ article that names the company, or the state's owner as our subject. If no basis holds by the deadline, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_4').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_4').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_4').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_4').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
+ },
+ "je_te_pa_pledge_5": {
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_5')]"
+ },
+ "je_te_pa_pledge_5_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_5_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_5')], как обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName]. Раз в год компания ускоряет его без затрат. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_5_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_5')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_5')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_5')], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_5')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_5_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_5')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_5')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_5')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_5')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_5_protect": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] to protect its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. While the pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. To keep the pledge, we must win a $corporate_concessions$ treaty from [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] that names the company. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. We may propose the treaty to [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName], or demand it in a diplomatic play at half the usual infamy. If the concession is lost first, or no treaty is signed in time, we must move against the country responsible or break our word.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] защищать её концессию в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. Пока обязательство действует, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Чтобы выполнить обязательство, мы должны добиться от страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] договора со статьёй «$corporate_concessions$», в которой названа компания. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! мес. Мы можем предложить договор стране [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] или потребовать его в дипломатической игре за половину обычной дурной славы. Если концессия будет потеряна раньше или договор не будет подписан вовремя, мы должны будем выступить против виновной страны или нарушить своё слово."
+ },
+ "je_te_pa_pledge_5_protect_avenge": {
+  "en": "The concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_5')]. We pledged to protect it. Therefore we must move against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] within #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months, by war or by a diplomatic play we lead. If we do nothing by then, the pledge is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge.",
+  "ru": "Концессия компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_5')]. Мы обязались защищать её. Поэтому в течение #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! мес. мы должны выступить против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] — войной или дипломатической игрой, которую возглавим мы. Если к тому времени мы ничего не предпримем, обязательство нарушено. Договор со статьёй «$corporate_concessions$», в которой названа компания, всё равно позволит выполнить обязательство."
+ },
+ "je_te_pa_pledge_5_protect_wait": {
+  "en": "We moved against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] over the concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName], as we pledged. When the war or the play ends, the pledge is honored. If the company holds a $corporate_concessions$ treaty by then, the pledge is kept instead.",
+  "ru": "Как мы и обязались, мы выступили против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] из-за концессии компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. Когда война или дипломатическая игра закончится, обязательство будет соблюдено. Если к тому времени у компании будет договор со статьёй «$corporate_concessions$», обязательство вместо этого будет выполнено."
+ },
+ "je_te_pa_pledge_5_rights": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] a legal basis for its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! months are left. An investment rights treaty with [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] keeps the pledge. So does a $corporate_concessions$ article that names the company, or the state's owner as our subject. If no basis holds by the deadline, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_5').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_5').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_5').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_5').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
+ },
+ "je_te_pa_pledge_6": {
+  "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]",
+  "ru": "Обязательство: [GetPlayer.GetCustom('te_pa_pje_kind_name_6')]"
+ },
+ "je_te_pa_pledge_6_firm": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] that [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_6_firm_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')], as we pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName]. The company speeds it once a year at no cost. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_law_6')], как обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName]. Раз в год компания ускоряет его без затрат. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_6_org": {
+  "en": "We pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_6')] that [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_6')] will be in force. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. If the law is neither in force nor being enacted by then, the pledge is broken.",
+  "ru": "Мы обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_6')], что закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_6')] вступит в силу. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! мес. Если к этому сроку закон не вступит в силу и не будет приниматься, обязательство нарушено."
+ },
+ "je_te_pa_pledge_6_org_begun": {
+  "en": "We are enacting [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_6')], as we pledged the [ROOT.GetCountry.GetCustom('te_pa_pje_oname_6')]. The pledge is kept if the law passes. At the deadline, it waits for the enactment's outcome.",
+  "ru": "Мы принимаем закон [ROOT.GetCountry.GetCustom('te_pa_pje_olaw_6')], как обязались перед организацией [ROOT.GetCountry.GetCustom('te_pa_pje_oname_6')]. Обязательство выполнено, если закон будет принят. К сроку оно ждёт исхода принятия."
+ },
+ "je_te_pa_pledge_6_protect": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] to protect its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName]. While the pledge holds, the concession's Trouble is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#! lower. To keep the pledge, we must win a $corporate_concessions$ treaty from [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] that names the company. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. We may propose the treaty to [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName], or demand it in a diplomatic play at half the usual infamy. If the concession is lost first, or no treaty is signed in time, we must move against the country responsible or break our word.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] защищать её концессию в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName]. Пока обязательство действует, Проблемы концессии ниже на #v [GetPlayer.MakeScope.ScriptValue('te_pa_pr_guard_cut')|0]#!. Чтобы выполнить обязательство, мы должны добиться от страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] договора со статьёй «$corporate_concessions$», в которой названа компания. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! мес. Мы можем предложить договор стране [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] или потребовать его в дипломатической игре за половину обычной дурной славы. Если концессия будет потеряна раньше или договор не будет подписан вовремя, мы должны будем выступить против виновной страны или нарушить своё слово."
+ },
+ "je_te_pa_pledge_6_protect_avenge": {
+  "en": "The concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_6')]. We pledged to protect it. Therefore we must move against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] within #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months, by war or by a diplomatic play we lead. If we do nothing by then, the pledge is broken. A $corporate_concessions$ treaty that names the company would still keep the pledge.",
+  "ru": "Концессия компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName] [ROOT.GetCountry.GetCustom('te_pa_pje_cause_6')]. Мы обязались защищать её. Поэтому в течение #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! мес. мы должны выступить против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] — войной или дипломатической игрой, которую возглавим мы. Если к тому времени мы ничего не предпримем, обязательство нарушено. Договор со статьёй «$corporate_concessions$», в которой названа компания, всё равно позволит выполнить обязательство."
+ },
+ "je_te_pa_pledge_6_protect_wait": {
+  "en": "We moved against [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] over the concession of [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName], as we pledged. When the war or the play ends, the pledge is honored. If the company holds a $corporate_concessions$ treaty by then, the pledge is kept instead.",
+  "ru": "Как мы и обязались, мы выступили против страны [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] из-за концессии компании [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName]. Когда война или дипломатическая игра закончится, обязательство будет соблюдено. Если к тому времени у компании будет договор со статьёй «$corporate_concessions$», обязательство вместо этого будет выполнено."
+ },
+ "je_te_pa_pledge_6_rights": {
+  "en": "We pledged [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] a legal basis for its concession in [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName]. #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! months are left. An investment rights treaty with [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] keeps the pledge. So does a $corporate_concessions$ article that names the company, or the state's owner as our subject. If no basis holds by the deadline, the pledge is broken.",
+  "ru": "Мы обязались перед компанией [ROOT.GetCountry.MakeScope.Var('te_pa_pje_6').GetCompany.GetName] обеспечить правовую основу для её концессии в области [ROOT.GetCountry.MakeScope.Var('te_pa_pje_st_6').GetState.GetName]. Осталось: #v [ROOT.GetCountry.MakeScope.Var('te_pa_pje_left_6').GetValue|0]#! мес. Обязательство будет выполнено, если со страной [ROOT.GetCountry.MakeScope.Var('te_pa_pje_ctry_6').GetCountry.GetName] будет заключён договор о правах на инвестиции, если будет предоставлена статья «$corporate_concessions$», в которой названа компания, или если владелец области будет нашим зависимым государством. Если к сроку у концессии не будет основы, обязательство нарушено."
+ },
  "je_te_pa_pledge_broken_conclusion_desc": {
   "en": "We broke our pledge, and the petitioner counts it as a refusal.",
   "ru": "Мы нарушили своё обязательство, и податель петиции засчитывает это как отказ."
+ },
+ "je_te_pa_pledge_honored_conclusion_desc": {
+  "en": "We moved against the country responsible, as we pledged. No treaty came of it, and the pledge is honored.",
+  "ru": "Как мы и обязались, мы выступили против виновной страны. Договора это не принесло, но обязательство соблюдено."
  },
  "je_te_pa_pledge_invalid_conclusion_desc": {
   "en": "The pledge no longer stands.",
@@ -10162,6 +10390,10 @@
  "je_un_chamber_ballot_intro": {
   "en": "#lore Every ballot on the record, side by side with any pledged vote. A pledge is an undertaking, not a vote — it is never counted in the tally above.#!",
   "ru": "#lore Каждое голосование в записи, рядом с любым обещанным голосом. Обещание — это обязательство, а не голос: оно никогда не учитывается в подсчёте выше.#!"
+ },
+ "je_un_chamber_binding_not_vetoed": {
+  "en": "[concept_un_resolution_binding] — [Concept('concept_un_veto','Vetoable')]",
+  "ru": "[concept_un_resolution_binding] — [Concept('concept_un_veto','можно наложить вето')]"
  },
  "je_un_chamber_ceasefire_bound": {
   "en": "#bold Binding Ceasefire:#! #R the Assembly has ordered us to cease fire#! for #v [THIS.ScriptValue('un_disp_cf_months_left')|0]#! more months. Each month we fight on against a member costs us #R [THIS.ScriptValue('un_disp_cf_drain')|1]#! war support in that war.",
@@ -13759,6 +13991,10 @@
   "en": "#bold Our Vote:#! [SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)0' ), 'je_un_our_vote_0', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)1' ), 'je_un_our_vote_1', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)2' ), 'je_un_our_vote_2', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)3' ), 'je_un_our_vote_3', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)4' ), 'je_un_our_vote_4', 'je_un_our_vote_5' ) ) ) ) )]",
   "ru": "#bold Наш голос:#! [SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)0' ), 'je_un_our_vote_0', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)1' ), 'je_un_our_vote_1', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)2' ), 'je_un_our_vote_2', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)3' ), 'je_un_our_vote_3', SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_our_vote_code'), '(CFixedPoint)4' ), 'je_un_our_vote_4', 'je_un_our_vote_5' ) ) ) ) )]"
  },
+ "je_un_ov_agencies_label": {
+  "en": "[Concept('concept_un_specialized_agencies','Agencies')]",
+  "ru": "[Concept('concept_un_specialized_agencies','Учреждения')]"
+ },
  "je_un_ov_agency_ats_tt": {
   "en": "#b ATS#!: Antarctic Treaty Secretariat, for the Antarctic Treaty[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_ats'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_antarctic #bold Its terms#!#!",
   "ru": "#b СДА#!: Секретариат Договора об Антарктике, для Договора об Антарктике[SelectLocalization( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_agency_ats'), '(CFixedPoint)1' ), 'je_un_ov_agency_founded', 'je_un_ov_agency_not_founded' )]\\n#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_un_terms_antarctic #bold Его условия#!#!"
@@ -13891,6 +14127,10 @@
   "en": "Owe @money!#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_owed')|D]#!",
   "ru": "Долг: @money!#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_arrears_owed')|D]#!"
  },
+ "je_un_ov_enforcement": {
+  "en": "[Concept('concept_un_enforcement','Enforcement')] #v ×[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_enforcement')|1]#!",
+  "ru": "[Concept('concept_un_enforcement','Принуждение')] #v ×[JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_enforcement')|1]#!"
+ },
  "je_un_ov_member_0": {
   "en": "#v No UN#!",
   "ru": "#v Нет ООН#!"
@@ -13918,6 +14158,10 @@
  "je_un_ov_member_6": {
   "en": "#R Suspended#!",
   "ru": "#R Приостановлено#!"
+ },
+ "je_un_ov_member_caption": {
+  "en": "[Concept('concept_un_general_assembly','Membership')]",
+  "ru": "[Concept('concept_un_general_assembly','Членство')]"
  },
  "je_un_ov_member_conference": {
   "en": "Opens in #v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_conference_months_left')|0]#! mo",
@@ -14023,6 +14267,10 @@
   "en": "#R A mandate#!",
   "ru": "#R Мандат#!"
  },
+ "je_un_ov_record_caption": {
+  "en": "[Concept('concept_un_case','Case Against Us')]",
+  "ru": "[Concept('concept_un_case','Дело против нас')]"
+ },
  "je_un_ov_record_fig": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_case_strength')|1]#! of 100",
   "ru": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_case_strength')|1]#! из 100"
@@ -14058,6 +14306,10 @@
  "je_un_ov_standing_6": {
   "en": "#blue_value Exemplary#!",
   "ru": "#blue_value Образцовый#!"
+ },
+ "je_un_ov_standing_caption": {
+  "en": "[Concept('concept_un_standing','Standing')]",
+  "ru": "[Concept('concept_un_standing','Авторитет')]"
  },
  "je_un_ov_standing_fig": {
   "en": "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_standing')|0]#! of 100",

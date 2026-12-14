@@ -1263,6 +1263,10 @@
   "en": "The government made these promises to [Concept('concept_interest_group','$concept_interest_groups|q$')] to pass its tax bills. A pending promise binds only if its bill passes. A binding promise is checked on the 1st of every month until it is kept or broken.\\n\\nBinding: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Pending: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Failing a check: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!.",
   "ru": "Эти обещания правительство дало [Concept('concept_interest_group','группам интересов')] в обмен на принятие его налоговых законопроектов. Обещание в ожидании вступает в силу, только если его законопроект принят. Действующее обещание проверяется 1-го числа каждого месяца, пока не будет выполнено или нарушено.\\n\\nДействуют: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_binding')|0]#!. Ожидают: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_pending')|0]#!. Не прошли проверку: #v [Country.MakeScope.ScriptValue('te_tax_view_obl_failing')|0]#!."
  },
+ "te_tax_ov_package": {
+  "en": "[Concept('concept_tax_bill','Passed Bill')]",
+  "ru": "[Concept('concept_tax_bill','Принятый законопроект')]"
+ },
  "te_tax_ov_package_a_awaiting": {
   "en": "From #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, awaiting",
   "ru": "С #v [Country.MakeScope.ScriptValue('te_tax_view_pa_due_y')|0].[Country.MakeScope.ScriptValue('te_tax_view_pa_due_mo')|0]#!, ожидает"

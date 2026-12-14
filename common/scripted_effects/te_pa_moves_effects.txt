@@ -515,7 +515,9 @@ te_pa_move_ai_answer = {
 # Company scope, the petitioner (scope:te_pa_home, scope:te_pa_mv_target), first in te_pa_move_ai_answer. What a kind's
 # withholding reads that a script value can't save for itself: for rights, the state, its host and the scopes its legal
 # bases read (te_pa_rights_ai_scopes), so te_pa_ai_withhold_rights can ask whether the government could keep a pledge
-# now. Saves scopes only; the other kinds' withholdings read nothing saved.
+# now; for protection, the concession, its host, the firm and the state's grantor (te_pa_pr_target_load,
+# te_pa_rp_grantor_save), so te_pa_ai_withhold_protection can ask whether it could get the treaty the pledge promises.
+# Saves scopes only; the other kinds' withholdings read nothing saved.
 te_pa_move_ai_stage = {
 	if = {
 		limit = {
@@ -523,6 +525,18 @@ te_pa_move_ai_stage = {
 			te_pa_move_code_$KIND$ <= te_pa_move_code_rights
 		}
 		te_pa_rights_ai_scopes = yes
+	}
+	else_if = {
+		limit = {
+			te_pa_move_code_$KIND$ >= te_pa_move_code_protection
+			te_pa_move_code_$KIND$ <= te_pa_move_code_protection
+		}
+		te_pa_pr_target_load = yes
+		save_scope_as = te_pa_gp_firm_now
+		clear_saved_scope = te_pa_gp_other_now
+		clear_saved_scope = te_pa_rp_grantor
+		scope:te_pa_cn_state ?= { te_pa_rp_grantor_save = yes }
+		scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now }
 	}
 }
 

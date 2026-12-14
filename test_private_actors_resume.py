@@ -36,8 +36,6 @@ TRUST_EFFECTS = "common/scripted_effects/te_pa_trust_effects.txt"
 
 # Month stamps no resume moves, each with its reason. A name here must be one the sweep finds.
 DROPPED_BY_TEARDOWN = {
-    # the redress goes with the rule (te_pa_rd_clear)
-    "te_pa_rd_until", "te_pa_rd_pressed",
     # retrenchment ends with the rule (te_pa_relief_teardown)
     "te_pa_retrench_month",
     # an election awaiting its settlement is let go (te_pa_politics_teardown)
@@ -89,9 +87,6 @@ NOT_MOVED = {
     # F6 of the 2026-12-07 play-test feedback: the month of a firm's last research grant, which its row copies for the
     # card and the country's total reads: a date in the record
     "te_pa_rs_last_month": "a date in the record",
-    # the directives' self-check (step 3 of the regional blocs' spending design): the month the first directive was
-    # issued, read once two months on (te_rb_dir_selfcheck)
-    "te_rb_sc_dir_m": "a self-check's mark: a record's date",
     # a Criminal Network's rare events (step 3b): the month each last fired, on the country, a once-in-ten-years guard
     # against repeats; counting the months the rule was off toward it only lets an event come back sooner after them
     **{f"te_crim_ev{n}_at": "a rare event's guard against repeats" for n in (1, 2, 3)},
@@ -133,7 +128,8 @@ SECTIONS = {
     "te_pa_abroad_resume": {"te_pa_ex_again", "te_pa_cn_again"},
     "te_pa_abroad_state_resume": {"te_pa_c<N>_q", "te_pa_c<N>_bribe", "te_pa_c<N>_force", "te_pa_c<N>_nat",
                                   "te_pa_st_post_q", "te_pa_st_post_back"},
-    "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again"},
+    "te_pa_protect_resume": {"te_pa_pr_pb_until", "te_pa_pr_rv_until", "te_pa_pr_play_until", "te_pa_pr_again",
+                             "te_pa_gp_until", "te_pa_gp_pressed"},
     "te_pa_protect_state_resume": {"te_pa_c<N>_back", "te_pa_c<N>_pledge", "te_pa_c<N>_cm", "te_pa_c<N>_cm_x",
                                    "te_pa_c<N>_inq"},
     "te_pa_politics_waits_resume": {"te_pa_speed_law_month", "te_pa_speed_month", "te_pa_press_again",

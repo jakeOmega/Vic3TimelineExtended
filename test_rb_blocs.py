@@ -113,6 +113,23 @@ class EntryTest(unittest.TestCase):
         self.assertIn("var:te_pa_ca_type ?= 2", trig)
 
 
+class NameClashTest(unittest.TestCase):
+    """A scripted effect that shares a script value's name never ran in the owner's game: te_rb_floor (the
+    regional blocs' floor check, which reads the te_rb_floor value) left one-state blocs standing 115 refreshes with
+    te_rb_floor_n 0 (2026-12-13). No effect may share a script value's name: the five other clashes it found were renamed the same day."""
+
+    @staticmethod
+    def _tops(pattern):
+        names = set()
+        for f in ROOT.glob(pattern):
+            names |= set(re.findall(r"^([A-Za-z_]\w*)\s*=", f.read_text(encoding="utf-8-sig"), re.M))
+        return names
+
+    def test_no_effect_shares_a_script_values_name(self):
+        clash = self._tops("common/scripted_effects/*.txt") & self._tops("common/script_values/*.txt")
+        self.assertEqual(sorted(clash), [])
+
+
 class SlotTest(unittest.TestCase):
     def test_slots_are_written_by_take_and_free_alone(self):
         blocks = top_level(EFFECTS)

@@ -472,6 +472,18 @@ te_pa_ledger_line = {
 		localization_key = te_pa_ledger_verb_134
 	}
 	text = {
+		trigger = { var:te_pa_l_verb ?= 135 }
+		localization_key = te_pa_ledger_verb_135
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 136 }
+		localization_key = te_pa_ledger_verb_136
+	}
+	text = {
+		trigger = { var:te_pa_l_verb ?= 137 }
+		localization_key = te_pa_ledger_verb_137
+	}
+	text = {
 		trigger = { var:te_pa_l_verb ?= 140 }
 		localization_key = te_pa_ledger_verb_140
 	}
@@ -3597,6 +3609,15 @@ te_pa_ledger_why = {
 	text = {
 		trigger = { var:te_pa_l_why ?= 23 }
 		localization_key = te_pa_why_23
+	}
+	# The 2026-12-13 pledges design § 11: an AI government's Back of a concession withheld (te_pa_ai_withhold_protection)
+	text = {
+		trigger = { var:te_pa_l_why ?= 24 }
+		localization_key = te_pa_why_24
+	}
+	text = {
+		trigger = { var:te_pa_l_why ?= 25 }
+		localization_key = te_pa_why_25
 	}
 	# The third pass's Favor: an AI government's request (te_pa_fv_ai_quarter, te_pa_fv_why 200 to 203)
 	text = {
@@ -7023,19 +7044,40 @@ te_rb_dir_name = {
 	random_valid = no
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 1 }
-		localization_key = decree_te_rb_patronage
+		localization_key = te_rb_dir_pat_name
 	}
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 2 }
-		localization_key = decree_te_rb_development
+		localization_key = te_rb_dir_dev_name
 	}
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 3 }
-		localization_key = decree_te_rb_commissioner
+		localization_key = te_rb_dir_com_name
 	}
 	text = {
 		trigger = { var:te_pa_r_rb_dir ?= 4 }
-		localization_key = decree_te_rb_garrison
+		localization_key = te_rb_dir_gar_name
+	}
+}
+# The Authority it holds (te_rb_dir_auth's share), on the card's hover.
+te_rb_dir_cost = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 1 }
+		localization_key = te_rb_dir_pat_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 2 }
+		localization_key = te_rb_dir_dev_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 3 }
+		localization_key = te_rb_dir_com_cost_tt
+	}
+	text = {
+		trigger = { var:te_pa_r_rb_dir ?= 4 }
+		localization_key = te_rb_dir_gar_cost_tt
 	}
 }
 te_rb_dir_does = {
@@ -7859,6 +7901,44 @@ te_rb_st_nm_body = {
 	}
 	text = {
 		localization_key = te_rb_nm_b_0
+	}
+}
+
+# A Regional Bloc's whole name on a member state's Regional Bloc tile (TE_STATE_RB_NAME,
+# gui/te_state_panel_widgets.gui), read from the same copies as the map hover's and chosen by the same tests
+# (te_journal_maps.txt): a faith's or a people's name, a trait or compass name, else its seat's. The state view calls it
+# on its own State, so each picked key reads State (unlike the map's hover, which cannot read THIS).
+te_state_rb_name = {
+	type = state
+	random_valid = no
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			var:te_rb_st_nm ?= 21
+			has_variable = te_rb_st_nm_s
+		}
+		localization_key = te_state_rb_nm_faith
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			var:te_rb_st_nm ?= 22
+			has_variable = te_rb_st_nm_s
+		}
+		localization_key = te_state_rb_nm_people
+	}
+	text = {
+		trigger = {
+			has_variable = te_rb_st_nm_b
+			var:te_rb_st_nm_b > 0
+			OR = { var:te_rb_st_nm ?= 1 var:te_rb_st_nm ?= 2 var:te_rb_st_nm ?= 3 var:te_rb_st_nm ?= 4 var:te_rb_st_nm ?= 7 var:te_rb_st_nm ?= 8 var:te_rb_st_nm ?= 11 var:te_rb_st_nm ?= 12 var:te_rb_st_nm ?= 13 var:te_rb_st_nm ?= 14 var:te_rb_st_nm ?= 15 var:te_rb_st_nm ?= 16 var:te_rb_st_nm ?= 17 var:te_rb_st_nm ?= 18 var:te_rb_st_nm ?= 19 }
+		}
+		localization_key = te_state_rb_nm_trait
+	}
+	text = {
+		localization_key = te_state_rb_nm_seat
 	}
 }
 

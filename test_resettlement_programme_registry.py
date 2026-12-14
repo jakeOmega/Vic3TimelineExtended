@@ -617,7 +617,9 @@ class TransferTests(unittest.TestCase):
         # that changes a source's pops), and a destination of another program
         # drops every count. Exact only while all three hold.
         walk = squash(block(read(EFFECTS), "resettlement_run_destination"))
-        self.assertIn("limit = { NOT = { var:rs_elig_code = scope:rs_destination.var:rs_programme } } "
+        # has_variable first: the debug console's tooltip walks this with nothing written (tooltip_walk_variable_audit)
+        self.assertIn("limit = { has_variable = rs_elig_code "
+                      "NOT = { var:rs_elig_code = scope:rs_destination.var:rs_programme } } "
                       "every_scope_state = { limit = { has_variable = rs_elig } remove_variable = rs_elig } "
                       "set_variable = { name = rs_elig_code value = scope:rs_destination.var:rs_programme }", walk)
         self.assertIn("NOT = { has_variable = rs_elig } } "

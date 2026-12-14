@@ -7208,9 +7208,9 @@ class SitePanelTests(unittest.TestCase):
         for key in ("gm_site_card_title", "gm_site_card_levels", "gm_site_card_grandeur"):
             self.assertIn(key, loc(), key)
         self.assertNotIn("gm_dedicate_button", self.type_body(self.STATE_WIDGETS, "te_state_gm_card"))
-        panel = squash(strip_comments(read("gui/states_panel.gui")))
-        self.assertIn("te_state_gm_card = {}", panel)
-        self.assertLess(panel.find("te_state_gm_card = {}"), panel.find("te_state_gm_site_card = {}"))
+        # The Local Affairs tab's Grand Monuments section (2026-12-13): the monument, then its site.
+        panel = squash(strip_comments(read(self.STATE_WIDGETS)))
+        self.assertIn("te_state_gm_card = {} te_state_gm_site_card = {}", panel)
 
     def test_the_overview_counts_sites(self):
         # One term per thing (GM-7): the cell is the construction sites'.

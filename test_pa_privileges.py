@@ -1461,16 +1461,9 @@ class PackageFourTest(unittest.TestCase):
                     "country_pv_thr_cost_mult"):
             self.assertIn(f"{mod} = {{", types)
 
-    def test_the_movement_sum_self_check(self):
-        debug = flat(block("common/scripted_effects/te_pa_debug_effects.txt", "te_pa_debug_pv_movement_sum"))
-        for needed in ("NOT = { has_global_variable = te_pa_sc_pvms_done }", "has_modifier = te_pa_pv_media",
-                       "has_modifier = te_pa_org_rally", "TE_SELF_CHECK OK pv_movement_sum",
-                       "TE_SELF_CHECK BROKEN pv_movement_sum", "global_var:te_pa_sc_pvms_miss >= 5"):
-            self.assertIn(needed, debug)
-        quarter = flat(block(self.OSA_EFFECTS, "te_pa_osa_quarter"))
-        self.assertLess(quarter.index("te_pa_debug_pv_movement_sum = yes"), quarter.index("te_pa_orgv_rally_apply"))
-        self.assertLess(quarter.index("te_pa_debug_pv_movement_sum = yes"), quarter.index("te_pa_pv_org_quarter = yes"))
-        # every rung of Rally keeps its multiplier for the reading
+    def test_rally_keeps_its_rung(self):
+        # every rung of Rally keeps its multiplier, for a save's reading by hand (the self-check pv_movement_sum, which
+        # read it, could not read a movement's attraction and was retired, owner 2026-12-13)
         rally = flat(block("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_orgv_rally_apply"))
         self.assertEqual(rally.count("add_modifier = { name = te_pa_org_rally"),
                          rally.count("name = te_pa_org_rally_m value ="))

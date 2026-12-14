@@ -377,7 +377,11 @@ types state_panel_types
 		}
 
 		blockoverride "fixed_top" {
-			tab_buttons = {
+			### TIMELINE EXTENDED: a sixth tab, Local Affairs (te_state_local_affairs_content,
+			### gui/te_state_panel_widgets.gui): vanilla's five fill tab_buttons, so the strip is
+			### te_tab_buttons_six (gui/te_system_tab_widgets.gui), vanilla's type with a sixth slot.
+			### Vanilla's five blockoverrides below are unchanged.
+			te_tab_buttons_six = {
 
 				# Overview
 				blockoverride "first_button" {
@@ -489,6 +493,26 @@ types state_panel_types
 				blockoverride "fifth_button_selected" {
 					text = "INFORMATION"
 				}
+
+				### TIMELINE EXTENDED: Local Affairs
+				blockoverride "sixth_button" {
+					text = "te_state_tab_local_affairs"
+				}
+				blockoverride "sixth_button_tooltip" {
+					tooltip = "te_state_tab_local_affairs_tt"
+				}
+				blockoverride "sixth_button_click" {
+					onclick = "[InformationPanel.SelectTab('te_local_affairs')]"
+				}
+				blockoverride "sixth_button_visibility" {
+					visible = "[InformationPanel.IsTabSelected('te_local_affairs')]"
+				}
+				blockoverride "sixth_button_visibility_checked" {
+					visible = "[Not( InformationPanel.IsTabSelected('te_local_affairs') )]"
+				}
+				blockoverride "sixth_button_selected" {
+					text = "te_state_tab_local_affairs"
+				}
 			}
 		}
 
@@ -524,6 +548,12 @@ types state_panel_types
 
 				state_panel_modifiers_content = {
 					visible = "[InformationPanel.IsTabSelected('modifiers')]"
+					using = default_content_fade
+				}
+
+				### TIMELINE EXTENDED: the Local Affairs tab (gui/te_state_panel_widgets.gui).
+				te_state_local_affairs_content = {
+					visible = "[InformationPanel.IsTabSelected('te_local_affairs')]"
 					using = default_content_fade
 				}
 
@@ -2379,28 +2409,12 @@ types state_panel_types
 
 		### TIMELINE EXTENDED: everything the mod adds to the Overview comes after
 		### vanilla's whole Overview, so vanilla's tiles, the traits and the
-		### decrees stand where vanilla puts them. First the mod's tiles, in two
-		### columns of their own (te_state_tiles, gui/te_state_panel_widgets.gui),
-		### then its full-width cards.
+		### decrees stand where vanilla puts them: the mod's tiles, in two columns
+		### of their own (te_state_tiles, gui/te_state_panel_widgets.gui), and the
+		### Overview ends there. The tall full-width cards (Private Actors, Grand
+		### Monuments, Trophies on Display, Tourism) are on the Local Affairs tab
+		### (te_state_local_affairs_content), each folded to a line until opened.
 		te_state_tiles = {}
-
-		### GRAND MONUMENT (TE) — a full-width card, only while one stands in
-		### this state; its markup lives in gui/te_state_panel_widgets.gui.
-		te_state_gm_card = {}
-		te_state_gm_site_card = {}
-
-		### TROPHIES ON DISPLAY (TE) — a full-width card, only while trophies
-		### stand in this state; its markup lives in gui/gm_trophy_widgets.gui.
-		te_state_gm_trophy_card = {}
-
-		### TOURISM (TE) — a full-width card in every state; its markup lives in
-		### gui/te_state_panel_widgets.gui. Last, under the monuments whose
-		### tourism its Monuments row counts: it was above vanilla's grid, where
-		### its 200 units pushed every state's tiles down.
-		te_state_tourism_card = {}
-		### Private Actors (the second pass's W3): what the state holds of the firms, a line a holding
-		### with its effect here (te_state_pa_card, te_state_panel_widgets.gui).
-		te_state_pa_card = {}
 	}
 
 	type state_panel_population_content = flowcontainer {

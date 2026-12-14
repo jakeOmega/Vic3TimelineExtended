@@ -262,6 +262,7 @@ class Bloc:
         self.anchor_chal = 0
         self.floor_n = 0
         self.since = 0
+        self.trial = False
 
 
 class Country:
@@ -428,7 +429,7 @@ class Country:
             if not cands:
                 break
             s = max(cands, key=lambda x: (self.seed_score(x, ar), x))
-            self.make(s)
+            self.make(s).trial = True
             seeded = True
         return seeded
 
@@ -443,7 +444,7 @@ class Country:
                 continue
             ar = {b.n: self.rings([b.anchor]) for b in self.blocs.values()}
             if all(ar[b.n].get(s, 99) >= W("seed_min_ring") for b in self.blocs.values()):
-                self.make(s)
+                self.make(s).trial = True
                 self.hist.add(s)
                 seeded = True
         return seeded
@@ -461,7 +462,6 @@ class Country:
         self.blocs[n] = b
         self.slot[s] = n
         b.religion = self.faith(b)
-        self.log.append(f"{self.year}: 720 the {s} bloc forms")
         return b
 
     def end(self, b, verb):
@@ -488,6 +488,17 @@ class Country:
         while len(self.blocs) > self.cap():
             self.end(min(self.blocs.values(), key=lambda x: (x.weight, x.n)), 724)
             ended = True
+        return ended
+
+    def form_check(self):
+        """te_rb_form_check: a bloc seeded this refresh (not a displacement's) that its first assignment left under
+        form_min of the country's weight ends unannounced, unless it is the country's last. Returns whether any
+        ended."""
+        ended = False
+        for b in sorted(self.blocs.values(), key=lambda x: x.n):
+            if b.trial and b.weight < W("form_min") * self.total_w and len(self.blocs) > 1:
+                self.end(b, "stillborn")
+                ended = True
         return ended
 
     def displace(self):
@@ -574,8 +585,14 @@ class Country:
         self.bloc_means()
         for _ in range(W("form_passes") if changed else 1):
             self.assign_pass()
+        if self.form_check():
+            for _ in range(W("form_passes")):
+                self.assign_pass()
         self.anchors()
         for b in self.blocs.values():
+            if b.since == 0:
+                self.log.append(f"{self.year}: 720 the {b.anchor} bloc forms")
+            b.trial = False
             b.since += 1
             b.religion = self.faith(b)
         return changed

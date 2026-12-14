@@ -31,11 +31,13 @@ te_pa_pr_slot_plain = {
 }
 
 # Slot N would have its firm ask for protection (§ 7.4): Trouble at te_pa_pr_trouble_line or a declared expulsion, in
-# the open under its home's flag, and no pledge already given on it.
+# the open under its home's flag, no pledge already given on it, and not protected already (te_pa_cn_protected: a
+# Corporate Concessions article naming its firm, or its host its home's subject).
 te_pa_pr_slot_asks = {
 	te_pa_pr_slot_on = { N = $N$ }
 	te_pa_pr_slot_plain = { N = $N$ }
 	te_pa_pr_open_off = { VAR = te_pa_c$N$_pledge }
+	NOT = { te_pa_cn_protected = { N = $N$ } }
 	OR = {
 		var:te_pa_c$N$_expel ?= 1
 		AND = {
@@ -65,7 +67,7 @@ te_pa_pr_holds_live = {
 	}
 }
 
-# Slot N holds scope:te_pa_cn_firm's concession under a pledge, for a loss to redress.
+# Slot N holds scope:te_pa_cn_firm's concession under a pledge, whose loss opens the pledge's avenge clock.
 te_pa_pr_slot_lost_pledged = {
 	te_pa_cn_slot_of = { N = $N$ }
 	te_pa_pr_slot_pledged = { N = $N$ }
@@ -117,17 +119,36 @@ te_pa_can_declare_protection = {
 	NOT = { has_variable = te_pa_pv_scr }
 	te_pa_cn_answerable = yes
 	te_pa_wait_over = { VAR = te_pa_pr_again }
+	# One protection pledge a firm at a time (the 2026-12-13 pledges design § 5).
+	NOT = { has_variable = te_pa_gp_until }
 	te_pa_pr_worst_asks = yes
+}
+
+# Any scope (scope:te_pa_home, scope:te_pa_mv_target the concession's state). Back is open: on the frontier always;
+# in a country once the home has researched Corporate Charters, which unlocks the Corporate Concessions article the
+# pledge's goal is (the 2026-12-13 pledges design § 5; the owner's decision 9). te_pa.140's Back and its default read
+# it; the early-answer button reads te_pa_move_can_grant, on the move still under way.
+te_pa_pr_back_open = {
+	trigger_if = {
+		limit = { NOT = { scope:te_pa_mv_target ?= { owner ?= { is_country_type = decentralized } } } }
+		custom_tooltip = {
+			text = te_pa_pr_back_charters_tt
+			scope:te_pa_home = { has_technology_researched = corporate_charters }
+		}
+	}
 }
 
 # A newly independent country's nationalization (decolonization_events.15, § 7.6) makes the concession's firm
 # petition at once (te_pa_pr_nat_petition): its government's slot open, its wait over, and the concession not already
-# pledged (a pledged one is the redress's, te_pa_pr_lost).
+# pledged (a pledged one opens its pledge's avenge clock, te_pa_pr_lost).
 te_pa_pr_can_nat_petition = {
 	has_variable = te_pa_init
 	te_pa_move_open = yes
 	NOT = { has_variable = te_pa_pv_scr }
 	te_pa_wait_over = { VAR = te_pa_pr_again }
+	# One protection pledge a firm at a time, as for the turn's petition (te_pa_can_declare_protection): a Back here
+	# would otherwise write over the running pledge's record.
+	NOT = { has_variable = te_pa_gp_until }
 	owner = { te_pa_private_ownership_ended = no }
 }
 
@@ -221,51 +242,114 @@ te_pa_pp_can_protect = {
 }
 
 # ---------------------------------------------------------------------------
-# The redress (§ 7.4: a concession lost while pledged), country scope, the home
+# The protection pledge (the 2026-12-13 pledges design § 5), company scope, the firm, with te_pa_gp_monthly's scopes
+# (scope:te_pa_gp_st_now its state, scope:te_pa_gp_host_now the host at Back, scope:te_pa_gp_other_now the grantor in
+# the treaty clock or the taker in the avenge clock)
 # ---------------------------------------------------------------------------
 
-# The state has acted against the host: at war with it, or leading a play it is party to.
-te_pa_rd_acted = {
-	exists = scope:te_pa_rd_host_now
-	exists = scope:te_pa_rd_home_now
+# The pledge lapses, at no cost to anyone: its state is gone, it changed hands in the treaty clock, or the country to
+# avenge it on no longer exists before the home has moved (phase 2). One gone once the home has moved (phase 3, most
+# often annexed in that war) leaves the pledge to end Honored (te_pa_gp_avenge_month: te_pa_gp_acted is false then).
+te_pa_gp_lapses = {
 	OR = {
-		has_war_with = scope:te_pa_rd_host_now
-		any_diplomatic_play = {
-			initiator ?= { this = scope:te_pa_rd_home_now }
-			any_scope_play_involved = { this = scope:te_pa_rd_host_now }
+		NOT = { exists = scope:te_pa_gp_st_now }
+		AND = {
+			var:te_pa_gp_phase ?= 1
+			NOT = { scope:te_pa_gp_st_now = { owner ?= scope:te_pa_gp_host_now } }
+		}
+		AND = {
+			var:te_pa_gp_phase ?= 2
+			OR = {
+				NOT = { exists = scope:te_pa_gp_other_now }
+				scope:te_pa_gp_other_now = { is_country_alive = no }
+			}
 		}
 	}
 }
 
-# A play can be opened against the host now: the host stands, the two are not at war, neither is committed to another
-# play (create_diplomatic_play opens nothing then: decolonization_events.3's lesson, irredentism.2), and no play the
-# home pressed last month is still waiting to be seen (te_pa_rd_pressed: te_pa_rd_monthly reads whether it opened).
-te_pa_rd_can_press = {
-	exists = scope:te_pa_rd_host_now
-	scope:te_pa_rd_host_now = { is_country_alive = yes }
-	NOT = { has_war_with = scope:te_pa_rd_host_now }
-	NOT = { has_variable = te_pa_rd_pressed }
-	custom_tooltip = {
-		text = te_pa_rd_free_tt
-		is_diplomatic_play_committed_participant = no
-	}
-	custom_tooltip = {
-		text = te_pa_rd_host_free_tt
-		scope:te_pa_rd_host_now = { is_diplomatic_play_committed_participant = no }
+# The pledge's goal is met: a Corporate Concessions article naming the firm is in force from its state's owner (or
+# that owner's top overlord) to its home (te_pa_cn_cc_held), or the owner has become its home's subject, where the
+# home's own authority protects the concession (te_pa_cn_protected's second form) and no article can be made.
+te_pa_gp_kept_now = {
+	save_temporary_scope_as = te_pa_gpk_firm
+	owner = { save_temporary_scope_as = te_pa_gpk_home }
+	var:te_pa_gp_state ?= {
+		owner ?= {
+			save_temporary_scope_as = te_pa_gpk_host
+			OR = {
+				is_subject_of = scope:te_pa_gpk_home
+				te_pa_cn_cc_held = { HOST = scope:te_pa_gpk_host HOME = scope:te_pa_gpk_home FIRM = scope:te_pa_gpk_firm }
+			}
+		}
 	}
 }
 
-# An AI home presses the play itself (§ 12.1) when it is no weaker than the host's army, is not Notorious, and the host
-# is not its ally, bloc partner or subject; otherwise it lets the pledge break.
-te_pa_rd_ai_presses = {
-	exists = scope:te_pa_rd_host_now
-	NOT = { has_war_with = scope:te_pa_rd_host_now }
-	army_size >= scope:te_pa_rd_host_now.army_size
+# ---------------------------------------------------------------------------
+# The protection pledge's moves against the country it deals with (scope:te_pa_gp_other_now: the grantor in the
+# treaty clock, the taker in the avenge clock; scope:te_pa_home the firm's home, scope:te_pa_gp_firm_now the firm)
+# ---------------------------------------------------------------------------
+
+# Company scope, the firm. The home has acted against the other country: at war with it, or leading a play it is party
+# to.
+te_pa_gp_acted = {
+	exists = scope:te_pa_gp_other_now
+	scope:te_pa_home = {
+		OR = {
+			has_war_with = scope:te_pa_gp_other_now
+			any_diplomatic_play = {
+				initiator ?= { this = scope:te_pa_home }
+				any_scope_play_involved = { this = scope:te_pa_gp_other_now }
+			}
+		}
+	}
+}
+
+# Country scope, the home. A play can be opened against the other country now: it stands and is not the home, the two
+# are not at war, neither is committed to another play (create_diplomatic_play opens nothing then:
+# decolonization_events.3's lesson, irredentism.2), and no play pressed for this firm last month is still waiting to be
+# seen (te_pa_gp_pressed: te_pa_gp_avenge_month reads whether it opened).
+te_pa_gp_can_press = {
+	exists = scope:te_pa_gp_other_now
+	scope:te_pa_gp_other_now = {
+		is_country_alive = yes
+		NOT = { this = scope:te_pa_home }
+	}
+	NOT = { has_war_with = scope:te_pa_gp_other_now }
+	NOT = { scope:te_pa_gp_firm_now ?= { has_variable = te_pa_gp_pressed } }
+	custom_tooltip = {
+		text = te_pa_gp_free_tt
+		is_diplomatic_play_committed_participant = no
+	}
+	custom_tooltip = {
+		text = te_pa_gp_other_free_tt
+		scope:te_pa_gp_other_now = { is_diplomatic_play_committed_participant = no }
+	}
+}
+
+# Company scope, a firm. Its home pledged it protection (te_pa_gp_until) and TARGET is the country the pledge deals
+# with: the grantor in the treaty clock, the taker in the avenge clock. Corporate Concessions' war goal halves its
+# infamy for such a firm (scope:company there, TARGET scope:target_country), and its AI asks for and accepts the
+# article for it (te_pa_cc_firm_pledged).
+te_pa_gp_pledged_against = {
+	has_variable = te_pa_gp_until
+	OR = {
+		var:te_pa_gp_grantor ?= $TARGET$
+		var:te_pa_gp_taker ?= $TARGET$
+	}
+}
+
+# Country scope, the home. An AI home presses the play itself (§ 12.1) when it is no weaker than the other country's
+# army, is not Notorious, and the other country is not its ally, bloc partner or subject; otherwise it lets the pledge
+# break.
+te_pa_gp_ai_presses = {
+	exists = scope:te_pa_gp_other_now
+	NOT = { has_war_with = scope:te_pa_gp_other_now }
+	army_size >= scope:te_pa_gp_other_now.army_size
 	infamy < infamy_threshold:notorious
-	scope:te_pa_rd_host_now = {
-		NOT = { te_pa_military_ties = { OTHER = scope:te_pa_rd_home_now } }
-		NOT = { is_in_same_power_bloc = scope:te_pa_rd_home_now }
-		NOT = { is_subject_of = scope:te_pa_rd_home_now }
+	scope:te_pa_gp_other_now = {
+		NOT = { te_pa_military_ties = { OTHER = scope:te_pa_home } }
+		NOT = { is_in_same_power_bloc = scope:te_pa_home }
+		NOT = { is_subject_of = scope:te_pa_home }
 	}
 }
 

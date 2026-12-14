@@ -214,14 +214,12 @@ te_pa_fv_firm_quarter = {
 			}
 		}
 	}
-	# Back abroad (review, finding 3): its pledge's ten years out, paid only where the concession is still its own
-	# under the protection system's own pledge (te_pa_fv_back_holds) and no loss of it waits on a redress; a pledge
-	# lost is settled by the redress alone (te_pa_fv_rd_kept, te_pa_fv_rd_broken), and one whose redress closed
-	# without a word (its host gone, te_pa_rd_clear) is dropped.
+	# Back on the frontier (review, finding 3): its pledge's ten years out, paid only where the trading post is still
+	# its own under the protection system's own pledge (te_pa_fv_back_holds). Back in a country pays at its pledge's
+	# keeping (te_pa_gp_keep: the 2026-12-13 pledges design), and records no term.
 	if = {
 		limit = {
 			has_variable = te_pa_fv_bk_until
-			NOT = { has_variable = te_pa_fv_bk_lost }
 			te_history_month_index >= var:te_pa_fv_bk_until
 		}
 		if = {
@@ -231,13 +229,6 @@ te_pa_fv_firm_quarter = {
 		else = {
 			te_pa_fv_back_drop = yes
 		}
-	}
-	if = {
-		limit = {
-			has_variable = te_pa_fv_bk_lost
-			owner = { NOT = { has_variable = te_pa_rd_until } }
-		}
-		te_pa_fv_back_drop = yes
 	}
 	te_pa_fv_basis_check = yes
 	# F8: the solicited secret money fades as the money does (te_pa_politics_firm_quarter, later in this walk), and
@@ -660,22 +651,27 @@ te_pa_fv_rescue_tt = {
 	}
 }
 
-# Company scope, Back (te_pa_answer_protection_grant): twice the base when the pledge is kept, its ten years out with
-# the concession still its own, or the state acting over it when lost meanwhile (te_pa_rd_kept); broken, -30
-# (te_pa_rd_break). The hover only: the record is written after the Back itself (te_pa_fv_back_record), which may
+# Company scope, Back (te_pa_answer_protection_grant): twice the base when the pledge is kept (in a country the
+# treaty won, te_pa_gp_keep; on the frontier its ten years out with the trading post still its own); broken, -30
+# (te_pa_gp_break). The hover only: the record is written after the Back itself (te_pa_fv_back_record), which may
 # attach no pledge.
 te_pa_fv_back_pledge = {
 	custom_tooltip = te_pa_fv_back_pledge_tt
 }
 # Company scope, after te_pa_pr_back_do in the same hidden effect (its scopes: scope:te_pa_cn_state and _cn_host when
 # the concession it asked about was found). Review, finding 3: a record only where the Back attached something to
-# keep. Where the concession still stands, the protection system's own pledge on it (a country's te_pa_c<N>_pledge,
-# the frontier's te_pa_c<N>_back, both its ten years): the record names the state and its term. Where it was lost
-# before the answer, the redress opened at once (te_pa_pr_back_do): the record waits on it (te_pa_fv_bk_lost). Where
-# neither, no record and nothing is paid. A later Back replaces the record: one pledge, one payment.
+# keep. In a country, the firm's pledge (te_pa_gp_until, written by te_pa_gp_open, or by te_pa_pr_back_do for a
+# concession lost before the answer): its points, paid at its keeping (te_pa_gp_keep), lost at its breaking
+# (te_pa_fv_gp_broken), dropped at a lapse or an honored end. On the frontier, its ten years on the slot
+# (te_pa_c<N>_back): the record names the state and its term. Where neither, no record and nothing is paid. A later
+# Back replaces the record: one pledge, one payment.
 te_pa_fv_back_record = {
 	te_pa_fv_back_drop = yes
 	if = {
+		limit = { has_variable = te_pa_gp_until }
+		set_variable = { name = te_pa_fv_bk_pts value = te_pa_fv_pts_back }
+	}
+	else_if = {
 		limit = {
 			exists = scope:te_pa_cn_host
 			scope:te_pa_cn_state = { te_pa_pr_holds_live = yes }
@@ -683,25 +679,6 @@ te_pa_fv_back_record = {
 		set_variable = { name = te_pa_fv_bk_pts value = te_pa_fv_pts_back }
 		set_variable = { name = te_pa_fv_bk_until value = te_pa_pr_pledge_until }
 		set_variable = { name = te_pa_fv_bk_state value = scope:te_pa_cn_state }
-	}
-	else_if = {
-		limit = {
-			exists = scope:te_pa_cn_host
-			scope:te_pa_home = { has_variable = te_pa_rd_until }
-		}
-		set_variable = { name = te_pa_fv_bk_pts value = te_pa_fv_pts_back }
-		set_variable = { name = te_pa_fv_bk_lost value = 1 }
-	}
-}
-# Company scope, the firm of a pledged concession lost (te_pa_pr_lost, state scope:te_pa_rd_state_new the state): if
-# its record is for that concession, it waits on the redress now open; its ten years no longer pay.
-te_pa_fv_back_lost = {
-	if = {
-		limit = {
-			has_variable = te_pa_fv_bk_pts
-			var:te_pa_fv_bk_state ?= scope:te_pa_rd_state_new
-		}
-		set_variable = { name = te_pa_fv_bk_lost value = 1 }
 	}
 }
 te_pa_fv_back_kept = {
@@ -712,29 +689,11 @@ te_pa_fv_back_drop = {
 	te_pa_drop = { VAR = te_pa_fv_bk_pts }
 	te_pa_drop = { VAR = te_pa_fv_bk_until }
 	te_pa_drop = { VAR = te_pa_fv_bk_state }
-	te_pa_drop = { VAR = te_pa_fv_bk_lost }
 }
-# Country scope, the home's redress (scope:te_pa_rd_firm_now its first loss's firm). A redress answers every loss
-# that joined it (te_pa_rd_count), so each firm whose pledge waits on it (te_pa_fv_bk_lost) is settled: kept, its
-# double; broken, -30 (the first loss's firm too, record or none). Nothing else pays a lost pledge.
-te_pa_fv_rd_kept = {
-	save_scope_as = te_pa_home
-	every_company = {
-		limit = { has_variable = te_pa_fv_bk_lost }
-		te_pa_fv_back_kept = yes
-	}
-}
-te_pa_fv_rd_broken = {
-	save_scope_as = te_pa_home
-	scope:te_pa_rd_firm_now ?= {
-		te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }
-		te_pa_fv_back_drop = yes
-	}
-	every_company = {
-		limit = { has_variable = te_pa_fv_bk_lost }
-		te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }
-		te_pa_fv_back_drop = yes
-	}
+# Company scope, a protection pledge broken (te_pa_gp_break): -30, and the record goes.
+te_pa_fv_gp_broken = {
+	te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }
+	te_pa_fv_back_drop = yes
 }
 
 # Company scope, the petition for investment rights. Grant (te_pa_answer_rights_grant): its pledge's line, or the

@@ -37,8 +37,13 @@ te_pa_rp_left_value = {
 
 # Company scope. Its Connections once a pledge is kept.
 te_pa_conn_after_rp_kept = {
-	value = te_pa_v_conn
-	add = te_pa_rp_kept_conn
+	value = te_pa_rp_kept_conn
+	# Announced late (the pledge's journal entry's extension, te_pa_pje_extend): the gain halved, as a law pledge's Favor.
+	if = {
+		limit = { has_variable = te_pa_rp_ext }
+		multiply = te_pa_pl_ext_fv_mult
+	}
+	add = te_pa_v_conn
 	max = 100
 }
 

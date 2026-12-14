@@ -1,0 +1,278 @@
+{
+ "ideology_anti_colonialist": {
+  "en": "Anti-Colonialist",
+  "zh": "反殖民主义者"
+ },
+ "ideology_anti_colonialist_desc": {
+  "en": "Anti-Colonialists believe that colonialism is wrong and that colonized peoples should be free to govern themselves.",
+  "zh": "反殖民主义者认为殖民主义是错误的，被殖民的民族应当可以自主治理。"
+ },
+ "ideology_anti_colonialist_leader": {
+  "en": "Anti-Colonialist",
+  "zh": "反殖民主义者"
+ },
+ "ideology_anti_colonialist_leader_desc": {
+  "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
+  "zh": "这位领袖认为殖民统治是错误的，被殖民的民族应当自主治理。"
+ },
+ "ideology_corporate": {
+  "en": "Corpocrat",
+  "zh": "企业官僚"
+ },
+ "ideology_corporate_desc": {
+  "en": "This leader believes in a system where corporations play a central role in governance and decision-making, shaping policy to benefit business interests. The state and corporations are closely intertwined, with the private sector exerting significant influence over public affairs.",
+  "zh": "这位领袖信奉由企业在治理和决策中扮演核心角色的体制，政策的制定以服务商业利益为先。国家与企业紧密交织，私营部门对公共事务拥有重大影响力。"
+ },
+ "ideology_custom_religion_aristocratic_governance": {
+  "en": "Aristocracy",
+  "zh": "贵族统治"
+ },
+ "ideology_custom_religion_aristocratic_governance_desc": {
+  "en": "This religion is governed by a hereditary elite, emphasizing the importance of noble birth, social status, and inherited privilege.",
+  "zh": "这一宗教由世袭精英治理，强调高贵出身、社会地位和继承而来的特权的重要性。"
+ },
+ "ideology_custom_religion_corporate_governance": {
+  "en": "Corporate Rule",
+  "zh": "企业统治"
+ },
+ "ideology_custom_religion_corporate_governance_desc": {
+  "en": "This religion sees wealth and power as divinely apportioned and therefore corporations should have a key role in governance.",
+  "zh": "这一宗教认为财富和权力由神明分配，因此企业应当在治理中扮演重要角色。"
+ },
+ "ideology_custom_religion_exploitative_outlook": {
+  "en": "Exploitation",
+  "zh": "剥削"
+ },
+ "ideology_custom_religion_exploitative_outlook_desc": {
+  "en": "This religion values the extraction of resources, labor, and wealth from others for the good of the faithful, emphasizing the importance of dominance, control, and the pursuit of material gain.",
+  "zh": "这一宗教推崇为了信徒的利益，从他人身上榨取资源、劳动和财富，强调支配、控制和追逐物质利益的重要性。"
+ },
+ "ideology_custom_religion_free_market_economy": {
+  "en": "Divine Wealth",
+  "zh": "神圣财富"
+ },
+ "ideology_custom_religion_free_market_economy_desc": {
+  "en": "This religion believes wealth is divinely apportioned and therefore government should not interfere with the economy.",
+  "zh": "这一宗教认为财富由神明分配，因此政府不应干预经济。"
+ },
+ "ideology_custom_religion_imperial_cult_economy": {
+  "en": "Enlightened Imperial Economy",
+  "zh": "开明帝国经济"
+ },
+ "ideology_custom_religion_imperial_cult_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure the prosperity of the empire.",
+  "zh": "这一宗教认为应当对经济加以管制，以保障帝国的繁荣。"
+ },
+ "ideology_custom_religion_imperial_cult_governance": {
+  "en": "Imperial Cult",
+  "zh": "帝国崇拜"
+ },
+ "ideology_custom_religion_imperial_cult_governance_desc": {
+  "en": "This religion believes the ruler is a divine figure and should be worshipped as such.",
+  "zh": "这一宗教认为统治者是神圣的存在，应当受到崇拜。"
+ },
+ "ideology_custom_religion_imperial_cult_society": {
+  "en": "Imperial Society",
+  "zh": "帝国社会"
+ },
+ "ideology_custom_religion_imperial_cult_society_desc": {
+  "en": "This religion believes in the divine right of the ruler and the importance of loyalty, obedience, and service to the empire.",
+  "zh": "这一宗教相信君权神授，并重视对帝国的忠诚、服从与效力。"
+ },
+ "ideology_custom_religion_imperialist_outlook": {
+  "en": "Imperialism",
+  "zh": "帝国主义"
+ },
+ "ideology_custom_religion_imperialist_outlook_desc": {
+  "en": "This religion values expansion, conquest, and the establishment of empires, emphasizing the importance of dominance, control, and the spread of faith and civilization.",
+  "zh": "这一宗教推崇扩张、征服和建立帝国，强调支配、控制以及传播信仰与文明的重要性。"
+ },
+ "ideology_custom_religion_inclusive_society": {
+  "en": "Inclusive Society",
+  "zh": "包容社会"
+ },
+ "ideology_custom_religion_inclusive_society_desc": {
+  "en": "This religion values diversity, equality, and social inclusion, emphasizing the importance of tolerance, acceptance, and respect for all individuals.",
+  "zh": "这一宗教推崇多元、平等与社会包容，强调对所有人的宽容、接纳和尊重。"
+ },
+ "ideology_custom_religion_isolationist_outlook": {
+  "en": "Isolationism",
+  "zh": "孤立主义"
+ },
+ "ideology_custom_religion_isolationist_outlook_desc": {
+  "en": "This religion values self-sufficiency, independence, and the avoidance of entanglements with other nations, emphasizing the importance of autonomy, sovereignty, and non-intervention.",
+  "zh": "这一宗教推崇自给自足、独立自主，避免与其他国家纠缠，强调自治、主权和不干涉的重要性。"
+ },
+ "ideology_custom_religion_meritocratic_society": {
+  "en": "Meritocracy",
+  "zh": "精英统治"
+ },
+ "ideology_custom_religion_meritocratic_society_desc": {
+  "en": "This religion values talent, ability, and achievement, viewing these as divine gifts.",
+  "zh": "这一宗教推崇才干、能力和成就，视之为神赐的天赋。"
+ },
+ "ideology_custom_religion_militarist_outlook": {
+  "en": "Militarism",
+  "zh": "军国主义"
+ },
+ "ideology_custom_religion_militarist_outlook_desc": {
+  "en": "This religion values strength, power, and the use of military force to achieve its goals, emphasizing the importance of expansion, security, and national power.",
+  "zh": "这一宗教推崇力量、权势，主张动用军事力量实现目标，强调扩张、安全和国家实力的重要性。"
+ },
+ "ideology_custom_religion_pacifist_outlook": {
+  "en": "Pacifism",
+  "zh": "和平主义"
+ },
+ "ideology_custom_religion_pacifist_outlook_desc": {
+  "en": "This religion values peace, nonviolence, and the resolution of conflicts through peaceful means, emphasizing the importance of compassion, empathy, and understanding.",
+  "zh": "这一宗教推崇和平与非暴力，主张以和平手段化解冲突，强调同情、共情和理解的重要性。"
+ },
+ "ideology_custom_religion_republican_governance": {
+  "en": "Republicanism",
+  "zh": "共和主义"
+ },
+ "ideology_custom_religion_republican_governance_desc": {
+  "en": "This religion values representative government, popular sovereignty, and the rule of law, emphasizing the importance of citizen participation, accountability, and democratic [Concept('concept_power_bloc_principle', 'principles')].",
+  "zh": "这一宗教推崇代议制政府、主权在民和法治，强调公民参与、问责以及民主[Concept('concept_power_bloc_principle', '原则')]的重要性。"
+ },
+ "ideology_custom_religion_social_democratic_economy": {
+  "en": "Social Welfare",
+  "zh": "社会福利"
+ },
+ "ideology_custom_religion_social_democratic_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure social welfare and equality.",
+  "zh": "这一宗教认为应当对经济加以管制，以保障社会福利与平等。"
+ },
+ "ideology_custom_religion_socialist_economy": {
+  "en": "Divine Command Economy",
+  "zh": "神命计划经济"
+ },
+ "ideology_custom_religion_socialist_economy_desc": {
+  "en": "This religion believes that the economy should be centrally planned and controlled by the government as a representative of the divine.",
+  "zh": "这一宗教认为经济应由政府作为神明的代表，实行集中计划和控制。"
+ },
+ "ideology_custom_religion_technocratic_governance": {
+  "en": "Technocracy",
+  "zh": "技术治国"
+ },
+ "ideology_custom_religion_technocratic_governance_desc": {
+  "en": "This religion envisages a society in which each person has a role based on their expertise, knowledge, and skills, and is given authority based on their competence.",
+  "zh": "这一宗教设想这样一种社会：每个人根据自己的专长、知识和技能担任相应角色，并依据能力被授予权威。"
+ },
+ "ideology_custom_religion_theocratic_economy": {
+  "en": "Theocratic Economy",
+  "zh": "神权经济"
+ },
+ "ideology_custom_religion_theocratic_economy_desc": {
+  "en": "This religion believes the economy should be regulated to ensure the prosperity of the church.",
+  "zh": "这一宗教认为应当对经济加以管制，以保障教会的繁荣。"
+ },
+ "ideology_custom_religion_theocratic_governance": {
+  "en": "Theocracy",
+  "zh": "神权制"
+ },
+ "ideology_custom_religion_theocratic_governance_desc": {
+  "en": "This religion believes that the state should be governed by religious authorities, emphasizing the importance of divine law, spiritual guidance, and religious [Concept('concept_power_bloc_principle', 'principles')].",
+  "zh": "这一宗教认为国家应由宗教权威治理，强调神法、精神引导和宗教[Concept('concept_power_bloc_principle', '原则')]的重要性。"
+ },
+ "ideology_custom_religion_theocratic_outlook": {
+  "en": "Theocratic Expansion",
+  "zh": "神权扩张"
+ },
+ "ideology_custom_religion_theocratic_outlook_desc": {
+  "en": "This religion believes that the faith should be spread to all corners of the world.",
+  "zh": "这一宗教认为信仰应当传播到世界的每一个角落。"
+ },
+ "ideology_custom_religion_theocratic_society": {
+  "en": "Theocratic Society",
+  "zh": "神权社会"
+ },
+ "ideology_custom_religion_theocratic_society_desc": {
+  "en": "This religion believes that religion should take center-stage in society.",
+  "zh": "这一宗教认为宗教应当在社会中居于中心位置。"
+ },
+ "ideology_custom_religion_totalitarian_society": {
+  "en": "Totalitarianism",
+  "zh": "极权主义"
+ },
+ "ideology_custom_religion_totalitarian_society_desc": {
+  "en": "This religion envisages a society where the state has absolute control over all aspects of public and private life, emphasizing obedience, conformity, and the suppression of dissent.",
+  "zh": "这一宗教设想这样一种社会：国家对公共和私人生活的一切方面拥有绝对控制，强调服从、顺从和压制异见。"
+ },
+ "ideology_custom_religion_traditionalist_economy": {
+  "en": "Traditionalism",
+  "zh": "传统主义"
+ },
+ "ideology_custom_religion_traditionalist_economy_desc": {
+  "en": "This religion favors traditional economic practices, emphasizing stability, continuity, and adherence to established customs and norms.",
+  "zh": "这一宗教偏好传统的经济做法，强调稳定、延续和恪守既定习俗与规范。"
+ },
+ "ideology_custom_religion_traditionalist_society": {
+  "en": "Social Orthodoxy",
+  "zh": "社会正统"
+ },
+ "ideology_custom_religion_traditionalist_society_desc": {
+  "en": "This religion values traditional social norms, customs, and institutions, emphasizing stability, continuity, and adherence to established practices.",
+  "zh": "这一宗教推崇传统的社会规范、习俗和机构，强调稳定、延续和恪守既定做法。"
+ },
+ "ideology_environmentalists": {
+  "en": "Environmentalist",
+  "zh": "环保主义者"
+ },
+ "ideology_environmentalists_desc": {
+  "en": "Environmentalists believe that the environment should be protected and that human activity is causing harm to the planet.",
+  "zh": "环保主义者认为应当保护环境，并认为人类活动正在伤害地球。"
+ },
+ "ideology_islamic_inheritance": {
+  "en": "Islamic Inheritance",
+  "zh": "伊斯兰继承"
+ },
+ "ideology_islamic_inheritance_desc": {
+  "en": "Islamic inheritance law, as outlined in the Quran, mandates specific shares for family members.",
+  "zh": "伊斯兰继承法依据《古兰经》的规定，为家庭成员指定了特定的份额。"
+ },
+ "ideology_multicultural": {
+  "en": "Multiculturalist",
+  "zh": "多元文化主义者"
+ },
+ "ideology_multicultural_desc": {
+  "en": "Multiculturalists believe that diversity is a strength and that different cultures should be celebrated.",
+  "zh": "多元文化主义者认为多样性是一种力量，不同的文化都应当受到颂扬。"
+ },
+ "ideology_multicultural_ig": {
+  "en": "Multiculturalist",
+  "zh": "多元文化主义者"
+ },
+ "ideology_multicultural_ig_desc": {
+  "en": "Multiculturalists believe that diversity is a strength and that different cultures should be celebrated.",
+  "zh": "多元文化主义者认为多样性是一种力量，不同的文化都应当受到颂扬。"
+ },
+ "ideology_multicultural_inclusive": {
+  "en": "Inclusive Multiculturalist",
+  "zh": "包容多元文化主义者"
+ },
+ "ideology_multicultural_inclusive_desc": {
+  "en": "Inclusive Multiculturalists champion diversity across all dimensions — cultural, ethnic, and LGBTQ+ — believing that true equality must be intersectional.",
+  "zh": "包容的多元文化主义者倡导各个层面的多样性——文化、族裔和LGBTQ+——并相信真正的平等必须是交叉性的。"
+ },
+ "ideology_optimist_transhumanist": {
+  "en": "Optimist Transhumanist",
+  "zh": "乐观超人类主义者"
+ },
+ "ideology_optimist_transhumanist_desc": {
+  "en": "Optimist Transhumanists believe that technology can be used to improve the human condition and that the future is bright.",
+  "zh": "乐观的超人类主义者相信科技可以用来改善人类的处境，未来一片光明。"
+ },
+ "ideology_pan_religious_movement": {
+  "en": "Pan-Religious",
+  "zh": "泛宗教"
+ },
+ "ideology_pan_religious_movement_desc": {
+  "en": "This movement wants its faith's place in the law: an established church, religious schools and, at its furthest, government by the faith. It speaks for the faithful across borders, abroad as well as at home.",
+  "zh": "这场运动希望让其信仰在法律中占有一席之地：设立国教、开办教会学校，最极端时甚至由信仰来执掌政府。它代表跨越国界的信徒发声，无论国内还是海外。"
+ },
+ "ideology_technocratic_movement_desc": {
+  "en": "This movement wants the state run by experts: engineers, scientists and career officials chosen for what they know. It opposes rule by monarchs, by elites and by elections.",
+  "zh": "这场运动希望由专家来管理国家：工程师、科学家和凭专业知识遴选的职业官员。它反对君主统治、精英统治和选举统治。"
+ }
+}

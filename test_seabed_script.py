@@ -372,7 +372,7 @@ class ReviewFixesTest(unittest.TestCase):
     def test_relations_once_a_year(self):
         """M2: a new claimant's mid-year sharing charges no relations."""
         body = strip_comments(block(read(EFFECTS), "te_seabed_yearly_pass"))
-        at = body.index("te_seabed_unilateral_relations = yes")
+        at = body.index("te_seabed_unilateral_relations_apply = yes")
         guard = body.rindex("if = {", 0, at)
         self.assertIn("global_var:te_seabed_relations_year < te_history_current_year", body[guard:at])
 
