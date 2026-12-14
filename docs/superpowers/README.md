@@ -61,6 +61,12 @@ The first playable milestone shipped behind the experimental, default-off `te_ta
 |-----|--------|-------------|
 | [specs/2026-10-31-era-13-technology-tree-design.md](specs/2026-10-31-era-13-technology-tree-design.md): today's era 12 split into a grounded era 12 and a hard-science-fiction era 13 (costs 1.5M and 3M), Bioenhanced Soldiers up from 11, sixteen new technologies (the era 11 AI wave, Rejuvenation Therapies, Post-Work Society, Compact and Aneutronic Fusion, Von Neumann Machines, the identity line to Self-Directed Evolution), a law-group trio (Bodily Autonomy, Automation Policy, Frontier AI Control), Superintelligence reserved for its own design | Built (2026-11-01): phases 1 and 2 and all twelve of phase 3's items (§ 9); Superintelligence reserved (§ 3.5) | The observer runs (§ 4.1, `docs/testing/era-13-playtest.md`), which size the innovation budget and phase 3's first-estimate magnitudes; the play-test list; the owner's review of each PR's Decisions |
 
+### Cultures
+
+| Doc | Status | What's left |
+|-----|--------|-------------|
+| [specs/2026-12-14-culture-merges-cross-family-design.md](specs/2026-12-14-culture-merges-cross-family-design.md): culture merges across language families. A tier 4 gated on a new era-11 technology, Universal Translation (which also narrows the language gap in acceptance); years together counted from Pan-nationalism for every tier; a threshold shape (50% of the roster's population qualifying, with language-family pillars) for the large merges; declared peer merges and a Pan-Asian capstone; and the roster: European, Indian, Middle Eastern, Horn of Africa, Pan-American, East Asian, Southeast Asian and West African; Canadian, Belgian, Swiss and South African; Indic, Latin American and Pan-Bantu; Pan-Mongol and Polynesian; four indigenous merges | Design (2026-12-14), with the owner's decisions of that day (its § 2); nothing built | The owner's calls in its § 10 (names, the indigenous merges' technology, the capstone, pillar strength, the stall, the technology's figures, a rule of their own, the Americas leaving Latin, Tibetan, formable injection); the eight PRs of its § 11 |
+
 ### Migration and climate
 
 | Doc | Status | What's left |
