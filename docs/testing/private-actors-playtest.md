@@ -228,9 +228,9 @@ bar the firm. The answer is also in `scripting_best_practices.md` § "Building L
 ## In-place transfer (answered 2026-12-14)
 
 Can the same block hand a building that stands to a firm without tearing it down, for a "privatize" button on a
-government building or a firm's buyout of another owner's levels? Two harness sessions on 1.15.3 answered it (fresh
-1836 games as Belgium under the owner's last lobby rules; run folders `/mnt/d/vic3_qa_backups/runs/20261214T183332Z`
-and `20261214T184025Z`). A prep made a government-owned level-2 steel mill (Bessemer) and tooling workshop in
+government building or a firm's buyout of another owner's levels? Three harness sessions on 1.15.3 answered it (fresh
+1836 games as Belgium under the owner's last lobby rules; run folders `/mnt/d/vic3_qa_backups/runs/20261214T183332Z`,
+`20261214T184025Z` and, for the queued level and the caps below, `20261214T193235Z`). A prep made a government-owned level-2 steel mill (Bessemer) and tooling workshop in
 Flanders, and 60 days passed so that they hired. Each case read the building and the owners' headquarters, ran
 `create_building = { building = <type> add_ownership = { … } }` (no `level`), and read again in the same effect and a
 week on; the week changed nothing but occupancy drifting.
@@ -260,6 +260,36 @@ production methods, the cash reserves and a queued level stay through either.
 | a new site, Pomerania | `type = scope:<Krupp>` | none | level 0; `Cannot find company of Type  (-1)` |
 | a new site, Posen | `levels = var:qa_lv` (1) | none | level 0, no error |
 
+**A government level queued (third session).** The prep queued one government level on the paper mill and on a
+level-4 government tooling workshop made for it, and 60 days passed.
+
+| Case | Block | Before | After |
+|---|---|---|---|
+| the government's paper mill, 1 queued | Cockerill 2, government 0 | L2 government, 1 queued, occupancy 1.000 | L2 all Cockerill's, 1 queued, occupancy 1.000, method and cash reserves kept |
+| the government's workshop, 1 queued | Cockerill 1, government 3 | L4 government, 1 queued, occupancy 0.700 | L4, a quarter Cockerill's, 1 queued, occupancy 0.700, method kept |
+
+The queue was not cancelled. A player's government buys no construction until its purchase target is set (it
+starts at 0), so the two levels waited a year; with the target set to 60 both were done by 26 October 1837, and each
+was the government's: the paper mill L3 with the government 1 of 3, the workshop L5 with the government 4 of 5. The
+workshop's staff kept filling (0.700 at the transfer, 0.950 six weeks on).
+
+**Level caps (third session).** `can_queue_building_levels = 1` read no at each cap below and yes under one (the
+paper mill; the highway at L1 in the session's first run), so a script can see a cap. The block cannot:
+
+| Case | Cap | Block | After |
+|---|---|---|---|
+| Wallonia's logging camp, at 17 (government 14, 3 private) | resource, 17 | Cockerill 1 | L18; 18 two years on |
+| a new lead mine, Wallonia | resource, 30 | government 33 (in the prep) | L33; 33 two years on |
+| Flanders' wheat farm, raised to 59 by `level = arable_land`, no land free | arable land | Cockerill 1 | L60 for a year; 57 from June 1837 |
+| Flanders' highway, L2 | `has_max_level`, 2 (Paved Roads and Modern Automotive Technology) | Cockerill 1 | L3; 3 two years on |
+
+No case logged an error line. The wheat farm's fall took 3 levels from its other private owners and its self-owned
+levels, none from the government or Cockerill, and left land free: most likely vanilla's downsizing of empty privately
+held levels (`AUTO_DOWNSIZE_BUILDING_*`, six months' wait; occupancy was 0.72), not the cap, which would have taken
+one. In the session's first run, the government's block of 17 on the logging camp, beside its 3 private levels, made
+it L20: a country block passes a cap too. The highway is an `ownership_type = self` building; a plain `create_building`
+with `level = 2` gave it to the government, and the firm's block entered it all the same.
+
 What a design must allow for:
 
 - **A full privatization is one call** with the firm's block at the building's level and the government's at 0; a
@@ -277,9 +307,13 @@ What a design must allow for:
 - **Converting a level someone else holds takes their block too.** The firm's block alone on a level-1 building the
   private queue built would make it level 2, the first level still its builder's. A script that hands such a level
   to a firm has to know which owner the engine gave it and write that owner's block at 0.
-- Not tried: the seller's block before the buyer's; a building privatized with a government level queued (whose is
-  that level when it is done?); whether the block stops at a level cap (no case reached one: the iron mine's 12 of
-  Wallonia's 60); laws that forbid private ownership or bar the firm; a seller that is a manor house.
+- **A government level queued at the transfer is the government's when it is done**, whatever the transfer gave
+  the firm. A full privatization waits for the queue to empty, or runs the transfer again once
+  `level_after_queued_constructions` is back to `level`; a button can grey while a government level is queued.
+- **The block passes every level cap and nothing takes the level back.** An in-place transfer keeps the level, so it
+  meets no cap; a buyout or a firm's build that adds levels has to check `can_queue_building_levels = 1` itself.
+- Not tried: the seller's block before the buyer's; laws that forbid private ownership or bar the firm; a seller that
+  is a manor house.
 
 ## In the game
 
