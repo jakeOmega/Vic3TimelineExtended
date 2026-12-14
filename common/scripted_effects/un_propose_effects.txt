@@ -276,7 +276,30 @@ un_propose_court_referral_effect = {
 		un_court_referral_select_target = yes
 		scope:un_court_referral_pick ?= { save_scope_as = un_vote_target }
 		un_resolution_open = { TOPIC = court_referral }
-		un_court_referral_on_tabled = yes
+		# The case on the resolution: the state, its region, and the odds as they
+		# stand at tabling (the chamber's card and the vote events show them). The
+		# ruling reads the odds again when the court sits. The region outlives the
+		# state: a state that passes to a country already holding part of the region
+		# merges into that country's state there, and the region is how the court
+		# still finds the case (un_court_referral_on_carried).
+		# Scope: the proposer; expects scope:un_resolution (un_resolution_open) and
+		# scope:un_court_referral_state (un_court_referral_select_target)
+		if = {
+			limit = {
+				exists = scope:un_resolution
+				exists = scope:un_court_referral_state
+			}
+			scope:un_court_referral_state = {
+				set_global_variable = { name = un_court_tabled_odds value = un_court_claimant_odds }
+				state_region = { save_temporary_scope_as = un_court_referral_region }
+			}
+			set_global_variable = { name = un_court_tabled_state value = scope:un_court_referral_state }
+			scope:un_resolution = {
+				set_variable = { name = un_res_court_odds value = global_var:un_court_tabled_odds }
+				set_variable = { name = un_res_court_state value = scope:un_court_referral_state }
+				set_variable = { name = un_res_court_region value = scope:un_court_referral_region }
+			}
+		}
 	}
 }
 
@@ -345,7 +368,36 @@ un_propose_ceasefire_effect = {
 		un_ceasefire_select_target = yes
 		scope:un_ceasefire_pick ?= { save_scope_as = un_vote_target }
 		un_resolution_open = { TOPIC = ceasefire }
-		un_ceasefire_on_tabled = yes
+		# The resolution records the victim it was tabled over, and the aggressor
+		# carries the victim's capital (a state) for the vote events' text.
+		# Scope: the proposing country; expects scope:un_resolution, scope:un_vote_target
+		scope:un_vote_target ?= {
+			if = {
+				limit = { has_variable = un_cf_named_victim_capital }
+				remove_variable = un_cf_named_victim_capital
+			}
+			un_ceasefire_find_victim = yes
+			if = {
+				limit = { exists = scope:un_ceasefire_victim_pick }
+				scope:un_ceasefire_victim_pick = {
+					capital ?= {
+						save_temporary_scope_as = un_cf_named_victim_capital_pick
+						scope:un_vote_target = {
+							set_variable = { name = un_cf_named_victim_capital value = scope:un_cf_named_victim_capital_pick }
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:un_resolution
+				exists = scope:un_ceasefire_victim_pick
+			}
+			scope:un_resolution = {
+				set_variable = { name = un_res_ceasefire_victim value = scope:un_ceasefire_victim_pick }
+			}
+		}
 	}
 }
 
@@ -368,7 +420,32 @@ un_propose_referendum_effect = {
 		un_referendum_select_target = yes
 		scope:un_referendum_pick ?= { save_scope_as = un_vote_target }
 		un_resolution_open = { TOPIC = referendum }
-		un_referendum_on_tabled = yes
+		# The subject rides on the resolution, and on the overlord for the vote
+		# events' text (its capital, a state: un_ref_named_subject_capital).
+		# Scope: the proposing country; expects scope:un_resolution, scope:un_vote_target
+		scope:un_vote_target ?= {
+			if = {
+				limit = { has_variable = un_ref_named_subject_capital }
+				remove_variable = un_ref_named_subject_capital
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:un_resolution
+				exists = scope:un_referendum_subject_pick
+			}
+			scope:un_resolution = {
+				set_variable = { name = un_res_referendum_subject value = scope:un_referendum_subject_pick }
+			}
+			scope:un_referendum_subject_pick = {
+				capital ?= {
+					save_temporary_scope_as = un_ref_named_subject_capital_pick
+					scope:un_vote_target ?= {
+						set_variable = { name = un_ref_named_subject_capital value = scope:un_ref_named_subject_capital_pick }
+					}
+				}
+			}
+		}
 	}
 }
 
@@ -595,13 +672,6 @@ un_propose_human_rights_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_human_rights_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_human_rights_table = yes
-}
-
 # ---- International Criminal Court — un_events.22 ----
 # Scope: the proposing country
 un_propose_icc_table = {
@@ -610,13 +680,6 @@ un_propose_icc_table = {
 	hidden_effect = {
 		un_resolution_open = { TOPIC = icc }
 	}
-}
-
-# Scope: the proposing country
-un_propose_icc_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_icc_table = yes
 }
 
 # ---- Nuclear Non-Proliferation Treaty (IAEA) — un_events.14 ----
@@ -629,13 +692,6 @@ un_propose_npt_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_npt_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_npt_table = yes
-}
-
 # ---- Climate Accord (UNEP) — un_events.17 ----
 # Scope: the proposing country
 un_propose_climate_table = {
@@ -646,13 +702,6 @@ un_propose_climate_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_climate_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_climate_table = yes
-}
-
 # ---- Global Pandemic Response (WHO) — un_events.16 ----
 # Scope: the proposing country
 un_propose_pandemic_table = {
@@ -661,13 +710,6 @@ un_propose_pandemic_table = {
 	hidden_effect = {
 		un_resolution_open = { TOPIC = pandemic }
 	}
-}
-
-# Scope: the proposing country
-un_propose_pandemic_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_pandemic_table = yes
 }
 
 # ---- International Refugee Resolution (UNHCR) — un_events.18 ----
@@ -730,17 +772,6 @@ un_propose_refugee_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_refugee_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	hidden_effect = {
-		un_propose_refugee_select_target = yes
-		scope:un_propose_refugee_target ?= { save_scope_as = refugee_source }
-	}
-	un_propose_refugee_table = yes
-}
-
 # ---- Cultural Heritage Program (UNESCO) — un_events.9 ----
 # Scope: the proposing country
 un_propose_heritage_table = {
@@ -748,13 +779,6 @@ un_propose_heritage_table = {
 	hidden_effect = {
 		un_resolution_open = { TOPIC = heritage }
 	}
-}
-
-# Scope: the proposing country
-un_propose_heritage_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_heritage_table = yes
 }
 
 # ---- Decolonization Resolution — un_events.12 ----
@@ -774,13 +798,6 @@ un_propose_decolonization_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_decolonization_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_decolonization_table = yes
-}
-
 # ---- International Space Cooperation (UNOOSA) — un_events.19 ----
 # Scope: the proposing country
 un_propose_space_table = {
@@ -788,13 +805,6 @@ un_propose_space_table = {
 	hidden_effect = {
 		un_resolution_open = { TOPIC = space }
 	}
-}
-
-# Scope: the proposing country
-un_propose_space_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_space_table = yes
 }
 
 # ---- Convention on the Law of the Sea (ITLOS) — un_events.21 ----
@@ -807,13 +817,6 @@ un_propose_law_of_sea_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_law_of_sea_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_law_of_sea_table = yes
-}
-
 # ---- Convention on the Physical Protection of Nuclear Material (CPPNM) — un_events.23 ----
 # Scope: the proposing country
 un_propose_physical_protection_table = {
@@ -822,13 +825,6 @@ un_propose_physical_protection_table = {
 	hidden_effect = {
 		un_resolution_open = { TOPIC = physical_protection }
 	}
-}
-
-# Scope: the proposing country
-un_propose_physical_protection_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_physical_protection_table = yes
 }
 
 # ---- Convention on Cultural Diversity (CCD) — un_events.37 ----
@@ -841,13 +837,6 @@ un_propose_cultural_diversity_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_cultural_diversity_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_cultural_diversity_table = yes
-}
-
 # ---- Treaty on the Prohibition of Nuclear Weapons (TPNW) — un_events.38 ----
 # Scope: the proposing country
 un_propose_nuclear_ban_table = {
@@ -858,13 +847,6 @@ un_propose_nuclear_ban_table = {
 	}
 }
 
-# Scope: the proposing country
-un_propose_nuclear_ban_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_nuclear_ban_table = yes
-}
-
 un_propose_narcotics_table = {
 	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
 	ig_approval_effect = { IG = ig_devout MODIFIER = ig_approval_positive_modifier DAYS = normal_modifier_time }
@@ -872,12 +854,6 @@ un_propose_narcotics_table = {
 	hidden_effect = {
 		un_resolution_open = { TOPIC = narcotics }
 	}
-}
-
-un_propose_narcotics_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_narcotics_table = yes
 }
 
 # The Antarctic Treaty (the Global Commons, §4): the scientists for it, the
@@ -890,12 +866,6 @@ un_propose_antarctic_table = {
 	}
 }
 
-un_propose_antarctic_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_antarctic_table = yes
-}
-
 # The Moratorium on Destructive Anti-Satellite Tests (the Global Commons,
 # §6.5): the scientists for it, the armed forces against a limit on a weapon.
 un_propose_asat_table = {
@@ -906,12 +876,6 @@ un_propose_asat_table = {
 	}
 }
 
-un_propose_asat_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_asat_table = yes
-}
-
 # The Convention on the Settlement of Outer Space (solar colonization fleets
 # design § 13): the scientists for it, the armed forces against a limit on
 # what the fleets may do.
@@ -920,40 +884,6 @@ un_propose_colony_protection_table = {
 	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 	hidden_effect = {
 		un_resolution_open = { TOPIC = colony_protection }
-	}
-}
-
-un_propose_colony_protection_effect = {
-	custom_tooltip = un_vote_initiated_tt
-	un_propose_own_motion_costs = yes
-	un_propose_colony_protection_table = yes
-}
-
-# Once a month, from je_united_nations' pulse: count our two tabling marks'
-# mirrors down (un_propose_add_sponsor_mark, un_propose_add_request_cooldown),
-# and drop a mirror whose modifier has gone: it ran out, or a revolution's
-# winner inherited the variable without the modifier (§0.9).
-# Scope: country
-un_propose_wait_monthly = {
-	if = {
-		limit = { has_variable = un_ga_resolution_days }
-		if = {
-			limit = { has_modifier = un_ga_resolution_modifier }
-			change_variable = { name = un_ga_resolution_days subtract = 30.4375 }
-		}
-		else = {
-			remove_variable = un_ga_resolution_days
-		}
-	}
-	if = {
-		limit = { has_variable = un_request_cooldown_days }
-		if = {
-			limit = { has_modifier = un_request_cooldown }
-			change_variable = { name = un_request_cooldown_days subtract = 30.4375 }
-		}
-		else = {
-			remove_variable = un_request_cooldown_days
-		}
 	}
 }
 

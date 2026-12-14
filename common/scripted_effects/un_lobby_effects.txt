@@ -403,33 +403,6 @@ un_lobby_campaign_start = {
 	}
 }
 
-# Take every $DIR$ campaign by $LOBBYIST$ on $MEMBER$ off the resolution and
-# destroy it. Does not touch the pact.
-# Parameters: $DIR$, $LOBBYIST$, $MEMBER$ (scopes)
-# Scope: resolution container
-un_lobby_campaign_drop = {
-	while = {
-		limit = {
-			un_lobby_has_campaign_container = {
-				TAG = un_lc_$DIR$
-				LOBBYIST = $LOBBYIST$
-				MEMBER = $MEMBER$
-			}
-		}
-		random_in_list = {
-			variable = un_res_campaigns
-			limit = {
-				has_tag = un_lc_$DIR$
-				var:un_lc_lobbyist ?= $LOBBYIST$
-				var:un_lc_member ?= $MEMBER$
-			}
-			save_scope_as = un_lc_drop
-		}
-		remove_list_variable = { name = un_res_campaigns target = scope:un_lc_drop }
-		scope:un_lc_drop = { destroy_container = yes }
-	}
-}
-
 # The pact broke: manually (cancelled from the diplomacy panel or the chamber,
 # or removed by script) or automatically (its requirement failed). Drop the
 # campaign and rewrite its member's shift at once, so a cancelled campaign's
@@ -445,10 +418,29 @@ un_lobby_campaign_end = {
 			limit = { exists = scope:target_country }
 			scope:target_country = { save_scope_as = un_lc_end_member }
 			global_var:un_active_resolution ?= {
-				un_lobby_campaign_drop = {
-					DIR = $DIR$
-					LOBBYIST = scope:un_lc_end_lobbyist
-					MEMBER = scope:un_lc_end_member
+				# Take every $DIR$ campaign by $LOBBYIST$ on $MEMBER$ off the resolution and
+				# destroy it. Does not touch the pact.
+				# Parameters: $DIR$, $LOBBYIST$, $MEMBER$ (scopes)
+				# Scope: resolution container
+				while = {
+					limit = {
+						un_lobby_has_campaign_container = {
+							TAG = un_lc_$DIR$
+							LOBBYIST = scope:un_lc_end_lobbyist
+							MEMBER = scope:un_lc_end_member
+						}
+					}
+					random_in_list = {
+						variable = un_res_campaigns
+						limit = {
+							has_tag = un_lc_$DIR$
+							var:un_lc_lobbyist ?= scope:un_lc_end_lobbyist
+							var:un_lc_member ?= scope:un_lc_end_member
+						}
+						save_scope_as = un_lc_drop
+					}
+					remove_list_variable = { name = un_res_campaigns target = scope:un_lc_drop }
+					scope:un_lc_drop = { destroy_container = yes }
 				}
 				un_lobby_member_recompute = { MEMBER = scope:un_lc_end_member }
 			}
@@ -511,36 +503,6 @@ un_lobby_campaigns_end_on = {
 	}
 }
 
-# The resolution closes (decided, lapsed, vetoed): every campaign on it ends.
-# Then the list is emptied of anything left (a container the engine culled with
-# its lobbyist).
-# Scope: resolution container
-un_lobby_campaigns_close = {
-	while = {
-		limit = {
-			has_variable_list = un_res_campaigns
-			any_in_list = {
-				variable = un_res_campaigns
-				has_tag = un_lobby_campaign
-			}
-		}
-		random_in_list = {
-			variable = un_res_campaigns
-			limit = { has_tag = un_lobby_campaign }
-			save_scope_as = un_lc_stop
-		}
-		remove_list_variable = { name = un_res_campaigns target = scope:un_lc_stop }
-		scope:un_lc_stop = {
-			un_lobby_campaign_remove_pact = yes
-			destroy_container = yes
-		}
-	}
-	if = {
-		limit = { has_variable_list = un_res_campaigns }
-		clear_variable_list = un_res_campaigns
-	}
-}
-
 # Monthly campaign upkeep, while the resolution votes. From
 # un_resolutions_monthly_update, before the leans are read. NOT IDEMPOTENT
 # WITHIN A MONTH: campaigns age on every call.
@@ -586,7 +548,32 @@ un_lobby_campaigns_monthly = {
 			set_variable = { name = un_lc_shift value = un_lobby_campaign_shift_value }
 		}
 	}
-	un_lobby_campaigns_aggregate = yes
+	# Rewrite every member's shift from the live campaigns: clear last month's,
+	# add each campaign's shift to its member, cap each direction at the stack cap.
+	# Scope: resolution container; scope:un_lc_res_t = it
+	every_country = {
+		limit = { has_variable = un_lobby_shift_res }
+		un_lobby_member_shift_clear = yes
+	}
+	if = {
+		limit = { has_variable_list = un_res_campaigns }
+		every_in_list = {
+			variable = un_res_campaigns
+			limit = {
+				has_tag = un_lobby_campaign
+				exists = var:un_lc_member
+			}
+			un_lobby_campaign_add_to_member = yes
+		}
+	}
+	every_country = {
+		limit = {
+			has_variable = un_lobby_shift_res
+			var:un_lobby_shift_res ?= scope:un_lc_res_t
+		}
+		clamp_variable = { name = un_lobby_for_shift min = 0 max = un_lobby_campaign_stack_cap }
+		clamp_variable = { name = un_lobby_against_shift min = 0 max = un_lobby_campaign_stack_cap }
+	}
 }
 
 # Destroy the campaigns whose pact is gone: broken by a path whose hook did not
@@ -684,35 +671,6 @@ un_lobby_campaign_adopt_one = {
 		}
 		scope:un_lca_member = { save_scope_as = target_country }
 		scope:un_lca_lobbyist = { un_lobby_campaign_start = { DIR = $DIR$ } }
-	}
-}
-
-# Rewrite every member's shift from the live campaigns: clear last month's,
-# add each campaign's shift to its member, cap each direction at the stack cap.
-# Scope: resolution container; scope:un_lc_res_t = it
-un_lobby_campaigns_aggregate = {
-	every_country = {
-		limit = { has_variable = un_lobby_shift_res }
-		un_lobby_member_shift_clear = yes
-	}
-	if = {
-		limit = { has_variable_list = un_res_campaigns }
-		every_in_list = {
-			variable = un_res_campaigns
-			limit = {
-				has_tag = un_lobby_campaign
-				exists = var:un_lc_member
-			}
-			un_lobby_campaign_add_to_member = yes
-		}
-	}
-	every_country = {
-		limit = {
-			has_variable = un_lobby_shift_res
-			var:un_lobby_shift_res ?= scope:un_lc_res_t
-		}
-		clamp_variable = { name = un_lobby_for_shift min = 0 max = un_lobby_campaign_stack_cap }
-		clamp_variable = { name = un_lobby_against_shift min = 0 max = un_lobby_campaign_stack_cap }
 	}
 }
 

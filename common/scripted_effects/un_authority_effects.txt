@@ -133,7 +133,24 @@ un_authority_monthly_update = {
 	# share of the members' people in famine-struck states, and the term it
 	# gives the delivery pillar while the World Food Reserve stands. Before the
 	# pillars below, which read it.
-	un_food_reserve_hunger_snapshot = yes
+	# The hunger term of the delivery pillar (owner, 2026-10-02): the share of the
+	# members' people living in famine-struck states, and what it does to the
+	# pillar while the Reserve stands. Called from un_authority_monthly_update
+	# step 3, before the pillars are snapshotted, so the delivery pillar reads this
+	# month's figure. The share is taken whether or not the Reserve stands: the
+	# chamber's row previews it.
+	# Scope: none
+	set_global_variable = { name = un_fr_members_pop value = un_member_pop_value }
+	set_global_variable = { name = un_fr_famine_pop value = un_fr_members_famine_pop_value }
+	set_global_variable = { name = un_fr_famine_share value = un_fr_famine_share_value }
+	set_global_variable = { name = un_fr_hunger_term_potential value = un_fr_hunger_term_potential_value }
+	if = {
+		limit = { has_global_variable = un_inst_food_reserve }
+		set_global_variable = { name = un_fr_hunger_term value = global_var:un_fr_hunger_term_potential }
+	}
+	else = {
+		set_global_variable = { name = un_fr_hunger_term value = 0 }
+	}
 	# Last month's pillars, for the overview's trend icons (a pillar's change
 	# since the previous snapshot; un_overview_display_values.txt).
 	if = {
@@ -240,10 +257,6 @@ un_authority_clamp = {
 # Scope: the country responsible, for both.
 un_authority_actor_shock = {
 	un_authority_shock_record = { AMOUNT = $AMOUNT$ REASON = $REASON$ WEIGHTED = no }
-}
-
-un_authority_actor_shock_weighted = {
-	un_authority_shock_record = { AMOUNT = $AMOUNT$ REASON = $REASON$ WEIGHTED = yes }
 }
 
 # The first form, naming what the moment was about (see the header).
@@ -504,19 +517,3 @@ un_ledger_log_add = {
 }
 
 # ---- History ---------------------------------------------------------------------
-# Two monthly series for the journal entry's chart: authority itself and the
-# target it is moving toward. Global numbers, stored per tracked country for
-# the same reason the global-warming temperature is (te_history_chart reads the
-# country's list; see te_history_global_warming_effects.txt).
-# te_history_record_sample gates on te_history_country_is_tracked itself.
-# Scope: country (je_united_nations' monthly pulse)
-un_authority_record_history = {
-	if = {
-		limit = {
-			has_global_variable = un_founded
-			has_global_variable = un_authority_target
-		}
-		te_history_record_sample = { METRIC = un_auth VALUE = global_var:un_authority }
-		te_history_record_sample = { METRIC = un_target VALUE = global_var:un_authority_target }
-	}
-}

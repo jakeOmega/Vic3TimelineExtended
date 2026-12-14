@@ -239,7 +239,30 @@ te_civil_war_on_won = {
 			nd_custody_reconcile = yes
 		}
 		agdiff_repair_after_civil_war = yes		# #460
-		un_repair_after_civil_war = yes			# #461
+		# The UN's part of #467's shared civil-war repair: called from
+		# te_civil_war_on_won (common/on_actions/te_civil_war_on_actions.txt), between
+		# te_civil_war_resolve_sides and te_civil_war_clear. ROOT = THIS = the winner,
+		# after the variables merged. Nothing on the journal entry is rebuilt here: the
+		# order of this hook against the inherited entry's `immediate` is unknown, so
+		# the entry does its own rebuilding. This only:
+		#   - marks the entry for rebuilding when the revolutionaries won
+		#     (var:te_cw_rebels_won = 1), in case its `immediate` did not run on the
+		#     inherited record;
+		#   - hands the headquarters to the winner when its predecessor hosted it
+		#     (un_hq_adopt_as_successor; un_hq_monthly_update repeats that monthly).
+		# A no-op for a loyalist winner (te_cw_rebels_won is 0, and it is still the
+		# named, living host) and for any secession outcome (te_cw_rebels_won is 0; a
+		# seceder is another country and inherits no entry).
+		# Scope: country (the winner)
+		if = {
+			limit = {
+				has_variable = te_cw_rebels_won
+				var:te_cw_rebels_won = 1
+				NOT = { has_variable = un_state_rebuild_pending }
+			}
+			set_variable = un_state_rebuild_pending
+		}
+		un_hq_adopt_as_successor = yes			# #461
 		te_monetary_repair_after_civil_war = yes	# #462
 		cr_repair_after_civil_war = yes			# #463
 		sr_repair_after_civil_war = yes			# #464

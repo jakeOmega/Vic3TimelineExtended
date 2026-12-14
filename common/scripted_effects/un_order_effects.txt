@@ -98,39 +98,6 @@
 
 # ---- Helpers ------------------------------------------------------------------------
 
-# What a ceasefire order asks of us, or does for us: the chamber's Our
-# Obligations (un_chamber_dues_lines). An aggressor under an order sees how
-# long it runs and what each month of fighting costs; a victim sees that an
-# order stands against its enemy (the most powerful, if several). A tooltip
-# builder (ExecuteTooltip) does not pick at random, so the aggressor is chosen
-# with ordered_country, as the chamber's proposal previews choose theirs, and
-# the line prints in our own scope (gui_modding_guide.md gotcha #27).
-# Scope: country
-un_order_obligation_lines = {
-	if = {
-		limit = { has_variable = un_cf_order_months }
-		custom_tooltip_no_bullet = je_un_chamber_ceasefire_bound
-	}
-	if = {
-		limit = {
-			any_country = {
-				has_variable = un_cf_order_months
-				var:un_cf_victim ?= ROOT
-			}
-		}
-		ordered_country = {
-			limit = {
-				has_variable = un_cf_order_months
-				var:un_cf_victim ?= ROOT
-			}
-			order_by = un_docket_share_order
-			max = 1
-			save_temporary_scope_as = un_cf_obligation_aggressor
-		}
-		custom_tooltip_no_bullet = je_un_chamber_ceasefire_protected
-	}
-}
-
 # Clear a saved scope if it is set. The monthly pass saves the same names for
 # every order it visits, and an order without one must not read the last one's.
 # Parameters: $NAME$ = the saved scope
@@ -195,50 +162,6 @@ un_ceasefire_select_target = {
 		}
 	}
 	scope:un_ceasefire_pick ?= { un_ceasefire_find_victim = yes }
-}
-
-# The resolution records the victim it was tabled over, and the aggressor
-# carries the victim's capital (a state) for the vote events' text.
-# Scope: the proposing country; expects scope:un_resolution, scope:un_vote_target
-un_ceasefire_on_tabled = {
-	scope:un_vote_target ?= {
-		if = {
-			limit = { has_variable = un_cf_named_victim_capital }
-			remove_variable = un_cf_named_victim_capital
-		}
-		un_ceasefire_find_victim = yes
-		if = {
-			limit = { exists = scope:un_ceasefire_victim_pick }
-			scope:un_ceasefire_victim_pick = {
-				capital ?= {
-					save_temporary_scope_as = un_cf_named_victim_capital_pick
-					scope:un_vote_target = {
-						set_variable = { name = un_cf_named_victim_capital value = scope:un_cf_named_victim_capital_pick }
-					}
-				}
-			}
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:un_resolution
-			exists = scope:un_ceasefire_victim_pick
-		}
-		scope:un_resolution = {
-			set_variable = { name = un_res_ceasefire_victim value = scope:un_ceasefire_victim_pick }
-		}
-	}
-}
-
-# The chamber's row: who would be named, and the war it is named for. The same
-# selector the proposal runs, so the preview cannot drift from it.
-# Scope: country
-un_ceasefire_chamber_preview = {
-	un_ceasefire_select_target = yes
-	if = {
-		limit = { exists = scope:un_ceasefire_pick }
-		custom_tooltip_no_bullet = je_un_chamber_propose_target_ceasefire
-	}
 }
 
 # ---- Carried ------------------------------------------------------------------
@@ -655,48 +578,6 @@ un_referendum_select_target = {
 	}
 }
 
-# The subject rides on the resolution, and on the overlord for the vote
-# events' text (its capital, a state: un_ref_named_subject_capital).
-# Scope: the proposing country; expects scope:un_resolution, scope:un_vote_target
-un_referendum_on_tabled = {
-	scope:un_vote_target ?= {
-		if = {
-			limit = { has_variable = un_ref_named_subject_capital }
-			remove_variable = un_ref_named_subject_capital
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:un_resolution
-			exists = scope:un_referendum_subject_pick
-		}
-		scope:un_resolution = {
-			set_variable = { name = un_res_referendum_subject value = scope:un_referendum_subject_pick }
-		}
-		scope:un_referendum_subject_pick = {
-			capital ?= {
-				save_temporary_scope_as = un_ref_named_subject_capital_pick
-				scope:un_vote_target ?= {
-					set_variable = { name = un_ref_named_subject_capital value = scope:un_ref_named_subject_capital_pick }
-				}
-			}
-		}
-	}
-}
-
-# The chamber's row: the overlord, the subject and the odds a vote would carry.
-# Scope: country
-un_referendum_chamber_preview = {
-	un_referendum_select_target = yes
-	if = {
-		limit = {
-			exists = scope:un_referendum_pick
-			exists = scope:un_referendum_subject_pick
-		}
-		custom_tooltip_no_bullet = je_un_chamber_propose_target_referendum
-	}
-}
-
 # ---- Carried ------------------------------------------------------------------
 
 # The outcome, from un_vote.2's carried branch. Binding: the overlord must hold
@@ -815,32 +696,3 @@ un_referendum_notify_proposer = {
 
 # ---- Owner hooks (un_charter_effects.txt) ------------------------------------------
 
-# Once a month, from un_charter_monthly_update (no-country scope, the UN
-# founded): every ceasefire order runs its month. A referendum keeps no
-# running state.
-# Scope: none
-un_order_monthly_update = {
-	every_country = {
-		limit = { has_variable = un_cf_order_months }
-		un_ceasefire_order_month = yes
-	}
-}
-
-# The UN dissolves (un_charter_on_dissolve): every standing ceasefire order
-# ends, with no reckoning, and the vote events' display variables go.
-# Scope: none
-un_order_on_dissolve = {
-	every_country = {
-		limit = {
-			OR = {
-				has_variable = un_cf_order_months
-				has_variable = un_cf_named_victim_capital
-			}
-		}
-		un_ceasefire_order_clear = yes
-	}
-	every_country = {
-		limit = { has_variable = un_ref_named_subject_capital }
-		remove_variable = un_ref_named_subject_capital
-	}
-}

@@ -23,7 +23,25 @@ un_representation_monthly_update = {
 			# The conventions in force as we lose our voice: on restoration we
 			# get one chance at those passed meanwhile (un_events.36, ruling 14).
 			un_rep_convention_forget = yes
-			un_rep_convention_snapshot = yes
+			# Mark the conventions in force now (var:un_rep_had_<agency>), when our
+			# representation is suspended. The list is un_apply_ratified_conventions's.
+			# Scope: country
+			un_rep_convention_mark = { AGENCY = unhrc }
+			un_rep_convention_mark = { AGENCY = iaea }
+			un_rep_convention_mark = { AGENCY = unep }
+			un_rep_convention_mark = { AGENCY = unesco }
+			un_rep_convention_mark = { AGENCY = who }
+			un_rep_convention_mark = { AGENCY = unhcr }
+			un_rep_convention_mark = { AGENCY = unoosa }
+			un_rep_convention_mark = { AGENCY = itlos }
+			un_rep_convention_mark = { AGENCY = cppnm }
+			un_rep_convention_mark = { AGENCY = incb }
+			un_rep_convention_mark = { AGENCY = icc }
+			un_rep_convention_mark = { AGENCY = ccd }
+			un_rep_convention_mark = { AGENCY = tpnw }
+			un_rep_convention_mark = { AGENCY = ats }
+			un_rep_convention_mark = { AGENCY = unoda }
+			un_rep_convention_mark = { AGENCY = copuos }
 			# Redesign phase 7 (§0.12): a suspension of our credentials is
 			# the Assembly's verdict, not our subjection, and says so.
 			if = {
@@ -97,28 +115,6 @@ un_representation_monthly_update = {
 			remove_variable = un_rep_by_credentials
 		}
 	}
-}
-
-# Mark the conventions in force now (var:un_rep_had_<agency>), when our
-# representation is suspended. The list is un_apply_ratified_conventions's.
-# Scope: country
-un_rep_convention_snapshot = {
-	un_rep_convention_mark = { AGENCY = unhrc }
-	un_rep_convention_mark = { AGENCY = iaea }
-	un_rep_convention_mark = { AGENCY = unep }
-	un_rep_convention_mark = { AGENCY = unesco }
-	un_rep_convention_mark = { AGENCY = who }
-	un_rep_convention_mark = { AGENCY = unhcr }
-	un_rep_convention_mark = { AGENCY = unoosa }
-	un_rep_convention_mark = { AGENCY = itlos }
-	un_rep_convention_mark = { AGENCY = cppnm }
-	un_rep_convention_mark = { AGENCY = incb }
-	un_rep_convention_mark = { AGENCY = icc }
-	un_rep_convention_mark = { AGENCY = ccd }
-	un_rep_convention_mark = { AGENCY = tpnw }
-	un_rep_convention_mark = { AGENCY = ats }
-	un_rep_convention_mark = { AGENCY = unoda }
-	un_rep_convention_mark = { AGENCY = copuos }
 }
 
 # Parameters: $AGENCY$. Scope: country

@@ -54,25 +54,6 @@
 
 # ---- Monthly ------------------------------------------------------------------
 
-# Global monthly upkeep (no-country scope, UN founded). Every country re-reads
-# its terms when the tier changes and once a year.
-un_regime_monthly_update = {
-	if = {
-		limit = {
-			OR = {
-				NOT = { has_global_variable = un_regime_epoch }
-				NOT = { has_global_variable = un_regime_tier }
-				NOT = { global_var:un_regime_tier = un_disp_tier }
-				global_var:un_regime_months >= un_regime_refresh_months
-			}
-		}
-		un_regime_bump = yes
-	}
-	else = {
-		change_global_variable = { name = un_regime_months add = 1 }
-	}
-}
-
 # Tell every country to re-read its terms at its next monthly pulse, and take
 # the space race's standings for the outer-space regime.
 # Scope: any
@@ -89,37 +70,6 @@ un_regime_bump = {
 		order_by = un_space_milestones
 		max = 1
 		set_global_variable = { name = un_space_top_score value = un_space_milestones }
-	}
-}
-
-# Scope: country (every holder of the journal entry, monthly)
-un_regime_country_pulse = {
-	if = {
-		limit = {
-			has_global_variable = un_regime_epoch
-			OR = {
-				NOT = { has_variable = un_regime_stamp }
-				NOT = { var:un_regime_stamp = global_var:un_regime_epoch }
-			}
-		}
-		un_regime_refresh_country = yes
-		# Once a year, at Strong and above: whether our resentful interest
-		# groups demand we leave (un_events.34).
-		# Once a year, at Strong and above: when the interest groups that resent the
-		# UN are strong enough (un_regime_sovereignty_demand), they demand that the
-		# country leave (un_events.34). At most once a decade.
-		# Scope: country
-		if = {
-			limit = {
-				has_global_variable = un_founded
-				je:je_united_nations ?= { has_modifier = un_member_modifier }
-				un_tier_at_least_strong = yes
-				NOT = { has_variable = un_sov_leave_demand_cd }
-				un_regime_sovereignty_demand = yes
-			}
-			set_variable = { name = un_sov_leave_demand_cd days = 3650 }
-			trigger_event = { id = un_events.34 days = 30 }
-		}
 	}
 }
 

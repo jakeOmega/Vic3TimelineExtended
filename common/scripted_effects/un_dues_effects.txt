@@ -137,24 +137,3 @@ un_dues_resume = {
 	}
 }
 
-# The organisation is gone: so are its claims.
-# Scope: country
-un_dues_clear = {
-	un_dues_stop_paying = yes
-	if = {
-		limit = { has_variable = un_dues_withheld }
-		remove_variable = un_dues_withheld
-	}
-	if = {
-		limit = { has_variable = un_arrears_months }
-		remove_variable = un_arrears_months
-	}
-	if = {
-		limit = { has_variable = un_arrears_owed }
-		remove_variable = un_arrears_owed
-	}
-	if = {
-		limit = { has_variable = un_dues_prebilled }
-		remove_variable = un_dues_prebilled
-	}
-}

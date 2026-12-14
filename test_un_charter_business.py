@@ -56,6 +56,19 @@ ECONOMY_TRIGGERS = _path("common", "scripted_triggers", "un_economy_triggers.txt
 # names      names a country (selects a target)
 # beneficiary  its target is the requester it helps
 # tabled     writes its own fields on the resolution (un_<key>_on_tabled)
+# Hooks that were inlined into their one caller (the cap on scripted effects):
+# their bodies now sit in the dispatcher or pulse that called them, so there is
+# no name left to define or to call.
+INLINED = {
+    "un_justice_monthly_update", "un_order_monthly_update", "un_economy_monthly_update",
+    "un_order_on_dissolve", "un_force_on_dissolve",
+    "un_court_referral_on_carried", "un_court_referral_on_tabled", "un_arms_embargo_chamber_preview",
+    "un_credentials_chamber_preview", "un_standing_force_on_carried", "un_standing_force_chamber_preview",
+    "un_observer_request_chamber_preview", "un_food_reserve_on_carried", "un_food_reserve_chamber_preview",
+    "un_ceasefire_chamber_preview", "un_ceasefire_on_tabled", "un_development_fund_on_carried",
+    "un_development_fund_chamber_preview", "un_referendum_chamber_preview", "un_referendum_on_tabled",
+    "un_lift_sanctions_on_carried", "un_lift_sanctions_chamber_preview",
+}
 Topic = namedtuple("Topic", "key reform binding blocks two_thirds punitive accuses names beneficiary tabled")
 
 TOPICS = (
@@ -165,7 +178,8 @@ class GateTests(unittest.TestCase):
                 body = _flat(_block(self.effects, f"un_propose_{t.key}_effect"))
                 self.assertIn(f"un_resolution_open = {{ TOPIC = {t.key} }}", body)
                 self.assertEqual(f"un_{t.key}_select_target = yes" in body, t.names)
-                self.assertEqual(f"un_{t.key}_on_tabled = yes" in body, t.tabled)
+                if f"un_{t.key}_on_tabled" not in INLINED:
+                    self.assertEqual(f"un_{t.key}_on_tabled = yes" in body, t.tabled)
                 if t.names:
                     self.assertIn(f"scope:un_{t.key}_pick ?= {{ save_scope_as = un_vote_target }}", body)
                     # The pick is named before the vote opens.
@@ -237,11 +251,15 @@ class HookTests(unittest.TestCase):
             if t.tabled:
                 names.append((f"un_{t.key}_on_tabled", self.effects))
             for name, pool in names:
+                if name in INLINED:
+                    continue
                 with self.subTest(key=t.key, name=name):
                     self.assertIn(name, pool)
 
     def test_every_owner_hook_is_defined(self):
         for name in OWNER_HOOKS:
+            if name in INLINED:
+                continue
             with self.subTest(name=name):
                 self.assertIn(name, self.effects)
 
@@ -250,16 +268,20 @@ class HookTests(unittest.TestCase):
         lean = _flat(_block(self.values_text, "un_lean_charter_interests"))
         for t in TOPICS:
             with self.subTest(key=t.key):
-                self.assertIn(f"has_tag = un_topic_{t.key} }} }} un_{t.key}_on_carried = yes", carried)
+                if f"un_{t.key}_on_carried" in INLINED:
+                    self.assertIn(f"has_tag = un_topic_{t.key} }} }}", carried)
+                else:
+                    self.assertIn(f"has_tag = un_topic_{t.key} }} }} un_{t.key}_on_carried = yes", carried)
                 self.assertIn(f"has_tag = un_topic_{t.key} }} }} add = un_lean_interests_{t.key}", lean)
 
     def test_the_shared_machinery_calls_the_dispatchers(self):
         self.assertIn("un_charter_on_carried = yes", _read(VOTE_EVENTS))
         self.assertIn("add = un_lean_charter_interests", _block(_read(DOSSIER), "un_lean_interests"))
-        self.assertIn("un_charter_monthly_update = yes", _read(ON_ACTIONS))
+        # The monthly pulse lapses every orphaned sanctions regime.
+        self.assertIn("limit = { un_sanctions_regime_orphaned = yes }", _read(ON_ACTIONS))
         # In the dissolution's quiet half, which the rule switched off mid-game runs too (2026-11-08).
         self.assertIn("un_dissolve_quiet = yes", _block(_read(LADDER), "un_dissolve"))
-        self.assertIn("un_charter_on_dissolve = yes", _block(_read(LADDER), "un_dissolve_quiet"))
+        self.assertIn("un_justice_on_dissolve = yes", _block(_read(LADDER), "un_dissolve_quiet"))
 
 
 def _inner(text, name):
@@ -464,7 +486,7 @@ class DevelopmentProgramsGateTests(unittest.TestCase):
 
     def test_a_contribution_without_a_fund_lapses(self):
         effects = _read(ECONOMY_EFFECTS)
-        lapse = _flat(_block(effects, "un_dev_fund_lapse_contributions"))
+        lapse = _flat(_block(effects, "un_dev_fund_monthly_update"))
         self.assertIn("limit = { NOT = { has_global_variable = un_inst_development_fund } }", lapse)
         for modifier in ("un_development_contributor_modifier", "un_development_contributor_cost"):
             # The entry declares both while their mirrors are set (#1404).
@@ -472,7 +494,7 @@ class DevelopmentProgramsGateTests(unittest.TestCase):
         self.assertIn("post_notification = un_dev_fund_contribution_lapsed_notice", lapse)
         # It runs first, so the month's contributions never count a lapsed one.
         update = _flat(_block(effects, "un_dev_fund_monthly_update"))
-        self.assertLess(update.index("un_dev_fund_lapse_contributions = yes"),
+        self.assertLess(update.index("has_variable = un_development_contributor_modifier_on"),
                         update.index("un_dev_fund_donations_value"))
         loc = _loc()
         for suffix in ("name", "desc", "tooltip"):

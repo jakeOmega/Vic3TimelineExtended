@@ -374,6 +374,8 @@ def _row_keys(branch):
     keys = set(re.findall(r"\bun_chamber_propose_(\w+?)_row\b", branch)) - {"convention"}
     for m in re.finditer(r"\bun_chamber_propose_convention_row\s*=\s*\{", branch):
         keys |= set(re.findall(r"\bTOPIC\s*=\s*(\w+)", _body_at(branch, m.end() - 1)))
+    # A renderer inlined into the switch names its topic in its title line.
+    keys |= set(re.findall(r"\bje_un_chamber_propose_topic_(\w+)", branch)) & set(KEYS)
     return keys
 
 
@@ -435,6 +437,8 @@ class ProposeTests(unittest.TestCase, _GapMixin):
     def setUpClass(cls):
         cls.triggers = _read(PROPOSE_TRIGGERS)
         cls.effects = _read(PROPOSE_EFFECTS)
+        propose = _block(_read(CHAMBER_SGUIS), "un_chamber_propose_sgui")
+        cls.chamber_effect = _op_branches(_sub_block(propose, "effect"))
 
     def test_one_trigger_set_per_convention(self):
         names = _top_level_names(self.triggers)
@@ -504,7 +508,8 @@ class ProposeTests(unittest.TestCase, _GapMixin):
             with self.subTest(key=c.key):
                 table = _flat(_block(self.effects, f"un_propose_{c.key}_table"))
                 self.assertIn(f"un_resolution_open = {{ TOPIC = {c.key} }}", table)
-                effect = _flat(_block(self.effects, f"un_propose_{c.key}_effect"))
+                # The Propose button's effect for the convention's op pays the motion's costs and tables it.
+                effect = _flat(self.chamber_effect[c.op])
                 self.assertIn("un_propose_own_motion_costs = yes", effect)
                 self.assertIn(f"un_propose_{c.key}_table = yes", effect)
 
@@ -631,7 +636,7 @@ class ChamberTests(unittest.TestCase):
     def test_each_switch_puts_the_convention_at_its_op(self):
         for name, branches, pattern in (
             ("is_valid", self.valid, r"\bun_propose_(\w+?)_available\b"),
-            ("effect", self.effect, r"\bun_propose_(\w+?)_effect\b"),
+            ("effect", self.effect, r"\bun_propose_(\w+?)_table\b"),
             ("row", self.row, _row_keys),
         ):
             with self.subTest(switch=name):
@@ -662,8 +667,10 @@ class ChamberTests(unittest.TestCase):
                 # Its own renderer, or the shared convention row's call in the row switch, with its arguments.
                 if re.search(rf"^un_chamber_propose_{c.key}_row\s*=", self.display, re.M):
                     body = _flat(_block(self.display, f"un_chamber_propose_{c.key}_row"))
-                else:
+                elif "un_chamber_propose_convention_row" in self.row[c.op]:
                     body = _flat(_sub_block(self.row[c.op], "un_chamber_propose_convention_row"))
+                else:
+                    body = _flat(self.row[c.op])
                 self.assertIn(f"je_un_chamber_propose_topic_{c.key}", body)
                 # The row reads no _possible: the Propose button's greyed state
                 # and tooltip say whether the gates are met (owner, 2026-09-28).
@@ -842,7 +849,7 @@ class RepresentationTests(unittest.TestCase):
         cls.triggers = _read(MEMBERSHIP_TRIGGERS)
 
     def test_snapshot_and_forget_cover_every_agency(self):
-        for name in ("un_rep_convention_snapshot", "un_rep_convention_forget"):
+        for name in ("un_representation_monthly_update", "un_rep_convention_forget"):
             with self.subTest(site=name):
                 found = set(re.findall(r"AGENCY\s*=\s*(\w+)", _block(self.effects, name)))
                 self.assertEqual(found, set(AGENCIES.values()))
@@ -965,7 +972,7 @@ class RegimeTests(unittest.TestCase):
                                _block(self.triggers, "un_regime_has_terms")))
         # Shown under Our Obligations: the conventions' terms, and the reach of a
         # Strong UN (intelligence sharing) in a group of its own.
-        shown = _block(self.display, "un_chamber_regime_lines") + _block(self.display, "un_chamber_reach_lines")
+        shown = _block(self.display, "un_chamber_regime_lines") + _block(_read(CHAMBER_SGUIS), "un_chamber_reach_sgui")
         lines = {f"un_regime_{t}_modifier": line
                  for t, line in re.findall(r"un_chamber_regime_line\s*=\s*\{\s*TERM\s*=\s*(\w+)\s+LINE\s*=\s*(\w+)", shown)}
         with self.subTest(site="un_regime_clear_country"):

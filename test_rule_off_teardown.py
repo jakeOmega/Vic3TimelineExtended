@@ -102,7 +102,7 @@ class UnitedNationsQuietEndTest(unittest.TestCase):
         dissolve = self.effects["un_dissolve"]
         self.assertEqual(dissolve.children[-1].key, "un_dissolve_quiet")
         quiet = keys(self.effects["un_dissolve_quiet"])
-        self.assertIn("un_dissolve_strip_country", quiet)
+        self.assertIn("every_country", quiet)
         self.assertIn("un_hq_enforce_single_building", quiet)
 
     def test_the_rule_off_end_records_no_dissolution(self):

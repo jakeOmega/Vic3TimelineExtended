@@ -402,27 +402,6 @@ un_mandate_on_back_down = {
 	}
 }
 
-# The authorized war goal was enforced. Called from the war goal type's
-# on_enforced, so it can only ever be reached by THIS goal type.
-# Scope: the war goal holder
-un_mandate_record_enforcement = {
-	if = {
-		limit = {
-			has_variable = un_mandate_current
-			var:un_mandate_current ?= {
-				OR = {
-					has_tag = un_mandate_active
-					has_tag = un_mandate_bound
-				}
-				var:un_mnd_target ?= scope:target_country
-			}
-		}
-		var:un_mandate_current ?= {
-			un_mandate_close = { STATUS = complied }
-		}
-	}
-}
-
 # ============================================================================
 # MONTHLY UPKEEP
 # ============================================================================
@@ -657,7 +636,23 @@ un_mandate_ai_strike_prohibited = {
 		un_mandate_strike_goal_type = { TYPE = release_as_subject }
 		un_mandate_strike_goal_type = { TYPE = transfer_subject }
 		# A goal to take one of the target's subjects targets the subject (#1899).
-		un_mandate_strike_subject_goal_type = { TYPE = transfer_subject }
+		# Strike the holder's goals of $TYPE$ against each of the mandate target's
+		# direct subjects: un_mandate_strike_goal_type, with each subject in turn as
+		# scope:un_mandate_strike_target, then the target put back for the types
+		# after it. For the goal types with targets_enemy_subject, which target the
+		# subject, not its overlord, so the read against the target never finds them
+		# (#1899; un_mandate_prohibited_goal_on_subject_held is the violation's read).
+		# Parameters: $TYPE$ = war goal type
+		# Scope: diplomatic play; expects scope:actor and scope:un_mandate_strike_target
+		save_temporary_scope_as = un_mandate_strike_play
+		scope:un_mandate_strike_target = { save_temporary_scope_as = un_mandate_strike_overlord }
+		scope:un_mandate_strike_overlord = {
+			every_direct_subject = {
+				save_temporary_scope_as = un_mandate_strike_target
+				scope:un_mandate_strike_play = { un_mandate_strike_goal_type = { TYPE = transfer_subject } }
+			}
+		}
+		scope:un_mandate_strike_overlord = { save_temporary_scope_as = un_mandate_strike_target }
 		un_mandate_strike_goal_type = { TYPE = regime_change }
 		un_mandate_strike_goal_type = { TYPE = humiliation }
 	}
@@ -706,26 +701,6 @@ un_mandate_strike_goal_type = {
 		}
 		un_strike_goals_self_check = { STRIKE = mandate TYPE = $TYPE$ TARGET = scope:un_mandate_strike_target }
 	}
-}
-
-# Strike the holder's goals of $TYPE$ against each of the mandate target's
-# direct subjects: un_mandate_strike_goal_type, with each subject in turn as
-# scope:un_mandate_strike_target, then the target put back for the types
-# after it. For the goal types with targets_enemy_subject, which target the
-# subject, not its overlord, so the read against the target never finds them
-# (#1899; un_mandate_prohibited_goal_on_subject_held is the violation's read).
-# Parameters: $TYPE$ = war goal type
-# Scope: diplomatic play; expects scope:actor and scope:un_mandate_strike_target
-un_mandate_strike_subject_goal_type = {
-	save_temporary_scope_as = un_mandate_strike_play
-	scope:un_mandate_strike_target = { save_temporary_scope_as = un_mandate_strike_overlord }
-	scope:un_mandate_strike_overlord = {
-		every_direct_subject = {
-			save_temporary_scope_as = un_mandate_strike_target
-			scope:un_mandate_strike_play = { un_mandate_strike_goal_type = { TYPE = $TYPE$ } }
-		}
-	}
-	scope:un_mandate_strike_overlord = { save_temporary_scope_as = un_mandate_strike_target }
 }
 
 # After a strike loop (un_mandate_strike_goal_type, un_force_strike_goal):

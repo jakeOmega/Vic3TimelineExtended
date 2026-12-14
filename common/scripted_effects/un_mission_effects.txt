@@ -748,21 +748,6 @@ un_mission_ai_monthly = {
 
 # ---- Monthly ---------------------------------------------------------------------------
 
-# Global monthly upkeep (no-country scope; from un_global_authority_on_action,
-# UN founded). NOT IDEMPOTENT WITHIN A MONTH: the months and progress advance.
-un_missions_monthly_update = {
-	if = {
-		limit = { has_global_variable_list = un_mission_registry }
-		every_in_global_list = {
-			variable = un_mission_registry
-			limit = { has_tag = un_msn_active }
-			un_mission_monthly = yes
-		}
-	}
-	# After the month's prunes (un_mission_prune_contributors): the rows' flags.
-	un_mission_mirror_flags = yes
-}
-
 # One active mission's month: the contributors still in it, its strength, its
 # progress, and its outcome.
 # Scope: mission container
@@ -781,7 +766,30 @@ un_mission_monthly = {
 		}
 		remove_variable = un_msn_war_at_open
 	}
-	un_mission_prune_contributors = yes
+	# Drop the contributors that have gone: annexed, or out of the UN. The list is
+	# rebuilt rather than edited while it is iterated.
+	# Scope: mission container (saved as scope:un_msn_this)
+	if = {
+		limit = { has_variable_list = un_msn_contributors }
+		every_in_list = {
+			variable = un_msn_contributors
+			limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
+			scope:un_msn_this = {
+				add_to_variable_list = { name = un_msn_contributors_next target = PREV }
+			}
+		}
+		clear_variable_list = un_msn_contributors
+		if = {
+			limit = { has_variable_list = un_msn_contributors_next }
+			every_in_list = {
+				variable = un_msn_contributors_next
+				scope:un_msn_this = {
+					add_to_variable_list = { name = un_msn_contributors target = PREV }
+				}
+			}
+			clear_variable_list = un_msn_contributors_next
+		}
+	}
 	set_variable = { name = un_msn_strength value = un_mission_strength_value }
 	if = {
 		# Electoral observers saw an election through: an election campaign
@@ -922,33 +930,6 @@ un_mission_monthly = {
 		if = {
 			limit = { var:un_msn_progress >= 100 }
 			un_mission_close = { STATUS = succeeded }
-		}
-	}
-}
-
-# Drop the contributors that have gone: annexed, or out of the UN. The list is
-# rebuilt rather than edited while it is iterated.
-# Scope: mission container (saved as scope:un_msn_this)
-un_mission_prune_contributors = {
-	if = {
-		limit = { has_variable_list = un_msn_contributors }
-		every_in_list = {
-			variable = un_msn_contributors
-			limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-			scope:un_msn_this = {
-				add_to_variable_list = { name = un_msn_contributors_next target = PREV }
-			}
-		}
-		clear_variable_list = un_msn_contributors
-		if = {
-			limit = { has_variable_list = un_msn_contributors_next }
-			every_in_list = {
-				variable = un_msn_contributors_next
-				scope:un_msn_this = {
-					add_to_variable_list = { name = un_msn_contributors target = PREV }
-				}
-			}
-			clear_variable_list = un_msn_contributors_next
 		}
 	}
 }
@@ -1109,34 +1090,6 @@ un_mission_outcome_lapsed = {
 	}
 }
 
-# A dissolution ends every mission, without entries: there is no Assembly
-# left to credit or blame.
-# Scope: any
-un_missions_dissolve = {
-	if = {
-		limit = { has_global_variable_list = un_mission_registry }
-		every_in_global_list = {
-			variable = un_mission_registry
-			limit = { has_tag = un_msn_active }
-			save_scope_as = un_msn_closing
-			remove_tag = un_msn_active
-			add_tag = un_msn_lapsed
-			set_variable = { name = un_msn_end_year value = te_history_current_year }
-			if = {
-				limit = { has_variable = un_msn_slot }
-				remove_variable = un_msn_slot
-			}
-			var:un_msn_state ?= {
-				if = {
-					limit = { var:un_msn_here ?= scope:un_msn_closing }
-					remove_variable = un_msn_here
-				}
-			}
-		}
-	}
-	un_mission_mirror_flags = yes
-}
-
 # ---- The state -----------------------------------------------------------------------------
 
 # The mission's effect on its state: the type's modifier, multiplied by the
@@ -1249,87 +1202,7 @@ un_mission_state_refresh = {
 # Interference's cut to the host's electoral confidence is halved
 # (covert_op_election_confidence_effect).
 
-# An election campaign in the scoped country has ended (on_election_campaign_end,
-# un_mission_on_actions.txt). Its active electoral mission saw it through: it
-# is marked, and succeeds at the next monthly update (un_mission_monthly).
-# Scope: country (the host)
-un_mission_electoral_election_held = {
-	save_scope_as = un_msn_voting_host
-	if = {
-		limit = { has_global_variable_list = un_mission_registry }
-		every_in_global_list = {
-			variable = un_mission_registry
-			limit = {
-				has_tag = un_msn_active
-				has_tag = un_msn_electoral
-				var:un_msn_host ?= scope:un_msn_voting_host
-			}
-			set_variable = un_msn_election_held
-			set_variable = { name = un_msn_progress value = 100 }
-		}
-	}
-}
-
-# The observers' effect on the host country: un_electoral_observers_modifier x
-# the strength of the electoral mission it hosts, which je_united_nations
-# declares at var:un_msn_electoral_power. The single writer of that variable,
-# from the country monthly pulse (un_mission_on_actions.txt), re-read every
-# month from the mission register.
-# Scope: country (ROOT)
-un_mission_electoral_host_refresh = {
-	save_scope_as = un_msn_observed_host
-	if = {
-		limit = {
-			je:je_united_nations ?= { has_modifier = un_member_modifier }
-			un_mission_hosts = { TYPE = electoral }
-		}
-		random_in_global_list = {
-			variable = un_mission_registry
-			limit = {
-				has_tag = un_msn_active
-				has_tag = un_msn_electoral
-				var:un_msn_host ?= scope:un_msn_observed_host
-			}
-			save_scope_as = un_msn_observing
-		}
-		set_variable = { name = un_msn_electoral_power value = scope:un_msn_observing.var:un_msn_strength }
-	}
-	else = {
-		if = {
-			limit = { has_variable = un_msn_electoral_power }
-			remove_variable = un_msn_electoral_power
-		}
-	}
-}
-
 # ---- The topic (the hooks un_charter_effects.txt and the chamber call) -----------------
-
-# What the chamber's row previews while a request can be made: where the
-# observers would go.
-# Scope: country (the viewer, the would-be requester)
-un_observer_request_chamber_preview = {
-	# The state the observers would go to, for the chamber's preview: the capital,
-	# or the most populous state without a mission. Leaves
-	# scope:un_observer_request_state (unset if every state holds another kind).
-	# The same choice un_mission_open_electoral makes when the vote carries.
-	# Scope: the requesting country
-	if = {
-		limit = { capital ?= { NOT = { un_mission_state_occupied = yes } } }
-		capital = { save_temporary_scope_as = un_observer_request_state }
-	}
-	else = {
-		ordered_scope_state = {
-			limit = { NOT = { un_mission_state_occupied = yes } }
-			order_by = un_docket_state_pop_order
-			max = 1
-			save_temporary_scope_as = un_observer_request_state
-		}
-	}
-	if = {
-		limit = { exists = scope:un_observer_request_state }
-		custom_tooltip_no_bullet = je_un_chamber_propose_preview_observer_request
-	}
-}
 
 # The outcome: the request carried (it cannot be vetoed). Observers go to the
 # requester's capital, unless it no longer holds elections, in which case there

@@ -21,6 +21,7 @@ import unittest
 REPO = os.path.dirname(os.path.abspath(__file__))
 TRIGGERS = os.path.join(REPO, "common", "scripted_triggers")
 DISPLAY = os.path.join(REPO, "common", "scripted_effects", "un_chamber_display_effects.txt")
+CHAMBER_SGUIS = os.path.join(REPO, "common", "scripted_guis", "un_chamber_sguis.txt")
 LOC = os.path.join(REPO, "localization", "english")
 
 # topic -> (file, trigger, the block inside it that is the candidate's test)
@@ -102,11 +103,15 @@ class NearestTest(unittest.TestCase):
 
     def test_each_row_asks_for_its_own_topic(self):
         for topic in CANDIDATE:
-            row = " ".join(_top(self.display, f"un_chamber_propose_{topic}_row").split())
+            # The row's branch of the chamber's row switch: the line asks for the topic's own nearest
+            # relation, and only while the topic has no case.
+            sgui = " ".join(_read(CHAMBER_SGUIS).split())
+            line = (f"un_chamber_propose_nearest_line = {{ RELATION = un_{topic}_relation "
+                    f"KEY = je_un_chamber_propose_nearest_{topic} }}")
             with self.subTest(topic=topic):
-                self.assertIn(f"NOT = {{ un_propose_{topic}_available = yes }}", row)
-                self.assertIn(f"un_chamber_propose_nearest_line = {{ RELATION = un_{topic}_relation "
-                              f"KEY = je_un_chamber_propose_nearest_{topic} }}", row)
+                self.assertIn(line, sgui)
+                self.assertIn(f"NOT = {{ un_propose_{topic}_available = yes }}",
+                              sgui[sgui.index(line) - 160:sgui.index(line)])
 
     def test_each_line_names_its_topics_threshold(self):
         values = {}

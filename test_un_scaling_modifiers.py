@@ -238,7 +238,7 @@ class UprisingTests(unittest.TestCase):
         self.assertIn("un_membership_eligible = yes\n\t\t\t\t\t\tis_revolutionary = no",
                       _read(JE))
         self.assertIn("global_var:un_conference_top_power = { is_revolutionary = no }",
-                      _block(_read(LADDER), "un_conference_conclude"))
+                      _block(_read(UN_ON_ACTIONS), "un_global_authority_on_action"))
         events = _read(_path("events", "un_events.txt"))
         self.assertEqual(events.count("un_membership_eligible = yes\n\t\tis_revolutionary = no"), 1)
         self.assertEqual(events.count("un_membership_eligible = yes\n\t\t\tis_revolutionary = no"), 1)
@@ -314,9 +314,9 @@ class DuesTests(unittest.TestCase):
         effects = _read(DUES_EFFECTS)
         monthly = _block(effects, "un_dues_country_monthly_update")
         self.assertEqual(monthly.count("un_dues_stop_paying = yes"), 2, "withholding, and not assessed")
-        for name in ("un_dues_withhold", "un_dues_clear"):
-            with self.subTest(effect=name):
-                self.assertIn("un_dues_stop_paying = yes", _block(effects, name))
+        self.assertIn("un_dues_stop_paying = yes", _block(effects, "un_dues_withhold"))
+        # Dissolving the UN stops every country's dues.
+        self.assertIn("un_dues_stop_paying = yes", _block(_read(LADDER), "un_dissolve_quiet"))
         self.assertIn("un_dues_stop_paying = yes", _block(_read(LADDER), "un_membership_end_effect"))
         je = _read(JE)
         self.assertRegex(je, r"limit = \{ NOT = \{ un_dues_self_assessed = yes \} \}\s*un_dues_stop_paying = yes")
@@ -352,7 +352,16 @@ class DevelopmentFundTests(unittest.TestCase):
                 self.assertNotRegex(text, r"\bun_economy\.1\b")
 
     def test_the_patron_pulse_writes_only_the_variable(self):
-        body = _block(_read(ECONOMY_EFFECTS), "un_dev_fund_patron_pulse")
+        # The pulse sits in the journal entry's monthly block (patron goodwill, then its floor).
+        je = _read(JE)
+        write = je.index("set_variable = { name = un_dev_fund_patron value = un_dev_fund_patron_next_value }")
+        start = je.rindex("if = {", 0, write)
+        depth, end = 0, start
+        for end in range(je.index("{", start), len(je)):
+            depth += (je[end] == "{") - (je[end] == "}")
+            if depth == 0:
+                break
+        body = je[start:end]
         self.assertIn("set_variable = { name = un_dev_fund_patron value = un_dev_fund_patron_next_value }", body)
         self.assertNotIn("modifier", body)
 
@@ -368,7 +377,7 @@ class MissionMandateSeabedTests(unittest.TestCase):
 
     def test_each_cache_has_its_one_writer(self):
         for variable, owner in (("un_msn_service_cached", "un_mission_service_refresh"),
-                                ("un_msn_electoral_power", "un_mission_electoral_host_refresh"),
+                                ("un_msn_electoral_power", "un_mission_country_on_action"),
                                 ("te_seabed_royalty_cached", "te_seabed_royalty_refresh")):
             with self.subTest(variable=variable):
                 writes = _writes(variable)
@@ -573,7 +582,7 @@ class RegimeTermTests(unittest.TestCase):
     def test_the_cadence_is_kept(self):
         # The epoch decides the terms (emitter shares and ranks would flicker);
         # only the multiplier is live.
-        pulse = _flat(_block(_read(REGIME_EFFECTS), "un_regime_country_pulse"))
+        pulse = _flat(_read(JE))
         self.assertIn("NOT = { var:un_regime_stamp = global_var:un_regime_epoch }", pulse)
         self.assertIn("un_regime_refresh_country = yes", pulse)
 
@@ -594,7 +603,7 @@ class EmbargoSanctionsTests(unittest.TestCase):
 
     def test_an_embargo_previews_and_records_and_nothing_restores_it(self):
         effects = _read(JUSTICE_EFFECTS)
-        for name, modifier, form in (("un_arms_embargo_impose_full", "un_arms_embargo_target_modifier", 1),
+        for name, modifier, form in (("un_arms_embargo_on_carried", "un_arms_embargo_target_modifier", 1),
                                      ("un_arms_embargo_impose_voluntary", "un_arms_embargo_voluntary_modifier", 2)):
             with self.subTest(effect=name):
                 body = _flat(_block(effects, name))
@@ -612,7 +621,7 @@ class EmbargoSanctionsTests(unittest.TestCase):
         writes = _writes("un_sanctions_target_on")
         self.assertEqual({o for _, o in writes["set_variable"]}, {"un_vote.2"})
         self.assertEqual({o for _, o in writes["remove_variable"]},
-                         {"un_sanctions_lift_regime", "un_sanctions_lift_ours", "un_dissolve_strip_country"})
+                         {"un_sanctions_lift_regime", "un_sanctions_lift_ours", "un_dissolve_quiet"})
         self.assertEqual(writes["change_variable"], [])
 
 

@@ -156,9 +156,9 @@ class BenefitModifierTest(unittest.TestCase):
         self.assertIn(writes, _flat(_block(_read(_path("common", "scripted_guis", "un_action_sguis.txt")),
                                            "un_act_fund_development_sgui")))
         effects = _read(ECONOMY_EFFECTS)
-        for block in ("un_dev_fund_resize", "un_dev_fund_contribution_monthly"):
-            with self.subTest(block=block):
-                self.assertIn(writes, _flat(_block(effects, block)))
+        self.assertIn(writes, _flat(_block(effects, "un_dev_fund_resize")))
+        # the month's contribution pulse runs inside the journal entry's pulse
+        self.assertIn(writes, _flat(_read(JE)))
         # Nothing adds the modifier by hand beside the declaration.
         for path in _script_files():
             with self.subTest(path=os.path.relpath(path, REPO)):
@@ -210,12 +210,13 @@ class ButtonsTest(unittest.TestCase):
         # Raise names the size it moves to (all but Token), Reduce likewise
         # (all but Generous), and the Fund section's contribution row names
         # every size, in its value (je_un_dev_fund_size_<size>) and in its
-        # hover (un_dev_fund_contribution_lines; the position's sentence until
+        # hover (the contribution sgui; the position's sentence until
         # the GUI polish of 2026-11-24).
         effects = _read(ECONOMY_EFFECTS)
         loc = _loc()
         raise_, reduce_ = (_flat(_block(effects, e)) for e in ("un_dev_fund_raise", "un_dev_fund_reduce"))
-        obligations = _flat(_block(effects, "un_dev_fund_contribution_lines"))
+        obligations = _flat(_block(_read(_path("common", "scripted_guis", "un_chamber_sguis.txt")),
+                                   "un_chamber_dev_fund_contribution_sgui"))
         with open(_path("gui", "journal_entry_widgets", "un_chamber_widget.gui"), encoding="utf-8-sig") as f:
             widget = f.read()
         for size in SIZES:
@@ -265,7 +266,7 @@ class FourSizeSaveTest(unittest.TestCase):
         resize = _flat(_block(effects, "un_dev_fund_resize"))
         self.assertIn("set_variable = { name = un_dev_fund_size value = un_dev_fund_size_stored } "
                       "set_variable = un_dev_fund_five_sizes", resize)
-        monthly = _flat(_block(effects, "un_dev_fund_contribution_monthly"))
+        monthly = _flat(_read(JE))
         self.assertIn("limit = { NOT = { has_variable = un_dev_fund_five_sizes } } "
                       "set_variable = { name = un_dev_fund_size value = un_dev_fund_size_stored } "
                       "set_variable = un_dev_fund_five_sizes", monthly)
@@ -273,8 +274,7 @@ class FourSizeSaveTest(unittest.TestCase):
     def test_the_patron_pulse_runs_for_members_and_non_members(self):
         # Before the member block, so the goodwill fades once a member leaves.
         raw = _raw(JE)
-        self.assertEqual(raw.count("un_dev_fund_patron_pulse = yes"), 1)
-        self.assertLess(raw.index("un_dev_fund_patron_pulse = yes"), raw.index("# ---- Member-only logic ----"))
+        self.assertLess(raw.index("un_dev_fund_contributor = yes"), raw.index("# ---- Member-only logic ----"))
 
 
 class AiSizeTest(unittest.TestCase):
