@@ -1,0 +1,94 @@
+﻿# Prep: government steel mill 3 in Wallonia (beside Cockerill's 2), government tooling workshop 3 in Flanders, Cockerill +2000000 Funds (only once its record exists). Then a reading.
+	s:STATE_WALLONIA.region_state:BEL = {
+		create_building = { building = building_steel_mill add_ownership = { country = { country = c:BEL levels = 3 } } }
+	}
+	s:STATE_FLANDERS.region_state:BEL = {
+		create_building = { building = building_tooling_workshop add_ownership = { country = { country = c:BEL levels = 3 } } }
+	}
+	every_company = { limit = { is_company_type = company_type:company_john_cockerill } if = { limit = { has_variable = te_pa_init } te_pa_income = { AMOUNT = 2000000 SRC = other } } }
+	# reading prep
+	set_global_variable = { name = qapz_mill_l value = -1 }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { set_global_variable = { name = qapz_mill_l value = level } }
+	set_global_variable = { name = qapz_mill_gov value = -1 }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 0 } } set_global_variable = { name = qapz_mill_gov value = 0 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 1 } } set_global_variable = { name = qapz_mill_gov value = 1 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 2 } } set_global_variable = { name = qapz_mill_gov value = 2 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 3 } } set_global_variable = { name = qapz_mill_gov value = 3 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 4 } } set_global_variable = { name = qapz_mill_gov value = 4 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 5 } } set_global_variable = { name = qapz_mill_gov value = 5 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 6 } } set_global_variable = { name = qapz_mill_gov value = 6 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 7 } } set_global_variable = { name = qapz_mill_gov value = 7 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 8 } } set_global_variable = { name = qapz_mill_gov value = 8 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 9 } } set_global_variable = { name = qapz_mill_gov value = 9 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 10 } } set_global_variable = { name = qapz_mill_gov value = 10 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 11 } } set_global_variable = { name = qapz_mill_gov value = 11 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 12 } } set_global_variable = { name = qapz_mill_gov value = 12 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 13 } } set_global_variable = { name = qapz_mill_gov value = 13 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 14 } } set_global_variable = { name = qapz_mill_gov value = 14 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 15 } } set_global_variable = { name = qapz_mill_gov value = 15 } } }
+	set_global_variable = { name = qapz_mill_firm value = -1 }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 0 } } set_global_variable = { name = qapz_mill_firm value = 0 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 1 } } set_global_variable = { name = qapz_mill_firm value = 1 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 2 } } set_global_variable = { name = qapz_mill_firm value = 2 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 3 } } set_global_variable = { name = qapz_mill_firm value = 3 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 4 } } set_global_variable = { name = qapz_mill_firm value = 4 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 5 } } set_global_variable = { name = qapz_mill_firm value = 5 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 6 } } set_global_variable = { name = qapz_mill_firm value = 6 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 7 } } set_global_variable = { name = qapz_mill_firm value = 7 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 8 } } set_global_variable = { name = qapz_mill_firm value = 8 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 9 } } set_global_variable = { name = qapz_mill_firm value = 9 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 10 } } set_global_variable = { name = qapz_mill_firm value = 10 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 11 } } set_global_variable = { name = qapz_mill_firm value = 11 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 12 } } set_global_variable = { name = qapz_mill_firm value = 12 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 13 } } set_global_variable = { name = qapz_mill_firm value = 13 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 14 } } set_global_variable = { name = qapz_mill_firm value = 14 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_steel_mill value >= 15 } } set_global_variable = { name = qapz_mill_firm value = 15 } } }
+	set_global_variable = { name = qapz_mill_q value = 0 }
+	s:STATE_WALLONIA.region_state:BEL.b:building_steel_mill ?= { if = { limit = { can_queue_building_levels = 1 } set_global_variable = { name = qapz_mill_q value = 1 } } }
+	debug_log = "TE_PZP prep mill building_steel_mill level=[GetGlobalVariable('qapz_mill_l').GetValue|0] gov=[GetGlobalVariable('qapz_mill_gov').GetValue|0] cockerill=[GetGlobalVariable('qapz_mill_firm').GetValue|0] can_queue=[GetGlobalVariable('qapz_mill_q').GetValue|0]"
+	set_global_variable = { name = qapz_shop_l value = -1 }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { set_global_variable = { name = qapz_shop_l value = level } }
+	set_global_variable = { name = qapz_shop_gov value = -1 }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 0 } } set_global_variable = { name = qapz_shop_gov value = 0 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 1 } } set_global_variable = { name = qapz_shop_gov value = 1 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 2 } } set_global_variable = { name = qapz_shop_gov value = 2 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 3 } } set_global_variable = { name = qapz_shop_gov value = 3 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 4 } } set_global_variable = { name = qapz_shop_gov value = 4 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 5 } } set_global_variable = { name = qapz_shop_gov value = 5 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 6 } } set_global_variable = { name = qapz_shop_gov value = 6 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 7 } } set_global_variable = { name = qapz_shop_gov value = 7 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 8 } } set_global_variable = { name = qapz_shop_gov value = 8 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 9 } } set_global_variable = { name = qapz_shop_gov value = 9 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 10 } } set_global_variable = { name = qapz_shop_gov value = 10 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 11 } } set_global_variable = { name = qapz_shop_gov value = 11 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 12 } } set_global_variable = { name = qapz_shop_gov value = 12 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 13 } } set_global_variable = { name = qapz_shop_gov value = 13 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 14 } } set_global_variable = { name = qapz_shop_gov value = 14 } } }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { levels_owned_by_country = { target = c:BEL value >= 15 } } set_global_variable = { name = qapz_shop_gov value = 15 } } }
+	set_global_variable = { name = qapz_shop_firm value = -1 }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 0 } } set_global_variable = { name = qapz_shop_firm value = 0 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 1 } } set_global_variable = { name = qapz_shop_firm value = 1 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 2 } } set_global_variable = { name = qapz_shop_firm value = 2 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 3 } } set_global_variable = { name = qapz_shop_firm value = 3 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 4 } } set_global_variable = { name = qapz_shop_firm value = 4 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 5 } } set_global_variable = { name = qapz_shop_firm value = 5 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 6 } } set_global_variable = { name = qapz_shop_firm value = 6 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 7 } } set_global_variable = { name = qapz_shop_firm value = 7 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 8 } } set_global_variable = { name = qapz_shop_firm value = 8 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 9 } } set_global_variable = { name = qapz_shop_firm value = 9 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 10 } } set_global_variable = { name = qapz_shop_firm value = 10 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 11 } } set_global_variable = { name = qapz_shop_firm value = 11 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 12 } } set_global_variable = { name = qapz_shop_firm value = 12 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 13 } } set_global_variable = { name = qapz_shop_firm value = 13 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 14 } } set_global_variable = { name = qapz_shop_firm value = 14 } } }
+	s:STATE_WALLONIA.region_state:BEL.b:building_company_john_cockerill ?= { if = { limit = { num_building_assets_of_type = { type = building_tooling_workshop value >= 15 } } set_global_variable = { name = qapz_shop_firm value = 15 } } }
+	set_global_variable = { name = qapz_shop_q value = 0 }
+	s:STATE_FLANDERS.region_state:BEL.b:building_tooling_workshop ?= { if = { limit = { can_queue_building_levels = 1 } set_global_variable = { name = qapz_shop_q value = 1 } } }
+	debug_log = "TE_PZP prep shop building_tooling_workshop level=[GetGlobalVariable('qapz_shop_l').GetValue|0] gov=[GetGlobalVariable('qapz_shop_gov').GetValue|0] cockerill=[GetGlobalVariable('qapz_shop_firm').GetValue|0] can_queue=[GetGlobalVariable('qapz_shop_q').GetValue|0]"
+	set_global_variable = { name = qapz_gold value = gold_reserves }
+	set_global_variable = { name = qapz_init value = -1 }
+	set_global_variable = { name = qapz_funds value = -1 }
+	set_global_variable = { name = qapz_res value = -1 }
+	set_global_variable = { name = qapz_fv value = -1 }
+	every_company = { limit = { is_company_type = company_type:company_john_cockerill } set_global_variable = { name = qapz_init value = 0 } if = { limit = { has_variable = te_pa_init } set_global_variable = { name = qapz_init value = 1 } } if = { limit = { has_variable = te_pa_funds } set_global_variable = { name = qapz_funds value = var:te_pa_funds } } set_global_variable = { name = qapz_res value = te_pa_st_reserve_value } if = { limit = { has_variable = te_pa_fv } set_global_variable = { name = qapz_fv value = var:te_pa_fv } } }
+	debug_log = "TE_PZP prep firm init=[GetGlobalVariable('qapz_init').GetValue|0] funds=[GetGlobalVariable('qapz_funds').GetValue|0] reserve=[GetGlobalVariable('qapz_res').GetValue|0] favor=[GetGlobalVariable('qapz_fv').GetValue|1] treasury=[GetGlobalVariable('qapz_gold').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
