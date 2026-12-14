@@ -6,7 +6,7 @@
 ###   gm_tr_take_button                      Carry It Off, under a monument's
 ###     row there and on its state card (te_state_panel_widgets.gui)
 ###   te_state_gm_trophy_card                the state view's Trophies on
-###     Display card (states_panel.gui), under the monument card
+###     Display card (Local Affairs, te_state_panel_widgets.gui)
 ###   gm_mon_take_button, gm_mon_row_site,   a secondary monument's Carry It Off,
 ###   te_state_gm_beside                     its row, and the section of the state
 ###     view's monument card (te_state_panel_widgets.gui) that lists the
@@ -18,9 +18,10 @@
 ###     Short view (te_state_gm_beside)
 ###   gm_tr_row_held_short,                  a trophy's line in the Trophies and
 ###   gm_tr_row_abroad_short                 Held Abroad sections' Short views
-### Each list of monuments or trophies, in the journal entry and in the state
-### view alike, has the same three views (Full, Short, Collapsed), chosen by
-### gm_tr_view_buttons and kept in a client-side variable of its own.
+### Each list of monuments or trophies in the journal entry has the same three
+### views (Full, Short, Collapsed), chosen by gm_tr_view_buttons and kept in a
+### client-side variable of its own; the state view's two have Full and Short,
+### their Local Affairs section's fold being the collapse (2026-12-13).
 ### A trophy is a script container (gm_trophy_effects.txt): its rows come from
 ### the country's gm_trophies_held / gm_trophies_abroad and the state's
 ### gm_trophies_here lists, rebuilt by the monthly pass, each item under
@@ -2435,20 +2436,22 @@ types gm_trophy_widget_types
 
 	### A trophy on display in a state, in the Short view: one line, no picture.
 	### Its name and what it counts for; the rest (the dedication, where it came
-	### from and when, the levels, a landmark's history) on hover. Carry It Off
-	### (Bring It Home) ends the line, small, while our armies hold the state.
-	### 374 + 6 + 130 = 510, the card's width inside its margins: the button at
-	### the row size fits "Bring It Home".
+	### from and when, the levels, a landmark's history) on hover. The line takes
+	### the card's whole 510 inside its margins: at 374, beside a button shown
+	### only while our armies hold the state, "Royal Palace of Kumasi — the gold
+	### regalia (2 Grandeur)" broke before its last word (owner, 2026-12-13).
+	### Carry It Off (Bring It Home) goes under the line, small, at its right;
+	### at the row size it fits "Bring It Home".
 	type gm_tr_row_short = flowcontainer {
-		direction = horizontal
+		direction = vertical
 		ignoreinvisible = yes
-		spacing = 6
+		spacing = 2
 
 		textbox = {
 			autoresize = yes
 			multiline = yes
-			minimumsize = { 374 -1 }
-			maximumsize = { 374 -1 }
+			minimumsize = { 510 -1 }
+			maximumsize = { 510 -1 }
 			align = left|nobaseline
 			using = gm_fontsize_row
 			tooltip = "gm_tr_short_tt"
@@ -2458,7 +2461,7 @@ types gm_trophy_widget_types
 		gm_tr_button = {
 			blockoverride "tr_button_layout" {
 				size = { 130 26 }
-				parentanchor = vcenter
+				parentanchor = right
 			}
 			blockoverride "tr_button_text_width" {
 				max_width = 124
@@ -2792,13 +2795,15 @@ types gm_trophy_widget_types
 		}
 	}
 
-	### The state view's Trophies on Display card, under the monument card,
-	### while trophies stand in this state (gm_state_tr_disp_here). Three views,
-	### chosen by the buttons in its header and kept in the client-side
+	### The state view's Trophies on Display card, in its section of the Local
+	### Affairs tab (te_state_local_affairs_content), whose header names it and
+	### folds it, while trophies stand in this state (gm_state_tr_disp_here).
+	### Two views, chosen by the buttons at its top and kept in the client-side
 	### gm_state_tr_view (unset is Full, so a fresh session opens as before):
 	###   Full       the pictured rows, with what each counts for spelled out
 	###   Short      one line per trophy, no pictures, the rest on hover
-	###   Collapsed  the summary line alone: how many, and what they count for
+	### Collapsed, a third view until 2026-12-13, is the section's fold now
+	### (owner's brief: one collapse control, the header's chevron).
 	### The summary line shows in every view but a Full one with a single trophy,
 	### whose row says the same.
 	type te_state_gm_trophy_card = flowcontainer {
@@ -2819,19 +2824,10 @@ types gm_trophy_widget_types
 					using = entry_bg_simple
 				}
 
-				### The header: the title, and the three views at its right.
-				### 88 * 3 + 4 * 2 = 272 beside a title of about 210.
+				### The two views at the right (the card's name is its Local Affairs
+				### header's, te_state_local_affairs_content): 88 * 2 + 4 = 180.
 				widget = {
 					size = { 510 26 }
-
-					textbox = {
-						parentanchor = left|vcenter
-						autoresize = yes
-						align = left|nobaseline
-						using = gm_fontsize_heading
-						tooltip = "gm_state_tr_header_tt"
-						text = "gm_state_tr_header"
-					}
 
 					flowcontainer = {
 						parentanchor = right|vcenter
@@ -2857,16 +2853,6 @@ types gm_trophy_widget_types
 							}
 							blockoverride "tr_view_button_text" {
 								text = "gm_state_tr_view_short"
-							}
-						}
-						gm_tr_view_button = {
-							tooltip = "gm_state_tr_view_collapsed_tt"
-							blockoverride "tr_view_button" {
-								enabled = "[Not(GetVariableSystem.HasValue('gm_state_tr_view', 'collapsed'))]"
-								onclick = "[GetVariableSystem.Set('gm_state_tr_view', 'collapsed')]"
-							}
-							blockoverride "tr_view_button_text" {
-								text = "gm_state_tr_view_collapsed"
 							}
 						}
 					}
@@ -3173,21 +3159,22 @@ types gm_trophy_widget_types
 	### Unlike Our Monuments' line (gm_mon_row_short) it can say Contested, as
 	### the Full rows here can, and it reads no Country, which the state card
 	### lacks (test_grand_monuments_layout.StateCardCountryTest): Carry It Off
-	### and Clear It Away end the line, small, each under its own GetPlayer
-	### gate as on the Full row (mon_controls' default). Their wrapper stands
-	### empty on most lines and adds only the 6 of spacing after the text,
-	### across a line that is the card's width anyway. 374 + 6 + 130 = 510, the
-	### card's width inside its margins, as the trophy card's gm_tr_row_short.
+	### and Clear It Away go under the line, small, at its right, each under
+	### its own GetPlayer gate as on the Full row (mon_controls' default). The
+	### line takes the card's whole 510 inside its margins, as the trophy
+	### card's gm_tr_row_short: at 374 beside the buttons' empty wrapper, "The
+	### Constantinople Observatory · Upheld · 61 Grandeur" broke before its last
+	### word (owner, 2026-12-13).
 	type gm_mon_row_site_short = flowcontainer {
-		direction = horizontal
+		direction = vertical
 		ignoreinvisible = yes
-		spacing = 6
+		spacing = 2
 
 		textbox = {
 			autoresize = yes
 			multiline = yes
-			minimumsize = { 374 -1 }
-			maximumsize = { 374 -1 }
+			minimumsize = { 510 -1 }
+			maximumsize = { 510 -1 }
 			align = left|nobaseline
 			using = gm_fontsize_row
 			tooltip = "gm_mon_site_short_tt"
@@ -3195,10 +3182,10 @@ types gm_trophy_widget_types
 		}
 
 		flowcontainer = {
-			direction = vertical
+			direction = horizontal
 			ignoreinvisible = yes
-			parentanchor = vcenter
-			spacing = 2
+			parentanchor = right
+			spacing = 4
 
 			gm_mon_take_button = {
 				blockoverride "tr_button_layout" {
@@ -3224,24 +3211,23 @@ types gm_trophy_widget_types
 	### its picture and details and across its width, while a secondary monument
 	### stands in this state (gm_state_mon_disp_here). The card above it is the
 	### state's whole (the building, at every monument's levels together) and its
-	### primary; each monument beside the primary has a row here, in one of three
-	### views, as the Trophies on Display card under it has, chosen by the
-	### buttons in the section's header and kept in the client-side
-	### gm_state_mon_view (unset is Full, so a fresh session opens as before):
+	### primary; each monument beside the primary has a row here, in one of two
+	### views, as the Trophies on Display card has, chosen by the buttons in the
+	### section's header and kept in the client-side gm_state_mon_view (unset is
+	### Full, so a fresh session opens as before):
 	###   Full       the pictured rows, with their buttons
 	###   Short      one line per monument, no pictures, the rest on hover
-	###   Collapsed  the summary line alone: how many, and what they add
 	### The views cover this section's rows only: the primary's picture and
-	### details above it stay as they are. The summary line shows in every view,
-	### as it always has here.
+	### details above it stay as they are, and the Local Affairs header folds
+	### the whole card. The summary line shows in every view, as it always has.
 	type te_state_gm_beside = flowcontainer {
 		visible = "[NotEqualTo_CFixedPoint(State.MakeScope.ScriptValue('gm_state_mon_disp_here'), '(CFixedPoint)0')]"
 		direction = vertical
 		ignoreinvisible = yes
 		spacing = 6
 
-		### The header: the title, and the three views at its right, as Trophies
-		### on Display's. 88 * 3 + 4 * 2 = 272 beside a title of about 200.
+		### The header: the title, and the two views at its right, as Trophies
+		### on Display's. 88 * 2 + 4 = 180 beside a title of about 200.
 		widget = {
 			size = { 510 26 }
 
@@ -3278,16 +3264,6 @@ types gm_trophy_widget_types
 					}
 					blockoverride "tr_view_button_text" {
 						text = "gm_state_mon_view_short"
-					}
-				}
-				gm_tr_view_button = {
-					tooltip = "gm_state_mon_view_collapsed_tt"
-					blockoverride "tr_view_button" {
-						enabled = "[Not(GetVariableSystem.HasValue('gm_state_mon_view', 'collapsed'))]"
-						onclick = "[GetVariableSystem.Set('gm_state_mon_view', 'collapsed')]"
-					}
-					blockoverride "tr_view_button_text" {
-						text = "gm_state_mon_view_collapsed"
 					}
 				}
 			}

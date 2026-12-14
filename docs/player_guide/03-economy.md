@@ -840,8 +840,9 @@ Abroad sections or on a state's card opens its page: your own firm's with its
 buttons, and a foreign firm's (one with a concession in your country)
 read-only, as its own government sees it and with none of the buttons.
 
-At the foot of a state's Overview, a Private Actors card lists what the firms
-hold in that state: your firms' headquarters and works there, a line for each
+On a state's Local Affairs tab, a Private Actors card lists what the firms
+hold in that state, under its actions: Ask a Firm, then the organizations you
+can ask to open a local, folded to one line until you open it. It lists your firms' headquarters and works there, a line for each
 holding with its strength and its effect on the state in figures, a foreign
 firm's concession with its Trouble, and an arrow to the firm's page, read-only
 for another country's firm.
@@ -1986,7 +1987,7 @@ starred, with each one's share of the bloc's weight, what it pays the capital
 turmoil; a click opens the state. Its
 map button opens the Map Room's Regional Blocs map, which colors every state by
 its bloc and stripes each anchor. A member state's Overview has a Regional
-Bloc tile naming its bloc and listing what the blocs and Regional Diversity do
+Bloc tile naming its bloc, with an arrow to the bloc's page, and listing what the blocs and Regional Diversity do
 to it, which the state's modifier icons leave out.
 
 A bloc's page also shows its politics: the party
