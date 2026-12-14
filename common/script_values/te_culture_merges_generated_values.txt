@@ -5557,3 +5557,952 @@ te_cmg_east_african_opt_kikuyu_sol_gap = {
 		min = 0
 	}
 }
+
+# ---- mongol ----
+
+# Country scope (the starter). The smallest result share among the core parts of the mongol merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_mongol_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_mongol_buryat ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_buryat ?= 1
+				NOT = { has_global_variable = te_cm_switched_buryat }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mongol_buryat }
+				max = global_var:te_cm_dom_mongol_buryat
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_mongol_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_mongol_buryat ?= 1
+				global_var:te_cm_joined_mongol_kalmyk ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_buryat ?= 1
+				NOT = { has_global_variable = te_cm_switched_buryat }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mongol_buryat }
+				max = global_var:te_cm_dom_mongol_buryat
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_mongol_kalmyk ?= 1
+				NOT = { has_global_variable = te_cm_switched_kalmyk }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_mongol_kalmyk }
+				max = global_var:te_cm_dom_mongol_kalmyk
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the mongol merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_mongol_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_mongol ?= 2 }
+		value = te_cmg_mongol_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_mongol_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_mongol_bar_pct = {
+	value = te_cmg_mongol_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap kalmyk's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_mongol_opt_kalmyk_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_mongol
+			has_variable = te_cm_sol_mongol_kalmyk
+		}
+		value = var:te_cm_sol_hi_mongol
+		subtract = var:te_cm_sol_mongol_kalmyk
+		min = 0
+	}
+}
+
+# ---- polynesian ----
+
+# Country scope (the starter). The smallest result share among the core parts of the polynesian merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_polynesian_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_polynesian_hawaiian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_hawaiian ?= 1
+				NOT = { has_global_variable = te_cm_switched_hawaiian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_polynesian_hawaiian }
+				max = global_var:te_cm_dom_polynesian_hawaiian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_polynesian_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_polynesian_hawaiian ?= 1
+				global_var:te_cm_joined_polynesian_maori ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_hawaiian ?= 1
+				NOT = { has_global_variable = te_cm_switched_hawaiian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_polynesian_hawaiian }
+				max = global_var:te_cm_dom_polynesian_hawaiian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_polynesian_maori ?= 1
+				NOT = { has_global_variable = te_cm_switched_maori }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_polynesian_maori }
+				max = global_var:te_cm_dom_polynesian_maori
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the polynesian merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_polynesian_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_polynesian ?= 2 }
+		value = te_cmg_polynesian_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_polynesian_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_polynesian_bar_pct = {
+	value = te_cmg_polynesian_progress
+	multiply = 100
+}
+
+# Country scope. The standard-of-living gap maori's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_polynesian_opt_maori_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_polynesian
+			has_variable = te_cm_sol_polynesian_maori
+		}
+		value = var:te_cm_sol_hi_polynesian
+		subtract = var:te_cm_sol_polynesian_maori
+		min = 0
+	}
+}
+
+# ---- canadian ----
+
+# Country scope (the starter). The smallest result share among the core parts of the canadian merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_canadian_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+				global_var:te_cm_joined_canadian_franco_canadian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+				NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_canadian_anglo_canadian }
+				max = global_var:te_cm_dom_canadian_anglo_canadian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_canadian_franco_canadian ?= 1
+				NOT = { has_global_variable = te_cm_switched_franco_canadian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_canadian_franco_canadian }
+				max = global_var:te_cm_dom_canadian_franco_canadian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_canadian_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+				global_var:te_cm_joined_canadian_franco_canadian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+				NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_canadian_anglo_canadian }
+				max = global_var:te_cm_dom_canadian_anglo_canadian
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_canadian_franco_canadian ?= 1
+				NOT = { has_global_variable = te_cm_switched_franco_canadian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_canadian_franco_canadian }
+				max = global_var:te_cm_dom_canadian_franco_canadian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the canadian merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_canadian_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_canadian ?= 2 }
+		value = te_cmg_canadian_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_canadian_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_canadian_bar_pct = {
+	value = te_cmg_canadian_progress
+	multiply = 100
+}
+
+# Country scope. The years anglo_canadian pops have been held and accepted together for the canadian merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_canadian_anglo_canadian_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_canadian_anglo_canadian }
+		value = var:te_cm_years_canadian_anglo_canadian
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years franco_canadian pops have been held and accepted together for the canadian merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_canadian_franco_canadian_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_canadian_franco_canadian }
+		value = var:te_cm_years_canadian_franco_canadian
+		max = te_cm_years_tier3
+	}
+}
+
+# ---- belgian ----
+
+# Country scope (the starter). The smallest result share among the core parts of the belgian merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_belgian_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_belgian_flemish ?= 1
+				global_var:te_cm_joined_belgian_wallonian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_belgian_flemish ?= 1
+				NOT = { has_global_variable = te_cm_switched_flemish }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_belgian_flemish }
+				max = global_var:te_cm_dom_belgian_flemish
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_belgian_wallonian ?= 1
+				NOT = { has_global_variable = te_cm_switched_wallonian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_belgian_wallonian }
+				max = global_var:te_cm_dom_belgian_wallonian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_belgian_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_belgian_flemish ?= 1
+				global_var:te_cm_joined_belgian_wallonian ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_belgian_flemish ?= 1
+				NOT = { has_global_variable = te_cm_switched_flemish }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_belgian_flemish }
+				max = global_var:te_cm_dom_belgian_flemish
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_belgian_wallonian ?= 1
+				NOT = { has_global_variable = te_cm_switched_wallonian }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_belgian_wallonian }
+				max = global_var:te_cm_dom_belgian_wallonian
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the belgian merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_belgian_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_belgian ?= 2 }
+		value = te_cmg_belgian_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_belgian_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_belgian_bar_pct = {
+	value = te_cmg_belgian_progress
+	multiply = 100
+}
+
+# Country scope. The years flemish pops have been held and accepted together for the belgian merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_belgian_flemish_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_belgian_flemish }
+		value = var:te_cm_years_belgian_flemish
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years wallonian pops have been held and accepted together for the belgian merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_belgian_wallonian_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_belgian_wallonian }
+		value = var:te_cm_years_belgian_wallonian
+		max = te_cm_years_tier3
+	}
+}
+
+# ---- swiss ----
+
+# Country scope (the starter). The smallest result share among the core parts of the swiss merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_swiss_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_swiss_alemannic ?= 1
+				global_var:te_cm_joined_swiss_francoprovencal ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_swiss_alemannic ?= 1
+				NOT = { has_global_variable = te_cm_switched_alemannic }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_swiss_alemannic }
+				max = global_var:te_cm_dom_swiss_alemannic
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_swiss_francoprovencal ?= 1
+				NOT = { has_global_variable = te_cm_switched_francoprovencal }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_swiss_francoprovencal }
+				max = global_var:te_cm_dom_swiss_francoprovencal
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_swiss_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_swiss_alemannic ?= 1
+				global_var:te_cm_joined_swiss_francoprovencal ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_swiss_alemannic ?= 1
+				NOT = { has_global_variable = te_cm_switched_alemannic }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_swiss_alemannic }
+				max = global_var:te_cm_dom_swiss_alemannic
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_swiss_francoprovencal ?= 1
+				NOT = { has_global_variable = te_cm_switched_francoprovencal }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_swiss_francoprovencal }
+				max = global_var:te_cm_dom_swiss_francoprovencal
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the swiss merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_swiss_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_swiss ?= 2 }
+		value = te_cmg_swiss_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_swiss_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_swiss_bar_pct = {
+	value = te_cmg_swiss_progress
+	multiply = 100
+}
+
+# Country scope. The years alemannic pops have been held and accepted together for the swiss merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_swiss_alemannic_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_swiss_alemannic }
+		value = var:te_cm_years_swiss_alemannic
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years francoprovencal pops have been held and accepted together for the swiss merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_swiss_francoprovencal_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_swiss_francoprovencal }
+		value = var:te_cm_years_swiss_francoprovencal
+		max = te_cm_years_tier3
+	}
+}
+
+# ---- south_african ----
+
+# Country scope (the starter). The smallest result share among the core parts of the south_african merge that joined and
+# haven't switched: 0 until one has joined, 1 once every joined one has switched.
+te_cmg_south_african_lowest_dom = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_south_african_zulu ?= 1
+				global_var:te_cm_joined_south_african_cm_nguni ?= 1
+				global_var:te_cm_joined_south_african_sotho ?= 1
+				global_var:te_cm_joined_south_african_tswana ?= 1
+				global_var:te_cm_joined_south_african_boer ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_zulu ?= 1
+				NOT = { has_global_variable = te_cm_switched_zulu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_zulu }
+				max = global_var:te_cm_dom_south_african_zulu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_cm_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_cm_nguni }
+				max = global_var:te_cm_dom_south_african_cm_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_sotho ?= 1
+				NOT = { has_global_variable = te_cm_switched_sotho }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_sotho }
+				max = global_var:te_cm_dom_south_african_sotho
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_tswana ?= 1
+				NOT = { has_global_variable = te_cm_switched_tswana }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_tswana }
+				max = global_var:te_cm_dom_south_african_tswana
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_boer ?= 1
+				NOT = { has_global_variable = te_cm_switched_boer }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_boer }
+				max = global_var:te_cm_dom_south_african_boer
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope (the starter). The same over every part that joined, optional and late ones included.
+te_cmg_south_african_lowest_dom_all = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				global_var:te_cm_joined_south_african_zulu ?= 1
+				global_var:te_cm_joined_south_african_cm_nguni ?= 1
+				global_var:te_cm_joined_south_african_sotho ?= 1
+				global_var:te_cm_joined_south_african_tswana ?= 1
+				global_var:te_cm_joined_south_african_boer ?= 1
+				global_var:te_cm_joined_south_african_xhosa ?= 1
+				global_var:te_cm_joined_south_african_nguni ?= 1
+				global_var:te_cm_joined_south_african_griqua ?= 1
+				global_var:te_cm_joined_south_african_khoisan ?= 1
+			}
+		}
+		value = 1
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_zulu ?= 1
+				NOT = { has_global_variable = te_cm_switched_zulu }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_zulu }
+				max = global_var:te_cm_dom_south_african_zulu
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_cm_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_cm_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_cm_nguni }
+				max = global_var:te_cm_dom_south_african_cm_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_sotho ?= 1
+				NOT = { has_global_variable = te_cm_switched_sotho }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_sotho }
+				max = global_var:te_cm_dom_south_african_sotho
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_tswana ?= 1
+				NOT = { has_global_variable = te_cm_switched_tswana }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_tswana }
+				max = global_var:te_cm_dom_south_african_tswana
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_boer ?= 1
+				NOT = { has_global_variable = te_cm_switched_boer }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_boer }
+				max = global_var:te_cm_dom_south_african_boer
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_xhosa ?= 1
+				NOT = { has_global_variable = te_cm_switched_xhosa }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_xhosa }
+				max = global_var:te_cm_dom_south_african_xhosa
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_nguni ?= 1
+				NOT = { has_global_variable = te_cm_switched_nguni }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_nguni }
+				max = global_var:te_cm_dom_south_african_nguni
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_griqua ?= 1
+				NOT = { has_global_variable = te_cm_switched_griqua }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_griqua }
+				max = global_var:te_cm_dom_south_african_griqua
+			}
+			else = {
+				max = 0
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_cm_joined_south_african_khoisan ?= 1
+				NOT = { has_global_variable = te_cm_switched_khoisan }
+			}
+			if = {
+				limit = { has_global_variable = te_cm_dom_south_african_khoisan }
+				max = global_var:te_cm_dom_south_african_khoisan
+			}
+			else = {
+				max = 0
+			}
+		}
+	}
+}
+
+# Country scope. How far the south_african merge is from its switch, 0 to 1: the lowest result share over the share at
+# which the rest of a part switches. The core's while it runs; once it is complete (state 2) the lowest among
+# the parts still converting, which are the late ones.
+te_cmg_south_african_progress = {
+	value = 0
+	if = {
+		limit = { global_var:te_cm_state_south_african ?= 2 }
+		value = te_cmg_south_african_lowest_dom_all
+		divide = te_cm_switch_share
+		max = 1
+	}
+	else = {
+		value = te_cmg_south_african_lowest_dom
+		divide = te_cm_switch_share
+		max = 1
+	}
+}
+
+# Country scope. The same, 0 to 100, for the bar.
+te_cmg_south_african_bar_pct = {
+	value = te_cmg_south_african_progress
+	multiply = 100
+}
+
+# Country scope. The years zulu pops have been held and accepted together for the south_african merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_south_african_zulu_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_south_african_zulu }
+		value = var:te_cm_years_south_african_zulu
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years cm_nguni pops have been held and accepted together for the south_african merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_south_african_cm_nguni_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_south_african_cm_nguni }
+		value = var:te_cm_years_south_african_cm_nguni
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The years boer pops have been held and accepted together for the south_african merge, up to the
+# te_cm_years_tier3 its tier asks for: the figure its start condition shows. 0 before the census sets the counter.
+te_cmg_south_african_boer_years_so_far = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_years_south_african_boer }
+		value = var:te_cm_years_south_african_boer
+		max = te_cm_years_tier3
+	}
+}
+
+# Country scope. The standard-of-living gap xhosa's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_south_african_opt_xhosa_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_south_african_xhosa
+		}
+		value = var:te_cm_sol_hi_south_african
+		subtract = var:te_cm_sol_south_african_xhosa
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap nguni's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_south_african_opt_nguni_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_south_african_nguni
+		}
+		value = var:te_cm_sol_hi_south_african
+		subtract = var:te_cm_sol_south_african_nguni
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap griqua's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_south_african_opt_griqua_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_south_african_griqua
+		}
+		value = var:te_cm_sol_hi_south_african
+		subtract = var:te_cm_sol_south_african_griqua
+		min = 0
+	}
+}
+
+# Country scope. The standard-of-living gap khoisan's own gate reads (te_cm_sol_gate_part): how far it lived
+# below the best-off core culture at the last census, 0 at or above it, for the entry's description. 0 without
+# the figures.
+te_cmg_south_african_opt_khoisan_sol_gap = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_sol_hi_south_african
+			has_variable = te_cm_sol_south_african_khoisan
+		}
+		value = var:te_cm_sol_hi_south_african
+		subtract = var:te_cm_sol_south_african_khoisan
+		min = 0
+	}
+}

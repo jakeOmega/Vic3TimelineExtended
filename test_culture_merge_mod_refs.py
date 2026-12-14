@@ -1,6 +1,6 @@
 """Mod content that tests a part culture also names the culture it merges into.
 
-A culture merge (docs/superpowers/specs/2026-11-07-culture-merges-design.md)
+A culture merge (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md)
 converts every pop of a part to the result when the part switches: North and
 South German become ``cm_german``. A test that names only the part then stops
 matching those pops and, for a country that holds only the result, stops

@@ -137,6 +137,11 @@ def children(node, key):
 # ---------------------------------------------------------------------------------------------------------------
 
 
+
+def years_tier(tier):
+    """The tier whose years a part's tier counts: tier 4 waits as long as tier 3 (cross-family spec section 5)."""
+    return 2 if tier == 2 else 3
+
 class World:
     """Global variables, which countries live and carry which variables, the technologies known, who is `this`."""
 
@@ -427,12 +432,14 @@ class EntryShapeTest(unittest.TestCase):
         for merge in cfg.MERGES:
             entry = self.entries["je_te_cm_%s" % merge.key]
             shown = child(entry, "is_shown_when_inactive").children
-            self.assertEqual([(c.key, c.value) for c in shown], [("te_cm_system_enabled", "yes"), ("OR", None)])
+            # a cross-family merge's rule test is te_cm_cross_family_on, which holds the Culture Merges rule too
+            rule = tuple(gen._on(merge).split(" = "))
+            self.assertEqual([(c.key, c.value) for c in shown], [rule, ("OR", None)])
             # A candidate, or a country that carries a complete merge on (owner, 2026-12-12).
             self.assertEqual([(c.key, c.value) for c in shown[1].children],
                              [("te_cmg_%s_is_candidate" % merge.key, "yes"), ("te_cmg_%s_carries_on" % merge.key, "yes")])
             prune = child(entry, "disable_evaluation")
-            self.assertEqual(squash(text_of_node(prune)), "NOT = { te_cm_system_enabled = yes }")
+            self.assertEqual(squash(text_of_node(prune)), "NOT = { %s }" % gen._on(merge))
 
     def test_possible_is_the_real_conditions_or_the_starter(self):
         for merge in cfg.MERGES:
@@ -555,7 +562,7 @@ class EntryShapeTest(unittest.TestCase):
             key = merge.key
             entry = self.entries["je_te_cm_%s" % key]
             pulse = squash(text_of_node(child(entry, "on_monthly_pulse")))
-            self.assertIn("if = { limit = { te_cm_system_enabled = yes }", pulse)
+            self.assertIn("if = { limit = { %s }" % gen._on(merge), pulse)
             self.assertIn("set_variable = { name = te_cm_bar_%s value = te_cmg_%s_bar_pct }" % (key, key), pulse)
             self.assertIn(
                 "scope:journal_entry = { set_bar_progress = { name = te_cmg_%s_bar value = root.var:te_cm_bar_%s } }" % (key, key),
@@ -621,7 +628,8 @@ class StatusTextTest(unittest.TestCase):
             # off, and a starter's running merge pauses (review B, M1). "Ready" closes the list.
             # A standing gate that fails pauses a running or complete merge whole: its row sits after complete (nothing
             # is left to convert there) and before the late and running rows, which would report a stalled merge as under way.
-            head = ["te_cm_status_rule_off", "je_te_cm_%s_status_complete" % key]
+            head = ["te_cm_status_rule_off"] + (["te_cm_status_cross_rule_off"] if merge.cross_family else [])
+            head += ["je_te_cm_%s_status_complete" % key]
             if gen.standing_gate(merge):
                 head.append("je_te_cm_%s_status_paused" % key)
             # A complete merge carried on (owner, 2026-12-12): a part this country brought in still converting, then
@@ -897,22 +905,27 @@ class ButtonTest(unittest.TestCase):
             body = squash(block(self.text, "te_cmg_start_%s_button" % merge.key))
             possible = body.split("possible = {", 1)[1]
             self.assertTrue(
-                possible.lstrip().startswith("custom_tooltip = { text = te_cm_tt_rule_on te_cm_system_enabled = yes }"),
+                possible.lstrip().startswith("custom_tooltip = { text = te_cm_tt_rule_on te_cm_system_enabled = yes }"
+                                             + (" custom_tooltip = { text = te_cm_tt_cross_rule_on te_cm_cross_family_on "
+                                                "= yes }" if merge.cross_family else "")),
                 merge.key,
             )
         entries = entry_nodes()
         for merge in cfg.MERGES:
             entry = entries["je_te_cm_%s" % merge.key]
-            self.assertIn("te_cm_system_enabled", text_of_node(child(entry, "disable_evaluation")))
-            self.assertIn("te_cm_system_enabled", text_of_node(child(entry, "is_shown_when_inactive")))
-            self.assertIn("te_cm_system_enabled", squash(text_of_node(child(entry, "on_monthly_pulse"))))
+            rule = gen._on(merge).split(" = ")[0]  # te_cm_cross_family_on holds te_cm_system_enabled
+            self.assertIn(rule, text_of_node(child(entry, "disable_evaluation")))
+            self.assertIn(rule, text_of_node(child(entry, "is_shown_when_inactive")))
+            self.assertIn(rule, squash(text_of_node(child(entry, "on_monthly_pulse"))))
 
     def test_possible_starts_with_the_rule_then_can_start_alone(self):
         for merge in cfg.MERGES:
             body = squash(block(self.text, "te_cmg_start_%s_button" % merge.key))
+            cross = ("custom_tooltip = { text = te_cm_tt_cross_rule_on te_cm_cross_family_on = yes } "
+                     if merge.cross_family else "")
             self.assertIn(
                 "possible = { custom_tooltip = { text = te_cm_tt_rule_on te_cm_system_enabled = yes } "
-                "te_cmg_%s_can_start = yes } effect" % merge.key,
+                "%ste_cmg_%s_can_start = yes } effect" % (cross, merge.key),
                 body,
             )
 
@@ -1022,7 +1035,10 @@ class CanStartTest(unittest.TestCase):
             candidate = squash(block(self.triggers, "te_cmg_%s_is_candidate" % key))
             primary = by_text["te_cmg_%s_primary_tt" % key]
             self.assertIn(primary, candidate, key)
-            self.assertIn(by_text["te_cm_tt_tech_%d" % max(tier_of(merge, p.cultures[0]) for p in merge.core)], candidate, key)
+            # The start tier's technology is can_start's own line; is_candidate asks for Pan-nationalism (cross-family spec
+            # section 5).
+            self.assertIn("te_cm_tt_tech_%d" % max(tier_of(merge, p.cultures[0]) for p in merge.core), by_text, key)
+            self.assertIn("te_cm_tier_tech = { TIER = %d }" % gen.CANDIDATE_TIER, candidate, key)
             core_ok = squash(block(self.triggers, "te_cmg_%s_core_ok" % key))
             slots = " ".join(by_text["te_cmg_%s_core_%d_tt" % (key, i)] for i in range(1, len(merge.core) + 1))
             self.assertEqual(slots, core_ok, key)
@@ -1483,7 +1499,7 @@ class ValuesAndBarsTest(unittest.TestCase):
                     self.assertEqual(
                         squash(block(self.values, name)),
                         "value = 0 if = { limit = { has_variable = %s } value = var:%s max = te_cm_years_tier%d }"
-                        % (counter, counter, tier),
+                        % (counter, counter, years_tier(tier)),
                     )
             for part in merge.optional:
                 for culture in part.cultures:
@@ -2324,7 +2340,7 @@ class MixedTiersTest(unittest.TestCase):
     def test_a_single_tier_merge_adds_nothing(self):
         triggers = text_of(GEN_TRIGGERS)
         for merge in cfg.MERGES:
-            if merge.key == "pan_turkic":
+            if merge.key in ("pan_turkic", "south_african"):  # two tiers among their core parts
                 continue
             self.assertNotIn("te_cm_tier_tech", block(triggers, "te_cmg_%s_core_ok" % merge.key), merge.key)
 
@@ -2346,7 +2362,7 @@ class YearsSoFarTest(unittest.TestCase):
     @staticmethod
     def figure(key, culture, tier):
         return "[ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_%s_%s_years_so_far')|0] of " \
-               "[GetPlayer.MakeScope.ScriptValue('te_cm_years_tier%d')|0]" % (key, culture, tier)
+               "[GetPlayer.MakeScope.ScriptValue('te_cm_years_tier%d')|0]" % (key, culture, years_tier(tier))
 
     def test_a_slot_that_counts_years_gives_each_alternatives_count(self):
         for merge in cfg.MERGES:

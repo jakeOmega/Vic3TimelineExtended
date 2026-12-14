@@ -28,7 +28,7 @@ INJECT:BHT = {
 }
 
 INJECT:CAN = {
-	cultures = { cm_anglophone }
+	cultures = { cm_anglophone cm_canadian }
 }
 
 INJECT:CAR = {
@@ -76,7 +76,7 @@ INJECT:GER = {
 }
 
 INJECT:HRE = {
-	cultures = { cm_german cm_czechoslovak cm_pan_slavic cm_latin cm_italian cm_yugoslav }
+	cultures = { cm_german cm_czechoslovak cm_pan_slavic cm_belgian cm_latin cm_swiss cm_italian cm_yugoslav }
 }
 
 INJECT:IBE = {
@@ -148,7 +148,7 @@ INJECT:TRH = {
 }
 
 INJECT:UNL = {
-	cultures = { cm_latin }
+	cultures = { cm_belgian cm_latin }
 }
 
 INJECT:UZB = {
@@ -164,5 +164,5 @@ INJECT:YUG = {
 }
 
 INJECT:ZIM = {
-	cultures = { cm_nguni }
+	cultures = { cm_nguni cm_south_african }
 }

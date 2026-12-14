@@ -760,15 +760,21 @@ class TriggerShapeTest(unittest.TestCase):
 
     def test_candidate_needs_the_tech_of_the_highest_core_tier(self):
         for merge in cfg.MERGES:
+            # A candidate needs Pan-nationalism whatever the start tier, so the years together count from it (cross-family
+            # spec section 5); the start tier's technology is can_start's.
             tier = gen.start_tier(merge, vanilla(), cfg.MERGES)
             body = self.trig("te_cmg_%s_is_candidate" % merge.key)
-            self.assertIn("te_cm_tier_tech = { TIER = %d }" % tier, body, merge.key)
-            self.assertTrue(body.startswith("te_cm_system_enabled = yes"), merge.key)
+            self.assertIn("te_cm_tier_tech = { TIER = %d }" % gen.CANDIDATE_TIER, body, merge.key)
+            start = self.trig("te_cmg_%s_start_basics" % merge.key) if gen.core_waits(merge) else self.trig(
+                "te_cmg_%s_can_start" % merge.key)
+            self.assertIn("te_cm_tier_tech = { TIER = %d }" % tier, start, merge.key)
+            self.assertTrue(body.startswith(gen._on(merge)), merge.key)  # a cross-family merge: the second rule too
             for part in merge.core:
                 for culture in part.cultures:
                     self.assertIn("country_has_primary_culture = cu:%s" % culture, body, culture)
             self.assertNotIn("optional", body)
-        self.assertIn("TIER = 2", self.trig("te_cmg_anglophone_is_candidate"))
+        self.assertNotIn("TIER = 2", self.trig("te_cmg_anglophone_is_candidate"))
+        self.assertIn("TIER = 2", self.trig("te_cmg_anglophone_can_start"))  # no core wait
 
     def test_a_skipped_dlc_is_not_a_candidate(self):
         body = self.trig("te_cmg_brazilian_is_candidate")
@@ -808,7 +814,8 @@ class TriggerShapeTest(unittest.TestCase):
                     self.assertIn("OR = { %s }" % text, body, key)
             for part in merge.optional:
                 for c in part.cultures:
-                    self.assertNotIn("_%s_" % c, body.replace("te_cmg_%s_" % key, ""), "optional parts don't gate the start")
+                    self.assertNotRegex(body.replace("te_cmg_%s_" % key, ""), r"(?<![a-z_])%s_" % c,
+                                        "optional parts don't gate the start")
 
     def test_a_switched_part_still_meets_its_slot(self):
         # R21: once north_german has switched, nothing measures it, so the merge reads it as met for good.

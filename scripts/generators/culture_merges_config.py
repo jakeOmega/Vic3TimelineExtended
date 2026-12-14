@@ -1,7 +1,7 @@
 """The roster of culture merges: which cultures merge into which, and how closely.
 
 A merge turns a set of closely related cultures (North and South German) into
-one national culture (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+one national culture (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
 This module is the single source the generator and the dispatch script read.
 
 Conventions
@@ -40,15 +40,23 @@ Conventions
   join only once slavery is banned). See ``Gate``.
 * **Tiers** are numbers: 1 = same language and heritage, 2 = same language
   across heritages (the spec's "1b"), 3 = same language family only (the spec's
-  "tier 2"). A part's tier is **derived** from vanilla's traits (``derive_tier``)
+  "tier 2"), 4 = the same heritage group with no shared language family, opened by
+  Universal Translation (docs/superpowers/specs/2026-12-14-culture-merges-cross-family-design.md).
+  A part's tier is **derived** from vanilla's traits (``derive_tier``)
   unless the roster sets it by hand where history disagrees with the traits.
+* **Peers** (cross-family spec section 8): two merges that share a culture are a lower
+  and a higher one, or declared peers on both sides (``Merge.peers``): then the first
+  merge to join the shared culture keeps it, and neither's result stands in for it.
 
 Hand-set tiers (spec section 3: vanilla's traits sometimes disagree with history):
 * tier 1: Occitan, Walloon (heritage Netherlandish, not Gallic), French (which
   Walloon's heritage would otherwise put at tier 2), Han with Yue, Hakka and Min
   (four vanilla languages, one Han identity), Japanese with Ryukyuan, Kannada
-  (heritage Deccani, not Carnatic), and Mazanderani (Tabari, its own language);
-* tier 3: Catalan, which shares Occitan's language but stays a later join.
+  (heritage Deccani, not Carnatic), Mazanderani (Tabari, its own language), and
+  Mongol with Buryat (its own language in vanilla, often counted a dialect of
+  Mongolian);
+* tier 3: Catalan, which shares Occitan's language but stays a later join;
+* tier 4: Boer in South African (European heritage group, its homeland African).
 """
 
 from __future__ import annotations
@@ -108,6 +116,12 @@ class Merge:
     components: tuple[str, ...] = ()
     skip_if_dlc: str | None = None
     gate: Gate | None = None
+    # Paused, with the rest of the system, by the Cross-Family Culture Merges rule as well (cross-family spec section 6):
+    # true exactly for a merge that starts at tier 4. ``validate`` holds the two together.
+    cross_family: bool = False
+    # Merges this one shares a culture with where neither is above the other (cross-family spec section 8): the first to
+    # join the shared culture keeps it, and neither's result stands in for it in the other. Declared on both sides.
+    peers: tuple[str, ...] = ()
 
 
 def _p(*cultures: str, tier: int | None = None, wait_for: tuple[str, ...] = (), gate: Gate | None = None) -> Part:
@@ -236,6 +250,7 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("north_german"), _p("south_german")),
         optional=(_p("alemannic"), _p("east_german")),
         gate=GATE_FORMED_GERMANY,
+        peers=("swiss",),
     ),
     Merge(
         "italian", "cm_italian", _new("Italian", 40, 140, 90),
@@ -273,7 +288,7 @@ MERGES: tuple[Merge, ...] = (
         gate=GATE_FORMED_CZECHOSLOVAKIA,
     ),
     Merge("hungarian", "hungarian", None, core=(_p("hungarian"), _p("szekely"))),
-    Merge("dutch", "dutch", None, core=(_p("dutch"), _p("flemish"))),
+    Merge("dutch", "dutch", None, core=(_p("dutch"), _p("flemish")), peers=("belgian",)),
     Merge("finnish", "finnish", None, core=(_p("finnish"), _p("karelian"))),
     Merge(
         "french", "french", None,
@@ -286,6 +301,7 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("french", tier=1), _p("occitan", tier=1)),
         optional=(_p("wallonian", tier=1), _p("catalan", tier=3)),
         gate=GATE_SCHOOLING,
+        peers=("belgian",),
     ),
     Merge("british", "british", None, core=(_p("british"), _p("scottish"))),
     Merge(
@@ -305,6 +321,7 @@ MERGES: tuple[Merge, ...] = (
             _p("afro_american", wait_for=("je_acw_equality",)),
         ),
         gate=GATE_SLAVERY_BANNED,
+        peers=("canadian",),
     ),
     Merge(
         "brazilian", "brazilian", None,
@@ -415,6 +432,54 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("swahili"), _p("nyamwezi"), _p("sukuma")),
         optional=(_p("yao"), _p("makua"), _p("lacustrine_bantu"), _p("kikuyu")),
         gate=GATE_SCHOOLING_STANDARD,
+    ),
+    # New merges go at the end: a merge's 1-based place in this tuple is the index te_cm_in_<c> stores in a save.
+    # Two revival merges for challenge runs (cross-family spec section 9.4). Pan-Mongol is the Pan-Mongolist programme of
+    # 1911: Buryat's homeland is Russia's, so Mongolia starts it only once its sphere holds Buryatia. Buryat is its own
+    # language in vanilla (tier 3 by its traits) and is set to tier 1 by hand, as Mazanderani is, since it is often
+    # counted a dialect of Mongolian. Polynesian, Hawaiian and Maori share a language and a heritage.
+    Merge(
+        "mongol", "mongol", None,
+        core=(_p("mongol", tier=1), _p("buryat", tier=1)),
+        optional=(_p("kalmyk"),),
+    ),
+    Merge(
+        "polynesian", "polynesian", None,
+        core=(_p("polynesian"), _p("hawaiian")),
+        optional=(_p("maori"),),
+    ),
+    # Tier 4, core and optional (cross-family spec section 9.2): merges across language families inside one heritage
+    # group, opened by Universal Translation.
+    Merge(
+        "canadian", "cm_canadian", _new("Canadian", 200, 30, 45),
+        core=(_p("anglo_canadian"), _p("franco_canadian")),
+        cross_family=True,
+        peers=("anglophone",),
+    ),
+    Merge(
+        "belgian", "cm_belgian", _new("Belgian", 230, 190, 20),
+        # Flemish is a core culture of Dutch and Wallonian an optional one of French: whichever merge joins it first
+        # keeps it (peers), and Dutch then ends with its core gone (te_cmg_dutch_core_left).
+        core=(_p("flemish"), _p("wallonian")),
+        cross_family=True,
+        peers=("dutch", "french"),
+    ),
+    Merge(
+        "swiss", "cm_swiss", _new("Swiss", 230, 70, 90),
+        # Both carry vanilla's Helvetic tradition, so the result does (R13).
+        core=(_p("alemannic"), _p("francoprovencal")),
+        cross_family=True,
+        peers=("german",),
+    ),
+    Merge(
+        "south_african", "cm_south_african", _new("South African", 0, 122, 77),
+        # Zulu's slot takes the Greater Nguni result, as Anglophone's Yankee slot takes American's; Xhosa and Nguni are
+        # optional, since once Greater Nguni has switched them only its result is left. Boer is set to tier 4 by hand
+        # (European heritage group): its gate, a Boer-led country fully accepting Black South Africans, is the
+        # post-apartheid settlement itself.
+        core=(_p("zulu", "cm_nguni"), _p("sotho"), _p("tswana"), _p("boer", tier=4)),
+        optional=(_p("xhosa"), _p("nguni"), _p("griqua"), _p("khoisan")),
+        cross_family=True,
     ),
 )
 
@@ -543,10 +608,12 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
 
     * 1: shares a language with a core part that also shares its heritage;
     * 2: shares a language, but no such core part has its heritage;
-    * 3: shares only a language group.
+    * 3: shares only a language group;
+    * 4: shares no language group, but the heritage group of a core part
+      (cross-family spec section 6).
 
-    Raises ValueError for a culture outside the merge, or one sharing no
-    language group with any core part (``validate`` reports the latter).
+    Raises ValueError for a culture outside the merge, or one sharing neither
+    with any core part (``validate`` reports the latter).
     """
     merges = MERGES if merges is None else merges
     slot = _slot_of(merge, culture)
@@ -558,6 +625,7 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
         raise ValueError("%s: no traits for %s" % (merge.key, culture))
     heritage, language = mine
     group = trait_group(language, cultures)
+    heritage_group = trait_group(heritage, cultures)
     tier = None
     for ref in refs:
         theirs = culture_traits(ref, cultures, merges)
@@ -567,10 +635,12 @@ def derive_tier(merge: Merge, culture: str, cultures: dict, merges: tuple[Merge,
             if theirs[0] == heritage:
                 return 1
             tier = 2
-        elif tier is None and group is not None and trait_group(theirs[1], cultures) == group:
+        elif (tier is None or tier > 3) and group is not None and trait_group(theirs[1], cultures) == group:
             tier = 3
+        elif tier is None and heritage_group is not None and trait_group(theirs[0], cultures) == heritage_group:
+            tier = 4
     if tier is None:
-        raise ValueError("%s: %s shares no language group with the core parts" % (merge.key, culture))
+        raise ValueError("%s: %s shares no language group or heritage group with the core parts" % (merge.key, culture))
     return tier
 
 
@@ -617,8 +687,8 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
 
         seen: set[str] = set()
         for part in m.core + m.optional:
-            if part.tier not in (None, 1, 2, 3):
-                errors.append("%s: tier %r on %s is not 1, 2 or 3" % (where, part.tier, "/".join(part.cultures)))
+            if part.tier not in (None, 1, 2, 3, 4):
+                errors.append("%s: tier %r on %s is not 1, 2, 3 or 4" % (where, part.tier, "/".join(part.cultures)))
             for c in part.cultures:
                 if c in seen:
                     errors.append("%s: %s is in two slots" % (where, c))
@@ -648,17 +718,19 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
             elif comp == m.key:
                 errors.append("%s: a merge can't be its own component" % where)
 
-        # A part with no language group in common with a core part is cross-family.
+        # A part with no language group in common with a core part is cross-family: tier 4 when it shares a heritage
+        # group with one, or is set to tier 4 by hand; an error otherwise.
         for part in m.core + m.optional:
-            ref_groups = {
-                trait_group(t[1], cultures)
+            ref_traits = [
+                t
                 for p in m.core
                 if p is not part
                 for c in p.cultures
                 for t in [culture_traits(c, cultures, merges)]
                 if t is not None
-            }
-            ref_groups.discard(None)
+            ]
+            ref_groups = {trait_group(t[1], cultures) for t in ref_traits} - {None}
+            ref_heritage_groups = {trait_group(t[0], cultures) for t in ref_traits} - {None}
             for c in part.cultures:
                 traits = culture_traits(c, cultures, merges)
                 if traits is None or not ref_groups:
@@ -666,6 +738,52 @@ def validate(cultures: dict, merges: tuple[Merge, ...] | None = None) -> list[st
                 group = trait_group(traits[1], cultures)
                 if group is None:
                     errors.append("%s: %s has no language group" % (where, c))
-                elif group not in ref_groups:
-                    errors.append("%s: %s shares no language group with the core parts (cross-family)" % (where, c))
+                elif group not in ref_groups and part.tier != 4 \
+                        and trait_group(traits[0], cultures) not in ref_heritage_groups:
+                    errors.append("%s: %s shares no language group or heritage group with the core parts, and is not set "
+                                  "to tier 4 by hand" % (where, c))
+
+        # The second rule pauses exactly the merges that start at tier 4.
+        try:
+            starts = max(derive_tier(m, p.cultures[0], cultures, merges) for p in m.core)
+        except ValueError:
+            starts = None  # reported above
+        if starts is not None and m.cross_family != (starts == 4):
+            if m.cross_family:
+                errors.append("%s: marked cross_family but the merge starts at tier %d" % (where, starts))
+        # A cross-family part (tier 4) belongs only in a cross-family merge, which the second rule pauses.
+        if not m.cross_family:
+            for part in m.core + m.optional:
+                for c in part.cultures:
+                    try:
+                        tier = derive_tier(m, c, cultures, merges)
+                    except ValueError:
+                        continue  # reported above
+                    if tier == 4:
+                        errors.append("%s: %s is cross-family (tier 4), but the merge is not marked cross_family"
+                                      % (where, c))
+
+    # Two merges that share a culture: a lower and a higher one (one lists the other's result), or declared peers on
+    # both sides (cross-family spec section 8).
+    by_key = {m.key: m for m in merges}
+    for m in merges:
+        for peer in m.peers:
+            other = by_key.get(peer)
+            if other is None:
+                errors.append("%s: peer %s is not a merge key" % (m.key, peer))
+            elif m.key not in other.peers:
+                errors.append("%s: peer %s does not name %s back" % (m.key, peer, m.key))
+    for i, a in enumerate(merges):
+        for b in merges[i + 1:]:
+            common = {c for p in a.core + a.optional for c in p.cultures} & {c for p in b.core + b.optional for c in p.cultures}
+            if not common:
+                continue
+            a_in_b = any(a.result in p.cultures for p in b.core + b.optional)
+            b_in_a = any(b.result in p.cultures for p in a.core + a.optional)
+            peers = b.key in a.peers
+            if peers and (a_in_b or b_in_a):
+                errors.append("%s and %s are declared peers, but one lists the other's result" % (a.key, b.key))
+            elif not peers and not (a_in_b or b_in_a):
+                errors.append("%s and %s share %s but are neither a lower and a higher merge nor declared peers"
+                              % (a.key, b.key, ", ".join(sorted(common))))
     return errors

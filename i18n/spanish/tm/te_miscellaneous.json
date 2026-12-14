@@ -29875,6 +29875,58 @@
   "en": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\nEach state's [concept_pollution_impact], shown for $building_national_park$ in place of [concept_productivity]. Each staffed level of the park cuts its state's [concept_generated_pollution].\\n\\nThis column can't be sorted.",
   "es": "#header [concept_pollution_impact]#!\\n$TOOLTIP_DELIMITER$\\n[concept_pollution_impact|U] de cada estado, mostrado para $building_national_park$ en lugar de la [concept_productivity|l]. Cada nivel con personal del parque recorta, en su estado, [concept_generated_pollution|l].\\n\\nEsta columna no se puede ordenar."
  },
+ "te_bulk_build_confirm_everywhere": {
+  "en": "Queue one more level in each state that can take one?",
+  "es": "¿Poner en cola un nivel más en cada estado que pueda admitirlo?"
+ },
+ "te_bulk_build_confirm_missing": {
+  "en": "Queue one level in each state without one?",
+  "es": "¿Poner en cola un nivel en cada estado que no tenga ninguno?"
+ },
+ "te_bulk_build_confirm_tt": {
+  "en": "There is no undo. Each queued level must be canceled by hand in the construction queue.",
+  "es": "No se puede deshacer. Cada nivel en cola debe cancelarse a mano en la cola de construcción."
+ },
+ "te_bulk_build_count_tt": {
+  "en": "The number of your states that would get a level",
+  "es": "El número de tus estados que recibirían un nivel"
+ },
+ "te_bulk_build_everywhere": {
+  "en": "Everywhere",
+  "es": "En todas partes"
+ },
+ "te_bulk_build_everywhere_effect_tt": {
+  "en": "Queues one more level as government construction in each of your states that can take one.",
+  "es": "Pone en cola un nivel más como construcción gubernamental en cada uno de tus estados que pueda admitirlo."
+ },
+ "te_bulk_build_everywhere_tt": {
+  "en": "Queue one more level in each of your states that can take one, whether or not it already has some.",
+  "es": "Pone en cola un nivel más en cada uno de tus estados que pueda admitirlo, tenga ya alguno o no."
+ },
+ "te_bulk_build_label": {
+  "en": "Build in every state:",
+  "es": "Construir en todos los estados:"
+ },
+ "te_bulk_build_label_tt": {
+  "en": "Queues this building as government construction in many of your states with one click. Each button asks you to confirm first, because queued levels can only be canceled one at a time in the construction queue.",
+  "es": "Pone en cola este edificio como construcción gubernamental en muchos de tus estados con un solo clic. Cada botón pide confirmación primero, porque los niveles en cola solo pueden cancelarse uno a uno en la cola de construcción."
+ },
+ "te_bulk_build_missing": {
+  "en": "Where Missing",
+  "es": "Donde falte"
+ },
+ "te_bulk_build_missing_effect_tt": {
+  "en": "Queues one level as government construction in each of your states that can take one and has none.",
+  "es": "Pone en cola un nivel como construcción gubernamental en cada uno de tus estados que pueda admitirlo y no tenga ninguno."
+ },
+ "te_bulk_build_missing_tt": {
+  "en": "Queue one level in each of your states that can take one and has none, built or queued.",
+  "es": "Pone en cola un nivel en cada uno de tus estados que pueda admitirlo y no tenga ninguno, ni construido ni en cola."
+ },
+ "te_bulk_build_some_site_tt": {
+  "en": "At least one of your states can take a level",
+  "es": "Al menos uno de tus estados puede admitir un nivel"
+ },
  "te_bulk_tariff_effect_cd_export": {
   "en": "[Concept('concept_trade','$concept_exports|q$')] can be set for all [Concept('concept_good','$concept_goods|q$')] again within a week, then not for 3 months",
   "es": "Las [Concept('concept_trade','$concept_exports|q$')|l] se pueden volver a fijar para todos los [Concept('concept_good','$concept_goods|q$')|l] en el plazo de una semana, y luego no durante 3 meses"
@@ -30063,6 +30115,10 @@
   "en": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nOur pops of the merge convert this much faster. Pops of a subject or bloc member convert at that country's own figure. $law_public_schools$, the $institution_ministry_of_culture$ (each level), $radio$, $film$ and $mass_propaganda$ raise it. A pop's literacy and its state's urbanization speed it up as well, about as much as all of these together.",
   "es": "#tooltip_header $country_culture_merge_speed_mult$#!\\n[GetPlayer.GetModifier.GetValueWithBreakdownFor('country_culture_merge_speed_mult')]\\n$TOOLTIP_DELIMITER$\\nNuestros colectivos de la fusión se convierten tanto más rápido. Los colectivos de un súbdito o un miembro del bloque se convierten según la cifra propia de ese país. $law_public_schools$, el $institution_ministry_of_culture$ (cada nivel), $radio$, $film$ y $mass_propaganda$ la aumentan. La alfabetización de un colectivo y la urbanización de su estado la aceleran también, más o menos tanto como todos estos juntos."
  },
+ "te_cm_status_cross_rule_off": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is off. No merge across language families can start, and no culture that needs $universal_translation$ joins one, until it is turned back on.",
+  "es": "La regla de partida $rule_culture_merges_cross_family_rule$ está desactivada. No puede empezar ninguna fusión entre familias lingüísticas, y ninguna cultura que necesite la tecnología $universal_translation$ se une a una, hasta que se vuelva a activar."
+ },
  "te_cm_status_elsewhere": {
   "en": "Another country has started this merge.",
   "es": "Otro país ha iniciado esta fusión."
@@ -30098,6 +30154,10 @@
  "te_cm_tt_carries_on": {
   "en": "The merge is complete, and we carry it on: a culture that joined under us is still converting, or one listed below can still join under us.",
   "es": "La fusión está completa y la continuamos: una cultura que se unió bajo nosotros sigue convirtiéndose, o una de las que figuran abajo aún puede unirse bajo nosotros."
+ },
+ "te_cm_tt_cross_rule_on": {
+  "en": "The $rule_culture_merges_cross_family_rule$ game rule is on.",
+  "es": "La regla de partida $rule_culture_merges_cross_family_rule$ está activada."
  },
  "te_cm_tt_dlc_off_rp1_content": {
   "en": "The $dlc008$ content is off. With it on, the base game's own $je_brazilian_nation_building$ entry merges these cultures instead.",
@@ -30138,6 +30198,10 @@
  "te_cm_tt_tech_3": {
   "en": "$television$ is researched.",
   "es": "Se ha investigado la tecnología $television$."
+ },
+ "te_cm_tt_tech_4": {
+  "en": "$universal_translation$ is researched.",
+  "es": "Se ha investigado la tecnología $universal_translation$."
  },
  "te_construction_market_bg": {
   "en": "Construction Sites",

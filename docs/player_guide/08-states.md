@@ -329,6 +329,11 @@ tiers III to V of the Cultural Plurality principle +0.25 to +0.5.
 Affirmative Action +20 (all Minority Rights laws), and Cultural Plurality tiers
 III to V give +5 to +10. Without either modifier there is no floor.
 
+Universal Translation (era 11, after Generative AI) narrows the language gap for
+good: it raises your acceptance of cultures that share no language with yours by
+10, and of those that share only a language family by 5, under every citizenship
+law.
+
 These matter most where migration keeps bringing new communities into a state.
 Pops that a culture merge or the Hybrid Cultures language step converts where
 they live are not newcomers, so the culture they become carries no penalty in
@@ -390,8 +395,8 @@ United States becomes Afro-American, in New York as in Georgia, while a Britain
 that has taken Georgia makes Afro-Americans there and Anglophone Africans in
 London. Either way the pop now shares your language but not your heritage, so
 it gets the acceptance your Citizenship law gives a shared language. Hybrid
-cultures exist for 64 languages: the most widely spoken in 1836, more of
-Africa's and the Americas', and the five new languages culture merges create.
+cultures exist for 68 languages: the most widely spoken in 1836, more of
+Africa's and the Americas', and the nine new languages culture merges create.
 Where your majority culture's language has none, pops are treated as under
 None.
 
@@ -452,11 +457,17 @@ game saved before it was added, the merges that make a new culture never start.
 If you turn it off mid-game, every merge pauses where it stands: converted pops keep
 their new culture, and each merge carries on when the rule is turned back on.
 
+A second rule, Cross-Family Culture Merges, also on by default, controls the
+four merges of cultures that speak unrelated languages, such as Flemish and
+Wallonian into Belgian. Off, none of them starts; turned off mid-game, a
+running one takes in no culture that needs Universal Translation, and the
+cultures already in it finish converting.
+
 ### Merges and their cultures
 
-The mod defines 32 merges. A merge's core cultures must all qualify before it
+The mod defines 38 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
-or after it is complete. Most merges make a new culture, and eleven, marked
+or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as
 French takes in Occitan. A culture can belong to several merges,
 but to only one running merge at a time. The tier, explained
@@ -478,7 +489,7 @@ Every merge is in the [Culture merge list](20-appendix-reference-lists.md#cultur
 
 Each merge has a journal entry under Timeline Extended Systems, such as Cultural
 Merge: German. It appears once one of the merge's core cultures is a primary
-culture of yours and you have the technology for its tier. Until the merge can
+culture of yours and you have Pan-nationalism, whatever the merge's tier. Until the merge can
 start, the entry lists its conditions and checks off each one that holds; then a
 button, Begin the German Merge, starts it, and its tooltip lists anything still
 missing. The AI starts a merge as soon as it qualifies. Only one country runs
@@ -512,14 +523,21 @@ Each constituent culture has a tier, set by how close it is to the others:
 | 1 | A language and a heritage | Pan-nationalism | Nothing more |
 | 1b | A language, across heritages | Mass Media | Acceptance of 90, and 30 years held and accepted together |
 | 2 | A language family | Television | 50 years held and accepted together, and the merges it builds on complete (French and Italian for Latin) |
+| 3 | A heritage group only, across language families | Universal Translation | 50 years held and accepted together, and the Cross-Family Culture Merges rule on |
 
 A merge starts on its core cultures' tiers, and each optional culture joins on
-its own. The years count from when you have the technology for the merge's tier
-and one of its core cultures as a primary culture, and only while the culture is
-held and accepted; they keep what they have when it isn't. The culture's condition
+its own. The years count from when you have Pan-nationalism and one of the
+merge's core cultures as a primary culture, even before you have the technology
+for the merge's tier, and only while the culture is held and accepted; they keep what they have when it isn't. The culture's condition
 in the journal entry gives its years so far against the years it needs. The mod sets some tiers by
 hand where history differs from the game's traits: Occitan and Wallonian join
-French at tier 1, Catalan at tier 2.
+French at tier 1, Catalan at tier 2, and Boer joins South African at tier 3.
+A tier 3 merge's culture speaks a language of a family of its own.
+
+Four tier 3 merges share a culture with another merge that neither builds on
+nor is built on: Anglo-Canadian is in Anglophone and Canadian, Flemish in Dutch
+and Belgian, Wallonian in French and Belgian, and Alemannic in German and Swiss.
+Whichever of the two takes the culture in first keeps it.
 
 Most merges also have a condition of their own: what history says had to be
 settled before these peoples became one. Some need a nation formed, and count

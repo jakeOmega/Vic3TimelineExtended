@@ -1,5 +1,5 @@
 ﻿# Culture Merges: every number the system reads, and the per-pop conversion rate
-# (docs/superpowers/specs/2026-11-07-culture-merges-design.md; plan Task 3).
+# (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md; plan Task 3).
 # Mirrored in test_culture_merge_values.py, which reads this file for its coefficients.
 #
 # One hysteresis convention: a gate first opens, and reopens, at its spec value,

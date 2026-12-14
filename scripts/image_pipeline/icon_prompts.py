@@ -913,6 +913,8 @@ ICONS: dict[str, dict[str, dict]] = {
         "humanoid_robotics": {"subject": "a friendly white humanoid robot carrying a cardboard box in both arms", "seed": 1},
         "autonomous_weapons": {"subject": "a dark grey four-legged robot with a sensor turret and a red targeting light", "seed": 1},
         "ai_tutors": {"subject": "a small friendly white robot with a glowing blue screen for a face, pointing at a child's blank chalk slate", "seed": 3},
+        # a hand-drawn stand-in (two speech bubbles) until a render is picked (culture merges across families, 2026-12-14)
+        "universal_translation": {"subject": "a small white wireless earpiece with two speech bubbles above it, one blue with plain lines and one gold with foreign script", "seed": None},
         # eras 12 and 13 (era 13 split from era 12, 2026-10-31)
         "antimatter_production": {"subject": "a glowing magnetic containment bottle with a bright violet sphere suspended inside", "seed": 1},
         "compact_fusion_reactors": {"subject": "a compact barrel-sized cylindrical fusion reactor core glowing blue-white at its centre", "seed": 1},

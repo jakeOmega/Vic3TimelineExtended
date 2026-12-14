@@ -586,7 +586,7 @@ CITY_STATE_TAGS = (
 )
 CITY_STATE_LOC_KEYS = frozenset(CITY_STATE_TAGS) | {f"{t}_{s}" for t in CITY_STATE_TAGS for s in ("ADJ", "DEF")}
 
-# Culture merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md):
+# Culture merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md):
 # the display names of the `cm_` cultures and of the language and heritage
 # traits gen_culture_merges.py adds, which it writes to
 # te_culture_merges_generated_l_english.yml. Bare ids, so they need a list;
@@ -601,6 +601,12 @@ CULTURE_MERGE_RESULT_KEYS = (
     # heritage trait where the core parts do not share one.
     "language_cm_latin", "heritage_cm_latin", "language_cm_pan_slavic", "heritage_cm_pan_slavic",
     "language_cm_pan_turkic", "heritage_cm_pan_turkic", "language_cm_pan_malay", "language_cm_east_african",
+    # Tier 4 (docs/superpowers/specs/2026-12-14-culture-merges-cross-family-design.md): the result, its language
+    # and its own language family, and a heritage where the core parts share none.
+    "cm_canadian", "language_cm_canadian", "language_group_cm_canadian",
+    "cm_belgian", "language_cm_belgian", "language_group_cm_belgian",
+    "cm_swiss", "language_cm_swiss", "language_group_cm_swiss", "heritage_cm_swiss",
+    "cm_south_african", "language_cm_south_african", "language_group_cm_south_african", "heritage_cm_south_african",
 )
 
 # Ordered list of output categories.
@@ -853,7 +859,7 @@ def categorize_key(key, technology_keys, treaty_article_of=None):
         return "LAWS"
     if key.startswith(("institution_", "INSTITUTION_FUNDING_LEVEL_", "NO_INSTITUTION_")):
         return "INSTITUTIONS"
-    # Culture merges (docs/superpowers/specs/2026-11-07-culture-merges-design.md).
+    # Culture merges (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md).
     # The result cultures' and new traits' names, and the keys of the generated
     # journal entries (`je_te_cm_*`) and buttons or tooltips (`te_cmg_*`), file in
     # te_culture_merges_generated_l_english.yml, which gen_culture_merges.py
@@ -869,7 +875,7 @@ def categorize_key(key, technology_keys, treaty_article_of=None):
         key.startswith(result + "_") for result in CULTURE_MERGE_RESULT_KEYS if result.startswith("cm_")
     ):
         return "CULTURE_MERGES_GENERATED"
-    # Assimilation cultures (docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md). The hybrid
+    # Assimilation cultures (docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md). The hybrid
     # cultures (`hc_<language>_<group>`), their six static modifiers and the heritage traits minted for them
     # (`heritage_hc_<group>`) file in te_hybrid_cultures_generated_l_english.yml, which
     # gen_assimilation_cultures.py writes. Ahead of the `_add`/`_mult` rule, like the merges' keys.

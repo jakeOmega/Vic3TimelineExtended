@@ -875,9 +875,12 @@ class Tech:
 
 
 def research_catalog(data: Data) -> tuple:
-    """Every technology a country can research (``can_research = no`` left out), by key, numbered from 1."""
+    """Every technology a country can research (``can_research = no`` left out), by key, numbered from 1; then the
+    technologies added later (cfg.RESEARCH_APPENDED, in its order), numbered after them, so no number a save holds
+    moves."""
     rows = []
-    for key in sorted(data.technologies):
+    appended = [key for key in cfg.RESEARCH_APPENDED if key in data.technologies]
+    for key in [*sorted(set(data.technologies) - set(appended)), *appended]:
         body = _body(data.technologies, key)
         if _unwrap(body.get("can_research")) == "no":
             continue
@@ -981,14 +984,22 @@ class Plan:
 
     def compatible_versions(self) -> list[int]:
         """The earlier versions the present numbering strictly extends (cfg.COMPATIBLE_VERSIONS: each with the count
-        of laws it numbered), each checked: the present lists with the laws cut to that count hash to it, so every
-        other list is unchanged and the laws were only appended to. An entry that is not is left out, so a save
-        stamped with it is treated as any other old version (the safe side); test_gen_private_actors.py fails on such
-        an entry in the mod's own tree, so it is dropped from the config too."""
+        of laws it numbered; cfg.COMPATIBLE_RESEARCH_APPENDED: how many of cfg.RESEARCH_APPENDED it numbered, none
+        when unlisted), each checked: the present lists with the laws and the appended technologies cut to those
+        counts hash to it, so every other list is unchanged and laws and technologies were only appended to. An entry
+        that is not is left out, so a save stamped with it is treated as any other old version (the safe side);
+        test_gen_private_actors.py fails on such an entry in the mod's own tree, so it is dropped from the config too."""
         current = self.version()
+        appended = sum(1 for t in self.research if t.key in cfg.RESEARCH_APPENDED)
+
+        def research(version):
+            later = appended - cfg.COMPATIBLE_RESEARCH_APPENDED.get(version, 0)
+            return self.research[:len(self.research) - later] if later > 0 else self.research
+
         return sorted(version for version, count in cfg.COMPATIBLE_VERSIONS.items()
-                      if 0 < count < len(self.laws) and version != current
-                      and dataclasses.replace(self, laws=self.laws[:count]).version() == version)
+                      if 0 < count <= len(self.laws) and version != current
+                      and dataclasses.replace(self, laws=self.laws[:count], research=research(version)).version()
+                      == version)
 
     def input_maker(self, building: str) -> str:
         """The building type a Cheaper Inputs concession looks for (Task 9, § 7.1: "a state ... that makes its input

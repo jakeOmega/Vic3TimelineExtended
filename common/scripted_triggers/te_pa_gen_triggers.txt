@@ -10,6 +10,7 @@
 te_pa_gen_ver_compatible = {
 	OR = {
 		var:$VAR$ ?= 44548  # 56 laws numbered
+		var:$VAR$ ?= 74687  # 62 laws numbered
 		var:$VAR$ ?= 77877  # 53 laws numbered
 	}
 }

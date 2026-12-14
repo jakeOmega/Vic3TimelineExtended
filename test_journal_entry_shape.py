@@ -17,7 +17,12 @@ import re
 import unittest
 from pathlib import Path
 
+import sys
+
 from je_multiplier_scope_audit import Node, parse_text
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts" / "generators"))
+import culture_merges_config as cfg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 JE_DIR = ROOT / "common" / "journal_entries"
@@ -451,8 +456,9 @@ class RuleEndTreeTest(unittest.TestCase):
             exempt += bool(_OUTLIVES_RE.search(comments.get(prune.line, "")))
             with self.subTest(file=rel, entry=entry.key):
                 self.assertEqual(rule_end_problems(entry, triggers, lines, comments), [])
-        self.assertEqual(checked, 57)
-        self.assertEqual(exempt, 33, "the 32 culture merges and the interstellar probe's transit outlive their rule")
+        merges = len(cfg.MERGES)
+        self.assertEqual(checked, 25 + merges)
+        self.assertEqual(exempt, 1 + merges, "the culture merges and the interstellar probe's transit outlive their rule")
 
 
 # --- scaling_modifiers_while_active (design § 3) -----------------------------------------------------------------

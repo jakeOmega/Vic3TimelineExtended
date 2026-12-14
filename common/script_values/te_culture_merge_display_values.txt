@@ -1,5 +1,5 @@
 ﻿# Culture Merges: values the entries' status text reads
-# (docs/superpowers/specs/2026-11-07-culture-merges-design.md; plan Task 5). The numbers the system runs
+# (docs/superpowers/archive/specs/2026-11-07-culture-merges-design.md; plan Task 5). The numbers the system runs
 # on are in te_culture_merge_values.txt; the per-merge progress values are generated
 # (te_culture_merges_generated_values.txt).
 

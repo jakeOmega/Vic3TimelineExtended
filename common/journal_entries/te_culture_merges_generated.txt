@@ -3245,6 +3245,7 @@ je_te_cm_dutch = {
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
 	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
@@ -3261,6 +3262,10 @@ je_te_cm_dutch = {
 						NOT = { te_cmg_dutch_is_starter = yes }
 						has_variable = te_cm_done_dutch
 					}
+				}
+				AND = {
+					NOT = { te_cmg_dutch_core_left = yes }
+					NOT = { te_cmg_dutch_is_starter = yes }
 				}
 			}
 		}
@@ -5348,6 +5353,12 @@ je_te_cm_anglophone = {
 					NOT = {
 						var:te_cm_sol_ok_anglophone ?= 1
 					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_anglophone_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 2 } }
 				}
 			}
 			triggered_desc = {
@@ -12124,6 +12135,9 @@ je_te_cm_nguni = {
 	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
 	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
 	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	# So does a candidate's entry once the merge's result has switched into a wider culture (R36): it can no
+	# longer start, and only the starter (who has the complete outcome above) keeps the entry.
+	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
 	outcome = {
 		flags = { hidden invalid_outcome }
 		conclusion_desc = te_cm_je_invalid_conclusion_desc
@@ -12140,6 +12154,14 @@ je_te_cm_nguni = {
 						NOT = { te_cmg_nguni_is_starter = yes }
 						has_variable = te_cm_done_nguni
 					}
+				}
+				AND = {
+					te_cmg_nguni_result_switched = yes
+					NOT = { te_cmg_nguni_is_starter = yes }
+				}
+				AND = {
+					NOT = { te_cmg_nguni_core_left = yes }
+					NOT = { te_cmg_nguni_is_starter = yes }
 				}
 			}
 		}
@@ -12731,6 +12753,12 @@ je_te_cm_latin = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_latin_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
 				desc = te_cm_status_ready
 				trigger = {
 					te_cmg_latin_can_start = yes
@@ -13287,6 +13315,12 @@ je_te_cm_pan_slavic = {
 					NOT = {
 						var:te_cm_sol_ok_pan_slavic ?= 1
 					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_slavic_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
 				}
 			}
 			triggered_desc = {
@@ -14038,6 +14072,12 @@ je_te_cm_pan_turkic = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_pan_turkic_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
 				desc = te_cm_status_ready
 				trigger = {
 					te_cmg_pan_turkic_can_start = yes
@@ -14493,6 +14533,12 @@ je_te_cm_pan_malay = {
 					NOT = {
 						var:te_cm_sol_ok_pan_malay ?= 1
 					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_pan_malay_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
 				}
 			}
 			triggered_desc = {
@@ -15051,6 +15097,12 @@ je_te_cm_east_african = {
 				}
 			}
 			triggered_desc = {
+				desc = je_te_cm_east_african_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
 				desc = te_cm_status_ready
 				trigger = {
 					te_cmg_east_african_can_start = yes
@@ -15119,6 +15171,2951 @@ je_te_cm_east_african = {
 				set_variable = { name = te_cm_bar_east_african value = te_cmg_east_african_bar_pct }
 				scope:journal_entry = {
 					set_bar_progress = { name = te_cmg_east_african_bar value = root.var:te_cm_bar_east_african }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- mongol (mongol, buryat) ----
+je_te_cm_mongol = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_system_enabled = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_system_enabled = yes
+		OR = {
+			te_cmg_mongol_is_candidate = yes
+			te_cmg_mongol_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_mongol_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_mongol_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_mongol_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_mongol_button
+	scripted_progress_bar = te_cmg_mongol_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_complete
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 2
+					te_cmg_mongol_all_switched = yes
+					NOT = { has_variable = te_cm_done_mongol }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_late
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 2
+					NOT = { has_variable = te_cm_done_mongol }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_hold_mongol
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					te_cmg_mongol_mongol_available = yes
+					NOT = { has_global_variable = te_cm_switched_mongol }
+					has_variable = te_cm_held_mongol_mongol
+					var:te_cm_held_mongol_mongol < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_hold_buryat
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					te_cmg_mongol_buryat_available = yes
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					has_variable = te_cm_held_mongol_buryat
+					var:te_cm_held_mongol_buryat < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_sol_wide
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+					var:te_cm_sol_gap_mongol >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_sol_close
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					te_cmg_mongol_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						AND = {
+							te_cmg_mongol_core_ok = yes
+							var:te_cm_sol_ok_mongol ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_running
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					NOT = { has_variable = te_cm_done_mongol }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_carry_driving
+				trigger = {
+					te_cmg_mongol_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_carry_open
+				trigger = {
+					te_cmg_mongol_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_mongol_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_mongol_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_mongol_mongol
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_busy_1
+				trigger = {
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					NOR = {
+						te_cmg_mongol_mongol_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_hold_mongol
+				trigger = {
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					te_cmg_mongol_mongol_available = yes
+					NOT = { has_global_variable = te_cm_switched_mongol }
+					has_variable = te_cm_held_mongol_mongol
+					var:te_cm_held_mongol_mongol < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_accept_mongol
+				trigger = {
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					te_cmg_mongol_mongol_available = yes
+					NOT = { has_global_variable = te_cm_switched_mongol }
+					has_variable = te_cm_ok_mongol_mongol
+					var:te_cm_ok_mongol_mongol = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_mongol_buryat_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_hold_buryat
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					te_cmg_mongol_buryat_available = yes
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					has_variable = te_cm_held_mongol_buryat
+					var:te_cm_held_mongol_buryat < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_accept_buryat
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					te_cmg_mongol_buryat_available = yes
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					has_variable = te_cm_ok_mongol_buryat
+					var:te_cm_ok_mongol_buryat = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+					var:te_cm_sol_gap_mongol >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_mongol_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_mongol_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_mongol_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_mongol_done_core_tt
+				global_var:te_cm_state_mongol ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_mongol_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_mongol } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_mongol value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_mongol_has_other_starter = yes
+					NOT = { te_cmg_mongol_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_mongol ?= 2
+					NOT = { te_cmg_mongol_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_mongol_is_starter = yes }
+						has_variable = te_cm_done_mongol
+					}
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_system_enabled = yes }
+				set_variable = { name = te_cm_bar_mongol value = te_cmg_mongol_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_mongol_bar value = root.var:te_cm_bar_mongol }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- polynesian (polynesian, hawaiian) ----
+je_te_cm_polynesian = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_system_enabled = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_system_enabled = yes
+		OR = {
+			te_cmg_polynesian_is_candidate = yes
+			te_cmg_polynesian_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_polynesian_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_polynesian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_polynesian_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_polynesian_button
+	scripted_progress_bar = te_cmg_polynesian_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_complete
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 2
+					te_cmg_polynesian_all_switched = yes
+					NOT = { has_variable = te_cm_done_polynesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_late
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 2
+					NOT = { has_variable = te_cm_done_polynesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_hold_polynesian
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					te_cmg_polynesian_polynesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_polynesian }
+					has_variable = te_cm_held_polynesian_polynesian
+					var:te_cm_held_polynesian_polynesian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_hold_hawaiian
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					te_cmg_polynesian_hawaiian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					has_variable = te_cm_held_polynesian_hawaiian
+					var:te_cm_held_polynesian_hawaiian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+					var:te_cm_sol_gap_polynesian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_sol_close
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					te_cmg_polynesian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						AND = {
+							te_cmg_polynesian_core_ok = yes
+							var:te_cm_sol_ok_polynesian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_running
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					NOT = { has_variable = te_cm_done_polynesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_carry_driving
+				trigger = {
+					te_cmg_polynesian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_carry_open
+				trigger = {
+					te_cmg_polynesian_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_polynesian_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_polynesian_polynesian
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_busy_1
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					NOR = {
+						te_cmg_polynesian_polynesian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_hold_polynesian
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					te_cmg_polynesian_polynesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_polynesian }
+					has_variable = te_cm_held_polynesian_polynesian
+					var:te_cm_held_polynesian_polynesian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_accept_polynesian
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					te_cmg_polynesian_polynesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_polynesian }
+					has_variable = te_cm_ok_polynesian_polynesian
+					var:te_cm_ok_polynesian_polynesian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_polynesian_hawaiian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_hold_hawaiian
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					te_cmg_polynesian_hawaiian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					has_variable = te_cm_held_polynesian_hawaiian
+					var:te_cm_held_polynesian_hawaiian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_accept_hawaiian
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					te_cmg_polynesian_hawaiian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					has_variable = te_cm_ok_polynesian_hawaiian
+					var:te_cm_ok_polynesian_hawaiian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+					var:te_cm_sol_gap_polynesian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_polynesian_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_polynesian_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_polynesian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_polynesian_done_core_tt
+				global_var:te_cm_state_polynesian ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_polynesian_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_polynesian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_polynesian value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_polynesian_has_other_starter = yes
+					NOT = { te_cmg_polynesian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_polynesian ?= 2
+					NOT = { te_cmg_polynesian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_polynesian_is_starter = yes }
+						has_variable = te_cm_done_polynesian
+					}
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_system_enabled = yes }
+				set_variable = { name = te_cm_bar_polynesian value = te_cmg_polynesian_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_polynesian_bar value = root.var:te_cm_bar_polynesian }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- canadian (anglo_canadian, franco_canadian) ----
+je_te_cm_canadian = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_cross_family_on = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_cross_family_on = yes
+		OR = {
+			te_cmg_canadian_is_candidate = yes
+			te_cmg_canadian_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_canadian_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_canadian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_canadian_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_canadian_button
+	scripted_progress_bar = te_cmg_canadian_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_cross_rule_off
+				trigger = {
+					NOT = {
+						te_cm_cross_family_on = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_complete
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 2
+					te_cmg_canadian_all_switched = yes
+					NOT = { has_variable = te_cm_done_canadian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_late
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 2
+					NOT = { has_variable = te_cm_done_canadian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_stalled_hold_anglo_canadian
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 1
+					NOT = { has_variable = te_cm_done_canadian }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_anglo_canadian_measured = yes
+								te_cmg_canadian_anglo_canadian_years_met = yes
+							}
+							te_cmg_canadian_anglo_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_anglo_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+					has_variable = te_cm_held_canadian_anglo_canadian
+					var:te_cm_held_canadian_anglo_canadian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_stalled_hold_franco_canadian
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 1
+					NOT = { has_variable = te_cm_done_canadian }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_franco_canadian_measured = yes
+								te_cmg_canadian_franco_canadian_years_met = yes
+							}
+							te_cmg_canadian_franco_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_franco_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_franco_canadian }
+					has_variable = te_cm_held_canadian_franco_canadian
+					var:te_cm_held_canadian_franco_canadian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 1
+					NOT = { has_variable = te_cm_done_canadian }
+					NOT = {
+						var:te_cm_sol_ok_canadian ?= 1
+					}
+					has_variable = te_cm_sol_gap_canadian
+					var:te_cm_sol_gap_canadian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_stalled_sol_close
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 1
+					NOT = { has_variable = te_cm_done_canadian }
+					te_cmg_canadian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_canadian ?= 1
+					}
+					has_variable = te_cm_sol_gap_canadian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					global_var:te_cm_state_canadian ?= 1
+					NOT = { has_variable = te_cm_done_canadian }
+					NOT = {
+						AND = {
+							te_cmg_canadian_core_ok = yes
+							var:te_cm_sol_ok_canadian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_running
+				trigger = {
+					te_cmg_canadian_is_starter = yes
+					NOT = { has_variable = te_cm_done_canadian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_carry_driving
+				trigger = {
+					te_cmg_canadian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_carry_open
+				trigger = {
+					te_cmg_canadian_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_canadian_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_canadian_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_canadian_anglo_canadian
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_busy_1
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_anglo_canadian_measured = yes
+								te_cmg_canadian_anglo_canadian_years_met = yes
+							}
+							te_cmg_canadian_anglo_canadian_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_canadian_anglo_canadian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_hold_anglo_canadian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_anglo_canadian_measured = yes
+								te_cmg_canadian_anglo_canadian_years_met = yes
+							}
+							te_cmg_canadian_anglo_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_anglo_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+					has_variable = te_cm_held_canadian_anglo_canadian
+					var:te_cm_held_canadian_anglo_canadian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_accept_anglo_canadian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_anglo_canadian_measured = yes
+								te_cmg_canadian_anglo_canadian_years_met = yes
+							}
+							te_cmg_canadian_anglo_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_anglo_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+					has_variable = te_cm_ok_canadian_anglo_canadian
+					var:te_cm_ok_canadian_anglo_canadian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_years_anglo_canadian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_anglo_canadian_measured = yes
+								te_cmg_canadian_anglo_canadian_years_met = yes
+							}
+							te_cmg_canadian_anglo_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_anglo_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+					var:te_cm_ok_canadian_anglo_canadian ?= 1
+					has_variable = te_cm_years_canadian_anglo_canadian
+					NOT = { te_cmg_canadian_anglo_canadian_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_franco_canadian_measured = yes
+								te_cmg_canadian_franco_canadian_years_met = yes
+							}
+							te_cmg_canadian_franco_canadian_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_canadian_franco_canadian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_hold_franco_canadian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_franco_canadian_measured = yes
+								te_cmg_canadian_franco_canadian_years_met = yes
+							}
+							te_cmg_canadian_franco_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_franco_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_franco_canadian }
+					has_variable = te_cm_held_canadian_franco_canadian
+					var:te_cm_held_canadian_franco_canadian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_accept_franco_canadian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_franco_canadian_measured = yes
+								te_cmg_canadian_franco_canadian_years_met = yes
+							}
+							te_cmg_canadian_franco_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_franco_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_franco_canadian }
+					has_variable = te_cm_ok_canadian_franco_canadian
+					var:te_cm_ok_canadian_franco_canadian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_years_franco_canadian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_canadian_franco_canadian_measured = yes
+								te_cmg_canadian_franco_canadian_years_met = yes
+							}
+							te_cmg_canadian_franco_canadian_switched_in = yes
+						}
+					}
+					te_cmg_canadian_franco_canadian_available = yes
+					NOT = { has_global_variable = te_cm_switched_franco_canadian }
+					var:te_cm_ok_canadian_franco_canadian ?= 1
+					has_variable = te_cm_years_canadian_franco_canadian
+					NOT = { te_cmg_canadian_franco_canadian_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_canadian ?= 1
+					}
+					has_variable = te_cm_sol_gap_canadian
+					var:te_cm_sol_gap_canadian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_canadian ?= 1
+					}
+					has_variable = te_cm_sol_gap_canadian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_canadian ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_canadian_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 4 } }
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_canadian_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_canadian_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_canadian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_canadian_done_core_tt
+				global_var:te_cm_state_canadian ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_canadian_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_canadian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_canadian value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_canadian_has_other_starter = yes
+					NOT = { te_cmg_canadian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_canadian ?= 2
+					NOT = { te_cmg_canadian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_canadian_is_starter = yes }
+						has_variable = te_cm_done_canadian
+					}
+				}
+				AND = {
+					NOT = { te_cmg_canadian_core_left = yes }
+					NOT = { te_cmg_canadian_is_starter = yes }
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_cross_family_on = yes }
+				set_variable = { name = te_cm_bar_canadian value = te_cmg_canadian_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_canadian_bar value = root.var:te_cm_bar_canadian }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- belgian (flemish, wallonian) ----
+je_te_cm_belgian = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_cross_family_on = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_cross_family_on = yes
+		OR = {
+			te_cmg_belgian_is_candidate = yes
+			te_cmg_belgian_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_belgian_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_belgian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_belgian_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_belgian_button
+	scripted_progress_bar = te_cmg_belgian_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_cross_rule_off
+				trigger = {
+					NOT = {
+						te_cm_cross_family_on = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_complete
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 2
+					te_cmg_belgian_all_switched = yes
+					NOT = { has_variable = te_cm_done_belgian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_late
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 2
+					NOT = { has_variable = te_cm_done_belgian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_stalled_hold_flemish
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 1
+					NOT = { has_variable = te_cm_done_belgian }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_flemish_measured = yes
+								te_cmg_belgian_flemish_years_met = yes
+							}
+							te_cmg_belgian_flemish_switched_in = yes
+						}
+					}
+					te_cmg_belgian_flemish_available = yes
+					NOT = { has_global_variable = te_cm_switched_flemish }
+					has_variable = te_cm_held_belgian_flemish
+					var:te_cm_held_belgian_flemish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_stalled_hold_wallonian
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 1
+					NOT = { has_variable = te_cm_done_belgian }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_wallonian_measured = yes
+								te_cmg_belgian_wallonian_years_met = yes
+							}
+							te_cmg_belgian_wallonian_switched_in = yes
+						}
+					}
+					te_cmg_belgian_wallonian_available = yes
+					NOT = { has_global_variable = te_cm_switched_wallonian }
+					has_variable = te_cm_held_belgian_wallonian
+					var:te_cm_held_belgian_wallonian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 1
+					NOT = { has_variable = te_cm_done_belgian }
+					NOT = {
+						var:te_cm_sol_ok_belgian ?= 1
+					}
+					has_variable = te_cm_sol_gap_belgian
+					var:te_cm_sol_gap_belgian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_stalled_sol_close
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 1
+					NOT = { has_variable = te_cm_done_belgian }
+					te_cmg_belgian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_belgian ?= 1
+					}
+					has_variable = te_cm_sol_gap_belgian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					global_var:te_cm_state_belgian ?= 1
+					NOT = { has_variable = te_cm_done_belgian }
+					NOT = {
+						AND = {
+							te_cmg_belgian_core_ok = yes
+							var:te_cm_sol_ok_belgian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_running
+				trigger = {
+					te_cmg_belgian_is_starter = yes
+					NOT = { has_variable = te_cm_done_belgian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_carry_driving
+				trigger = {
+					te_cmg_belgian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_carry_open
+				trigger = {
+					te_cmg_belgian_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_belgian_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_belgian_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_belgian_flemish
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_busy_1
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_flemish_measured = yes
+								te_cmg_belgian_flemish_years_met = yes
+							}
+							te_cmg_belgian_flemish_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_belgian_flemish_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_hold_flemish
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_flemish_measured = yes
+								te_cmg_belgian_flemish_years_met = yes
+							}
+							te_cmg_belgian_flemish_switched_in = yes
+						}
+					}
+					te_cmg_belgian_flemish_available = yes
+					NOT = { has_global_variable = te_cm_switched_flemish }
+					has_variable = te_cm_held_belgian_flemish
+					var:te_cm_held_belgian_flemish < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_accept_flemish
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_flemish_measured = yes
+								te_cmg_belgian_flemish_years_met = yes
+							}
+							te_cmg_belgian_flemish_switched_in = yes
+						}
+					}
+					te_cmg_belgian_flemish_available = yes
+					NOT = { has_global_variable = te_cm_switched_flemish }
+					has_variable = te_cm_ok_belgian_flemish
+					var:te_cm_ok_belgian_flemish = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_years_flemish
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_flemish_measured = yes
+								te_cmg_belgian_flemish_years_met = yes
+							}
+							te_cmg_belgian_flemish_switched_in = yes
+						}
+					}
+					te_cmg_belgian_flemish_available = yes
+					NOT = { has_global_variable = te_cm_switched_flemish }
+					var:te_cm_ok_belgian_flemish ?= 1
+					has_variable = te_cm_years_belgian_flemish
+					NOT = { te_cmg_belgian_flemish_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_wallonian_measured = yes
+								te_cmg_belgian_wallonian_years_met = yes
+							}
+							te_cmg_belgian_wallonian_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_belgian_wallonian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_hold_wallonian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_wallonian_measured = yes
+								te_cmg_belgian_wallonian_years_met = yes
+							}
+							te_cmg_belgian_wallonian_switched_in = yes
+						}
+					}
+					te_cmg_belgian_wallonian_available = yes
+					NOT = { has_global_variable = te_cm_switched_wallonian }
+					has_variable = te_cm_held_belgian_wallonian
+					var:te_cm_held_belgian_wallonian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_accept_wallonian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_wallonian_measured = yes
+								te_cmg_belgian_wallonian_years_met = yes
+							}
+							te_cmg_belgian_wallonian_switched_in = yes
+						}
+					}
+					te_cmg_belgian_wallonian_available = yes
+					NOT = { has_global_variable = te_cm_switched_wallonian }
+					has_variable = te_cm_ok_belgian_wallonian
+					var:te_cm_ok_belgian_wallonian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_years_wallonian
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_belgian_wallonian_measured = yes
+								te_cmg_belgian_wallonian_years_met = yes
+							}
+							te_cmg_belgian_wallonian_switched_in = yes
+						}
+					}
+					te_cmg_belgian_wallonian_available = yes
+					NOT = { has_global_variable = te_cm_switched_wallonian }
+					var:te_cm_ok_belgian_wallonian ?= 1
+					has_variable = te_cm_years_belgian_wallonian
+					NOT = { te_cmg_belgian_wallonian_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_belgian ?= 1
+					}
+					has_variable = te_cm_sol_gap_belgian
+					var:te_cm_sol_gap_belgian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_belgian ?= 1
+					}
+					has_variable = te_cm_sol_gap_belgian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_belgian ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_belgian_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 4 } }
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_belgian_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_belgian_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_belgian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_belgian_done_core_tt
+				global_var:te_cm_state_belgian ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_belgian_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_belgian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_belgian value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_belgian_has_other_starter = yes
+					NOT = { te_cmg_belgian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_belgian ?= 2
+					NOT = { te_cmg_belgian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_belgian_is_starter = yes }
+						has_variable = te_cm_done_belgian
+					}
+				}
+				AND = {
+					NOT = { te_cmg_belgian_core_left = yes }
+					NOT = { te_cmg_belgian_is_starter = yes }
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_cross_family_on = yes }
+				set_variable = { name = te_cm_bar_belgian value = te_cmg_belgian_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_belgian_bar value = root.var:te_cm_bar_belgian }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- swiss (alemannic, francoprovencal) ----
+je_te_cm_swiss = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_cross_family_on = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_cross_family_on = yes
+		OR = {
+			te_cmg_swiss_is_candidate = yes
+			te_cmg_swiss_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_swiss_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_swiss_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_swiss_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_swiss_button
+	scripted_progress_bar = te_cmg_swiss_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_cross_rule_off
+				trigger = {
+					NOT = {
+						te_cm_cross_family_on = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_complete
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 2
+					te_cmg_swiss_all_switched = yes
+					NOT = { has_variable = te_cm_done_swiss }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_late
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 2
+					NOT = { has_variable = te_cm_done_swiss }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_stalled_hold_alemannic
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 1
+					NOT = { has_variable = te_cm_done_swiss }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_alemannic_measured = yes
+								te_cmg_swiss_alemannic_years_met = yes
+							}
+							te_cmg_swiss_alemannic_switched_in = yes
+						}
+					}
+					te_cmg_swiss_alemannic_available = yes
+					NOT = { has_global_variable = te_cm_switched_alemannic }
+					has_variable = te_cm_held_swiss_alemannic
+					var:te_cm_held_swiss_alemannic < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_stalled_hold_francoprovencal
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 1
+					NOT = { has_variable = te_cm_done_swiss }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_francoprovencal_measured = yes
+								te_cmg_swiss_francoprovencal_years_met = yes
+							}
+							te_cmg_swiss_francoprovencal_switched_in = yes
+						}
+					}
+					te_cmg_swiss_francoprovencal_available = yes
+					NOT = { has_global_variable = te_cm_switched_francoprovencal }
+					has_variable = te_cm_held_swiss_francoprovencal
+					var:te_cm_held_swiss_francoprovencal < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_stalled_sol_wide
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 1
+					NOT = { has_variable = te_cm_done_swiss }
+					NOT = {
+						var:te_cm_sol_ok_swiss ?= 1
+					}
+					has_variable = te_cm_sol_gap_swiss
+					var:te_cm_sol_gap_swiss >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_stalled_sol_close
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 1
+					NOT = { has_variable = te_cm_done_swiss }
+					te_cmg_swiss_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_swiss ?= 1
+					}
+					has_variable = te_cm_sol_gap_swiss
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					global_var:te_cm_state_swiss ?= 1
+					NOT = { has_variable = te_cm_done_swiss }
+					NOT = {
+						AND = {
+							te_cmg_swiss_core_ok = yes
+							var:te_cm_sol_ok_swiss ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_running
+				trigger = {
+					te_cmg_swiss_is_starter = yes
+					NOT = { has_variable = te_cm_done_swiss }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_carry_driving
+				trigger = {
+					te_cmg_swiss_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_carry_open
+				trigger = {
+					te_cmg_swiss_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_swiss_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_swiss_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_swiss_alemannic
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_busy_1
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_alemannic_measured = yes
+								te_cmg_swiss_alemannic_years_met = yes
+							}
+							te_cmg_swiss_alemannic_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_swiss_alemannic_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_hold_alemannic
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_alemannic_measured = yes
+								te_cmg_swiss_alemannic_years_met = yes
+							}
+							te_cmg_swiss_alemannic_switched_in = yes
+						}
+					}
+					te_cmg_swiss_alemannic_available = yes
+					NOT = { has_global_variable = te_cm_switched_alemannic }
+					has_variable = te_cm_held_swiss_alemannic
+					var:te_cm_held_swiss_alemannic < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_accept_alemannic
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_alemannic_measured = yes
+								te_cmg_swiss_alemannic_years_met = yes
+							}
+							te_cmg_swiss_alemannic_switched_in = yes
+						}
+					}
+					te_cmg_swiss_alemannic_available = yes
+					NOT = { has_global_variable = te_cm_switched_alemannic }
+					has_variable = te_cm_ok_swiss_alemannic
+					var:te_cm_ok_swiss_alemannic = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_years_alemannic
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_alemannic_measured = yes
+								te_cmg_swiss_alemannic_years_met = yes
+							}
+							te_cmg_swiss_alemannic_switched_in = yes
+						}
+					}
+					te_cmg_swiss_alemannic_available = yes
+					NOT = { has_global_variable = te_cm_switched_alemannic }
+					var:te_cm_ok_swiss_alemannic ?= 1
+					has_variable = te_cm_years_swiss_alemannic
+					NOT = { te_cmg_swiss_alemannic_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_francoprovencal_measured = yes
+								te_cmg_swiss_francoprovencal_years_met = yes
+							}
+							te_cmg_swiss_francoprovencal_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_swiss_francoprovencal_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_hold_francoprovencal
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_francoprovencal_measured = yes
+								te_cmg_swiss_francoprovencal_years_met = yes
+							}
+							te_cmg_swiss_francoprovencal_switched_in = yes
+						}
+					}
+					te_cmg_swiss_francoprovencal_available = yes
+					NOT = { has_global_variable = te_cm_switched_francoprovencal }
+					has_variable = te_cm_held_swiss_francoprovencal
+					var:te_cm_held_swiss_francoprovencal < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_accept_francoprovencal
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_francoprovencal_measured = yes
+								te_cmg_swiss_francoprovencal_years_met = yes
+							}
+							te_cmg_swiss_francoprovencal_switched_in = yes
+						}
+					}
+					te_cmg_swiss_francoprovencal_available = yes
+					NOT = { has_global_variable = te_cm_switched_francoprovencal }
+					has_variable = te_cm_ok_swiss_francoprovencal
+					var:te_cm_ok_swiss_francoprovencal = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_years_francoprovencal
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_swiss_francoprovencal_measured = yes
+								te_cmg_swiss_francoprovencal_years_met = yes
+							}
+							te_cmg_swiss_francoprovencal_switched_in = yes
+						}
+					}
+					te_cmg_swiss_francoprovencal_available = yes
+					NOT = { has_global_variable = te_cm_switched_francoprovencal }
+					var:te_cm_ok_swiss_francoprovencal ?= 1
+					has_variable = te_cm_years_swiss_francoprovencal
+					NOT = { te_cmg_swiss_francoprovencal_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_swiss ?= 1
+					}
+					has_variable = te_cm_sol_gap_swiss
+					var:te_cm_sol_gap_swiss >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_swiss ?= 1
+					}
+					has_variable = te_cm_sol_gap_swiss
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_swiss ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_swiss_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 4 } }
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_swiss_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_swiss_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_swiss_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_swiss_done_core_tt
+				global_var:te_cm_state_swiss ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_swiss_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_swiss } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_swiss value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	# And a candidate's entry once a higher merge has switched one of its core parts (R38): it can never start.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_swiss_has_other_starter = yes
+					NOT = { te_cmg_swiss_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_swiss ?= 2
+					NOT = { te_cmg_swiss_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_swiss_is_starter = yes }
+						has_variable = te_cm_done_swiss
+					}
+				}
+				AND = {
+					NOT = { te_cmg_swiss_core_left = yes }
+					NOT = { te_cmg_swiss_is_starter = yes }
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_cross_family_on = yes }
+				set_variable = { name = te_cm_bar_swiss value = te_cmg_swiss_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_swiss_bar value = root.var:te_cm_bar_swiss }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- south_african (zulu/cm_nguni, sotho, tswana, boer) ----
+je_te_cm_south_african = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_cross_family_on = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_cross_family_on = yes
+		OR = {
+			te_cmg_south_african_is_candidate = yes
+			te_cmg_south_african_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_south_african_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_south_african_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_south_african_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_south_african_button
+	scripted_progress_bar = te_cmg_south_african_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_cross_rule_off
+				trigger = {
+					NOT = {
+						te_cm_cross_family_on = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_complete
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 2
+					te_cmg_south_african_all_switched = yes
+					NOT = { has_variable = te_cm_done_south_african }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_late
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 2
+					NOT = { has_variable = te_cm_done_south_african }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_hold_zulu
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_zulu_available = yes
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					has_variable = te_cm_held_south_african_zulu
+					var:te_cm_held_south_african_zulu < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_hold_cm_nguni
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_cm_nguni_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+					has_variable = te_cm_held_south_african_cm_nguni
+					var:te_cm_held_south_african_cm_nguni < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_hold_sotho
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_sotho_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_sotho_switched_in = yes
+						}
+					}
+					te_cmg_south_african_sotho_available = yes
+					NOT = { has_global_variable = te_cm_switched_sotho }
+					has_variable = te_cm_held_south_african_sotho
+					var:te_cm_held_south_african_sotho < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_hold_tswana
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_tswana_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_tswana_switched_in = yes
+						}
+					}
+					te_cmg_south_african_tswana_available = yes
+					NOT = { has_global_variable = te_cm_switched_tswana }
+					has_variable = te_cm_held_south_african_tswana
+					var:te_cm_held_south_african_tswana < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_hold_boer
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_boer_measured = yes
+								te_cmg_south_african_boer_years_met = yes
+							}
+							te_cmg_south_african_boer_switched_in = yes
+						}
+					}
+					te_cmg_south_african_boer_available = yes
+					NOT = { has_global_variable = te_cm_switched_boer }
+					has_variable = te_cm_held_south_african_boer
+					var:te_cm_held_south_african_boer < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_sol_wide
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						var:te_cm_sol_ok_south_african ?= 1
+					}
+					has_variable = te_cm_sol_gap_south_african
+					var:te_cm_sol_gap_south_african >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_stalled_sol_close
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					te_cmg_south_african_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_south_african ?= 1
+					}
+					has_variable = te_cm_sol_gap_south_african
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					global_var:te_cm_state_south_african ?= 1
+					NOT = { has_variable = te_cm_done_south_african }
+					NOT = {
+						AND = {
+							te_cmg_south_african_core_ok = yes
+							var:te_cm_sol_ok_south_african ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_running
+				trigger = {
+					te_cmg_south_african_is_starter = yes
+					NOT = { has_variable = te_cm_done_south_african }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_carry_driving
+				trigger = {
+					te_cmg_south_african_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_carry_open
+				trigger = {
+					te_cmg_south_african_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_south_african_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_south_african_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_south_african_zulu
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_busy_1
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_south_african_zulu_available = yes
+						te_cmg_south_african_cm_nguni_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_hold_zulu
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_zulu_available = yes
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					has_variable = te_cm_held_south_african_zulu
+					var:te_cm_held_south_african_zulu < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_accept_zulu
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_zulu_available = yes
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					has_variable = te_cm_ok_south_african_zulu
+					var:te_cm_ok_south_african_zulu = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_years_zulu
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_zulu_available = yes
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					var:te_cm_ok_south_african_zulu ?= 1
+					has_variable = te_cm_years_south_african_zulu
+					NOT = { te_cmg_south_african_zulu_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_tech_zulu
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_zulu_available = yes
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_hold_cm_nguni
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_cm_nguni_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+					has_variable = te_cm_held_south_african_cm_nguni
+					var:te_cm_held_south_african_cm_nguni < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_accept_cm_nguni
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_cm_nguni_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+					has_variable = te_cm_ok_south_african_cm_nguni
+					var:te_cm_ok_south_african_cm_nguni = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_years_cm_nguni
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_cm_nguni_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+					var:te_cm_ok_south_african_cm_nguni ?= 1
+					has_variable = te_cm_years_south_african_cm_nguni
+					NOT = { te_cmg_south_african_cm_nguni_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_tech_cm_nguni
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_zulu_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_zulu_years_met = yes
+							}
+							te_cmg_south_african_zulu_switched_in = yes
+							AND = {
+								te_cmg_south_african_cm_nguni_measured = yes
+								te_cm_tier_tech = { TIER = 3 }
+								te_cmg_south_african_cm_nguni_years_met = yes
+							}
+							te_cmg_south_african_cm_nguni_switched_in = yes
+						}
+					}
+					te_cmg_south_african_cm_nguni_available = yes
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+					NOT = { te_cm_tier_tech = { TIER = 3 } }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_sotho_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_sotho_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_south_african_sotho_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_hold_sotho
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_sotho_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_sotho_switched_in = yes
+						}
+					}
+					te_cmg_south_african_sotho_available = yes
+					NOT = { has_global_variable = te_cm_switched_sotho }
+					has_variable = te_cm_held_south_african_sotho
+					var:te_cm_held_south_african_sotho < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_accept_sotho
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_sotho_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_sotho_switched_in = yes
+						}
+					}
+					te_cmg_south_african_sotho_available = yes
+					NOT = { has_global_variable = te_cm_switched_sotho }
+					has_variable = te_cm_ok_south_african_sotho
+					var:te_cm_ok_south_african_sotho = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_tech_sotho
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_sotho_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_sotho_switched_in = yes
+						}
+					}
+					te_cmg_south_african_sotho_available = yes
+					NOT = { has_global_variable = te_cm_switched_sotho }
+					NOT = { te_cm_tier_tech = { TIER = 1 } }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_busy_3
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_tswana_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_tswana_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_south_african_tswana_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_hold_tswana
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_tswana_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_tswana_switched_in = yes
+						}
+					}
+					te_cmg_south_african_tswana_available = yes
+					NOT = { has_global_variable = te_cm_switched_tswana }
+					has_variable = te_cm_held_south_african_tswana
+					var:te_cm_held_south_african_tswana < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_accept_tswana
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_tswana_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_tswana_switched_in = yes
+						}
+					}
+					te_cmg_south_african_tswana_available = yes
+					NOT = { has_global_variable = te_cm_switched_tswana }
+					has_variable = te_cm_ok_south_african_tswana
+					var:te_cm_ok_south_african_tswana = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_tech_tswana
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_tswana_measured = yes
+								te_cm_tier_tech = { TIER = 1 }
+							}
+							te_cmg_south_african_tswana_switched_in = yes
+						}
+					}
+					te_cmg_south_african_tswana_available = yes
+					NOT = { has_global_variable = te_cm_switched_tswana }
+					NOT = { te_cm_tier_tech = { TIER = 1 } }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_busy_4
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_boer_measured = yes
+								te_cmg_south_african_boer_years_met = yes
+							}
+							te_cmg_south_african_boer_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_south_african_boer_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_hold_boer
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_boer_measured = yes
+								te_cmg_south_african_boer_years_met = yes
+							}
+							te_cmg_south_african_boer_switched_in = yes
+						}
+					}
+					te_cmg_south_african_boer_available = yes
+					NOT = { has_global_variable = te_cm_switched_boer }
+					has_variable = te_cm_held_south_african_boer
+					var:te_cm_held_south_african_boer < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_accept_boer
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_boer_measured = yes
+								te_cmg_south_african_boer_years_met = yes
+							}
+							te_cmg_south_african_boer_switched_in = yes
+						}
+					}
+					te_cmg_south_african_boer_available = yes
+					NOT = { has_global_variable = te_cm_switched_boer }
+					has_variable = te_cm_ok_south_african_boer
+					var:te_cm_ok_south_african_boer = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_years_boer
+				trigger = {
+					NOT = {
+						OR = {
+							AND = {
+								te_cmg_south_african_boer_measured = yes
+								te_cmg_south_african_boer_years_met = yes
+							}
+							te_cmg_south_african_boer_switched_in = yes
+						}
+					}
+					te_cmg_south_african_boer_available = yes
+					NOT = { has_global_variable = te_cm_switched_boer }
+					var:te_cm_ok_south_african_boer ?= 1
+					has_variable = te_cm_years_south_african_boer
+					NOT = { te_cmg_south_african_boer_years_met = yes }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_south_african ?= 1
+					}
+					has_variable = te_cm_sol_gap_south_african
+					var:te_cm_sol_gap_south_african >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_south_african ?= 1
+					}
+					has_variable = te_cm_sol_gap_south_african
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_south_african ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_south_african_status_tech
+				trigger = {
+					NOT = { te_cm_tier_tech = { TIER = 4 } }
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_south_african_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_south_african_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_south_african_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_south_african_done_core_tt
+				global_var:te_cm_state_south_african ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_south_african_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_south_african } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_south_african value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_south_african_has_other_starter = yes
+					NOT = { te_cmg_south_african_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_south_african ?= 2
+					NOT = { te_cmg_south_african_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_south_african_is_starter = yes }
+						has_variable = te_cm_done_south_african
+					}
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_cross_family_on = yes }
+				set_variable = { name = te_cm_bar_south_african value = te_cmg_south_african_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_south_african_bar value = root.var:te_cm_bar_south_african }
 				}
 			}
 		}

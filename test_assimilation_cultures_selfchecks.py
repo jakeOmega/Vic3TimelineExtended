@@ -1,7 +1,7 @@
 """Assimilation cultures: the TEMPORARY self-checks and the play-test list.
 
 Four engine facts the system rests on that nobody has read in a game
-(docs/superpowers/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the third and fourth from Workshop
+(docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the third and fourth from Workshop
 reports, 2026-12-04 and 2026-12-10):
 
 * ``hc_define_blocks``: the define ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP stops the engine assimilating

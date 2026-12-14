@@ -3,6 +3,7 @@
 Run: /home/jakef/src/Vic3TimelineExtended/.venv/bin/python -m pytest test_gen_culture_merges.py -q
 """
 
+import dataclasses
 import os
 import re
 import sys
@@ -78,6 +79,10 @@ def core_heritages(merge):
 def start_tier(merge):
     return max(cfg.derive_tier(merge, part.cultures[0], vanilla()) for part in merge.core)
 
+
+
+# The merges that start at tier 4 and mint a language family of their own (gen_culture_merges.own_family).
+OWN_FAMILY_MERGES = ("canadian", "belgian", "swiss", "south_african")
 
 class CommittedFilesTest(unittest.TestCase):
     def test_the_committed_files_are_current(self):
@@ -223,10 +228,12 @@ class TraitTest(unittest.TestCase):
         self.assertEqual(field(heritage, "trait_group"), "heritage_group_european")
 
     def test_a_language_trait_goes_to_every_merge_that_starts_at_tier_3(self):
-        starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) == 3]
+        # and at tier 4 (cross-family spec section 6), in a family of its own
+        starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) >= 3]
         self.assertEqual(
             sorted(m.key for m in starts),
-            ["east_african", "latin", "pan_malay", "pan_slavic", "pan_turkic"],
+            ["belgian", "canadian", "east_african", "latin", "pan_malay", "pan_slavic", "pan_turkic", "south_african",
+             "swiss"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
         self.assertEqual(languages, {f"language_cm_{m.key}" for m in starts})
@@ -252,12 +259,12 @@ class TraitTest(unittest.TestCase):
     def test_the_traits_are_exactly_the_minted_ones(self):
         expected = set()
         for merge in cfg.MERGES:
-            if merge.new is not None and start_tier(merge) == 3:
+            if merge.new is not None and start_tier(merge) >= 3:
                 expected.add(f"language_cm_{merge.key}")
                 if len(core_heritages(merge)) > 1:
                     expected.add(f"heritage_cm_{merge.key}")
         self.assertEqual(set(self.traits), expected)
-        self.assertEqual(len(expected), 8)
+        self.assertEqual(len(expected), 14)  # Swiss and South African mint a heritage, Canadian and Belgian share theirs
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -286,7 +293,19 @@ class TraitTest(unittest.TestCase):
         }
         for key, body in self.traits.items():
             kind = field(body, "type")
+            if key.removeprefix("language_cm_") in OWN_FAMILY_MERGES:
+                # a tier 4 result's language: a family of its own, defined beside the traits
+                self.assertEqual(field(body, "trait_group"), "language_group_cm_" + key.removeprefix("language_cm_"))
+                continue
             self.assertIn(field(body, "trait_group"), groups[kind], key)
+
+    def test_a_tier_4_results_family_is_defined_and_named(self):
+        text = (ROOT / gen.TRAIT_GROUPS_OUT).read_text(encoding="utf-8-sig")
+        defined = re.findall(r"^(\w+) = \{\n\ttype = language\n\}", text, re.M)
+        self.assertEqual(sorted(defined), sorted("language_group_cm_" + key for key in OWN_FAMILY_MERGES))
+        loc = (ROOT / gen.LOC_OUT).read_text(encoding="utf-8-sig")
+        for group in defined:
+            self.assertIn(" %s:0 " % group, loc)
 
     def test_the_new_traits_do_not_clash_with_vanilla(self):
         self.assertFalse(set(self.traits) & set(vanilla()["__traits__"]))
@@ -309,7 +328,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 21)
+        self.assertEqual(len(news), 25)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:
@@ -530,7 +549,8 @@ class EthnicitiesTest(unittest.TestCase):
 class TraditionsTest(unittest.TestCase):
     """A result keeps the traditions every core part has."""
 
-    GERMAN = (cfg.merge_by_key("german"),)
+    # alone, without its peer Swiss (cross-family spec section 8), which a roster of one does not hold
+    GERMAN = (dataclasses.replace(cfg.merge_by_key("german"), peers=()),)
     SCANDINAVIAN = (cfg.merge_by_key("scandinavian"),)
 
     def plan(self, merges, traditions):

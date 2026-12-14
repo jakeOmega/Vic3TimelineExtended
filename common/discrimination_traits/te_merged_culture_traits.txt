@@ -47,3 +47,39 @@ language_cm_east_african = {
 	type = language
 	trait_group = language_group_bantu
 }
+
+# Canadian
+language_cm_canadian = {
+	type = language
+	trait_group = language_group_cm_canadian
+}
+
+# Belgian
+language_cm_belgian = {
+	type = language
+	trait_group = language_group_cm_belgian
+}
+
+# Swiss
+language_cm_swiss = {
+	type = language
+	trait_group = language_group_cm_swiss
+}
+
+# Swiss
+heritage_cm_swiss = {
+	type = heritage
+	trait_group = heritage_group_european
+}
+
+# South African
+language_cm_south_african = {
+	type = language
+	trait_group = language_group_cm_south_african
+}
+
+# South African
+heritage_cm_south_african = {
+	type = heritage
+	trait_group = heritage_group_african
+}
