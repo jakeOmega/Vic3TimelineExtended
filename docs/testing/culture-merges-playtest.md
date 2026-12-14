@@ -173,6 +173,11 @@ The events and feed notices that tell a human country of a merge another country
 - **A tier 2 merge's entry before Television.** With Pan-nationalism and a Latin or Pan-Slavic core culture primary, see the inactive entry; its Television line unchecked, and each core culture's years so far climbing a year per census while it is held and accepted. The status line names Television once every other condition holds (`je_te_cm_<m>_status_tech`).
 - **Starting the day the technology lands.** A country that had the years before Television can press Begin as soon as it researches it.
 
+## Mongol and Polynesian (2026-12-14)
+
+- **Mongol.** A Mongolia that holds Buryatia (annex it from Russia, or take it in a war) sees Cultural Merge: Mongol once it has Pan-nationalism; Buryat converts into Mongol and Kalmyk joins where the sphere holds its homeland. Buryat is tier 1 by hand: its row asks for Full Acceptance, not years together.
+- **Polynesian.** A Hawaii that holds a Polynesian homeland (or the reverse) sees Cultural Merge: Polynesian; Māori joins where the sphere holds New Zealand.
+
 ## A full German merge in an observer game
 
 Start 1836, observe, speed up. See, in order: Prussia becomes a candidate once Pan-Nationalism is known, and can start once it has formed Germany and its sphere holds both core parts; an AI press starts the merge (or the player's, with the button); Alemannic and Eastern German join when they qualify; North and South German pops convert a few percent a year in Prussia and its subjects; the entry's bar climbs; at 60% of the pops in a part's homeland states that part switches and its diaspora converts in every country; the merge turns complete once both core parts have switched; the entry concludes; Austria, which has German pops, gets the result as a primary culture within a month. Take option D at the start, the switch and the end, and keep the `TE_SELF_CHECK` lines. Expected span with developed-state conversion: about 20 years from the start if Prussia's sphere holds all of each part's homeland, longer for a smaller hold (about 31 years at 80%).

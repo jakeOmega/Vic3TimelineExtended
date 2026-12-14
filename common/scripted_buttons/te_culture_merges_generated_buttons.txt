@@ -706,3 +706,47 @@ te_cmg_start_east_african_button = {
 		}
 	}
 }
+
+te_cmg_start_mongol_button = {
+	name = "te_cmg_start_mongol_button"
+	desc = "te_cmg_start_mongol_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_mongol ?= 1 global_var:te_cm_state_mongol ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_mongol_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_mongol_effect_tt
+			te_cmg_start = { MERGE = mongol RESULT = mongol }
+		}
+	}
+}
+
+te_cmg_start_polynesian_button = {
+	name = "te_cmg_start_polynesian_button"
+	desc = "te_cmg_start_polynesian_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_polynesian ?= 1 global_var:te_cm_state_polynesian ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_polynesian_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_polynesian_effect_tt
+			te_cmg_start = { MERGE = polynesian RESULT = polynesian }
+		}
+	}
+}

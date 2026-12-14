@@ -9833,3 +9833,409 @@ te_cmg_east_african_opt_kikuyu = {
 		localization_key = te_cmg_east_african_opt_kikuyu_ready
 	}
 }
+
+te_cmg_mongol_opt_kalmyk = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_mongol_kalmyk_switched_in = yes
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_kalmyk
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_mongol ?= 2
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			NOT = { te_cmg_mongol_kalmyk_drives = yes }
+			has_global_variable = te_cm_dom_mongol_kalmyk
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_mongol ?= 2
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			NOT = { te_cmg_mongol_kalmyk_drives = yes }
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			global_var:te_cm_state_mongol ?= 2
+			has_global_variable = te_cm_idle_kalmyk
+			has_variable = te_cm_held_mongol_kalmyk
+			NOT = {
+				var:te_cm_ok_mongol_kalmyk ?= 1
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			has_variable = te_cm_held_mongol_kalmyk
+			NOT = {
+				var:te_cm_ok_mongol_kalmyk ?= 1
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			global_var:te_cm_state_mongol ?= 2
+			has_global_variable = te_cm_idle_kalmyk
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+			has_global_variable = te_cm_dom_mongol_kalmyk
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_mongol_kalmyk ?= 1
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_mongol_kalmyk_available = yes
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 1 }
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_mongol_kalmyk
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_mongol_kalmyk ?= 1
+			}
+			has_variable = te_cm_held_mongol_kalmyk
+			var:te_cm_held_mongol_kalmyk < te_cm_hold_open
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_mongol_kalmyk ?= 1
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_accept
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+			NOT = {
+				AND = {
+					te_cmg_mongol_mongol_measured = yes
+					OR = {
+						te_cmg_mongol_buryat_measured = yes
+						te_cmg_mongol_buryat_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+			has_variable = te_cm_sol_hi_mongol
+			has_variable = te_cm_sol_lo_mongol
+			has_variable = te_cm_sol_mongol_kalmyk
+			te_cmg_mongol_opt_kalmyk_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+			has_variable = te_cm_sol_hi_mongol
+			has_variable = te_cm_sol_lo_mongol
+			has_variable = te_cm_sol_mongol_kalmyk
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+			has_variable = te_cm_sol_mongol_kalmyk
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_mongol_kalmyk ?= 1
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_mongol ?= 1
+					te_cmg_mongol_is_starter = yes
+				}
+				te_cmg_mongol_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_mongol_opt_kalmyk_ready_running
+	}
+	text = {
+		localization_key = te_cmg_mongol_opt_kalmyk_ready
+	}
+}
+
+te_cmg_polynesian_opt_maori = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = {
+			te_cmg_polynesian_maori_switched_in = yes
+		}
+		localization_key = te_cmg_polynesian_opt_maori_switched
+	}
+	text = {
+		trigger = {
+			has_global_variable = te_cm_switched_maori
+		}
+		localization_key = te_cmg_polynesian_opt_maori_switched_away
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_polynesian ?= 2
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			NOT = { te_cmg_polynesian_maori_drives = yes }
+			has_global_variable = te_cm_dom_polynesian_maori
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_other
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_state_polynesian ?= 2
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			NOT = { te_cmg_polynesian_maori_drives = yes }
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_other_new
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			global_var:te_cm_state_polynesian ?= 2
+			has_global_variable = te_cm_idle_maori
+			has_variable = te_cm_held_polynesian_maori
+			NOT = {
+				var:te_cm_ok_polynesian_maori ?= 1
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_hold_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			has_variable = te_cm_held_polynesian_maori
+			NOT = {
+				var:te_cm_ok_polynesian_maori ?= 1
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_hold
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			global_var:te_cm_state_polynesian ?= 2
+			has_global_variable = te_cm_idle_maori
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_sol_idle
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_sol
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+			has_global_variable = te_cm_dom_polynesian_maori
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined
+	}
+	text = {
+		trigger = {
+			global_var:te_cm_joined_polynesian_maori ?= 1
+		}
+		localization_key = te_cmg_polynesian_opt_maori_joined_new
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cmg_polynesian_maori_available = yes
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_busy
+	}
+	text = {
+		trigger = {
+			NOT = {
+				te_cm_tier_tech = { TIER = 1 }
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_tech
+	}
+	text = {
+		trigger = {
+			NOT = {
+				has_variable = te_cm_ok_polynesian_maori
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_unmeasured
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_polynesian_maori ?= 1
+			}
+			has_variable = te_cm_held_polynesian_maori
+			var:te_cm_held_polynesian_maori < te_cm_hold_open
+		}
+		localization_key = te_cmg_polynesian_opt_maori_hold
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_ok_polynesian_maori ?= 1
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_accept
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+			NOT = {
+				AND = {
+					te_cmg_polynesian_polynesian_measured = yes
+					OR = {
+						te_cmg_polynesian_hawaiian_measured = yes
+						te_cmg_polynesian_hawaiian_switched_in = yes
+					}
+				}
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_sol_core
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+			has_variable = te_cm_sol_hi_polynesian
+			has_variable = te_cm_sol_lo_polynesian
+			has_variable = te_cm_sol_polynesian_maori
+			te_cmg_polynesian_opt_maori_sol_gap >= te_cm_sol_gap_open
+		}
+		localization_key = te_cmg_polynesian_opt_maori_sol_wide
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+			has_variable = te_cm_sol_hi_polynesian
+			has_variable = te_cm_sol_lo_polynesian
+			has_variable = te_cm_sol_polynesian_maori
+		}
+		localization_key = te_cmg_polynesian_opt_maori_sol_close
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+			has_variable = te_cm_sol_polynesian_maori
+		}
+		localization_key = te_cmg_polynesian_opt_maori_sol_result
+	}
+	text = {
+		trigger = {
+			NOT = {
+				var:te_cm_sol_ok_polynesian_maori ?= 1
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_sol
+	}
+	text = {
+		trigger = {
+			OR = {
+				AND = {
+					global_var:te_cm_state_polynesian ?= 1
+					te_cmg_polynesian_is_starter = yes
+				}
+				te_cmg_polynesian_can_carry_on = yes
+			}
+		}
+		localization_key = te_cmg_polynesian_opt_maori_ready_running
+	}
+	text = {
+		localization_key = te_cmg_polynesian_opt_maori_ready
+	}
+}

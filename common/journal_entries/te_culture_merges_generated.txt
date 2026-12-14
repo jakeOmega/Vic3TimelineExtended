@@ -15163,3 +15163,739 @@ je_te_cm_east_african = {
 	can_revolution_inherit = yes
 	can_deactivate = no
 }
+
+# ---- mongol (mongol, buryat) ----
+je_te_cm_mongol = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_system_enabled = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_system_enabled = yes
+		OR = {
+			te_cmg_mongol_is_candidate = yes
+			te_cmg_mongol_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_mongol_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_mongol_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_mongol_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_mongol_button
+	scripted_progress_bar = te_cmg_mongol_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_complete
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 2
+					te_cmg_mongol_all_switched = yes
+					NOT = { has_variable = te_cm_done_mongol }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_late
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 2
+					NOT = { has_variable = te_cm_done_mongol }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_hold_mongol
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					te_cmg_mongol_mongol_available = yes
+					NOT = { has_global_variable = te_cm_switched_mongol }
+					has_variable = te_cm_held_mongol_mongol
+					var:te_cm_held_mongol_mongol < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_hold_buryat
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					te_cmg_mongol_buryat_available = yes
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					has_variable = te_cm_held_mongol_buryat
+					var:te_cm_held_mongol_buryat < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_sol_wide
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+					var:te_cm_sol_gap_mongol >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_stalled_sol_close
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					te_cmg_mongol_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					global_var:te_cm_state_mongol ?= 1
+					NOT = { has_variable = te_cm_done_mongol }
+					NOT = {
+						AND = {
+							te_cmg_mongol_core_ok = yes
+							var:te_cm_sol_ok_mongol ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_running
+				trigger = {
+					te_cmg_mongol_is_starter = yes
+					NOT = { has_variable = te_cm_done_mongol }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_carry_driving
+				trigger = {
+					te_cmg_mongol_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_carry_open
+				trigger = {
+					te_cmg_mongol_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_mongol_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_mongol_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_mongol_mongol
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_busy_1
+				trigger = {
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					NOR = {
+						te_cmg_mongol_mongol_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_hold_mongol
+				trigger = {
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					te_cmg_mongol_mongol_available = yes
+					NOT = { has_global_variable = te_cm_switched_mongol }
+					has_variable = te_cm_held_mongol_mongol
+					var:te_cm_held_mongol_mongol < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_accept_mongol
+				trigger = {
+					NOT = {
+						te_cmg_mongol_mongol_measured = yes
+					}
+					te_cmg_mongol_mongol_available = yes
+					NOT = { has_global_variable = te_cm_switched_mongol }
+					has_variable = te_cm_ok_mongol_mongol
+					var:te_cm_ok_mongol_mongol = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_mongol_buryat_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_hold_buryat
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					te_cmg_mongol_buryat_available = yes
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					has_variable = te_cm_held_mongol_buryat
+					var:te_cm_held_mongol_buryat < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_accept_buryat
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_mongol_buryat_measured = yes
+							te_cmg_mongol_buryat_switched_in = yes
+						}
+					}
+					te_cmg_mongol_buryat_available = yes
+					NOT = { has_global_variable = te_cm_switched_buryat }
+					has_variable = te_cm_ok_mongol_buryat
+					var:te_cm_ok_mongol_buryat = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+					var:te_cm_sol_gap_mongol >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_mongol_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+					has_variable = te_cm_sol_gap_mongol
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_mongol ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_mongol_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_mongol_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_mongol_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_mongol_done_core_tt
+				global_var:te_cm_state_mongol ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_mongol_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_mongol } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_mongol value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_mongol_has_other_starter = yes
+					NOT = { te_cmg_mongol_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_mongol ?= 2
+					NOT = { te_cmg_mongol_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_mongol_is_starter = yes }
+						has_variable = te_cm_done_mongol
+					}
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_system_enabled = yes }
+				set_variable = { name = te_cm_bar_mongol value = te_cmg_mongol_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_mongol_bar value = root.var:te_cm_bar_mongol }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# ---- polynesian (polynesian, hawaiian) ----
+je_te_cm_polynesian = {
+	icon = "gfx/interface/icons/event_icons/je_te_culture_merge.dds"
+	group = je_group_te_systems
+
+	# 1.15 asks every entry for this; always = yes is vanilla's own default.
+	activation_description = {
+		always = yes
+	}
+
+	# With the rule off, drop other countries' inactive records for good; the census re-adds one.
+	# An active merge outlives the rule (no invalid outcome on it): it pauses where it stands
+	# and resumes when the rule is switched back on (R19), and converted pops keep their culture.
+	disable_evaluation = { # REVIEWED 2026-11-08 (rule_outlives): R19, a paused merge resumes where it stood
+		NOT = { te_cm_system_enabled = yes }
+	}
+	is_shown_when_inactive = {
+		te_cm_system_enabled = yes
+		OR = {
+			te_cmg_polynesian_is_candidate = yes
+			te_cmg_polynesian_carries_on = yes
+		}
+	}
+	possible = {
+		OR = {
+			te_cmg_polynesian_can_start = yes
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_polynesian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cm_tt_carries_on
+				te_cmg_polynesian_carries_on = yes
+			}
+		}
+	}
+
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	scripted_button = te_cmg_start_polynesian_button
+	scripted_progress_bar = te_cmg_polynesian_bar
+	progressbar = no
+
+	# The first row whose trigger holds. Rows after the run's are an idle merge's first failing condition.
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_cm_status_rule_off
+				trigger = {
+					NOT = {
+						te_cm_system_enabled = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_complete
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 2
+					te_cmg_polynesian_all_switched = yes
+					NOT = { has_variable = te_cm_done_polynesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_late
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 2
+					NOT = { has_variable = te_cm_done_polynesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_hold_polynesian
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					te_cmg_polynesian_polynesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_polynesian }
+					has_variable = te_cm_held_polynesian_polynesian
+					var:te_cm_held_polynesian_polynesian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_hold_hawaiian
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					te_cmg_polynesian_hawaiian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					has_variable = te_cm_held_polynesian_hawaiian
+					var:te_cm_held_polynesian_hawaiian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_sol_wide
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+					var:te_cm_sol_gap_polynesian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_stalled_sol_close
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					te_cmg_polynesian_core_ok = yes
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_stalled
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					global_var:te_cm_state_polynesian ?= 1
+					NOT = { has_variable = te_cm_done_polynesian }
+					NOT = {
+						AND = {
+							te_cmg_polynesian_core_ok = yes
+							var:te_cm_sol_ok_polynesian ?= 1
+						}
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_running
+				trigger = {
+					te_cmg_polynesian_is_starter = yes
+					NOT = { has_variable = te_cm_done_polynesian }
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_carry_driving
+				trigger = {
+					te_cmg_polynesian_drives_any = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_carry_open
+				trigger = {
+					te_cmg_polynesian_carries_on = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_elsewhere
+				trigger = {
+					te_cmg_polynesian_has_other_starter = yes
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_not_candidate
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_is_candidate = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_unmeasured
+				trigger = {
+					NOT = {
+						has_variable = te_cm_ok_polynesian_polynesian
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_busy_1
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					NOR = {
+						te_cmg_polynesian_polynesian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_hold_polynesian
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					te_cmg_polynesian_polynesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_polynesian }
+					has_variable = te_cm_held_polynesian_polynesian
+					var:te_cm_held_polynesian_polynesian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_accept_polynesian
+				trigger = {
+					NOT = {
+						te_cmg_polynesian_polynesian_measured = yes
+					}
+					te_cmg_polynesian_polynesian_available = yes
+					NOT = { has_global_variable = te_cm_switched_polynesian }
+					has_variable = te_cm_ok_polynesian_polynesian
+					var:te_cm_ok_polynesian_polynesian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_busy_2
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					NOR = {
+						te_cmg_polynesian_hawaiian_available = yes
+					}
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_hold_hawaiian
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					te_cmg_polynesian_hawaiian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					has_variable = te_cm_held_polynesian_hawaiian
+					var:te_cm_held_polynesian_hawaiian < te_cm_hold_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_accept_hawaiian
+				trigger = {
+					NOT = {
+						OR = {
+							te_cmg_polynesian_hawaiian_measured = yes
+							te_cmg_polynesian_hawaiian_switched_in = yes
+						}
+					}
+					te_cmg_polynesian_hawaiian_available = yes
+					NOT = { has_global_variable = te_cm_switched_hawaiian }
+					has_variable = te_cm_ok_polynesian_hawaiian
+					var:te_cm_ok_polynesian_hawaiian = 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_sol_wide
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+					var:te_cm_sol_gap_polynesian >= te_cm_sol_gap_open
+				}
+			}
+			triggered_desc = {
+				desc = je_te_cm_polynesian_status_sol_close
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+					has_variable = te_cm_sol_gap_polynesian
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_sol
+				trigger = {
+					NOT = {
+						var:te_cm_sol_ok_polynesian ?= 1
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_cm_status_ready
+				trigger = {
+					te_cmg_polynesian_can_start = yes
+				}
+			}
+			desc = te_cm_status_pending
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_cm_polynesian_complete_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_cm_tt_done_starter
+				te_cmg_polynesian_is_starter = yes
+			}
+			custom_tooltip = {
+				text = te_cmg_polynesian_done_core_tt
+				global_var:te_cm_state_polynesian ?= 2
+			}
+			custom_tooltip = {
+				text = te_cm_tt_done_all
+				te_cmg_polynesian_all_switched = yes
+			}
+			hidden_trigger = { NOT = { has_variable = te_cm_done_polynesian } }
+		}
+		effect = {
+			hidden_effect = { set_variable = { name = te_cm_done_polynesian value = 1 } }
+		}
+	}
+
+	# Another country started this merge first, or runs it: the entry ends silently. A complete merge belongs
+	# to no one (owner, 2026-12-12), so there the entry ends once the country no longer carries it on, and for
+	# the starter only after its gold outcome (te_cm_done_<m>) or with nothing left to carry on.
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = te_cm_je_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				AND = {
+					te_cmg_polynesian_has_other_starter = yes
+					NOT = { te_cmg_polynesian_carries_on = yes }
+				}
+				AND = {
+					global_var:te_cm_state_polynesian ?= 2
+					NOT = { te_cmg_polynesian_carries_on = yes }
+					OR = {
+						NOT = { te_cmg_polynesian_is_starter = yes }
+						has_variable = te_cm_done_polynesian
+					}
+				}
+			}
+		}
+	}
+
+	# The bar follows Task 6's dominance figures. Each month the country's variable takes the script
+	# value and the entry's bar takes the variable (the heir education entry's pattern). A paused system
+	# leaves the bar where it stood.
+	on_monthly_pulse = {
+		effect = {
+			if = {
+				limit = { te_cm_system_enabled = yes }
+				set_variable = { name = te_cm_bar_polynesian value = te_cmg_polynesian_bar_pct }
+				scope:journal_entry = {
+					set_bar_progress = { name = te_cmg_polynesian_bar value = root.var:te_cm_bar_polynesian }
+				}
+			}
+		}
+	}
+
+	can_revolution_inherit = yes
+	can_deactivate = no
+}

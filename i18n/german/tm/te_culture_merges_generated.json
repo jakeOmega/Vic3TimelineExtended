@@ -2975,6 +2975,86 @@
   "en": "$spanish$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_latin_spanish').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
   "de": "Pops der Kultur $spanish$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_latin_spanish').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
  },
+ "je_te_cm_mongol": {
+  "en": "Cultural Merge: $mongol$",
+  "de": "Kulturverschmelzung: $mongol$"
+ },
+ "je_te_cm_mongol_complete_conclusion_desc": {
+  "en": "The merge is complete. $mongol$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $mongol$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
+ },
+ "je_te_cm_mongol_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $buryat$ pops would become part of the existing $mongol$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $kalmyk$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_mongol_opt_kalmyk')]",
+  "de": "Eng verwandte Völker können sich irgendwann als eine Nation begreifen. Hier würden Pops der Kultur $buryat$ Teil der bestehenden Kultur $mongol$: Im Lauf der Jahrzehnte assimilieren sie sich in sie, und sobald sie den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur. Pops der Kultur $kalmyk$ können sich anschließen, sobald auch sie die Bedingungen erfüllen.\\n\\n#b Stand jeder optionalen Kultur:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_mongol_opt_kalmyk')]"
+ },
+ "je_te_cm_mongol_status_accept_buryat": {
+  "en": "$buryat$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $buryat$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_mongol_status_accept_mongol": {
+  "en": "$mongol$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $mongol$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_mongol_status_busy_1": {
+  "en": "$mongol$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $mongol$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_mongol_status_busy_2": {
+  "en": "$buryat$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $buryat$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_mongol_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $mongol$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und die Kultur $mongol$ ist deren Nationalkultur. Eine Kultur, die sich uns angeschlossen hat, wird in unserem Einflussbereich noch umgewandelt. Die Liste unten zeigt den Fortschritt. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_mongol_status_carry_open": {
+  "en": "The merge is complete, and $mongol$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "de": "Die Verschmelzung ist abgeschlossen, und die Kultur $mongol$ ist eine Nationalkultur. Eine unten aufgeführte Kultur, die sich hier qualifiziert, schließt sich bei der nächsten jährlichen Volkszählung uns an, und unser Einflussbereich wandelt sie von da an um."
+ },
+ "je_te_cm_mongol_status_complete": {
+  "en": "The merge is complete: $mongol$ is the national culture across the sphere. Cultures that qualify later can still join.",
+  "de": "Die Verschmelzung ist abgeschlossen: $mongol$ ist in der gesamten Einflusssphäre die Nationalkultur. Kulturen, welche die Bedingungen später erfüllen, können sich noch anschließen."
+ },
+ "je_te_cm_mongol_status_hold_buryat": {
+  "en": "$buryat$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_buryat').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $buryat$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_buryat').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_mongol_status_hold_mongol": {
+  "en": "$mongol$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_mongol').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $mongol$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_mongol').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_mongol_status_late": {
+  "en": "The merge is complete for its core cultures, and $mongol$ is their national culture. A culture that joined later is still converting: in its homeland $mongol$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_mongol_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und $mongol$ ist ihre Nationalkultur. Eine Kultur, die sich später angeschlossen hat, wandelt sich noch um: In ihrem Heimatland stellt $mongol$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_mongol_lowest_dom_all')|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_mongol_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $mongol$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_mongol_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung läuft. Im Heimatland der am wenigsten umgewandelten Teilkultur stellt $mongol$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_mongol_lowest_dom')|%0] der Pops; bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_mongol_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "de": "Der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die nächste jährliche Volkszählung wird das berücksichtigen."
+ },
+ "je_te_cm_mongol_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_mongol').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_mongol').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "de": "Der Lebensstandard der Kernkulturen liegt zu weit auseinander: Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_mongol').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_mongol').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] am schlechtesten. Der Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1] muss zu Beginn unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "je_te_cm_mongol_status_stalled_hold_buryat": {
+  "en": "The merge is stalled: no constituent culture converts while $buryat$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_buryat').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $buryat$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_buryat').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_mongol_status_stalled_hold_mongol": {
+  "en": "The merge is stalled: no constituent culture converts while $mongol$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_mongol').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $mongol$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_mongol').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_mongol_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "de": "Die Verschmelzung stockt, doch der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die Umwandlung geht mit der nächsten jährlichen Volkszählung weiter."
+ },
+ "je_te_cm_mongol_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_mongol').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_mongol').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_mongol').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_mongol').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
  "je_te_cm_nguni": {
   "en": "Cultural Merge: $cm_nguni$",
   "de": "Kulturverschmelzung: $cm_nguni$"
@@ -3730,6 +3810,86 @@
  "je_te_cm_platine_status_stalled_sol_wide": {
   "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_platine').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_platine').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_platine').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_platine').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_platine').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
   "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_platine').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_platine').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_platine').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_platine').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_platine').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
+ "je_te_cm_polynesian": {
+  "en": "Cultural Merge: $polynesian$",
+  "de": "Kulturverschmelzung: $polynesian$"
+ },
+ "je_te_cm_polynesian_complete_conclusion_desc": {
+  "en": "The merge is complete. $polynesian$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $polynesian$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
+ },
+ "je_te_cm_polynesian_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. Here $hawaiian$ pops would become part of the existing $polynesian$ culture: over the decades they assimilate into it, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $maori$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_polynesian_opt_maori')]",
+  "de": "Eng verwandte Völker können sich irgendwann als eine Nation begreifen. Hier würden Pops der Kultur $hawaiian$ Teil der bestehenden Kultur $polynesian$: Im Lauf der Jahrzehnte assimilieren sie sich in sie, und sobald sie den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur. Pops der Kultur $maori$ können sich anschließen, sobald auch sie die Bedingungen erfüllen.\\n\\n#b Stand jeder optionalen Kultur:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_polynesian_opt_maori')]"
+ },
+ "je_te_cm_polynesian_status_accept_hawaiian": {
+  "en": "$hawaiian$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $hawaiian$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_polynesian_status_accept_polynesian": {
+  "en": "$polynesian$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $polynesian$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_polynesian_status_busy_1": {
+  "en": "$polynesian$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $polynesian$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_polynesian_status_busy_2": {
+  "en": "$hawaiian$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $hawaiian$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_polynesian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $polynesian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und die Kultur $polynesian$ ist deren Nationalkultur. Eine Kultur, die sich uns angeschlossen hat, wird in unserem Einflussbereich noch umgewandelt. Die Liste unten zeigt den Fortschritt. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_polynesian_status_carry_open": {
+  "en": "The merge is complete, and $polynesian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "de": "Die Verschmelzung ist abgeschlossen, und die Kultur $polynesian$ ist eine Nationalkultur. Eine unten aufgeführte Kultur, die sich hier qualifiziert, schließt sich bei der nächsten jährlichen Volkszählung uns an, und unser Einflussbereich wandelt sie von da an um."
+ },
+ "je_te_cm_polynesian_status_complete": {
+  "en": "The merge is complete: $polynesian$ is the national culture across the sphere. Cultures that qualify later can still join.",
+  "de": "Die Verschmelzung ist abgeschlossen: $polynesian$ ist in der gesamten Einflusssphäre die Nationalkultur. Kulturen, welche die Bedingungen später erfüllen, können sich noch anschließen."
+ },
+ "je_te_cm_polynesian_status_hold_hawaiian": {
+  "en": "$hawaiian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_hawaiian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $hawaiian$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_hawaiian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_polynesian_status_hold_polynesian": {
+  "en": "$polynesian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_polynesian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $polynesian$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_polynesian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_polynesian_status_late": {
+  "en": "The merge is complete for its core cultures, and $polynesian$ is their national culture. A culture that joined later is still converting: in its homeland $polynesian$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_polynesian_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und $polynesian$ ist ihre Nationalkultur. Eine Kultur, die sich später angeschlossen hat, wandelt sich noch um: In ihrem Heimatland stellt $polynesian$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_polynesian_lowest_dom_all')|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_polynesian_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $polynesian$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_polynesian_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung läuft. Im Heimatland der am wenigsten umgewandelten Teilkultur stellt $polynesian$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_polynesian_lowest_dom')|%0] der Pops; bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_polynesian_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "de": "Der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die nächste jährliche Volkszählung wird das berücksichtigen."
+ },
+ "je_te_cm_polynesian_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_polynesian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_polynesian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "de": "Der Lebensstandard der Kernkulturen liegt zu weit auseinander: Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_polynesian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_polynesian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] am schlechtesten. Der Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1] muss zu Beginn unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "je_te_cm_polynesian_status_stalled_hold_hawaiian": {
+  "en": "The merge is stalled: no constituent culture converts while $hawaiian$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_hawaiian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $hawaiian$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_hawaiian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_polynesian_status_stalled_hold_polynesian": {
+  "en": "The merge is stalled: no constituent culture converts while $polynesian$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_polynesian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $polynesian$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_polynesian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_polynesian_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "de": "Die Verschmelzung stockt, doch der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die Umwandlung geht mit der nächsten jährlichen Volkszählung weiter."
+ },
+ "je_te_cm_polynesian_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_polynesian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_polynesian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_polynesian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_polynesian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
  },
  "je_te_cm_scandinavian": {
   "en": "Cultural Merge: $cm_scandinavian$",
@@ -7467,6 +7627,118 @@
   "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_latin').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_latin').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_latin').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_latin').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_latin').GetValue|1].",
   "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_latin').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_latin').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_latin').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_latin').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_latin').GetValue|1]."
  },
+ "te_cmg_mongol_core_1_tt": {
+  "en": "$mongol$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
+  "de": "Pops der Kultur $mongol$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
+ },
+ "te_cmg_mongol_core_2_tt": {
+  "en": "$buryat$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
+  "de": "Pops der Kultur $buryat$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
+ },
+ "te_cmg_mongol_core_switched": {
+  "en": "$buryat$ has switched",
+  "de": "$buryat$ hat gewechselt"
+ },
+ "te_cmg_mongol_done_core_tt": {
+  "en": "$buryat$ pops have all switched to $mongol$.",
+  "de": "Die Pops der Kultur $buryat$ sind alle zu $mongol$ gewechselt."
+ },
+ "te_cmg_mongol_opt_kalmyk_accept": {
+  "en": "#b $kalmyk$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur #b $kalmyk$#! sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "te_cmg_mongol_opt_kalmyk_busy": {
+  "en": "#b $kalmyk$#! pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur #b $kalmyk$#! sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "te_cmg_mongol_opt_kalmyk_hold": {
+  "en": "#b $kalmyk$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_kalmyk').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur #b $kalmyk$#! sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_kalmyk').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined": {
+  "en": "#b $kalmyk$#! pops have joined: in their homeland $mongol$ holds [GetGlobalVariable('te_cm_dom_mongol_kalmyk').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kalmyk$ pop switches.",
+  "de": "Pops der Kultur #b $kalmyk$#! haben sich angeschlossen: In ihrem Heimatland stellt die Kultur $mongol$ [GetGlobalVariable('te_cm_dom_mongol_kalmyk').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbliebenen Pops der Kultur $kalmyk$."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_hold": {
+  "en": "#b $kalmyk$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_kalmyk').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "de": "Pops der Kultur #b $kalmyk$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_kalmyk').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_hold_idle": {
+  "en": "#b $kalmyk$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_kalmyk').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_kalmyk').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $kalmyk$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_mongol_kalmyk').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_kalmyk').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_new": {
+  "en": "#b $kalmyk$#! pops have joined and convert to $mongol$ each year. The next yearly census measures $mongol$'s share of their homeland.",
+  "de": "Pops der Kultur #b $kalmyk$#! haben sich angeschlossen und wechseln jedes Jahr zur Kultur $mongol$. Die nächste jährliche Zählung misst den Anteil der Kultur $mongol$ an ihrem Heimatland."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_other": {
+  "en": "#b $kalmyk$#! pops have joined under another country, whose sphere converts them: in their homeland $mongol$ holds [GetGlobalVariable('te_cm_dom_mongol_kalmyk').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kalmyk$ pop switches.",
+  "de": "#b Pops der Kultur $kalmyk$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie umwandelt: In ihrer Heimat hält die Kultur $mongol$ [GetGlobalVariable('te_cm_dom_mongol_kalmyk').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbleibenden Pops der Kultur $kalmyk$."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_other_new": {
+  "en": "#b $kalmyk$#! pops have joined under another country, whose sphere converts them to $mongol$ each year.",
+  "de": "#b Pops der Kultur $kalmyk$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie jedes Jahr zur Kultur $mongol$ umwandelt."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_sol": {
+  "en": "#b $kalmyk$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Pops der Kultur #b $kalmyk$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt."
+ },
+ "te_cmg_mongol_opt_kalmyk_joined_sol_idle": {
+  "en": "#b $kalmyk$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_kalmyk').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $kalmyk$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_kalmyk').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_mongol_opt_kalmyk_ready": {
+  "en": "#b $kalmyk$#! pops qualify and join when the merge begins.",
+  "de": "Pops der Kultur #b $kalmyk$#! erfüllen die Bedingungen und schließen sich an, sobald die Verschmelzung beginnt."
+ },
+ "te_cmg_mongol_opt_kalmyk_ready_running": {
+  "en": "#b $kalmyk$#! pops qualify and join at the next yearly census.",
+  "de": "Pops der Kultur #b $kalmyk$#! erfüllen die Bedingungen und schließen sich bei der nächsten jährlichen Zählung an."
+ },
+ "te_cmg_mongol_opt_kalmyk_sol": {
+  "en": "#b $kalmyk$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $kalmyk$#! liegt zu weit unter dem der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_mongol_opt_kalmyk_sol_close": {
+  "en": "#b $kalmyk$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_mongol_kalmyk').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1]) now: the next yearly census counts it.",
+  "de": "Der Lebensstandard der Pops der Kultur #b $kalmyk$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_mongol_kalmyk').GetValue|1], liegt jetzt nah genug an dem der Kernkulturen ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1]): Die nächste jährliche Zählung berücksichtigt sie."
+ },
+ "te_cmg_mongol_opt_kalmyk_sol_core": {
+  "en": "#b $kalmyk$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "de": "Pops der Kultur #b $kalmyk$#! werden gehalten und akzeptiert. Ihr Lebensstandard wird mit dem der Kernkulturen verglichen, sobald auch jede Kernkultur gehalten und akzeptiert wird."
+ },
+ "te_cmg_mongol_opt_kalmyk_sol_result": {
+  "en": "#b $kalmyk$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_mongol_kalmyk').GetValue|1], is too far below that of $mongol$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $kalmyk$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_mongol_kalmyk').GetValue|1], liegt zu weit unter dem der Pops der Kultur $mongol$ in den Heimatländern der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_mongol_opt_kalmyk_sol_wide": {
+  "en": "#b $kalmyk$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_mongol_kalmyk').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_mongol_opt_kalmyk_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "de": "Pops der Kultur #b $kalmyk$#! leben zu weit unter dem Lebensstandard der Kernkulturen: Ihrer beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_mongol_kalmyk').GetValue|1], der der Kernkulturen reicht von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1], ein Abstand von [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_mongol_opt_kalmyk_sol_gap')|1] unter der bestgestellten Kernkultur, wo weniger als [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] nötig sind."
+ },
+ "te_cmg_mongol_opt_kalmyk_switched": {
+  "en": "#b $kalmyk$#! pops have all switched to $mongol$.",
+  "de": "Die Pops der Kultur #b $kalmyk$#! sind alle zu $mongol$ gewechselt."
+ },
+ "te_cmg_mongol_opt_kalmyk_switched_away": {
+  "en": "#b $kalmyk$#! pops have switched to another merge's culture and can't join this one.",
+  "de": "Pops der Kultur #b $kalmyk$#! sind zur Kultur einer anderen Verschmelzung gewechselt und können sich dieser nicht anschließen."
+ },
+ "te_cmg_mongol_opt_kalmyk_tech": {
+  "en": "#b $kalmyk$#! pops can join only once $pan-nationalism$ is researched.",
+  "de": "Pops der Kultur #b $kalmyk$#! können sich erst anschließen, wenn die Technologie $pan-nationalism$ erforscht ist."
+ },
+ "te_cmg_mongol_opt_kalmyk_unmeasured": {
+  "en": "#b $kalmyk$#! pops have not been counted yet: the next yearly census counts them.",
+  "de": "Pops der Kultur #b $kalmyk$#! wurden noch nicht gezählt: Die nächste jährliche Zählung erfasst sie."
+ },
+ "te_cmg_mongol_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $mongol$ or $buryat$.",
+  "de": "Eine Kernkultur der Verschmelzung oder ihr Ergebnis ist hier eine Primärkultur: $mongol$ oder $buryat$."
+ },
+ "te_cmg_mongol_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_mongol').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_mongol').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1].",
+  "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_mongol').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_mongol').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_mongol').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_mongol').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_mongol').GetValue|1]."
+ },
  "te_cmg_nguni_core_1_tt": {
   "en": "$nguni$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
   "de": "Pops der Kultur $nguni$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
@@ -8803,6 +9075,118 @@
   "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_platine').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_platine').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_platine').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_platine').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_platine').GetValue|1].",
   "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_platine').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_platine').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_platine').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_platine').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_platine').GetValue|1]."
  },
+ "te_cmg_polynesian_core_1_tt": {
+  "en": "$polynesian$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
+  "de": "Pops der Kultur $polynesian$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
+ },
+ "te_cmg_polynesian_core_2_tt": {
+  "en": "$hawaiian$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
+  "de": "Pops der Kultur $hawaiian$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
+ },
+ "te_cmg_polynesian_core_switched": {
+  "en": "$hawaiian$ has switched",
+  "de": "$hawaiian$ hat gewechselt"
+ },
+ "te_cmg_polynesian_done_core_tt": {
+  "en": "$hawaiian$ pops have all switched to $polynesian$.",
+  "de": "Die Pops der Kultur $hawaiian$ sind alle zu $polynesian$ gewechselt."
+ },
+ "te_cmg_polynesian_opt_maori_accept": {
+  "en": "#b $maori$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur #b $maori$#! sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "te_cmg_polynesian_opt_maori_busy": {
+  "en": "#b $maori$#! pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur #b $maori$#! sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "te_cmg_polynesian_opt_maori_hold": {
+  "en": "#b $maori$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_maori').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur #b $maori$#! sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_maori').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_polynesian_opt_maori_joined": {
+  "en": "#b $maori$#! pops have joined: in their homeland $polynesian$ holds [GetGlobalVariable('te_cm_dom_polynesian_maori').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $maori$ pop switches.",
+  "de": "Pops der Kultur #b $maori$#! haben sich angeschlossen: In ihrem Heimatland stellt die Kultur $polynesian$ [GetGlobalVariable('te_cm_dom_polynesian_maori').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbliebenen Pops der Kultur $maori$."
+ },
+ "te_cmg_polynesian_opt_maori_joined_hold": {
+  "en": "#b $maori$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_maori').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "de": "Pops der Kultur #b $maori$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_maori').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt."
+ },
+ "te_cmg_polynesian_opt_maori_joined_hold_idle": {
+  "en": "#b $maori$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_maori').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_maori').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $maori$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_polynesian_maori').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_maori').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_polynesian_opt_maori_joined_new": {
+  "en": "#b $maori$#! pops have joined and convert to $polynesian$ each year. The next yearly census measures $polynesian$'s share of their homeland.",
+  "de": "Pops der Kultur #b $maori$#! haben sich angeschlossen und wechseln jedes Jahr zur Kultur $polynesian$. Die nächste jährliche Zählung misst den Anteil der Kultur $polynesian$ an ihrem Heimatland."
+ },
+ "te_cmg_polynesian_opt_maori_joined_other": {
+  "en": "#b $maori$#! pops have joined under another country, whose sphere converts them: in their homeland $polynesian$ holds [GetGlobalVariable('te_cm_dom_polynesian_maori').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $maori$ pop switches.",
+  "de": "#b Pops der Kultur $maori$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie umwandelt: In ihrer Heimat hält die Kultur $polynesian$ [GetGlobalVariable('te_cm_dom_polynesian_maori').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbleibenden Pops der Kultur $maori$."
+ },
+ "te_cmg_polynesian_opt_maori_joined_other_new": {
+  "en": "#b $maori$#! pops have joined under another country, whose sphere converts them to $polynesian$ each year.",
+  "de": "#b Pops der Kultur $maori$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie jedes Jahr zur Kultur $polynesian$ umwandelt."
+ },
+ "te_cmg_polynesian_opt_maori_joined_sol": {
+  "en": "#b $maori$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Pops der Kultur #b $maori$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt."
+ },
+ "te_cmg_polynesian_opt_maori_joined_sol_idle": {
+  "en": "#b $maori$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_maori').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $maori$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_maori').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_polynesian_opt_maori_ready": {
+  "en": "#b $maori$#! pops qualify and join when the merge begins.",
+  "de": "Pops der Kultur #b $maori$#! erfüllen die Bedingungen und schließen sich an, sobald die Verschmelzung beginnt."
+ },
+ "te_cmg_polynesian_opt_maori_ready_running": {
+  "en": "#b $maori$#! pops qualify and join at the next yearly census.",
+  "de": "Pops der Kultur #b $maori$#! erfüllen die Bedingungen und schließen sich bei der nächsten jährlichen Zählung an."
+ },
+ "te_cmg_polynesian_opt_maori_sol": {
+  "en": "#b $maori$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $maori$#! liegt zu weit unter dem der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_polynesian_opt_maori_sol_close": {
+  "en": "#b $maori$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_polynesian_maori').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1]) now: the next yearly census counts it.",
+  "de": "Der Lebensstandard der Pops der Kultur #b $maori$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_polynesian_maori').GetValue|1], liegt jetzt nah genug an dem der Kernkulturen ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1]): Die nächste jährliche Zählung berücksichtigt sie."
+ },
+ "te_cmg_polynesian_opt_maori_sol_core": {
+  "en": "#b $maori$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "de": "Pops der Kultur #b $maori$#! werden gehalten und akzeptiert. Ihr Lebensstandard wird mit dem der Kernkulturen verglichen, sobald auch jede Kernkultur gehalten und akzeptiert wird."
+ },
+ "te_cmg_polynesian_opt_maori_sol_result": {
+  "en": "#b $maori$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_polynesian_maori').GetValue|1], is too far below that of $polynesian$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $maori$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_polynesian_maori').GetValue|1], liegt zu weit unter dem der Pops der Kultur $polynesian$ in den Heimatländern der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_polynesian_opt_maori_sol_wide": {
+  "en": "#b $maori$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_polynesian_maori').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_polynesian_opt_maori_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "de": "Pops der Kultur #b $maori$#! leben zu weit unter dem Lebensstandard der Kernkulturen: Ihrer beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_polynesian_maori').GetValue|1], der der Kernkulturen reicht von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1], ein Abstand von [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_polynesian_opt_maori_sol_gap')|1] unter der bestgestellten Kernkultur, wo weniger als [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] nötig sind."
+ },
+ "te_cmg_polynesian_opt_maori_switched": {
+  "en": "#b $maori$#! pops have all switched to $polynesian$.",
+  "de": "Die Pops der Kultur #b $maori$#! sind alle zu $polynesian$ gewechselt."
+ },
+ "te_cmg_polynesian_opt_maori_switched_away": {
+  "en": "#b $maori$#! pops have switched to another merge's culture and can't join this one.",
+  "de": "Pops der Kultur #b $maori$#! sind zur Kultur einer anderen Verschmelzung gewechselt und können sich dieser nicht anschließen."
+ },
+ "te_cmg_polynesian_opt_maori_tech": {
+  "en": "#b $maori$#! pops can join only once $pan-nationalism$ is researched.",
+  "de": "Pops der Kultur #b $maori$#! können sich erst anschließen, wenn die Technologie $pan-nationalism$ erforscht ist."
+ },
+ "te_cmg_polynesian_opt_maori_unmeasured": {
+  "en": "#b $maori$#! pops have not been counted yet: the next yearly census counts them.",
+  "de": "Pops der Kultur #b $maori$#! wurden noch nicht gezählt: Die nächste jährliche Zählung erfasst sie."
+ },
+ "te_cmg_polynesian_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $polynesian$ or $hawaiian$.",
+  "de": "Eine Kernkultur der Verschmelzung oder ihr Ergebnis ist hier eine Primärkultur: $polynesian$ oder $hawaiian$."
+ },
+ "te_cmg_polynesian_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_polynesian').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_polynesian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1].",
+  "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_polynesian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_polynesian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_polynesian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_polynesian').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_polynesian').GetValue|1]."
+ },
  "te_cmg_scandinavian_core_1_tt": {
   "en": "$swedish$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
   "de": "Pops der Kultur $swedish$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
@@ -9203,6 +9587,18 @@
   "en": "$cm_latin$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "de": "Die Kultur $cm_latin$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
  },
+ "te_cmg_start_mongol_button": {
+  "en": "Begin the $mongol$ Merge",
+  "de": "Verschmelzung zu $mongol$ beginnen"
+ },
+ "te_cmg_start_mongol_button_desc": {
+  "en": "Starts the merge of $mongol$ and $buryat$. $mongol$ becomes a primary culture here if it isn't one already. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $mongol$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "de": "Beginnt die Verschmelzung von $mongol$ und $buryat$. Die Kultur $mongol$ wird hier zur Primärkultur, falls sie es nicht schon ist. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren: jedes Jahr ein Teil ihrer Pops, in Klientelstaaten und bei Blockmitgliedern langsamer. Eine Kultur, die die Bedingungen später erfüllt, schließt sich dann an. Sobald $mongol$ [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] des Heimatlandes einer Kultur stellt, wechselt jeder verbliebene Pop dieser Kultur auf einmal."
+ },
+ "te_cmg_start_mongol_effect_tt": {
+  "en": "$mongol$ becomes a primary culture here if it isn't one already and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "de": "Die Kultur $mongol$ wird hier zur Primärkultur, falls sie es nicht schon ist, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
  "te_cmg_start_nguni_button": {
   "en": "Begin the $cm_nguni$ Merge",
   "de": "Verschmelzung zu $cm_nguni$ beginnen"
@@ -9286,6 +9682,18 @@
  "te_cmg_start_platine_effect_tt": {
   "en": "$cm_platine$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "de": "Die Kultur $cm_platine$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
+ "te_cmg_start_polynesian_button": {
+  "en": "Begin the $polynesian$ Merge",
+  "de": "Verschmelzung zu $polynesian$ beginnen"
+ },
+ "te_cmg_start_polynesian_button_desc": {
+  "en": "Starts the merge of $polynesian$ and $hawaiian$. $polynesian$ becomes a primary culture here if it isn't one already. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $polynesian$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "de": "Beginnt die Verschmelzung von $polynesian$ und $hawaiian$. Die Kultur $polynesian$ wird hier zur Primärkultur, falls sie es nicht schon ist. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren: jedes Jahr ein Teil ihrer Pops, in Klientelstaaten und bei Blockmitgliedern langsamer. Eine Kultur, die die Bedingungen später erfüllt, schließt sich dann an. Sobald $polynesian$ [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] des Heimatlandes einer Kultur stellt, wechselt jeder verbliebene Pop dieser Kultur auf einmal."
+ },
+ "te_cmg_start_polynesian_effect_tt": {
+  "en": "$polynesian$ becomes a primary culture here if it isn't one already and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "de": "Die Kultur $polynesian$ wird hier zur Primärkultur, falls sie es nicht schon ist, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
  },
  "te_cmg_start_scandinavian_button": {
   "en": "Begin the $cm_scandinavian$ Merge",

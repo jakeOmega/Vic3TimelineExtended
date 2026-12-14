@@ -47,7 +47,9 @@ Hand-set tiers (spec section 3: vanilla's traits sometimes disagree with history
 * tier 1: Occitan, Walloon (heritage Netherlandish, not Gallic), French (which
   Walloon's heritage would otherwise put at tier 2), Han with Yue, Hakka and Min
   (four vanilla languages, one Han identity), Japanese with Ryukyuan, Kannada
-  (heritage Deccani, not Carnatic), and Mazanderani (Tabari, its own language);
+  (heritage Deccani, not Carnatic), Mazanderani (Tabari, its own language), and
+  Mongol with Buryat (its own language in vanilla, often counted a dialect of
+  Mongolian);
 * tier 3: Catalan, which shares Occitan's language but stays a later join.
 """
 
@@ -415,6 +417,21 @@ MERGES: tuple[Merge, ...] = (
         core=(_p("swahili"), _p("nyamwezi"), _p("sukuma")),
         optional=(_p("yao"), _p("makua"), _p("lacustrine_bantu"), _p("kikuyu")),
         gate=GATE_SCHOOLING_STANDARD,
+    ),
+    # New merges go at the end: a merge's 1-based place in this tuple is the index te_cm_in_<c> stores in a save.
+    # Two revival merges for challenge runs (cross-family spec section 9.4). Pan-Mongol is the Pan-Mongolist programme of
+    # 1911: Buryat's homeland is Russia's, so Mongolia starts it only once its sphere holds Buryatia. Buryat is its own
+    # language in vanilla (tier 3 by its traits) and is set to tier 1 by hand, as Mazanderani is, since it is often
+    # counted a dialect of Mongolian. Polynesian, Hawaiian and Maori share a language and a heritage.
+    Merge(
+        "mongol", "mongol", None,
+        core=(_p("mongol", tier=1), _p("buryat", tier=1)),
+        optional=(_p("kalmyk"),),
+    ),
+    Merge(
+        "polynesian", "polynesian", None,
+        core=(_p("polynesian"), _p("hawaiian")),
+        optional=(_p("maori"),),
     ),
 )
 

@@ -134,6 +134,14 @@ te_cm_core_names = {
 		localization_key = te_cmg_east_african_core_names
 	}
 	text = {
+		trigger = { cu:mongol ?= this }
+		localization_key = te_cmg_mongol_core_names
+	}
+	text = {
+		trigger = { cu:polynesian ?= this }
+		localization_key = te_cmg_polynesian_core_names
+	}
+	text = {
 		localization_key = te_cmg_core_names_none
 	}
 }
@@ -268,6 +276,14 @@ te_cm_core_switched = {
 	text = {
 		trigger = { cu:cm_east_african ?= this }
 		localization_key = te_cmg_east_african_core_switched
+	}
+	text = {
+		trigger = { cu:mongol ?= this }
+		localization_key = te_cmg_mongol_core_switched
+	}
+	text = {
+		trigger = { cu:polynesian ?= this }
+		localization_key = te_cmg_polynesian_core_switched
 	}
 	text = {
 		localization_key = te_cmg_core_switched_none

@@ -494,7 +494,7 @@ class GeneratedTest(unittest.TestCase):
         self.assertIn("cu:cm_german ?= this", squash(CUSTOM_LOC.read_text(encoding="utf-8-sig")))
 
     def test_the_switched_phrase_takes_the_verb_its_number_takes(self):
-        # One culture folded in (seven absorb merges: French takes in Occitan) "has switched"; several "have all switched".
+        # One culture folded in (nine absorb merges: French takes in Occitan) "has switched"; several "have all switched".
         self.assertEqual(LOC["te_cmg_french_core_switched"], "$occitan$ has switched")
         self.assertEqual(LOC["te_cmg_german_core_switched"], "$north_german$ and $south_german$ have all switched")
         self.assertEqual(LOC["te_cmg_core_switched_none"], "its constituent cultures have all switched")
@@ -508,7 +508,8 @@ class GeneratedTest(unittest.TestCase):
                 self.assertEqual(phrase, names + " has switched", merge.key)
             else:
                 self.assertEqual(phrase, names + " have all switched", merge.key)
-        self.assertEqual(sorted(singles), ["british", "dutch", "finnish", "french", "hungarian", "japanese", "persian"])
+        self.assertEqual(sorted(singles), ["british", "dutch", "finnish", "french", "hungarian", "japanese", "mongol", "persian",
+                                          "polynesian"])
 
     def test_the_completion_lines_read_the_switched_phrase(self):
         lines = ["te_culture_merge.4.d", "te_culture_merge.4.d_homeland", "te_culture_merge.4.d_primary",

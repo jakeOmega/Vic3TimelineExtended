@@ -459,9 +459,9 @@ their new culture, and each merge carries on when the rule is turned back on.
 
 ### Merges and their cultures
 
-The mod defines 32 merges. A merge's core cultures must all qualify before it
+The mod defines 34 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
-or after it is complete. Most merges make a new culture, and eleven, marked
+or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as
 French takes in Occitan. A culture can belong to several merges,
 but to only one running merge at a time. The tier, explained
