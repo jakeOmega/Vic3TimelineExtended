@@ -245,20 +245,6 @@ te_demog_workforce_clear = {
 
 # ---- The country's figures (the tab, the bills, the linked pension positions) ----------------------------------
 
-# THIS = a country, before te_demog_country_census's state loop: the people-weighted sums' locals (weights in
-# millions of people, te_dg_c_s_pm, as the country's e0).
-te_demog_work_country_init = {
-	set_local_variable = { name = te_dg_c_wk_pm value = 0 }
-	set_local_variable = { name = te_dg_c_wa_w value = 0 }
-	set_local_variable = { name = te_dg_c_wkr_w value = 0 }
-	set_local_variable = { name = te_dg_c_pens_w value = 0 }
-	set_local_variable = { name = te_dg_c_need_w value = 0 }
-	set_local_variable = { name = te_dg_c_old_w value = 0 }
-	set_local_variable = { name = te_dg_c_past_w value = 0 }
-	set_local_variable = { name = te_dg_c_wfe_pm value = 0 }
-	set_local_variable = { name = te_dg_c_wfe_w value = 0 }
-}
-
 # THIS = a census state inside te_demog_country_census's loop, after its weight te_dg_c_s_pm: a state from before step
 # 1's figures (an old save's, until its next count) adds nothing; nor does one before its first walk under this build
 # to the engine's figure.
@@ -308,21 +294,10 @@ te_demog_work_country_store = {
 		limit = { local_var:te_dg_c_wfe_pm > 0 }
 		set_variable = { name = te_dg_wf_engine value = { value = local_var:te_dg_c_wfe_w divide = { value = local_var:te_dg_c_wfe_pm min = 0.00001 } } }
 	}
-	te_demog_bills_refresh = yes
-	# the console's census log (te_debug_demog.1 option b): a TE_DEMOG_WORKC line (te_debug_demog_effects.txt)
-	if = {
-		limit = { te_demog_census_log_on = yes }
-		te_debug_demog_work_census_line = yes
-	}
-}
-
-# ---- The bills (§2.3, §2.4) -------------------------------------------------------------------------------------
-
-# THIS = ROOT = a country (te_demog_work_country_store): the pension bill under Full and Old Age Pension, with
-# pensioners counted and Social Security above 0; the health bill under Full. Otherwise each goes, with its variable.
-# No bill under UBI or Post-Scarcity (no pension age; the old are paid as everyone is). The one refresh site of
-# te_demog_pension_bill and te_demog_health_bill_* (te_demog_bills_apply).
-te_demog_bills_refresh = {
+	# THIS = ROOT = a country (te_demog_work_country_store): the pension bill under Full and Old Age Pension, with
+	# pensioners counted and Social Security above 0; the health bill under Full. Otherwise each goes, with its variable.
+	# No bill under UBI or Post-Scarcity (no pension age; the old are paid as everyone is). The one refresh site of
+	# te_demog_pension_bill and te_demog_health_bill_* (te_demog_bills_apply).
 	if = {
 		limit = {
 			te_demog_effects_run = yes
@@ -348,7 +323,14 @@ te_demog_bills_refresh = {
 		remove_variable = te_dg_health_term
 	}
 	te_demog_bills_apply = yes
+	# the console's census log (te_debug_demog.1 option b): a TE_DEMOG_WORKC line (te_debug_demog_effects.txt)
+	if = {
+		limit = { te_demog_census_log_on = yes }
+		te_debug_demog_work_census_line = yes
+	}
 }
+
+# ---- The bills (§2.3, §2.4) -------------------------------------------------------------------------------------
 
 te_demog_bills_apply = {
 	if = {
@@ -416,20 +398,6 @@ te_demog_pension_age_from_position = {
 	}
 	else = {
 		set_variable = { name = te_dg_pension_age value = te_demog_k_pension_age_standard }
-	}
-}
-
-# THIS = a country, on its yearly pulse after te_demog_pension_age_refresh: a linked position's age a year toward five
-# years below the country's old-age threshold, at least 65 (late-game §2.2).
-te_demog_pension_link_drift = {
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			te_demog_has_pension_law = yes
-			te_demog_pension_is_linked = yes
-			has_variable = te_dg_pension_age
-		}
-		change_variable = { name = te_dg_pension_age add = te_demog_pension_link_step }
 	}
 }
 
@@ -599,26 +567,3 @@ te_demog_pension_ai = {
 	}
 }
 
-# THIS = ROOT = a civil war's winner (te_civil_war_on_won, after te_civil_war_resolve_sides: var:te_cw_rebels_won,
-# scope:te_cw_loser), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner takes the old
-# government's pension setting and bills from scope:te_cw_loser where it holds none (as te_demog_ms_repair_after_civil_war
-# does for the measures), then has the position's interest groups and both bills back at once rather than within a
-# year: the age refresh keeps them only under Old Age Pension (and takes the bill off without it), the bills' apply puts
-# the modifiers back from the variables. A loyalist winner keeps its own modifiers and needs nothing.
-te_demog_pension_repair_after_civil_war = {
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			has_variable = te_cw_rebels_won
-			var:te_cw_rebels_won = 1
-			exists = scope:te_cw_loser
-		}
-		te_demog_ms_inherit = { NAME = te_dg_pension_pos }
-		te_demog_ms_inherit = { NAME = te_dg_pension_since }
-		te_demog_ms_inherit = { NAME = te_dg_pension_age }
-		te_demog_ms_inherit = { NAME = te_dg_pension_bill }
-		te_demog_ms_inherit = { NAME = te_dg_health_term }
-		te_demog_pension_age_refresh = yes
-		te_demog_bills_apply = yes
-	}
-}

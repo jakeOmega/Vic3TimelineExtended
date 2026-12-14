@@ -164,7 +164,7 @@ class ScriptTest(unittest.TestCase):
         self.assertIn("count = local_var:sr_emig_take", loop)
         self.assertIn("kill_population_in_state = { value = 250 strata = middle }", loop)
         self.assertIn("kill_population_in_state = { value = 250 strata = lower }", loop)
-        self.assertIn("te_demog_sr_note_settlers = yes", give)
+        self.assertIn("te_demog_cohorts_run = yes", give)
         self.assertIn("change_variable = { name = sr_emig_due subtract = local_var:sr_emig_took_now }", give)
         # Pass 2, the floors: whole batches, the due kept for pass 3.
         floors = _inner(self.month, "ordered_scope_state = {")
@@ -186,7 +186,7 @@ class ScriptTest(unittest.TestCase):
         self.assertIn("set_variable = { name = sr_emig_last_sent value = local_var:sr_emig_sent days = 40 }", self.month)
 
     def test_the_census_books_the_source_side_by_the_family_profile(self):
-        body = _block(self.census, "te_demog_sr_note_settlers")
+        body = _block(self.effects, "sr_emig_take_batches")   # the census's booking, inline after each state's take
         self.assertIn("te_demog_cohorts_run = yes", body)
         self.assertIn("te_demog_has_census = yes", body)
         self.assertIn("set_local_variable = { name = te_dg_rs_code value = 3 }", body)

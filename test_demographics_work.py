@@ -18,8 +18,9 @@ sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 import demographics_model as M  # noqa: E402
 import demographics_params as P  # noqa: E402
 from test_demographics_registry import (  # noqa: E402  (helpers and paths only: no TestCase)
-    CONSOLE_EFFECTS, DEBUG_EVENTS, DEMOG_MODIFIERS, EFFECTS, FAST_EFFECTS, WORK_EFFECTS, WORK_VALUES,
-    _block, _CountryEngine, _Engine, _engine_for, _gui_type, _raw_blocks, _text)
+    CONSOLE_EFFECTS, DEBUG_EVENTS, DEMOG_MODIFIERS, DEMOG_ON_ACTIONS, EFFECTS, WORK_EFFECTS, WORK_VALUES,
+    _block, _census_init, _CountryEngine, _Engine, _engine_for, _gui_type, _parse_script, _raw_blocks, _run_alone,
+    _text)
 
 DEBUG_VALUES = ROOT / "common" / "script_values" / "te_debug_demog_values.txt"
 SGUIS = ROOT / "common" / "scripted_guis" / "te_demog_sguis.txt"
@@ -284,7 +285,8 @@ class TestWorkforceTerm(unittest.TestCase):
     def test_one_refresh_site_beside_the_census_terms(self):
         """§2.1: refreshed by the census's yearly step from the state pulse (ROOT the state) and fast mode's clock step,
         beside te_demog_rates_refresh; the pair is added only in te_demog_workforce_apply."""
-        for path, effect in ((EFFECTS, "te_demog_state_yearly"), (FAST_EFFECTS, "te_demog_state_clock_step")):
+        for path, effect in ((DEMOG_ON_ACTIONS, "te_demog_state_yearly_on_action"),
+                             (ROOT / "events" / "te_demog_events.txt", "te_demog_events.2")):
             body = _block(_text(path), effect)
             self.assertIn("te_demog_workforce_refresh = yes", body, effect)
             self.assertLess(body.index("te_demog_rates_refresh = yes"), body.index("te_demog_workforce_refresh = yes"))
@@ -411,13 +413,13 @@ class TestPensionSetting(unittest.TestCase):
         self.assertEqual(eng.vars["te_dg_pension_age"], P.PENSION_LINK_FLOOR, "leaving Early raises it at once")
         for year, age in ((1951, 66.0), (1952, 67.0)):
             eng.fixtures["te_demog_ms_now"] = float(year)
-            eng.call("te_demog_pension_age_refresh")
-            eng.call("te_demog_pension_link_drift")
+            # the yearly pulse: the positions' ages, then the drift
+            _run_alone(eng, "te_demog_country_yearly_on_action", keep=("te_demog_pension_age_refresh",))
             self.assertEqual(eng.vars["te_dg_pension_age"], age)
         self.assertEqual(eng.vars["te_dg_pension_age"],
                          M.pension_position_age("linked_average", 66.0, 77.0))
         eng.vars["te_dg_old_age"] = 68.5
-        eng.call("te_demog_pension_link_drift")
+        _run_alone(eng, "te_demog_country_yearly_on_action", keep=("te_demog_pension_age_refresh",))
         self.assertEqual(eng.vars["te_dg_pension_age"], 66.0, "down a year, toward 63.5 floored at 65")
 
     def test_a_laws_activation_never_moves_a_linked_age(self):
@@ -426,9 +428,11 @@ class TestPensionSetting(unittest.TestCase):
                             te_dg_pension_pos=float(P.PENSION_POSITION_ID["linked_common"]), te_dg_pension_since=1940.0)
         eng.call("te_demog_pension_age_refresh")
         self.assertEqual(eng.vars["te_dg_pension_age"], 68.0)
-        yearly = _block(_text(EFFECTS), "te_demog_country_yearly")
-        self.assertLess(yearly.index("te_demog_pension_age_refresh = yes"), yearly.index("te_demog_pension_link_drift = yes"))
-        self.assertNotIn("te_demog_pension_link_drift", _text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt"))
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
+        self.assertLess(yearly.index("te_demog_pension_age_refresh = yes"),
+                        yearly.index("add = te_demog_pension_link_step"))
+        # the law hook refreshes the fixed positions only: the drift is the yearly pulse's
+        self.assertNotIn("te_demog_pension_link_step", _block(_text(DEMOG_ON_ACTIONS), "te_demog_pension_law_on_action"))
 
     def test_the_term_is_five_years_to_the_month(self):
         """te_dg_pension_since holds the date to the month (te_demog_ms_now), so a position chosen in June 1950 holds
@@ -541,7 +545,7 @@ class TestPensionAi(unittest.TestCase):
         self.assertNotIn("te_dg_pension_pos", self._ai(share=0.35, ai=False).vars)
 
     def test_it_runs_after_the_census_on_the_yearly_pulse(self):
-        yearly = _block(_text(EFFECTS), "te_demog_country_yearly")
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
         self.assertLess(yearly.index("te_demog_country_census = yes"), yearly.index("te_demog_pension_ai = yes"))
         body = _block(_text(WORK_EFFECTS), "te_demog_pension_ai")
         self.assertEqual(body.count("is_ai"), 1, "is_ai only decides whom it acts for")
@@ -553,8 +557,8 @@ class TestCivilWarRepair(unittest.TestCase):
 
     def test_wired_and_complete(self):
         on_won = _block(_text(ROOT / "common" / "on_actions" / "te_civil_war_on_actions.txt"), "te_civil_war_on_won")
-        self.assertIn("te_demog_pension_repair_after_civil_war = yes", on_won)
-        body = _block(_text(WORK_EFFECTS), "te_demog_pension_repair_after_civil_war")
+        self.assertIn("te_demog_effects_run = yes", on_won)
+        body = on_won
         for name in ("te_dg_pension_pos", "te_dg_pension_since", "te_dg_pension_age", "te_dg_pension_bill",
                      "te_dg_health_term"):
             self.assertIn(f"te_demog_ms_inherit = {{ NAME = {name} }}", body)
@@ -570,7 +574,8 @@ class TestBills(unittest.TestCase):
                     "te_demog_health_tech_term": techs, "income": 300_000.0}
         eng = _Engine(fixtures, triggers={"te_demog_effects_run": full, "te_demog_has_pension_law": oap})
         eng.vars.update(te_dg_pensioners=pensioners, te_dg_need=need)
-        eng.call("te_demog_bills_refresh")
+        eng.run(_parse_script(_census_init(pyramid=False)))   # a census of no states: the figures stay
+        eng.call("te_demog_work_country_store")
         return eng
 
     def test_the_pension_bill(self):
@@ -611,7 +616,8 @@ class TestBills(unittest.TestCase):
     def test_outside_full_both_go(self):
         eng = self._country()
         eng.trigger_fixtures["te_demog_effects_run"] = False
-        eng.call("te_demog_bills_refresh")
+        eng.run(_parse_script(_census_init(pyramid=False)))
+        eng.call("te_demog_work_country_store")
         self.assertEqual(eng.modifiers, {})
         self.assertNotIn("te_dg_health_term", eng.vars)
 
@@ -629,10 +635,10 @@ class TestBills(unittest.TestCase):
 
     def test_the_census_refreshes_them_with_the_country_figures(self):
         census = _block(_text(EFFECTS), "te_demog_country_census")
-        for call in ("te_demog_work_country_init = yes", "te_demog_work_country_add = yes",
+        for call in ("set_local_variable = { name = te_dg_c_wk_pm value = 0 }", "te_demog_work_country_add = yes",
                      "te_demog_work_country_store = yes"):
             self.assertEqual(census.count(call), 1, call)
-        self.assertIn("te_demog_bills_refresh = yes", _block(_text(WORK_EFFECTS), "te_demog_work_country_store"))
+        self.assertIn("te_demog_effects_run = yes", _block(_text(WORK_EFFECTS), "te_demog_work_country_store"))
 
 
 class TestCountryFigures(unittest.TestCase):
@@ -646,11 +652,11 @@ class TestCountryFigures(unittest.TestCase):
                        te_dg_pensioners=0.2, te_dg_need=1.5, te_dg_old_age=70.0, te_dg_wk_past=0.04,
                        te_dg_wf_engine=0.3),
                   dict(te_dg_year=1900.0, te_dg_people=5_000_000.0)]     # an old save's: no figures yet
-        body = (_raw_blocks([WORK_EFFECTS])["te_demog_work_country_init"]
+        body = (_census_init()
                 + "\nevery_scope_state = { set_local_variable = { name = te_dg_c_s_pm value = { value = var:te_dg_people"
                 " divide = 1000000 } } te_demog_work_country_add = yes }\n"
                 + _raw_blocks([WORK_EFFECTS])["te_demog_work_country_store"])
-        eng = _CountryEngine(states=states, fixtures={}, effects={"te_demog_bills_refresh": "", "te_test": body})
+        eng = _CountryEngine(states=states, fixtures={}, effects={"te_demog_work_country_store": "", "te_test": body})
         eng.call("te_test")
         self.assertAlmostEqual(eng.vars["te_dg_wa_share"], (0.7 * 2 + 0.6) / 3, places=5)
         self.assertAlmostEqual(eng.vars["te_dg_at_work"], (0.7 * 0.5 * 2 + 0.6 * 0.8) / (0.7 * 2 + 0.6), places=5)

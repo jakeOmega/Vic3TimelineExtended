@@ -87,8 +87,8 @@ class WarPipTests(unittest.TestCase):
         self.assertIn("te_demog_history_note_war = { VALUE = local_var:te_dg_rise }", monthly)
         # after the rise is computed
         self.assertLess(monthly.index("name = te_dg_rise"), monthly.index("te_demog_history_note_war"))
-        spacers = _block(effects, "te_demog_note_war_dead")
-        self.assertIn("owner = { te_demog_history_note_war = { VALUE = $VALUE$ } }", spacers)
+        spacers = _block(_read(os.path.join(REPO, "common", "scripted_effects", "sr_space_forces_effects.txt")), "sr_pers_kill_step")
+        self.assertIn("owner = { te_demog_history_note_war = { VALUE = local_var:sr_pk_people } }", spacers)
 
     def test_a_year_is_marked_once_its_war_dead_pass_the_floor(self):
         """Run in the census's interpreter: the monthly pulse's rise in war dead goes to the calendar year's count, the

@@ -432,7 +432,7 @@ class KillTest(unittest.TestCase):
         self.assertIn("count = local_var:sr_pk_here", kill)
         self.assertIn("max = sr_pers_state_spacer_steps", kill)
         self.assertIn("max = sr_pers_kill_max_steps", kill)
-        self.assertIn("te_demog_note_war_dead = { VALUE = local_var:sr_pk_people }", kill)
+        self.assertIn("change_variable = { name = te_dg_war_in add = local_var:sr_pk_people }", kill)
 
     def test_the_state_s_spacers(self):
         spacers = _block(self.values, "sr_pers_state_spacers")
@@ -444,10 +444,10 @@ class KillTest(unittest.TestCase):
         self.assertIn("floor = yes", steps)
 
     def test_the_census_books_them_as_war_dead(self):
-        book = _block(_strip(_raw(DEMOG_EFFECTS)), "te_demog_note_war_dead")
+        book = _block(self.pers, "sr_pers_kill_step")
         self.assertIn("te_demog_cohorts_run = yes", book)
         self.assertIn("te_demog_has_census = yes", book)
-        self.assertIn("change_variable = { name = te_dg_war_in add = $VALUE$ }", book)
+        self.assertIn("change_variable = { name = te_dg_war_in add = local_var:sr_pk_people }", book)
 
 
 class ReviewFixesTest(unittest.TestCase):

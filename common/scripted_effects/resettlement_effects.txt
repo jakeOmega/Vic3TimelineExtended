@@ -255,7 +255,29 @@ resettlement_take_from_source = {
 			set_variable = { name = rs_last_source value = scope:rs_source }
 		}
 		# the census books the move at both ends, by the programme's profile (te_demog_resettle_effects.txt)
-		te_demog_rs_note_move = yes
+		# THIS = a source, in resettlement_take_from_source once a destination's walk has taken from it (var:rs_taken_now
+		# above 0). scope:rs_destination saved; local rs_moved_now = the people moved (the survivors; the dead are booked by
+		# te_demog_rs_note_dead). Books the move at both ends that have a census.
+		if = {
+			limit = {
+				te_demog_cohorts_run = yes
+				local_var:rs_moved_now > 0
+				scope:rs_destination = { has_variable = rs_programme }
+			}
+			te_demog_rs_locals = { AMOUNT = rs_moved_now }
+			if = {
+				limit = { te_demog_has_census = yes }
+				te_demog_rs_add = { SIDE = o }
+				te_demog_rs_total = { NAME = te_dg_rs_out }
+			}
+			scope:rs_destination = {
+				if = {
+					limit = { te_demog_has_census = yes }
+					te_demog_rs_add = { SIDE = i }
+					te_demog_rs_total = { NAME = te_dg_rs_in }
+				}
+			}
+		}
 		resettlement_source_consequences = yes
 		# Per-source line (§13). Script-value wrapper, no .MakeScope; the
 		# state is named by debug_log_scopes. THIS, not SCOPE: SCOPE.ScriptValue
@@ -315,7 +337,24 @@ resettlement_source_consequences = {
 			change_variable = { name = rs_died add = local_var:rs_dead_people }
 		}
 		# the census books them as known deaths here, by the programme's profile (te_demog_resettle_effects.txt)
-		te_demog_rs_note_dead = yes
+		# THIS = a source, in resettlement_source_consequences after this month's transit dead are counted (local
+		# rs_dead_people, a multiple of 100, killed below by the programme's kill_population_in_state). scope:rs_destination
+		# saved. The census books them as known deaths here (te_demog_note_kills, as nuclear strikes and Violent Hostility do),
+		# and by the programme's profile (the movers who died), not from every age.
+		if = {
+			limit = { local_var:rs_dead_people > 0 }
+			te_demog_note_kills = { VALUE = local_var:rs_dead_people }
+			if = {
+				limit = {
+					te_demog_cohorts_run = yes
+					te_demog_has_census = yes
+					scope:rs_destination = { has_variable = rs_programme }
+				}
+				te_demog_rs_locals = { AMOUNT = rs_dead_people }
+				te_demog_rs_add = { SIDE = o }
+				te_demog_rs_total = { NAME = te_dg_rs_dead }
+			}
+		}
 	}
 	if = {
 		limit = { scope:rs_destination.var:rs_programme = 4 }

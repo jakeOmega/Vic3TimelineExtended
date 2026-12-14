@@ -111,7 +111,10 @@ te_inh_game_start = {
 			te_demog_walks = yes
 		}
 		te_demog_wc_fortunes_measure = yes
-		te_demog_wc_seed_state = yes
+		# THIS = a state at game start, after its walk (te_inh_game_start): the score
+		# starts at its own target, so nothing drifts in 1836.
+		set_variable = { name = te_dg_wc value = te_demog_wc_target }
+		set_variable = { name = te_dg_wc_target value = var:te_dg_wc }
 	}
 	te_demog_wc_national = yes
 }
@@ -382,7 +385,27 @@ inh_repair_after_civil_war = {
 		}
 		te_demog_wc_civil_war_inherit = yes
 	}
-	te_demog_wc_civil_war_won = yes
+	# THIS = ROOT = the winner of a civil war, from inh_repair_after_civil_war (in
+	# te_civil_war_on_won, between te_civil_war_resolve_sides and
+	# te_civil_war_clear). A left revolution that wins levels the great fortunes:
+	# -20 to every state. It reads te_cw_rebels_won, not te_cw_origin:
+	# te_civil_war_clear removes te_cw_origin, the order of two files'
+	# on_civil_war_won entries is undefined, and a loyalist winner can carry the
+	# rebels' te_cw_origin after the merge. The caller's national figure follows.
+	if = {
+		limit = {
+			has_variable = te_cw_rebels_won
+			var:te_cw_rebels_won = 1
+			OR = {
+				has_law = law_type:law_council_republic
+				any_interest_group = {
+					is_in_government = yes
+					is_interest_group_type = ig_trade_unions
+				}
+			}
+		}
+		te_demog_wc_jump = { AMOUNT = -20 }
+	}
 	te_demog_wc_national = yes
 	if = {
 		limit = {

@@ -21,7 +21,7 @@ import demographics_modifiers as DM  # noqa: E402
 import demographics_params as P  # noqa: E402
 import demographics_practices as DP  # noqa: E402
 from test_demographics_registry import (  # noqa: E402  (helpers and paths only)
-    EFFECTS, FL_EFFECTS, PRACTICE_EFFECTS, SPREAD_EFFECTS, SPREAD_VALUES, VALUES, _block, _engine_for,
+    _run_alone, DEMOG_ON_ACTIONS, EFFECTS, FL_EFFECTS, PRACTICE_EFFECTS, SPREAD_EFFECTS, SPREAD_VALUES, VALUES, _block, _engine_for,
     _OwnerEngine, _text)
 
 FAST_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_fast_effects.txt"
@@ -83,6 +83,8 @@ class _CountryEngine(_OwnerEngine):
                     self.run(item[2])
                 finally:
                     self.vars = saved
+            elif item[0] == "every_scope_state":
+                continue   # the country's own states: none here, its census's sums are given (te_dg_fl_agr and the rest)
             else:
                 rest.append(item)
         super().run(rest)
@@ -149,6 +151,11 @@ class TestFamilyLimitationModel(unittest.TestCase):
         self.assertIn("add_modifier = { name = te_demog_family_limitation }", _text(HISTORY))
 
 
+def _game_start(eng):
+    """The country's game start (te_demog_events.1), its walks and census stubbed: the census's seed of the practice."""
+    _run_alone(eng, "te_demog_events.1", keep=tuple(n for n in eng.effects if n.startswith("te_demog_fl_")))
+
+
 class TestFamilyLimitationScript(unittest.TestCase):
     """te_demog_phase3_game_start / _yearly on a country against the model."""
 
@@ -168,7 +175,7 @@ class TestFamilyLimitationScript(unittest.TestCase):
 
     def test_france_seeds_at_historys_value_and_keeps_its_line(self):
         eng = _country(laws={"law_equal_inheritance"}, history_modifier=True)
-        eng.call("te_demog_phase3_game_start")
+        _game_start(eng)
         self.assertEqual(eng.vars["te_dg_pr_fl"], P.FAMILY_LIMITATION_MEANS)
         self.assertEqual(eng.vars["te_dg_fl_line"], P.FAMILY_LIMITATION_MEANS)
         self.assertEqual(eng.removed, ["te_demog_family_limitation"])
@@ -176,7 +183,7 @@ class TestFamilyLimitationScript(unittest.TestCase):
 
     def test_another_country_seeds_at_0_with_no_line(self):
         eng = _country(laws={"law_partible"})
-        eng.call("te_demog_phase3_game_start")
+        _game_start(eng)
         self.assertEqual(eng.vars["te_dg_pr_fl"], 0.0)
         self.assertEqual(eng.vars["te_dg_fl_line"], 0.0)
         self.assertNotIn("te_demog_family_limitation", eng.modifiers)
@@ -213,7 +220,10 @@ class TestFamilyLimitationScript(unittest.TestCase):
         for game_start in (True, False):
             eng = _country(laws={"law_equal_inheritance"}, history_modifier=True)
             eng.trigger_fixtures["te_demog_effects_run"] = False
-            eng.call("te_demog_phase3_game_start" if game_start else "te_demog_phase3_yearly")
+            if game_start:
+                _game_start(eng)
+            else:
+                eng.call("te_demog_phase3_yearly")
             self.assertNotIn("te_dg_pr_fl", eng.vars)
             self.assertNotIn("te_dg_ch_desired", eng.vars)
             self.assertEqual(eng.modifiers, {"te_demog_family_limitation": 1.0}, "history's modifier stays as it is")
@@ -237,11 +247,11 @@ class TestFamilyLimitationScript(unittest.TestCase):
         """Seeded at game start and stepped once a census year: the yearly pulse's census, or fast mode's clock census;
         the country's sums fill inside its census walk."""
         effects = re.sub(r"#[^\n]*", "", _text(EFFECTS))
-        start = _block(effects, "te_demog_country_game_start")
-        self.assertLess(start.index("te_demog_country_census = yes"), start.index("te_demog_phase3_game_start = yes"))
-        yearly = _block(effects, "te_demog_country_yearly")
+        start = _block(re.sub(r"#[^\n]*", "", _text(ROOT / "events" / "te_demog_events.txt")), "te_demog_events.1")
+        self.assertLess(start.index("te_demog_country_census = yes"), start.index("te_demog_effects_run = yes"))
+        yearly = _block(re.sub(r"#[^\n]*", "", _text(DEMOG_ON_ACTIONS)), "te_demog_country_yearly_on_action")
         self.assertLess(yearly.index("te_demog_country_census = yes"), yearly.index("te_demog_phase3_yearly = yes"))
-        clock = _block(re.sub(r"#[^\n]*", "", _text(FAST_EFFECTS)), "te_demog_country_clock_census")
+        clock = _block(re.sub(r"#[^\n]*", "", _text(ROOT / "events" / "te_demog_events.txt")), "te_demog_events.3")
         self.assertLess(clock.index("te_demog_country_census = yes"), clock.index("te_demog_phase3_yearly = yes"))
         census = _block(effects, "te_demog_country_census")
         self.assertLess(census.index("te_dg_c_s_pm"), census.index("change_local_variable = { name = te_dg_c_fl_agr add = { value = var:te_dg_agr_share multiply = local_var:te_dg_c_s_pm } }"))

@@ -306,9 +306,58 @@ te_civil_war_on_won = {
 		gm_repair_after_civil_war = yes			# Grand Monuments: adopt the loser's monuments
 		te_tax_repair_after_civil_war = yes		# Legislated tax code: the winner's code applies
 		inh_repair_after_civil_war = yes		# Inheritance: the concentration score
-		te_demog_ms_repair_after_civil_war = yes	# Demographics: the Family Policy measures' modifiers
+		# THIS = ROOT = a civil war's winner (te_civil_war_on_won, which reads var:te_cw_rebels_won and scope:te_cw_loser from
+		# te_civil_war_resolve_sides), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner
+		# takes the old government's measures from scope:te_cw_loser explicitly, as inh_repair_after_civil_war does, rather than
+		# trusting the engine to have copied the variables by this hook; its own value wins where both hold one. Then the
+		# measures are back on at once, where the winner's law allows them, and the rest end with a notice; the yearly census
+		# does the same. A loyalist winner keeps its own modifiers and needs nothing.
+		if = {
+			limit = { te_demog_effects_run = yes }
+			if = {
+				limit = {
+					has_variable = te_cw_rebels_won
+					var:te_cw_rebels_won = 1
+					exists = scope:te_cw_loser
+				}
+				te_demog_ms_inherit = { NAME = te_dg_ms_child_allowance }
+				te_demog_ms_inherit = { NAME = te_dg_ms_family_housing }
+				te_demog_ms_inherit = { NAME = te_dg_ms_honours }
+				te_demog_ms_inherit = { NAME = te_dg_ms_restricted_contraception }
+				te_demog_ms_inherit = { NAME = te_dg_ms_parental_leave }
+				te_demog_ms_inherit = { NAME = te_dg_ms_free_contraception }
+				te_demog_ms_inherit = { NAME = te_dg_ms_sex_education }
+				te_demog_ms_inherit = { NAME = te_dg_ms_later_longer_fewer }
+				te_demog_ms_inherit = { NAME = te_dg_ms_birth_limit }
+				te_demog_ms_inherit = { NAME = te_dg_ms_rural_exemption }
+				te_demog_ms_inherit = { NAME = te_dg_ms_crash_campaign }
+				te_demog_ms_inherit = { NAME = te_dg_ms_birth_limit_one }
+				te_demog_ms_inherit = { NAME = te_dg_ms_crash_campaign_end }
+			}
+			te_demog_ms_keep_all = yes
+		}	# Demographics: the Family Policy measures' modifiers
 		te_demog_pc_repair_after_civil_war = yes	# Demographics: a planned capital's cooldown and building cost
-		te_demog_pension_repair_after_civil_war = yes	# Demographics: the pension setting and the bills
+		# THIS = ROOT = a civil war's winner (te_civil_war_on_won, after te_civil_war_resolve_sides: var:te_cw_rebels_won,
+		# scope:te_cw_loser), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner takes the old
+		# government's pension setting and bills from scope:te_cw_loser where it holds none (as te_demog_ms_repair_after_civil_war
+		# does for the measures), then has the position's interest groups and both bills back at once rather than within a
+		# year: the age refresh keeps them only under Old Age Pension (and takes the bill off without it), the bills' apply puts
+		# the modifiers back from the variables. A loyalist winner keeps its own modifiers and needs nothing.
+		if = {
+			limit = {
+				te_demog_effects_run = yes
+				has_variable = te_cw_rebels_won
+				var:te_cw_rebels_won = 1
+				exists = scope:te_cw_loser
+			}
+			te_demog_ms_inherit = { NAME = te_dg_pension_pos }
+			te_demog_ms_inherit = { NAME = te_dg_pension_since }
+			te_demog_ms_inherit = { NAME = te_dg_pension_age }
+			te_demog_ms_inherit = { NAME = te_dg_pension_bill }
+			te_demog_ms_inherit = { NAME = te_dg_health_term }
+			te_demog_pension_age_refresh = yes
+			te_demog_bills_apply = yes
+		}	# Demographics: the pension setting and the bills
 		te_demog_um_repair_after_civil_war = yes	# Demographics: the nation's uploaded minds and their two modifiers
 		te_fptp_repair_after_civil_war = yes		# First Past the Post: ask whether to keep it
 		te_history_repair_after_civil_war = yes	# #1477: the charts' history stores
