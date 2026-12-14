@@ -1749,22 +1749,31 @@ te_rb_div_top = {
 	te_pa_drop = { VAR = te_rb_dt$K$_slv }
 	te_pa_drop = { VAR = te_rb_dt$K$_cu }
 	te_pa_drop = { VAR = te_rb_dt$K$_re }
-	ordered_scope_state = {
-		limit = { has_variable = te_rb_dv }
-		order_by = te_rb_dv_value
-		position = $POS$
-		check_range_bounds = no
-		save_scope_as = te_rb_dts
-		scope:te_rb_home = {
-			set_variable = { name = te_rb_dtop$K$ value = scope:te_rb_dts }
-			set_variable = { name = te_rb_dt$K$_v value = { value = scope:te_rb_dts.var:te_rb_dv multiply = 100 } }
-			set_variable = { name = te_rb_dt$K$_ax value = scope:te_rb_dts.var:te_rb_dv_ax }
-			set_variable = { name = te_rb_dt$K$_agr value = scope:te_rb_dts.var:te_rb_p_agr }
-			set_variable = { name = te_rb_dt$K$_ind value = scope:te_rb_dts.var:te_rb_p_ind }
-			set_variable = { name = te_rb_dt$K$_urb value = scope:te_rb_dts.var:te_rb_p_urb }
-			set_variable = { name = te_rb_dt$K$_slv value = scope:te_rb_dts.var:te_rb_p_slv }
-			set_variable = { name = te_rb_dt$K$_cu value = scope:te_rb_dts.var:te_rb_dv_cu }
-			set_variable = { name = te_rb_dt$K$_re value = scope:te_rb_dts.var:te_rb_dv_re }
+	# a place past the end of the list would clamp to the last state and list it twice (te_rb_pol_top's note)
+	if = {
+		limit = {
+			any_scope_state = {
+				count >= $K$
+				has_variable = te_rb_dv
+			}
+		}
+		ordered_scope_state = {
+			limit = { has_variable = te_rb_dv }
+			order_by = te_rb_dv_value
+			position = $POS$
+			check_range_bounds = no
+			save_scope_as = te_rb_dts
+			scope:te_rb_home = {
+				set_variable = { name = te_rb_dtop$K$ value = scope:te_rb_dts }
+				set_variable = { name = te_rb_dt$K$_v value = { value = scope:te_rb_dts.var:te_rb_dv multiply = 100 } }
+				set_variable = { name = te_rb_dt$K$_ax value = scope:te_rb_dts.var:te_rb_dv_ax }
+				set_variable = { name = te_rb_dt$K$_agr value = scope:te_rb_dts.var:te_rb_p_agr }
+				set_variable = { name = te_rb_dt$K$_ind value = scope:te_rb_dts.var:te_rb_p_ind }
+				set_variable = { name = te_rb_dt$K$_urb value = scope:te_rb_dts.var:te_rb_p_urb }
+				set_variable = { name = te_rb_dt$K$_slv value = scope:te_rb_dts.var:te_rb_p_slv }
+				set_variable = { name = te_rb_dt$K$_cu value = scope:te_rb_dts.var:te_rb_dv_cu }
+				set_variable = { name = te_rb_dt$K$_re value = scope:te_rb_dts.var:te_rb_dv_re }
+			}
 		}
 	}
 }
@@ -2785,6 +2794,26 @@ te_rb_ca_row_copy = {
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top1_s TO = te_pa_r_rb_top1_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top2_s TO = te_pa_r_rb_top2_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_top3_s TO = te_pa_r_rb_top3_s }
+	# a place that repeats the one above it shows once: a save from before te_rb_pol_top's count guard keeps the repeated
+	# group until its country's next yearly refresh, and the page reads this copy every month (Jake, 2026-12-14)
+	if = {
+		limit = {
+			has_variable = te_pa_r_rb_top3
+			OR = {
+				AND = { has_variable = te_pa_r_rb_top2 var:te_pa_r_rb_top3 = var:te_pa_r_rb_top2 }
+				AND = { has_variable = te_pa_r_rb_top1 var:te_pa_r_rb_top3 = var:te_pa_r_rb_top1 }
+			}
+		}
+		remove_variable = te_pa_r_rb_top3
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_r_rb_top2
+			has_variable = te_pa_r_rb_top1
+			var:te_pa_r_rb_top2 = var:te_pa_r_rb_top1
+		}
+		remove_variable = te_pa_r_rb_top2
+	}
 	te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_rb_party TO = te_pa_r_rb_party }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_s TO = te_pa_r_rb_party_s }
 	te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_rb_party_gov TO = te_pa_r_rb_party_gov }
