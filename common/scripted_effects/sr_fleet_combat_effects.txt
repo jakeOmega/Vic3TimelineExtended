@@ -2430,26 +2430,6 @@ sr_cb_charge_free = {
 }
 
 # ---- Alerts (design § 17) ---------------------------------------------------------------------------
-# Country scope, the fleet's owner, from sr_fl_dispatch: every player at war
-# with it that holds a colony at LOC hears it is coming (.100), with its
-# landing month.
-sr_fl_dispatch_alert = {
-	if = {
-		limit = { sr_colonies_full_enabled = yes }
-		every_country = {
-			limit = {
-				is_player = yes
-				has_war_with = prev
-				sr_loc_held_$LOC$ = yes
-			}
-			prev = { save_temporary_scope_as = sr_fl_alert_power }
-			set_variable = { name = sr_fl_alert_loc value = $CODE$ }
-			set_variable = { name = sr_fl_alert_arrive value = local_var:sr_fl_alert_arr }
-			set_variable = { name = sr_fl_alert_by value = scope:sr_fl_alert_power }
-			trigger_event = { id = space_race_events.100 days = 1 }
-		}
-	}
-}
 
 # ---- War support (design § 10) ------------------------------------------------------------------------
 # Country scope, the fleets' month: occupied colonies' row, one variable for the

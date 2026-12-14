@@ -824,28 +824,3 @@ sr_site_clear_event_var = {
 }
 
 # ---- AI (design §§ 2-3) -------------------------------------------------------------------
-# Country scope, from the entry's pulse; once a year. An AI space power among the
-# top three, out of default and with a positive weekly income, supplies up to
-# sr_free_ai_max free colonies, stopping none it supplies; any other AI stops.
-sr_free_ai_review = {
-	if = {
-		limit = {
-			is_ai = yes
-			sr_colonies_contested_enabled = yes
-			NOT = { has_variable = sr_free_ai_reviewed }
-		}
-		set_variable = { name = sr_free_ai_reviewed value = yes days = 360 }
-		if = {
-			limit = {
-				sr_free_can_supply = yes
-				in_default = no
-				sr_ai_should_participate = yes
-				net_fixed_income > 0
-			}
-			sr_free_ai_supply_pick = yes
-		}
-		else = {
-			sr_free_stop_all = yes
-		}
-	}
-}

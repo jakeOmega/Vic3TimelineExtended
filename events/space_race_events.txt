@@ -4180,7 +4180,14 @@ space_race_events.76 = {
 
 	trigger = { }
 	immediate = {
-		sr_take_program_losses = yes
+		sr_take_program_loss_base = { MILESTONE = suborbital         }
+		sr_take_program_loss_base = { MILESTONE = orbital            }
+		sr_take_program_loss_base = { MILESTONE = moon_landing       }
+		sr_take_program_loss_base = { MILESTONE = probe              }
+		sr_take_program_loss_base = { MILESTONE = mars_landing       }
+		sr_take_program_loss_base = { MILESTONE = interstellar_probe }
+		sr_take_program_loss_base = { MILESTONE = solar_colonization }
+		if = { limit = { has_variable = sr_program_loss_report_queued } remove_variable = sr_program_loss_report_queued }
 		if = {
 			limit = { sr_has_space_program = yes }
 			save_scope_as = sr_program_refitted
@@ -4572,7 +4579,12 @@ space_race_events.90 = {
 	}
 
 	after = {
-		sr_site_clear_notice = yes
+		# Clear the notices' variables once each event has shown them (its after block).
+		if = { limit = { has_variable = sr_site_notice_gained } remove_variable = sr_site_notice_gained }
+		if = { limit = { has_variable = sr_site_notice_gained_more } remove_variable = sr_site_notice_gained_more }
+		if = { limit = { has_variable = sr_site_notice_lost } remove_variable = sr_site_notice_lost }
+		if = { limit = { has_variable = sr_site_notice_lost_more } remove_variable = sr_site_notice_lost_more }
+		if = { limit = { has_variable = sr_site_treaty_notice_queued } remove_variable = sr_site_treaty_notice_queued }
 	}
 }
 
@@ -4600,7 +4612,9 @@ space_race_events.91 = {
 	}
 
 	after = {
-		sr_site_clear_heir_notice = yes
+		if = { limit = { has_variable = sr_site_notice_heir } remove_variable = sr_site_notice_heir }
+		if = { limit = { has_variable = sr_site_notice_heir_more } remove_variable = sr_site_notice_heir_more }
+		if = { limit = { has_variable = sr_site_heir_notice_queued } remove_variable = sr_site_heir_notice_queued }
 	}
 }
 

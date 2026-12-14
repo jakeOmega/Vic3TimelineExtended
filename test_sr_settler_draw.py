@@ -200,7 +200,7 @@ class ScriptTest(unittest.TestCase):
         give = _block(self.effects, "sr_emig_take_batches")
         self.assertIn("sr_emig_fell_before", give)
         self.assertIn("sr_emig_fell_after", give)
-        check = _block(self.effects, "sr_emig_self_check")
+        check = _block(self.effects, "sr_emig_month")
         self.assertIn("sr_emig_log_fell >= sr_emig_log_fell_needed", check)
 
 
