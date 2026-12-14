@@ -282,6 +282,7 @@ BHA = {
 		# Merged cultures (culture merges): what the cultures above become, so that a country whose parts have
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_dravidian
+		cm_indic
 	}
 	capital = STATE_DELHI
 }
@@ -456,6 +457,7 @@ UNE = {
 		cm_belgian
 		cm_canadian
 		cm_south_african
+		cm_indic
 	}
 	capital = STATE_WEST_SWITZERLAND
 }
@@ -507,6 +509,7 @@ DAR = {
 		cm_east_african
 		cm_indonesian
 		cm_pan_malay
+		cm_indic
 	}
 	capital = STATE_HEDJAZ
 }

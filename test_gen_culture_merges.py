@@ -232,8 +232,8 @@ class TraitTest(unittest.TestCase):
         starts = [m for m in cfg.MERGES if m.new is not None and start_tier(m) >= 3]
         self.assertEqual(
             sorted(m.key for m in starts),
-            ["belgian", "canadian", "east_african", "latin", "pan_malay", "pan_slavic", "pan_turkic", "south_african",
-             "swiss"],
+            ["belgian", "canadian", "east_african", "indic", "latin", "pan_malay", "pan_slavic", "pan_turkic",
+             "south_african", "swiss"],
         )
         languages = {key for key in self.traits if key.startswith("language_")}
         self.assertEqual(languages, {f"language_cm_{m.key}" for m in starts})
@@ -264,7 +264,7 @@ class TraitTest(unittest.TestCase):
                 if len(core_heritages(merge)) > 1:
                     expected.add(f"heritage_cm_{merge.key}")
         self.assertEqual(set(self.traits), expected)
-        self.assertEqual(len(expected), 14)  # Swiss and South African mint a heritage, Canadian and Belgian share theirs
+        self.assertEqual(len(expected), 16)  # Swiss, South African and Indic mint a heritage, Canadian and Belgian share theirs
 
     def test_a_culture_below_tier_3_uses_no_minted_trait(self):
         for merge in cfg.MERGES:
@@ -328,7 +328,7 @@ class StaticModifierTest(unittest.TestCase):
 
     def test_every_new_result_has_the_six_in_vanillas_shape(self):
         news = [merge.result for merge in cfg.MERGES if merge.new is not None]
-        self.assertEqual(len(news), 25)
+        self.assertEqual(len(news), 26)
         expected = {key for culture in news for key in gen.culture_static_modifier_keys(culture)}
         self.assertEqual(set(self.mods), expected)
         for culture in news:

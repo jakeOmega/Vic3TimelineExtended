@@ -335,6 +335,34 @@
   "en": "$cm_gran_colombian$ Standard of Living",
   "ru": "Уровень жизни: $cm_gran_colombian$"
  },
+ "cm_indic": {
+  "en": "Indic",
+  "ru": "Индийская"
+ },
+ "cm_indic_cultural_acceptance_modifier_negative": {
+  "en": "$cm_indic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $cm_indic$"
+ },
+ "cm_indic_cultural_acceptance_modifier_positive": {
+  "en": "$cm_indic$ Cultural Acceptance",
+  "ru": "Культурное принятие: $cm_indic$"
+ },
+ "cm_indic_fervor_target_modifier_negative": {
+  "en": "$cm_indic$ Fervor Target",
+  "ru": "Целевой пыл: $cm_indic$"
+ },
+ "cm_indic_fervor_target_modifier_positive": {
+  "en": "$cm_indic$ Fervor Target",
+  "ru": "Целевой пыл: $cm_indic$"
+ },
+ "cm_indic_standard_of_living_modifier_negative": {
+  "en": "$cm_indic$ Standard of Living",
+  "ru": "Уровень жизни: $cm_indic$"
+ },
+ "cm_indic_standard_of_living_modifier_positive": {
+  "en": "$cm_indic$ Standard of Living",
+  "ru": "Уровень жизни: $cm_indic$"
+ },
  "cm_indonesian": {
   "en": "Indonesian",
   "ru": "Индонезийская"
@@ -698,6 +726,10 @@
  "cm_yugoslav_standard_of_living_modifier_positive": {
   "en": "$cm_yugoslav$ Standard of Living",
   "ru": "Уровень жизни: $cm_yugoslav$"
+ },
+ "heritage_cm_indic": {
+  "en": "Indic",
+  "ru": "Индийская"
  },
  "heritage_cm_latin": {
   "en": "Latin",
@@ -2855,6 +2887,190 @@
   "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_hungarian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_hungarian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_hungarian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_hungarian').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_hungarian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
   "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока уровень жизни основных культур в их исторических родинах слишком различен. Население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_hungarian').GetCulture.GetName] живёт лучше всего ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_hungarian').GetValue|1]), а население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_hungarian').GetCulture.GetName] — хуже всего ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_hungarian').GetValue|1]). Переход возобновится, когда ежегодная перепись населения покажет, что разрыв, сейчас составляющий [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_hungarian').GetValue|1], стал меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Повышение уровня жизни самой бедной культуры его сокращает."
  },
+ "je_te_cm_indic": {
+  "en": "Cultural Merge: $cm_indic$",
+  "ru": "Слияние культур: $cm_indic$"
+ },
+ "je_te_cm_indic_complete_conclusion_desc": {
+  "en": "The merge is complete. $cm_indic$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "ru": "Слияние завершено. Культура $cm_indic$ стала национальной во всей сфере, а вошедшие в неё культуры — единый народ."
+ },
+ "je_te_cm_indic_reason": {
+  "en": "Closely related peoples can come to see themselves as one nation. The core of this merge is $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$. Over the decades their pops become $cm_indic$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $bengali$, $panjabi$, $sindi$, $assamese$, $kashmiri$, $kho$, $nepali$, $pahari$, $sinhala$, $deccani$ and $pathan$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_bengali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_panjabi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sindi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_assamese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kashmiri')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kho')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_nepali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pahari')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sinhala')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_deccani')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pathan')]",
+  "ru": "Близкородственные народы могут осознать себя единой нацией. Ядро этого слияния — $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ и $oriya$. Со временем их население переходит в культуру $cm_indic$, а когда она охватывает большую часть исторической родины составляющей культуры, к ней переходит и всё оставшееся население этой культуры. Население культур $bengali$, $panjabi$, $sindi$, $assamese$, $kashmiri$, $kho$, $nepali$, $pahari$, $sinhala$, $deccani$ и $pathan$ тоже может присоединиться, когда будет соответствовать условиям.\\n\\n#b Положение каждой дополнительной культуры:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_bengali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_panjabi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sindi')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_assamese')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kashmiri')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_kho')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_nepali')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pahari')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_sinhala')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_deccani')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_indic_opt_pathan')]"
+ },
+ "je_te_cm_indic_status_accept_bihari": {
+  "en": "$bihari$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры $bihari$ принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "je_te_cm_indic_status_accept_gujarati": {
+  "en": "$gujarati$ pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ru": "Население культуры $gujarati$ принято недостаточно высоко там, где живут многие из них: его принятие в нашей сфере ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], то есть выше уровня «$full_acceptance$», который требуется более близкой культуре."
+ },
+ "je_te_cm_indic_status_accept_hindustani": {
+  "en": "$hindustani$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры $hindustani$ принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "je_te_cm_indic_status_accept_marathi": {
+  "en": "$marathi$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры $marathi$ принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "je_te_cm_indic_status_accept_oriya": {
+  "en": "$oriya$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры $oriya$ принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "je_te_cm_indic_status_accept_rajput": {
+  "en": "$rajput$ pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ru": "Население культуры $rajput$ принято недостаточно высоко там, где живут многие из них: его принятие в нашей сфере ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], то есть выше уровня «$full_acceptance$», который требуется более близкой культуре."
+ },
+ "je_te_cm_indic_status_busy_1": {
+  "en": "$hindustani$ is still forming in its own merge, which has to finish first.",
+  "ru": "Культура $hindustani$ ещё формируется в собственном слиянии, которое должно завершиться первым."
+ },
+ "je_te_cm_indic_status_busy_2": {
+  "en": "$bihari$ pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры $bihari$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_indic_status_busy_3": {
+  "en": "$marathi$ pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры $marathi$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_indic_status_busy_4": {
+  "en": "$gujarati$ pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры $gujarati$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_indic_status_busy_5": {
+  "en": "$rajput$ pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры $rajput$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_indic_status_busy_6": {
+  "en": "$oriya$ pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры $oriya$ уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "je_te_cm_indic_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_indic$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и национальной для них стала культура $cm_indic$. Культура, присоединившаяся к нам, всё ещё преобразуется в нашей сфере; её прогресс указан в списке ниже. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_indic_status_carry_open": {
+  "en": "The merge is complete, and $cm_indic$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "ru": "Слияние завершено, и культура $cm_indic$ стала национальной. Культура из списка ниже, подходящая здесь, присоединится к нам при следующей ежегодной переписи, и с этого момента наша сфера будет её преобразовывать."
+ },
+ "je_te_cm_indic_status_complete": {
+  "en": "The merge is complete: $cm_indic$ is the national culture across the sphere. Cultures that qualify later can still join.",
+  "ru": "Слияние завершено: культура $cm_indic$ стала национальной во всей сфере. Культуры, которые соответствуют условиям позже, всё равно смогут присоединиться."
+ },
+ "je_te_cm_indic_status_component_hindustani": {
+  "en": "The $hindustani$ merge has to finish first.",
+  "ru": "Слияние $hindustani$ должно сначала завершиться."
+ },
+ "je_te_cm_indic_status_hold_bihari": {
+  "en": "$bihari$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bihari').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры $bihari$ вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bihari').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_hold_gujarati": {
+  "en": "$gujarati$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_gujarati').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры $gujarati$ вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_gujarati').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_hold_hindustani": {
+  "en": "$hindustani$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_hindustani').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры $hindustani$ вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_hindustani').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_hold_marathi": {
+  "en": "$marathi$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_marathi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры $marathi$ вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_marathi').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_hold_oriya": {
+  "en": "$oriya$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_oriya').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры $oriya$ вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_oriya').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_hold_rajput": {
+  "en": "$rajput$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_rajput').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры $rajput$ вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_rajput').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_late": {
+  "en": "The merge is complete for its core cultures, and $cm_indic$ is their national culture. A culture that joined later is still converting: in its homeland $cm_indic$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние завершено для основных культур, и $cm_indic$ — их национальная культура. Культура, присоединившаяся позже, всё ещё переходит: в её исторической родине культура $cm_indic$ насчитывает [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_lowest_dom_all')|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население этой культуры. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_indic_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_indic$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "ru": "Слияние идёт. В исторической родине наименее перешедшей составляющей культуры культура $cm_indic$ насчитывает [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_lowest_dom')|%0] населения; при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население этой культуры. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_indic_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "ru": "Уровень жизни основных культур теперь достаточно сближен: разрыв между самой благополучной и самой бедной составляет [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1], что меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Его учтёт следующая ежегодная перепись населения."
+ },
+ "je_te_cm_indic_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_indic').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_indic').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "ru": "Уровень жизни основных культур слишком различен: население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_indic').GetCulture.GetName] живёт лучше всего ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]), а население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_indic').GetCulture.GetName] — хуже всего ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1]). Чтобы слияние началось, разрыв в [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1] должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "je_te_cm_indic_status_stalled_hold_bihari": {
+  "en": "The merge is stalled: no constituent culture converts while $bihari$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bihari').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока население культуры $bihari$ вне досягаемости. Наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bihari').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_stalled_hold_gujarati": {
+  "en": "The merge is stalled: no constituent culture converts while $gujarati$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_gujarati').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока население культуры $gujarati$ вне досягаемости. Наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_gujarati').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_stalled_hold_hindustani": {
+  "en": "The merge is stalled: no constituent culture converts while $hindustani$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_hindustani').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока население культуры $hindustani$ вне досягаемости. Наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_hindustani').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_stalled_hold_marathi": {
+  "en": "The merge is stalled: no constituent culture converts while $marathi$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_marathi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока население культуры $marathi$ вне досягаемости. Наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_marathi').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_stalled_hold_oriya": {
+  "en": "The merge is stalled: no constituent culture converts while $oriya$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_oriya').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока население культуры $oriya$ вне досягаемости. Наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_oriya').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_stalled_hold_rajput": {
+  "en": "The merge is stalled: no constituent culture converts while $rajput$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_rajput').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока население культуры $rajput$ вне досягаемости. Наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_rajput').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_indic_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "ru": "Слияние застопорилось, но уровень жизни основных культур теперь достаточно сближен: разрыв между самой благополучной и самой бедной составляет [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1], что меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Переход возобновится со следующей ежегодной переписью населения."
+ },
+ "je_te_cm_indic_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_indic').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_indic').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "ru": "Слияние застопорилось: ни одна составляющая культура не переходит, пока уровень жизни основных культур в их исторических родинах слишком различен. Население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_indic').GetCulture.GetName] живёт лучше всего ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]), а население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_indic').GetCulture.GetName] — хуже всего ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1]). Переход возобновится, когда ежегодная перепись населения покажет, что разрыв, сейчас составляющий [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1], стал меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Повышение уровня жизни самой бедной культуры его сокращает."
+ },
+ "je_te_cm_indic_status_tech": {
+  "en": "The merge needs $television$ before it can begin.",
+  "ru": "Для начала слияния нужна технология $television$."
+ },
+ "je_te_cm_indic_status_tech_bihari": {
+  "en": "$bihari$ pops need $pan-nationalism$ as well.",
+  "ru": "Населению культуры $bihari$ также нужна технология $pan-nationalism$."
+ },
+ "je_te_cm_indic_status_tech_gujarati": {
+  "en": "$gujarati$ pops need $mass_media$ as well.",
+  "ru": "Населению культуры $gujarati$ также нужна технология $mass_media$."
+ },
+ "je_te_cm_indic_status_tech_oriya": {
+  "en": "$oriya$ pops need $pan-nationalism$ as well.",
+  "ru": "Населению культуры $oriya$ также нужна технология $pan-nationalism$."
+ },
+ "je_te_cm_indic_status_tech_rajput": {
+  "en": "$rajput$ pops need $mass_media$ as well.",
+  "ru": "Населению культуры $rajput$ также нужна технология $mass_media$."
+ },
+ "je_te_cm_indic_status_years_gujarati": {
+  "en": "$gujarati$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_gujarati').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ru": "Население культуры $gujarati$ ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_gujarati').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] г."
+ },
+ "je_te_cm_indic_status_years_hindustani": {
+  "en": "$hindustani$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_hindustani').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры $hindustani$ ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_hindustani').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "je_te_cm_indic_status_years_marathi": {
+  "en": "$marathi$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_marathi').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры $marathi$ ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_marathi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "je_te_cm_indic_status_years_rajput": {
+  "en": "$rajput$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_rajput').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ru": "Население культуры $rajput$ ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_rajput').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] г."
+ },
  "je_te_cm_indonesian": {
   "en": "Cultural Merge: $cm_indonesian$",
   "ru": "Слияние культур: $cm_indonesian$"
@@ -4654,6 +4870,10 @@
  "language_cm_east_african": {
   "en": "East African",
   "ru": "Восточноафриканская"
+ },
+ "language_cm_indic": {
+  "en": "Indic",
+  "ru": "Индийская"
  },
  "language_cm_latin": {
   "en": "Latin",
@@ -7386,6 +7606,1062 @@
  "te_cmg_hungarian_sol_tt": {
   "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_hungarian').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_hungarian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_hungarian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_hungarian').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_hungarian').GetValue|1].",
   "ru": "Основные культуры живут при сходном уровне жизни: разрыв между самой благополучной и самой бедной должен быть меньше [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], чтобы слияние началось (считается, когда все основные культуры удерживаются и приняты), а идущее слияние останавливается, когда он превысит [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. По последней переписи населения лучше всего жило население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_hungarian').GetCulture.GetName] ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_hungarian').GetValue|1]), а хуже всего — население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_hungarian').GetCulture.GetName] ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_hungarian').GetValue|1]): разрыв составляет [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_hungarian').GetValue|1]."
+ },
+ "te_cmg_indic_comp_hindustani_tt": {
+  "en": "The $hindustani$ merge is complete.",
+  "ru": "Слияние $hindustani$ завершено."
+ },
+ "te_cmg_indic_core_1_tt": {
+  "en": "$hindustani$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_hindustani_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ru": "Население культуры $hindustani$ удерживается и принято на протяжении [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] г.: наша сфера держит большую часть населения их исторической родины, а страны, где живут многие из них, предоставляют им «$full_acceptance$». Набрано лет: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_hindustani_years_so_far')|0] из [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Каждая ежегодная перепись, находящая их удерживаемыми и принятыми, добавляет один год."
+ },
+ "te_cmg_indic_core_2_tt": {
+  "en": "$bihari$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $pan-nationalism$.",
+  "ru": "Население культуры $bihari$ удерживается и принято: наша сфера держит большую часть населения их исторической родины, а страны, где живут многие из них, предоставляют им «$full_acceptance$». Им также нужна технология $pan-nationalism$."
+ },
+ "te_cmg_indic_core_3_tt": {
+  "en": "$marathi$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_marathi_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ru": "Население культуры $marathi$ удерживается и принято на протяжении [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] г.: наша сфера держит большую часть населения их исторической родины, а страны, где живут многие из них, предоставляют им «$full_acceptance$». Набрано лет: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_marathi_years_so_far')|0] из [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Каждая ежегодная перепись, находящая их удерживаемыми и принятыми, добавляет один год."
+ },
+ "te_cmg_indic_core_4_tt": {
+  "en": "$gujarati$ pops are held and very highly accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live accept them at [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] or more, beyond $full_acceptance$. They also need $mass_media$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_gujarati_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ru": "Население культуры $gujarati$ удерживается и очень высоко принято на протяжении [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] г.: наша сфера держит большую часть населения их исторической родины, а страны, где живут многие из них, принимают их на уровне [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] и выше, за пределами «$full_acceptance$». Им также нужна технология $mass_media$. Набрано лет: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_gujarati_years_so_far')|0] из [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Каждая ежегодная перепись, находящая их удерживаемыми и принятыми, добавляет один год."
+ },
+ "te_cmg_indic_core_5_tt": {
+  "en": "$rajput$ pops are held and very highly accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live accept them at [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] or more, beyond $full_acceptance$. They also need $mass_media$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_rajput_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Each yearly census that finds them held and accepted adds one.",
+  "ru": "Население культуры $rajput$ удерживается и очень высоко принято на протяжении [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0] г.: наша сфера держит большую часть населения их исторической родины, а страны, где живут многие из них, принимают их на уровне [GetPlayer.MakeScope.ScriptValue('te_cm_accept_high_open')|0] и выше, за пределами «$full_acceptance$». Им также нужна технология $mass_media$. Набрано лет: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_rajput_years_so_far')|0] из [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier2')|0]. Каждая ежегодная перепись, находящая их удерживаемыми и принятыми, добавляет один год."
+ },
+ "te_cmg_indic_core_6_tt": {
+  "en": "$oriya$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $pan-nationalism$.",
+  "ru": "Население культуры $oriya$ удерживается и принято: наша сфера держит большую часть населения их исторической родины, а страны, где живут многие из них, предоставляют им «$full_acceptance$». Им также нужна технология $pan-nationalism$."
+ },
+ "te_cmg_indic_core_names": {
+  "en": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$",
+  "ru": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ и $oriya$"
+ },
+ "te_cmg_indic_core_switched": {
+  "en": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$ have all switched",
+  "ru": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ и $oriya$: все перешли"
+ },
+ "te_cmg_indic_done_core_tt": {
+  "en": "$hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$ pops have all switched to $cm_indic$.",
+  "ru": "Всё население, принадлежавшее к $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ и $oriya$, перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_assamese_accept": {
+  "en": "#b $assamese$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $assamese$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_assamese_busy": {
+  "en": "#b $assamese$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $assamese$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_assamese_hold": {
+  "en": "#b $assamese$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_assamese').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $assamese$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_assamese').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_assamese_joined": {
+  "en": "#b $assamese$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_assamese').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $assamese$ pop switches.",
+  "ru": "Население культуры #b $assamese$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_assamese').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $assamese$."
+ },
+ "te_cmg_indic_opt_assamese_joined_hold": {
+  "en": "#b $assamese$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_assamese').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $assamese$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_assamese').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_assamese_joined_hold_idle": {
+  "en": "#b $assamese$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_assamese').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_assamese').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $assamese$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_assamese').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_assamese').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_assamese_joined_new": {
+  "en": "#b $assamese$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $assamese$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_assamese_joined_other": {
+  "en": "#b $assamese$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_assamese').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $assamese$ pop switches.",
+  "ru": "Население культуры #b $assamese$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_assamese').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $assamese$ переключается."
+ },
+ "te_cmg_indic_opt_assamese_joined_other_new": {
+  "en": "#b $assamese$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $assamese$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_assamese_joined_sol": {
+  "en": "#b $assamese$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $assamese$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_assamese_joined_sol_idle": {
+  "en": "#b $assamese$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_assamese').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $assamese$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_assamese').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_assamese_ready": {
+  "en": "#b $assamese$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $assamese$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_assamese_ready_running": {
+  "en": "#b $assamese$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $assamese$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_assamese_sol": {
+  "en": "#b $assamese$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $assamese$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_assamese_sol_close": {
+  "en": "#b $assamese$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_assamese').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $assamese$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_assamese').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_assamese_sol_core": {
+  "en": "#b $assamese$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $assamese$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_assamese_sol_result": {
+  "en": "#b $assamese$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_assamese').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $assamese$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_assamese').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_assamese_sol_wide": {
+  "en": "#b $assamese$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_assamese').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_assamese_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $assamese$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_assamese').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_assamese_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_assamese_switched": {
+  "en": "#b $assamese$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $assamese$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_assamese_switched_away": {
+  "en": "#b $assamese$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $assamese$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_assamese_tech": {
+  "en": "#b $assamese$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $assamese$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_assamese_unmeasured": {
+  "en": "#b $assamese$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $assamese$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_assamese_years": {
+  "en": "#b $assamese$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_assamese').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $assamese$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_assamese').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_bengali_accept": {
+  "en": "#b $bengali$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $bengali$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_bengali_busy": {
+  "en": "#b $bengali$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $bengali$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_bengali_hold": {
+  "en": "#b $bengali$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bengali').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $bengali$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bengali').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_bengali_joined": {
+  "en": "#b $bengali$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_bengali').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $bengali$ pop switches.",
+  "ru": "Население культуры #b $bengali$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_bengali').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $bengali$."
+ },
+ "te_cmg_indic_opt_bengali_joined_hold": {
+  "en": "#b $bengali$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bengali').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $bengali$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bengali').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_bengali_joined_hold_idle": {
+  "en": "#b $bengali$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bengali').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_bengali').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $bengali$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_bengali').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_bengali').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_bengali_joined_new": {
+  "en": "#b $bengali$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $bengali$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_bengali_joined_other": {
+  "en": "#b $bengali$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_bengali').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $bengali$ pop switches.",
+  "ru": "Население культуры #b $bengali$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_bengali').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $bengali$ переключается."
+ },
+ "te_cmg_indic_opt_bengali_joined_other_new": {
+  "en": "#b $bengali$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $bengali$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_bengali_joined_sol": {
+  "en": "#b $bengali$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $bengali$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_bengali_joined_sol_idle": {
+  "en": "#b $bengali$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_bengali').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $bengali$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_bengali').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_bengali_ready": {
+  "en": "#b $bengali$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $bengali$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_bengali_ready_running": {
+  "en": "#b $bengali$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $bengali$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_bengali_sol": {
+  "en": "#b $bengali$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $bengali$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_bengali_sol_close": {
+  "en": "#b $bengali$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_bengali').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $bengali$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_bengali').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_bengali_sol_core": {
+  "en": "#b $bengali$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $bengali$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_bengali_sol_result": {
+  "en": "#b $bengali$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_bengali').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $bengali$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_bengali').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_bengali_sol_wide": {
+  "en": "#b $bengali$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_bengali').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_bengali_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $bengali$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_bengali').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_bengali_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_bengali_switched": {
+  "en": "#b $bengali$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $bengali$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_bengali_switched_away": {
+  "en": "#b $bengali$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $bengali$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_bengali_tech": {
+  "en": "#b $bengali$#! pops can join only once $pan-nationalism$ is researched.",
+  "ru": "Население культуры #b $bengali$#! может присоединиться, только когда изучена технология $pan-nationalism$."
+ },
+ "te_cmg_indic_opt_bengali_unmeasured": {
+  "en": "#b $bengali$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $bengali$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_deccani_accept": {
+  "en": "#b $deccani$#! pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ru": "Население культуры #b $deccani$#! принято недостаточно высоко там, где живут многие из них: его принятие в нашей сфере ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], то есть выше уровня «$full_acceptance$», который требуется более близкой культуре."
+ },
+ "te_cmg_indic_opt_deccani_busy": {
+  "en": "#b $deccani$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $deccani$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_deccani_hold": {
+  "en": "#b $deccani$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_deccani').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $deccani$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_deccani').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_deccani_joined": {
+  "en": "#b $deccani$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_deccani').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $deccani$ pop switches.",
+  "ru": "Население культуры #b $deccani$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_deccani').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $deccani$."
+ },
+ "te_cmg_indic_opt_deccani_joined_hold": {
+  "en": "#b $deccani$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_deccani').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $deccani$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_deccani').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_deccani_joined_hold_idle": {
+  "en": "#b $deccani$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_deccani').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_deccani').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $deccani$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_deccani').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_deccani').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_deccani_joined_new": {
+  "en": "#b $deccani$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $deccani$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_deccani_joined_other": {
+  "en": "#b $deccani$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_deccani').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $deccani$ pop switches.",
+  "ru": "Население культуры #b $deccani$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_deccani').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $deccani$ переключается."
+ },
+ "te_cmg_indic_opt_deccani_joined_other_new": {
+  "en": "#b $deccani$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $deccani$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_deccani_joined_sol": {
+  "en": "#b $deccani$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $deccani$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_deccani_joined_sol_idle": {
+  "en": "#b $deccani$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_deccani').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $deccani$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_deccani').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_deccani_ready": {
+  "en": "#b $deccani$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $deccani$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_deccani_ready_running": {
+  "en": "#b $deccani$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $deccani$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_deccani_sol": {
+  "en": "#b $deccani$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $deccani$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_deccani_sol_close": {
+  "en": "#b $deccani$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_deccani').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $deccani$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_deccani').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_deccani_sol_core": {
+  "en": "#b $deccani$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $deccani$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_deccani_sol_result": {
+  "en": "#b $deccani$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_deccani').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $deccani$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_deccani').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_deccani_sol_wide": {
+  "en": "#b $deccani$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_deccani').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_deccani_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $deccani$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_deccani').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_deccani_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_deccani_switched": {
+  "en": "#b $deccani$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $deccani$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_deccani_switched_away": {
+  "en": "#b $deccani$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $deccani$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_deccani_tech": {
+  "en": "#b $deccani$#! pops can join only once $mass_media$ is researched.",
+  "ru": "Население культуры #b $deccani$#! может присоединиться, только когда изучена технология $mass_media$."
+ },
+ "te_cmg_indic_opt_deccani_unmeasured": {
+  "en": "#b $deccani$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $deccani$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_deccani_years": {
+  "en": "#b $deccani$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_deccani').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ru": "Население культуры #b $deccani$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_deccani').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] г."
+ },
+ "te_cmg_indic_opt_kashmiri_accept": {
+  "en": "#b $kashmiri$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $kashmiri$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_kashmiri_busy": {
+  "en": "#b $kashmiri$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $kashmiri$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_kashmiri_hold": {
+  "en": "#b $kashmiri$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kashmiri').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $kashmiri$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kashmiri').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_kashmiri_joined": {
+  "en": "#b $kashmiri$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_kashmiri').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kashmiri$ pop switches.",
+  "ru": "Население культуры #b $kashmiri$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_kashmiri').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $kashmiri$."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_hold": {
+  "en": "#b $kashmiri$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kashmiri').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $kashmiri$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kashmiri').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_hold_idle": {
+  "en": "#b $kashmiri$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kashmiri').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_kashmiri').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $kashmiri$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kashmiri').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_kashmiri').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_new": {
+  "en": "#b $kashmiri$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $kashmiri$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_other": {
+  "en": "#b $kashmiri$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_kashmiri').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kashmiri$ pop switches.",
+  "ru": "Население культуры #b $kashmiri$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_kashmiri').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $kashmiri$ переключается."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_other_new": {
+  "en": "#b $kashmiri$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $kashmiri$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_sol": {
+  "en": "#b $kashmiri$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $kashmiri$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kashmiri_joined_sol_idle": {
+  "en": "#b $kashmiri$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_kashmiri').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $kashmiri$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_kashmiri').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_kashmiri_ready": {
+  "en": "#b $kashmiri$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $kashmiri$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_kashmiri_ready_running": {
+  "en": "#b $kashmiri$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $kashmiri$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_kashmiri_sol": {
+  "en": "#b $kashmiri$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $kashmiri$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kashmiri_sol_close": {
+  "en": "#b $kashmiri$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kashmiri').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $kashmiri$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kashmiri').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_kashmiri_sol_core": {
+  "en": "#b $kashmiri$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $kashmiri$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_kashmiri_sol_result": {
+  "en": "#b $kashmiri$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kashmiri').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $kashmiri$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kashmiri').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kashmiri_sol_wide": {
+  "en": "#b $kashmiri$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kashmiri').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_kashmiri_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $kashmiri$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kashmiri').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_kashmiri_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kashmiri_switched": {
+  "en": "#b $kashmiri$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $kashmiri$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_kashmiri_switched_away": {
+  "en": "#b $kashmiri$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $kashmiri$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_kashmiri_tech": {
+  "en": "#b $kashmiri$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $kashmiri$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_kashmiri_unmeasured": {
+  "en": "#b $kashmiri$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $kashmiri$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_kashmiri_years": {
+  "en": "#b $kashmiri$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_kashmiri').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $kashmiri$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_kashmiri').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_kho_accept": {
+  "en": "#b $kho$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $kho$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_kho_busy": {
+  "en": "#b $kho$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $kho$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_kho_hold": {
+  "en": "#b $kho$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kho').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $kho$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kho').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_kho_joined": {
+  "en": "#b $kho$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_kho').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kho$ pop switches.",
+  "ru": "Население культуры #b $kho$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_kho').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $kho$."
+ },
+ "te_cmg_indic_opt_kho_joined_hold": {
+  "en": "#b $kho$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kho').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $kho$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kho').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_kho_joined_hold_idle": {
+  "en": "#b $kho$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kho').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_kho').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $kho$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_kho').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_kho').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_kho_joined_new": {
+  "en": "#b $kho$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $kho$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_kho_joined_other": {
+  "en": "#b $kho$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_kho').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $kho$ pop switches.",
+  "ru": "Население культуры #b $kho$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_kho').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $kho$ переключается."
+ },
+ "te_cmg_indic_opt_kho_joined_other_new": {
+  "en": "#b $kho$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $kho$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_kho_joined_sol": {
+  "en": "#b $kho$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $kho$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kho_joined_sol_idle": {
+  "en": "#b $kho$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_kho').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $kho$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_kho').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_kho_ready": {
+  "en": "#b $kho$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $kho$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_kho_ready_running": {
+  "en": "#b $kho$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $kho$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_kho_sol": {
+  "en": "#b $kho$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $kho$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kho_sol_close": {
+  "en": "#b $kho$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kho').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $kho$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kho').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_kho_sol_core": {
+  "en": "#b $kho$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $kho$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_kho_sol_result": {
+  "en": "#b $kho$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kho').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $kho$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kho').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kho_sol_wide": {
+  "en": "#b $kho$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kho').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_kho_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $kho$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_kho').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_kho_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_kho_switched": {
+  "en": "#b $kho$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $kho$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_kho_switched_away": {
+  "en": "#b $kho$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $kho$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_kho_tech": {
+  "en": "#b $kho$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $kho$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_kho_unmeasured": {
+  "en": "#b $kho$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $kho$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_kho_years": {
+  "en": "#b $kho$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_kho').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $kho$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_kho').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_nepali_accept": {
+  "en": "#b $nepali$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $nepali$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_nepali_busy": {
+  "en": "#b $nepali$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $nepali$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_nepali_hold": {
+  "en": "#b $nepali$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_nepali').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $nepali$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_nepali').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_nepali_joined": {
+  "en": "#b $nepali$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_nepali').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $nepali$ pop switches.",
+  "ru": "Население культуры #b $nepali$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_nepali').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $nepali$."
+ },
+ "te_cmg_indic_opt_nepali_joined_hold": {
+  "en": "#b $nepali$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_nepali').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $nepali$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_nepali').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_nepali_joined_hold_idle": {
+  "en": "#b $nepali$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_nepali').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_nepali').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $nepali$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_nepali').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_nepali').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_nepali_joined_new": {
+  "en": "#b $nepali$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $nepali$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_nepali_joined_other": {
+  "en": "#b $nepali$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_nepali').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $nepali$ pop switches.",
+  "ru": "Население культуры #b $nepali$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_nepali').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $nepali$ переключается."
+ },
+ "te_cmg_indic_opt_nepali_joined_other_new": {
+  "en": "#b $nepali$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $nepali$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_nepali_joined_sol": {
+  "en": "#b $nepali$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $nepali$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_nepali_joined_sol_idle": {
+  "en": "#b $nepali$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_nepali').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $nepali$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_nepali').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_nepali_ready": {
+  "en": "#b $nepali$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $nepali$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_nepali_ready_running": {
+  "en": "#b $nepali$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $nepali$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_nepali_sol": {
+  "en": "#b $nepali$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $nepali$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_nepali_sol_close": {
+  "en": "#b $nepali$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_nepali').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $nepali$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_nepali').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_nepali_sol_core": {
+  "en": "#b $nepali$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $nepali$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_nepali_sol_result": {
+  "en": "#b $nepali$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_nepali').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $nepali$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_nepali').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_nepali_sol_wide": {
+  "en": "#b $nepali$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_nepali').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_nepali_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $nepali$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_nepali').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_nepali_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_nepali_switched": {
+  "en": "#b $nepali$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $nepali$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_nepali_switched_away": {
+  "en": "#b $nepali$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $nepali$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_nepali_tech": {
+  "en": "#b $nepali$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $nepali$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_nepali_unmeasured": {
+  "en": "#b $nepali$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $nepali$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_nepali_years": {
+  "en": "#b $nepali$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_nepali').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $nepali$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_nepali').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_pahari_accept": {
+  "en": "#b $pahari$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $pahari$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_pahari_busy": {
+  "en": "#b $pahari$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $pahari$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_pahari_hold": {
+  "en": "#b $pahari$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pahari').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $pahari$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pahari').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_pahari_joined": {
+  "en": "#b $pahari$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_pahari').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $pahari$ pop switches.",
+  "ru": "Население культуры #b $pahari$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_pahari').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $pahari$."
+ },
+ "te_cmg_indic_opt_pahari_joined_hold": {
+  "en": "#b $pahari$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pahari').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $pahari$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pahari').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_pahari_joined_hold_idle": {
+  "en": "#b $pahari$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pahari').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_pahari').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $pahari$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pahari').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_pahari').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_pahari_joined_new": {
+  "en": "#b $pahari$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $pahari$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_pahari_joined_other": {
+  "en": "#b $pahari$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_pahari').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $pahari$ pop switches.",
+  "ru": "Население культуры #b $pahari$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_pahari').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $pahari$ переключается."
+ },
+ "te_cmg_indic_opt_pahari_joined_other_new": {
+  "en": "#b $pahari$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $pahari$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_pahari_joined_sol": {
+  "en": "#b $pahari$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $pahari$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pahari_joined_sol_idle": {
+  "en": "#b $pahari$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_pahari').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $pahari$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_pahari').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_pahari_ready": {
+  "en": "#b $pahari$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $pahari$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_pahari_ready_running": {
+  "en": "#b $pahari$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $pahari$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_pahari_sol": {
+  "en": "#b $pahari$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $pahari$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pahari_sol_close": {
+  "en": "#b $pahari$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pahari').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $pahari$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pahari').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_pahari_sol_core": {
+  "en": "#b $pahari$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $pahari$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_pahari_sol_result": {
+  "en": "#b $pahari$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pahari').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $pahari$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pahari').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pahari_sol_wide": {
+  "en": "#b $pahari$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pahari').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_pahari_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $pahari$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pahari').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_pahari_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pahari_switched": {
+  "en": "#b $pahari$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $pahari$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_pahari_switched_away": {
+  "en": "#b $pahari$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $pahari$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_pahari_tech": {
+  "en": "#b $pahari$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $pahari$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_pahari_unmeasured": {
+  "en": "#b $pahari$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $pahari$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_pahari_years": {
+  "en": "#b $pahari$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_pahari').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $pahari$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_pahari').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_panjabi_accept": {
+  "en": "#b $panjabi$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $panjabi$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_panjabi_busy": {
+  "en": "#b $panjabi$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $panjabi$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_panjabi_hold": {
+  "en": "#b $panjabi$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_panjabi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $panjabi$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_panjabi').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_panjabi_joined": {
+  "en": "#b $panjabi$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_panjabi').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $panjabi$ pop switches.",
+  "ru": "Население культуры #b $panjabi$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_panjabi').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $panjabi$."
+ },
+ "te_cmg_indic_opt_panjabi_joined_hold": {
+  "en": "#b $panjabi$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_panjabi').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $panjabi$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_panjabi').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_panjabi_joined_hold_idle": {
+  "en": "#b $panjabi$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_panjabi').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_panjabi').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $panjabi$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_panjabi').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_panjabi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_panjabi_joined_new": {
+  "en": "#b $panjabi$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $panjabi$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_panjabi_joined_other": {
+  "en": "#b $panjabi$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_panjabi').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $panjabi$ pop switches.",
+  "ru": "Население культуры #b $panjabi$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_panjabi').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $panjabi$ переключается."
+ },
+ "te_cmg_indic_opt_panjabi_joined_other_new": {
+  "en": "#b $panjabi$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $panjabi$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_panjabi_joined_sol": {
+  "en": "#b $panjabi$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $panjabi$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_panjabi_joined_sol_idle": {
+  "en": "#b $panjabi$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_panjabi').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $panjabi$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_panjabi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_panjabi_ready": {
+  "en": "#b $panjabi$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $panjabi$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_panjabi_ready_running": {
+  "en": "#b $panjabi$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $panjabi$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_panjabi_sol": {
+  "en": "#b $panjabi$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $panjabi$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_panjabi_sol_close": {
+  "en": "#b $panjabi$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_panjabi').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $panjabi$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_panjabi').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_panjabi_sol_core": {
+  "en": "#b $panjabi$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $panjabi$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_panjabi_sol_result": {
+  "en": "#b $panjabi$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_panjabi').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $panjabi$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_panjabi').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_panjabi_sol_wide": {
+  "en": "#b $panjabi$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_panjabi').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_panjabi_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $panjabi$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_panjabi').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_panjabi_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_panjabi_switched": {
+  "en": "#b $panjabi$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $panjabi$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_panjabi_switched_away": {
+  "en": "#b $panjabi$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $panjabi$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_panjabi_tech": {
+  "en": "#b $panjabi$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $panjabi$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_panjabi_unmeasured": {
+  "en": "#b $panjabi$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $panjabi$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_panjabi_years": {
+  "en": "#b $panjabi$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_panjabi').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $panjabi$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_panjabi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_pathan_accept": {
+  "en": "#b $pathan$#! pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ru": "Население культуры #b $pathan$#! принято недостаточно высоко там, где живут многие из них: его принятие в нашей сфере ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], то есть выше уровня «$full_acceptance$», который требуется более близкой культуре."
+ },
+ "te_cmg_indic_opt_pathan_busy": {
+  "en": "#b $pathan$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $pathan$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_pathan_hold": {
+  "en": "#b $pathan$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pathan').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $pathan$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pathan').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_pathan_joined": {
+  "en": "#b $pathan$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_pathan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $pathan$ pop switches.",
+  "ru": "Население культуры #b $pathan$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_pathan').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $pathan$."
+ },
+ "te_cmg_indic_opt_pathan_joined_hold": {
+  "en": "#b $pathan$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pathan').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $pathan$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pathan').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_pathan_joined_hold_idle": {
+  "en": "#b $pathan$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pathan').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_pathan').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $pathan$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_pathan').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_pathan').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_pathan_joined_new": {
+  "en": "#b $pathan$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $pathan$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_pathan_joined_other": {
+  "en": "#b $pathan$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_pathan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $pathan$ pop switches.",
+  "ru": "Население культуры #b $pathan$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_pathan').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $pathan$ переключается."
+ },
+ "te_cmg_indic_opt_pathan_joined_other_new": {
+  "en": "#b $pathan$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $pathan$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_pathan_joined_sol": {
+  "en": "#b $pathan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $pathan$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pathan_joined_sol_idle": {
+  "en": "#b $pathan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_pathan').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $pathan$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_pathan').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_pathan_ready": {
+  "en": "#b $pathan$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $pathan$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_pathan_ready_running": {
+  "en": "#b $pathan$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $pathan$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_pathan_sol": {
+  "en": "#b $pathan$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $pathan$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pathan_sol_close": {
+  "en": "#b $pathan$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pathan').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $pathan$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pathan').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_pathan_sol_core": {
+  "en": "#b $pathan$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $pathan$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_pathan_sol_result": {
+  "en": "#b $pathan$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pathan').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $pathan$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pathan').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pathan_sol_wide": {
+  "en": "#b $pathan$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pathan').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_pathan_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $pathan$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_pathan').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_pathan_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_pathan_switched": {
+  "en": "#b $pathan$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $pathan$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_pathan_switched_away": {
+  "en": "#b $pathan$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $pathan$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_pathan_tech": {
+  "en": "#b $pathan$#! pops can join only once $mass_media$ is researched.",
+  "ru": "Население культуры #b $pathan$#! может присоединиться, только когда изучена технология $mass_media$."
+ },
+ "te_cmg_indic_opt_pathan_unmeasured": {
+  "en": "#b $pathan$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $pathan$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_pathan_years": {
+  "en": "#b $pathan$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_pathan').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ru": "Население культуры #b $pathan$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_pathan').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] г."
+ },
+ "te_cmg_indic_opt_sindi_accept": {
+  "en": "#b $sindi$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "ru": "Население культуры #b $sindi$#! принято не полностью там, где живут многие из них: его принятие в нашей сфере ниже уровня «$full_acceptance$» ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), а «$second_rate_citizen$» недостаточно."
+ },
+ "te_cmg_indic_opt_sindi_busy": {
+  "en": "#b $sindi$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $sindi$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_sindi_hold": {
+  "en": "#b $sindi$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sindi').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $sindi$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sindi').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_sindi_joined": {
+  "en": "#b $sindi$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_sindi').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $sindi$ pop switches.",
+  "ru": "Население культуры #b $sindi$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_sindi').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $sindi$."
+ },
+ "te_cmg_indic_opt_sindi_joined_hold": {
+  "en": "#b $sindi$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sindi').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $sindi$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sindi').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_sindi_joined_hold_idle": {
+  "en": "#b $sindi$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sindi').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_sindi').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $sindi$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sindi').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_sindi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_sindi_joined_new": {
+  "en": "#b $sindi$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $sindi$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_sindi_joined_other": {
+  "en": "#b $sindi$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_sindi').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $sindi$ pop switches.",
+  "ru": "Население культуры #b $sindi$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_sindi').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $sindi$ переключается."
+ },
+ "te_cmg_indic_opt_sindi_joined_other_new": {
+  "en": "#b $sindi$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $sindi$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_sindi_joined_sol": {
+  "en": "#b $sindi$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $sindi$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sindi_joined_sol_idle": {
+  "en": "#b $sindi$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_sindi').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $sindi$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_sindi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_sindi_ready": {
+  "en": "#b $sindi$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $sindi$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_sindi_ready_running": {
+  "en": "#b $sindi$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $sindi$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_sindi_sol": {
+  "en": "#b $sindi$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $sindi$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sindi_sol_close": {
+  "en": "#b $sindi$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sindi').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $sindi$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sindi').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_sindi_sol_core": {
+  "en": "#b $sindi$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $sindi$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_sindi_sol_result": {
+  "en": "#b $sindi$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sindi').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $sindi$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sindi').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sindi_sol_wide": {
+  "en": "#b $sindi$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sindi').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_sindi_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $sindi$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sindi').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_sindi_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sindi_switched": {
+  "en": "#b $sindi$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $sindi$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_sindi_switched_away": {
+  "en": "#b $sindi$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $sindi$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_sindi_tech": {
+  "en": "#b $sindi$#! pops can join only once $television$ is researched.",
+  "ru": "Население культуры #b $sindi$#! может присоединиться, только когда изучена технология $television$."
+ },
+ "te_cmg_indic_opt_sindi_unmeasured": {
+  "en": "#b $sindi$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $sindi$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_sindi_years": {
+  "en": "#b $sindi$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_sindi').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "ru": "Население культуры #b $sindi$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_sindi').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] г."
+ },
+ "te_cmg_indic_opt_sinhala_accept": {
+  "en": "#b $sinhala$#! pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "ru": "Население культуры #b $sinhala$#! принято недостаточно высоко там, где живут многие из них: его принятие в нашей сфере ниже [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], то есть выше уровня «$full_acceptance$», который требуется более близкой культуре."
+ },
+ "te_cmg_indic_opt_sinhala_busy": {
+  "en": "#b $sinhala$#! pops are already part of another merge, which has to finish with them first.",
+  "ru": "Население культуры #b $sinhala$#! уже участвует в другом слиянии, которое должно сначала завершиться для него."
+ },
+ "te_cmg_indic_opt_sinhala_hold": {
+  "en": "#b $sinhala$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sinhala').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "ru": "Население культуры #b $sinhala$#! вне досягаемости: наша сфера удерживает лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sinhala').GetValue|%0] его в исторической родине, а требуется [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_sinhala_joined": {
+  "en": "#b $sinhala$#! pops have joined: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_sinhala').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $sinhala$ pop switches.",
+  "ru": "Население культуры #b $sinhala$#! присоединилось: на его исторической родине культура $cm_indic$ держит [GetGlobalVariable('te_cm_dom_indic_sinhala').GetValue|%0] населения, а при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] переходит всё оставшееся население культуры $sinhala$."
+ },
+ "te_cmg_indic_opt_sinhala_joined_hold": {
+  "en": "#b $sinhala$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sinhala').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "ru": "Население культуры #b $sinhala$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sinhala').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_indic_opt_sinhala_joined_hold_idle": {
+  "en": "#b $sinhala$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sinhala').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_sinhala').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $sinhala$#! присоединилось, но не переходит, пока наша сфера держит лишь [ROOT.GetCountry.MakeScope.Var('te_cm_held_indic_sinhala').GetValue|%0] их исторической родины: переход возобновится при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_sinhala').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_sinhala_joined_new": {
+  "en": "#b $sinhala$#! pops have joined and convert to $cm_indic$ each year. The next yearly census measures $cm_indic$'s share of their homeland.",
+  "ru": "Население культуры #b $sinhala$#! присоединилось и ежегодно переходит в культуру $cm_indic$. Следующая ежегодная перепись измерит долю культуры $cm_indic$ на его исторической родине."
+ },
+ "te_cmg_indic_opt_sinhala_joined_other": {
+  "en": "#b $sinhala$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_indic$ holds [GetGlobalVariable('te_cm_dom_indic_sinhala').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $sinhala$ pop switches.",
+  "ru": "Население культуры #b $sinhala$#! перешло под власть другой страны, чья сфера его преобразует: на их исторической родине культура $cm_indic$ составляет [GetGlobalVariable('te_cm_dom_indic_sinhala').GetValue|%0] населения, и при [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] каждая оставшаяся группа населения культуры $sinhala$ переключается."
+ },
+ "te_cmg_indic_opt_sinhala_joined_other_new": {
+  "en": "#b $sinhala$#! pops have joined under another country, whose sphere converts them to $cm_indic$ each year.",
+  "ru": "Население культуры #b $sinhala$#! перешло под власть другой страны, чья сфера каждый год преобразует его в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_sinhala_joined_sol": {
+  "en": "#b $sinhala$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Население культуры #b $sinhala$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sinhala_joined_sol_idle": {
+  "en": "#b $sinhala$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_sinhala').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "ru": "Население культуры #b $sinhala$#! присоединилось, но не переходит, пока его уровень жизни слишком сильно ниже уровня других культур слияния: переход возобновится, когда разрыв станет меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Лет подряд без перехода: [GetGlobalVariable('te_cm_idle_sinhala').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. По достижении предела оно покидает слияние, и любая страна, продолжающая слияние, может снова принять это население."
+ },
+ "te_cmg_indic_opt_sinhala_ready": {
+  "en": "#b $sinhala$#! pops qualify and join when the merge begins.",
+  "ru": "Население культуры #b $sinhala$#! соответствует условиям и присоединится, когда начнётся слияние."
+ },
+ "te_cmg_indic_opt_sinhala_ready_running": {
+  "en": "#b $sinhala$#! pops qualify and join at the next yearly census.",
+  "ru": "Население культуры #b $sinhala$#! соответствует условиям и присоединится при следующей ежегодной переписи."
+ },
+ "te_cmg_indic_opt_sinhala_sol": {
+  "en": "#b $sinhala$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $sinhala$#! слишком сильно ниже уровня основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sinhala_sol_close": {
+  "en": "#b $sinhala$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sinhala').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]) now: the next yearly census counts it.",
+  "ru": "Уровень жизни населения культуры #b $sinhala$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sinhala').GetValue|1], теперь достаточно близок к уровню основных культур (от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]): его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_sinhala_sol_core": {
+  "en": "#b $sinhala$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "ru": "Население культуры #b $sinhala$#! удерживается и принято. Его уровень жизни сравнят с уровнем основных культур, когда удерживаются и приняты также все основные культуры."
+ },
+ "te_cmg_indic_opt_sinhala_sol_result": {
+  "en": "#b $sinhala$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sinhala').GetValue|1], is too far below that of $cm_indic$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "ru": "Уровень жизни населения культуры #b $sinhala$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sinhala').GetValue|1], слишком сильно ниже уровня населения культуры $cm_indic$ на исторической родине основных культур: разрыв должен быть меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sinhala_sol_wide": {
+  "en": "#b $sinhala$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sinhala').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_sinhala_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "ru": "Население культуры #b $sinhala$#! живёт слишком сильно ниже уровня жизни основных культур: у него [ROOT.GetCountry.MakeScope.Var('te_cm_sol_indic_sinhala').GetValue|1], а у основных культур — от [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1] до [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], отставание от наиболее обеспеченной основной культуры составляет [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_indic_opt_sinhala_sol_gap')|1], тогда как нужно меньше [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]."
+ },
+ "te_cmg_indic_opt_sinhala_switched": {
+  "en": "#b $sinhala$#! pops have all switched to $cm_indic$.",
+  "ru": "Всё население культуры #b $sinhala$#! перешло в культуру $cm_indic$."
+ },
+ "te_cmg_indic_opt_sinhala_switched_away": {
+  "en": "#b $sinhala$#! pops have switched to another merge's culture and can't join this one.",
+  "ru": "Население культуры #b $sinhala$#! перешло в культуру другого слияния и не может присоединиться к этому."
+ },
+ "te_cmg_indic_opt_sinhala_tech": {
+  "en": "#b $sinhala$#! pops can join only once $mass_media$ is researched.",
+  "ru": "Население культуры #b $sinhala$#! может присоединиться, только когда изучена технология $mass_media$."
+ },
+ "te_cmg_indic_opt_sinhala_unmeasured": {
+  "en": "#b $sinhala$#! pops have not been counted yet: the next yearly census counts them.",
+  "ru": "Население культуры #b $sinhala$#! ещё не учтено: его учтёт следующая ежегодная перепись."
+ },
+ "te_cmg_indic_opt_sinhala_years": {
+  "en": "#b $sinhala$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_sinhala').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "ru": "Население культуры #b $sinhala$#! ещё недостаточно долго удерживается и принимается вместе: [ROOT.GetCountry.MakeScope.Var('te_cm_years_indic_sinhala').GetValue|0] из [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] г."
+ },
+ "te_cmg_indic_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$, $oriya$ or $cm_indic$.",
+  "ru": "Здесь основной культурой является культура ядра слияния или его результат: $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$, $oriya$ или культура $cm_indic$."
+ },
+ "te_cmg_indic_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_indic').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_indic').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1].",
+  "ru": "Основные культуры живут при сходном уровне жизни: разрыв между самой благополучной и самой бедной должен быть меньше [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], чтобы слияние началось (считается, когда все основные культуры удерживаются и приняты), а идущее слияние останавливается, когда он превысит [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. По последней переписи населения лучше всего жило население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_indic').GetCulture.GetName] ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_indic').GetValue|1]), а хуже всего — население культуры [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_indic').GetCulture.GetName] ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_indic').GetValue|1]): разрыв составляет [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_indic').GetValue|1]."
  },
  "te_cmg_indonesian_core_1_tt": {
   "en": "$javan$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
@@ -10598,6 +11874,18 @@
  "te_cmg_start_hungarian_effect_tt": {
   "en": "$hungarian$ becomes a primary culture here if it isn't one already and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "ru": "Культура $hungarian$ становится здесь основной, если ещё не является ею, и слияние начинается. Каждая удерживаемая нами составляющая культура, отвечающая условиям, начинает ассимилироваться в неё."
+ },
+ "te_cmg_start_indic_button": {
+  "en": "Begin the $cm_indic$ Merge",
+  "ru": "Начать слияние: $cm_indic$"
+ },
+ "te_cmg_start_indic_button_desc": {
+  "en": "Starts the merge of $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ and $oriya$. $cm_indic$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_indic$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "ru": "Запускает слияние $hindustani$, $bihari$, $marathi$, $gujarati$, $rajput$ и $oriya$. Культура $cm_indic$ становится здесь основной. Каждая удерживаемая нами составляющая культура, отвечающая условиям, начинает ассимилироваться в неё: каждый год — часть её населения, в зависимых государствах и среди членов блока — медленнее. Культура, которая начнёт отвечать условиям позже, присоединится тогда. Как только культура $cm_indic$ охватывает [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] исторической родины культуры, всё оставшееся население этой культуры переходит сразу."
+ },
+ "te_cmg_start_indic_effect_tt": {
+  "en": "$cm_indic$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "ru": "Культура $cm_indic$ становится здесь основной, и слияние начинается. Каждая удерживаемая нами составляющая культура, отвечающая условиям, начинает ассимилироваться в неё."
  },
  "te_cmg_start_indonesian_button": {
   "en": "Begin the $cm_indonesian$ Merge",

@@ -83,3 +83,15 @@ heritage_cm_south_african = {
 	type = heritage
 	trait_group = heritage_group_african
 }
+
+# Indic
+language_cm_indic = {
+	type = language
+	trait_group = language_group_indo_aryan
+}
+
+# Indic
+heritage_cm_indic = {
+	type = heritage
+	trait_group = heritage_group_south_asian
+}

@@ -313,6 +313,12 @@ _ENTITY_PARTS: dict[tuple[str, str], Disposition] = {
     # 1.15.1: a subject may join a Polish secession's initiator only while the Whites are weak, a test the play makes
     # only of a subject that has the Congress Poland entry (`subject_join_initiator_trigger`).
     ("dp_secession", "polish"): Disposition(ENTRIES, entries=("je_congress_poland",)),
+    # British Ceylon made independent without Sinhala as a primary culture becomes Ceylon with Sinhala added: read at
+    # the moment of independence, and a Sinhala added after its switch into Indic is a dead primary culture, which the
+    # monthly upkeep replaces with its successor (culture_merges.md § Leaving the Primary Cultures).
+    ("on_become_independent", "sinhala"): Disposition(
+        MOOT, why="read at the moment British Ceylon becomes independent; a switched Sinhala it adds is replaced by the "
+                  "monthly upkeep"),
 }
 
 

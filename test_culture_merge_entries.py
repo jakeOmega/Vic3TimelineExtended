@@ -2340,7 +2340,7 @@ class MixedTiersTest(unittest.TestCase):
     def test_a_single_tier_merge_adds_nothing(self):
         triggers = text_of(GEN_TRIGGERS)
         for merge in cfg.MERGES:
-            if merge.key in ("pan_turkic", "south_african"):  # two tiers among their core parts
+            if merge.key in ("pan_turkic", "south_african", "indic"):  # several tiers among their core parts
                 continue
             self.assertNotIn("te_cm_tier_tech", block(triggers, "te_cmg_%s_core_ok" % merge.key), merge.key)
 

@@ -1571,7 +1571,7 @@ class StartGuardTest(unittest.TestCase):
         self.assertEqual(
             sorted(m.key for m in self.switchable_results),
             sorted(["italian", "east_slavic", "czechoslovak", "yugoslav", "oghuz_turkic", "indonesian", "american",
-                    "french", "british", "filipino", "platine", "nguni"]),
+                    "french", "british", "filipino", "platine", "nguni", "hindustani"]),
         )
         for merge in cfg.MERGES:
             listed = any(merge.result in slot_cultures(other) for other in cfg.MERGES if other is not merge)

@@ -3215,3 +3215,83 @@ cm_south_african = {
 	}
 	seal_and_signature_texture = "gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_african.dds"
 }
+
+# Indic: hindustani, bihari, marathi, gujarati, rajput, oriya (optional: bengali, panjabi, sindi, assamese, kashmiri, kho, nepali, pahari, sinhala, deccani, pathan)
+cm_indic = {
+	color = rgb{ 250 120 0 }
+	religion = hindu
+	heritage = heritage_cm_indic
+	language = language_cm_indic
+	traditions = { }
+	male_common_first_names = {
+		Aakash Bhanwari Dharmraj Govind Nitin Nikhil Nathuram Narendra Pawan Santosh Ashoka Ashtravakra
+		Asvaghosa Bandishankar Chanakya Maharshi Mahavira Samudragupta Shivshankar Udayanacharaya
+		Vachaspati Vatsyayana Bajirao Balaji Madhava Narayan Pratapsinha Raghunath Rajaram Sawai Shahuji
+		Shambhaji Shivaji Venkatji Anand Amratlal Akshay Balwantry Bharatsingh Chabildas Chetan Curumsey
+		Daishalji Fakirbhai Jivraj Khemchand Madhavsingh Maniraj Nanji Neel Pramanandas Rajesh Shubham
+		Valmik Bhagwant Bhai Durga Fateh Harsha Hayat Hussain Jawapala Malik Mirza_Raja Muhammad Rai Rao
+		Sardar Umar Veer Birakishoredeva Dibvyasimhadeva Gopinathdeva Harekrushnadeva Mukundadeva
+		Padmanavadeva Ramachandradeva Ahmad Alauddin Alivardi Hasan Mansur Mir_Muhammad Mubarak Murshid
+		Najimuddin Quli Reza Saifuddaula Shujauddin Sirajuddaula Waris Wasif Zainul Shivendra Baba Banda
+		Bhuma Chand Dhalip Diwan Ganda Hari Jassa Kapur Kaur Kharak Karam_Singh Nau Nawab Nihal Ranjit
+		Shir Gholam Hosayn Karim Mir_Fath Mohammad Morad Morad_Ali Nasir Nur_Mohammad Shahdad Sobhdar
+		Chandraka Daman Dhekial Hao Jama Jogeshwar Kaganath Kamaleswar Patalang Purandar Ruchinath
+		Sudingphaa Abdullah Atta Azad Haji Juma Karimdad Kifayat Madad Mir Mirdad Mirza Mulla
+		Rahmatullah Sher Vakil Abdul_Akbar Afzal Amir Burhan-ud-Din Ghulam Jafar Jafar_Ali Masood
+		Muzaffar Saleem Shahzada Shuja Taimur Yahya Amar Bhakti Bhim_Shamsher Bhimsen Bir_Shamsher
+		Chandra_Shamsher Deva_Shamsher Jang Ranjur Renaudip Shamsher Anupam Anku Dalip Janardan Khadg
+		Lal_Mani Nilamber Nain_Singh Nirmal Ravindra Anagarika Kirtisri Rajasingha Senarat Sri Vijaya
+		Vikrama Vimala Viraparakkama Wimalaratne Amjad Ahmed Aziz Awaz Farhatullah Hyder Makhdoom
+		Mohiuddin Sayyid Shamsullah Sulaiman Qadri Alif Abd_al-Quddus Abd_al-Rahman Abdallah Akbar Akram
+		Ayyub Daud Fath Firuz_al-Din Fateh_Mohammad Habib_Alllah Haydar Humayun Himayat Inayat_Allah
+		Ishaq Jamal Kamran Kohandil Khizr Mahmud Mahsud Mihrdil Murad Mohammad_Bahadur Mohammad_Hamid
+		Nadir Nasr_Allah Omar Qaysar Shahpur Sher_Ali Suleyman Timur Yaqub Zaman Zorawar_Mohammad
+	}
+	female_common_first_names = {
+		Alka Abhilasha Aruna Chandrama Hema Jaya Omvati Priyanka Subhashini Sucheta Uma Bhawana Ganga
+		Nidhi Rohini Ahilyabai Anandibai Gangabai Gopikabai Radhabai Rani Soyarabai Umabai Aditi Amina
+		Bilkees Fatima Khanum Sania Surayya Samina Shabana Tabassum Waheeda Zehra Asha Lata Meena Usha
+		Gayatri Indira Kishore Maji Marudhar Bibhusita Giribala Laxmi Malati Parbati Ranjana Sanjukta
+		Iffat Indrani Laila Rahima Rama Raya Razia Selima Sitara Syeda Tarana Zohra Datar Fateh Jind
+		Mehtab Moran Riffat Sada Savita Fahmida Chandrakanti Dipali Pushpalata Asma Kalsoom Maryam
+		Tehmina Bibi Falak Suraya Samar Anuradha Divyeshwari Durga Lakshmi Sangita Sunita Yogmaya Barkha
+		Himani Lavanya Neha Naima_Khan Nihaarika Pooran Degiri Rangammal Upendramma Yakada Aisha Ghazala
+		Gulrukh Hazrat Nazia Nilofar
+	}
+	noble_last_names = {
+		Arkvanshi Bajpai Choudhary Chauhan Nehru Tiwari Singh Baji_Rao Bhat Bhave Bhonsle Gaekwad Holkar
+		Mehere Newalkar Nirban Patwardhan Pawar Scindia Ali Sultan Amarchand Chaudhari Jadeja Jivraj
+		Mangeshkar Ranchordas Gujar Jethwa Kunwar Raksel Choudhury Das Bahadur Bogra Deva Mirza Roy
+		Suhrawardy Bhangi Phulkian Singh_Dogra Kalhoro Memon Rashidi Soomro Khan Singha Ghafar_Khan
+		Muhammad_Khan Basnyat Bahadur_Rana Bhandari Chautariya Koirala Mahat Pande Singh_Thapa Thapa
+		Rana Devi Nayak Nayakkar Babi Damani Hotak Jhalori Panni
+	}
+	common_last_names = {
+		Agrahari Bharti Gandhi Gautam Giri Gupta Joshi Kardam Katiyar Kumari Nayar Tandon Verma Varun
+		Yadav Devi Janak Jarasandh Mishra Ram Valmiki Appa_Sahib Ballal Bhandari Bowa_Sahib Gujar Kalash
+		Mohite Narayan Phadnis Rao Areeb Azmi Baig Bajia Jung Hashmi Hydari Haji Latif Masdoosi
+		Mohiuddin Mirza Qadri Qaisi Rehman Sayeed Zore Ambani Baro Damjee Jangla Mehta Modhvadia Pansara
+		Parmar Solanki Vaghela Bachittar_Singh Bhatti Qaim Shekha Singh Tiwana ur_Rahman Debi Deva
+		Mohaptra Ali Chaudhury Ganguly Jafar Muhammad Najabut Parvin Sarkar Qasim_Ali Sarfaraz Tajuddin
+		Lahiri Ahluwalia Dhillon Kaur Kunwar Mal Mulraj Nalwa Ramgarhia Alwani Bhil Bhurgari Bjaeen
+		Bulfati Chandio Daudpota Gabol Kalpar Kolhi Magsi Mallaah Rajpar Sarki Sirki Solangi Aideo Bora
+		Dogoi Phukan Purnananda Alokzai Bamzai Jawansher Taseer Baloshay Chitrali Chorotay Doulatshay
+		Dubey Ghufran Ghazi Gul Kakakhel Khonay Laqani Masafay Mukhay Masholay Naji Peshawari Qayyum
+		Rabakhanay Siyar Shukhaye Shumuray Shamshiray ul-Mulk us-Salam Zhikhonay Acharya Ban Das Neupane
+		Sob Bisht Kakkar Negi Pant Pandey Rana Rawat Tripathi Upreti Valdiya Dharmasurya Doraisami
+		Narendrasimha Rajadhirajasimha Rajasimha Arif Babajan Jan Javed Naqshbandi Shinwari Taunsvi
+	}
+	male_regal_first_names = {
+		Pratap_Singh Rajaram Shahaji Shambhaji Shivaji Shahuji Sudingphaa Suklingphaa Suhitpangphaa
+		Sunyeophaa Suremphaa Amjad Ahmed Abdullah Aziz Awaz Farhatullah Hyder Makhdoom Mirza Mohiuddin
+		Sayyid Shamsullah Sulaiman Qadri
+	}
+	regal_last_names = {
+		Swargadeo
+	}
+	graphics = south_asian
+	ethnicities = {
+		1 = indian
+	}
+	seal_and_signature_texture = "gfx/interface/diplomatic_treaties/seal_and_signature_cultures/diplomatic_treaties_seal_and_signature_indian.dds"
+}

@@ -395,8 +395,8 @@ United States becomes Afro-American, in New York as in Georgia, while a Britain
 that has taken Georgia makes Afro-Americans there and Anglophone Africans in
 London. Either way the pop now shares your language but not your heritage, so
 it gets the acceptance your Citizenship law gives a shared language. Hybrid
-cultures exist for 68 languages: the most widely spoken in 1836, more of
-Africa's and the Americas', and the nine new languages culture merges create.
+cultures exist for 69 languages: the most widely spoken in 1836, more of
+Africa's and the Americas', and the ten new languages culture merges create.
 Where your majority culture's language has none, pops are treated as under
 None.
 
@@ -465,7 +465,7 @@ cultures already in it finish converting.
 
 ### Merges and their cultures
 
-The mod defines 38 merges. A merge's core cultures must all qualify before it
+The mod defines 39 merges. A merge's core cultures must all qualify before it
 can start; an optional culture joins once it qualifies too, while the merge runs
 or after it is complete. Most merges make a new culture, and thirteen, marked
 existing, fold their constituent cultures into one that already exists, as

@@ -1104,4 +1104,20 @@ te_hcg_save_targets = {
 		cu:hc_cm_south_african_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
 		set_local_variable = { name = te_hc_has_targets value = 1 }
 	}
+	else_if = {
+		limit = {
+			scope:te_hc_host = { has_discrimination_trait = language_cm_indic }
+			exists = cu:hc_cm_indic_african
+		}
+		cu:hc_cm_indic_african = { save_temporary_scope_as = te_hc_t_african }
+		cu:hc_cm_indic_central_asian = { save_temporary_scope_as = te_hc_t_central_asian }
+		cu:hc_cm_indic_east_asian = { save_temporary_scope_as = te_hc_t_east_asian }
+		cu:hc_cm_indic_european = { save_temporary_scope_as = te_hc_t_european }
+		cu:hc_cm_indic_indigenous_american = { save_temporary_scope_as = te_hc_t_indigenous_american }
+		cu:hc_cm_indic_indigenous_oceanic = { save_temporary_scope_as = te_hc_t_indigenous_oceanic }
+		cu:hc_cm_indic_middle_eastern = { save_temporary_scope_as = te_hc_t_middle_eastern }
+		cu:hc_cm_indic_north_asian = { save_temporary_scope_as = te_hc_t_north_asian }
+		cu:hc_cm_indic_southeast_asian = { save_temporary_scope_as = te_hc_t_southeast_asian }
+		set_local_variable = { name = te_hc_has_targets value = 1 }
+	}
 }

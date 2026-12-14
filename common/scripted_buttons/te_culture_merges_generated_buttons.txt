@@ -504,7 +504,7 @@ te_cmg_start_hindustani_button = {
 	effect = {
 		custom_tooltip = {
 			text = te_cmg_start_hindustani_effect_tt
-			te_cmg_start = { MERGE = hindustani RESULT = hindustani }
+			te_cmg_start_switchable = { MERGE = hindustani RESULT = hindustani }
 		}
 	}
 }
@@ -851,6 +851,28 @@ te_cmg_start_south_african_button = {
 		custom_tooltip = {
 			text = te_cmg_start_south_african_effect_tt
 			te_cmg_start = { MERGE = south_african RESULT = cm_south_african }
+		}
+	}
+}
+
+te_cmg_start_indic_button = {
+	name = "te_cmg_start_indic_button"
+	desc = "te_cmg_start_indic_button_desc"
+	visible = {
+		NOR = { global_var:te_cm_state_indic ?= 1 global_var:te_cm_state_indic ?= 2 }
+	}
+	ai_chance = { value = 100 }
+	possible = {
+		custom_tooltip = {
+			text = te_cm_tt_rule_on
+			te_cm_system_enabled = yes
+		}
+		te_cmg_indic_can_start = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_cmg_start_indic_effect_tt
+			te_cmg_start = { MERGE = indic RESULT = cm_indic }
 		}
 	}
 }
