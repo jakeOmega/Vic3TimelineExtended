@@ -19,6 +19,10 @@
   "en": "Cultural Hegemony",
   "es": "Hegemonía cultural"
  },
+ "rule_culture_merges_cross_family_rule": {
+  "en": "Cross-Family Culture Merges",
+  "es": "Fusiones culturales entre familias lingüísticas"
+ },
  "rule_culture_merges_rule": {
   "en": "Culture Merges",
   "es": "Fusiones culturales"
@@ -190,6 +194,22 @@
  "setting_cultural_hegemony_enabled_desc": {
   "en": "The [concept_cultural_hegemony_system] [concept_journal_entry] opens once any country has $mass_media$. Nations compete for global cultural influence through art, [concept_prestige], living standards, and technology, and the dominant cultural power attracts migrants.",
   "es": "La [concept_journal_entry|l] de la [concept_cultural_hegemony_system|l] se abre en cuanto cualquier país tiene la tecnología $mass_media$. Las naciones compiten por la influencia cultural global mediante el arte, el [concept_prestige|l], el nivel de vida y la tecnología, y la potencia cultural dominante atrae a migrantes."
+ },
+ "setting_culture_merges_cross_family_disabled": {
+  "en": "Cross-Family Culture Merges Disabled",
+  "es": "Fusiones culturales entre familias lingüísticas desactivadas"
+ },
+ "setting_culture_merges_cross_family_disabled_desc": {
+  "en": "Only related cultures merge. The merges across language families, such as $flemish$ and $wallonian$ into Belgian, never start. Turned off mid-game, a running one takes in no culture that needs $universal_translation$, and the cultures already joined finish converting.",
+  "es": "Solo se fusionan las culturas emparentadas. Las fusiones entre familias lingüísticas, como la de $flemish$ y $wallonian$ en la belga, nunca empiezan. Si se desactiva a mitad de partida, una fusión en curso no admite ninguna cultura que necesite la tecnología $universal_translation$, y las culturas que ya se unieron terminan de convertirse."
+ },
+ "setting_culture_merges_cross_family_enabled": {
+  "en": "Cross-Family Culture Merges Enabled",
+  "es": "Fusiones culturales entre familias lingüísticas activadas"
+ },
+ "setting_culture_merges_cross_family_enabled_desc": {
+  "en": "Once $universal_translation$ is researched, cultures that speak unrelated languages can merge too, such as $flemish$ and $wallonian$ into Belgian. They need everything a merge of related cultures needs, and fifty years held and accepted together. Needs the $rule_culture_merges_rule$ rule on.",
+  "es": "Una vez investigada la tecnología $universal_translation$, también pueden fusionarse culturas que hablan lenguas no emparentadas, como $flemish$ y $wallonian$ en la belga. Necesitan todo lo que necesita una fusión de culturas emparentadas, y cincuenta años controladas y aceptadas juntas. Requiere que la regla $rule_culture_merges_rule$ esté activada."
  },
  "setting_culture_merges_disabled": {
   "en": "Culture Merges Disabled",

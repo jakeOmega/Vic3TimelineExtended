@@ -137,7 +137,9 @@ class RosterTest(unittest.TestCase):
 
     def test_core_tiers_match_appendix_a(self):
         """Appendix A's tier column: 1, except 1b (here 2) and tier 2 (here 3)."""
-        expected = {"anglophone": 2, "latin": 3, "pan_slavic": 3, "pan_turkic": 3, "pan_malay": 3, "east_african": 3}
+        expected = {"anglophone": 2, "latin": 3, "pan_slavic": 3, "pan_turkic": 3, "pan_malay": 3, "east_african": 3,
+                    # cross-family spec section 9.2: tier 4, opened by Universal Translation
+                    "canadian": 4, "belgian": 4, "swiss": 4, "south_african": 4}
         for m in cfg.MERGES:
             tiers = {
                 c: cfg.derive_tier(m, c, self.cultures)
@@ -259,6 +261,8 @@ class RosterTest(unittest.TestCase):
                 # Later merges go at the end: a merge's place is the index te_cm_in_<c> keeps in a save.
                 # Cross-family spec section 9.4, two revival merges.
                 "mongol", "polynesian",
+                # Cross-family spec section 9.2, the tier 4 merges inside one heritage group.
+                "canadian", "belgian", "swiss", "south_african",
             ],
         )
 
@@ -398,8 +402,8 @@ class RepresentationTest(unittest.TestCase):
         for i, a in enumerate(merges):
             for b in merges[i + 1:]:
                 common = set(part_cultures(a)) & set(part_cultures(b))
-                if not common:
-                    continue
+                if not common or b.key in a.peers:
+                    continue  # declared peers (cross-family spec section 8): neither is above the other
                 a_in_b, b_in_a = a.result in part_cultures(b), b.result in part_cultures(a)
                 # One of the two lists the other's result: never neither (a part would be lost), never both (a cycle).
                 self.assertNotEqual(a_in_b, b_in_a, (a.key, b.key, sorted(common)))
@@ -415,7 +419,17 @@ class RepresentationTest(unittest.TestCase):
             ("pan_slavic", "yugoslav"): ["bulgarian", "slovene"],
             ("latin", "platine"): ["argentine", "platinean", "uruguayan"],
             ("pan_malay", "filipino"): ["filipino"],
+            ("south_african", "nguni"): ["nguni", "xhosa", "zulu"],
         })
+
+    def test_the_declared_peers_share_cultures_and_name_each_other(self):
+        peers = {(a.key, b) for a in cfg.MERGES for b in a.peers}
+        self.assertEqual(peers, {(b, a) for a, b in peers})
+        self.assertEqual(sorted(p for p in peers if p[0] < p[1]), [
+            ("anglophone", "canadian"), ("belgian", "dutch"), ("belgian", "french"), ("german", "swiss"),
+        ])
+        for a, b in peers:
+            self.assertTrue(set(part_cultures(cfg.merge_by_key(a))) & set(part_cultures(cfg.merge_by_key(b))), (a, b))
 
     def test_a_shared_core_part_takes_the_lower_result_in_its_own_slot(self):
         checked = []
@@ -428,7 +442,7 @@ class RepresentationTest(unittest.TestCase):
                     if culture in part.cultures:
                         self.assertIn(lower.result, part.cultures, (higher_key, culture))
                         checked.append((higher_key, part.cultures))
-        self.assertEqual(checked, [("anglophone", ("yankee", "cm_american"))])
+        self.assertEqual(checked, [("anglophone", ("yankee", "cm_american")), ("south_african", ("zulu", "cm_nguni"))])
 
     def test_the_slots_that_take_a_result_for_shared_optional_parts(self):
         # Latin's Platinean slot takes cm_platine for Platinean, Argentine and Uruguayan alike; Pan-Slavic and

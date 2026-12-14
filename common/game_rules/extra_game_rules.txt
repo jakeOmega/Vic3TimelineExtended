@@ -613,6 +613,24 @@ culture_merges_rule = {
 	}
 }
 
+# Cross-Family Culture Merges (docs/superpowers/specs/2026-12-14-culture-merges-
+# cross-family-design.md § 6): the tier 4 merges, across language families
+# (Canadian, Belgian, Swiss, South African), opened by Universal Translation.
+# Off pauses them as culture_merges_rule off pauses every merge, and leaves the
+# merges of related cultures running. On by default. Read negatively
+# (te_cm_cross_family_on), so a save begun before the rule existed runs them.
+culture_merges_cross_family_rule = {
+	default = culture_merges_cross_family_enabled
+
+	culture_merges_cross_family_enabled = {
+		flag = culture_merges_cross_family_enabled
+	}
+
+	culture_merges_cross_family_disabled = {
+		flag = culture_merges_cross_family_disabled
+	}
+}
+
 # Cheaper construction for small economies (owner, 2026-11-13, after Workshop
 # reports that a minor country could hardly build): the mod has no free base of
 # construction in a market game, so a country with a small budget pays the full

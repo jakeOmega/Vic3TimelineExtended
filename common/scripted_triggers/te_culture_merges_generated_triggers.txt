@@ -110,7 +110,7 @@ te_cmg_german_south_german_can_join = {
 
 # Any scope. alemannic is free for the german merge.
 te_cmg_german_alemannic_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_alemannic ?= 37 }
 }
 
 # Country scope. alemannic passes its gates for the german merge now: held and accepted, free for it,
@@ -3898,6 +3898,16 @@ te_cmg_dutch_result_switched = {
 	always = no
 }
 
+# Any scope. Every core slot of the dutch merge that another merge can take still has an alternative that has not
+# switched there: unswitched, or joined to this merge (and so switched here). Once a higher merge has switched
+# a core part, the dutch merge can never start: it is no candidate, and a candidate's entry ends.
+te_cmg_dutch_core_left = {
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_flemish }
+		global_var:te_cm_joined_dutch_flemish ?= 1
+	}
+}
+
 # Country scope. Is this country a candidate for the dutch merge (its entry shows, its census runs)? The
 # system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
 # it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
@@ -3912,6 +3922,7 @@ te_cmg_dutch_is_candidate = {
 	}
 	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_dutch ?= 2 }
+	te_cmg_dutch_core_left = yes
 }
 
 # Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
@@ -3950,7 +3961,7 @@ te_cmg_dutch_dutch_can_join = {
 
 # Any scope. flemish is free for the dutch merge.
 te_cmg_dutch_flemish_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_flemish ?= 36 }
 }
 
 # Country scope. flemish passes its gates for the dutch merge now: held and accepted, free for it,
@@ -4689,7 +4700,7 @@ te_cmg_french_occitan_can_join = {
 
 # Any scope. wallonian is free for the french merge.
 te_cmg_french_wallonian_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_wallonian ?= 36 }
 }
 
 # Country scope. wallonian passes its gates for the french merge now: held and accepted, free for it,
@@ -6281,7 +6292,7 @@ te_cmg_anglophone_cm_american_can_join = {
 
 # Any scope. anglo_canadian is free for the anglophone merge.
 te_cmg_anglophone_anglo_canadian_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_anglo_canadian ?= 35 }
 }
 
 # Country scope. anglo_canadian passes its gates for the anglophone merge now: held and accepted, free for it,
@@ -15274,7 +15285,25 @@ te_cmg_filipino_can_start = {
 # Any scope. The nguni merge's result has switched into a higher merge's (R33): the merge then joins, converts,
 # measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
 te_cmg_nguni_result_switched = {
-	always = no
+	has_global_variable = te_cm_switched_cm_nguni
+}
+
+# Any scope. Every core slot of the nguni merge that another merge can take still has an alternative that has not
+# switched there: unswitched, or joined to this merge (and so switched here). Once a higher merge has switched
+# a core part, the nguni merge can never start: it is no candidate, and a candidate's entry ends.
+te_cmg_nguni_core_left = {
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_nguni }
+		global_var:te_cm_joined_nguni_nguni ?= 1
+	}
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_zulu }
+		global_var:te_cm_joined_nguni_zulu ?= 1
+	}
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_xhosa }
+		global_var:te_cm_joined_nguni_xhosa ?= 1
+	}
 }
 
 # Country scope. Is this country a candidate for the nguni merge (its entry shows, its census runs)? The
@@ -15294,6 +15323,8 @@ te_cmg_nguni_is_candidate = {
 	}
 	te_cm_tier_tech = { TIER = 1 }
 	NOT = { global_var:te_cm_state_nguni ?= 2 }
+	NOT = { te_cmg_nguni_result_switched = yes }
+	te_cmg_nguni_core_left = yes
 }
 
 # Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
@@ -15315,7 +15346,7 @@ te_cmg_nguni_core_ok = {
 
 # Any scope. nguni is free for the nguni merge.
 te_cmg_nguni_nguni_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_nguni ?= 38 }
 }
 
 # Country scope. nguni passes its gates for the nguni merge now: held and accepted, free for it,
@@ -15333,19 +15364,21 @@ te_cmg_nguni_nguni_switched_in = {
 }
 
 # Country scope. nguni (tier 1) passes its gates and can join the nguni merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_nguni_nguni_can_join = {
 	var:te_cm_ok_nguni_nguni ?= 1
 	te_cmg_nguni_nguni_available = yes
 	NOT = { global_var:te_cm_joined_nguni_nguni ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_nguni }
 	NOT = { te_cmg_nguni_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_cm_nguni }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
 # Any scope. zulu is free for the nguni merge.
 te_cmg_nguni_zulu_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_zulu ?= 38 }
 }
 
 # Country scope. zulu passes its gates for the nguni merge now: held and accepted, free for it,
@@ -15363,19 +15396,21 @@ te_cmg_nguni_zulu_switched_in = {
 }
 
 # Country scope. zulu (tier 1) passes its gates and can join the nguni merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_nguni_zulu_can_join = {
 	var:te_cm_ok_nguni_zulu ?= 1
 	te_cmg_nguni_zulu_available = yes
 	NOT = { global_var:te_cm_joined_nguni_zulu ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_zulu }
 	NOT = { te_cmg_nguni_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_cm_nguni }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
 # Any scope. xhosa is free for the nguni merge.
 te_cmg_nguni_xhosa_available = {
-	always = yes
+	NOT = { global_var:te_cm_in_xhosa ?= 38 }
 }
 
 # Country scope. xhosa passes its gates for the nguni merge now: held and accepted, free for it,
@@ -15393,13 +15428,15 @@ te_cmg_nguni_xhosa_switched_in = {
 }
 
 # Country scope. xhosa (tier 1) passes its gates and can join the nguni merge now: it has not switched
-# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+# (R32), the merge's own result has not (R33) and no higher merge has joined that result (R38), and the rest
+# of its gates hold.
 te_cmg_nguni_xhosa_can_join = {
 	var:te_cm_ok_nguni_xhosa ?= 1
 	te_cmg_nguni_xhosa_available = yes
 	NOT = { global_var:te_cm_joined_nguni_xhosa ?= 1 }
 	NOT = { has_global_variable = te_cm_switched_xhosa }
 	NOT = { te_cmg_nguni_result_switched = yes }
+	NOT = { has_global_variable = te_cm_in_cm_nguni }
 	te_cm_tier_tech = { TIER = 1 }
 }
 
@@ -15526,12 +15563,15 @@ te_cmg_nguni_can_carry_on = {
 	}
 	te_cm_tier_tech = { TIER = 1 }
 	global_var:te_cm_state_nguni ?= 2
+	NOT = { te_cmg_nguni_result_switched = yes }
 }
 
 # Any scope. A culture of the nguni merge is still to be had: it has neither joined nor switched, is free of
 # other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
 # its rows and the census's own wanted test read the census's record of it, the global te_cm_open_nguni.
+# None once a higher merge has joined the result (R38 I1): join_ready takes nothing more then.
 te_cmg_nguni_outstanding = {
+	NOT = { has_global_variable = te_cm_in_cm_nguni }
 	OR = {
 		AND = {
 			NOT = { global_var:te_cm_joined_nguni_nguni ?= 1 }
@@ -15735,6 +15775,10 @@ te_cmg_nguni_can_start = {
 	custom_tooltip = {
 		text = te_cm_tt_idle
 		NOR = { global_var:te_cm_state_nguni ?= 1 global_var:te_cm_state_nguni ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cm_tt_result_not_merged_on
+		NOT = { te_cmg_nguni_result_switched = yes }
 	}
 	custom_tooltip = {
 		text = te_cmg_nguni_primary_tt
@@ -21157,9 +21201,2472 @@ te_cmg_polynesian_can_start = {
 	}
 }
 
+# ---- canadian (anglo_canadian, franco_canadian) ----
+
+# Any scope. The canadian merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_canadian_result_switched = {
+	always = no
+}
+
+# Any scope. Every core slot of the canadian merge that another merge can take still has an alternative that has not
+# switched there: unswitched, or joined to this merge (and so switched here). Once a higher merge has switched
+# a core part, the canadian merge can never start: it is no candidate, and a candidate's entry ends.
+te_cmg_canadian_core_left = {
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+		global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+	}
+}
+
+# Country scope. Is this country a candidate for the canadian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_canadian_is_candidate = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_canadian
+	OR = {
+		country_has_primary_culture = cu:anglo_canadian
+		country_has_primary_culture = cu:franco_canadian
+		country_has_primary_culture = cu:cm_canadian
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_canadian ?= 2 }
+	te_cmg_canadian_core_left = yes
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_canadian_core_ok = {
+	OR = {
+		AND = {
+			te_cmg_canadian_anglo_canadian_measured = yes
+			te_cmg_canadian_anglo_canadian_years_met = yes
+		}
+		te_cmg_canadian_anglo_canadian_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_canadian_franco_canadian_measured = yes
+			te_cmg_canadian_franco_canadian_years_met = yes
+		}
+		te_cmg_canadian_franco_canadian_switched_in = yes
+	}
+}
+
+# Any scope. anglo_canadian is free for the canadian merge.
+te_cmg_canadian_anglo_canadian_available = {
+	NOT = { global_var:te_cm_in_anglo_canadian ?= 13 }
+}
+
+# Country scope. anglo_canadian passes its gates for the canadian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_canadian_anglo_canadian_measured = {
+	var:te_cm_ok_canadian_anglo_canadian ?= 1
+	te_cmg_canadian_anglo_canadian_available = yes
+	NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+}
+
+# Country scope. anglo_canadian (tier 3) has spent the years together its tier asks for.
+te_cmg_canadian_anglo_canadian_years_met = {
+	has_variable = te_cm_years_canadian_anglo_canadian
+	trigger_if = { limit = { has_variable = te_cm_years_canadian_anglo_canadian } var:te_cm_years_canadian_anglo_canadian >= te_cm_years_tier3 }
+}
+
+# Country scope. anglo_canadian joined the canadian merge and has switched into its result.
+te_cmg_canadian_anglo_canadian_switched_in = {
+	global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+	has_global_variable = te_cm_switched_anglo_canadian
+}
+
+# Country scope. anglo_canadian (tier 3) passes its gates and can join the canadian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_canadian_anglo_canadian_can_join = {
+	var:te_cm_ok_canadian_anglo_canadian ?= 1
+	te_cmg_canadian_anglo_canadian_available = yes
+	NOT = { global_var:te_cm_joined_canadian_anglo_canadian ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+	NOT = { te_cmg_canadian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_canadian_anglo_canadian_years_met = yes
+}
+
+# Any scope. franco_canadian is free for the canadian merge.
+te_cmg_canadian_franco_canadian_available = {
+	always = yes
+}
+
+# Country scope. franco_canadian passes its gates for the canadian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_canadian_franco_canadian_measured = {
+	var:te_cm_ok_canadian_franco_canadian ?= 1
+	te_cmg_canadian_franco_canadian_available = yes
+	NOT = { has_global_variable = te_cm_switched_franco_canadian }
+}
+
+# Country scope. franco_canadian (tier 3) has spent the years together its tier asks for.
+te_cmg_canadian_franco_canadian_years_met = {
+	has_variable = te_cm_years_canadian_franco_canadian
+	trigger_if = { limit = { has_variable = te_cm_years_canadian_franco_canadian } var:te_cm_years_canadian_franco_canadian >= te_cm_years_tier3 }
+}
+
+# Country scope. franco_canadian joined the canadian merge and has switched into its result.
+te_cmg_canadian_franco_canadian_switched_in = {
+	global_var:te_cm_joined_canadian_franco_canadian ?= 1
+	has_global_variable = te_cm_switched_franco_canadian
+}
+
+# Country scope. franco_canadian (tier 3) passes its gates and can join the canadian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_canadian_franco_canadian_can_join = {
+	var:te_cm_ok_canadian_franco_canadian ?= 1
+	te_cmg_canadian_franco_canadian_available = yes
+	NOT = { global_var:te_cm_joined_canadian_franco_canadian ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_franco_canadian }
+	NOT = { te_cmg_canadian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_canadian_franco_canadian_years_met = yes
+}
+
+# Any scope. Is the yearly census of the canadian merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_canadian_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_canadian ?= 1 global_var:te_cm_state_canadian ?= 2 }
+			any_country = { te_cmg_canadian_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_canadian ?= 2
+			NOT = { te_cmg_canadian_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+					NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+				}
+				AND = {
+					global_var:te_cm_joined_canadian_franco_canadian ?= 1
+					NOT = { has_global_variable = te_cm_switched_franco_canadian }
+				}
+				AND = {
+					global_var:te_cm_open_canadian ?= 1
+					any_country = { te_cmg_canadian_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_canadian ?= 1
+			exists = global_var:te_cm_starter_canadian
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_canadian }
+				global_var:te_cm_starter_canadian = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_canadian_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+					any_country = { culture_percent_country = { target = cu:anglo_canadian value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_franco_canadian }
+					any_country = { culture_percent_country = { target = cu:franco_canadian value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The canadian merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_canadian_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_canadian }
+		global_var:te_cm_starter_canadian = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the canadian merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_canadian (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_canadian_is_starter = {
+	OR = {
+		global_var:te_cm_state_canadian ?= 1
+		global_var:te_cm_state_canadian ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_canadian
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_canadian }
+				this = global_var:te_cm_starter_canadian
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_canadian
+			te_cmg_canadian_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The canadian merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_canadian.
+te_cmg_canadian_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_canadian ?= 1
+		global_var:te_cm_state_canadian ?= 2
+	}
+	exists = global_var:te_cm_starter_canadian
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_canadian }
+		global_var:te_cm_starter_canadian = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_canadian }
+	}
+	NOT = { has_variable = te_cm_started_canadian }
+}
+
+# Country scope. Could this country carry the complete canadian merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_canadian_can_carry_on = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_canadian
+	OR = {
+		country_has_primary_culture = cu:anglo_canadian
+		country_has_primary_culture = cu:franco_canadian
+		country_has_primary_culture = cu:cm_canadian
+	}
+	te_cm_tier_tech = { TIER = 4 }
+	global_var:te_cm_state_canadian ?= 2
+}
+
+# Any scope. A culture of the canadian merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_canadian.
+te_cmg_canadian_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_canadian_anglo_canadian ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+			te_cmg_canadian_anglo_canadian_available = yes
+			any_country = { culture_percent_country = { target = cu:anglo_canadian value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_canadian_franco_canadian ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_franco_canadian }
+			te_cmg_canadian_franco_canadian_available = yes
+			any_country = { culture_percent_country = { target = cu:franco_canadian value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts anglo_canadian in the complete canadian merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_canadian_anglo_canadian, set beside the global
+# te_cm_by_anglo_canadian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_canadian_anglo_canadian_drives = {
+	global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+	NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_anglo_canadian }
+		has_variable = te_cm_brought_canadian_anglo_canadian
+	}
+	trigger_else = {
+		te_cmg_canadian_is_starter = yes
+	}
+}
+
+# Country scope. This country converts franco_canadian in the complete canadian merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_canadian_franco_canadian, set beside the global
+# te_cm_by_franco_canadian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_canadian_franco_canadian_drives = {
+	global_var:te_cm_joined_canadian_franco_canadian ?= 1
+	NOT = { has_global_variable = te_cm_switched_franco_canadian }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_franco_canadian }
+		has_variable = te_cm_brought_canadian_franco_canadian
+	}
+	trigger_else = {
+		te_cmg_canadian_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of anglo_canadian in the complete canadian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_canadian_anglo_canadian_converts = {
+	var:te_cm_ok_canadian_anglo_canadian ?= 1
+}
+
+# Country scope. As the driver of franco_canadian in the complete canadian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_canadian_franco_canadian_converts = {
+	var:te_cm_ok_canadian_franco_canadian ?= 1
+}
+
+# Country scope. This country converts a culture in the complete canadian merge.
+te_cmg_canadian_drives_any = {
+	OR = {
+		te_cmg_canadian_anglo_canadian_drives = yes
+		te_cmg_canadian_franco_canadian_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete canadian merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_canadian, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_canadian_carries_on = {
+	global_var:te_cm_state_canadian ?= 2
+	NOT = { te_cmg_canadian_result_switched = yes }
+	OR = {
+		te_cmg_canadian_drives_any = yes
+		AND = {
+			global_var:te_cm_open_canadian ?= 1
+			te_cmg_canadian_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the canadian merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_canadian_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+			NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+		}
+		AND = {
+			global_var:te_cm_joined_canadian_franco_canadian ?= 1
+			NOT = { has_global_variable = te_cm_switched_franco_canadian }
+		}
+	}
+}
+
+# Any scope. The canadian merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_canadian_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+			has_global_variable = te_cm_switched_anglo_canadian
+		}
+		AND = {
+			global_var:te_cm_joined_canadian_franco_canadian ?= 1
+			has_global_variable = te_cm_switched_franco_canadian
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_canadian_anglo_canadian ?= 1
+			NOT = { has_global_variable = te_cm_switched_anglo_canadian }
+		}
+		AND = {
+			global_var:te_cm_joined_canadian_franco_canadian ?= 1
+			NOT = { has_global_variable = te_cm_switched_franco_canadian }
+		}
+	}
+}
+
+# Country scope. Does the canadian merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_canadian_involves = {
+	OR = {
+		country_has_primary_culture = cu:anglo_canadian
+		country_has_primary_culture = cu:franco_canadian
+		country_has_primary_culture = cu:cm_canadian
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:anglo_canadian
+					is_homeland = cu:franco_canadian
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the canadian merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_canadian_can_start = {
+	hidden_trigger = {
+		exists = cu:cm_canadian
+	}
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_canadian ?= 1 global_var:te_cm_state_canadian ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_canadian_primary_tt
+		OR = {
+			country_has_primary_culture = cu:anglo_canadian
+			country_has_primary_culture = cu:franco_canadian
+			country_has_primary_culture = cu:cm_canadian
+		}
+	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
+	custom_tooltip = {
+		text = te_cm_tt_tech_4
+		te_cm_tier_tech = { TIER = 4 }
+	}
+	custom_tooltip = {
+		text = te_cmg_canadian_core_1_tt
+		OR = {
+			AND = {
+				te_cmg_canadian_anglo_canadian_measured = yes
+				te_cmg_canadian_anglo_canadian_years_met = yes
+			}
+			te_cmg_canadian_anglo_canadian_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_canadian_core_2_tt
+		OR = {
+			AND = {
+				te_cmg_canadian_franco_canadian_measured = yes
+				te_cmg_canadian_franco_canadian_years_met = yes
+			}
+			te_cmg_canadian_franco_canadian_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_canadian }
+		custom_tooltip = {
+			text = te_cmg_canadian_sol_tt
+			var:te_cm_sol_ok_canadian ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_canadian ?= 1
+		}
+	}
+}
+
+# ---- belgian (flemish, wallonian) ----
+
+# Any scope. The belgian merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_belgian_result_switched = {
+	always = no
+}
+
+# Any scope. Every core slot of the belgian merge that another merge can take still has an alternative that has not
+# switched there: unswitched, or joined to this merge (and so switched here). Once a higher merge has switched
+# a core part, the belgian merge can never start: it is no candidate, and a candidate's entry ends.
+te_cmg_belgian_core_left = {
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_flemish }
+		global_var:te_cm_joined_belgian_flemish ?= 1
+	}
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_wallonian }
+		global_var:te_cm_joined_belgian_wallonian ?= 1
+	}
+}
+
+# Country scope. Is this country a candidate for the belgian merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_belgian_is_candidate = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_belgian
+	OR = {
+		country_has_primary_culture = cu:flemish
+		country_has_primary_culture = cu:wallonian
+		country_has_primary_culture = cu:cm_belgian
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_belgian ?= 2 }
+	te_cmg_belgian_core_left = yes
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_belgian_core_ok = {
+	OR = {
+		AND = {
+			te_cmg_belgian_flemish_measured = yes
+			te_cmg_belgian_flemish_years_met = yes
+		}
+		te_cmg_belgian_flemish_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_belgian_wallonian_measured = yes
+			te_cmg_belgian_wallonian_years_met = yes
+		}
+		te_cmg_belgian_wallonian_switched_in = yes
+	}
+}
+
+# Any scope. flemish is free for the belgian merge.
+te_cmg_belgian_flemish_available = {
+	NOT = { global_var:te_cm_in_flemish ?= 8 }
+}
+
+# Country scope. flemish passes its gates for the belgian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_belgian_flemish_measured = {
+	var:te_cm_ok_belgian_flemish ?= 1
+	te_cmg_belgian_flemish_available = yes
+	NOT = { has_global_variable = te_cm_switched_flemish }
+}
+
+# Country scope. flemish (tier 3) has spent the years together its tier asks for.
+te_cmg_belgian_flemish_years_met = {
+	has_variable = te_cm_years_belgian_flemish
+	trigger_if = { limit = { has_variable = te_cm_years_belgian_flemish } var:te_cm_years_belgian_flemish >= te_cm_years_tier3 }
+}
+
+# Country scope. flemish joined the belgian merge and has switched into its result.
+te_cmg_belgian_flemish_switched_in = {
+	global_var:te_cm_joined_belgian_flemish ?= 1
+	has_global_variable = te_cm_switched_flemish
+}
+
+# Country scope. flemish (tier 3) passes its gates and can join the belgian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_belgian_flemish_can_join = {
+	var:te_cm_ok_belgian_flemish ?= 1
+	te_cmg_belgian_flemish_available = yes
+	NOT = { global_var:te_cm_joined_belgian_flemish ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_flemish }
+	NOT = { te_cmg_belgian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_belgian_flemish_years_met = yes
+}
+
+# Any scope. wallonian is free for the belgian merge.
+te_cmg_belgian_wallonian_available = {
+	NOT = { global_var:te_cm_in_wallonian ?= 10 }
+}
+
+# Country scope. wallonian passes its gates for the belgian merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_belgian_wallonian_measured = {
+	var:te_cm_ok_belgian_wallonian ?= 1
+	te_cmg_belgian_wallonian_available = yes
+	NOT = { has_global_variable = te_cm_switched_wallonian }
+}
+
+# Country scope. wallonian (tier 3) has spent the years together its tier asks for.
+te_cmg_belgian_wallonian_years_met = {
+	has_variable = te_cm_years_belgian_wallonian
+	trigger_if = { limit = { has_variable = te_cm_years_belgian_wallonian } var:te_cm_years_belgian_wallonian >= te_cm_years_tier3 }
+}
+
+# Country scope. wallonian joined the belgian merge and has switched into its result.
+te_cmg_belgian_wallonian_switched_in = {
+	global_var:te_cm_joined_belgian_wallonian ?= 1
+	has_global_variable = te_cm_switched_wallonian
+}
+
+# Country scope. wallonian (tier 3) passes its gates and can join the belgian merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_belgian_wallonian_can_join = {
+	var:te_cm_ok_belgian_wallonian ?= 1
+	te_cmg_belgian_wallonian_available = yes
+	NOT = { global_var:te_cm_joined_belgian_wallonian ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_wallonian }
+	NOT = { te_cmg_belgian_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_belgian_wallonian_years_met = yes
+}
+
+# Any scope. Is the yearly census of the belgian merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_belgian_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_belgian ?= 1 global_var:te_cm_state_belgian ?= 2 }
+			any_country = { te_cmg_belgian_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_belgian ?= 2
+			NOT = { te_cmg_belgian_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_belgian_flemish ?= 1
+					NOT = { has_global_variable = te_cm_switched_flemish }
+				}
+				AND = {
+					global_var:te_cm_joined_belgian_wallonian ?= 1
+					NOT = { has_global_variable = te_cm_switched_wallonian }
+				}
+				AND = {
+					global_var:te_cm_open_belgian ?= 1
+					any_country = { te_cmg_belgian_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_belgian ?= 1
+			exists = global_var:te_cm_starter_belgian
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_belgian }
+				global_var:te_cm_starter_belgian = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_belgian_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_flemish }
+					any_country = { culture_percent_country = { target = cu:flemish value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_wallonian }
+					any_country = { culture_percent_country = { target = cu:wallonian value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The belgian merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_belgian_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_belgian }
+		global_var:te_cm_starter_belgian = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the belgian merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_belgian (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_belgian_is_starter = {
+	OR = {
+		global_var:te_cm_state_belgian ?= 1
+		global_var:te_cm_state_belgian ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_belgian
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_belgian }
+				this = global_var:te_cm_starter_belgian
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_belgian
+			te_cmg_belgian_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The belgian merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_belgian.
+te_cmg_belgian_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_belgian ?= 1
+		global_var:te_cm_state_belgian ?= 2
+	}
+	exists = global_var:te_cm_starter_belgian
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_belgian }
+		global_var:te_cm_starter_belgian = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_belgian }
+	}
+	NOT = { has_variable = te_cm_started_belgian }
+}
+
+# Country scope. Could this country carry the complete belgian merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_belgian_can_carry_on = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_belgian
+	OR = {
+		country_has_primary_culture = cu:flemish
+		country_has_primary_culture = cu:wallonian
+		country_has_primary_culture = cu:cm_belgian
+	}
+	te_cm_tier_tech = { TIER = 4 }
+	global_var:te_cm_state_belgian ?= 2
+}
+
+# Any scope. A culture of the belgian merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_belgian.
+te_cmg_belgian_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_belgian_flemish ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_flemish }
+			te_cmg_belgian_flemish_available = yes
+			any_country = { culture_percent_country = { target = cu:flemish value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_belgian_wallonian ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_wallonian }
+			te_cmg_belgian_wallonian_available = yes
+			any_country = { culture_percent_country = { target = cu:wallonian value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts flemish in the complete belgian merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_belgian_flemish, set beside the global
+# te_cm_by_flemish and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_belgian_flemish_drives = {
+	global_var:te_cm_joined_belgian_flemish ?= 1
+	NOT = { has_global_variable = te_cm_switched_flemish }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_flemish }
+		has_variable = te_cm_brought_belgian_flemish
+	}
+	trigger_else = {
+		te_cmg_belgian_is_starter = yes
+	}
+}
+
+# Country scope. This country converts wallonian in the complete belgian merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_belgian_wallonian, set beside the global
+# te_cm_by_wallonian and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_belgian_wallonian_drives = {
+	global_var:te_cm_joined_belgian_wallonian ?= 1
+	NOT = { has_global_variable = te_cm_switched_wallonian }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_wallonian }
+		has_variable = te_cm_brought_belgian_wallonian
+	}
+	trigger_else = {
+		te_cmg_belgian_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of flemish in the complete belgian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_belgian_flemish_converts = {
+	var:te_cm_ok_belgian_flemish ?= 1
+}
+
+# Country scope. As the driver of wallonian in the complete belgian merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_belgian_wallonian_converts = {
+	var:te_cm_ok_belgian_wallonian ?= 1
+}
+
+# Country scope. This country converts a culture in the complete belgian merge.
+te_cmg_belgian_drives_any = {
+	OR = {
+		te_cmg_belgian_flemish_drives = yes
+		te_cmg_belgian_wallonian_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete belgian merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_belgian, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_belgian_carries_on = {
+	global_var:te_cm_state_belgian ?= 2
+	NOT = { te_cmg_belgian_result_switched = yes }
+	OR = {
+		te_cmg_belgian_drives_any = yes
+		AND = {
+			global_var:te_cm_open_belgian ?= 1
+			te_cmg_belgian_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the belgian merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_belgian_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_belgian_flemish ?= 1
+			NOT = { has_global_variable = te_cm_switched_flemish }
+		}
+		AND = {
+			global_var:te_cm_joined_belgian_wallonian ?= 1
+			NOT = { has_global_variable = te_cm_switched_wallonian }
+		}
+	}
+}
+
+# Any scope. The belgian merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_belgian_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_belgian_flemish ?= 1
+			has_global_variable = te_cm_switched_flemish
+		}
+		AND = {
+			global_var:te_cm_joined_belgian_wallonian ?= 1
+			has_global_variable = te_cm_switched_wallonian
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_belgian_flemish ?= 1
+			NOT = { has_global_variable = te_cm_switched_flemish }
+		}
+		AND = {
+			global_var:te_cm_joined_belgian_wallonian ?= 1
+			NOT = { has_global_variable = te_cm_switched_wallonian }
+		}
+	}
+}
+
+# Country scope. Does the belgian merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_belgian_involves = {
+	OR = {
+		country_has_primary_culture = cu:flemish
+		country_has_primary_culture = cu:wallonian
+		country_has_primary_culture = cu:cm_belgian
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:flemish
+					is_homeland = cu:wallonian
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the belgian merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_belgian_can_start = {
+	hidden_trigger = {
+		exists = cu:cm_belgian
+	}
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_belgian ?= 1 global_var:te_cm_state_belgian ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_belgian_primary_tt
+		OR = {
+			country_has_primary_culture = cu:flemish
+			country_has_primary_culture = cu:wallonian
+			country_has_primary_culture = cu:cm_belgian
+		}
+	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
+	custom_tooltip = {
+		text = te_cm_tt_tech_4
+		te_cm_tier_tech = { TIER = 4 }
+	}
+	custom_tooltip = {
+		text = te_cmg_belgian_core_1_tt
+		OR = {
+			AND = {
+				te_cmg_belgian_flemish_measured = yes
+				te_cmg_belgian_flemish_years_met = yes
+			}
+			te_cmg_belgian_flemish_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_belgian_core_2_tt
+		OR = {
+			AND = {
+				te_cmg_belgian_wallonian_measured = yes
+				te_cmg_belgian_wallonian_years_met = yes
+			}
+			te_cmg_belgian_wallonian_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_belgian }
+		custom_tooltip = {
+			text = te_cmg_belgian_sol_tt
+			var:te_cm_sol_ok_belgian ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_belgian ?= 1
+		}
+	}
+}
+
+# ---- swiss (alemannic, francoprovencal) ----
+
+# Any scope. The swiss merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_swiss_result_switched = {
+	always = no
+}
+
+# Any scope. Every core slot of the swiss merge that another merge can take still has an alternative that has not
+# switched there: unswitched, or joined to this merge (and so switched here). Once a higher merge has switched
+# a core part, the swiss merge can never start: it is no candidate, and a candidate's entry ends.
+te_cmg_swiss_core_left = {
+	OR = {
+		NOT = { has_global_variable = te_cm_switched_alemannic }
+		global_var:te_cm_joined_swiss_alemannic ?= 1
+	}
+}
+
+# Country scope. Is this country a candidate for the swiss merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_swiss_is_candidate = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_swiss
+	OR = {
+		country_has_primary_culture = cu:alemannic
+		country_has_primary_culture = cu:francoprovencal
+		country_has_primary_culture = cu:cm_swiss
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_swiss ?= 2 }
+	te_cmg_swiss_core_left = yes
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_swiss_core_ok = {
+	OR = {
+		AND = {
+			te_cmg_swiss_alemannic_measured = yes
+			te_cmg_swiss_alemannic_years_met = yes
+		}
+		te_cmg_swiss_alemannic_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_swiss_francoprovencal_measured = yes
+			te_cmg_swiss_francoprovencal_years_met = yes
+		}
+		te_cmg_swiss_francoprovencal_switched_in = yes
+	}
+}
+
+# Any scope. alemannic is free for the swiss merge.
+te_cmg_swiss_alemannic_available = {
+	NOT = { global_var:te_cm_in_alemannic ?= 1 }
+}
+
+# Country scope. alemannic passes its gates for the swiss merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_swiss_alemannic_measured = {
+	var:te_cm_ok_swiss_alemannic ?= 1
+	te_cmg_swiss_alemannic_available = yes
+	NOT = { has_global_variable = te_cm_switched_alemannic }
+}
+
+# Country scope. alemannic (tier 3) has spent the years together its tier asks for.
+te_cmg_swiss_alemannic_years_met = {
+	has_variable = te_cm_years_swiss_alemannic
+	trigger_if = { limit = { has_variable = te_cm_years_swiss_alemannic } var:te_cm_years_swiss_alemannic >= te_cm_years_tier3 }
+}
+
+# Country scope. alemannic joined the swiss merge and has switched into its result.
+te_cmg_swiss_alemannic_switched_in = {
+	global_var:te_cm_joined_swiss_alemannic ?= 1
+	has_global_variable = te_cm_switched_alemannic
+}
+
+# Country scope. alemannic (tier 3) passes its gates and can join the swiss merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_swiss_alemannic_can_join = {
+	var:te_cm_ok_swiss_alemannic ?= 1
+	te_cmg_swiss_alemannic_available = yes
+	NOT = { global_var:te_cm_joined_swiss_alemannic ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_alemannic }
+	NOT = { te_cmg_swiss_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_swiss_alemannic_years_met = yes
+}
+
+# Any scope. francoprovencal is free for the swiss merge.
+te_cmg_swiss_francoprovencal_available = {
+	always = yes
+}
+
+# Country scope. francoprovencal passes its gates for the swiss merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_swiss_francoprovencal_measured = {
+	var:te_cm_ok_swiss_francoprovencal ?= 1
+	te_cmg_swiss_francoprovencal_available = yes
+	NOT = { has_global_variable = te_cm_switched_francoprovencal }
+}
+
+# Country scope. francoprovencal (tier 3) has spent the years together its tier asks for.
+te_cmg_swiss_francoprovencal_years_met = {
+	has_variable = te_cm_years_swiss_francoprovencal
+	trigger_if = { limit = { has_variable = te_cm_years_swiss_francoprovencal } var:te_cm_years_swiss_francoprovencal >= te_cm_years_tier3 }
+}
+
+# Country scope. francoprovencal joined the swiss merge and has switched into its result.
+te_cmg_swiss_francoprovencal_switched_in = {
+	global_var:te_cm_joined_swiss_francoprovencal ?= 1
+	has_global_variable = te_cm_switched_francoprovencal
+}
+
+# Country scope. francoprovencal (tier 3) passes its gates and can join the swiss merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_swiss_francoprovencal_can_join = {
+	var:te_cm_ok_swiss_francoprovencal ?= 1
+	te_cmg_swiss_francoprovencal_available = yes
+	NOT = { global_var:te_cm_joined_swiss_francoprovencal ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_francoprovencal }
+	NOT = { te_cmg_swiss_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_swiss_francoprovencal_years_met = yes
+}
+
+# Any scope. Is the yearly census of the swiss merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_swiss_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_swiss ?= 1 global_var:te_cm_state_swiss ?= 2 }
+			any_country = { te_cmg_swiss_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_swiss ?= 2
+			NOT = { te_cmg_swiss_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_swiss_alemannic ?= 1
+					NOT = { has_global_variable = te_cm_switched_alemannic }
+				}
+				AND = {
+					global_var:te_cm_joined_swiss_francoprovencal ?= 1
+					NOT = { has_global_variable = te_cm_switched_francoprovencal }
+				}
+				AND = {
+					global_var:te_cm_open_swiss ?= 1
+					any_country = { te_cmg_swiss_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_swiss ?= 1
+			exists = global_var:te_cm_starter_swiss
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_swiss }
+				global_var:te_cm_starter_swiss = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_swiss_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_alemannic }
+					any_country = { culture_percent_country = { target = cu:alemannic value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_francoprovencal }
+					any_country = { culture_percent_country = { target = cu:francoprovencal value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The swiss merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_swiss_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_swiss }
+		global_var:te_cm_starter_swiss = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the swiss merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_swiss (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_swiss_is_starter = {
+	OR = {
+		global_var:te_cm_state_swiss ?= 1
+		global_var:te_cm_state_swiss ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_swiss
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_swiss }
+				this = global_var:te_cm_starter_swiss
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_swiss
+			te_cmg_swiss_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The swiss merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_swiss.
+te_cmg_swiss_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_swiss ?= 1
+		global_var:te_cm_state_swiss ?= 2
+	}
+	exists = global_var:te_cm_starter_swiss
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_swiss }
+		global_var:te_cm_starter_swiss = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_swiss }
+	}
+	NOT = { has_variable = te_cm_started_swiss }
+}
+
+# Country scope. Could this country carry the complete swiss merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_swiss_can_carry_on = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_swiss
+	OR = {
+		country_has_primary_culture = cu:alemannic
+		country_has_primary_culture = cu:francoprovencal
+		country_has_primary_culture = cu:cm_swiss
+	}
+	te_cm_tier_tech = { TIER = 4 }
+	global_var:te_cm_state_swiss ?= 2
+}
+
+# Any scope. A culture of the swiss merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_swiss.
+te_cmg_swiss_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_swiss_alemannic ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_alemannic }
+			te_cmg_swiss_alemannic_available = yes
+			any_country = { culture_percent_country = { target = cu:alemannic value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_swiss_francoprovencal ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_francoprovencal }
+			te_cmg_swiss_francoprovencal_available = yes
+			any_country = { culture_percent_country = { target = cu:francoprovencal value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts alemannic in the complete swiss merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_swiss_alemannic, set beside the global
+# te_cm_by_alemannic and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_swiss_alemannic_drives = {
+	global_var:te_cm_joined_swiss_alemannic ?= 1
+	NOT = { has_global_variable = te_cm_switched_alemannic }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_alemannic }
+		has_variable = te_cm_brought_swiss_alemannic
+	}
+	trigger_else = {
+		te_cmg_swiss_is_starter = yes
+	}
+}
+
+# Country scope. This country converts francoprovencal in the complete swiss merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_swiss_francoprovencal, set beside the global
+# te_cm_by_francoprovencal and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_swiss_francoprovencal_drives = {
+	global_var:te_cm_joined_swiss_francoprovencal ?= 1
+	NOT = { has_global_variable = te_cm_switched_francoprovencal }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_francoprovencal }
+		has_variable = te_cm_brought_swiss_francoprovencal
+	}
+	trigger_else = {
+		te_cmg_swiss_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of alemannic in the complete swiss merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_swiss_alemannic_converts = {
+	var:te_cm_ok_swiss_alemannic ?= 1
+}
+
+# Country scope. As the driver of francoprovencal in the complete swiss merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_swiss_francoprovencal_converts = {
+	var:te_cm_ok_swiss_francoprovencal ?= 1
+}
+
+# Country scope. This country converts a culture in the complete swiss merge.
+te_cmg_swiss_drives_any = {
+	OR = {
+		te_cmg_swiss_alemannic_drives = yes
+		te_cmg_swiss_francoprovencal_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete swiss merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_swiss, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_swiss_carries_on = {
+	global_var:te_cm_state_swiss ?= 2
+	NOT = { te_cmg_swiss_result_switched = yes }
+	OR = {
+		te_cmg_swiss_drives_any = yes
+		AND = {
+			global_var:te_cm_open_swiss ?= 1
+			te_cmg_swiss_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the swiss merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_swiss_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_swiss_alemannic ?= 1
+			NOT = { has_global_variable = te_cm_switched_alemannic }
+		}
+		AND = {
+			global_var:te_cm_joined_swiss_francoprovencal ?= 1
+			NOT = { has_global_variable = te_cm_switched_francoprovencal }
+		}
+	}
+}
+
+# Any scope. The swiss merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_swiss_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_swiss_alemannic ?= 1
+			has_global_variable = te_cm_switched_alemannic
+		}
+		AND = {
+			global_var:te_cm_joined_swiss_francoprovencal ?= 1
+			has_global_variable = te_cm_switched_francoprovencal
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_swiss_alemannic ?= 1
+			NOT = { has_global_variable = te_cm_switched_alemannic }
+		}
+		AND = {
+			global_var:te_cm_joined_swiss_francoprovencal ?= 1
+			NOT = { has_global_variable = te_cm_switched_francoprovencal }
+		}
+	}
+}
+
+# Country scope. Does the swiss merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_swiss_involves = {
+	OR = {
+		country_has_primary_culture = cu:alemannic
+		country_has_primary_culture = cu:francoprovencal
+		country_has_primary_culture = cu:cm_swiss
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:alemannic
+					is_homeland = cu:francoprovencal
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the swiss merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_swiss_can_start = {
+	hidden_trigger = {
+		exists = cu:cm_swiss
+	}
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_swiss ?= 1 global_var:te_cm_state_swiss ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_swiss_primary_tt
+		OR = {
+			country_has_primary_culture = cu:alemannic
+			country_has_primary_culture = cu:francoprovencal
+			country_has_primary_culture = cu:cm_swiss
+		}
+	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
+	custom_tooltip = {
+		text = te_cm_tt_tech_4
+		te_cm_tier_tech = { TIER = 4 }
+	}
+	custom_tooltip = {
+		text = te_cmg_swiss_core_1_tt
+		OR = {
+			AND = {
+				te_cmg_swiss_alemannic_measured = yes
+				te_cmg_swiss_alemannic_years_met = yes
+			}
+			te_cmg_swiss_alemannic_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_swiss_core_2_tt
+		OR = {
+			AND = {
+				te_cmg_swiss_francoprovencal_measured = yes
+				te_cmg_swiss_francoprovencal_years_met = yes
+			}
+			te_cmg_swiss_francoprovencal_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_swiss }
+		custom_tooltip = {
+			text = te_cmg_swiss_sol_tt
+			var:te_cm_sol_ok_swiss ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_swiss ?= 1
+		}
+	}
+}
+
+# ---- south_african (zulu/cm_nguni, sotho, tswana, boer) ----
+
+# Any scope. The south_african merge's result has switched into a higher merge's (R33): the merge then joins, converts,
+# measures and switches nothing more, and is no candidate. Never true for a result no other merge lists.
+te_cmg_south_african_result_switched = {
+	always = no
+}
+
+# Country scope. Is this country a candidate for the south_african merge (its entry shows, its census runs)? The
+# system is on, a core culture is primary, Pan-nationalism is known (every tier: the years together count from
+# it, cross-family spec section 5; the start tier's own technology is in can_start), the merge is not complete
+# and, where its result is a part of another merge, that result has not switched into it (R33: then the merge
+# does nothing more). Where another merge can take a core part, that part has not switched there
+# (te_cmg_<m>_core_left, R38).
+te_cmg_south_african_is_candidate = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_south_african
+	OR = {
+		country_has_primary_culture = cu:zulu
+		country_has_primary_culture = cu:cm_nguni
+		country_has_primary_culture = cu:sotho
+		country_has_primary_culture = cu:tswana
+		country_has_primary_culture = cu:boer
+		country_has_primary_culture = cu:cm_south_african
+	}
+	te_cm_tier_tech = { TIER = 1 }
+	NOT = { global_var:te_cm_state_south_african ?= 2 }
+}
+
+# Country scope. Every core slot is met: an alternative that passes its gates now (and, in tier 1b or
+# tier 2, has its years together), or one that joined this merge and has switched.
+te_cmg_south_african_core_ok = {
+	OR = {
+		AND = {
+			te_cmg_south_african_zulu_measured = yes
+			te_cm_tier_tech = { TIER = 3 }
+			te_cmg_south_african_zulu_years_met = yes
+		}
+		te_cmg_south_african_zulu_switched_in = yes
+		AND = {
+			te_cmg_south_african_cm_nguni_measured = yes
+			te_cm_tier_tech = { TIER = 3 }
+			te_cmg_south_african_cm_nguni_years_met = yes
+		}
+		te_cmg_south_african_cm_nguni_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_south_african_sotho_measured = yes
+			te_cm_tier_tech = { TIER = 1 }
+		}
+		te_cmg_south_african_sotho_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_south_african_tswana_measured = yes
+			te_cm_tier_tech = { TIER = 1 }
+		}
+		te_cmg_south_african_tswana_switched_in = yes
+	}
+	OR = {
+		AND = {
+			te_cmg_south_african_boer_measured = yes
+			te_cmg_south_african_boer_years_met = yes
+		}
+		te_cmg_south_african_boer_switched_in = yes
+	}
+}
+
+# Any scope. zulu is free for the south_african merge.
+te_cmg_south_african_zulu_available = {
+	NOT = { global_var:te_cm_in_zulu ?= 27 }
+}
+
+# Country scope. zulu passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_zulu_measured = {
+	var:te_cm_ok_south_african_zulu ?= 1
+	te_cmg_south_african_zulu_available = yes
+	NOT = { has_global_variable = te_cm_switched_zulu }
+}
+
+# Country scope. zulu (tier 2) has spent the years together its tier asks for.
+te_cmg_south_african_zulu_years_met = {
+	has_variable = te_cm_years_south_african_zulu
+	trigger_if = { limit = { has_variable = te_cm_years_south_african_zulu } var:te_cm_years_south_african_zulu >= te_cm_years_tier3 }
+}
+
+# Country scope. zulu joined the south_african merge and has switched into its result.
+te_cmg_south_african_zulu_switched_in = {
+	global_var:te_cm_joined_south_african_zulu ?= 1
+	has_global_variable = te_cm_switched_zulu
+}
+
+# Country scope. zulu (tier 2) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_zulu_can_join = {
+	var:te_cm_ok_south_african_zulu ?= 1
+	te_cmg_south_african_zulu_available = yes
+	NOT = { global_var:te_cm_joined_south_african_zulu ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_zulu }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_south_african_zulu_years_met = yes
+}
+
+# Any scope. cm_nguni is free for the south_african merge.
+te_cmg_south_african_cm_nguni_available = {
+	OR = {
+		AND = {
+			global_var:te_cm_state_nguni ?= 2
+			te_cmg_nguni_all_switched = yes
+		}
+		NOR = {
+			global_var:te_cm_joined_nguni_nguni ?= 1
+			global_var:te_cm_joined_nguni_zulu ?= 1
+			global_var:te_cm_joined_nguni_xhosa ?= 1
+		}
+	}
+}
+
+# Country scope. cm_nguni passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_cm_nguni_measured = {
+	var:te_cm_ok_south_african_cm_nguni ?= 1
+	te_cmg_south_african_cm_nguni_available = yes
+	NOT = { has_global_variable = te_cm_switched_cm_nguni }
+}
+
+# Country scope. cm_nguni (tier 2) has spent the years together its tier asks for.
+te_cmg_south_african_cm_nguni_years_met = {
+	has_variable = te_cm_years_south_african_cm_nguni
+	trigger_if = { limit = { has_variable = te_cm_years_south_african_cm_nguni } var:te_cm_years_south_african_cm_nguni >= te_cm_years_tier3 }
+}
+
+# Country scope. cm_nguni joined the south_african merge and has switched into its result.
+te_cmg_south_african_cm_nguni_switched_in = {
+	global_var:te_cm_joined_south_african_cm_nguni ?= 1
+	has_global_variable = te_cm_switched_cm_nguni
+}
+
+# Country scope. cm_nguni (tier 2) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_cm_nguni_can_join = {
+	var:te_cm_ok_south_african_cm_nguni ?= 1
+	te_cmg_south_african_cm_nguni_available = yes
+	NOT = { global_var:te_cm_joined_south_african_cm_nguni ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_cm_nguni }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 3 }
+	te_cmg_south_african_cm_nguni_years_met = yes
+}
+
+# Any scope. sotho is free for the south_african merge.
+te_cmg_south_african_sotho_available = {
+	always = yes
+}
+
+# Country scope. sotho passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_sotho_measured = {
+	var:te_cm_ok_south_african_sotho ?= 1
+	te_cmg_south_african_sotho_available = yes
+	NOT = { has_global_variable = te_cm_switched_sotho }
+}
+
+# Country scope. sotho joined the south_african merge and has switched into its result.
+te_cmg_south_african_sotho_switched_in = {
+	global_var:te_cm_joined_south_african_sotho ?= 1
+	has_global_variable = te_cm_switched_sotho
+}
+
+# Country scope. sotho (tier 1) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_sotho_can_join = {
+	var:te_cm_ok_south_african_sotho ?= 1
+	te_cmg_south_african_sotho_available = yes
+	NOT = { global_var:te_cm_joined_south_african_sotho ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_sotho }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. tswana is free for the south_african merge.
+te_cmg_south_african_tswana_available = {
+	always = yes
+}
+
+# Country scope. tswana passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_tswana_measured = {
+	var:te_cm_ok_south_african_tswana ?= 1
+	te_cmg_south_african_tswana_available = yes
+	NOT = { has_global_variable = te_cm_switched_tswana }
+}
+
+# Country scope. tswana joined the south_african merge and has switched into its result.
+te_cmg_south_african_tswana_switched_in = {
+	global_var:te_cm_joined_south_african_tswana ?= 1
+	has_global_variable = te_cm_switched_tswana
+}
+
+# Country scope. tswana (tier 1) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_tswana_can_join = {
+	var:te_cm_ok_south_african_tswana ?= 1
+	te_cmg_south_african_tswana_available = yes
+	NOT = { global_var:te_cm_joined_south_african_tswana ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_tswana }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+}
+
+# Any scope. boer is free for the south_african merge.
+te_cmg_south_african_boer_available = {
+	always = yes
+}
+
+# Country scope. boer passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_boer_measured = {
+	var:te_cm_ok_south_african_boer ?= 1
+	te_cmg_south_african_boer_available = yes
+	NOT = { has_global_variable = te_cm_switched_boer }
+}
+
+# Country scope. boer (tier 3) has spent the years together its tier asks for.
+te_cmg_south_african_boer_years_met = {
+	has_variable = te_cm_years_south_african_boer
+	trigger_if = { limit = { has_variable = te_cm_years_south_african_boer } var:te_cm_years_south_african_boer >= te_cm_years_tier3 }
+}
+
+# Country scope. boer joined the south_african merge and has switched into its result.
+te_cmg_south_african_boer_switched_in = {
+	global_var:te_cm_joined_south_african_boer ?= 1
+	has_global_variable = te_cm_switched_boer
+}
+
+# Country scope. boer (tier 3) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_boer_can_join = {
+	var:te_cm_ok_south_african_boer ?= 1
+	te_cmg_south_african_boer_available = yes
+	NOT = { global_var:te_cm_joined_south_african_boer ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_boer }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_south_african_boer_years_met = yes
+}
+
+# Any scope. xhosa is free for the south_african merge.
+te_cmg_south_african_xhosa_available = {
+	NOT = { global_var:te_cm_in_xhosa ?= 27 }
+}
+
+# Country scope. xhosa passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_xhosa_measured = {
+	var:te_cm_ok_south_african_xhosa ?= 1
+	te_cmg_south_african_xhosa_available = yes
+	NOT = { has_global_variable = te_cm_switched_xhosa }
+}
+
+# Country scope. xhosa joined the south_african merge and has switched into its result.
+te_cmg_south_african_xhosa_switched_in = {
+	global_var:te_cm_joined_south_african_xhosa ?= 1
+	has_global_variable = te_cm_switched_xhosa
+}
+
+# Country scope. xhosa (tier 1) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_xhosa_can_join = {
+	var:te_cm_ok_south_african_xhosa ?= 1
+	te_cmg_south_african_xhosa_available = yes
+	NOT = { global_var:te_cm_joined_south_african_xhosa ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_xhosa }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+	var:te_cm_sol_ok_south_african_xhosa ?= 1
+}
+
+# Any scope. nguni is free for the south_african merge.
+te_cmg_south_african_nguni_available = {
+	NOT = { global_var:te_cm_in_nguni ?= 27 }
+}
+
+# Country scope. nguni passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_nguni_measured = {
+	var:te_cm_ok_south_african_nguni ?= 1
+	te_cmg_south_african_nguni_available = yes
+	NOT = { has_global_variable = te_cm_switched_nguni }
+}
+
+# Country scope. nguni joined the south_african merge and has switched into its result.
+te_cmg_south_african_nguni_switched_in = {
+	global_var:te_cm_joined_south_african_nguni ?= 1
+	has_global_variable = te_cm_switched_nguni
+}
+
+# Country scope. nguni (tier 1) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_nguni_can_join = {
+	var:te_cm_ok_south_african_nguni ?= 1
+	te_cmg_south_african_nguni_available = yes
+	NOT = { global_var:te_cm_joined_south_african_nguni ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_nguni }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 1 }
+	var:te_cm_sol_ok_south_african_nguni ?= 1
+}
+
+# Any scope. griqua is free for the south_african merge.
+te_cmg_south_african_griqua_available = {
+	always = yes
+}
+
+# Country scope. griqua passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_griqua_measured = {
+	var:te_cm_ok_south_african_griqua ?= 1
+	te_cmg_south_african_griqua_available = yes
+	NOT = { has_global_variable = te_cm_switched_griqua }
+}
+
+# Country scope. griqua (tier 1b) has spent the years together its tier asks for.
+te_cmg_south_african_griqua_years_met = {
+	has_variable = te_cm_years_south_african_griqua
+	trigger_if = { limit = { has_variable = te_cm_years_south_african_griqua } var:te_cm_years_south_african_griqua >= te_cm_years_tier2 }
+}
+
+# Country scope. griqua joined the south_african merge and has switched into its result.
+te_cmg_south_african_griqua_switched_in = {
+	global_var:te_cm_joined_south_african_griqua ?= 1
+	has_global_variable = te_cm_switched_griqua
+}
+
+# Country scope. griqua (tier 1b) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_griqua_can_join = {
+	var:te_cm_ok_south_african_griqua ?= 1
+	te_cmg_south_african_griqua_available = yes
+	NOT = { global_var:te_cm_joined_south_african_griqua ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_griqua }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 2 }
+	te_cmg_south_african_griqua_years_met = yes
+	var:te_cm_sol_ok_south_african_griqua ?= 1
+}
+
+# Any scope. khoisan is free for the south_african merge.
+te_cmg_south_african_khoisan_available = {
+	always = yes
+}
+
+# Country scope. khoisan passes its gates for the south_african merge now: held and accepted, free for it,
+# and not yet switched (a switched part has no pops left to measure).
+te_cmg_south_african_khoisan_measured = {
+	var:te_cm_ok_south_african_khoisan ?= 1
+	te_cmg_south_african_khoisan_available = yes
+	NOT = { has_global_variable = te_cm_switched_khoisan }
+}
+
+# Country scope. khoisan (tier 3) has spent the years together its tier asks for.
+te_cmg_south_african_khoisan_years_met = {
+	has_variable = te_cm_years_south_african_khoisan
+	trigger_if = { limit = { has_variable = te_cm_years_south_african_khoisan } var:te_cm_years_south_african_khoisan >= te_cm_years_tier3 }
+}
+
+# Country scope. khoisan joined the south_african merge and has switched into its result.
+te_cmg_south_african_khoisan_switched_in = {
+	global_var:te_cm_joined_south_african_khoisan ?= 1
+	has_global_variable = te_cm_switched_khoisan
+}
+
+# Country scope. khoisan (tier 3) passes its gates and can join the south_african merge now: it has not switched
+# (R32), the merge's own result has not (R33), and the rest of its gates hold.
+te_cmg_south_african_khoisan_can_join = {
+	var:te_cm_ok_south_african_khoisan ?= 1
+	te_cmg_south_african_khoisan_available = yes
+	NOT = { global_var:te_cm_joined_south_african_khoisan ?= 1 }
+	NOT = { has_global_variable = te_cm_switched_khoisan }
+	NOT = { te_cmg_south_african_result_switched = yes }
+	te_cm_tier_tech = { TIER = 4 }
+	te_cmg_south_african_khoisan_years_met = yes
+	var:te_cm_sol_ok_south_african_khoisan ?= 1
+}
+
+# Any scope. Is the yearly census of the south_african merge worth running? An idle merge with a
+# candidate; a running one whose starter is alive and which still has a part that has neither
+# switched nor left the world; or a complete one (owner, 2026-12-12: it belongs to no one) with a culture
+# still converting, or one still to be had and a country that could bring it in. An absorb merge's
+# result never switches, so it doesn't count. Not once the merge's own result has switched into a
+# higher merge's (R33): nothing more is joined or measured.
+te_cmg_south_african_census_wanted = {
+	OR = {
+		AND = {
+			NOR = { global_var:te_cm_state_south_african ?= 1 global_var:te_cm_state_south_african ?= 2 }
+			any_country = { te_cmg_south_african_is_candidate = yes }
+		}
+		AND = {
+			global_var:te_cm_state_south_african ?= 2
+			NOT = { te_cmg_south_african_result_switched = yes }
+			OR = {
+				AND = {
+					global_var:te_cm_joined_south_african_zulu ?= 1
+					NOT = { has_global_variable = te_cm_switched_zulu }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_cm_nguni ?= 1
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_sotho ?= 1
+					NOT = { has_global_variable = te_cm_switched_sotho }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_tswana ?= 1
+					NOT = { has_global_variable = te_cm_switched_tswana }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_boer ?= 1
+					NOT = { has_global_variable = te_cm_switched_boer }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_xhosa ?= 1
+					NOT = { has_global_variable = te_cm_switched_xhosa }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_nguni ?= 1
+					NOT = { has_global_variable = te_cm_switched_nguni }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_griqua ?= 1
+					NOT = { has_global_variable = te_cm_switched_griqua }
+				}
+				AND = {
+					global_var:te_cm_joined_south_african_khoisan ?= 1
+					NOT = { has_global_variable = te_cm_switched_khoisan }
+				}
+				AND = {
+					global_var:te_cm_open_south_african ?= 1
+					any_country = { te_cmg_south_african_can_carry_on = yes }
+				}
+			}
+		}
+		AND = {
+			global_var:te_cm_state_south_african ?= 1
+			exists = global_var:te_cm_starter_south_african
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_south_african }
+				global_var:te_cm_starter_south_african = { is_country_alive = yes }
+			}
+			NOT = { te_cmg_south_african_result_switched = yes }
+			OR = {
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_zulu }
+					any_country = { culture_percent_country = { target = cu:zulu value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_cm_nguni }
+					any_country = { culture_percent_country = { target = cu:cm_nguni value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_sotho }
+					any_country = { culture_percent_country = { target = cu:sotho value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_tswana }
+					any_country = { culture_percent_country = { target = cu:tswana value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_boer }
+					any_country = { culture_percent_country = { target = cu:boer value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_xhosa }
+					any_country = { culture_percent_country = { target = cu:xhosa value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_nguni }
+					any_country = { culture_percent_country = { target = cu:nguni value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_griqua }
+					any_country = { culture_percent_country = { target = cu:griqua value > 0 } }
+				}
+				AND = {
+					NOT = { has_global_variable = te_cm_switched_khoisan }
+					any_country = { culture_percent_country = { target = cu:khoisan value > 0 } }
+				}
+			}
+		}
+	}
+}
+
+# Any scope. The south_african merge's starter is missing, or is no longer a living country. Each read of the
+# starter sits in a trigger_if behind its exists: the entry's tooltip lists every child of an AND, so a
+# guard beside the read stops nothing there (2026-11-08). A trigger_if passes when its limit fails.
+te_cmg_south_african_starter_gone = {
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_south_african }
+		global_var:te_cm_starter_south_african = { is_country_alive = no }
+	}
+}
+
+# Country scope. This country started the south_african merge, which is running or complete: it is the global starter,
+# or it carries te_cm_started_south_african (set by te_cm_start_merge, inherited by a civil war's winner, which
+# continues the nation) while the global starter is missing or dead.
+te_cmg_south_african_is_starter = {
+	OR = {
+		global_var:te_cm_state_south_african ?= 1
+		global_var:te_cm_state_south_african ?= 2
+	}
+	OR = {
+		AND = {
+			exists = global_var:te_cm_starter_south_african
+			trigger_if = {
+				limit = { exists = global_var:te_cm_starter_south_african }
+				this = global_var:te_cm_starter_south_african
+			}
+		}
+		AND = {
+			has_variable = te_cm_started_south_african
+			te_cmg_south_african_starter_gone = yes
+		}
+	}
+}
+
+# Country scope. The south_african merge is running or complete under another living country: this one is not its
+# global starter and carries no te_cm_started_south_african.
+te_cmg_south_african_has_other_starter = {
+	OR = {
+		global_var:te_cm_state_south_african ?= 1
+		global_var:te_cm_state_south_african ?= 2
+	}
+	exists = global_var:te_cm_starter_south_african
+	trigger_if = {
+		limit = { exists = global_var:te_cm_starter_south_african }
+		global_var:te_cm_starter_south_african = { is_country_alive = yes }
+		NOT = { this = global_var:te_cm_starter_south_african }
+	}
+	NOT = { has_variable = te_cm_started_south_african }
+}
+
+# Country scope. Could this country carry the complete south_african merge on (owner, 2026-12-12)? A complete merge belongs to
+# no one: any country with the result or a core culture as a primary culture and the merge's technology brings in
+# a culture that qualifies in it, at its census (te_cmg_settle). is_candidate with the state test turned round.
+te_cmg_south_african_can_carry_on = {
+	te_cm_cross_family_on = yes
+	exists = cu:cm_south_african
+	OR = {
+		country_has_primary_culture = cu:zulu
+		country_has_primary_culture = cu:cm_nguni
+		country_has_primary_culture = cu:sotho
+		country_has_primary_culture = cu:tswana
+		country_has_primary_culture = cu:boer
+		country_has_primary_culture = cu:cm_south_african
+	}
+	te_cm_tier_tech = { TIER = 4 }
+	global_var:te_cm_state_south_african ?= 2
+}
+
+# Any scope. A culture of the south_african merge is still to be had: it has neither joined nor switched, is free of
+# other merges and has people somewhere. Read by the census only (it walks the world per culture); the entry,
+# its rows and the census's own wanted test read the census's record of it, the global te_cm_open_south_african.
+te_cmg_south_african_outstanding = {
+	OR = {
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_zulu ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_zulu }
+			te_cmg_south_african_zulu_available = yes
+			any_country = { culture_percent_country = { target = cu:zulu value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_cm_nguni ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_cm_nguni }
+			te_cmg_south_african_cm_nguni_available = yes
+			any_country = { culture_percent_country = { target = cu:cm_nguni value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_sotho ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_sotho }
+			te_cmg_south_african_sotho_available = yes
+			any_country = { culture_percent_country = { target = cu:sotho value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_tswana ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_tswana }
+			te_cmg_south_african_tswana_available = yes
+			any_country = { culture_percent_country = { target = cu:tswana value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_boer ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_boer }
+			te_cmg_south_african_boer_available = yes
+			any_country = { culture_percent_country = { target = cu:boer value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_xhosa ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_xhosa }
+			te_cmg_south_african_xhosa_available = yes
+			any_country = { culture_percent_country = { target = cu:xhosa value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_nguni ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_nguni }
+			te_cmg_south_african_nguni_available = yes
+			any_country = { culture_percent_country = { target = cu:nguni value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_griqua ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_griqua }
+			te_cmg_south_african_griqua_available = yes
+			any_country = { culture_percent_country = { target = cu:griqua value > 0 } }
+		}
+		AND = {
+			NOT = { global_var:te_cm_joined_south_african_khoisan ?= 1 }
+			NOT = { has_global_variable = te_cm_switched_khoisan }
+			te_cmg_south_african_khoisan_available = yes
+			any_country = { culture_percent_country = { target = cu:khoisan value > 0 } }
+		}
+	}
+}
+
+# Country scope. This country converts zulu in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_zulu, set beside the global
+# te_cm_by_zulu and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_zulu_drives = {
+	global_var:te_cm_joined_south_african_zulu ?= 1
+	NOT = { has_global_variable = te_cm_switched_zulu }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_zulu }
+		has_variable = te_cm_brought_south_african_zulu
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts cm_nguni in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_cm_nguni, set beside the global
+# te_cm_by_cm_nguni and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_cm_nguni_drives = {
+	global_var:te_cm_joined_south_african_cm_nguni ?= 1
+	NOT = { has_global_variable = te_cm_switched_cm_nguni }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_cm_nguni }
+		has_variable = te_cm_brought_south_african_cm_nguni
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts sotho in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_sotho, set beside the global
+# te_cm_by_sotho and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_sotho_drives = {
+	global_var:te_cm_joined_south_african_sotho ?= 1
+	NOT = { has_global_variable = te_cm_switched_sotho }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_sotho }
+		has_variable = te_cm_brought_south_african_sotho
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts tswana in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_tswana, set beside the global
+# te_cm_by_tswana and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_tswana_drives = {
+	global_var:te_cm_joined_south_african_tswana ?= 1
+	NOT = { has_global_variable = te_cm_switched_tswana }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_tswana }
+		has_variable = te_cm_brought_south_african_tswana
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts boer in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_boer, set beside the global
+# te_cm_by_boer and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_boer_drives = {
+	global_var:te_cm_joined_south_african_boer ?= 1
+	NOT = { has_global_variable = te_cm_switched_boer }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_boer }
+		has_variable = te_cm_brought_south_african_boer
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts xhosa in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_xhosa, set beside the global
+# te_cm_by_xhosa and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_xhosa_drives = {
+	global_var:te_cm_joined_south_african_xhosa ?= 1
+	NOT = { has_global_variable = te_cm_switched_xhosa }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_xhosa }
+		has_variable = te_cm_brought_south_african_xhosa
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts nguni in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_nguni, set beside the global
+# te_cm_by_nguni and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_nguni_drives = {
+	global_var:te_cm_joined_south_african_nguni ?= 1
+	NOT = { has_global_variable = te_cm_switched_nguni }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_nguni }
+		has_variable = te_cm_brought_south_african_nguni
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts griqua in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_griqua, set beside the global
+# te_cm_by_griqua and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_griqua_drives = {
+	global_var:te_cm_joined_south_african_griqua ?= 1
+	NOT = { has_global_variable = te_cm_switched_griqua }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_griqua }
+		has_variable = te_cm_brought_south_african_griqua
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. This country converts khoisan in the complete south_african merge: the culture joined and has not
+# switched, and the country brought it in after completion (te_cm_brought_south_african_khoisan, set beside the global
+# te_cm_by_khoisan and inherited by a revolution's winner), or, where nobody did, it is the starter. The global is
+# not compared: it may name a country that is gone, and a read of a deleted one logs every evaluation.
+te_cmg_south_african_khoisan_drives = {
+	global_var:te_cm_joined_south_african_khoisan ?= 1
+	NOT = { has_global_variable = te_cm_switched_khoisan }
+	trigger_if = {
+		limit = { has_global_variable = te_cm_by_khoisan }
+		has_variable = te_cm_brought_south_african_khoisan
+	}
+	trigger_else = {
+		te_cmg_south_african_is_starter = yes
+	}
+}
+
+# Country scope. As the driver of zulu in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_zulu_converts = {
+	var:te_cm_ok_south_african_zulu ?= 1
+}
+
+# Country scope. As the driver of cm_nguni in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_cm_nguni_converts = {
+	var:te_cm_ok_south_african_cm_nguni ?= 1
+}
+
+# Country scope. As the driver of sotho in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_sotho_converts = {
+	var:te_cm_ok_south_african_sotho ?= 1
+}
+
+# Country scope. As the driver of tswana in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_tswana_converts = {
+	var:te_cm_ok_south_african_tswana ?= 1
+}
+
+# Country scope. As the driver of boer in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_boer_converts = {
+	var:te_cm_ok_south_african_boer ?= 1
+}
+
+# Country scope. As the driver of xhosa in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_xhosa_converts = {
+	var:te_cm_ok_south_african_xhosa ?= 1
+	var:te_cm_sol_ok_south_african_xhosa ?= 1
+}
+
+# Country scope. As the driver of nguni in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_nguni_converts = {
+	var:te_cm_ok_south_african_nguni ?= 1
+	var:te_cm_sol_ok_south_african_nguni ?= 1
+}
+
+# Country scope. As the driver of griqua in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_griqua_converts = {
+	var:te_cm_ok_south_african_griqua ?= 1
+	var:te_cm_sol_ok_south_african_griqua ?= 1
+}
+
+# Country scope. As the driver of khoisan in the complete south_african merge, this country passes its gates for it this
+# year, as te_cmg_yearly_country reads them. te_cm_part_converts reads it on the driver, for te_cm_release_part's
+# count of the years in a row a part has converted nothing (te_cm_idle_<c>, owner 2026-12-12).
+te_cmg_south_african_khoisan_converts = {
+	var:te_cm_ok_south_african_khoisan ?= 1
+	var:te_cm_sol_ok_south_african_khoisan ?= 1
+}
+
+# Country scope. This country converts a culture in the complete south_african merge.
+te_cmg_south_african_drives_any = {
+	OR = {
+		te_cmg_south_african_zulu_drives = yes
+		te_cmg_south_african_cm_nguni_drives = yes
+		te_cmg_south_african_sotho_drives = yes
+		te_cmg_south_african_tswana_drives = yes
+		te_cmg_south_african_boer_drives = yes
+		te_cmg_south_african_xhosa_drives = yes
+		te_cmg_south_african_nguni_drives = yes
+		te_cmg_south_african_griqua_drives = yes
+		te_cmg_south_african_khoisan_drives = yes
+	}
+}
+
+# Country scope. This country carries the complete south_african merge on: it converts a culture in it, or it could bring
+# one in while one is still to be had (te_cm_open_south_african, the census's record). The census measures such a
+# country, and the merge's journal entry is on offer to it. Not once the result has switched into a wider
+# culture (R36): nothing converts then, and the entry's invalid outcome would end what the census re-added.
+te_cmg_south_african_carries_on = {
+	global_var:te_cm_state_south_african ?= 2
+	NOT = { te_cmg_south_african_result_switched = yes }
+	OR = {
+		te_cmg_south_african_drives_any = yes
+		AND = {
+			global_var:te_cm_open_south_african ?= 1
+			te_cmg_south_african_can_carry_on = yes
+		}
+	}
+}
+
+# Any scope. No part of the south_african merge that joined is still unswitched: a part that joins late, after the
+# core has switched and the merge is complete, keeps the merge from concluding until it has switched too.
+te_cmg_south_african_all_switched = {
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_south_african_zulu ?= 1
+			NOT = { has_global_variable = te_cm_switched_zulu }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_cm_nguni ?= 1
+			NOT = { has_global_variable = te_cm_switched_cm_nguni }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_sotho ?= 1
+			NOT = { has_global_variable = te_cm_switched_sotho }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_tswana ?= 1
+			NOT = { has_global_variable = te_cm_switched_tswana }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_boer ?= 1
+			NOT = { has_global_variable = te_cm_switched_boer }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_xhosa ?= 1
+			NOT = { has_global_variable = te_cm_switched_xhosa }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_nguni ?= 1
+			NOT = { has_global_variable = te_cm_switched_nguni }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_griqua ?= 1
+			NOT = { has_global_variable = te_cm_switched_griqua }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_khoisan ?= 1
+			NOT = { has_global_variable = te_cm_switched_khoisan }
+		}
+	}
+}
+
+# Any scope. The south_african merge's core is switched: no core part that joined is left unswitched, and at least one
+# has switched. The second clause keeps an optional part that switches first from completing a merge whose core
+# has not begun. te_cm_switch_part sets the merge's state to 2 on this.
+te_cmg_south_african_core_switched = {
+	OR = {
+		AND = {
+			global_var:te_cm_joined_south_african_zulu ?= 1
+			has_global_variable = te_cm_switched_zulu
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_cm_nguni ?= 1
+			has_global_variable = te_cm_switched_cm_nguni
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_sotho ?= 1
+			has_global_variable = te_cm_switched_sotho
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_tswana ?= 1
+			has_global_variable = te_cm_switched_tswana
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_boer ?= 1
+			has_global_variable = te_cm_switched_boer
+		}
+	}
+	NOR = {
+		AND = {
+			global_var:te_cm_joined_south_african_zulu ?= 1
+			NOT = { has_global_variable = te_cm_switched_zulu }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_cm_nguni ?= 1
+			NOT = { has_global_variable = te_cm_switched_cm_nguni }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_sotho ?= 1
+			NOT = { has_global_variable = te_cm_switched_sotho }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_tswana ?= 1
+			NOT = { has_global_variable = te_cm_switched_tswana }
+		}
+		AND = {
+			global_var:te_cm_joined_south_african_boer ?= 1
+			NOT = { has_global_variable = te_cm_switched_boer }
+		}
+	}
+}
+
+# Country scope. Does the south_african merge reach this country? One of its primary cultures is a culture of the merge (a
+# core or optional culture, any alternative of a slot, or the result), or it owns a state that is a homeland of a
+# core or optional culture. The notices send such a country an event and any other a feed notice (te_cm_tell_start,
+# the tell in te_cmg_dominance_all). Read only when the merge starts, a culture switches or the merge completes, for
+# human countries.
+te_cmg_south_african_involves = {
+	OR = {
+		country_has_primary_culture = cu:zulu
+		country_has_primary_culture = cu:cm_nguni
+		country_has_primary_culture = cu:sotho
+		country_has_primary_culture = cu:tswana
+		country_has_primary_culture = cu:boer
+		country_has_primary_culture = cu:xhosa
+		country_has_primary_culture = cu:nguni
+		country_has_primary_culture = cu:griqua
+		country_has_primary_culture = cu:khoisan
+		country_has_primary_culture = cu:cm_south_african
+		any_scope_state = {
+			state_region = {
+				OR = {
+					is_homeland = cu:zulu
+					is_homeland = cu:cm_nguni
+					is_homeland = cu:sotho
+					is_homeland = cu:tswana
+					is_homeland = cu:boer
+					is_homeland = cu:xhosa
+					is_homeland = cu:nguni
+					is_homeland = cu:griqua
+					is_homeland = cu:khoisan
+				}
+			}
+		}
+	}
+}
+
+# Country scope. Can this country start the south_african merge now? The merge is idle, a core culture is
+# primary, the technology is known, every core slot is met, the standard-of-living gap is closed, the
+# component merges are complete and no vanilla entry on a core part is still open in any country (or the wait ran its course).
+# Each condition sits in its own custom_tooltip, which the button and the entry show as a reason.
+te_cmg_south_african_can_start = {
+	hidden_trigger = {
+		exists = cu:cm_south_african
+	}
+	custom_tooltip = {
+		text = te_cm_tt_idle
+		NOR = { global_var:te_cm_state_south_african ?= 1 global_var:te_cm_state_south_african ?= 2 }
+	}
+	custom_tooltip = {
+		text = te_cmg_south_african_primary_tt
+		OR = {
+			country_has_primary_culture = cu:zulu
+			country_has_primary_culture = cu:cm_nguni
+			country_has_primary_culture = cu:sotho
+			country_has_primary_culture = cu:tswana
+			country_has_primary_culture = cu:boer
+			country_has_primary_culture = cu:cm_south_african
+		}
+	}
+	hidden_trigger = { te_cm_tier_tech = { TIER = 1 } }
+	custom_tooltip = {
+		text = te_cm_tt_tech_4
+		te_cm_tier_tech = { TIER = 4 }
+	}
+	custom_tooltip = {
+		text = te_cmg_south_african_core_1_tt
+		OR = {
+			AND = {
+				te_cmg_south_african_zulu_measured = yes
+				te_cm_tier_tech = { TIER = 3 }
+				te_cmg_south_african_zulu_years_met = yes
+			}
+			te_cmg_south_african_zulu_switched_in = yes
+			AND = {
+				te_cmg_south_african_cm_nguni_measured = yes
+				te_cm_tier_tech = { TIER = 3 }
+				te_cmg_south_african_cm_nguni_years_met = yes
+			}
+			te_cmg_south_african_cm_nguni_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_south_african_core_2_tt
+		OR = {
+			AND = {
+				te_cmg_south_african_sotho_measured = yes
+				te_cm_tier_tech = { TIER = 1 }
+			}
+			te_cmg_south_african_sotho_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_south_african_core_3_tt
+		OR = {
+			AND = {
+				te_cmg_south_african_tswana_measured = yes
+				te_cm_tier_tech = { TIER = 1 }
+			}
+			te_cmg_south_african_tswana_switched_in = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_cmg_south_african_core_4_tt
+		OR = {
+			AND = {
+				te_cmg_south_african_boer_measured = yes
+				te_cmg_south_african_boer_years_met = yes
+			}
+			te_cmg_south_african_boer_switched_in = yes
+		}
+	}
+	trigger_if = {
+		limit = { has_variable = te_cm_sol_gap_south_african }
+		custom_tooltip = {
+			text = te_cmg_south_african_sol_tt
+			var:te_cm_sol_ok_south_african ?= 1
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = te_cm_tt_sol
+			var:te_cm_sol_ok_south_african ?= 1
+		}
+	}
+}
+
 # ---- Switched parts ----
 
-# Culture scope. This culture is one of the 124 that can switch into a merge's result, and it has.
+# Culture scope. This culture is one of the 132 that can switch into a merge's result, and it has.
 # A test for the flavor patches of spec 7 (party names, formable names ...); nothing reads it yet.
 te_cmg_is_switched_part = {
 	OR = {
@@ -21659,6 +24166,38 @@ te_cmg_is_switched_part = {
 			has_global_variable = te_cm_switched_maori
 			this = cu:maori
 		}
+		AND = {
+			has_global_variable = te_cm_switched_franco_canadian
+			this = cu:franco_canadian
+		}
+		AND = {
+			has_global_variable = te_cm_switched_francoprovencal
+			this = cu:francoprovencal
+		}
+		AND = {
+			has_global_variable = te_cm_switched_cm_nguni
+			this = cu:cm_nguni
+		}
+		AND = {
+			has_global_variable = te_cm_switched_sotho
+			this = cu:sotho
+		}
+		AND = {
+			has_global_variable = te_cm_switched_tswana
+			this = cu:tswana
+		}
+		AND = {
+			has_global_variable = te_cm_switched_boer
+			this = cu:boer
+		}
+		AND = {
+			has_global_variable = te_cm_switched_griqua
+			this = cu:griqua
+		}
+		AND = {
+			has_global_variable = te_cm_switched_khoisan
+			this = cu:khoisan
+		}
 	}
 }
 
@@ -21666,7 +24205,7 @@ te_cmg_is_switched_part = {
 # culture's homeland in ROOT alone: it is a part that has switched, and the culture it switched into is
 # a homeland of the state too (owner, 2026-11-07). The part's homeland follows its successor's: once that is removed
 # (te_cmg_remove_switched_part_homelands) the part's goes with it. Not behind the rule: it is about map state.
-# has_global_variable comes first in every clause, so a game with nothing switched prunes all 124 at once.
+# has_global_variable comes first in every clause, so a game with nothing switched prunes all 132 at once.
 te_cmg_switched_part_kept = {
 	OR = {
 		AND = {
@@ -22289,6 +24828,46 @@ te_cmg_switched_part_kept = {
 			this = cu:maori
 			ROOT.state_region = { is_homeland = global_var:te_cm_switched_maori }
 		}
+		AND = {
+			has_global_variable = te_cm_switched_franco_canadian
+			this = cu:franco_canadian
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_franco_canadian }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_francoprovencal
+			this = cu:francoprovencal
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_francoprovencal }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_cm_nguni
+			this = cu:cm_nguni
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_cm_nguni }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_sotho
+			this = cu:sotho
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_sotho }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_tswana
+			this = cu:tswana
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_tswana }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_boer
+			this = cu:boer
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_boer }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_griqua
+			this = cu:griqua
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_griqua }
+		}
+		AND = {
+			has_global_variable = te_cm_switched_khoisan
+			this = cu:khoisan
+			ROOT.state_region = { is_homeland = global_var:te_cm_switched_khoisan }
+		}
 	}
 }
 
@@ -22602,6 +25181,61 @@ te_cmg_east_african_untouched = {
 		has_global_variable = te_cm_joined_east_african_makua
 		has_global_variable = te_cm_joined_east_african_lacustrine_bantu
 		has_global_variable = te_cm_joined_east_african_kikuyu
+	}
+}
+
+# Any scope. The canadian merge never began: it is idle and no part has joined it (a merge returned to idle
+# keeps its joined parts). Its result then has no people, and no country should have it as a primary culture:
+# a formable's definition lists it (zz_te_culture_merge_definitions.txt), and forming adds every culture listed.
+te_cmg_canadian_untouched = {
+	NOR = {
+		global_var:te_cm_state_canadian ?= 1
+		global_var:te_cm_state_canadian ?= 2
+		has_global_variable = te_cm_joined_canadian_anglo_canadian
+		has_global_variable = te_cm_joined_canadian_franco_canadian
+	}
+}
+
+# Any scope. The belgian merge never began: it is idle and no part has joined it (a merge returned to idle
+# keeps its joined parts). Its result then has no people, and no country should have it as a primary culture:
+# a formable's definition lists it (zz_te_culture_merge_definitions.txt), and forming adds every culture listed.
+te_cmg_belgian_untouched = {
+	NOR = {
+		global_var:te_cm_state_belgian ?= 1
+		global_var:te_cm_state_belgian ?= 2
+		has_global_variable = te_cm_joined_belgian_flemish
+		has_global_variable = te_cm_joined_belgian_wallonian
+	}
+}
+
+# Any scope. The swiss merge never began: it is idle and no part has joined it (a merge returned to idle
+# keeps its joined parts). Its result then has no people, and no country should have it as a primary culture:
+# a formable's definition lists it (zz_te_culture_merge_definitions.txt), and forming adds every culture listed.
+te_cmg_swiss_untouched = {
+	NOR = {
+		global_var:te_cm_state_swiss ?= 1
+		global_var:te_cm_state_swiss ?= 2
+		has_global_variable = te_cm_joined_swiss_alemannic
+		has_global_variable = te_cm_joined_swiss_francoprovencal
+	}
+}
+
+# Any scope. The south_african merge never began: it is idle and no part has joined it (a merge returned to idle
+# keeps its joined parts). Its result then has no people, and no country should have it as a primary culture:
+# a formable's definition lists it (zz_te_culture_merge_definitions.txt), and forming adds every culture listed.
+te_cmg_south_african_untouched = {
+	NOR = {
+		global_var:te_cm_state_south_african ?= 1
+		global_var:te_cm_state_south_african ?= 2
+		has_global_variable = te_cm_joined_south_african_zulu
+		has_global_variable = te_cm_joined_south_african_cm_nguni
+		has_global_variable = te_cm_joined_south_african_sotho
+		has_global_variable = te_cm_joined_south_african_tswana
+		has_global_variable = te_cm_joined_south_african_boer
+		has_global_variable = te_cm_joined_south_african_xhosa
+		has_global_variable = te_cm_joined_south_african_nguni
+		has_global_variable = te_cm_joined_south_african_griqua
+		has_global_variable = te_cm_joined_south_african_khoisan
 	}
 }
 
@@ -23638,4 +26272,62 @@ te_cmg_part_held_maori = {
 			}
 		}
 	}
+}
+
+te_cmg_part_held_franco_canadian = {
+	OR = {
+		game_date < 1936.1.1 # historical_characters
+		any_country = {
+			OR = {
+				has_journal_entry = je_canada
+			}
+		}
+	}
+}
+
+te_cmg_part_held_francoprovencal = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_vernacular_policy
+			}
+		}
+	}
+}
+
+te_cmg_part_held_cm_nguni = {
+	always = no
+}
+
+te_cmg_part_held_sotho = {
+	always = no
+}
+
+te_cmg_part_held_tswana = {
+	always = no
+}
+
+te_cmg_part_held_boer = {
+	OR = {
+		game_date < 1936.1.1 # historical_characters
+		any_country = {
+			OR = {
+				has_journal_entry = je_struggle_for_the_highveld
+			}
+		}
+	}
+}
+
+te_cmg_part_held_griqua = {
+	OR = {
+		any_country = {
+			OR = {
+				has_journal_entry = je_struggle_for_the_highveld
+			}
+		}
+	}
+}
+
+te_cmg_part_held_khoisan = {
+	always = no
 }

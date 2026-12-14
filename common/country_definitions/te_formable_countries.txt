@@ -73,6 +73,7 @@ AFU = {
 		cm_arab
 		cm_east_african
 		cm_nguni
+		cm_south_african
 	}
 	capital = STATE_OROMIA
 }
@@ -193,6 +194,7 @@ EUN = {
 		cm_anglophone
 		cm_yugoslav
 		cm_east_slavic
+		cm_belgian
 	}
 	capital = STATE_FLANDERS
 }
@@ -219,6 +221,7 @@ UNA = {
 		# left its primary cultures can still form this tag. test_culture_merge_primary_reads.py lists what is missing.
 		cm_american
 		cm_anglophone
+		cm_canadian
 	}
 	capital = STATE_DISTRICT_OF_COLUMBIA
 }
@@ -450,6 +453,9 @@ UNE = {
 		cm_dravidian
 		cm_indonesian
 		cm_pan_malay
+		cm_belgian
+		cm_canadian
+		cm_south_african
 	}
 	capital = STATE_WEST_SWITZERLAND
 }

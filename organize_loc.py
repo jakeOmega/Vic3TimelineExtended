@@ -601,6 +601,12 @@ CULTURE_MERGE_RESULT_KEYS = (
     # heritage trait where the core parts do not share one.
     "language_cm_latin", "heritage_cm_latin", "language_cm_pan_slavic", "heritage_cm_pan_slavic",
     "language_cm_pan_turkic", "heritage_cm_pan_turkic", "language_cm_pan_malay", "language_cm_east_african",
+    # Tier 4 (docs/superpowers/specs/2026-12-14-culture-merges-cross-family-design.md): the result, its language
+    # and its own language family, and a heritage where the core parts share none.
+    "cm_canadian", "language_cm_canadian", "language_group_cm_canadian",
+    "cm_belgian", "language_cm_belgian", "language_group_cm_belgian",
+    "cm_swiss", "language_cm_swiss", "language_group_cm_swiss", "heritage_cm_swiss",
+    "cm_south_african", "language_cm_south_african", "language_group_cm_south_african", "heritage_cm_south_african",
 )
 
 # Ordered list of output categories.

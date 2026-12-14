@@ -111,6 +111,62 @@
   "en": "$cm_arab$ Standard of Living",
   "de": "Lebensstandard: $cm_arab$"
  },
+ "cm_belgian": {
+  "en": "Belgian",
+  "de": "Belgisch"
+ },
+ "cm_belgian_cultural_acceptance_modifier_negative": {
+  "en": "$cm_belgian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_belgian$"
+ },
+ "cm_belgian_cultural_acceptance_modifier_positive": {
+  "en": "$cm_belgian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_belgian$"
+ },
+ "cm_belgian_fervor_target_modifier_negative": {
+  "en": "$cm_belgian$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_belgian$"
+ },
+ "cm_belgian_fervor_target_modifier_positive": {
+  "en": "$cm_belgian$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_belgian$"
+ },
+ "cm_belgian_standard_of_living_modifier_negative": {
+  "en": "$cm_belgian$ Standard of Living",
+  "de": "Lebensstandard: $cm_belgian$"
+ },
+ "cm_belgian_standard_of_living_modifier_positive": {
+  "en": "$cm_belgian$ Standard of Living",
+  "de": "Lebensstandard: $cm_belgian$"
+ },
+ "cm_canadian": {
+  "en": "Canadian",
+  "de": "Kanadisch"
+ },
+ "cm_canadian_cultural_acceptance_modifier_negative": {
+  "en": "$cm_canadian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_canadian$"
+ },
+ "cm_canadian_cultural_acceptance_modifier_positive": {
+  "en": "$cm_canadian$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_canadian$"
+ },
+ "cm_canadian_fervor_target_modifier_negative": {
+  "en": "$cm_canadian$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_canadian$"
+ },
+ "cm_canadian_fervor_target_modifier_positive": {
+  "en": "$cm_canadian$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_canadian$"
+ },
+ "cm_canadian_standard_of_living_modifier_negative": {
+  "en": "$cm_canadian$ Standard of Living",
+  "de": "Lebensstandard: $cm_canadian$"
+ },
+ "cm_canadian_standard_of_living_modifier_positive": {
+  "en": "$cm_canadian$ Standard of Living",
+  "de": "Lebensstandard: $cm_canadian$"
+ },
  "cm_czechoslovak": {
   "en": "Czechoslovak",
   "de": "Tschechoslowakisch"
@@ -559,6 +615,62 @@
   "en": "$cm_scandinavian$ Standard of Living",
   "de": "Lebensstandard: $cm_scandinavian$"
  },
+ "cm_south_african": {
+  "en": "South African",
+  "de": "Südafrikanisch"
+ },
+ "cm_south_african_cultural_acceptance_modifier_negative": {
+  "en": "$cm_south_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_south_african$"
+ },
+ "cm_south_african_cultural_acceptance_modifier_positive": {
+  "en": "$cm_south_african$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_south_african$"
+ },
+ "cm_south_african_fervor_target_modifier_negative": {
+  "en": "$cm_south_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_south_african$"
+ },
+ "cm_south_african_fervor_target_modifier_positive": {
+  "en": "$cm_south_african$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_south_african$"
+ },
+ "cm_south_african_standard_of_living_modifier_negative": {
+  "en": "$cm_south_african$ Standard of Living",
+  "de": "Lebensstandard: $cm_south_african$"
+ },
+ "cm_south_african_standard_of_living_modifier_positive": {
+  "en": "$cm_south_african$ Standard of Living",
+  "de": "Lebensstandard: $cm_south_african$"
+ },
+ "cm_swiss": {
+  "en": "Swiss",
+  "de": "Schweizerisch"
+ },
+ "cm_swiss_cultural_acceptance_modifier_negative": {
+  "en": "$cm_swiss$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_swiss$"
+ },
+ "cm_swiss_cultural_acceptance_modifier_positive": {
+  "en": "$cm_swiss$ Cultural Acceptance",
+  "de": "Kulturelle Akzeptanz: $cm_swiss$"
+ },
+ "cm_swiss_fervor_target_modifier_negative": {
+  "en": "$cm_swiss$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_swiss$"
+ },
+ "cm_swiss_fervor_target_modifier_positive": {
+  "en": "$cm_swiss$ Fervor Target",
+  "de": "Eifer-Zielwert: $cm_swiss$"
+ },
+ "cm_swiss_standard_of_living_modifier_negative": {
+  "en": "$cm_swiss$ Standard of Living",
+  "de": "Lebensstandard: $cm_swiss$"
+ },
+ "cm_swiss_standard_of_living_modifier_positive": {
+  "en": "$cm_swiss$ Standard of Living",
+  "de": "Lebensstandard: $cm_swiss$"
+ },
  "cm_yugoslav": {
   "en": "Yugoslav",
   "de": "Jugoslawisch"
@@ -598,6 +710,14 @@
  "heritage_cm_pan_turkic": {
   "en": "Pan-Turkic",
   "de": "Pantürkisch"
+ },
+ "heritage_cm_south_african": {
+  "en": "South African",
+  "de": "Südafrikanisch"
+ },
+ "heritage_cm_swiss": {
+  "en": "Swiss",
+  "de": "Schweizerisch"
  },
  "je_te_cm_american": {
   "en": "Cultural Merge: $cm_american$",
@@ -1059,6 +1179,98 @@
   "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_arab').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_arab').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_arab').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_arab').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_arab').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
   "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_arab').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_arab').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_arab').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_arab').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_arab').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
  },
+ "je_te_cm_belgian": {
+  "en": "Cultural Merge: $cm_belgian$",
+  "de": "Kulturverschmelzung: $cm_belgian$"
+ },
+ "je_te_cm_belgian_complete_conclusion_desc": {
+  "en": "The merge is complete. $cm_belgian$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $cm_belgian$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
+ },
+ "je_te_cm_belgian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. The core of this merge is $flemish$ and $wallonian$. Over the decades their pops become $cm_belgian$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "de": "Völker, deren Sprachen verschiedenen Familien angehören, können sich dennoch als eine Nation begreifen. Den Kern dieser Verschmelzung bilden die Kulturen $flemish$ und $wallonian$. Im Lauf der Jahrzehnte werden ihre Pops zu Pops der Kultur $cm_belgian$, und sobald diese den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur."
+ },
+ "je_te_cm_belgian_status_accept_flemish": {
+  "en": "$flemish$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $flemish$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_belgian_status_accept_wallonian": {
+  "en": "$wallonian$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $wallonian$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_belgian_status_busy_1": {
+  "en": "$flemish$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $flemish$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_belgian_status_busy_2": {
+  "en": "$wallonian$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $wallonian$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_belgian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_belgian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und die Kultur $cm_belgian$ ist deren Nationalkultur. Eine Kultur, die sich uns angeschlossen hat, wird in unserem Einflussbereich noch umgewandelt. Die Liste unten zeigt den Fortschritt. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_belgian_status_carry_open": {
+  "en": "The merge is complete, and $cm_belgian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "de": "Die Verschmelzung ist abgeschlossen, und die Kultur $cm_belgian$ ist eine Nationalkultur. Eine unten aufgeführte Kultur, die sich hier qualifiziert, schließt sich bei der nächsten jährlichen Volkszählung uns an, und unser Einflussbereich wandelt sie von da an um."
+ },
+ "je_te_cm_belgian_status_complete": {
+  "en": "The merge is complete: $cm_belgian$ is the national culture across the sphere.",
+  "de": "Die Verschmelzung ist abgeschlossen: $cm_belgian$ ist in der gesamten Einflusssphäre die Nationalkultur."
+ },
+ "je_te_cm_belgian_status_hold_flemish": {
+  "en": "$flemish$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_flemish').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $flemish$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_flemish').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_belgian_status_hold_wallonian": {
+  "en": "$wallonian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_wallonian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $wallonian$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_wallonian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_belgian_status_late": {
+  "en": "The merge is complete for its core cultures, and $cm_belgian$ is their national culture. A culture that joined later is still converting: in its homeland $cm_belgian$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und $cm_belgian$ ist ihre Nationalkultur. Eine Kultur, die sich später angeschlossen hat, wandelt sich noch um: In ihrem Heimatland stellt $cm_belgian$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_lowest_dom_all')|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_belgian_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_belgian$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung läuft. Im Heimatland der am wenigsten umgewandelten Teilkultur stellt $cm_belgian$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_lowest_dom')|%0] der Pops; bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_belgian_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "de": "Der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die nächste jährliche Volkszählung wird das berücksichtigen."
+ },
+ "je_te_cm_belgian_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_belgian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_belgian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_belgian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_belgian').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "de": "Der Lebensstandard der Kernkulturen liegt zu weit auseinander: Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_belgian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_belgian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_belgian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_belgian').GetValue|1] am schlechtesten. Der Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1] muss zu Beginn unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "je_te_cm_belgian_status_stalled_hold_flemish": {
+  "en": "The merge is stalled: no constituent culture converts while $flemish$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_flemish').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $flemish$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_flemish').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_belgian_status_stalled_hold_wallonian": {
+  "en": "The merge is stalled: no constituent culture converts while $wallonian$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_wallonian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $wallonian$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_belgian_wallonian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_belgian_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "de": "Die Verschmelzung stockt, doch der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die Umwandlung geht mit der nächsten jährlichen Volkszählung weiter."
+ },
+ "je_te_cm_belgian_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_belgian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_belgian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_belgian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_belgian').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_belgian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_belgian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_belgian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_belgian').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
+ "je_te_cm_belgian_status_tech": {
+  "en": "The merge needs $universal_translation$ before it can begin.",
+  "de": "Die Technologie $universal_translation$ muss erforscht sein, bevor die Verschmelzung beginnen kann."
+ },
+ "je_te_cm_belgian_status_years_flemish": {
+  "en": "$flemish$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_belgian_flemish').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $flemish$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_belgian_flemish').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "je_te_cm_belgian_status_years_wallonian": {
+  "en": "$wallonian$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_belgian_wallonian').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $wallonian$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_belgian_wallonian').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
  "je_te_cm_brazilian": {
   "en": "Cultural Merge: $brazilian$",
   "de": "Kulturverschmelzung: $brazilian$"
@@ -1270,6 +1482,98 @@
  "je_te_cm_british_status_stalled_sol_wide": {
   "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_british').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_british').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_british').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_british').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_british').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
   "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_british').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_british').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_british').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_british').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_british').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
+ "je_te_cm_canadian": {
+  "en": "Cultural Merge: $cm_canadian$",
+  "de": "Kulturverschmelzung: $cm_canadian$"
+ },
+ "je_te_cm_canadian_complete_conclusion_desc": {
+  "en": "The merge is complete. $cm_canadian$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $cm_canadian$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
+ },
+ "je_te_cm_canadian_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. The core of this merge is $anglo_canadian$ and $franco_canadian$. Over the decades their pops become $cm_canadian$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "de": "Völker, deren Sprachen verschiedenen Familien angehören, können sich dennoch als eine Nation begreifen. Den Kern dieser Verschmelzung bilden die Kulturen $anglo_canadian$ und $franco_canadian$. Im Lauf der Jahrzehnte werden ihre Pops zu Pops der Kultur $cm_canadian$, und sobald diese den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur."
+ },
+ "je_te_cm_canadian_status_accept_anglo_canadian": {
+  "en": "$anglo_canadian$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $anglo_canadian$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_canadian_status_accept_franco_canadian": {
+  "en": "$franco_canadian$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $franco_canadian$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_canadian_status_busy_1": {
+  "en": "$anglo_canadian$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $anglo_canadian$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_canadian_status_busy_2": {
+  "en": "$franco_canadian$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $franco_canadian$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_canadian_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_canadian$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und die Kultur $cm_canadian$ ist deren Nationalkultur. Eine Kultur, die sich uns angeschlossen hat, wird in unserem Einflussbereich noch umgewandelt. Die Liste unten zeigt den Fortschritt. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_canadian_status_carry_open": {
+  "en": "The merge is complete, and $cm_canadian$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "de": "Die Verschmelzung ist abgeschlossen, und die Kultur $cm_canadian$ ist eine Nationalkultur. Eine unten aufgeführte Kultur, die sich hier qualifiziert, schließt sich bei der nächsten jährlichen Volkszählung uns an, und unser Einflussbereich wandelt sie von da an um."
+ },
+ "je_te_cm_canadian_status_complete": {
+  "en": "The merge is complete: $cm_canadian$ is the national culture across the sphere.",
+  "de": "Die Verschmelzung ist abgeschlossen: $cm_canadian$ ist in der gesamten Einflusssphäre die Nationalkultur."
+ },
+ "je_te_cm_canadian_status_hold_anglo_canadian": {
+  "en": "$anglo_canadian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_anglo_canadian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $anglo_canadian$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_anglo_canadian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_canadian_status_hold_franco_canadian": {
+  "en": "$franco_canadian$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_franco_canadian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $franco_canadian$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_franco_canadian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_canadian_status_late": {
+  "en": "The merge is complete for its core cultures, and $cm_canadian$ is their national culture. A culture that joined later is still converting: in its homeland $cm_canadian$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und $cm_canadian$ ist ihre Nationalkultur. Eine Kultur, die sich später angeschlossen hat, wandelt sich noch um: In ihrem Heimatland stellt $cm_canadian$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_lowest_dom_all')|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_canadian_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_canadian$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung läuft. Im Heimatland der am wenigsten umgewandelten Teilkultur stellt $cm_canadian$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_lowest_dom')|%0] der Pops; bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_canadian_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "de": "Der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die nächste jährliche Volkszählung wird das berücksichtigen."
+ },
+ "je_te_cm_canadian_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_canadian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_canadian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_canadian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_canadian').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "de": "Der Lebensstandard der Kernkulturen liegt zu weit auseinander: Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_canadian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_canadian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_canadian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_canadian').GetValue|1] am schlechtesten. Der Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1] muss zu Beginn unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "je_te_cm_canadian_status_stalled_hold_anglo_canadian": {
+  "en": "The merge is stalled: no constituent culture converts while $anglo_canadian$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_anglo_canadian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $anglo_canadian$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_anglo_canadian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_canadian_status_stalled_hold_franco_canadian": {
+  "en": "The merge is stalled: no constituent culture converts while $franco_canadian$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_franco_canadian').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $franco_canadian$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_canadian_franco_canadian').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_canadian_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "de": "Die Verschmelzung stockt, doch der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die Umwandlung geht mit der nächsten jährlichen Volkszählung weiter."
+ },
+ "je_te_cm_canadian_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_canadian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_canadian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_canadian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_canadian').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_canadian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_canadian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_canadian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_canadian').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
+ "je_te_cm_canadian_status_tech": {
+  "en": "The merge needs $universal_translation$ before it can begin.",
+  "de": "Die Technologie $universal_translation$ muss erforscht sein, bevor die Verschmelzung beginnen kann."
+ },
+ "je_te_cm_canadian_status_years_anglo_canadian": {
+  "en": "$anglo_canadian$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_canadian_anglo_canadian').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $anglo_canadian$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_canadian_anglo_canadian').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "je_te_cm_canadian_status_years_franco_canadian": {
+  "en": "$franco_canadian$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_canadian_franco_canadian').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $franco_canadian$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_canadian_franco_canadian').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
  },
  "je_te_cm_chinese": {
   "en": "Cultural Merge: $han$",
@@ -3991,6 +4295,254 @@
   "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_scandinavian').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_scandinavian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_scandinavian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_scandinavian').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_scandinavian').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
   "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_scandinavian').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_scandinavian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_scandinavian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_scandinavian').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_scandinavian').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
  },
+ "je_te_cm_south_african": {
+  "en": "Cultural Merge: $cm_south_african$",
+  "de": "Kulturverschmelzung: $cm_south_african$"
+ },
+ "je_te_cm_south_african_complete_conclusion_desc": {
+  "en": "The merge is complete. $cm_south_african$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $cm_south_african$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
+ },
+ "je_te_cm_south_african_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. The core of this merge is $zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$. Over the decades their pops become $cm_south_african$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows. $xhosa$, $nguni$, $griqua$ and $khoisan$ pops can join once they qualify as well.\\n\\n#b Where each optional culture stands:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_xhosa')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_nguni')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_griqua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_khoisan')]",
+  "de": "Völker, deren Sprachen verschiedenen Familien angehören, können sich dennoch als eine Nation begreifen. Den Kern dieser Verschmelzung bilden die Kulturen $zulu$ (oder $cm_nguni$), $sotho$, $tswana$ und $boer$. Im Lauf der Jahrzehnte werden ihre Pops zu Pops der Kultur $cm_south_african$, und sobald diese den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur. Pops der Kulturen $xhosa$, $nguni$, $griqua$ und $khoisan$ können sich anschließen, sobald auch sie die Bedingungen erfüllen.\\n\\n#b Stand jeder optionalen Kultur:#!\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_xhosa')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_nguni')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_griqua')]\\n\\n[ROOT.GetCountry.GetCustom('te_cmg_south_african_opt_khoisan')]"
+ },
+ "je_te_cm_south_african_status_accept_boer": {
+  "en": "$boer$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $boer$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_south_african_status_accept_cm_nguni": {
+  "en": "$cm_nguni$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $cm_nguni$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_south_african_status_accept_sotho": {
+  "en": "$sotho$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $sotho$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_south_african_status_accept_tswana": {
+  "en": "$tswana$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $tswana$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_south_african_status_accept_zulu": {
+  "en": "$zulu$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $zulu$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_south_african_status_busy_1": {
+  "en": "$zulu$ or $cm_nguni$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $zulu$ oder $cm_nguni$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_south_african_status_busy_2": {
+  "en": "$sotho$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $sotho$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_south_african_status_busy_3": {
+  "en": "$tswana$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $tswana$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_south_african_status_busy_4": {
+  "en": "$boer$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $boer$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_south_african_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_south_african$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und die Kultur $cm_south_african$ ist deren Nationalkultur. Eine Kultur, die sich uns angeschlossen hat, wird in unserem Einflussbereich noch umgewandelt. Die Liste unten zeigt den Fortschritt. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_south_african_status_carry_open": {
+  "en": "The merge is complete, and $cm_south_african$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "de": "Die Verschmelzung ist abgeschlossen, und die Kultur $cm_south_african$ ist eine Nationalkultur. Eine unten aufgeführte Kultur, die sich hier qualifiziert, schließt sich bei der nächsten jährlichen Volkszählung uns an, und unser Einflussbereich wandelt sie von da an um."
+ },
+ "je_te_cm_south_african_status_complete": {
+  "en": "The merge is complete: $cm_south_african$ is the national culture across the sphere. Cultures that qualify later can still join.",
+  "de": "Die Verschmelzung ist abgeschlossen: $cm_south_african$ ist in der gesamten Einflusssphäre die Nationalkultur. Kulturen, welche die Bedingungen später erfüllen, können sich noch anschließen."
+ },
+ "je_te_cm_south_african_status_hold_boer": {
+  "en": "$boer$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_boer').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $boer$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_boer').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_hold_cm_nguni": {
+  "en": "$cm_nguni$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_cm_nguni').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $cm_nguni$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_cm_nguni').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_hold_sotho": {
+  "en": "$sotho$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_sotho').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $sotho$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_sotho').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_hold_tswana": {
+  "en": "$tswana$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_tswana').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $tswana$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_tswana').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_hold_zulu": {
+  "en": "$zulu$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_zulu').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $zulu$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_zulu').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_late": {
+  "en": "The merge is complete for its core cultures, and $cm_south_african$ is their national culture. A culture that joined later is still converting: in its homeland $cm_south_african$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und $cm_south_african$ ist ihre Nationalkultur. Eine Kultur, die sich später angeschlossen hat, wandelt sich noch um: In ihrem Heimatland stellt $cm_south_african$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_lowest_dom_all')|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_south_african_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_south_african$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung läuft. Im Heimatland der am wenigsten umgewandelten Teilkultur stellt $cm_south_african$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_lowest_dom')|%0] der Pops; bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_south_african_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "de": "Der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die nächste jährliche Volkszählung wird das berücksichtigen."
+ },
+ "je_te_cm_south_african_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_south_african').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_south_african').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "de": "Der Lebensstandard der Kernkulturen liegt zu weit auseinander: Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_south_african').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_south_african').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] am schlechtesten. Der Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1] muss zu Beginn unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "je_te_cm_south_african_status_stalled_hold_boer": {
+  "en": "The merge is stalled: no constituent culture converts while $boer$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_boer').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $boer$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_boer').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_stalled_hold_cm_nguni": {
+  "en": "The merge is stalled: no constituent culture converts while $cm_nguni$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_cm_nguni').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $cm_nguni$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_cm_nguni').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_stalled_hold_sotho": {
+  "en": "The merge is stalled: no constituent culture converts while $sotho$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_sotho').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $sotho$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_sotho').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_stalled_hold_tswana": {
+  "en": "The merge is stalled: no constituent culture converts while $tswana$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_tswana').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $tswana$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_tswana').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_stalled_hold_zulu": {
+  "en": "The merge is stalled: no constituent culture converts while $zulu$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_zulu').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $zulu$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_zulu').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_south_african_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "de": "Die Verschmelzung stockt, doch der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die Umwandlung geht mit der nächsten jährlichen Volkszählung weiter."
+ },
+ "je_te_cm_south_african_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_south_african').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_south_african').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_south_african').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_south_african').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
+ "je_te_cm_south_african_status_tech": {
+  "en": "The merge needs $universal_translation$ before it can begin.",
+  "de": "Die Technologie $universal_translation$ muss erforscht sein, bevor die Verschmelzung beginnen kann."
+ },
+ "je_te_cm_south_african_status_tech_cm_nguni": {
+  "en": "$cm_nguni$ pops need $television$ as well.",
+  "de": "Pops der Kultur $cm_nguni$ benötigen zusätzlich $television$."
+ },
+ "je_te_cm_south_african_status_tech_sotho": {
+  "en": "$sotho$ pops need $pan-nationalism$ as well.",
+  "de": "Pops der Kultur $sotho$ benötigen zusätzlich $pan-nationalism$."
+ },
+ "je_te_cm_south_african_status_tech_tswana": {
+  "en": "$tswana$ pops need $pan-nationalism$ as well.",
+  "de": "Pops der Kultur $tswana$ benötigen zusätzlich $pan-nationalism$."
+ },
+ "je_te_cm_south_african_status_tech_zulu": {
+  "en": "$zulu$ pops need $television$ as well.",
+  "de": "Pops der Kultur $zulu$ benötigen zusätzlich $television$."
+ },
+ "je_te_cm_south_african_status_years_boer": {
+  "en": "$boer$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_boer').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $boer$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_boer').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "je_te_cm_south_african_status_years_cm_nguni": {
+  "en": "$cm_nguni$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_cm_nguni').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $cm_nguni$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_cm_nguni').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "je_te_cm_south_african_status_years_zulu": {
+  "en": "$zulu$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_zulu').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $zulu$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_zulu').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "je_te_cm_swiss": {
+  "en": "Cultural Merge: $cm_swiss$",
+  "de": "Kulturverschmelzung: $cm_swiss$"
+ },
+ "je_te_cm_swiss_complete_conclusion_desc": {
+  "en": "The merge is complete. $cm_swiss$ is the national culture across the sphere, and the cultures it brought in are one people.",
+  "de": "Die Verschmelzung ist abgeschlossen. Die Kultur $cm_swiss$ ist in der gesamten Einflusssphäre die Nationalkultur, und die aufgenommenen Kulturen sind ein Volk."
+ },
+ "je_te_cm_swiss_reason": {
+  "en": "Peoples whose languages belong to different families can still come to see themselves as one nation. The core of this merge is $alemannic$ and $francoprovencal$. Over the decades their pops become $cm_swiss$, and once it holds most of a constituent culture's homeland, every remaining pop of that culture follows.",
+  "de": "Völker, deren Sprachen verschiedenen Familien angehören, können sich dennoch als eine Nation begreifen. Den Kern dieser Verschmelzung bilden die Kulturen $alemannic$ und $francoprovencal$. Im Lauf der Jahrzehnte werden ihre Pops zu Pops der Kultur $cm_swiss$, und sobald diese den Großteil des Heimatlandes einer Teilkultur stellt, folgen alle verbliebenen Pops dieser Kultur."
+ },
+ "je_te_cm_swiss_status_accept_alemannic": {
+  "en": "$alemannic$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $alemannic$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_swiss_status_accept_francoprovencal": {
+  "en": "$francoprovencal$ pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur $francoprovencal$ sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "je_te_cm_swiss_status_busy_1": {
+  "en": "$alemannic$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $alemannic$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_swiss_status_busy_2": {
+  "en": "$francoprovencal$ pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur $francoprovencal$ sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "je_te_cm_swiss_status_carry_driving": {
+  "en": "The merge is complete for its core cultures, and $cm_swiss$ is their national culture. A culture that joined under us is still converting in our sphere; the list below gives its progress. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und die Kultur $cm_swiss$ ist deren Nationalkultur. Eine Kultur, die sich uns angeschlossen hat, wird in unserem Einflussbereich noch umgewandelt. Die Liste unten zeigt den Fortschritt. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_swiss_status_carry_open": {
+  "en": "The merge is complete, and $cm_swiss$ is a national culture. A culture listed below that qualifies here joins under us at the next yearly census, and our sphere converts it from then on.",
+  "de": "Die Verschmelzung ist abgeschlossen, und die Kultur $cm_swiss$ ist eine Nationalkultur. Eine unten aufgeführte Kultur, die sich hier qualifiziert, schließt sich bei der nächsten jährlichen Volkszählung uns an, und unser Einflussbereich wandelt sie von da an um."
+ },
+ "je_te_cm_swiss_status_complete": {
+  "en": "The merge is complete: $cm_swiss$ is the national culture across the sphere.",
+  "de": "Die Verschmelzung ist abgeschlossen: $cm_swiss$ ist in der gesamten Einflusssphäre die Nationalkultur."
+ },
+ "je_te_cm_swiss_status_hold_alemannic": {
+  "en": "$alemannic$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_alemannic').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $alemannic$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_alemannic').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_swiss_status_hold_francoprovencal": {
+  "en": "$francoprovencal$ pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_francoprovencal').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur $francoprovencal$ sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_francoprovencal').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_swiss_status_late": {
+  "en": "The merge is complete for its core cultures, and $cm_swiss$ is their national culture. A culture that joined later is still converting: in its homeland $cm_swiss$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_lowest_dom_all')|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung ist für ihre Kernkulturen abgeschlossen, und $cm_swiss$ ist ihre Nationalkultur. Eine Kultur, die sich später angeschlossen hat, wandelt sich noch um: In ihrem Heimatland stellt $cm_swiss$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_lowest_dom_all')|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_swiss_status_running": {
+  "en": "The merge is running. In the homeland of the least converted constituent culture, $cm_swiss$ holds [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_lowest_dom')|%0] of the pops; at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining pop of that culture switches. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!.",
+  "de": "Die Verschmelzung läuft. Im Heimatland der am wenigsten umgewandelten Teilkultur stellt $cm_swiss$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_lowest_dom')|%0] der Pops; bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechselt jeder verbliebene Pop dieser Kultur. #tooltippable;tooltip:[GetPlayer.GetTooltipTag],te_cm_speed_tt $country_culture_merge_speed_mult$: +[ROOT.GetCountry.MakeScope.ScriptValue('te_cm_speed_display')|%0]#!."
+ },
+ "je_te_cm_swiss_status_sol_close": {
+  "en": "The core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. The next yearly census will count it.",
+  "de": "Der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die nächste jährliche Volkszählung wird das berücksichtigen."
+ },
+ "je_te_cm_swiss_status_sol_wide": {
+  "en": "The core cultures live at standards of living too far apart: [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_swiss').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_swiss').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_swiss').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_swiss').GetValue|1]. The gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1] must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin.",
+  "de": "Der Lebensstandard der Kernkulturen liegt zu weit auseinander: Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_swiss').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_swiss').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_swiss').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_swiss').GetValue|1] am schlechtesten. Der Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1] muss zu Beginn unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "je_te_cm_swiss_status_stalled_hold_alemannic": {
+  "en": "The merge is stalled: no constituent culture converts while $alemannic$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_alemannic').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $alemannic$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_alemannic').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_swiss_status_stalled_hold_francoprovencal": {
+  "en": "The merge is stalled: no constituent culture converts while $francoprovencal$ pops are out of reach. Our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_francoprovencal').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange Pops der Kultur $francoprovencal$ außer Reichweite sind. Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_swiss_francoprovencal').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "je_te_cm_swiss_status_stalled_sol_close": {
+  "en": "The merge is stalled, but the core cultures' standards of living are close enough now: the gap between the best and the worst off is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Conversion resumes at the next yearly census.",
+  "de": "Die Verschmelzung stockt, doch der Lebensstandard der Kernkulturen liegt jetzt nah genug beieinander: Der Abstand zwischen den am besten und den am schlechtesten gestellten beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1] und liegt damit unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Die Umwandlung geht mit der nächsten jährlichen Volkszählung weiter."
+ },
+ "je_te_cm_swiss_status_stalled_sol_wide": {
+  "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_swiss').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_swiss').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_swiss').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_swiss').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
+  "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_swiss').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_swiss').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_swiss').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_swiss').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
+ },
+ "je_te_cm_swiss_status_tech": {
+  "en": "The merge needs $universal_translation$ before it can begin.",
+  "de": "Die Technologie $universal_translation$ muss erforscht sein, bevor die Verschmelzung beginnen kann."
+ },
+ "je_te_cm_swiss_status_years_alemannic": {
+  "en": "$alemannic$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_swiss_alemannic').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $alemannic$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_swiss_alemannic').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "je_te_cm_swiss_status_years_francoprovencal": {
+  "en": "$francoprovencal$ pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_swiss_francoprovencal').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur $francoprovencal$ wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_swiss_francoprovencal').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
  "je_te_cm_yugoslav": {
   "en": "Cultural Merge: $cm_yugoslav$",
   "de": "Kulturverschmelzung: $cm_yugoslav$"
@@ -4091,6 +4643,14 @@
   "en": "The merge is stalled: no constituent culture converts while the core cultures' standards of living in their homelands are too far apart. [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_yugoslav').GetCulture.GetName] pops are the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_yugoslav').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_yugoslav').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_yugoslav').GetValue|1]. Conversion resumes once a yearly census finds the gap, now [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_yugoslav').GetValue|1], under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. Raising the worst-off culture's standard of living narrows it.",
   "de": "Die Verschmelzung stockt: Keine Teilkultur wandelt sich um, solange der Lebensstandard der Kernkulturen in ihren Heimatländern zu weit auseinanderliegt. Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_yugoslav').GetCulture.GetName] stehen mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_yugoslav').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_yugoslav').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_yugoslav').GetValue|1] am schlechtesten. Die Umwandlung geht weiter, sobald der Abstand, derzeit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_yugoslav').GetValue|1], bei einer jährlichen Volkszählung unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Ein höherer Lebensstandard der am schlechtesten gestellten Kultur verringert ihn."
  },
+ "language_cm_belgian": {
+  "en": "Belgian",
+  "de": "Belgisch"
+ },
+ "language_cm_canadian": {
+  "en": "Canadian",
+  "de": "Kanadisch"
+ },
  "language_cm_east_african": {
   "en": "East African",
   "de": "Ostafrikanisch"
@@ -4110,6 +4670,30 @@
  "language_cm_pan_turkic": {
   "en": "Pan-Turkic",
   "de": "Pantürkisch"
+ },
+ "language_cm_south_african": {
+  "en": "South African",
+  "de": "Südafrikanisch"
+ },
+ "language_cm_swiss": {
+  "en": "Swiss",
+  "de": "Schweizerisch"
+ },
+ "language_group_cm_belgian": {
+  "en": "Belgian",
+  "de": "Belgisch"
+ },
+ "language_group_cm_canadian": {
+  "en": "Canadian",
+  "de": "Kanadisch"
+ },
+ "language_group_cm_south_african": {
+  "en": "South African",
+  "de": "Südafrikanisch"
+ },
+ "language_group_cm_swiss": {
+  "en": "Swiss",
+  "de": "Schweizerisch"
  },
  "te_cmg_american_core_1_tt": {
   "en": "$yankee$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
@@ -5175,6 +5759,34 @@
   "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_arab').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_arab').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_arab').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_arab').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_arab').GetValue|1].",
   "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_arab').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_arab').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_arab').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_arab').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_arab').GetValue|1]."
  },
+ "te_cmg_belgian_core_1_tt": {
+  "en": "$flemish$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_flemish_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $flemish$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_flemish_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_belgian_core_2_tt": {
+  "en": "$wallonian$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_wallonian_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $wallonian$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_belgian_wallonian_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_belgian_core_names": {
+  "en": "$flemish$ and $wallonian$",
+  "de": "$flemish$ und $wallonian$"
+ },
+ "te_cmg_belgian_core_switched": {
+  "en": "$flemish$ and $wallonian$ have all switched",
+  "de": "$flemish$ und $wallonian$ haben alle gewechselt"
+ },
+ "te_cmg_belgian_done_core_tt": {
+  "en": "$flemish$ and $wallonian$ pops have all switched to $cm_belgian$.",
+  "de": "Die Pops der Kulturen $flemish$ und $wallonian$ sind alle zu $cm_belgian$ gewechselt."
+ },
+ "te_cmg_belgian_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $flemish$, $wallonian$ or $cm_belgian$.",
+  "de": "Eine Kernkultur der Verschmelzung oder ihr Ergebnis ist hier eine Primärkultur: $flemish$, $wallonian$ oder $cm_belgian$."
+ },
+ "te_cmg_belgian_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_belgian').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_belgian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_belgian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_belgian').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1].",
+  "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_belgian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_belgian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_belgian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_belgian').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_belgian').GetValue|1]."
+ },
  "te_cmg_brazilian_core_1_tt": {
   "en": "$brazilian$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
   "de": "Pops der Kultur $brazilian$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$."
@@ -5346,6 +5958,34 @@
  "te_cmg_british_sol_tt": {
   "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_british').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_british').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_british').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_british').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_british').GetValue|1].",
   "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_british').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_british').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_british').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_british').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_british').GetValue|1]."
+ },
+ "te_cmg_canadian_core_1_tt": {
+  "en": "$anglo_canadian$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_anglo_canadian_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $anglo_canadian$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_anglo_canadian_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_canadian_core_2_tt": {
+  "en": "$franco_canadian$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_franco_canadian_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $franco_canadian$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_canadian_franco_canadian_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_canadian_core_names": {
+  "en": "$anglo_canadian$ and $franco_canadian$",
+  "de": "$anglo_canadian$ und $franco_canadian$"
+ },
+ "te_cmg_canadian_core_switched": {
+  "en": "$anglo_canadian$ and $franco_canadian$ have all switched",
+  "de": "$anglo_canadian$ und $franco_canadian$ haben alle gewechselt"
+ },
+ "te_cmg_canadian_done_core_tt": {
+  "en": "$anglo_canadian$ and $franco_canadian$ pops have all switched to $cm_canadian$.",
+  "de": "Die Pops der Kulturen $anglo_canadian$ und $franco_canadian$ sind alle zu $cm_canadian$ gewechselt."
+ },
+ "te_cmg_canadian_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $anglo_canadian$, $franco_canadian$ or $cm_canadian$.",
+  "de": "Eine Kernkultur der Verschmelzung oder ihr Ergebnis ist hier eine Primärkultur: $anglo_canadian$, $franco_canadian$ oder $cm_canadian$."
+ },
+ "te_cmg_canadian_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_canadian').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_canadian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_canadian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_canadian').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1].",
+  "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_canadian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_canadian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_canadian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_canadian').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_canadian').GetValue|1]."
  },
  "te_cmg_chinese_core_1_tt": {
   "en": "$han$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
@@ -9311,6 +9951,402 @@
   "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_scandinavian').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_scandinavian').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_scandinavian').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_scandinavian').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_scandinavian').GetValue|1].",
   "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_scandinavian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_scandinavian').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_scandinavian').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_scandinavian').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_scandinavian').GetValue|1]."
  },
+ "te_cmg_south_african_core_1_tt": {
+  "en": "$zulu$ or $cm_nguni$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $television$. Years so far: $zulu$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_zulu_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0], $cm_nguni$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_cm_nguni_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $zulu$ oder $cm_nguni$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Sie benötigen außerdem $television$. Bisherige Jahre: $zulu$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_zulu_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0], $cm_nguni$ [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_cm_nguni_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_south_african_core_2_tt": {
+  "en": "$sotho$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $pan-nationalism$.",
+  "de": "Pops der Kultur $sotho$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Sie benötigen außerdem $pan-nationalism$."
+ },
+ "te_cmg_south_african_core_3_tt": {
+  "en": "$tswana$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. They also need $pan-nationalism$.",
+  "de": "Pops der Kultur $tswana$ werden gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Sie benötigen außerdem $pan-nationalism$."
+ },
+ "te_cmg_south_african_core_4_tt": {
+  "en": "$boer$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_boer_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $boer$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_boer_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_south_african_core_names": {
+  "en": "$zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$",
+  "de": "$zulu$ (oder $cm_nguni$), $sotho$, $tswana$ und $boer$"
+ },
+ "te_cmg_south_african_core_switched": {
+  "en": "$zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$ have all switched",
+  "de": "$zulu$ (oder $cm_nguni$), $sotho$, $tswana$ und $boer$ haben alle gewechselt"
+ },
+ "te_cmg_south_african_done_core_tt": {
+  "en": "$zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$ pops have all switched to $cm_south_african$.",
+  "de": "Die Pops der Kulturen $zulu$ (oder $cm_nguni$), $sotho$, $tswana$ und $boer$ sind alle zu $cm_south_african$ gewechselt."
+ },
+ "te_cmg_south_african_opt_griqua_accept": {
+  "en": "#b $griqua$#! pops are not accepted highly enough where many of them live: their acceptance in our sphere is below [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], beyond the $full_acceptance$ a more closely related culture needs.",
+  "de": "Pops der Kultur #b $griqua$#! sind dort, wo viele von ihnen leben, nicht hoch genug akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_high_open')|0], jenseits von $full_acceptance$, das eine näher verwandte Kultur benötigt."
+ },
+ "te_cmg_south_african_opt_griqua_busy": {
+  "en": "#b $griqua$#! pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur #b $griqua$#! sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "te_cmg_south_african_opt_griqua_hold": {
+  "en": "#b $griqua$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_griqua').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur #b $griqua$#! sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_griqua').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_south_african_opt_griqua_joined": {
+  "en": "#b $griqua$#! pops have joined: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_griqua').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $griqua$ pop switches.",
+  "de": "Pops der Kultur #b $griqua$#! haben sich angeschlossen: In ihrem Heimatland stellt die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_griqua').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbliebenen Pops der Kultur $griqua$."
+ },
+ "te_cmg_south_african_opt_griqua_joined_hold": {
+  "en": "#b $griqua$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_griqua').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "de": "Pops der Kultur #b $griqua$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_griqua').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt."
+ },
+ "te_cmg_south_african_opt_griqua_joined_hold_idle": {
+  "en": "#b $griqua$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_griqua').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_griqua').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $griqua$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_griqua').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_griqua').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_griqua_joined_new": {
+  "en": "#b $griqua$#! pops have joined and convert to $cm_south_african$ each year. The next yearly census measures $cm_south_african$'s share of their homeland.",
+  "de": "Pops der Kultur #b $griqua$#! haben sich angeschlossen und wechseln jedes Jahr zur Kultur $cm_south_african$. Die nächste jährliche Zählung misst den Anteil der Kultur $cm_south_african$ an ihrem Heimatland."
+ },
+ "te_cmg_south_african_opt_griqua_joined_other": {
+  "en": "#b $griqua$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_griqua').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $griqua$ pop switches.",
+  "de": "#b Pops der Kultur $griqua$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie umwandelt: In ihrer Heimat hält die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_griqua').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbleibenden Pops der Kultur $griqua$."
+ },
+ "te_cmg_south_african_opt_griqua_joined_other_new": {
+  "en": "#b $griqua$#! pops have joined under another country, whose sphere converts them to $cm_south_african$ each year.",
+  "de": "#b Pops der Kultur $griqua$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie jedes Jahr zur Kultur $cm_south_african$ umwandelt."
+ },
+ "te_cmg_south_african_opt_griqua_joined_sol": {
+  "en": "#b $griqua$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Pops der Kultur #b $griqua$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt."
+ },
+ "te_cmg_south_african_opt_griqua_joined_sol_idle": {
+  "en": "#b $griqua$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_griqua').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $griqua$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_griqua').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_griqua_ready": {
+  "en": "#b $griqua$#! pops qualify and join when the merge begins.",
+  "de": "Pops der Kultur #b $griqua$#! erfüllen die Bedingungen und schließen sich an, sobald die Verschmelzung beginnt."
+ },
+ "te_cmg_south_african_opt_griqua_ready_running": {
+  "en": "#b $griqua$#! pops qualify and join at the next yearly census.",
+  "de": "Pops der Kultur #b $griqua$#! erfüllen die Bedingungen und schließen sich bei der nächsten jährlichen Zählung an."
+ },
+ "te_cmg_south_african_opt_griqua_sol": {
+  "en": "#b $griqua$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $griqua$#! liegt zu weit unter dem der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_griqua_sol_close": {
+  "en": "#b $griqua$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_griqua').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]) now: the next yearly census counts it.",
+  "de": "Der Lebensstandard der Pops der Kultur #b $griqua$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_griqua').GetValue|1], liegt jetzt nah genug an dem der Kernkulturen ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]): Die nächste jährliche Zählung berücksichtigt sie."
+ },
+ "te_cmg_south_african_opt_griqua_sol_core": {
+  "en": "#b $griqua$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "de": "Pops der Kultur #b $griqua$#! werden gehalten und akzeptiert. Ihr Lebensstandard wird mit dem der Kernkulturen verglichen, sobald auch jede Kernkultur gehalten und akzeptiert wird."
+ },
+ "te_cmg_south_african_opt_griqua_sol_result": {
+  "en": "#b $griqua$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_griqua').GetValue|1], is too far below that of $cm_south_african$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $griqua$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_griqua').GetValue|1], liegt zu weit unter dem der Pops der Kultur $cm_south_african$ in den Heimatländern der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_griqua_sol_wide": {
+  "en": "#b $griqua$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_griqua').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_griqua_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "de": "Pops der Kultur #b $griqua$#! leben zu weit unter dem Lebensstandard der Kernkulturen: Ihrer beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_griqua').GetValue|1], der der Kernkulturen reicht von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], ein Abstand von [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_griqua_sol_gap')|1] unter der bestgestellten Kernkultur, wo weniger als [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] nötig sind."
+ },
+ "te_cmg_south_african_opt_griqua_switched": {
+  "en": "#b $griqua$#! pops have all switched to $cm_south_african$.",
+  "de": "Die Pops der Kultur #b $griqua$#! sind alle zu $cm_south_african$ gewechselt."
+ },
+ "te_cmg_south_african_opt_griqua_switched_away": {
+  "en": "#b $griqua$#! pops have switched to another merge's culture and can't join this one.",
+  "de": "Pops der Kultur #b $griqua$#! sind zur Kultur einer anderen Verschmelzung gewechselt und können sich dieser nicht anschließen."
+ },
+ "te_cmg_south_african_opt_griqua_tech": {
+  "en": "#b $griqua$#! pops can join only once $mass_media$ is researched.",
+  "de": "Pops der Kultur #b $griqua$#! können sich erst anschließen, wenn die Technologie $mass_media$ erforscht ist."
+ },
+ "te_cmg_south_african_opt_griqua_unmeasured": {
+  "en": "#b $griqua$#! pops have not been counted yet: the next yearly census counts them.",
+  "de": "Pops der Kultur #b $griqua$#! wurden noch nicht gezählt: Die nächste jährliche Zählung erfasst sie."
+ },
+ "te_cmg_south_african_opt_griqua_years": {
+  "en": "#b $griqua$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_griqua').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] years.",
+  "de": "Pops der Kultur #b $griqua$#! wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_griqua').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier2')|0] Jahren."
+ },
+ "te_cmg_south_african_opt_khoisan_accept": {
+  "en": "#b $khoisan$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur #b $khoisan$#! sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "te_cmg_south_african_opt_khoisan_busy": {
+  "en": "#b $khoisan$#! pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur #b $khoisan$#! sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "te_cmg_south_african_opt_khoisan_hold": {
+  "en": "#b $khoisan$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_khoisan').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur #b $khoisan$#! sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_khoisan').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_south_african_opt_khoisan_joined": {
+  "en": "#b $khoisan$#! pops have joined: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_khoisan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $khoisan$ pop switches.",
+  "de": "Pops der Kultur #b $khoisan$#! haben sich angeschlossen: In ihrem Heimatland stellt die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_khoisan').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbliebenen Pops der Kultur $khoisan$."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_hold": {
+  "en": "#b $khoisan$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_khoisan').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "de": "Pops der Kultur #b $khoisan$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_khoisan').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_hold_idle": {
+  "en": "#b $khoisan$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_khoisan').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_khoisan').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $khoisan$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_khoisan').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_khoisan').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_new": {
+  "en": "#b $khoisan$#! pops have joined and convert to $cm_south_african$ each year. The next yearly census measures $cm_south_african$'s share of their homeland.",
+  "de": "Pops der Kultur #b $khoisan$#! haben sich angeschlossen und wechseln jedes Jahr zur Kultur $cm_south_african$. Die nächste jährliche Zählung misst den Anteil der Kultur $cm_south_african$ an ihrem Heimatland."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_other": {
+  "en": "#b $khoisan$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_khoisan').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $khoisan$ pop switches.",
+  "de": "#b Pops der Kultur $khoisan$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie umwandelt: In ihrer Heimat hält die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_khoisan').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbleibenden Pops der Kultur $khoisan$."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_other_new": {
+  "en": "#b $khoisan$#! pops have joined under another country, whose sphere converts them to $cm_south_african$ each year.",
+  "de": "#b Pops der Kultur $khoisan$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie jedes Jahr zur Kultur $cm_south_african$ umwandelt."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_sol": {
+  "en": "#b $khoisan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Pops der Kultur #b $khoisan$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt."
+ },
+ "te_cmg_south_african_opt_khoisan_joined_sol_idle": {
+  "en": "#b $khoisan$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_khoisan').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $khoisan$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_khoisan').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_khoisan_ready": {
+  "en": "#b $khoisan$#! pops qualify and join when the merge begins.",
+  "de": "Pops der Kultur #b $khoisan$#! erfüllen die Bedingungen und schließen sich an, sobald die Verschmelzung beginnt."
+ },
+ "te_cmg_south_african_opt_khoisan_ready_running": {
+  "en": "#b $khoisan$#! pops qualify and join at the next yearly census.",
+  "de": "Pops der Kultur #b $khoisan$#! erfüllen die Bedingungen und schließen sich bei der nächsten jährlichen Zählung an."
+ },
+ "te_cmg_south_african_opt_khoisan_sol": {
+  "en": "#b $khoisan$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $khoisan$#! liegt zu weit unter dem der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_khoisan_sol_close": {
+  "en": "#b $khoisan$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_khoisan').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]) now: the next yearly census counts it.",
+  "de": "Der Lebensstandard der Pops der Kultur #b $khoisan$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_khoisan').GetValue|1], liegt jetzt nah genug an dem der Kernkulturen ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]): Die nächste jährliche Zählung berücksichtigt sie."
+ },
+ "te_cmg_south_african_opt_khoisan_sol_core": {
+  "en": "#b $khoisan$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "de": "Pops der Kultur #b $khoisan$#! werden gehalten und akzeptiert. Ihr Lebensstandard wird mit dem der Kernkulturen verglichen, sobald auch jede Kernkultur gehalten und akzeptiert wird."
+ },
+ "te_cmg_south_african_opt_khoisan_sol_result": {
+  "en": "#b $khoisan$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_khoisan').GetValue|1], is too far below that of $cm_south_african$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $khoisan$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_khoisan').GetValue|1], liegt zu weit unter dem der Pops der Kultur $cm_south_african$ in den Heimatländern der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_khoisan_sol_wide": {
+  "en": "#b $khoisan$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_khoisan').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_khoisan_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "de": "Pops der Kultur #b $khoisan$#! leben zu weit unter dem Lebensstandard der Kernkulturen: Ihrer beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_khoisan').GetValue|1], der der Kernkulturen reicht von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], ein Abstand von [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_khoisan_sol_gap')|1] unter der bestgestellten Kernkultur, wo weniger als [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] nötig sind."
+ },
+ "te_cmg_south_african_opt_khoisan_switched": {
+  "en": "#b $khoisan$#! pops have all switched to $cm_south_african$.",
+  "de": "Die Pops der Kultur #b $khoisan$#! sind alle zu $cm_south_african$ gewechselt."
+ },
+ "te_cmg_south_african_opt_khoisan_switched_away": {
+  "en": "#b $khoisan$#! pops have switched to another merge's culture and can't join this one.",
+  "de": "Pops der Kultur #b $khoisan$#! sind zur Kultur einer anderen Verschmelzung gewechselt und können sich dieser nicht anschließen."
+ },
+ "te_cmg_south_african_opt_khoisan_tech": {
+  "en": "#b $khoisan$#! pops can join only once $universal_translation$ is researched.",
+  "de": "Pops der Kultur #b $khoisan$#! können sich erst anschließen, wenn die Technologie $universal_translation$ erforscht ist."
+ },
+ "te_cmg_south_african_opt_khoisan_unmeasured": {
+  "en": "#b $khoisan$#! pops have not been counted yet: the next yearly census counts them.",
+  "de": "Pops der Kultur #b $khoisan$#! wurden noch nicht gezählt: Die nächste jährliche Zählung erfasst sie."
+ },
+ "te_cmg_south_african_opt_khoisan_years": {
+  "en": "#b $khoisan$#! pops have not been held and accepted together long enough: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_khoisan').GetValue|0] of [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] years.",
+  "de": "Pops der Kultur #b $khoisan$#! wurden noch nicht lange genug gemeinsam gehalten und akzeptiert: [ROOT.GetCountry.MakeScope.Var('te_cm_years_south_african_khoisan').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren."
+ },
+ "te_cmg_south_african_opt_nguni_accept": {
+  "en": "#b $nguni$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur #b $nguni$#! sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "te_cmg_south_african_opt_nguni_busy": {
+  "en": "#b $nguni$#! pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur #b $nguni$#! sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "te_cmg_south_african_opt_nguni_hold": {
+  "en": "#b $nguni$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_nguni').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur #b $nguni$#! sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_nguni').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_south_african_opt_nguni_joined": {
+  "en": "#b $nguni$#! pops have joined: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_nguni').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $nguni$ pop switches.",
+  "de": "Pops der Kultur #b $nguni$#! haben sich angeschlossen: In ihrem Heimatland stellt die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_nguni').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbliebenen Pops der Kultur $nguni$."
+ },
+ "te_cmg_south_african_opt_nguni_joined_hold": {
+  "en": "#b $nguni$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_nguni').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "de": "Pops der Kultur #b $nguni$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_nguni').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt."
+ },
+ "te_cmg_south_african_opt_nguni_joined_hold_idle": {
+  "en": "#b $nguni$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_nguni').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_nguni').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $nguni$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_nguni').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_nguni').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_nguni_joined_new": {
+  "en": "#b $nguni$#! pops have joined and convert to $cm_south_african$ each year. The next yearly census measures $cm_south_african$'s share of their homeland.",
+  "de": "Pops der Kultur #b $nguni$#! haben sich angeschlossen und wechseln jedes Jahr zur Kultur $cm_south_african$. Die nächste jährliche Zählung misst den Anteil der Kultur $cm_south_african$ an ihrem Heimatland."
+ },
+ "te_cmg_south_african_opt_nguni_joined_other": {
+  "en": "#b $nguni$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_nguni').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $nguni$ pop switches.",
+  "de": "#b Pops der Kultur $nguni$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie umwandelt: In ihrer Heimat hält die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_nguni').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbleibenden Pops der Kultur $nguni$."
+ },
+ "te_cmg_south_african_opt_nguni_joined_other_new": {
+  "en": "#b $nguni$#! pops have joined under another country, whose sphere converts them to $cm_south_african$ each year.",
+  "de": "#b Pops der Kultur $nguni$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie jedes Jahr zur Kultur $cm_south_african$ umwandelt."
+ },
+ "te_cmg_south_african_opt_nguni_joined_sol": {
+  "en": "#b $nguni$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Pops der Kultur #b $nguni$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt."
+ },
+ "te_cmg_south_african_opt_nguni_joined_sol_idle": {
+  "en": "#b $nguni$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_nguni').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $nguni$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_nguni').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_nguni_ready": {
+  "en": "#b $nguni$#! pops qualify and join when the merge begins.",
+  "de": "Pops der Kultur #b $nguni$#! erfüllen die Bedingungen und schließen sich an, sobald die Verschmelzung beginnt."
+ },
+ "te_cmg_south_african_opt_nguni_ready_running": {
+  "en": "#b $nguni$#! pops qualify and join at the next yearly census.",
+  "de": "Pops der Kultur #b $nguni$#! erfüllen die Bedingungen und schließen sich bei der nächsten jährlichen Zählung an."
+ },
+ "te_cmg_south_african_opt_nguni_sol": {
+  "en": "#b $nguni$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $nguni$#! liegt zu weit unter dem der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_nguni_sol_close": {
+  "en": "#b $nguni$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_nguni').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]) now: the next yearly census counts it.",
+  "de": "Der Lebensstandard der Pops der Kultur #b $nguni$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_nguni').GetValue|1], liegt jetzt nah genug an dem der Kernkulturen ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]): Die nächste jährliche Zählung berücksichtigt sie."
+ },
+ "te_cmg_south_african_opt_nguni_sol_core": {
+  "en": "#b $nguni$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "de": "Pops der Kultur #b $nguni$#! werden gehalten und akzeptiert. Ihr Lebensstandard wird mit dem der Kernkulturen verglichen, sobald auch jede Kernkultur gehalten und akzeptiert wird."
+ },
+ "te_cmg_south_african_opt_nguni_sol_result": {
+  "en": "#b $nguni$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_nguni').GetValue|1], is too far below that of $cm_south_african$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $nguni$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_nguni').GetValue|1], liegt zu weit unter dem der Pops der Kultur $cm_south_african$ in den Heimatländern der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_nguni_sol_wide": {
+  "en": "#b $nguni$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_nguni').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_nguni_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "de": "Pops der Kultur #b $nguni$#! leben zu weit unter dem Lebensstandard der Kernkulturen: Ihrer beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_nguni').GetValue|1], der der Kernkulturen reicht von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], ein Abstand von [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_nguni_sol_gap')|1] unter der bestgestellten Kernkultur, wo weniger als [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] nötig sind."
+ },
+ "te_cmg_south_african_opt_nguni_switched": {
+  "en": "#b $nguni$#! pops have all switched to $cm_south_african$.",
+  "de": "Die Pops der Kultur #b $nguni$#! sind alle zu $cm_south_african$ gewechselt."
+ },
+ "te_cmg_south_african_opt_nguni_switched_away": {
+  "en": "#b $nguni$#! pops have switched to another merge's culture and can't join this one.",
+  "de": "Pops der Kultur #b $nguni$#! sind zur Kultur einer anderen Verschmelzung gewechselt und können sich dieser nicht anschließen."
+ },
+ "te_cmg_south_african_opt_nguni_tech": {
+  "en": "#b $nguni$#! pops can join only once $pan-nationalism$ is researched.",
+  "de": "Pops der Kultur #b $nguni$#! können sich erst anschließen, wenn die Technologie $pan-nationalism$ erforscht ist."
+ },
+ "te_cmg_south_african_opt_nguni_unmeasured": {
+  "en": "#b $nguni$#! pops have not been counted yet: the next yearly census counts them.",
+  "de": "Pops der Kultur #b $nguni$#! wurden noch nicht gezählt: Die nächste jährliche Zählung erfasst sie."
+ },
+ "te_cmg_south_african_opt_xhosa_accept": {
+  "en": "#b $xhosa$#! pops are not fully accepted where many of them live: their acceptance in our sphere is below $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), and $second_rate_citizen$ is not enough.",
+  "de": "Pops der Kultur #b $xhosa$#! sind dort, wo viele von ihnen leben, nicht voll akzeptiert: Ihre Akzeptanz in unserer Einflusssphäre liegt unter $full_acceptance$ ([ROOT.GetCountry.MakeScope.ScriptValue('te_cm_accept_open')|0]), und $second_rate_citizen$ genügt nicht."
+ },
+ "te_cmg_south_african_opt_xhosa_busy": {
+  "en": "#b $xhosa$#! pops are already part of another merge, which has to finish with them first.",
+  "de": "Pops der Kultur #b $xhosa$#! sind bereits Teil einer anderen Verschmelzung, die zuerst mit ihnen abgeschlossen werden muss."
+ },
+ "te_cmg_south_african_opt_xhosa_hold": {
+  "en": "#b $xhosa$#! pops are out of reach: our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_xhosa').GetValue|%0] of them in their homeland, and [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] is needed.",
+  "de": "Pops der Kultur #b $xhosa$#! sind außer Reichweite: Unsere Einflusssphäre hält in ihrem Heimatland nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_xhosa').GetValue|%0] von ihnen, benötigt werden [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]."
+ },
+ "te_cmg_south_african_opt_xhosa_joined": {
+  "en": "#b $xhosa$#! pops have joined: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_xhosa').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $xhosa$ pop switches.",
+  "de": "Pops der Kultur #b $xhosa$#! haben sich angeschlossen: In ihrem Heimatland stellt die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_xhosa').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbliebenen Pops der Kultur $xhosa$."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_hold": {
+  "en": "#b $xhosa$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_xhosa').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0].",
+  "de": "Pops der Kultur #b $xhosa$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_xhosa').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_hold_idle": {
+  "en": "#b $xhosa$#! pops have joined, but none convert while our sphere holds only [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_xhosa').GetValue|%0] of their homeland: conversion resumes at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0]. None have converted for [GetGlobalVariable('te_cm_idle_xhosa').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $xhosa$#! haben sich angeschlossen, doch keiner wechselt, solange unsere Einflusssphäre nur [ROOT.GetCountry.MakeScope.Var('te_cm_held_south_african_xhosa').GetValue|%0] ihres Heimatlandes hält: Der Wechsel wird bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_hold_open')|%0] fortgesetzt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_xhosa').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_new": {
+  "en": "#b $xhosa$#! pops have joined and convert to $cm_south_african$ each year. The next yearly census measures $cm_south_african$'s share of their homeland.",
+  "de": "Pops der Kultur #b $xhosa$#! haben sich angeschlossen und wechseln jedes Jahr zur Kultur $cm_south_african$. Die nächste jährliche Zählung misst den Anteil der Kultur $cm_south_african$ an ihrem Heimatland."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_other": {
+  "en": "#b $xhosa$#! pops have joined under another country, whose sphere converts them: in their homeland $cm_south_african$ holds [GetGlobalVariable('te_cm_dom_south_african_xhosa').GetValue|%0] of the pops, and at [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] every remaining $xhosa$ pop switches.",
+  "de": "#b Pops der Kultur $xhosa$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie umwandelt: In ihrer Heimat hält die Kultur $cm_south_african$ [GetGlobalVariable('te_cm_dom_south_african_xhosa').GetValue|%0] der Pops, und bei [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_switch_share')|%0] wechseln alle verbleibenden Pops der Kultur $xhosa$."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_other_new": {
+  "en": "#b $xhosa$#! pops have joined under another country, whose sphere converts them to $cm_south_african$ each year.",
+  "de": "#b Pops der Kultur $xhosa$#! haben sich einem anderen Land angeschlossen, dessen Einflussbereich sie jedes Jahr zur Kultur $cm_south_african$ umwandelt."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_sol": {
+  "en": "#b $xhosa$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Pops der Kultur #b $xhosa$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt."
+ },
+ "te_cmg_south_african_opt_xhosa_joined_sol_idle": {
+  "en": "#b $xhosa$#! pops have joined, but none convert while their standard of living is too far below that of the merge's other cultures: conversion resumes once the gap is under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0]. None have converted for [GetGlobalVariable('te_cm_idle_xhosa').GetValue|0] years in a row. After [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0] years without converting they leave the merge, and any country that carries it on can bring them in again.",
+  "de": "Pops der Kultur #b $xhosa$#! haben sich angeschlossen, doch keiner wechselt, solange ihr Lebensstandard zu weit unter dem der anderen Kulturen der Verschmelzung liegt: Der Wechsel wird fortgesetzt, sobald der Abstand unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegt. Jahre in Folge ohne Wechsel: [GetGlobalVariable('te_cm_idle_xhosa').GetValue|0] von [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_idle_years')|0]. Ist die Grenze erreicht, verlassen sie die Verschmelzung, und jedes Land, das die Verschmelzung fortführt, kann sie wieder aufnehmen."
+ },
+ "te_cmg_south_african_opt_xhosa_ready": {
+  "en": "#b $xhosa$#! pops qualify and join when the merge begins.",
+  "de": "Pops der Kultur #b $xhosa$#! erfüllen die Bedingungen und schließen sich an, sobald die Verschmelzung beginnt."
+ },
+ "te_cmg_south_african_opt_xhosa_ready_running": {
+  "en": "#b $xhosa$#! pops qualify and join at the next yearly census.",
+  "de": "Pops der Kultur #b $xhosa$#! erfüllen die Bedingungen und schließen sich bei der nächsten jährlichen Zählung an."
+ },
+ "te_cmg_south_african_opt_xhosa_sol": {
+  "en": "#b $xhosa$#! pops' standard of living is too far below the core cultures': the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $xhosa$#! liegt zu weit unter dem der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_xhosa_sol_close": {
+  "en": "#b $xhosa$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_xhosa').GetValue|1], is close enough to the core cultures' ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]) now: the next yearly census counts it.",
+  "de": "Der Lebensstandard der Pops der Kultur #b $xhosa$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_xhosa').GetValue|1], liegt jetzt nah genug an dem der Kernkulturen ([ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1]): Die nächste jährliche Zählung berücksichtigt sie."
+ },
+ "te_cmg_south_african_opt_xhosa_sol_core": {
+  "en": "#b $xhosa$#! pops are held and accepted. Their standard of living is compared with the core cultures' once every core culture is held and accepted too.",
+  "de": "Pops der Kultur #b $xhosa$#! werden gehalten und akzeptiert. Ihr Lebensstandard wird mit dem der Kernkulturen verglichen, sobald auch jede Kernkultur gehalten und akzeptiert wird."
+ },
+ "te_cmg_south_african_opt_xhosa_sol_result": {
+  "en": "#b $xhosa$#! pops' standard of living, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_xhosa').GetValue|1], is too far below that of $cm_south_african$ pops in the core cultures' homelands: the gap must be under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0].",
+  "de": "Der Lebensstandard der Pops der Kultur #b $xhosa$#!, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_xhosa').GetValue|1], liegt zu weit unter dem der Pops der Kultur $cm_south_african$ in den Heimatländern der Kernkulturen: Der Abstand muss unter [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] liegen."
+ },
+ "te_cmg_south_african_opt_xhosa_sol_wide": {
+  "en": "#b $xhosa$#! pops live too far below the core cultures' standard of living: theirs is [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_xhosa').GetValue|1] and the core cultures' runs from [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] to [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], a gap of [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_xhosa_sol_gap')|1] below the best off where under [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] is needed.",
+  "de": "Pops der Kultur #b $xhosa$#! leben zu weit unter dem Lebensstandard der Kernkulturen: Ihrer beträgt [ROOT.GetCountry.MakeScope.Var('te_cm_sol_south_african_xhosa').GetValue|1], der der Kernkulturen reicht von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] bis [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], ein Abstand von [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_south_african_opt_xhosa_sol_gap')|1] unter der bestgestellten Kernkultur, wo weniger als [ROOT.GetCountry.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] nötig sind."
+ },
+ "te_cmg_south_african_opt_xhosa_switched": {
+  "en": "#b $xhosa$#! pops have all switched to $cm_south_african$.",
+  "de": "Die Pops der Kultur #b $xhosa$#! sind alle zu $cm_south_african$ gewechselt."
+ },
+ "te_cmg_south_african_opt_xhosa_switched_away": {
+  "en": "#b $xhosa$#! pops have switched to another merge's culture and can't join this one.",
+  "de": "Pops der Kultur #b $xhosa$#! sind zur Kultur einer anderen Verschmelzung gewechselt und können sich dieser nicht anschließen."
+ },
+ "te_cmg_south_african_opt_xhosa_tech": {
+  "en": "#b $xhosa$#! pops can join only once $pan-nationalism$ is researched.",
+  "de": "Pops der Kultur #b $xhosa$#! können sich erst anschließen, wenn die Technologie $pan-nationalism$ erforscht ist."
+ },
+ "te_cmg_south_african_opt_xhosa_unmeasured": {
+  "en": "#b $xhosa$#! pops have not been counted yet: the next yearly census counts them.",
+  "de": "Pops der Kultur #b $xhosa$#! wurden noch nicht gezählt: Die nächste jährliche Zählung erfasst sie."
+ },
+ "te_cmg_south_african_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $zulu$, $cm_nguni$, $sotho$, $tswana$, $boer$ or $cm_south_african$.",
+  "de": "Eine Kernkultur der Verschmelzung oder ihr Ergebnis ist hier eine Primärkultur: $zulu$, $cm_nguni$, $sotho$, $tswana$, $boer$ oder $cm_south_african$."
+ },
+ "te_cmg_south_african_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_south_african').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_south_african').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1].",
+  "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_south_african').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_south_african').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_south_african').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_south_african').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_south_african').GetValue|1]."
+ },
  "te_cmg_start_american_button": {
   "en": "Begin the $cm_american$ Merge",
   "de": "Verschmelzung zu $cm_american$ beginnen"
@@ -9359,6 +10395,18 @@
   "en": "$cm_arab$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "de": "Die Kultur $cm_arab$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
  },
+ "te_cmg_start_belgian_button": {
+  "en": "Begin the $cm_belgian$ Merge",
+  "de": "Verschmelzung zu $cm_belgian$ beginnen"
+ },
+ "te_cmg_start_belgian_button_desc": {
+  "en": "Starts the merge of $flemish$ and $wallonian$. $cm_belgian$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_belgian$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "de": "Beginnt die Verschmelzung von $flemish$ und $wallonian$. Die Kultur $cm_belgian$ wird hier zur Primärkultur. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren: jedes Jahr ein Teil ihrer Pops, in Klientelstaaten und bei Blockmitgliedern langsamer. Eine Kultur, die die Bedingungen später erfüllt, schließt sich dann an. Sobald $cm_belgian$ [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] des Heimatlandes einer Kultur stellt, wechselt jeder verbliebene Pop dieser Kultur auf einmal."
+ },
+ "te_cmg_start_belgian_effect_tt": {
+  "en": "$cm_belgian$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "de": "Die Kultur $cm_belgian$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
  "te_cmg_start_brazilian_button": {
   "en": "Begin the $brazilian$ Merge",
   "de": "Verschmelzung zu $brazilian$ beginnen"
@@ -9382,6 +10430,18 @@
  "te_cmg_start_british_effect_tt": {
   "en": "$british$ becomes a primary culture here if it isn't one already and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "de": "Die Kultur $british$ wird hier zur Primärkultur, falls sie es nicht schon ist, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
+ "te_cmg_start_canadian_button": {
+  "en": "Begin the $cm_canadian$ Merge",
+  "de": "Verschmelzung zu $cm_canadian$ beginnen"
+ },
+ "te_cmg_start_canadian_button_desc": {
+  "en": "Starts the merge of $anglo_canadian$ and $franco_canadian$. $cm_canadian$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_canadian$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "de": "Beginnt die Verschmelzung von $anglo_canadian$ und $franco_canadian$. Die Kultur $cm_canadian$ wird hier zur Primärkultur. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren: jedes Jahr ein Teil ihrer Pops, in Klientelstaaten und bei Blockmitgliedern langsamer. Eine Kultur, die die Bedingungen später erfüllt, schließt sich dann an. Sobald $cm_canadian$ [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] des Heimatlandes einer Kultur stellt, wechselt jeder verbliebene Pop dieser Kultur auf einmal."
+ },
+ "te_cmg_start_canadian_effect_tt": {
+  "en": "$cm_canadian$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "de": "Die Kultur $cm_canadian$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
  },
  "te_cmg_start_chinese_button": {
   "en": "Begin the $han$ Merge",
@@ -9707,6 +10767,30 @@
   "en": "$cm_scandinavian$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "de": "Die Kultur $cm_scandinavian$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
  },
+ "te_cmg_start_south_african_button": {
+  "en": "Begin the $cm_south_african$ Merge",
+  "de": "Verschmelzung zu $cm_south_african$ beginnen"
+ },
+ "te_cmg_start_south_african_button_desc": {
+  "en": "Starts the merge of $zulu$ (or $cm_nguni$), $sotho$, $tswana$ and $boer$. $cm_south_african$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_south_african$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "de": "Beginnt die Verschmelzung von $zulu$ (oder $cm_nguni$), $sotho$, $tswana$ und $boer$. Die Kultur $cm_south_african$ wird hier zur Primärkultur. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren: jedes Jahr ein Teil ihrer Pops, in Klientelstaaten und bei Blockmitgliedern langsamer. Eine Kultur, die die Bedingungen später erfüllt, schließt sich dann an. Sobald $cm_south_african$ [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] des Heimatlandes einer Kultur stellt, wechselt jeder verbliebene Pop dieser Kultur auf einmal."
+ },
+ "te_cmg_start_south_african_effect_tt": {
+  "en": "$cm_south_african$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "de": "Die Kultur $cm_south_african$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
+ "te_cmg_start_swiss_button": {
+  "en": "Begin the $cm_swiss$ Merge",
+  "de": "Verschmelzung zu $cm_swiss$ beginnen"
+ },
+ "te_cmg_start_swiss_button_desc": {
+  "en": "Starts the merge of $alemannic$ and $francoprovencal$. $cm_swiss$ becomes a primary culture here. Each constituent culture we hold that qualifies begins to assimilate into it: a slice of its pops each year, those in subjects and bloc members more slowly. A culture that qualifies later joins then. Once $cm_swiss$ holds [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] of a culture's homeland, every remaining pop of that culture switches at once.",
+  "de": "Beginnt die Verschmelzung von $alemannic$ und $francoprovencal$. Die Kultur $cm_swiss$ wird hier zur Primärkultur. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren: jedes Jahr ein Teil ihrer Pops, in Klientelstaaten und bei Blockmitgliedern langsamer. Eine Kultur, die die Bedingungen später erfüllt, schließt sich dann an. Sobald $cm_swiss$ [GetPlayer.MakeScope.ScriptValue('te_cm_switch_share')|%0] des Heimatlandes einer Kultur stellt, wechselt jeder verbliebene Pop dieser Kultur auf einmal."
+ },
+ "te_cmg_start_swiss_effect_tt": {
+  "en": "$cm_swiss$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
+  "de": "Die Kultur $cm_swiss$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
  "te_cmg_start_yugoslav_button": {
   "en": "Begin the $cm_yugoslav$ Merge",
   "de": "Verschmelzung zu $cm_yugoslav$ beginnen"
@@ -9718,6 +10802,34 @@
  "te_cmg_start_yugoslav_effect_tt": {
   "en": "$cm_yugoslav$ becomes a primary culture here and the merge begins. Each constituent culture we hold that qualifies starts to assimilate into it.",
   "de": "Die Kultur $cm_yugoslav$ wird hier zur Primärkultur, und die Verschmelzung beginnt. Jede Teilkultur, die wir halten und die die Bedingungen erfüllt, beginnt, sich in sie zu assimilieren."
+ },
+ "te_cmg_swiss_core_1_tt": {
+  "en": "$alemannic$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_alemannic_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $alemannic$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_alemannic_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_swiss_core_2_tt": {
+  "en": "$francoprovencal$ pops are held and accepted for [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] years: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$. Years so far: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_francoprovencal_years_so_far')|0] of [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Each yearly census that finds them held and accepted adds one.",
+  "de": "Pops der Kultur $francoprovencal$ werden seit [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0] Jahren gehalten und akzeptiert: Unsere Einflusssphäre hält den Großteil ihrer Pops im Heimatland, und die Länder, in denen viele von ihnen leben, gewähren ihnen $full_acceptance$. Bisherige Jahre: [ROOT.GetCountry.MakeScope.ScriptValue('te_cmg_swiss_francoprovencal_years_so_far')|0] von [GetPlayer.MakeScope.ScriptValue('te_cm_years_tier3')|0]. Jede jährliche Zählung, die sie gehalten und akzeptiert findet, zählt ein Jahr hinzu."
+ },
+ "te_cmg_swiss_core_names": {
+  "en": "$alemannic$ and $francoprovencal$",
+  "de": "$alemannic$ und $francoprovencal$"
+ },
+ "te_cmg_swiss_core_switched": {
+  "en": "$alemannic$ and $francoprovencal$ have all switched",
+  "de": "$alemannic$ und $francoprovencal$ haben alle gewechselt"
+ },
+ "te_cmg_swiss_done_core_tt": {
+  "en": "$alemannic$ and $francoprovencal$ pops have all switched to $cm_swiss$.",
+  "de": "Die Pops der Kulturen $alemannic$ und $francoprovencal$ sind alle zu $cm_swiss$ gewechselt."
+ },
+ "te_cmg_swiss_primary_tt": {
+  "en": "A core culture of the merge, or its result, is a primary culture here: $alemannic$, $francoprovencal$ or $cm_swiss$.",
+  "de": "Eine Kernkultur der Verschmelzung oder ihr Ergebnis ist hier eine Primärkultur: $alemannic$, $francoprovencal$ oder $cm_swiss$."
+ },
+ "te_cmg_swiss_sol_tt": {
+  "en": "The core cultures live at similar standards of living: the gap between the best and the worst off is under [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0] to begin, counted once every core culture is held and accepted, and a running merge stalls once it passes [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0]. At the last census, [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_swiss').GetCulture.GetName] pops were the best off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_swiss').GetValue|1], and [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_swiss').GetCulture.GetName] pops the worst off, at [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_swiss').GetValue|1]: a gap of [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1].",
+  "de": "Die Kernkulturen leben auf ähnlichem Lebensstandard: Der Abstand zwischen den am besten und den am schlechtesten gestellten liegt zu Beginn unter [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_open')|0], gezählt wird, sobald jede Kernkultur gehalten und akzeptiert wird, und eine laufende Verschmelzung gerät ins Stocken, sobald er [GetPlayer.MakeScope.ScriptValue('te_cm_sol_gap_close')|0] überschreitet. Bei der letzten Volkszählung standen Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_best_swiss').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_hi_swiss').GetValue|1] am besten da und Pops der Kultur [ROOT.GetCountry.MakeScope.Var('te_cm_sol_worst_swiss').GetCulture.GetName] mit [ROOT.GetCountry.MakeScope.Var('te_cm_sol_lo_swiss').GetValue|1] am schlechtesten: ein Abstand von [ROOT.GetCountry.MakeScope.Var('te_cm_sol_gap_swiss').GetValue|1]."
  },
  "te_cmg_yugoslav_core_1_tt": {
   "en": "$serb$ pops are held and accepted: our sphere holds most of their homeland pops, and the countries where many of them live give them $full_acceptance$.",
