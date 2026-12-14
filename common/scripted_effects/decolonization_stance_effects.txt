@@ -68,27 +68,6 @@ decol_stance_core_anti = {
 	}
 }
 
-# Country scope. Back the colonial powers (or keep backing them).
-decol_stance_core_pro = {
-	set_variable = gp_pro_colonial_stance
-	if = {
-		limit = { has_variable = gp_anti_colonial_stance }
-		remove_variable = gp_anti_colonial_stance
-	}
-	decol_stance_start_cooldown = yes
-	if = {
-		limit = { has_modifier = gp_anti_colonial_policy_modifier }
-		remove_modifier = gp_anti_colonial_policy_modifier
-	}
-	if = {
-		limit = {
-			country_rank >= rank_value:great_power
-			NOT = { has_modifier = gp_pro_colonial_policy_modifier }
-		}
-		add_modifier = { name = gp_pro_colonial_policy_modifier }
-	}
-}
-
 # Country scope. Stand aside: no stance, no cost.
 decol_stance_core_neutral = {
 	if = {
@@ -125,7 +104,24 @@ decol_stance_take_anti = {
 
 decol_stance_take_pro = {
 	custom_tooltip = decol_stance_take_pro_tt
-	decol_stance_core_pro = yes
+	# Country scope. Back the colonial powers (or keep backing them).
+	set_variable = gp_pro_colonial_stance
+	if = {
+		limit = { has_variable = gp_anti_colonial_stance }
+		remove_variable = gp_anti_colonial_stance
+	}
+	decol_stance_start_cooldown = yes
+	if = {
+		limit = { has_modifier = gp_anti_colonial_policy_modifier }
+		remove_modifier = gp_anti_colonial_policy_modifier
+	}
+	if = {
+		limit = {
+			country_rank >= rank_value:great_power
+			NOT = { has_modifier = gp_pro_colonial_policy_modifier }
+		}
+		add_modifier = { name = gp_pro_colonial_policy_modifier }
+	}
 	ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 	ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }

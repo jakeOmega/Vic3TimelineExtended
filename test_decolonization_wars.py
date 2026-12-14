@@ -179,7 +179,7 @@ class GoalAndPlayTests(unittest.TestCase):
 
 class DeferralTests(unittest.TestCase):
     def test_a_fought_declaration_defers_the_legacy(self):
-        path = _def(DECOL, "apply_decolonization_path")
+        path = _def(DECOL, "form_decolonized_country")
         self.assertRegex(path, r"limit = \{ scope:decolonizing_parent \?= \{ has_variable = decol_iw_forming \} \}\s*"
                                r"decol_iw_rebels_formed = yes\s*\}\s*else = \{\s*decol_path_legacy = yes")
         # The contagion runs either way: the declaration is what inspires.
