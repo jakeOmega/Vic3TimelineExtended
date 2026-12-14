@@ -42312,24 +42312,24 @@
   "de": "#b Fiskalpakt#!\\nDie Hauptstadt und der Block haben die finanziellen Forderungen des Blocks beigelegt. Solange der Pakt gilt, trägt das Ziel des Blocks nichts zu seinem [concept_te_pa_rb_leverage] bei. Der Block beginnt außerdem keine Nichtbefolgung, und seine Staaten behalten einen Teil ihrer Steuern (#v [ScriptContainer.MakeScope.ScriptValue('te_rb_fc_tax')|%0]#! Steuerkapazität)."
  },
  "te_pa_ca_rb_fx_build": {
-  "en": "Construction in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build')|=+%0]#!",
-  "de": "Bau in seinen Staaten: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build')|=+%0]#!"
+  "en": "[concept_construction]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build')|=+%0]#!",
+  "de": "[concept_construction]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_build')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_build_tt": {
   "en": "#b Construction#!\\nIts [concept_te_pa_pv_sez] lets investors build on easier terms in every member state.",
   "de": "#b Bau#!\\nSeine [concept_te_pa_pv_sez] lässt Investoren in jedem Mitgliedsstaat zu leichteren Bedingungen bauen."
  },
  "te_pa_ca_rb_fx_calm": {
-  "en": "Turmoil's effects in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=+%0]#!",
-  "de": "Wirkung von Unruhen in seinen Staaten: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=+%0]#!"
+  "en": "[concept_turmoil] Effects: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=-%0]#!",
+  "de": "Wirkung von [concept_turmoil]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=-%0]#!"
  },
  "te_pa_ca_rb_fx_calm_tt": {
   "en": "#b Order in Its States#!\\nWhile the bloc cooperates at #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! or more, its [concept_te_pa_rb_guard] keeps order: #v [ScriptContainer.MakeScope.ScriptValue('te_rb_grd_turmoil')|%0]#! at full strength, in proportion to its strength, and more under [concept_te_pa_pv_lpc].",
   "de": "#b Ordnung in seinen Staaten#!\\nSolange der Block zu #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! oder mehr kooperiert, hält seine [concept_te_pa_rb_guard] Ordnung: #v [ScriptContainer.MakeScope.ScriptValue('te_rb_grd_turmoil')|%0]#! bei voller Stärke, im Verhältnis zu ihrer Stärke, und mehr unter [Concept('concept_te_pa_pv_lpc','Kommunaler Polizeihoheit')]."
  },
  "te_pa_ca_rb_fx_gb": {
-  "en": "Bureaucracy it gives back: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_gb')|=+0]#!",
-  "de": "Bürokratie, die er zurückgibt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_gb')|=+0]#!"
+  "en": "[concept_bureaucracy]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_gb')|=+0]#!",
+  "de": "[concept_bureaucracy]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_gb')|=+0]#!"
  },
  "te_pa_ca_rb_fx_gb_tt": {
   "en": "#b Bureaucracy Given Back#!\\nUnder $law_federal_system$ or $law_devolution$, a bloc that cooperates at #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! or more runs part of the administration itself. It gives back its cooperation times #v [ScriptContainer.MakeScope.ScriptValue('te_rb_giveback_share')|%0]#! of an institution level's bureaucracy.",
@@ -42340,16 +42340,16 @@
   "de": "Was er uns antut"
  },
  "te_pa_ca_rb_fx_law": {
-  "en": "Law enactment success: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_law')|=+%0]#!",
-  "de": "Erfolg bei Gesetzesverabschiedungen: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_law')|=+%0]#!"
+  "en": "[concept_enactment_success]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_law')|=+%0]#!",
+  "de": "[concept_enactment_success]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_law')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_law_tt": {
   "en": "#b Reform Blocked#!\\nThe bloc is Entitled, and its [concept_te_pa_rb_caucus] votes down our reforms: #v [ScriptContainer.MakeScope.ScriptValue('te_rb_ent_law')|%0]#! law enactment success at full strength, in proportion to its strength, and laws stall more often.",
   "de": "#b Reform blockiert#!\\nDer Block hat eine Anspruchshaltung, und seine [concept_te_pa_rb_caucus] stimmt unsere Reformen nieder: #v [ScriptContainer.MakeScope.ScriptValue('te_rb_ent_law')|%0]#! Erfolg bei Gesetzesverabschiedungen bei voller Stärke, im Verhältnis zu seiner Stärke, und Gesetze stocken häufiger."
  },
  "te_pa_ca_rb_fx_mig": {
-  "en": "Migration pull in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!",
-  "de": "Migrationsanziehung in seinen Staaten: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!"
+  "en": "[concept_migration_pull]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!",
+  "de": "[concept_migration_pull]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_mig_tt": {
   "en": "#b Migration Pull#!\\nIts [concept_te_pa_rb_devboard] courts settlers and capital to its states: #v [ScriptContainer.MakeScope.ScriptValue('te_rb_dev_pull')|%0]#! at full strength, in proportion to its strength.",
@@ -42364,16 +42364,16 @@
   "de": "#b Pauschalzuweisungen#!\\nDie Staatskasse zahlt dem Block jedes Jahr #v [ScriptContainer.MakeScope.ScriptValue('te_rb_pv_blk_share')|%0]#! des BIP seiner Mitgliedsstaaten, solange er [concept_te_pa_pv_blk] erhält."
  },
  "te_pa_ca_rb_fx_relief": {
-  "en": "Regional Diversity drag it lifts: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|%0]#!",
-  "de": "Bremse der Regionalen Vielfalt, die er aufhebt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|%0]#!"
+  "en": "Regional Diversity Relief: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|=+%0]#!",
+  "de": "Entlastung der Regionalen Vielfalt: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_relief')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_relief_tt": {
   "en": "#b Relief from the Drag#!\\nIts cooperation times its share of the country times #v [ScriptContainer.MakeScope.ScriptValue('te_rb_relief_max')|%0]#!: the part of the Regional Diversity drag its cooperation lifts. Under a unitary law only a bloc with a [concept_te_pa_pv_hrc] lifts any.",
   "de": "#b Entlastung von der Bremse#!\\nSeine Kooperation mal sein Anteil am Land mal #v [ScriptContainer.MakeScope.ScriptValue('te_rb_relief_max')|%0]#!: der Teil der Bremse der Regionalen Vielfalt, den seine Kooperation aufhebt. Unter einem Einheitsgesetz hebt nur ein Block mit einer [concept_te_pa_pv_hrc] etwas auf."
  },
  "te_pa_ca_rb_fx_tax": {
-  "en": "Tax capacity in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_tax')|=+%0]#!",
-  "de": "Steuerkapazität in seinen Staaten: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_tax')|=+%0]#!"
+  "en": "[concept_tax_capacity]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_tax')|=+%0]#!",
+  "de": "[concept_tax_capacity]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_tax')|=+%0]#!"
  },
  "te_pa_ca_rb_fx_tax_tt": {
   "en": "#b Tax Capacity in Its States#!\\nEach of the bloc's #v [ScriptContainer.GetVariableValue('te_pa_r_rb_states_n')|0]#! member states collects this much more or less of its tax capacity:\\n[concept_te_pa_pv_fis]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fis')|=+%0]#!\\n[concept_te_pa_pv_rcl]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rcl')|=+%0]#!\\nNon-Compliance: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_mr')|=+%0]#!\\nA fiscal compact: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_fc')|=+%0]#!\\nIts cooperation, while it gives bureaucracy back: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_t_rel')|=+%0]#!",
@@ -42428,8 +42428,8 @@
   "de": "[concept_te_pa_rb_devboard]: #v [ScriptContainer.GetVariableValue('te_pa_r_rbd')|0]#!/#v [ScriptContainer.GetVariableValue('te_pa_r_rbd_ceil')|0]#! (#v [ScriptContainer.GetVariableValue('te_pa_r_rbd_dy')|=+0]#!/Jahr)"
  },
  "te_pa_ca_rb_h_rbd_fx": {
-  "en": "Migration pull in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!",
-  "de": "Migrationsanziehung in seinen Staaten: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!"
+  "en": "[concept_migration_pull]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!",
+  "de": "[concept_migration_pull]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_mig')|=+%0]#!"
  },
  "te_pa_ca_rb_h_rbd_tt": {
   "en": "#b Ceiling#!\\nBase: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_rbd_base')|=+0]#!\\nThe state-power law: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_rbd_law')|=+0]#!\\nIts grants and the capital's directive: #v [ScriptContainer.GetVariableValue('te_pa_r_ct_rbd_pv')|=+0]#!",
@@ -42444,8 +42444,8 @@
   "de": "Hält keine Ordnung für uns, solange der Block nicht kooperiert"
  },
  "te_pa_ca_rb_h_rbg_fx_on": {
-  "en": "Turmoil's effects in its states: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=+%0]#!",
-  "de": "Wirkung von Unruhen in seinen Staaten: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=+%0]#!"
+  "en": "[concept_turmoil] Effects: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=-%0]#!",
+  "de": "Wirkung von [concept_turmoil]: #v [ScriptContainer.GetVariableValue('te_pa_r_rb_fx_calm')|=-%0]#!"
  },
  "te_pa_ca_rb_h_rbg_fx_tt": {
   "en": "#b What It Does#!\\nWhile the bloc cooperates at #v [ScriptContainer.MakeScope.ScriptValue('te_rb_coop_giveback')|%0]#! or more, it keeps order in its states. The stronger it is, the more Federal Enforcement against the bloc costs, unless it is under [concept_te_pa_pv_gfd].",

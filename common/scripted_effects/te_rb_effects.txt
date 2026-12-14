@@ -2322,25 +2322,35 @@ te_rb_politics = {
 }
 
 # Country scope, te_rb_politics: the group at place POS (from 0) among bloc N's over-represented groups, stored as
-# te_rb_top<K> with its gap (_d) and share (_s), or dropped where there is none.
+# te_rb_top<K> with its gap (_d) and share (_s), or dropped where there is none. The count guard keeps a place past the
+# end of the list empty: unguarded, the engine clamps position to the last group, and a bloc with two over-represented
+# groups listed its second one twice (Jake, 2026-12-14; scripting_best_practices.md § ordered_scope_state clamps).
 te_rb_pol_top = {
 	scope:te_rb_pb = {
 		te_pa_drop = { VAR = te_rb_top$K$ }
 		set_variable = { name = te_rb_top$K$_d value = 0 }
 		set_variable = { name = te_rb_top$K$_s value = 0 }
 	}
-	ordered_interest_group = {
-		limit = { var:te_rb_over > 0 }
-		order_by = te_rb_ig_over
-		position = $POS$
-		check_range_bounds = no
-		save_scope_as = te_rb_tk
-		set_local_variable = { name = te_rb_x value = var:te_rb_over }
-		set_local_variable = { name = te_rb_y value = var:te_rb_sb }
-		scope:te_rb_pb = {
-			set_variable = { name = te_rb_top$K$ value = scope:te_rb_tk }
-			set_variable = { name = te_rb_top$K$_d value = local_var:te_rb_x }
-			set_variable = { name = te_rb_top$K$_s value = local_var:te_rb_y }
+	if = {
+		limit = {
+			any_interest_group = {
+				count >= $K$
+				var:te_rb_over > 0
+			}
+		}
+		ordered_interest_group = {
+			limit = { var:te_rb_over > 0 }
+			order_by = te_rb_ig_over
+			position = $POS$
+			check_range_bounds = no
+			save_scope_as = te_rb_tk
+			set_local_variable = { name = te_rb_x value = var:te_rb_over }
+			set_local_variable = { name = te_rb_y value = var:te_rb_sb }
+			scope:te_rb_pb = {
+				set_variable = { name = te_rb_top$K$ value = scope:te_rb_tk }
+				set_variable = { name = te_rb_top$K$_d value = local_var:te_rb_x }
+				set_variable = { name = te_rb_top$K$_s value = local_var:te_rb_y }
+			}
 		}
 	}
 }
