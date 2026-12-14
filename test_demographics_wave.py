@@ -299,9 +299,14 @@ class TestEvents(unittest.TestCase):
 
 class TestWiring(unittest.TestCase):
     def test_the_yearly_dispatcher_names_each_event_whole(self):
-        block = _raw_blocks([EFFECTS])["te_demog_wave_yearly"]
-        got = re.findall(r"te_demog_wave_try(?:_once)? = \{ EV = (\w+) EVENT = te_demog_wave\.(\d+) \}", block)
-        self.assertEqual([(ev, int(n)) for ev, n in got], YEARLY)
+        block = _raw_blocks([ON_ACTIONS])["te_demog_country_yearly_on_action"]
+        # each event's try, or (the first, at most once a game) its try written out: its condition, then its event
+        tries = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(
+            r"te_demog_wave_try = \{ EV = (\w+) EVENT = te_demog_wave\.(\d+) \}", block)]
+        once = [(m.start(), m.group(1), m.group(2)) for m in re.finditer(
+            r"te_demog_wave_cond_(\w+) = yes\s*\}\s*set_local_variable = \{ name = te_dg_wv_fired value = 1 \}"
+            r"[^}]*\}\s*trigger_event = \{ id = te_demog_wave\.(\d+) \}", block)]
+        self.assertEqual([(ev, int(n)) for _, ev, n in sorted(tries + once)], YEARLY)
 
     def test_the_war_tracker_fires_its_two(self):
         block = _raw_blocks([EFFECTS])["te_demog_wave_war_monthly"]
@@ -318,18 +323,19 @@ class TestWiring(unittest.TestCase):
 
     def test_the_wave_runs_under_full_only(self):
         self.assertIn("te_demog_effects_run = yes", _raw_blocks([TRIGGERS])["te_demog_wave_runs"])
-        effects = _raw_blocks([EFFECTS])
-        for name in ("te_demog_wave_yearly", "te_demog_wave_war_monthly", "te_demog_wave_technology"):
+        blocks = {**_raw_blocks([EFFECTS]), **_raw_blocks([ON_ACTIONS])}
+        for name in ("te_demog_country_yearly_on_action", "te_demog_wave_war_monthly",
+                     "te_demog_wave_technology_on_action"):
             with self.subTest(effect=name):
-                self.assertIn("te_demog_wave_runs = yes", effects[name])
+                self.assertIn("te_demog_wave_runs = yes", blocks[name])
 
     def test_the_hooks(self):
         blocks = _raw_blocks([ON_ACTIONS])
         yearly = blocks["te_demog_country_yearly_on_action"]
-        self.assertLess(yearly.index("te_demog_country_yearly = yes"), yearly.index("te_demog_wave_yearly = yes"))
+        self.assertLess(yearly.index("name = te_dg_lx_w"), yearly.index("set_local_variable = { name = te_dg_wv_fired value = 0 }"))
         self.assertIn("te_demog_wave_war_monthly = yes", blocks["te_demog_country_monthly_on_action"])
         self.assertIn("te_demog_wave_technology_on_action", blocks["on_acquired_technology"])
-        self.assertIn("te_demog_wave_technology = yes", blocks["te_demog_wave_technology_on_action"])
+        self.assertIn("te_demog_wave_runs = yes", blocks["te_demog_wave_technology_on_action"])
 
     def test_the_console_fires_each_event(self):
         chooser = _raw_blocks([CONSOLE])["te_debug_demog.80"]
@@ -383,7 +389,7 @@ class TestHealthReport(unittest.TestCase):
         cls.triggers = _raw_blocks([TRIGGERS])
 
     def test_health_report_waits_for_antibiotics_anywhere(self):
-        yearly = self.effects["te_demog_health_report_yearly"]
+        yearly = _raw_blocks([ON_ACTIONS])["te_demog_country_yearly_on_action"]
         self.assertRegex(yearly, r"any_country = \{\s*has_technology_researched = antibiotics\s*\}")
         self.assertIn("set_global_variable = { name = te_dg_hr_open value = yes }", yearly)
         self.assertIn("has_global_variable = te_dg_hr_open", self.triggers["te_demog_health_report_eligible"])
@@ -436,12 +442,15 @@ class TestHealthReport(unittest.TestCase):
         fire = self.effects["te_demog_health_report_fire"]
         self.assertRegex(fire, r"set_variable = \{\s*name = te_dg_wv_health\s+value = te_demog_ms_now\s+years = 10\s*\}")
         self.assertIn("trigger_event = { id = te_demog_wave.11 }", fire)
-        self.assertNotIn("te_demog_health_report", self.effects["te_demog_wave_yearly"])
         yearly = _raw_blocks([ON_ACTIONS])["te_demog_country_yearly_on_action"]
-        self.assertLess(yearly.index("te_demog_wave_yearly = yes"), yearly.index("te_demog_health_report_yearly = yes"))
+        wave = yearly[yearly.index("set_local_variable = { name = te_dg_wv_fired value = 0 }"):
+                      yearly.index("has_global_variable = te_dg_hr_open")]
+        self.assertNotIn("te_demog_health_report", wave)
+        self.assertLess(yearly.index("set_local_variable = { name = te_dg_wv_fired value = 0 }"),
+                        yearly.index("te_demog_health_report_eligible = yes"), "the wave first, then the report")
 
     def test_health_report_comes_on_its_own_clock_or_sooner_when_behind(self):
-        yearly = self.effects["te_demog_health_report_yearly"]
+        yearly = _raw_blocks([ON_ACTIONS])["te_demog_country_yearly_on_action"]
         self.assertIn("te_demog_health_report_eligible = yes", yearly)
         self.assertIn("te_demog_health_report_behind = yes", yearly)
         self.assertRegex(yearly, r"random = \{\s*chance = 20\s+te_demog_health_report_fire = yes\s*\}")
@@ -464,8 +473,9 @@ class TestHealthReport(unittest.TestCase):
         boom = ended[ended.index("te_demog_wave_cond_boom = yes"):ended.index("te_demog_wave_cond_lost = yes")]
         self.assertIn("set_local_variable = { name = te_dg_wv_boom_now value = 1 }", boom)
         report = ended[ended.index("te_demog_wave_cond_lost = yes"):ended.index("te_demog_wave_war_clear = yes")]
-        self.assertRegex(report, r"limit = \{ local_var:te_dg_wv_boom_now \?= 1 \}\s*te_demog_health_report_fire_later = yes")
-        later = self.effects["te_demog_health_report_fire_later"]
+        self.assertRegex(report, r"limit = \{ local_var:te_dg_wv_boom_now \?= 1 \}\s*set_variable = \{\s*name = te_dg_wv_health\s+"
+                                 r"value = te_demog_ms_now\s+years = 10\s*\}\s*trigger_event = \{ id = te_demog_wave\.11 days = 14 \}")
+        later = self.effects["te_demog_wave_war_monthly"]
         self.assertIn("trigger_event = { id = te_demog_wave.11 days = 14 }", later)
         self.assertRegex(later, r"set_variable = \{\s*name = te_dg_wv_health\s+value = te_demog_ms_now\s+years = 10\s*\}")
         self.assertIn("te_demog_history_note_event = yes", later)

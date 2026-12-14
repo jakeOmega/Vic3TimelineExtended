@@ -407,53 +407,6 @@ te_demog_walk_keep_prev = {
 	}
 }
 
-# THIS = a state, on its yearly pulse (a different day per state, spec §11.3).
-# The walks and Wealth Concentration run whatever the rule; the census only
-# when te_demog_cohorts_run. While fast mode's census clock runs (console only),
-# the walks and the census move to the clock's steps (te_demog_state_clock_step,
-# te_demog_fast_effects.txt) and this pulse keeps inheritance and Wealth
-# Concentration, which read the latest walk.
-te_demog_state_yearly = {
-	if = {
-		limit = { NOT = { te_demog_clock_on = yes } }
-		# the console's census log: the player's capital logs each pulse's date and census year
-		# before the branches below read them (te_debug_demog_effects.txt)
-		if = {
-			limit = { te_demog_census_log_on = yes }
-			te_debug_demog_pulse_line = yes
-		}
-		te_demog_walk_keep_prev = yes
-		te_demog_walks = yes
-	}
-	# Inheritance's rural modifiers and Wealth Concentration read the walk's sums. Under fast mode the
-	# walk moves to the clock's steps, and a state that appears between them (a colony, a split) has
-	# none until its first: both wait.
-	if = {
-		limit = { has_variable = te_dg_walk_pop }
-		te_inh_refresh_rural_effects = yes
-		# the Scale of Fortunes term's inputs, before the target (te_demog_wealth_effects.txt)
-		te_demog_wc_fortunes_centre_ensure = yes
-		te_demog_wc_fortunes_measure = yes
-		te_demog_wc_state_yearly = yes
-	}
-	te_inh_refresh_wc_state_effects = yes
-	# the Inequality effect, under Full only (te_demog_wealth_effects.txt): on the latest walk's Gini
-	te_demog_inequality_refresh = yes
-	if = {
-		limit = { NOT = { te_demog_clock_on = yes } }
-		te_demog_state_census = yes
-		te_demog_rates_refresh = yes
-		# phase 2 step 2: the workforce term (te_demog_work_effects.txt)
-		te_demog_workforce_refresh = yes
-		# phase 2 step 4: conscription, the youth bulge and sex balance (te_demog_consequence_effects.txt)
-		te_demog_consequences_refresh = yes
-		# phase 3: the longevity gap's politics, on since 2026-10-16 (te_demog_lx_effects.txt)
-		te_demog_lx_politics_refresh = yes
-		# the census's runaway tripwire, once a state (2026-11-06; te_debug_demog_effects.txt)
-		te_debug_demog_runaway_selfcheck = yes
-	}
-}
-
 # THIS = a state, straight after its walks (its yearly pulse, or a step of fast mode's
 # clock, where te_demog_year is the clock's year): seed or step its census.
 te_demog_state_census = {
@@ -502,7 +455,24 @@ te_demog_state_census = {
 			# the step's window's known kills over its people, for the fourth guard (local te_dg_kill_share)
 			if = {
 				limit = { local_var:te_dg_gap = 1 }
-				te_demog_kill_share_store = yes
+				# THIS = a state at a census a year on (te_demog_state_census, before it seeds or steps): the known kills the step's
+				# window holds (te_dg_kills_in, every kill te_demog_note_kills noted since the last count, Internal Resettlement's
+				# transit dead among them) over the people at that count (te_dg_pop_last), into the local te_dg_kill_share for the
+				# census's fourth guard (te_demog_census_kills_out_of_range, owner 2026-11-19), which te_demog_rates_refresh reads
+				# straight after the census in the same effect. A local, not a variable: it holds for this census only, and the census
+				# sets it 0 first, so a seed or a second pulse in a year reads none; it stays 0 without kills. Not capped: a salvo's
+				# kills booked against a stale state_population can pass the people (#1917), and that is past the bound too. Twin:
+				# demographics_model.kill_share.
+				if = {
+					limit = {
+						has_variable = te_dg_kills_in
+						has_variable = te_dg_pop_last
+					}
+					set_local_variable = {
+						name = te_dg_kill_share
+						value = { value = var:te_dg_kills_in divide = { value = var:te_dg_pop_last min = 1 } }
+					}
+				}
 			}
 			if = {
 				limit = {
@@ -525,34 +495,6 @@ te_demog_state_census = {
 			}
 		}
 		set_variable = { name = te_dg_provinces value = local_var:te_dg_prov }
-	}
-}
-
-# THIS = a country at game start (te_demog_events.1, where ROOT is the country): walk and
-# seed every state, then take the country's census, so 1836 opens with figures. The seeds
-# are off the states' pulses, so each state seeds again at its first pulse.
-te_demog_country_game_start = {
-	# the pension age before any state is seeded (phase 2 step 1)
-	te_demog_pension_age_refresh = yes
-	every_scope_state = {
-		te_demog_walks = yes
-		if = {
-			limit = { te_demog_cohorts_run = yes }
-			te_demog_seed_off_pulse = yes
-		}
-	}
-	if = {
-		limit = { te_demog_cohorts_run = yes }
-		te_demog_country_census = yes
-		# phase 3, under Full: Family Limitation's seed and line (te_demog_fl_effects.txt)
-		te_demog_phase3_game_start = yes
-	}
-	# §2.6: with the census off no seed reads history's frontier mark (te_demog_resettle_effects.txt)
-	else = {
-		every_scope_state = {
-			limit = { has_variable = te_dg_frontier }
-			remove_variable = te_dg_frontier
-		}
 	}
 }
 
@@ -612,7 +554,18 @@ te_demog_prepare = {
 	# phase 2 step 3b: the family policy term and Family Housing's urban share, stored for the tooltips (generated)
 	te_demog_family_policy_store = yes
 	# phase 3: Cultural Hegemony's factor on desired fertility, stored for the tooltips (te_demog_fl_effects.txt)
-	te_demog_hegemon_store = yes
+	# THIS = a state at its census step (te_demog_prepare, before te_demog_desired): the factor this step's desired
+	# fertility takes from Cultural Hegemony, stored so the tooltip matches the step until the next (absent at 1).
+	if = {
+		limit = { te_demog_tfr_hegemon = 1 }
+		if = {
+			limit = { has_variable = te_dg_hegemon }
+			remove_variable = te_dg_hegemon
+		}
+	}
+	else = {
+		set_variable = { name = te_dg_hegemon value = te_demog_tfr_hegemon }
+	}
 	set_variable = { name = te_dg_desired value = te_demog_desired }
 	# women's legal standing, stored with the step's other terms so the tooltips match te_dg_tfr until the next step
 	set_variable = { name = te_dg_natural value = te_demog_tfr_natural }
@@ -731,7 +684,17 @@ te_demog_seed_off_pulse = {
 # the state's population.
 te_demog_seed = {
 	# §2.6: the US frontier's 1836 seed, marked by history (te_demog_resettle_effects.txt), before te_dg_reseed goes
-	te_demog_frontier_begin = yes
+	# THIS = a state at the start of te_demog_seed, before it removes te_dg_reseed. Sets local te_dg_fr_on and the ratios.
+	set_local_variable = { name = te_dg_fr_on value = 0 }
+	if = {
+		limit = { has_variable = te_dg_frontier }
+		set_local_variable = { name = te_dg_fr_on value = 1 }
+		te_demog_frontier_ratios = yes
+		if = {
+			limit = { has_variable = te_dg_reseed }
+			remove_variable = te_dg_frontier
+		}
+	}
 	if = {
 		limit = { has_variable = te_dg_reseed }
 		remove_variable = te_dg_reseed
@@ -748,7 +711,23 @@ te_demog_seed = {
 	}
 	te_demog_prepare = yes
 	# phase 3: a seed once ageing is slowed builds its adults' survivorship with the treated (te_demog_lx_effects.txt)
-	te_demog_lx_seed_begin = yes
+	# THIS = a state, in its seed after te_demog_prepare (demographics_model.seed): once ageing is slowed (an owner with a carrier)
+	# the seed's adults survive at the blend of the untreated and the treated share E at the steady biological age of the
+	# current rate; sets local te_dg_lx_seed_on, E and r, and the age groups' rates for the lookups (the seed's rates have no
+	# on-top scales, so both sets are the model's own; the seed re-enters group 0 after this).
+	set_local_variable = { name = te_dg_lx_seed_on value = 0 }
+	if = {
+		limit = { te_demog_lx_carrier_on > 0 }
+		te_demog_lx_access = yes
+		set_local_variable = { name = te_dg_lx_e value = local_var:te_dg_lx_target }
+		set_local_variable = { name = te_dg_lx_rr value = te_demog_lx_rate }
+		if = {
+			limit = { local_var:te_dg_lx_e > 0 }
+			set_local_variable = { name = te_dg_lx_seed_on value = 1 }
+			te_demog_lx_group_rates_unscaled = yes
+			te_demog_lx_group_rates_scaled = yes
+		}
+	}
 	# demographics_model.nrr: the life table's sum is radix 100,000 x births per 100,000
 	set_local_variable = {
 		name = te_dg_nrr
@@ -1171,7 +1150,12 @@ te_demog_work_walk_init = {
 	set_local_variable = { name = te_dg_w_wbase value = 0 }
 	set_local_variable = { name = te_dg_w_wf value = 0 }
 	# Largest Cities: the people at work for each of the state's towns (te_demog_place_effects.txt)
-	te_demog_town_walk_init = yes
+	# THIS = a state, from te_demog_work_walk_init (before the walk's pop loop): the five counts.
+	set_local_variable = { name = te_dg_tw_w1 value = 0 }
+	set_local_variable = { name = te_dg_tw_w2 value = 0 }
+	set_local_variable = { name = te_dg_tw_w3 value = 0 }
+	set_local_variable = { name = te_dg_tw_w4 value = 0 }
+	set_local_variable = { name = te_dg_tw_w5 value = 0 }
 }
 
 # Pop scope, the walk's last line per pop: the lower strata, the pop's own working-adult ratio and the engine's
@@ -1308,7 +1292,18 @@ te_demog_work_finish = {
 		set_local_variable = { name = te_dg_wk_m value = var:te_dg_pm }
 		te_demog_work_pool_part = yes
 	}
-	te_demog_work_finish_step2 = yes
+	# Phase 2 step 2, in te_demog_work_finish after the pool's part(s): the workers past the end over people (te_dg_wk_past, the
+	# panel's hover) and women's share of the workers at the work deaths' ages (te_dg_fws_wk, which splits work deaths under
+	# Full at the next step; none without workers there, and the law's share stands in).
+	set_variable = { name = te_dg_wk_past value = { value = local_var:te_dg_acc_past divide = { value = local_var:te_dg_raw min = 1 } } }
+	if = {
+		limit = { local_var:te_dg_acc_wsa > 0 }
+		set_variable = { name = te_dg_fws_wk value = { value = local_var:te_dg_acc_wsf divide = { value = local_var:te_dg_acc_wsa min = 0.00001 } } }
+	}
+	else_if = {
+		limit = { has_variable = te_dg_fws_wk }
+		remove_variable = te_dg_fws_wk
+	}
 	change_local_variable = { name = te_dg_acc_need add = { value = local_var:te_dg_wk_born multiply = te_demog_k_need_newborn } }
 	set_variable = { name = te_dg_wa_share value = { value = local_var:te_dg_acc_wa divide = { value = local_var:te_dg_raw min = 1 } } }
 	set_variable = { name = te_dg_at_work value = { value = local_var:te_dg_acc_wk divide = { value = local_var:te_dg_acc_wa min = 1 } } }
@@ -1366,21 +1361,6 @@ te_demog_work_pool_part = {
 				multiply = local_var:te_dg_wk_sh
 			}
 		}
-	}
-}
-
-# Phase 2 step 2, in te_demog_work_finish after the pool's part(s): the workers past the end over people (te_dg_wk_past, the
-# panel's hover) and women's share of the workers at the work deaths' ages (te_dg_fws_wk, which splits work deaths under
-# Full at the next step; none without workers there, and the law's share stands in).
-te_demog_work_finish_step2 = {
-	set_variable = { name = te_dg_wk_past value = { value = local_var:te_dg_acc_past divide = { value = local_var:te_dg_raw min = 1 } } }
-	if = {
-		limit = { local_var:te_dg_acc_wsa > 0 }
-		set_variable = { name = te_dg_fws_wk value = { value = local_var:te_dg_acc_wsf divide = { value = local_var:te_dg_acc_wsa min = 0.00001 } } }
-	}
-	else_if = {
-		limit = { has_variable = te_dg_fws_wk }
-		remove_variable = te_dg_fws_wk
 	}
 }
 
@@ -1637,49 +1617,6 @@ te_demog_note_kills = {
 	}
 }
 
-# THIS = a state: people the mod's own script killed here as war dead (the Space
-# Forces Base's Spacers who died with their ships and as marines, space forces
-# personnel design § 5.3). The next step takes them from the conscription pool's
-# ages (te_dg_fam, te_dg_faw), as it takes the country's war dead that
-# te_demog_share_war_dead hands out, rather than from every age as known kills.
-# The same guards as te_demog_note_kills.
-te_demog_note_war_dead = {
-	if = {
-		limit = {
-			te_demog_cohorts_run = yes
-			te_demog_has_census = yes
-		}
-		if = {
-			limit = { NOT = { has_variable = te_dg_war_in } }
-			set_variable = { name = te_dg_war_in value = 0 }
-		}
-		change_variable = { name = te_dg_war_in add = $VALUE$ }
-		# the History charts' war pip counts them with the owner's war dead (te_demog_history_effects.txt; 2026-12-04)
-		owner = { te_demog_history_note_war = { VALUE = $VALUE$ } }
-	}
-}
-
-# THIS = a state at a census a year on (te_demog_state_census, before it seeds or steps): the known kills the step's
-# window holds (te_dg_kills_in, every kill te_demog_note_kills noted since the last count, Internal Resettlement's
-# transit dead among them) over the people at that count (te_dg_pop_last), into the local te_dg_kill_share for the
-# census's fourth guard (te_demog_census_kills_out_of_range, owner 2026-11-19), which te_demog_rates_refresh reads
-# straight after the census in the same effect. A local, not a variable: it holds for this census only, and the census
-# sets it 0 first, so a seed or a second pulse in a year reads none; it stays 0 without kills. Not capped: a salvo's
-# kills booked against a stale state_population can pass the people (#1917), and that is past the bound too. Twin:
-# demographics_model.kill_share.
-te_demog_kill_share_store = {
-	if = {
-		limit = {
-			has_variable = te_dg_kills_in
-			has_variable = te_dg_pop_last
-		}
-		set_local_variable = {
-			name = te_dg_kill_share
-			value = { value = var:te_dg_kills_in divide = { value = var:te_dg_pop_last min = 1 } }
-		}
-	}
-}
-
 # THIS = a country, monthly. The dead of every war it is in, summed; the month's
 # rise goes to the year's total (the Wealth Concentration war shock reads it at
 # the yearly pulse, whatever the rule) and, while the census runs, at once to the
@@ -1852,65 +1789,35 @@ te_demog_country_lists = {
 		root = { add_to_variable_list = { name = te_dg_mt_states target = scope:te_dg_it } }
 	}
 	# Largest Cities: its ten largest towns, a slot each (te_demog_place_effects.txt)
-	te_demog_town_country = yes
-}
-
-# THIS = ROOT = a country at its monthly pulse (te_demog_country_monthly_on_action): the panel's lists drawn again from
-# the states it holds now, behind the gates the civil-war repair uses (the cohorts run, and the country has had a
-# census). Issue #2392: the census draws them once a year, so a state lost, merged or split since stayed listed for
-# up to a year. Byzantium's part of Yemen (state 33554462) went to Arabia between January and April 2029 and merged
-# into Arabia's part; the Youth and Metropolis lists kept naming it until the country census of autumn 2029, and each
-# frame the panel was open, its two rows logged has_variable errors on NULL_STATE. A clear and a fresh draw drop such
-# an entry: that census's own draw dropped this one. Each state's figures change only at its own census, so a
-# month's draw differs from the census's only where a state changed hands or a state's census has run since.
-te_demog_country_lists_monthly = {
-	if = {
-		limit = {
-			te_demog_cohorts_run = yes
-			has_variable = te_dg_census_year
+	# THIS = ROOT = a country, from te_demog_country_lists: its ten largest towns, a slot each. Each pass takes the largest
+	# town no slot holds yet, from the state whose next town that is (te_dg_tw_cur), and moves that state on to its next.
+	every_scope_state = {
+		if = {
+			limit = {
+				te_demog_has_census = yes
+				has_variable = te_dg_tw_n
+			}
+			set_variable = { name = te_dg_tw_cur value = 1 }
 		}
-		te_demog_country_lists = yes
-	}
-}
-
-# THIS = a country at the yearly country pulse, on its own day (ROOT = the country). Task 12 adds to it.
-# The war shock reads the year's war dead, which the monthly snapshot keeps whatever the rule, and
-# then they are cleared: the states took theirs month by month while the census ran
-# (te_demog_country_monthly), and dead from months with the census off are never shared out later.
-# The national Wealth Concentration, #822's modifiers and the country's Gini follow from this
-# year's state scores, whatever the rule, before the census reads them.
-te_demog_country_yearly = {
-	# phase 3: the market threshold for longevity care falls a year (te_demog_lx_effects.txt)
-	te_demog_lx_market_step = yes
-	te_demog_pension_age_refresh = yes
-	# phase 2 step 2: a linked pension age moves a year toward its target (te_demog_work_effects.txt)
-	te_demog_pension_link_drift = yes
-	te_demog_wc_war_shock = yes
-	if = {
-		limit = { has_variable = te_dg_war_year }
-		set_variable = { name = te_dg_war_year value = 0 }
-	}
-	te_demog_wc_national = yes
-	# once a game: the partnership and the Scale of Fortunes term's engine facts (te_demog_wealth_effects.txt)
-	te_demog_wc_fortunes_selfchecks = yes
-	# under fast mode's clock the census follows the clock's steps (te_demog_country_clock_census)
-	if = {
-		limit = {
-			te_demog_cohorts_run = yes
-			NOT = { te_demog_clock_on = yes }
+		else_if = {
+			limit = { has_variable = te_dg_tw_cur }
+			remove_variable = te_dg_tw_cur
 		}
-		te_demog_country_census = yes
-		# phase 3, under Full: Family Limitation's census year and Cultural Hegemony's drift (te_demog_fl_effects.txt)
-		te_demog_phase3_yearly = yes
-		# phase 3: once a game, whether a state's neighbours read across land and straits (te_debug_demog_effects.txt)
-		te_debug_demog_neighbours_selfcheck = yes
 	}
-	# phase 2 step 2: the AI's pension position, after the census set this year's bill
-	te_demog_pension_ai = yes
-	# phase 3: the longevity gap's country modifier off outside Full, which the census's own refresh can't reach
-	te_demog_lx_politics_clear = yes
-	# uploaded minds: the research cancel and the Devout's approval off outside Full (te_demog_um_effects.txt)
-	te_demog_um_clear_outside_full = yes
+	te_demog_town_slot = { I = 1 }
+	te_demog_town_slot = { I = 2 }
+	te_demog_town_slot = { I = 3 }
+	te_demog_town_slot = { I = 4 }
+	te_demog_town_slot = { I = 5 }
+	te_demog_town_slot = { I = 6 }
+	te_demog_town_slot = { I = 7 }
+	te_demog_town_slot = { I = 8 }
+	te_demog_town_slot = { I = 9 }
+	te_demog_town_slot = { I = 10 }
+	every_scope_state = {
+		limit = { has_variable = te_dg_tw_cur }
+		remove_variable = te_dg_tw_cur
+	}
 }
 
 # THIS = a country (phase 2 step 1; docs/superpowers/archive/specs/2026-10-12-demographics-phase2-consequences-design.md §1.2):
@@ -1972,7 +1879,24 @@ te_demog_step_begin = {
 	te_demog_practices_neighbours = yes
 	te_demog_practices_step = yes
 	# phase 2 step 4: the ring's sex balance, which the year's fertility and women's rate read (te_dg_sxb)
-	te_demog_sex_births_store = yes
+	# THIS = a state, at the start of its step before te_demog_prepare (te_demog_step_begin): the ring's sex balance, the
+	# census's last figure (men per 100 women aged 20-59), which the year's children per woman (te_demog_tfr_sex) and
+	# women's rate (te_demog_sex_women_add) read. Stored only where men are short, below te_demog_k_sex_fewer_from, so a
+	# state at peace keeps no variable for it; a seed removes it (demographics_model.step's sex_balance). While
+	# te_demog_k_sex_effects is 0 (held back: demographics_params.SEX_BALANCE_EFFECTS) nothing is stored, so both terms stay
+	# neutral.
+	if = {
+		limit = { has_variable = te_dg_sxb }
+		remove_variable = te_dg_sxb
+	}
+	if = {
+		limit = {
+			te_demog_k_sex_effects > 0
+			has_variable = te_dg_sex_balance
+			var:te_dg_sex_balance < te_demog_k_sex_fewer_from
+		}
+		set_variable = { name = te_dg_sxb value = var:te_dg_sex_balance }
+	}
 	te_demog_prepare = yes
 	# phase 3, the late game: eligibility, cover and the age groups' own rates once a carrier or treated people exist
 	# (te_demog_lx_effects.txt; local te_dg_lx_on)
@@ -2524,23 +2448,6 @@ te_demog_cause_deaths_second = {
 	}
 }
 
-# THIS = a country, in te_demog_country_census (issue #1029): the sums of its states' deaths by cause, locals
-# te_dg_c_dc_<slice>, over the states that have them (a census from before this build has none until its next step).
-te_demog_cause_deaths_country_init = {
-	set_local_variable = { name = te_dg_c_dc_inf value = 0 }
-	set_local_variable = { name = te_dg_c_dc_ext value = 0 }
-	set_local_variable = { name = te_dg_c_dc_chr value = 0 }
-	set_local_variable = { name = te_dg_c_dc_work value = 0 }
-	set_local_variable = { name = te_dg_c_dc_mat value = 0 }
-	set_local_variable = { name = te_dg_c_dc_war value = 0 }
-	set_local_variable = { name = te_dg_c_dc_kill value = 0 }
-	set_local_variable = { name = te_dg_c_dc_inf_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_chr_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_ext_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_work_top value = 0 }
-	set_local_variable = { name = te_dg_c_dc_war_top value = 0 }
-}
-
 # THIS = a census state, in te_demog_country_census's walk (the locals are the country's effect's).
 te_demog_cause_deaths_country_add = {
 	if = {
@@ -2741,22 +2648,84 @@ te_demog_country_census = {
 	set_local_variable = { name = te_dg_c_cdrm_pm value = 0 }
 	set_local_variable = { name = te_dg_c_mat_w value = 0 }
 	set_local_variable = { name = te_dg_c_mat_p value = 0 }
-	te_demog_cause_deaths_country_init = yes
+	# THIS = a country, in te_demog_country_census (issue #1029): the sums of its states' deaths by cause, locals
+	# te_dg_c_dc_<slice>, over the states that have them (a census from before this build has none until its next step).
+	set_local_variable = { name = te_dg_c_dc_inf value = 0 }
+	set_local_variable = { name = te_dg_c_dc_ext value = 0 }
+	set_local_variable = { name = te_dg_c_dc_chr value = 0 }
+	set_local_variable = { name = te_dg_c_dc_work value = 0 }
+	set_local_variable = { name = te_dg_c_dc_mat value = 0 }
+	set_local_variable = { name = te_dg_c_dc_war value = 0 }
+	set_local_variable = { name = te_dg_c_dc_kill value = 0 }
+	set_local_variable = { name = te_dg_c_dc_inf_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_chr_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_ext_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_work_top value = 0 }
+	set_local_variable = { name = te_dg_c_dc_war_top value = 0 }
 	# uploaded minds: the year's uploads and eligible deaths (te_demog_um_effects.txt)
-	te_demog_um_country_init = yes
+	# THIS = a country, in te_demog_country_census before its walk: the year's sums of its states' uploads and eligible
+	# deaths (locals te_dg_c_um_new, te_dg_c_um_elig).
+	set_local_variable = { name = te_dg_c_um_new value = 0 }
+	set_local_variable = { name = te_dg_c_um_elig value = 0 }
+	# Living to 100 counting uploads, by people over the late states (te_demog_lx_country_add's weights)
+	set_local_variable = { name = te_dg_c_um_l100 value = 0 }
+	set_local_variable = { name = te_dg_c_um_lpm value = 0 }
 	te_demog_practices_country_init = yes
 	# phase 3: Family Limitation's and Cultural Hegemony's inputs (te_demog_fl_effects.txt)
-	te_demog_fl_country_init = yes
+	# THIS = a country at its census (te_demog_country_census): the sums, initialised before the walk over the states,
+	# added inside it (after the local te_dg_c_s_pm, the state's people in millions) and stored after it.
+	set_local_variable = { name = te_dg_c_fl_agr value = 0 }
+	set_local_variable = { name = te_dg_c_fl_lit value = 0 }
+	set_local_variable = { name = te_dg_c_fl_ero value = 0 }
+	set_local_variable = { name = te_dg_c_des_w value = 0 }
+	set_local_variable = { name = te_dg_c_des_n value = 0 }
 	# phase 2 step 2: the work figures' people-weighted sums (te_demog_work_effects.txt)
-	te_demog_work_country_init = yes
+	# THIS = a country, before te_demog_country_census's state loop: the people-weighted sums' locals (weights in
+	# millions of people, te_dg_c_s_pm, as the country's e0).
+	set_local_variable = { name = te_dg_c_wk_pm value = 0 }
+	set_local_variable = { name = te_dg_c_wa_w value = 0 }
+	set_local_variable = { name = te_dg_c_wkr_w value = 0 }
+	set_local_variable = { name = te_dg_c_pens_w value = 0 }
+	set_local_variable = { name = te_dg_c_need_w value = 0 }
+	set_local_variable = { name = te_dg_c_old_w value = 0 }
+	set_local_variable = { name = te_dg_c_past_w value = 0 }
+	set_local_variable = { name = te_dg_c_wfe_pm value = 0 }
+	set_local_variable = { name = te_dg_c_wfe_w value = 0 }
 	# phase 3: the late figures' (te_demog_lx_effects.txt)
-	te_demog_lx_country_init = yes
+	# THIS = ROOT = a country, in te_demog_country_census (around te_demog_work_country_add): the late figures' people-weighted
+	# sums over its census states with a late step behind them.
+	te_demog_lx_country_bio_init = yes
+	# the mean age at childbirth and the births to women of 50 and over, weighted by births, over every census state
+	set_local_variable = { name = te_dg_c_mab_b value = 0 }
+	set_local_variable = { name = te_dg_c_mab_w value = 0 }
+	set_local_variable = { name = te_dg_c_b50_w value = 0 }
+	set_local_variable = { name = te_dg_c_lx_pm value = 0 }
+	set_local_variable = { name = te_dg_c_lx_e value = 0 }
+	set_local_variable = { name = te_dg_c_lx_pub value = 0 }
+	set_local_variable = { name = te_dg_c_lx_l100 value = 0 }
+	set_local_variable = { name = te_dg_c_lx_l100t value = 0 }
+	set_local_variable = { name = te_dg_c_lx_l100u value = 0 }
+	set_local_variable = { name = te_dg_c_lx_oac value = 0 }
+	set_local_variable = { name = te_dg_c_lx_age value = 0 }
+	set_local_variable = { name = te_dg_c_lx_bio value = 0 }
 	every_scope_state = {
 		limit = { te_demog_has_census = yes }
 		te_demog_add_bands_to_root = yes
 		set_local_variable = { name = te_dg_c_s_pm value = { value = var:te_dg_people divide = 1000000 } }
 		te_demog_practices_country_add = yes
-		te_demog_fl_country_add = yes
+		# THIS = a census state, inside the country's walk; under Full only, the sums' only reader (a census state has the
+		# walk's te_dg_agr_share and te_dg_lit: the walk runs before the census each year, whatever the rule).
+		if = {
+			limit = { te_demog_effects_run = yes }
+			change_local_variable = { name = te_dg_c_fl_agr add = { value = var:te_dg_agr_share multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_fl_lit add = { value = var:te_dg_lit multiply = local_var:te_dg_c_s_pm } }
+			change_local_variable = { name = te_dg_c_fl_ero add = { value = te_demog_pr_erosion_contraception multiply = local_var:te_dg_c_s_pm } }
+			if = {
+				limit = { has_variable = te_dg_desired }
+				change_local_variable = { name = te_dg_c_des_w add = { value = var:te_dg_desired multiply = var:te_dg_w1549 } }
+				change_local_variable = { name = te_dg_c_des_n add = var:te_dg_w1549 }
+			}
+		}
 		te_demog_work_country_add = yes
 		te_demog_lx_country_add = yes
 		set_local_variable = { name = te_dg_c_s_um value = { value = var:te_dg_urban divide = 100000 } }
@@ -2868,7 +2837,17 @@ te_demog_country_census = {
 		te_demog_band_figures = { B = te_dg_cb }
 		te_demog_store_figures = yes
 		te_demog_practices_country_store = yes
-		te_demog_fl_country_store = yes
+		# THIS = the country, after the walk, with at least one census state (local te_dg_c_pm, its people in millions).
+		if = {
+			limit = { te_demog_effects_run = yes }
+			set_variable = { name = te_dg_fl_agr value = { value = local_var:te_dg_c_fl_agr divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+			set_variable = { name = te_dg_fl_lit value = { value = local_var:te_dg_c_fl_lit divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+			set_variable = { name = te_dg_fl_ero value = { value = local_var:te_dg_c_fl_ero divide = { value = local_var:te_dg_c_pm min = 0.00001 } } }
+			if = {
+				limit = { local_var:te_dg_c_des_n > 0 }
+				set_variable = { name = te_dg_desired value = { value = local_var:te_dg_c_des_w divide = { value = local_var:te_dg_c_des_n min = 1 } } }
+			}
+		}
 		te_demog_lx_country_store = yes
 		# phase 2 step 2: the work figures, then the pension and health bills
 		te_demog_work_country_store = yes

@@ -100,7 +100,27 @@ te_ai_power_pass_effect = {
 				min = 0
 				max = 1
 				check_range_bounds = no
-				te_ai_power_queue_batch = yes
+				# State scope. Queues te_ai_power_levels_wanted levels of the coal and oil plant as government construction, and
+				# starts following them: te_ai_power_base is the plant levels the state held then, te_ai_power_want the levels
+				# asked for.
+				set_variable = { name = te_ai_power_want value = te_ai_power_levels_wanted }
+				set_variable = { name = te_ai_power_base value = te_ai_power_plant_levels }
+				set_variable = { name = te_ai_power_months value = 0 }
+				set_variable = { name = te_ai_power_queued value = 0 }
+				while = {
+					limit = { var:te_ai_power_queued < var:te_ai_power_want }
+					start_building_construction = building_power_plant
+					change_variable = { name = te_ai_power_queued add = 1 }
+				}
+				remove_variable = te_ai_power_queued
+				set_variable = te_ai_power_pending
+				te_ai_power_count = { NAME = te_ai_power_g_batches ADD = 1 }
+				te_ai_power_count = { NAME = te_ai_power_g_levels ADD = var:te_ai_power_want }
+				if = {
+					limit = { te_ai_power_cohort_g < TE_AI_POWER_COHORT }
+					set_variable = te_ai_power_in_cohort
+					te_ai_power_count = { NAME = te_ai_power_g_cohort ADD = 1 }
+				}
 			}
 		}
 		if = {
@@ -164,30 +184,6 @@ te_ai_power_reach_refresh = {
 				set_variable = { name = te_ai_power_rplants_max value = scope:te_ai_power_member.te_ai_power_plants_all }
 			}
 		}
-	}
-}
-
-# State scope. Queues te_ai_power_levels_wanted levels of the coal and oil plant as government construction, and
-# starts following them: te_ai_power_base is the plant levels the state held then, te_ai_power_want the levels
-# asked for.
-te_ai_power_queue_batch = {
-	set_variable = { name = te_ai_power_want value = te_ai_power_levels_wanted }
-	set_variable = { name = te_ai_power_base value = te_ai_power_plant_levels }
-	set_variable = { name = te_ai_power_months value = 0 }
-	set_variable = { name = te_ai_power_queued value = 0 }
-	while = {
-		limit = { var:te_ai_power_queued < var:te_ai_power_want }
-		start_building_construction = building_power_plant
-		change_variable = { name = te_ai_power_queued add = 1 }
-	}
-	remove_variable = te_ai_power_queued
-	set_variable = te_ai_power_pending
-	te_ai_power_count = { NAME = te_ai_power_g_batches ADD = 1 }
-	te_ai_power_count = { NAME = te_ai_power_g_levels ADD = var:te_ai_power_want }
-	if = {
-		limit = { te_ai_power_cohort_g < TE_AI_POWER_COHORT }
-		set_variable = te_ai_power_in_cohort
-		te_ai_power_count = { NAME = te_ai_power_g_cohort ADD = 1 }
 	}
 }
 

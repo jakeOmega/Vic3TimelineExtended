@@ -193,9 +193,9 @@ class PressTest(unittest.TestCase):
     def test_its_quarter(self):
         quarter = flat(ORG_EFFECTS, "te_pa_org_quarter")
         frozen = quarter.index("limit = { te_pa_org_frozen = no }")
-        self.assertLess(frozen, quarter.index("te_pa_org_press_quarter = yes"))
-        self.assertLess(quarter.index("te_pa_org_stage_read = yes"), quarter.index("te_pa_org_press_quarter = yes"))
-        pq = flat(ORG_EFFECTS, "te_pa_org_press_quarter")
+        self.assertLess(frozen, quarter.index("te_pa_org_press_end = yes"))
+        self.assertLess(quarter.index("te_pa_org_stage_read = yes"), quarter.index("te_pa_org_press_end = yes"))
+        pq = flat(ORG_EFFECTS, "te_pa_org_quarter")
         # open: the step, and its end at 0; closed: its end
         self.assertIn("if = { limit = { te_pa_org_press_open = no } te_pa_org_press_end = yes } else = { "
                       "te_pa_strength_step = { H = press } if = { limit = { te_pa_v_press <= 0 } "
@@ -233,7 +233,8 @@ class PressTest(unittest.TestCase):
                       flat(OSA_EFFECTS, "te_pa_org_suspend"))
 
     def test_the_list_and_the_exposure(self):
-        rebuild = flat(POL_EFFECTS, "te_pa_presses_rebuild")
+        # the presses' rebuild (te_pa_politics_quarter_start's body, written into te_pa_quarter)
+        rebuild = flat("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         self.assertIn("every_political_movement = { limit = { has_variable = te_pa_init te_pa_is_ma = yes "
                       "te_pa_v_press > 0 }", rebuild)
         hits = flat(POL_TRIGGERS, "te_pa_press_hits")

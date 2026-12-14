@@ -145,7 +145,18 @@ te_pa_osa_em_off_sgui = {
 	effect = {
 		save_scope_as = te_pa_home
 		scope:te_pa_row = { var:te_pa_r_firm ?= { save_scope_as = te_pa_act_firm } }
-		te_pa_osa_em_off = yes
+		# Lifted by hand: its benefits end at once; its costs end at the next refresh, so a month set is a month paid.
+		custom_tooltip = {
+			text = te_pa_osa_em_off_does_tt
+			remove_variable = te_pa_c_emergency
+			te_pa_drop = { VAR = te_pa_c_em_none_since }
+		}
+		hidden_effect = {
+			scope:te_pa_act_firm ?= {
+				te_pa_ledger_firm = { VERB = 382 }
+				te_pa_row_sync = yes
+			}
+		}
 	}
 }
 
@@ -404,11 +415,26 @@ te_pa_lc_rq_sgui = {
 			if = {
 				limit = { has_variable = te_pa_lc_rq_click }
 				remove_variable = te_pa_lc_rq_click
-				te_pa_lc_rq_find = yes
+				# Country scope, the button (te_pa_lc_rq_sgui): the organization of the line clicked, read through its row
+				# (scope:te_pa_row, the GUI's), saved as scope:te_pa_lc_rq_mv; none where the row's organization may not be asked.
+				clear_saved_scope = te_pa_lc_rq_mv
+				scope:te_pa_row ?= {
+					if = {
+						limit = { te_pa_lc_rq_row_is = yes }
+						var:te_pa_r_firm = { save_scope_as = te_pa_lc_rq_mv }
+					}
+				}
 				scope:te_pa_lc_rq_mv ?= {
 					if = {
 						limit = { te_pa_lc_rq_can = yes }
-						te_pa_lc_rq = yes
+						# Political movement scope, the organization asked (scope:te_pa_home its country, scope:te_pa_lc_rq_st the state; the
+						# button's click runs it only while te_pa_lc_rq_can holds): it pays the price in Favor (te_pa_lc_rq_price) and opens a
+						# local there at once, as its own verb does (te_pa_lc_open_at), its line 472. It spends no Funds: the government asked.
+						# No request names a culture or a religion: the government names a state, and the organization is the one it already
+						# is. Its hover is the button's own (te_pa_lc_rq_pay_c_tt, te_pa_lc_rq_does_tt): the click is hidden.
+						save_scope_value_as = { name = te_pa_lc_rq_paid value = te_pa_lc_rq_price }
+						te_pa_favor_set = { BY = te_pa_fv_by_lc_rq WHY = spent }
+						te_pa_gen_lc_do = { DO = te_pa_lc_rq_mv }
 						te_pa_row_sync = yes
 					}
 				}

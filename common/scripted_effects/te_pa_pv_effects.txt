@@ -148,50 +148,67 @@ te_pa_pv_refresh_now = {
 					add_modifier = { name = te_pa_pv_legit multiplier = var:te_pa_pv_s_legit }
 				}
 				te_pa_gen_pv_resent_refresh = yes
-				te_pa_pv_patron_refresh = yes
+				# Country scope, ROOT this country (te_pa_pv_refresh_now). Patronage Appointments please the organization's own group
+				# (§ 7.2, grant 1): te_pa_pv_patron, untimed, +1 approval a grant, from a ladder of literals (te_pa_pv_patron_ladder).
+				every_interest_group = {
+					set_variable = { name = te_pa_pv_pat_ig value = 0 }
+				}
+				every_political_movement = {
+					limit = {
+						has_variable = te_pa_init
+						has_variable = te_pa_pv_pat
+					}
+					var:te_pa_ma_ig ?= {
+						change_variable = { name = te_pa_pv_pat_ig add = 1 }
+					}
+				}
+				every_interest_group = {
+					# Interest group scope (te_pa_pv_pat_ig staged on it): te_pa_pv_patron at its count, up to three, removed first.
+					remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_patron }
+					if = {
+						limit = { var:te_pa_pv_pat_ig >= 3 }
+						add_modifier = { name = te_pa_pv_patron multiplier = 3 }
+					}
+					else_if = {
+						limit = { var:te_pa_pv_pat_ig >= 2 }
+						add_modifier = { name = te_pa_pv_patron multiplier = 2 }
+					}
+					else_if = {
+						limit = { var:te_pa_pv_pat_ig >= 1 }
+						add_modifier = { name = te_pa_pv_patron multiplier = 1 }
+					}
+					remove_variable = te_pa_pv_pat_ig
+				}
 				# the organization privileges of 2026-12-09: their groups' marks, and Guaranteed Representation's clout
 				te_pa_pv_ig_marks = yes
-				te_pa_pv_rsv_refresh = yes
+				# Country scope, the country's refresh (te_pa_pv_refresh_now, its one site): Guaranteed Representation's seats raise
+				# its group's clout (te_pa_pv_rsv_clout, untimed, once however many of the group's organizations hold it), and a group
+				# none of whose organizations holds it loses it.
+				every_interest_group = {
+					set_variable = { name = te_pa_pv_rsv_ig value = 0 }
+				}
+				every_political_movement = {
+					limit = {
+						has_variable = te_pa_init
+						has_variable = te_pa_pv_rsv
+					}
+					var:te_pa_ma_ig ?= { set_variable = { name = te_pa_pv_rsv_ig value = 1 } }
+				}
+				every_interest_group = {
+					if = {
+						limit = { var:te_pa_pv_rsv_ig ?= 1 }
+						if = {
+							limit = { NOT = { has_modifier = te_pa_pv_rsv_clout } }
+							add_modifier = { name = te_pa_pv_rsv_clout }
+						}
+					}
+					else = {
+						remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }
+					}
+					remove_variable = te_pa_pv_rsv_ig
+				}
 			}
 		}
-	}
-}
-
-# Country scope, ROOT this country (te_pa_pv_refresh_now). Patronage Appointments please the organization's own group
-# (§ 7.2, grant 1): te_pa_pv_patron, untimed, +1 approval a grant, from a ladder of literals (te_pa_pv_patron_ladder).
-te_pa_pv_patron_refresh = {
-	every_interest_group = {
-		set_variable = { name = te_pa_pv_pat_ig value = 0 }
-	}
-	every_political_movement = {
-		limit = {
-			has_variable = te_pa_init
-			has_variable = te_pa_pv_pat
-		}
-		var:te_pa_ma_ig ?= {
-			change_variable = { name = te_pa_pv_pat_ig add = 1 }
-		}
-	}
-	every_interest_group = {
-		te_pa_pv_patron_ladder = yes
-		remove_variable = te_pa_pv_pat_ig
-	}
-}
-
-# Interest group scope (te_pa_pv_pat_ig staged on it): te_pa_pv_patron at its count, up to three, removed first.
-te_pa_pv_patron_ladder = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_patron }
-	if = {
-		limit = { var:te_pa_pv_pat_ig >= 3 }
-		add_modifier = { name = te_pa_pv_patron multiplier = 3 }
-	}
-	else_if = {
-		limit = { var:te_pa_pv_pat_ig >= 2 }
-		add_modifier = { name = te_pa_pv_patron multiplier = 2 }
-	}
-	else_if = {
-		limit = { var:te_pa_pv_pat_ig >= 1 }
-		add_modifier = { name = te_pa_pv_patron multiplier = 1 }
 	}
 }
 
@@ -249,7 +266,11 @@ te_pa_pv_month = {
 		}
 		every_company = {
 			limit = { has_variable = te_pa_pv_champ }
-			te_pa_pv_champ_end = { VERB = 483 }
+			# Company scope. The grant's end, at no cost: the law no longer names champions (483), or the record is cleared. Its
+			# line, its row. The country's refresh is the caller's.
+			te_pa_drop = { VAR = te_pa_pv_champ }
+			te_pa_ledger_firm = { VERB = 483 }
+			te_pa_row_sync = yes
 		}
 	}
 	# Council Seat and Patronage end under Anarchy, Guaranteed Procurement where private ownership has ended, and
@@ -380,8 +401,48 @@ te_pa_pv_month = {
 	}
 	# A negotiated liability whose Favor ran out goes to the player (te_pa.480), and a covert oversight's scandal runs
 	# its five years (§ 6.2).
-	te_pa_pv_ask_month = yes
-	te_pa_pv_scandal_refresh = yes
+	# Country scope, the month (te_pa_pv_month): one asked liability at a time goes to te_pa.480, a firm's before an
+	# organization's. Only a player negotiates (§ 10); an AI country left holding one (a player's, after a switch) gets
+	# the event too and lets it lapse (its ai_chance).
+	# A staged ask whose event never fired (the actor ended first) clears, so the queue moves on.
+	if = {
+		limit = {
+			has_variable = te_pa_pv_ask_actor
+			NOT = { var:te_pa_pv_ask_actor ?= { te_pa_pv_asks = yes } }
+		}
+		te_pa_drop = { VAR = te_pa_pv_ask_actor }
+		te_pa_drop = { VAR = te_pa_pv_ask_id }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_pa_pv_ask_actor } }
+		if = {
+			limit = { any_company = { te_pa_pv_asks = yes } }
+			random_company = {
+				limit = { te_pa_pv_asks = yes }
+				te_pa_pv_ask_stage = yes
+			}
+		}
+		else_if = {
+			limit = { any_political_movement = { te_pa_pv_asks = yes } }
+			random_political_movement = {
+				limit = { te_pa_pv_asks = yes }
+				te_pa_pv_ask_stage = yes
+			}
+		}
+	}
+	# Country scope, the month (te_pa_pv_month): the scandal's one refresh site. Its copy goes, and comes back while
+	# its end month is ahead; once past, its variable goes too.
+	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }
+	if = {
+		limit = { has_variable = te_pa_pv_scandal_until }
+		if = {
+			limit = { te_pa_cn_w_open = { VAR = te_pa_pv_scandal_until } }
+			add_modifier = { name = te_pa_pv_scandal }
+		}
+		else = {
+			remove_variable = te_pa_pv_scandal_until
+		}
+	}
 	te_pa_pv_refresh_now = yes
 }
 
@@ -448,16 +509,6 @@ te_pa_pv_migrate_if = {
 	}
 }
 
-# Company scope, the turn (te_pa_turn, after the year's fade of Grievance): Burden's Grievance (§ 5.3).
-te_pa_pv_turn = {
-	if = {
-		limit = { te_pa_pv_burden_griev_value > 0 }
-		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
-	}
-	# Package 3 (§ 5.6): its negotiated liabilities' Favor charge, or the government's answer asked.
-	te_pa_pv_neg_turn = yes
-}
-
 # Actor scope. Grievance up by BY (a script value or a number in the actor's scope).
 te_pa_pv_griev_add = {
 	if = {
@@ -502,37 +553,6 @@ te_pa_pv_champ_set = {
 		te_pa_ledger_firm = { VERB = $VERB$ }
 		te_pa_row_sync = yes
 	}
-}
-
-# Company scope. The grant's end, at no cost: the law no longer names champions (483), or the record is cleared. Its
-# line, its row. The country's refresh is the caller's.
-te_pa_pv_champ_end = {
-	te_pa_drop = { VAR = te_pa_pv_champ }
-	te_pa_ledger_firm = { VERB = $VERB$ }
-	te_pa_row_sync = yes
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Name a Champion, from its page (te_pa_pv_champ_grant_sgui).
-te_pa_pv_champ_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= { te_pa_pv_champ_set = { VERB = 480 PAY = yes } }
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the champion's grant (te_pa_pv_champ_revoke_sgui), at a
-# privilege's revocation cost (§ 5.5): its row's base (Grievance 3, Favor -30, its executive's group -3 for five
-# years) x its revocation factor, read before the grant goes.
-te_pa_pv_champ_revoke = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		te_pa_pv_revoke_cost = { ID = champ }
-		hidden_effect = {
-			te_pa_drop = { VAR = te_pa_pv_champ }
-			te_pa_ledger_firm = { VERB = 481 }
-			te_pa_row_sync = yes
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
 # ---------------------------------------------------------------------------
@@ -596,42 +616,6 @@ te_pa_pv_revoke = {
 # Council Seat (a firm's) and Patronage Appointments (an organization's): § 7.2, grant 1
 # ---------------------------------------------------------------------------
 
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Give a Council Seat (te_pa_pv_seat_grant_sgui).
-te_pa_pv_seat_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_seat_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_seat VERB = 485 ID = seat }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Give Patronage Appointments (te_pa_pv_pat_grant_sgui).
-# Its movement's calm comes at once and is kept at its quarter (te_pa_pv_org_quarter).
-te_pa_pv_pat_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_pat_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_pat VERB = 491 ID = pat }
-		}
-		hidden_effect = { te_pa_pv_org_quarter = yes }
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Political movement scope, an organization: its patronage ends at once, at no cost, when it is banned (te_pa_osa_ban;
-# a Proscribed organization holds no privilege).
-te_pa_pv_pat_lapse = {
-	if = {
-		limit = { has_variable = te_pa_pv_pat }
-		te_pa_pv_grant_end = { VAR = te_pa_pv_pat VERB = 493 }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
-	}
-}
-
 # Political movement scope. A Proscribed organization holds no Special Oversight (§ 7.2, grant 2's gate): a ban ends it
 # at no cost (te_pa_osa_ban; te_pa_pv_month is the net). Ledger 517.
 te_pa_pv_ovo_lapse = {
@@ -683,19 +667,6 @@ te_pa_pv_org_quarter = {
 # Guaranteed State Procurement (§ 7.2, grant 3)
 # ---------------------------------------------------------------------------
 
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Award a Procurement Contract (te_pa_pv_proc_grant_sgui). Its
-# payments are credited from this month (te_pa_pv_proc_paid).
-te_pa_pv_proc_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_proc_set_tt
-			te_pa_pv_proc_set = yes
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
 # Company scope (scope:te_pa_home its country). The contract begins: its stamp, and its payments' month. Its size is
 # read first, from the firm's levels as they stand now: the weekly sum follows the firm's share of the country's
 # building levels, which a firm reads only at its yearly turn, so a firm founded since then held none and its first
@@ -712,25 +683,6 @@ te_pa_pv_proc_end = {
 	te_pa_pv_proc_settle = yes
 	te_pa_drop = { VAR = te_pa_pv_proc_paid }
 	te_pa_pv_grant_end = { VAR = te_pa_pv_proc VERB = $VERB$ }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the contract, at a privilege's revocation cost, weight 2.
-te_pa_pv_proc_revoke = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		te_pa_pv_revoke_cost = { ID = proc }
-		hidden_effect = { te_pa_pv_proc_end = { VERB = 488 } }
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Company scope (scope:te_pa_home), the firm's quarter (te_pa_quarter's walk, before its relief line's, which moves
-# the sums credited since the last walk into the Funds cap's room): the contract's payments since the last credit.
-te_pa_pv_proc_quarter = {
-	if = {
-		limit = { has_variable = te_pa_pv_proc }
-		te_pa_pv_proc_settle = yes
-	}
 }
 
 # Company scope. What the treasury paid the contract since its last credit reaches its Funds (te_pa_pv_pay_settle).
@@ -770,30 +722,6 @@ te_pa_pv_pay_settle = {
 # revocation te_pa_pv_revoke's (the sguis), but the exemption's, whose payments settle first (the contract's way).
 # ---------------------------------------------------------------------------
 
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant Regulatory Self-Governance (te_pa_pv_rsg_grant_sgui).
-te_pa_pv_rsg_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_rsg_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_rsg VERB = 550 ID = rsg }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant an Extraterritorial Administrative Charter.
-te_pa_pv_ext_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_ext_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_ext VERB = 553 ID = ext }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
 # Company scope (scope:te_pa_home its country), its record's start (te_pa_make_record) or the save's migration
 # (te_pa_pv_migrate_if): a firm that owns a country governs abroad by its old charter (the owner, 2026-12-08: the East
 # India Company and the Hudson's Bay Company "at the start"). No Favor is paid and no AI wait begins, since no
@@ -807,21 +735,6 @@ te_pa_pv_ext_start = {
 	te_pa_row_sync = yes
 }
 
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant a Tax Exemption. Its payments are credited from this
-# month (te_pa_pv_tax_paid), its size read from the firm's levels now (te_pa_pv_proc_set's reason).
-te_pa_pv_tax_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_tax_set_tt
-			te_pa_read_levels = yes
-			te_pa_pv_grant_set = { VAR = te_pa_pv_tax VERB = 557 ID = tax }
-			set_variable = { name = te_pa_pv_tax_paid value = te_history_month_index }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
 # Company scope (scope:te_pa_home). The exemption ends: what the treasury paid since its last credit reaches the firm
 # first, then its stamp and its payments' month go. VERB 558 revoked, 559 a law.
 te_pa_pv_tax_end = {
@@ -830,67 +743,9 @@ te_pa_pv_tax_end = {
 	te_pa_pv_grant_end = { VAR = te_pa_pv_tax VERB = $VERB$ }
 }
 
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Revoke the exemption, at a privilege's revocation cost.
-te_pa_pv_tax_revoke = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		te_pa_pv_revoke_cost = { ID = tax }
-		hidden_effect = { te_pa_pv_tax_end = { VERB = 558 } }
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Company scope (scope:te_pa_home), the firm's quarter, beside the contract's (te_pa_quarter's walk): the exemption's
-# payments since the last credit.
-te_pa_pv_tax_quarter = {
-	if = {
-		limit = { has_variable = te_pa_pv_tax }
-		te_pa_pv_pay_settle = { ID = tax }
-	}
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the firm: Grant a Limited Liability Charter.
-te_pa_pv_llc_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_llc_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_llc VERB = 560 ID = llc }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Company scope, a town's quarter (te_pa_town_quarter, its record loaded): under a Labor Consent Decree (2026-12-08) a
-# harsh town turns mild, as five years of welfare would make it (te_pa_town_make_mild), with a line of its own (582).
-# The decree's other half, that none turns harsh or is founded harsh, is te_pa_town_harsh_open's.
-te_pa_pv_lcd_soften = {
-	if = {
-		limit = {
-			has_variable = te_pa_pv_lcd
-			var:te_pa_town_harsh ?= 1
-		}
-		te_pa_drop = { VAR = te_pa_town_harsh }
-		te_pa_drop = { VAR = te_pa_town_harsh_q }
-		te_pa_drop = { VAR = te_pa_town_welfare_n }
-		te_pa_ledger_firm = { VERB = 582 }
-	}
-}
-
 # ---------------------------------------------------------------------------
 # Revoking a Monopoly Charter (§ 4.4: new; until the spec only a law that forbids monopolies ended one)
 # ---------------------------------------------------------------------------
-
-# Country scope (ROOT), scope:te_pa_act_firm the firm (te_pa_pv_charter_revoke_sgui): at a privilege's revocation cost,
-# weight 2 (§ 5.5), then the charter's own end (te_pa_charter_end: the engine's monopoly removed, the grandfathering's
-# stamp cleared), with a line of its own.
-te_pa_pv_charter_revoke = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		te_pa_pv_revoke_cost = { ID = charter }
-		hidden_effect = { te_pa_charter_end = { VERB = 482 } }
-	}
-}
 
 # Actor scope, a firm or an organization (scope:te_pa_home its country; ROOT the government, for the approval's line).
 # A privilege's revocation cost (§ 5.5), ID its PV_GRANTS id: Grievance, the Favor lost and a group's approval (a
@@ -1072,40 +927,6 @@ te_pa_pv_ai_quarter = {
 # ---------------------------------------------------------------------------
 # The rule's teardown and resume, a firm's clear (§ 12)
 # ---------------------------------------------------------------------------
-
-# Country scope, te_pa_teardown: the four country modifiers, each group's resentment and pleasure and each movement's
-# patronage calm and media modifier go; the stamps stay with the records, and the first pulse back refreshes everything (te_pa_pv_month,
-# and each organization's quarter for its calm). No upkeep is charged and no Favor drifts
-# while the rule is off.
-te_pa_pv_teardown = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_auth }
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur }
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_bur_back }
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_exp }
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_legit }
-	every_interest_group = {
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_resented }
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_patron }
-		# the organization privileges of 2026-12-09: Guaranteed Representation's clout and the groups' marks (the first
-		# pulse back sets both again)
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }
-		te_pa_drop = { VAR = te_pa_pv_excl_ig }
-		te_pa_drop = { VAR = te_pa_pv_recog_ig }
-	}
-	every_political_movement = {
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_seat_calm }
-		# package 4: the media pair's (their stamps stay; each organization's quarter applies them again)
-		te_pa_pv_media_clear = yes
-		# package 5: counter-polarization's (the next quarter with the rule on reads it again)
-		remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_counter }
-		te_pa_drop = { VAR = te_pa_pv_counter_w }
-	}
-	# Package 3: a covert oversight's scandal (its end month stays, so the rule's return applies what is left of it),
-	# and an ask staged for te_pa.480.
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }
-	te_pa_drop = { VAR = te_pa_pv_ask_actor }
-	te_pa_drop = { VAR = te_pa_pv_ask_id }
-}
 
 # Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months it was off): a firm's grants' stamps
 # move on by the months off, so tenure pauses while the rule is off (§ 4.3), and so does an AI government's ten years;
@@ -1325,16 +1146,6 @@ te_pa_pv_liab_end = {
 	te_pa_pv_grant_end = { VAR = $VAR$ VERB = $VERB$ }
 }
 
-# Company scope, a firm's turn (te_pa_pv_turn): its negotiated liabilities' charge. An organization's turn calls
-# te_pa_pv_neg_charge for its own oversight directly (te_pa_org_turn), so neither walks the other's fields.
-te_pa_pv_neg_turn = {
-	te_pa_pv_neg_charge = { ID = ovs VAR = te_pa_pv_ovs }
-	te_pa_pv_neg_charge = { ID = gold VAR = te_pa_pv_gold }
-	te_pa_pv_neg_charge = { ID = ip VAR = te_pa_pv_ip }
-	te_pa_pv_neg_charge = { ID = scr VAR = te_pa_pv_scr }
-	te_pa_pv_neg_charge = { ID = util VAR = te_pa_pv_util }
-	te_pa_pv_neg_charge = { ID = lcd VAR = te_pa_pv_lcd }
-}
 # Actor scope, its yearly turn: a negotiated liability's Favor charge (§ 5.6), spent quietly so the fade's grace doesn't
 # restart (call 29). Where its Favor can't cover the charge, nothing is paid and the liability waits on the
 # government's answer (te_pa_pv_<id>_ask, te_pa.480 at the month); where it covers this year's but not next year's, a
@@ -1348,13 +1159,31 @@ te_pa_pv_neg_charge = {
 		}
 		if = {
 			limit = { te_pa_v_fv >= te_pa_gen_pv_$ID$_neg_favor }
-			te_pa_fv_pv_charge = { ID = $ID$ }
+			# Actor scope: a negotiated liability's yearly Favor charge (the privileges spec § 5.6, call 29; te_pa_pv_neg_charge),
+			# ID its PV_GRANTS id. A spend that leaves the fade's grace as it was (te_pa_fv_quiet), as Favored's point does: the
+			# government pays for a standing arrangement and does the actor no new turn.
+			set_variable = { name = te_pa_fv_quiet value = 1 }
+			te_pa_favor_set = { BY = te_pa_fv_by_pv_$ID$_neg WHY = spent }
+			remove_variable = te_pa_fv_quiet
 			if = {
 				limit = {
 					te_pa_v_fv < te_pa_gen_pv_$ID$_neg_favor
 					owner ?= { is_ai = no }
 				}
-				te_pa_pv_neg_short_note = yes
+				# Actor scope: the notice a year ahead that its Favor won't cover the next charge (§ 5.6), a player's only. An
+				# organization is named by its own name, as its other notices are (te_pa_org_ev_stage).
+				if = {
+					limit = { te_pa_is_ma = yes }
+					save_scope_as = te_pa_note_mv
+					owner = {
+						te_pa_org_ev_stage = { MV = te_pa_note_mv }
+						post_notification = te_pa_pv_neg_short_org
+					}
+				}
+				else = {
+					save_scope_as = te_pa_note_firm
+					owner = { post_notification = te_pa_pv_neg_short }
+				}
 			}
 		}
 		else = {
@@ -1363,54 +1192,6 @@ te_pa_pv_neg_charge = {
 	}
 }
 
-# Actor scope: the notice a year ahead that its Favor won't cover the next charge (§ 5.6), a player's only. An
-# organization is named by its own name, as its other notices are (te_pa_org_ev_stage).
-te_pa_pv_neg_short_note = {
-	if = {
-		limit = { te_pa_is_ma = yes }
-		save_scope_as = te_pa_note_mv
-		owner = {
-			te_pa_org_ev_stage = { MV = te_pa_note_mv }
-			post_notification = te_pa_pv_neg_short_org
-		}
-	}
-	else = {
-		save_scope_as = te_pa_note_firm
-		owner = { post_notification = te_pa_pv_neg_short }
-	}
-}
-
-# Country scope, the month (te_pa_pv_month): one asked liability at a time goes to te_pa.480, a firm's before an
-# organization's. Only a player negotiates (§ 10); an AI country left holding one (a player's, after a switch) gets
-# the event too and lets it lapse (its ai_chance).
-te_pa_pv_ask_month = {
-	# A staged ask whose event never fired (the actor ended first) clears, so the queue moves on.
-	if = {
-		limit = {
-			has_variable = te_pa_pv_ask_actor
-			NOT = { var:te_pa_pv_ask_actor ?= { te_pa_pv_asks = yes } }
-		}
-		te_pa_drop = { VAR = te_pa_pv_ask_actor }
-		te_pa_drop = { VAR = te_pa_pv_ask_id }
-	}
-	if = {
-		limit = { NOT = { has_variable = te_pa_pv_ask_actor } }
-		if = {
-			limit = { any_company = { te_pa_pv_asks = yes } }
-			random_company = {
-				limit = { te_pa_pv_asks = yes }
-				te_pa_pv_ask_stage = yes
-			}
-		}
-		else_if = {
-			limit = { any_political_movement = { te_pa_pv_asks = yes } }
-			random_political_movement = {
-				limit = { te_pa_pv_asks = yes }
-				te_pa_pv_ask_stage = yes
-			}
-		}
-	}
-}
 # Actor scope: the first of its asked liabilities is staged on its country (te_pa_pv_ask_actor, te_pa_pv_ask_id: 1
 # ovs, 2 gold, 3 ovo, 4 ip, 5 scr, 6 util, 7 lcd, 8 inj, 9 neu) and the event fires.
 te_pa_pv_ask_stage = {
@@ -1607,80 +1388,15 @@ te_pa_pv_cov_roll = {
 	}
 }
 
-# Country scope, the month (te_pa_pv_month): the scandal's one refresh site. Its copy goes, and comes back while
-# its end month is ahead; once past, its variable goes too.
-te_pa_pv_scandal_refresh = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_scandal }
-	if = {
-		limit = { has_variable = te_pa_pv_scandal_until }
-		if = {
-			limit = { te_pa_cn_w_open = { VAR = te_pa_pv_scandal_until } }
-			add_modifier = { name = te_pa_pv_scandal }
-		}
-		else = {
-			remove_variable = te_pa_pv_scandal_until
-		}
-	}
-}
-
 # ---------------------------------------------------------------------------
 # Golden Share (§ 7.2, grant 5)
 # ---------------------------------------------------------------------------
 
-# Company scope, the quarter (beside the Levy, te_pa_levy_quarter; scope:te_pa_home its country). A fifth of a
-# quarter's earnings at the firm's rate, outside its cartel's rents, moves from its Funds to the treasury, by the
-# Levy's route (call 13). It ends at the month where private ownership has ended (te_pa_pv_month, 516).
-te_pa_pv_gold_quarter = {
-	if = {
-		limit = { has_variable = te_pa_pv_gold }
-		save_scope_as = te_pa_gold_firm
-		te_pa_spend_funds = { AMOUNT = te_pa_pv_gold_quarter_value USE = other }
-		if = {
-			limit = { var:te_pa_spent ?= 1 }
-			owner = {
-				set_variable = { name = te_pa_pv_gold_take value = scope:te_pa_gold_firm.var:te_pa_spend_amt }
-				add_treasury = var:te_pa_pv_gold_take
-				remove_variable = te_pa_pv_gold_take
-			}
-		}
-	}
-}
 # ---------------------------------------------------------------------------
 # Package 4: Compulsory IP Licensing (ip, a firm's two-mode liability: § 7.2, grant 4) and the media pair (§ 7.2, grant
 # 6): State Media Access (media, an organization's privilege) and Targeted Throttling (thr, an organization's coerced
 # liability), mutually exclusive
 # ---------------------------------------------------------------------------
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Media Access (te_pa_pv_media_grant_sgui). Its
-# movement's attraction comes at once and is kept at its quarter (te_pa_pv_org_quarter).
-te_pa_pv_media_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_media_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_media VERB = 526 ID = media }
-		}
-		hidden_effect = { te_pa_pv_org_quarter = yes }
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Revoke Media Access (te_pa_pv_media_revoke_sgui), at a
-# privilege's revocation cost; its movement's attraction goes at once.
-te_pa_pv_media_revoke = {
-	te_pa_pv_revoke = { ID = media VAR = te_pa_pv_media VERB = 527 }
-	scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
-}
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Throttle Its Outlets (te_pa_pv_thr_imp_sgui), at § 5.5's
-# imposition; its movement's attraction falls at once.
-te_pa_pv_thr_impose = {
-	te_pa_pv_impose_coerced = { ID = thr VAR = te_pa_pv_thr VERB = 529 KIND = org }
-	scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
-}
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Stop the Throttling (te_pa_pv_thr_lift_sgui), at no cost.
-te_pa_pv_thr_lift = {
-	te_pa_pv_lift = { ID = thr VAR = te_pa_pv_thr VERB = 530 }
-	scope:te_pa_act_firm ?= { hidden_effect = { te_pa_pv_org_quarter = yes } }
-}
 
 # Political movement scope. A Proscribed organization holds neither media grant (§ 7.2, grant 6's gate): a ban ends
 # each at no cost (te_pa_osa_ban; te_pa_pv_month is the net), and its movement's modifier with it. Ledger 528 and 532.
@@ -1874,77 +1590,12 @@ te_pa_pv_ig_marks = {
 	}
 }
 
-# Country scope, the country's refresh (te_pa_pv_refresh_now, its one site): Guaranteed Representation's seats raise
-# its group's clout (te_pa_pv_rsv_clout, untimed, once however many of the group's organizations hold it), and a group
-# none of whose organizations holds it loses it.
-te_pa_pv_rsv_refresh = {
-	every_interest_group = {
-		set_variable = { name = te_pa_pv_rsv_ig value = 0 }
-	}
-	every_political_movement = {
-		limit = {
-			has_variable = te_pa_init
-			has_variable = te_pa_pv_rsv
-		}
-		var:te_pa_ma_ig ?= { set_variable = { name = te_pa_pv_rsv_ig value = 1 } }
-	}
-	every_interest_group = {
-		if = {
-			limit = { var:te_pa_pv_rsv_ig ?= 1 }
-			if = {
-				limit = { NOT = { has_modifier = te_pa_pv_rsv_clout } }
-				add_modifier = { name = te_pa_pv_rsv_clout }
-			}
-		}
-		else = {
-			remove_modifier_if_exists_effect = { MODIFIER = te_pa_pv_rsv_clout }
-		}
-		remove_variable = te_pa_pv_rsv_ig
-	}
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Exclusive Representation.
-te_pa_pv_excl_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_excl_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_excl VERB = 583 ID = excl }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Public Funding. Its payments are credited from this
-# month (te_pa_pv_fund_paid).
-te_pa_pv_fund_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_fund_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_fund VERB = 586 ID = fund }
-			set_variable = { name = te_pa_pv_fund_paid value = te_history_month_index }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
 # Political movement scope. The funding ends: what the treasury paid since its last credit reaches it first, then its
 # stamp and its payments' month go. VERB 587 revoked, 588 lapsed.
 te_pa_pv_fund_end = {
 	te_pa_pv_fund_settle = yes
 	te_pa_drop = { VAR = te_pa_pv_fund_paid }
 	te_pa_pv_grant_end = { VAR = te_pa_pv_fund VERB = $VERB$ }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Revoke the funding, at a privilege's revocation cost.
-te_pa_pv_fund_revoke = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		te_pa_pv_revoke_cost = { ID = fund }
-		hidden_effect = { te_pa_pv_fund_end = { VERB = 587 } }
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
 # Political movement scope. What the treasury paid the funding since its last credit (te_pa_pv_fund_due_value) reaches
@@ -1964,43 +1615,6 @@ te_pa_pv_fund_settle = {
 		}
 		remove_variable = te_pa_pv_fund_credit
 	}
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Auxiliary Deputization. Its wing opens at its next
-# quarter (te_pa_osa_quarter's seed), as a wing reopens.
-te_pa_pv_dep_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_dep_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_dep VERB = 589 ID = dep }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Delegated Administration.
-te_pa_pv_adm_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_adm_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_adm VERB = 592 ID = adm }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Country scope (ROOT), scope:te_pa_act_firm the organization: Grant Guaranteed Representation.
-te_pa_pv_rsv_grant = {
-	save_scope_as = te_pa_home
-	scope:te_pa_act_firm ?= {
-		custom_tooltip = {
-			text = te_pa_pv_rsv_set_tt
-			te_pa_pv_grant_set = { VAR = te_pa_pv_rsv VERB = 595 ID = rsv }
-		}
-	}
-	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
 # Political movement scope, an organization. Each of the five privileges that no longer holds (te_pa_pv_<id>_fits)

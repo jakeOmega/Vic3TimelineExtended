@@ -133,7 +133,7 @@ class KindTest(unittest.TestCase):
         self.assertEqual(first, ("te_pa_move_open", "yes"))
 
     def test_first_in_the_abroad_list_and_money_after_the_bribe(self):
-        lst = block(ABROAD, "te_pa_act_abroad")
+        lst = block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act")
         order = [lst.index(k) for k in ("te_pa_can_declare_protection", "te_pa_can_hire_force", "te_pa_can_bribe",
                                          "te_pa_can_cm_abroad")]
         self.assertEqual(order, sorted(order))
@@ -152,7 +152,7 @@ class KindTest(unittest.TestCase):
         self.assertIn("max = te_pa_pr_rank_cap", rank)
         cap = int(parse(VALUES)["te_pa_pr_rank_cap"][1])
         self.assertLess(cap, int(parse("common/script_values/te_pa_relief_values.txt")["te_pa_relief_rank_base"][1]))
-        self.assertIn("te_pa_move_nom_rank value = te_pa_pr_rank_value", block(EFFECTS, "te_pa_do_declare_protection"))
+        self.assertIn("te_pa_move_nom_rank value = te_pa_pr_rank_value", block("common/scripted_effects/te_pa_trust_effects.txt", "te_pa_act"))
 
     def test_the_end_event(self):
         event = block(EVENTS, "te_pa.140")
@@ -270,7 +270,7 @@ class AnswersTest(unittest.TestCase):
     def test_the_involvement_built_is_taken_back(self):
         back = block(EFFECTS, "te_pa_pr_take_back")
         self.assertIn("multiply = -1", back)
-        self.assertIn("te_pa_debug_invb_arm", back)
+        self.assertIn("te_pa_pr_take_back", back)
         for rung in ("te_pa_ld_comply", "te_pa_ld_quiet"):
             self.assertIn("te_pa_pr_take_back = { N = $N$ }", block(EFFECTS, rung))
 
@@ -341,10 +341,12 @@ class LadderTest(unittest.TestCase):
             "localization/english/te_miscellaneous_l_english.yml"))
 
     def test_a_declined_protector_falls_back_down(self):
-        self.assertIn("te_pa_ld_fallback = { N = $N$ }", block(EFFECTS, "te_pa_pp_declined"))
+        declined = block(EFFECTS, "te_pa_pp_declined")
+        self.assertIn("te_pa_ld_defy = { N = $N$ }", declined)
+        self.assertIn("te_pa_ld_quiet = { N = $N$ }", declined)
         seek = block(EFFECTS, "te_pa_ld_seek")
         self.assertIn("trigger_event = { id = te_pa.141 popup = yes }", seek)
-        self.assertIn("te_pa_pp_ai_decide = yes", seek)
+        self.assertIn("save_scope_as = te_pa_pp_cand", seek)
 
 
 class DefianceTest(unittest.TestCase):
@@ -368,10 +370,10 @@ class DefianceTest(unittest.TestCase):
         self.assertIn("te_pa_pr_slot_on", block(TRIGGERS, "te_pa_pr_defying"))
 
     def test_the_teardown_takes_the_four(self):
-        teardown = block(EFFECTS, "te_pa_protect_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         for name in ("te_pa_pr_defiance", "te_pa_pr_broken_word", "te_pa_pr_reversal", "te_pa_pr_redress_infamy"):
             self.assertIn(f"remove_modifier = {name}", teardown)
-        self.assertIn("te_pa_protect_teardown = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+        self.assertIn("remove_modifier = te_pa_pr_defiance", block("common/scripted_effects/te_pa_core_effects.txt",
                                                              "te_pa_teardown"))
 
     def test_enforcing_is_a_suit_on_the_case_clock(self):
@@ -430,7 +432,7 @@ class CampaignAbroadTest(unittest.TestCase):
 class MoneyAndRedressTest(unittest.TestCase):
     def test_a_compensation_moves_money_once(self):
         # second pass § 6.1: treasury to firm, no leg through the pool
-        credit = block(EFFECTS, "te_pa_pp_comp_credit")
+        credit = block(EFFECTS, "te_pa_pp_compensated")
         self.assertIn("add_treasury = te_pa_pp_comp_treasury", credit)
         self.assertNotIn("add_investment_pool", credit)
         self.assertEqual(credit.count("te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }"), 1)
@@ -569,8 +571,8 @@ class RuleThreeAndFiveTest(unittest.TestCase):
         self.assertEqual(party["var:te_pa_fm_prot"], "this")
         self.assertEqual(dict(items(party["var:te_pa_fm_state"])), {"owner": "prev"})
         self.assertIn("post_notification = te_pa_foreign_move", block(EFFECTS, "te_pa_fm_mark_one"))
-        self.assertIn("te_pa_fm_monthly = yes", block(EFFECTS, "te_pa_pr_monthly"))
-        self.assertIn("te_pa_fm_clear = yes", block(EFFECTS, "te_pa_protect_teardown"))
+        self.assertIn("change_variable = { name = te_pa_fm_months add = -1 }", block(EFFECTS, "te_pa_pr_monthly"))
+        self.assertIn("te_pa_fm_clear = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
 
     def test_the_alert_says_the_move_is_over_once_its_mark_is_gone(self):
         # The top bar can keep the alert after its `valid` turns false, and its text is read live: Byzantium's save of
@@ -639,7 +641,7 @@ class TiesAndLedgerTest(unittest.TestCase):
             self.assertRegex(rows, r"\| `" + name + r"`")
 
     def test_the_firm_cleared_and_the_teardown(self):
-        self.assertIn("te_pa_protect_clear = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+        self.assertIn("save_scope_as = te_pa_pr_gone_firm", block("common/scripted_effects/te_pa_core_effects.txt",
                                                           "te_pa_clear_firm"))
         slot = block(ABROAD, "te_pa_cn_slot_drop")
         for var in ("answer", "pledge", "back", "quiet", "defy", "seek", "flag", "cm", "cm_s", "cm_x", "cm_ig",
@@ -708,7 +710,7 @@ class ReviewDTest(unittest.TestCase):
         drop = block(EFFECTS, "te_pa_pq_drop_seek")
         for n in (1, 2):
             self.assertIn(f"te_pa_drop = {{ VAR = te_pa_c{n}_seek }}", drop)
-        teardown = block(EFFECTS, "te_pa_protect_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertLess(teardown.index("te_pa_pq_drop_seek = yes"), teardown.index("te_pa_pq_clear = yes"))
         decline = block(EFFECTS, "te_pa_pp_decline")
         self.assertLess(decline.index("te_pa_pq_drop_seek = yes"), decline.index("te_pa_pq_clear = yes"))

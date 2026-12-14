@@ -23,7 +23,41 @@ te_demog_events.1 = {
 	hidden = yes
 
 	immediate = {
-		te_demog_country_game_start = yes
+		# THIS = a country at game start (te_demog_events.1, where ROOT is the country): walk and
+		# seed every state, then take the country's census, so 1836 opens with figures. The seeds
+		# are off the states' pulses, so each state seeds again at its first pulse.
+		# the pension age before any state is seeded (phase 2 step 1)
+		te_demog_pension_age_refresh = yes
+		every_scope_state = {
+			te_demog_walks = yes
+			if = {
+				limit = { te_demog_cohorts_run = yes }
+				te_demog_seed_off_pulse = yes
+			}
+		}
+		if = {
+			limit = { te_demog_cohorts_run = yes }
+			te_demog_country_census = yes
+			# phase 3, under Full: Family Limitation's seed and line (te_demog_fl_effects.txt)
+			# THIS = ROOT = a country, straight after its census at game start (te_demog_country_game_start), under Full: the
+			# seed and the line, no step. France's history modifier comes off and the same modifier goes back on at its share's
+			# multiplier, 1 at 0.6: the same +0.6 in its means.
+			if = {
+				limit = {
+					te_demog_effects_run = yes
+					has_variable = te_dg_fl_agr
+				}
+				te_demog_fl_seed_if_none = yes
+				te_demog_fl_apply = yes
+			}
+		}
+		# §2.6: with the census off no seed reads history's frontier mark (te_demog_resettle_effects.txt)
+		else = {
+			every_scope_state = {
+				limit = { has_variable = te_dg_frontier }
+				remove_variable = te_dg_frontier
+			}
+		}
 	}
 }
 
@@ -42,7 +76,27 @@ te_demog_events.2 = {
 	}
 
 	immediate = {
-		te_demog_state_clock_step = yes
+		# THIS = ROOT = a state, at a step of the clock (te_demog_events.2): the yearly pulse's
+		# walks and census, the census's births and deaths terms (te_demog_rates_refresh, phase 2
+		# step 4), then the fast rate modifiers from the same walk. The walks run
+		# whatever the rule, as on the yearly pulse: inheritance and Wealth Concentration read them.
+		if = {
+			limit = { te_demog_census_log_on = yes }
+			te_debug_demog_pulse_line = yes
+		}
+		te_demog_walk_keep_prev = yes
+		te_demog_walks = yes
+		te_demog_state_census = yes
+		te_demog_rates_refresh = yes
+		te_demog_fast_refresh_rates = yes
+		# phase 2 step 2: the workforce term, as on the yearly pulse (te_demog_work_effects.txt)
+		te_demog_workforce_refresh = yes
+		# phase 2 step 4: conscription, the youth bulge and sex balance, as on the yearly pulse
+		te_demog_consequences_refresh = yes
+		# phase 3: the longevity gap's politics, on since 2026-10-16 (te_demog_lx_effects.txt)
+		te_demog_lx_politics_refresh = yes
+		# the census's runaway tripwire, as on the yearly pulse (te_debug_demog_effects.txt)
+		te_debug_demog_runaway_selfcheck = yes
 	}
 }
 
@@ -60,7 +114,16 @@ te_demog_events.3 = {
 	}
 
 	immediate = {
-		te_demog_country_clock_census = yes
+		# THIS = ROOT = a country, a day after a step of the clock (te_demog_events.3): its census,
+		# as at the yearly pulse without the clock, and the speed modifier, which countries formed or
+		# released since the switch take here.
+		if = {
+			limit = { te_demog_cohorts_run = yes }
+			te_demog_country_census = yes
+			# phase 3, under Full: Family Limitation's and Cultural Hegemony's census year (te_demog_fl_effects.txt)
+			te_demog_phase3_yearly = yes
+		}
+		te_demog_fast_refresh_speed = yes
 	}
 }
 

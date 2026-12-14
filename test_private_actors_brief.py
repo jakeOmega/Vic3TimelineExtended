@@ -61,7 +61,7 @@ class BriefTableTest(unittest.TestCase):
     def test_every_kind_is_written_in_each_place(self):
         note = _body(EFFECTS, "te_pa_brief_note")
         roll = _body(EFFECTS, "te_pa_brief_roll")
-        reset = _body(EFFECTS, "te_pa_brief_actor_reset")
+        reset = _body(EFFECTS, "te_pa_brief_add")
         line = _body(CUSTOM, "te_pa_brief_line")
         for code, k, _ in TABLE:
             with self.subTest(kind=k):
@@ -107,7 +107,7 @@ class BriefHooksTest(unittest.TestCase):
 
     def test_the_month_runs_in_the_pulse(self):
         core = _read("common", "scripted_effects", "te_pa_core_effects.txt")
-        self.assertIn("te_pa_brief_month = yes", _body(core, "te_pa_monthly"))
+        self.assertIn("te_pa_brief_init = yes", _body(core, "te_pa_monthly"))
 
     def test_each_tax_mark_records_its_modifiers_figure(self):
         mods = _read("common", "static_modifiers", "te_pa_modifiers.txt")

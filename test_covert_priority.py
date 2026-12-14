@@ -281,7 +281,11 @@ class StepperTests(unittest.TestCase):
             block = _top_level_block(body, "covert_priority_%s_sgui = {" % direction)
             self.assertIn("saved_scopes = { iw_op }", block)
             self.assertIn("covert_possible_priority_%s = yes" % direction, block)
-            self.assertIn("covert_effect_priority_%s = yes" % direction, block)
+            if direction == "up":
+                self.assertIn("covert_effect_priority_up = yes", block)
+            else:
+                self.assertIn("clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }", block)
+                self.assertIn("covert_apply_priority_change = yes", block)
             self.assertRegex(block, r"ai_is_valid = \{\s*always = no\s*\}")
 
     def test_step_refreshes_cost_but_leaves_effects_to_the_pulse(self):
@@ -291,9 +295,10 @@ class StepperTests(unittest.TestCase):
         self.assertNotIn("covert_ops_apply_all_phase_effects", block)
 
     def test_step_clamps_to_the_bounds(self):
-        body = _text(EFFECTS)
         for direction in ("up", "down"):
-            block = _top_level_block(body, "covert_effect_priority_%s = {" % direction)
+            body = _text(EFFECTS if direction == "up" else SGUIS)
+            block = _top_level_block(body, "covert_effect_priority_up = {" if direction == "up"
+                                     else "covert_priority_down_sgui = {")
             self.assertIn("clamp_variable = { name = iw_priority min = 1 max = covert_op_priority_max }", block)
             self.assertIn("covert_apply_priority_change = yes", block)
 

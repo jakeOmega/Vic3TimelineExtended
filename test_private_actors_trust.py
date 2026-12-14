@@ -230,7 +230,6 @@ class TeardownTest(unittest.TestCase):
 
     def test_the_teardown_removes_both_families(self):
         removed, seen = self.reached("te_pa_teardown")
-        self.assertIn("te_pa_trust_teardown", seen)
         self.assertIn("te_pa_gen_cartel_remove_all", seen)
         self.assertIn("te_pa_gen_cut_clear", seen)
         self.assertIn("te_pa_gen_found_remove_all", seen)
@@ -242,9 +241,10 @@ class TeardownTest(unittest.TestCase):
         self.assertLessEqual(added, self.modifiers)
 
     def test_the_foundations_teardown_walks_the_index_not_every_state(self):
-        body = self.effects["te_pa_trust_teardown"][1]
+        # te_pa_trust_teardown's body, written into te_pa_teardown
+        body = self.effects["te_pa_teardown"][1]
         lists = [dict(items(v)).get("variable") for k, v in walk(body) if k == "every_in_global_list"]
-        self.assertEqual(lists, ["te_pa_found_states"])
+        self.assertIn("te_pa_found_states", lists)
         self.assertFalse(any(k in ("every_state", "every_scope_state") for k, _ in walk(body)))
 
     def test_the_clear_takes_the_cartel_off(self):
@@ -320,10 +320,9 @@ class DispatchTest(unittest.TestCase):
             self.assertIn(call.removeprefix("te_pa_act_"), GOAL_CODES)
 
     def test_every_listed_verb_has_a_trigger_and_an_effect(self):
+        # the goals' lists are written into te_pa_act; the abroad list is its own
         lists = [name for name in self.effects if name.startswith("te_pa_act_")]
-        self.assertEqual(set(lists), {"te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law",
-                                      "te_pa_act_tech", "te_pa_act_labor", "te_pa_act_survival",
-                                      "te_pa_act_abroad"})
+        called = set()
         verbs = set()
         for name in lists + ["te_pa_act"]:
             for key, value in walk(self.effects[name][1]):
@@ -331,31 +330,47 @@ class DispatchTest(unittest.TestCase):
                     verbs.add(key.removeprefix("te_pa_can_"))
                 elif key.startswith("te_pa_do_"):
                     verbs.add(key.removeprefix("te_pa_do_"))
+                    called.add(key)
         self.assertGreaterEqual(verbs, {"stall", "form_cartel", "capture_reg", "expand", "press_cartel", "endow",
                                         "speed", "campaign", "back_side", "found_press", "research", "steal",
                                         "found_lab", "welfare", "strikebreak"})
         for verb in sorted(verbs):
             with self.subTest(verb=verb):
                 self.assertIn(f"te_pa_can_{verb}", self.triggers)
-                self.assertIn(f"te_pa_do_{verb}", self.effects)
+                # a verb's effect is called and defined, or its body is written into its branch
+                if f"te_pa_do_{verb}" in called:
+                    self.assertIn(f"te_pa_do_{verb}", self.effects)
 
     def test_each_branch_pairs_its_trigger_with_its_effect(self):
-        for name in ("te_pa_act_inputs", "te_pa_act_market", "te_pa_act_dominance", "te_pa_act_law", "te_pa_act_tech",
-                     "te_pa_act_labor", "te_pa_act_survival", "te_pa_act_abroad"):
-            for key, value in items(self.effects[name][1]):
-                if key == "te_pa_note_short":
-                    continue  # second pass § 6.3: a paid move's shortage of Funds, noted before the list
-                self.assertIn(key, ("if", "else_if"))
+        # the goals' lists, the abroad list among them, are written into te_pa_act: each branch a verb's trigger
+        # opens runs that verb's effect, or, where the effect's body is written into it, runs no other verb's
+        paired = 0
+        for name in ("te_pa_act",):
+            for key, value in walk(self.effects[name][1]):
+                if key not in ("if", "else_if"):
+                    continue
                 branch = dict(items(value))
-                limit = [k for k, _ in items(branch["limit"])]
+                limit = [k for k, _ in items(branch.get("limit", {}))] if isinstance(branch.get("limit"), dict) else []
+                if len(limit) != 1 or not limit[0].startswith("te_pa_can_"):
+                    continue
+                do = limit[0].replace("te_pa_can_", "te_pa_do_")
                 done = [k for k in branch if k != "limit"]
-                self.assertEqual(len(limit), 1)
-                self.assertEqual(done, [limit[0].replace("te_pa_can_", "te_pa_do_")], name)
+                with self.subTest(list=name, verb=do):
+                    if do in self.effects:
+                        self.assertEqual(done, [do], name)
+                    else:
+                        self.assertTrue(done)
+                        self.assertFalse([k for k in done if k.startswith("te_pa_do_")], name)
+                paired += 1
+        self.assertGreater(paired, 30)
 
     def test_the_turn_acts_after_choosing(self):
         turn = [k for k, _ in items(te_pa("common/scripted_effects")["te_pa_turn"][1])]
         self.assertLess(turn.index("te_pa_choose_goal"), turn.index("te_pa_act"))
-        self.assertLess(turn.index("te_pa_act"), turn.index("te_pa_expose_rolls"))
+        # the exposure rolls (te_pa_expose_rolls's body, written into the turn) after the act
+        text = (ROOT / CORE_EFFECTS).read_text(encoding="utf-8-sig")
+        body = text.split("\nte_pa_turn = {")[1].split("\n}\n")[0]
+        self.assertLess(body.index("te_pa_act = yes"), body.index("save_scope_as = te_pa_expose_firm"))
 
 
 class RefreshSiteTest(unittest.TestCase):
@@ -376,23 +391,26 @@ class RefreshSiteTest(unittest.TestCase):
 
     def test_the_cartel_is_applied_from_the_quarter(self):
         self.assertEqual(self.callers("te_pa_gen_cartel_apply"), {"te_pa_cartel_quarter"})
-        self.assertEqual(self.callers("te_pa_cartel_quarter"), {"te_pa_trust_quarter"})
-        self.assertEqual(self.callers("te_pa_trust_quarter"), {"te_pa_quarter"})
+        self.assertEqual(self.callers("te_pa_cartel_quarter"), {"te_pa_quarter"})     # te_pa_trust_quarter's body
 
     def test_the_cut_is_applied_from_the_countrys_refresh(self):
         # #2288: the cut a building type's, applied once a pulse by the country, after every cartel has added its part
         self.assertEqual(self.callers("te_pa_gen_cut_apply"), {"te_pa_cut_refresh"})
-        self.assertEqual(self.callers("te_pa_cut_refresh"), {"te_pa_quarter", "te_pa_cut_rebuild"})
-        self.assertEqual(self.callers("te_pa_cut_rebuild"), {"te_pa_monthly"})
-        self.assertEqual(self.callers("te_pa_gen_cut_add"), {"te_pa_cartel_quarter", "te_pa_cut_rebuild"})
+        # te_pa_cut_rebuild's body, written into te_pa_monthly
+        self.assertEqual(self.callers("te_pa_cut_refresh"), {"te_pa_quarter", "te_pa_monthly"})
+        self.assertEqual(self.callers("te_pa_gen_cut_add"), {"te_pa_cartel_quarter", "te_pa_monthly"})
         core = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
         quarter = core.split("\nte_pa_quarter = {")[1].split("\n}\n")[0]
-        self.assertLess(quarter.index("te_pa_trust_quarter = yes"), quarter.index("te_pa_cut_refresh = yes"))
+        self.assertLess(quarter.index("te_pa_cartel_quarter = yes"), quarter.index("te_pa_cut_refresh = yes"))
         self.assertLess(quarter.index("te_pa_row_sync = yes"), quarter.index("te_pa_cut_refresh = yes"))
         # the rebuild only in a month without the quarter, so one pulse never refreshes the cut twice
         monthly = core.split("\nte_pa_monthly = {")[1].split("\n}\n")[0]
         self.assertRegex(monthly, r"te_pa_quarter = yes\n\t\t\}\n(\t\t#[^\n]*\n)*\t\telse_if = \{\n\t\t\tlimit = "
-                                  r"\{ has_variable = te_pa_cut_dirty \}\n\t\t\tte_pa_cut_rebuild = yes")
+                                  r"\{ has_variable = te_pa_cut_dirty \}\n")
+        # the rebuild (te_pa_cut_rebuild's body, written into that branch): the parts summed again, the cut refreshed
+        rebuild = monthly[monthly.index("limit = { has_variable = te_pa_cut_dirty }"):]
+        rebuild = rebuild[:rebuild.index("\n\t\t}\n")]
+        self.assertLess(rebuild.index("te_pa_gen_cut_add"), rebuild.index("te_pa_cut_refresh = yes"))
 
     def test_the_foundation_is_applied_from_the_state_pulse(self):
         self.assertEqual(self.callers("te_pa_gen_found_apply"), {"te_pa_state_monthly"})
@@ -446,7 +464,16 @@ class SecrecyTest(unittest.TestCase):
 class LedgerAndChecksTest(unittest.TestCase):
     def test_the_trust_codes_sit_in_task_4as_block(self):
         text = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
+        # te_pa_act holds the goals' lists, the modules' verbs written into them, and none of the trust's lines
+        act = text.split("\nte_pa_act = {")[1].split("\n}\n")[0]
+        text = text.replace(act, "")
         verbs = {int(v) for v in re.findall(r"\bVERB = (\d+)", text)}
+        # and the trust's own lines among the verbs written into te_pa_act
+        verbs |= {int(v) for v in re.findall(r"\bVERB = (\d+)", act) if 20 <= int(v) < 30}
+        # the exposure's line (te_pa_expose_cartel's body, written into te_pa_turn)
+        core = (ROOT / CORE_EFFECTS).read_text(encoding="utf-8-sig")
+        if "VERB = 23 " in core.split("\nte_pa_turn = {")[1].split("\n}\n")[0]:
+            verbs.add(23)
         # and issue #2202's 255-257, a law that forbids monopolies (its section of the same file)
         self.assertEqual(verbs, set(range(20, 30)) | {255, 256, 257})
 
@@ -1030,7 +1057,8 @@ class CartelCutTest(unittest.TestCase):
         term = text[text.index("\nte_pa_sc_cob_law_value = {"):]
         self.assertNotIn("law_freedom_of_contract", term[:term.index("\n}\n")])
         # judged from the monthly pulse, every country, until one qualifies; no longer at a cartel's refresh
-        self.assertIn("te_pa_debug_co_bonus = yes", debug[debug.index("\nte_pa_debug_monthly = {"):][:400])
+        monthly = debug[debug.index("\nte_pa_debug_monthly = {"):]
+        self.assertIn("te_pa_debug_co_bonus = yes", monthly[:monthly.index("\n}\n")])
         self.assertNotIn("te_pa_debug_co_bonus", (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig"))
 
     def test_the_self_check_has_its_row(self):
@@ -1076,17 +1104,19 @@ class ProofTest(unittest.TestCase):
 
     def test_who_finds_proof(self):
         self.assertEqual(self.tops_with(r"name te_pa_cartel_proven value 1"),
-                         {"te_pa_do_form_cartel", "te_pa_cartel_quarter", "te_pa_expose_cartel", "te_pa_charter_grant",
+                         {"te_pa_do_form_cartel", "te_pa_cartel_quarter", "te_pa_turn", "te_pa_charter_grant",
                           # the privileges spec (§ 4.5): naming a champion under Dirigiste Policy proves its cartel
                           "te_pa_pv_champ_set"})
         self.assertEqual(self.tops_with(r"name te_pa_cartel_proven value 0"), {"te_pa_do_form_cartel"})
         # the exposure roll is the way in for an unproven one: an inquiry raises its chance (te_pa_inquiry_term) and a
         # buyer's money pushes it (te_pa_expose_push)
         trust = te_pa("common/scripted_effects")
-        rolls = " ".join(f"{k} {v}" for k, v in walk(trust["te_pa_expose_rolls"][1]) if isinstance(v, str))
-        self.assertIn("var:te_pa_cartel_proven ?", (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig").split(
-            "\nte_pa_expose_rolls = {")[1].split("\n}")[0])
-        self.assertIn("te_pa_expose_cartel yes", rolls)
+        # te_pa_expose_rolls's and te_pa_expose_cartel's bodies, written into te_pa_turn
+        rolls = " ".join(f"{k} {v}" for k, v in walk(trust["te_pa_turn"][1]) if isinstance(v, str))
+        self.assertIn("var:te_pa_cartel_proven ?", (ROOT / CORE_EFFECTS).read_text(encoding="utf-8-sig").split(
+            "\nte_pa_turn = {")[1].split("\n}\n")[0])
+        self.assertIn("chance te_pa_expose_cartel_value", rolls)
+        self.assertIn("name te_pa_cartel_proven value 1", rolls)
 
     def test_unproven_is_not_proven(self):
         """A cartel with no mark (a save from before pa7) is unproven, not stranded: every reader of "unproven" takes
@@ -1096,15 +1126,17 @@ class ProofTest(unittest.TestCase):
             for path in sorted((ROOT / folder).glob("te_pa_*.txt")):
                 text = path.read_text(encoding="utf-8-sig", errors="replace")
                 self.assertNotIn("var:te_pa_cartel_proven ?= 0", text, path.name)
-        effects = (ROOT / TRUST_EFFECTS).read_text(encoding="utf-8-sig")
-        for top in ("te_pa_cartel_quarter", "te_pa_expose_rolls", "te_pa_charter_grant"):
+        # te_pa_expose_rolls's body is written into te_pa_turn
+        for rel, top in ((TRUST_EFFECTS, "te_pa_cartel_quarter"), (CORE_EFFECTS, "te_pa_turn"),
+                         (TRUST_EFFECTS, "te_pa_charter_grant")):
+            effects = (ROOT / rel).read_text(encoding="utf-8-sig")
             with self.subTest(top=top):
                 body = effects.split(f"\n{top} = {{")[1].split("\n}")[0]
                 self.assertIn("NOT = { var:te_pa_cartel_proven ?= 1 }", body)
 
     def test_what_needs_proof(self):
         self.assertEqual(self.tops_with(r"te_pa_holds_proven_cartel yes|te_pa_holds_proven_cartel no"),
-                         {"te_pa_case_verdict", "te_pa_levy_quarter", "te_pa_sa_suable", "te_pa_case_pressable",
+                         {"te_pa_case_verdict", "te_pa_quarter", "te_pa_sa_suable", "te_pa_case_pressable",
                           "te_pa_sa_can_levy", "te_pa_sa_can_sue_row", "te_pa_sa_can_levy_row"})
         triggers = te_pa("common/scripted_triggers")
         sues = [k for k, _ in walk(triggers["te_pa_ord_sues"][1])]

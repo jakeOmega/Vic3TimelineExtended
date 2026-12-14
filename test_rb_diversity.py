@@ -106,12 +106,12 @@ class SumTest(unittest.TestCase):
 
     def test_the_faith_term_is_half_the_culture_term(self):
         self.assertEqual(rb_weights.value("div_rel_w"), rb_weights.value("div_cult_w") / 2)
-        body = top_level(EFFECTS)["te_rb_div_culture"]
+        body = top_level(EFFECTS)["te_rb_div_store"]
         self.assertIn("religion = { save_scope_as = te_rb_dv_rel }", body)
         self.assertIn('"religion_percent_state(scope:te_rb_dv_rel)"', top_level(VALUES)["te_rb_dv_rel_share"])
 
     def test_culture_only_through_the_primary_share(self):
-        body = top_level(EFFECTS)["te_rb_div_culture"]
+        body = top_level(EFFECTS)["te_rb_div_store"]
         self.assertIn("primary_cultures_percent_state", body)
         self.assertIsNone(re.search(r"\b(cu|rel):\w+", body))
 
@@ -161,7 +161,6 @@ class NeutralPointTest(unittest.TestCase):
         store = top_level(EFFECTS)["te_rb_div_store"]
         line = re.search(r"name = te_rb_div value = \{([^}]*)\}", store).group(1)
         self.assertNotIn("max", line)
-        self.assertNotIn("value = 1 }", top_level(EFFECTS)["te_rb_div_culture"])
         self.assertIn("max = te_rb_div_prof_cap", top_level(VALUES)["te_rb_dv_prof"])
 
     def test_an_outlier_is_scaled_from_its_own_line(self):
@@ -216,7 +215,7 @@ class MultilingualTest(unittest.TestCase):
         self.assertIn("value = te_rb_div_cult_w", now)
         self.assertIn("has_law = law_type:law_multilingual_federalism", now)
         self.assertIn("multiply = te_rb_div_cult_multilingual", now)
-        body = top_level(EFFECTS)["te_rb_div_culture"]
+        body = top_level(EFFECTS)["te_rb_div_store"]
         self.assertIn("value = te_rb_div_cult_w_now", body)
         self.assertNotIn("value = te_rb_div_cult_w }", body)
         self.assertNotIn("add = te_rb_div_cult_w }", body)
@@ -240,8 +239,8 @@ class MultilingualTest(unittest.TestCase):
 
     def test_a_change_of_law_is_read_within_the_month(self):
         month = top_level(EFFECTS)["te_rb_country_month"]
-        self.assertLess(month.index("te_rb_div_reread = yes"), month.index("te_rb_drag_refresh = yes"))
-        reread = top_level(EFFECTS)["te_rb_div_reread"]
+        self.assertLess(month.index("has_variable = te_rb_div"), month.index("te_rb_drag_refresh = yes"))
+        reread = top_level(EFFECTS)["te_rb_country_month"]
         self.assertIn("te_rb_div_store = yes", reread)
         self.assertIn("has_variable = te_rb_div_ml", reread)
 

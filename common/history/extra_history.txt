@@ -63,7 +63,39 @@ GLOBAL = {
 		}
 		# Judiciary (spec § 5): the starting court by rule. Per-country
 		# overrides and starting scores follow in the country blocks.
-		te_jud_assign_court_by_rule = yes
+		# The starting court by rule (spec § 5), run by history. activate_law ignores
+		# unlock technologies, as history does.
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_theocracy
+					AND = {
+						te_jud_is_islamic_state = yes
+						OR = {
+							has_law_or_variant = law_type:law_state_religion
+							has_law = law_type:law_freedom_of_conscience
+						}
+					}
+				}
+			}
+			activate_law = law_type:law_religious_courts
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_landed_voting
+					has_law = law_type:law_wealth_voting
+					has_law = law_type:law_census_voting
+					has_law = law_type:law_universal_suffrage
+					has_law = law_type:law_liquid_democracy
+					has_law = law_type:law_labour_suffrage
+				}
+			}
+			activate_law = law_type:law_statutory_courts
+		}
+		else = {
+			activate_law = law_type:law_executive_tribunals
+		}
 	}
 	# Decentralized nations take the same baseline. every_country's laws above
 	# never reached them, so each kept the first law the engine gives every

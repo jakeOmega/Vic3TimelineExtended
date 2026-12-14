@@ -72,7 +72,7 @@ class AuthorityTest(unittest.TestCase):
         # one refresh an effect: deferred to the pulse's end inside it, the month's refresh after the osa costs'
         self.assertIn("NOT = { has_variable = te_pa_press_in_pulse }", block(fx, "te_rb_dir_auth_refresh"))
         core = read(CORE)
-        self.assertLess(core.index("remove_variable = te_pa_press_in_pulse"), core.index("te_rb_dir_auth_month = yes"))
+        self.assertLess(core.index("remove_variable = te_pa_press_in_pulse"), core.index("te_rb_dir_auth_refresh_now = yes"))
         for name in ("te_rb_dir_issue", "te_rb_dir_withdraw", "te_rb_dir_sync"):
             self.assertIn("te_rb_dir_auth_refresh = yes", block(fx, name), name)
         self.assertIn("te_rb_dir_auth_refresh = yes", block(fx, "te_rb_end"))
@@ -129,7 +129,7 @@ class EffectsTest(unittest.TestCase):
         self.assertIn("te_rb_dir_favor_factor", self.sv.split("te_rb_pm_favor_value = ", 1)[1].split("\n", 1)[0])
         self.assertIn("te_rb_dir_aim2_factor", self.sv.split("te_rb_p_aim2 = ", 1)[1].split("\n", 1)[0])
         # Federal Patronage, at the bloc's own turn: Grievance's second fade and Favor's drift to its higher level
-        turn = block(self.fx, "te_rb_dir_turn")
+        turn = block(self.fx, "te_rb_turn")
         self.assertIn("change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }", turn)
         self.assertIn("te_pa_favor_set = { BY = te_rb_dir_pat_drift_value WHY = earned }", turn)
         self.assertIn("te_rb_dir_pat_fade", block(self.sv, "te_rb_dir_pat_keep"))
@@ -141,8 +141,8 @@ class EffectsTest(unittest.TestCase):
         # it stays with the bloc when the seat moves, once the sync has lapsed one it no longer holds by right
         self.assertIn("te_rb_dir_sync = yes", block(self.fx, "te_rb_anchor_move"))
         self.assertIn("te_pa_drop = { VAR = te_rb_dir }", block(self.fx, "te_rb_end"))
-        self.assertIn("te_rb_dir_turn = yes", block(self.fx, "te_rb_turn"))
-        self.assertIn("te_rb_dir_ai = yes", block(self.fx, "te_rb_ai_quarter"))
+        self.assertIn("te_pa_pv_griev_add = { BY = te_rb_dir_com_griev }", block(self.fx, "te_rb_turn"))
+        self.assertIn("te_rb_dir_ai = yes", block(self.fx, "te_rb_quarter"))
 
     def test_the_ledger_lines(self):
         custom = read(CUSTOM)

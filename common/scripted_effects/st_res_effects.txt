@@ -196,15 +196,6 @@ st_res_refresh_hub_cache_effect = {
 # a capture from a hand-over between the two sides of a civil war
 # (st_res_hub_stays_within_nation, st_res_triggers.txt).
 # --------------------------------------------------------------------------
-st_res_record_hub_holder_effect = {
-	save_scope_as = st_res_hub_holder_country
-	every_scope_building = {
-		limit = { is_building_type = building_strategic_reserve_hub }
-		state = {
-			set_variable = { name = st_res_hub_holder value = scope:st_res_hub_holder_country }
-		}
-	}
-}
 
 # --------------------------------------------------------------------------
 # st_res_relocate_hub_to_capital_effect — country scope, first thing in the
@@ -232,44 +223,6 @@ st_res_record_hub_holder_effect = {
 # possible is unverified, so st_res_hub_relocating lets the hub's
 # one-per-country guard pass either way (the te_cm_placing_site pattern).
 # --------------------------------------------------------------------------
-st_res_relocate_hub_to_capital_effect = {
-	# Step 1: no hub in the capital, one elsewhere: build one in the capital.
-	if = {
-		limit = {
-			has_technology_researched = logistics
-			any_scope_building = { is_building_type = building_strategic_reserve_hub }
-			capital ?= {
-				NOT = { has_building = building_strategic_reserve_hub }
-			}
-		}
-		set_variable = { name = st_res_hub_relocating value = 1 }
-		capital = {
-			create_building = {
-				building = building_strategic_reserve_hub
-				level = 1
-			}
-		}
-		remove_variable = st_res_hub_relocating
-		debug_log = "TE_ST_RES: creating a Strategic Reserve Hub in the capital to replace one outside it"
-	}
-	# Step 2: the capital has its hub: remove every other one.
-	if = {
-		limit = {
-			capital ?= { has_building = building_strategic_reserve_hub }
-		}
-		every_scope_state = {
-			limit = {
-				is_capital = no
-				has_building = building_strategic_reserve_hub
-			}
-			remove_building = building_strategic_reserve_hub
-			if = {
-				limit = { has_variable = st_res_hub_holder }
-				remove_variable = st_res_hub_holder
-			}
-		}
-	}
-}
 
 # --------------------------------------------------------------------------
 # st_res_startup_good_setup_effect — Country-scoped per-good startup helper.
@@ -350,18 +303,6 @@ st_res_idle_good_flow_modifiers_effect = {
 	if = { limit = { has_modifier = st_res_$GOOD$_withdraw_flow } remove_modifier = st_res_$GOOD$_withdraw_flow }
 	add_modifier = { name = st_res_$GOOD$_store_flow multiplier = -1 }
 	add_modifier = { name = st_res_$GOOD$_withdraw_flow multiplier = -1 }
-}
-
-st_res_idle_hub_flow_modifiers_effect = {
-	st_res_idle_good_flow_modifiers_effect = { GOOD = grain }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = ammunition }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = oil }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = small_arms }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = artillery }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = aeroplanes }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = tanks }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = fertilizer }
-	st_res_idle_good_flow_modifiers_effect = { GOOD = copper }
 }
 
 # --------------------------------------------------------------------------
@@ -619,7 +560,42 @@ st_res_weekly_update_effect = {
 	st_res_init_effect = yes
 	# Before the hub cache is read, so the cache and this week's flow refer
 	# to the capital's hub whenever step 2 of the move has already run.
-	st_res_relocate_hub_to_capital_effect = yes
+	# Step 1: no hub in the capital, one elsewhere: build one in the capital.
+	if = {
+		limit = {
+			has_technology_researched = logistics
+			any_scope_building = { is_building_type = building_strategic_reserve_hub }
+			capital ?= {
+				NOT = { has_building = building_strategic_reserve_hub }
+			}
+		}
+		set_variable = { name = st_res_hub_relocating value = 1 }
+		capital = {
+			create_building = {
+				building = building_strategic_reserve_hub
+				level = 1
+			}
+		}
+		remove_variable = st_res_hub_relocating
+		debug_log = "TE_ST_RES: creating a Strategic Reserve Hub in the capital to replace one outside it"
+	}
+	# Step 2: the capital has its hub: remove every other one.
+	if = {
+		limit = {
+			capital ?= { has_building = building_strategic_reserve_hub }
+		}
+		every_scope_state = {
+			limit = {
+				is_capital = no
+				has_building = building_strategic_reserve_hub
+			}
+			remove_building = building_strategic_reserve_hub
+			if = {
+				limit = { has_variable = st_res_hub_holder }
+				remove_variable = st_res_hub_holder
+			}
+		}
+	}
 	st_res_refresh_hub_cache_effect = yes
 	# One-shot, AI-only. Guarded internally, so this costs a `has_variable`
 	# check for a human player and for any AI that has already been seeded.
@@ -634,7 +610,13 @@ st_res_weekly_update_effect = {
 				is_building_type = building_strategic_reserve_hub
 			}
 		}
-		st_res_record_hub_holder_effect = yes
+		save_scope_as = st_res_hub_holder_country
+		every_scope_building = {
+			limit = { is_building_type = building_strategic_reserve_hub }
+			state = {
+				set_variable = { name = st_res_hub_holder value = scope:st_res_hub_holder_country }
+			}
+		}
 
 		# Preset-following flows and budgets, from today's capacity and GDP,
 		# before this week's policy decisions read them.
@@ -726,12 +708,6 @@ st_res_je_immediate_effect = {
 	st_res_ai_seed_policies_effect = yes
 	st_res_refresh_hub_flow_effect = yes # REVIEWED 2026-09-26: rate caches, sell profit and status labels, recomputed from the stockpiles and rates, which it leaves alone
 	st_res_clamp_stockpiles_effect = yes
-}
-
-st_res_je_weekly_pulse_effect = {
-	te_scaling_live_selfcheck = yes		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
-	st_res_weekly_update_effect = yes
-	te_scaling_live_selfcheck_book = yes		# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 }
 
 # --------------------------------------------------------------------------
@@ -1353,11 +1329,6 @@ st_res_policy_magnitude_step_down_base = {
 # through the same hub production-method modifiers and pays the same money for
 # them; it creates nothing and bypasses no bookkeeping.
 # --------------------------------------------------------------------------
-st_res_apply_rate_target_base = {
-	set_variable = { name = st_res_$GOOD$_rate value = local_var:st_res_policy_target }
-	clamp_variable = { name = st_res_$GOOD$_rate min = st_res_neg_weekly_base_rate_cap max = st_res_weekly_base_rate_cap }
-	clamp_variable = { name = st_res_$GOOD$_rate min = st_res_$GOOD$_max_withdrawable max = st_res_$GOOD$_max_storable }
-}
 
 # --------------------------------------------------------------------------
 # st_res_policy_track_price_effect — advance one good's running price average
@@ -1384,7 +1355,15 @@ st_res_apply_rate_target_base = {
 # the lane against the same signal the last weekly tick used, not drag the
 # average toward today's price once per click.
 # --------------------------------------------------------------------------
-st_res_policy_track_price_effect = {
+
+# --------------------------------------------------------------------------
+# st_res_policy_tick_good_effect — one good's weekly policy step: advance the
+# price average, then re-decide the lane. Parameter: GOOD. This is what the
+# weekly pulse calls, in BOTH of its branches. The policy panel calls the
+# evaluator directly (through st_res_policy_apply_good_effect), so a click
+# never advances the average.
+# --------------------------------------------------------------------------
+st_res_policy_tick_good_effect = {
 	set_local_variable = {
 		name = st_res_policy_live_price
 		value = {
@@ -1409,17 +1388,6 @@ st_res_policy_track_price_effect = {
 			}
 		}
 	}
-}
-
-# --------------------------------------------------------------------------
-# st_res_policy_tick_good_effect — one good's weekly policy step: advance the
-# price average, then re-decide the lane. Parameter: GOOD. This is what the
-# weekly pulse calls, in BOTH of its branches. The policy panel calls the
-# evaluator directly (through st_res_policy_apply_good_effect), so a click
-# never advances the average.
-# --------------------------------------------------------------------------
-st_res_policy_tick_good_effect = {
-	st_res_policy_track_price_effect = { GOOD = $GOOD$ }
 	st_res_policy_evaluate_good_effect = { GOOD = $GOOD$ }
 }
 
@@ -1706,7 +1674,9 @@ st_res_policy_evaluate_good_effect = {
 		# --- Commit -------------------------------------------------------
 		set_variable = { name = st_res_$GOOD$_engaged value = local_var:st_res_policy_next_engaged }
 		set_variable = { name = st_res_$GOOD$_policy_status value = local_var:st_res_policy_next_status }
-		st_res_apply_rate_target_base = { GOOD = $GOOD$ }
+		set_variable = { name = st_res_$GOOD$_rate value = local_var:st_res_policy_target }
+		clamp_variable = { name = st_res_$GOOD$_rate min = st_res_neg_weekly_base_rate_cap max = st_res_weekly_base_rate_cap }
+		clamp_variable = { name = st_res_$GOOD$_rate min = st_res_$GOOD$_max_withdrawable max = st_res_$GOOD$_max_storable }
 	}
 }
 

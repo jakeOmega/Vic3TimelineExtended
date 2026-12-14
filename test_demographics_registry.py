@@ -186,12 +186,15 @@ class TestWalks(unittest.TestCase):
         self.assertNotIn("on_yearly_pulse_state", _text(INH_ON_ACTIONS))
 
     def test_orchestrator_walks_then_refreshes_inheritance(self):
-        body = _block(_text(EFFECTS), "te_demog_state_yearly")
+        body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
         self.assertLess(body.index("te_demog_walks = yes"), body.index("te_inh_refresh_rural_effects = yes"))
 
     def test_state_pulse_is_not_gated_by_the_rule(self):
-        hook = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
-        self.assertNotIn("te_demog_cohorts_run", hook)
+        hook = re.sub(r"#[^\n]*", "", _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action"))
+        # the walks and Wealth Concentration run whatever the rule; the census gates itself (te_demog_state_census)
+        walks = hook[:hook.index("te_demog_state_census = yes")]
+        self.assertIn("te_demog_walks = yes", walks)
+        self.assertNotIn("te_demog_cohorts_run", walks[walks.index("te_demog_clock_on"):])
 
     def test_ownership_fractions_are_read_only_from_built_buildings(self):
         """Observer test of #830: a building whose first level is under construction
@@ -300,15 +303,17 @@ class TestStep(unittest.TestCase):
     def test_orchestrator_branches(self):
         """Seed when there is no census, a gap of more than a year or an emptied ring; step once a year, however far
         the people moved (owner, 2026-10-20); nothing on a second pulse in the same year (Review Focus 3)."""
-        self.assertIn("te_demog_state_census = yes", _block(_text(EFFECTS), "te_demog_state_yearly"))
+        self.assertIn("te_demog_state_census = yes", _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action"))
         body = _block(_text(EFFECTS), "te_demog_state_census")
         self.assertIn("te_demog_cohorts_run = yes", body)
         self.assertIn("te_demog_seed = yes", body)
         self.assertIn("te_demog_step = yes", body)
         self.assertIn("local_var:te_dg_gap > 1", body)
         self.assertIn("local_var:te_dg_gap = 1", body)
-        # no size test: the move goes to the step's booking, the known moves with it
+        # no size test: the move goes to the step's booking, the known moves with it (the branch's limits; the
+        # step's kill share reads te_dg_pop_last as its own divisor)
         code = re.sub(r"#[^\n]*", "", body)
+        code = code[code.index("local_var:te_dg_gap > 1") - 60:]
         for gone in ("te_dg_pop_last", "te_dg_over", "te_dg_under", "te_demog_rs_known_change", "1.25", "0.75"):
             self.assertNotIn(gone, code)
 
@@ -335,9 +340,10 @@ class TestStep(unittest.TestCase):
 
     def test_every_cohort_entry_point_is_gated(self):
         """Review Focus 5: nothing writes a cohort without te_demog_cohorts_run."""
-        text = _text(EFFECTS)
-        for caller in ("te_demog_state_yearly", "te_demog_country_game_start", "te_demog_country_monthly"):
-            body = _block(text, caller)
+        entries = _entry_blocks()
+        for caller, body in (("te_demog_state_yearly_on_action", entries["te_demog_state_yearly_on_action"]),
+                             ("te_demog_events.1", entries["te_demog_events.1"]),
+                             ("te_demog_country_monthly", _block(_text(EFFECTS), "te_demog_country_monthly"))):
             for entry in ("te_demog_seed = yes", "te_demog_seed_off_pulse = yes", "te_demog_step = yes",
                           "te_demog_share_war_dead = yes"):
                 if entry in body:
@@ -393,6 +399,97 @@ def _raw_blocks(paths):
     return out
 
 
+def _inner(body, key):
+    """The body of the first `key = { ... }` at the top of `body` (comments already removed), or None."""
+    m = re.search(rf"(?<![\w.]){re.escape(key)} = \{{", body)
+    if not m:
+        return None
+    depth, i = 1, m.end()
+    while depth:
+        depth += {"{": 1, "}": -1}.get(body[i], 0)
+        i += 1
+    return body[m.end():i - 1]
+
+
+def _entry_blocks():
+    """The census's entry points as the engine runs them: each Demographics on_action's `effect` block under the
+    on_action's name, and each Demographics event's `immediate` under the event's id (te_demog_events.2). The
+    pulses' orchestrators (the state's and the country's yearly census, game start, fast mode's clock) were inlined
+    into them (2026-12-14), so a test enters there, e.g. eng.call("te_demog_state_yearly_on_action")."""
+    out = {}
+    for name, body in _raw_blocks([DEMOG_ON_ACTIONS, CIVIL_WAR_ON_ACTIONS_PATH]).items():
+        effect = _inner(body, "effect")
+        if effect is not None:
+            out[name] = effect
+    for name, body in _raw_blocks([ROOT / "events" / "te_demog_events.txt"]).items():
+        immediate = _inner(body, "immediate")
+        if immediate is not None:
+            out[name] = immediate
+    return out
+
+
+# what the state's yearly on_action runs beside the census, which a census test doesn't model: Wealth Concentration's
+# Scale of Fortunes inputs and the metropolitan share's modifiers (te_demog_metro_effects.txt, not loaded); with
+# PULSE_FIXTURES, the score's read of its target and of devastation, and no national urban pattern
+PULSE_STUBS = {"te_demog_wc_fortunes_centre_ensure": "", "te_demog_wc_fortunes_measure": "",
+               "te_demog_mt_state_refresh": ""}
+PULSE_FIXTURES = {"te_demog_wc_target": 50.0, "devastation": 0.0, "te_demog_up_owner_strength": 0.0}
+def _stub_calls(eng, entry, keep=()):
+    """Stubs every scripted effect the entry block `entry` calls by name (`X = yes`; the mod's own whether the engine
+    loads its file or not), so a test runs the entry's own inline script alone."""
+    eng.effects = dict(eng.effects)   # the engine's own copy: some tests share one table between engines
+    for name in re.findall(r"\b(\w+) = yes", eng.effects[entry]):
+        known_trigger = name in eng.triggers or name in eng.trigger_fixtures
+        if name != entry and name not in keep and (name in eng.effects or (name.startswith("te_") and not known_trigger)):
+            eng.effects[name] = ""
+
+
+# the country's yearly pulse (te_demog_country_yearly_on_action) beside what a test checks: Wealth Concentration's r > g
+# inputs, which read the economy's figures
+COUNTRY_PULSE_STUBS = {"te_demog_wc_growth_update": ""}
+# and its triggers: at peace (the war shock), and no event wave or health report (te_demog_wave_triggers.txt, not loaded)
+COUNTRY_PULSE_TRIGGERS = {"is_at_war": False, "te_demog_wave_runs": False, "te_demog_health_report_eligible": False}
+# the reads each entry block makes beside what a test of one of its parts checks, where the test gives none
+# (_run_alone): no census, no banking cycle, no famine, no land law, no event wave, no ageing carrier; a law changed
+# in play
+ENTRY_DEFAULTS = {
+    "te_demog_state_yearly_on_action": ({"te_demog_cohorts_run": False}, PULSE_FIXTURES),
+    "te_demog_country_monthly_on_action": ({"te_banking_cycle_running": False, "has_famine": False,
+                                            "te_demog_cohorts_run": False},
+                                           {"te_demog_wc_land_code": 0.0}),
+    "te_demog_country_yearly_on_action": ({**COUNTRY_PULSE_TRIGGERS, "te_demog_cohorts_run": False},
+                                          {"te_demog_lx_country_carrier": 0.0}),
+    "te_demog_ms_law_on_action": ({"has_game_started": True}, {}),
+}
+
+
+def _run_alone(eng, entry, keep=(), scope=None):
+    """Runs the entry block `entry` (an on_action's effect or an event's immediate, _entry_blocks) with every scripted
+    effect it calls stubbed but `keep` (_stub_calls), and ENTRY_DEFAULTS' reads where the test gives none: what is
+    left is the entry's own inline script, as a test of one part of it needs. scope: a _CountryEngine's state dict to
+    run it in (a state's pulse)."""
+    _stub_calls(eng, entry, keep)
+    triggers, fixtures = ENTRY_DEFAULTS.get(entry, ({}, {}))
+    for key, value in triggers.items():
+        eng.trigger_fixtures.setdefault(key, value)
+    for key, value in fixtures.items():
+        eng.fixtures.setdefault(key, value)
+    if scope is None:
+        eng.call(entry)
+    else:
+        eng._in(scope, _parse_script(f"{entry} = yes"))
+
+
+def _census_init(pyramid=True):
+    """The country census's start, as text a test's own body begins with: the zeroed sums of its figures
+    (te_demog_country_census's `set_local_variable = { name = te_dg_c_X value = 0 }` lines, its figures' inits inlined
+    there) and, with pyramid, the biological pyramid's init (which reads the country's states)."""
+    census = _raw_blocks([EFFECTS])["te_demog_country_census"]
+    lines = re.findall(r"set_local_variable = \{ name = te_dg_c_\w+ value = 0 \}", census)
+    return "\n".join((["te_demog_lx_country_bio_init = yes"] if pyramid else []) + lines)
+
+
+CIVIL_WAR_ON_ACTIONS_PATH = ROOT / "common" / "on_actions" / "te_civil_war_on_actions.txt"
 FIXED_MAX = (2 ** 63 - 1) / 1e5   # the largest value script holds: an i64 in units of 1e-5
 
 # The owner's reads phase 2 step 1's census makes (te_demog_work_setup), for engines that don't give them (the 10-14s
@@ -517,6 +614,8 @@ class _Engine:
         self.effects.update({"te_debug_demog_wf_term_checks": "", "te_debug_demog_wf_term_landing": "",
                              "te_debug_demog_wf_pull_mark": ""})
         self.effects.update(SELF_CHECK_STUBS)
+        # the on_actions' and events' effect blocks, by name: the pulses enter there (_entry_blocks)
+        self.effects.update(_entry_blocks())
         # the History charts' war pip (2026-12-04), which the country's monthly pulse feeds: its gate,
         # te_history_country_is_tracked, is off unless a test says (test_demographics_war_pip.py turns it on)
         self.effects["te_demog_history_note_war"] = _raw_blocks(
@@ -1474,7 +1573,7 @@ class TestCohortScript(unittest.TestCase):
     # -- the orchestrator -----------------------------------------------------------------------
 
     def test_orchestrator_dispatch(self):
-        stubs = {"te_demog_walks": "", "te_inh_refresh_rural_effects": "", "te_demog_wc_state_yearly": "",
+        stubs = {"te_demog_walks": "", "te_inh_refresh_rural_effects": "", **PULSE_STUBS,
                  "te_inh_refresh_wc_state_effects": "",
                  "te_demog_seed": "set_variable = { name = did value = 1 }",
                  "te_demog_step": "set_variable = { name = did value = 2 }"}
@@ -1499,7 +1598,7 @@ class TestCohortScript(unittest.TestCase):
                           effects=stubs)
             if census is not None:
                 eng.vars.update(te_dg_year=float(census), te_dg_raw=raw, te_dg_pop_last=pop_last)
-            eng.call("te_demog_state_yearly")
+            eng.call("te_demog_state_yearly_on_action")
             self.assertEqual(eng.vars.get("did"), want, (census, raw, pop, pop_last, rule))
 
     def test_a_big_move_is_stepped_and_booked_as_migration(self):
@@ -2696,16 +2795,16 @@ class TestRatesScript(unittest.TestCase):
             adders = [p.name for p, t in texts.items() if f"name = {name}" in t]
             self.assertEqual(adders, ["te_demog_rate_effects.txt"], name)
         callers = sorted(p.name for p, t in texts.items() if "te_demog_rates_refresh = yes" in t)
-        self.assertEqual(callers, ["te_demog_effects.txt", "te_demog_fast_effects.txt"])
-        self.assertIn("te_demog_rates_refresh = yes", _block(_text(EFFECTS), "te_demog_state_yearly"))
-        self.assertIn("te_demog_rates_refresh = yes", _block(_text(FAST_EFFECTS), "te_demog_state_clock_step"))
+        self.assertEqual(callers, ["te_demog_events.txt", "te_demog_on_actions.txt"])
+        self.assertIn("te_demog_rates_refresh = yes", _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action"))
+        self.assertIn("te_demog_rates_refresh = yes", _block(_text(FAST_EVENTS), "te_demog_events.2"))
         self.assertNotIn("te_demog_rates_refresh", _text(CONSOLE_EFFECTS) + _text(CONSOLE_EVENTS))
 
     def test_the_refresh_comes_after_the_census_and_before_fast_mode(self):
-        body = _block(_text(FAST_EFFECTS), "te_demog_state_clock_step")
+        body = _block(_text(FAST_EVENTS), "te_demog_events.2")
         self.assertLess(body.index("te_demog_state_census = yes"), body.index("te_demog_rates_refresh = yes"))
         self.assertLess(body.index("te_demog_rates_refresh = yes"), body.index("te_demog_fast_refresh_rates = yes"))
-        yearly = _block(_text(EFFECTS), "te_demog_state_yearly")
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
         self.assertLess(yearly.index("te_demog_state_census = yes"), yearly.index("te_demog_rates_refresh = yes"))
 
     def test_the_walk_sums_the_replaced_terms(self):
@@ -2821,10 +2920,11 @@ class TestRatesScript(unittest.TestCase):
             ("te_dg_w_ed", ed0), ("te_dg_w_eb0m", eb0), ("te_dg_w_ed0m", ed0), ("te_dg_w_sev", 0.0), ("te_dg_w_sevd", 0.0)))
         walk += "\n" + "\n".join(f"set_variable = {{ name = {k} value = {v!r} }}" for k, v in (
             ("te_dg_eb", eb0 * 12 / 1e5), ("te_dg_ed", ed0 * 12 / 1e5), ("te_dg_walk_pop", pop)))
-        stubs = {"te_demog_walks": walk, "te_inh_refresh_rural_effects": "", "te_demog_wc_state_yearly": "",
+        stubs = {"te_demog_walks": walk, "te_inh_refresh_rural_effects": "", **PULSE_STUBS,
                  "te_inh_refresh_wc_state_effects": "", "te_demog_flows": "te_demog_no_flows = yes"}
         eng = _engine_for(TestCohortScript.INP, 1836, pop, effects=stubs)
         eng.trigger_fixtures["te_demog_effects_run"] = True
+        eng.fixtures.update(PULSE_FIXTURES)
         eng.fixtures.update({"modifier:state_birth_rate_mult": 0.02, "modifier:state_mortality_mult": 0.01,
                              **{f"modifier:{name}": 0.0 for name in P.ENGINE_LINE_TYPES.values()}})
         if refresh is not None:
@@ -2850,17 +2950,17 @@ class TestRatesScript(unittest.TestCase):
         for label, refresh in cases.items():
             with self.subTest(label):
                 eng = self._pulse(refresh)
-                eng.call("te_demog_state_yearly")            # 1836: no census, a seed
+                eng.call("te_demog_state_yearly_on_action")            # 1836: no census, a seed
                 self.assertEqual(eng.vars["te_dg_stepped"], 0)
                 self.assertNotIn("te_dg_mb", eng.vars)
                 self.assertEqual(m_mods(eng), {})
                 eng.fixtures["year"] = 1837.0
-                eng.call("te_demog_state_yearly")            # 1837: a step, and M
+                eng.call("te_demog_state_yearly_on_action")            # 1837: a step, and M
                 mb, md, mods = eng.vars["te_dg_mb"], eng.vars["te_dg_md"], m_mods(eng)
                 self.assertTrue(mods)
                 eng.fixtures["year"] = 1838.0
                 eng.vars["te_dg_reseed"] = 1.0
-                eng.call("te_demog_state_yearly")            # 1838: a re-seed on the pulse
+                eng.call("te_demog_state_yearly_on_action")            # 1838: a re-seed on the pulse
                 self.assertEqual(eng.vars["te_dg_stepped"], 0)
                 self.assertNotIn("te_dg_cbr_model", eng.vars)
                 self.assertEqual((eng.vars["te_dg_mb"], eng.vars["te_dg_md"], m_mods(eng)), (mb, md, mods))
@@ -2868,23 +2968,22 @@ class TestRatesScript(unittest.TestCase):
         # with neither, the very first seed's refresh reads a target no step has written
         eng = self._pulse(cases["no model-rate guards"].replace(stepped, "limit = { always = yes }"))
         with self.assertRaisesRegex(AssertionError, "te_dg_cbr_model"):
-            eng.call("te_demog_state_yearly")
+            eng.call("te_demog_state_yearly_on_action")
 
     def test_the_orchestrators_run_with_root_the_state(self):
         """The census's multipliers resolve against ROOT (batch 2 review, m5): the two effects that call the refresh
         are reached only from the yearly state pulse and fast mode's state event, te_demog_events.2."""
         files = [*ROOT.glob("common/**/*.txt"), *ROOT.glob("events/*.txt")]
         texts = {p: _text(p) for p in files}
-        for call, where in (("te_demog_state_yearly = yes", "te_demog_on_actions.txt"),
-                            ("te_demog_state_clock_step = yes", "te_demog_events.txt")):
-            sites = [(p.name, t.count(call)) for p, t in texts.items() if call in t]
-            self.assertEqual(sites, [(where, 1)], call)
+        call = "te_debug_demog_pulse_line = yes"
+        sites = sorted((p.name, t.count(call)) for p, t in texts.items() if call in t)
+        self.assertEqual(sites, [("te_demog_events.txt", 1), ("te_demog_on_actions.txt", 1)], call)
         on_actions = _text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt")
-        self.assertIn("te_demog_state_yearly = yes", _block(on_actions, "te_demog_state_yearly_on_action"))
+        self.assertIn("te_debug_demog_pulse_line = yes", _block(on_actions, "te_demog_state_yearly_on_action"))
         self.assertIn("te_demog_state_yearly_on_action", _block(on_actions, "on_yearly_pulse_state"))
         clock = _block(_text(FAST_EVENTS), "te_demog_events.2")
         self.assertIn("type = state_event", clock)
-        self.assertIn("te_demog_state_clock_step = yes", clock)
+        self.assertIn("te_debug_demog_pulse_line = yes", clock)
 
     def test_the_census_modifiers_are_hidden(self):
         """Owner, 2026-10-10: the census's modifiers don't show in a state's modifier list. They take the mod's
@@ -3264,9 +3363,10 @@ class TestWindowEvents(unittest.TestCase):
         plan = ["mild", "mild", "mild", "severe", "severe", "fed", "severe", "fed"]
         pops_of = {"mild": [steady, _mild(*other)], "severe": [steady, _severe(*other)], "fed": [steady, _Pop(*other)]}
         pop = TestCohortScript.POP
-        stubs = {"te_inh_refresh_rural_effects": "", "te_demog_wc_state_yearly": "", "te_inh_refresh_wc_state_effects": ""}
+        stubs = {"te_inh_refresh_rural_effects": "", **PULSE_STUBS, "te_inh_refresh_wc_state_effects": ""}
         eng = _engine_for(TestCohortScript.INP, 1836, pop, effects=stubs)
         eng.trigger_fixtures["te_demog_effects_run"] = True
+        eng.fixtures.update(PULSE_FIXTURES)
         eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0,
                             **{f"modifier:{name}": 0.0 for name in P.ENGINE_LINE_TYPES.values()})
         rows, last = [], None
@@ -3286,7 +3386,7 @@ class TestWindowEvents(unittest.TestCase):
             had_start = "te_dg_sr_d" in eng.vars
             pop_last = eng.vars.get("te_dg_pop_last")
             target = eng.vars.get("te_dg_cdr_model", 0.0) * pop / 1000
-            eng.call("te_demog_state_yearly")
+            eng.call("te_demog_state_yearly_on_action")
             rows.append(dict(state=state, had_start=had_start, snap=w["te_dg_w_ed"] * 12 / 1e5,
                              true=None if true_start is None else (
                                  (true_start["te_dg_w_eb"] + w["te_dg_w_eb"]) / 2 * 12 / 1e5,
@@ -3708,20 +3808,23 @@ class TestOnTopClampSide(unittest.TestCase):
     def test_the_measured_window_keeps_its_clamp(self):
         """dz measures the window that ran on the last refresh's M: the step copies that refresh's flag before this
         step's refresh overwrites it; with none (the first Full step after Display only or a seed) the copy goes."""
-        eng = _Engine({}, triggers={"te_demog_effects_run": True})
+        eng = _Engine({}, triggers={"te_demog_effects_run": True},
+                      effects={"te_demog_on_top_cause_scales": ""})   # the causes' scales: not this test's
+        # the census's locals the scales go on to read (no model rates: the scales stay 0)
+        eng.locals.update(te_dg_tfr=2.0, te_dg_lx_on=1.0,
+                          **{f"te_dg_m_{k}": 1.0 for k in ("inf", "ext", "chr", "work_f", "work_m")},
+                          **{f"te_dg_sg_{k}": 1.0 for k in ("inf", "ext", "chr", "work")})
         eng.vars["te_dg_rate_clamp_d"] = 1.0
-        eng.call("te_demog_on_top_clamp_copy")
+        eng.call("te_demog_on_top_scales")
         self.assertEqual(eng.vars["te_dg_ed_clamp_d"], 1.0)
         del eng.vars["te_dg_rate_clamp_d"]
-        eng.call("te_demog_on_top_clamp_copy")
+        eng.call("te_demog_on_top_scales")
         self.assertNotIn("te_dg_ed_clamp_d", eng.vars)
         eng.vars["te_dg_rate_clamp_d"] = 1.0
         eng.trigger_fixtures["te_demog_effects_run"] = False
         eng.vars["te_dg_ed_clamp_d"] = 1.0
-        eng.call("te_demog_on_top_clamp_copy")
+        eng.call("te_demog_on_top_scales")
         self.assertNotIn("te_dg_ed_clamp_d", eng.vars, "outside Full")
-        scales = [k for k, _, _ in _parse_script(_raw_blocks([RATE_EFFECTS])["te_demog_on_top_scales"])]
-        self.assertEqual(scales[0], "te_demog_on_top_clamp_copy")
 
     def test_rates_clear_takes_the_clamp_and_the_start_parts(self):
         eng = _Engine({}, triggers={"te_demog_effects_run": False})
@@ -4442,7 +4545,7 @@ class _CountryEngine(_Engine):
 
 
 # the war-dead tests run the yearly effect without its census and Wealth Concentration (TestWealth's)
-NO_CENSUS = {"te_demog_country_census": "", "te_demog_wc_war_shock": "", "te_demog_wc_national": ""}
+NO_CENSUS = {"te_demog_country_census": "", "te_demog_wc_national": "", **COUNTRY_PULSE_STUBS}
 
 
 class TestConcentrationRows(unittest.TestCase):
@@ -4506,9 +4609,9 @@ class TestFlows(unittest.TestCase):
         self.assertRegex(_block(text, "on_yearly_pulse_country"), r"te_demog_country_yearly_on_action")
         monthly = _block(text, "te_demog_country_monthly_on_action")
         self.assertIn("te_demog_country_monthly = yes", monthly)
-        self.assertNotIn("te_demog_cohorts_run", monthly)   # Task 11's war shock reads the same total
-        self.assertIn("te_demog_country_yearly = yes", _block(text, "te_demog_country_yearly_on_action"))
-        self.assertIn("te_demog_cohorts_run = yes", _block(_text(EFFECTS), "te_demog_country_yearly"))
+        self.assertNotIn("te_demog_cohorts_run", monthly[:monthly.index("te_demog_country_monthly = yes")])   # Task 11's war shock reads the same total
+        self.assertIn("name = te_dg_lx_w", _block(text, "te_demog_country_yearly_on_action"))
+        self.assertIn("te_demog_cohorts_run = yes", _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action"))
 
     def test_flows_set_every_local_the_step_reads(self):
         """Whatever the branch, te_demog_flows leaves the locals te_demog_no_flows names: each is set
@@ -4556,7 +4659,7 @@ class TestFlows(unittest.TestCase):
         clears the year's total after the war shock reads it."""
         states = self._states((300, 10000, True), (100, 30000, True), (600, 5000, False))
         states[0]["te_dg_war_in"] = 5.0   # an earlier share not yet taken is kept
-        eng = _CountryEngine(states=states, fixtures={}, triggers={"te_demog_cohorts_run": True},
+        eng = _CountryEngine(states=states, fixtures={}, triggers={"te_demog_cohorts_run": True, **COUNTRY_PULSE_TRIGGERS},
                              effects=NO_CENSUS)
         self.month(eng, [0])          # first run: the starting count
         self.month(eng, [600])
@@ -4566,7 +4669,7 @@ class TestFlows(unittest.TestCase):
         self.assertEqual((states[0]["te_dg_war_in"], states[1]["te_dg_war_in"]), (300.0, 250.0))
         self.assertNotIn("te_dg_war_in", states[2], "a state with no census is skipped")
         self.assertEqual(eng.vars["te_dg_war_year"], 1000.0)
-        eng.call("te_demog_country_yearly")
+        eng.call("te_demog_country_yearly_on_action")
         self.assertEqual(eng.vars["te_dg_war_year"], 0.0)
         self.assertEqual((states[0]["te_dg_war_in"], states[1]["te_dg_war_in"]), (300.0, 250.0),
                          "the yearly pulse shares nothing more")
@@ -4581,14 +4684,14 @@ class TestFlows(unittest.TestCase):
     def test_no_dead_or_no_rule_shares_nothing(self):
         for rule, wars in ((True, [0, 0]), (False, [0, 500])):
             states = self._states((300, 10000, True))
-            eng = _CountryEngine(states=states, fixtures={}, triggers={"te_demog_cohorts_run": rule},
+            eng = _CountryEngine(states=states, fixtures={}, triggers={"te_demog_cohorts_run": rule, **COUNTRY_PULSE_TRIGGERS},
                                  effects=NO_CENSUS)
             for dead in wars:
                 self.month(eng, [dead])
             self.assertNotIn("te_dg_war_in", states[0], (rule, wars))
             self.assertEqual(eng.vars["te_dg_war_year"], float(wars[-1]), (rule, wars))
             # the year's dead are cleared after the shock, so they are never shared out later
-            eng.call("te_demog_country_yearly")
+            eng.call("te_demog_country_yearly_on_action")
             self.assertEqual(eng.vars["te_dg_war_year"], 0.0, (rule, wars))
             self.assertNotIn("te_dg_war_in", states[0], (rule, wars))
 
@@ -4689,7 +4792,7 @@ class TestTrend(unittest.TestCase):
         books the move as migration and keeps its arrows. Until then a move of more than 25% seeded again (no migrants,
         the arrows started over), on the premise that it was a state merged or split; in the 2057 game it fired only on
         migration."""
-        stubs = {"te_demog_walks": "", "te_inh_refresh_rural_effects": "", "te_demog_wc_state_yearly": "",
+        stubs = {"te_demog_walks": "", "te_inh_refresh_rural_effects": "", **PULSE_STUBS,
                  "te_inh_refresh_wc_state_effects": ""}
         for growth in (1.4, 0.6, 1.03, 5.0, 0.3):
             with self.subTest(growth=growth):
@@ -4702,7 +4805,7 @@ class TestTrend(unittest.TestCase):
                 self.assertEqual(self.seen(eng)[0], {"te_dg_trend_ok": 1.0, "te_dg_stepped": 1.0})
                 people = eng.vars["te_dg_people"]
                 eng.fixtures.update(year=1839.0, state_population=people * growth)
-                eng.call("te_demog_state_yearly")
+                eng.call("te_demog_state_yearly_on_action")
                 self.assertEqual(eng.vars["te_dg_year"], 1839.0)
                 self.assertEqual(self.seen(eng)[0], {"te_dg_trend_ok": 1.0, "te_dg_stepped": 1.0})
                 self.assertGreater(eng.vars["te_dg_births"], 0)
@@ -4716,23 +4819,24 @@ class TestTrend(unittest.TestCase):
         split) had none: 'Value of wrong type' at te_demog_wealth_effects.txt:64 and te_demog_values.txt,
         a few lines a game year in the 2026-10-10 fast run. It waits for its first walk."""
         stubs = {"te_demog_walks": "", "te_inh_refresh_wc_state_effects": "", "te_demog_state_census": "",
-                 "te_demog_wc_state_yearly": "set_variable = { name = wc_ran value = 1 }",
-                 "te_inh_refresh_rural_effects": "set_variable = { name = rural_ran value = 1 }"}
+                 **PULSE_STUBS, "te_inh_refresh_rural_effects": "set_variable = { name = rural_ran value = 1 }"}
         for walked in (False, True):
             with self.subTest(walked=walked):
-                eng = _Engine({}, triggers={"te_demog_clock_on": True}, effects=stubs)
+                eng = _Engine(dict(PULSE_FIXTURES), triggers={"te_demog_clock_on": True, "te_demog_cohorts_run": True},
+                              effects=stubs)
                 if walked:
                     eng.vars["te_dg_walk_pop"] = 1000.0
-                eng.call("te_demog_state_yearly")
-                # inheritance's rural modifiers read the walk's agrarian share (te_inheritance_effects.txt:251/258)
-                self.assertEqual(("wc_ran" in eng.vars, "rural_ran" in eng.vars), (walked, walked))
+                eng.call("te_demog_state_yearly_on_action")
+                # inheritance's rural modifiers read the walk's agrarian share (te_inheritance_effects.txt:251/258);
+                # Wealth Concentration's score (te_dg_wc) moves only on a walk
+                self.assertEqual(("te_dg_wc" in eng.vars, "rural_ran" in eng.vars), (walked, walked))
 
     def test_a_seed_off_the_pulse_is_made_again_at_the_pulse(self):
         """Codex review on #830: game start and the console seed on a day that is not the state's
         pulse, so a step at the next pulse a year on would compare 12 to 24 months of change with a
         year's natural change. The state is marked, its first pulse seeds again (same year or not),
         and the step comes a year after that; a seed made on the pulse is not marked."""
-        stubs = {"te_demog_walks": "", "te_inh_refresh_rural_effects": "", "te_demog_wc_state_yearly": "",
+        stubs = {"te_demog_walks": "", "te_inh_refresh_rural_effects": "", **PULSE_STUBS,
                  "te_inh_refresh_wc_state_effects": ""}
         for pulse_year in (1836, 1837):
             with self.subTest(pulse_year=pulse_year):
@@ -4742,13 +4846,13 @@ class TestTrend(unittest.TestCase):
                 eng.fixtures.update(te_demog_crisis=0.0, te_demog_family_transport=0.0)
                 eng.vars.update(te_dg_eb=0.0, te_dg_ed=0.0, te_dg_fjob_share=0.3)
                 eng.fixtures.update(year=float(pulse_year), state_population=self.POP * 1.02)
-                eng.call("te_demog_state_yearly")
+                eng.call("te_demog_state_yearly_on_action")
                 self.assertNotIn("te_dg_reseed", eng.vars)
                 self.assertEqual(eng.vars["te_dg_year"], float(pulse_year))
                 self.assertEqual(eng.vars["te_dg_births"], 0.0, "seeded again, not stepped")
                 self.assertAlmostEqual(eng.vars["te_dg_pop_last"], self.POP * 1.02)
                 eng.fixtures.update(year=float(pulse_year + 1))
-                eng.call("te_demog_state_yearly")
+                eng.call("te_demog_state_yearly_on_action")
                 self.assertGreater(eng.vars["te_dg_births"], 0, "a year on: the first step")
         eng = _engine_for(self.INP, 1836, self.POP, effects=stubs)
         eng.call("te_demog_seed")
@@ -4756,7 +4860,7 @@ class TestTrend(unittest.TestCase):
 
     def test_off_pulse_seeds_are_marked(self):
         """Every seed made away from the state's own pulse goes through te_demog_seed_off_pulse."""
-        self.assertIn("te_demog_seed_off_pulse = yes", _block(_text(EFFECTS), "te_demog_country_game_start"))
+        self.assertIn("te_demog_seed_off_pulse = yes", _block(_text(FAST_EVENTS), "te_demog_events.1"))
         console = _text(ROOT / "events" / "te_debug_demog_events.txt")
         self.assertIn("te_demog_seed_off_pulse = yes", console)
         self.assertNotIn("te_demog_seed = yes", console)
@@ -4808,12 +4912,12 @@ class TestCountry(unittest.TestCase):
         self.assertIn("is_ai = no", body[:body.index("te_demog_project = yes")])
 
     def test_the_census_is_wired_where_the_brief_puts_it(self):
-        yearly = _block(_text(EFFECTS), "te_demog_country_yearly")
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
         self.assertNotIn("te_demog_share_war_dead", yearly, "the states take the war dead monthly")
         self.assertLess(yearly.index("te_demog_cohorts_run = yes"), yearly.index("te_demog_country_census = yes"))
         monthly = _block(_text(EFFECTS), "te_demog_country_monthly")
         self.assertLess(monthly.index("te_demog_cohorts_run = yes"), monthly.index("te_demog_share_war_dead = yes"))
-        start = _block(_text(EFFECTS), "te_demog_country_game_start")
+        start = _block(_text(FAST_EVENTS), "te_demog_events.1")
         self.assertLess(start.rindex("te_demog_cohorts_run = yes"), start.index("te_demog_country_census = yes"))
         self.assertGreater(start.index("te_demog_country_census = yes"), start.rindex("te_demog_seed_off_pulse = yes"))
 
@@ -5165,7 +5269,7 @@ class TestCountry(unittest.TestCase):
         for rule in (True, False):
             states = [{}, {}]
             eng = _CountryEngine(states=states, fixtures={}, triggers={"te_demog_cohorts_run": rule}, effects=stubs)
-            eng.call("te_demog_country_game_start")
+            eng.call("te_demog_events.1")
             self.assertEqual(eng.vars.get("census_ran"), 1.0 if rule else None, rule)
             self.assertEqual(["te_dg_year" in s for s in states], [rule, rule])
 
@@ -5184,7 +5288,7 @@ class TestWealth(unittest.TestCase):
 
     def test_national_figure_is_derived(self):
         """One effect at the yearly pulse: the national figure, then the census reads it."""
-        yearly = _block(_text(EFFECTS), "te_demog_country_yearly")
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
         self.assertLess(yearly.index("te_demog_wc_national = yes"), yearly.index("te_demog_country_census = yes"))
         self.assertNotIn("te_demog_wc_national", _block(_text(INH_EFFECTS), "te_inh_yearly_update"))
         self.assertIn("te_demog_wc_national = yes", _block(_text(INH_EFFECTS), "te_inh_shift_concentration"))
@@ -5198,20 +5302,21 @@ class TestWealth(unittest.TestCase):
         self.assertEqual(text.count("te_inh_apply_concentration_modifiers = yes"), 1)
 
     def test_drift_three_percent(self):
-        self.assertIn("multiply = 0.03", _block(_text(WEALTH_EFFECTS), "te_demog_wc_state_yearly"))
+        self.assertIn("multiply = 0.03", _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action"))
 
     def test_wealth_runs_whatever_the_rule(self):
         """The pulse refreshes Wealth Concentration ungated; only the census it calls after checks the rule."""
-        body = _block(_text(EFFECTS), "te_demog_state_yearly")
-        self.assertNotIn("te_demog_cohorts_run", body)
-        self.assertLess(body.index("te_demog_wc_state_yearly = yes"), body.index("te_demog_state_census = yes"))
+        body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
+        self.assertNotIn("te_demog_cohorts_run",
+                         body[body.index("te_demog_walk_keep_prev = yes"):body.index("te_demog_state_census = yes")])
+        self.assertLess(body.index("set_variable = { name = te_dg_wc_target value = te_demog_wc_target }"), body.index("te_demog_state_census = yes"))
         self.assertIn("te_demog_cohorts_run = yes", _block(_text(EFFECTS), "te_demog_state_census"))
 
     def test_the_war_shock_and_the_war_dead_run_whatever_the_rule(self):
-        yearly = _block(_text(EFFECTS), "te_demog_country_yearly")
-        self.assertLess(yearly.index("te_demog_wc_war_shock = yes"), yearly.index("te_demog_cohorts_run = yes"))
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
+        self.assertLess(yearly.index("set_variable = { name = te_dg_war_shock value = 0 }"), yearly.index("te_demog_cohorts_run = yes"))
         reset = yearly.index("set_variable = { name = te_dg_war_year value = 0 }")
-        self.assertLess(yearly.index("te_demog_wc_war_shock = yes"), reset)
+        self.assertLess(yearly.index("set_variable = { name = te_dg_war_shock value = 0 }"), reset)
         self.assertNotIn("te_demog_cohorts_run", yearly[:reset], "the reset runs whatever the rule")
 
     def test_822s_drift_only_without_a_scored_state(self):
@@ -5257,8 +5362,8 @@ class TestWealth(unittest.TestCase):
 
     def test_game_start_seeds_every_state_then_the_national_figure(self):
         body = _block(_text(INH_EFFECTS), "te_inh_game_start")
-        self.assertLess(body.index("te_demog_walks = yes"), body.index("te_demog_wc_seed_state = yes"))
-        self.assertLess(body.index("te_demog_wc_seed_state = yes"), body.index("te_demog_wc_national = yes"))
+        self.assertLess(body.index("te_demog_walks = yes"), body.index("set_variable = { name = te_dg_wc value = te_demog_wc_target }"))
+        self.assertLess(body.index("set_variable = { name = te_dg_wc value = te_demog_wc_target }"), body.index("te_demog_wc_national = yes"))
         self.assertNotIn("name = te_inh_concentration", body)
 
     def test_every_change_to_a_score_ends_clamped(self):
@@ -5270,7 +5375,7 @@ class TestWealth(unittest.TestCase):
 
     def test_devastation_is_a_share(self):
         """A state's devastation reads as a 0-1 share: a fully devastated state (1) loses 10 points a year."""
-        body = _block(_text(WEALTH_EFFECTS), "te_demog_wc_state_yearly")
+        body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
         self.assertIn("add = { value = devastation multiply = -10 }", body)
 
     def test_the_shocks_are_wired(self):
@@ -5300,20 +5405,25 @@ class TestWealth(unittest.TestCase):
         """The repair runs between te_civil_war_resolve_sides and te_civil_war_clear (which removes
         te_cw_origin; a loyalist winner can carry the rebels' te_cw_origin), so it reads
         te_cw_rebels_won, and the national figure follows the shock."""
-        civil = _block(_text(WEALTH_EFFECTS), "te_demog_wc_civil_war_won")
+        civil = re.sub(r"#[^\n]*", "", _block(_text(INH_EFFECTS), "inh_repair_after_civil_war"))
         self.assertIn("var:te_cw_rebels_won = 1", civil)
         self.assertIn("AMOUNT = -20", civil)
         self.assertNotIn("te_cw_origin", civil)
         repair = _block(_text(INH_EFFECTS), "inh_repair_after_civil_war")
-        self.assertLess(repair.index("te_demog_wc_civil_war_won = yes"), repair.index("te_demog_wc_national = yes"))
+        self.assertLess(repair.index("has_variable = te_cw_rebels_won"), repair.index("te_demog_wc_national = yes"))
         self.assertIn("inh_repair_after_civil_war = yes", _block(_text(CIVIL_WAR_ON_ACTIONS), "te_civil_war_on_won"))
 
     # -- a state's score and target, through the interpreter --------------------------------------------
 
     def state_year(self, state, owner=None, devastation=0.0, target=60.0):
-        eng = _CountryEngine(states=[state], fixtures={"te_demog_wc_target": target, "devastation": devastation})
+        """The state's yearly pulse (te_demog_state_yearly_on_action) after a walk, the census off, every other effect
+        it calls stubbed: Wealth Concentration's score alone moves."""
+        eng = _CountryEngine(states=[state], fixtures={"te_demog_wc_target": target, "devastation": devastation},
+                             triggers={"te_demog_cohorts_run": False})
+        _stub_calls(eng, "te_demog_state_yearly_on_action")
         eng.vars.update(owner or {})
-        eng._in(state, _parse_script("te_demog_wc_state_yearly = yes"))
+        state.setdefault("te_dg_walk_pop", 1000.0)
+        eng._in(state, _parse_script("te_demog_state_yearly_on_action = yes"))
         return state
 
     def test_a_state_closes_three_percent_of_the_gap(self):
@@ -5330,9 +5440,12 @@ class TestWealth(unittest.TestCase):
         self.assertEqual(self.state_year({})["te_dg_wc"], 60.0, "an owner with no figure: the state's target")
 
     def test_the_seed_starts_a_state_at_its_target(self):
-        state = {}
+        """Through the country's game start (te_inh_game_start), its other calls stubbed."""
+        state = {"te_dg_walk_pop": 1000.0}
         eng = _CountryEngine(states=[state], fixtures={"te_demog_wc_target": 55.0})
-        eng._in(state, _parse_script("te_demog_wc_seed_state = yes"))
+        eng.effects["te_inh_game_start"] = _raw_blocks([INH_EFFECTS])["te_inh_game_start"]
+        _stub_calls(eng, "te_inh_game_start")
+        eng.call("te_inh_game_start")
         self.assertEqual((state["te_dg_wc"], state["te_dg_wc_target"]), (55.0, 55.0))
 
     def target(self, state, owner=None, law=80.0, land=6.0, tax=-5.0, econ=0.0, public=0.0, slavery=0.0):
@@ -5534,12 +5647,12 @@ class TestWealth(unittest.TestCase):
 
     def war_year(self, states, at_war, dead, shocks=None, rule=False):
         eng = _CountryEngine(states=states, fixtures={"total_population": 1e6},
-                             triggers={"te_demog_cohorts_run": rule, "is_at_war": at_war},
-                             effects={"te_demog_wc_national": "", "te_demog_country_census": ""})
+                             triggers={**COUNTRY_PULSE_TRIGGERS, "te_demog_cohorts_run": rule, "is_at_war": at_war},
+                             effects={"te_demog_wc_national": "", "te_demog_country_census": "", **COUNTRY_PULSE_STUBS})
         eng.vars["te_dg_war_year"] = float(dead)
         if shocks is not None:
             eng.vars["te_dg_war_shock"] = float(shocks)
-        eng.call("te_demog_country_yearly")
+        eng.call("te_demog_country_yearly_on_action")
         return eng.vars
 
     def test_a_year_of_heavy_war_dead_lowers_every_score(self):
@@ -5697,15 +5810,15 @@ class TestWealthFortunes(unittest.TestCase):
         self.assertAlmostEqual(v["te_dg_wc_target"], 50 + bars)
 
     def test_the_inputs_are_measured_before_the_target(self):
-        state_yearly = _block(_text(EFFECTS), "te_demog_state_yearly")
+        state_yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
         ensure, measure = state_yearly.index("te_demog_wc_fortunes_centre_ensure = yes"), \
             state_yearly.index("te_demog_wc_fortunes_measure = yes")
         self.assertLess(ensure, measure)
-        self.assertLess(measure, state_yearly.index("te_demog_wc_state_yearly = yes"))
+        self.assertLess(measure, state_yearly.index("set_variable = { name = te_dg_wc_target value = te_demog_wc_target }"))
         start = _block(_text(INH_EFFECTS), "te_inh_game_start")
         self.assertLess(start.index("te_demog_wc_fortunes_centre_ensure = yes"), start.index("every_scope_state"))
-        self.assertLess(start.index("te_demog_wc_fortunes_measure = yes"), start.index("te_demog_wc_seed_state = yes"))
-        self.assertIn("te_demog_wc_fortunes_selfchecks = yes", _block(_text(EFFECTS), "te_demog_country_yearly"))
+        self.assertLess(start.index("te_demog_wc_fortunes_measure = yes"), start.index("set_variable = { name = te_dg_wc value = te_demog_wc_target }"))
+        self.assertIn("te_demog_wc_fortunes_selfchecks = yes", _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action"))
 
     def test_the_measure_counts_private_fortunes_and_divides_by_the_world(self):
         text = _text(WEALTH_EFFECTS)
@@ -5833,11 +5946,12 @@ class TestWealthStateModifiers(unittest.TestCase):
         self.assertEqual(eng.modifiers, {})
 
     def test_the_refresh_reads_this_years_score_whatever_the_rule(self):
-        body = _block(_text(EFFECTS), "te_demog_state_yearly")
+        body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
         refresh = body.index("te_inh_refresh_wc_state_effects = yes")
-        self.assertLess(body.index("te_demog_wc_state_yearly = yes"), refresh)
+        self.assertLess(body.index("set_variable = { name = te_dg_wc_target value = te_demog_wc_target }"), refresh)
         self.assertLess(refresh, body.index("te_demog_state_census = yes"))
-        self.assertNotIn("te_demog_cohorts_run", body, "owner's ruling: every rule setting")
+        self.assertNotIn("te_demog_cohorts_run", body[body.index("te_demog_walk_keep_prev = yes"):refresh],
+                         "owner's ruling: every rule setting")
 
     def test_one_refresh_site_per_modifier(self):
         files = [p for d in ("common", "events") for p in (ROOT / d).rglob("*.txt")]
@@ -5852,7 +5966,7 @@ class TestWealthStateModifiers(unittest.TestCase):
             self.assertEqual(adds.get(name), {"te_inh_refresh_wc_state_effects"}, name)
         for name in ("inh_great_fortunes", "inh_dispersed_wealth"):
             self.assertEqual(adds.get(name), {"te_inh_apply_concentration_modifiers"}, name)
-        self.assertEqual(sorted(calls), ["inheritance_events.8", "te_demog_state_yearly"])
+        self.assertEqual(sorted(calls), ["inheritance_events.8", "te_demog_state_yearly_on_action"])
 
     def test_the_modifiers_split_by_scope(self):
         mods = _raw_blocks([INH_MODIFIERS])
@@ -6201,14 +6315,13 @@ class TestHistory(unittest.TestCase):
         self.assertIn("name = $TO$", body)
 
     def test_the_store_holds_100_and_each_eviction_sorts_again(self):
-        prune = self.block("te_demog_history_prune")
+        prune = self.block("te_demog_history_record")
         self.assertRegex(prune, r"any_in_list = \{ variable = te_dg_hist count >= 101 has_tag = te_dg_hist_sample \}")
         self.assertIn("cap 100", prune)
         self.assertIn("order_by = te_history_sample_order", prune)
         self.assertLess(prune.index("remove_list_variable"), prune.index("destroy_container = yes"))
         self.assertLess(prune.index("destroy_container = yes"), prune.index("te_demog_history_sort = yes"))
-        self.assertIn("fills the hole", re.sub(r"\n#\s*", " ", self.text))   # the eviction comment (CH's)
-        self.assertIn("te_demog_history_prune = yes", self.block("te_demog_history_record"))
+        self.assertIn("variable = te_dg_hist", self.block("te_demog_history_record"))
 
     def test_the_sort_builds_the_copy_before_clearing_the_list(self):
         sort = self.block("te_demog_history_sort")
@@ -6334,10 +6447,10 @@ class TestConsole(unittest.TestCase):
         self.assertIn("te_demog_sweep = yes", run)
 
     def test_the_census_log_hooks_are_gated(self):
-        text = _text(EFFECTS)
-        for caller, line in (("te_demog_state_yearly", "te_debug_demog_pulse_line"),
-                             ("te_demog_country_census", "te_debug_demog_census_line")):
-            self.assertRegex(_block(text, caller),
+        for body, line in ((_block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action"), "te_debug_demog_pulse_line"),
+                           (_block(_text(EFFECTS), "te_demog_country_census"), "te_debug_demog_census_line")):
+            caller = line
+            self.assertRegex(body,
                              rf"if = \{{\s*limit = \{{ te_demog_census_log_on = yes \}}\s*{line} = yes\s*\}}", caller)
         self.assertIn("has_global_variable = te_demog_census_log", _block(_text(TRIGGERS), "te_demog_census_log_on"))
 
@@ -6691,7 +6804,10 @@ class TestFastMode(unittest.TestCase):
             self._both(eng, eb=475e3, eb0=475e3, ed=ed0 + (other + pair) * farmers, ed0=ed0)
             self.assertNotIn("te_demog_line_farmers_deaths_down", eng.modifiers)
             starts = {name: eng.vars[name] for name in ("te_dg_sr_d", "te_dg_sp_d", "te_dg_sc_ext")}
-            eng.call("te_demog_on_top_causes")
+            # the window's booked events, as te_demog_window_events leaves them before the split
+            eng.vars.update(te_dg_eb=475e3 * 12 / 1e5, te_dg_ed=(ed0 + (other + pair) * farmers) * 12 / 1e5)
+            eng.locals.setdefault("te_dg_w_pop", 1e6)
+            eng.call("te_demog_on_top_split")
             return starts, eng.locals["te_dg_oe_ext"]
 
         none, end_none = takeover(0.0)
@@ -6796,7 +6912,7 @@ class TestFastMode(unittest.TestCase):
 
     STUBS = {"te_demog_walks": "set_variable = { name = walked value = 1 }",
              "te_inh_refresh_rural_effects": "set_variable = { name = rural value = 1 }",
-             "te_demog_wc_state_yearly": "set_variable = { name = wc value = 1 }",
+             **PULSE_STUBS,
              "te_inh_refresh_wc_state_effects": "set_variable = { name = wc_mods value = 1 }",
              "te_demog_fast_refresh_rates": "set_variable = { name = rates value = 1 }",
              "te_demog_rates_refresh": "set_variable = { name = census_rates value = 1 }",
@@ -6804,12 +6920,13 @@ class TestFastMode(unittest.TestCase):
              "te_demog_step": "set_variable = { name = did value = 2 }"}
 
     def test_under_the_clock_the_yearly_pulse_keeps_inheritance_and_wealth_only(self):
-        eng = self._eng(True, {"state_population": 1000.0}, effects=self.STUBS)
+        eng = self._eng(True, {"state_population": 1000.0, **PULSE_FIXTURES}, effects=self.STUBS)
         # a state with a census was walked at a clock step (te_dg_walk_pop)
         eng.vars.update(te_dg_year=1899.0, te_dg_raw=900.0, te_dg_pop_last=1000.0, te_dg_walk_pop=1000.0)
-        eng.call("te_demog_state_yearly")
-        self.assertEqual({k: eng.vars.get(k) for k in ("walked", "rural", "wc", "wc_mods", "did")},
-                         {"walked": None, "rural": 1.0, "wc": 1.0, "wc_mods": 1.0, "did": None})
+        eng.call("te_demog_state_yearly_on_action")
+        self.assertEqual({k: eng.vars.get(k) for k in ("walked", "rural", "wc_mods", "did")},
+                         {"walked": None, "rural": 1.0, "wc_mods": 1.0, "did": None})
+        self.assertIn("te_dg_wc", eng.vars, "Wealth Concentration's score moves on the yearly pulse")
 
     def test_a_clock_step_walks_steps_and_refreshes_the_rates(self):
         cases = [((1899.0, 1000.0), 2),   # a step on: the census steps
@@ -6818,16 +6935,16 @@ class TestFastMode(unittest.TestCase):
         for (census, pop), want in cases:
             eng = self._eng(True, {"state_population": pop}, effects=self.STUBS)
             eng.vars.update(te_dg_year=census, te_dg_raw=900.0, te_dg_pop_last=1000.0)
-            eng.call("te_demog_state_clock_step")
+            eng.call("te_demog_events.2")
             self.assertEqual((eng.vars.get("walked"), eng.vars.get("did"), eng.vars.get("rates")), (1.0, want, 1.0),
                              (census, pop))
             self.assertEqual(eng.vars.get("census_rates"), 1.0, "the census's terms are refreshed at each clock step")
-            self.assertIsNone(eng.vars.get("wc"), "Wealth Concentration stays on the yearly pulse")
+            self.assertNotIn("te_dg_wc", eng.vars, "Wealth Concentration stays on the yearly pulse")
 
     def test_the_tick_steps_every_state_before_the_census_a_day_later(self):
         """The clock advances before the step events, which fire at once; the census events wait a day, so every
         state has stepped when a country sums them (the census line's lag counts any that had not)."""
-        body = re.sub(r"#[^\n]*", "", _block(_text(FAST_EFFECTS), "te_demog_clock_tick"))
+        body = re.sub(r"#[^\n]*", "", _block(_text(DEMOG_ON_ACTIONS), "te_demog_clock_on_action"))
         advance = body.index("change_global_variable = { name = te_demog_clock add = 1 }")
         steps = body.index("trigger_event = { id = te_demog_events.2 }")
         census = body.index("trigger_event = { id = te_demog_events.3 days = 1 }")
@@ -6836,15 +6953,15 @@ class TestFastMode(unittest.TestCase):
         self.assertIn("set_global_variable = { name = te_demog_window_months value = global_var:te_demog_clock_month }",
                       body[:advance])
         events = _text(FAST_EVENTS)
-        self.assertIn("te_demog_state_clock_step = yes", _block(events, "te_demog_events.2"))
+        self.assertIn("te_debug_demog_pulse_line = yes", _block(events, "te_demog_events.2"))
         self.assertIn("type = state_event", _block(events, "te_demog_events.2"))
-        self.assertIn("te_demog_country_clock_census = yes", _block(events, "te_demog_events.3"))
+        self.assertIn("te_demog_country_census = yes", _block(events, "te_demog_events.3"))
         hook = _block(_text(DEMOG_ON_ACTIONS), "te_demog_clock_on_action")
         self.assertIn("te_demog_clock_on = yes", hook)
-        self.assertIn("te_demog_clock_tick = yes", hook)
+        self.assertIn("change_global_variable = { name = te_demog_clock_month add = 1 }", hook)
 
     def test_the_yearly_census_waits_for_no_clock(self):
-        body = _block(_text(EFFECTS), "te_demog_country_yearly")
+        body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
         gate = body[body.index("limit = {", body.index("te_demog_wc_national = yes")):body.index("te_demog_country_census = yes")]
         self.assertIn("NOT = { te_demog_clock_on = yes }", gate)
 
@@ -8193,9 +8310,9 @@ class TestPensionAge(unittest.TestCase):
         self.assertNotIn("te_dg_pension_age", self._country(False).vars)
 
     def test_the_hooks(self):
-        effects = _text(EFFECTS)
-        for caller in ("te_demog_country_game_start", "te_demog_country_yearly"):
-            self.assertIn("te_demog_pension_age_refresh = yes", _block(effects, caller), caller)
+        entries = _entry_blocks()
+        for caller in ("te_demog_events.1", "te_demog_country_yearly_on_action"):
+            self.assertIn("te_demog_pension_age_refresh = yes", entries[caller], caller)
         on_actions = _text(DEMOG_ON_ACTIONS)
         self.assertIn("te_demog_pension_law_on_action", _block(on_actions, "on_law_activated"))
         self.assertIn("te_demog_pension_age_refresh = yes", _block(on_actions, "te_demog_pension_law_on_action"))
@@ -8458,11 +8575,12 @@ class TestConsequencesScript(unittest.TestCase):
 
     def test_one_refresh_site_after_the_births_and_deaths_terms(self):
         effects = _raw_blocks([EFFECTS, FAST_EFFECTS, CONSEQ_EFFECTS])
-        for caller, before in (("te_demog_state_yearly", "te_demog_rates_refresh = yes"),
-                               ("te_demog_state_clock_step", "te_demog_fast_refresh_rates = yes")):
-            body = effects[caller]
+        entries = _entry_blocks()
+        for caller, before in (("te_demog_state_yearly_on_action", "te_demog_rates_refresh = yes"),
+                               ("te_demog_events.2", "te_demog_fast_refresh_rates = yes")):
+            body = entries[caller]
             self.assertLess(body.index(before), body.index("te_demog_consequences_refresh = yes"), caller)
-        users = [name for name, body in effects.items() if "te_demog_consequences_apply = yes" in body]
+        users = [name for name, body in effects.items() if "te_demog_consequences_remove = yes" in body]
         self.assertEqual(users, ["te_demog_consequences_refresh"])
         for path in DEMOG_FILES:
             if path != CONSEQ_EFFECTS:
@@ -8470,7 +8588,7 @@ class TestConsequencesScript(unittest.TestCase):
                                             _text(path)), path.name)
         # the step stores the balance before its rates; a seed drops it before its own
         begin = effects["te_demog_step_begin"]
-        self.assertLess(begin.index("te_demog_sex_births_store = yes"), begin.index("te_demog_prepare = yes"))
+        self.assertLess(begin.index("remove_variable = te_dg_sxb"), begin.index("te_demog_prepare = yes"))
         seed = effects["te_demog_seed"]
         self.assertLess(seed.index("remove_variable = te_dg_sxb"), seed.index("te_demog_prepare = yes"))
 
@@ -8558,10 +8676,19 @@ class TestConsequencesScript(unittest.TestCase):
         def lists(eng):
             return {name: list(held) for name, held in eng.lists.items() if name.startswith("te_dg_")}
 
+        def monthly(eng):
+            """The country's monthly pulse (te_demog_country_monthly_on_action): its other calls stubbed, no banking
+            cycle and no land law (Wealth Concentration's shocks)."""
+            _stub_calls(eng, "te_demog_country_monthly_on_action", keep=("te_demog_country_lists",))
+            eng.trigger_fixtures.setdefault("te_banking_cycle_running", False)
+            eng.trigger_fixtures.setdefault("has_famine", False)
+            eng.fixtures.setdefault("te_demog_wc_land_code", 0.0)
+            eng.call("te_demog_country_monthly_on_action")
+
         eng, states = counted()
         destroyed, lost, kept = states[2], states[0], states[1]
         eng.states = [kept]
-        eng.call("te_demog_country_lists_monthly")
+        monthly(eng)
         for name, held in lists(eng).items():
             with self.subTest(list=name):
                 self.assertTrue(all(st is kept for st in held), name)
@@ -8584,7 +8711,7 @@ class TestConsequencesScript(unittest.TestCase):
                     eng.trigger_fixtures["te_demog_cohorts_run"] = False
                 else:
                     del eng.vars["te_dg_census_year"]
-                eng.call("te_demog_country_lists_monthly")
+                monthly(eng)
                 self.assertEqual(lists(eng), before)
 
     def test_the_self_checks_are_wired(self):
@@ -8593,7 +8720,7 @@ class TestConsequencesScript(unittest.TestCase):
         unemployment_rate_read, read OK and was retired (#1046)."""
         refresh = _raw_blocks([CONSEQ_EFFECTS])["te_demog_consequences_refresh"]
         self.assertLess(refresh.index("te_debug_demog_conscription_selfcheck_start = yes"),
-                        refresh.index("te_demog_consequences_apply = yes"))
+                        refresh.index("te_demog_consequences_remove = yes"))
         self.assertNotIn("te_debug_demog_unemployment_selfcheck", refresh)
         debug = _raw_blocks([ROOT / "common" / "scripted_effects" / "te_debug_demog_effects.txt"])
         start = debug["te_debug_demog_conscription_selfcheck_start"]

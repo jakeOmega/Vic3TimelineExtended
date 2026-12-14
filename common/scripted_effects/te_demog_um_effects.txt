@@ -39,35 +39,6 @@
 # refresh writes a Nexus state's te_dg_um_month under every rule, an inert script variable outside Full.
 # ============================================================================
 
-# THIS = a state, in te_demog_lx_begin after the age groups' own rates (te_demog_lx_group_rates_unscaled, the step's own
-# multipliers): whether this step books uploads (local te_dg_um_on: Full, and the owner's census left it capacity), the
-# owner's year (te_dg_um_phi, te_dg_um_free), and while capacity is free the sweep's treated infection-and-chronic sums
-# (local te_dg_um_sums; demographics_uploads.Sums). te_demog_lx_begin set both flags to 0 first.
-te_demog_um_begin = {
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			exists = owner
-			owner = {
-				has_variable = te_dg_um_cap
-				var:te_dg_um_cap > 0
-			}
-		}
-		set_local_variable = { name = te_dg_um_on value = 1 }
-		owner = {
-			set_local_variable = { name = te_dg_um_phi value = var:te_dg_um_phi }
-			set_local_variable = { name = te_dg_um_free value = var:te_dg_um_free }
-		}
-		if = {
-			limit = { local_var:te_dg_um_free > 0 }
-			set_local_variable = { name = te_dg_um_sums value = 1 }
-			set_local_variable = { name = te_dg_um_gticf value = 0 }
-			set_local_variable = { name = te_dg_um_gticm value = 0 }
-			te_demog_um_group_ic = yes
-		}
-	}
-}
-
 # THIS = a state, in the late sweep for a treated part while te_dg_um_sums (te_demog_lx_deaths, te_demog_lx_fold_deaths;
 # demographics_uploads.Sums.slot): its people x its infection-and-chronic rate at its biological rate age te_dg_lx_rb
 # into the age group's running sums.
@@ -200,16 +171,6 @@ te_demog_um_clear_state = {
 }
 
 # ---- The country -------------------------------------------------------------------------------------------------
-
-# THIS = a country, in te_demog_country_census before its walk: the year's sums of its states' uploads and eligible
-# deaths (locals te_dg_c_um_new, te_dg_c_um_elig).
-te_demog_um_country_init = {
-	set_local_variable = { name = te_dg_c_um_new value = 0 }
-	set_local_variable = { name = te_dg_c_um_elig value = 0 }
-	# Living to 100 counting uploads, by people over the late states (te_demog_lx_country_add's weights)
-	set_local_variable = { name = te_dg_c_um_l100 value = 0 }
-	set_local_variable = { name = te_dg_c_um_lpm value = 0 }
-}
 
 # THIS = a census state, in te_demog_country_census's walk (the locals are the country's effect's).
 te_demog_um_country_add = {
@@ -498,14 +459,6 @@ te_demog_um_clear = {
 	}
 }
 
-# THIS = a country, at its yearly pulse whatever the rule (te_demog_country_yearly): outside Full, its modifiers off.
-te_demog_um_clear_outside_full = {
-	if = {
-		limit = { NOT = { te_demog_effects_run = yes } }
-		te_demog_um_clear = yes
-	}
-}
-
 # ---- The Nexus (call 6) ----------------------------------------------------------------------------------------------
 
 # THIS = ROOT = a state, once a month (te_demog_um_monthly_on_action) and when a construction site adds a level
@@ -555,7 +508,26 @@ te_demog_um_nexus_refresh = {
 			limit = { te_demog_effects_run = yes }
 			# once a game: whether the engine applies the scaling (te_debug_demog.130 a week on), and who owns the levels
 			te_debug_demog_um_selfcheck_start = yes
-			te_debug_demog_um_ownership_info = yes
+			# THIS = ROOT = a state with a Nexus, under Full in te_demog_um_nexus_refresh: once a game, who owns the Nexus's levels
+			# (the owner expects national ownership; the play-test list asks for the line). An info line, no verdict.
+			if = {
+				limit = { NOT = { has_global_variable = te_demog_info_um_ownership_done } }
+				set_global_variable = { name = te_demog_info_um_ownership_done value = yes }
+				b:building_mind_upload_nexus = {
+					root = {
+						set_variable = { name = te_dg_um_own_self value = prev.self_ownership_fraction }
+						set_variable = { name = te_dg_um_own_country value = prev.country_ownership_fraction }
+						set_variable = { name = te_dg_um_own_private value = prev.private_ownership_fraction }
+						set_variable = { name = te_dg_um_own_levels value = prev.level }
+					}
+				}
+				debug_log = "TE_INFO um_nexus_ownership levels=[THIS.Var('te_dg_um_own_levels').GetValue|0] self=[THIS.Var('te_dg_um_own_self').GetValue|3] country=[THIS.Var('te_dg_um_own_country').GetValue|3] private=[THIS.Var('te_dg_um_own_private').GetValue|3] util=[THIS.Var('te_dg_um_util').GetValue|3] (who holds the levels a construction site builds; the owner expects national ownership) state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				debug_log_scopes = yes
+				remove_variable = te_dg_um_own_self
+				remove_variable = te_dg_um_own_country
+				remove_variable = te_dg_um_own_private
+				remove_variable = te_dg_um_own_levels
+			}
 		}
 	}
 	else_if = {
@@ -602,29 +574,6 @@ te_demog_um_nexus_good = {
 		b:building_mind_upload_nexus = {
 			add_modifier = { name = te_demog_um_nexus_$KIND$_$GOOD$ multiplier = root.var:te_dg_um_k_$KIND$_$GOOD$ }
 		}
-	}
-}
-
-# THIS = ROOT = a state with a Nexus, under Full in te_demog_um_nexus_refresh: once a game, who owns the Nexus's levels
-# (the owner expects national ownership; the play-test list asks for the line). An info line, no verdict.
-te_debug_demog_um_ownership_info = {
-	if = {
-		limit = { NOT = { has_global_variable = te_demog_info_um_ownership_done } }
-		set_global_variable = { name = te_demog_info_um_ownership_done value = yes }
-		b:building_mind_upload_nexus = {
-			root = {
-				set_variable = { name = te_dg_um_own_self value = prev.self_ownership_fraction }
-				set_variable = { name = te_dg_um_own_country value = prev.country_ownership_fraction }
-				set_variable = { name = te_dg_um_own_private value = prev.private_ownership_fraction }
-				set_variable = { name = te_dg_um_own_levels value = prev.level }
-			}
-		}
-		debug_log = "TE_INFO um_nexus_ownership levels=[THIS.Var('te_dg_um_own_levels').GetValue|0] self=[THIS.Var('te_dg_um_own_self').GetValue|3] country=[THIS.Var('te_dg_um_own_country').GetValue|3] private=[THIS.Var('te_dg_um_own_private').GetValue|3] util=[THIS.Var('te_dg_um_util').GetValue|3] (who holds the levels a construction site builds; the owner expects national ownership) state=[THIS.GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
-		debug_log_scopes = yes
-		remove_variable = te_dg_um_own_self
-		remove_variable = te_dg_um_own_country
-		remove_variable = te_dg_um_own_private
-		remove_variable = te_dg_um_own_levels
 	}
 }
 

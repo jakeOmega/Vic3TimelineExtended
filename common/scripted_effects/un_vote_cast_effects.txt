@@ -420,7 +420,15 @@ un_vote_cast_veto = {
 				un_resolution_record_veto = yes
 				# The veto record, the case for expelling us from the seat
 				# (un_dossier_effects.txt); the tooltip names it.
-				un_veto_record_add = yes
+				# Add one veto to this country's record. Called with the veto's institutional
+				# costs (un_vote_cast_veto), so a veto at Moribund, which costs nothing, is
+				# not recorded.
+				# Scope: the vetoing country
+				if = {
+					limit = { NOT = { has_variable = un_veto_record } }
+					set_variable = { name = un_veto_record value = 0 }
+				}
+				change_variable = { name = un_veto_record add = un_veto_record_points }
 			}
 			# Outside the wrapper, so the vote prints the modifiers' own lines.
 			add_modifier = {
@@ -493,17 +501,3 @@ un_vote_cast_veto = {
 	}
 }
 
-# Establish, from the chamber, exactly the scopes un_vote.1 hands its options.
-# `scope:un_resolution` is the event's saved scope there and the open resolution
-# read out of the global here; the proposer / target pair is un_vote.1's
-# `immediate` line for line. Read-only — it writes no gameplay state, which is
-# what makes it safe for the buttons' ExecuteTooltip previews to run it every
-# frame the card is on screen.
-# Scope: the voting country
-un_chamber_cast_prepare = {
-	global_var:un_active_resolution ?= { save_scope_as = un_resolution }
-	scope:un_resolution ?= {
-		var:un_res_proposer ?= { save_scope_as = un_vote_proposer }
-		var:un_res_target ?= { save_scope_as = un_vote_target }
-	}
-}

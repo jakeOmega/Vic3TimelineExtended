@@ -226,7 +226,26 @@ colonial_empire_refresh_display = {
 		set_variable = { name = colonial_empire_bloc_count value = 0 }
 		if = {
 			limit = { is_player = yes }
-			colonial_empire_mark_release_blocs = yes
+			every_scope_state = {
+				limit = {
+					OR = {
+						has_variable = colonial_bloc_seed
+						has_variable = colonial_bloc_covered
+					}
+				}
+				colonial_bloc_clear_state = yes
+			}
+			ordered_scope_state = {
+				limit = { is_decolonization_eligible_state = yes }
+				order_by = gdp
+				max = 1000
+				check_range_bounds = no
+				if = {
+					limit = { NOT = { has_variable = colonial_bloc_covered } }
+					colonial_bloc_seed_here = yes
+					owner = { change_variable = { name = colonial_empire_bloc_count add = 1 } }
+				}
+			}
 			ordered_scope_state = {
 				limit = { has_variable = colonial_bloc_seed }
 				order_by = colonial_bloc_disp_gdp
@@ -317,28 +336,6 @@ colonial_empire_bloc_member_line = {
 # cleared first; the entry's cleanup clears them at its end.
 # Scope: country (the empire), from colonial_empire_refresh_display.
 # ---------------------------------------------------------------------------
-colonial_empire_mark_release_blocs = {
-	every_scope_state = {
-		limit = {
-			OR = {
-				has_variable = colonial_bloc_seed
-				has_variable = colonial_bloc_covered
-			}
-		}
-		colonial_bloc_clear_state = yes
-	}
-	ordered_scope_state = {
-		limit = { is_decolonization_eligible_state = yes }
-		order_by = gdp
-		max = 1000
-		check_range_bounds = no
-		if = {
-			limit = { NOT = { has_variable = colonial_bloc_covered } }
-			colonial_bloc_seed_here = yes
-			owner = { change_variable = { name = colonial_empire_bloc_count add = 1 } }
-		}
-	}
-}
 
 # Last month's bloc marks on one state. Scope: state.
 colonial_bloc_clear_state = {

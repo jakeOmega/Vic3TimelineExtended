@@ -33,27 +33,6 @@
 # te_dg_yb_n, is counted with the Youth row's list (te_demog_country_lists, each month and at the census; #2392).
 # ============================================================================
 
-# THIS = a state, at the start of its step before te_demog_prepare (te_demog_step_begin): the ring's sex balance, the
-# census's last figure (men per 100 women aged 20-59), which the year's children per woman (te_demog_tfr_sex) and
-# women's rate (te_demog_sex_women_add) read. Stored only where men are short, below te_demog_k_sex_fewer_from, so a
-# state at peace keeps no variable for it; a seed removes it (demographics_model.step's sex_balance). While
-# te_demog_k_sex_effects is 0 (held back: demographics_params.SEX_BALANCE_EFFECTS) nothing is stored, so both terms stay
-# neutral.
-te_demog_sex_births_store = {
-	if = {
-		limit = { has_variable = te_dg_sxb }
-		remove_variable = te_dg_sxb
-	}
-	if = {
-		limit = {
-			te_demog_k_sex_effects > 0
-			has_variable = te_dg_sex_balance
-			var:te_dg_sex_balance < te_demog_k_sex_fewer_from
-		}
-		set_variable = { name = te_dg_sxb value = var:te_dg_sex_balance }
-	}
-}
-
 # THIS = ROOT = a state, straight after te_demog_rates_refresh in the effect that ran its walks and census.
 te_demog_consequences_refresh = {
 	if = {
@@ -66,37 +45,42 @@ te_demog_consequences_refresh = {
 		set_variable = { name = te_dg_yb value = te_demog_youth_bulge_now }
 		# the self-check conscription_term_read: once a game, the first state to take a fresh term, before its add
 		te_debug_demog_conscription_selfcheck_start = yes
-		te_demog_consequences_apply = yes
+		# THIS = ROOT = a state: the one refresh site of the four modifiers. Removed and re-applied (the dynamic-modifier
+		# scaling pattern, docs/systems/mod_systems/dynamic_modifier_pattern.md); one of the conscription pair at most; none at a multiplier of 0.
+		te_demog_consequences_remove = yes
+		if = {
+			limit = { te_demog_conscription_up > 0 }
+			add_modifier = { name = te_demog_census_conscription_up multiplier = te_demog_conscription_up }
+		}
+		else_if = {
+			limit = { te_demog_conscription_down > 0 }
+			add_modifier = { name = te_demog_census_conscription_down multiplier = te_demog_conscription_down }
+		}
+		if = {
+			limit = { te_demog_youth_applied > 0 }
+			add_modifier = { name = te_demog_census_youth_bulge multiplier = te_demog_youth_applied }
+		}
+		# the strengths, extended past full (the 2026-10-22 effects design); the 0-1 ramps stay for the model terms
+		if = {
+			limit = { te_demog_sex_fewer_men_strength > 0 }
+			add_modifier = { name = te_demog_census_fewer_men multiplier = te_demog_sex_fewer_men_strength }
+		}
+		if = {
+			limit = { te_demog_sex_more_men_strength > 0 }
+			add_modifier = { name = te_demog_census_more_men multiplier = te_demog_sex_more_men_strength }
+		}
 	}
 	else = {
-		te_demog_consequences_clear = yes
-	}
-}
-
-# THIS = ROOT = a state: the one refresh site of the four modifiers. Removed and re-applied (the dynamic-modifier
-# scaling pattern, docs/systems/mod_systems/dynamic_modifier_pattern.md); one of the conscription pair at most; none at a multiplier of 0.
-te_demog_consequences_apply = {
-	te_demog_consequences_remove = yes
-	if = {
-		limit = { te_demog_conscription_up > 0 }
-		add_modifier = { name = te_demog_census_conscription_up multiplier = te_demog_conscription_up }
-	}
-	else_if = {
-		limit = { te_demog_conscription_down > 0 }
-		add_modifier = { name = te_demog_census_conscription_down multiplier = te_demog_conscription_down }
-	}
-	if = {
-		limit = { te_demog_youth_applied > 0 }
-		add_modifier = { name = te_demog_census_youth_bulge multiplier = te_demog_youth_applied }
-	}
-	# the strengths, extended past full (the 2026-10-22 effects design); the 0-1 ramps stay for the model terms
-	if = {
-		limit = { te_demog_sex_fewer_men_strength > 0 }
-		add_modifier = { name = te_demog_census_fewer_men multiplier = te_demog_sex_fewer_men_strength }
-	}
-	if = {
-		limit = { te_demog_sex_more_men_strength > 0 }
-		add_modifier = { name = te_demog_census_more_men multiplier = te_demog_sex_more_men_strength }
+		# THIS = a state: the four off (Display only, Disabled, a census from before this build), with their variables.
+		te_demog_consequences_remove = yes
+		if = {
+			limit = { has_variable = te_dg_mc }
+			remove_variable = te_dg_mc
+		}
+		if = {
+			limit = { has_variable = te_dg_yb }
+			remove_variable = te_dg_yb
+		}
 	}
 }
 
@@ -120,19 +104,6 @@ te_demog_consequences_remove = {
 	if = {
 		limit = { has_modifier = te_demog_census_more_men }
 		remove_modifier = te_demog_census_more_men
-	}
-}
-
-# THIS = a state: the four off (Display only, Disabled, a census from before this build), with their variables.
-te_demog_consequences_clear = {
-	te_demog_consequences_remove = yes
-	if = {
-		limit = { has_variable = te_dg_mc }
-		remove_variable = te_dg_mc
-	}
-	if = {
-		limit = { has_variable = te_dg_yb }
-		remove_variable = te_dg_yb
 	}
 }
 

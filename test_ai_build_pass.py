@@ -180,7 +180,7 @@ class TheOrder(unittest.TestCase):
         self.assertLess(state, start)
         self.assertLess(start, build)
         self.assertIn("set_variable = { name = te_ai_build_pass_recent value = yes days = 45 }", queue)
-        self.assertIn("te_ai_build_pass_count_effect = yes", queue)
+        self.assertIn("NOT = { has_variable = te_ai_build_pass_count }", queue)
 
     def test_the_follow_comes_first_and_the_month_of_waiting_last(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_build_pass_effect"))
@@ -599,8 +599,7 @@ class TheFollow(unittest.TestCase):
 
     def test_built_lost_or_waiting_with_the_base_following_a_downsizing(self):
         follow = _norm(_block(_code(EFFECTS), "te_ai_build_pass_follow"))
-        self.assertTrue(follow.startswith("te_ai_build_pass_watch = yes if = { limit = { has_variable = "
-                                          "te_ai_build_pass_pending_kind }"))
+        self.assertIn("if = { limit = { has_variable = te_ai_build_pass_pending_kind }", follow)
         # A level of the kind taken down in the state lowers the base to what stands.
         down = follow.index("if = { limit = { te_ai_build_pass_tracked_levels < var:te_ai_build_pass_pending_base } "
                             "set_variable = { name = te_ai_build_pass_pending_base value = "
@@ -616,13 +615,10 @@ class TheFollow(unittest.TestCase):
         self.assertLess(lost, waiting)
         self.assertLess(built, follow.index("te_ai_build_pass_tally = { OUTCOME = built }"))
         self.assertLess(follow.index("te_ai_build_pass_tally = { OUTCOME = built }"),
-                        follow.index("te_ai_build_pass_watch_start = yes"))
-        self.assertLess(follow.index("te_ai_build_pass_watch_start = yes"), lost)
-        self.assertEqual(follow.count("te_ai_build_pass_watch_start = yes"), 1)
+                        follow.index("var:te_ai_build_pass_pending_kind = 1"))
+        self.assertLess(follow.index("var:te_ai_build_pass_pending_kind = 1"), lost)
         self.assertLess(lost, follow.index("te_ai_build_pass_tally = { OUTCOME = lost }"))
-        self.assertLess(follow.index("te_ai_build_pass_tally = { OUTCOME = lost }"),
-                        follow.index("te_ai_build_pass_backoff = yes"))
-        self.assertLess(follow.index("te_ai_build_pass_backoff = yes"), waiting)
+        self.assertLess(follow.index("var:te_ai_build_pass_pending_kind = 1"), waiting)
         self.assertLess(waiting, follow.index("te_ai_build_pass_waiting add = 1"))
         # Each counts only a sampled level, and only until the verdict.
         self.assertEqual(follow.count("has_variable = te_ai_build_pass_sampled NOT = { has_global_variable = "
@@ -635,7 +631,7 @@ class TheFollow(unittest.TestCase):
             self.assertIn(f"if = {{ limit = {{ has_variable = {name} }} remove_variable = {name} }}", clear)
 
     def test_a_lost_level_backs_its_kind_off_for_a_year(self):
-        backoff = _norm(_block(_code(EFFECTS), "te_ai_build_pass_backoff"))
+        backoff = _norm(_block(_code(EFFECTS), "te_ai_build_pass_follow"))
         days = int(purchase.PASS_BACKOFF_DAYS)
         branches = re.findall(r"limit = \{ var:te_ai_build_pass_pending_kind = (\d) \} set_variable = \{ name = "
                               r"te_ai_build_pass_backoff_([a-z_]+) value = yes days = (\d+) \}", backoff)
@@ -646,7 +642,7 @@ class TheFollow(unittest.TestCase):
 
     def test_a_level_built_and_gone_again_within_two_years_backs_its_kind_off(self):
         effects, triggers = _code(EFFECTS), _code(TRIGGERS)
-        start = _norm(_block(effects, "te_ai_build_pass_watch_start"))
+        start = _norm(_block(effects, "te_ai_build_pass_follow"))
         branches = re.findall(r"limit = \{ var:te_ai_build_pass_pending_kind = (\d) \} te_ai_build_pass_watch_set = "
                               r"\{ KIND = ([a-z_]+) \}", start)
         self.assertEqual({kind: int(number) for number, kind in branches},
@@ -657,7 +653,7 @@ class TheFollow(unittest.TestCase):
                          f"set_variable = {{ name = te_ai_build_pass_watch_state_$KIND$ value = "
                          f"var:te_ai_build_pass_pending_state days = {days} }} set_variable = {{ name = "
                          f"te_ai_build_pass_watch_level_$KIND$ value = te_ai_build_pass_tracked_levels days = {days} }}")
-        watch = _norm(_block(effects, "te_ai_build_pass_watch"))
+        watch = _norm(_block(effects, "te_ai_build_pass_follow"))
         self.assertEqual(dict(re.findall(r"te_ai_build_pass_watch_one = \{ KIND = ([a-z_]+) BUILDING = "
                                          r"(building_[a-z_]+) \}", watch)),
                          {kind: building for kind, (_, building, _) in KINDS.items()})

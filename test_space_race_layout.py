@@ -1168,7 +1168,7 @@ class SpacePowersTest(unittest.TestCase):
                      "add_to_variable_list = { name = sr_powers_list target = scope:sr_power_capital }"):
             self.assertIn(line, walk)
         self.assertNotIn("sr_power_slot", effects)
-        self.assertIn("sr_powers_list_selfcheck = yes", refresh)
+        self.assertIn("NOT = { has_global_variable = sr_selfcheck_powers_list_done }", refresh)
         clear = _block(effects, "sr_powers_clear")
         self.assertIn("clear_variable_list = sr_powers_list", clear)
         self.assertIn("remove_variable = sr_power_total }", clear)
@@ -1186,7 +1186,7 @@ class SpacePowersTest(unittest.TestCase):
     def test_the_list_self_check(self):
         """TE_SELF_CHECK sr_powers_list: once a game, OK and BROKEN, with the
         count, and only when two or more powers can tell a walk from a pick."""
-        check = _block(_read(EFFECTS), "sr_powers_list_selfcheck")
+        check = _block(_read(EFFECTS), "sr_powers_refresh")
         self.assertIn("NOT = { has_global_variable = sr_selfcheck_powers_list_done }", check)
         self.assertIn("set_global_variable = { name = sr_selfcheck_powers_list_done value = yes }", check)
         self.assertIn("var:sr_power_total >= 2", check)

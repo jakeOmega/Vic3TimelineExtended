@@ -361,7 +361,16 @@
 			# and on te_history_country_is_tracked inside the helper, and wrapped
 			# in hidden_effect there, so this costs nothing for an untracked
 			# country and never writes state during a tooltip render.
-			te_history_record_global_warming_samples = yes
+			# One sample per metric per month, taken from je_global_warming's monthly pulse.
+			# Scope: country
+			if = {
+				limit = {
+					has_game_rule = global_warming_enabled
+					has_journal_entry = je_global_warming
+				}
+				te_history_record_sample = { METRIC = gw_temp  VALUE = temperature_anomaly_display }
+				te_history_record_sample = { METRIC = gw_share VALUE = gw_share_pct_display }
+			}
 
 			# The panel's Top Emitters rows (global_warming_effects.txt):
 			# players only, since nobody else looks. Display only.

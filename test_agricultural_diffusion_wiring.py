@@ -41,7 +41,7 @@ TECHS = {
 }
 
 BACKFILL = "agdiff_backfill_diffusion_for_country"
-COPY = "agdiff_copy_diffusion_from_root"
+COPY = "agdiff_copy_one_tech_from_root"
 MARKER = "agdiff_cw_copied"
 
 # Hooks whose new country is scope:target and ROOT its parent. Released
@@ -186,8 +186,8 @@ class HookWiringTests(unittest.TestCase):
         self.assertRegex(uprising, r"scope:target\s*\?=\s*\{",
                          "agdiff_on_uprising must scope into scope:target with ?=")
         target = _inner(uprising, "scope:target")
-        self.assertTrue(_calls(target, COPY, self.effects),
-                        "agdiff_on_uprising does not copy the original's diffusion")
+        self.assertRegex(target, COPY + r"\s*=\s*\{",
+                         "agdiff_on_uprising does not copy the original's diffusion")
         self.assertFalse(_calls(uprising, BACKFILL, self.effects),
                          "agdiff_on_uprising must not run the global backfill")
         # ...and marks them, so the on_civil_war_won backstop knows this
@@ -205,7 +205,7 @@ class HookWiringTests(unittest.TestCase):
         self.assertNotIn("has_global_variable", one)
         self.assertEqual(
             set(re.findall(r"agdiff_copy_one_tech_from_root\s*=\s*\{\s*TECH\s*=\s*(\w+)",
-                           _block(self.effects, COPY))),
+                           _block(self.effects, "agdiff_on_uprising"))),
             TECHS,
         )
 

@@ -103,11 +103,11 @@ class SecondWaveTest(unittest.TestCase):
         self.assertIn("var:te_inh_endowment_years >= 5", trigger)
         self.assertIn("NOT = { has_variable = te_inh_first_cohort_paid }", trigger)
         self.assertIn("set_variable = te_inh_first_cohort_paid", self._event(16))
-        counter = _block(_read(EFFECTS), "te_inh_count_endowment_years")
+        counter = _block(_read(EFFECTS), "te_inh_yearly_update")
         lapsed = counter[counter.index("\telse = {"):]
         self.assertIn("remove_variable = te_inh_first_cohort_paid", lapsed)
         self.assertIn("remove_variable = te_inh_endowment_years", lapsed)
-        self.assertIn("te_inh_count_endowment_years = yes", _block(_read(EFFECTS), "te_inh_yearly_update"))
+        self.assertIn("change_variable = { name = te_inh_endowment_years add = 1 }", _block(_read(EFFECTS), "te_inh_yearly_update"))
         self.assertIn("amendment_type:amendment_birthright_endowment",
                       _block(_read(TRIGGERS), "te_inh_has_birthright_endowment"))
 

@@ -65,56 +65,6 @@ te_demog_up_country = {
 	te_debug_demog_up_selfcheck = yes
 }
 
-# THIS = ROOT = a state, on its yearly pulse (te_demog_state_yearly_on_action, after te_demog_state_yearly), the one
-# refresh site of both modifiers: ROOT is the state, so the multiplier reads its own variable. Under Full, its owner's
-# largest city takes Primate City and every other census state Provincial Neglect, each scaled by the owner's strength
-# from its last census; below 0.01 neither. Outside Full both come off at the next pulse.
-te_demog_up_state_refresh = {
-	if = {
-		limit = { has_modifier = te_demog_primate_city }
-		remove_modifier = te_demog_primate_city
-	}
-	if = {
-		limit = { has_modifier = te_demog_provincial_neglect }
-		remove_modifier = te_demog_provincial_neglect
-	}
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			te_demog_has_census = yes
-			te_demog_up_owner_strength > 0.01
-		}
-		set_variable = { name = te_dg_up_mult value = te_demog_up_owner_strength }
-		if = {
-			limit = { te_demog_up_is_primate = yes }
-			add_modifier = {
-				name = te_demog_primate_city
-				multiplier = var:te_dg_up_mult
-			}
-		}
-		else = {
-			add_modifier = {
-				name = te_demog_provincial_neglect
-				multiplier = var:te_dg_up_mult
-			}
-		}
-	}
-}
-
-# THIS = ROOT = a state, on its yearly pulse (te_demog_state_yearly_on_action). A planned capital's development modifier
-# is the capital's: once the state is no longer its owner's capital (the capital moved on by the base game's map
-# interaction, or the state changed hands) it ends at the next pulse, so a planned capital can't buy a state's growth
-# and hand the seat back.
-te_demog_pc_state_check = {
-	if = {
-		limit = {
-			has_modifier = te_demog_pc_new_capital
-			is_capital = no
-		}
-		remove_modifier = te_demog_pc_new_capital
-	}
-}
-
 # THIS = ROOT = the country, in te_demog_capital.1's chosen option; scope:$SITE$ = the site (saved in the event's
 # immediate, so it exists in the option's tooltip too). The money and the authority, the new capital's development
 # modifier, then on the click only (te_dg_pc_click: the tooltip walk tests every limit and writes nothing, and the
@@ -315,15 +265,6 @@ te_debug_demog_pc_selfcheck_start = {
 #            te_dg_tw1_p ... 10_p slot i's town's people
 # ============================================================================
 
-# THIS = a state, from te_demog_work_walk_init (before the walk's pop loop): the five counts.
-te_demog_town_walk_init = {
-	set_local_variable = { name = te_dg_tw_w1 value = 0 }
-	set_local_variable = { name = te_dg_tw_w2 value = 0 }
-	set_local_variable = { name = te_dg_tw_w3 value = 0 }
-	set_local_variable = { name = te_dg_tw_w4 value = 0 }
-	set_local_variable = { name = te_dg_tw_w5 value = 0 }
-}
-
 # Pop scope, from te_demog_work_walk_pop (under the cohorts only): the pop's people count for its workplace's town. A
 # subsistence building's count for none; a pop with no workplace (the unemployed) lives in the capital.
 te_demog_town_walk_pop = {
@@ -471,38 +412,6 @@ te_demog_town_rank_clear = {
 			var:te_dg_tw_n < $K$
 		}
 		remove_variable = te_dg_tw_$K$
-	}
-}
-
-# THIS = ROOT = a country, from te_demog_country_lists: its ten largest towns, a slot each. Each pass takes the largest
-# town no slot holds yet, from the state whose next town that is (te_dg_tw_cur), and moves that state on to its next.
-te_demog_town_country = {
-	every_scope_state = {
-		if = {
-			limit = {
-				te_demog_has_census = yes
-				has_variable = te_dg_tw_n
-			}
-			set_variable = { name = te_dg_tw_cur value = 1 }
-		}
-		else_if = {
-			limit = { has_variable = te_dg_tw_cur }
-			remove_variable = te_dg_tw_cur
-		}
-	}
-	te_demog_town_slot = { I = 1 }
-	te_demog_town_slot = { I = 2 }
-	te_demog_town_slot = { I = 3 }
-	te_demog_town_slot = { I = 4 }
-	te_demog_town_slot = { I = 5 }
-	te_demog_town_slot = { I = 6 }
-	te_demog_town_slot = { I = 7 }
-	te_demog_town_slot = { I = 8 }
-	te_demog_town_slot = { I = 9 }
-	te_demog_town_slot = { I = 10 }
-	every_scope_state = {
-		limit = { has_variable = te_dg_tw_cur }
-		remove_variable = te_dg_tw_cur
 	}
 }
 

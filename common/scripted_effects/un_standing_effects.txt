@@ -68,19 +68,6 @@
 
 # ---- The three writers ----
 
-# Seed a member that has none. Called from the member branch of the monthly
-# pulse, and nowhere else: a country that has never joined has no standing,
-# and a country that has left keeps the score it walked out with (see
-# "leaving" in the docs — frozen, not reset, so a disgraced member cannot
-# launder its record by resigning and rejoining).
-# Scope: country
-un_standing_init = {
-	if = {
-		limit = { NOT = { has_variable = un_standing } }
-		set_variable = { name = un_standing value = un_standing_neutral_start }
-	}
-}
-
 # Award standing. $AMOUNT$ is the NOMINAL award; diminishing returns scale it
 # down as standing rises (un_standing_gain_scale), so the same delivery is
 # worth full value to a middling member and a tenth of it at the ceiling.
@@ -159,45 +146,89 @@ un_standing_suspend = {
 un_standing_country_pulse = {
 	if = {
 		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-		un_standing_init = yes
-		un_standing_year_rollover = yes
+		# Seed a member that has none. Called from the member branch of the monthly
+		# pulse, and nowhere else: a country that has never joined has no standing,
+		# and a country that has left keeps the score it walked out with (see
+		# "leaving" in the docs — frozen, not reset, so a disgraced member cannot
+		# launder its record by resigning and rejoining).
+		# Scope: country
+		if = {
+			limit = { NOT = { has_variable = un_standing } }
+			set_variable = { name = un_standing value = un_standing_neutral_start }
+		}
+		# Advance the rolling year and reset the programme budget every twelfth pulse.
+		# Scope: country
+		if = {
+			limit = { NOT = { has_variable = un_standing_year_months } }
+			set_variable = { name = un_standing_year_months value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = un_standing_year_gain } }
+			set_variable = { name = un_standing_year_gain value = 0 }
+		}
+		change_variable = { name = un_standing_year_months add = 1 }
+		if = {
+			limit = { var:un_standing_year_months >= un_standing_months_per_year }
+			set_variable = { name = un_standing_year_months value = 0 }
+			set_variable = { name = un_standing_year_gain value = 0 }
+		}
 		# Undermining first, so that a member who is both undermining and
 		# running a programme shows the programme as its latest reason.
-		un_standing_undermine_tick = yes
+		# Undermining the order is the mirror of a programme: a continuous state that
+		# drains standing while it lasts, and suspends the benefits outright once it
+		# has lasted un_standing_undermine_suspend_months.
+		# Scope: country (a member)
+		if = {
+			limit = { un_undermines_the_order = yes }
+			if = {
+				limit = { NOT = { has_variable = un_standing_months_undermine } }
+				set_variable = { name = un_standing_months_undermine value = 0 }
+			}
+			change_variable = { name = un_standing_months_undermine add = 1 }
+			un_standing_loss = { AMOUNT = un_standing_undermine_monthly_loss REASON = 21 }
+		}
+		else_if = {
+			limit = { has_variable = un_standing_months_undermine }
+			remove_variable = un_standing_months_undermine
+		}
 		un_standing_program_tick = { ACTIVE = un_standing_program_active_peacekeeping COUNTER = un_standing_months_peacekeeping }
 		un_standing_program_tick = { ACTIVE = un_standing_program_active_development COUNTER = un_standing_months_development }
 		un_standing_program_tick = { ACTIVE = un_standing_program_active_human_rights COUNTER = un_standing_months_human_rights }
 		un_standing_program_tick = { ACTIVE = un_standing_program_active_arms_control COUNTER = un_standing_months_arms_control }
 		un_standing_program_tick = { ACTIVE = un_standing_program_active_champion COUNTER = un_standing_months_champion }
-		un_standing_program_award = yes
+		# Award this month's programme accrual, book it against the rolling year's
+		# nominal budget, and stop when the budget is spent.
+		#
+		# Ordering matters and is safe: un_standing_program_award_value depends on the
+		# programme counters and on un_standing_year_gain, neither of which
+		# un_standing_gain touches, so the second read below returns the same figure
+		# the award used. Diminishing returns are applied inside un_standing_gain, so
+		# what actually lands is at most the nominal figure booked here.
+		# Scope: country (a member)
+		if = {
+			limit = { un_standing_program_award_value > 0 }
+			un_standing_gain = { AMOUNT = un_standing_program_award_value REASON = 1 }
+			change_variable = { name = un_standing_year_gain add = un_standing_program_award_value }
+		}
 	}
 	else = {
 		# Not (or no longer) a member: drop the duration counters without
 		# charging for them. Walking out is charged once, by un_leave_button;
 		# billing it again per programme would make leaving ruinous rather
 		# than costly. The score itself is left frozen.
-		un_standing_clear_counters = yes
+		# Drop every duration counter. Called for a non-member; charges nothing.
+		# Deliberately leaves un_standing, un_standing_last_reason, the rolling-year
+		# variables and un_standing_suspended alone: leaving must not reset the record
+		# or refund the year's budget.
+		# Scope: country
+		if = { limit = { has_variable = un_standing_months_peacekeeping } remove_variable = un_standing_months_peacekeeping }
+		if = { limit = { has_variable = un_standing_months_development } remove_variable = un_standing_months_development }
+		if = { limit = { has_variable = un_standing_months_human_rights } remove_variable = un_standing_months_human_rights }
+		if = { limit = { has_variable = un_standing_months_arms_control } remove_variable = un_standing_months_arms_control }
+		if = { limit = { has_variable = un_standing_months_champion } remove_variable = un_standing_months_champion }
+		if = { limit = { has_variable = un_standing_months_undermine } remove_variable = un_standing_months_undermine }
 	}
 	un_standing_refresh_tier_modifier = yes
-}
-
-# Advance the rolling year and reset the programme budget every twelfth pulse.
-# Scope: country
-un_standing_year_rollover = {
-	if = {
-		limit = { NOT = { has_variable = un_standing_year_months } }
-		set_variable = { name = un_standing_year_months value = 0 }
-	}
-	if = {
-		limit = { NOT = { has_variable = un_standing_year_gain } }
-		set_variable = { name = un_standing_year_gain value = 0 }
-	}
-	change_variable = { name = un_standing_year_months add = 1 }
-	if = {
-		limit = { var:un_standing_year_months >= un_standing_months_per_year }
-		set_variable = { name = un_standing_year_months value = 0 }
-		set_variable = { name = un_standing_year_gain value = 0 }
-	}
 }
 
 # One ongoing programme's monthly tick. While the programme runs, its
@@ -237,57 +268,6 @@ un_standing_program_tick = {
 		}
 		remove_variable = $COUNTER$
 	}
-}
-
-# Undermining the order is the mirror of a programme: a continuous state that
-# drains standing while it lasts, and suspends the benefits outright once it
-# has lasted un_standing_undermine_suspend_months.
-# Scope: country (a member)
-un_standing_undermine_tick = {
-	if = {
-		limit = { un_undermines_the_order = yes }
-		if = {
-			limit = { NOT = { has_variable = un_standing_months_undermine } }
-			set_variable = { name = un_standing_months_undermine value = 0 }
-		}
-		change_variable = { name = un_standing_months_undermine add = 1 }
-		un_standing_loss = { AMOUNT = un_standing_undermine_monthly_loss REASON = 21 }
-	}
-	else_if = {
-		limit = { has_variable = un_standing_months_undermine }
-		remove_variable = un_standing_months_undermine
-	}
-}
-
-# Award this month's programme accrual, book it against the rolling year's
-# nominal budget, and stop when the budget is spent.
-#
-# Ordering matters and is safe: un_standing_program_award_value depends on the
-# programme counters and on un_standing_year_gain, neither of which
-# un_standing_gain touches, so the second read below returns the same figure
-# the award used. Diminishing returns are applied inside un_standing_gain, so
-# what actually lands is at most the nominal figure booked here.
-# Scope: country (a member)
-un_standing_program_award = {
-	if = {
-		limit = { un_standing_program_award_value > 0 }
-		un_standing_gain = { AMOUNT = un_standing_program_award_value REASON = 1 }
-		change_variable = { name = un_standing_year_gain add = un_standing_program_award_value }
-	}
-}
-
-# Drop every duration counter. Called for a non-member; charges nothing.
-# Deliberately leaves un_standing, un_standing_last_reason, the rolling-year
-# variables and un_standing_suspended alone: leaving must not reset the record
-# or refund the year's budget.
-# Scope: country
-un_standing_clear_counters = {
-	if = { limit = { has_variable = un_standing_months_peacekeeping } remove_variable = un_standing_months_peacekeeping }
-	if = { limit = { has_variable = un_standing_months_development } remove_variable = un_standing_months_development }
-	if = { limit = { has_variable = un_standing_months_human_rights } remove_variable = un_standing_months_human_rights }
-	if = { limit = { has_variable = un_standing_months_arms_control } remove_variable = un_standing_months_arms_control }
-	if = { limit = { has_variable = un_standing_months_champion } remove_variable = un_standing_months_champion }
-	if = { limit = { has_variable = un_standing_months_undermine } remove_variable = un_standing_months_undermine }
 }
 
 # ============================================================================

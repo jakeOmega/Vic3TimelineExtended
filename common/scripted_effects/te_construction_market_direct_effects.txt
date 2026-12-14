@@ -559,7 +559,22 @@ te_construction_rule_set_methods = {
 		}
 		every_state = {
 			te_construction_rule_no_maintenance_state = yes
-			te_construction_rule_direct_methods_state = yes
+			# State scope. The direct setting's own methods: the company buildings' recipes
+			# without the construction good, and the barracks' Engineering & Logistics
+			# twins, which give points where the market methods make the good.
+			te_construction_rule_activate_method = { BUILDING = building_disney_world PM = pm_disney_world_direct }
+			te_construction_rule_activate_method = { BUILDING = building_generic_industrial_city PM = pm_generic_industrial_city_direct }
+			te_construction_rule_activate_method = { BUILDING = building_generic_monument_to_industry PM = pm_generic_monument_to_industry_direct }
+			te_construction_rule_swap_method = {
+				BUILDING = building_barrack
+				FROM = pm_principle_engineering_and_logistics
+				TO = pm_principle_engineering_and_logistics_direct
+			}
+			te_construction_rule_swap_method = {
+				BUILDING = building_barrack
+				FROM = pm_engineering_and_logistics_no_effect
+				TO = pm_engineering_and_logistics_no_effect_direct
+			}
 		}
 	}
 	else_if = {
@@ -656,25 +671,6 @@ te_construction_rule_no_maintenance_state = {
 	te_construction_rule_activate_method = { BUILDING = building_tooling_workshop PM = pm_no_maintenance }
 	te_construction_rule_activate_method = { BUILDING = building_tourism_industry PM = pm_no_maintenance }
 	te_construction_rule_activate_method = { BUILDING = building_trade_center PM = pm_no_maintenance }
-}
-
-# State scope. The direct setting's own methods: the company buildings' recipes
-# without the construction good, and the barracks' Engineering & Logistics
-# twins, which give points where the market methods make the good.
-te_construction_rule_direct_methods_state = {
-	te_construction_rule_activate_method = { BUILDING = building_disney_world PM = pm_disney_world_direct }
-	te_construction_rule_activate_method = { BUILDING = building_generic_industrial_city PM = pm_generic_industrial_city_direct }
-	te_construction_rule_activate_method = { BUILDING = building_generic_monument_to_industry PM = pm_generic_monument_to_industry_direct }
-	te_construction_rule_swap_method = {
-		BUILDING = building_barrack
-		FROM = pm_principle_engineering_and_logistics
-		TO = pm_principle_engineering_and_logistics_direct
-	}
-	te_construction_rule_swap_method = {
-		BUILDING = building_barrack
-		FROM = pm_engineering_and_logistics_no_effect
-		TO = pm_engineering_and_logistics_no_effect_direct
-	}
 }
 
 # State scope. This state's building of type BUILDING onto PM, unless it runs
@@ -1057,95 +1053,87 @@ te_direct_construction_on_weekly_pulse = {
 		}
 		te_construction_market_country_update_private_share = yes
 		te_direct_construction_ensure_base = yes
-		te_direct_construction_keep_ai_sites = yes
-	}
-}
-
-# Country scope, weekly. AI countries keep their Construction Sites.
-#
-# In play-tests AI countries lost every Construction Site they had. No script
-# removes a site in a direct game (the market's placement and removal are gated
-# on the rule), so this is the AI downsizing them, which script cannot steer.
-# The site has to stay downsizeable for players (a site's wages are paid whether
-# or not its points are used), so the guard acts after the fact: each state
-# remembers its site's level and tier (te_dc_site_level, te_dc_site_tier;
-# recorded for every country, so a player's own downsizing is never undone after
-# the country passes to the AI), and an AI country gets back any levels it has
-# lost since the last pulse. The AI can still build more levels and sites, and
-# still picks each site's tier.
-#
-# Not for an AI country in default: it may shed sites to cut costs, and the
-# record follows it down. Not without Urbanization, which the site's `possible`
-# requires in direct games. If an AI keeps shedding levels, each restored level
-# rehires within a week (the site's hiring rate is 1.0).
-te_direct_construction_keep_ai_sites = {
-	if = {
-		limit = {
-			is_ai = yes
-			NOT = { in_default = yes }
-			has_technology_researched = urbanization
-		}
-		every_scope_state = {
-			te_direct_construction_restore_state_site = yes
-		}
-	}
-	every_scope_state = {
-		te_direct_construction_record_state_site = yes
-	}
-}
-
-# State scope. Put the site back to its recorded level (capped at 200, the
-# largest te_construction_market_build_specified_level can create) if it has
-# lost levels.
-#
-# A site that is still there is raised with create_building, which keeps the
-# workers it has: the engine's effects.log says that on an existing building
-# create_building sets the larger of the two levels. scripting_best_practices.md
-# records that reading as disputed (it may add the levels instead), so if the
-# site comes out above the target, it is rebuilt at exactly the target, as a
-# removed site is. A rebuilt site starts on a tier the engine picks, so it is
-# moved back to the recorded tier.
-te_direct_construction_restore_state_site = {
-	if = {
-		limit = {
-			has_variable = te_dc_site_level
-			var:te_dc_site_level > te_direct_construction_state_site_level
-		}
-		set_variable = {
-			name = te_dc_restore_level
-			value = {
-				value = var:te_dc_site_level
-				max = 200
-			}
-		}
+		# Country scope, weekly. AI countries keep their Construction Sites.
+		#
+		# In play-tests AI countries lost every Construction Site they had. No script
+		# removes a site in a direct game (the market's placement and removal are gated
+		# on the rule), so this is the AI downsizing them, which script cannot steer.
+		# The site has to stay downsizeable for players (a site's wages are paid whether
+		# or not its points are used), so the guard acts after the fact: each state
+		# remembers its site's level and tier (te_dc_site_level, te_dc_site_tier;
+		# recorded for every country, so a player's own downsizing is never undone after
+		# the country passes to the AI), and an AI country gets back any levels it has
+		# lost since the last pulse. The AI can still build more levels and sites, and
+		# still picks each site's tier.
+		#
+		# Not for an AI country in default: it may shed sites to cut costs, and the
+		# record follows it down. Not without Urbanization, which the site's `possible`
+		# requires in direct games. If an AI keeps shedding levels, each restored level
+		# rehires within a week (the site's hiring rate is 1.0).
 		if = {
 			limit = {
-				has_building = te_construction_market_site
+				is_ai = yes
+				NOT = { in_default = yes }
+				has_technology_researched = urbanization
 			}
-			te_construction_market_build_specified_level = {
-				SPEC_TYPE = te_construction_market_site
-				SPEC_LEVEL = var:te_dc_restore_level
-			}
-			if = {
-				limit = {
-					b:te_construction_market_site.level > var:te_dc_restore_level
+			every_scope_state = {
+				# State scope. Put the site back to its recorded level (capped at 200, the
+				# largest te_construction_market_build_specified_level can create) if it has
+				# lost levels.
+				#
+				# A site that is still there is raised with create_building, which keeps the
+				# workers it has: the engine's effects.log says that on an existing building
+				# create_building sets the larger of the two levels. scripting_best_practices.md
+				# records that reading as disputed (it may add the levels instead), so if the
+				# site comes out above the target, it is rebuilt at exactly the target, as a
+				# removed site is. A rebuilt site starts on a tier the engine picks, so it is
+				# moved back to the recorded tier.
+				if = {
+					limit = {
+						has_variable = te_dc_site_level
+						var:te_dc_site_level > te_direct_construction_state_site_level
+					}
+					set_variable = {
+						name = te_dc_restore_level
+						value = {
+							value = var:te_dc_site_level
+							max = 200
+						}
+					}
+					if = {
+						limit = {
+							has_building = te_construction_market_site
+						}
+						te_construction_market_build_specified_level = {
+							SPEC_TYPE = te_construction_market_site
+							SPEC_LEVEL = var:te_dc_restore_level
+						}
+						if = {
+							limit = {
+								b:te_construction_market_site.level > var:te_dc_restore_level
+							}
+							remove_building = te_construction_market_site
+							te_construction_market_build_specified_level = {
+								SPEC_TYPE = te_construction_market_site
+								SPEC_LEVEL = var:te_dc_restore_level
+							}
+							te_direct_construction_restore_site_tier = yes
+						}
+					}
+					else = {
+						te_construction_market_build_specified_level = {
+							SPEC_TYPE = te_construction_market_site
+							SPEC_LEVEL = var:te_dc_restore_level
+						}
+						te_direct_construction_restore_site_tier = yes
+					}
+					remove_variable = te_dc_restore_level
 				}
-				remove_building = te_construction_market_site
-				te_construction_market_build_specified_level = {
-					SPEC_TYPE = te_construction_market_site
-					SPEC_LEVEL = var:te_dc_restore_level
-				}
-				te_direct_construction_restore_site_tier = yes
 			}
 		}
-		else = {
-			te_construction_market_build_specified_level = {
-				SPEC_TYPE = te_construction_market_site
-				SPEC_LEVEL = var:te_dc_restore_level
-			}
-			te_direct_construction_restore_site_tier = yes
+		every_scope_state = {
+			te_direct_construction_record_state_site = yes
 		}
-		remove_variable = te_dc_restore_level
 	}
 }
 

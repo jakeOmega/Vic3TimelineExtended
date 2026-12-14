@@ -30,11 +30,3 @@ give_claims_on_te_india_periphery = {
 	s:STATE_EASTERN_HIMALAYAS = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
 }
 
-give_claims_on_te_indonesia_periphery = {
-	# Peninsular Malaysia
-	s:STATE_MALAYA = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
-	# North Borneo (Sabah / Sarawak / Brunei)
-	s:STATE_NORTH_BORNEO = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
-	# Eastern New Guinea (Papua New Guinea)
-	s:STATE_EASTERN_NEW_GUINEA = { if = { limit = { any_scope_state = { NOT = { owner = ROOT } } } add_claim = ROOT } }
-}

@@ -95,8 +95,8 @@ class ExpulsionTest(unittest.TestCase):
                           tail)
 
     def test_a_declared_expulsion_ends_once_protected(self):
-        src = text(ABROAD_EFFECTS)
-        body = squash(block(src, "te_pa_ex_monthly"))
+        src = text(ROOT / "common/scripted_effects/te_pa_core_effects.txt")
+        body = squash(block(src, "te_pa_monthly"))
         self.assertIn("te_pa_ex_protected = yes", body)
         self.assertLess(body.index("te_pa_ex_protected = yes"), body.index("change_variable = { name = te_pa_ex_months"))
         branch = body[body.index("te_pa_ex_protected = yes"):body.index("change_variable = { name = te_pa_ex_months")]

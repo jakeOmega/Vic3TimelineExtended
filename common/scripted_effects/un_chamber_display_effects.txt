@@ -305,26 +305,6 @@ un_chamber_parties_line = {
 	}
 }
 
-# Vote tally plus the passage rule the resolve step actually applies.
-# Mirrors un_resolution_decide (un_vote_effects.txt): expulsion and charter
-# reform (un_resolution_needs_supermajority) need un_vote_supermajority_passed
-# >= 0 (a 2/3 supermajority of all current members); every other topic needs
-# un_res_margin >= 1 (a simple majority of the votes cast). The same trigger and
-# the same two script values are evaluated here, so the projection line can
-# never drift from the rule.
-# Scope: resolution container
-un_chamber_tally_line = {
-	custom_tooltip_no_bullet = je_un_chamber_tally
-	un_chamber_tally_committed_line = yes
-	if = {
-		limit = { un_resolution_needs_supermajority = yes }
-		custom_tooltip_no_bullet = je_un_chamber_rule_supermajority
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	}
-}
-
 # The pledged votes not yet cast, the one tally line the session strip does
 # not show: the live card prints it alone (the 2026-10-27 audit, UN-3), the
 # archive with the tally above.
@@ -345,75 +325,6 @@ un_chamber_tally_committed_line = {
 			var:un_res_commit_pending >= 1
 		}
 		custom_tooltip_no_bullet = je_un_chamber_tally_committed
-	}
-}
-
-# Live projection of the same pass test, for a vote still in session.
-# Scope: resolution container
-un_chamber_projection_line = {
-	if = {
-		limit = { un_resolution_needs_supermajority = yes }
-		if = {
-			limit = { un_vote_supermajority_passed >= 0 }
-			custom_tooltip_no_bullet = je_un_chamber_projection_pass
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_projection_fail
-		}
-	}
-	else_if = {
-		limit = { un_res_margin >= 1 }
-		custom_tooltip_no_bullet = je_un_chamber_projection_pass
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_projection_fail
-	}
-	# Since the late ballots the AI votes in months 9-11, so for most of the
-	# session the count above holds little more than the proposer and the
-	# human members: say so while AI members have yet to vote.
-	if = {
-		limit = {
-			has_tag = un_res_voting
-			has_variable_list = un_res_delegates
-			any_in_list = {
-				variable = un_res_delegates
-				un_deleg_listed = yes
-			}
-		}
-		custom_tooltip_no_bullet = je_un_chamber_projection_pending
-	}
-}
-
-# Veto exposure and, once a veto has been cast, the vetoing country.
-# Only the five binding topics can be vetoed (un_resolution_is_binding in
-# common/scripted_triggers/un_resolution_triggers.txt:27-35); the veto tag is
-# checked first anyway so a legacy save can't fall through to the wrong line.
-# Scope: resolution container
-un_chamber_veto_line = {
-	if = {
-		limit = { has_tag = un_res_vetoed }
-		if = {
-			limit = { exists = var:un_res_vetoer }
-			var:un_res_vetoer ?= { save_temporary_scope_as = un_chamber_vetoer }
-			custom_tooltip_no_bullet = je_un_chamber_vetoed_by
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_vetoed_unknown
-		}
-	}
-	# Veto restraint (Charter Reform II; redesign phase 5): a veto the
-	# supermajority overrode.
-	else_if = {
-		limit = { has_tag = un_res_veto_overridden }
-		var:un_res_vetoer ?= { save_temporary_scope_as = un_chamber_vetoer }
-		custom_tooltip_no_bullet = je_un_chamber_veto_overridden
-	}
-	else_if = {
-		limit = { un_resolution_is_binding = yes }
-		custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_recommendatory
 	}
 }
 
@@ -744,41 +655,6 @@ un_chamber_outcome_line = {
 	}
 }
 
-# The recorded ballot, followed by the lobbying commitments made on the same
-# resolution. Every list is iterated in place — nothing is copied into a
-# country or global variable. Entries whose country has since been annexed
-# print the "a former member" fallback instead of a broken name.
-#
-# Called from un_chamber_history_details_row (the archive's voting details);
-# the resolution in session has its own, un_chamber_ballot_lines_active, which
-# adds each voter's lean. Both print the commitments through
-# un_chamber_commitment_lines.
-# Scope: resolution container
-un_chamber_ballot_lines = {
-	# Tooltip generation prints a scope's own lines first and its nested
-	# country blocks afterwards, so a "In favour:" header followed by a list
-	# renders as every header on top and every country underneath (seen in the
-	# first play test). Each entry therefore says which side it is on. The
-	# introduction that says a pledge is not a vote is printed once, over the
-	# live ballot (un_chamber_ballot_lines_active), not on each of the
-	# archive's rows (the 2026-10-27 audit, UN-16).
-	if = {
-		limit = { has_variable_list = un_res_yes }
-		every_in_list = {
-			variable = un_res_yes
-			custom_tooltip = je_un_chamber_voter_entry_yes
-		}
-	}
-	if = {
-		limit = { has_variable_list = un_res_no }
-		every_in_list = {
-			variable = un_res_no
-			custom_tooltip = je_un_chamber_voter_entry_no
-		}
-	}
-	un_chamber_commitment_lines = yes
-}
-
 # Vote pledges, for and against — SEPARATE from the two
 # ballot lists above, and never folded into them: a commitment is a promise, a
 # vote is a ballot, and the chamber has to be able to tell the player apart.
@@ -850,7 +726,38 @@ un_chamber_history_details_row = {
 			position = $POSITION$
 			check_range_bounds = no
 			un_chamber_history_entry = yes
-			un_chamber_ballot_lines = yes
+			# The recorded ballot, followed by the lobbying commitments made on the same
+			# resolution. Every list is iterated in place — nothing is copied into a
+			# country or global variable. Entries whose country has since been annexed
+			# print the "a former member" fallback instead of a broken name.
+			#
+			# Called from un_chamber_history_details_row (the archive's voting details);
+			# the resolution in session has its own, un_chamber_ballot_lines_active, which
+			# adds each voter's lean. Both print the commitments through
+			# un_chamber_commitment_lines.
+			# Scope: resolution container
+			# Tooltip generation prints a scope's own lines first and its nested
+			# country blocks afterwards, so a "In favour:" header followed by a list
+			# renders as every header on top and every country underneath (seen in the
+			# first play test). Each entry therefore says which side it is on. The
+			# introduction that says a pledge is not a vote is printed once, over the
+			# live ballot (un_chamber_ballot_lines_active), not on each of the
+			# archive's rows (the 2026-10-27 audit, UN-16).
+			if = {
+				limit = { has_variable_list = un_res_yes }
+				every_in_list = {
+					variable = un_res_yes
+					custom_tooltip = je_un_chamber_voter_entry_yes
+				}
+			}
+			if = {
+				limit = { has_variable_list = un_res_no }
+				every_in_list = {
+					variable = un_res_no
+					custom_tooltip = je_un_chamber_voter_entry_no
+				}
+			}
+			un_chamber_commitment_lines = yes
 		}
 	}
 }
@@ -900,7 +807,23 @@ un_chamber_history_entry = {
 	un_chamber_parties_line = yes
 	un_chamber_mandate_terms_line = yes
 	un_chamber_outcome_line = yes
-	un_chamber_tally_line = yes
+	# Vote tally plus the passage rule the resolve step actually applies.
+	# Mirrors un_resolution_decide (un_vote_effects.txt): expulsion and charter
+	# reform (un_resolution_needs_supermajority) need un_vote_supermajority_passed
+	# >= 0 (a 2/3 supermajority of all current members); every other topic needs
+	# un_res_margin >= 1 (a simple majority of the votes cast). The same trigger and
+	# the same two script values are evaluated here, so the projection line can
+	# never drift from the rule.
+	# Scope: resolution container
+	custom_tooltip_no_bullet = je_un_chamber_tally
+	un_chamber_tally_committed_line = yes
+	if = {
+		limit = { un_resolution_needs_supermajority = yes }
+		custom_tooltip_no_bullet = je_un_chamber_rule_supermajority
+	}
+	else = {
+		custom_tooltip_no_bullet = je_un_chamber_rule_majority
+	}
 	custom_tooltip_no_bullet = je_un_chamber_hist_months
 	if = {
 		limit = { has_variable = un_res_cooldown_months }
@@ -1008,29 +931,6 @@ un_chamber_mandate_entry = {
 	}
 }
 
-# The whole register, newest first, or the empty state.
-# Scope: any
-un_chamber_mandates_block = {
-	if = {
-		limit = {
-			has_global_variable_list = un_mandate_registry
-			any_in_global_list = {
-				variable = un_mandate_registry
-				has_tag = un_mandate
-			}
-		}
-		ordered_in_global_list = {
-			variable = un_mandate_registry
-			order_by = un_mandate_recency_order
-			max = 100
-			un_chamber_mandate_entry = yes
-		}
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_no_mandates
-	}
-}
-
 # ============================================================================
 # INTERNATIONAL STANDING
 # ============================================================================
@@ -1045,96 +945,6 @@ un_chamber_mandates_block = {
 # (common/script_values/un_standing_values.txt) — nothing is cached for
 # display, and a member that has not yet had its first pulse simply reads as
 # the neutral tier.
-
-# The tier we sit in, with the score. Mirrors the tier triggers in
-# common/scripted_triggers/un_standing_triggers.txt in the same order the
-# modifier refresh applies them, so the panel cannot describe a tier the
-# refresh would not grant.
-# Scope: country
-un_standing_tier_line = {
-	if = {
-		# A member whose first monthly pulse has not run yet (it just joined,
-		# or the save predates the feature). Handled first because it is the
-		# one case where the score itself cannot be printed.
-		limit = { NOT = { has_variable = un_standing } }
-		custom_tooltip_no_bullet = je_un_standing_tier_unrated
-	}
-	else_if = {
-		limit = { un_standing_tier_exemplary = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_exemplary
-	}
-	else_if = {
-		limit = { un_standing_tier_respected = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_respected
-	}
-	else_if = {
-		limit = { un_standing_tier_poor = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_poor
-	}
-	else_if = {
-		limit = { un_standing_tier_disgraced = yes }
-		custom_tooltip_no_bullet = je_un_standing_tier_disgraced
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_standing_tier_neutral
-	}
-}
-
-# What the current tier is actually doing to us, quoted from the static
-# modifier's own name and description rather than restated with numbers here,
-# so this line can never drift from common/static_modifiers/extra_modifiers.txt.
-# Suspension is checked first: while it holds, a positive tier grants nothing
-# at all, and saying otherwise would be a lie the modifier list would expose.
-# Scope: country
-un_standing_effects_line = {
-	if = {
-		limit = {
-			un_standing_benefits_suspended = yes
-			OR = {
-				un_standing_tier_exemplary = yes
-				un_standing_tier_respected = yes
-			}
-		}
-		custom_tooltip_no_bullet = je_un_standing_effects_withheld
-	}
-	else_if = {
-		limit = { un_standing_tier_exemplary = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_exemplary
-	}
-	else_if = {
-		limit = { un_standing_tier_respected = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_respected
-	}
-	else_if = {
-		limit = { un_standing_tier_poor = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_poor
-	}
-	else_if = {
-		limit = { un_standing_tier_disgraced = yes }
-		custom_tooltip_no_bullet = je_un_standing_effects_disgraced
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_standing_effects_neutral
-	}
-}
-
-# Why the benefits are withheld, when they are. The two sources are told apart
-# because they end differently: the timed one runs out on its own, the other
-# lifts the month we stop undermining.
-# Scope: country
-un_standing_suspension_line = {
-	if = {
-		limit = { has_variable = un_standing_suspended }
-		custom_tooltip_no_bullet = je_un_standing_suspended_violation
-	}
-	else_if = {
-		limit = {
-			has_variable = un_standing_months_undermine
-			var:un_standing_months_undermine >= un_standing_undermine_suspend_months
-		}
-		custom_tooltip_no_bullet = je_un_standing_suspended_undermining
-	}
-}
 
 # The most recent thing that moved the score. Reads the numeric code stamped by
 # un_standing_gain / un_standing_loss — a variable holds a number, not a
@@ -1192,9 +1002,87 @@ un_standing_reason_line = {
 un_standing_status_block = {
 	if = {
 		limit = { je:je_united_nations ?= { has_modifier = un_member_modifier } }
-		un_standing_tier_line = yes
-		un_standing_suspension_line = yes
-		un_standing_effects_line = yes
+		# The tier we sit in, with the score. Mirrors the tier triggers in
+		# common/scripted_triggers/un_standing_triggers.txt in the same order the
+		# modifier refresh applies them, so the panel cannot describe a tier the
+		# refresh would not grant.
+		# Scope: country
+		if = {
+			# A member whose first monthly pulse has not run yet (it just joined,
+			# or the save predates the feature). Handled first because it is the
+			# one case where the score itself cannot be printed.
+			limit = { NOT = { has_variable = un_standing } }
+			custom_tooltip_no_bullet = je_un_standing_tier_unrated
+		}
+		else_if = {
+			limit = { un_standing_tier_exemplary = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_exemplary
+		}
+		else_if = {
+			limit = { un_standing_tier_respected = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_respected
+		}
+		else_if = {
+			limit = { un_standing_tier_poor = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_poor
+		}
+		else_if = {
+			limit = { un_standing_tier_disgraced = yes }
+			custom_tooltip_no_bullet = je_un_standing_tier_disgraced
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_standing_tier_neutral
+		}
+		# Why the benefits are withheld, when they are. The two sources are told apart
+		# because they end differently: the timed one runs out on its own, the other
+		# lifts the month we stop undermining.
+		# Scope: country
+		if = {
+			limit = { has_variable = un_standing_suspended }
+			custom_tooltip_no_bullet = je_un_standing_suspended_violation
+		}
+		else_if = {
+			limit = {
+				has_variable = un_standing_months_undermine
+				var:un_standing_months_undermine >= un_standing_undermine_suspend_months
+			}
+			custom_tooltip_no_bullet = je_un_standing_suspended_undermining
+		}
+		# What the current tier is actually doing to us, quoted from the static
+		# modifier's own name and description rather than restated with numbers here,
+		# so this line can never drift from common/static_modifiers/extra_modifiers.txt.
+		# Suspension is checked first: while it holds, a positive tier grants nothing
+		# at all, and saying otherwise would be a lie the modifier list would expose.
+		# Scope: country
+		if = {
+			limit = {
+				un_standing_benefits_suspended = yes
+				OR = {
+					un_standing_tier_exemplary = yes
+					un_standing_tier_respected = yes
+				}
+			}
+			custom_tooltip_no_bullet = je_un_standing_effects_withheld
+		}
+		else_if = {
+			limit = { un_standing_tier_exemplary = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_exemplary
+		}
+		else_if = {
+			limit = { un_standing_tier_respected = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_respected
+		}
+		else_if = {
+			limit = { un_standing_tier_poor = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_poor
+		}
+		else_if = {
+			limit = { un_standing_tier_disgraced = yes }
+			custom_tooltip_no_bullet = je_un_standing_effects_disgraced
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_standing_effects_neutral
+		}
 		if = {
 			limit = { has_variable = un_standing }
 			custom_tooltip_no_bullet = je_un_standing_year_budget
@@ -1203,36 +1091,6 @@ un_standing_status_block = {
 	}
 	else = {
 		custom_tooltip_no_bullet = je_un_standing_nonmember
-	}
-}
-
-# The case the propose button would table if pressed right now. Calls the very
-# effect the button calls (un_mandate_select_case), so the preview cannot drift
-# from the proposal: both leave the same two temporary scopes and neither
-# writes gameplay state.
-# Scope: country
-un_chamber_mandate_case_line = {
-	if = {
-		limit = {
-			je:je_united_nations ?= { has_modifier = un_member_modifier }
-			NOT = { un_mandate_has_live_mandate = yes }
-			un_mandate_case_exists = yes
-		}
-		un_mandate_select_case = yes
-		if = {
-			limit = {
-				exists = scope:un_mandate_case_target
-				exists = scope:un_mandate_case_state
-			}
-			scope:un_mandate_case_state = {
-				state_region = { save_temporary_scope_as = un_chamber_case_region }
-			}
-			custom_tooltip_no_bullet = je_un_chamber_mandate_case
-			scope:un_chamber_case_region = { save_temporary_scope_as = un_chamber_split_region }
-			scope:un_mandate_case_target = { save_temporary_scope_as = un_chamber_split_target }
-			save_temporary_scope_as = un_chamber_split_holder
-			un_chamber_mandate_split_lines = yes
-		}
 	}
 }
 
@@ -1291,118 +1149,6 @@ un_chamber_propose_nearest_line = {
 	}
 }
 
-# Condemnation of aggression.
-# Scope: country
-un_chamber_propose_condemn_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_condemn
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_condemn_available = yes }
-		un_propose_condemn_select_target = yes
-		if = {
-			limit = { exists = scope:un_propose_condemn_target }
-			custom_tooltip_no_bullet = je_un_chamber_propose_target_condemn
-		}
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_condemn_available
-		NO_CASE = je_un_chamber_propose_no_case_condemn
-	}
-	if = {
-		limit = {
-			NOT = { un_propose_condemn_available = yes }
-		}
-		un_chamber_propose_nearest_line = { RELATION = un_condemn_relation KEY = je_un_chamber_propose_nearest_condemn }
-	}
-}
-
-# International sanctions.
-# Scope: country
-un_chamber_propose_sanctions_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_sanctions
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_sanctions_available = yes }
-		un_propose_sanctions_select_target = yes
-		if = {
-			limit = { exists = scope:un_propose_sanctions_target }
-			custom_tooltip_no_bullet = je_un_chamber_propose_target_sanctions
-		}
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_sanctions_available
-		NO_CASE = je_un_chamber_propose_no_case_sanctions
-	}
-	if = {
-		limit = {
-			NOT = { un_propose_sanctions_available = yes }
-			NOT = { has_modifier = un_sanctions_enforcer_modifier }
-		}
-		un_chamber_propose_nearest_line = { RELATION = un_sanctions_relation KEY = je_un_chamber_propose_nearest_sanctions }
-	}
-}
-
-# Motion to strip a permanent seat.
-# Scope: country
-un_chamber_propose_expulsion_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_expulsion
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_supermajority
-	if = {
-		limit = { un_propose_expulsion_available = yes }
-		un_propose_expulsion_select_target = yes
-		if = {
-			limit = { exists = scope:un_propose_expulsion_target }
-			custom_tooltip_no_bullet = je_un_chamber_propose_target_expulsion
-			# The case the members would weigh, and whether the seat would
-			# come to us (owner, 2026-10-24).
-			custom_tooltip_no_bullet = je_un_chamber_propose_case_expulsion
-			if = {
-				limit = { un_expulsion_next_in_line = yes }
-				custom_tooltip_no_bullet = je_un_chamber_propose_seat_ours
-			}
-		}
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_expulsion_available
-		NO_CASE = je_un_chamber_propose_no_case_expulsion
-	}
-}
-
-# Authorized military mandate. The only topic whose proposal also names a
-# territory, so the preview does too — and it is the same un_mandate_select_case
-# the "Mandates in Force" panel already shows above.
-# Scope: country
-un_chamber_propose_mandate_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_mandate
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_mandate_available = yes }
-		un_mandate_select_case = yes
-		if = {
-			limit = {
-				exists = scope:un_mandate_case_target
-				exists = scope:un_mandate_case_state
-			}
-			scope:un_mandate_case_state = {
-				state_region = { save_temporary_scope_as = un_chamber_case_region }
-			}
-			custom_tooltip_no_bullet = je_un_chamber_propose_target_mandate
-			scope:un_chamber_case_region = { save_temporary_scope_as = un_chamber_split_region }
-			scope:un_mandate_case_target = { save_temporary_scope_as = un_chamber_split_target }
-			save_temporary_scope_as = un_chamber_split_holder
-			un_chamber_mandate_split_lines = yes
-		}
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_mandate_available
-		NO_CASE = je_un_chamber_propose_no_case_mandate
-	}
-}
-
 # Request a peacekeeping deployment. The requester is its own target, so there
 # is no pick to preview.
 # Scope: country
@@ -1428,31 +1174,6 @@ un_chamber_propose_aid_row = {
 	}
 }
 
-# Charter reform (redesign phase 2): binding with no graduated form, decided by
-# a two-thirds supermajority, and tabled only once the organisation has
-# outgrown its charter. The row names the next stage and shows how far the
-# 24-month clock has run.
-# Scope: country
-un_chamber_propose_reform_row = {
-	if = {
-		limit = { un_charter_next_stage >= 2 }
-		custom_tooltip_no_bullet = je_un_chamber_propose_topic_reform_2
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_propose_topic_reform_1
-	}
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_supermajority
-	if = {
-		limit = { un_charter_can_be_reformed = yes }
-		custom_tooltip_no_bullet = je_un_auth_reform_clock
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_reform_available
-		NO_CASE = je_un_chamber_propose_no_case_reform
-	}
-}
-
 # ---- The charter's new business (redesign phase 7, §0.12; ops 20-28) ----
 # One shape for all nine: the title, whether it binds, its passage rule, the
 # reform it waits for (while the charter lacks it; the World Food Reserve and
@@ -1468,192 +1189,6 @@ un_chamber_propose_reform_line = {
 	if = {
 		limit = { NOT = { un_charter_has_reform = { LEVEL = $LEVEL$ } } }
 		custom_tooltip_no_bullet = $TT$
-	}
-}
-
-# Refer a Dispute to the World Court.
-# Scope: country
-un_chamber_propose_court_referral_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_court_referral
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	un_chamber_propose_reform_line = { LEVEL = 1 TT = je_un_chamber_propose_needs_reform_1 }
-	if = {
-		limit = { un_propose_court_referral_available = yes }
-		un_court_referral_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_court_referral_available
-		NO_CASE = je_un_chamber_propose_no_case_court_referral
-	}
-}
-
-# Arms Embargo.
-# Scope: country
-un_chamber_propose_arms_embargo_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_arms_embargo
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	un_chamber_propose_reform_line = { LEVEL = 1 TT = je_un_chamber_propose_needs_reform_1 }
-	if = {
-		limit = { un_propose_arms_embargo_available = yes }
-		un_arms_embargo_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_arms_embargo_available
-		NO_CASE = je_un_chamber_propose_no_case_arms_embargo
-	}
-	if = {
-		limit = {
-			NOT = { un_propose_arms_embargo_available = yes }
-		}
-		un_chamber_propose_nearest_line = { RELATION = un_arms_embargo_relation KEY = je_un_chamber_propose_nearest_arms_embargo }
-	}
-}
-
-# Suspension of Credentials.
-# Scope: country
-un_chamber_propose_credentials_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_credentials
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_supermajority
-	un_chamber_propose_reform_line = { LEVEL = 1 TT = je_un_chamber_propose_needs_reform_1 }
-	if = {
-		limit = { un_propose_credentials_available = yes }
-		un_credentials_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_credentials_available
-		NO_CASE = je_un_chamber_propose_no_case_credentials
-	}
-	if = {
-		limit = {
-			NOT = { un_propose_credentials_available = yes }
-		}
-		un_chamber_propose_nearest_line = { RELATION = un_credentials_relation KEY = je_un_chamber_propose_nearest_credentials }
-	}
-}
-
-# Establish the Standing UN Force.
-# Scope: country
-un_chamber_propose_standing_force_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_standing_force
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	un_chamber_propose_reform_line = { LEVEL = 1 TT = je_un_chamber_propose_needs_reform_1 }
-	if = {
-		limit = { un_propose_standing_force_available = yes }
-		un_standing_force_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_standing_force_available
-		NO_CASE = je_un_chamber_propose_no_case_standing_force
-	}
-}
-
-# Request Electoral Observers.
-# Scope: country
-un_chamber_propose_observer_request_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_observer_request
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	un_chamber_propose_reform_line = { LEVEL = 1 TT = je_un_chamber_propose_needs_reform_1 }
-	if = {
-		limit = { un_propose_observer_request_available = yes }
-		un_observer_request_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_observer_request_available
-		NO_CASE = je_un_chamber_propose_no_case_observer_request
-	}
-}
-
-# Establish the World Food Reserve (no reform needed).
-# Scope: country
-un_chamber_propose_food_reserve_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_food_reserve
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_food_reserve_available = yes }
-		un_food_reserve_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_food_reserve_available
-		NO_CASE = je_un_chamber_propose_no_case_food_reserve
-	}
-}
-
-# Binding Ceasefire.
-# Scope: country
-un_chamber_propose_ceasefire_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_ceasefire
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	un_chamber_propose_reform_line = { LEVEL = 2 TT = je_un_chamber_propose_needs_reform_2 }
-	if = {
-		limit = { un_propose_ceasefire_available = yes }
-		un_ceasefire_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_ceasefire_available
-		NO_CASE = je_un_chamber_propose_no_case_ceasefire
-	}
-	if = {
-		limit = {
-			NOT = { un_propose_ceasefire_available = yes }
-		}
-		un_chamber_propose_nearest_line = { RELATION = un_ceasefire_relation KEY = je_un_chamber_propose_nearest_ceasefire }
-	}
-}
-
-# Establish the World Development Fund (no reform needed: its form follows the
-# charter level, which the preview shows).
-# Scope: country
-un_chamber_propose_development_fund_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_development_fund
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_development_fund_available = yes }
-		un_development_fund_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_development_fund_available
-		NO_CASE = je_un_chamber_propose_no_case_development_fund
-	}
-}
-
-# Supervised Self-Determination Referendum.
-# Scope: country
-un_chamber_propose_referendum_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_referendum
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	un_chamber_propose_reform_line = { LEVEL = 2 TT = je_un_chamber_propose_needs_reform_2 }
-	if = {
-		limit = { un_propose_referendum_available = yes }
-		un_referendum_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_referendum_available
-		NO_CASE = je_un_chamber_propose_no_case_referendum
-	}
-}
-
-# Lift the Sanctions Against Us (§0.12a; no reform needed).
-# Scope: country
-un_chamber_propose_lift_sanctions_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_lift_sanctions
-	custom_tooltip_no_bullet = je_un_chamber_binding_not_vetoed
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_lift_sanctions_available = yes }
-		un_lift_sanctions_chamber_preview = yes
-	}
-	un_chamber_propose_status_line = {
-		AVAILABLE = un_propose_lift_sanctions_available
-		NO_CASE = je_un_chamber_propose_no_case_lift_sanctions
 	}
 }
 
@@ -1702,39 +1237,6 @@ un_chamber_propose_convention_row = {
 	}
 }
 
-# International Refugee Resolution. The one convention that names a country —
-# the one its displaced are fleeing — so the row previews the pick, from the
-# same selector the proposal runs (un_propose_refugee_select_target). It
-# accuses nobody.
-# Scope: country
-un_chamber_propose_refugee_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_refugee
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_refugee_in_force = yes }
-		custom_tooltip_no_bullet = je_un_chamber_topic_in_force
-	}
-	else = {
-		if = {
-			limit = { un_resolution_topic_on_cooldown = { TOPIC = refugee } }
-			custom_tooltip_no_bullet = je_un_chamber_propose_topic_cooldown
-		}
-		if = {
-			limit = { un_propose_refugee_available = yes }
-			un_propose_refugee_select_target = yes
-			if = {
-				limit = { exists = scope:un_propose_refugee_target }
-				custom_tooltip_no_bullet = je_un_chamber_propose_target_refugee
-			}
-		}
-		un_chamber_propose_status_line = {
-			AVAILABLE = un_propose_refugee_available
-			NO_CASE = je_un_chamber_propose_no_case_refugee
-		}
-	}
-}
-
 # The two phase 7 conventions (redesign phase 7, §0.12 items 5 and 8): the
 # shape of un_chamber_propose_convention_row, plus what each waits for while
 # it is not yet in force, as the phase 7 decisions' rows say it — the reform
@@ -1744,83 +1246,6 @@ un_chamber_propose_refugee_row = {
 # carried: un_chamber_reform_ii_in_view_sgui). The prerequisite convention is read from its
 # agency, not from its un_propose_<key>_in_force: each row names its own
 # convention's triggers only (test_un_convention_registry).
-
-# Convention on Cultural Diversity: Reform I and UNESCO in force.
-# Scope: country
-un_chamber_propose_cultural_diversity_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_cultural_diversity
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_cultural_diversity_in_force = yes }
-		custom_tooltip_no_bullet = je_un_chamber_topic_in_force
-	}
-	else = {
-		un_chamber_propose_reform_line = { LEVEL = 1 TT = je_un_chamber_propose_needs_reform_1 }
-		if = {
-			limit = { NOT = { has_global_variable = un_agency_unesco } }
-			custom_tooltip_no_bullet = je_un_chamber_propose_needs_unesco
-		}
-		if = {
-			limit = { un_resolution_topic_on_cooldown = { TOPIC = cultural_diversity } }
-			custom_tooltip_no_bullet = je_un_chamber_propose_topic_cooldown
-		}
-		un_chamber_propose_status_line = {
-			AVAILABLE = un_propose_cultural_diversity_available
-			NO_CASE = je_un_chamber_topic_in_force
-		}
-	}
-}
-
-# Treaty on the Prohibition of Nuclear Weapons: Reform II and the NPT in force.
-# The widget hides this row under the disabled nuclear weapons rule
-# (un_chamber_nuclear_rule_sgui).
-# Scope: country
-un_chamber_propose_nuclear_ban_row = {
-	custom_tooltip_no_bullet = je_un_chamber_propose_topic_nuclear_ban
-	custom_tooltip_no_bullet = je_un_chamber_recommendatory
-	custom_tooltip_no_bullet = je_un_chamber_rule_majority
-	if = {
-		limit = { un_propose_nuclear_ban_in_force = yes }
-		custom_tooltip_no_bullet = je_un_chamber_topic_in_force
-	}
-	else = {
-		un_chamber_propose_reform_line = { LEVEL = 2 TT = je_un_chamber_propose_needs_reform_2 }
-		if = {
-			limit = { NOT = { has_global_variable = un_agency_iaea } }
-			custom_tooltip_no_bullet = je_un_chamber_propose_needs_npt
-		}
-		if = {
-			limit = { un_resolution_topic_on_cooldown = { TOPIC = nuclear_ban } }
-			custom_tooltip_no_bullet = je_un_chamber_propose_topic_cooldown
-		}
-		un_chamber_propose_status_line = {
-			AVAILABLE = un_propose_nuclear_ban_available
-			NO_CASE = je_un_chamber_topic_in_force
-		}
-	}
-}
-
-# The docket (redesign phase 4): what it last took up, and when it takes up the
-# next item. Root-level lines only. How the docket works is the Docket
-# concept's, linked from the subheading (the 2026-10-27 audit, UN-8).
-# Scope: country
-un_chamber_docket_block = {
-	if = {
-		limit = { has_global_variable = un_dkt_last_type }
-		un_chamber_docket_last_line = yes
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_docket_none
-	}
-	if = {
-		limit = { has_global_variable = un_docket_months_left }
-		custom_tooltip_no_bullet = je_un_chamber_docket_next
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_docket_open
-	}
-}
 
 # The last item, in words, by its code (the table in un_docket_effects.txt).
 # The codes that name a country leave it in global_var:un_dkt_last_subject.
@@ -1944,51 +1369,6 @@ un_chamber_docket_last_line = {
 # stored variable (the lean snapshot un_vote.4 writes, the tallies on the
 # resolution, the case recorded when it was tabled) or an O(1) read of one.
 
-# The grounds of a punitive resolution: the target's case when it was tabled,
-# against the topic's threshold, and — while the vote is open — the target's
-# record as it stands now.
-# Scope: resolution container
-un_chamber_grounds_line = {
-	# A motion to expel stands on its own case (owner, 2026-10-24): the
-	# target's veto record, less its standing and its service.
-	if = {
-		limit = {
-			has_tag = un_topic_expulsion
-			has_variable = un_res_case
-		}
-		custom_tooltip_no_bullet = je_un_chamber_grounds_expulsion
-		if = {
-			limit = { has_tag = un_res_voting }
-			var:un_res_target ?= { save_temporary_scope_as = un_chamber_grounds_target }
-			if = {
-				limit = { exists = scope:un_chamber_grounds_target }
-				custom_tooltip_no_bullet = je_un_chamber_grounds_expulsion_record
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			un_resolution_is_punitive = yes
-			has_variable = un_res_case
-		}
-		if = {
-			limit = { has_variable = un_res_court_grounds }
-			custom_tooltip_no_bullet = je_un_chamber_grounds_court
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_grounds
-		}
-		if = {
-			limit = { has_tag = un_res_voting }
-			var:un_res_target ?= { save_temporary_scope_as = un_chamber_grounds_target }
-			if = {
-				limit = { exists = scope:un_chamber_grounds_target }
-				custom_tooltip_no_bullet = je_un_chamber_grounds_record
-			}
-		}
-	}
-}
-
 # Why the members voted as they did: every reason counted on the resolution
 # when its ballots were recorded (un_lean_tally_*), one line per reason that
 # moved at least one member. Root-level lines only.
@@ -2104,102 +1484,6 @@ un_chamber_position_term = {
 	}
 }
 
-# The recorded ballot of the resolution in session, each voter with the lean
-# it voted by where its snapshot is for this resolution: what the target (and
-# everyone else) most needs to see, why each member voted as it did. The
-# archive keeps un_chamber_ballot_lines, which prints no lean: a closed
-# resolution's voters have since been snapshotted for other business.
-# Scope: resolution container (the one in session)
-un_chamber_ballot_lines_active = {
-	custom_tooltip_no_bullet = je_un_chamber_ballot_intro
-	if = {
-		limit = { has_variable_list = un_res_yes }
-		every_in_list = {
-			variable = un_res_yes
-			if = {
-				limit = {
-					has_variable = un_lean_res
-					var:un_lean_res ?= PREV
-				}
-				custom_tooltip = je_un_chamber_voter_entry_yes_lean
-			}
-			else = {
-				custom_tooltip = je_un_chamber_voter_entry_yes
-			}
-		}
-	}
-	if = {
-		limit = { has_variable_list = un_res_no }
-		every_in_list = {
-			variable = un_res_no
-			if = {
-				limit = {
-					has_variable = un_lean_res
-					var:un_lean_res ?= PREV
-				}
-				custom_tooltip = je_un_chamber_voter_entry_no_lean
-			}
-			else = {
-				custom_tooltip = je_un_chamber_voter_entry_no
-			}
-		}
-	}
-	un_chamber_commitment_lines = yes
-}
-
-# THE SECURITY COUNCIL: who holds the five permanent seats, and who is in line
-# for an open one (un_seat_effects.txt fills them by prestige). The one
-# root-level line is the header, chosen by the state of the seats; the holders
-# and those in line are country blocks, which render after it (gui_modding_guide
-# gotcha #18), so each entry names its own group. A custom_tooltip inside a
-# country scope gets its bullet and flag for free (gotcha #19).
-# Scope: country (the viewer)
-un_chamber_council_block = {
-	if = {
-		limit = { has_global_variable = un_founded }
-		if = {
-			limit = { has_global_variable = un_seat_signing_months_left }
-			custom_tooltip_no_bullet = je_un_chamber_council_signing
-		}
-		else_if = {
-			limit = { un_permanent_seats_vacant > 0 }
-			custom_tooltip_no_bullet = je_un_chamber_council_open
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_council_full
-		}
-		every_country = {
-			limit = { is_un_permanent_member = yes }
-			custom_tooltip = je_un_chamber_council_member_entry
-		}
-		# In line: as many candidates as there are open seats, or the one next
-		# in line when the Council is full. Distinct positions of one ordering,
-		# each shown only when that many candidates exist (an ordered_ position
-		# past the end of the list clamps to the last element rather than
-		# skipping; scripting_best_practices.md).
-		un_chamber_council_in_line = { POS = 0 NEED = 1 }
-		if = {
-			limit = { un_permanent_seats_vacant >= 2 }
-			un_chamber_council_in_line = { POS = 1 NEED = 2 }
-		}
-		if = {
-			limit = { un_permanent_seats_vacant >= 3 }
-			un_chamber_council_in_line = { POS = 2 NEED = 3 }
-		}
-		if = {
-			limit = { un_permanent_seats_vacant >= 4 }
-			un_chamber_council_in_line = { POS = 3 NEED = 4 }
-		}
-		if = {
-			limit = { un_permanent_seats_vacant >= 5 }
-			un_chamber_council_in_line = { POS = 4 NEED = 5 }
-		}
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_council_no_un
-	}
-}
-
 # The candidate at position $POS$ of the prestige order (0 = the most), shown
 # when at least $NEED$ (= $POS$ + 1) candidates exist. How many positions to
 # show is un_chamber_council_block's to decide.
@@ -2230,69 +1514,6 @@ un_chamber_council_in_line = {
 # (un_chamber_dues_sgui, un_chamber_regimes_sgui,
 # un_chamber_obligations_outside_sgui, un_chamber_budget_sgui); the block
 # below is the non-member's group. Root-level lines only.
-
-# Outside the UN: membership asks nothing of us, but a colony of a member is
-# reached by the decolonisation declaration all the same, and dues owed from
-# before still stand.
-# Scope: country (not a member; the UN founded)
-un_chamber_obligations_outside_block = {
-	custom_tooltip_no_bullet = je_un_chamber_obligations_nonmember
-	if = {
-		limit = { has_variable = un_regime_colony_liberty_modifier_on }
-		custom_tooltip_no_bullet = je_un_chamber_regime_colony
-	}
-	if = {
-		limit = { has_variable = un_arrears_owed }
-		custom_tooltip_no_bullet = je_un_chamber_dues_owed_outside
-	}
-}
-
-# Our own dues: paying, withholding, or silenced by Article 19.
-# Scope: country (a member)
-un_chamber_dues_lines = {
-	# §0.8: a suspended subject pays nothing itself; its overlord is assessed.
-	# A member whose credentials are suspended (phase 7) still pays, so it
-	# reads the lines below like any other member.
-	if = {
-		limit = { NOT = { un_dues_self_assessed = yes } }
-		custom_tooltip_no_bullet = je_un_chamber_dues_suspended
-	}
-	else_if = {
-		limit = { un_dues_is_withholding = yes }
-		if = {
-			limit = { un_dues_vote_suspended = yes }
-			custom_tooltip_no_bullet = je_un_chamber_dues_article_19
-		}
-		else_if = {
-			limit = { un_dues_assessed = yes }
-			custom_tooltip_no_bullet = je_un_chamber_dues_withheld
-		}
-		else = {
-			custom_tooltip_no_bullet = je_un_chamber_dues_withheld_moribund
-		}
-	}
-	else_if = {
-		limit = { un_dues_assessed = yes }
-		custom_tooltip_no_bullet = je_un_chamber_dues_paying
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_dues_none
-	}
-	# Seats we carry for suspended subjects (§0.8 ruling 4): one subject, or
-	# more.
-	if = {
-		limit = { un_carried_seat_count = 1 }
-		custom_tooltip_no_bullet = je_un_chamber_dues_carried_one
-	}
-	else_if = {
-		limit = { un_carried_seat_count > 1 }
-		custom_tooltip_no_bullet = je_un_chamber_dues_carried
-	}
-	# Pay or withhold sits under these lines in the widget (UN-9). Our grain
-	# pledge and the Binding Ceasefires that bind us follow there, each its
-	# own builder (un_chamber_food_reserve_sgui, un_chamber_orders_sgui); our
-	# World Development Fund position heads the Fund's section (UN-13).
-}
 
 # The conventions we are party to (§5.3), read straight off the modifiers
 # un_regime_refresh_country applies, so the list is the rule. Each convention
@@ -2348,7 +1569,48 @@ un_chamber_regime_lines = {
 	# The seabed under the Law of the Sea (the Global Commons, §3): our standing
 	# under the regime, read from variables and the hooks, so it is a line of
 	# its own under the convention's.
-	un_chamber_seabed_lines = yes
+	# Our standing on the seabed under the Law of the Sea (§3), under the
+	# convention's own line, once its seabed terms are awake: the regime, then our
+	# part in it (royalties paid, the reserved half, a defection and its five
+	# years). Read-only; it reads only modifiers and variables, since the chamber
+	# re-renders it every frame (no level count here).
+	# Scope: country (a member)
+	if = {
+		limit = {
+			te_seabed_terms_awake = yes
+			te_seabed_itlos_ratified = yes
+		}
+		if = {
+			limit = { te_seabed_regime_is_regulated = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_regulated
+		}
+		else_if = {
+			limit = { te_seabed_regime_is_scramble = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_scramble
+		}
+		else = {
+			custom_tooltip_no_bullet = je_un_chamber_seabed_open
+		}
+		if = {
+			limit = { te_seabed_royalty_paying = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_royalty
+		}
+		if = {
+			limit = { te_seabed_on_unilateral = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_defected
+		}
+		else_if = {
+			limit = { te_seabed_party_cooling = yes }
+			custom_tooltip_no_bullet = je_un_chamber_seabed_cooling
+		}
+		else_if = {
+			limit = {
+				te_seabed_regime_is_regulated = yes
+				te_seabed_reserved_half_eligible = yes
+			}
+			custom_tooltip_no_bullet = je_un_chamber_seabed_reserved
+		}
+	}
 	un_chamber_convention_line = { CONVENTION = physical_protection LINE = je_un_chamber_conv_physical_protection }
 	un_chamber_convention_line = { CONVENTION = narcotics_control LINE = je_un_chamber_conv_narcotics }
 	un_chamber_convention_line = { CONVENTION = cultural_diversity LINE = je_un_chamber_conv_cultural_diversity }
@@ -2391,29 +1653,6 @@ un_chamber_regime_lines = {
 	}
 }
 
-# The reach of a Strong or Supranational UN into our country (§7.1, §7.4):
-# intelligence sharing among its members, and our interest groups' reaction.
-# Both grow with the tier (un_regime_strong_steps), not with enforcement.
-# Under their own heading in Our Obligations (un_chamber_reach_sgui).
-# Scope: country (a member)
-un_chamber_reach_lines = {
-	un_chamber_regime_line = { TERM = shared_intelligence LINE = je_un_chamber_regime_shared_intelligence }
-	if = {
-		limit = {
-			un_tier_at_least_strong = yes
-			any_interest_group = { has_modifier = un_sovereignty_resentment_ig_modifier }
-		}
-		custom_tooltip_no_bullet = je_un_chamber_sovereignty_resent
-	}
-	if = {
-		limit = {
-			un_tier_at_least_strong = yes
-			any_interest_group = { has_modifier = un_sovereignty_welcome_ig_modifier }
-		}
-		custom_tooltip_no_bullet = je_un_chamber_sovereignty_welcome
-	}
-}
-
 # A convention we are party to: its mirror, which the entry's declaration of
 # the member modifier reads (#1404).
 # Parameters: $CONVENTION$ = the stem (un_<stem>_modifier), $LINE$ = its line
@@ -2450,36 +1689,6 @@ un_chamber_regime_line = {
 # The rows are GUI rows, one ExecuteTooltip each, not one script-built list:
 # a row needs its own controls, and each block stays small.
 
-# Under the rows: that there is no mission in the field, or the missions with
-# no row (opened while all eight slots were taken; they take one as it frees
-# up, un_mission_monthly). Shown only when there is something to say
-# (un_chamber_missions_unlisted_sgui).
-# Scope: country (the viewer)
-un_chamber_missions_active_block = {
-	if = {
-		limit = {
-			has_global_variable_list = un_mission_registry
-			any_in_global_list = {
-				variable = un_mission_registry
-				has_tag = un_msn_active
-			}
-		}
-		ordered_in_global_list = {
-			variable = un_mission_registry
-			limit = {
-				has_tag = un_msn_active
-				NOT = { has_variable = un_msn_slot }
-			}
-			order_by = un_mission_recency_order
-			max = 100
-			un_chamber_mission_entry = yes
-		}
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_missions_none_active
-	}
-}
-
 # One row of Missions in the Field: the mission in display slot $SLOT$, and
 # where we stand with it. Its contributors are the row's flags, under its
 # progress bar (un_mission_mirror_flags; the 2026-10-27 audit, UN-15), so
@@ -2503,53 +1712,25 @@ un_chamber_mission_slot_entry = {
 				limit = { un_mission_force_serves = yes }
 				custom_tooltip_no_bullet = je_un_chamber_mission_force_serves
 			}
-			un_chamber_mission_our_part = yes
-		}
-	}
-}
-
-# Our part in the scoped mission, if we have one.
-# Scope: mission container; ROOT: the viewer
-un_chamber_mission_our_part = {
-	if = {
-		limit = { var:un_msn_host ?= ROOT }
-		custom_tooltip_no_bullet = je_un_chamber_mission_ours_host
-	}
-	else_if = {
-		limit = { un_mission_charges = { WHO = ROOT } }
-		custom_tooltip_no_bullet = je_un_chamber_mission_ours_paid
-	}
-	else_if = {
-		limit = { un_mission_served_by = { WHO = ROOT } }
-		custom_tooltip_no_bullet = je_un_chamber_mission_ours_serving
-	}
-	else_if = {
-		limit = { un_mission_withdrawn_by = { WHO = ROOT } }
-		custom_tooltip_no_bullet = je_un_chamber_mission_ours_withdrawn
-	}
-}
-
-# Scope: country (the viewer)
-un_chamber_missions_ended_block = {
-	if = {
-		limit = {
-			has_global_variable_list = un_mission_registry
-			any_in_global_list = {
-				variable = un_mission_registry
-				has_tag = un_mission
-				NOT = { has_tag = un_msn_active }
+			# Our part in the scoped mission, if we have one.
+			# Scope: mission container; ROOT: the viewer
+			if = {
+				limit = { var:un_msn_host ?= ROOT }
+				custom_tooltip_no_bullet = je_un_chamber_mission_ours_host
+			}
+			else_if = {
+				limit = { un_mission_charges = { WHO = ROOT } }
+				custom_tooltip_no_bullet = je_un_chamber_mission_ours_paid
+			}
+			else_if = {
+				limit = { un_mission_served_by = { WHO = ROOT } }
+				custom_tooltip_no_bullet = je_un_chamber_mission_ours_serving
+			}
+			else_if = {
+				limit = { un_mission_withdrawn_by = { WHO = ROOT } }
+				custom_tooltip_no_bullet = je_un_chamber_mission_ours_withdrawn
 			}
 		}
-		ordered_in_global_list = {
-			variable = un_mission_registry
-			limit = { NOT = { has_tag = un_msn_active } }
-			order_by = un_mission_recency_order
-			max = 100
-			un_chamber_mission_entry = yes
-		}
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_missions_none_ended
 	}
 }
 
@@ -2818,72 +1999,6 @@ un_chamber_deleg_band = {
 	}
 	else = {
 		custom_tooltip_no_bullet = je_un_chamber_deleg_band_firm_against_$VAR$
-	}
-}
-
-# The line over the rows: how many members are firmly decided (and so have no
-# row), how many rows' worth did not fit, and the votes cast so far.
-# Scope: country (the viewer)
-un_chamber_deleg_summary = {
-	if = {
-		limit = {
-			has_global_variable = un_active_resolution
-			global_var:un_active_resolution ?= {
-				has_tag = un_res_voting
-				has_variable = un_res_deleg_firm_for
-			}
-		}
-		global_var:un_active_resolution ?= {
-			custom_tooltip_no_bullet = je_un_chamber_deleg_summary
-			if = {
-				limit = { var:un_res_deleg_more > 0 }
-				custom_tooltip_no_bullet = je_un_chamber_deleg_more
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			has_global_variable = un_active_resolution
-			global_var:un_active_resolution ?= { has_tag = un_res_voting }
-		}
-		custom_tooltip_no_bullet = je_un_chamber_deleg_pending
-	}
-	else = {
-		custom_tooltip_no_bullet = je_un_chamber_deleg_none
-	}
-}
-
-# The summary line's tooltip: the firmly decided members, each naming its
-# side (gotcha #18: no headers over a script-built country list). Each member
-# appears once.
-# Scope: country (the viewer)
-un_chamber_deleg_firm_list = {
-	global_var:un_active_resolution ?= {
-		if = {
-			limit = {
-				has_tag = un_res_voting
-				has_variable_list = un_res_delegates
-			}
-			custom_tooltip_no_bullet = je_un_chamber_deleg_firm_intro
-			every_in_list = {
-				variable = un_res_delegates
-				limit = {
-					un_deleg_listed = yes
-					NOT = { un_deleg_in_rows = yes }
-					var:un_lean_shown >= 0
-				}
-				custom_tooltip = je_un_chamber_deleg_firm_for_entry
-			}
-			every_in_list = {
-				variable = un_res_delegates
-				limit = {
-					un_deleg_listed = yes
-					NOT = { un_deleg_in_rows = yes }
-					var:un_lean_shown < 0
-				}
-				custom_tooltip = je_un_chamber_deleg_firm_against_entry
-			}
-		}
 	}
 }
 

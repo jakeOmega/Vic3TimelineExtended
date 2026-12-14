@@ -161,31 +161,8 @@ un_dossier_monthly_update = {
 			un_dossier_record = { RECORD = aggression POINTS = un_dos_points_aggression }
 		}
 	}
-	un_veto_record_monthly_update = yes
-	un_recess_monthly_update = yes
-}
-
-# ---- The veto record (owner, 2026-10-24) ----------------------------------------------
-# A permanent member's vetoes, the heart of the case for expelling it from its
-# seat (un_expulsion_case, un_dossier_values.txt). Kept apart from the dossier:
-# it fades more slowly (5% a year, not half in five years) and is no part of
-# the case for the punitive topics.
-
-# Add one veto to this country's record. Called with the veto's institutional
-# costs (un_vote_cast_veto), so a veto at Moribund, which costs nothing, is
-# not recorded.
-# Scope: the vetoing country
-un_veto_record_add = {
-	if = {
-		limit = { NOT = { has_variable = un_veto_record } }
-		set_variable = { name = un_veto_record value = 0 }
-	}
-	change_variable = { name = un_veto_record add = un_veto_record_points }
-}
-
-# Every record fades.
-# Scope: none (inside un_dossier_monthly_update)
-un_veto_record_monthly_update = {
+	# Every record fades.
+	# Scope: none (inside un_dossier_monthly_update)
 	every_country = {
 		limit = { has_variable = un_veto_record }
 		change_variable = { name = un_veto_record multiply = un_veto_record_decay_factor }
@@ -194,13 +171,8 @@ un_veto_record_monthly_update = {
 			remove_variable = un_veto_record
 		}
 	}
-}
-
-# ---- The recess ----------------------------------------------------------------------
-
-# Count the recess down; when it ends, tell the human members the floor is open.
-# Scope: any
-un_recess_monthly_update = {
+	# Count the recess down; when it ends, tell the human members the floor is open.
+	# Scope: any
 	if = {
 		limit = { has_global_variable = un_recess_months }
 		change_global_variable = { name = un_recess_months add = -1 }
@@ -217,6 +189,14 @@ un_recess_monthly_update = {
 		}
 	}
 }
+
+# ---- The veto record (owner, 2026-10-24) ----------------------------------------------
+# A permanent member's vetoes, the heart of the case for expelling it from its
+# seat (un_expulsion_case, un_dossier_values.txt). Kept apart from the dossier:
+# it fades more slowly (5% a year, not half in five years) and is no part of
+# the case for the punitive topics.
+
+# ---- The recess ----------------------------------------------------------------------
 
 # ---- The lean --------------------------------------------------------------------------
 
@@ -247,72 +227,6 @@ un_lean_snapshot = {
 	# decided on, without the pledge.
 	set_variable = { name = un_lean_shown value = un_lean_shown_value }
 	set_variable = { name = un_lean_veto_basis value = un_lean_veto_basis_value }
-}
-
-# An AI member's casting month and misreading on scope:un_resolution, drawn
-# once per resolution (docs/superpowers/archive/specs/2026-09-27-un-vote-lobbying-design.md
-# §1). It votes at the monthly pulse of its month, by the lean it has then; the
-# chamber shows the other members its lean plus the misreading, as a band.
-# Drawn at its first un_vote.4 of the session: on the day the resolution opens
-# for a member at that time, later for a member that joins mid-session or a
-# resolution already open when the save was loaded — which then votes no
-# earlier than next month.
-# Scope: the AI member (= ROOT, un_vote.4), with scope:un_resolution saved
-un_vote_ai_draws = {
-	if = {
-		limit = {
-			OR = {
-				NOT = { has_variable = un_vote_draw_res }
-				NOT = { var:un_vote_draw_res ?= scope:un_resolution }
-			}
-		}
-		set_variable = { name = un_vote_draw_res value = scope:un_resolution }
-		random_list = {
-			1 = { set_variable = { name = un_vote_cast_month value = 9 } }
-			1 = { set_variable = { name = un_vote_cast_month value = 10 } }
-			1 = { set_variable = { name = un_vote_cast_month value = 11 } }
-		}
-		random_list = {
-			1 = { set_variable = { name = un_lean_misread value = -10 } }
-			1 = { set_variable = { name = un_lean_misread value = 0 } }
-			1 = { set_variable = { name = un_lean_misread value = 10 } }
-		}
-		if = {
-			limit = { var:un_vote_cast_month < un_res_next_month }
-			set_variable = { name = un_vote_cast_month value = un_res_next_month }
-		}
-	}
-}
-
-# The AI's ballot: the lean, plus noise, decides. A permanent member vetoes a
-# binding resolution when its lean without the pledge term (and without noise)
-# is at or below the veto line (un_vote_ai_should_veto); otherwise it votes yes
-# when lean + noise > 0. The same three effects a human's ballot runs
-# (un_vote_cast_effects.txt) record the vote, so the tally, lobbying
-# settlement and IG reactions are identical. Cast from un_vote.4 at the
-# member's casting month (un_vote_ai_cast_due), never earlier.
-# Scope: the voter (= ROOT), after un_lean_snapshot, with the same saved scopes
-un_vote_ai_cast = {
-	set_variable = { name = un_lean_roll value = var:un_lean_total }
-	random_list = {
-		20 = { change_variable = { name = un_lean_roll add = -20 } }
-		20 = { change_variable = { name = un_lean_roll add = -10 } }
-		20 = { }
-		20 = { change_variable = { name = un_lean_roll add = 10 } }
-		20 = { change_variable = { name = un_lean_roll add = 20 } }
-	}
-	if = {
-		limit = { un_vote_ai_should_veto = yes }
-		un_vote_cast_veto = yes
-	}
-	else_if = {
-		limit = { var:un_lean_roll > 0 }
-		un_vote_cast_yes = yes
-	}
-	else = {
-		un_vote_cast_no = yes
-	}
-	remove_variable = un_lean_roll
 }
 
 # Send every member its un_vote.4: a human member has its lean written for the
@@ -346,29 +260,6 @@ un_vote_refresh_leans = {
 # summary line's counts are written at the same time. Between sorts the order
 # stands: a campaign started mid-month moves its member up at the next pulse,
 # and a member that votes drops out of its row at once (un_deleg_listed).
-
-# Scope: the AI member (= ROOT, un_vote.4), after the snapshot and any cast,
-# with scope:un_resolution saved
-un_deleg_refresh_self = {
-	if = {
-		limit = { un_vote_can_cast_ballot = yes }
-		set_variable = { name = un_deleg_key value = un_deleg_key_value }
-		scope:un_resolution = {
-			if = {
-				limit = { NOT = { un_lobby_in_list = { LIST = un_res_delegates COUNTRY = ROOT } } }
-				add_to_variable_list = { name = un_res_delegates target = ROOT }
-			}
-		}
-	}
-	else = {
-		scope:un_resolution = {
-			if = {
-				limit = { un_lobby_in_list = { LIST = un_res_delegates COUNTRY = ROOT } }
-				remove_list_variable = { name = un_res_delegates target = ROOT }
-			}
-		}
-	}
-}
 
 # Re-sort the rows: un_vote.7, the day after each fan-out of un_vote.4, once
 # the month's snapshots and casts are all in. Sorting after every AI member's

@@ -243,7 +243,7 @@ class LaboratoryModifiersTest(unittest.TestCase):
     def test_a_laboratory_robbed_to_nothing_ends_and_the_clear_reads_the_record(self):
         # Review B2: the robbery's own 0 ends it at once (line 83, the wait, the modifier off), not only upkeep's
         source = (ROOT / TECH_EFFECTS).read_text(encoding="utf-8-sig")
-        exposed = block(source, "te_pa_spy_exposed")
+        exposed = block((ROOT / "common/scripted_effects/te_pa_tech_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_act_tech")
         robbed = exposed.index("value = te_pa_lab_after_robbery")
         self.assertLess(robbed, exposed.index("te_pa_v_lab <= 0", robbed))
         self.assertLess(exposed.index("te_pa_v_lab <= 0", robbed), exposed.index("te_pa_lab_end = yes", robbed))
@@ -254,7 +254,7 @@ class LaboratoryModifiersTest(unittest.TestCase):
         # a record left at 0 ends at its quarter; the clear removes the modifier whenever a record exists
         quarter = block(source, "te_pa_lab_quarter")
         self.assertIn("limit = { has_variable = te_pa_lab }\n\t\tte_pa_lab_end = yes", quarter)
-        clear = block(source, "te_pa_tech_clear")
+        clear = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_clear_firm")
         self.assertIn("limit = { has_variable = te_pa_lab }\n\t\tte_pa_gen_lab_remove = yes", clear)
 
     def test_a_retrenching_firm_founds_no_laboratory(self):
@@ -322,16 +322,22 @@ class SpendAndGateTest(unittest.TestCase):
                     self.fail(f"{name} moves money itself")
 
     def test_espionage_spends_before_it_steals(self):
-        body = [k for k, _ in items(self.effects["te_pa_do_steal"][1])]
+        # te_pa_do_steal's body, written into the list's espionage branch
+        steal = next(v for k, v in items(self.effects["te_pa_act_tech"][1])
+                     if k in ("if", "else_if") and dict(items(dict(items(v))["limit"])).get("te_pa_can_steal") == "yes")
+        body = [k for k, _ in items(steal) if k != "limit"]
         self.assertEqual(body[0], "te_pa_spend_funds")
-        spent = next(v for k, v in items(self.effects["te_pa_do_steal"][1]) if k == "if")
+        spent = next(v for k, v in items(steal) if k == "if")
         self.assertIn(("te_pa_gen_steal_grant", "yes"), list(walk(spent)))
 
     def test_a_technical_lead_dispatches_after_the_pick(self):
         act = self.effects["te_pa_act"][1]
         branch = next(v for k, v in items(act) if k == "else_if"
                       and dict(items(dict(items(v))["limit"])).get("var:te_pa_goal") == "7")
-        self.assertEqual([k for k, _ in items(branch)], ["limit", "te_pa_tech_pick", "te_pa_act_tech"])
+        # the pick (te_pa_tech_pick's body, written into the branch: the research pick, the theft's target) first
+        keys = [k for k, _ in items(branch)]
+        self.assertEqual((keys[0], keys[1], keys[-1]), ("limit", "te_pa_rs_pick", "te_pa_act_tech"))
+        self.assertNotIn("te_pa_act_tech", keys[:-1])
         self.assertIn(("te_pa_can_found_lab", "yes"), list(walk(act)))
         lists = [k for k, _ in items(self.effects["te_pa_act_tech"][1])]
         # second pass § 6.3: its paid move notes a shortage of Funds first (te_pa_note_short)
@@ -347,20 +353,21 @@ class SpendAndGateTest(unittest.TestCase):
 
     def test_the_per_technology_rules_sit_behind_the_gate(self):
         self.assertEqual(self.callers("te_pa_gen_research_grant"), {"te_pa_rs_grant"})
-        self.assertEqual(self.callers("te_pa_rs_grant"), {"te_pa_do_research", "te_pa_do_lab_research"})
-        self.assertEqual(self.callers("te_pa_gen_steal_grant"), {"te_pa_do_steal"})
+        self.assertEqual(self.callers("te_pa_rs_grant"), {"te_pa_act_tech", "te_pa_lab_research_turn"})
+        self.assertEqual(self.callers("te_pa_gen_steal_grant"), {"te_pa_act_tech"})
         self.assertEqual(self.callers("te_pa_gen_steal_find"), {"te_pa_steal_try"})
-        self.assertEqual(self.callers("te_pa_steal_try"), {"te_pa_tech_pick"})
-        self.assertEqual(self.callers("te_pa_tech_pick"), {"te_pa_act"})
+        self.assertEqual(self.callers("te_pa_steal_try"), {"te_pa_act"})       # te_pa_tech_pick's body
         # F6: the research pick serves A Technical Lead's turn and the laboratory's quarter grant
-        self.assertEqual(self.callers("te_pa_rs_pick"), {"te_pa_tech_pick", "te_pa_lab_research_turn"})
+        self.assertEqual(self.callers("te_pa_rs_pick"), {"te_pa_act", "te_pa_lab_research_turn"})
         self.assertEqual(self.callers("te_pa_lab_research_turn"), {"te_pa_act"})
-        self.assertEqual(self.callers("te_pa_do_lab_research"), {"te_pa_lab_research_turn"})
         self.assertEqual(self.callers("te_pa_firm_research_now"), set())  # a value, read in the pick
         pick = self.effects["te_pa_rs_pick"][1]
         gated = next(v for k, v in items(pick) if k == "if")
         self.assertEqual(dict(items(dict(items(gated))["limit"])), {"te_pa_tech_worth": "yes"})
-        theft = next(v for k, v in items(self.effects["te_pa_tech_pick"][1]) if k == "if")
+        act = self.effects["te_pa_act"][1]
+        lead = next(v for k, v in items(act) if k == "else_if"
+                    and dict(items(dict(items(v))["limit"])).get("var:te_pa_goal") == "7")
+        theft = next(v for k, v in items(lead) if k == "if")
         self.assertEqual(dict(items(dict(items(theft))["limit"])), {"te_pa_tech_worth": "yes", "te_pa_spy_willing": "yes"})
         for trigger in ("te_pa_can_research_but_money", "te_pa_spy_willing"):
             self.assertIn(("te_pa_tech_worth", "yes"), list(items(self.triggers[trigger][1])))
@@ -374,7 +381,7 @@ class SpendAndGateTest(unittest.TestCase):
         self.assertIn("OR", rival)
         users = {name for name, (_op, body) in self.effects.items()
                  if any(k == "te_pa_rival_firm" for k, _ in walk(body))}
-        self.assertEqual(users, {"te_pa_steal_find", "te_pa_spy_exposed"})
+        self.assertEqual(users, {"te_pa_steal_find", "te_pa_act_tech"})    # te_pa_spy_exposed's body, in the list
 
 
 class LabResearchTest(unittest.TestCase):
@@ -448,11 +455,11 @@ class LabResearchTest(unittest.TestCase):
         turn = turn[:turn.index("\n}\n")]
         self.assertIn("NOT = { var:te_pa_goal ?= 7 }", turn)
         self.assertLess(turn.index("te_pa_rs_pick = yes"), turn.index("te_pa_can_lab_research = yes"))
-        self.assertIn("te_pa_do_lab_research = yes", turn)
-        for name in ("te_pa_lab_research_turn", "te_pa_do_lab_research", "te_pa_rs_pick", "te_pa_rs_grant"):
+        self.assertIn("set_variable = { name = te_pa_rs_size value = te_pa_research_lab_share }", turn)
+        for name in ("te_pa_lab_research_turn", "te_pa_lab_research_turn", "te_pa_rs_pick", "te_pa_rs_grant"):
             calls = {k for k, _ in walk(self.effects[name][1])}
             with self.subTest(effect=name):
-                self.assertFalse(calls & {"te_pa_steal_try", "te_pa_do_steal", "te_pa_gen_steal_grant"})
+                self.assertFalse(calls & {"te_pa_steal_try", "te_pa_act_tech", "te_pa_gen_steal_grant"})
         act = self.effects["te_pa_act"][1]
         keys = [k for k, _ in items(act)]
         self.assertIn("te_pa_lab_research_turn", keys)
@@ -460,7 +467,8 @@ class LabResearchTest(unittest.TestCase):
         self.assertLess(trust.index("te_pa_do_found_lab = yes"), trust.index("te_pa_lab_research_turn = yes"))
 
     def test_the_price_is_paid_before_the_grant(self):
-        body = self.text[self.text.index("te_pa_do_lab_research = {"):]
+        # te_pa_do_lab_research's body, written into the laboratory's turn
+        body = self.text[self.text.index("te_pa_lab_research_turn = {"):]
         body = body[:body.index("\n}\n")]
         self.assertIn("set_variable = { name = te_pa_rs_size value = te_pa_research_lab_share }", body)
         self.assertIn("te_pa_spend_funds = { AMOUNT = te_pa_research_lab_due_value USE = tech }", body)
@@ -471,9 +479,10 @@ class LabResearchTest(unittest.TestCase):
     def test_the_record_is_written_cleared_and_copied(self):
         grant = self.text[self.text.index("te_pa_rs_grant = {"):]
         grant = grant[:grant.index("\n}\n")]
-        clear = self.text[self.text.index("te_pa_tech_clear = {"):]
-        clear = clear[:clear.index("\n}\n")]
         core = (ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig")
+        # te_pa_tech_clear's body, written into the chassis's te_pa_clear_firm
+        clear = core[core.index("\nte_pa_clear_firm = {"):]
+        clear = clear[:clear.index("\n}\n")]
         for var, source in (("te_pa_rs_last_tech", "var:te_pa_rs_tech"), ("te_pa_rs_last_amt", "var:te_pa_rs_amt"),
                             ("te_pa_rs_last_month", "te_history_month_index")):
             with self.subTest(var=var):

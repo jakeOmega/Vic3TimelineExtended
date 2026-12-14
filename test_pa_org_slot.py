@@ -244,7 +244,7 @@ class RankingScriptTest(unittest.TestCase):
     def test_rank_steps_in_order(self):
         body = flat(block(SLOT_EFFECTS, "te_pa_org_slots_rank"))
         steps = ["te_pa_gen_ma_slot_find = yes", "DO = te_pa_org_slot_read_start", "DO = te_pa_org_slot_read_live",
-                 "te_pa_org_selfcheck_slot_collide = yes", "DO = te_pa_org_slot_free_stuck",
+                 "set_variable = { name = te_pa_slot_collide_n value = 0 }", "DO = te_pa_org_slot_free_stuck",
                  "DO = te_pa_org_slot_fill", "DO = te_pa_org_slot_count_free", "te_pa_org_slot_challenge = yes",
                  "DO = te_pa_org_slot_displace", "remove_variable = te_pa_mv_slot_chal_n",
                  "DO = te_pa_org_slot_read_end"]
@@ -291,7 +291,7 @@ class RankingScriptTest(unittest.TestCase):
         self.assertIn("is_ai = no", disp)
 
     def test_eviction_closes_the_record_with_no_mirror(self):
-        body = flat(block(SLOT_EFFECTS, "te_pa_org_slot_evict"))
+        body = flat(block(SLOT_EFFECTS, "te_pa_org_slot_displace"))
         at = [body.find(s) for s in ("te_pa_ledger_firm = { VERB = 369 }", "te_pa_ma_suspend = { MIRROR = no }",
                                      "remove_variable = te_pa_org_slot", "te_pa_org_slot_free = { N = $N$ }")]
         self.assertTrue(all(i >= 0 for i in at), at)

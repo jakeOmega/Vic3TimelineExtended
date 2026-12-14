@@ -45,7 +45,17 @@ te_jud_monthly = {
 				# fall on 1 January.
 				te_jud_ceiling > 0
 			}
-			te_jud_seed_score = yes
+			# An unset score starts at half the ceiling (spec § 5); history sets some
+			# first. Called from the monthly pulse only, where the laws' modifier sums
+			# are in place.
+			if = {
+				limit = { NOT = { has_variable = te_judicial_independence } }
+				set_variable = {
+					name = te_judicial_independence
+					value = te_jud_seed_value
+				}
+			}
+			set_variable = te_jud_seeded
 		}
 		te_jud_refresh = yes
 		# Phase 2: a law forced through goes to the courts once it passes.

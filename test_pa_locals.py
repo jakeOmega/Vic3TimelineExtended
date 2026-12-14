@@ -71,6 +71,22 @@ PINS = {"te_pa_ct_org_raw": 70.0, "te_pa_org_price_value": 100.0, "te_pa_org_upk
         "turmoil": lambda s: s.vars.get("_turmoil", 0.0), "state_population": lambda s: s.vars.get("_pop", 0.0)}
 
 
+# The steps of the organization's and the country's own pulses that sit beside the locals' part and reach no local (the
+# callers the tests enter through: te_pa_org_quarter, te_pa_org_buy, te_pa_org_stage_set, te_pa_org_suspend,
+# te_pa_state_monthly, te_pa_osa_teardown, te_pa_repair_after_civil_war, te_pa_orgv_turn, te_pa_org_turn,
+# te_pa_orgv_unname, te_pa_cards_refresh): logged, not run, so each test's figures are the locals' alone.
+QUIET = frozenset({
+    "te_pa_ca_seat", "te_pa_cn_state_monthly", "te_pa_gen_found_apply", "te_pa_gen_ma_each_slot",
+    "te_pa_gen_ma_each_type", "te_pa_gen_ver_state", "te_pa_k_cn_line", "te_pa_k_crim_lines", "te_pa_k_firm_lines",
+    "te_pa_k_orphan_line", "te_pa_k_state_clear", "te_pa_move_clear", "te_pa_org_found", "te_pa_org_h_quarter",
+    "te_pa_org_mil_write", "te_pa_org_pt_drop", "te_pa_org_stage_log", "te_pa_org_stage_notice",
+    "te_pa_org_took_power_note", "te_pa_orgv_act", "te_pa_orgv_c_state_monthly", "te_pa_orgv_c_turn",
+    "te_pa_orgv_choose_goal", "te_pa_orgv_cw_unname", "te_pa_orgv_march_turn", "te_pa_orgv_mark_state_monthly",
+    "te_pa_orgv_rv_fade", "te_pa_orgv_sabot_state_monthly", "te_pa_orgv_strike_state_monthly", "te_pa_orgv_suspend",
+    "te_pa_orgv_unname_one", "te_pa_osa_em_costs_clear", "te_pa_osa_protect_state_monthly", "te_pa_osa_quarter",
+    "te_pa_pv_media_clear", "te_pa_resume_world", "te_pa_rv_tally", "te_pa_wf_state_monthly"})
+
+
 def st(name):
     """A local's state variable of the Union's key."""
     return f"te_pa_st_lc_{MV}_{name}"
@@ -79,7 +95,7 @@ def st(name):
 class LRun(Run):
     """The holding records' interpreter with pins, the movement's type, and the locals' generated dispatchers run."""
 
-    def __init__(self, world, pins=None):
+    def __init__(self, world, pins=None, quiet=True):
         super().__init__(world, *hr.script())
         self.pins = dict(PINS, **(pins or {}))
         self.engine_applies = True
@@ -88,6 +104,7 @@ class LRun(Run):
         self.root = None                # root, where a test names it (a scripted GUI's country)
         self.roll = lambda chance: False    # a random = { chance } effect's roll: none passes unless a test says so
         self.chances = []               # each roll's chance, in the order rolled
+        self.quiet = QUIET if quiet else frozenset()    # the callers' other steps, logged (QUIET)
 
     def value(self, raw, scope):
         # a scope's modifier sum: its base (_base_<name>) and each copy's lines (UNITS) times its multiplier, unless the
@@ -141,6 +158,11 @@ class LRun(Run):
         return super().one(key, op, val, scope)
 
     def do(self, key, op, val, scope):
+        # inside a caller only: a test that runs one of them by name runs it
+        if self.depth and (key in self.quiet or (key == "te_pa_strength_buy" and self.quiet and isinstance(val, list)
+                                                 and dict(self.fields(val)).get("H") != "lc")):
+            self.log.append((key, repr(val), getattr(scope, "name", None)))
+            return
         if key in GEN_RUN:
             params = {k: v for k, _o, v in val} if isinstance(val, list) else {}
             self.calls[key] += 1
@@ -250,6 +272,16 @@ def runner(world, pins=None):
     return run
 
 
+def state_pulse(run, state):
+    """The state's month (te_pa_state_monthly), with the rule on (a game rule's read)."""
+    triggers = run.triggers
+    run.triggers = dict(triggers, te_pa_on=[("always", "=", "yes")])
+    try:
+        run.run("te_pa_state_monthly = yes", state)
+    finally:
+        run.triggers = triggers
+
+
 def org_vars(world):
     return {k: v for k, v in world.mv.vars.items() if k.startswith(("te_pa_lc", "te_pa_ct_lc"))}
 
@@ -261,11 +293,13 @@ class WalkTest(unittest.TestCase):
         before = {o.name: dict(o.vars) for o in (w.home, *w.states.values())}
         mv_before = dict(w.mv.vars)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(org_vars(w), {"te_pa_lc_n": 0.0, "te_pa_lc_open_n": 0.0, "te_pa_lc_cap": 5.0,
                                        "te_pa_lc_upk_sum": 0.0})
+        # (te_pa_org_shut_since: the organization's own shut-out stamp, written in the quarter beside the locals' part)
         self.assertEqual({k: v for k, v in w.mv.vars.items()
-                          if k not in ("te_pa_lc_n", "te_pa_lc_open_n", "te_pa_lc_cap", "te_pa_lc_upk_sum")},
+                          if k not in ("te_pa_lc_n", "te_pa_lc_open_n", "te_pa_lc_cap", "te_pa_lc_upk_sum",
+                                       "te_pa_org_shut_since")},
                          mv_before)
         self.assertEqual({o.name: dict(o.vars) for o in (w.home, *w.states.values())}, before)
         self.assertEqual(run.calls["te_pa_strength_step"], 0)
@@ -278,7 +312,7 @@ class WalkTest(unittest.TestCase):
         run = runner(w)
         run.on_call = lambda name, params, scope: steps.append((params.get("H"), scope.vars.get("te_pa_lc"))) \
             if name == "te_pa_strength_step" else None
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(steps, [("lc", 30.0), ("lc", 50.0)])
         self.assertEqual(w.mv.vars["te_pa_lc_n"], 2.0)
         # each paid its upkeep: half the open body's 20, x the span at two (1.5) = 15
@@ -305,7 +339,7 @@ class WalkTest(unittest.TestCase):
         taken.owner = w.abroad                    # the state is now another country's: the state pulse's to end
         other = w.local("C", 40, by=w.abroad)     # another country's organization's local, on our index by a fault
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(w.mv.vars["te_pa_lc_n"], 1.0)
         self.assertEqual(run.calls["te_pa_strength_step"], 1)
         self.assertNotIn(st("upk"), taken.vars)
@@ -317,7 +351,7 @@ class WalkTest(unittest.TestCase):
         weak = w.local("A", 1)
         strong = w.local("B", 60)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual([k for k in weak.vars if k.startswith("te_pa_st_lc_")], [])
         self.assertEqual(w.home.lists["te_pa_lc_states"], [strong])
         self.assertGreater(strong.vars[st("str")], 0)
@@ -331,7 +365,7 @@ class WalkTest(unittest.TestCase):
         w.mv.vars["te_pa_stage"] = 3.0
         s = w.local("A", 40)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(s.vars[st("ceil")], 0.0)
         self.assertLess(s.vars[st("str")], 40.0)
         self.assertEqual(s.vars[st("st")], 2.0)
@@ -365,9 +399,9 @@ class CountAndMoneyTest(unittest.TestCase):
         a = w.local("A", 30)
         b = w.local("B", 69.5)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         w.mv.vars.update({"te_pa_st_budget": 1000.0, "te_pa_st_reserve": 0.0})
-        run.run("te_pa_lc_buy = { N = 2 }", w.mv)
+        run.run("te_pa_org_buy = { N = 2 }", w.mv)
         self.assertEqual(a.vars[st("str")], 32.0)            # two points, each 75 at the span of two
         self.assertEqual(b.vars[st("str")], 70.0)            # to its ceiling, half a point
         self.assertEqual(w.mv.vars["te_pa_st_budget"], 1000.0 - 150.0 - 37.5)
@@ -384,13 +418,13 @@ MOD = f"te_pa_local_{MV}"
 class ModifierTest(unittest.TestCase):
 
     def pulse(self, run, state):
-        run.run("te_pa_lc_state_monthly = yes", state)
+        state_pulse(run, state)
 
     def test_one_copy_at_its_strength_over_100_while_open(self):
         w = World()
         a = w.local("A", 40)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(a.vars[st("mult")], 0.4)
         self.assertNotIn("te_pa_lc_mult", w.mv.vars)
         for _ in range(3):
@@ -404,24 +438,32 @@ class ModifierTest(unittest.TestCase):
         self.assertIn(f"state_pop_support_{MV}_mult = 0.2", block)
 
     def test_none_while_closed_and_off_within_the_month_of_the_stage(self):
+        # a local an organization holds while closed (Underground) has no multiplier; the stage's change
+        # (te_pa_org_stage_set) puts it on, within the month, once the organization comes into the open
+        w = World()
+        w.mv.vars.update({"te_pa_stage": 3.0, "te_pa_lc_n": 1.0})      # its quarter's count
+        a = w.local("A", 40, mult=0.0)
+        run = runner(w)
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [])
+        run.run("te_pa_org_stage_set = { TO = 2 WHY = 0 }", w.mv)
+        self.assertEqual(a.vars[st("mult")], 0.4)
+        self.assertEqual(a.vars[st("str")], 40.0)            # the stage moves nothing else of the local
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [(MOD, 0.4)])
+        # and off within the month where it closes again: its locals end with its open body
+        run.run("te_pa_org_stage_set = { TO = 3 WHY = 0 }", w.mv)
+        self.pulse(run, a)
+        self.assertEqual(mods(a), [])
+        # banned: none at its quarter
         w = World()
         a = w.local("A", 40)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
-        self.pulse(run, a)
-        self.assertEqual(mods(a), [(MOD, 0.4)])
-        w.mv.vars["te_pa_stage"] = 3.0
-        run.run("te_pa_lc_restage = yes", w.mv)
-        self.assertEqual(a.vars[st("mult")], 0.0)
-        self.assertEqual(a.vars[st("str")], 40.0)            # the stage moves nothing else of the local
-        self.pulse(run, a)
-        self.assertEqual(mods(a), [])
-        w.mv.vars["te_pa_stage"] = 2.0
-        run.run("te_pa_lc_restage = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, a)
         self.assertEqual(mods(a), [(MOD, 0.4)])
         w.mv.vars["te_pa_org_banned"] = 1.0
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, a)
         self.assertEqual(mods(a), [])
 
@@ -429,9 +471,9 @@ class ModifierTest(unittest.TestCase):
         w = World()
         a = w.local("A", 40)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, a)
-        run.run("te_pa_lc_suspend = yes", w.mv)
+        run.run("te_pa_org_suspend = yes", w.mv)
         self.pulse(run, a)
         self.assertEqual(mods(a), [])
         self.assertEqual(a.vars[st("str")], 40.0)            # the local waits
@@ -442,7 +484,7 @@ class ModifierTest(unittest.TestCase):
         a = w.local("A", 40)
         b = w.local("B", 30)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, a)
         self.pulse(run, b)
         a.owner = w.abroad                                   # conquered
@@ -462,7 +504,7 @@ class ModifierTest(unittest.TestCase):
         w = World()
         b = w.local("B", 30)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, b)
         self.assertEqual(mods(b), [(MOD, 0.3)])
         rebels = Obj("country", "REB")
@@ -473,7 +515,7 @@ class ModifierTest(unittest.TestCase):
         b.owner = w.home                                     # retaken
         self.pulse(run, b)
         self.assertEqual(mods(b), [])
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, b)
         self.assertEqual(len(mods(b)), 1)
 
@@ -483,7 +525,7 @@ class ModifierTest(unittest.TestCase):
         a = w.local("A", 40)
         b = w.local("B", 30)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual((w.mv.vars["te_pa_lc_n"], w.mv.vars["te_pa_lc_upk_sum"]), (2.0, 30.0))
         a.owner = w.abroad                                   # conquered
         self.pulse(run, a)
@@ -499,32 +541,31 @@ class ModifierTest(unittest.TestCase):
         a = w.local("A", 40)
         b = w.local("B", 30)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.pulse(run, a)
         self.pulse(run, b)
         kept = {s.name: dict(s.vars) for s in (a, b)}
-        run.run("te_pa_lc_teardown = yes", w.home)
+        run.run("te_pa_osa_teardown = yes", w.home)
         self.assertEqual((mods(a), mods(b)), ([], []))
         self.assertEqual({s.name: dict(s.vars) for s in (a, b)}, kept)
         self.assertEqual(w.home.lists["te_pa_lc_states"], [a, b])
         self.pulse(run, a)                                   # the rule back on: the state pulse
         self.assertEqual(mods(a), [(MOD, 0.4)])
-        osa = (ROOT / "common/scripted_effects/te_pa_osa_effects.txt").read_text(encoding="utf-8-sig")
-        self.assertIn("te_pa_lc_teardown = yes", osa[osa.index("te_pa_osa_teardown = {"):])
 
     def test_where_the_uprising_won_the_winner_takes_the_locals(self):
         w = World()
         a = w.local("A", 40)
         winner = Obj("country", "WIN")
+        winner.vars["te_cw_rebels_won"] = 1.0                # the uprising's side won (te_civil_war_effects.txt)
         for s in w.states.values():
             if s.owner is w.home:
                 s.owner = winner
         run = runner(w)
         run.saved["te_cw_loser"] = w.home
-        run.run("te_pa_lc_cw_take = yes", winner)
+        run.run("te_pa_repair_after_civil_war = yes", winner)
         self.assertIs(a.vars[st("by")], winner)
         self.assertEqual(winner.lists["te_pa_lc_states"], [a])
-        run.run("te_pa_lc_cw_take = yes", winner)           # a second repair adds no second entry
+        run.run("te_pa_repair_after_civil_war = yes", winner)           # a second repair adds no second entry
         self.assertEqual(winner.lists["te_pa_lc_states"], [a])
 
     def test_a_deleted_state_leaves_the_index(self):
@@ -545,7 +586,7 @@ class ModifierTest(unittest.TestCase):
         a.vars[st("mult")] = 0.01
         self.pulse(run, a)
         self.assertEqual(mods(a), [(MOD, 0.01)])
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(mods(a), [])
         self.assertEqual(w.home.lists["te_pa_lc_states"], [])
 
@@ -581,7 +622,7 @@ class FallTest(unittest.TestCase):
         w.mv.vars.update({"te_pa_lc_n": 2.0, "te_pa_lc_open_n": 2.0, "te_pa_lc_upk_sum": 30.0})
         run = runner(w)
         for s in (a, b, c):
-            run.run("te_pa_lc_state_monthly = yes", s)
+            state_pulse(run, s)
         self.assertEqual((mods(a), mods(b), mods(c)), ([(MOD, 0.4)], [(MOD, 0.3)], []))
         return w, (a, b, c), run
 
@@ -607,7 +648,7 @@ class FallTest(unittest.TestCase):
                 self.assertEqual(run.calls["te_pa_cards_refresh"], 0)
                 # nothing paid after: the quarter steps no local and spends nothing on locals
                 funds, steps = w.mv.vars["te_pa_funds"], run.calls["te_pa_strength_step"]
-                run.run("te_pa_lc_quarter = yes", w.mv)
+                run.run("te_pa_org_quarter = yes", w.mv)
                 self.assertEqual((w.mv.vars["te_pa_funds"], run.calls["te_pa_strength_step"]), (funds, steps))
                 self.assertEqual(w.mv.vars["te_pa_lc_upk_sum"], 0.0)
 
@@ -665,7 +706,7 @@ class FallTest(unittest.TestCase):
         s = w.local("A", 40)
         run = runner(w, {"te_pa_ct_org_raw": 30.0})
         lines = ledger(run)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(s.vars[st("ceil")], 30.0)
         self.assertLess(s.vars[st("str")], 40.0)
         self.assertGreater(s.vars[st("str")], 30.0)
@@ -787,12 +828,12 @@ class FallCellsTest(unittest.TestCase):
         run = runner(w)
         self.rolls(run)
         lines = ledger(run)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(lines, ["471"])
         w2, locs, run2 = self.world()
         self.rolls(run2)
         locs[0].owner = w2.abroad
-        run2.run("te_pa_lc_state_monthly = yes", locs[0])
+        state_pulse(run2, locs[0])
         run2.run("te_pa_org_suspend = yes", w2.mv)
         self.assertEqual((run.chances, run2.chances), ([], []))
         self.assertNotIn("te_pa_cell", w2.mv.vars)
@@ -881,12 +922,12 @@ class VerbTest(unittest.TestCase):
         w.mv.vars["te_pa_lc_n"] = 1.0
         run = self.sb(w, firm, known=0)
         self.assertEqual((a.vars[st("rv_by")], a.vars[st("rv_known")]), (firm, 0.0))
-        run.run("te_pa_lc_rv_turn = yes", w.mv)               # 5, faded to 0: its author goes with it
+        run.run("te_pa_org_turn = yes", w.mv)               # 5, faded to 0: its author goes with it
         self.assertFalse({st("rv"), st("rv_by"), st("rv_known")} & set(a.vars))
         # a firm dissolved no longer stands as a local's author (te_pa_orgv_unname)
         run = self.sb(w, firm)
         run.saved["te_pa_rv_gone"] = firm
-        run.run("te_pa_lc_unname = yes", w.home)
+        run.run("te_pa_orgv_unname = yes", w.home)
         self.assertNotIn(st("rv_by"), a.vars)
         self.assertEqual(a.vars[st("rv")], 5.0)
         # the end takes them all
@@ -913,7 +954,7 @@ class VerbTest(unittest.TestCase):
         w.mv.vars["te_pa_lc_n"] = 1.0
         run = runner(w)
         for want in (7.0, 2.0, None):
-            run.run("te_pa_lc_rv_turn = yes", w.mv)
+            run.run("te_pa_org_turn = yes", w.mv)
             self.assertEqual(a.vars.get(st("rv")), want)
         self.assertEqual(a.vars[st("str")], 50.0)
 
@@ -931,7 +972,7 @@ class OwnVerbTest(unittest.TestCase):
         lines = []
         run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
             if key == "te_pa_ledger_add" else None
-        run.run("te_pa_lc_turn = yes", w.mv)
+        run.run("te_pa_orgv_turn = yes", w.mv)
         return run, lines
 
     def opened(self, w):
@@ -1009,7 +1050,7 @@ class OwnVerbTest(unittest.TestCase):
         lines = []
         run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
             if key == "te_pa_ledger_add" else None
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(lines, ["471"])
 
 
@@ -1024,7 +1065,7 @@ class SelfCheckTest(unittest.TestCase):
         run.on_opaque = lambda key, val, scope: logs.append(val) if key == "debug_log" else None
         for _ in range(n):
             for s in states:
-                run.run("te_pa_lc_state_monthly = yes", s)
+                state_pulse(run, s)
         return logs
 
     def test_ok_where_both_sums_move(self):
@@ -1085,7 +1126,7 @@ class SelfCheckTest(unittest.TestCase):
         run = runner(w)
         self.months(w, [a], 1, run=run)
         self.assertIs(w.glob.vars["te_pa_sc_lc_st"], a)
-        run.run("te_pa_lc_quarter = yes", w.mv)               # A, unpaid, ends at its quarter
+        run.run("te_pa_org_quarter = yes", w.mv)               # A, unpaid, ends at its quarter
         self.assertNotIn(st("str"), a.vars)
         self.assertNotIn("te_pa_sc_lc_st", w.glob.vars)
         self.months(w, [b], 1, run=run)
@@ -1153,14 +1194,18 @@ class RequestTest(unittest.TestCase):
         self.assertEqual(self.price(w, "A"), 8.0)                                    # 15 x 0.5 = 7.5, rounded
 
     def ask(self, w, state):
-        run = runner(w)
-        run.saved["te_pa_lc_rq_st"] = w.states[state]
+        """The button's gates for state, and where they hold, its click (the scripted GUI's effect, on the Union's row,
+        test_pa_locals_surfaces.py's model)."""
+        import test_pa_locals_surfaces as sf
+        w.movements = [w.mv]
+        run = sf.runner(w)
+        sf.asked(run, w, state, w.mv)
         lines = []
         run.on_opaque = lambda key, val, scope: lines.append(dict(run.fields(val)).get("VERB")) \
             if key == "te_pa_ledger_add" else None
         ok = run.cond([("te_pa_lc_rq_can", "=", "yes")], w.mv)
         if ok:
-            run.run("te_pa_lc_rq = yes", w.mv)
+            run.run(sf.sgui_effect(), w.home)
         return ok, lines
 
     def test_it_pays_in_favor_and_opens_at_once(self):
@@ -1203,24 +1248,11 @@ class WiringTest(unittest.TestCase):
     the model can run the caller, by what the caller then does to a local. Each test fails with its call removed."""
 
     CALLS = {
-        "te_pa_lc_quarter": {"te_pa_org_quarter"},
-        "te_pa_lc_restage": {"te_pa_org_stage_set"},
-        "te_pa_lc_buy": {"te_pa_org_buy"},
-        "te_pa_lc_suspend": {"te_pa_org_suspend"},
-        "te_pa_lc_state_monthly": {"te_pa_state_monthly"},
-        "te_pa_lc_cw_take": {"te_pa_repair_after_civil_war"},
-        "te_pa_lc_turn": {"te_pa_orgv_turn"},
-        "te_pa_lc_rv_turn": {"te_pa_orgv_rv_turn"},
         "te_pa_lc_stage_at": {"te_pa_orgv_pick", "te_pa_orgv_do_boycott_rl"},     # the league's own pick (slice D)
-        "te_pa_lc_sb_press": {"te_pa_orgv_sb_hit"},
-        "te_pa_lc_teardown": {"te_pa_osa_teardown"},
         "te_pa_lc_prune": {"te_pa_lc_quarter_mv"},
-        "te_pa_lc_fall": {"te_pa_org_holdings_move", "te_pa_lc_fall_click"},
-        "te_pa_lc_fall_click": {"te_pa_osa_ban"},
+        "te_pa_lc_fall": {"te_pa_org_holdings_move", "te_pa_osa_ban"},
         "te_pa_lc_fall_one": {"te_pa_lc_fall_mv"},
         "te_pa_org_cell_take_local": {"te_pa_lc_fall_one"},
-        "te_pa_lc_sb_spill": {"te_pa_orgv_sb_hit"},
-        "te_pa_lc_unname": {"te_pa_orgv_unname"},
     }
 
     def test_each_hook_has_its_caller(self):
@@ -1245,7 +1277,7 @@ class WiringTest(unittest.TestCase):
         w = World()
         a = w.local("A", 30)
         run = runner(w)
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         w.mv.vars.update({"te_pa_st_budget": 1000.0, "te_pa_st_reserve": 0.0})
         run.run("te_pa_org_buy = { N = 2 }", w.mv)
         self.assertEqual(a.vars[st("str")], 32.0)
@@ -1262,14 +1294,14 @@ class WiringTest(unittest.TestCase):
         a = w.local("A", 40, mult=0.4)
         run = runner(w)
         run.triggers = dict(run.triggers, te_pa_on=[("always", "=", "yes")])     # the rule on (a game rule's read)
-        run.run("te_pa_state_monthly = yes", a)
+        state_pulse(run, a)
         self.assertEqual(mods(a), [(MOD, 0.4)])
 
     def test_the_turn_fades_its_locals_pressure(self):
         w = World()
         a = w.local("A", 50, rv=12)
         w.mv.vars["te_pa_lc_n"] = 1.0
-        runner(w).run("te_pa_orgv_rv_turn = yes", w.mv)
+        runner(w).run("te_pa_org_turn = yes", w.mv)
         self.assertEqual(a.vars[st("rv")], 7.0)
 
     def test_the_quarter_prunes_a_deleted_state(self):
@@ -1279,7 +1311,7 @@ class WiringTest(unittest.TestCase):
         b.alive = False
         run = runner(w)
         run.visit_dead = True
-        run.run("te_pa_lc_quarter = yes", w.mv)
+        run.run("te_pa_org_quarter = yes", w.mv)
         self.assertEqual(w.home.lists["te_pa_lc_states"], [a])
 
 

@@ -142,7 +142,7 @@ class RestructuringLadderTests(unittest.TestCase):
 
     def test_each_tier_writes_off_its_own_share(self):
         haircut = _top(DEBT_EFFECTS, "banking_restructuring_haircut")
-        self.assertIn("banking_partial_default_write_off = yes", haircut)
+        self.assertIn("text = banking_partial_default_write_off_tt", haircut)
         for effect, value, tooltip, _, _ in (self.TIERS[0], self.TIERS[2]):
             body = _top(DEBT_EFFECTS, effect)
             with self.subTest(effect=effect):

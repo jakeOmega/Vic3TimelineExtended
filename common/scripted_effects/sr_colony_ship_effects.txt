@@ -487,16 +487,11 @@ sr_cf_caught_at = {
 	}
 	sr_fl_cf_shed_military_at = { N = $N$ }
 	sr_fl_clear_at = { N = $N$ }
-	sr_cf_caught_ok = { N = $N$ }
-}
-
-# ---- Self-check: colony_ship_caught (§ 10) ----------------------------------------------------
-# OK once a game, on the first fleet of colony ships alone caught (from
-# sr_cf_caught_at, after the slot is cleared), logging both paces and whether
-# the fleet was tied there. Degenerate inputs are left out, so OK can't pass on
-# a fleet that wasn't one: it needs at least 1 colony ship strength aboard, a
-# drive on the fleet (its pace read from it), and the slot empty after the clear.
-sr_cf_caught_ok = {
+	# OK once a game, on the first fleet of colony ships alone caught (from
+	# sr_cf_caught_at, after the slot is cleared), logging both paces and whether
+	# the fleet was tied there. Degenerate inputs are left out, so OK can't pass on
+	# a fleet that wasn't one: it needs at least 1 colony ship strength aboard, a
+	# drive on the fleet (its pace read from it), and the slot empty after the clear.
 	if = {
 		limit = {
 			NOT = { has_global_variable = sr_cf_caught_ok_logged }
@@ -515,6 +510,8 @@ sr_cf_caught_ok = {
 		debug_log = "TE_SELF_CHECK OK colony_ship_caught slot=[GetGlobalVariable('sr_cf_log_ship_slot').GetValue|0] location=[GetGlobalVariable('sr_cf_log_caught_loc').GetValue|0] strength=[GetGlobalVariable('sr_cf_log_caught_ships').GetValue|0] pace=[GetGlobalVariable('sr_cf_log_prey_pace').GetValue|0] catcher_pace=[GetGlobalVariable('sr_cf_log_catcher_pace').GetValue|1] tied=[GetGlobalVariable('sr_cf_log_caught_tied').GetValue|0] country=[THIS.GetCountry.GetNameNoFormatting] (a fleet of colony ships alone caught after a battle tick by the pair rule and cleared: docs/testing/solar-colonies-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
+
+# ---- Self-check: colony_ship_caught (§ 10) ----------------------------------------------------
 
 # BROKEN once a game: in a slot's month, a fleet of colony ships alone sits at a
 # location where a fleet of a power at war with it would catch it (strength at

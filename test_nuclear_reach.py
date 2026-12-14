@@ -362,15 +362,15 @@ class TestReachReaders(unittest.TestCase):
         self.assertTrue(pick.rstrip().endswith("position = 0 nd_salvo_aim_here = yes } }"))
         # The warhead rolls only once aimed: the stockpile, the count and the
         # dice sit behind the flag.
-        warhead = squash(block(self.effects, "nd_salvo_warhead"))
+        warhead = squash(block(self.effects, "nd_order_salvo"))
         aimed = warhead.index("limit = { has_variable = nd_salvo_aimed } remove_variable = nd_salvo_aimed")
         for needle in ("name = nuclear_weapon_stockpile subtract = 1", "name = nd_salvo_fired add = 1",
-                       "nd_salvo_hit = yes"):
+                       "nd_log_context = yes"):
             self.assertGreater(warhead.index(needle), aimed, needle)
         self.assertIn("scope:nd_salvo_attacker = { set_variable = nd_salvo_aimed }",
                       squash(block(self.effects, "nd_salvo_aim_here")))
         self.assertIn("limit = { has_variable = nd_salvo_aimed } remove_variable = nd_salvo_aimed",
-                      squash(block(self.effects, "nd_salvo_clear")))
+                      squash(block(self.effects, "nd_order_salvo")))
 
     def test_out_of_reach_launch_flies_nothing(self):
         body = squash(block(self.effects, "nd_launch_or_intercept"))

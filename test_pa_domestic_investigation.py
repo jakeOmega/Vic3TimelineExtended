@@ -72,7 +72,7 @@ class SlotTest(unittest.TestCase):
             self.assertIn(gate, up)
 
     def test_month_calls_all_off_without_the_agency(self):
-        month = body("common/scripted_effects/te_pa_di_effects.txt", "te_pa_di_month")
+        month = body("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly")
         self.assertIn("te_pa_di_agency_on = yes", month)
         self.assertIn("te_pa_di_close_all = yes", month.split("else = {", 1)[1])
         for p in (1, 2, 3):
@@ -88,7 +88,7 @@ class SeveralTest(unittest.TestCase):
 
     def test_old_save_migrates(self):
         effects = read("common/scripted_effects/te_pa_di_effects.txt")
-        self.assertIn("te_pa_di_migrate = yes", body("common/scripted_effects/te_pa_di_effects.txt", "te_pa_di_month"))
+        self.assertIn("te_pa_di_migrate = yes", body("common/scripted_effects/te_pa_core_effects.txt", "te_pa_monthly"))
         migrate = body("common/scripted_effects/te_pa_di_effects.txt", "te_pa_di_migrate")
         for p in (1, 2, 3):
             self.assertIn(f"name = te_pa_di_p{p} target = scope:te_pa_di_new", migrate)
@@ -148,7 +148,7 @@ class ExposureTest(unittest.TestCase):
 class WiringTest(unittest.TestCase):
     def test_pulses(self):
         core = read("common/scripted_effects/te_pa_core_effects.txt")
-        self.assertEqual(core.count("te_pa_di_month = yes"), 1)
+        self.assertEqual(core.count("te_pa_di_migrate = yes"), 1)
         self.assertEqual(core.count("te_pa_di_ai_quarter = yes"), 1)
 
     def test_page_box_on_each_actor_page(self):

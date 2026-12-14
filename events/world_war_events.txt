@@ -341,7 +341,23 @@ world_war_events.3 = {
 		}
 		if = {
 			limit = { ww_can_guarantee_sovereignty = { GUARANTOR = ROOT TARGET = scope:crisis_victim } }
-			ww_guarantee_sovereignty = { GUARANTOR = ROOT TARGET = scope:crisis_victim }
+			# Any scope. $GUARANTOR$ guarantees $TARGET$'s independence, in force at once and
+			# binding for five years: a unilateral pledge (the article is giftable, and its
+			# upkeep is paid by the guarantor). Gate on ww_can_guarantee_sovereignty with the
+			# same parameters; keep the treaty block identical to the trigger's.
+			create_treaty = {
+				first_country = ROOT
+				second_country = scope:crisis_victim
+				is_draft = no
+				binding_period = { years = 5 }
+				articles_to_create = {
+					{
+						article = guarantee_independence
+						source_country = ROOT
+						target_country = scope:crisis_victim
+					}
+				}
+			}
 		}
 		add_loyalists = {
 			value = small_radicals
@@ -569,7 +585,22 @@ world_war_events.5 = {
 		hidden_effect = {
 			remove_global_variable = ww_outbreak_pending
 			# A new world war: forget the outcome of any earlier one
-			ww_clear_stale_outcome_latches = yes
+			# Any scope. A new world war is breaking out: clear latches left over from the
+			# previous one on countries whose journal entry never completed (it failed when
+			# they dropped below great power; on_fail keeps the outcome latches).
+			every_country = {
+				limit = {
+					OR = {
+						has_variable = ww_war_began
+						has_variable = ww_fought_as_aggressor
+						has_variable = ww_fought_as_defender
+						has_variable = ww_conceded
+						has_variable = ww_enforced_war_goal
+						has_variable = ww_peace_terms_received
+					}
+				}
+				ww_clear_outcome_latches = yes
+			}
 			# Which of the early unlock's two wars this is, for every entry that
 			# closes after it (ww_mark_entry_resolved).
 			ww_record_war_kind = yes

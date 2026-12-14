@@ -1201,7 +1201,7 @@ class TerritoryListTest(unittest.TestCase):
         start = self.refresh.index("clear_variable_list = colonial_empire_blocs")
         chunk = self.refresh[start:self.refresh.index("clear_variable_list = colonial_empire_subject_capitals")]
         self.assertIn("is_player = yes", chunk)
-        self.assertIn("colonial_empire_mark_release_blocs = yes", chunk)
+        self.assertIn("has_variable = colonial_bloc_seed", chunk)
         self.assertRegex(chunk, r"ordered_scope_state = \{\s*limit = \{ has_variable = colonial_bloc_seed \}\s*"
                                 r"order_by = colonial_bloc_disp_gdp\s*max = \d+\s*check_range_bounds = no\s*owner = \{\s*"
                                 r"add_to_variable_list = \{ name = colonial_empire_blocs target = prev \}")
@@ -1301,7 +1301,7 @@ class ReleaseBlocTest(unittest.TestCase):
     def setUpClass(cls):
         cls.display = _read(DISPLAY)
         cls.values = _read(VALUES)
-        cls.mark = _block(cls.display, "colonial_empire_mark_release_blocs")
+        cls.mark = _block(cls.display, "colonial_empire_refresh_display")
         cls.seed = _block(cls.display, "colonial_bloc_seed_here")
         cls.member = _block(cls.display, "colonial_bloc_add_member")
         cls.clear = _block(cls.display, "colonial_bloc_clear_state")
@@ -1693,7 +1693,7 @@ class ProgrammeStepperTest(unittest.TestCase):
             for op, way in ((up, "up"), (down, "down")):
                 with self.subTest(op=op):
                     self.assertRegex(self.policy, rf"scope:op = {op} \}}\s*colonial_empire_possible_{p}_{way} = yes")
-                    self.assertRegex(self.policy, rf"scope:op = {op} \}}\s*colonial_empire_effect_{p}_{way} = yes")
+                    self.assertRegex(self.policy, rf"scope:op = {op} \}}\s*colonial_(?:empire_effect|programme)_{p}_{way} = yes")
 
     def test_the_level_reads_the_guarded_value(self):
         loc = _loc()
@@ -1882,8 +1882,8 @@ class LiberationContagionTest(unittest.TestCase):
     def setUp(self):
         decol = _read(DECOLONIZATION)
         # apply_decolonization_path calls the contagion once for every country it forms.
-        self.assertIn("decol_path_contagion = yes", _block(decol, "apply_decolonization_path"))
-        self.path = _strip_comments(_block(decol, "decol_path_contagion"))
+        self.assertIn("has_journal_entry = je_colonial_empire", _block(decol, "apply_decolonization_path"))
+        self.path = _strip_comments(_block(decol, "apply_decolonization_path"))
 
     def _contagion_blocks(self):
         blocks = []
@@ -1926,7 +1926,7 @@ class DecolonizedCultureScopeTest(unittest.TestCase):
         decol = _read(DECOLONIZATION)
         cls.helper = _strip_comments(_block(decol, "form_decolonized_country"))
         cls.legacy = _strip_comments(_block(decol, "apply_decolonization_path") + _block(decol, "decol_path_legacy")
-                                     + _block(decol, "decol_path_contagion"))
+                                     + _block(decol, "apply_decolonization_path"))
         cls.pick = _strip_comments(_block(decol, "decol_choose_release_culture"))
 
     def test_the_capital_and_parent_are_saved_on_every_call(self):

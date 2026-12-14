@@ -42,7 +42,49 @@ te_civil_war_on_start = {
 		if = {
 			limit = { exists = scope:target }
 			te_civil_war_record_start = yes
-			nd_custody_on_civil_war_start = yes
+			# ROOT = the original country, scope:target = the uprising country
+			# (on_revolution_start / on_secession_start, through te_civil_war_on_start).
+			# Both sides get a stockpile variable and a record of their own before anything
+			# else (the invariant above); the rebel remembers the original's record, which
+			# its new regime will read if it wins. Then the original decides.
+			if = {
+				limit = {
+					has_game_rule = nuclear_weapons_enabled
+					exists = scope:target
+					OR = {
+						nd_is_armed = yes
+						nd_ledger_is_own = yes
+					}
+				}
+				nd_ledger_refresh = yes
+				scope:target = {
+					if = {
+						limit = { NOT = { has_variable = nuclear_weapon_stockpile } }
+						set_variable = { name = nuclear_weapon_stockpile value = 0 }
+					}
+					nd_ledger_refresh = yes
+					set_variable = { name = nd_cw_origin_record value = ROOT.var:nd_arsenal_record }
+				}
+				if = {
+					limit = { nd_is_armed = yes }
+					scope:target = { save_scope_as = nd_cw_rebel }
+					trigger_event = { id = nuclear_custody.1 popup = yes }
+					# ROOT = the original country, scope:nd_cw_rebel set (nd_custody_on_civil_war_
+					# start, armed origins only). Every power that watches closely
+					# (nd_cw_would_watch) hears a week from now, once "Who Holds the Button?" has
+					# been answered. The pair is stored on the observer for a month, not passed as
+					# saved scopes, because the event is delayed.
+					save_scope_as = nd_cw_origin
+					every_country = {
+						limit = { nd_cw_would_watch = { ORIGIN = scope:nd_cw_origin REBEL = scope:nd_cw_rebel } }
+						set_variable = { name = nd_cwr_origin value = scope:nd_cw_origin days = 30 }
+						set_variable = { name = nd_cwr_rebel value = scope:nd_cw_rebel days = 30 }
+						# Through the hidden .13, which opens .6 when due (#1596): .6's trigger
+						# reads the pair at war, which may not hold on the uprising's first day.
+						trigger_event = { id = nuclear_custody.13 days = 7 }
+					}
+				}
+			}
 			# The rebels share the nation's agricultural-diffusion bonuses (#460).
 			agdiff_on_uprising = yes
 			# Both sides keep the legislated tax code: the rebels get a copy of
@@ -53,7 +95,43 @@ te_civil_war_on_start = {
 			# A Command Economy new to the rebels gets State-Owned Banking, which
 			# the engine's copy of the origin's laws can overwrite in the build
 			# (extra_effects.txt).
-			banking_law_cascade_on_uprising = yes
+			# The command-economy cascade (banking_law_cascade_on_law_activated,
+			# extra_on_actions.txt), run again on an uprising once its laws are built.
+			# ROOT = the country it rose against, scope:target = the uprising; called from
+			# te_civil_war_on_start (on_revolution_start and on_secession_start), where the
+			# uprising's law list is whole: vanilla's own on_revolution_start reads it.
+			#
+			# The engine builds an uprising's laws group by group, each firing
+			# on_law_activated, and copies the origin's law into a group it has not reached
+			# yet after the cascade has already written there. Kalat's socialist uprising
+			# (1978.10.4, save read 2026-11-19): Economic System went Agrarianism (copied)
+			# to Command Economy (the movement's), the cascade then enacted State-Owned
+			# Banking, and Financial Regulation's later copy put Kalat's Narrow Banking back
+			# over it. So a Command Economy the uprising has and its origin lacks is new,
+			# and the cascade's law is owed it here. An origin's own Command Economy, copied
+			# with whatever banking law it has since enacted, is left as it is.
+			if = {
+				limit = {
+					NOT = { has_law = law_type:law_command_economy }
+					scope:target = {
+						has_law = law_type:law_command_economy
+						NOT = { has_law = law_type:law_state_owned_banking }
+					}
+				}
+				scope:target = {
+					debug_log = "TE_BANKING: the uprising [THIS.GetCountry.GetNameNoFormatting] came out of its build with Command Economy and no State-Owned Banking; enacting it date=[TimeKeeper.GetCurrentDate.GetString]"
+					set_variable = te_law_sweep_replacing	# te_law_replaced_notice
+					activate_law = law_type:law_state_owned_banking
+					remove_variable = te_law_sweep_replacing
+					# Self-check, once a game: is the law still there a week on? That
+					# this hook runs after the build's last copy is read from vanilla's
+					# on_revolution_start, not measured (te_debug_banking.2).
+					if = {
+						limit = { NOT = { has_global_variable = te_sc_cw_sob_logged } }
+						trigger_event = { id = te_debug_banking.2 days = 7 }
+					}
+				}
+			}
 			# The rebels start as adapted to the climate as the nation
 			# (climate_dislocation_effects.txt).
 			gw_dislocation_on_uprising = yes
@@ -106,7 +184,31 @@ te_civil_war_on_secession_end = {
 		nd_custody_reconcile = yes
 		# A secession that won holding warheads: the Budapest path
 		# (nuclear_custody_effects.txt).
-		nd_bp_open = yes
+		# ROOT = the original country, scope:target = the secession
+		# (te_civil_war_on_secession_end). Nothing unless the secession won — it is
+		# alive — and holds warheads. The great powers hear a week from now.
+		if = {
+			limit = {
+				has_game_rule = nuclear_weapons_enabled
+				scope:target ?= {
+					is_country_alive = yes
+					nd_is_armed = yes
+				}
+			}
+			scope:target = {
+				save_scope_as = nd_bp_state
+				if = {
+					limit = { has_variable_list = nd_bp_guarantors }
+					clear_variable_list = nd_bp_guarantors
+				}
+			}
+			debug_log = "TE_CUSTODY: [SCOPE.sCountry('nd_bp_state').GetNameNoFormatting] won its secession holding warheads; the great powers will be asked to press it"
+			every_country = {
+				limit = { nd_bp_would_hear = { STATE = scope:nd_bp_state } }
+				set_variable = { name = nd_bp_new_state value = scope:nd_bp_state days = 30 }
+				trigger_event = { id = nuclear_custody.10 days = 7 popup = yes }
+			}
+		}
 		scope:target ?= {
 			if = {
 				limit = { is_country_alive = yes }
@@ -149,9 +251,54 @@ on_civil_war_won = {
 te_civil_war_on_won = {
 	effect = {
 		te_civil_war_resolve_sides = yes
-		nd_custody_on_civil_war_won = yes
+		# ROOT = the winner (on_civil_war_won, through te_civil_war_on_won), after
+		# te_civil_war_resolve_sides has set te_cw_rebels_won. A revolution's winner is
+		# a new regime and settles its inheritance first, from the old state's record;
+		# then the settlement moves the loser's remaining warheads — the old state's to
+		# the new regime, the rebels' back to the loyalists.
+		if = {
+			limit = { has_game_rule = nuclear_weapons_enabled }
+			if = {
+				limit = {
+					has_variable = te_cw_rebels_won
+					var:te_cw_rebels_won = 1
+					has_variable = nd_cw_origin_record
+				}
+				nd_custody_new_regime = yes
+			}
+			# The merge hands a loyalist winner the rebel's pointer to its own
+			# record; a new regime has just read it. Neither needs it again.
+			if = {
+				limit = { has_variable = nd_cw_origin_record }
+				remove_variable = nd_cw_origin_record
+			}
+			nd_custody_reconcile = yes
+		}
 		agdiff_repair_after_civil_war = yes		# #460
-		un_repair_after_civil_war = yes			# #461
+		# The UN's part of #467's shared civil-war repair: called from
+		# te_civil_war_on_won (common/on_actions/te_civil_war_on_actions.txt), between
+		# te_civil_war_resolve_sides and te_civil_war_clear. ROOT = THIS = the winner,
+		# after the variables merged. Nothing on the journal entry is rebuilt here: the
+		# order of this hook against the inherited entry's `immediate` is unknown, so
+		# the entry does its own rebuilding. This only:
+		#   - marks the entry for rebuilding when the revolutionaries won
+		#     (var:te_cw_rebels_won = 1), in case its `immediate` did not run on the
+		#     inherited record;
+		#   - hands the headquarters to the winner when its predecessor hosted it
+		#     (un_hq_adopt_as_successor; un_hq_monthly_update repeats that monthly).
+		# A no-op for a loyalist winner (te_cw_rebels_won is 0, and it is still the
+		# named, living host) and for any secession outcome (te_cw_rebels_won is 0; a
+		# seceder is another country and inherits no entry).
+		# Scope: country (the winner)
+		if = {
+			limit = {
+				has_variable = te_cw_rebels_won
+				var:te_cw_rebels_won = 1
+				NOT = { has_variable = un_state_rebuild_pending }
+			}
+			set_variable = un_state_rebuild_pending
+		}
+		un_hq_adopt_as_successor = yes			# #461
 		te_monetary_repair_after_civil_war = yes	# #462
 		cr_repair_after_civil_war = yes			# #463
 		sr_repair_after_civil_war = yes			# #464
@@ -159,14 +306,83 @@ te_civil_war_on_won = {
 		gm_repair_after_civil_war = yes			# Grand Monuments: adopt the loser's monuments
 		te_tax_repair_after_civil_war = yes		# Legislated tax code: the winner's code applies
 		inh_repair_after_civil_war = yes		# Inheritance: the concentration score
-		te_demog_ms_repair_after_civil_war = yes	# Demographics: the Family Policy measures' modifiers
+		# THIS = ROOT = a civil war's winner (te_civil_war_on_won, which reads var:te_cw_rebels_won and scope:te_cw_loser from
+		# te_civil_war_resolve_sides), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner
+		# takes the old government's measures from scope:te_cw_loser explicitly, as inh_repair_after_civil_war does, rather than
+		# trusting the engine to have copied the variables by this hook; its own value wins where both hold one. Then the
+		# measures are back on at once, where the winner's law allows them, and the rest end with a notice; the yearly census
+		# does the same. A loyalist winner keeps its own modifiers and needs nothing.
+		if = {
+			limit = { te_demog_effects_run = yes }
+			if = {
+				limit = {
+					has_variable = te_cw_rebels_won
+					var:te_cw_rebels_won = 1
+					exists = scope:te_cw_loser
+				}
+				te_demog_ms_inherit = { NAME = te_dg_ms_child_allowance }
+				te_demog_ms_inherit = { NAME = te_dg_ms_family_housing }
+				te_demog_ms_inherit = { NAME = te_dg_ms_honours }
+				te_demog_ms_inherit = { NAME = te_dg_ms_restricted_contraception }
+				te_demog_ms_inherit = { NAME = te_dg_ms_parental_leave }
+				te_demog_ms_inherit = { NAME = te_dg_ms_free_contraception }
+				te_demog_ms_inherit = { NAME = te_dg_ms_sex_education }
+				te_demog_ms_inherit = { NAME = te_dg_ms_later_longer_fewer }
+				te_demog_ms_inherit = { NAME = te_dg_ms_birth_limit }
+				te_demog_ms_inherit = { NAME = te_dg_ms_rural_exemption }
+				te_demog_ms_inherit = { NAME = te_dg_ms_crash_campaign }
+				te_demog_ms_inherit = { NAME = te_dg_ms_birth_limit_one }
+				te_demog_ms_inherit = { NAME = te_dg_ms_crash_campaign_end }
+			}
+			te_demog_ms_keep_all = yes
+		}	# Demographics: the Family Policy measures' modifiers
 		te_demog_pc_repair_after_civil_war = yes	# Demographics: a planned capital's cooldown and building cost
-		te_demog_pension_repair_after_civil_war = yes	# Demographics: the pension setting and the bills
+		# THIS = ROOT = a civil war's winner (te_civil_war_on_won, after te_civil_war_resolve_sides: var:te_cw_rebels_won,
+		# scope:te_cw_loser), Full only. A revolution that won continues the nation (owner, 2026-09-26): the winner takes the old
+		# government's pension setting and bills from scope:te_cw_loser where it holds none (as te_demog_ms_repair_after_civil_war
+		# does for the measures), then has the position's interest groups and both bills back at once rather than within a
+		# year: the age refresh keeps them only under Old Age Pension (and takes the bill off without it), the bills' apply puts
+		# the modifiers back from the variables. A loyalist winner keeps its own modifiers and needs nothing.
+		if = {
+			limit = {
+				te_demog_effects_run = yes
+				has_variable = te_cw_rebels_won
+				var:te_cw_rebels_won = 1
+				exists = scope:te_cw_loser
+			}
+			te_demog_ms_inherit = { NAME = te_dg_pension_pos }
+			te_demog_ms_inherit = { NAME = te_dg_pension_since }
+			te_demog_ms_inherit = { NAME = te_dg_pension_age }
+			te_demog_ms_inherit = { NAME = te_dg_pension_bill }
+			te_demog_ms_inherit = { NAME = te_dg_health_term }
+			te_demog_pension_age_refresh = yes
+			te_demog_bills_apply = yes
+		}	# Demographics: the pension setting and the bills
 		te_demog_um_repair_after_civil_war = yes	# Demographics: the nation's uploaded minds and their two modifiers
-		te_fptp_repair_after_civil_war = yes		# First Past the Post: ask whether to keep it
+		# Country scope, the winner of a civil war (te_civil_war_on_won). A
+		# revolution's winner continues the nation: when the nation held first past the
+		# post (te_fptp_var, which the merge hands to a winner that lacked it) and the
+		# winner's voting law allows it but lacks it, ask whether to keep it, as a
+		# change of voting law does. A no-op for a winner that holds it.
+		if = {
+			limit = {
+				has_variable = te_fptp_var
+				te_fptp_on_allowed_voting_law = yes
+				NOT = { te_fptp_in_force = yes }
+			}
+			trigger_event = { id = te_fptp_events.1 popup = yes }
+		}		# First Past the Post: ask whether to keep it
 		te_history_repair_after_civil_war = yes	# #1477: the charts' history stores
 		gw_ai_repair_after_civil_war = yes		# Climate AI: the movement's yearly locks start afresh
-		te_scaling_inherited_selfcheck_mark = yes	# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
+		# Country scope: the winner of a civil war (te_civil_war_on_won), while its
+		# side variables still say who won.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_sc_scaling_inherited_done }
+				var:te_cw_rebels_won ?= 1
+			}
+			trigger_event = { id = te_scaling_selfcheck.1 days = 30 }
+		}	# TEMPORARY (#1404): te_scaling_selfcheck_effects.txt
 		te_pa_repair_after_civil_war = yes		# Private Actors: probe 8, the firms' records (te_pa_core_effects.txt)
 		te_civil_war_repoint_uprisings = yes
 		te_civil_war_clear = yes

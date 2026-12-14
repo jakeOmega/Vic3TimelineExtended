@@ -49,6 +49,19 @@ def loc(rel: str) -> dict:
     return out
 
 
+def _self_check(key, arg) -> bool:
+    """An if whose limit reads the funds_retained self-check's marks (te_pa_sc_*): its arm and its read."""
+    if key != "if" or not isinstance(arg, list):
+        return False
+    limit = next((a for k, _o, a in arg if k == "limit"), [])
+
+    def names(node):
+        for k, _o, a in node if isinstance(node, list) else []:
+            yield a if isinstance(a, str) else ""
+            yield from names(a)
+    return any(v.startswith("te_pa_sc_") for v in names(limit))
+
+
 class PoolEngine(Engine):
     """The suit's evaluator, with the investment pool's add and the quarter's side effects a retain needs."""
 
@@ -56,7 +69,8 @@ class PoolEngine(Engine):
         # In order, a run of ordinary statements at a time, so an if/else_if chain stays whole.
         rest = []
         for key, op, arg in pairs:
-            if key == "add_investment_pool" or key.startswith("te_pa_debug_") or key == "te_pa_income":
+            if (key == "add_investment_pool" or key.startswith("te_pa_debug_") or key == "te_pa_income"
+                    or _self_check(key, arg)):
                 if rest:
                     super().run(rest, s)
                     rest = []
@@ -208,7 +222,7 @@ class QuarterTest(unittest.TestCase):
 
     def test_the_walk_starts_the_sums_at_0(self):
         body = no_comments(block(CORE_EFFECTS, "te_pa_quarter"))
-        walk = body.index("every_company")
+        walk = body.index("te_pa_accrue = yes")
         for var in ("te_pa_kb_q", "te_pa_kb_rent_q"):
             self.assertLess(body.index(f"set_variable = {{ name = {var} value = 0 }}"), walk, var)
 

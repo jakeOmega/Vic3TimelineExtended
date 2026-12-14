@@ -80,6 +80,10 @@ def kinds() -> dict[str, int]:
             for m in re.finditer(r"^te_pa_move_code_(\w+) = (\d+)$", text(MOVES_VALUES), re.M)}
 
 
+# The declaring verbs written into the goals list that calls them
+DECLARE_HOST = {"suit": "te_pa_act", "protection": "te_pa_act"}
+
+
 class FrameTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -136,7 +140,7 @@ class FrameTest(unittest.TestCase):
             # Task 10 (te_pa_protect_effects.txt): a candidate protector's request is staged before it is asked; the
             # protector countdown is cleared before its end; an avenge clock's new flag goes before its question
             "te_pa_ld_seek": "set_variable = { name = te_pa_pq_n",
-            "te_pa_pp_end": "te_pa_pp_clear = yes",
+            "te_pa_pr_monthly": "te_pa_pp_clear = yes",
             "te_pa_gp_avenge_month": "remove_variable = te_pa_gp_new",
             # The second pass's W1: a petition answered from its box clears the move before a Rescue opens its term
             # (te_pa.101); EarlyAnswerTest pins the order in each kind's branch
@@ -158,8 +162,8 @@ class FrameTest(unittest.TestCase):
             # Organizations B2: the attack's event reads the organization staged first (te_pa_org.3), and answers no
             # move; the window's notice (te_pa_org.4) follows the costs it reports, the country's copy of the author's
             # name staged before it
-            "te_pa_orgv_d_line": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
-            "te_pa_org_deed_verdict": "te_pa_org_deed_stage = yes",
+            "te_pa_orgv_do_deed": "te_pa_org_ev_stage = { MV = te_pa_org_ev_mv }",
+            "te_pa_org_deed_verdict": "te_pa_drop = { VAR = te_pa_od_stage }",
             # The privileges spec (§ 5.6): an asked liability's actor is staged on its country before te_pa.480, which
             # reads it (its trigger asks that it still asks), and answers no move
             "te_pa_pv_ask_stage": "set_variable = { name = te_pa_pv_ask_actor value = scope:te_pa_pv_ask_on }",
@@ -187,7 +191,9 @@ class FrameTest(unittest.TestCase):
         for token in kinds():
             for shape in ("grant", "stand", "refuse"):
                 name = f"te_pa_answer_{token}_{shape}"
-                self.assertNotIn("te_pa_griev", block(KindTest._file_of(None, name), name))
+                # a Rescue's grant clears a point (add = -1); none raises one
+                self.assertNotRegex(block(KindTest._file_of(None, name), name),
+                                    r"name = te_pa_griev (?:add = (?!-)|value =)")
 
     def test_a_major_move_is_never_secret(self):
         for rel in (MOVES_EFFECTS, ACTIONS_EFFECTS):
@@ -308,14 +314,15 @@ class KindTest(unittest.TestCase):
         for token, code in kinds().items():
             with self.subTest(kind=token):
                 self.assertIn(f"te_pa_can_declare_{token}", self.triggers)
-                self.assertIn(f"te_pa_do_declare_{token}", self.effects)
+                # a declaring verb written into its goals list (the suit's, protection's) nominates there
+                declare = f"te_pa_do_declare_{token}"
+                host = declare if declare in self.effects else DECLARE_HOST[token]
                 for shape in ("grant", "stand", "refuse"):
                     self.assertIn(f"te_pa_answer_{token}_{shape}", self.effects)
                 self.assertIn(f"te_pa_ai_lean_{token}", self.values)
                 self.assertIn(f"te_pa_ai_why_{token}", self.values)
                 self.assertIn(f"te_pa_ai_withhold_{token}", self.values)
-                self.assertIn(f"te_pa_move_nominate = {{ KIND = {token} }}",
-                              block(self._file_of(f"te_pa_do_declare_{token}"), f"te_pa_do_declare_{token}"))
+                self.assertIn(f"te_pa_move_nominate = {{ KIND = {token} }}", block(self._file_of(host), host))
 
     def _file_of(self, name: str) -> str:
         for rel in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
@@ -326,8 +333,11 @@ class KindTest(unittest.TestCase):
     def test_each_declaring_verb_is_in_a_goals_list(self):
         listed = set()
         for name, (_op, body) in self.effects.items():
-            if name.startswith("te_pa_act_"):
+            if name.startswith("te_pa_act_") or name == "te_pa_act":  # goal 3's list is te_pa_act's own branch
                 listed |= {k for k, _ in walk(body) if k.startswith("te_pa_do_declare_")}
+                # the suit's and protection's declaring written into the list
+                listed |= {f"te_pa_do_declare_{dict(v)['KIND'][1]}" for k, v in walk(body)
+                           if k == "te_pa_move_nominate" and isinstance(v, dict)}
         self.assertEqual(listed, {f"te_pa_do_declare_{t}" for t in kinds()})
 
     def test_each_kind_ends_in_its_event_with_the_four_answers(self):
@@ -701,7 +711,7 @@ class StateActionsTest(unittest.TestCase):
 
     def test_the_levy_moves_money_once(self):
         # second pass § 6.1: the firm pays from its Funds and the treasury receives the sum the spend took
-        levy = block(ACTIONS_EFFECTS, "te_pa_levy_quarter")
+        levy = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         spend, take, pay = (levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }"),
                             levy.index("te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt"),
                             levy.index("add_treasury = var:te_pa_levy_take"))
@@ -752,9 +762,9 @@ class AlertsTest(unittest.TestCase):
                 self.assertFalse([k for k in reader if self.LIST_KEYS.search(k)])
 
     def test_the_teardown_clears_the_alerts_condition(self):
-        teardown = block(ACTIONS_EFFECTS, "te_pa_actions_teardown")
+        teardown = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("te_pa_move_clear = yes", teardown)
-        self.assertIn("te_pa_actions_teardown = yes", block("common/scripted_effects/te_pa_core_effects.txt",
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_sa_backers }", block("common/scripted_effects/te_pa_core_effects.txt",
                                                              "te_pa_teardown"))
         clear = block(MOVES_EFFECTS, "te_pa_move_clear")
         for var in ("te_pa_move_firm", "te_pa_move_months", "te_pa_move_hand", "te_pa_move_kind"):

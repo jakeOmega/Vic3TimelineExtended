@@ -152,7 +152,7 @@ class MarketTest(unittest.TestCase):
         # the list goes only with the firm
         fx = code(read(FX))
         self.assertEqual(fx.count("clear_variable_list = te_pa_fv_mk_seen"), 1)
-        self.assertIn("clear_variable_list = te_pa_fv_mk_seen", block(FX, "te_pa_fv_p2_clear"))
+        self.assertIn("clear_variable_list = te_pa_fv_mk_seen", block(FX, "te_pa_favor_clear"))
 
     def test_a_treaty_that_stood_before_the_firm_never_pays(self):
         monthly = flat(block(FX, "te_pa_fv_mk_monthly"))
@@ -171,7 +171,7 @@ class MarketTest(unittest.TestCase):
         self.assertIn("save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_mk_n }", monthly)
         self.assertIn("name = te_pa_l_host value = scope:te_pa_fv_mk_top.var:te_pa_fv_mk_paid_p", monthly)
         self.assertIn("name = te_pa_l_good value = scope:te_pa_fv_mk_top.var:te_pa_g_out_good", monthly)
-        self.assertIn("te_pa_fv_mk_monthly = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("te_pa_fv_mk_monthly = yes", flat(block(CORE_FX, "te_pa_monthly")))
 
     def test_the_market_is_the_granting_countrys(self):
         walk = flat(block(FX, "te_pa_fv_mk_walk"))
@@ -252,7 +252,7 @@ class TechTest(unittest.TestCase):
         self.assertRegex(on, r"on_acquired_technology = \{\s*on_actions = \{\s*te_pa_fv_tech_on_action\s*\}\s*\}")
         hook = flat(block(ON_ACTIONS, "te_pa_fv_tech_on_action"))
         self.assertEqual(hook, "trigger = { te_pa_on = yes } effect = { te_pa_fv_tech_settle = yes }")
-        self.assertIn("te_pa_fv_tech_settle = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("te_pa_fv_tech_settle = yes", flat(block(CORE_FX, "te_pa_monthly")))
         # the turn pays one researched already before it names the next
         turn = flat(block(FX, "te_pa_fv_wants_turn"))
         self.assertLess(turn.index("te_pa_gen_fv_tech_held = yes"), turn.index("te_pa_drop = { VAR = te_pa_fv_tw }"))
@@ -270,7 +270,7 @@ class RightsTest(unittest.TestCase):
     """A legal basis that licenses investment where the firm holds a concession on a weaker one (ledger 462)."""
 
     def test_the_hook_reads_the_basis_before_it_is_saved(self):
-        read_ = flat(block(ABROAD_FX, "te_pa_cn_basis_read"))
+        read_ = flat(block(ABROAD_FX, "te_pa_cn_slot_quarter"))
         self.assertEqual(read_.count("te_pa_fv_rights_read = { N = $N$ }"), 1)
         # after the new basis is written (te_pa_cn_basis_now), before it replaces the old (te_pa_cn_w_basis)
         self.assertLess(read_.index("te_pa_cn_basis_write = yes"), read_.index("te_pa_fv_rights_read"))
@@ -300,7 +300,7 @@ class RightsTest(unittest.TestCase):
         self.assertIn("order_by = te_pa_v_power", line)
         self.assertIn("save_scope_value_as = { name = te_pa_l_size value = var:te_pa_fv_rt_n }", line)
         self.assertIn("te_pa_drop = { VAR = te_pa_fv_rt_n }", line)
-        self.assertIn("te_pa_fv_rights_line = yes", flat(block(FX, "te_pa_fv_monthly")))
+        self.assertIn("te_pa_fv_rights_line = yes", flat(block(CORE_FX, "te_pa_monthly")))
         # no line where the earners have gone, so another line's actor is never reused
         guard = line[line.index("exists = scope:te_pa_fv_rt_top"):line.index("te_pa_ledger_add")]
         self.assertIn("save_scope_as = te_pa_l_actor", guard)
@@ -331,8 +331,8 @@ class SharedMechanicsTest(unittest.TestCase):
         self.assertNotIn("is_ai", flat(block(ON_ACTIONS, "te_pa_fv_tech_on_action")))
 
     def test_the_records_go_with_the_firm_and_the_span_waits_out_the_rule(self):
-        self.assertIn("te_pa_fv_p2_clear = yes", flat(block(FX, "te_pa_favor_clear")))
-        clear = flat(block(FX, "te_pa_fv_p2_clear"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_fv_wl_law }", flat(block(FX, "te_pa_favor_clear")))
+        clear = flat(block(FX, "te_pa_favor_clear"))
         for var in ("te_pa_fv_wl_law", "te_pa_fv_wl_pts", "te_pa_fv_wl_g", "te_pa_fv_tw", "te_pa_fv_tw_month",
                     "te_pa_fv_mk_seeded", "te_pa_fv_mk_month", "te_pa_fv_rw_state", "te_pa_fv_rw_host",
                     "te_pa_fv_rt_paid", "te_pa_fv_rt_paid_h"):
@@ -400,7 +400,7 @@ class BlockTest(unittest.TestCase):
         self.assertEqual(self.loc["te_pa_fw_header"], "What Our Actors Want")
         self.assertNotIn("te_pa_fw_firms_n", pa_gui(ROOT))
         self.assertIn("set_variable = { name = te_pa_fw_firms value = te_pa_fw_firms_n }",
-                      flat(block(FX, "te_pa_fv_monthly")))
+                      flat(block(CORE_FX, "te_pa_monthly")))
         # the whole section hides while no firm wants anything (the owner's brief of 2026-12-12: a section at 0
         # fragments the column), so it has no note that there is none
         header = panel[panel.index("section_header_button = {"):panel.index("te_pa_panel = {")]
@@ -461,8 +461,8 @@ class BlockTest(unittest.TestCase):
         self.assertLess(card.index("te_pa_fw_lines = {}"), card.index("te_pa_fv_ease_sgui"))
 
     def test_the_names_are_the_rows_copies(self):
-        self.assertIn("te_pa_fw_row_sync = yes", flat(block(CORE_FX, "te_pa_row_sync")))
-        sync = flat(block(FX, "te_pa_fw_row_sync"))
+        self.assertIn("te_pa_copy_from = { FIRM = te_pa_sync_firm FROM = te_pa_fv_wl_law TO = te_pa_r_fw_law }", flat(block(CORE_FX, "te_pa_row_sync")))
+        sync = flat(block(CORE_FX, "te_pa_row_sync"))
         for src, dst in (("te_pa_fv_wl_law", "te_pa_r_fw_law"), ("te_pa_fv_tw", "te_pa_r_fw_tech"),
                          ("te_pa_g_out_good", "te_pa_r_fw_good")):
             self.assertIn(f"FROM = {src} TO = {dst}", sync)

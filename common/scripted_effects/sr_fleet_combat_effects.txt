@@ -311,7 +311,24 @@ sr_battle_run = {
 		limit = { has_variable = sr_bt_present }
 		sr_fl_each_slot = { DO = bt_cf_loss }
 	}
-	sr_cf_caught_pass = { LOC = $LOC$ }
+	# 5b. Global scope, after the escorts' losses: every power with a fleet of
+	# colony ships alone at the location (sr_fl_cf_at_<loc>, the location records)
+	# has each such fleet tested against the enemy units still in the battle. Its
+	# fleets are tied there where it holds a colony, at Earth always
+	# (sr_loc_tied_<loc>, the battle's own test).
+	every_in_global_list = {
+		variable = sr_fleet_powers
+		limit = {
+			is_country_alive = yes
+			has_variable = sr_fl_cf_at_$LOC$
+		}
+		set_local_variable = { name = sr_cf_tied value = 0 }
+		if = {
+			limit = { sr_loc_tied_$LOC$ = yes }
+			set_local_variable = { name = sr_cf_tied value = 1 }
+		}
+		sr_fl_each_slot = { DO = cf_caught }
+	}
 	# 6. The records.
 	every_in_global_list = {
 		variable = sr_fleet_powers
@@ -1215,27 +1232,6 @@ sr_fl_bt_cf_loss_at = {
 	}
 }
 
-# 5b. Global scope, after the escorts' losses: every power with a fleet of
-# colony ships alone at the location (sr_fl_cf_at_<loc>, the location records)
-# has each such fleet tested against the enemy units still in the battle. Its
-# fleets are tied there where it holds a colony, at Earth always
-# (sr_loc_tied_<loc>, the battle's own test).
-sr_cf_caught_pass = {
-	every_in_global_list = {
-		variable = sr_fleet_powers
-		limit = {
-			is_country_alive = yes
-			has_variable = sr_fl_cf_at_$LOC$
-		}
-		set_local_variable = { name = sr_cf_tied value = 0 }
-		if = {
-			limit = { sr_loc_tied_$LOC$ = yes }
-			set_local_variable = { name = sr_cf_tied value = 1 }
-		}
-		sr_fl_each_slot = { DO = cf_caught }
-	}
-}
-
 # Slot N, a fleet of colony ships alone at the location (local_var:sr_cb_code):
 # it never fights (§ 3.5), so it is tested once, after the battle, as an Avoid
 # unit of the battle's pair rule (sr_bt_paired, through sr_bt_me's figures): it
@@ -1823,30 +1819,6 @@ sr_cb_battlestation_gather = {
 	}
 }
 
-# Country scope, the fleets' month: the battlestation regains strength while
-# its state is held; with none, its record goes.
-sr_cb_battlestation_month = {
-	if = {
-		limit = { sr_battlestation_held = yes }
-		set_variable = {
-			name = sr_battlestation_strength
-			value = {
-				value = sr_battlestation_full
-				multiply = sr_battlestation_regain
-				add = sr_battlestation_strength_value
-				max = sr_battlestation_full
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			has_variable = sr_battlestation_strength
-			NOT = { sr_has_battlestation = yes }
-		}
-		remove_variable = sr_battlestation_strength
-	}
-}
-
 # ---- Ground-to-orbit batteries (design § 15, 6d) -----------------------------------------------
 # They fire once a tick in the battle at Earth (sr_bt_battery_fire, 2026-11-25
 # design § 2.5), from the states their owner controls (sr_battery_fire; § 5.1).
@@ -2178,28 +2150,24 @@ sr_site_occupation_step = {
 				}
 			}
 		}
-		sr_site_end_occupation = { KEY = $KEY$ INDEX = $INDEX$ KIND = 2 }
-	}
-}
-
-sr_site_end_occupation = {
-	sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = $KIND$ }
-	if = {
-		limit = {
-			has_global_variable = sr_site_marines_$KEY$
-			NOT = { global_var:sr_site_occupier_$KEY$ ?= global_var:sr_site_holder_$KEY$ }
-		}
-		global_var:sr_site_occupier_$KEY$ ?= {
-			if = {
-				limit = { is_country_alive = yes }
-				sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ }
+		sr_site_occupation_notice = { KEY = $KEY$ INDEX = $INDEX$ KIND = 2 }
+		if = {
+			limit = {
+				has_global_variable = sr_site_marines_$KEY$
+				NOT = { global_var:sr_site_occupier_$KEY$ ?= global_var:sr_site_holder_$KEY$ }
 			}
+			global_var:sr_site_occupier_$KEY$ ?= {
+				if = {
+					limit = { is_country_alive = yes }
+					sr_fl_marines_home = { AMOUNT = sr_site_marines_value_$KEY$ }
+				}
+			}
+			remove_global_variable = sr_site_marines_$KEY$
 		}
-		remove_global_variable = sr_site_marines_$KEY$
+		remove_global_variable = sr_site_occupier_$KEY$
+		sr_site_sync = { KEY = $KEY$ }
+		sr_sites_refresh_players = yes
 	}
-	remove_global_variable = sr_site_occupier_$KEY$
-	sr_site_sync = { KEY = $KEY$ }
-	sr_sites_refresh_players = yes
 }
 
 # From sr_site_transfer: a treaty ends an occupation, so a Cede Colony
@@ -2462,26 +2430,6 @@ sr_cb_charge_free = {
 }
 
 # ---- Alerts (design § 17) ---------------------------------------------------------------------------
-# Country scope, the fleet's owner, from sr_fl_dispatch: every player at war
-# with it that holds a colony at LOC hears it is coming (.100), with its
-# landing month.
-sr_fl_dispatch_alert = {
-	if = {
-		limit = { sr_colonies_full_enabled = yes }
-		every_country = {
-			limit = {
-				is_player = yes
-				has_war_with = prev
-				sr_loc_held_$LOC$ = yes
-			}
-			prev = { save_temporary_scope_as = sr_fl_alert_power }
-			set_variable = { name = sr_fl_alert_loc value = $CODE$ }
-			set_variable = { name = sr_fl_alert_arrive value = local_var:sr_fl_alert_arr }
-			set_variable = { name = sr_fl_alert_by value = scope:sr_fl_alert_power }
-			trigger_event = { id = space_race_events.100 days = 1 }
-		}
-	}
-}
 
 # ---- War support (design § 10) ------------------------------------------------------------------------
 # Country scope, the fleets' month: occupied colonies' row, one variable for the
@@ -2495,7 +2443,27 @@ sr_fl_ws_refresh = {
 		limit = { has_variable = sr_ws_colonies_net }
 		remove_variable = sr_ws_colonies_net
 	}
-	sr_cb_battlestation_month = yes
+	# Country scope, the fleets' month: the battlestation regains strength while
+	# its state is held; with none, its record goes.
+	if = {
+		limit = { sr_battlestation_held = yes }
+		set_variable = {
+			name = sr_battlestation_strength
+			value = {
+				value = sr_battlestation_full
+				multiply = sr_battlestation_regain
+				add = sr_battlestation_strength_value
+				max = sr_battlestation_full
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = sr_battlestation_strength
+			NOT = { sr_has_battlestation = yes }
+		}
+		remove_variable = sr_battlestation_strength
+	}
 }
 
 # ---- The AI's defence (design § 14, 6b) -------------------------------------------------------------

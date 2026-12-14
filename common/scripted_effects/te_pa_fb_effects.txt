@@ -216,30 +216,6 @@ te_pa_ub_exposed = {
 	}
 }
 
-# Container scope (a Fund, K fb, or Undermine, K ub, a Foreign Organization operation), ROOT its operator,
-# scope:te_pa_fb_chosen the organization to turn to: the operation names it and starts over, a new network of cutouts
-# built first (iw_duration 0), as Another Organization did; the old organization's record lapses at once. The Fund and
-# Undermine buttons in the Organizations Abroad popup (te_pa_fb_launch) switch this way.
-te_pa_fb_switch = {
-	if = {
-		limit = { has_variable = iw_fb_org }
-		var:iw_fb_org ?= {
-			if = {
-				limit = { var:te_pa_$K$_by ?= root }
-				te_pa_drop = { VAR = te_pa_$K$_month }
-			}
-		}
-		remove_variable = iw_fb_org
-	}
-	if = {
-		limit = { has_variable_list = iw_fb_seen }
-		clear_variable_list = iw_fb_seen
-	}
-	set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }
-	set_variable = { name = iw_duration value = 0 }
-	covert_op_refresh_phase = yes
-}
-
 # Country scope (the player), te_pa_fb_view_sgui (scope:te_pa_row a row of another country's organization, in that
 # country's Private Actors tab) or te_pa_fb_view_op_sgui (scope:te_pa_fb_op our Fund or Undermine operation, in the
 # Covert tab): remember the country whose organizations the Organizations Abroad popup lists (te_pa_fb_act_popup;
@@ -305,7 +281,27 @@ te_pa_fb_launch = {
 						has_tag = iw_op_$TYPE$
 						var:iw_target ?= scope:target_country
 					}
-					te_pa_fb_switch = { K = $K$ }
+					# Container scope (a Fund, K fb, or Undermine, K ub, a Foreign Organization operation), ROOT its operator,
+					# scope:te_pa_fb_chosen the organization to turn to: the operation names it and starts over, a new network of cutouts
+					# built first (iw_duration 0), as Another Organization did; the old organization's record lapses at once. The Fund and
+					# Undermine buttons in the Organizations Abroad popup (te_pa_fb_launch) switch this way.
+					if = {
+						limit = { has_variable = iw_fb_org }
+						var:iw_fb_org ?= {
+							if = {
+								limit = { var:te_pa_$K$_by ?= root }
+								te_pa_drop = { VAR = te_pa_$K$_month }
+							}
+						}
+						remove_variable = iw_fb_org
+					}
+					if = {
+						limit = { has_variable_list = iw_fb_seen }
+						clear_variable_list = iw_fb_seen
+					}
+					set_variable = { name = iw_fb_org value = scope:te_pa_fb_chosen }
+					set_variable = { name = iw_duration value = 0 }
+					covert_op_refresh_phase = yes
 				}
 			}
 		}
@@ -328,25 +324,6 @@ te_pa_fb_launch = {
 				scope:target_country = { save_scope_as = te_pa_fb_host }
 				scope:iw_new_op ?= { te_pa_fb_pick = { K = $K$ } }
 			}
-		}
-	}
-}
-
-# Political movement scope, its suspend (te_pa_ma_suspend, saved as scope:te_pa_ma_gone): no operation abroad keeps
-# naming it; each picks again at its next month (te_pa_fb_op_month).
-te_pa_fb_let_go = {
-	every_country = {
-		limit = { has_variable_list = iw_ops }
-		every_in_list = {
-			variable = iw_ops
-			limit = {
-				OR = {
-					has_tag = iw_op_fund_org
-					has_tag = iw_op_undermine_org
-				}
-				var:iw_fb_org ?= scope:te_pa_ma_gone
-			}
-			remove_variable = iw_fb_org
 		}
 	}
 }

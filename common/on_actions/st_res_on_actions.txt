@@ -81,7 +81,15 @@ st_res_on_state_owner_change = {
 				}
 				every_scope_building = {
 					limit = { is_building_type = building_strategic_reserve_hub }
-					st_res_idle_hub_flow_modifiers_effect = yes
+					st_res_idle_good_flow_modifiers_effect = { GOOD = grain }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = ammunition }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = oil }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = small_arms }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = artillery }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = aeroplanes }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = tanks }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = fertilizer }
+					st_res_idle_good_flow_modifiers_effect = { GOOD = copper }
 				}
 			}
 		}

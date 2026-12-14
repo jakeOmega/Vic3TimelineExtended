@@ -292,10 +292,10 @@ class HeadquartersTest(unittest.TestCase):
         self.assertIn("te_pa_copy_scope = { FIRM = te_pa_sync_firm FROM = te_pa_hq_state TO = te_pa_r_hq_state }", sync)
         # the turn reads the headquarters before the seat
         turn = block(read(CORE_EFFECTS), "te_pa_turn")
-        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_read_main = yes"))
-        self.assertLess(turn.index("te_pa_read_main = yes"), turn.index("te_pa_gen_assess = yes"))
+        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_gen_main_pick = yes"))
+        self.assertLess(turn.index("te_pa_gen_main_pick = yes"), turn.index("te_pa_gen_assess = yes"))
         self.assertLess(turn.index("te_pa_gen_assess = yes"), turn.index("te_pa_read_power = yes"))
-        self.assertLess(turn.index("te_pa_read_position = yes"), turn.index("te_pa_read_power = yes"))
+        self.assertLess(turn.index("te_pa_read_levels = yes"), turn.index("te_pa_read_power = yes"))
         self.assertLess(turn.index("te_pa_read_power = yes"), turn.index("te_pa_read_seat = yes"))
         self.assertLess(turn.index("te_pa_read_power = yes"), turn.index("te_pa_gen_law_pick = yes"))
 
@@ -901,7 +901,7 @@ class HoldByTypeTest(unittest.TestCase):
         self.assertLess(seed, monthly.index("te_pa_turn = yes"))
         self.assertLess(monthly.index("te_pa_make_record = yes"), seed)
         quarter = block(effects, "te_pa_quarter")
-        self.assertLess(quarter.index("te_pa_hold_sums_rebuild = yes"), quarter.index("every_company = {"))
+        self.assertLess(quarter.index("te_pa_hold_sums_rebuild = yes"), quarter.index("te_pa_accrue = yes"))
 
     def test_the_row_and_the_hover_show_what_hold_counts(self):
         sync = block(read(CORE_EFFECTS), "te_pa_row_sync")

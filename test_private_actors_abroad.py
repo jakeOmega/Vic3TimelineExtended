@@ -200,8 +200,8 @@ class OpeningTest(unittest.TestCase):
         # two walks, and the firm's own regional headquarters (a few states; their marks rank the site, Task C2)
         self.assertEqual(body.count("te_pa_cn_site_weigh = yes"), 3)
         self.assertEqual(len(re.findall(r"scope:te_pa_cn_firm = \{\s*every_scope_regional_hqs = \{", body)), 2)
-        self.assertNotIn("te_pa_cn_site_try", body)
-        self.assertIn("te_pa_cn_site_try = yes", block(text(EFFECTS), "te_pa_cn_site_weigh"))
+        self.assertNotIn("te_pa_cn_site_order", body)
+        self.assertIn("set_variable = { name = te_pa_cn_try value = te_pa_cn_site_order }", block(text(EFFECTS), "te_pa_cn_site_weigh"))
         generated = block(text(gen.EFFECTS_OUT), "te_pa_gen_cn_search")
         self.assertGreater(generated.count("te_pa_cn_search_sites = { MAIN = building_"), 300)
         self.assertEqual(callers(self.effects | parse(gen.EFFECTS_OUT), "te_pa_gen_cn_search"),
@@ -327,8 +327,8 @@ class GoalsTest(unittest.TestCase):
 
     def test_the_answers_are_goal_3s_list(self):
         act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
-        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*save_scope_as = te_pa_cn_firm\s*te_pa_act_abroad = yes")
-        lst = block(text(EFFECTS), "te_pa_act_abroad")
+        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*save_scope_as = te_pa_cn_firm\s*(?:#[^\n]*\s*)*te_pa_note_short = \{ VERB = hire_force \}")
+        lst = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
         self.assertLess(lst.index("te_pa_can_hire_force"), lst.index("te_pa_can_bribe"))
         # a forceful executive hires force first; a pacifist never does
         force = block(text(TRIGGERS), "te_pa_can_hire_force_but_money") + block(text(TRIGGERS), "te_pa_can_hire_force")
@@ -339,7 +339,7 @@ class GoalsTest(unittest.TestCase):
         body = block(text(EFFECTS), "te_pa_do_bribe")
         self.assertIn("chance = te_pa_spy_expose_value", body)
         self.assertIn("te_pa_cn_worst_log = { VERB = 126 KNOWN = 0 }", body)
-        exposed = block(text(EFFECTS), "te_pa_cn_bribe_exposed")
+        exposed = block(text(EFFECTS), "te_pa_do_bribe")
         self.assertIn("te_pa_exposure_costs = yes", exposed)
         self.assertIn("te_pa_cn_bribe_stand_host", exposed)
         self.assertIn("te_pa_cn_reveal_in = yes", exposed)
@@ -361,12 +361,14 @@ class TiesTest(unittest.TestCase):
         trigger = block(text("common/scripted_triggers/te_pa_relief_triggers.txt"), "te_pa_retrench_has_concession")
         self.assertNotIn("always = no", trigger)
         self.assertIn("te_pa_v_cn_paid_n > 0", trigger)
-        effect = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_retrench_concession_cut")
-        self.assertIn("te_pa_cn_cut_weakest = yes", effect)
+        effect = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_retrench_step")
+        self.assertIn("save_scope_as = te_pa_cn_firm", effect)
         upkeep = block(text(VALUES), "te_pa_cn_upkeep_value")
         self.assertIn("te_pa_retrench_cuts = { STAGE = te_pa_retrench_concession }", upkeep)
-        self.assertIn("te_pa_cn_scale = { KEEP = $KEEP$ }",
-                      block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_holdings_scale"))
+        scale = block(text("common/scripted_effects/te_pa_relief_effects.txt"), "te_pa_holdings_scale")
+        for n in (1, 2):
+            self.assertIn(f"set_variable = {{ name = te_pa_c{n}_str value = {{ value = var:te_pa_c{n}_str multiply = $KEEP$ }} }}",
+                          scale)
 
     def test_decolonization_closes_or_troubles_them(self):
         events = text("events/decolonization_events.txt")
@@ -391,7 +393,7 @@ class TiesTest(unittest.TestCase):
         # a firm's Funds rate, moved under te_pa_funds_year's dispatch by kind (the chassis design § 7.2, pa6 S1)
         self.assertNotIn("te_pa_cn_funds_factor", block(core, "te_pa_funds_year_firm"))
         self.assertIn("te_pa_cn_strength_step = { N = $N$ }", block(text(EFFECTS), "te_pa_cn_slot_quarter"))
-        self.assertIn("te_pa_cn_pay = { N = $N$ }",
+        self.assertIn("te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }",
                       block(text("common/scripted_effects/te_pa_strength_effects.txt"), "te_pa_cn_strength_step"))
 
     def test_involvement_each_quarter(self):
@@ -399,9 +401,9 @@ class TiesTest(unittest.TestCase):
         self.assertIn("add_involvement = {", body)
         self.assertIn("strategic_region = scope:te_pa_cn_region", body)
         # the home's add, between probe 1's arm and its read (Task 10's protector branch comes first, unread)
-        arm = body.index("te_pa_debug_inv_arm")
+        arm = body.index("set_global_variable = { name = te_pa_sc_inv_armed value = 1 }")
         home_add = body.index("add_involvement", arm)
-        self.assertLess(home_add, body.index("te_pa_debug_inv_read"))
+        self.assertLess(home_add, body.index("change_global_variable = { name = te_pa_sc_inv_sum add = var:te_pa_cn_w_add }"))
         self.assertLess(body.index("scope:te_pa_home = {", arm), home_add)
         # Task 10: under a protector's flag the protector takes it (§ 7.5)
         self.assertLess(body.index("var:te_pa_cn_w_prot = {"), arm)
@@ -411,7 +413,7 @@ class ExpelTest(unittest.TestCase):
     def test_its_variables_clear_before_its_event(self):
         body = block(text(EFFECTS), "te_pa_ex_end")
         self.assertLess(body.index("te_pa_ex_clear = yes"), body.index("trigger_event = { id = te_pa.120"))
-        self.assertIn("te_pa_ex_ai_answer = yes", body)
+        self.assertIn("scope:te_pa_ex_ev_state = { te_pa_ex_lean_now_write = { N = 1 } }", body)
 
     def test_the_event_checks_the_rule_and_has_a_default(self):
         event = block(text(EVENTS), "te_pa.120")
@@ -433,7 +435,7 @@ class ExpelTest(unittest.TestCase):
         slot = block(text(TRIGGERS), "te_pa_ex_slot_open")
         self.assertIn("NOT = { has_variable = te_pa_ex_months }", slot)
         self.assertIn("te_pa_wait_over = { VAR = te_pa_ex_again }", slot)
-        self.assertIn("is_ai = yes", block(text(EFFECTS), "te_pa_ex_ai_quarter"))
+        self.assertIn("is_ai = yes", block(text("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_quarter"))
 
     def test_every_reader_of_the_lean_saves_every_scope_it_reads(self):
         # The 2026-11-29 run: an AI host weighed two concessions whose home was gone for four quarters, and the lean
@@ -457,6 +459,7 @@ class ExpelTest(unittest.TestCase):
         for path in sorted((ROOT / "common/scripted_effects").glob("te_pa_*.txt")):
             effects.update(tops(text(path.relative_to(ROOT))))
         read = re.compile(r"\b(" + "|".join(sorted(parts)) + r")\b")
+        effects = {name: re.sub(r"#[^\n]*", "", body) for name, body in effects.items()}
         readers = {name for name, body in effects.items() if read.search(body)}
         self.assertEqual(readers, {"te_pa_ex_lean_now_write", "te_pa_ex_weigh", "te_pa_ex_declare_ai"})
         loader = effects.get("te_pa_ex_lean_load", "")
@@ -572,12 +575,12 @@ class MapTest(unittest.TestCase):
                           generated)
 
     def test_the_home_marks_lapse_by_themselves(self):
-        body = block(text(EFFECTS), "te_pa_cn_map_marks")
+        body = block(text(EFFECTS), "te_pa_abroad_firm_quarter")
         # the seat, and the laboratories: each record's state with several (step 3), else the one's
         self.assertEqual(body.count("days = te_pa_cn_mark_days"), 3)
         self.assertIn("every_in_list = { variable = te_pa_rec_list limit = { has_tag = te_pa_rec_lab } "
                       "var:te_pa_rec_state ?= {", " ".join(body.split()))
-        self.assertIn("te_pa_cn_map_marks = yes", block(text(EFFECTS), "te_pa_abroad_firm_quarter"))
+        self.assertIn("var:te_pa_seat ?= { set_variable = { name = te_pa_st_seat value = 1 days = te_pa_cn_mark_days } }", block(text(EFFECTS), "te_pa_abroad_firm_quarter"))
 
 
 class AbroadSectionTest(unittest.TestCase):
@@ -731,7 +734,7 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("te_pa_cn_slot_live = { N = 1 }", stands)
         self.assertIn("te_pa_cn_slot_of = { N = $N$ }", block(self.tr, "te_pa_cn_slot_live"))
         act = block(text("common/scripted_effects/te_pa_trust_effects.txt"), "te_pa_act")
-        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*save_scope_as = te_pa_cn_firm\s*te_pa_act_abroad = yes")
+        self.assertRegex(act, r"var:te_pa_goal \?= 3 \}\s*save_scope_as = te_pa_cn_firm\s*(?:#[^\n]*\s*)*te_pa_note_short = \{ VERB = hire_force \}")
         # a new record starts clean: no hired men or bribe of an earlier concession there carries over
         new = block(self.fx, "te_pa_cn_write_new")
         self.assertLess(new.index("te_pa_cn_slot_drop = { N = $N$ }"), new.index("set_variable"))
@@ -740,8 +743,9 @@ class ReviewDTest(unittest.TestCase):
         self.assertIn("te_pa_ab_row_stands = yes", block(self.tr, "te_pa_ab_can_expel_row"))
         self.assertIn("te_pa_ab_row_stands = yes",
                       block(text("common/scripted_triggers/te_pa_protect_triggers.txt"), "te_pa_ab_can_inquire_row"))
-        self.assertIn("te_pa_ab_row_stands = yes", block(self.fx, "te_pa_cmd_expel"))
-        self.assertIn("te_pa_ab_row_stands = yes", block(self.protect, "te_pa_cmd_inquire"))
+        sguis = text("common/scripted_guis/te_pa_sguis.txt")
+        self.assertIn("te_pa_ab_row_stands = yes", block(sguis, "te_pa_ab_expel_sgui"))
+        self.assertIn("te_pa_ab_row_stands = yes", block(sguis, "te_pa_ab_inquire_sgui"))
         is_row = block(self.tr, "te_pa_ab_slot_is_row")
         for part in ("var:te_pa_c$N$_str > 0", "var:te_pa_c$N$_home ?= scope:te_pa_ab_row_home_t",
                      "var:te_pa_c$N$_type >= scope:te_pa_ab_row.var:te_pa_ab_type"):
@@ -754,7 +758,7 @@ class ReviewDTest(unittest.TestCase):
             body = block(self.tr, name)
             self.assertIn("save_temporary_scope_as = te_pa_ex_host_t", body)
             self.assertIn("owner ?= scope:te_pa_ex_host_t", body)
-        monthly = block(self.fx, "te_pa_ex_monthly")
+        monthly = block(text("common/scripted_effects/te_pa_core_effects.txt"), "te_pa_monthly")
         self.assertRegex(monthly, r"te_pa_ex_target_stands = no \}\s*te_pa_ex_clear = yes\s*"
                                   r"te_pa_drop = \{ VAR = te_pa_ex_again \}")
 

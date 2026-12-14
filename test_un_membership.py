@@ -102,7 +102,7 @@ _TOP = re.compile(r"^([A-Za-z_][A-Za-z0-9_.]*)\s*=\s*\{", re.M)
 # Blocks that name Article 19 for a reason other than taking a voice away.
 _ARTICLE_19_ONLY = {
     "un_dues_vote_suspended",   # the definition
-    "un_chamber_dues_lines",    # the dues display
+    "un_chamber_dues_sgui",     # the dues display
     "un_disp_dues_code",        # the overview's dues cell, in the same order
     "un_ai_dues_will",          # an AI weight: settle once the vote is gone
 }
@@ -161,9 +161,13 @@ class RepresentationGateTests(unittest.TestCase):
 
     def test_headquarters_goes_only_to_represented_members(self):
         text = _read(_path("common", "scripted_effects", "un_hq_effects.txt"))
-        for name in ("un_hq_assign_host", "un_hq_monthly_update"):
+        pulse = _block(_read(_path("common", "on_actions", "un_on_actions.txt")), "un_global_authority_on_action")
+        # The headquarters section of the global monthly pulse.
+        hq_start = pulse.index("un_hq_adopt_as_successor = yes")
+        hq_month = pulse[hq_start:pulse.index("un_hq_enforce_single_building = yes", hq_start)]
+        for name, body in (("un_hq_assign_host", _block(text, "un_hq_assign_host")),
+                           ("the headquarters section of the monthly pulse", hq_month)):
             with self.subTest(block=name):
-                body = _block(text, name)
                 # The monthly update reads membership by the record, so a
                 # revolution's winner keeps the headquarters until its entry
                 # is rebuilt (§0.9); the record trigger asks the same rule.
@@ -301,7 +305,7 @@ class NptDisarmamentTests(unittest.TestCase):
         # Leaving (the button and un_events.34 both call un_leave_organisation)
         # and dissolution. An expulsion vote takes only the permanent seat, and
         # a revolution's winner inherits the entry without its modifiers.
-        for name in ("un_leave_organisation", "un_dissolve_strip_country"):
+        for name in ("un_leave_organisation", "un_dissolve_quiet"):
             with self.subTest(effect=name):
                 self.assertIn("un_membership_end_effect = yes", _block(self.ladder, name))
 
@@ -476,14 +480,14 @@ class ConventionCatchUpTests(unittest.TestCase):
         triggers = _read(TRIGGERS)
         expected = self._in_force()
         self.assertEqual(expected, set(AGENCIES.values()))
-        self.assertEqual(_agencies(_block(effects, "un_rep_convention_snapshot")), expected)
+        self.assertEqual(_agencies(_block(effects, "un_representation_monthly_update")), expected)
         self.assertEqual(_agencies(_block(effects, "un_rep_convention_forget")), expected)
         self.assertEqual(_agencies(_block(triggers, "un_rep_any_convention_missed")), expected)
 
     def test_restoration_offers_the_event_once(self):
         body = _block(_read(_path("common", "scripted_effects", "un_membership_effects.txt")),
                       "un_representation_monthly_update")
-        self.assertIn("un_rep_convention_snapshot = yes", body)
+        self.assertIn("un_rep_convention_mark = { AGENCY = unhrc }", body)
         self.assertIn("trigger_event = { id = un_events.36 }", body)
         event = _block(_read(_path("events", "un_events.txt")), "un_events.36")
         options = re.split(r"\n\toption\s*=\s*\{", event)[1:]

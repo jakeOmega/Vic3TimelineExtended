@@ -243,11 +243,13 @@ colonial_empire_policy_sgui = {
 	effect = {
 		if = {
 			limit = { exists = scope:op scope:op = 0 }
-			colonial_empire_effect_invest_up = yes
+			colonial_programme_invest_up = yes
+			colonial_programme_after_step = yes
 		}
 		else_if = {
 			limit = { exists = scope:op scope:op = 1 }
-			colonial_empire_effect_invest_down = yes
+			colonial_programme_invest_down = yes
+			colonial_programme_after_step = yes
 		}
 		else_if = {
 			limit = { exists = scope:op scope:op = 2 }
@@ -255,15 +257,18 @@ colonial_empire_policy_sgui = {
 		}
 		else_if = {
 			limit = { exists = scope:op scope:op = 3 }
-			colonial_empire_effect_garrison_down = yes
+			colonial_programme_garrison_down = yes
+			colonial_programme_after_step = yes
 		}
 		else_if = {
 			limit = { exists = scope:op scope:op = 4 }
-			colonial_empire_effect_assimilation_up = yes
+			colonial_programme_assimilation_up = yes
+			colonial_programme_after_step = yes
 		}
 		else_if = {
 			limit = { exists = scope:op scope:op = 5 }
-			colonial_empire_effect_assimilation_down = yes
+			colonial_programme_assimilation_down = yes
+			colonial_programme_after_step = yes
 		}
 	}
 }
@@ -384,7 +389,16 @@ colonial_empire_open_talks_sgui = {
 	}
 
 	effect = {
-		decol_iw_effect_open_talks = yes
+		# The panel's Open Talks (colonial_empire_open_talks_sgui): the confirmation
+		# (.80) for the war whose rebels' capital is scope:ce_state, under the
+		# one-decision lock. Wrapped like colonial_empire_effect_release_state: the
+		# button's hover renders this every frame.
+		custom_tooltip = CE_WAR_OPEN_TALKS_TT
+		hidden_effect = {
+			scope:ce_state = { save_scope_as = decol_iw_talks_state }
+			set_variable = { name = decol_offer_pending days = 7 }
+			trigger_event = { id = decolonization_events.80 popup = yes }
+		}
 	}
 }
 

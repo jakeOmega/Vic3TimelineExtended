@@ -258,8 +258,8 @@ class TestWarningTime(unittest.TestCase):
     def test_list_rebuilt_weekly_from_basing_next_door(self):
         effects = strip_comments(read(self.EFFECTS))
         weekly = block(effects, "nd_weekly_update")
-        self.assertIn("nd_based_near_refresh = yes", weekly)
-        body = squash(block(effects, "nd_based_near_refresh"))
+        self.assertIn("save_scope_as = nd_bn_self", weekly)
+        body = squash(block(effects, "nd_weekly_update"))
         for needle in ("if = { limit = { has_variable_list = nd_based_near } clear_variable_list = nd_based_near }",
                        "has_type = nuclear_basing source_country = scope:nd_bn_guest",
                        "is_adjacent_to_country = scope:nd_bn_self",
@@ -678,9 +678,9 @@ class TestStrikePreview(unittest.TestCase):
         self.assertEqual(squash(block(self.values, "nd_plan_pv_land_chance")),
                          "value = nuclear_strike_success_chance divide = 100")
         # The order's own warhead: the same picker and the same odds.
-        salvo = squash(block(self.effects, "nd_salvo_warhead"))
+        salvo = squash(block(self.effects, "nd_order_salvo"))
         self.assertIn("scope:nd_salvo_victim = { nd_salvo_pick_target = yes }", salvo)
-        self.assertIn("modifier = nuclear_strike_success_chance nd_salvo_hit = yes", salvo)
+        self.assertIn("random_list = { 0 = { modifier = nuclear_strike_success_chance ", salvo)
 
     def test_deaths_follow_the_strikes(self):
         """A tenth of the people the earlier warheads left, a quarter of that
@@ -1036,10 +1036,8 @@ class TestDisarmingStrike(unittest.TestCase):
     def test_stored_weekly_by_an_effect(self):
         effects = strip_comments(read(self.EFFECTS))
         weekly = squash(block(effects, "nd_weekly_update"))
-        self.assertLess(weekly.index("nd_ai_refresh_disarmable = yes"), weekly.index("nd_log_strike_eligibility = yes"))
-        refresh = squash(block(effects, "nd_ai_refresh_disarmable"))
-        self.assertTrue(refresh.startswith("if = { limit = { has_variable_list = nd_ai_disarmable } "
-                                           "clear_variable_list = nd_ai_disarmable }"), refresh[:120])
+        self.assertLess(weekly.index("clear_variable_list = nd_ai_disarmable"), weekly.index("nd_log_strike_eligibility = yes"))
+        refresh = squash(block(effects, "nd_weekly_update"))
         for needle in ("nd_is_armed = yes", "is_at_war = yes", "nd_ai_salvo_spare_value >= 1",
                        "has_war_with = scope:nd_dis_self", "nd_believed_armed = yes",
                        # Unseeded, the world's estimate reads 0 and would pass anyone.
@@ -1049,8 +1047,7 @@ class TestDisarmingStrike(unittest.TestCase):
                        "limit = { nd_ai_disarm_survivors_vs_saved <= nd_ai_disarm_survivors_max }",
                        "add_to_variable_list = { name = nd_ai_disarmable target = scope:nd_dis_enemy }"):
             self.assertIn(needle, refresh, needle)
-        self.assertTrue(refresh.endswith("if = { limit = { exists = scope:nd_sv_enemy } "
-                                         "clear_saved_scope = nd_sv_enemy } }"), refresh[-120:])
+        self.assertIn("if = { limit = { exists = scope:nd_sv_enemy } clear_saved_scope = nd_sv_enemy } }", refresh)
 
 
 class TestAiSalvo(unittest.TestCase):

@@ -57,13 +57,48 @@ sr_ai_mission_budget_monthly = {
 		limit = { sr_has_space_program = yes }
 		if = {
 			limit = { is_ai = yes }
-			sr_ai_program_affordability_count = yes
+			# The year's count towards pulling a program down: a review with Earth Orbit's
+			# bill over the step-down share adds a month, any other review ends the count.
+			if = {
+				limit = { sr_ai_mission_overrun_earth_orbit > 0 }
+				if = {
+					limit = { has_variable = sr_ai_program_unaffordable_months }
+					change_variable = { name = sr_ai_program_unaffordable_months add = 1 }
+				}
+				else = {
+					set_variable = { name = sr_ai_program_unaffordable_months value = 1 }
+				}
+			}
+			else_if = {
+				limit = { has_variable = sr_ai_program_unaffordable_months }
+				remove_variable = sr_ai_program_unaffordable_months
+			}
 			if = {
 				limit = {
 					has_variable = sr_ai_program_unaffordable_months
 					var:sr_ai_program_unaffordable_months >= sr_ai_program_unaffordable_months_limit
 				}
-				sr_ai_program_demolish = yes
+				# Pull down an AI country's Space Program it can't pay for even on Earth Orbit
+				# (owner, 2026-11-16; the building stays demolishable, owner 2026-10-05). The
+				# mod's own removal, as the capital rule's (te_on_state_owner_change,
+				# extra_on_actions.txt): the milestones fail as any lost program's do, with
+				# The Silent Gantry for the country (space_race_events.76), and come back
+				# from zero once a program can carry them again. A colony holder's Solar
+				# System Colonization entry stays open and its colonies stay held, with no
+				# settlers or modules until it has a program again; at the autonomy ask an AI
+				# without a program most often keeps a colony under a charter, and otherwise
+				# lets it go as a free colony (space_race_events.94).
+				# An existing Space Command stays (its possible keeps a standing one). Five
+				# years, as long as the mission wait, before the country founds or builds one
+				# again (sr_ai_may_found_space_program), and then only with Earth Orbit
+				# within the climbing share. The line is for observer runs.
+				debug_log = "TE_SR_AI_PROGRAM demolished country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] fixed_income=[THIS.ScriptValue('sr_ai_mission_fixed_income_read')|0] bill_earth_orbit=[THIS.ScriptValue('sr_ai_mission_bill_earth_orbit')|0] (Earth Orbit's bill over the step-down share at twelve monthly reviews in a row: the AI's budget pass pulled its Space Program down; ai.md § Space Program Mission Budget)"
+				every_scope_state = {
+					limit = { has_building = building_space_program }
+					remove_building = building_space_program
+				}
+				sr_ai_mission_budget_forget = yes
+				set_variable = { name = sr_ai_program_demolished value = yes days = 1825 }
 			}
 			else = {
 				sr_ai_mission_budget_review = yes
@@ -85,49 +120,6 @@ sr_ai_mission_budget_monthly = {
 		}
 		sr_ai_mission_budget_forget = yes
 	}
-}
-
-# The year's count towards pulling a program down: a review with Earth Orbit's
-# bill over the step-down share adds a month, any other review ends the count.
-sr_ai_program_affordability_count = {
-	if = {
-		limit = { sr_ai_mission_overrun_earth_orbit > 0 }
-		if = {
-			limit = { has_variable = sr_ai_program_unaffordable_months }
-			change_variable = { name = sr_ai_program_unaffordable_months add = 1 }
-		}
-		else = {
-			set_variable = { name = sr_ai_program_unaffordable_months value = 1 }
-		}
-	}
-	else_if = {
-		limit = { has_variable = sr_ai_program_unaffordable_months }
-		remove_variable = sr_ai_program_unaffordable_months
-	}
-}
-
-# Pull down an AI country's Space Program it can't pay for even on Earth Orbit
-# (owner, 2026-11-16; the building stays demolishable, owner 2026-10-05). The
-# mod's own removal, as the capital rule's (te_on_state_owner_change,
-# extra_on_actions.txt): the milestones fail as any lost program's do, with
-# The Silent Gantry for the country (space_race_events.76), and come back
-# from zero once a program can carry them again. A colony holder's Solar
-# System Colonization entry stays open and its colonies stay held, with no
-# settlers or modules until it has a program again; at the autonomy ask an AI
-# without a program most often keeps a colony under a charter, and otherwise
-# lets it go as a free colony (space_race_events.94).
-# An existing Space Command stays (its possible keeps a standing one). Five
-# years, as long as the mission wait, before the country founds or builds one
-# again (sr_ai_may_found_space_program), and then only with Earth Orbit
-# within the climbing share. The line is for observer runs.
-sr_ai_program_demolish = {
-	debug_log = "TE_SR_AI_PROGRAM demolished country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] fixed_income=[THIS.ScriptValue('sr_ai_mission_fixed_income_read')|0] bill_earth_orbit=[THIS.ScriptValue('sr_ai_mission_bill_earth_orbit')|0] (Earth Orbit's bill over the step-down share at twelve monthly reviews in a row: the AI's budget pass pulled its Space Program down; ai.md § Space Program Mission Budget)"
-	every_scope_state = {
-		limit = { has_building = building_space_program }
-		remove_building = building_space_program
-	}
-	sr_ai_mission_budget_forget = yes
-	set_variable = { name = sr_ai_program_demolished value = yes days = 1825 }
 }
 
 # Any Mission on a player's program that still carries an AI ceiling (a

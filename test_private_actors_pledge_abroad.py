@@ -138,7 +138,7 @@ class RecordTest(unittest.TestCase):
 class MonthTest(unittest.TestCase):
     def test_the_month_reads_lapse_then_kept_first(self):
         month = block(text(PROTECT_FX), "te_pa_gp_monthly")
-        lapse, kept = month.index("te_pa_gp_lapse = yes"), month.index("te_pa_gp_kept_now = yes")
+        lapse, kept = month.index("te_pa_gp_line = { VERB = 137 BOTH = no }"), month.index("te_pa_gp_kept_now = yes")
         self.assertLess(lapse, kept)
         for deadline in re.finditer(r"te_history_month_index >= var:te_pa_gp_until", month):
             self.assertLess(kept, deadline.start())
@@ -147,7 +147,9 @@ class MonthTest(unittest.TestCase):
                                                            "every_company = {"))
 
     def test_kept_pays_and_drops(self):
-        keep = block(text(PROTECT_FX), "te_pa_gp_keep")
+        # the month's kept branch (te_pa_gp_keep's body, written into te_pa_gp_monthly)
+        keep = block(text(PROTECT_FX), "te_pa_gp_monthly")
+        keep = keep[keep.index("limit = { te_pa_gp_kept_now = yes }"):]
         self.assertIn("te_pa_gp_line = { VERB = 135 BOTH = yes }", keep)
         self.assertIn("te_pa_conn_set = { TO = te_pa_conn_after_gp_kept WHY = ev }", keep)
         self.assertIn("te_pa_fv_back_kept = yes", keep)
@@ -163,7 +165,7 @@ class MonthTest(unittest.TestCase):
         self.assertIn("NOT = { exists = scope:te_pa_gp_st_now }", lapse_when)
         self.assertIn("var:te_pa_gp_phase ?= 1 NOT = { scope:te_pa_gp_st_now = { owner ?= scope:te_pa_gp_host_now } }",
                       lapse_when)
-        lapse = block(text(PROTECT_FX), "te_pa_gp_lapse")
+        lapse = block(text(PROTECT_FX), "te_pa_gp_monthly")
         self.assertIn("te_pa_gp_line = { VERB = 137 BOTH = no }", lapse)
         self.assertIn("te_pa_fv_back_drop = yes", lapse)
         self.assertLess(lapse.index("te_pa_gp_line"), lapse.index("te_pa_gp_drop = yes"))
@@ -175,8 +177,8 @@ class MonthTest(unittest.TestCase):
 
     def test_the_journal_month_runs_after_the_pledges(self):
         monthly = block(text(CORE), "te_pa_monthly")
-        pje = monthly.index("te_pa_pje_month = yes")
-        self.assertLess(monthly.index("te_pa_rights_monthly = yes"), pje)
+        pje = monthly.index("te_pa_pje_refresh = { N = 1 }")
+        self.assertLess(monthly.index("te_pa_rights_mark_declared = yes"), pje)
         self.assertLess(monthly.index("te_pa_pr_monthly = yes"), pje)
 
     def test_the_new_verbs_have_text(self):
@@ -240,7 +242,8 @@ class AvengeTest(unittest.TestCase):
         month = block(text(PROTECT_FX), "te_pa_gp_avenge_month")
         waiting = sub(month, "if = {")
         self.assertIn("var:te_pa_gp_phase ?= 3", waiting)
-        self.assertIn("limit = { te_pa_gp_acted = no } te_pa_gp_honor = yes", waiting)
+        # the honor (te_pa_gp_honor's body): its line, its pledge's end
+        self.assertIn("limit = { te_pa_gp_acted = no } te_pa_gp_line = { VERB = 136 BOTH = yes }", waiting)
         rest = month[month.index("else_if"):]
         acted = rest.index("te_pa_gp_acted = yes")
         self.assertLess(acted, rest.index("set_variable = { name = te_pa_gp_phase value = 3 }"))
@@ -264,7 +267,7 @@ class AvengeTest(unittest.TestCase):
                       "scope:te_pa_gp_other_now = { is_country_alive = no } }", lapses)
 
     def test_the_endings(self):
-        honor = block(text(PROTECT_FX), "te_pa_gp_honor")
+        honor = block(text(PROTECT_FX), "te_pa_gp_avenge_month")
         self.assertIn("te_pa_gp_line = { VERB = 136 BOTH = yes }", honor)
         self.assertIn("te_pa_fv_back_drop = yes", honor)
         self.assertLess(honor.index("te_pa_pje_end = { KIND = 4 HOW = 3 }"), honor.index("te_pa_gp_drop = yes"))
@@ -272,12 +275,12 @@ class AvengeTest(unittest.TestCase):
         for want in ("set_variable = { name = te_pa_pr_pb_until value = te_pa_pr_broken_until }",
                      "te_pa_bold_swing_add = { AMOUNT = te_pa_pr_swing_broken }",
                      "te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }",
-                     "te_pa_fv_gp_broken = yes", "te_pa_gp_line = { VERB = 152 BOTH = no }",
+                     "te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }", "te_pa_gp_line = { VERB = 152 BOTH = no }",
                      "post_notification = te_pa_pledge_broken_abroad"):
             self.assertIn(want, brk)
         self.assertLess(brk.index("te_pa_pje_end = { KIND = 4 HOW = 2 }"), brk.index("te_pa_gp_drop = yes"))
         self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }",
-                      block(text(FAVOR_FX), "te_pa_fv_gp_broken"))
+                      block(text(PROTECT_FX), "te_pa_gp_break"))
 
     def test_a_back_after_the_loss_opens_the_avenge_clock(self):
         back_do = block(text(PROTECT_FX), "te_pa_pr_back_do")
@@ -293,13 +296,13 @@ class AvengeTest(unittest.TestCase):
                                r"\s*te_pa_drop = \{ VAR = te_pa_gp_new \}")
 
     def test_the_firms_clear_drops_the_record(self):
-        self.assertIn("te_pa_gp_drop = yes", block(text(PROTECT_FX), "te_pa_protect_clear"))
+        self.assertIn("te_pa_gp_drop = yes", block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_clear_firm"))
 
     def test_the_rule_off_moves_the_clock_on(self):
-        resume = block(text(PROTECT_FX), "te_pa_protect_resume")
+        resume = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_resume")
         self.assertIn("every_company = { limit = { has_variable = te_pa_gp_until } te_pa_month_shift = { VAR = "
                       "te_pa_gp_until } te_pa_month_shift = { VAR = te_pa_gp_pressed } }", resume)
-        teardown = block(text(PROTECT_FX), "te_pa_protect_teardown")
+        teardown = block((ROOT / "common/scripted_effects/te_pa_core_effects.txt").read_text(encoding="utf-8-sig"), "te_pa_teardown")
         self.assertNotIn("te_pa_gp_drop", teardown)
         self.assertNotIn("te_pa_gp_", teardown)
 
@@ -333,7 +336,7 @@ class PlayTest(unittest.TestCase):
         for gone in ("dp_give_foreign_investment_rights", "dp_open_market", "dp_make_protectorate"):
             self.assertNotIn(gone, press)
         self.assertIn("set_variable = { name = te_pa_gp_pressed value = te_history_month_index }", press)
-        self.assertIn("te_pa_debug_ccd_arm = yes", press)
+        self.assertIn("NOT = { has_global_variable = te_pa_sc_ccd_done }", press)
         # the line waits for the play to be seen (te_pa_gp_avenge_month)
         self.assertNotIn("te_pa_gp_line", press)
 
@@ -416,7 +419,7 @@ class AiTest(unittest.TestCase):
         treaty = block(fx, "te_pa_gp_ai_treaty")
         self.assertLess(treaty.index("te_pa_cc_treaty_ok = yes"), treaty.index("create_treaty"))
         # the keeping is read the next month, once the article is in force (te_pa_gp_kept_now)
-        self.assertNotIn("te_pa_gp_keep", treaty)
+        self.assertNotIn("te_pa_gp_monthly", treaty)
         ok = block(text(RIGHTS_TR), "te_pa_cc_treaty_ok")
         self.assertEqual(sub(treaty, "create_treaty = {"), sub(ok, "can_create_treaty = {"))
         for want in ("article = corporate_concessions", "company = scope:te_pa_gp_firm_now",
@@ -477,7 +480,7 @@ class FinalReviewTest(unittest.TestCase):
         fv = block(text(ROOT / "common/script_values/te_pa_favor_values.txt"), "te_pa_fv_pts_basis_due")
         self.assertIn("if = { limit = { has_variable = te_pa_rp_ext } multiply = te_pa_pl_ext_fv_mult }", fv)
         keep = block(text(ROOT / "common/scripted_effects/te_pa_rights_effects.txt"), "te_pa_rights_keep")
-        self.assertLess(keep.index("te_pa_fv_rights_kept = yes"), keep.index("te_pa_rights_done = yes"))
+        self.assertLess(keep.index("te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_basis_due }"), keep.index("te_pa_rights_done = yes"))
 
     def test_a_treaty_clock_press_seen_is_logged_and_told(self):
         # Important 5: § 12.2 rule 5, a play out of this system says who pressed for it, in the treaty clock too
@@ -535,7 +538,7 @@ class FollowupTest(unittest.TestCase):
 
     def test_a_pledge_kept_in_the_avenge_clock_is_logged_with_its_grantor(self):
         # After a drive-out the taker is the rival's home; the treaty that keeps the pledge comes from the state's grantor
-        keep = block(text(PROTECT_FX), "te_pa_gp_keep")
+        keep = block(text(PROTECT_FX), "te_pa_gp_monthly")
         regrant = ("if = { limit = { NOT = { var:te_pa_gp_phase ?= 1 } } clear_saved_scope = te_pa_rp_grantor "
                    "scope:te_pa_gp_st_now ?= { te_pa_rp_grantor_save = yes } clear_saved_scope = te_pa_gp_other_now "
                    "scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now } }")

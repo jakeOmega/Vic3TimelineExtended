@@ -72,7 +72,23 @@ te_history_record_cultural_hegemony_models = {
 					}
 					global_var:ch_model_hist_store = {
 						add_to_variable_list = { name = ch_model_hist target = scope:ch_model_hist_new }
-						te_history_prune_ch_models = yes
+						# Scope: the global store container. Append alone preserves order; removal
+						# swaps the last list element into the hole, so eviction MUST sort again.
+						if = {
+							limit = { any_in_list = { variable = ch_model_hist count >= 101 has_tag = ch_model_hist_sample } }
+							ordered_in_list = {
+								variable = ch_model_hist
+								position = 0
+								order_by = te_history_sample_order
+								save_scope_as = ch_model_hist_evicted
+							}
+							if = {
+								limit = { exists = scope:ch_model_hist_evicted }
+								remove_list_variable = { name = ch_model_hist target = scope:ch_model_hist_evicted }
+								scope:ch_model_hist_evicted = { destroy_container = yes }
+								te_history_sort_ch_models = yes
+							}
+						}
 						ordered_in_list = {
 							variable = ch_model_hist
 							position = 0
@@ -101,26 +117,6 @@ te_history_copy_ch_model = {
 	change_variable = { name = ch_model_hist_cumulative add = var:ch_model_hist_$MODEL$ }
 	clamp_variable = { name = ch_model_hist_cumulative min = 0 max = 100 }
 	set_variable = { name = ch_model_hist_cum_$MODEL$ value = var:ch_model_hist_cumulative }
-}
-
-# Scope: the global store container. Append alone preserves order; removal
-# swaps the last list element into the hole, so eviction MUST sort again.
-te_history_prune_ch_models = {
-	if = {
-		limit = { any_in_list = { variable = ch_model_hist count >= 101 has_tag = ch_model_hist_sample } }
-		ordered_in_list = {
-			variable = ch_model_hist
-			position = 0
-			order_by = te_history_sample_order
-			save_scope_as = ch_model_hist_evicted
-		}
-		if = {
-			limit = { exists = scope:ch_model_hist_evicted }
-			remove_list_variable = { name = ch_model_hist target = scope:ch_model_hist_evicted }
-			scope:ch_model_hist_evicted = { destroy_container = yes }
-			te_history_sort_ch_models = yes
-		}
-	}
 }
 
 # Scope: store container. Build and verify the sorted copy before clearing

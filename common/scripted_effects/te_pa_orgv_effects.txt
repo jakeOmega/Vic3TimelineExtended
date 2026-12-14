@@ -35,19 +35,6 @@
 # The turn (te_pa_org_turn, te_pa_osa_effects.txt; scope:te_pa_firm this, scope:te_pa_home its country)
 # ---------------------------------------------------------------------------
 
-# Every turn, frozen or not: the rivals' pressure on its holdings fades (§ 21.8, the firms' te_pa_rv_fade at the
-# target's own turn) with no line (a routine change: the soak of 2026-12-02 found routine lines crowding the ledger),
-# and the year's tallies move.
-te_pa_orgv_rv_turn = {
-	te_pa_orgv_rv_fade = { H = org }
-	te_pa_orgv_rv_fade = { H = cell }
-	# Holding requests step 4: each local's own pressure, as its open body's (te_pa_lc_effects.txt).
-	te_pa_lc_rv_turn = yes
-	te_pa_rv_tally = { K = rv_org_in }
-	te_pa_rv_tally = { K = rv_cell_in }
-	te_pa_rv_tally = { K = rv_org_fade }
-	te_pa_rv_tally = { K = rv_cell_fade }
-}
 te_pa_orgv_rv_fade = {
 	if = {
 		limit = { te_pa_rv_v_$H$ > 0 }
@@ -124,7 +111,34 @@ te_pa_orgv_turn = {
 				set_variable = { name = te_pa_org_demand value = local_var:te_pa_orgv_od_near }
 			}
 		}
-		te_pa_orgv_od_selfcheck = yes
+		# The od_movement_ideology self-check (the follow-up of 2026-12-04), once a game, at the first turn of an organization
+		# whose type may hold more than one ideology (te_pa_gen_od_ideology_several: the cultural minority's four pluralist
+		# ideologies, the socialist's, ...). te_pa_gen_od_best picks the Demand by the movement's core ideology, read with
+		# has_core_ideology, vanilla's trigger for it (has_ideology, read here before #2560, came back BROKEN in every 1836
+		# game). OK: one of its type's ideologies reads true and the labor ideology, which no such type holds, does not.
+		# BROKEN otherwise, its two cases on lines of their own: te_pa_gen_od_best then reads each such type's own ideology
+		# (its last branch), the cultural minority's first pluralist ideology among them.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_od_ideology }
+				te_pa_gen_od_ideology_several = yes
+			}
+			set_global_variable = { name = te_pa_sc_od_ideology value = 1 }
+			if = {
+				limit = {
+					te_pa_gen_od_ideology_read = yes
+					NOT = { has_core_ideology = ideology:ideology_labor_movement }
+				}
+				debug_log = "TE_SELF_CHECK OK od_movement_ideology (has_core_ideology on a political movement reads true for one of its type's ideologies and false for the labor ideology; the Demand's fallback reads the ideology the movement holds) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = { has_core_ideology = ideology:ideology_labor_movement }
+				debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology case=labor (has_core_ideology on a political movement read true for the labor ideology, which its type does not hold: the trigger does not tell ideologies apart. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology case=none (has_core_ideology on a political movement read false for every ideology its type may hold. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 		# Slice C: the National organization's Autonomy reading and its Parallel Administration's income
 		# (te_pa_orgv_c_effects.txt).
 		if = {
@@ -134,41 +148,21 @@ te_pa_orgv_turn = {
 		te_pa_orgv_choose_goal = yes
 		te_pa_orgv_act = yes
 		# Holding requests step 4 (§ 4.6): its own verb, a local opened, beside its one verb (te_pa_lc_effects.txt).
-		te_pa_lc_turn = yes
+		# While its open body is open, under its cap (te_pa_lc_cap_value), with half a year's dues in Funds, and its locals built
+		# up (te_pa_lc_built_up: its first full before its second, then fewer than te_pa_rec_build_at_once still building), it
+		# opens a local in the state its archetype picks (te_pa_lc_pick), for a quarter's dues. A local ends at its
+		# organization's fall to Underground or Armed or a ban (te_pa_lc_fall, its line 473 or 474), in a state another
+		# country takes (te_pa_lc_state_one), or worn to 0, unpaid or above a lowered ceiling (te_pa_lc_step_one, its line 471).
+		if = {
+			limit = {
+				te_pa_gen_lc_keyed = yes
+				te_pa_org_h_open = { H = org }
+			}
+			te_pa_gen_lc_do = { DO = te_pa_lc_turn_mv }
+		}
 		# Slice B1 (§ 10.9): the Paramilitary's March, at a Militant turn whose verb was Rally or Street Fight.
 		te_pa_orgv_march_turn = yes
 		clear_saved_scope = te_pa_orgv_foe
-	}
-}
-
-# The od_movement_ideology self-check (the follow-up of 2026-12-04), once a game, at the first turn of an organization
-# whose type may hold more than one ideology (te_pa_gen_od_ideology_several: the cultural minority's four pluralist
-# ideologies, the socialist's, ...). te_pa_gen_od_best picks the Demand by the movement's core ideology, read with
-# has_core_ideology, vanilla's trigger for it (has_ideology, read here before #2560, came back BROKEN in every 1836
-# game). OK: one of its type's ideologies reads true and the labor ideology, which no such type holds, does not.
-# BROKEN otherwise, its two cases on lines of their own: te_pa_gen_od_best then reads each such type's own ideology
-# (its last branch), the cultural minority's first pluralist ideology among them.
-te_pa_orgv_od_selfcheck = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_od_ideology }
-			te_pa_gen_od_ideology_several = yes
-		}
-		set_global_variable = { name = te_pa_sc_od_ideology value = 1 }
-		if = {
-			limit = {
-				te_pa_gen_od_ideology_read = yes
-				NOT = { has_core_ideology = ideology:ideology_labor_movement }
-			}
-			debug_log = "TE_SELF_CHECK OK od_movement_ideology (has_core_ideology on a political movement reads true for one of its type's ideologies and false for the labor ideology; the Demand's fallback reads the ideology the movement holds) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else_if = {
-			limit = { has_core_ideology = ideology:ideology_labor_movement }
-			debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology case=labor (has_core_ideology on a political movement read true for the labor ideology, which its type does not hold: the trigger does not tell ideologies apart. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN od_movement_ideology case=none (has_core_ideology on a political movement read false for every ideology its type may hold. Fallback, built: te_pa_gen_od_best reads each such type's own ideology, its last branch; the cultural minority then asks by its first pluralist ideology) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
 	}
 }
 
@@ -321,18 +315,15 @@ te_pa_orgv_act = {
 		te_pa_orgv_try = { V = assn_leader }
 	}
 	# P5 (the play-test notes of 2026-12-03): a turn the explosives technology left with no verb falls back.
-	te_pa_orgv_fallback = yes
-}
-# P5 (the play-test notes of 2026-12-03; the owner's P-e, "As the table"): Attack and the three Sabotages need the
-# explosives technology (te_pa_orgv_explosives, te_pa_orgv_triggers.txt), and each is Armed's alone. Where the country
-# lacks it, an Armed organization whose aim's list holds one of them and found no verb takes Resistance's verbs that need
-# none: Street Fight, then its petition for terms. The aims are Power (305), Labor's Share (306) and Autonomy (307), whose
-# Armed verbs were mostly bombings (the Legitimist's Power held Attack and its rare Assassinate alone). Resistance's own
-# list (304) already ends with the two, and Defend Its Own's (308) holds no bombing. With the technology this does
-# nothing, so a country that has it sees the turn as before. Where neither verb is open either (a pledge running, terms
-# offered in the last two years, the petition slot taken), the turn does nothing, as any turn whose list finds nothing:
-# its Funds go to its holdings at the quarter.
-te_pa_orgv_fallback = {
+	# P5 (the play-test notes of 2026-12-03; the owner's P-e, "As the table"): Attack and the three Sabotages need the
+	# explosives technology (te_pa_orgv_explosives, te_pa_orgv_triggers.txt), and each is Armed's alone. Where the country
+	# lacks it, an Armed organization whose aim's list holds one of them and found no verb takes Resistance's verbs that need
+	# none: Street Fight, then its petition for terms. The aims are Power (305), Labor's Share (306) and Autonomy (307), whose
+	# Armed verbs were mostly bombings (the Legitimist's Power held Attack and its rare Assassinate alone). Resistance's own
+	# list (304) already ends with the two, and Defend Its Own's (308) holds no bombing. With the technology this does
+	# nothing, so a country that has it sees the turn as before. Where neither verb is open either (a pledge running, terms
+	# offered in the last two years, the petition slot taken), the turn does nothing, as any turn whose list finds nothing:
+	# its Funds go to its holdings at the quarter.
 	if = {
 		limit = {
 			NOT = { local_var:te_pa_orgv_done ?= 1 }
@@ -739,7 +730,39 @@ te_pa_orgv_assn_attempt = {
 					local_var:te_pa_orgv_assn_ok = 1
 					exists = scope:te_pa_orgv_victim
 				}
-				te_pa_orgv_assn_kill = yes
+				# The kill (scope:te_pa_orgv_victim the executive, scope:te_pa_orgv_target his firm): the firm's and any movement's
+				# voice that names him dropped first (a stored reference is cleared where the object goes; the firm reads its new
+				# executive at its next turn), the self-check armed, then kill_character with no vanilla notice.
+				scope:te_pa_orgv_target = {
+					if = {
+						limit = { var:te_pa_exec ?= scope:te_pa_orgv_victim }
+						remove_variable = te_pa_exec
+					}
+					te_pa_row_sync = yes
+				}
+				scope:te_pa_home = {
+					every_political_movement = {
+						limit = { var:te_pa_exec ?= scope:te_pa_orgv_victim }
+						remove_variable = te_pa_exec
+					}
+				}
+				# org_assassin_exec (slice A2b; the design's in-game check: "an assassination of an employer kills the character and
+				# replaces the executive"; unread whether kill_character on a company's executive takes, and whether the engine names
+				# another): armed at the first kill, the firm kept in a global (te_pa_sc_org_assn_firm) and the victim marked
+				# (te_pa_orgv_victim, a character variable the kill takes with him); read a month on (te_pa_orgv_selfcheck_assn_read,
+				# te_pa_org_monthly): OK when the firm has an executive who is not the marked character (its executive before the kill
+				# is the expectation's source, read through the firm, not the kill), BROKEN when it has none or still the marked one.
+				# A firm dissolved before the read leaves no verdict, and the next kill arms it again. Fallback: drop the Union's
+				# Assassinate from its lists (te_pa_orgv_act).
+				if = {
+					limit = { NOT = { has_global_variable = te_pa_sc_org_assn_month } }
+					set_global_variable = { name = te_pa_sc_org_assn_month value = te_history_month_index }
+					set_global_variable = { name = te_pa_sc_org_assn_firm value = scope:te_pa_orgv_target }
+				}
+				scope:te_pa_orgv_victim = {
+					set_variable = { name = te_pa_orgv_victim value = 1 }
+					kill_character = { hidden = yes }
+				}
 				te_pa_orgv_arm_line = { OPEN = 409 SECRET = 410 }
 				te_pa_orgv_arm_notice = { KNOWN = te_pa_org_assn_known UNKNOWN = te_pa_org_assn_unknown }
 			}
@@ -760,29 +783,6 @@ te_pa_orgv_assn_attempt = {
 		}
 	}
 	te_pa_orgv_pick_clear = yes
-}
-# The kill (scope:te_pa_orgv_victim the executive, scope:te_pa_orgv_target his firm): the firm's and any movement's
-# voice that names him dropped first (a stored reference is cleared where the object goes; the firm reads its new
-# executive at its next turn), the self-check armed, then kill_character with no vanilla notice.
-te_pa_orgv_assn_kill = {
-	scope:te_pa_orgv_target = {
-		if = {
-			limit = { var:te_pa_exec ?= scope:te_pa_orgv_victim }
-			remove_variable = te_pa_exec
-		}
-		te_pa_row_sync = yes
-	}
-	scope:te_pa_home = {
-		every_political_movement = {
-			limit = { var:te_pa_exec ?= scope:te_pa_orgv_victim }
-			remove_variable = te_pa_exec
-		}
-	}
-	te_pa_orgv_selfcheck_assn = yes
-	scope:te_pa_orgv_victim = {
-		set_variable = { name = te_pa_orgv_victim value = 1 }
-		kill_character = { hidden = yes }
-	}
 }
 # An armed verb's line (OPEN with its wing Located, SECRET while its wing is Unlocated, te_pa_org_unloc_arm, the sole
 # suspect marked), the target firm named and the Funds spent its size; the line left as scope:te_pa_l_new.
@@ -833,7 +833,17 @@ te_pa_orgv_do_campaign = {
 }
 # Rally (A1b's verb, te_pa_orgv_rally), as the turn's list takes it.
 te_pa_orgv_do_rally = {
-	te_pa_orgv_rally = yes
+	# Rally (§ 10.3): its movement's attraction +0.10 x its open body's reach (te_pa_org_reach_org, 0.2 to 1.5) for a year,
+	# one copy, untimed with its end stamp (§ 21.9: the quarter removes it, te_pa_osa_quarter), for half a year's dues. Its
+	# multiplier is a literal rung (a movement's modifier resolves its multiplier against ROOT, the country), kept as
+	# te_pa_org_rally_m, so a save shows the rung for a reading by hand of how Rally and State Media Access add up (the
+	# self-check pv_movement_sum could not read it and was retired, owner 2026-12-13).
+	te_pa_spend_funds = { AMOUNT = te_pa_orgv_rally_value USE = other }
+	if = {
+		limit = { var:te_pa_spent ?= 1 }
+		set_variable = { name = te_pa_org_rally_until value = te_pa_osa_rally_end }
+		te_pa_orgv_rally_apply = yes
+	}
 }
 
 # A verb's line (OPEN in the open, SECRET at Underground or Armed with its network Unlocated, te_pa_org_covert_cell,
@@ -1013,21 +1023,6 @@ te_pa_orgv_reveal_arm = {
 # The firms' side (§ 11.2): what the state knows of the Union's presses, and its authorship at a suspend
 # ---------------------------------------------------------------------------
 
-# Company scope, te_pa_rv_by_shown (te_pa_rv_row_prep): holding H's organization author as the state knows it, set
-# while that press was open and the organization lives (its record), unset otherwise; the firm's row copies the town's
-# (te_pa_r_rv_town_by_mv) and its card names the movement's organization.
-te_pa_orgv_by_shown = {
-	te_pa_drop = { VAR = te_pa_rv_$H$_by_mv_shown }
-	if = {
-		limit = {
-			var:te_pa_rv_$H$_known ?= 1
-			te_pa_rv_by_org = { H = $H$ }
-			var:te_pa_rv_$H$_by ?= { has_variable = te_pa_init }
-		}
-		set_variable = { name = te_pa_rv_$H$_by_mv_shown value = var:te_pa_rv_$H$_by }
-	}
-}
-
 # te_pa_org_suspend (its movement disbands, § 21.8): its authorship of a firm's town pressure goes (the pressure fades
 # as any), so no card or comparison reads a movement that is gone.
 te_pa_orgv_suspend = {
@@ -1060,7 +1055,17 @@ te_pa_orgv_unname = {
 			te_pa_orgv_unname_one = { H = cell }
 		}
 		# Holding requests step 4 (the review's L2): its locals' pressure that firm pressed (te_pa_lc_effects.txt).
-		te_pa_lc_unname = yes
+		# Country scope, te_pa_orgv_unname (a firm dissolved: scope:te_pa_rv_gone, still live): a local whose pressure that firm
+		# pressed no longer names it (its author is always a firm: only strikebreaking presses a local), so nothing holds a
+		# company the engine has deleted.
+		if = {
+			limit = { has_variable_list = te_pa_lc_states }
+			every_in_list = {
+				variable = te_pa_lc_states
+				limit = { exists = this }
+				te_pa_gen_lc_each = { DO = te_pa_lc_unname_one }
+			}
+		}
 	}
 }
 # Movement scope, an organization: holding H's author goes if it is the dissolved firm. The firms' own unnaming
@@ -1130,12 +1135,9 @@ te_pa_orgv_strike_state_monthly = {
 		te_pa_drop = { VAR = te_pa_st_strike_known }
 		remove_list_global_variable = { name = te_pa_orgv_strike_states target = this }
 	}
-	te_pa_orgv_strike_states_prune = yes
-}
-# Any scope. The index of struck states (te_pa_orgv_strike_states) rebuilt from its live entries where one is a state
-# the engine has deleted (its last province taken or merged into another state): every reader of the index tests
-# exists = this first (the grid's te_grid_record_clear_effect reads its own index so), and none is left to read.
-te_pa_orgv_strike_states_prune = {
+	# Any scope. The index of struck states (te_pa_orgv_strike_states) rebuilt from its live entries where one is a state
+	# the engine has deleted (its last province taken or merged into another state): every reader of the index tests
+	# exists = this first (the grid's te_grid_record_clear_effect reads its own index so), and none is left to read.
 	if = {
 		limit = {
 			any_in_global_list = {
@@ -1155,60 +1157,16 @@ te_pa_orgv_strike_states_prune = {
 		}
 	}
 }
-# Political movement scope, its quarter (te_pa_org_quarter; scope:te_pa_home its country). The state its strike is at
-# (te_pa_org_strike_at, for slice A2b's Call Off the Strike) is let go once the strike's end has passed, or the state is
-# gone or another country's (the state pulse ends the mark there; the strike ends for the Union too, so it may strike
-# again): the record's mirror copies the field at every sync and must never read a state the engine has deleted.
-te_pa_orgv_strike_quarter = {
-	if = {
-		limit = {
-			has_variable = te_pa_org_strike_at
-			OR = {
-				te_pa_orgv_v_strike <= te_history_month_index
-				NOT = { exists = var:te_pa_org_strike_at }
-				AND = {
-					exists = var:te_pa_org_strike_at
-					var:te_pa_org_strike_at = { NOT = { owner ?= scope:te_pa_home } }
-				}
-			}
-		}
-		remove_variable = te_pa_org_strike_at
-		if = {
-			limit = { te_pa_orgv_v_strike > te_history_month_index }
-			set_variable = { name = te_pa_org_strike_until value = te_history_month_index }
-		}
-	}
-}
 # te_pa_resume_world (the rule on again): the mark's end moves on by the months the rule was off.
 te_pa_orgv_state_resume = {
 	te_pa_month_shift_state = { VAR = te_pa_st_strike_until }
 	# Slice C: a concession's Boycott and Sabotage marks (te_pa_orgv_c_effects.txt).
-	te_pa_orgv_c_state_resume = yes
+	# State scope, te_pa_orgv_state_resume (the rule on again): a concession's Boycott and Sabotage marks move on by the
+	# months the rule was off.
+	te_pa_month_shift_state = { VAR = te_pa_st_cboy_until }
+	te_pa_month_shift_state = { VAR = te_pa_st_csab_until }
 	# Slice B2: Protect's two years (te_pa_orgv_b2_effects.txt).
 	te_pa_osa_protect_state_resume = yes
-}
-# Country scope, te_pa_osa_teardown (the rule switched off): the strikes' modifiers off their states (the state pulse
-# applies nothing with the rule off); the marks stay, so the rule back on re-applies them for the months they had left.
-te_pa_orgv_teardown = {
-	every_in_global_list = {
-		variable = te_pa_orgv_strike_states
-		limit = { exists = this }
-		remove_modifier = te_pa_org_strike
-		remove_modifier = te_pa_org_strike_secret
-	}
-	# Slice A2b: a Sabotage's timed modifier at a seat (te_pa_orgv_do_sabotage) goes too, not given back (as A1b's
-	# timed approval costs: te_pa_osa_teardown).
-	if = {
-		limit = { te_pa_gen_ma_any_hosted = yes }
-		every_scope_state = {
-			limit = { has_modifier = te_pa_org_sabotaged }
-			remove_modifier_if_exists_effect = { MODIFIER = te_pa_org_sabotaged }
-		}
-		# Slice B1: an Attack's and a Sabotage of infrastructure's marks (te_pa_orgv_b_effects.txt).
-		te_pa_orgv_b_teardown = yes
-		# Slice C: Disobedience's and Parallel Administration's (te_pa_orgv_c_effects.txt).
-		te_pa_orgv_c_teardown = yes
-	}
 }
 
 # ---------------------------------------------------------------------------
@@ -1258,13 +1216,39 @@ te_pa_orgv_sb_hit = {
 		# Holding requests step 4 (§ 4.6; the review's L2): its own local at the firm's seat takes the press while its
 		# pressure is below the cap, and what it has no room for spills onto the open body; else the open body takes it
 		# all (te_pa_lc_effects.txt)
-		te_pa_lc_sb_press = { KNOWN = $KNOWN$ }
+		# Political movement scope, te_pa_orgv_sb_hit while its open body is open (scope:te_pa_hit_firm the firm that broke a
+		# strike, KNOWN 1 open, 0 secret): its own local at the firm's seat takes the press, 5 (te_pa_orgv_sb_step), while its
+		# pressure is below te_pa_rv_cap (the review's L2, the coordinator's decision): the local takes what it has room for,
+		# and the rest of the step spills onto the open body (te_pa_lc_sb_spill), so no press is lost and a local at the cap is
+		# no shield. Each press writes its record as the open body's does: the local's author and knownness
+		# (te_pa_st_lc_<MV>_rv_by, _rv_known) and the organization's year's tally of pressure taken (te_pa_rv_org_in_acc, the
+		# open body's, which the locals' presses join: a local is its open body in one state). te_pa_lc_sb_done tells the hook
+		# a local took the press; te_pa_lc_sb_rest, the step left for the open body (0 where the local took it all).
+		if = {
+			limit = {
+				te_pa_gen_lc_keyed = yes
+				scope:te_pa_hit_firm ?= { exists = var:te_pa_seat }
+			}
+			clear_saved_scope = te_pa_lc_at
+			clear_saved_scope = te_pa_lc_sb_home
+			scope:te_pa_hit_firm = {
+				var:te_pa_seat ?= { save_scope_as = te_pa_lc_at }
+				owner ?= { save_scope_as = te_pa_lc_sb_home }
+			}
+			set_variable = { name = te_pa_lc_sb_known value = $KNOWN$ }
+			te_pa_gen_lc_do = { DO = te_pa_lc_sb_mv }
+			remove_variable = te_pa_lc_sb_known
+		}
 		if = {
 			limit = { has_variable = te_pa_lc_sb_done }
 			remove_variable = te_pa_lc_sb_done
 			if = {
 				limit = { te_pa_lc_v_sb_rest > 0 }
-				te_pa_lc_sb_spill = { KNOWN = $KNOWN$ }
+				# Political movement scope, the hook, where a local took part of a press (te_pa_lc_sb_rest above 0): the rest presses
+				# its open body through the one writer, its author and knownness with it, as te_pa_orgv_sb_press does with the whole.
+				te_pa_rv_set = { H = org TO = te_pa_lc_rv_after_spill WHY = in }
+				set_variable = { name = te_pa_rv_org_by value = scope:te_pa_hit_firm }
+				set_variable = { name = te_pa_rv_org_known value = $KNOWN$ }
 			}
 			remove_variable = te_pa_lc_sb_rest
 		}
@@ -1428,57 +1412,6 @@ te_pa_orgv_selfcheck_strike = {
 				remove_global_variable = te_pa_sc_strike_rise
 				remove_global_variable = te_pa_sc_strike_exp
 				remove_global_variable = te_pa_sc_strike_type
-			}
-		}
-	}
-}
-
-# org_assassin_exec (slice A2b; the design's in-game check: "an assassination of an employer kills the character and
-# replaces the executive"; unread whether kill_character on a company's executive takes, and whether the engine names
-# another): armed at the first kill, the firm kept in a global (te_pa_sc_org_assn_firm) and the victim marked
-# (te_pa_orgv_victim, a character variable the kill takes with him); read a month on (te_pa_orgv_selfcheck_assn_read,
-# te_pa_org_monthly): OK when the firm has an executive who is not the marked character (its executive before the kill
-# is the expectation's source, read through the firm, not the kill), BROKEN when it has none or still the marked one.
-# A firm dissolved before the read leaves no verdict, and the next kill arms it again. Fallback: drop the Union's
-# Assassinate from its lists (te_pa_orgv_act).
-te_pa_orgv_selfcheck_assn = {
-	if = {
-		limit = { NOT = { has_global_variable = te_pa_sc_org_assn_month } }
-		set_global_variable = { name = te_pa_sc_org_assn_month value = te_history_month_index }
-		set_global_variable = { name = te_pa_sc_org_assn_firm value = scope:te_pa_orgv_target }
-	}
-}
-# Country scope, te_pa_org_monthly: the verdict, a month after the arm.
-te_pa_orgv_selfcheck_assn_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_org_assn_month
-			NOT = { has_global_variable = te_pa_sc_org_assn_read }
-			global_var:te_pa_sc_org_assn_month < te_history_month_index
-		}
-		if = {
-			limit = { exists = global_var:te_pa_sc_org_assn_firm }
-			set_global_variable = { name = te_pa_sc_org_assn_read value = 1 }
-			global_var:te_pa_sc_org_assn_firm = { save_scope_as = te_pa_sc_assn_firm }
-			if = {
-				limit = {
-					scope:te_pa_sc_assn_firm = {
-						executive ?= { NOT = { has_variable = te_pa_orgv_victim } }
-					}
-				}
-				debug_log = "TE_SELF_CHECK OK org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (kill_character took the executive and the engine named another) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN org_assassin_exec firm=[SCOPE.sCompany('te_pa_sc_assn_firm').GetNameNoFormatting] (a month after the kill the firm has no executive, or still the marked one; fallback: drop the Union's Assassinate, te_pa_orgv_act) date=[TimeKeeper.GetCurrentDate.GetString]"
-			}
-			remove_global_variable = te_pa_sc_org_assn_firm
-		}
-		else = {
-			# the firm gone before the reading: the check waits for the next kill
-			remove_global_variable = te_pa_sc_org_assn_month
-			if = {
-				limit = { has_global_variable = te_pa_sc_org_assn_firm }
-				remove_global_variable = te_pa_sc_org_assn_firm
 			}
 		}
 	}

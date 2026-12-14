@@ -151,7 +151,7 @@ class StoreTest(unittest.TestCase):
         self.assertIn("var:te_pa_c$N$_firm ?= scope:te_jmap_fp_f", body)
 
     def test_the_self_check(self):
-        body = defn(effects_section(), "te_jmap_fp_selfcheck")
+        body = defn(effects_section(), "te_jmap_fp_store")
         self.assertIn("TE_SELF_CHECK OK jmap_firm_store states=", body)
         self.assertIn("TE_SELF_CHECK BROKEN jmap_firm_store states=", body)
         self.assertIn("set_global_variable = te_jmap_fp_selfcheck_done", body)

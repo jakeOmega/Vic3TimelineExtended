@@ -556,7 +556,7 @@ class OrgConceptTest(unittest.TestCase):
                 self.check_desc(f"concept_te_pa_org_goal_{aim}")
         # the eight codes are the turn's (te_pa_orgv_act's lists)
         act = _txt_block(_read(ORGV_EFFECTS), "te_pa_orgv_act")
-        self.assertEqual(sorted(int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", act)), [c for _, c in ORG_AIMS])
+        self.assertEqual(sorted({int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", act)}), [c for _, c in ORG_AIMS])
 
     def test_every_kind_built_has_a_concept(self):
         ours = {c for c in self.concepts if c.startswith("concept_te_pa_org_kind_")}

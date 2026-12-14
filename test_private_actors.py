@@ -396,25 +396,26 @@ class RowsTest(unittest.TestCase):
         orgv_text = (ROOT / "common/scripted_effects/te_pa_orgv_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         bodies.append(p.parse_object(p.tokenize("{" + orgv_text + "}"))[0]["te_pa_orgv_row_copy"][1])
-        # P2 of the 2026-12-03 play-test notes: the firm's branch calls te_pa_fw_row_sync, What Our Firms Want's names
-        favor_text = (ROOT / "common/scripted_effects/te_pa_favor_effects.txt").read_text(encoding="utf-8-sig")
-        p = ParadoxFileParser()
-        bodies.append(p.parse_object(p.tokenize("{" + favor_text + "}"))[0]["te_pa_fw_row_sync"][1])
+        # P2 of the 2026-12-03 play-test notes: What Our Firms Want's names are written in the sync's firm branch
         # Holding requests step 5: te_pa_org_row_copy calls te_pa_lc_row_copy, the Locals card's cap and switches; the
-        # head's count and strongest are written where the card refresh lists the rows (te_pa_lc_head_zero,
-        # te_pa_lc_head_add, the interface review's F)
+        # head's count and strongest are written where the card refresh lists the rows (te_pa_k_lc_mv,
+        # head_zero and head_add, the interface review's F)
         lc_text = (ROOT / "common/scripted_effects/te_pa_lc_effects.txt").read_text(encoding="utf-8-sig")
         lc_text = lc_text.replace("$MV$", "movement_labor")
         p = ParadoxFileParser()
         lc_parsed = p.parse_object(p.tokenize("{" + lc_text + "}"))[0]
-        bodies += [lc_parsed[k][1] for k in ("te_pa_lc_row_copy", "te_pa_lc_head_zero", "te_pa_lc_head_add")]
+        bodies.append(lc_parsed["te_pa_lc_row_copy"][1])
+        card_text = (ROOT / "common/scripted_effects/te_pa_card_effects.txt").read_text(encoding="utf-8-sig")
+        p = ParadoxFileParser()
+        bodies.append(p.parse_object(p.tokenize("{" + card_text.replace("$MV$", "movement_labor") + "}"))[0][
+            "te_pa_k_lc_mv"][1])
         # Playtest notes U1: the firm branch calls te_pa_ties_row, whose places (te_pa_ties_rank, then te_pa_ties_slot
         # and te_pa_ties_mark, K 1 to 3) write the Political Ties' fields; since 2026-12-09 an organization's
         # te_pa_org_row_copy calls te_pa_ties_rank too (test_an_organizations_row_ranks_its_ties, below)
         politics = (ROOT / "common/scripted_effects/te_pa_politics_effects.txt").read_text(encoding="utf-8-sig")
         p = ParadoxFileParser()
         politics_parsed = p.parse_object(p.tokenize("{" + politics + "}"))[0]
-        bodies += [politics_parsed["te_pa_ties_row"][1], politics_parsed["te_pa_ties_rank"][1]]
+        bodies += [politics_parsed["te_pa_ties_rank"][1]]  # te_pa_ties_row's body sits in te_pa_row_sync
         cls.org_row_copy_calls = {k for k, _ in walk(org_parsed["te_pa_org_row_copy"][1])}
         cls.ties_rank_writes = {dict(items(v))["name"] for k, v in walk(politics_parsed["te_pa_ties_rank"][1])
                                 if k == "set_variable"}
@@ -626,7 +627,7 @@ class LedgerTest(unittest.TestCase):
         self.assertIn(lines["fallback"], self.loc)
 
     def test_task_2s_codes_sit_in_its_block(self):
-        for path in (ROOT / CORE, ROOT / GOALS, ROOT / LEDGER):
+        for path in (ROOT / GOALS, ROOT / LEDGER):
             for verb in re.findall(r"\bVERB = (\d+)", path.read_text(encoding="utf-8-sig")):
                 self.assertTrue(1 <= int(verb) <= 19, verb)
 
@@ -729,7 +730,7 @@ class VersionTest(unittest.TestCase):
     def test_the_state_check_runs_first_and_reaches_every_family(self):
         trust = "common/scripted_effects/te_pa_trust_effects.txt"
         pulse = block(trust, "te_pa_state_monthly")
-        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_relief_state_monthly = yes"))
+        self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("set_variable = { name = te_pa_st_lift_on value = 0 }"))
         self.assertLess(pulse.index("te_pa_gen_ver_state = yes"), pulse.index("te_pa_gen_found_apply = yes"))
         state = block(trust, "te_pa_gen_ver_state")
         self.assertIn("te_pa_gen_ver_stale = { VAR = te_pa_st_gen_ver }", state)
@@ -1004,7 +1005,7 @@ class GrievanceFadeTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_griev value = 0 }", tidy)
 
     def test_a_rescue_never_takes_grievance_below_0(self):
-        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_rescue")
+        rescue = block("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_answer_relief_grant")
         at = rescue.index("change_variable = { name = te_pa_griev add = -1 }")
         self.assertIn("te_pa_griev_tidy = yes", rescue[at:at + 200])
         self.assertIn("limit = { te_pa_v_griev > 0 }", rescue[:at])

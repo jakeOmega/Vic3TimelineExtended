@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from test_demographics_registry import (  # noqa: E402  (helpers and paths only: no TestCase)
-    APPLIED, DEMOG_ON_ACTIONS, EFFECTS, INH_EFFECTS, VALUES, WEALTH_EFFECTS, _block, _CountryEngine, _find,
-    _parse_script, _raw_blocks, _text)
+    APPLIED, DEMOG_ON_ACTIONS, INH_EFFECTS, VALUES, WEALTH_EFFECTS, _block, _CountryEngine, _find,
+    _parse_script, _raw_blocks, _run_alone, _text)
 
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 import demographics_effects as DE  # noqa: E402
@@ -66,9 +66,10 @@ class TestOwnershipShock(unittest.TestCase):
     def year(self, state, target=None):
         # target None: the state's own score, so the drift adds nothing and only the shock moves it
         # truncate: the engine's fixed point, where 0.3 - 0.2 is 0.1 exactly
+        # the state's yearly pulse (te_demog_state_yearly_on_action), its other calls stubbed: the score alone moves
         eng = _CountryEngine(states=[state], fixtures={"te_demog_wc_target": state["te_dg_wc"] if target is None
                                                        else target, "devastation": 0.0}, truncate=True)
-        eng._in(state, _parse_script("te_demog_wc_state_yearly = yes"))
+        _run_alone(eng, "te_demog_state_yearly_on_action", scope=state)
         return state
 
     def test_the_first_year_only_stores_the_share(self):
@@ -103,7 +104,9 @@ class TestOwnershipShock(unittest.TestCase):
                 s = self.year(self.state(ctry=40.0, priv=40.0, sown=0.2, pop=pop, prev=1e6))
                 self.assertEqual(s["te_dg_wc"], 40.0)
                 self.assertAlmostEqual(s["te_dg_wc_sown"], 0.4)
-        self.assertNotIn("te_dg_walk_pop", _block(_text(WEALTH_EFFECTS), "te_demog_wc_ownership_shock"))
+        pulse = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
+        shock = pulse[pulse.index("limit = { has_variable = te_dg_lv_ctry }"):pulse.index("limit = { devastation > 0 }")]
+        self.assertNotIn("te_dg_walk_pop", shock)
 
     def test_last_years_people_are_not_needed(self):
         s = self.state(ctry=40.0, priv=40.0, sown=0.2)
@@ -120,7 +123,7 @@ class TestOwnershipShock(unittest.TestCase):
     def test_a_state_the_walk_has_not_reached_is_left_alone(self):
         s = {"te_dg_wc": 50.0}
         self.year(s)
-        self.assertEqual(s, {"te_dg_wc": 50.0, "te_dg_wc_target": 50.0})
+        self.assertEqual(s, {"te_dg_wc": 50.0})
 
     def test_the_shock_adds_to_the_drift(self):
         s = self.year(self.state(ctry=40.0, priv=40.0, sown=0.2), target=60.0)
@@ -129,15 +132,15 @@ class TestOwnershipShock(unittest.TestCase):
     def test_a_change_of_owner_clears_the_share(self):
         s = self.state(sown=0.2)
         eng = _CountryEngine(states=[s], fixtures={})
-        eng._in(s, _parse_script("te_demog_wc_owner_change = yes"))
+        eng._in(s, _parse_script("remove_variable = te_dg_wc_sown"))
         self.assertNotIn("te_dg_wc_sown", s)
         on_actions = _text(DEMOG_ON_ACTIONS)
         self.assertIn("te_demog_wc_owner_change_on_action", _block(on_actions, "on_state_owner_change"))
-        self.assertIn("te_demog_wc_owner_change = yes", _block(on_actions, "te_demog_wc_owner_change_on_action"))
+        self.assertIn("remove_variable = te_dg_wc_sown", _block(on_actions, "te_demog_wc_owner_change_on_action"))
 
     def test_wired_into_the_state_year_before_the_clamp(self):
-        body = _block(_text(WEALTH_EFFECTS), "te_demog_wc_state_yearly")
-        self.assertLess(body.index("te_demog_wc_ownership_shock = yes"), body.index("clamp_variable"))
+        body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
+        self.assertLess(body.index("set_local_variable = { name = te_dg_wc_so value = te_demog_wc_state_owned_share }"), body.index("clamp_variable"))
         self.assertIn("te_demog_wc_capital_levels", _block(_text(VALUES), "te_demog_wc_state_owned_share"),
                       "the ownership term's capital filter")
 
@@ -150,7 +153,7 @@ class TestBoomShock(unittest.TestCase):
                              triggers={"te_banking_cycle_running": running, "banking_cycle_is_boom": boom,
                                        "banking_cycle_is_frenzy": frenzy})
         eng.vars.update(country)
-        eng.call("te_demog_wc_boom_check")
+        _run_alone(eng, "te_demog_country_monthly_on_action", keep=("te_demog_wc_national",))
         return eng.vars
 
     def test_frenzy_raises_every_score_once_a_cycle(self):
@@ -190,7 +193,7 @@ class TestBoomShock(unittest.TestCase):
             eng.triggers.update(_raw_blocks([MARKET_TRIGGERS]))
             eng.vars.update(country)
             eng.vars["finance_cycle_value"] = value
-            eng.call("te_demog_wc_boom_check")
+            _run_alone(eng, "te_demog_country_monthly_on_action", keep=("te_demog_wc_national",))
             country = eng.vars
             with self.subTest(value=value):
                 self.assertEqual(states[0]["te_dg_wc"], score)
@@ -204,8 +207,8 @@ class TestBoomShock(unittest.TestCase):
 
     def test_hooked_monthly_whatever_the_rule(self):
         body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_monthly_on_action")
-        self.assertIn("te_demog_wc_boom_check = yes", body)
-        self.assertIn("te_demog_wc_shock = { AMOUNT = 5 }", _block(_text(WEALTH_EFFECTS), "te_demog_wc_boom_check"))
+        self.assertIn("has_variable = te_dg_wc_boom", body)
+        self.assertIn("te_demog_wc_shock = { AMOUNT = 5 }", body)
 
 
 # -- Money: the hyperinflation crisis (owner, 2026-10-20) --------------------------------------------------------------
@@ -277,7 +280,7 @@ class TestLandReform(unittest.TestCase):
         eng = _CountryEngine(states=states, effects=self.NATIONAL, fixtures={"te_demog_wc_land_code": float(now)})
         if last is not None:
             eng.vars["te_dg_wc_land"] = float(last)
-        eng.call("te_demog_wc_land_reform_check")
+        _run_alone(eng, "te_demog_country_monthly_on_action", keep=("te_demog_wc_national",))
         return eng.vars
 
     def test_reform_from_serfdom_or_tenancy(self):
@@ -323,7 +326,7 @@ class TestLandReform(unittest.TestCase):
         self.assertNotIn("has_law ", body, "variants take their parent's role through has_law_or_variant")
 
     def test_hooked_monthly(self):
-        self.assertIn("te_demog_wc_land_reform_check = yes",
+        self.assertIn("set_local_variable = { name = te_dg_wc_land_now value = te_demog_wc_land_code }",
                       _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_monthly_on_action"))
 
 
@@ -564,8 +567,8 @@ class TestReturnOnCapital(unittest.TestCase):
 
     def test_hooked_before_the_yearly_refresh(self):
         body = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
-        self.assertLess(body.index("te_demog_wc_growth_update = yes"), body.index("te_demog_country_yearly = yes"))
-        self.assertIn("te_demog_wc_national = yes", _block(_text(EFFECTS), "te_demog_country_yearly"))
+        self.assertLess(body.index("te_demog_wc_growth_update = yes"), body.index("name = te_dg_lx_w"))
+        self.assertIn("te_demog_wc_national = yes", body)
 
     def test_both_panels_show_the_term(self):
         widgets = _text(WIDGETS)
@@ -586,7 +589,7 @@ class TestInequality(unittest.TestCase):
         if had is not None:
             eng.modifiers["te_demog_census_inequality"] = had
             eng.vars["te_dg_ineq"] = had
-        eng.call("te_demog_inequality_refresh")
+        _run_alone(eng, "te_demog_state_yearly_on_action")
         return eng
 
     def test_from_045_on_with_no_cap(self):
@@ -623,11 +626,14 @@ class TestInequality(unittest.TestCase):
     def test_one_refresh_site_on_the_state_pulse(self):
         sites = [p.name for p in (ROOT / "common").rglob("*.txt")
                  if "add_modifier = { name = te_demog_census_inequality" in p.read_text(encoding="utf-8-sig")]
-        self.assertEqual(sites, ["te_demog_wealth_effects.txt"])
-        self.assertIn("te_demog_inequality_refresh = yes", _block(_text(EFFECTS), "te_demog_state_yearly"))
+        self.assertEqual(sites, ["te_demog_on_actions.txt"])
+        self.assertIn("remove_modifier = te_demog_census_inequality",
+                      _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action"))
 
     def test_no_max_on_the_multiplier(self):
-        body = _block(_text(WEALTH_EFFECTS), "te_demog_inequality_refresh")
+        pulse = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
+        body = pulse[pulse.index("limit = { has_modifier = te_demog_census_inequality }"):
+                     pulse.index("te_demog_state_census = yes")]
         self.assertIn("value = { value = var:te_dg_gini subtract = 0.45 multiply = 5 min = 0 add = { value = "
                       "var:te_dg_gini subtract = 0.70 multiply = 5 min = 0 } } }", body)
         self.assertNotIn("max =", body)

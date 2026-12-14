@@ -169,7 +169,10 @@ class BombingGateTest(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 def fallback() -> tuple:
-    body = flat(ORGV_EFFECTS, "te_pa_orgv_fallback")
+    act = flat(ORGV_EFFECTS, "te_pa_orgv_act")
+    # the turn's last step, written at the end of te_pa_orgv_act
+    body = act[act.rindex("if = { limit = { NOT = { local_var:te_pa_orgv_done ?= 1 } te_pa_osa_armed = yes "
+                          "te_pa_orgv_explosives = no"):]
     aims = {int(c) for c in re.findall(r"var:te_pa_goal \?= (\d+)", body)}
     verbs = re.findall(r"te_pa_orgv_try = \{ V = (\w+) \}", body)
     return aims, verbs, body
@@ -220,7 +223,7 @@ def readings():
 class FallbackTest(unittest.TestCase):
     def test_the_fallback_is_the_turns_last_step(self):
         act = flat(ORGV_EFFECTS, "te_pa_orgv_act")
-        self.assertTrue(act.rstrip(" }").endswith("te_pa_orgv_fallback = yes"))
+        self.assertTrue(act.rstrip(" }").endswith("te_pa_orgv_try = { V = terms"))
         aims, verbs, body = fallback()
         self.assertEqual(verbs, ["street_fight", "terms"])
         for line in ("NOT = { local_var:te_pa_orgv_done ?= 1 }", "te_pa_osa_armed = yes", "te_pa_orgv_explosives = no"):
@@ -323,7 +326,7 @@ class SweepTest(unittest.TestCase):
 
     def test_the_ai_reads_the_whole_test(self):
         for rel, name in (("common/scripted_effects/te_pa_osa_effects.txt", "te_pa_org_ai_armed"),
-                          ("common/scripted_effects/te_pa_orgv_b_effects.txt", "te_pa_org_regicide_ai")):
+                          ("common/scripted_effects/te_pa_orgv_b_effects.txt", "te_pa_org_regicide_answer")):
             with self.subTest(name=name):
                 self.assertIn("te_pa_osa_can_sweep = yes", flat(rel, name))
 
@@ -405,12 +408,12 @@ def readers(name: str) -> set:
 class UnderWayTest(unittest.TestCase):
     def test_only_the_starts_read_a_gate(self):
         self.assertEqual(readers("te_pa_orgv_explosives"),
-                         {can(v) for v in BOMBINGS} | {"te_pa_orgv_fallback"})
+                         {can(v) for v in BOMBINGS} | {"te_pa_orgv_act"})
         self.assertEqual(readers("te_pa_osa_sweep_tech"),
                          {"te_pa_osa_can_sweep", "te_pa_osa_sweep_row", "te_pa_org.2", "te_pa_org.3", "te_pa_org.30",
                           "te_pa_org.31", "te_pa_org.32"})
         self.assertEqual(readers("te_pa_osa_can_sweep"),
-                         {"te_pa_org_ai_armed", "te_pa_org_regicide_ai", "te_pa_org.2", "te_pa_org.3",
+                         {"te_pa_org_ai_armed", "te_pa_org_regicide_answer", "te_pa_org.2", "te_pa_org.3",
                           "te_pa_org.30", "te_pa_org.31", "te_pa_org.32"})
         # the technology is read only through the gates (and Protect's figure), never by a running clock; the firms'
         # research and espionage read every technology by key from generated lists (te_pa_gen_*, te_pa_ledger_tech),

@@ -2502,14 +2502,14 @@ class AreaTest(unittest.TestCase):
         # te_jmap_continent's 1-6 mean one continent in the marking trigger, the default (the capital's), the buttons
         # and the words
         pick = " ".join(block(self.triggers, "te_jmap_state_in_continent").split())
-        default = " ".join(block(code(EFFECTS), "te_jmap_default_continent").split())
+        default = " ".join(block(code(EFFECTS), "te_jmap_set_area").split())
         custom = code("common/customizable_localization/te_journal_map_custom_loc.txt")
         for number, continent in enumerate(self.CONTINENTS, 1):
             with self.subTest(continent=continent):
                 self.assertIn(f"limit = {{ te_jmap_continent = {number} }} te_jmap_in_continent_{continent} = yes", pick)
                 self.assertEqual(OptionsTest.OPTIONS[f"te_jmap_continent_{continent}_sgui"][2], number)
                 if number == 1:
-                    self.assertTrue(default.startswith("set_global_variable = { name = te_jmap_opt_cont value = 1 }"),
+                    self.assertIn("set_global_variable = { name = te_jmap_opt_cont value = 1 }", default,
                                     "Europe where the capital is in none of the others")
                 else:
                     self.assertIn(f"limit = {{ capital ?= {{ te_jmap_in_continent_{continent} = yes }} }} "

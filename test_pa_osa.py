@@ -884,7 +884,7 @@ class SuppressSelfCheckTest(unittest.TestCase):
     at that country's next quarter, and gives no verdict where the pairing would no longer hold the suppression."""
 
     def test_the_arm_holds_the_movement_itself(self):
-        arm = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress")
+        arm = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
         self.assertIn("limit = { NOT = { has_global_variable = te_pa_sc_org_supp2_month } "
                       "NOT = { has_global_variable = te_pa_sc_org_supp2_read } }", arm)
         for name, value in (("month", "te_history_month_index"), ("mv", "this"), ("mvn", "te_pa_gen_mv_n"),
@@ -893,8 +893,8 @@ class SuppressSelfCheckTest(unittest.TestCase):
                 self.assertIn(f"set_global_variable = {{ name = te_pa_sc_org_supp2_{name} value = {value} }}", arm)
         # armed by the pairing's suppression, after its mark
         pair = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
-        self.assertLess(pair.index("set_suppression = yes"), pair.index("te_pa_osa_selfcheck_suppress = yes"))
-        self.assertLess(pair.index("name = te_pa_org_ai_supp value = 1"), pair.index("te_pa_osa_selfcheck_suppress = yes"))
+        self.assertLess(pair.index("set_suppression = yes"), pair.index("NOT = { has_global_variable = te_pa_sc_org_supp2_month }"))
+        self.assertLess(pair.index("name = te_pa_org_ai_supp value = 1"), pair.index("NOT = { has_global_variable = te_pa_sc_org_supp2_month }"))
         # every global the arm sets, the drop removes
         armed = set(re.findall(r"set_global_variable = \{ name = (te_pa_sc_org_supp2_\w+)", arm))
         dropped = set(re.findall(r"remove_global_variable = (\w+)", flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_drop")))
@@ -959,7 +959,7 @@ class SuppressSelfCheckTest(unittest.TestCase):
 
     def test_each_figure_a_line_prints_is_set_and_the_staged_ones_removed(self):
         read = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress_read")
-        arm = flat(OSA_EFFECTS, "te_pa_osa_selfcheck_suppress")
+        arm = flat(OSA_EFFECTS, "te_pa_org_ai_pair")
         printed = set(re.findall(r"GetGlobalVariable\('(\w+)'\)", read))
         set_here = set(re.findall(r"set_global_variable = \{ name = (\w+)", read + arm))
         self.assertTrue(printed)

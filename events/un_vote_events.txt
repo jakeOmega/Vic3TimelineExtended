@@ -1089,7 +1089,47 @@ un_vote.2 = {
 		# un_resolution_history and free the vote lock. The option below applies
 		# the outcome; everything it reads is on the resolution, not the lock.
 		scope:un_resolution = {
-			un_resolution_decide = yes
+			# Settle the vote: swap un_res_voting for un_res_passed or un_res_failed.
+			# Expulsion and charter reform need a 2/3 supermajority of current members
+			# (un_resolution_needs_supermajority); every other topic a simple majority
+			# (more yes than no votes).
+			# Scope: resolution container
+			remove_tag = un_res_voting
+			if = {
+				limit = { un_resolution_needs_supermajority = yes }
+				if = {
+					limit = { un_vote_supermajority_passed >= 0 }
+					add_tag = un_res_passed
+				}
+				else = {
+					add_tag = un_res_failed
+				}
+			}
+			else_if = {
+				limit = { un_res_margin >= 1 }
+				add_tag = un_res_passed
+				# Veto restraint (Charter Reform II; redesign phase 5, §4.1): once the charter
+				# carries both reforms, a veto no longer stops a resolution that a two-thirds
+				# supermajority of the members with a vote has carried. The resolution loses
+				# its un_res_vetoed tag, so un_vote.2 applies the full form, and carries
+				# un_res_veto_overridden for the record. The vetoer has already paid for its
+				# veto (the credibility entry, un_events.11). The un_res_vetoed tag was set
+				# when the veto was cast, so it is readable here; the passed tag is not
+				# re-read, which is why this sits inside the branch that set it.
+				# Scope: resolution container (a simple-majority topic just carried)
+				if = {
+					limit = {
+						has_tag = un_res_vetoed
+						un_charter_level_value >= 2
+						un_vote_supermajority_passed >= 0
+					}
+					remove_tag = un_res_vetoed
+					add_tag = un_res_veto_overridden
+				}
+			}
+			else = {
+				add_tag = un_res_failed
+			}
 			var:un_res_proposer ?= { save_scope_as = un_vote_proposer }
 			var:un_res_target ?= { save_scope_as = un_vote_target }
 			# The last permanent member to veto: the vetoed-ICC branch below
@@ -1399,7 +1439,25 @@ un_vote.2 = {
 					un_ledger_entry = { PILLAR = credibility POINTS = 1.5 REASON = 1 }
 				}
 				hidden_effect = {
-					un_charter_adopt_reform = yes
+					# A charter reform carried the Assembly un-vetoed: the charter gains the
+					# resolution's stage, the ceiling rises, and the pressure count starts again
+					# for the next reform. A resolution tabled for a stage the charter has already
+					# reached (two reforms tabled back to back across a save load) changes nothing.
+					# Scope: any, with scope:un_resolution the carried resolution
+					if = {
+						limit = {
+							scope:un_resolution ?= {
+								has_variable = un_res_charter_stage
+								var:un_res_charter_stage > un_charter_level_value
+							}
+						}
+						set_global_variable = {
+							name = un_charter_level
+							value = scope:un_resolution.var:un_res_charter_stage
+						}
+						set_global_variable = { name = un_charter_pressure_months value = 0 }
+						un_ledger_entry = { PILLAR = credibility POINTS = 2 REASON = 14 }
+					}
 				}
 			}
 			else_if = {
@@ -2744,7 +2802,38 @@ un_vote.4 = {
 		}
 		if = {
 			limit = { is_ai = yes }
-			un_vote_ai_draws = yes
+			# An AI member's casting month and misreading on scope:un_resolution, drawn
+			# once per resolution (docs/superpowers/archive/specs/2026-09-27-un-vote-lobbying-design.md
+			# §1). It votes at the monthly pulse of its month, by the lean it has then; the
+			# chamber shows the other members its lean plus the misreading, as a band.
+			# Drawn at its first un_vote.4 of the session: on the day the resolution opens
+			# for a member at that time, later for a member that joins mid-session or a
+			# resolution already open when the save was loaded — which then votes no
+			# earlier than next month.
+			# Scope: the AI member (= ROOT, un_vote.4), with scope:un_resolution saved
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = un_vote_draw_res }
+						NOT = { var:un_vote_draw_res ?= scope:un_resolution }
+					}
+				}
+				set_variable = { name = un_vote_draw_res value = scope:un_resolution }
+				random_list = {
+					1 = { set_variable = { name = un_vote_cast_month value = 9 } }
+					1 = { set_variable = { name = un_vote_cast_month value = 10 } }
+					1 = { set_variable = { name = un_vote_cast_month value = 11 } }
+				}
+				random_list = {
+					1 = { set_variable = { name = un_lean_misread value = -10 } }
+					1 = { set_variable = { name = un_lean_misread value = 0 } }
+					1 = { set_variable = { name = un_lean_misread value = 10 } }
+				}
+				if = {
+					limit = { var:un_vote_cast_month < un_res_next_month }
+					set_variable = { name = un_vote_cast_month value = un_res_next_month }
+				}
+			}
 		}
 		un_lean_snapshot = yes
 		if = {
@@ -2753,13 +2842,59 @@ un_vote.4 = {
 				un_vote_can_cast_ballot = yes
 				un_vote_ai_cast_due = yes
 			}
-			un_vote_ai_cast = yes
+			# The AI's ballot: the lean, plus noise, decides. A permanent member vetoes a
+			# binding resolution when its lean without the pledge term (and without noise)
+			# is at or below the veto line (un_vote_ai_should_veto); otherwise it votes yes
+			# when lean + noise > 0. The same three effects a human's ballot runs
+			# (un_vote_cast_effects.txt) record the vote, so the tally, lobbying
+			# settlement and IG reactions are identical. Cast from un_vote.4 at the
+			# member's casting month (un_vote_ai_cast_due), never earlier.
+			# Scope: the voter (= ROOT), after un_lean_snapshot, with the same saved scopes
+			set_variable = { name = un_lean_roll value = var:un_lean_total }
+			random_list = {
+				20 = { change_variable = { name = un_lean_roll add = -20 } }
+				20 = { change_variable = { name = un_lean_roll add = -10 } }
+				20 = { }
+				20 = { change_variable = { name = un_lean_roll add = 10 } }
+				20 = { change_variable = { name = un_lean_roll add = 20 } }
+			}
+			if = {
+				limit = { un_vote_ai_should_veto = yes }
+				un_vote_cast_veto = yes
+			}
+			else_if = {
+				limit = { var:un_lean_roll > 0 }
+				un_vote_cast_yes = yes
+			}
+			else = {
+				un_vote_cast_no = yes
+			}
+			remove_variable = un_lean_roll
 		}
 		# The chamber's Delegations rows: this member's place, and the rows
 		# re-sorted (un_dossier_effects.txt).
 		if = {
 			limit = { is_ai = yes }
-			un_deleg_refresh_self = yes
+			# Scope: the AI member (= ROOT, un_vote.4), after the snapshot and any cast,
+			# with scope:un_resolution saved
+			if = {
+				limit = { un_vote_can_cast_ballot = yes }
+				set_variable = { name = un_deleg_key value = un_deleg_key_value }
+				scope:un_resolution = {
+					if = {
+						limit = { NOT = { un_lobby_in_list = { LIST = un_res_delegates COUNTRY = ROOT } } }
+						add_to_variable_list = { name = un_res_delegates target = ROOT }
+					}
+				}
+			}
+			else = {
+				scope:un_resolution = {
+					if = {
+						limit = { un_lobby_in_list = { LIST = un_res_delegates COUNTRY = ROOT } }
+						remove_list_variable = { name = un_res_delegates target = ROOT }
+					}
+				}
+			}
 		}
 	}
 }

@@ -467,7 +467,17 @@ te_fric_country_step = {
 			max = te_fric_max
 		}
 	}
-	te_fric_country_log = yes
+	# THIS = a country, after its step: a TE_FRICTION line for the player and the great powers, to calibrate the sizes from
+	# observer runs (package 1; scripts/analysis/cultural_friction_model.py reads them).
+	if = {
+		limit = {
+			OR = {
+				is_player = yes
+				country_rank >= rank_value:great_power
+			}
+		}
+		debug_log = "TE_FRICTION tag=[THIS.GetCountry.GetTagName] f=[THIS.ScriptValue('te_fric_show_f')|2] B=[THIS.ScriptValue('te_fric_show_b')|2] s=[THIS.ScriptValue('te_fric_show_s')|1] acc=[THIS.ScriptValue('te_fric_show_acc')|1] X=[THIS.ScriptValue('te_fric_show_x')|3] gap=[THIS.ScriptValue('te_fric_show_gap')|2] m=[THIS.ScriptValue('te_fric_show_m')|3] Xe=[THIS.ScriptValue('te_fric_show_xe')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 }
 
 # THIS = a country: its figures go (the rule off; no incorporated people). The militancy term then reads 0, and each
@@ -515,20 +525,6 @@ te_fric_country_clear = {
 	}
 }
 
-# THIS = a country, after its step: a TE_FRICTION line for the player and the great powers, to calibrate the sizes from
-# observer runs (package 1; scripts/analysis/cultural_friction_model.py reads them).
-te_fric_country_log = {
-	if = {
-		limit = {
-			OR = {
-				is_player = yes
-				country_rank >= rank_value:great_power
-			}
-		}
-		debug_log = "TE_FRICTION tag=[THIS.GetCountry.GetTagName] f=[THIS.ScriptValue('te_fric_show_f')|2] B=[THIS.ScriptValue('te_fric_show_b')|2] s=[THIS.ScriptValue('te_fric_show_s')|1] acc=[THIS.ScriptValue('te_fric_show_acc')|1] X=[THIS.ScriptValue('te_fric_show_x')|3] gap=[THIS.ScriptValue('te_fric_show_gap')|2] m=[THIS.ScriptValue('te_fric_show_m')|3] Xe=[THIS.ScriptValue('te_fric_show_xe')|3] date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-}
-
 # ===========================================================================
 # What it moves (§ 5.1): four state modifiers, from each incorporated state's yearly pulse
 # ===========================================================================
@@ -541,7 +537,15 @@ te_fric_country_log = {
 # (the rule switched off, § 8.2) the four come off here and nothing goes back.
 te_fric_state_refresh = {
 	# the self-check friction_support_read's reading, before anything is removed (removals aren't visible in the block)
-	te_fric_selfcheck_support_before = yes
+	# U2, friction_support_read. THIS = a state, te_fric_state_refresh, before it removes anything: the state's
+	# cultural-majority support multiplier as the engine reads it now (local te_fr_u2b), its four modifiers' part of it
+	# given at the last refresh (te_fr_cmm) still in it.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_fric_u2_done }
+		}
+		set_local_variable = { name = te_fr_u2b value = modifier:state_pop_support_movement_cultural_majority_mult }
+	}
 	if = {
 		limit = { has_modifier = te_fric_friction }
 		remove_modifier = te_fric_friction
@@ -745,18 +749,6 @@ te_fric_selfcheck_flow = {
 	}
 }
 
-# U2, friction_support_read. THIS = a state, te_fric_state_refresh, before it removes anything: the state's
-# cultural-majority support multiplier as the engine reads it now (local te_fr_u2b), its four modifiers' part of it
-# given at the last refresh (te_fr_cmm) still in it.
-te_fric_selfcheck_support_before = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_fric_u2_done }
-		}
-		set_local_variable = { name = te_fr_u2b value = modifier:state_pop_support_movement_cultural_majority_mult }
-	}
-}
-
 # THIS = a state, te_fric_state_refresh, its four modifiers added again (local te_fr_cm their cultural-majority part).
 # Once a game, at the first refresh with X_eff of 0.2 or more whose part moved by 0.05 or more since the last (so a
 # modifier the engine doesn't read can't pass as one that moved nothing), the multiplier the engine should read is
@@ -815,35 +807,3 @@ te_fric_selfcheck_support_arm = {
 	}
 }
 
-# THIS = a state holding te_fr_u2_want (te_fric.1, a week after te_fric_selfcheck_support_arm): the engine's
-# cultural-majority support multiplier against the one wanted, to 0.01 (other lines may have moved in the week: a
-# BROKEN line names both figures).
-te_fric_selfcheck_support_verdict = {
-	set_variable = { name = te_fr_u2_now value = modifier:state_pop_support_movement_cultural_majority_mult }
-	set_local_variable = {
-		name = te_fr_u2d
-		value = {
-			value = var:te_fr_u2_now
-			subtract = var:te_fr_u2_want
-		}
-	}
-	if = {
-		limit = { local_var:te_fr_u2d < 0 }
-		set_local_variable = {
-			name = te_fr_u2d
-			value = {
-				value = local_var:te_fr_u2d
-				multiply = -1
-			}
-		}
-	}
-	if = {
-		limit = { local_var:te_fr_u2d <= 0.01 }
-		debug_log = "TE_SELF_CHECK OK friction_support_read state=[THIS.GetState.GetNameNoFormatting] read=[THIS.Var('te_fr_u2_now').GetValue|3] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the state sums the four modifiers' support lines at their multipliers) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	else = {
-		debug_log = "TE_SELF_CHECK BROKEN friction_support_read state=[THIS.GetState.GetNameNoFormatting] read=[THIS.Var('te_fr_u2_now').GetValue|3] want=[THIS.Var('te_fr_u2_want').GetValue|3] (the state's sum is not the four modifiers at their multipliers, or another line moved in the week; the fallback is a ladder of static modifiers at tenths: cultural_friction.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-	remove_variable = te_fr_u2_now
-	remove_variable = te_fr_u2_want
-}

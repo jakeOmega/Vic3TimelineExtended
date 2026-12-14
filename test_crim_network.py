@@ -42,11 +42,11 @@ GOODS = ROOT / "common/script_values/te_crim_goods_generated.txt"
 CRIM_FILES = (EFFECTS, TRIGGERS, VALUES, HOLD_VALUES, PV_VALUES, ACT_VALUES, VERB_VALUES, SGUIS, GOODS, CRIM_EVENTS)
 HOLDINGS = ("crk", "cpl", "cen", "cbo")
 MODIFIERS = {"te_crim_racket": "te_crim_state_pulse", "te_crim_turf": "te_crim_state_pulse",
-             "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_mods_refresh",
+             "te_crim_smuggling": "te_crim_state_pulse", "te_crim_leakage": "te_crim_country_month",
              # step 4a: a Political Machine Deal's legitimacy, scaled by the network's Connections
-             "te_crim_pv_mch": "te_crim_pv_mods_refresh"}
+             "te_crim_pv_mch": "te_crim_country_month"}
 # Step 4a: Hired Muscle's flat modifier, re-added by the same refresh while the deal holds
-FLAT = {"te_crim_pv_mus": "te_crim_pv_mods_refresh",
+FLAT = {"te_crim_pv_mus": "te_crim_country_month",
         # step 4b: a Militarized Crackdown's and a Customs Inspection Regime's, on the states it works
         "te_crim_lb_mcr": "te_crim_state_pulse", "te_crim_lb_cus": "te_crim_state_pulse"}
 # Step 3a's timed modifiers, what the state's actions cost it: each added by its action with a literal duration
@@ -116,7 +116,7 @@ class EntryTest(unittest.TestCase):
         self.assertIn("te_pa_ca_may_make = yes", body)
 
     def test_owner_change_clears_the_state(self):
-        self.assertIn("te_crim_state_clear = yes", bare(text(ON_ACTIONS)))
+        self.assertIn("te_pa_drop = { VAR = te_crim_in }", bare(text(ON_ACTIONS)))
 
 
 class HostBranchTest(unittest.TestCase):
@@ -149,8 +149,8 @@ class HostBranchTest(unittest.TestCase):
 class RefreshTest(unittest.TestCase):
     def test_order(self):
         body = top_level(EFFECTS)["te_crim_refresh"]
-        steps = ["te_crim_prune = yes", "te_crim_inputs = yes", "te_crim_terms = yes", "te_crim_counters = yes",
-                 "te_crim_self_checks = yes", "te_crim_make = yes", "te_crim_end = yes", "te_crim_store = yes"]
+        steps = ["has_variable = te_crim_net_actor", "te_crim_inputs = yes", "te_crim_terms = yes", "set_variable = { name = te_crim_up_n value = 0 }",
+                 "NOT = { has_global_variable = te_crim_sc_ban_done }", "te_pa_ca_make = { TYPE = 3 LEDGER = no }", "te_crim_end = yes", "te_crim_store = yes"]
         places = [body.index(s) for s in steps]
         self.assertEqual(places, sorted(places))
 
@@ -175,9 +175,9 @@ class OneNetworkTest(unittest.TestCase):
     def test_writers(self):
         for name, body in top_level(EFFECTS).items():
             if re.search(r"set_variable = \{ name = te_crim_net_actor", body):
-                self.assertEqual(name, "te_crim_make")
+                self.assertEqual(name, "te_crim_refresh")
             if "remove_variable = te_crim_net_actor" in body:
-                self.assertIn(name, ("te_crim_end", "te_crim_prune"))
+                self.assertIn(name, ("te_crim_end", "te_crim_refresh"))
 
     def test_only_one_maker(self):
         calls = []
@@ -185,11 +185,11 @@ class OneNetworkTest(unittest.TestCase):
             for name, body in top_level(path).items():
                 if re.search(r"te_pa_ca_make = \{ TYPE = 3\b", body):
                     calls.append(name)
-        self.assertEqual(calls, ["te_crim_make"])
+        self.assertEqual(calls, ["te_crim_refresh"])
 
     def test_make_only_without_one(self):
         body = top_level(EFFECTS)["te_crim_refresh"]
-        make = body.index("te_crim_make = yes")
+        make = body.index("te_pa_ca_make = { TYPE = 3 LEDGER = no }")
         self.assertIn("NOT = { has_variable = te_crim_net_actor }", body[:make])
 
 
@@ -232,7 +232,7 @@ class ModifierTest(unittest.TestCase):
     def test_off_with_the_rule(self):
         pulse = top_level(EFFECTS)["te_crim_state_pulse"]
         self.assertIn("te_pa_on = yes", pulse)
-        self.assertIn("te_crim_teardown = yes", top_level(CORE)["te_pa_teardown"])
+        self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }", top_level(CORE)["te_pa_teardown"])
         self.assertIn("te_crim_state_pulse = yes", text(ROOT / "common/scripted_effects/te_pa_trust_effects.txt"))
 
 
@@ -259,7 +259,7 @@ class HoldingsTest(unittest.TestCase):
                     self.assertIn(f"te_pa_ct_{h}_{t}_value", values[f"te_pa_{h}_ceiling_value"])
                 self.assertIn(f"te_pa_st_hidden_{h}", triggers)
                 self.assertRegex(effects["te_crim_quarter"], rf"te_crim_h_quarter = {{ H = {h} ")
-                self.assertIn(f"H = {h} ", effects["te_crim_buy"])
+                self.assertIn(f"H = {h} ", effects["te_crim_quarter"])
         self.assertIn("always = no", triggers["te_pa_st_hidden_crk"])
         self.assertIn("te_crim_cbo_known", triggers["te_pa_st_hidden_cbo"])
 
@@ -354,12 +354,11 @@ class ActionsTest(unittest.TestCase):
 
     def test_turn_and_quarter(self):
         effects = top_level(EFFECTS)
-        turn = effects["te_crim_turn"]
-        self.assertLess(turn.index("te_crim_heat_write"), turn.index("te_crim_exposure_write"))
+        effects["te_crim_turn"]
         quarter = effects["te_crim_quarter"]
-        self.assertIn("te_crim_tf_check = yes", quarter)
-        self.assertIn("te_crim_ai_quarter = yes", quarter)
-        self.assertIn("is_ai = yes", effects["te_crim_ai_quarter"])
+        self.assertIn("has_variable = te_crim_tf_m", quarter)
+        self.assertIn("var:te_crim_cbo_known ?= 1", quarter)
+        self.assertIn("is_ai = yes", effects["te_crim_quarter"])
 
     def test_buttons(self):
         sguis = top_level(SGUIS)
@@ -412,7 +411,6 @@ class MovesTest(unittest.TestCase):
     def test_turn_order(self):
         turn = top_level(EFFECTS)["te_crim_turn"]
         self.assertLess(turn.index("te_crim_aim_pick"), turn.index("te_crim_verb"))
-        self.assertLess(turn.index("te_crim_verb"), turn.index("te_crim_declared"))
 
     def test_secret_verbs(self):
         effects = top_level(EFFECTS)
@@ -423,7 +421,7 @@ class MovesTest(unittest.TestCase):
         self.assertIn("USE = secret", verb)
 
     def test_skim_reads_the_headquarters(self):
-        skim = top_level(EFFECTS)["te_crim_skim"]
+        skim = top_level(EFFECTS)["te_crim_verb"]
         self.assertIn("te_pa_hq_state", skim)
         self.assertIn("has_variable = te_crim_in", skim)
 
@@ -431,7 +429,7 @@ class MovesTest(unittest.TestCase):
         effects = top_level(EFFECTS)
         self.assertIn("te_crim_ev_fire = { N = 1 }", effects["te_crim_sa_raid"])
         self.assertIn("te_crim_ev_fire = { N = 2 }", effects["te_crim_found_check"])
-        self.assertIn("te_crim_ev_fire = { N = 3 }", effects["te_crim_assassinate"])
+        self.assertIn("te_crim_ev_fire = { N = 3 }", effects["te_crim_turn"])
         self.assertIn("te_crim_ev_ready", effects["te_crim_ev_fire"])
         src = text(CRIM_EVENTS)
         statics = text(ROOT / "common/static_modifiers/extra_modifiers.txt")

@@ -1142,9 +1142,9 @@ class PrivateActorsTest(unittest.TestCase):
         self.assertLess(branch.index("TE_AIP E pa_answer"), branch.index("else = {"))
         self.assertIn("set_variable = { name = te_aip_pa_kind value = var:te_pa_move_kind }", hook)
         self.assertIn("set_variable = { name = te_aip_pa_mv_firm value = scope:te_pa_l_actor }", hook)
-        # The state's own grant (te_pa_sa_charter) logs a line 31 with no move declared.
+        # The state's own grant (Grant a Charter's button) logs a line 31 with no move declared.
         self.assertIn("te_pa_move_log = { VERB = 31 KIND = charter }",
-                      text(ROOT / "common/scripted_effects/te_pa_actions_effects.txt"))
+                      text(ROOT / "common/scripted_guis/te_pa_sguis.txt"))
 
 
 def pa_log(countries: int = 25, years: range = range(1840, 1860)) -> list[str]:

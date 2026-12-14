@@ -568,7 +568,7 @@ class StructureTest(unittest.TestCase):
         # Three years: longer than the 26 months between Mars launch windows.
         self.assertEqual(self.constants["sr_ai_mission_guard_months_limit"], 36)
         self.assertEqual(self.constants["sr_ai_program_unaffordable_months_limit"], 12)
-        demolish = blocks(read(EFFECTS))["sr_ai_program_demolish"]
+        demolish = blocks(read(EFFECTS))["sr_ai_mission_budget_monthly"]
         self.assertRegex(demolish, r"name = sr_ai_program_demolished value = yes days = 1825 \}")
         self.assertIn("remove_building = building_space_program", demolish)
 

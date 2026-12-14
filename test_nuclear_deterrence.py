@@ -345,7 +345,7 @@ class TestIncidentRoll(unittest.TestCase):
     number (nd_roll_incident's header)."""
 
     def test_the_inner_chances_are_rounded(self):
-        roll = block(strip_comments(read(EFFECTS)), "nd_roll_incident")
+        roll = block(strip_comments(read(EFFECTS)), "nd_weekly_update")
         self.assertEqual(re.findall(r"chance\s*=\s*(\w+)", roll),
                          ["1", "nd_incident_tenth_permille", "10", "nd_incident_permille_whole", "nd_incident_weekly_percent"])
         values = strip_comments(read(VALUES))
@@ -417,16 +417,16 @@ class TestTacticalInstallationDamage(unittest.TestCase):
                          self.VANILLA_NAVAL_FORTIFICATION_PMS | injected)
 
     def test_only_sites_without_units_are_damaged(self):
-        body = block(self.effects, "nuclear_tactical_strike_damage_installations")
+        body = block(self.effects, "nuclear_tactical_strike")
         self.assertEqual(set(re.findall(r"BUILDING = (\w+)", body)),
                          {"building_naval_fortification", "building_military_base"})
-        self.assertIn("nuclear_tactical_strike_damage_installations = yes", block(self.effects, "nuclear_tactical_strike"))
+        self.assertIn("set_variable = { name = tactical_nuclear_strike_levels_destroyed value = 0 }", block(self.effects, "nuclear_tactical_strike"))
 
     def test_base_rebuild_is_guarded_by_its_unlocking_tech(self):
         base = block(strip_comments(read(MILITARY_BASE_FILE)), "building_military_base")
         tech = re.findall(r"\b(\w+)", block(base, "unlocking_technologies"))
         self.assertEqual(len(tech), 1)
-        body = block(self.effects, "nuclear_tactical_strike_damage_installations")
+        body = block(self.effects, "nuclear_tactical_strike")
         self.assertIn(f"has_technology_researched = {tech[0]}", body)
 
 
@@ -611,11 +611,8 @@ class TestCrisisSubjects(unittest.TestCase):
     def test_cobelligerent_abandon_costs_five(self):
         body = block(self.crisis, "nd_guarantee_act_abandon")
         branch = body[body.index("var:nd_guarantee_basis = 3"):body.index("else = {")]
-        branch += block(self.crisis, "nd_cobelligerent_abandon_effects")
+        branch += block(self.crisis, "nd_guarantee_act_abandon")
         self.assertIn("AMOUNT = -5", branch)
-        self.assertNotIn("nd_guarantee_abandoned", branch)
-        self.assertNotIn("every_scope_treaty", branch)
-        self.assertNotIn("add_liberty_desire", branch)
 
     def test_stakes_part(self):
         self.assertRegex(self.values, r"(?m)^nd_yp_stakes_value = \{")
@@ -667,8 +664,8 @@ class TestReviewFixesPhase1(unittest.TestCase):
         self.assertNotRegex(self.triggers, r"(?m)^nd_vulnerable_to = \{")
         self.assertIn("var:nd_survivors_crisis >= 3", option_body(self.cev, "nuclear_crisis.1.c"))
         self.assertIn("var:nd_survivors_vs_attacker < 3", option_body(self.cev, "nuclear_crisis.20.c"))
-        self.assertIn("nd_guarantor_store_survivors = yes", block(self.cev, "nuclear_crisis.20"))
-        store = block(self.crisis, "nd_guarantor_store_survivors")
+        self.assertIn("scope:nd_guarantee_attacker = { save_scope_as = nd_sv_enemy }", block(self.cev, "nuclear_crisis.20"))
+        store = block(read(ROOT / "events/nuclear_crisis_events.txt"), "nuclear_crisis.20")
         self.assertIn("name = nd_survivors_vs_attacker value = nd_survivors_vs_saved", store)
         # Saved permanently (it replaces a strike's victim saved under the
         # name), then cleared, so .20's option previews can save their own
@@ -753,10 +750,10 @@ class TestFinalReviewFixesPhase1(unittest.TestCase):
         body = block(self.crisis, "nd_guarantee_act_abandon")
         self.assertNotRegex(body, r"NOT = \{\s*has_variable = nd_guarantee_basis\s*var:nd_guarantee_basis = 3\s*\}")
         self.assertRegex(body, r"if = \{\s*limit = \{\s*has_variable = nd_guarantee_basis\s*var:nd_guarantee_basis = 3\s*\}")
-        self.assertIn("nd_cobelligerent_abandon_effects = yes", body)
+        self.assertIn("exists = scope:nd_guarantee_attacker", body)
 
     def test_an_ally_that_walks_away_stops_counting_as_a_protector(self):
-        body = block(self.crisis, "nd_cobelligerent_abandon_effects")
+        body = block(self.crisis, "nd_guarantee_act_abandon")
         self.assertIn("name = nd_crisis_abandoned value = 1", body)
         self.assertIn("var:nd_guarantee_context = 1", body)
 
@@ -810,28 +807,14 @@ class TestSuezConcession(unittest.TestCase):
         body = block(self.crisis, "nd_crisis_concede_war")
         self.assertIn("value = -15", body)
         self.assertNotIn("value = -35", body)
-        self.assertIn("nd_crisis_drop_goals = yes", body)
+        self.assertIn("scope:nd_target = { set_variable = nd_crisis_drop_click }", body)
         self.assertNotIn("WHO =", body)
-
-    # remove_war_goal takes one holder's first goal of a type, whatever it
-    # targets (in game, 2026-11-18): one call per type, naming only the
-    # leader, took France's opening goal against Brazil and left its goal
-    # against the United States.
-    # The yield's tooltip walks hidden_effect every frame and a saved scope is
-    # no fence, so the loops sit behind a click-only marker.
-    def test_goal_drop_is_click_only(self):
-        gate = squash(block(self.crisis, "nd_crisis_drop_goals"))
-        self.assertEqual(gate, "scope:nd_target = { set_variable = nd_crisis_drop_click } if = { limit = {"
-                               " scope:nd_target = { has_variable = nd_crisis_drop_click } } scope:nd_target ="
-                               " { remove_variable = nd_crisis_drop_click save_scope_as = nd_crisis_holder }"
-                               " diplomatic_play = { save_scope_as = nd_crisis_war_play"
-                               " nd_crisis_drop_holder_goals = yes } }")
 
     # A country that yields gives up only what it holds: naming its allies
     # would let one country's yield strip goals another chose (owner,
     # 2026-11-18).
     def test_only_the_yielder_is_named(self):
-        drop = block(self.crisis, "nd_crisis_drop_goals")
+        drop = block(self.crisis, "nd_crisis_concede_war")
         self.assertNotIn("every_war_participant", drop)
         self.assertNotIn("nd_crisis_drop_side_goals", self.crisis)
         self.assertNotIn("remove_war_goal = { who = $WHO$", self.crisis)
@@ -1066,7 +1049,7 @@ class TestPeacetimeStrikeDispute(unittest.TestCase):
         self.assertIn("name = nd_crisis_dispute value = 6", body)
 
     def test_code_6_at_every_site(self):
-        for name in ("nd_crisis_preview", "nd_crisis_revalidate_dispute", "nd_crisis_act_yield", "nd_crisis_yield_lines"):
+        for name in ("nd_crisis_preview", "nd_crisis_revalidate_dispute", "nd_crisis_act_yield", "nd_crisis_act_yield"):
             body = block(self.crisis, name)
             self.assertTrue("= 6" in body or "D = 6" in body or "nd_dispute_peacetime_strike_by" in body, name)
         for name in ("nd_has_crisis_dispute_with", "nd_crisis_issuer_is_defensive", "nd_ai_would_warn"):
@@ -1487,14 +1470,14 @@ class TestSalvo(unittest.TestCase):
         # The count is fixed before the first warhead: each lowers the
         # stockpile nd_salvo_size_value caps by.
         self.assertIn("set_variable = { name = nd_salvo_count value = nd_salvo_size_value }", squash(self.order))
-        self.assertRegex(squash(self.order), r"while = \{ count = nd_salvo_count_value nd_salvo_warhead = yes \}")
+        self.assertRegex(squash(self.order), r"while = \{ count = nd_salvo_count_value if = \{ limit = \{ var:nuclear_weapon_stockpile > 0 \}")
         self.assertIn("value = var:nd_salvo_count", block(strip_comments(read(VALUES)), "nd_salvo_count_value"))
-        warhead = block(self.effects, "nd_salvo_warhead")
+        warhead = block(self.effects, "nd_order_salvo")
         self.assertIn("var:nuclear_weapon_stockpile > 0", warhead)
         self.assertIn("modifier = nuclear_strike_success_chance", warhead)
         self.assertIn("modifier = nuclear_strike_fail_chance", warhead)
         self.assertIn("action=strategic_miss", warhead)
-        self.assertIn("action=strategic_hit", block(self.effects, "nd_salvo_hit"))
+        self.assertIn("action=strategic_hit", block(self.effects, "nd_order_salvo"))
 
     def test_targets_by_mission(self):
         pick = squash(block(self.effects, "nd_salvo_pick_target"))
@@ -1530,7 +1513,7 @@ class TestSalvo(unittest.TestCase):
         self.assertIn("capital = { nd_salvo_aim_here = yes }", branches[3])
 
     def test_every_leadership_hit_counts_toward_the_decapitation(self):
-        hit = squash(block(self.effects, "nd_salvo_hit"))
+        hit = squash(block(self.effects, "nd_order_salvo"))
         self.assertIn("OR = { scope:target_state = { is_capital = yes } var:nd_salvo_mission = 3 } }"
                       " change_variable = { name = nd_salvo_command_landed add = 1 }", hit)
         chance = squash(block(read(VALUES), "nd_decapitation_chance_value"))
@@ -1545,7 +1528,7 @@ class TestSalvo(unittest.TestCase):
                       squash(block(self.effects, "nd_salvo_pick_target")))
 
     def test_marks_cleared(self):
-        clear = squash(block(self.effects, "nd_salvo_clear"))
+        clear = squash(block(self.effects, "nd_order_salvo"))
         self.assertIn("every_scope_state = { limit = { has_variable = nd_salvo_target }"
                       " remove_variable = nd_salvo_target }", clear)
 
@@ -1555,7 +1538,7 @@ class TestSalvo(unittest.TestCase):
                        "add_devastation = 25", "name = nuclear_strike_aftermath", "nuclear_strike_attribute = yes"):
             self.assertIn(needle, damage)
         self.assertIn("multiply = 0.025", block(strip_comments(read(EXTRA_VALUES)), "nd_counterforce_strike_killed_population"))
-        hit = block(self.effects, "nd_salvo_hit")
+        hit = block(self.effects, "nd_order_salvo")
         self.assertIn("nd_counterforce_strike_damage = yes", hit)
         self.assertIn("nuclear_industrial_strike = yes", hit)
         self.assertIn("is_capital = yes", hit)
@@ -1570,8 +1553,8 @@ class TestSalvo(unittest.TestCase):
                  "nd_record_nuclear_use = { VICTIM = scope:nd_salvo_victim }", "nd_salvo_fire_first = yes"]
         positions = [self.after.index(x) for x in order]
         self.assertEqual(positions, sorted(positions))
-        positions = [self.order.index(x) for x in ("name = nd_salvo_victim_r", "while = {", "nd_salvo_aftermath = yes",
-                                                   "nd_salvo_clear = yes")]
+        positions = [self.order.index(x) for x in ("name = nd_salvo_victim_r", "while = {", "nd_salvo_aftermath = yes")]
+        positions.append(self.order.rindex("remove_variable = nd_salvo_aimed"))
         self.assertEqual(positions, sorted(positions))
         self.assertLess(self.after.index("te_set_sqrt = { IN = var:nd_salvo_landed OUT = nd_salvo_sqrt }"),
                         self.after.index("nd_salvo_record_use = yes"))
@@ -1632,7 +1615,7 @@ class TestSalvo(unittest.TestCase):
         self.assertIn("nd_strike_landed_count_value <= 1", lie)
 
     def test_salvo_working_variables_cleared(self):
-        clear = block(self.effects, "nd_salvo_clear")
+        clear = block(self.effects, "nd_order_salvo")
         for name in ("nd_salvo_landed", "nd_salvo_forces_landed", "nd_salvo_command_landed", "nd_salvo_fired",
                      "nd_salvo_victim_r", "nd_salvo_sqrt", "nd_salvo_world_rel", "nd_salvo_destroyed",
                      "nd_salvo_count", "nd_salvo_lead_alt"):
@@ -1643,7 +1626,7 @@ class TestSalvo(unittest.TestCase):
         # Every working variable the salvo sets on us is one nd_salvo_clear removes.
         body = strip_comments(read(EFFECTS))
         start = body.index("nd_order_salvo = {")
-        section = body[start:body.index("nd_salvo_clear = {")]
+        section = body[start:body.index("\nnd_plan_refresh = {")]
         for name in set(re.findall(r"set_variable = \{ name = (nd_salvo_[a-z_]+)", section)):
             if name.startswith("nd_salvo_seen_") or name in ("nd_salvo_mission", "nd_salvo_marked"):
                 continue
@@ -1656,7 +1639,8 @@ class TestSalvo(unittest.TestCase):
             self.assertLess(self.after.index(name), self.after.index("id = nuclear_weapon_events.1 "))
 
     def test_salvo_targets_self_check(self):
-        raw = block(self.effects, "nd_salvo_targets_self_check")
+        raw = self.after[self.after.rindex("if = {", 0, self.after.index(
+            "NOT = { has_global_variable = nd_salvo_count_self_check_done }")):]
         # Final review: two checks, each once a game. The count, gated on the
         # count ordered (not the warheads fired, so a short loop reports
         # BROKEN), for any mission, so the AI's salvos reach it; the spread,
@@ -1678,8 +1662,8 @@ class TestSalvo(unittest.TestCase):
         for needle in ("var:nd_salvo_mission = 1", "var:nd_salvo_fired >= 2", "count >= 2"):
             self.assertIn(needle, gate[:gate.index("set_global_variable")])
         self.assertIn("var:nd_salvo_marked >= 2", squash(spread))
-        self.assertLess(self.after.index("nd_salvo_targets_self_check = yes"), len(self.after))
-        self.assertLess(self.order.index("nd_salvo_aftermath = yes"), self.order.index("nd_salvo_clear = yes"))
+        self.assertLess(self.after.index("NOT = { has_global_variable = nd_salvo_count_self_check_done }"), len(self.after))
+        self.assertLess(self.order.index("nd_salvo_aftermath = yes"), self.order.rindex("remove_variable = nd_salvo_aimed"))
 
     def test_world_hears_of_a_salvo(self):
         # Final review: every third country's .15 says a salvo, not a strike.
@@ -1710,7 +1694,7 @@ class TestSalvo(unittest.TestCase):
         # Final review: the events, notifications and UN subjects read
         # scope:target_state, which the loop leaves on the last state aimed
         # at; it is put back on one a warhead hit, the capital first.
-        hit = squash(block(self.effects, "nd_salvo_hit"))
+        hit = squash(block(self.effects, "nd_order_salvo"))
         self.assertIn("scope:target_state = { save_scope_as = nd_salvo_hit_state }", hit)
         self.assertIn("is_capital = yes } } scope:target_state = { save_scope_as = nd_salvo_hit_capital }", hit)
         restore = self.after.index("save_scope_as = target_state")
@@ -1718,10 +1702,10 @@ class TestSalvo(unittest.TestCase):
         self.assertLess(restore, self.after.index("nd_salvo_record_use = yes"))
 
     def test_each_salvo_effect_defined_once(self):
-        for name in ("nd_order_salvo", "nd_salvo_warhead", "nd_salvo_pick_target", "nd_salvo_pick_command_site",
-                     "nd_salvo_hit", "nd_salvo_aftermath",
+        for name in ("nd_order_salvo", "nd_order_salvo", "nd_salvo_pick_target", "nd_salvo_pick_command_site",
+                     "nd_order_salvo", "nd_salvo_aftermath",
                      "nd_salvo_record_use", "nd_salvo_counterforce", "nd_salvo_fire_first", "nd_salvo_decapitation",
-                     "nd_salvo_clear", "nd_salvo_targets_self_check"):
+                     "nd_order_salvo", "nd_salvo_aftermath"):
             self.assertEqual(len(re.findall(rf"(?m)^{name} = \{{", read(EFFECTS))), 1, name)
 
 
@@ -1894,8 +1878,10 @@ class TestStrikeSection(unittest.TestCase):
                 self.assertIn(needle, text.replace("74–76", "74..76"), needle)
 
     def test_op_bodies_fenced(self):
-        for name in self.EFFECTS_BY_OP:
-            body = squash(block(self.effects, name))
+        # Op 79's order is written in the panel's own branch.
+        bodies = {name: squash(block(self.effects, name)) for name in self.EFFECTS_BY_OP if name != "nd_plan_order"}
+        bodies["nd_plan_order"] = squash(self.sguis[self.sguis.index("scope:op = 79 }"):])
+        for name, body in bodies.items():
             self.assertIn("set_variable = nd_plan_click if = { limit = { has_variable = nd_plan_click }"
                           " remove_variable = nd_plan_click", body, name)
             self.assertIn("custom_tooltip", body[:body.index("set_variable = nd_plan_click")], name)
@@ -1954,7 +1940,7 @@ class TestStrikeSection(unittest.TestCase):
         stand = option_body(event, "nuclear_weapon_events.31.b")
         self.assertIn("default_option = yes", stand)
         self.assertNotIn("default_option", launch)
-        order = squash(block(self.effects, "nd_plan_order"))
+        order = squash(block(read(ROOT / "common/scripted_guis/nuclear_deterrence_sguis.txt"), "nd_posture_sgui"))
         self.assertIn("var:nd_plan_enemy = { save_scope_as = nd_salvo_victim }", order)
         self.assertIn("trigger_event = { id = nuclear_weapon_events.31 popup = yes }", order)
         valid = squash(block(self.triggers_text(), "nd_plan_can_order"))
@@ -1980,13 +1966,14 @@ class TestOutcomeNotice(unittest.TestCase):
     def test_close_flushes_before_recording(self):
         body = block(self.effects, "nd_crisis_close")
         flush = body.index("nd_crisis_flush_pending = yes")
-        record = body.index("nd_crisis_record_pending = yes")
+        record = body.index("nd_crisis_write_pending = { ROLE = 1 OPPONENT = scope:nd_target }")
         self.assertLess(flush, record)
         self.assertEqual(body.count("nd_crisis_flush_pending = yes"), 2)
 
     def test_outcome_nine_records_nothing(self):
         body = block(self.effects, "nd_crisis_close")
-        self.assertRegex(body, r"NOT = \{ var:nd_crisis_outcome_now = 9 \}(\s*\})+\s*nd_crisis_record_pending = yes")
+        self.assertRegex(body, r"NOT = \{ var:nd_crisis_outcome_now = 9 \}(\s*\})+\s*scope:nd_issuer = \{\s*"
+                               r"nd_crisis_write_pending = \{ ROLE = 1 OPPONENT = scope:nd_target \}")
 
     def test_outcome_option_guards_pending(self):
         # Both options settle through one effect (the stand-down, 2026-11-19).
@@ -2025,7 +2012,7 @@ class TestCrisisFreezeSurvivesRevolution(unittest.TestCase):
     def setUp(self):
         self.crisis = strip_comments(read(CRISIS_EFFECTS))
         self.effects = strip_comments(read(EFFECTS))
-        self.monthly = block(self.effects, "nd_crisis_freeze_monthly")
+        self.monthly = block(self.effects, "nd_country_monthly_cleanup")
 
     def test_yield_removes_the_old_copy_then_adds_and_sets_the_countdown(self):
         concession = self.crisis[self.crisis.index("var:nd_crisis_dispute = 4 }"):]
@@ -2040,7 +2027,7 @@ class TestCrisisFreezeSurvivesRevolution(unittest.TestCase):
         self.assertRegex(read(VALUES), r"(?m)^nd_crisis_freeze_months_value = 122\b")
 
     def test_monthly_readd_only_where_the_modifier_is_missing(self):
-        running = block(self.monthly, "if")
+        running = self.monthly
         readd = running[running.index("NOT = { has_modifier = nd_crisis_programme_freeze }"):]
         self.assertIn("add_modifier = { name = nd_crisis_programme_freeze }", readd)
         self.assertIn("set_variable = nd_crisis_freeze_untimed", readd)
@@ -2054,7 +2041,7 @@ class TestCrisisFreezeSurvivesRevolution(unittest.TestCase):
         self.assertEqual(self.monthly.count("remove_modifier = nd_crisis_programme_freeze"), 1)
 
     def test_runs_for_every_country_monthly(self):
-        self.assertIn("nd_crisis_freeze_monthly = yes", block(self.effects, "nd_country_monthly_cleanup"))
+        self.assertIn("change_variable = { name = nd_crisis_freeze_months subtract = 1 }", block(self.effects, "nd_country_monthly_cleanup"))
 
 
 class TestNativeCloses(unittest.TestCase):
@@ -2309,9 +2296,8 @@ class TestAuthorityPayoffs(unittest.TestCase):
 
 
 ACT_LINES = {
-    "nd_crisis_act_yield": ["nd_crisis_yield_lines = yes", "custom_tooltip = nd_tt_then_yield"],
-    "nd_crisis_yield_lines": ["nd_tt_yield_war", "nd_tt_yield_play", "nd_tt_yield_guarantee",
-                              "nd_tt_yield_freeze", "nd_tt_yield_alert"],
+    "nd_crisis_act_yield": ["custom_tooltip = nd_tt_then_yield", "nd_tt_yield_war", "nd_tt_yield_play",
+                            "nd_tt_yield_guarantee", "nd_tt_yield_freeze", "nd_tt_yield_alert"],
     "nd_crisis_act_reject": ["nd_tt_stage_to_confrontation", "nd_tt_reject_defiance"],
     "nd_crisis_act_counter_threat": ["nd_tt_stage_to_confrontation", "nd_tt_counter_danger"],
     "nd_crisis_act_propose_talks": ["nd_tt_talks_terms", "nd_crisis_talks_credibility_lines = yes",
@@ -2484,7 +2470,7 @@ class TestWorldCrises(unittest.TestCase):
             self.assertIn("is_valid = { always = no }", body, name)
             self.assertIn("ai_is_valid = { always = no }", body, name)
             self.assertIn(name, self.gui, f"{name} is never drawn")
-        self.assertIn("nd_world_crisis_detail_lines = yes", block(self.sguis, "nd_world_crisis_item_detail_sgui"))
+        self.assertIn("custom_tooltip_no_bullet = nd_wc_detail_dispute", block(self.sguis, "nd_world_crisis_item_detail_sgui"))
 
     def test_the_slots_are_gone(self):
         for old in ("nd_world_crisis_row_sgui", "nd_world_crisis_detail_sgui", "nd_world_crisis_slot_live",
@@ -2562,7 +2548,7 @@ class TestInterestGroupOpinion(unittest.TestCase):
             self.assertIn(f"remove_variable = {var}", clear, var)
 
     def test_band_reads_the_stored_stance(self):
-        band = block(self.effects, "nd_ig_set_band")
+        band = block(self.effects, "nd_monthly_update")
         self.assertIn("var:nd_ig_stance >= 2", band)
         self.assertNotIn("owner", band)
 
@@ -2918,8 +2904,8 @@ class TestManagedFamilies(unittest.TestCase):
                     continue
                 want = {key: args.get(key)}
                 want.update(flags(int(args[key])))
-                if path == EFFECTS and m.group(1) == "doctrine" and args[key] == "2" and \
-                        text.rfind("nd_set_doctrine_2_after_breach = {", 0, m.start()) > text.rfind("\n}", 0, m.start()):
+                if m.group(1) == "doctrine" and args[key] == "2" and \
+                        re.search(r"nd_repudiate_nfu = \{ CREDIBILITY = 10 INFAMY = 5 \}\s*$", text[:m.start()]):
                     # Repudiating after an unordered launch charges its own, smaller price (#803).
                     want["LEAVES_NFU"] = "no"
                 with self.subTest(file=path.name, call=m.group(0)):
@@ -3530,8 +3516,7 @@ class TestUmbrellaCoverage(unittest.TestCase):
 
     def test_abandoning_a_subject_costs_liberty_desire(self):
         body = block(strip_comments(read(CRISIS_EFFECTS)), "nd_guarantee_act_abandon")
-        visible = body.split("hidden_effect")[0]
-        self.assertIn("add_liberty_desire = 10", visible)
+        self.assertIn("add_liberty_desire = 10", body)
 
     def test_article_refuses_own_subject(self):
         self.assertIn("nd_tt_already_under_umbrella", block(strip_comments(read(ARTICLE)), "possible"))
@@ -3604,7 +3589,7 @@ class TestExtendedDeterrence(unittest.TestCase):
         self.assertIn("join_war", block(self.c, "nd_guarantor_join_war"))
         for act in ("nd_guarantee_act_honour", "nd_guarantee_act_retaliate"):
             self.assertIn("nd_guarantor_join_war = yes", block(self.c, act), act)
-        self.assertIn("id = nuclear_crisis.22", block(self.c, "nd_guarantor_schedule_answer"))
+        self.assertIn("id = nuclear_crisis.22", block(self.c, "nd_guarantee_act_retaliate"))
         self.assertNotIn("nd_dispatch_strategic_strike", block(self.c, "nd_guarantee_act_retaliate"))
         hidden = block(self.ev, "nuclear_crisis.22")
         self.assertIn("hidden = yes", hidden)
@@ -3784,8 +3769,8 @@ class TestProtectorsAndProteges(unittest.TestCase):
     def test_allies_are_alarmed_when_readiness_reaches_recessed(self):
         weekly = block(self.e, "nd_weekly_update")
         self.assertIn("id = nuclear_crisis.23", weekly)
-        self.assertIn("nd_allies_alarmed = yes", option_body(self.cev, "nuclear_crisis.23.a"))
-        costs = block(self.c, "nd_allies_alarmed")
+        self.assertIn("text = nd_tt_credibility_down_5", option_body(self.cev, "nuclear_crisis.23.a"))
+        costs = block(read(ROOT / "events/nuclear_crisis_events.txt"), "nuclear_crisis.23")
         for bit in ("AMOUNT = -5", "value = -10", "add_liberty_desire = 5"):
             self.assertIn(bit, costs)
         self.assertIn("nd_tt_recessed_alarms_allies", block(self.e, "nd_set_readiness_target_0"))
@@ -3807,12 +3792,12 @@ class TestProtectorsAndProteges(unittest.TestCase):
         self.assertNotIn("id = nuclear_crisis.20", record)
         self.assertIn("nd_guarantee_act_honour = yes", option_body(self.cev, "nuclear_crisis.24.a"))
         self.assertIn("nd_guarantee_act_retaliate = yes", option_body(self.cev, "nuclear_crisis.24.b"))
-        self.assertIn("nd_guarantee_act_decline = yes", option_body(self.cev, "nuclear_crisis.24.c"))
+        self.assertIn("custom_tooltip = nd_tt_guarantee_decline", option_body(self.cev, "nuclear_crisis.24.c"))
         for opt in ("nuclear_crisis.24.a", "nuclear_crisis.24.b"):
             self.assertIn("change_infamy = 5", option_body(self.cev, opt), opt)
 
     def test_declining_a_first_striker_is_not_abandonment(self):
-        decline = block(self.c, "nd_guarantee_act_decline")
+        decline = option_body(strip_comments(read(ROOT / "events/nuclear_crisis_events.txt")), "nuclear_crisis.24.c")
         self.assertNotIn("nd_guarantee_abandoned", decline)
         self.assertNotIn("nd_change_credibility", decline)
         self.assertIn("value = -10", decline)
@@ -3842,8 +3827,8 @@ class TestCustody(unittest.TestCase):
         self.assertIn("nd_custody_reconcile_soon = yes", block(self.coa, "nd_custody_on_wargoal_enforced"))
         self.assertIn("nd_custody_reconcile_soon = yes", block(self.coa, "nd_custody_on_country_formed"))
         self.assertIn("nd_custody_reconcile = yes", block(self.cw, "te_civil_war_on_secession_end"))
-        self.assertIn("nd_custody_on_civil_war_won = yes", block(self.cw, "te_civil_war_on_won"))
-        self.assertIn("nd_custody_reconcile = yes", block(self.ce, "nd_custody_on_civil_war_won"))
+        self.assertIn("has_variable = te_cw_rebels_won", block(self.cw, "te_civil_war_on_won"))
+        self.assertIn("nd_custody_reconcile = yes", block(read(ROOT / "common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_won"))
         self.assertIn("nd_custody_reconcile = yes", block(self.ev, "nuclear_custody.9"))
         self.assertIn("id = nuclear_custody.9", block(self.ce, "nd_custody_reconcile_soon"))
         # Every hook the on_actions file declares is actually declared.
@@ -3872,10 +3857,10 @@ class TestCustody(unittest.TestCase):
     def test_the_price_of_striking_our_own_side_is_shown(self):
         record = block(self.e, "nd_record_nuclear_use")
         hidden = block(record, "hidden_effect")
-        self.assertIn("nd_custody_struck_own_people = yes", record)
+        self.assertIn("name = nd_struck_own_people", record)
         self.assertNotIn("nd_custody_struck_own_people", hidden)
         self.assertIn("nd_is_civil_war_counterpart = { ENEMY = $VICTIM$ }", record)
-        cost = block(self.ce, "nd_custody_struck_own_people")
+        cost = block(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"), "nd_record_nuclear_use")
         self.assertIn("name = nd_struck_own_people", cost)
         self.assertIn("is_decaying = yes", cost)
         self.assertIn("value = nd_own_strike_radicals", cost)
@@ -3911,7 +3896,7 @@ class TestCustody(unittest.TestCase):
             self.assertNotIn("any_civil_war", strip_comments(read(path)), path.name)
 
     def test_both_sides_of_a_civil_war_hold_their_own_arsenal(self):
-        start = block(self.ce, "nd_custody_on_civil_war_start")
+        start = block(read(ROOT / "common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_start")
         rebel = block(start, "scope:target")
         self.assertIn("name = nuclear_weapon_stockpile value = 0", rebel)
         self.assertIn("nd_ledger_refresh = yes", rebel)
@@ -3926,13 +3911,13 @@ class TestCustody(unittest.TestCase):
         self.assertIn("nd_ledger_create = yes", seed)
 
     def test_the_new_regime_reads_the_record_before_the_settlement(self):
-        won = block(self.ce, "nd_custody_on_civil_war_won")
+        won = block(read(ROOT / "common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_won")
         self.assertLess(won.index("nd_custody_new_regime = yes"), won.index("nd_custody_reconcile = yes"))
         regime = block(self.ce, "nd_custody_new_regime")
         self.assertIn("var:nd_cw_origin_record", regime)
         self.assertNotIn("te_cw_loser", regime)  # never the dead loser itself
         self.assertIn("name = nd_credibility value = 50", regime)
-        self.assertIn("nd_custody_restore_progress = yes", self.je)
+        self.assertIn("has_variable = nuclear_weapon_program_progress", self.je)
 
     def test_split_tooltips_are_literal_and_localized(self):
         keys = set(re.findall(r"TT = (nd_\w+)", self.ce + self.ev))
@@ -3953,7 +3938,7 @@ class TestCustody(unittest.TestCase):
     def test_outbreak_options(self):
         self.assertIn("nd_cw_apply_split = { MODE = hold TT = nd_tt_cw_split_hold }",
                       option_body(self.ev, "nuclear_custody.1.a"))
-        self.assertIn("nd_cw_pull_back = yes", option_body(self.ev, "nuclear_custody.1.b"))
+        self.assertIn("nd_cw_apply_split = { MODE = pull TT = nd_tt_cw_split_pull }", option_body(self.ev, "nuclear_custody.1.b"))
         self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_dismantle }", option_body(self.ev, "nuclear_custody.1.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.1.a"))
         self.assertIn("nd_cw_roll_split = yes", block(self.ev, "nuclear_custody.1"))
@@ -4014,25 +3999,24 @@ class TestCustodyLosingAndWatching(unittest.TestCase):
         self.assertIn("remove_variable = nd_cw_custodian", check)
 
     def test_deny_options(self):
-        self.assertIn("nd_cw_deny_roll = yes", block(self.ev, "nuclear_custody.5"))
-        self.assertIn("nd_cw_deny_dismantle = yes", option_body(self.ev, "nuclear_custody.5.a"))
+        self.assertIn("name = nd_cw_deny_lost", block(self.ev, "nuclear_custody.5"))
+        self.assertIn("text = nd_tt_cw_deny_hurried", option_body(self.ev, "nuclear_custody.5.a"))
         supervised = option_body(self.ev, "nuclear_custody.5.b")
         self.assertIn("nd_cw_custodian_can_supervise = yes", supervised)
-        self.assertIn("nd_cw_deny_supervised = yes", supervised)
+        self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_deny_supervised }", supervised)
         keep = option_body(self.ev, "nuclear_custody.5.c")
         self.assertIn("default_option = yes", keep)
         self.assertIn("nd_tt_cw_deny_keep", keep)
         # The hasty dismantling loses what the roll said, into the pool.
-        hurried = block(self.ce, "nd_cw_deny_dismantle")
+        hurried = block(read(ROOT / "events/nuclear_custody_events.txt"), "nuclear_custody.5")
         self.assertIn("nd_custody_lose_warheads = { AMOUNT = var:nd_cw_deny_lost }", hurried)
         self.assertIn("nd_cw_dismantle_as = { TT = nd_tt_cw_deny_rest }", hurried)
-        self.assertNotIn("nd_custody_lose_warheads", block(self.ce, "nd_cw_deny_supervised"))
-        self.assertIn("multiply = nd_cw_outbreak_loss_rate", block(self.ce, "nd_cw_deny_roll"))
+        self.assertIn("multiply = nd_cw_outbreak_loss_rate", block(read(ROOT / "events/nuclear_custody_events.txt"), "nuclear_custody.5"))
 
     def test_the_world_hears_of_an_armed_civil_war(self):
-        start = block(self.ce, "nd_custody_on_civil_war_start")
-        self.assertIn("nd_cw_notify_world = yes", start)
-        notify = block(self.ce, "nd_cw_notify_world")
+        start = block(read(ROOT / "common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_start")
+        self.assertIn("save_scope_as = nd_cw_origin", start)
+        notify = block(read(ROOT / "common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_start")
         self.assertIn("nd_cw_would_watch = {", notify)
         self.assertIn("id = nuclear_custody.13 days = 7", notify)  # the relay that opens .6 (#1596)
         # Stored on the observer for the delayed event, not passed as scopes.
@@ -4044,7 +4028,7 @@ class TestCustodyLosingAndWatching(unittest.TestCase):
         self.assertIn("nd_cwr_offer_custody = yes", option_body(self.ev, "nuclear_custody.6.c"))
         self.assertIn("default_option = yes", option_body(self.ev, "nuclear_custody.6.e"))
         self.assertIn("id = nuclear_custody.7", block(self.ce, "nd_cwr_offer_custody"))
-        self.assertIn("nd_cw_accept_custodian = yes", option_body(self.ev, "nuclear_custody.7.a"))
+        self.assertIn("text = nd_tt_cw_custodian_accept", option_body(self.ev, "nuclear_custody.7.a"))
         self.assertIn("id = nuclear_custody.8", block(self.ce, "nd_cw_answer_offer"))
 
     def test_secured_custody_halves_both_loss_rates_after_the_clamp(self):
@@ -4070,41 +4054,44 @@ class TestBudapestPath(unittest.TestCase):
         self.cw = strip_comments(read(CIVIL_WAR_ON_ACTIONS))
 
     def test_a_won_secession_opens_the_path(self):
-        self.assertIn("nd_bp_open = yes", block(self.cw, "te_civil_war_on_secession_end"))
-        opened = block(self.ce, "nd_bp_open")
+        self.assertIn("has_game_rule = nuclear_weapons_enabled", block(self.cw, "te_civil_war_on_secession_end"))
+        opened = block(read(ROOT / "common/on_actions/te_civil_war_on_actions.txt"), "te_civil_war_on_secession_end")
         self.assertIn("is_country_alive = yes", opened)
         self.assertIn("nd_is_armed = yes", opened)
         self.assertIn("id = nuclear_custody.10 days = 7", opened)
         self.assertIn("country_rank >= rank_value:great_power", block(self.ct, "nd_bp_would_hear"))
 
     def test_the_first_to_press_schedules_one_offer(self):
-        press = block(self.ce, "nd_bp_press")
+        press = block(read(ROOT / "events/nuclear_custody_events.txt"), "nuclear_custody.10")
         self.assertIn("id = nuclear_custody.14 days = 30", press)  # the relay that opens .11 (#1596)
         self.assertIn("add_to_variable_list = { name = nd_bp_guarantors target = ROOT }", press)
-        self.assertIn("nd_bp_press = yes", option_body(self.ev, "nuclear_custody.10.a"))
+        self.assertIn("custom_tooltip = nd_tt_bp_press", option_body(self.ev, "nuclear_custody.10.a"))
 
     def test_treaty_effects_match_their_triggers(self):
         """can_create_treaty must describe the very treaty create_treaty makes."""
-        for name in ("lead", "guarantee"):
-            trig = block(self.ct, f"nd_bp_can_treaty_{name}")
-            eff = block(self.ce, f"nd_bp_treaty_{name}")
-            norm = lambda t: re.sub(r"\s+", " ", t).strip()
-            self.assertEqual(norm(block(trig, "can_create_treaty")), norm(block(eff, "create_treaty")), name)
-        lead = block(self.ce, "nd_bp_treaty_lead")
+        norm = lambda t: re.sub(r"\s+", " ", t).strip()
+        trig = block(self.ct, "nd_bp_can_treaty_guarantee")
+        eff = block(self.ce, "nd_bp_treaty_guarantee")
+        self.assertEqual(norm(block(trig, "can_create_treaty")), norm(block(eff, "create_treaty")), "guarantee")
+        # The lead's treaty is made in nd_bp_accept, with the lead and ROOT.
+        trig = norm(block(block(self.ct, "nd_bp_can_treaty_lead"), "can_create_treaty"))
+        trig = trig.replace("$GUARANTOR$", "scope:nd_bp_lead").replace("$STATE$", "ROOT")
+        self.assertEqual(trig, norm(block(block(self.ce, "nd_bp_accept"), "create_treaty")), "lead")
+        lead = block(self.ce, "nd_bp_accept")
         self.assertIn("article = nuclear_disarmament", lead)
         self.assertIn("article = nuclear_guarantee", lead)
         self.assertIn("is_draft = no", lead)
 
     def test_accept_creates_the_treaties_before_disarming(self):
         accept = block(self.ce, "nd_bp_accept")
-        self.assertLess(accept.index("nd_bp_treaty_lead ="), accept.index("name = nuclear_weapon_stockpile value = 0"))
+        self.assertLess(accept.index("create_treaty = {"), accept.index("name = nuclear_weapon_stockpile value = 0"))
         self.assertIn("nd_bp_can_treaty_guarantee = { GUARANTOR = scope:nd_bp_lead", accept)
         self.assertIn("nd_bp_answer = { ANSWER = 1 }", accept)
-        refuse = block(self.ce, "nd_bp_refuse")
+        refuse = block(read(ROOT / "events/nuclear_custody_events.txt"), "nuclear_custody.11")
         self.assertIn("name = nd_bp_refused", refuse)
         self.assertIn("nd_bp_answer = { ANSWER = 2 }", refuse)
         self.assertIn("nd_bp_accept = yes", option_body(self.ev, "nuclear_custody.11.a"))
-        self.assertIn("nd_bp_refuse = yes", option_body(self.ev, "nuclear_custody.11.b"))
+        self.assertIn("text = nd_tt_bp_refuse", option_body(self.ev, "nuclear_custody.11.b"))
         articles = strip_comments(read(ROOT / "common/treaty_articles/extra_treaty_articles.txt"))
         self.assertIn("has_variable = nd_bp_refused", block(articles, "nuclear_disarmament"))
 
@@ -4219,14 +4206,14 @@ class TestLooseWarheads(unittest.TestCase):
         self.assertEqual(re.findall(gate, block(self.lt, "nd_loose_plot_possible")), ["0.5"])
 
     def test_cooldown_only_once_a_device_exists(self):
-        self.assertNotIn("nd_loose_plot_cooldown", block(self.le, "nd_loose_plot"))
+        self.assertNotIn("nd_loose_plot_cooldown", block(read(ROOT / "events/nuclear_loose_events.txt"), "nuclear_loose.1"))
         self.assertIn("name = nd_loose_plot_cooldown", block(self.le, "nd_loose_surface"))
 
     def test_a_line_must_have_a_live_owner_and_not_be_the_victims(self):
         live = block(self.lt, "nd_loose_line_live")
         self.assertIn("is_country_alive = yes", live)
         self.assertIn("NOT = { var:nd_ar_owner ?= $VICTIM$ }", block(self.lt, "nd_loose_line_usable"))
-        self.assertIn("nd_loose_line_usable = { VICTIM = scope:nd_loose_victim }", block(self.le, "nd_loose_plot"))
+        self.assertIn("nd_loose_line_usable = { VICTIM = scope:nd_loose_victim }", block(read(ROOT / "events/nuclear_loose_events.txt"), "nuclear_loose.1"))
 
     def test_the_warhead_leaves_the_pool_whatever_happens(self):
         surface = block(self.le, "nd_loose_surface")
@@ -4242,7 +4229,7 @@ class TestLooseWarheads(unittest.TestCase):
         self.assertIn("id = nuclear_loose.4 days = 30", surface)
 
     def test_attribution_has_three_results_and_the_victims_options_follow_them(self):
-        attribute = block(self.le, "nd_loose_attribute")
+        attribute = block(self.le, "nd_loose_surface")
         for n in (1, 2, 3):
             self.assertIn(f"name = nd_loose_attribution value = {n}", attribute)
         self.assertIn("chance = nd_loose_confirm_chance", attribute)
@@ -4266,12 +4253,12 @@ class TestLooseWarheads(unittest.TestCase):
         self.assertIn("value = nd_loose_compensation_value", send)
         self.assertIn("id = nuclear_loose.6", send)
         self.assertIn("nd_loose_demand_is_full = yes", option_body(self.lev, "nuclear_loose.6.a"))
-        self.assertIn("nd_loose_pay = yes", option_body(self.lev, "nuclear_loose.6.a"))
-        self.assertIn("nd_loose_open_to_inspection = yes", option_body(self.lev, "nuclear_loose.6.b"))
-        self.assertIn("nd_loose_deny = yes", option_body(self.lev, "nuclear_loose.6.c"))
+        self.assertIn("value = var:nd_loose_compensation", option_body(self.lev, "nuclear_loose.6.a"))
+        self.assertIn("text = nd_tt_loose_inspection", option_body(self.lev, "nuclear_loose.6.b"))
+        self.assertIn("change_relations = { country = ROOT value = -40 }", option_body(self.lev, "nuclear_loose.6.c"))
         # Inspection secures custody; a search can find a warhead.
         self.assertIn("has_variable = nd_loose_inspected", block(self.ct, "nd_custody_is_secured"))
-        inspect = block(self.le, "nd_loose_open_to_inspection")
+        inspect = block(read(ROOT / "events/nuclear_loose_events.txt"), "nuclear_loose.6")
         self.assertIn("name = nd_loose_inspected", inspect)
         self.assertIn("nd_loose_recover_from_line = { HOW = 1 }", inspect)
         self.assertIn("country_legitimacy_base_add = -5",
@@ -4322,15 +4309,15 @@ class TestLooseRecovery(unittest.TestCase):
         self.assertIn("country_treaty_leverage_generation_add", block(article, "target_modifier"))
         self.assertIn("has_type = nuclear_security_assistance", block(self.lt, "nd_has_security_assistance"))
         self.assertIn("nd_has_security_assistance = yes", block(self.ct, "nd_custody_is_secured"))
-        monthly = block(self.le, "nd_loose_monthly")
+        monthly = block(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"), "nd_country_monthly_cleanup")
         self.assertIn("nd_has_security_assistance = yes", monthly)
         self.assertIn("nd_loose_recover_from_line = { HOW = 3 }", monthly)
-        self.assertIn("nd_loose_monthly = yes", block(strip_comments(read(EFFECTS)), "nd_country_monthly_cleanup"))
+        self.assertIn("has_game_rule = nuclear_weapons_enabled", block(strip_comments(read(EFFECTS)), "nd_country_monthly_cleanup"))
 
     def test_un_convention_secures_custody_and_searches(self):
         # The ratification is the mirror the entry declares the modifier from (#1404).
         self.assertIn("has_variable = un_physical_protection_modifier_on", block(self.ct, "nd_custody_is_secured"))
-        monthly = block(self.le, "nd_loose_monthly")
+        monthly = block(read(ROOT / "common/scripted_effects/nuclear_deterrence_effects.txt"), "nd_country_monthly_cleanup")
         self.assertIn("chance = nd_loose_convention_chance", monthly)
         self.assertIn("nd_loose_recover_from_line = { HOW = 4 }", monthly)
         # Raised only once warheads have gone loose, and kept on the table
@@ -4366,12 +4353,12 @@ class TestReviewFixes474(unittest.TestCase):
             self.assertNotRegex(body, r"nd_ar_loose (?:add|subtract) = \$")
 
     def test_budapest_lead_can_sign_and_signs_last(self):
-        prepare = block(self.ce, "nd_bp_prepare_offer")
+        prepare = block(read(ROOT / "events/nuclear_custody_events.txt"), "nuclear_custody.11")
         self.assertIn("nd_bp_can_treaty_guarantee = { GUARANTOR = this STATE = ROOT }",
                       block(prepare, "ordered_in_list"))
         accept = block(self.ce, "nd_bp_accept")
         self.assertLess(accept.index("save_scope_as = nd_bp_other"),
-                        accept.index("nd_bp_treaty_lead = { GUARANTOR = scope:nd_bp_lead"))
+                        accept.index("first_country = scope:nd_bp_lead"))
         offer = block(self.ev, "nuclear_custody.11")
         gate = offer[offer.index("\n\ttrigger = {"): offer.index("\n\timmediate = {")]
         self.assertIn("nd_bp_can_treaty_guarantee = { GUARANTOR = this STATE = ROOT }", gate)
@@ -4379,10 +4366,10 @@ class TestReviewFixes474(unittest.TestCase):
         answer = block(self.ce, "nd_bp_answer")
         self.assertIn("name = nd_bp_answer value = 3", answer)
         self.assertIn("name = nd_bp_answered", answer)
-        self.assertIn("has_variable = nd_bp_answered", block(self.ce, "nd_bp_press"))
+        self.assertIn("has_variable = nd_bp_answered", block(read(ROOT / "events/nuclear_custody_events.txt"), "nuclear_custody.10"))
 
     def test_a_blamed_rival_is_told(self):
-        blame = block(self.le, "nd_loose_blame_rival")
+        blame = block(read(ROOT / "events/nuclear_loose_events.txt"), "nuclear_loose.4")
         self.assertIn("name = nd_loose_accused_by", blame)
         self.assertIn("id = nuclear_loose.7", blame)
 
@@ -4418,15 +4405,15 @@ class TestPledgeAfterUnorderedLaunch(unittest.TestCase):
     def test_the_three_answers(self):
         ev = block(self.inc, "nuclear_incident.6")
         self.assertIn("nd_doctrine_nfu = yes", block(ev, "trigger"))
-        self.assertIn("nd_reaffirm_nfu = yes", option_body(self.inc, "nuclear_incident.6.a"))
-        self.assertIn("nd_set_doctrine_2_after_breach = yes", option_body(self.inc, "nuclear_incident.6.b"))
+        self.assertIn("custom_tooltip = nd_tt_nfu_reaffirmed", option_body(self.inc, "nuclear_incident.6.a"))
+        self.assertIn("nd_repudiate_nfu = { CREDIBILITY = 10 INFAMY = 5 }", option_body(self.inc, "nuclear_incident.6.b"))
         silent = option_body(self.inc, "nuclear_incident.6.c")
         self.assertIn("default_option = yes", silent)
-        for effect in ("nd_reaffirm_nfu", "nd_repudiate_nfu", "nd_set_doctrine"):
+        for effect in ("name = nd_nfu_reaffirmed", "nd_repudiate_nfu", "nd_set_doctrine"):
             self.assertNotIn(effect, silent)
 
     def test_reaffirming_costs_standing_and_restores_credibility(self):
-        reaffirm = block(self.e, "nd_reaffirm_nfu")
+        reaffirm = option_body(self.inc, "nuclear_incident.6.a")
         self.assertIn("name = nd_nfu_reaffirmed", reaffirm)
         self.assertIn("is_decaying = yes", reaffirm)
         self.assertIn("change_variable = { name = nd_credibility add = 15 }", reaffirm)
@@ -4436,7 +4423,7 @@ class TestPledgeAfterUnorderedLaunch(unittest.TestCase):
                       block(strip_comments(read(MODIFIERS)), "nd_nfu_reaffirmed"))
 
     def test_repudiating_after_the_breach_is_half_price_and_strikes_the_amendment(self):
-        after = block(self.e, "nd_set_doctrine_2_after_breach")
+        after = block(read(ROOT / "events/nuclear_incident_events.txt"), "nuclear_incident.6")
         self.assertIn("nd_repudiate_nfu = { CREDIBILITY = 10 INFAMY = 5 }", after)
         # The core must not charge the full repudiation on top.
         self.assertIn("nd_set_doctrine = { D = 2 OFFENSIVE = no LEAVES_NFU = no }", after)

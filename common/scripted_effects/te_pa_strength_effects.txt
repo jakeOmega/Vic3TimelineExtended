@@ -65,10 +65,43 @@ te_pa_strength_step = {
 	set_variable = { name = te_pa_$H$_st value = 0 }
 	if = {
 		limit = { te_pa_$H$_in_conn > 0 }
-		te_pa_strength_pay_conn = { H = $H$ }
+		# Company scope, the step: the upkeep in Connections (the captured regulator); unpaid, the holding loses its unpaid
+		# rate. Funds are never touched.
+		set_variable = { name = te_pa_st_amt value = te_pa_$H$_upkeep_value }
+		if = {
+			limit = {
+				te_pa_v_st_amt > 0
+				te_pa_v_conn >= te_pa_v_st_amt
+			}
+			# Second pass: the captured regulator's upkeep is a secret until it is exposed (te_pa_conn_secret_acc, the
+			# firm's own; once known it counts as spent).
+			if = {
+				limit = { te_pa_st_hidden = { H = $H$ } }
+				te_pa_conn_set = { TO = te_pa_conn_after_st WHY = secret }
+			}
+			else = {
+				te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
+			}
+		}
+		else = {
+			te_pa_strength_unpaid = { H = $H$ }
+		}
 	}
 	else = {
-		te_pa_strength_pay_funds = { H = $H$ }
+		# Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
+		# rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
+		# Second pass: a holding the state doesn't know (te_pa_st_hidden: a captured regulator not exposed) pays as a secret spend.
+		if = {
+			limit = { te_pa_st_hidden = { H = $H$ } }
+			te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
+		}
+		else = {
+			te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
+		}
+		if = {
+			limit = { NOT = { var:te_pa_spent ?= 1 } }
+			te_pa_strength_unpaid = { H = $H$ }
+		}
 	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_st_ceil value = var:te_pa_$H$_ceil }
@@ -82,47 +115,6 @@ te_pa_strength_step = {
 	}
 	set_variable = { name = te_pa_st_s value = te_pa_v_$H$ }
 	set_variable = { name = te_pa_$H$_price value = te_pa_$H$_price_value }
-}
-
-# Company scope, the step: the upkeep in Funds (te_pa_spend_funds, USE upkeep); unpaid, the holding loses its unpaid
-# rate. te_pa_st_s holds its strength (the upkeep's curve reads it).
-te_pa_strength_pay_funds = {
-	# Second pass: a holding the state doesn't know (te_pa_st_hidden: a captured regulator not exposed) pays as a secret spend.
-	if = {
-		limit = { te_pa_st_hidden = { H = $H$ } }
-		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = secret }
-	}
-	else = {
-		te_pa_spend_funds = { AMOUNT = te_pa_$H$_upkeep_value USE = upkeep }
-	}
-	if = {
-		limit = { NOT = { var:te_pa_spent ?= 1 } }
-		te_pa_strength_unpaid = { H = $H$ }
-	}
-}
-
-# Company scope, the step: the upkeep in Connections (the captured regulator); unpaid, the holding loses its unpaid
-# rate. Funds are never touched.
-te_pa_strength_pay_conn = {
-	set_variable = { name = te_pa_st_amt value = te_pa_$H$_upkeep_value }
-	if = {
-		limit = {
-			te_pa_v_st_amt > 0
-			te_pa_v_conn >= te_pa_v_st_amt
-		}
-		# Second pass: the captured regulator's upkeep is a secret until it is exposed (te_pa_conn_secret_acc, the
-		# firm's own; once known it counts as spent).
-		if = {
-			limit = { te_pa_st_hidden = { H = $H$ } }
-			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = secret }
-		}
-		else = {
-			te_pa_conn_set = { TO = te_pa_conn_after_st WHY = spent }
-		}
-	}
-	else = {
-		te_pa_strength_unpaid = { H = $H$ }
-	}
 }
 
 # Company scope. The holding went unpaid this quarter.
@@ -611,7 +603,33 @@ te_pa_cn_strength_step = {
 				var:te_pa_c$N$_upk > 0
 				scope:te_pa_cn_firm = { te_pa_v_funds >= scope:te_pa_cn_state.var:te_pa_cn_need }
 			}
-			te_pa_cn_pay = { N = $N$ }
+			# State scope, slot N loaded, from its strength step where the quarter's upkeep is paid (scope:te_pa_cn_firm), before
+			# the upkeep is spent, so a concession that pays for itself needs no Funds. Its firm is paid the quarter's
+			# privilege, thirteen weeks of what its host is charged a week (plan P11: the host's charge follows from its own
+			# quarter's sum, up to a quarter apart), as concessions income; a trading post's frontier trade as its own source,
+			# new money (P15). The privilege of a concession kept quietly joins te_pa_inc_conc_hid_acc too, so the firm's row
+			# shows it as plain retained earnings and gives away no concession its home believes closed; the firm's own
+			# te_pa_inc_conc_y stays true. The host pays only through its budget (te_pa_cn_host_refresh): nothing here takes money
+			# from anyone.
+			save_scope_as = te_pa_cn_state
+			scope:te_pa_cn_firm = {
+				te_pa_income = { AMOUNT = te_pa_cn_priv_paid_value SRC = conc }
+				te_pa_income = { AMOUNT = te_pa_cn_trade_paid_value SRC = trade }
+			}
+			if = {
+				limit = {
+					te_pa_cn_is_quiet = { N = $N$ }
+					has_variable = te_pa_cn_w_pw
+					var:te_pa_cn_w_pw > 0
+				}
+				scope:te_pa_cn_firm = {
+					if = {
+						limit = { NOT = { has_variable = te_pa_inc_conc_hid_acc } }
+						set_variable = { name = te_pa_inc_conc_hid_acc value = 0 }
+					}
+					change_variable = { name = te_pa_inc_conc_hid_acc add = te_pa_cn_priv_paid_value }
+				}
+			}
 			scope:te_pa_cn_firm = {
 				# Second pass: a concession kept quietly pays as a secret spend.
 				if = {

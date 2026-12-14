@@ -410,7 +410,7 @@ class NoNewCharterTest(unittest.TestCase):
                 body = no_comments(path.read_text(encoding="utf-8-sig"))
                 for m in re.finditer(r"\bte_pa_charter_grant = yes|\bte_pa_sa_charter = yes", body):
                     callers.append(path.name)
-        self.assertEqual(sorted(callers), ["te_pa_actions_effects.txt", "te_pa_sguis.txt", "te_pa_trust_effects.txt"])
+        self.assertEqual(sorted(callers), ["te_pa_sguis.txt", "te_pa_trust_effects.txt"])
         sgui = text("common/scripted_guis/te_pa_sguis.txt")
         self.assertIn("is_valid = { te_pa_sa_can_charter_row = yes }",
                       sgui[sgui.index("te_pa_sa_charter_sgui = {"):])
@@ -489,7 +489,7 @@ class RuleAndClearTest(unittest.TestCase):
     """Off pauses, on resumes; a firm cleared takes its sunset with it."""
 
     def test_the_teardown_removes_the_modifier_and_keeps_the_month(self):
-        teardown = block(ACTIONS_EFFECTS, "te_pa_actions_teardown")
+        teardown = block(CORE_EFFECTS, "te_pa_teardown")
         self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_ch_grandfathered }", teardown)
         self.assertNotIn("te_pa_ch_legit_until", teardown)
         self.assertNotIn("te_pa_ch_until", teardown)

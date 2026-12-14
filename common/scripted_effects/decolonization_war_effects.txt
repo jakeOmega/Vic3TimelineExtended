@@ -89,32 +89,28 @@ decol_iw_fight = {
 		var:decol_iw_new_rebels = { save_scope_as = decol_iw_slot_rebels }
 		remove_variable = decol_iw_new_rebels
 		decol_iw_open_record = { KIND = 1 }
-		decol_iw_mark_rose_with = yes
-		trigger_event = { id = decolonization_events.71 days = 1 }
-	}
-}
-
-# The lands that rose with the territory: every other state the rebels formed
-# with (form_decolonized_country's flood fill, the neighbouring states where
-# their people are at home), marked with the record's capital
-# (decol_iw_state_N), so Order Restored (.72) quiets them with it for ten
-# years. A whole state keeps its variables through the release and the
-# annexation back (scripting_best_practices.md); the capital holds how many
-# were marked, for .72's self-check (decol_iw_check_rose_with). Fights only:
-# a secession's lands and a colonial subject's states are not marked. Scope:
-# us; scope:decol_iw_slot_rebels and scope:decol_iw_slot_capital from
-# decol_iw_open_slot.
-decol_iw_mark_rose_with = {
-	if = {
-		limit = { exists = scope:decol_iw_slot_capital }
-		scope:decol_iw_slot_capital = { set_variable = { name = decol_iw_rose_count value = 0 } }
-		scope:decol_iw_slot_rebels = {
-			every_scope_state = {
-				limit = { NOT = { this = scope:decol_iw_slot_capital } }
-				set_variable = { name = decol_iw_rose_with value = scope:decol_iw_slot_capital }
-				scope:decol_iw_slot_capital = { change_variable = { name = decol_iw_rose_count add = 1 } }
+		# The lands that rose with the territory: every other state the rebels formed
+		# with (form_decolonized_country's flood fill, the neighbouring states where
+		# their people are at home), marked with the record's capital
+		# (decol_iw_state_N), so Order Restored (.72) quiets them with it for ten
+		# years. A whole state keeps its variables through the release and the
+		# annexation back (scripting_best_practices.md); the capital holds how many
+		# were marked, for .72's self-check (decol_iw_check_rose_with). Fights only:
+		# a secession's lands and a colonial subject's states are not marked. Scope:
+		# us; scope:decol_iw_slot_rebels and scope:decol_iw_slot_capital from
+		# decol_iw_open_slot.
+		if = {
+			limit = { exists = scope:decol_iw_slot_capital }
+			scope:decol_iw_slot_capital = { set_variable = { name = decol_iw_rose_count value = 0 } }
+			scope:decol_iw_slot_rebels = {
+				every_scope_state = {
+					limit = { NOT = { this = scope:decol_iw_slot_capital } }
+					set_variable = { name = decol_iw_rose_with value = scope:decol_iw_slot_capital }
+					scope:decol_iw_slot_capital = { change_variable = { name = decol_iw_rose_count add = 1 } }
+				}
 			}
 		}
+		trigger_event = { id = decolonization_events.71 days = 1 }
 	}
 }
 
@@ -174,13 +170,6 @@ decol_iw_open_slot = {
 # THE WAR BEGINS (the rebels' play, from decolonization_events.71 the day
 # after Fight)
 # ---------------------------------------------------------------------------
-
-decol_iw_start_wars = {
-	save_scope_as = decol_iw_self
-	decol_iw_open_war = { N = 1 }
-	decol_iw_open_war = { N = 2 }
-	decol_iw_open_war = { N = 3 }
-}
 
 # Open the war of record $N$, a territory's rebels' (kind 1) that has not
 # begun. The rebels open dp_te_independence_war against us at escalation 80
@@ -349,30 +338,6 @@ decol_iw_refresh_fighters = {
 # runs whether or not the entry is active: a war can outlast a failed entry)
 # ---------------------------------------------------------------------------
 
-decol_iw_monthly = {
-	save_scope_as = decol_iw_self
-	set_variable = { name = decol_iw_running value = 0 }
-	set_variable = { name = decol_iw_running_talks value = 0 }
-	set_variable = { name = decol_iw_total_months value = 0 }
-	decol_iw_settle_slot = { N = 1 }
-	decol_iw_settle_slot = { N = 2 }
-	decol_iw_settle_slot = { N = 3 }
-	decol_iw_refresh_home_front = yes
-	if = {
-		limit = { var:decol_iw_running > 0 }
-		# The world's condemnation, for the war-support line (which may not walk
-		# every country each beat).
-		set_variable = { name = decol_iw_condemner_share value = colonial_gp_condemner_prestige_share }
-		decol_iw_check_crisis = yes
-	}
-	else = {
-		remove_variable = decol_iw_running
-		remove_variable = decol_iw_running_talks
-		remove_variable = decol_iw_total_months
-		remove_variable = decol_iw_condemner_share
-	}
-}
-
 # The home front's modifier, from the records: remove, then add at the
 # multiplier (the years of war summed, decol_iw_home_front_mult). Its one
 # refresh site, also run by the civil-war repair. Two months long, so a lost
@@ -463,10 +428,42 @@ decol_iw_settle_slot = {
 				has_variable = decol_iw_talks_$N$
 				var:decol_iw_rebels_$N$ = { has_variable = decol_iw_conceded }
 			}
-			decol_iw_end_talks = { N = $N$ }
+			# The accords' peace was signed: .76, then the record ends.
+			decol_iw_save_end_scopes = { N = $N$ }
+			# Self-check: a dropped goal ends the war in a peace (the BROKEN half is in
+			# decol_iw_war_month).
+			if = {
+				limit = { NOT = { has_global_variable = te_selfcheck_decol_iw_talks_peace } }
+				set_global_variable = te_selfcheck_decol_iw_talks_peace
+				# the slot's talks counter, copied: no $N$ inside the string (te_debug_log_arg_effects.txt)
+				if = {
+					limit = { has_variable = decol_iw_talks_$N$ }
+					set_global_variable = { name = te_log_value value = var:decol_iw_talks_$N$ }
+				}
+				# The rebels' name from their own scope: a saved scope's name printed
+				# blank in a debug_log (#1729). The metropole stays a saved scope's
+				# name: ROOT's accessor is unread in this mod's logs, and a bad one
+				# drops the whole line (log-triage lessons.md). The rebels are alive
+				# here: decol_iw_settle_slot's first branch takes a record whose rebels
+				# are gone.
+				scope:decol_iw_end_rebels = {
+					debug_log = "TE_SELF_CHECK OK decol_iw_talks_peace metropole=[SCOPE.sCountry('decol_iw_end_metropole').GetNameNoFormatting] rebels=[THIS.GetCountry.GetNameNoFormatting] talks_months=[GetGlobalVariable('te_log_value').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+				}
+				te_log_args_clear = yes
+			}
+			trigger_event = { id = decolonization_events.76 }
+			decol_iw_post_end_notices = yes
+			scope:decol_iw_end_rebels ?= { post_notification = decol_iw_war_won_rebels_notice }
+			decol_iw_clear_slot = { N = $N$ }
 		}
 		else = {
-			decol_iw_end_lost = { N = $N$ }
+			# We lost record $N$: .73 (the deferred aftermath runs in its option), then the
+			# record ends.
+			decol_iw_save_end_scopes = { N = $N$ }
+			trigger_event = { id = decolonization_events.73 }
+			decol_iw_post_end_notices = yes
+			scope:decol_iw_end_rebels ?= { post_notification = decol_iw_war_won_rebels_notice }
+			decol_iw_clear_slot = { N = $N$ }
 		}
 	}
 }
@@ -528,7 +525,16 @@ decol_iw_war_month = {
 				var:decol_iw_talks_$N$ >= decol_iw_talks_months
 				NOT = { scope:decol_iw_month_rebels = { has_variable = decol_iw_conceded } }
 			}
-			decol_iw_accords = { N = $N$ }
+			# The accords: our goal is dropped (te_colonial_reconquest is no longer valid
+			# against them), so the war can end in a peace: white, or conceding the rebels'
+			# te_colonial_independence, which does nothing. The rebels' AI should take
+			# either, and a player offers one from the peace screen.
+			var:decol_iw_rebels_$N$ ?= {
+				set_variable = decol_iw_conceded
+				save_scope_as = decol_iw_talks_rebels
+			}
+			post_notification = decol_iw_accords_notice
+			decol_iw_write_row = { N = $N$ }
 		}
 		# Self-check: a dropped goal ends the war within six months.
 		if = {
@@ -696,46 +702,6 @@ decol_iw_check_rose_with = {
 	}
 }
 
-# We lost record $N$: .73 (the deferred aftermath runs in its option), then the
-# record ends.
-decol_iw_end_lost = {
-	decol_iw_save_end_scopes = { N = $N$ }
-	trigger_event = { id = decolonization_events.73 }
-	decol_iw_post_end_notices = yes
-	scope:decol_iw_end_rebels ?= { post_notification = decol_iw_war_won_rebels_notice }
-	decol_iw_clear_slot = { N = $N$ }
-}
-
-# The accords' peace was signed: .76, then the record ends.
-decol_iw_end_talks = {
-	decol_iw_save_end_scopes = { N = $N$ }
-	# Self-check: a dropped goal ends the war in a peace (the BROKEN half is in
-	# decol_iw_war_month).
-	if = {
-		limit = { NOT = { has_global_variable = te_selfcheck_decol_iw_talks_peace } }
-		set_global_variable = te_selfcheck_decol_iw_talks_peace
-		# the slot's talks counter, copied: no $N$ inside the string (te_debug_log_arg_effects.txt)
-		if = {
-			limit = { has_variable = decol_iw_talks_$N$ }
-			set_global_variable = { name = te_log_value value = var:decol_iw_talks_$N$ }
-		}
-		# The rebels' name from their own scope: a saved scope's name printed
-		# blank in a debug_log (#1729). The metropole stays a saved scope's
-		# name: ROOT's accessor is unread in this mod's logs, and a bad one
-		# drops the whole line (log-triage lessons.md). The rebels are alive
-		# here: decol_iw_settle_slot's first branch takes a record whose rebels
-		# are gone.
-		scope:decol_iw_end_rebels = {
-			debug_log = "TE_SELF_CHECK OK decol_iw_talks_peace metropole=[SCOPE.sCountry('decol_iw_end_metropole').GetNameNoFormatting] rebels=[THIS.GetCountry.GetNameNoFormatting] talks_months=[GetGlobalVariable('te_log_value').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		te_log_args_clear = yes
-	}
-	trigger_event = { id = decolonization_events.76 }
-	decol_iw_post_end_notices = yes
-	scope:decol_iw_end_rebels ?= { post_notification = decol_iw_war_won_rebels_notice }
-	decol_iw_clear_slot = { N = $N$ }
-}
-
 # The war of record $N$ never began. The rebels leave as a release would
 # (the ordinary legacy, no lost-war penalties), with a notice.
 decol_iw_end_unstarted = {
@@ -862,20 +828,6 @@ decol_iw_clear_slot = {
 	remove_variable = decol_iw_backers_$N$
 }
 
-# The day after our goal was enforced (.78): settle each record we won whose
-# rebels are gone, at once rather than at the next monthly settle. A record
-# whose rebels still live waits for the settle.
-decol_iw_settle_won_now = {
-	save_scope_as = decol_iw_self
-	decol_iw_settle_won_slot = { N = 1 }
-	decol_iw_settle_won_slot = { N = 2 }
-	decol_iw_settle_won_slot = { N = 3 }
-	if = {
-		limit = { has_journal_entry = je_colonial_empire }
-		colonial_empire_refresh_display = yes
-	}
-}
-
 decol_iw_settle_won_slot = {
 	if = {
 		limit = {
@@ -884,26 +836,6 @@ decol_iw_settle_won_slot = {
 		}
 		decol_iw_end_won = { N = $N$ }
 	}
-}
-
-# Our goal was enforced against scope:target_country (te_colonial_reconquest's
-# on_enforced): mark the record won, and settle the next day (.78), so the win
-# shows at once rather than at the next monthly settle. Scope: us (the holder).
-decol_iw_record_enforced = {
-	if = {
-		limit = { var:decol_iw_rebels_1 ?= scope:target_country }
-		set_variable = decol_iw_won_1
-	}
-	else_if = {
-		limit = { var:decol_iw_rebels_2 ?= scope:target_country }
-		set_variable = decol_iw_won_2
-	}
-	else_if = {
-		limit = { var:decol_iw_rebels_3 ?= scope:target_country }
-		set_variable = decol_iw_won_3
-	}
-	debug_log = "TE_DECOL_IW: reconquest enforced holder=[THIS.GetCountry.GetNameNoFormatting] target=[SCOPE.sCountry('target_country').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
-	trigger_event = { id = decolonization_events.78 days = 1 }
 }
 
 # ---------------------------------------------------------------------------
@@ -956,103 +888,12 @@ decol_iw_open_talks = {
 	}
 }
 
-# Talks on every war at once (the Captains' Revolt).
-decol_iw_open_all_talks = {
-	decol_iw_open_talks = { N = 1 }
-	decol_iw_open_talks = { N = 2 }
-	decol_iw_open_talks = { N = 3 }
-}
-
-# The accords: our goal is dropped (te_colonial_reconquest is no longer valid
-# against them), so the war can end in a peace: white, or conceding the rebels'
-# te_colonial_independence, which does nothing. The rebels' AI should take
-# either, and a player offers one from the peace screen.
-decol_iw_accords = {
-	var:decol_iw_rebels_$N$ ?= {
-		set_variable = decol_iw_conceded
-		save_scope_as = decol_iw_talks_rebels
-	}
-	post_notification = decol_iw_accords_notice
-	decol_iw_write_row = { N = $N$ }
-}
-
-# Talks open on the record whose rebels' capital is scope:decol_iw_talks_state
-# (the panel's row, through .80).
-decol_iw_open_talks_for_state = {
-	if = {
-		limit = { var:decol_iw_state_1 ?= scope:decol_iw_talks_state }
-		decol_iw_open_talks = { N = 1 }
-	}
-	else_if = {
-		limit = { var:decol_iw_state_2 ?= scope:decol_iw_talks_state }
-		decol_iw_open_talks = { N = 2 }
-	}
-	else_if = {
-		limit = { var:decol_iw_state_3 ?= scope:decol_iw_talks_state }
-		decol_iw_open_talks = { N = 3 }
-	}
-}
-
-# The panel's Open Talks (colonial_empire_open_talks_sgui): the confirmation
-# (.80) for the war whose rebels' capital is scope:ce_state, under the
-# one-decision lock. Wrapped like colonial_empire_effect_release_state: the
-# button's hover renders this every frame.
-decol_iw_effect_open_talks = {
-	custom_tooltip = CE_WAR_OPEN_TALKS_TT
-	hidden_effect = {
-		scope:ce_state = { save_scope_as = decol_iw_talks_state }
-		set_variable = { name = decol_offer_pending days = 7 }
-		trigger_event = { id = decolonization_events.80 popup = yes }
-	}
-}
-
 # ---------------------------------------------------------------------------
 # THE HOME FRONT BREAKS (phase 3): .75
 # A war that has run decol_iw_crisis_war_months with our war support at the
 # red line for decol_iw_crisis_red_months running. Once, and again a year
 # after the officers were crushed (decol_iw_crisis_cooldown).
 # ---------------------------------------------------------------------------
-decol_iw_check_crisis = {
-	if = {
-		limit = {
-			NOT = { has_variable = decol_iw_crisis_cooldown }
-			OR = {
-				decol_iw_slot_in_crisis = { N = 1 }
-				decol_iw_slot_in_crisis = { N = 2 }
-				decol_iw_slot_in_crisis = { N = 3 }
-			}
-		}
-		set_variable = { name = decol_iw_crisis_cooldown days = 365 }
-		trigger_event = { id = decolonization_events.75 }
-	}
-}
-
-# The Captains' Revolt's step aside (.75.a): every territory a release could
-# take goes, as Planned Full Decolonization's (.401.a) release does, but
-# forced: no peaceful-decolonization reward.
-decol_iw_release_all_territories = {
-	every_scope_state = {
-		limit = { is_decolonization_eligible_state = yes }
-		set_variable = decolonization_marker
-	}
-	every_scope_state = {
-		limit = { has_variable = decolonization_marker }
-		# Checked again as each state comes up: an earlier state's new country
-		# may already have taken this one with its region (.401.a's note).
-		if = {
-			limit = {
-				has_variable = decolonization_marker
-				owner = ROOT
-			}
-			form_decolonized_country = yes
-			remove_variable = decolonization_marker
-		}
-	}
-	if = {
-		limit = { has_journal_entry = je_colonial_empire }
-		decol_record_chosen_release = yes
-	}
-}
 
 # ---------------------------------------------------------------------------
 # THE WORLD TAKES SIDES (phase 3)
@@ -1185,35 +1026,6 @@ decol_iw_count_slot_backers = {
 	}
 }
 
-# A backer's monthly payment to the rebels it arms, while they fight: out of
-# its treasury, into theirs (the swap-settle shape of .6.a). It stops, and the
-# backer's mark goes, when they stop. Scope: the backer, from the monthly
-# on_action.
-decol_iw_backer_monthly = {
-	if = {
-		limit = {
-			var:decol_iw_arming ?= {
-				is_country_alive = yes
-				save_temporary_scope_as = decol_iw_armed_check
-				var:decol_iw_metropole ?= { has_war_with = scope:decol_iw_armed_check }
-			}
-		}
-		save_scope_as = decol_iw_backer
-		set_variable = { name = decol_iw_arms_sum value = decol_iw_arms_monthly }
-		add_treasury = {
-			value = var:decol_iw_arms_sum
-			multiply = -1
-		}
-		var:decol_iw_arming = {
-			add_treasury = scope:decol_iw_backer.var:decol_iw_arms_sum
-		}
-	}
-	else = {
-		remove_variable = decol_iw_arming
-		remove_variable = decol_iw_arms_sum
-	}
-}
-
 # ---------------------------------------------------------------------------
 # SUBJECTS AND SECESSIONS (phase 3)
 # ---------------------------------------------------------------------------
@@ -1278,16 +1090,6 @@ decol_iw_on_secession_start = {
 		}
 		scope:target = { save_scope_as = decol_iw_slot_rebels }
 		decol_iw_open_record = { KIND = 3 }
-	}
-}
-
-# The colonial empire's wars after a revolution: the winner inherits the
-# records; the home front is rebuilt now (the settle would wait a month).
-# From decol_repair_after_civil_war.
-decol_iw_repair_after_civil_war = {
-	if = {
-		limit = { decol_iw_any_record = yes }
-		decol_iw_refresh_home_front = yes
 	}
 }
 

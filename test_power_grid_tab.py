@@ -922,7 +922,9 @@ class GridGenerationTest(unittest.TestCase):
 
     def test_split_at_the_balancing(self):
         balance = self.block("te_grid_balance_region_effect")
-        first = _block_from(balance, balance.index("every_in_global_list = {") + len("every_in_global_list = "))
+        # the member loop that reads the production (the first loops only count the grid's members)
+        loop = balance.rindex("every_in_global_list = {", 0, balance.index("set_variable = { name = te_grid_local_production value"))
+        first = _block_from(balance, loop + len("every_in_global_list = "))
         self.assertIn("variable = te_grid_region", first)
         self.assertEqual(balance.count("te_grid_mix_store_state_effect = yes"), 1)
         # After the production is read, in the first member loop, so before the orders

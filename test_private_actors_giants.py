@@ -235,7 +235,7 @@ class SizeAndCapTest(unittest.TestCase):
         self.assertEqual(no_hq.value(self.values["te_pa_profit_year_now"][1]), 0)
         for rel, name in ((CORE_VALUES, "te_pa_profit_year_now"), (CORE_VALUES, "te_pa_size_now"),
                           (CORE_VALUES, "te_pa_size_after"), (ABROAD_VALUES, "te_pa_cn_max_firm"),
-                          (CORE_EFFECTS, "te_pa_size_read"), (DEBUG_EFFECTS, "te_pa_debug_size")):
+                          (CORE_EFFECTS, "te_pa_turn"), (DEBUG_EFFECTS, "te_pa_debug_size")):
             self.assertNotIn("global_gdp_script_value", block(text(rel), name), name)
             self.assertNotIn("every_country", block(text(rel), name), name)
 
@@ -301,9 +301,9 @@ class SizeAndCapTest(unittest.TestCase):
 
     def test_the_turn_reads_it_where_it_found_its_headquarters(self):
         turn = block(text(CORE_EFFECTS), "te_pa_turn")
-        self.assertLess(turn.index("te_pa_read_power = yes"), turn.index("te_pa_size_read = yes"))
-        self.assertLess(turn.index("te_pa_size_read = yes"), turn.index("te_pa_act = yes"))
-        read = block(text(CORE_EFFECTS), "te_pa_size_read")
+        self.assertLess(turn.index("te_pa_read_power = yes"), turn.index("set_variable = { name = te_pa_size value = te_pa_size_after }"))
+        self.assertLess(turn.index("set_variable = { name = te_pa_size value = te_pa_size_after }"), turn.index("te_pa_act = yes"))
+        read = block(text(CORE_EFFECTS), "te_pa_turn")
         self.assertRegex(read, r"limit = \{ exists = scope:te_pa_hq \}\s*"
                                r"set_variable = \{ name = te_pa_size value = te_pa_size_after \}")
         # One write site.
@@ -455,7 +455,7 @@ class DiversifyTest(unittest.TestCase):
                 self.assertEqual(got, ready)
 
     def test_one_kind_at_home_a_turn_in_order_then_a_concession(self):
-        do = block(self.effects, "te_pa_do_diversify")
+        do = block(self.effects, "te_pa_act")
         order = re.findall(r"(if|else_if) = \{\s*limit = \{ (te_pa_dv_can_\w+) = yes \}\s*(te_pa_do_\w+) = yes", do)
         self.assertEqual(order, [("if", "te_pa_dv_can_lab", "te_pa_do_found_lab"),
                                  ("else_if", "te_pa_dv_can_found", "te_pa_do_endow"),
@@ -492,7 +492,7 @@ class DiversifyTest(unittest.TestCase):
         at = act.index("limit = { te_pa_can_diversify = yes }")
         self.assertLess(act.index("limit = { te_pa_can_open_concession = yes }"), at)
         self.assertLess(at, act.index("te_pa_can_undercut"))
-        self.assertRegex(act, r"limit = \{ te_pa_can_diversify = yes \}\s*te_pa_do_diversify = yes")
+        self.assertRegex(act, r"limit = \{ te_pa_can_diversify = yes \}(?:\s*#[^\n]*)*\s*if = \{\s*limit = \{ te_pa_dv_can_lab = yes \}")
         # Money with no better use: nothing is saved up for it.
         self.assertNotIn("te_pa_note_short = { VERB = diversify }", act)
 
@@ -501,8 +501,8 @@ class DiversifyTest(unittest.TestCase):
                                              "te_pa_dv_ready", "te_pa_dv_first",
                                              "te_pa_dv_can_lab", "te_pa_dv_can_found", "te_pa_dv_can_town",
                                              "te_pa_dv_can_concession", "te_pa_can_diversify")),
-                           (TRUST_EFFECTS, ("te_pa_do_diversify",)),
-                           (CORE_EFFECTS, ("te_pa_size_read",)),
+                           (TRUST_EFFECTS, ("te_pa_act",)),
+                           (CORE_EFFECTS, ("te_pa_turn",)),
                            (ABROAD_VALUES, ("te_pa_cn_max_firm", "te_pa_cn_again_months_value"))):
             source = text(rel)
             for name in names:
@@ -525,7 +525,7 @@ class SelfCheckTest(unittest.TestCase):
         for name in ("n", "pos", "main", "top", "cap"):
             self.assertIn(f"GetGlobalVariable('te_pa_sc_size_{name}')", body)
             self.assertIn(f"remove_global_variable = te_pa_sc_size_{name}", body)
-        self.assertIn("te_pa_debug_size = yes", block(text(CORE_EFFECTS), "te_pa_size_read"))
+        self.assertIn("te_pa_debug_size = yes", block(text(CORE_EFFECTS), "te_pa_turn"))
         header = text(DEBUG_EFFECTS)[:text(DEBUG_EFFECTS).index("\nte_pa_")]
         self.assertIn("firm_size", header)
         self.assertRegex(text(PLAYTEST), r"\n\| `firm_size` ")

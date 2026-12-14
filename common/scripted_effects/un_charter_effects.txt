@@ -51,7 +51,38 @@
 un_charter_on_carried = {
 	if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_court_referral } }
-		un_court_referral_on_carried = yes
+		# The referral carried. The court sits about a month later, binding or, if a
+		# permanent member vetoed, to give an advisory opinion (un_court.1). It sits
+		# whenever a case was tabled, even if the state has merged away or the holder
+		# is gone since: the court then strikes the case off as moot and tells the
+		# claimant, instead of letting it vanish without a word.
+		# Scope: un_vote.2's ROOT (the proposer, the claimant); expects
+		# scope:un_resolution and scope:un_vote_target (the holder, if it still
+		# exists)
+		if = {
+			limit = { scope:un_resolution ?= { has_tag = un_res_vetoed } }
+			custom_tooltip = un_vote_court_referral_passed_vetoed_tt
+			un_ledger_entry = { PILLAR = credibility POINTS = 0.5 REASON = 2 }
+		}
+		else = {
+			custom_tooltip = un_vote_court_referral_passed_tt
+			un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+		}
+		if = {
+			limit = {
+				scope:un_resolution ?= { has_variable = un_res_court_region }
+			}
+			hidden_effect = {
+				save_scope_as = un_crt_claimant
+				scope:un_vote_target ?= { save_scope_as = un_crt_holder }
+				scope:un_resolution = {
+					var:un_res_court_state ?= { save_scope_as = un_crt_state }
+					var:un_res_court_region ?= { save_scope_as = un_crt_region }
+				}
+				# un_court_ruling_delay_days (trigger_event takes no script value).
+				trigger_event = { id = un_court.1 days = 30 }
+			}
+		}
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_arms_embargo } }
@@ -63,7 +94,25 @@ un_charter_on_carried = {
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_standing_force } }
-		un_standing_force_on_carried = yes
+		# The outcome. Carried without a veto (or over one, under veto restraint): the
+		# Force is founded. Vetoed: blocked outright; the framework's outcome line
+		# already says so, and nothing is booked.
+		# Scope: un_vote.2's ROOT (the proposer); expects scope:un_resolution
+		if = {
+			limit = { scope:un_resolution ?= { NOT = { has_tag = un_res_vetoed } } }
+			custom_tooltip = un_vote_standing_force_passed_tt
+			un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+			hidden_effect = {
+				if = {
+					limit = { NOT = { un_force_in_force = yes } }
+					set_global_variable = un_inst_standing_force
+				}
+			}
+		}
+		else = {
+			custom_tooltip = un_vote_standing_force_passed_vetoed_tt
+			# No effect: there is no lesser form of a standing force.
+		}
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_observer_request } }
@@ -71,7 +120,19 @@ un_charter_on_carried = {
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_food_reserve } }
-		un_food_reserve_on_carried = yes
+		# The World Food Reserve carried: the Reserve stands from now. Members may
+		# pledge grain from the journal entry, every new aid mission draws on the
+		# pledges, and the delivery pillar takes the hunger term from the next monthly
+		# update.
+		# Scope: un_vote.2's ROOT (the proposer); expects scope:un_resolution
+		custom_tooltip = un_vote_food_reserve_passed_tt
+		un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_variable = un_inst_food_reserve } }
+				set_global_variable = un_inst_food_reserve
+			}
+		}
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_ceasefire } }
@@ -79,7 +140,18 @@ un_charter_on_carried = {
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_development_fund } }
-		un_development_fund_on_carried = yes
+		# The World Development Fund carried: the Fund stands from now, in the form
+		# the charter's level gives it, and its first grants are paid from the next
+		# monthly update. Recommendatory, so there is no vetoed form.
+		# Scope: un_vote.2's ROOT (the proposer); expects scope:un_resolution
+		custom_tooltip = un_vote_development_fund_passed_tt
+		un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_global_variable = un_inst_development_fund } }
+				set_global_variable = un_inst_development_fund
+			}
+		}
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_referendum } }
@@ -87,25 +159,26 @@ un_charter_on_carried = {
 	}
 	else_if = {
 		limit = { scope:un_resolution ?= { has_tag = un_topic_lift_sanctions } }
-		un_lift_sanctions_on_carried = yes
+		# The petition carried. A veto that held blocks it outright: there is no
+		# lesser form of lifting a regime. Otherwise the regime on the proposer ends,
+		# if it still stands; its enforcer may have lifted it, or it may have lapsed,
+		# while the Assembly voted, and the motion is then moot.
+		# Scope: un_vote.2's ROOT (the proposer, which is the sanctioned country);
+		# expects scope:un_resolution
+		if = {
+			limit = { scope:un_resolution ?= { has_tag = un_res_vetoed } }
+			custom_tooltip = un_vote_lift_sanctions_passed_vetoed_tt
+		}
+		else_if = {
+			limit = { un_sanctions_regime_on = yes }
+			custom_tooltip = un_vote_lift_sanctions_passed_tt
+			un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+			hidden_effect = { un_sanctions_lift_regime = yes }
+		}
+		else = {
+			custom_tooltip = un_vote_lift_sanctions_moot_tt
+			un_ledger_entry = { PILLAR = credibility POINTS = 1 REASON = 1 }
+		}
 	}
 }
 
-# Once a month, from un_global_authority_on_action (no-country scope, the UN
-# founded), after the missions' month: each owner's upkeep.
-# Scope: none
-un_charter_monthly_update = {
-	un_justice_monthly_update = yes
-	un_order_monthly_update = yes
-	un_economy_monthly_update = yes
-}
-
-# The UN dissolves (un_dissolve, step 8b): the institutions lapse and the
-# standing orders end. After every country has left (step 6).
-# Scope: none
-un_charter_on_dissolve = {
-	un_justice_on_dissolve = yes
-	un_order_on_dissolve = yes
-	un_economy_on_dissolve = yes
-	un_force_on_dissolve = yes
-}

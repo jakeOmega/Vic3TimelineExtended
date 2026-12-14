@@ -140,7 +140,9 @@ gm_arch_suspend_sgui = {
 		scope:gm_arch = {
 			custom_tooltip = {
 				text = gm_arch_suspend_tt
-				gm_arch_order_suspend = { WHO = root }
+				# Container scope. $WHO$ is to stop digging it (arch_events.11).
+				save_scope_as = gm_arch_pick
+				root = { trigger_event = { id = arch_events.11 } }
 			}
 		}
 	}

@@ -365,10 +365,10 @@ class TimedClockTests(unittest.TestCase):
 
 class WiringTests(unittest.TestCase):
     def test_the_copy_runs_only_behind_the_rebel_win_guard(self):
-        self.assertRegex(
-            _block(_read(SHARED_ON_ACTIONS), "te_civil_war_on_won"),
-            r"te_civil_war_resolve_sides\s*=\s*yes[^}]*te_monetary_repair_after_civil_war\s*=\s*yes"
-            r"[^}]*te_civil_war_clear\s*=\s*yes")
+        won = _block(_read(SHARED_ON_ACTIONS), "te_civil_war_on_won")
+        order = [won.index(f"{name} = yes") for name in
+                 ("te_civil_war_resolve_sides", "te_monetary_repair_after_civil_war", "te_civil_war_clear")]
+        self.assertEqual(order, sorted(order))
         body = _block(_read(EFFECTS), "te_monetary_repair_after_civil_war")
         self.assertRegex(
             body, r"^\s*if\s*=\s*\{\s*limit\s*=\s*\{\s*has_variable\s*=\s*te_cw_rebels_won"

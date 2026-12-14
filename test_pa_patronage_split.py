@@ -305,11 +305,11 @@ class SplitScriptTest(unittest.TestCase):
         part = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
         firm_side, org_side = part.split("else = {", 1)
         self.assertIn("te_pa_pu_add_one = { IG = $IG$ }", firm_side)
-        self.assertIn("te_pa_cms_add_one = { IG = $IG$ }", firm_side)
-        self.assertIn("te_pa_pom_add_one = { IG = $IG$ }", org_side)
+        self.assertIn("change_variable = { name = te_pa_cms_$IG$ add = te_pa_cm_part_secret_units_value }", firm_side)
+        self.assertIn("set_variable = { name = te_pa_pom_$IG$ value = 0 }", org_side)
         self.assertIn("te_pa_pu_add_one = { IG = $IG$ }", org_side)
-        self.assertNotIn("te_pa_cms_add_one", org_side)
-        pom = block(POLITICS_EFFECTS, "te_pa_pom_add_one")
+        self.assertNotIn("te_pa_pat_part_one", org_side)
+        pom = block(POLITICS_EFFECTS, "te_pa_pat_part_one")
         self.assertIn("change_variable = { name = te_pa_pom_$IG$ add = scope:te_pa_stake_firm.var:te_pa_cm_part_units }",
                       pom)
         self.assertIn("remove_variable = te_pa_cm_part_units", pom)
@@ -387,8 +387,8 @@ class OwnersReadTest(unittest.TestCase):
         self.assertIn("te_pa_gen_hq_find = yes", block(CORE_EFFECTS, "te_pa_hq_locate"))
         turn = block(CORE_EFFECTS, "te_pa_turn")
         self.assertIn("save_scope_as = te_pa_firm", turn[:turn.index("te_pa_hq_locate = yes")])
-        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_read_main = yes"))
-        self.assertLess(turn.index("te_pa_read_main = yes"), turn.index("te_pa_gen_assess = yes"))
+        self.assertLess(turn.index("te_pa_hq_locate = yes"), turn.index("te_pa_gen_main_pick = yes"))
+        self.assertLess(turn.index("te_pa_gen_main_pick = yes"), turn.index("te_pa_gen_assess = yes"))
         self.assertLess(turn.index("te_pa_gen_assess = yes"), turn.index("te_pa_read_power = yes"))
 
     def test_the_kinds_and_their_groups(self):
@@ -403,7 +403,7 @@ class OwnersReadTest(unittest.TestCase):
         self.assertIn("clear_saved_scope = te_pa_own_found", read)
         for var in ("te_pa_own_cap", "te_pa_own_ari"):
             self.assertIn(f"remove_variable = {var}", read)
-        self.assertLess(read.index("te_pa_debug_own_read = yes"), read.index("remove_variable = te_pa_own_cap"))
+        self.assertLess(read.index("NOT = { has_global_variable = te_pa_sc_own_done }"), read.index("remove_variable = te_pa_own_cap"))
         # the owner's words where the rule is set down
         self.assertIn("rather than their usual in an abstract sense", text(CORE_EFFECTS))
         # the walk: the headquarters' state's pops that work there
@@ -414,7 +414,7 @@ class OwnersReadTest(unittest.TestCase):
         self.assertIn("workplace ?= { this = scope:te_pa_hq }", block(CORE_TRIGGERS, "te_pa_hq_employs"))
 
     def test_the_self_check(self):
-        check = block(DEBUG_EFFECTS, "te_pa_debug_own_read")
+        check = block(CORE_EFFECTS, "te_pa_own_read")
         self.assertIn("NOT = { has_global_variable = te_pa_sc_own_done }", check)
         self.assertIn("occupancy >= 0.5", check)
         self.assertIn("TE_SELF_CHECK OK owners_read", check)
@@ -491,7 +491,7 @@ class SpendTest(unittest.TestCase):
         generated = text(gen.EFFECTS_OUT)
         self.assertEqual(generated.count("add_modifier = { name = te_pa_patronage_"),
                          len(gen.build_plan(gen.load_state()).igs))
-        self.assertIn("te_pa_gen_patronage_quarter = yes", block(POLITICS_EFFECTS, "te_pa_politics_quarter"))
+        self.assertIn("te_pa_gen_patronage_quarter = yes", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter"))
 
     def test_a_firm_that_has_gone_is_not_named(self):
         # review, 2026-12-02: every path that clears a firm reads the Politics section's patrons again after its
@@ -511,7 +511,7 @@ class SpendTest(unittest.TestCase):
 
     def test_the_records_fade_with_the_totals_and_go_with_the_firm(self):
         # faded at the country's quarter beside the totals, before the Politics rows are rebuilt
-        quarter = block(POLITICS_EFFECTS, "te_pa_politics_quarter")
+        quarter = block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_quarter")
         self.assertLess(quarter.index("te_pa_gen_patronage_quarter = yes"),
                         quarter.index("every_company = { te_pa_gen_pu_quarter = yes }"))
         self.assertLess(quarter.index("every_company = { te_pa_gen_pu_quarter = yes }"),

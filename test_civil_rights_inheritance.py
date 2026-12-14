@@ -184,7 +184,7 @@ class OutcomeModifierTests(unittest.TestCase):
     def test_rebuild_and_forget_lists_match_the_records(self):
         effects = _read(*EFFECTS)
         recorded = set(_param_calls(_read(*EVENTS), "cr_record_outcome_modifier"))
-        rebuilt = _param_calls(_block(effects, "cr_rebuild_outcome_modifiers"), "cr_rebuild_outcome_modifier")
+        rebuilt = _param_calls(_block(effects, "cr_rebuild_after_civil_war"), "cr_rebuild_outcome_modifier")
         self.assertEqual(sorted(rebuilt), sorted(recorded))
         forgotten = set(re.findall(r"remove_variable\s*=\s*cr_outcome_(\w+)",
                                    _block(effects, "cr_forget_outcome_modifiers")))
@@ -401,7 +401,7 @@ class HookTests(unittest.TestCase):
 
     def test_rebuild_restores_outcome_and_a_running_struggle(self):
         body = _block(_read(*EFFECTS), "cr_rebuild_after_civil_war")
-        self.assertIn("cr_rebuild_outcome_modifiers = yes", body)
+        self.assertIn("cr_rebuild_outcome_modifier = { MODIFIER = civil_rights_triumph_modifier }", body)
         self.assertRegex(
             body,
             r"has_variable\s*=\s*cr_run_in_progress\s+has_journal_entry\s*=\s*je_civil_rights\s*\}\s*"

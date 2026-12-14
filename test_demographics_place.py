@@ -12,7 +12,7 @@ import unittest
 
 import test_demographics_registry as R
 from test_demographics_registry import (ROOT, PLACE_EFFECTS, PLACE_TRIGGERS, PLACE_VALUES, _block, _Engine, _find,
-                                        _parse_script, _text)
+                                        _parse_script, _run_alone, _text)
 
 import demographics_effects as DE  # noqa: E402  (test_demographics_registry puts scripts/analysis on the path)
 
@@ -142,7 +142,8 @@ class TestStrength(unittest.TestCase):
 
 
 class TestStateRefresh(unittest.TestCase):
-    """te_demog_up_state_refresh: the modifiers' one refresh site, under Full only."""
+    """The national urban pattern's state modifiers, on the state's yearly pulse: their one refresh site, under Full
+    only."""
 
     def run_refresh(self, full=True, primate=True, strength=0.5, census=True, held=()):
         eng = _Engine({"te_demog_up_owner_strength": strength},
@@ -151,7 +152,7 @@ class TestStateRefresh(unittest.TestCase):
             eng.vars["te_dg_year"] = 1900.0
         for name in held:
             eng.modifiers[name] = 0.3
-        eng.call("te_demog_up_state_refresh")
+        _run_alone(eng, "te_demog_state_yearly_on_action")   # the state's pulse, its other calls stubbed
         return eng
 
     def test_the_primate_state_takes_primate_city(self):
@@ -183,11 +184,11 @@ class TestStateRefresh(unittest.TestCase):
 
     def test_it_runs_from_the_state_pulse_after_the_census(self):
         hook = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
-        self.assertLess(hook.index("te_demog_state_yearly = yes"), hook.index("te_demog_up_state_refresh = yes"))
+        self.assertLess(hook.index("te_debug_demog_pulse_line = yes"), hook.index("remove_modifier = te_demog_primate_city"))
         # one refresh site for each modifier
         for name in ("te_demog_primate_city", "te_demog_provincial_neglect"):
             sites = [p for p in (ROOT / "common").rglob("*.txt") if f"name = {name}" in _text(p)]
-            self.assertEqual(sites, [PLACE_EFFECTS], name)
+            self.assertEqual(sites, [DEMOG_ON_ACTIONS], name)
 
 
 class TestPlannedCapitalCheck(unittest.TestCase):
@@ -195,10 +196,10 @@ class TestPlannedCapitalCheck(unittest.TestCase):
         for capital, want in ((True, {"te_demog_pc_new_capital": 1.0}), (False, {})):
             eng = _Engine({}, triggers={"is_capital": capital})
             eng.modifiers["te_demog_pc_new_capital"] = 1.0
-            eng.call("te_demog_pc_state_check")
+            _run_alone(eng, "te_demog_state_yearly_on_action")
             self.assertEqual(eng.modifiers, want, capital)
         hook = _block(_text(DEMOG_ON_ACTIONS), "te_demog_state_yearly_on_action")
-        self.assertIn("te_demog_pc_state_check = yes", hook)
+        self.assertIn("has_modifier = te_demog_pc_new_capital", hook)
 
 
 class TestModifiers(unittest.TestCase):

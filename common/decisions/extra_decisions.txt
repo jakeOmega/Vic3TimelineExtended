@@ -334,7 +334,25 @@ nd_taboo_resume_programme = {
 			limit = { nd_taboo_has_programme_standing = no }
 			custom_tooltip = { text = nd_taboo_tt_resume_no_standing }
 		}
-		nd_taboo_resume = yes
+		# Resume the Nuclear Programme (the decision). The breakout itself is booked
+		# when the country is armed again (nd_taboo_country_monthly).
+		remove_modifier = nd_taboo_renounced
+		if = {
+			limit = { has_variable = nd_renounced_locked }
+			remove_variable = nd_renounced_locked
+		}
+		if = {
+			limit = { has_modifier = nd_taboo_renunciation_prestige }
+			remove_modifier = nd_taboo_renunciation_prestige
+		}
+		change_infamy = nd_taboo_infamy_threat
+		custom_tooltip = {
+			text = nd_taboo_tt_resume_relations
+			every_country = {
+				limit = { NOT = { this = ROOT } }
+				change_relations = { country = ROOT value = nd_taboo_resume_relations_value }
+			}
+		}
 	}
 
 	ai_chance = {

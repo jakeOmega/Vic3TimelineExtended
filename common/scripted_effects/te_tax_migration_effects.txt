@@ -132,8 +132,29 @@ te_tax_leave_code_for_rule = {
 		limit = { has_variable = te_tax_light_on }
 		set_variable = { name = te_tax_light_on value = 0 }
 	}
-	te_tax_clear_ig_views_for_rule = yes
-	te_tax_clear_relief_for_rule = yes
+	# Country scope. The rule switched to Disabled mid-game (te_tax_leave_code_for_rule,
+	# 2026-11-08): every te_tax_ig_band_<ig> reads 0 without the rule (each
+	# te_tax_code_equivalent_* asks it), so the generated swap takes every band's
+	# modifier off, the light code's included (the same te_tax_ig_view_* keys).
+	if = {
+		limit = { NOT = { te_tax_code_on = yes } }
+		te_tax_gen_ig_views = yes
+	}
+	# Country scope. The rule switched to Disabled mid-game (te_tax_leave_code_for_rule,
+	# 2026-11-08): te_tax_sync_relief no longer runs, so its modifiers come off here,
+	# the country's and its states'.
+	if = { limit = { has_modifier = te_tax_relief_ag_1 } remove_modifier = te_tax_relief_ag_1 }
+	if = { limit = { has_modifier = te_tax_relief_ag_2 } remove_modifier = te_tax_relief_ag_2 }
+	every_scope_state = {
+		limit = {
+			OR = {
+				has_modifier = te_tax_relief_region_1
+				has_modifier = te_tax_relief_region_2
+			}
+		}
+		if = { limit = { has_modifier = te_tax_relief_region_1 } remove_modifier = te_tax_relief_region_1 }
+		if = { limit = { has_modifier = te_tax_relief_region_2 } remove_modifier = te_tax_relief_region_2 }
+	}
 }
 
 # Country scope (the hidden te_tax.5, raised from on_law_activated when another

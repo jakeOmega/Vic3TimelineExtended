@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 from test_demographics_registry import (GENERATED_EFFECTS, GENERATED_VALUES, ROOT, _Engine, _block, _find, _parse_script,
-                                       _raw_blocks, _text)
+                                       _raw_blocks, _run_alone, _text)
 
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 import demographics_modifiers as DM  # noqa: E402
@@ -158,11 +158,19 @@ class _MeasureEngine(_Engine):
                 self.vars[_find(arg, "name")] = 1.0
             elif key == "hidden_effect":
                 self.run(arg)
+            elif key == "owner" and isinstance(arg, list):
+                # a law's owner (te_demog_ms_law_on_action): the country this engine is
+                self.run(arg)
             elif key == "custom_tooltip":
                 if isinstance(arg, list):
                     self.run([i for i in arg if i[0] != "text"])
             else:
                 super().run([(key, op, arg)])
+
+    def pulse(self, entry):
+        """The on_action `entry` the measures' pulses were inlined into, its calls stubbed but the measures' own."""
+        _run_alone(self, entry, keep=tuple(name for name in self.effects if name.startswith("te_demog_ms_")))
+        return self
 
     def do(self, effect, **args):
         inner = " ".join(f"{k} = {v}" for k, v in args.items())
@@ -374,9 +382,13 @@ class TestButtons(unittest.TestCase):
             effect = _find(_parse_script(self.sguis[f"te_demog_ms_{key}_sgui"]), "effect")
             hidden = [v for k, _, v in effect if k == "hidden_effect"]
             self.assertEqual(len(hidden), 1, key)
-            want = ([("te_demog_ms_press_birth_limit", "=", "yes")] if key == "birth_limit"
-                    else [("te_demog_ms_press", "=", [("M", "=", key)])])
-            self.assertEqual(hidden[0], want, key)
+            if key == "birth_limit":
+                # Birth Limit's own press: it starts, tightens or ends the measure through the shared effects
+                pressed = repr(hidden[0])
+                for switch in ("te_demog_ms_start", "te_demog_ms_birth_limit_tighten", "te_demog_ms_end"):
+                    self.assertIn(switch, pressed, key)
+                continue
+            self.assertEqual(hidden[0], [("te_demog_ms_press", "=", [("M", "=", key)])], key)
 
     def test_the_panel_draws_a_row_and_a_dimmed_row_a_measure(self):
         gui = _text(WIDGETS)
@@ -503,9 +515,9 @@ class TestTerm(unittest.TestCase):
     def test_the_crash_campaign_runs_five_years_then_is_barred_for_ten(self):
         eng = _MeasureEngine(law=PC, year=1975, month=6).press("crash_campaign")
         self.assertFalse(eng.sgui_valid("crash_campaign"), "no press ends it")
-        eng.at(1980, 5).do("te_demog_ms_monthly")
+        eng.at(1980, 5).pulse("te_demog_country_monthly_on_action")
         self.assertIn("te_demog_ms_crash_campaign", eng.modifiers)
-        eng.at(1980, 6).do("te_demog_ms_monthly")
+        eng.at(1980, 6).pulse("te_demog_country_monthly_on_action")
         self.assertNotIn("te_demog_ms_crash_campaign", eng.modifiers)
         self.assertEqual(eng.notices, ["te_demog_ms_crash_campaign_over"])
         self.assertAlmostEqual(eng.vars["te_dg_ms_crash_campaign_end"], 1980.5)
@@ -519,7 +531,7 @@ class TestTerm(unittest.TestCase):
     def test_the_monthly_end_is_full_only(self):
         eng = _MeasureEngine(law=PC, year=1975).press("crash_campaign")
         eng.trigger_fixtures["te_demog_effects_run"] = False
-        eng.at(1981).do("te_demog_ms_monthly")
+        eng.at(1981).pulse("te_demog_country_monthly_on_action")
         self.assertIn("te_demog_ms_crash_campaign", eng.modifiers)
 
 
@@ -531,7 +543,7 @@ class TestLeavingTheLaw(unittest.TestCase):
         for key in ("family_housing", "free_contraception", "parental_leave"):
             eng.press(key)
         eng.law = PN
-        eng.at(1961).do("te_demog_ms_law_check")
+        eng.at(1961).pulse("te_demog_ms_law_on_action")
         self.assertEqual(set(eng.measure_mods()), {"te_demog_ms_family_housing", "te_demog_ms_family_housing_cost"})
         self.assertEqual(sorted(eng.notices), ["te_demog_ms_ended_free_contraception",
                                                "te_demog_ms_ended_parental_leave"])
@@ -546,7 +558,7 @@ class TestLeavingTheLaw(unittest.TestCase):
         eng = _MeasureEngine(law=COMMUNAL, year=1960, others=("law_single_party_state", "law_outlawed_dissent"))
         eng.press("honours").press("family_housing")
         eng.others = {"law_single_party_state", "law_censorship"}
-        eng.at(1961).do("te_demog_ms_law_check")
+        eng.at(1961).pulse("te_demog_ms_law_on_action")
         self.assertEqual(eng.notices, ["te_demog_ms_ended_honours"])
         self.assertIn("te_demog_ms_family_housing", eng.modifiers)
         self.assertNotIn("te_demog_ms_honours", eng.modifiers)
@@ -554,17 +566,17 @@ class TestLeavingTheLaw(unittest.TestCase):
     def test_birth_limit_takes_the_exemption_along(self):
         eng = _MeasureEngine(law=PC, year=1980).press("birth_limit").press("rural_exemption")
         eng.law = FP
-        eng.do("te_demog_ms_law_check")
+        eng.pulse("te_demog_ms_law_on_action")
         self.assertEqual(eng.measure_mods(), {})
         self.assertEqual(eng.notices, ["te_demog_ms_ended_birth_limit"])
 
     def test_the_hook_is_wired_and_full_only(self):
         hooks = _text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt")
         self.assertIn("te_demog_ms_law_on_action", _block(hooks, "on_law_activated"))
-        self.assertIn("te_demog_ms_law_check = yes", _block(hooks, "te_demog_ms_law_on_action"))
+        self.assertIn("te_demog_ms_law_check_one = { M = child_allowance }", _block(hooks, "te_demog_ms_law_on_action"))
         eng = _MeasureEngine(law=PN, year=1960).press("child_allowance")
         eng.law, eng.trigger_fixtures["te_demog_effects_run"] = FP, False
-        eng.do("te_demog_ms_law_check")
+        eng.pulse("te_demog_ms_law_on_action")
         self.assertIn("te_demog_ms_child_allowance", eng.modifiers)
 
 
@@ -576,7 +588,7 @@ class TestRevolution(unittest.TestCase):
         eng = _MeasureEngine(law=PC, year=1985)
         eng.vars.update(te_dg_ms_birth_limit=1981.0, te_dg_ms_birth_limit_one=1.0, te_dg_ms_rural_exemption=1982.0,
                         te_dg_ms_free_contraception=1983.0, te_dg_ms_child_allowance=1980.0)
-        eng.do("te_demog_ms_yearly")
+        eng.pulse("te_demog_country_yearly_on_action")
         self.assertEqual(set(eng.measure_mods()), {
             "te_demog_ms_birth_limit_one", "te_demog_ms_rural_exemption", "te_demog_ms_free_contraception",
             "te_demog_ms_free_contraception_cost"})
@@ -587,7 +599,7 @@ class TestRevolution(unittest.TestCase):
         eng = _MeasureEngine(law=PN, year=1950).press("child_allowance")
         before = eng.modifiers["te_demog_ms_child_allowance_cost"]
         eng.fixtures["gdp"] *= 2
-        eng.do("te_demog_ms_yearly")   # _MeasureEngine fails an add over a held name
+        eng.pulse("te_demog_country_yearly_on_action")   # _MeasureEngine fails an add over a held name
         self.assertAlmostEqual(eng.modifiers["te_demog_ms_child_allowance_cost"], 2 * before, places=4)
 
     def test_the_repair_runs_at_the_civil_war(self):
@@ -595,9 +607,9 @@ class TestRevolution(unittest.TestCase):
         scope:te_cw_loser explicitly, keeping its own where both hold one, then puts the modifiers back."""
         hooks = _text(ROOT / "common" / "on_actions" / "te_civil_war_on_actions.txt")
         won = _block(hooks, "te_civil_war_on_won")
-        self.assertLess(won.index("te_civil_war_resolve_sides = yes"), won.index("te_demog_ms_repair_after_civil_war = yes"))
-        self.assertLess(won.index("te_demog_ms_repair_after_civil_war = yes"), won.index("te_civil_war_clear = yes"))
-        body = _block(_text(MS_EFFECTS), "te_demog_ms_repair_after_civil_war")
+        self.assertLess(won.index("te_civil_war_resolve_sides = yes"), won.index("has_variable = te_cw_rebels_won"))
+        self.assertLess(won.index("has_variable = te_cw_rebels_won"), won.index("te_civil_war_clear = yes"))
+        body = won
         self.assertIn("te_demog_effects_run = yes", body)
         self.assertIn("var:te_cw_rebels_won = 1", body)
         for name in [f"te_dg_ms_{k}" for k in CATALOGUE] + ["te_dg_ms_birth_limit_one", "te_dg_ms_crash_campaign_end"]:
@@ -676,21 +688,21 @@ class TestAI(unittest.TestCase):
     def test_a_player_country_is_left_alone(self):
         eng = self._eng(PN, te_demog_ms_pop_trend=-0.01)
         eng.trigger_fixtures["is_ai"] = False
-        eng.do("te_demog_ms_yearly")
+        eng.pulse("te_demog_country_yearly_on_action")
         self.assertEqual(eng.measure_mods(), {})
 
     def test_a_shrinking_country_takes_the_pro_natalist_measures(self):
         # one money measure a pulse: Child Allowance this year, Family Housing the next
-        eng = self._eng(PN, te_demog_ms_pop_trend=-0.002).do("te_demog_ms_yearly")
+        eng = self._eng(PN, te_demog_ms_pop_trend=-0.002).pulse("te_demog_country_yearly_on_action")
         self.assertEqual(set(eng.measure_mods()), {
             "te_demog_ms_child_allowance", "te_demog_ms_child_allowance_cost", "te_demog_ms_honours"})
-        eng.at(1901).do("te_demog_ms_yearly")
+        eng.at(1901).pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_family_housing_cost", eng.modifiers)
         # near zero growth is not shrinking (the deadband): no pro-natal need
-        eng = self._eng(PN, te_demog_ms_pop_trend=-0.0005).do("te_demog_ms_yearly")
+        eng = self._eng(PN, te_demog_ms_pop_trend=-0.0005).pulse("te_demog_country_yearly_on_action")
         self.assertEqual(eng.measure_mods(), {})
         # far off and legitimate: Restricted Contraception too
-        eng = self._eng(PN, te_demog_ms_pop_trend=-0.01, government_legitimacy=80.0).do("te_demog_ms_yearly")
+        eng = self._eng(PN, te_demog_ms_pop_trend=-0.01, government_legitimacy=80.0).pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_restricted_contraception", eng.modifiers)
 
     def test_the_pulse_spends_its_authority_once(self):
@@ -698,7 +710,7 @@ class TestAI(unittest.TestCase):
         with 330 free authority starts Birth Limit (300) and nothing else that costs authority."""
         eng = self._eng(PC, year=1980, authority=330.0, government_legitimacy=80.0)
         eng.trigger_fixtures.update(has_famine=True, te_demog_ms_ai_crowded=True)
-        eng.do("te_demog_ms_yearly")
+        eng.pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_birth_limit", eng.modifiers)
         self.assertNotIn("te_demog_ms_later_longer_fewer", eng.modifiers)
         self.assertNotIn("te_demog_ms_crash_campaign", eng.modifiers)
@@ -743,13 +755,13 @@ class TestAI(unittest.TestCase):
         takes it."""
         eng = self._eng(PC, year=1980, authority=400.0, government_legitimacy=80.0)
         eng.trigger_fixtures.update(has_famine=True, te_demog_ms_ai_crowded=True)
-        eng.at(1980).do("te_demog_ms_yearly")
+        eng.at(1980).pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_birth_limit", eng.modifiers)
         eng.fixtures["authority"] = 100.0
-        eng.at(1981).do("te_demog_ms_yearly")
+        eng.at(1981).pulse("te_demog_country_yearly_on_action")
         self.assertNotIn("te_demog_ms_birth_limit_one", eng.modifiers, "100 free is short of the 100 and the margin")
         eng.fixtures["authority"] = 130.0
-        eng.at(1982).do("te_demog_ms_yearly")
+        eng.at(1982).pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_birth_limit_one", eng.modifiers)
 
     def test_crowding_means_half_the_people_at_the_ceiling(self):
@@ -764,24 +776,24 @@ class TestAI(unittest.TestCase):
         self.assertTrue(eng.holds_trigger("te_demog_ms_ai_crowded"))
 
     def test_debt_and_authority_hold_it_back(self):
-        eng = self._eng(PN, te_demog_ms_pop_trend=-0.002, scaled_debt=0.4, authority=10.0).do("te_demog_ms_yearly")
+        eng = self._eng(PN, te_demog_ms_pop_trend=-0.002, scaled_debt=0.4, authority=10.0).pulse("te_demog_country_yearly_on_action")
         self.assertEqual(eng.measure_mods(), {})
 
     def test_a_famine_takes_population_control_and_the_term_binds(self):
         eng = self._eng(PC, year=1980, authority=1000.0)
         eng.trigger_fixtures.update(has_famine=True, te_demog_ms_ai_crowded=True)
         eng.fixtures["government_legitimacy"] = 80.0
-        eng.at(1980).do("te_demog_ms_yearly")
+        eng.at(1980).pulse("te_demog_country_yearly_on_action")
         self.assertEqual(set(eng.measure_mods()), {
             "te_demog_ms_free_contraception", "te_demog_ms_free_contraception_cost", "te_demog_ms_sex_education",
             "te_demog_ms_later_longer_fewer", "te_demog_ms_birth_limit", "te_demog_ms_crash_campaign"})
-        eng.at(1981).do("te_demog_ms_yearly")
+        eng.at(1981).pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_birth_limit_one", eng.modifiers)
         # the famine ends: nothing ends before its term
         eng.trigger_fixtures.update(has_famine=False, te_demog_ms_ai_crowded=False)
-        eng.at(1983).do("te_demog_ms_yearly")
+        eng.at(1983).pulse("te_demog_country_yearly_on_action")
         self.assertIn("te_demog_ms_free_contraception", eng.modifiers)
-        eng.at(1985).do("te_demog_ms_yearly")
+        eng.at(1985).pulse("te_demog_country_yearly_on_action")
         self.assertEqual(set(eng.measure_mods()), {"te_demog_ms_crash_campaign"}, "the campaign ends itself, monthly")
 
     def test_the_laws_weigh_the_same_conditions_in_every_game(self):
@@ -804,11 +816,10 @@ class TestAI(unittest.TestCase):
         self.assertIn("set_variable = { name = te_dg_walk_pop_prev value = var:te_dg_walk_pop }",
                       _block(effects, "te_demog_walk_keep_prev"))
         self.assertNotIn("te_dg_walk_pop_prev", _block(effects, "te_demog_walks"))
-        for body in (_block(effects, "te_demog_state_yearly"),
-                     _block(_text(ROOT / "common" / "scripted_effects" / "te_demog_fast_effects.txt"),
-                            "te_demog_state_clock_step")):
+        pulse = _block(_text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt"), "te_demog_state_yearly_on_action")
+        for body in (pulse, _block(_text(ROOT / "events" / "te_demog_events.txt"), "te_demog_events.2")):
             self.assertLess(body.index("te_demog_walk_keep_prev = yes"), body.index("te_demog_walks = yes"))
-        self.assertNotIn("te_demog_effects_run", _block(effects, "te_demog_state_yearly").split("te_demog_walks")[0])
+        self.assertNotIn("te_demog_effects_run", pulse.split("te_demog_walks")[0])
         values = _text(MS_VALUES)
         for name in ("te_demog_ms_pop_now_sum", "te_demog_ms_pop_prev_sum"):
             self.assertIn("has_variable = te_dg_walk_pop_prev", _block(values, name))
@@ -818,20 +829,26 @@ class TestWiring(unittest.TestCase):
     def test_the_yearly_pulse_follows_the_census(self):
         hook = _block(_text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt"),
                       "te_demog_country_yearly_on_action")
-        self.assertLess(hook.index("te_demog_country_yearly = yes"), hook.index("te_demog_ms_yearly = yes"))
-        self.assertIn("te_demog_ms_monthly = yes",
+        self.assertLess(hook.index("name = te_dg_lx_w"), hook.index("te_demog_ms_keep_all = yes"))
+        self.assertIn("has_variable = te_dg_ms_crash_campaign",
                       _block(_text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt"),
                              "te_demog_country_monthly_on_action"))
 
     def test_every_entry_point_is_full_only(self):
-        effects = _text(MS_EFFECTS)
-        for name in ("te_demog_ms_yearly", "te_demog_ms_monthly", "te_demog_ms_law_check",
-                     "te_demog_ms_repair_after_civil_war"):
-            limit = _find(_parse_script(_block(effects, name))[0][2], "limit")
-            self.assertIn(("te_demog_effects_run", "=", "yes"), limit, name)
-        # the buttons' is_valid starts with the wrapper (TestButtons); the AI pulse runs only from te_demog_ms_yearly
-        callers = [m.group(0) for m in re.finditer(r"te_demog_ms_ai_choose = yes", effects)]
-        self.assertEqual(len(callers), 1)
+        on_actions = _text(ROOT / "common" / "on_actions" / "te_demog_on_actions.txt")
+        civil_war = _text(ROOT / "common" / "on_actions" / "te_civil_war_on_actions.txt")
+        # each pulse's measures sit inside a te_demog_effects_run gate
+        for text, entry, first in ((on_actions, "te_demog_country_yearly_on_action", "te_demog_ms_keep_all = yes"),
+                                   (on_actions, "te_demog_country_monthly_on_action", "te_demog_ms_end = {"),
+                                   (on_actions, "te_demog_ms_law_on_action", "te_demog_ms_law_check_one = {"),
+                                   (civil_war, "te_civil_war_on_won", "te_demog_ms_inherit = {")):
+            body = re.sub(r"#[^\n]*", "", _block(text, entry))
+            at = body.index(first)
+            gate = body.rfind("if = {", 0, body.rfind("te_demog_effects_run = yes", 0, at))
+            self.assertNotEqual(body.rfind("te_demog_effects_run = yes", 0, at), -1, entry)
+            self.assertGreater(body.count("{", gate, at), body.count("}", gate, at), entry)
+        # the buttons' is_valid starts with the wrapper (TestButtons); the AI pulse runs only from the yearly pulse
+        self.assertEqual((_text(MS_EFFECTS) + on_actions).count("te_demog_ms_ai_choose = yes"), 1)
 
 
 class TestSelfCheck(unittest.TestCase):

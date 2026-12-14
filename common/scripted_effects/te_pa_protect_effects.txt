@@ -70,15 +70,6 @@
 # The petition (kind protection, code 5): the declaring verb, a nationalization's petition
 # ---------------------------------------------------------------------------
 
-# Company scope, the turn (first in te_pa_act_abroad). Its most troubled concession's state is the move's target;
-# its rank is its goal score with its executive's group and its posture's weight (step 8 of the frame).
-te_pa_do_declare_protection = {
-	te_pa_move_ask_clear = yes
-	var:te_pa_cn_worst ?= { save_scope_as = te_pa_move_nom_target }
-	set_variable = { name = te_pa_move_nom_rank value = te_pa_pr_rank_value }
-	te_pa_move_nominate = { KIND = protection }
-}
-
 # State scope, slot N of a country nationalizing (te_pa_cn_nationalize_close / _trouble, Task 9's, § 7.6). The
 # concession's firm petitions its government for protection at once: nominated as its turn would, the month's
 # settlement declaring it. A pledged concession lost here opens its pledge's avenge clock instead (te_pa_pr_lost). Only one in the
@@ -115,7 +106,11 @@ te_pa_pr_nat_petition = {
 te_pa_answer_protection_grant = {
 	custom_tooltip = te_pa_pr_back_tt
 	custom_tooltip = te_pa_pr_back_conn_tt
-	te_pa_fv_back_pledge = yes
+	# Company scope, Back (te_pa_answer_protection_grant): twice the base when the pledge is kept (in a country the
+	# treaty won, te_pa_gp_keep; on the frontier its ten years out with the trading post still its own); broken, -30
+	# (te_pa_gp_break). The hover only: the record is written after the Back itself (te_pa_fv_back_record), which may
+	# attach no pledge.
+	custom_tooltip = te_pa_fv_back_pledge_tt
 	hidden_effect = { te_pa_pr_back_do = yes te_pa_fv_back_record = yes }
 }
 
@@ -306,7 +301,32 @@ te_pa_pr_col_rights = {
 		}
 		create_bidirectional_truce = { country = scope:te_pa_pr_cr_host months = 120 }
 		create_diplomatic_pact = { country = scope:te_pa_pr_cr_host type = colonization_rights }
-		te_pa_debug_col_arm = yes
+		# colonization_rights_pact (probe 5's answer). No effect starts a colony, so Back on the frontier gives the home
+		# vanilla's colonization rights over the host with a two-way truce (te_pa_pr_col_rights). Two engine facts are
+		# unread: whether create_diplomatic_pact makes a pact vanilla marks unselectable (selectable = { always = no }: vanilla
+		# grants it only at a native uprising's end), and whether the pact's requirement (has_truce_with) holds on the truce
+		# script makes. Armed at the first rights created (country scope, the home: the host, the trading post's state, the
+		# month, whether its law allows colonial affairs); read at the home's monthly pulse te_pa_sc_col_months later: OK if
+		# the home holds the pact and the truce (the line says whether a colony of the home grows in the state region yet),
+		# BROKEN if not (pact=0: refused or cancelled at once). Fallback (built, automatic): while the home holds no rights
+		# over the host, its trading post speeds the colony twice over (te_pa_cn_post_write); or a play of the mod's own whose
+		# war goal is colonization_rights.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_pa_sc_col_done }
+				NOT = { has_global_variable = te_pa_sc_col_armed }
+			}
+			set_global_variable = { name = te_pa_sc_col_armed value = 1 }
+			set_global_variable = { name = te_pa_sc_col_state value = scope:te_pa_pr_cr_state }
+			set_global_variable = { name = te_pa_sc_col_home value = this }
+			set_global_variable = { name = te_pa_sc_col_host value = scope:te_pa_pr_cr_host }
+			set_global_variable = { name = te_pa_sc_col_month value = te_history_month_index }
+			set_global_variable = { name = te_pa_sc_col_affairs value = 1 }
+			if = {
+				limit = { has_law = law_type:law_no_colonial_affairs }
+				set_global_variable = { name = te_pa_sc_col_affairs value = 0 }
+			}
+		}
 	}
 }
 
@@ -361,7 +381,28 @@ te_pa_ld_climb = {
 	clear_saved_scope = te_pa_pp_cand
 	if = {
 		limit = { scope:te_pa_cn_firm.var:te_pa_ld_bold >= te_pa_ld_protector_line }
-		te_pa_pp_find = yes
+		# State scope, the concession (scope:te_pa_home the home, scope:te_pa_cn_host the host). The best candidate
+		# (te_pa_pp_can_protect: an interest tier in the region, not at war with the home, not its rival, not on poor terms;
+		# te_pa_pp_weight_value: allies and bloc partners first, then friendly countries, then by tier) as
+		# scope:te_pa_pp_cand, or none (the rung is closed). One walk of the countries, at a Forbid.
+		clear_saved_scope = te_pa_pp_cand
+		clear_saved_scope = te_pa_pp_q_region
+		region ?= { save_scope_as = te_pa_pp_q_region }
+		scope:te_pa_home = { save_scope_as = te_pa_pp_q_home }
+		scope:te_pa_cn_host = { save_scope_as = te_pa_pp_q_host }
+		if = {
+			limit = {
+				exists = scope:te_pa_pp_q_region
+				NOT = { scope:te_pa_home = { has_variable = te_pa_pp_months } }
+			}
+			ordered_country = {
+				limit = { te_pa_pp_can_protect = yes }
+				order_by = te_pa_pp_weight_value
+				position = 0
+				check_range_bounds = no
+				save_scope_as = te_pa_pp_cand
+			}
+		}
 	}
 	scope:te_pa_cn_firm = {
 		if = {
@@ -412,25 +453,6 @@ te_pa_ld_climb = {
 	}
 }
 
-# The fallback when a protector declines (or none can take the concession): the highest rung below it the Boldness
-# from the Forbid allows, without a draw (the firm has already chosen to go further).
-te_pa_ld_fallback = {
-	if = {
-		limit = { scope:te_pa_cn_firm = { te_pa_ld_bold_at_least = { LINE = te_pa_ld_defy_line } } }
-		scope:te_pa_cn_firm = { set_variable = { name = te_pa_ld_rung value = 3 } }
-		te_pa_ld_defy = { N = $N$ }
-	}
-	else_if = {
-		limit = { scope:te_pa_cn_firm = { te_pa_ld_bold_at_least = { LINE = te_pa_ld_quiet_line } } }
-		scope:te_pa_cn_firm = { set_variable = { name = te_pa_ld_rung value = 2 } }
-		te_pa_ld_quiet = { N = $N$ }
-	}
-	else = {
-		scope:te_pa_cn_firm = { set_variable = { name = te_pa_ld_rung value = 1 } }
-		te_pa_ld_comply = { N = $N$ }
-	}
-}
-
 # Rung 1, Comply (routine): the concession closes, and the Involvement it built is taken back (§ 7.4).
 te_pa_ld_comply = {
 	te_pa_pr_take_back = { N = $N$ }
@@ -460,8 +482,49 @@ te_pa_pr_take_back = {
 			# Behind its guard: a tooltip that walks a Forbid's fallback finds nothing staged.
 			if = {
 				limit = { has_variable = te_pa_pr_inv_back }
-				te_pa_debug_fix_inv_take = { N = $N$ }
-				te_pa_debug_invb_arm = yes
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_fix_inv_take_done }
+						OR = {
+							te_pa_pr_inv_left_$N$ > 0
+							te_pa_inv_home_tier >= 1
+						}
+					}
+					set_global_variable = { name = te_pa_sc_fix_inv_take_done value = 1 }
+					set_global_variable = { name = te_pa_sc_fit_tier value = te_pa_inv_home_tier }
+					set_global_variable = { name = te_pa_sc_fit_built value = var:te_pa_c$N$_inv }
+					set_global_variable = { name = te_pa_sc_fit_left value = te_pa_pr_inv_left_$N$ }
+					set_global_variable = { name = te_pa_sc_fit_taken value = var:te_pa_pr_inv_back }
+					debug_log = "TE_SELF_CHECK OK fix_inv_take tier=[GetGlobalVariable('te_pa_sc_fit_tier').GetValue|0] built=[GetGlobalVariable('te_pa_sc_fit_built').GetValue|0] left=[GetGlobalVariable('te_pa_sc_fit_left').GetValue|0] taken=[GetGlobalVariable('te_pa_sc_fit_taken').GetValue|0] (the first Involvement taken back: built is what the take-back took before issue #2171, left what the fade at 20 a week leaves of it, taken that held to the bottom of the home's tier less 30 days' decay, 100; built above the tier's top, 100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive, was a take-back below 0) date=[TimeKeeper.GetCurrentDate.GetString]"
+					remove_global_variable = te_pa_sc_fit_tier
+					remove_global_variable = te_pa_sc_fit_built
+					remove_global_variable = te_pa_sc_fit_left
+					remove_global_variable = te_pa_sc_fit_taken
+				}
+				# involvement_taken_back (probe 1's other half): armed at the first Involvement taken back of at least
+				# te_pa_sc_inv_back_enough (te_pa_pr_inv_back, staged: issue #2171's faded tally, so it seldom arms now) where the home
+				# holds a tier in the region (state scope, before the negative add; scope:te_pa_home,
+				# scope:te_pa_pr_region): its tier then. Read at the home's next monthly pulse: OK when the tier has fallen; BROKEN
+				# when it has not (a negative add_involvement takes nothing back, or the home's other Involvement there holds the tier:
+				# look at the diplomatic lens). Fallback: take nothing back (spec § 16, probe 1).
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_invb_done }
+						NOT = { has_global_variable = te_pa_sc_invb_armed }
+						var:te_pa_pr_inv_back >= te_pa_sc_inv_back_enough
+						scope:te_pa_home = {
+							has_strategic_region_interest_tier = {
+								strategic_region = scope:te_pa_pr_region
+								value >= 1
+							}
+						}
+					}
+					set_global_variable = { name = te_pa_sc_invb_armed value = 1 }
+					set_global_variable = { name = te_pa_sc_invb_home value = scope:te_pa_home }
+					set_global_variable = { name = te_pa_sc_invb_state value = this }
+					set_global_variable = { name = te_pa_sc_invb_tier value = te_pa_ld_state_tier }
+					set_global_variable = { name = te_pa_sc_invb_month value = te_history_month_index }
+				}
 				if = {
 					limit = { var:te_pa_pr_inv_back > 0 }
 					change_variable = { name = te_pa_pr_inv_back multiply = -1 }
@@ -540,7 +603,16 @@ te_pa_ld_seek = {
 			trigger_event = { id = te_pa.141 popup = yes }
 		}
 		else = {
-			te_pa_pp_ai_decide = yes
+			# Country scope, an AI candidate (its request te_pa_pq_*).
+			save_scope_as = te_pa_pp_cand
+			te_pa_pq_load = yes
+			if = {
+				limit = { te_pa_pp_ai_accept_value >= te_pa_pp_ai_line }
+				te_pa_pp_accept = yes
+			}
+			else = {
+				te_pa_pp_decline = yes
+			}
 		}
 	}
 }
@@ -856,11 +928,29 @@ te_pa_gp_monthly = {
 	}
 	if = {
 		limit = { te_pa_gp_lapses = yes }
-		te_pa_gp_lapse = yes
+		# Company scope, as te_pa_gp_monthly. Lapsed: no reward and no cost; the line, the Favor record dropped, the pledge
+		# goes (its journal entry ends through its invalid outcome).
+		te_pa_gp_line = { VERB = 137 BOTH = no }
+		te_pa_fv_back_drop = yes
+		te_pa_gp_drop = yes
 	}
 	else_if = {
 		limit = { te_pa_gp_kept_now = yes }
-		te_pa_gp_keep = yes
+		# Company scope, as te_pa_gp_monthly. Kept: the line in both ledgers, Connections, the Favor recorded at Back (halved
+		# by an extension), the journal entry's mark, then the pledge goes. In the avenge clock the other ledger is the state's
+		# grantor's, which signed the treaty, not the taker's (after a drive-out, the rival's home).
+		if = {
+			limit = { NOT = { var:te_pa_gp_phase ?= 1 } }
+			clear_saved_scope = te_pa_rp_grantor
+			scope:te_pa_gp_st_now ?= { te_pa_rp_grantor_save = yes }
+			clear_saved_scope = te_pa_gp_other_now
+			scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now }
+		}
+		te_pa_gp_line = { VERB = 135 BOTH = yes }
+		te_pa_conn_set = { TO = te_pa_conn_after_gp_kept WHY = ev }
+		te_pa_fv_back_kept = yes
+		te_pa_pje_end = { KIND = 4 HOW = 1 }
+		te_pa_gp_drop = yes
 	}
 	else_if = {
 		limit = { var:te_pa_gp_phase ?= 1 }
@@ -932,32 +1022,6 @@ te_pa_gp_monthly = {
 	else = {
 		te_pa_gp_avenge_month = yes
 	}
-}
-
-# Company scope, as te_pa_gp_monthly. Kept: the line in both ledgers, Connections, the Favor recorded at Back (halved
-# by an extension), the journal entry's mark, then the pledge goes. In the avenge clock the other ledger is the state's
-# grantor's, which signed the treaty, not the taker's (after a drive-out, the rival's home).
-te_pa_gp_keep = {
-	if = {
-		limit = { NOT = { var:te_pa_gp_phase ?= 1 } }
-		clear_saved_scope = te_pa_rp_grantor
-		scope:te_pa_gp_st_now ?= { te_pa_rp_grantor_save = yes }
-		clear_saved_scope = te_pa_gp_other_now
-		scope:te_pa_rp_grantor ?= { save_scope_as = te_pa_gp_other_now }
-	}
-	te_pa_gp_line = { VERB = 135 BOTH = yes }
-	te_pa_conn_set = { TO = te_pa_conn_after_gp_kept WHY = ev }
-	te_pa_fv_back_kept = yes
-	te_pa_pje_end = { KIND = 4 HOW = 1 }
-	te_pa_gp_drop = yes
-}
-
-# Company scope, as te_pa_gp_monthly. Lapsed: no reward and no cost; the line, the Favor record dropped, the pledge
-# goes (its journal entry ends through its invalid outcome).
-te_pa_gp_lapse = {
-	te_pa_gp_line = { VERB = 137 BOTH = no }
-	te_pa_fv_back_drop = yes
-	te_pa_gp_drop = yes
 }
 
 # Company scope (scope:te_pa_home). The pledge's variables go, and the guarantee's mark on its own concession's slot
@@ -1100,7 +1164,13 @@ te_pa_gp_avenge_month = {
 		limit = { var:te_pa_gp_phase ?= 3 }
 		if = {
 			limit = { te_pa_gp_acted = no }
-			te_pa_gp_honor = yes
+			# Company scope, as te_pa_gp_avenge_month. Honored: the home moved against the taker and the war or play is over
+			# without the treaty. No reward and no cost: the line in both ledgers, the Favor record dropped, the journal entry's
+			# mark, then the pledge goes.
+			te_pa_gp_line = { VERB = 136 BOTH = yes }
+			te_pa_fv_back_drop = yes
+			te_pa_pje_end = { KIND = 4 HOW = 3 }
+			te_pa_gp_drop = yes
 		}
 	}
 	else_if = {
@@ -1225,21 +1295,27 @@ te_pa_gp_press = {
 						}
 					}
 				}
-				te_pa_debug_ccd_arm = yes
+				# cc_demand_play (the 2026-12-13 pledges design § 12): armed as the first Corporate Concessions demand is pressed
+				# (te_pa_gp_press; country scope, the home; scope:te_pa_gp_other_now the target), read at the home's next monthly
+				# pulse: OK when the home leads a play the target is party to, or is at war with it; BROKEN otherwise (vanilla's
+				# treaty-article play did not start from script, or the article goal with a company input refused it). No trigger
+				# counts a play's goals, so whether the type's opening money transfer stayed beside the article is the play-test's to
+				# see. Fallback: a humiliation play, which still counts as moving against the grantor (honored) but can't win the
+				# treaty.
+				if = {
+					limit = {
+						NOT = { has_global_variable = te_pa_sc_ccd_done }
+						NOT = { has_global_variable = te_pa_sc_ccd_armed }
+					}
+					set_global_variable = { name = te_pa_sc_ccd_armed value = 1 }
+					set_global_variable = { name = te_pa_sc_ccd_home value = this }
+					set_global_variable = { name = te_pa_sc_ccd_target value = scope:te_pa_gp_other_now }
+					set_global_variable = { name = te_pa_sc_ccd_month value = te_history_month_index }
+				}
 			}
 		}
 		set_variable = { name = te_pa_gp_pressed value = te_history_month_index }
 	}
-}
-
-# Company scope, as te_pa_gp_avenge_month. Honored: the home moved against the taker and the war or play is over
-# without the treaty. No reward and no cost: the line in both ledgers, the Favor record dropped, the journal entry's
-# mark, then the pledge goes.
-te_pa_gp_honor = {
-	te_pa_gp_line = { VERB = 136 BOTH = yes }
-	te_pa_fv_back_drop = yes
-	te_pa_pje_end = { KIND = 4 HOW = 3 }
-	te_pa_gp_drop = yes
 }
 
 # Company scope, as te_pa_gp_avenge_month or te_pa.143. Broken: five years of te_pa_pr_broken_word, every firm's
@@ -1255,7 +1331,9 @@ te_pa_gp_break = {
 			te_pa_conn_set = { TO = te_pa_conn_after_broken WHY = ev }
 		}
 	}
-	te_pa_fv_gp_broken = yes
+	# Company scope, a protection pledge broken (te_pa_gp_break): -30, and the record goes.
+	te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }
+	te_pa_fv_back_drop = yes
 	te_pa_gp_line = { VERB = 152 BOTH = no }
 	if = {
 		limit = { scope:te_pa_home = { is_ai = no } }
@@ -1295,44 +1373,6 @@ te_pa_gp_note = {
 # just closed for twelve months; this is a third country's offer the home answers with Reverse, Compensate or Let it
 # go. One at a time per home, six months in the open, its variables cleared before its end (plan Review Focus 3).
 # ---------------------------------------------------------------------------
-
-# State scope, the concession (scope:te_pa_home the home, scope:te_pa_cn_host the host). The best candidate
-# (te_pa_pp_can_protect: an interest tier in the region, not at war with the home, not its rival, not on poor terms;
-# te_pa_pp_weight_value: allies and bloc partners first, then friendly countries, then by tier) as
-# scope:te_pa_pp_cand, or none (the rung is closed). One walk of the countries, at a Forbid.
-te_pa_pp_find = {
-	clear_saved_scope = te_pa_pp_cand
-	clear_saved_scope = te_pa_pp_q_region
-	region ?= { save_scope_as = te_pa_pp_q_region }
-	scope:te_pa_home = { save_scope_as = te_pa_pp_q_home }
-	scope:te_pa_cn_host = { save_scope_as = te_pa_pp_q_host }
-	if = {
-		limit = {
-			exists = scope:te_pa_pp_q_region
-			NOT = { scope:te_pa_home = { has_variable = te_pa_pp_months } }
-		}
-		ordered_country = {
-			limit = { te_pa_pp_can_protect = yes }
-			order_by = te_pa_pp_weight_value
-			position = 0
-			check_range_bounds = no
-			save_scope_as = te_pa_pp_cand
-		}
-	}
-}
-
-# Country scope, an AI candidate (its request te_pa_pq_*).
-te_pa_pp_ai_decide = {
-	save_scope_as = te_pa_pp_cand
-	te_pa_pq_load = yes
-	if = {
-		limit = { te_pa_pp_ai_accept_value >= te_pa_pp_ai_line }
-		te_pa_pp_accept = yes
-	}
-	else = {
-		te_pa_pp_decline = yes
-	}
-}
 
 # Country scope, the candidate. Its request as saved scopes (scope:te_pa_pq_firm_s, _home_s, _state_s, the region as
 # scope:te_pa_pp_q_region, the home as scope:te_pa_pp_q_home).
@@ -1426,7 +1466,22 @@ te_pa_pp_declined = {
 		te_pa_cn_log_home = { N = $N$ VERB = 147 KNOWN = 1 }
 		te_pa_pr_log_third = { N = $N$ VERB = 147 TO = te_pa_pp_cand }
 		clear_saved_scope = te_pa_cn_log_vs
-		te_pa_ld_fallback = { N = $N$ }
+		# The fallback when a protector declines (or none can take the concession): the highest rung below it the Boldness
+		# from the Forbid allows, without a draw (the firm has already chosen to go further).
+		if = {
+			limit = { scope:te_pa_cn_firm = { te_pa_ld_bold_at_least = { LINE = te_pa_ld_defy_line } } }
+			scope:te_pa_cn_firm = { set_variable = { name = te_pa_ld_rung value = 3 } }
+			te_pa_ld_defy = { N = $N$ }
+		}
+		else_if = {
+			limit = { scope:te_pa_cn_firm = { te_pa_ld_bold_at_least = { LINE = te_pa_ld_quiet_line } } }
+			scope:te_pa_cn_firm = { set_variable = { name = te_pa_ld_rung value = 2 } }
+			te_pa_ld_quiet = { N = $N$ }
+		}
+		else = {
+			scope:te_pa_cn_firm = { set_variable = { name = te_pa_ld_rung value = 1 } }
+			te_pa_ld_comply = { N = $N$ }
+		}
 	}
 }
 
@@ -1450,46 +1505,6 @@ te_pa_pq_clear = {
 	te_pa_drop = { VAR = te_pa_pq_state }
 	te_pa_drop = { VAR = te_pa_pq_n }
 	te_pa_drop = { VAR = te_pa_pq_str }
-}
-
-# Country scope, the home, monthly (te_pa_pr_monthly). The countdown: a concession that has closed, or a firm gone,
-# lapses it; at 0 its end.
-te_pa_pp_monthly = {
-	if = {
-		limit = { has_variable = te_pa_pp_months }
-		if = {
-			limit = { te_pa_pp_stands = no }
-			te_pa_pp_clear = yes
-		}
-		else = {
-			change_variable = { name = te_pa_pp_months add = -1 }
-			var:te_pa_pp_firm ?= { te_pa_row_sync = yes }
-			if = {
-				limit = { var:te_pa_pp_months <= 0 }
-				te_pa_pp_end = yes
-			}
-		}
-	}
-}
-
-# Country scope. The end: staged (scope:te_pa_pp_ev_firm, _state, _prot, te_pa_pp_ev_n), the countdown cleared first,
-# then a player answers in te_pa.142, an AI by weight.
-te_pa_pp_end = {
-	clear_saved_scope = te_pa_pp_ev_firm
-	clear_saved_scope = te_pa_pp_ev_state
-	clear_saved_scope = te_pa_pp_ev_prot
-	var:te_pa_pp_firm ?= { save_scope_as = te_pa_pp_ev_firm }
-	var:te_pa_pp_state ?= { save_scope_as = te_pa_pp_ev_state }
-	var:te_pa_pp_prot ?= { save_scope_as = te_pa_pp_ev_prot }
-	set_variable = { name = te_pa_pp_ev_n value = var:te_pa_pp_n }
-	te_pa_pp_clear = yes
-	if = {
-		limit = { is_ai = no }
-		trigger_event = { id = te_pa.142 popup = yes }
-	}
-	else = {
-		te_pa_pp_ai_answer = yes
-	}
 }
 
 # Country scope, an AI home (staged as for te_pa.142). Reverse when its lean toward Back reaches the frame's grant
@@ -1590,7 +1605,21 @@ te_pa_pp_compensated = {
 	scope:te_pa_cn_firm = {
 		set_variable = { name = te_pa_pp_comp_str value = scope:te_pa_cn_state.var:te_pa_c$N$_str }
 		set_variable = { name = te_pa_pp_comp_paid value = te_pa_pp_comp_value }
-		te_pa_pp_comp_credit = yes
+		# Company scope (scope:te_pa_home, te_pa_pp_comp_paid staged): the payment, once, from the treasury into the firm's
+		# Funds (second pass § 6.1: treasury to firm, no leg through the investment pool; te_pa_income, SRC = other).
+		if = {
+			limit = {
+				has_variable = te_pa_pp_comp_paid
+				var:te_pa_pp_comp_paid > 0
+			}
+			te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }
+			save_scope_as = te_pa_pp_comp_firm
+			scope:te_pa_home = {
+				set_variable = { name = te_pa_pp_comp_amt value = scope:te_pa_pp_comp_firm.var:te_pa_pp_comp_paid }
+				add_treasury = te_pa_pp_comp_treasury
+				remove_variable = te_pa_pp_comp_amt
+			}
+		}
 		set_variable = { name = te_pa_griev value = 0 }
 	}
 	if = {
@@ -1603,24 +1632,6 @@ te_pa_pp_compensated = {
 	}
 	te_pa_pr_take_back = { N = $N$ }
 	te_pa_cn_close = { N = $N$ VERB = 149 }
-}
-
-# Company scope (scope:te_pa_home, te_pa_pp_comp_paid staged): the payment, once, from the treasury into the firm's
-# Funds (second pass § 6.1: treasury to firm, no leg through the investment pool; te_pa_income, SRC = other).
-te_pa_pp_comp_credit = {
-	if = {
-		limit = {
-			has_variable = te_pa_pp_comp_paid
-			var:te_pa_pp_comp_paid > 0
-		}
-		te_pa_income = { AMOUNT = var:te_pa_pp_comp_paid SRC = other }
-		save_scope_as = te_pa_pp_comp_firm
-		scope:te_pa_home = {
-			set_variable = { name = te_pa_pp_comp_amt value = scope:te_pa_pp_comp_firm.var:te_pa_pp_comp_paid }
-			add_treasury = te_pa_pp_comp_treasury
-			remove_variable = te_pa_pp_comp_amt
-		}
-	}
 }
 
 # Let it go (§ 7.5): the concession passes under the protector's flag (te_pa_c<N>_protector): the protector takes the
@@ -1830,30 +1841,6 @@ te_pa_pr_cm_exposed = {
 	te_pa_pr_cm_log = { N = $N$ VERB = 154 KNOWN = 1 }
 }
 
-# Country scope, the host's Inquire button on a foreign concession here (te_pa_ab_inquire_sgui, scope:te_pa_ab_row).
-# A year's inquiry into it (159, the host's ledger), and at once a roll on any secret money of its at work. Only on the
-# concession the row names, read again at the click (Task 9's te_pa_ab_row_stands).
-te_pa_cmd_inquire = {
-	save_scope_as = te_pa_pr_inq_host
-	if = {
-		limit = { te_pa_ab_row_stands = yes }
-		scope:te_pa_ab_row = {
-			var:te_pa_ab_state ?= {
-				if = {
-					limit = { scope:te_pa_ab_row = { var:te_pa_ab_n ?= 1 } }
-					te_pa_pr_inquire = { N = 1 }
-				}
-				else = {
-					te_pa_pr_inquire = { N = 2 }
-				}
-			}
-		}
-	}
-	te_pa_ab_refresh = yes
-	# The second pass's W3: the state card's line of it at once, whose Inquire reads its te_pa_ab_inq.
-	te_pa_cards_refresh_click = yes
-}
-
 te_pa_pr_inquire = {
 	if = {
 		limit = { te_pa_pr_slot_on = { N = $N$ } }
@@ -2002,18 +1989,6 @@ te_pa_fm_mark_one = {
 	}
 }
 
-# Country scope, monthly: the mark counts down with the move and goes at its end.
-te_pa_fm_monthly = {
-	if = {
-		limit = { has_variable = te_pa_fm_months }
-		change_variable = { name = te_pa_fm_months add = -1 }
-		if = {
-			limit = { var:te_pa_fm_months <= 0 }
-			te_pa_fm_clear = yes
-		}
-	}
-}
-
 te_pa_fm_clear = {
 	te_pa_drop = { VAR = te_pa_fm_months }
 	te_pa_drop = { VAR = te_pa_fm_kind }
@@ -2074,10 +2049,100 @@ te_pa_pr_monthly = {
 		}
 		te_pa_gp_monthly = yes
 	}
-	te_pa_pp_monthly = yes
-	te_pa_fm_monthly = yes
-	te_pa_debug_ccd_read = yes
-	te_pa_debug_invb_read = yes
+	# Country scope, the home, monthly (te_pa_pr_monthly). The countdown: a concession that has closed, or a firm gone,
+	# lapses it; at 0 its end.
+	if = {
+		limit = { has_variable = te_pa_pp_months }
+		if = {
+			limit = { te_pa_pp_stands = no }
+			te_pa_pp_clear = yes
+		}
+		else = {
+			change_variable = { name = te_pa_pp_months add = -1 }
+			var:te_pa_pp_firm ?= { te_pa_row_sync = yes }
+			if = {
+				limit = { var:te_pa_pp_months <= 0 }
+				# Country scope. The end: staged (scope:te_pa_pp_ev_firm, _state, _prot, te_pa_pp_ev_n), the countdown cleared first,
+				# then a player answers in te_pa.142, an AI by weight.
+				clear_saved_scope = te_pa_pp_ev_firm
+				clear_saved_scope = te_pa_pp_ev_state
+				clear_saved_scope = te_pa_pp_ev_prot
+				var:te_pa_pp_firm ?= { save_scope_as = te_pa_pp_ev_firm }
+				var:te_pa_pp_state ?= { save_scope_as = te_pa_pp_ev_state }
+				var:te_pa_pp_prot ?= { save_scope_as = te_pa_pp_ev_prot }
+				set_variable = { name = te_pa_pp_ev_n value = var:te_pa_pp_n }
+				te_pa_pp_clear = yes
+				if = {
+					limit = { is_ai = no }
+					trigger_event = { id = te_pa.142 popup = yes }
+				}
+				else = {
+					te_pa_pp_ai_answer = yes
+				}
+			}
+		}
+	}
+	# Country scope, monthly: the mark counts down with the move and goes at its end.
+	if = {
+		limit = { has_variable = te_pa_fm_months }
+		change_variable = { name = te_pa_fm_months add = -1 }
+		if = {
+			limit = { var:te_pa_fm_months <= 0 }
+			te_pa_fm_clear = yes
+		}
+	}
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_ccd_armed
+			global_var:te_pa_sc_ccd_home ?= this
+			te_history_month_index > global_var:te_pa_sc_ccd_month
+		}
+		save_scope_as = te_pa_sc_ccd_h
+		if = {
+			limit = {
+				global_var:te_pa_sc_ccd_target ?= {
+					save_temporary_scope_as = te_pa_sc_ccd_t
+				}
+				OR = {
+					has_war_with = scope:te_pa_sc_ccd_t
+					any_diplomatic_play = {
+						initiator ?= { this = scope:te_pa_sc_ccd_h }
+						any_scope_play_involved = { this = scope:te_pa_sc_ccd_t }
+					}
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK cc_demand_play (a play of ours against the country asked for a Corporate Concessions treaty stands a month on; whether its article names the firm and whether the type's opening money transfer stayed beside it are the play-test's to see) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN cc_demand_play (no play of ours against the country asked a month after create_diplomatic_play with dp_default_treaty_article: the type did not start from script, or its Corporate Concessions goal refused it. Fallback: a humiliation play, which counts as acting on the pledge but cannot win the treaty) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		set_global_variable = { name = te_pa_sc_ccd_done value = 1 }
+		remove_global_variable = te_pa_sc_ccd_armed
+		remove_global_variable = te_pa_sc_ccd_home
+		remove_global_variable = te_pa_sc_ccd_target
+		remove_global_variable = te_pa_sc_ccd_month
+	}
+	if = {
+		limit = {
+			has_global_variable = te_pa_sc_invb_armed
+			global_var:te_pa_sc_invb_home ?= this
+			te_history_month_index > global_var:te_pa_sc_invb_month
+		}
+		save_scope_as = te_pa_home
+		if = {
+			limit = { global_var:te_pa_sc_invb_state ?= { te_pa_ld_state_tier < global_var:te_pa_sc_invb_tier } }
+			debug_log = "TE_SELF_CHECK OK involvement_taken_back tier_before=[GetGlobalVariable('te_pa_sc_invb_tier').GetValue|0] (a negative add_involvement took the home's tier in the region down) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN involvement_taken_back tier_before=[GetGlobalVariable('te_pa_sc_invb_tier').GetValue|0] (the home's tier in the region did not fall a month after a negative add_involvement of 2,500 or more: it takes nothing back, or other Involvement holds the tier; look at the diplomatic lens. Fallback: take nothing back) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		set_global_variable = { name = te_pa_sc_invb_done value = 1 }
+		remove_global_variable = te_pa_sc_invb_armed
+		remove_global_variable = te_pa_sc_invb_home
+		remove_global_variable = te_pa_sc_invb_state
+		remove_global_variable = te_pa_sc_invb_tier
+		remove_global_variable = te_pa_sc_invb_month
+	}
 	te_pa_debug_col_read = yes
 }
 
@@ -2132,114 +2197,9 @@ te_pa_pr_ai_quarter = {
 	}
 }
 
-# Country scope, te_pa_teardown (the rule switched off): the four modifiers; the protector countdown (its concession's
-# mark), a candidate's request and the marks of moves abroad, which nothing would count down. The slots' records stay on
-# the states and the protection pledges on their firms (te_pa_gp_*), so the rule back on resumes the defiance, the
-# pledges and the flags.
-te_pa_protect_teardown = {
-	remove_modifier = te_pa_pr_defiance
-	remove_modifier = te_pa_pr_broken_word
-	remove_modifier = te_pa_pr_reversal
-	remove_modifier = te_pa_pr_redress_infamy
-	if = {
-		limit = { has_variable = te_pa_pp_months }
-		te_pa_pp_clear = yes
-	}
-	te_pa_pq_drop_seek = yes
-	te_pa_pq_clear = yes
-	te_pa_fm_clear = yes
-	te_pa_drop = { VAR = te_pa_pr_marked }
-}
-
-# Country scope, te_pa_resume (scope:te_pa_home saved, te_pa_off_gap the months the rule was off; issue #2168). Off
-# pauses and on resumes: the terms of the three costs whose modifiers the teardown took off (te_pa_pr_pb_until a
-# broken pledge's, te_pa_pr_rv_until a Reverse's, te_pa_pr_play_until a play's reduced infamy), which the next
-# quarter's refresh puts back while they hold, and each firm's wait before another petition for protection
-# (te_pa_pr_again) move on by the gap, and so does each protection pledge's clock and a play pressed for it
-# (te_pa_gp_until, te_pa_gp_pressed). Not here: the month a firm began to keep a concession quietly
-# (te_pa_pr_quiet_since), a date its exposure's ledger line carries, as an entry's te_pa_l_month is.
-te_pa_protect_resume = {
-	te_pa_month_shift = { VAR = te_pa_pr_pb_until }
-	te_pa_month_shift = { VAR = te_pa_pr_rv_until }
-	te_pa_month_shift = { VAR = te_pa_pr_play_until }
-	every_company = {
-		limit = { has_variable = te_pa_pr_again }
-		te_pa_month_shift = { VAR = te_pa_pr_again }
-	}
-	every_company = {
-		limit = { has_variable = te_pa_gp_until }
-		te_pa_month_shift = { VAR = te_pa_gp_until }
-		te_pa_month_shift = { VAR = te_pa_gp_pressed }
-	}
-}
-
-# State scope, te_pa_resume_world (te_pa_off_gap_world, issue #2168). A concession slot's Task 10 months, in both
-# slots: a pledge on the frontier (_back) and in a country (_pledge), its firm's campaign money in the host (_cm) and
-# an exposure of it (_cm_x), and the host's inquiry (_inq), so each has the months left it had when the rule went off.
-te_pa_protect_state_resume = {
-	te_pa_month_shift_slot = { FIELD = back }
-	te_pa_month_shift_slot = { FIELD = pledge }
-	te_pa_month_shift_slot = { FIELD = cm }
-	te_pa_month_shift_slot = { FIELD = cm_x }
-	te_pa_month_shift_slot = { FIELD = inq }
-}
-
-# Company scope, te_pa_clear_firm (the company disbanded; scope:te_pa_home its country). Its marks; a protector
-# countdown or a protection pledge of its goes, at no cost (its journal entry ends invalid); the defiance's cost comes
-# off if none other defies (its concessions end with it: Task 9's te_pa_abroad_clear).
-te_pa_protect_clear = {
-	save_scope_as = te_pa_pr_gone_firm
-	scope:te_pa_home = {
-		if = {
-			limit = { var:te_pa_pp_firm ?= scope:te_pa_pr_gone_firm }
-			te_pa_pp_clear = yes
-		}
-	}
-	te_pa_gp_drop = yes
-	te_pa_drop = { VAR = te_pa_pr_defy }
-	te_pa_drop = { VAR = te_pa_pr_defy_n }
-	te_pa_drop = { VAR = te_pa_pr_quiet_state }
-	te_pa_drop = { VAR = te_pa_pr_quiet_n }
-	te_pa_drop = { VAR = te_pa_pr_quiet_since }
-	te_pa_drop = { VAR = te_pa_case_defy }
-	te_pa_drop = { VAR = te_pa_pr_again }
-	te_pa_drop = { VAR = te_pa_ld_bold }
-	te_pa_drop = { VAR = te_pa_ld_rung }
-	scope:te_pa_home = { te_pa_pr_defiance_check = yes }
-}
-
 # ---------------------------------------------------------------------------
 # The self-checks (CLAUDE.md, "In-game checks"; docs/testing/private-actors-playtest.md's Self-checks)
 # ---------------------------------------------------------------------------
-
-# colonization_rights_pact (probe 5's answer). No effect starts a colony, so Back on the frontier gives the home
-# vanilla's colonization rights over the host with a two-way truce (te_pa_pr_col_rights). Two engine facts are
-# unread: whether create_diplomatic_pact makes a pact vanilla marks unselectable (selectable = { always = no }: vanilla
-# grants it only at a native uprising's end), and whether the pact's requirement (has_truce_with) holds on the truce
-# script makes. Armed at the first rights created (country scope, the home: the host, the trading post's state, the
-# month, whether its law allows colonial affairs); read at the home's monthly pulse te_pa_sc_col_months later: OK if
-# the home holds the pact and the truce (the line says whether a colony of the home grows in the state region yet),
-# BROKEN if not (pact=0: refused or cancelled at once). Fallback (built, automatic): while the home holds no rights
-# over the host, its trading post speeds the colony twice over (te_pa_cn_post_write); or a play of the mod's own whose
-# war goal is colonization_rights.
-te_pa_debug_col_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_col_done }
-			NOT = { has_global_variable = te_pa_sc_col_armed }
-		}
-		set_global_variable = { name = te_pa_sc_col_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_col_state value = scope:te_pa_pr_cr_state }
-		set_global_variable = { name = te_pa_sc_col_home value = this }
-		set_global_variable = { name = te_pa_sc_col_host value = scope:te_pa_pr_cr_host }
-		set_global_variable = { name = te_pa_sc_col_month value = te_history_month_index }
-		set_global_variable = { name = te_pa_sc_col_affairs value = 1 }
-		if = {
-			limit = { has_law = law_type:law_no_colonial_affairs }
-			set_global_variable = { name = te_pa_sc_col_affairs value = 0 }
-		}
-	}
-}
 
 # Country scope, the home's monthly pulse (te_pa_pp_monthly's sibling, from te_pa_pr_monthly): see above.
 te_pa_debug_col_read = {
@@ -2291,124 +2251,16 @@ te_pa_debug_col_read = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN colonization_rights_pact pact=[GetGlobalVariable('te_pa_sc_col_pact').GetValue|0] truce=[GetGlobalVariable('te_pa_sc_col_truce').GetValue|0] colony=[GetGlobalVariable('te_pa_sc_col_colony').GetValue|0] (a month after Back on the frontier the home lacks the colonization rights or their truce: pact=0 means create_diplomatic_pact refused a pact vanilla marks unselectable, or its requirement cancelled it at once. Fallback, built and automatic: the trading post's growth twice over while the home holds no rights; or a play of the mod's own with the colonization_rights war goal) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
-		te_pa_debug_col_done = yes
-	}
-}
-
-te_pa_debug_col_done = {
-	set_global_variable = { name = te_pa_sc_col_done value = 1 }
-	remove_global_variable = te_pa_sc_col_armed
-	remove_global_variable = te_pa_sc_col_state
-	remove_global_variable = te_pa_sc_col_home
-	remove_global_variable = te_pa_sc_col_host
-	remove_global_variable = te_pa_sc_col_month
-	remove_global_variable = te_pa_sc_col_affairs
-	remove_global_variable = te_pa_sc_col_pact
-	remove_global_variable = te_pa_sc_col_truce
-	remove_global_variable = te_pa_sc_col_colony
-}
-
-# cc_demand_play (the 2026-12-13 pledges design § 12): armed as the first Corporate Concessions demand is pressed
-# (te_pa_gp_press; country scope, the home; scope:te_pa_gp_other_now the target), read at the home's next monthly
-# pulse: OK when the home leads a play the target is party to, or is at war with it; BROKEN otherwise (vanilla's
-# treaty-article play did not start from script, or the article goal with a company input refused it). No trigger
-# counts a play's goals, so whether the type's opening money transfer stayed beside the article is the play-test's to
-# see. Fallback: a humiliation play, which still counts as moving against the grantor (honored) but can't win the
-# treaty.
-te_pa_debug_ccd_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_ccd_done }
-			NOT = { has_global_variable = te_pa_sc_ccd_armed }
-		}
-		set_global_variable = { name = te_pa_sc_ccd_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_ccd_home value = this }
-		set_global_variable = { name = te_pa_sc_ccd_target value = scope:te_pa_gp_other_now }
-		set_global_variable = { name = te_pa_sc_ccd_month value = te_history_month_index }
-	}
-}
-te_pa_debug_ccd_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_ccd_armed
-			global_var:te_pa_sc_ccd_home ?= this
-			te_history_month_index > global_var:te_pa_sc_ccd_month
-		}
-		save_scope_as = te_pa_sc_ccd_h
-		if = {
-			limit = {
-				global_var:te_pa_sc_ccd_target ?= {
-					save_temporary_scope_as = te_pa_sc_ccd_t
-				}
-				OR = {
-					has_war_with = scope:te_pa_sc_ccd_t
-					any_diplomatic_play = {
-						initiator ?= { this = scope:te_pa_sc_ccd_h }
-						any_scope_play_involved = { this = scope:te_pa_sc_ccd_t }
-					}
-				}
-			}
-			debug_log = "TE_SELF_CHECK OK cc_demand_play (a play of ours against the country asked for a Corporate Concessions treaty stands a month on; whether its article names the firm and whether the type's opening money transfer stayed beside it are the play-test's to see) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN cc_demand_play (no play of ours against the country asked a month after create_diplomatic_play with dp_default_treaty_article: the type did not start from script, or its Corporate Concessions goal refused it. Fallback: a humiliation play, which counts as acting on the pledge but cannot win the treaty) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		set_global_variable = { name = te_pa_sc_ccd_done value = 1 }
-		remove_global_variable = te_pa_sc_ccd_armed
-		remove_global_variable = te_pa_sc_ccd_home
-		remove_global_variable = te_pa_sc_ccd_target
-		remove_global_variable = te_pa_sc_ccd_month
-	}
-}
-
-# involvement_taken_back (probe 1's other half): armed at the first Involvement taken back of at least
-# te_pa_sc_inv_back_enough (te_pa_pr_inv_back, staged: issue #2171's faded tally, so it seldom arms now) where the home
-# holds a tier in the region (state scope, before the negative add; scope:te_pa_home,
-# scope:te_pa_pr_region): its tier then. Read at the home's next monthly pulse: OK when the tier has fallen; BROKEN
-# when it has not (a negative add_involvement takes nothing back, or the home's other Involvement there holds the tier:
-# look at the diplomatic lens). Fallback: take nothing back (spec § 16, probe 1).
-te_pa_debug_invb_arm = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_invb_done }
-			NOT = { has_global_variable = te_pa_sc_invb_armed }
-			var:te_pa_pr_inv_back >= te_pa_sc_inv_back_enough
-			scope:te_pa_home = {
-				has_strategic_region_interest_tier = {
-					strategic_region = scope:te_pa_pr_region
-					value >= 1
-				}
-			}
-		}
-		set_global_variable = { name = te_pa_sc_invb_armed value = 1 }
-		set_global_variable = { name = te_pa_sc_invb_home value = scope:te_pa_home }
-		set_global_variable = { name = te_pa_sc_invb_state value = this }
-		set_global_variable = { name = te_pa_sc_invb_tier value = te_pa_ld_state_tier }
-		set_global_variable = { name = te_pa_sc_invb_month value = te_history_month_index }
-	}
-}
-
-te_pa_debug_invb_read = {
-	if = {
-		limit = {
-			has_global_variable = te_pa_sc_invb_armed
-			global_var:te_pa_sc_invb_home ?= this
-			te_history_month_index > global_var:te_pa_sc_invb_month
-		}
-		save_scope_as = te_pa_home
-		if = {
-			limit = { global_var:te_pa_sc_invb_state ?= { te_pa_ld_state_tier < global_var:te_pa_sc_invb_tier } }
-			debug_log = "TE_SELF_CHECK OK involvement_taken_back tier_before=[GetGlobalVariable('te_pa_sc_invb_tier').GetValue|0] (a negative add_involvement took the home's tier in the region down) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN involvement_taken_back tier_before=[GetGlobalVariable('te_pa_sc_invb_tier').GetValue|0] (the home's tier in the region did not fall a month after a negative add_involvement of 2,500 or more: it takes nothing back, or other Involvement holds the tier; look at the diplomatic lens. Fallback: take nothing back) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		set_global_variable = { name = te_pa_sc_invb_done value = 1 }
-		remove_global_variable = te_pa_sc_invb_armed
-		remove_global_variable = te_pa_sc_invb_home
-		remove_global_variable = te_pa_sc_invb_state
-		remove_global_variable = te_pa_sc_invb_tier
-		remove_global_variable = te_pa_sc_invb_month
+		set_global_variable = { name = te_pa_sc_col_done value = 1 }
+		remove_global_variable = te_pa_sc_col_armed
+		remove_global_variable = te_pa_sc_col_state
+		remove_global_variable = te_pa_sc_col_home
+		remove_global_variable = te_pa_sc_col_host
+		remove_global_variable = te_pa_sc_col_month
+		remove_global_variable = te_pa_sc_col_affairs
+		remove_global_variable = te_pa_sc_col_pact
+		remove_global_variable = te_pa_sc_col_truce
+		remove_global_variable = te_pa_sc_col_colony
 	}
 }
 
@@ -2437,28 +2289,6 @@ te_pa_debug_fix_inv_add = {
 		remove_global_variable = te_pa_sc_fia_tier
 		remove_global_variable = te_pa_sc_fia_ask
 		remove_global_variable = te_pa_sc_fia_add
-	}
-}
-
-te_pa_debug_fix_inv_take = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_pa_sc_fix_inv_take_done }
-			OR = {
-				te_pa_pr_inv_left_$N$ > 0
-				te_pa_inv_home_tier >= 1
-			}
-		}
-		set_global_variable = { name = te_pa_sc_fix_inv_take_done value = 1 }
-		set_global_variable = { name = te_pa_sc_fit_tier value = te_pa_inv_home_tier }
-		set_global_variable = { name = te_pa_sc_fit_built value = var:te_pa_c$N$_inv }
-		set_global_variable = { name = te_pa_sc_fit_left value = te_pa_pr_inv_left_$N$ }
-		set_global_variable = { name = te_pa_sc_fit_taken value = var:te_pa_pr_inv_back }
-		debug_log = "TE_SELF_CHECK OK fix_inv_take tier=[GetGlobalVariable('te_pa_sc_fit_tier').GetValue|0] built=[GetGlobalVariable('te_pa_sc_fit_built').GetValue|0] left=[GetGlobalVariable('te_pa_sc_fit_left').GetValue|0] taken=[GetGlobalVariable('te_pa_sc_fit_taken').GetValue|0] (the first Involvement taken back: built is what the take-back took before issue #2171, left what the fade at 20 a week leaves of it, taken that held to the bottom of the home's tier less 30 days' decay, 100; built above the tier's top, 100 None, 1,000 Observant, 2,500 Engaged, 5,000 Influential, 9,000 Pervasive, was a take-back below 0) date=[TimeKeeper.GetCurrentDate.GetString]"
-		remove_global_variable = te_pa_sc_fit_tier
-		remove_global_variable = te_pa_sc_fit_built
-		remove_global_variable = te_pa_sc_fit_left
-		remove_global_variable = te_pa_sc_fit_taken
 	}
 }
 

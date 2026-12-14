@@ -152,6 +152,8 @@ class Engine:
         self.adds = []
         # the scope `this = root` compares with, where a test gives one
         self.root = None
+        # scripted effects a test leaves unrun (the steps of a caller beside the one it checks)
+        self.skip = set()
 
     # values -----------------------------------------------------------------
     def ev(self, arg, s):
@@ -317,6 +319,8 @@ class Engine:
                 self.adds.append((id(s), args["name"]))
             elif key.startswith("scope:"):
                 self.run(arg, self.saved[key[6:]])
+            elif key in self.skip:
+                continue
             elif arg == "yes" and key in self.EFFECTS:
                 self.run(self.EFFECTS[key], s)
             elif isinstance(arg, list) and key in self.EFFECTS:
@@ -696,7 +700,7 @@ class MinistryTest(unittest.TestCase):
         self.assertIn("add = te_pa_case_labor_ministry_term",
                       no_comments(block(ACTIONS_VALUES, "te_pa_case_chance_part")))
         # the ledger's line 72 prints the shown chance after the case's mark is set, so the term is in it
-        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_labor_case_begin"))
+        begin = no_comments(block("common/scripted_effects/te_pa_workforce_effects.txt", "te_pa_expose_sb"))
         self.assertLess(begin.index("name = te_pa_case_labor value = 1"), begin.index("te_pa_case_chance_shown_value"))
 
 
@@ -862,8 +866,10 @@ class ConnectionsTest(unittest.TestCase):
 
 class PressureTest(unittest.TestCase):
     def month(self, e, f):
-        """One month of a running case: te_pa_case_monthly's tally (the verdict's dispatch is not run here)."""
-        e.run(e.EFFECTS["te_pa_case_press_tally"], f)
+        """One month of a running case: te_pa_case_monthly, its tally (the verdict's dispatch and the row's sync are
+        not run here)."""
+        e.skip = {"te_pa_case_verdict", "te_pa_labor_case_verdict", "te_pa_pr_defy_verdict", "te_pa_row_sync"}
+        e.run(e.EFFECTS["te_pa_case_monthly"], f)
 
     def set_level(self, e, f, level):
         e.run(e.substitute(e.EFFECTS["te_pa_case_press_set"], {"LEVEL": str(level)}), f)
@@ -916,7 +922,7 @@ class PressureTest(unittest.TestCase):
         # Pressure chosen during the second month, raised to Heavy during the third: the second counts at none, the
         # third at Pressure, the fourth at Heavy
         self.assertEqual(case((None, 1), (None, None), (2, None), (None, None)), 0.0 + 0.0 + 100.0 + 200.0)
-        tally = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_press_tally"))
+        tally = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_monthly"))
         self.assertIn("add = te_pa_case_press_floor_auth_value", tally)
         self.assertNotIn("add = te_pa_case_press_auth_value", tally)
         self.assertLess(tally.index("te_pa_case_press_floor_auth_value"),
@@ -980,7 +986,7 @@ class PressureTest(unittest.TestCase):
 
     def test_the_tally_runs_before_any_verdict(self):
         monthly = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_monthly"))
-        tally = monthly.index("te_pa_case_press_tally = yes")
+        tally = monthly.index("set_variable = { name = te_pa_case_press_sum value = 0 }")
         for verdict in ("te_pa_labor_case_verdict = yes", "te_pa_pr_defy_verdict = yes", "te_pa_case_verdict = yes"):
             self.assertLess(tally, monthly.index(verdict))
         self.assertIn("te_pa_case_pressable = yes", monthly[:tally])
@@ -1060,7 +1066,7 @@ class PressureTest(unittest.TestCase):
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_press_month"))
         self.assertIn("te_pa_press_refresh = yes", block(ACTIONS_EFFECTS, "te_pa_case_press_end"))
         self.assertIn("remove_modifier_if_exists_effect = { MODIFIER = te_pa_suit_pressure }",
-                      block(ACTIONS_EFFECTS, "te_pa_actions_teardown"))
+                      block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         monthly = self.monthly()
         self.assertLess(monthly.index("te_pa_quarter = yes"), monthly.index("te_pa_press_month = yes"))
 
@@ -1120,7 +1126,7 @@ class PressureTest(unittest.TestCase):
         monthly = self.monthly()
         press = monthly.index("te_pa_press_month = yes")
         for step in ("te_pa_case_monthly = yes", "te_pa_quarter = yes", "te_pa_move_monthly = yes",
-                     "te_pa_move_settle = yes", "te_pa_relief_monthly = yes", "te_pa_pr_monthly = yes"):
+                     "te_pa_move_settle = yes", "has_variable = te_pa_move_firm", "te_pa_pr_monthly = yes"):
             with self.subTest(step=step):
                 self.assertLess(monthly.index(step), press)
 
@@ -1422,7 +1428,7 @@ class HoverTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_suit_view value = scope:te_pa_mv_target }", event)
         self.assertIn("after = {", event)
         self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", event[event.index("after = {"):])
-        self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", block(ACTIONS_EFFECTS, "te_pa_actions_teardown"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_suit_view }", block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown"))
         self.assertIn("var:te_pa_suit_view = scope:te_pa_cleared_firm", block(ACTIONS_EFFECTS, "te_pa_actions_clear"))
 
     def test_the_figures_are_read_live(self):
@@ -1540,7 +1546,7 @@ class OutcomeTest(unittest.TestCase):
         verdict = no_comments(block(ACTIONS_EFFECTS, "te_pa_case_verdict"))
         self.assertEqual(re.findall(r"limit = \{ is_ai = no \}\s*(\w+)", verdict), ["trigger_event"])
         self.assertEqual(verdict.count("is_ai"), 1)
-        for rel, name in ((ACTIONS_EFFECTS, "te_pa_case_press_tally"),
+        for rel, name in ((ACTIONS_EFFECTS, "te_pa_case_monthly"),
                           (ACTIONS_EFFECTS, "te_pa_press_refresh"), (ACTIONS_EFFECTS, "te_pa_case_press_end")):
             with self.subTest(effect=name):
                 self.assertNotIn("is_ai", no_comments(block(rel, name)))

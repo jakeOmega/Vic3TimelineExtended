@@ -221,22 +221,22 @@ class RetainTest(unittest.TestCase):
 class OutsideMoneyTest(unittest.TestCase):
     def test_relief_and_compensation_skip_the_pool(self):
         for rel, name, src in ((RELIEF_EFFECTS, "te_pa_relief_credit", "relief"),
-                               (PROTECT_EFFECTS, "te_pa_pp_comp_credit", "other")):
+                               (PROTECT_EFFECTS, "te_pa_pp_compensated", "other")):
             body = code(block(rel, name))
             self.assertNotIn("add_investment_pool", body, name)
             self.assertRegex(body, r"te_pa_income = \{ AMOUNT = \S+ SRC = %s \}" % src, name)
         self.assertNotIn("add_investment_pool", code(read(RELIEF_EFFECTS)))
         self.assertNotIn("add_investment_pool", code(read(PROTECT_EFFECTS)))
         # the treasury still pays: a panic's two years at once, and a compensation
-        self.assertIn("add_treasury = te_pa_rl_treasury_hit", block(RELIEF_EFFECTS, "te_pa_relief_prepay"))
-        self.assertIn("add_treasury = te_pa_pp_comp_treasury", block(PROTECT_EFFECTS, "te_pa_pp_comp_credit"))
+        self.assertIn("add_treasury = te_pa_rl_treasury_hit", block(RELIEF_EFFECTS, "te_pa_relief_line_grant"))
+        self.assertIn("add_treasury = te_pa_pp_comp_treasury", block(PROTECT_EFFECTS, "te_pa_pp_compensated"))
         # and the relief line's payment still raises the cap for the quarter after (te_pa_rl_cap_due)
         credit = code(block(RELIEF_EFFECTS, "te_pa_relief_credit"))
         self.assertIn("change_variable = { name = te_pa_rl_cap_due add = var:te_pa_rl_credit }", credit)
         self.assertIn("add = te_pa_rl_cap_raise_value", block(CORE_VALUES, "te_pa_funds_cap"))
 
     def test_the_levy_goes_to_the_treasury(self):
-        levy = code(block(ACTIONS_EFFECTS, "te_pa_levy_quarter"))
+        levy = code(block(CORE_EFFECTS, "te_pa_quarter"))
         spend = levy.index("te_pa_spend_funds = { AMOUNT = te_pa_levy_quarter_value USE = other }")
         stage = levy.index("set_variable = { name = te_pa_levy_take value = scope:te_pa_levy_firm.var:te_pa_spend_amt }")
         pay = levy.index("add_treasury = var:te_pa_levy_take")
@@ -261,7 +261,7 @@ class TallyTest(unittest.TestCase):
         turn = code(block(CORE_EFFECTS, "te_pa_turn"))
         self.assertIn("te_pa_tally_year = yes", turn)
         self.assertLess(turn.index("te_pa_strength_rollover = yes"), turn.index("te_pa_tally_year = yes"))
-        self.assertLess(turn.index("te_pa_tally_year = yes"), turn.index("te_pa_row_sync = yes"))
+        self.assertLess(turn.index("te_pa_tally_year = yes"), turn.rindex("te_pa_row_sync = yes"))
         tally = code(block(CORE_EFFECTS, "te_pa_tally_year"))
         for src in SOURCES:
             self.assertIn(f"te_pa_tally_move = {{ K = inc_{src} }}", tally)
@@ -311,15 +311,15 @@ class TextTest(unittest.TestCase):
 class SelfCheckTest(unittest.TestCase):
     def test_funds_retained_reads_the_pool_around_the_debit(self):
         retain = code(block(CORE_EFFECTS, "te_pa_retain_quarter"))
-        arm, debit, check = (retain.index("te_pa_debug_retain_arm = yes"),
+        arm, debit, check = (retain.index("NOT = { has_global_variable = te_pa_sc_fr_done }"),
                              retain.index("add_investment_pool = te_pa_retain_pool_hit"),
-                             retain.index("te_pa_debug_retain_read = yes"))
+                             retain.index("remove_variable = te_pa_sc_fr_armed"))
         self.assertLess(arm, debit)
         self.assertLess(debit, check)
-        debug = read(DEBUG_EFFECTS)
+        debug = read(DEBUG_EFFECTS) + read(CORE_EFFECTS)  # the read sits in the quarter, beside its debit
         self.assertIn("TE_SELF_CHECK OK funds_retained", debug)
         self.assertIn("TE_SELF_CHECK BROKEN funds_retained", debug)
-        armed = code(block(DEBUG_EFFECTS, "te_pa_debug_retain_arm"))
+        armed = code(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_retain_quarter"))
         self.assertIn("te_pa_sc_retain_min", armed)
         self.assertIn("NOT = { has_global_variable = te_pa_sc_fr_done }", armed)
         self.assertIn("funds_retained", read(PLAYTEST))

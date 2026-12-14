@@ -178,13 +178,13 @@ class WriterTest(unittest.TestCase):
                     self.assertFalse(by.startswith("te_pa_fv_by_"), by)
 
     def test_the_tallies_move_at_the_turn_and_reach_the_row(self):
-        tally = flat(block(FX, "te_pa_fv_tally_year"))
+        tally = flat(block("common/scripted_effects/te_pa_core_effects.txt", "te_pa_tally_year"))
         sync = flat(block(CORE_EFFECTS, "te_pa_row_sync"))
         for why in WHYS:
             self.assertIn(f"te_pa_tally_move = {{ K = fv_{why} }}", tally)
             self.assertIn(f"FROM = te_pa_fv_{why}_y TO = te_pa_r_fv_{why} ", sync)
         self.assertIn("FROM = te_pa_fv TO = te_pa_r_fv ", sync)
-        self.assertIn("te_pa_fv_tally_year = yes", flat(block(CORE_EFFECTS, "te_pa_tally_year")))
+        self.assertIn("te_pa_tally_move = { K = fv_earned }", flat(block(CORE_EFFECTS, "te_pa_tally_year")))
 
     def test_the_fade_and_favoreds_point_at_the_turn(self):
         n = numbers()
@@ -195,7 +195,7 @@ class WriterTest(unittest.TestCase):
         # the privileges spec (§ 5.4): Favored's point builds to the actor's own resting level
         self.assertIn("var:te_pa_posture ?= 1 te_pa_v_fv < te_pa_fv_rest_value", turn)
         core_turn = flat(block(CORE_EFFECTS, "te_pa_turn"))
-        self.assertLess(core_turn.index("te_pa_politics_turn = yes"), core_turn.index("te_pa_fv_turn = yes"))
+        self.assertLess(core_turn.index("te_pa_drop = { VAR = te_pa_cm_open_year }"), core_turn.index("te_pa_fv_turn = yes"))
 
 
 class FadeGraceTest(unittest.TestCase):
@@ -244,7 +244,7 @@ class FadeGraceTest(unittest.TestCase):
                       "remove_variable = te_pa_fv_quiet", turn)
         # the flag is set nowhere else, so every other earn restarts the grace
         sets = [p.name for p in te_files("common", "events") if "name = te_pa_fv_quiet" in read(p.relative_to(ROOT))]
-        self.assertEqual(sets, ["te_pa_favor_effects.txt"])
+        self.assertEqual(sets, ["te_pa_favor_effects.txt", "te_pa_pv_effects.txt"])
 
     def test_the_rows_carry_the_stamp_and_the_hovers_name_the_rule(self):
         sync = flat(block(CORE_EFFECTS, "te_pa_row_sync"))
@@ -293,22 +293,23 @@ class EarnTest(unittest.TestCase):
         self.assertLess(2 * n["te_pa_favor_law_point"] * n["te_pa_favor_petition_mult"], n["te_pa_favor_max"])
 
     def test_the_double_is_recorded_at_the_answer_and_paid_only_at_the_keep(self):
-        effects = {name: flat(body) for name, body in blocks(code(read(FX)))}
-        for name in ("te_pa_fv_pledge_law", "te_pa_fv_pledge_tariff", "te_pa_fv_back_record"):
+        effects = {name: flat(body) for path in te_files("common") if "scripted_effects" in str(path)
+                   for name, body in blocks(code(path.read_text(encoding="utf-8-sig")))}
+        for name in ("te_pa_answer_law_grant", "te_pa_pt_take_tariff", "te_pa_fv_back_record"):
             with self.subTest(answer=name):
                 self.assertNotIn("te_pa_favor_set", effects[name])
                 self.assertNotIn("te_pa_fv_petition_paid", effects[name])
                 self.assertRegex(effects[name], r"name = te_pa_fv_(pl|bk)_pts value")
         payers = {name for name, body in effects.items() if "te_pa_fv_petition_paid = {" in body}
         self.assertEqual(payers, {"te_pa_fv_pledge_kept", "te_pa_fv_relief_end_105", "te_pa_fv_back_kept",
-                                  "te_pa_fv_rights_kept", "te_pa_fv_charter_asked", "te_pa_fv_suit_asked"})
+                                  "te_pa_rights_keep", "te_pa_fv_charter_asked", "te_pa_answer_suit_grant"})
         # a law pledge pays only with its law in force; the keep's hooks sit before the pledge is dropped
         self.assertIn("te_pa_gen_law_n_in_force = { VAR = te_pa_tf_law }", effects["te_pa_fv_pledge_kept"])
         law_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_law_monthly"))
         # kept once, through the law pledge's rule (in force); the journal entry's mark sits between
         self.assertEqual(law_monthly.count("te_pa_fv_pledge_kept = yes te_pa_pje_end = { KIND = 1 HOW = 1 } "
                                            "te_pa_pledge_drop = yes"), 1)
-        tariff_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_tariff_monthly"))
+        tariff_monthly = flat(block(POLITICS_EFFECTS, "te_pa_pledge_monthly"))
         self.assertEqual(tariff_monthly.count("te_pa_fv_pledge_kept = yes"), 1)
         self.assertIn("te_pa_pledge_line = { VERB = 53 } te_pa_fv_pledge_kept = yes", tariff_monthly)
         # broken: -20 and the record goes
@@ -345,7 +346,7 @@ class EarnTest(unittest.TestCase):
         self.assertEqual(asked, "owner = { var:te_pa_move_kind ?= 6 has_variable = te_pa_move_firm "
                                 "var:te_pa_move_firm = prev }")
         self.assertEqual(numbers("common/script_values/te_pa_moves_values.txt")["te_pa_move_code_rights"], 6)
-        self.assertIn("te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_basis_due }", flat(block(FX, "te_pa_fv_rights_kept")))
+        self.assertIn("te_pa_fv_petition_paid = { PTS = te_pa_fv_pts_basis_due }", flat(block("common/scripted_effects/te_pa_rights_effects.txt", "te_pa_rights_keep")))
         due = flat(block(VA, "te_pa_fv_pts_basis_due"))
         self.assertTrue(due.startswith("value = te_pa_fv_pts_basis if = {"))
         self.assertIn("is_target_in_variable_list = { name = te_pa_fv_hosts target = scope:te_pa_rp_host_now }", due)
@@ -375,7 +376,7 @@ class EarnTest(unittest.TestCase):
         # loss waiting on a redress; a lost pledge is settled by the redress alone, for every loss that joined it
         grant = flat(block("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_answer_protection_grant"))
         self.assertIn("hidden_effect = { te_pa_pr_back_do = yes te_pa_fv_back_record = yes }", grant)
-        self.assertEqual(flat(block(FX, "te_pa_fv_back_pledge")), "custom_tooltip = te_pa_fv_back_pledge_tt")
+        self.assertIn("custom_tooltip = te_pa_fv_back_pledge_tt", grant)
         record = flat(block(FX, "te_pa_fv_back_record"))
         # a pledge in a country is the firm's (te_pa_gp_until: the 2026-12-13 pledges design), paid by its keeping;
         # the frontier's ten years as before
@@ -388,9 +389,9 @@ class EarnTest(unittest.TestCase):
         # a country's pledge settles its own Favor: kept pays (te_pa_gp_keep), broken costs (te_pa_fv_gp_broken),
         # honored or lapsed drops
         protect = "common/scripted_effects/te_pa_protect_effects.txt"
-        self.assertIn("te_pa_fv_back_kept = yes", flat(block(protect, "te_pa_gp_keep")))
-        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_honor")))
-        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_lapse")))
+        self.assertIn("te_pa_fv_back_kept = yes", flat(block(protect, "te_pa_gp_monthly")))
+        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_avenge_month")))
+        self.assertIn("te_pa_fv_back_drop = yes", flat(block(protect, "te_pa_gp_monthly")))
         self.assertNotIn("te_pa_fv_", flat(block(protect, "te_pa_pr_lost")))
         quarter = flat(block(FX, "te_pa_fv_firm_quarter"))
         self.assertIn("has_variable = te_pa_fv_bk_until "
@@ -400,8 +401,8 @@ class EarnTest(unittest.TestCase):
         for n in (1, 2):
             self.assertIn(f"var:te_pa_c{n}_firm ?= scope:te_pa_fv_firm OR = {{ has_variable = te_pa_c{n}_pledge "
                           f"has_variable = te_pa_c{n}_back }}", holds)
-        broken = flat(block(FX, "te_pa_fv_gp_broken"))
-        self.assertEqual(broken, "te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost } te_pa_fv_back_drop = yes")
+        broken = flat(block("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_gp_break"))
+        self.assertIn("te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost } te_pa_fv_back_drop = yes", broken)
 
     def test_the_law_groups_are_numbered_from_the_law_table(self):
         gen = code(read("common/scripted_triggers/te_pa_gen_triggers.txt"))
@@ -435,8 +436,8 @@ class EarnTest(unittest.TestCase):
         hooks = {
             ("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_refuse"): "te_pa_fv_refused = yes",
             ("common/scripted_effects/te_pa_moves_effects.txt", "te_pa_move_stand"): "te_pa_fv_stand_tt = yes",
-            ("common/scripted_effects/te_pa_rights_effects.txt", "te_pa_rights_break"): "te_pa_fv_pledge_broken = yes",
-            ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_gp_break"): "te_pa_fv_gp_broken = yes",
+            ("common/scripted_effects/te_pa_rights_effects.txt", "te_pa_rights_pledge_monthly"): "te_pa_fv_pledge_broken = yes",
+            ("common/scripted_effects/te_pa_protect_effects.txt", "te_pa_gp_break"): "te_pa_favor_set = { BY = te_pa_fv_by_broken WHY = lost }",
             ("common/scripted_effects/te_pa_relief_effects.txt", "te_pa_relief_end"): "te_pa_fv_relief_end_$VERB$ = yes",
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_case_begin"): "te_pa_fv_sued = yes",
             ("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_sa_levy"): "te_pa_fv_hostile = yes",
@@ -573,9 +574,8 @@ class PriceTest(unittest.TestCase):
         # the hovers say so, and the AI picks among the same firms
         self.assertIn("te_pa_fv_cartel_at_stake = yes } custom_tooltip = te_pa_fv_down_t_cartel_tt",
                       flat(block(FX, "te_pa_fv_req_down")))
-        self.assertTrue(flat(block(FX, "te_pa_fv_back_terms_tt")).startswith(
-            "custom_tooltip = te_pa_fv_back_t_base_tt if = { limit = { te_pa_fv_cartel_at_stake = yes } "
-            "custom_tooltip = te_pa_fv_back_t_cartel_tt }"))
+        self.assertIn("custom_tooltip = te_pa_fv_back_t_base_tt if = { limit = { te_pa_fv_cartel_at_stake = yes } "
+                      "custom_tooltip = te_pa_fv_back_t_cartel_tt }", flat(block(FX, "te_pa_fv_req_back")))
         quarter = flat(block(FX, "te_pa_fv_ai_quarter"))
         self.assertEqual(quarter.count("te_pa_fv_opposes = yes"), 2)
         self.assertNotIn("te_pa_gen_stance_enacting < 0", quarter)
@@ -605,8 +605,8 @@ class PriceTest(unittest.TestCase):
                               "custom_tooltip = te_pa_fv_least_tt } "
                               "if = { limit = { te_pa_fv_price_$REQ$_full > te_pa_favor_max } "
                               "custom_tooltip = te_pa_fv_cap_tt }")
-        for req, terms in (("ease", "te_pa_fv_ease_terms_tt"), ("down", "te_pa_fv_req_down"),
-                           ("back", "te_pa_fv_back_terms_tt"), ("gov", "te_pa_fv_gov_terms_tt")):
+        for req, terms in (("ease", "te_pa_fv_req_ease"), ("down", "te_pa_fv_req_down"),
+                           ("back", "te_pa_fv_req_back"), ("gov", "te_pa_fv_req_gov")):
             with self.subTest(request=req):
                 body = flat(block(FX, terms))
                 self.assertIn(f"te_pa_fv_griev_tt = yes te_pa_fv_cap_tt = {{ REQ = {req} }}", body)
@@ -715,7 +715,7 @@ class PriceTest(unittest.TestCase):
         back = flat(block(FX, "te_pa_fv_req_back"))
         self.assertIn("limit = { te_pa_cm_allowed = no } custom_tooltip = te_pa_fv_back_no_money_law_tt", back)
         # the money part alone is dropped: Stand Down and the speed go on
-        self.assertLess(back.index("te_pa_fv_back_down_tt"), back.index("te_pa_fv_back_money_goes"))
+        self.assertLess(back.index("te_pa_fv_back_down_tt"), back.rindex("te_pa_fv_back_money_goes"))
 
     def test_nothing_goes_to_the_treasury(self):
         effects = code(read(FX))
@@ -739,10 +739,10 @@ class PriceTest(unittest.TestCase):
                 with self.subTest(key=key):
                     self.assertIn(f"[GetPlayer.GetActiveLawFromGroup('{group}').GetName]", self.loc[key])
         # each term's line in the price's words is shown where the term applies
-        ease = flat(block(FX, "te_pa_fv_ease_terms_tt"))
+        ease = flat(block(FX, "te_pa_fv_req_ease"))
         self.assertIn("limit = { te_pa_cartel_lawful = yes } custom_tooltip = te_pa_fv_ease_t_lawful_tt } "
                       "else = { custom_tooltip = te_pa_fv_ease_t_unlawful_tt }", ease)
-        for name in ("te_pa_fv_back_terms_tt", "te_pa_fv_gov_terms_tt"):
+        for name in ("te_pa_fv_req_back", "te_pa_fv_req_gov"):
             self.assertIn("te_pa_fv_cm_some_secret = yes", flat(block(FX, name)))
 
     def test_every_request_writes_its_price_and_line(self):
@@ -786,7 +786,7 @@ class MarkAndScandalTest(unittest.TestCase):
         for name in ("te_pa_ofv_back_spend", "te_pa_ofv_gov"):
             self.assertIn("limit = { var:te_pa_spent ?= 1 } te_pa_fv_cm_mark = yes", flat(block(org, name)))
         for path in te_files("common"):
-            if path.name in ("te_pa_favor_effects.txt", "te_pa_org_pt_effects.txt"):
+            if path.name in ("te_pa_favor_effects.txt", "te_pa_org_pt_effects.txt", "te_pa_osa_effects.txt"):
                 continue
             self.assertNotIn("te_pa_fv_cm_mark", path.read_text(encoding="utf-8-sig"), path.name)
 
@@ -822,8 +822,11 @@ class MarkAndScandalTest(unittest.TestCase):
         writers = {name for path in te_files("common")
                    for name, body in blocks(code(path.read_text(encoding="utf-8-sig")))
                    if re.search(r"add_modifier = \{ name = te_pa_fv_scandal_", body)}
-        self.assertEqual(writers, {"te_pa_fv_scandal_refresh"})
-        refresh = flat(block(FX, "te_pa_fv_scandal_refresh"))
+        self.assertEqual(writers, {"te_pa_monthly"})
+        refresh = flat(block(CORE_EFFECTS, "te_pa_monthly"))
+        end = "else = { remove_variable = te_pa_fv_scandal_until te_pa_drop = { VAR = te_pa_fv_scandal_kind } }"
+        refresh = refresh[refresh.index("if = { limit = { has_variable = te_pa_fv_scandal_until } "):]
+        refresh = refresh[:refresh.index(end) + len(end)]
         self.assertTrue(refresh.startswith("if = { limit = { has_variable = te_pa_fv_scandal_until } "
                                            "te_pa_fv_scandal_clear = yes if = { limit = { te_pa_cn_w_open = "
                                            "{ VAR = te_pa_fv_scandal_until } }"))
@@ -834,15 +837,11 @@ class MarkAndScandalTest(unittest.TestCase):
                       refresh)
         clear = flat(block(FX, "te_pa_fv_scandal_clear"))
         self.assertEqual(clear, "remove_modifier = te_pa_fv_scandal_limits remove_modifier = te_pa_fv_scandal_public")
-        # the one call: the month's pulse, once, after the quarter (where the exposure happens) and the resume
-        calls = [(str(path), name) for path in te_files("common")
-                 for name, body in blocks(code(path.read_text(encoding="utf-8-sig")))
-                 if "te_pa_fv_scandal_refresh = yes" in body]
-        self.assertEqual([name for _, name in calls], ["te_pa_fv_monthly"])
+        # the month's pulse, once, after the quarter (where the exposure happens) and the resume
         monthly = flat(block(CORE_EFFECTS, "te_pa_monthly"))
-        self.assertEqual(monthly.count("te_pa_fv_monthly = yes"), 1)
-        self.assertLess(monthly.index("te_pa_resume = yes"), monthly.index("te_pa_fv_monthly = yes"))
-        self.assertLess(monthly.index("te_pa_quarter = yes"), monthly.index("te_pa_fv_monthly = yes"))
+        self.assertEqual(monthly.count("te_pa_fv_scandal_clear = yes"), 1)
+        self.assertLess(monthly.index("te_pa_resume = yes"), monthly.index("te_pa_fv_scandal_clear = yes"))
+        self.assertLess(monthly.index("te_pa_quarter = yes"), monthly.index("te_pa_fv_scandal_clear = yes"))
         # five years, as vanilla's normal_modifier_time (1825 days) gave it
         self.assertEqual(numbers()["te_pa_fv_scandal_months"], 60)
         self.assertEqual(flat(block(VA, "te_pa_fv_scandal_until_value")),
@@ -867,7 +866,7 @@ class MarkAndScandalTest(unittest.TestCase):
         self.assertIn("var:te_pa_fv_cm_asked_law ?= 2 } scope:te_pa_home = { set_variable = { name = "
                       "te_pa_fv_scandal_kind value = 2 } }", flat(block(FX, "te_pa_fv_cm_exposed")))
         self.assertIn("var:te_pa_fv_scandal_kind ?= 2 } add_modifier = { name = te_pa_fv_scandal_public }",
-                      flat(block(FX, "te_pa_fv_scandal_refresh")))
+                      flat(block(CORE_EFFECTS, "te_pa_monthly")))
         self.assertIn("limit = { te_pa_ef_public = yes } value = 2", flat(block(VA, "te_pa_fv_cm_law_now")))
 
     def test_a_law_changed_afterwards_neither_dodges_nor_doubles_it(self):
@@ -1030,8 +1029,8 @@ class RuleAndClearTest(unittest.TestCase):
         transient |= {"te_pa_fv_rt_n"}
         clear = flat(block(FX, "te_pa_favor_clear")) + " " + flat(block(FX, "te_pa_fv_tariff_clear")).replace(
             "$S$", "out") + " " + flat(block(FX, "te_pa_fv_cm_unmark")) + " " + flat(block(FX, "te_pa_fv_back_drop"))
-        self.assertIn("te_pa_fv_p2_clear = yes", flat(block(FX, "te_pa_favor_clear")))
-        clear += " " + flat(block(FX, "te_pa_fv_p2_clear"))
+        self.assertIn("te_pa_drop = { VAR = te_pa_fv_wl_law }", flat(block(FX, "te_pa_favor_clear")))
+        clear += " " + flat(block(FX, "te_pa_favor_clear"))
         self.assertIn("te_pa_fv_back_drop = yes", flat(block(FX, "te_pa_favor_clear")))
         for var in sorted(written - transient):
             with self.subTest(var=var):

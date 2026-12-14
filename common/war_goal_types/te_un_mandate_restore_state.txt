@@ -156,7 +156,24 @@ te_un_mandate_restore_state = {
 		# scope:creator_country is the holder (no `can_add_for_other_country`),
 		# and is the scope te_reunify_country's on_enforced already relies on.
 		scope:creator_country ?= {
-			un_mandate_record_enforcement = yes
+			# The authorized war goal was enforced. Called from the war goal type's
+			# on_enforced, so it can only ever be reached by THIS goal type.
+			# Scope: the war goal holder
+			if = {
+				limit = {
+					has_variable = un_mandate_current
+					var:un_mandate_current ?= {
+						OR = {
+							has_tag = un_mandate_active
+							has_tag = un_mandate_bound
+						}
+						var:un_mnd_target ?= scope:target_country
+					}
+				}
+				var:un_mandate_current ?= {
+					un_mandate_close = { STATUS = complied }
+				}
+			}
 		}
 	}
 

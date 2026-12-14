@@ -776,7 +776,58 @@
 			# runs as usual.
 			if = {
 				limit = { un_state_heal_needed = yes }
-				un_state_heal = yes
+				# The pulse's turn on a pending entry that still lacks something: rebuild, and
+				# stop waiting. The caller runs nothing else this month (see the header).
+				# Scope: country
+				# Rebuild the entry from the mirrors, and decide what the restore declined:
+				# a mirror it still cannot honour is forgotten, never forced. By the pulse the
+				# transition is over: the loser has lost its last state, and
+				# un_repair_after_civil_war (or the monthly net in un_hq_monthly_update) has
+				# re-pointed the headquarters.
+				# Called only from un_state_heal, in je_united_nations' monthly pulse. Never
+				# from `immediate` (see un_state_restore_all).
+				# Scope: country
+				un_state_restore_all = yes
+				if = {
+					limit = {
+						has_global_variable = un_founded
+						has_variable = un_member_modifier_on
+					}
+					if = {
+						limit = { NOT = { un_hq_is_host = yes } }
+						un_state_forget = { MODIFIER = un_headquarters_modifier }
+					}
+					if = {
+						limit = { un_membership_eligible = yes }
+						if = {
+							limit = { un_permanent_seat_count > 5 }
+							un_state_forget = { MODIFIER = un_security_council_modifier }
+							un_state_forget = { MODIFIER = un_permanent_member_modifier }
+						}
+						if = {
+							limit = { has_variable = un_champion_order_cost_on }
+							un_mirror_clear = { MIRROR = un_undermine_order_cost_on }
+						}
+					}
+					else = {
+						un_state_forget_representation = yes
+					}
+				}
+				else = {
+					# Not a member (or no UN): nothing else can be held.
+					un_state_forget = { MODIFIER = un_member_modifier }
+					un_state_forget = { MODIFIER = un_founding_member_modifier }
+					un_state_forget = { MODIFIER = un_headquarters_modifier }
+					un_state_forget_representation = yes
+					un_conventions_end = yes
+				}
+
+				# The overview's Security Council flags (un_overview_display_effects.txt).
+				un_p5_display_refresh = yes
+				if = {
+					limit = { has_variable = un_state_rebuild_pending }
+					remove_variable = un_state_rebuild_pending
+				}
 			}
 			else = {
 				un_state_reconcile = yes
@@ -866,12 +917,62 @@
 				# ---- What the World Development Fund's recipients remember ----
 				# Of our Development Programs money, member or not, so the
 				# goodwill fades once it stops (un_economy_effects.txt).
-				un_dev_fund_patron_pulse = yes
+				# What the Fund's recipients remember of our money, once a month, from
+				# je_united_nations' pulse (ROOT = the country): var:un_dev_fund_patron moves
+				# a twelfth of the way toward our benefit factor while our money reaches the
+				# Fund, toward 0 when it does not; the entry declares
+				# un_development_patron_modifier at it (a revolution's winner inherits the
+				# variable). Runs for a member and a non-member alike, so the memory fades
+				# after a contribution, or a membership, ends.
+				# Scope: country (= ROOT)
+				if = {
+					limit = {
+						OR = {
+							un_dev_fund_contributor = yes
+							AND = {
+								has_variable = un_dev_fund_patron
+								var:un_dev_fund_patron > 0
+							}
+						}
+					}
+					set_variable = { name = un_dev_fund_patron value = un_dev_fund_patron_next_value }
+					if = {
+						limit = {
+							NOT = { un_dev_fund_contributor = yes }
+							var:un_dev_fund_patron < un_dev_fund_patron_floor
+						}
+						set_variable = { name = un_dev_fund_patron value = 0 }
+					}
+				}
 
 				# How long until we may table on our own motion again, member or
 				# not: the display mirror of our two tabling marks
 				# (un_propose_effects.txt; the 2026-10-27 audit, UN-8).
-				un_propose_wait_monthly = yes
+				# Once a month, from je_united_nations' pulse: count our two tabling marks'
+				# mirrors down (un_propose_add_sponsor_mark, un_propose_add_request_cooldown),
+				# and drop a mirror whose modifier has gone: it ran out, or a revolution's
+				# winner inherited the variable without the modifier (§0.9).
+				# Scope: country
+				if = {
+					limit = { has_variable = un_ga_resolution_days }
+					if = {
+						limit = { has_modifier = un_ga_resolution_modifier }
+						change_variable = { name = un_ga_resolution_days subtract = 30.4375 }
+					}
+					else = {
+						remove_variable = un_ga_resolution_days
+					}
+				}
+				if = {
+					limit = { has_variable = un_request_cooldown_days }
+					if = {
+						limit = { has_modifier = un_request_cooldown }
+						change_variable = { name = un_request_cooldown_days subtract = 30.4375 }
+					}
+					else = {
+						remove_variable = un_request_cooldown_days
+					}
+				}
 				# Which topics have a case for us, for a human member's overview
 				# and proposal list (un_propose_ready_snapshot): a snapshot, so
 				# the panel does not sweep thirty-four topics every frame.
@@ -905,7 +1006,23 @@
 					# Development Programs: the size's expense and benefit factor
 					# (un_economy_effects.txt; a contribution from before the
 					# sizes becomes Substantial).
-					un_dev_fund_contribution_monthly = yes
+					# A contribution's month, from je_united_nations' member block (ROOT = the
+					# member): a contribution from before the sizes becomes Substantial, the size
+					# it paid for, and one from the four sizes keeps its money and factor under
+					# the size number it now has (un_dev_fund_size_stored); the benefit factor and
+					# the expense follow the size and today's GDP, and the entry's declarations
+					# of the benefits and the cost read them.
+					# Scope: country (= ROOT)
+					if = {
+						limit = { has_variable = un_development_contributor_modifier_on }
+						if = {
+							limit = { NOT = { has_variable = un_dev_fund_five_sizes } }
+							set_variable = { name = un_dev_fund_size value = un_dev_fund_size_stored }
+							set_variable = un_dev_fund_five_sizes
+						}
+						set_variable = { name = un_dev_fund_benefit value = un_dev_fund_benefit_value }
+						set_variable = { name = un_development_expense_cached value = un_dev_fund_expense_value }
+					}
 
 					# ---- Assessed dues (redesign phase 5, un_dues_effects.txt) ----
 					# This month's assessment, or a month in arrears for a member
@@ -1086,7 +1203,20 @@
 				}
 
 				# ---- Authority history (the chart in the authority widget) ----
-				un_authority_record_history = yes
+				# Two monthly series for the journal entry's chart: authority itself and the
+				# target it is moving toward. Global numbers, stored per tracked country for
+				# the same reason the global-warming temperature is (te_history_chart reads the
+				# country's list; see te_history_global_warming_effects.txt).
+				# te_history_record_sample gates on te_history_country_is_tracked itself.
+				# Scope: country (je_united_nations' monthly pulse)
+				if = {
+					limit = {
+						has_global_variable = un_founded
+						has_global_variable = un_authority_target
+					}
+					te_history_record_sample = { METRIC = un_auth VALUE = global_var:un_authority }
+					te_history_record_sample = { METRIC = un_target VALUE = global_var:un_authority_target }
+				}
 
 				# ---- The convention regimes (redesign phase 5) ----
 				# Re-read our terms when the tier has changed or a year has
@@ -1097,7 +1227,34 @@
 				# for every un_regime_* modifier (un_regime_effects.txt). Outside
 				# the member block: a colony of a member is reached through its
 				# overlord, whether or not it holds a seat itself.
-				un_regime_country_pulse = yes
+				# Scope: country (every holder of the journal entry, monthly)
+				if = {
+					limit = {
+						has_global_variable = un_regime_epoch
+						OR = {
+							NOT = { has_variable = un_regime_stamp }
+							NOT = { var:un_regime_stamp = global_var:un_regime_epoch }
+						}
+					}
+					un_regime_refresh_country = yes
+					# Once a year, at Strong and above: whether our resentful interest
+					# groups demand we leave (un_events.34).
+					# Once a year, at Strong and above: when the interest groups that resent the
+					# UN are strong enough (un_regime_sovereignty_demand), they demand that the
+					# country leave (un_events.34). At most once a decade.
+					# Scope: country
+					if = {
+						limit = {
+							has_global_variable = un_founded
+							je:je_united_nations ?= { has_modifier = un_member_modifier }
+							un_tier_at_least_strong = yes
+							NOT = { has_variable = un_sov_leave_demand_cd }
+							un_regime_sovereignty_demand = yes
+						}
+						set_variable = { name = un_sov_leave_demand_cd days = 3650 }
+						trigger_event = { id = un_events.34 days = 30 }
+					}
+				}
 
 				# ---- International standing (all countries with the JE) ----
 				# The whole national-standing system's monthly work, in one call:

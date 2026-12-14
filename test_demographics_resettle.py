@@ -172,11 +172,11 @@ class TestWalkCounters(unittest.TestCase):
         self.assertIn("change_local_variable = { name = rs_moved_now add = local_var:rs_move }", take)
         # after the move, then the consequences (which book the dead)
         self.assertLess(take.index("move_partial_pop"), take.index("rs_moved_now add"))
-        self.assertLess(take.index("te_demog_rs_note_move = yes"), take.index("resettlement_source_consequences = yes"))
+        self.assertLess(take.index("te_demog_cohorts_run = yes"), take.index("resettlement_source_consequences = yes"))
         dead = squash(_block(_text(RESETTLEMENT), "resettlement_source_consequences"))
         self.assertLess(dead.index("rs_death_carry subtract = local_var:rs_dead_people"),
-                        dead.index("te_demog_rs_note_dead = yes"))
-        note = squash(_block(_text(RESETTLE_EFFECTS), "te_demog_rs_note_move"))
+                        dead.index("te_demog_note_kills = { VALUE = local_var:rs_dead_people }"))
+        note = take   # the census's booking of both ends, inline after the move
         self.assertIn("te_demog_cohorts_run = yes", note)
         self.assertEqual(note.count("te_demog_has_census = yes"), 2, "each end only with a census")
         self.assertIn("te_demog_rs_add = { SIDE = o }", note)
@@ -198,7 +198,7 @@ class TestWalkCounters(unittest.TestCase):
 
     def test_the_transit_dead_are_known_kills(self):
         """The 2026-10-09 gap: they reached the census through te_demog_note_kills, the strikes' path."""
-        dead = squash(_block(_text(RESETTLE_EFFECTS), "te_demog_rs_note_dead"))
+        dead = squash(_block(_text(RESETTLEMENT), "resettlement_source_consequences"))
         self.assertIn("te_demog_note_kills = { VALUE = local_var:rs_dead_people }", dead)
         self.assertIn("te_demog_rs_total = { NAME = te_dg_rs_dead }", dead)
         self.assertLess(dead.index("te_demog_note_kills"), dead.index("te_demog_rs_add"))
@@ -345,8 +345,8 @@ class TestStepWithKnownMoves(unittest.TestCase):
             self.assertNotIn(name, eng.vars)
 
     def test_the_census_gates_the_counters(self):
-        for name in ("te_demog_rs_note_move", "te_demog_rs_note_dead"):
-            self.assertIn("te_demog_cohorts_run = yes", squash(_block(_text(RESETTLE_EFFECTS), name)), name)
+        for name in ("resettlement_take_from_source", "resettlement_source_consequences"):
+            self.assertIn("te_demog_cohorts_run = yes", squash(_block(_text(RESETTLEMENT), name)), name)
 
     def test_the_self_check_compares_the_rest_with_the_arrivals(self):
         """One-sided (review, 2026-10-20): BROKEN only when the rest is below -0.25 x the arrivals, so a continued
@@ -463,7 +463,7 @@ class TestFrontierSeed(unittest.TestCase):
         listed = squash(_block(_text(RS_VALUES), "te_demog_frontier_listed"))
         for region in P.FRONTIER_1836:
             self.assertIn(f"state_region = s:{region}", listed)
-        start = squash(_block(_text(EFFECTS), "te_demog_country_game_start"))
+        start = squash(_block(_text(ROOT / "events" / "te_demog_events.txt"), "te_demog_events.1"))
         self.assertIn("remove_variable = te_dg_frontier", start)
 
 

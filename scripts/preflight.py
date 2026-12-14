@@ -516,6 +516,14 @@ def check_loc_style(ctx: Ctx) -> Result:
     return Result(True, verdict.output, note=proc.stdout.strip())
 
 
+def check_effect_count(ctx: Ctx) -> Result:
+    """Over the budget fails; past the lower warning line (WARN_LINE in the script) is a note, never a failure."""
+    result = sh(ctx, [PY, "scripts/analysis/scripted_effect_budget.py", "--check"])
+    if result.ok and isinstance(result.output, str):
+        result.note = "\n".join(line for line in result.output.splitlines() if line.startswith("WARNING:"))
+    return result
+
+
 def check_guide_shots(ctx: Ctx) -> Result:
     """The shot manifest is valid (a failure), and the pictures whose files changed since they were taken (a note:
     CI can't take pictures, and the release checklist refreshes them). Under --changed, only the pictures this diff
@@ -600,7 +608,7 @@ CHECKS: tuple[Check, ...] = (
           fix="Restore the file's line endings (`unix2dos <file>`, or redo the edit with "
               "newline=\"\" on read and write)."),
     Check("effect-count", "content", "Scripted effects stay under the line a player's game hangs at",
-          command(PY, "scripts/analysis/scripted_effect_budget.py", "--check"),
+          check_effect_count,
           ("common/scripted_effects/*", "scripts/analysis/scripted_effect_budget.py", "game_qa/overlay.py"),
           fix="Free room rather than raise the budget: fold a family of near-copies into one parameterized effect "
               "(`python3 scripts/analysis/scripted_effect_budget.py --families` lists them), or drop a wrapper "

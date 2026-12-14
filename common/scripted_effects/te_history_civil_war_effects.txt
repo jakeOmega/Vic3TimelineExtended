@@ -75,7 +75,53 @@ te_history_repair_after_civil_war = {
 			limit = { has_variable_list = te_dg_hist }
 			te_demog_history_axes = yes
 		}
-		te_history_cw_selfcheck_read = yes
+		# history_after_civil_war, once a game, at the repair. Judged only for a loser
+		# that kept a monthly store (te_hist_since_y, a plain variable, which the dead
+		# loser is known to read), so a loser no chart tracked is no false pass.
+		#   OK      some of its samples reached the winner: the dead loser's list and its
+		#           containers read at on_civil_war_won.
+		#   BROKEN  the loser kept a store and its list read empty there: lists or their
+		#           containers are gone by that hook, and only an earlier copy can save
+		#           the charts (the play-test row's fallback).
+		# A loser whose samples were all newer than the winner's oldest hands over
+		# nothing and logs no line.
+		#
+		# On OK the winner is armed for history_after_civil_war_kept, two months on
+		# (te_history_cw_selfcheck_kept, monthly): its stores still hold as many
+		# samples, so the moved containers outlived the loser's deletion. Armed only
+		# when at least three monthly samples moved: under the cap the two months
+		# between add two samples, which would mask the loss of one or two. The census
+		# half is judged only when three or more of its samples moved (it adds one a
+		# year at most), and is 0, so silent, otherwise.
+		# Scope: the winner.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_hcw_selfcheck_read_done }
+				scope:te_cw_loser = { has_variable = te_hist_since_y }
+			}
+			if = {
+				limit = { var:te_hcw_hist_moved > 0 }
+				set_global_variable = te_hcw_selfcheck_read_done
+				debug_log = "TE_SELF_CHECK OK history_after_civil_war country=[THIS.GetCountry.GetTagName] hist_before=[THIS.Var('te_hcw_hist_before').GetValue|0] hist_loser=[THIS.Var('te_hcw_hist_loser').GetValue|0] hist_moved=[THIS.Var('te_hcw_hist_moved').GetValue|0] dg_before=[THIS.Var('te_hcw_dg_before').GetValue|0] dg_loser=[THIS.Var('te_hcw_dg_loser').GetValue|0] dg_moved=[THIS.Var('te_hcw_dg_moved').GetValue|0] (the dead loser's history stores read at on_civil_war_won and the winner took them) date=[TimeKeeper.GetCurrentDate.GetString]"
+				# Armed for the second check: the counts the stores must still reach.
+				if = {
+					limit = { var:te_hcw_hist_moved >= 3 }
+					set_variable = { name = te_hcw_check_due_i value = te_history_month_index }
+					change_variable = { name = te_hcw_check_due_i add = 2 }
+					te_history_cw_count = { LIST = te_hist TAG = te_hist_sample NAME = te_hcw_check_hist }
+					set_variable = { name = te_hcw_check_dg value = 0 }
+					if = {
+						limit = { var:te_hcw_dg_moved >= 3 }
+						te_history_cw_count = { LIST = te_dg_hist TAG = te_dg_hist_sample NAME = te_hcw_check_dg }
+					}
+				}
+			}
+			else_if = {
+				limit = { var:te_hcw_hist_loser = 0 }
+				set_global_variable = te_hcw_selfcheck_read_done
+				debug_log = "TE_SELF_CHECK BROKEN history_after_civil_war country=[THIS.GetCountry.GetTagName] hist_before=[THIS.Var('te_hcw_hist_before').GetValue|0] hist_loser=0 dg_loser=[THIS.Var('te_hcw_dg_loser').GetValue|0] (the loser kept a monthly history store, but its list read empty at on_civil_war_won: take the fallback in docs/testing/charts-help-national-info-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 		remove_variable = te_hcw_hist_before
 		remove_variable = te_hcw_hist_loser
 		remove_variable = te_hcw_hist_moved
@@ -224,55 +270,6 @@ te_history_cw_sort = {
 # ----------------------------------------------------------------------------
 # The self-checks
 # ----------------------------------------------------------------------------
-# history_after_civil_war, once a game, at the repair. Judged only for a loser
-# that kept a monthly store (te_hist_since_y, a plain variable, which the dead
-# loser is known to read), so a loser no chart tracked is no false pass.
-#   OK      some of its samples reached the winner: the dead loser's list and its
-#           containers read at on_civil_war_won.
-#   BROKEN  the loser kept a store and its list read empty there: lists or their
-#           containers are gone by that hook, and only an earlier copy can save
-#           the charts (the play-test row's fallback).
-# A loser whose samples were all newer than the winner's oldest hands over
-# nothing and logs no line.
-#
-# On OK the winner is armed for history_after_civil_war_kept, two months on
-# (te_history_cw_selfcheck_kept, monthly): its stores still hold as many
-# samples, so the moved containers outlived the loser's deletion. Armed only
-# when at least three monthly samples moved: under the cap the two months
-# between add two samples, which would mask the loss of one or two. The census
-# half is judged only when three or more of its samples moved (it adds one a
-# year at most), and is 0, so silent, otherwise.
-# Scope: the winner.
-te_history_cw_selfcheck_read = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_hcw_selfcheck_read_done }
-			scope:te_cw_loser = { has_variable = te_hist_since_y }
-		}
-		if = {
-			limit = { var:te_hcw_hist_moved > 0 }
-			set_global_variable = te_hcw_selfcheck_read_done
-			debug_log = "TE_SELF_CHECK OK history_after_civil_war country=[THIS.GetCountry.GetTagName] hist_before=[THIS.Var('te_hcw_hist_before').GetValue|0] hist_loser=[THIS.Var('te_hcw_hist_loser').GetValue|0] hist_moved=[THIS.Var('te_hcw_hist_moved').GetValue|0] dg_before=[THIS.Var('te_hcw_dg_before').GetValue|0] dg_loser=[THIS.Var('te_hcw_dg_loser').GetValue|0] dg_moved=[THIS.Var('te_hcw_dg_moved').GetValue|0] (the dead loser's history stores read at on_civil_war_won and the winner took them) date=[TimeKeeper.GetCurrentDate.GetString]"
-			# Armed for the second check: the counts the stores must still reach.
-			if = {
-				limit = { var:te_hcw_hist_moved >= 3 }
-				set_variable = { name = te_hcw_check_due_i value = te_history_month_index }
-				change_variable = { name = te_hcw_check_due_i add = 2 }
-				te_history_cw_count = { LIST = te_hist TAG = te_hist_sample NAME = te_hcw_check_hist }
-				set_variable = { name = te_hcw_check_dg value = 0 }
-				if = {
-					limit = { var:te_hcw_dg_moved >= 3 }
-					te_history_cw_count = { LIST = te_dg_hist TAG = te_dg_hist_sample NAME = te_hcw_check_dg }
-				}
-			}
-		}
-		else_if = {
-			limit = { var:te_hcw_hist_loser = 0 }
-			set_global_variable = te_hcw_selfcheck_read_done
-			debug_log = "TE_SELF_CHECK BROKEN history_after_civil_war country=[THIS.GetCountry.GetTagName] hist_before=[THIS.Var('te_hcw_hist_before').GetValue|0] hist_loser=0 dg_loser=[THIS.Var('te_hcw_dg_loser').GetValue|0] (the loser kept a monthly history store, but its list read empty at on_civil_war_won: take the fallback in docs/testing/charts-help-national-info-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-	}
-}
 
 # Count the samples of $LIST$ into $NAME$. Scope: a country.
 te_history_cw_count = {

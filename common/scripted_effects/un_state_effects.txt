@@ -260,54 +260,6 @@ un_state_restore_all = {
 	}
 }
 
-# Rebuild the entry from the mirrors, and decide what the restore declined:
-# a mirror it still cannot honour is forgotten, never forced. By the pulse the
-# transition is over: the loser has lost its last state, and
-# un_repair_after_civil_war (or the monthly net in un_hq_monthly_update) has
-# re-pointed the headquarters.
-# Called only from un_state_heal, in je_united_nations' monthly pulse. Never
-# from `immediate` (see un_state_restore_all).
-# Scope: country
-un_state_rebuild = {
-	un_state_restore_all = yes
-	if = {
-		limit = {
-			has_global_variable = un_founded
-			has_variable = un_member_modifier_on
-		}
-		if = {
-			limit = { NOT = { un_hq_is_host = yes } }
-			un_state_forget = { MODIFIER = un_headquarters_modifier }
-		}
-		if = {
-			limit = { un_membership_eligible = yes }
-			if = {
-				limit = { un_permanent_seat_count > 5 }
-				un_state_forget = { MODIFIER = un_security_council_modifier }
-				un_state_forget = { MODIFIER = un_permanent_member_modifier }
-			}
-			if = {
-				limit = { has_variable = un_champion_order_cost_on }
-				un_mirror_clear = { MIRROR = un_undermine_order_cost_on }
-			}
-		}
-		else = {
-			un_state_forget_representation = yes
-		}
-	}
-	else = {
-		# Not a member (or no UN): nothing else can be held.
-		un_state_forget = { MODIFIER = un_member_modifier }
-		un_state_forget = { MODIFIER = un_founding_member_modifier }
-		un_state_forget = { MODIFIER = un_headquarters_modifier }
-		un_state_forget_representation = yes
-		un_conventions_end = yes
-	}
-
-	# The overview's Security Council flags (un_overview_display_effects.txt).
-	un_p5_display_refresh = yes
-}
-
 # The mirrors of what only a represented member holds: the seats and the
 # programmes.
 # Scope: country
@@ -353,17 +305,6 @@ un_conventions_end = {
 	un_mirror_clear = { MIRROR = un_antarctic_treaty_modifier_on }
 	un_mirror_clear = { MIRROR = un_asat_moratorium_modifier_on }
 	un_mirror_clear = { MIRROR = un_colony_protection_modifier_on }
-}
-
-# The pulse's turn on a pending entry that still lacks something: rebuild, and
-# stop waiting. The caller runs nothing else this month (see the header).
-# Scope: country
-un_state_heal = {
-	un_state_rebuild = yes
-	if = {
-		limit = { has_variable = un_state_rebuild_pending }
-		remove_variable = un_state_rebuild_pending
-	}
 }
 
 # ---- The ordinary month: the mirror follows the modifier -------------------------------
@@ -445,29 +386,3 @@ un_hq_adopt_as_successor = {
 
 # ---- A civil war's end ---------------------------------------------------------------
 
-# The UN's part of #467's shared civil-war repair: called from
-# te_civil_war_on_won (common/on_actions/te_civil_war_on_actions.txt), between
-# te_civil_war_resolve_sides and te_civil_war_clear. ROOT = THIS = the winner,
-# after the variables merged. Nothing on the journal entry is rebuilt here: the
-# order of this hook against the inherited entry's `immediate` is unknown, so
-# the entry does its own rebuilding. This only:
-#   - marks the entry for rebuilding when the revolutionaries won
-#     (var:te_cw_rebels_won = 1), in case its `immediate` did not run on the
-#     inherited record;
-#   - hands the headquarters to the winner when its predecessor hosted it
-#     (un_hq_adopt_as_successor; un_hq_monthly_update repeats that monthly).
-# A no-op for a loyalist winner (te_cw_rebels_won is 0, and it is still the
-# named, living host) and for any secession outcome (te_cw_rebels_won is 0; a
-# seceder is another country and inherits no entry).
-# Scope: country (the winner)
-un_repair_after_civil_war = {
-	if = {
-		limit = {
-			has_variable = te_cw_rebels_won
-			var:te_cw_rebels_won = 1
-			NOT = { has_variable = un_state_rebuild_pending }
-		}
-		set_variable = un_state_rebuild_pending
-	}
-	un_hq_adopt_as_successor = yes
-}

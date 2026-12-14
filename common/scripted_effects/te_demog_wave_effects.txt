@@ -21,23 +21,6 @@
 # test firing): every condition is here, and each event's immediate picks its state itself.
 # ============================================================================
 
-# THIS = ROOT = a country at its yearly pulse, after its census (te_demog_country_yearly_on_action), so the figures are this
-# year's.
-te_demog_wave_yearly = {
-	if = {
-		limit = { te_demog_wave_runs = yes }
-		set_local_variable = { name = te_dg_wv_fired value = 0 }
-		te_demog_wave_try_once = { EV = immortal EVENT = te_demog_wave.10 }
-		te_demog_wave_try = { EV = greying EVENT = te_demog_wave.4 }
-		te_demog_wave_try = { EV = youth EVENT = te_demog_wave.5 }
-		te_demog_wave_try = { EV = girls EVENT = te_demog_wave.6 }
-		te_demog_wave_try = { EV = branches EVENT = te_demog_wave.7 }
-		te_demog_wave_try = { EV = villages EVENT = te_demog_wave.8 }
-		te_demog_wave_try = { EV = overspill EVENT = te_demog_wave.9 }
-		te_demog_wave_try = { EV = dividend EVENT = te_demog_wave.1 }
-	}
-}
-
 # Country, in te_demog_wave_yearly: event $EVENT$ fires when its condition holds, no event has fired this
 # year and none of its kind within a generation.
 te_demog_wave_try = {
@@ -54,43 +37,12 @@ te_demog_wave_try = {
 	}
 }
 
-# The event is named whole (EVENT = te_demog_wave.N), so orphaned_event_audit sees the reference.
-# The same for an event that can only happen once a game (The Last Generation?): its hold never runs out.
-te_demog_wave_try_once = {
-	if = {
-		limit = {
-			local_var:te_dg_wv_fired = 0
-			te_demog_wave_free = { EV = $EV$ }
-			te_demog_wave_cond_$EV$ = yes
-		}
-		set_local_variable = { name = te_dg_wv_fired value = 1 }
-		set_variable = { name = te_dg_wv_$EV$ value = te_demog_ms_now }
-		trigger_event = { id = $EVENT$ }
-		te_demog_history_note_event = yes
-	}
-}
-
 # Country: event $EV$ is held for a generation.
 te_demog_wave_hold = {
 	set_variable = {
 		name = te_dg_wv_$EV$
 		value = te_demog_ms_now
 		years = 25
-	}
-}
-
-# THIS = ROOT = a country that acquired a technology (on_acquired_technology): The Last Generation? fires at once rather
-# than at the yearly pulse. The yearly check stays as the fallback (a technology granted by history or an event).
-te_demog_wave_technology = {
-	if = {
-		limit = {
-			te_demog_wave_runs = yes
-			te_demog_wave_free = { EV = immortal }
-			te_demog_wave_cond_immortal = yes
-		}
-		set_variable = { name = te_dg_wv_immortal value = te_demog_ms_now }
-		trigger_event = { id = te_demog_wave.10 }
-		te_demog_history_note_event = yes
 	}
 }
 
@@ -164,7 +116,15 @@ te_demog_wave_war_monthly = {
 				set_variable = { name = te_dg_hr_war value = yes days = 30 }
 				if = {
 					limit = { local_var:te_dg_wv_boom_now ?= 1 }
-					te_demog_health_report_fire_later = yes
+					# Country: the same, the event a fortnight on (a war's end that brought the Baby Boom the same day; a delayed country
+					# event runs, unlike a delayed state event). te_dg_hr_war, set for thirty days, still holds when it arrives.
+					set_variable = {
+						name = te_dg_wv_health
+						value = te_demog_ms_now
+						years = 10
+					}
+					trigger_event = { id = te_demog_wave.11 days = 14 }
+					te_demog_history_note_event = yes
 				}
 				else = {
 					te_demog_health_report_fire = yes
@@ -187,42 +147,6 @@ te_demog_wave_war_clear = {
 }
 
 # ---- A Report on Social Insurance (#2234; te_demog_wave.11) --------------------------------------------------------
-# Spec: docs/superpowers/specs/2026-12-02-demographics-20th-century-mortality-design.md § 4.6. Not one of the wave's
-# generational events: once anyone in the world has researched Antibiotics (owner, 2026-12-02), a country with no
-# health insurance hears it on its own clock, a chance in five a year, at once when a neighbour or bloc partner's
-# infants die two-thirds as often or less, or as a war that cost a generation ends (te_demog_wave_war_monthly); and
-# again ten years after it shelved it (te_dg_wv_health), not the wave's twenty-five. Country variables:
-#   te_dg_wv_health   the report's hold, a ten-year timed variable
-#   te_dg_hr_war      set for a month as a war's end brings it, so the event says so (its immediate removes it)
-# Global: te_dg_hr_open, set the first year any country holds Antibiotics.
-# THIS = ROOT = a country at its yearly pulse, after te_demog_wave_yearly (te_demog_country_yearly_on_action): a year
-# one of the wave's events fired (te_dg_wv_fired) waits, so two don't arrive on one day.
-te_demog_health_report_yearly = {
-	if = {
-		limit = {
-			te_demog_wave_runs = yes
-			NOT = { has_global_variable = te_dg_hr_open }
-			any_country = { has_technology_researched = antibiotics }
-		}
-		set_global_variable = { name = te_dg_hr_open value = yes }
-	}
-	if = {
-		limit = {
-			te_demog_health_report_eligible = yes
-			NOT = { local_var:te_dg_wv_fired ?= 1 }
-		}
-		if = {
-			limit = { te_demog_health_report_behind = yes }
-			te_demog_health_report_fire = yes
-		}
-		else = {
-			random = {
-				chance = 20
-				te_demog_health_report_fire = yes
-			}
-		}
-	}
-}
 
 # Country: the report fires, and holds for ten years.
 te_demog_health_report_fire = {
@@ -235,106 +159,9 @@ te_demog_health_report_fire = {
 	te_demog_history_note_event = yes
 }
 
-# Country: the same, the event a fortnight on (a war's end that brought the Baby Boom the same day; a delayed country
-# event runs, unlike a delayed state event). te_dg_hr_war, set for thirty days, still holds when it arrives.
-te_demog_health_report_fire_later = {
-	set_variable = {
-		name = te_dg_wv_health
-		value = te_demog_ms_now
-		years = 10
-	}
-	trigger_event = { id = te_demog_wave.11 days = 14 }
-	te_demog_history_note_event = yes
-}
-
 # ---- The events' state picks (THIS = ROOT = the country, in an event's immediate) -----------------------------------
-# The Empty Villages: the emptiest farm state that is old and shrinking (te_demog_wave_village_score: its median age,
-# plus a year for each point of people it lost); on the console, where none may be, the census state with the largest
-# farm share, else the capital.
-te_demog_wave_pick_village = {
-	if = {
-		limit = {
-			any_scope_state = { te_demog_wave_village_state = yes }
-		}
-		ordered_scope_state = {
-			limit = { te_demog_wave_village_state = yes }
-			order_by = te_demog_wave_village_score
-			max = 1
-			check_range_bounds = no
-			save_scope_as = te_wave_state
-		}
-	}
-	else_if = {
-		limit = {
-			any_scope_state = { te_demog_has_census = yes }
-		}
-		ordered_scope_state = {
-			limit = { te_demog_has_census = yes }
-			order_by = te_demog_wave_farm_share
-			max = 1
-			check_range_bounds = no
-			save_scope_as = te_wave_state
-		}
-	}
-	else = {
-		capital = { save_scope_as = te_wave_state }
-	}
-}
-
-# The Overspill: the Metropolis at Migration Crowding's ceiling with the most urban people (te_demog_wave_overspill_state),
-# else, when the console fires the event, the census state with the most urban people, else the capital.
-te_demog_wave_pick_city = {
-	if = {
-		limit = {
-			any_scope_state = {
-				te_demog_wave_overspill_state = yes
-			}
-		}
-		ordered_scope_state = {
-			limit = {
-				te_demog_wave_overspill_state = yes
-			}
-			order_by = te_demog_wave_urban_people
-			max = 1
-			check_range_bounds = no
-			save_scope_as = te_wave_state
-		}
-	}
-	else_if = {
-		limit = {
-			any_scope_state = {
-				te_demog_has_census = yes
-				has_variable = te_dg_urban
-			}
-		}
-		ordered_scope_state = {
-			limit = {
-				te_demog_has_census = yes
-				has_variable = te_dg_urban
-			}
-			order_by = te_demog_wave_urban_people
-			max = 1
-			check_range_bounds = no
-			save_scope_as = te_wave_state
-		}
-	}
-	else = {
-		capital = { save_scope_as = te_wave_state }
-	}
-}
 
 # ---- Option effects (THIS = ROOT = the country) --------------------------------------------------------------------
-# The Overspill's new towns: every Settlement Authority's settlement plan switches to Planned Towns (Internal
-# Resettlement, docs/systems/mod_systems/pops_and_migration.md: the PM needs Modern Urban Planning, which the option's branch checks).
-te_demog_wave_plan_towns = {
-	every_scope_state = {
-		limit = { has_building = building_resettlement_colony }
-		te_activate_production_method = {
-			BUILDING = building_resettlement_colony
-			PM = pm_resettlement_planned_towns
-		}
-	}
-}
 
 # ---- The self-check wave_timed_country_type (docs/testing/demographics-playtest.md, Self-checks) ---------------------
 # Once a game, under Full (the events fire nowhere else): the first option that puts a census type on a timed country

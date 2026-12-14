@@ -697,8 +697,7 @@ class AiAnswerTest(unittest.TestCase):
     def test_the_gov_stance_self_check_can_fail(self):
         # #2298: once a game, at an AI government's answer to a Demand, judged only where the trigger form says the sum
         # must be 1 or more
-        self.assertTrue(one_line(PT_EFFECTS, "te_pa_org_pt_ai_answer").startswith(" te_pa_org_selfcheck_gov_stance = yes"))
-        check = one_line(PT_EFFECTS, "te_pa_org_selfcheck_gov_stance")
+        check = one_line(PT_EFFECTS, "te_pa_org_pt_ai_answer")
         self.assertIn("var:te_pa_org_pt_ask ?= 1 te_pa_gen_od_gov_keeps = { VAR = te_pa_org_pt_law }", check)
         self.assertIn("value = te_pa_gen_od_gov_stance", check)
         self.assertIn("limit = { global_var:te_pa_sc_org_gs_sum > 0 } debug_log = \"TE_SELF_CHECK OK org_gov_stance", check)
@@ -815,7 +814,7 @@ class TalksTest(unittest.TestCase):
             self.assertEqual(val("te_pa_org_talks_answer_value", env), want, (d1, d2, pen, tv, om))
 
     def test_the_rounds(self):
-        tick = one_line(PT_EFFECTS, "te_pa_org_talks_tick")
+        tick = one_line(OSA_EFFECTS, "te_pa_osa_month")        # te_pa_org_talks_tick's body, written into it
         self.assertIn("te_pa_org_talks_answer_value >= te_pa_org_terms_line", tick)
         self.assertIn("te_pa_org_talks_round >= 3", tick.replace("var:", ""))
         # a counter never drops the last ask, and at most two are dropped
@@ -824,11 +823,13 @@ class TalksTest(unittest.TestCase):
         self.assertIn("NOT = { has_variable = te_pa_org_talks_d2 }", one_line(PT_TRIGGERS, "te_pa_org_talks_droppable"))
 
     def test_the_ai_chooses_in_this_order(self):
+        # an AI government's branch (te_pa_org_talks_ai's body, written into te_pa_org_talks_gov's else)
+        gov = parse(PT_EFFECTS)["te_pa_org_talks_gov"][1]
         branches = [(k, [kk for kk, _o, _x in items(v) if kk != "limit"]) for k, _o, v in
-                     items(parse(PT_EFFECTS)["te_pa_org_talks_ai"][1])]
+                    items(next(v for k, _o, v in items(gov) if k == "else"))]
         self.assertEqual(branches, [("if", ["te_pa_org_talks_break_off"]), ("else_if", ["te_pa_org_talks_accept"]),
                                     ("else_if", ["te_pa_org_talks_counter"]), ("else", ["te_pa_org_talks_break_off"])])
-        ai = one_line(PT_EFFECTS, "te_pa_org_talks_ai")
+        ai = one_line(PT_EFFECTS, "te_pa_org_talks_gov")
         self.assertLess(ai.index("te_pa_org_talks_foe_governs = yes"), ai.index("te_pa_org_talks_ai_accepts = yes"))
         # it accepts whole where its Demand is not asked, or it would keep the pledge (A2b's review: the petition's test,
         # te_pa_gen_od_gov_keeps); otherwise it counters without the Demand
@@ -944,11 +945,11 @@ class ArmedVerbTest(unittest.TestCase):
         # A2b's review: never a head of state or an heir (§ 10.10 gives them to its carriers alone, not the Union)
         self.assertIn("is_ruler_of_any_country = no", target)
         self.assertIn("is_heir_of_own_country = no", target)
-        kill = block(ORGV_EFFECTS, "te_pa_orgv_assn_kill")
+        kill = block(ORGV_EFFECTS, "te_pa_orgv_assn_attempt")
         self.assertLess(kill.index("te_pa_exec"), kill.index("kill_character"))
 
     def test_the_self_check_can_fail(self):
-        read = block(ORGV_EFFECTS, "te_pa_orgv_selfcheck_assn_read")
+        read = block("common/scripted_effects/te_pa_org_effects.txt", "te_pa_org_monthly")
         self.assertIn("TE_SELF_CHECK OK org_assassin_exec", read)
         self.assertIn("TE_SELF_CHECK BROKEN org_assassin_exec", read)
         self.assertIn("te_pa_orgv_victim", read)
@@ -1012,20 +1013,20 @@ class SecretMoneyTest(unittest.TestCase):
         self.assertTrue(body.endswith("min = 0"), body)
 
     def test_at_risk_faded_and_rolled(self):
-        self.assertIn("te_pa_org_cm_secret_quarter = yes", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
+        self.assertIn("set_variable = { name = te_pa_org_cm_secret value = te_pa_org_cm_secret_after_quarter }", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
         turn = one_line(OSA_EFFECTS, "te_pa_org_turn")
         frozen = turn.index("limit = { te_pa_org_frozen = no }")
-        self.assertGreater(turn.index("te_pa_org_cm_expose_roll = yes"), frozen)
+        self.assertGreater(turn.index("chance = te_pa_org_expose_value"), frozen)
         self.assertIn("multiply = te_pa_pat_keep", one_line(PT_VALUES, "te_pa_org_cm_secret_after_quarter"))
-        self.assertIn("chance = te_pa_org_expose_value", one_line(PT_EFFECTS, "te_pa_org_cm_expose_roll"))
-        expose = one_line(PT_EFFECTS, "te_pa_org_cm_expose")
+        self.assertIn("chance = te_pa_org_expose_value", one_line(OSA_EFFECTS, "te_pa_org_turn"))
+        expose = one_line(OSA_EFFECTS, "te_pa_org_turn")
         self.assertIn("te_pa_ledger_firm = { VERB = 45 }", expose)
         self.assertIn("remove_variable = te_pa_org_cm_secret", expose)
-        reveal = one_line(PT_EFFECTS, "te_pa_org_cm_reveal")
+        reveal = one_line(OSA_EFFECTS, "te_pa_org_turn")        # te_pa_org_cm_expose's body, written into it
         self.assertIn("var:te_pa_l_akind ?= 2", reveal)
 
     def test_its_secret_part_is_not_in_the_organizations_open_total(self):
-        self.assertIn("te_pa_cm_part_open_units_value", one_line(POLITICS_EFFECTS, "te_pa_pom_add_one"))
+        self.assertIn("te_pa_cm_part_open_units_value", one_line(POLITICS_EFFECTS, "te_pa_pat_part_one"))
         refresh = one_line(POLITICS_EFFECTS, "te_pa_pol_refresh")
         self.assertIn("var:te_pa_org_cm_secret", refresh)
 
@@ -1068,9 +1069,9 @@ class SharedRequestTest(unittest.TestCase):
         self.assertIn("set_variable = { name = te_pa_org_down_law value = te_pa_fv_enacting_n }", back)
         self.assertIn("set_variable = { name = te_pa_org_back_law value = te_pa_fv_enacting_n }", back)
         # the marks go at the settlement and at its quarter
-        self.assertIn("te_pa_ofv_settled = yes", one_line("common/scripted_effects/te_pa_favor_effects.txt",
+        self.assertIn("has_variable = te_pa_org_down_law", one_line("common/scripted_effects/te_pa_favor_effects.txt",
                                                          "te_pa_fv_law_settled"))
-        self.assertIn("te_pa_ofv_quarter = yes", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
+        self.assertIn("has_variable = te_pa_org_down_law", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
 
     def test_the_spends_and_the_firms_pick(self):
         spend = one_line(PT_EFFECTS, "te_pa_ofv_back_spend")
@@ -1162,7 +1163,7 @@ class ReviewTest(unittest.TestCase):
         # te_pa_actions_teardown clears the slot only where a firm holds it (te_pa_move_firm); an organization's petition
         # (te_pa_move_org) ran on at the rule's return with its ask gone, and an AI government's answer paid a
         # refusal's or a stand-aside's costs for nothing
-        actions = one_line("common/scripted_effects/te_pa_actions_effects.txt", "te_pa_actions_teardown")
+        actions = one_line("common/scripted_effects/te_pa_core_effects.txt", "te_pa_teardown")
         self.assertIn("if = { limit = { has_variable = te_pa_move_firm } te_pa_move_clear = yes }", actions)
         teardown = one_line(OSA_EFFECTS, "te_pa_osa_teardown")
         self.assertIn("if = { limit = { has_variable = te_pa_move_org } te_pa_move_clear = yes }", teardown)
@@ -1215,7 +1216,7 @@ class ReviewTest(unittest.TestCase):
         self.assertIn("te_pa_org_talks_keeps = { A = 4 } has_variable = te_pa_org_banned", tk)
 
     def test_the_amnesty_is_asked_only_for_convicted_leaders(self):
-        state = one_line(PT_EFFECTS, "te_pa_org_talks_state")
+        state = one_line(OSA_EFFECTS, "te_pa_osa_terms")        # te_pa_org_talks_state's body, written into it
         tail = state[state.index("else = { te_pa_org_talks_add = { A = 6 }"):]
         self.assertIn("if = { limit = { te_pa_org_talks_ask_amnesty > 0 } te_pa_org_talks_add = { A = 5 } }", tail)
 
@@ -1241,14 +1242,16 @@ class ReviewTest(unittest.TestCase):
         # the firms' mark at each request's spend, and the firms' scandal at an exposure, first; one mechanism
         for name in ("te_pa_ofv_back_spend", "te_pa_ofv_gov"):
             self.assertIn("limit = { var:te_pa_spent ?= 1 } te_pa_fv_cm_mark = yes", one_line(PT_EFFECTS, name))
-        expose = one_line(PT_EFFECTS, "te_pa_org_cm_expose").strip()
-        self.assertTrue(expose.startswith("if = { limit = { has_variable = te_pa_fv_cm_asked } set_variable = { name = "
-                                          "te_pa_fv_cm_asked value = te_pa_org_cm_asked_now } te_pa_fv_cm_exposed = yes }"),
-                        expose[:200])
+        expose = one_line(OSA_EFFECTS, "te_pa_org_turn").strip()
+        # the exposure (te_pa_org_cm_expose's body, written into the turn) marks the firms' money first
+        self.assertIn("if = { limit = { has_variable = te_pa_fv_cm_asked } set_variable = { name = "
+                      "te_pa_fv_cm_asked value = te_pa_org_cm_asked_now } te_pa_fv_cm_exposed = yes }", expose)
+        self.assertLess(expose.index("te_pa_fv_cm_exposed = yes"), expose.index("te_pa_ledger_firm = { VERB = 45 }"))
         self.assertIn("value = te_pa_fv_v_cm_asked max = te_pa_org_v_cm_secret",
                       one_line(PT_VALUES, "te_pa_org_cm_asked_now"))
         # the mark goes with the money at its quarter, and waits with the record in the mirror
-        self.assertIn("te_pa_fv_cm_unmark = yes", one_line(PT_EFFECTS, "te_pa_org_cm_secret_quarter"))
+        # te_pa_org_cm_secret_quarter's body, written into the organizations' quarter
+        self.assertIn("te_pa_fv_cm_unmark = yes", one_line(OSA_EFFECTS, "te_pa_osa_quarter"))
         self.assertLessEqual({"te_pa_fv_cm_asked", "te_pa_fv_cm_asked_law"}, set(cfg.ORG_RECORD_A2B))
         # the scandal's notice names the organization; a firm's keeps its own
         exposed = one_line("common/scripted_effects/te_pa_favor_effects.txt", "te_pa_fv_cm_exposed")

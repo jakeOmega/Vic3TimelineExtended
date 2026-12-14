@@ -145,7 +145,7 @@ class FaithStatesTest(unittest.TestCase):
                       f"is_incorporated = yes {FAITH_LIMIT} }} order_by = te_pa_orgv_st_turmoil min = 0 max = 3", pick)
 
     def test_its_autonomy_reads_the_same_states_before_the_plain_faiths(self):
-        read = flat(block(C_EFFECTS, "te_pa_orgv_c_auton_read"))
+        read = flat(block(C_EFFECTS, "te_pa_orgv_c_turn"))
         faith = read.index("limit = { te_pa_gen_org_flavor = 4 }")
         self.assertLess(faith, read.index("limit = { te_pa_gen_org_people = 2 }"))
         self.assertIn(f"limit = {{ is_incorporated = yes {FAITH_LIMIT} }}", read[faith:])

@@ -397,7 +397,17 @@ te_construction_market_set_quantity_mode = {
 	}
 
 	effect = {
-		te_construction_market_switch_to_quantity_mode = yes
+		te_construction_market_init_target = yes
+		set_variable = {
+			name = te_construction_market_public_target
+			value = {
+				value = te_construction_market_public_setting
+				round = yes
+			}
+		}
+		remove_variable = te_construction_market_budget_mode
+		te_construction_market_country_update_private_share = yes
+		te_construction_market_apply_per_site_modifier = yes
 	}
 }
 
@@ -418,7 +428,24 @@ te_construction_market_set_budget_mode = {
 	}
 
 	effect = {
-		te_construction_market_switch_to_budget_mode = yes
+		# Construction panel mode buttons. Each carries the purchase over, so the
+		# switch itself changes nothing that week: Fixed Budget starts from what the
+		# purchase costs now (te_construction_market_budget_seed), Fixed Quantity from
+		# the quantity the budget is buying now. The two effects write the variable
+		# before changing the mode, because te_construction_market_public_setting reads
+		# the mode.
+		te_construction_market_init_target = yes
+		set_variable = {
+			name = te_construction_market_public_budget
+			value = te_construction_market_budget_seed
+		}
+		set_variable = {
+			name = te_construction_market_budget_quantity
+			value = te_construction_market_budget_seed_quantity
+		}
+		set_variable = te_construction_market_budget_mode
+		te_construction_market_country_update_private_share = yes
+		te_construction_market_apply_per_site_modifier = yes
 	}
 }
 

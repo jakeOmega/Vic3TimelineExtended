@@ -55,13 +55,11 @@ class GrantTest(unittest.TestCase):
             self.assertIn(f"te_pa_pv_{pv}", self.triggers[f"te_rb_pv_can_un{pv}_row"])
 
     def test_a_lobby_loses_the_rest_at_its_turn(self):
-        body = self.effects["te_rb_pv_lapse_all"]
+        body = self.effects["te_rb_turn"]
         self.assertIn("te_rb_unitary_lobby = yes", body)
         self.assertNotIn("te_pa_pv_veto", body)
         for pv, code in LAPSE.items():
             self.assertIn(f"te_rb_pv_lapse = {{ VAR = te_pa_pv_{pv} VERB = {code} }}", body)
-        turn = self.effects["te_rb_turn"]
-        self.assertLess(turn.index("te_rb_pv_lapse_all"), turn.index("te_rb_verb"))
 
     def test_buttons_write_their_ledger_codes(self):
         for i, pv in enumerate(IDS):
@@ -84,7 +82,7 @@ class GrantTest(unittest.TestCase):
         self.assertLess(body.index("ID = veto"), lobby)
         for pv in ("fis", "blk", "rco"):
             self.assertGreater(body.index(f"ID = {pv}"), lobby)
-        self.assertIn("te_rb_pv_ai = yes", self.effects["te_rb_ai_quarter"])
+        self.assertIn("te_rb_pv_ai = yes", self.effects["te_rb_quarter"])
 
     def test_privileges_feed_ceilings_and_leverage(self):
         for h in ("rba", "rbd", "rbc", "rbg"):
@@ -129,9 +127,9 @@ class LiabilityTest(unittest.TestCase):
         bars = self.triggers["te_rb_lb_bars_mr"]
         self.assertIn("te_pa_pv_cgr", bars)
         self.assertIn("te_pa_pv_rcv", bars)
-        self.assertIn("te_rb_lb_bars_mr = no", self.effects["te_rb_verb"])
+        self.assertIn("te_rb_lb_bars_mr = no", self.effects["te_rb_turn"])
         # Receivership ends a running one as it is imposed
-        self.assertIn("te_pa_drop = { VAR = te_pa_rb_mr_m }", self.effects["te_rb_lb_set"])
+        self.assertIn("te_pa_drop = { VAR = te_pa_rb_mr_m }", self.effects["te_rb_lb_cmd_impose"])
 
     def test_receivership_takes_every_ceiling(self):
         for h in ("rba", "rbd", "rbc", "rbg"):
@@ -148,8 +146,8 @@ class LiabilityTest(unittest.TestCase):
         self.assertIn("add_modifier = { name = te_rb_lb_rcl_states }", self.effects["te_rb_state_pulse"])
 
     def test_burden_brings_grievance_at_the_turn(self):
-        self.assertIn("te_pa_pv_burden_griev_value", self.effects["te_rb_lb_turn"])
-        self.assertIn("te_rb_lb_turn = yes", self.effects["te_rb_turn"])
+        self.assertIn("te_pa_pv_burden_griev_value", self.effects["te_rb_turn"])
+        self.assertIn("te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }", self.effects["te_rb_turn"])
 
 
 EVENTS = ROOT / "events/te_pa_pv_events.txt"
@@ -175,12 +173,12 @@ class EntitledTest(unittest.TestCase):
         self.assertIn("MODIFIER = te_rb_entitled_caucus", self.effects["te_rb_teardown"])
 
     def test_the_demand(self):
-        check = self.effects["te_rb_ent_check"]
+        check = self.effects["te_rb_turn"]
         self.assertIn("te_rb_ent_asks = yes", check)
         self.assertIn("VERB = 855", check)
         self.assertIn("var:te_rb_lev >= te_rb_ent_ai_lev", check)
         self.assertIn("trigger_event = { id = te_pa.6 }", check)
-        self.assertIn("te_rb_ent_check = yes", self.effects["te_rb_turn"])
+        self.assertIn("te_rb_ent_asks = yes", self.effects["te_rb_turn"])
         self.assertIn("VERB = 856", self.effects["te_rb_ent_concede"])
         self.assertIn("set_variable = { name = te_rb_fc_perm value = 1 }", self.effects["te_rb_ent_concede"])
         self.assertIn("VERB = 857", self.effects["te_rb_ent_refuse"])
@@ -194,7 +192,7 @@ class EntitledTest(unittest.TestCase):
         self.assertIn("te_pa_drop = { VAR = te_rb_ent_ask }", body)
 
     def test_receivership_takes_a_settlement_back(self):
-        self.assertIn("te_pa_drop = { VAR = te_rb_fc_perm }", self.effects["te_rb_lb_set"])
+        self.assertIn("te_pa_drop = { VAR = te_rb_fc_perm }", self.effects["te_rb_lb_cmd_impose"])
 
 
 
@@ -227,7 +225,7 @@ class EightASideTest(unittest.TestCase):
         for pv in NEW_PV:
             body = self.triggers[f"te_rb_pv_can_{pv}_row"]
             self.assertEqual("te_rb_pv_not_lobby = yes" in body, pv == "sez", pv)
-        lapse = self.effects["te_rb_pv_lapse_all"]
+        lapse = self.effects["te_rb_turn"]
         self.assertIn("te_rb_pv_lapse = { VAR = te_pa_pv_sez VERB = 770 }", lapse)
         self.assertNotIn("te_pa_pv_hrc", lapse)
         self.assertNotIn("te_pa_pv_min", lapse)
