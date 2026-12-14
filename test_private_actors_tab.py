@@ -450,6 +450,9 @@ class StructureTest(unittest.TestCase):
                                                                   # an organization's petition (a country variable,
                                                                   # its movement) its rows' mark reads, 2026-12-11
                                                                   "te_pa_move_org",
+                                                                  # Directed Privatization, 2026-12-14: its lines' list,
+                                                                  # the firm they were made for, a line's firm
+                                                                  "te_pa_pz_rows", "te_pa_pz_open_firm", "te_pa_pz_firm",
                                                                   # W2: the window's client-side flag (Show All went
                                                                   # when the cards closed to their heads, 2026-12-08)
                                                                   "te_pa_property_open",

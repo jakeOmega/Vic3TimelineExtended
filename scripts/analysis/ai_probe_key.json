@@ -1118,6 +1118,7 @@
   "lab-grown_food",
   "universal_digital_identity",
   "biohacking_and_human_augmentation",
+  "universal_translation",
   "ai_tutors",
   "artificial_intelligence",
   "advanced_nanofabrication",
@@ -1302,7 +1303,7 @@
   "society_8": 5,
   "society_9": 11,
   "society_10": 5,
-  "society_11": 6,
+  "society_11": 7,
   "society_12": 7,
   "society_13": 6
  },
@@ -2916,6 +2917,7 @@
    "lab-grown_food",
    "universal_digital_identity",
    "biohacking_and_human_augmentation",
+   "universal_translation",
    "ai_tutors"
   ],
   "society_12": [
@@ -4031,6 +4033,18 @@
   "257": [
    "outcome",
    "loses its monopoly charter: its ten years under a law that forbids monopolies are out"
+  ],
+  "260": [
+   "state",
+   "buys government levels at the market rate"
+  ],
+  "261": [
+   "state",
+   "buys government levels at a discount"
+  ],
+  "262": [
+   "state",
+   "is granted government levels"
   ],
   "340": [
    "chassis",

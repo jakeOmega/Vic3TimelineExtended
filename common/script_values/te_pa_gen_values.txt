@@ -31773,6 +31773,8 @@ te_pa_gen_ma_fields_set = {
 	if = { limit = { has_variable = te_pa_out_abroad_y } add = 1 }
 	if = { limit = { has_variable = te_pa_out_other_acc } add = 1 }
 	if = { limit = { has_variable = te_pa_out_other_y } add = 1 }
+	if = { limit = { has_variable = te_pa_out_works_acc } add = 1 }
+	if = { limit = { has_variable = te_pa_out_works_y } add = 1 }
 	if = { limit = { has_variable = te_pa_out_rival_acc } add = 1 }
 	if = { limit = { has_variable = te_pa_out_rival_y } add = 1 }
 	if = { limit = { has_variable = te_pa_out_secret_acc } add = 1 }

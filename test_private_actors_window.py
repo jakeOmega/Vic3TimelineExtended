@@ -1073,7 +1073,7 @@ CARDS = ("cartel", "reg", "press", "town", "lab", "found", "cn")
 # middle in the owner's order of 2026-12-09: the actions, then political ties and patronage, then Goals, then
 # Boldness, then Market Power.
 COLUMNS = [["te_pa_page_header", "te_pa_page_currencies", "te_pa_page_holdings"],
-           ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
+           ["te_pa_page_petition", "te_pa_page_favors", "te_pa_page_privatize", "te_pa_page_firm", "te_pa_page_ties", "te_pa_page_goals",
             "te_pa_page_boldness", "te_pa_page_power"],
            ["te_pa_page_grants", "te_pa_page_property", "te_pa_page_recent"]]
 # A movement's page in kind (the owner, 2026-12-09, the firm's order): its actions, its ties, its Aims, its Militancy.

@@ -1,0 +1,60 @@
+﻿# Private Actors: Directed Privatization's buttons, on a firm's page (te_pa_page_privatize, gui/te_pa_window.gui;
+# docs/systems/mod_systems/private_actors.md § Directed Privatization). The list is made at the click
+# (te_pa_pz_list_open), each line with its three buttons, the line its saved scope. None is the AI's.
+
+# "Find Government Buildings" (scope:te_pa_row the firm's row): the firm's lines, made now.
+te_pa_pz_list_sgui = {
+	scope = country
+	saved_scopes = { te_pa_row }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_pa_sa_row_ours = yes
+		te_pa_pz_law_open = yes
+	}
+	effect = {
+		custom_tooltip = te_pa_pz_list_does_tt
+		te_pa_pz_list_open = yes
+	}
+}
+
+# "Close": the list goes.
+te_pa_pz_unlist_sgui = {
+	scope = country
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	effect = {
+		set_variable = te_pa_pz_click
+		if = {
+			limit = { has_variable = te_pa_pz_click }
+			remove_variable = te_pa_pz_click
+			te_pa_pz_list_clear = yes
+		}
+	}
+}
+
+# A line's Sell (the market rate), Discount and Grant (scope:te_pa_pz_line the line).
+te_pa_pz_market_sgui = {
+	scope = country
+	saved_scopes = { te_pa_pz_line }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pz_can_line = { TIER = market } }
+	effect = { te_pa_pz_do = { TIER = market VERB = 260 } }
+}
+te_pa_pz_disc_sgui = {
+	scope = country
+	saved_scopes = { te_pa_pz_line }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pz_can_line = { TIER = disc } }
+	effect = { te_pa_pz_do = { TIER = disc VERB = 261 } }
+}
+te_pa_pz_grant_sgui = {
+	scope = country
+	saved_scopes = { te_pa_pz_line }
+	is_shown = { te_pa_on = yes }
+	ai_is_valid = { always = no }
+	is_valid = { te_pa_pz_can_line = { TIER = grant } }
+	effect = { te_pa_pz_do = { TIER = grant VERB = 262 } }
+}

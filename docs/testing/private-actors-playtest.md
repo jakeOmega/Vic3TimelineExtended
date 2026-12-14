@@ -78,6 +78,7 @@ turn-time checks wait for 20 firms, so the first lines come within a few months 
 | `firm_size` (P4 of the play-test notes of 2026-12-04) | twelve months after the first firm's turn that reads its size (`te_pa_debug_size`, from `te_pa_size_read`), counting the turns of firms of 20 levels or more whose headquarters was found | a game whose first reading comes in its first years (`early=1`, the world factor under 1.3): the top share per mille lies from 2 to 5, the East India Company's band (2.1 to 3.8 in the July 1836 fixture), and `top_cap` should read 3 or 4 (2 before the cap was doubled on 2026-12-05; the verdict reads only the share, so the check was not re-armed). A later game: some firm read a profit above 0 (`above_zero`) and none read a quarter of the world's GDP or more (`top_share_per_mille` below 250): a headquarters' `weekly_profit` and its regional headquarters' add up to a profit of the right size. `main` 0 says the engine does not list the headquarters among its regional ones | `BROKEN firm_size scale`: an early game's top share outside 2 to 5 per mille, the profit read at about twice the panel's figure (above 5) or half or less (below 2); `above_zero=0`: `weekly_profit` at a headquarters reads nothing; a top share of 250 or more: a double count | size a firm by its owned levels' share of the world's levels instead, or hold the cap at 2 (`te_pa_cn_max_firm`) |
 |---|---|---|---|---|
 | `pa_rows_sort` (the final polish of 2026-12-13) | the first monthly pulse after the change with two firms or more of different Market Power or Funds | the firms' roster is stored highest first after the sort (`te_pa_ov_rows_sort`, picking position 0 one at a time) | a row reads above the one before it: the stored order is not the order the list was filled in | sort on negated keys and walk them the same way; check the Demographics States table, which relies on the same fill |
+| `pa_privatize_transfer` (Directed Privatization, 2026-12-14) | the first transfer from a firm's Privatize to This Firm list | the building's level is the one before (`level=L->L`) and the government's levels read `want_gov` after (`gov` = `want_gov`): the two-call read of the firm's and the government's counts held, and the in-place write moved `moved` levels | the level moved, or the government kept another count: the two-call read or the in-place write went wrong | list only buildings the government owns whole, and write the firm's block as k (the case read in game in PR #2634) |
 | `firm_share` | after 20 firms' turns whose sector has two levels or more at home | some read a share above 0 and below 1 (`between`): the `company_owned_levels` ladder and the sector's levels both read | `zero` = all: the ladder matched nothing; `full` = all: `te_pa_g_sector_levels` reads too low | zero: a ladder of `company_employed_levels`; full: sum `b:<type>.level` over the owner's states for the sector |
 | `firm_executive` (probe 7) | after the first 20 firms' turns | every firm had an executive (`executive` = `firms`), each held exactly one character ideology, and some held a personality trait | `executive` below `firms`: some company has none; `with_trait` 0: `has_trait` doesn't reach through `company.executive`; `one_ideology` below `executive`: `has_ideology` doesn't | none needed for a missing executive (its temperament is neutral, built); no traits: drop `TRAIT_TEMPERAMENT` and read the ideology alone; no ideology: drop `IDEOLOGY_TEMPERAMENT` |
 | `firm_hq` (second pass § 6.4) | after 20 turns of firms whose type is known and whose sector has levels at home | some firm's own headquarters was found (`found` above 0): `is_building_type = building_<type key>` finds the company's headquarters building in the state the last turn found it in or in its home country (read in game on 1.15.2 for Kouppas), recorded as `te_pa_hq_state`. `hq_is_seat` counts the firms whose headquarters stands in their seat (the home state with most levels of their types, which stays the seat either way), `capital` those seated at the capital for want of one | `found=0`: `te_pa_gen_hq_find` found no headquarters (read `error.log` for "Invalid building type") | what the readings fall back on already: owned levels from the levels ladder, no headquarters' state shown; the seat does not depend on it |
@@ -314,6 +315,22 @@ What a design must allow for:
   meets no cap; a buyout or a firm's build that adds levels has to check `can_queue_building_levels = 1` itself.
 - Not tried: the seller's block before the buyer's; laws that forbid private ownership or bar the firm; a seller that
   is a manor house.
+
+## Reading an owner's count in two calls (answered 2026-12-14)
+
+Directed Privatization needs the firm's and the government's count of levels in one building, and the engine reads
+neither directly (`country_ownership_fraction` is a fraction of all owners, and a company's count in one building has
+no trigger). Since each `create_building` block **sets** its owner's count and the level follows (§ In-place
+transfer), a call that sets the owner to 1 reveals its count: with L0 the level before and L1 after, the count was
+`C = L0 - L1 + 1`, read in the same effect. A second call puts it back (C + 1 for the grow variant `C = 2*L0 - L1`).
+Setups: `docs/testing/probes/pa_two_call/` (`make_setups.py` writes them; prep, read, shrink and grow).
+
+One harness session on 1.15.3 (fresh 1836 Belgium; run folder `D:\vic3_qa_backups\runs\20261214T205322Z`, fixture
+`te_qa_fixture_9003171e3e66`) read Wallonia's steel mill (government 3, Cockerill 2, Bessemer) and a Flanders tooling
+workshop (government 3, then Cockerill 2). Both the shrink read and the grow read gave the right counts, the restoring
+calls (C + 1, G - 1) brought back the level, occupancy, cash and production method, and no error was logged. Directed
+Privatization therefore lists any building where the government owns a level and the firm's count stays under
+`te_pa_pz_f_max` (100), not only buildings the government owns whole.
 
 ## In the game
 
@@ -7062,3 +7079,21 @@ pledge", and § Politics at Home, "The pledge's journal entry").
 1366. **Favored without Corporate Charters.** With a firm Favored and Corporate Charters not yet researched, let a
       protection petition in a country run to its default: the default's tooltip says we favor the firm but stand
       aside, and the firm stands aside.
+
+### Directed Privatization (items 1367 to 1372; 2026-12-14)
+
+1367. **The list.** On a domestic firm's page, click Find Government Buildings: one line for each building of the
+      firm's types where the government owns levels, naming the state, the building and the government's levels; none
+      with a level queued, none under Cooperative Ownership. Close clears it; reopening the page on another firm shows
+      only that firm's lines.
+1368. **Sell.** On a firm with Funds above its year's upkeep, click Sell: the government's count falls by k, the firm's
+      rises by k, the level, staff and production method stay; the treasury rises and the firm's Funds fall by the
+      same sum, which its page shows under Buildings; ledger line 260 names the building, the state and k.
+1369. **Discount and Grant.** The same at half the price (line 261) and at no price (line 262); Favor rises by the
+      figure the tooltip gave, and Grant's at most 30.
+1370. **Short of Funds.** With Funds below a level's price above the reserve, Sell and Discount gray with the reason;
+      Grant still works.
+1371. **A shared building.** Privatize part of a building the government shares with another owner: the other owner's
+      levels are untouched, and `TE_SELF_CHECK OK pa_privatize_transfer` comes with the first transfer.
+1372. **The cap.** A building with 100 or more levels in domestic private hands is not offered; the list re-reads
+      after each transfer.

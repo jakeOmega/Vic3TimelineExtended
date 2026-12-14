@@ -271,7 +271,7 @@ ORG_SLOT_N: int = 4
 # among them (te_pa_fv_tally_year).
 MA_TALLIES: tuple = (
     "inc_ret", "inc_rent", "inc_conc", "inc_relief", "inc_other", "inc_trade", "inc_dues", "inc_conc_hid",
-    "out_points", "out_upkeep", "out_found", "out_camp", "out_tech", "out_labor", "out_abroad", "out_other",
+    "out_points", "out_upkeep", "out_found", "out_camp", "out_tech", "out_labor", "out_abroad", "out_other", "out_works",
     "out_rival", "out_secret",
     "conn_in", "conn_out", "conn_spent", "conn_ev", "conn_secret", "stand_ev",
     "fv_earned", "fv_petition", "fv_spent", "fv_lost", "fv_fade",
