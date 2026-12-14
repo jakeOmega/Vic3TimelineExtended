@@ -708,7 +708,34 @@ nuclear_custody.10 = {
 	# Press them to trade the warheads for guarantees.
 	option = {
 		name = nuclear_custody.10.a
-		nd_bp_press = yes
+		# ROOT = a great power (nuclear_custody.10), scope:nd_bp_state saved. Joins
+		# the powers pressing; the first to press schedules the offer a month out.
+		custom_tooltip = nd_tt_bp_press
+		hidden_effect = {
+			scope:nd_bp_state = {
+				# Once the offer has been answered a late presser changes nothing.
+				if = {
+					limit = { NOT = { has_variable = nd_bp_answered } }
+					if = {
+						limit = {
+							OR = {
+								NOT = { has_variable_list = nd_bp_guarantors }
+								NOT = {
+									any_in_list = {
+										variable = nd_bp_guarantors
+										always = yes
+									}
+								}
+							}
+						}
+						# Through the hidden .14, which opens .11 when due (#1596): .11's
+						# trigger needs a guarantor in the list this presser joins below.
+						trigger_event = { id = nuclear_custody.14 days = 30 }
+					}
+					add_to_variable_list = { name = nd_bp_guarantors target = ROOT }
+				}
+			}
+		}
 		ai_chance = {
 			base = 6
 			# A hostile power demands disarmament through the article, as
@@ -796,7 +823,29 @@ nuclear_custody.11 = {
 	}
 
 	immediate = {
-		nd_bp_prepare_offer = yes
+		# ROOT = the new state (nuclear_custody.11's immediate). The lead guarantor —
+		# the largest economy among the powers still able to stand behind the offer —
+		# and how many there are.
+		set_variable = { name = nd_bp_count value = 0 }
+		every_in_list = {
+			variable = nd_bp_guarantors
+			limit = { nd_bp_guarantor_valid = { GUARANTOR = this STATE = ROOT } }
+			ROOT = { change_variable = { name = nd_bp_count add = 1 } }
+		}
+		# The lead: the largest economy among the powers a guarantee can actually
+		# be made with now (can_create_treaty runs the article's own gates:
+		# armed, relations above poor). A former parent that lost the war may
+		# press but fail them, and must not lead an offer it cannot sign.
+		ordered_in_list = {
+			variable = nd_bp_guarantors
+			limit = {
+				nd_bp_guarantor_valid = { GUARANTOR = this STATE = ROOT }
+				nd_bp_can_treaty_guarantee = { GUARANTOR = this STATE = ROOT }
+			}
+			order_by = gdp
+			position = 0
+			save_scope_as = nd_bp_lead
+		}
 	}
 
 	# Trade them for guarantees.
@@ -826,7 +875,19 @@ nuclear_custody.11 = {
 	option = {
 		name = nuclear_custody.11.b
 		default_option = yes
-		nd_bp_refuse = yes
+		# ROOT = the new state: "Keep them".
+		custom_tooltip = {
+			text = nd_tt_bp_refuse
+			every_in_list = {
+				variable = nd_bp_guarantors
+				limit = { is_country_alive = yes }
+				change_relations = { country = ROOT value = -20 }
+			}
+			set_variable = { name = nd_bp_refused value = 1 days = 3650 }
+		}
+		hidden_effect = {
+			nd_bp_answer = { ANSWER = 2 }
+		}
 		ai_chance = {
 			base = 3
 			modifier = {

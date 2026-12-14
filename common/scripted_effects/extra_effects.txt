@@ -570,7 +570,18 @@ nuclear_industrial_strike = {
 	# The city's buildings: a share destroyed, the rest taken into government
 	# ownership (nuclear_raze_effects.txt). After the deaths, as the tactical
 	# strike's damage is: a rebuilt building lays its staff off.
-	nuclear_strike_raze_city = yes
+	# State scope, after the strike's deaths. A tooltip walk writes nothing, so the
+	# razing runs only when the strike does (the click-only marker:
+	# scripting_best_practices.md § "An Option's Tooltip Walks Its Effects").
+	custom_tooltip = {
+		text = nd_raze_city_tt
+		set_variable = nd_raze_click
+		if = {
+			limit = { has_variable = nd_raze_click }
+			remove_variable = nd_raze_click
+			nd_raze_city_run = yes
+		}
+	}
 	add_modifier = {
 		name = nuclear_strike_aftermath
 		days = short_modifier_time

@@ -172,16 +172,6 @@ te_demog_um_clear_state = {
 
 # ---- The country -------------------------------------------------------------------------------------------------
 
-# THIS = a country, in te_demog_country_census before its walk: the year's sums of its states' uploads and eligible
-# deaths (locals te_dg_c_um_new, te_dg_c_um_elig).
-te_demog_um_country_init = {
-	set_local_variable = { name = te_dg_c_um_new value = 0 }
-	set_local_variable = { name = te_dg_c_um_elig value = 0 }
-	# Living to 100 counting uploads, by people over the late states (te_demog_lx_country_add's weights)
-	set_local_variable = { name = te_dg_c_um_l100 value = 0 }
-	set_local_variable = { name = te_dg_c_um_lpm value = 0 }
-}
-
 # THIS = a census state, in te_demog_country_census's walk (the locals are the country's effect's).
 te_demog_um_country_add = {
 	if = {
@@ -466,14 +456,6 @@ te_demog_um_clear = {
 	if = {
 		limit = { has_modifier = te_demog_um_devout }
 		remove_modifier = te_demog_um_devout
-	}
-}
-
-# THIS = a country, at its yearly pulse whatever the rule (te_demog_country_yearly): outside Full, its modifiers off.
-te_demog_um_clear_outside_full = {
-	if = {
-		limit = { NOT = { te_demog_effects_run = yes } }
-		te_demog_um_clear = yes
 	}
 }
 

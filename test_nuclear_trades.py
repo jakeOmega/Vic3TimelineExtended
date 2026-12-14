@@ -231,7 +231,7 @@ class TestTradeAccept(unittest.TestCase):
         self.assertLess(swaps[0], concedes[1])
         self.assertLess(concedes[1], swaps[1])
         self.assertNotIn("nd_crisis_close", halves)
-        self.assertLess(halves.index("nd_crisis_trade_check_schedule = { CODE = $CODE$ }"), concedes[0])
+        self.assertLess(halves.index("trigger_event = { id = nuclear_crisis.27 days = 1 }"), concedes[0])
         close = self.hidden.index("nd_crisis_close = { OUTCOME = 11 }")
         self.assertLess(self.hidden.rindex("nd_crisis_trade_halves"), close)
 
@@ -251,7 +251,7 @@ class TestTradeSelfCheck(unittest.TestCase):
         self.events = strip_comments(read(CRISIS_EVENTS))
 
     def test_schedule_once_a_game_per_code(self):
-        body = block(self.effects, "nd_crisis_trade_check_schedule")
+        body = block(self.effects, "nd_crisis_trade_halves")
         self.assertIn("NOT = { has_global_variable = nd_tc_done_$CODE$ }", body)
         self.assertIn("set_global_variable = nd_tc_done_$CODE$", body)
         self.assertIn("set_variable = { name = nd_tc_other value = scope:nd_target days = 10 }", body)

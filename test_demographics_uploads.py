@@ -25,7 +25,8 @@ import demographics_model as M  # noqa: E402
 import demographics_params as P  # noqa: E402
 import demographics_uploads as U  # noqa: E402
 from test_demographics_late import DC_SLICES, POP, YEAR, _inp, _ring  # noqa: E402
-from test_demographics_registry import _CountryEngine, _Engine, _engine_for  # noqa: E402
+from test_demographics_registry import (  # noqa: E402
+    _census_init, _CountryEngine, _Engine, _engine_for, _parse_script)
 
 N = P.RING_YEARS
 UM_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_um_effects.txt"
@@ -334,7 +335,7 @@ class TestCountryYearScript(unittest.TestCase):
         states = [{"te_dg_elig": 1.0, "te_dg_lx_l100": 0.7, "te_dg_um_l100": 0.9, "te_dg_um_new": 10.0, "_pm": 2.0},
                   {"te_dg_elig": 1.0, "te_dg_lx_l100": 0.6, "_pm": 1.0}, {"_pm": 5.0}]
         eng = _country(U.Pool(), states)
-        eng.call("te_demog_um_country_init")
+        eng.run(_parse_script(_census_init(pyramid=False)))   # the country census's zeroed sums
         for st in states:
             eng.locals["te_dg_c_s_pm"] = st["_pm"]
             eng._in(st, eng._tree(eng.effects, "te_demog_um_country_add"))
@@ -721,14 +722,14 @@ class TestWiring(unittest.TestCase):
         self.assertLess(nexus.index("generic_wonder_construction_base = { WONDER = mind_upload_nexus "), nexus.index("te_demog_um_nexus_refresh = yes"))
         # the civil war's repair (review A-C1)
         won = text("common/on_actions/te_civil_war_on_actions.txt").split("te_civil_war_on_won = {")[1].split("\n}")[0]
-        self.assertIn("te_demog_um_repair_after_civil_war = yes", won)
+        self.assertIn("te_demog_effects_run = yes", won)
         eff = text("common/scripted_effects/te_demog_effects.txt")
         finish = eff.split("te_demog_step_finish = {")[1].split("\n}")[0]
         self.assertLess(finish.index("te_demog_cause_deaths_store = yes"), finish.index("te_demog_um_step = yes"))
         self.assertLess(finish.index("te_demog_um_step = yes"), finish.index("te_demog_set_scale = yes"))
         self.assertIn("te_demog_um_clear_state = yes", eff.split("te_demog_seed = {")[1].split("\n}")[0])
-        yearly = eff.split("te_demog_country_yearly = {")[1].split("\n}")[0]
-        self.assertIn("te_demog_um_clear_outside_full = yes", yearly)
+        yearly = on.split("te_demog_country_yearly_on_action = {")[1].split("\n}")[0]
+        self.assertIn("te_demog_um_clear = yes", yearly)
         census = eff.split("te_demog_country_census = {")[1]
         self.assertLess(census.index("te_demog_cause_deaths_country_store = yes"), census.index("te_demog_um_country = yes"))
         lx = text("common/scripted_effects/te_demog_lx_effects.txt")

@@ -59,7 +59,23 @@ sr_emig_take_batches = {
 		kill_population_in_state = { value = 250 strata = lower }
 	}
 	change_local_variable = { name = sr_emig_fell_after add = state_population }
-	te_demog_sr_note_settlers = yes
+	# THIS = a state the settler programme took from this month (sr_emig_month), local sr_emig_took_now its people
+	# (whole batches of 500). They leave for space, so there is no destination on the map: the census books the source
+	# side only (te_dg_rs_out, te_dg_rs_o_*), as te_demog_rs_note_move books a source's, by Organized Colonization's
+	# profile (code 3, RESETTLE_PROFILES: families; colony people design § 6.3), so its step takes them off the residual
+	# as a count. The family profile reads no labour share: te_dg_rs_lf is set only so the helper reads no unset local.
+	if = {
+		limit = {
+			te_demog_cohorts_run = yes
+			te_demog_has_census = yes
+			local_var:sr_emig_took_now > 0
+		}
+		set_local_variable = { name = te_dg_rs_code value = 3 }
+		set_local_variable = { name = te_dg_rs_amt value = local_var:sr_emig_took_now }
+		set_local_variable = { name = te_dg_rs_lf value = 0 }
+		te_demog_rs_add = { SIDE = o }
+		te_demog_rs_total = { NAME = te_dg_rs_out }
+	}
 	change_variable = { name = sr_emig_due subtract = local_var:sr_emig_took_now }
 }
 

@@ -23,20 +23,6 @@
 # State variable (Full): te_dg_hegemon, the factor the state's last step used (absent at 1).
 # ============================================================================
 
-# THIS = ROOT = a country, straight after its census at game start (te_demog_country_game_start), under Full: the
-# seed and the line, no step. France's history modifier comes off and the same modifier goes back on at its share's
-# multiplier, 1 at 0.6: the same +0.6 in its means.
-te_demog_phase3_game_start = {
-	if = {
-		limit = {
-			te_demog_effects_run = yes
-			has_variable = te_dg_fl_agr
-		}
-		te_demog_fl_seed_if_none = yes
-		te_demog_fl_apply = yes
-	}
-}
-
 # THIS = ROOT = a country, straight after its census (te_demog_country_yearly, or fast mode's clock census), under
 # Full: a census year of Family Limitation and of Cultural Hegemony's drift. A country with no census state yet
 # (no te_dg_fl_agr) waits for its first.

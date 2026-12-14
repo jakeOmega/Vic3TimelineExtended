@@ -24,7 +24,8 @@ import demographics_model as M  # noqa: E402
 import demographics_modifiers as DM  # noqa: E402
 import demographics_params as P  # noqa: E402
 from test_demographics_registry import (  # noqa: E402
-    EFFECTS, LX_EFFECTS, WORK_EFFECTS, _block, _CountryEngine, _Engine, _engine_for, _raw_blocks, _text)
+    DEMOG_ON_ACTIONS, EFFECTS, LX_EFFECTS, WORK_EFFECTS, _block, _census_init, _CountryEngine, _Engine, _engine_for,
+    _raw_blocks, _run_alone, _parse_script, _text)
 
 N = P.RING_YEARS
 YEAR, POP = 2100, 250000.0
@@ -628,14 +629,14 @@ class TestGapPolitics(unittest.TestCase):
         kept the unions' and farmers' approval down; the yearly pulse's clear step, outside the census, takes it off."""
         eng = _Engine({}, triggers={"te_demog_effects_run": False})
         eng.modifiers["te_demog_lx_gap_politics"] = 0.4
-        eng.call("te_demog_lx_politics_clear")
+        _run_alone(eng, "te_demog_country_yearly_on_action")
         self.assertEqual(eng.modifiers, {})
         eng = _Engine({}, triggers={"te_demog_effects_run": True})
         eng.modifiers["te_demog_lx_gap_politics"] = 0.4
-        eng.call("te_demog_lx_politics_clear")
+        _run_alone(eng, "te_demog_country_yearly_on_action")
         self.assertEqual(eng.modifiers, {"te_demog_lx_gap_politics": 0.4}, "under Full the census's refresh owns it")
-        yearly = _block(_text(ROOT / "common" / "scripted_effects" / "te_demog_effects.txt"), "te_demog_country_yearly")
-        self.assertIn("te_demog_lx_politics_clear = yes", yearly)
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
+        self.assertIn("NOT = { te_demog_effects_run = yes }", yearly)
 
     def test_the_sizes(self):
         mods = _raw_blocks([ROOT / "common" / "static_modifiers" / "te_demog_lx_modifiers.txt"])
@@ -699,7 +700,7 @@ class TestLateGameCountry(unittest.TestCase):
                 s[f"te_dg_bf{b}"], s[f"te_dg_bm{b}"] = 100.0, 90.0
         states[0].update({f"te_dg_bb{x}{b}": 150.0 for b in range(P.BANDS) for x in "fm"})
         blocks = _raw_blocks([LX_EFFECTS])
-        body = (blocks["te_demog_lx_country_init"]
+        body = (_census_init()
                 + "\nevery_scope_state = { set_local_variable = { name = te_dg_c_s_pm value = { value = var:te_dg_people"
                 " divide = 1000000 } } te_demog_lx_country_add = yes }\n" + blocks["te_demog_lx_country_store"]
                 + "\nte_demog_lx_country_bio_store = yes")
@@ -716,7 +717,7 @@ class TestLateGameCountry(unittest.TestCase):
 
     def test_no_late_state_no_figures(self):
         blocks = _raw_blocks([LX_EFFECTS])
-        body = blocks["te_demog_lx_country_init"] + "\n" + blocks["te_demog_lx_country_store"]
+        body = _census_init() + "\n" + blocks["te_demog_lx_country_store"]
         eng = _CountryEngine(states=[], fixtures={}, effects={"te_test": body})
         eng.vars.update(te_dg_elig=0.5, te_dg_lx_l100=0.4, te_dg_lx_l100t=0.5, te_dg_lx_l100u=0.3)
         eng.call("te_test")
@@ -728,7 +729,8 @@ class TestLateGameCountry(unittest.TestCase):
                     "te_demog_health_tech_term": P.HEALTH_TECH_STEP * len(P.HEALTH_TECHS), "income": 300_000.0}
         eng = _Engine(fixtures, triggers={"te_demog_effects_run": True, "te_demog_has_pension_law": False})
         eng.vars.update(te_dg_need=1.2, te_dg_lx_pub=0.9, te_dg_elig=0.6)
-        eng.call("te_demog_bills_refresh")
+        eng.run(_parse_script(_census_init(pyramid=False)))   # a census of no states: the figures stay
+        eng.call("te_demog_work_country_store")
         want = M.health_term(1.2, frozenset(P.HEALTH_TECHS), lx_public=0.9, lx_elig=0.6)
         self.assertAlmostEqual(eng.vars["te_dg_health_term"], want, places=5)
         self.assertAlmostEqual(want, P.HEALTH_NEED_WEIGHT * 0.2 + 0.35 + 0.6 * P.LX_PUBLIC_HEALTH_WEIGHT)
@@ -741,7 +743,7 @@ class TestLateGameCountry(unittest.TestCase):
         target = eng.value(eng._tree(eng.values, "te_demog_pension_link_target"))
         self.assertEqual(target, M.pension_position_age("linked_common", None, 88.0))
         self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_pension_link_target_average")), 125.0)
-        eng.call("te_demog_pension_link_drift")
+        _run_alone(eng, "te_demog_country_yearly_on_action")   # the yearly pulse's drift
         self.assertEqual(eng.vars["te_dg_pension_age"], 81.0)
         del eng.vars["te_dg_old_age_c"]           # before anyone is treated: the two follow one table
         self.assertEqual(eng.value(eng._tree(eng.values, "te_demog_pension_link_target")), 125.0)
@@ -766,19 +768,19 @@ class TestLateGameCountry(unittest.TestCase):
     def test_the_market_threshold(self):
         eng = _Engine({"te_demog_lx_country_carrier": 1.0, "te_demog_lx_market_diffusion": 0.2,
                        f"modifier:{P.LX_PRICE_FALL_TYPE}": 1.0}, triggers={})
-        eng.call("te_demog_lx_market_step")
+        _run_alone(eng, "te_demog_country_yearly_on_action")
         self.assertEqual(eng.vars["te_dg_lx_w"], P.LX_MARKET_START)
-        eng.call("te_demog_lx_market_step")
+        _run_alone(eng, "te_demog_country_yearly_on_action")
         self.assertAlmostEqual(eng.vars["te_dg_lx_w"],
                                M.lx_market_next(float(P.LX_MARKET_START), 1.0, 0.2))
         eng.fixtures["te_demog_lx_country_carrier"] = 0.0
         eng.vars["te_dg_lx_w"] = 10.0
-        eng.call("te_demog_lx_market_step")
+        _run_alone(eng, "te_demog_country_yearly_on_action")
         self.assertEqual(eng.vars["te_dg_lx_w"], 10.0, "it falls only once the country has a carrier")
 
     def test_the_wiring(self):
-        yearly = _block(_text(EFFECTS), "te_demog_country_yearly")
-        self.assertIn("te_demog_lx_market_step = yes", yearly)
+        yearly = _block(_text(DEMOG_ON_ACTIONS), "te_demog_country_yearly_on_action")
+        self.assertIn("name = te_dg_lx_w", yearly)
         census = _block(_text(EFFECTS), "te_demog_country_census")
         self.assertLess(census.index("te_demog_lx_country_store = yes"), census.index("te_demog_work_country_store = yes"),
                         "the health bill reads the country's late figures")

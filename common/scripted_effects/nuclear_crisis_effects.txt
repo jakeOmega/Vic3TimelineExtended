@@ -1227,7 +1227,12 @@ nd_crisis_weekly_tick = {
 			nd_backing_clear = yes
 		}
 		nd_crisis_refresh_figures = yes
-		nd_log_crisis_sample = yes
+		# Weekly, the crisis owner (nd_crisis_weekly_tick). Observer runs only.
+		if = {
+			limit = { has_global_variable = nd_observer_logging }
+			nd_log_context = yes
+			debug_log = "TE_NUCLEAR: type=crisis_tick; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; opponent=[SCOPE.sCountry('nd_target').GetNameNoFormatting]; danger=[SCOPE.ScriptValue('nd_display_crisis_danger')|0]; pressure=[SCOPE.ScriptValue('nd_display_yield_pressure')|0]; stage=[SCOPE.ScriptValue('nd_log_crisis_stage')|0]; weeks=[SCOPE.ScriptValue('nd_log_crisis_weeks')|0]; dispute=[SCOPE.ScriptValue('nd_log_crisis_dispute')|0]"
+		}
 		nd_log_crisis_acute_once = yes
 		# ---- confrontation becomes acute ------------------------------------
 		if = {
@@ -1627,7 +1632,15 @@ nd_crisis_close = {
 			# (nd_crisis_apply_outcome_side), so the option's tooltip shows them.
 			if = {
 				limit = { scope:nd_issuer = { NOT = { var:nd_crisis_outcome_now = 9 } } }
-				nd_crisis_record_pending = yes
+				# Issuer scope, parties saved, var:nd_crisis_outcome_now set, the crisis
+				# record still in place. Writes each party's outcome-notice record: what
+				# nuclear_crisis.6's option applies (nd_crisis_apply_outcome_side).
+				scope:nd_issuer = {
+					nd_crisis_write_pending = { ROLE = 1 OPPONENT = scope:nd_target }
+				}
+				scope:nd_target = {
+					nd_crisis_write_pending = { ROLE = 2 OPPONENT = scope:nd_issuer }
+				}
 			}
 			scope:nd_issuer = {
 				set_variable = { name = nd_crisis_last_outcome value = $OUTCOME$ }
@@ -1663,18 +1676,6 @@ nd_crisis_close = {
 nd_crisis_close_from_either = {
 	nd_crisis_save_parties = yes
 	nd_crisis_close = { OUTCOME = $OUTCOME$ }
-}
-
-# Issuer scope, parties saved, var:nd_crisis_outcome_now set, the crisis
-# record still in place. Writes each party's outcome-notice record: what
-# nuclear_crisis.6's option applies (nd_crisis_apply_outcome_side).
-nd_crisis_record_pending = {
-	scope:nd_issuer = {
-		nd_crisis_write_pending = { ROLE = 1 OPPONENT = scope:nd_target }
-	}
-	scope:nd_target = {
-		nd_crisis_write_pending = { ROLE = 2 OPPONENT = scope:nd_issuer }
-	}
 }
 
 # Country scope. The crisis facts come from scope:nd_issuer, which holds the
@@ -1740,24 +1741,6 @@ nd_record_pre_crisis_readiness = {
 	else_if = {
 		limit = { has_variable = nd_pre_crisis_readiness }
 		remove_variable = nd_pre_crisis_readiness
-	}
-}
-
-# Country scope (nuclear_crisis.6.b, behind nd_crisis_notice_offers_standdown,
-# so the level is below the present target and at most Heightened). Lowering
-# is never blocked (nd_can_set_readiness), and the panel's buttons call the
-# same setters.
-nd_stand_down_to_pre_crisis = {
-	if = {
-		limit = { nd_pre_crisis_readiness_value < 1 }
-		nd_set_readiness_target_0 = yes
-	}
-	else_if = {
-		limit = { nd_pre_crisis_readiness_value < 2 }
-		nd_set_readiness_target = { R = 1 STANDDOWN = yes }
-	}
-	else = {
-		nd_set_readiness_target = { R = 2 STANDDOWN = no }
 	}
 }
 
@@ -2168,52 +2151,6 @@ nd_lists_store_ensure = {
 			limit = { exists = scope:nd_lists_store_new }
 			set_global_variable = { name = nd_lists_store value = scope:nd_lists_store_new }
 		}
-	}
-}
-
-# Issuer scope, display only: a World Crises row's hover
-# (nd_world_crisis_item_detail_sgui). Every line reads the issuer's own record.
-nd_world_crisis_detail_lines = {
-	custom_tooltip_no_bullet = nd_wc_detail_dispute
-	if = {
-		limit = {
-			has_variable = nd_crisis_transit_weeks
-			var:nd_crisis_transit_weeks > 0
-		}
-		custom_tooltip_no_bullet = nd_wc_detail_transit
-	}
-	else_if = {
-		limit = {
-			has_variable = nd_crisis_deadline
-			has_variable = nd_crisis_weeks
-			var:nd_crisis_weeks < var:nd_crisis_deadline
-		}
-		custom_tooltip_no_bullet = nd_wc_detail_deadline
-	}
-	else = {
-		custom_tooltip_no_bullet = nd_wc_detail_deadline_passed
-	}
-	if = {
-		limit = {
-			has_variable = nd_crisis_talks
-			var:nd_crisis_talks = 1
-		}
-		custom_tooltip_no_bullet = nd_wc_detail_talks
-	}
-	else_if = {
-		limit = { nd_crisis_talks_open = yes }
-		custom_tooltip_no_bullet = nd_wc_detail_talks_notice
-	}
-	if = {
-		limit = {
-			has_variable = nd_crisis_backed
-			var:nd_crisis_backed = 1
-		}
-		custom_tooltip_no_bullet = nd_wc_detail_backed
-	}
-	if = {
-		limit = { nd_crisis_is_public = no }
-		custom_tooltip_no_bullet = nd_wc_detail_private
 	}
 }
 
@@ -3232,7 +3169,23 @@ nd_crisis_trade_lines = {
 # swapped back before anything else reads them. Each concession bars its giver
 # for ten years, so both sides are barred (ruling R7).
 nd_crisis_trade_halves = {
-	nd_crisis_trade_check_schedule = { CODE = $CODE$ }
+	# Issuer scope, scope:nd_target the other party; $CODE$ the dispute (7–10).
+	# Once a game per code, a hidden check a day later (nuclear_crisis.27) says
+	# whether either side still holds the grievance after the trade: TE_SELF_CHECK
+	# OK or BROKEN nd_trade_$CODE$, the BROKEN line naming the half that survived
+	# and, for the matching half, whether the swap took (nd_tc_swap, set between
+	# the swaps). Both halves held when it is called, so OK can't be a pass with
+	# nothing removed.
+	if = {
+		limit = {
+			exists = scope:nd_target
+			NOT = { has_global_variable = nd_tc_done_$CODE$ }
+		}
+		set_global_variable = nd_tc_done_$CODE$
+		set_variable = { name = nd_tc_other value = scope:nd_target days = 10 }
+		set_variable = { name = nd_tc_code value = $CODE$ days = 10 }
+		trigger_event = { id = nuclear_crisis.27 days = 1 }
+	}
 	scope:nd_issuer = { nd_crisis_concede_$WHAT$ = yes }
 	nd_crisis_swap_parties = yes
 	# For the self-check (nuclear_crisis.27): did the swap take? The other
@@ -3257,26 +3210,6 @@ nd_crisis_swap_parties = {
 	scope:nd_issuer = { save_scope_as = nd_crisis_swap }
 	scope:nd_target = { save_scope_as = nd_issuer }
 	scope:nd_crisis_swap = { save_scope_as = nd_target }
-}
-
-# Issuer scope, scope:nd_target the other party; $CODE$ the dispute (7–10).
-# Once a game per code, a hidden check a day later (nuclear_crisis.27) says
-# whether either side still holds the grievance after the trade: TE_SELF_CHECK
-# OK or BROKEN nd_trade_$CODE$, the BROKEN line naming the half that survived
-# and, for the matching half, whether the swap took (nd_tc_swap, set between
-# the swaps). Both halves held when it is called, so OK can't be a pass with
-# nothing removed.
-nd_crisis_trade_check_schedule = {
-	if = {
-		limit = {
-			exists = scope:nd_target
-			NOT = { has_global_variable = nd_tc_done_$CODE$ }
-		}
-		set_global_variable = nd_tc_done_$CODE$
-		set_variable = { name = nd_tc_other value = scope:nd_target days = 10 }
-		set_variable = { name = nd_tc_code value = $CODE$ days = 10 }
-		trigger_event = { id = nuclear_crisis.27 days = 1 }
-	}
 }
 
 # nuclear_crisis.27's immediate, in the traded crisis's issuer: one code's
@@ -3665,35 +3598,6 @@ nd_guarantor_hears_of_strike = {
 	}
 	else = {
 		trigger_event = { id = nuclear_crisis.20 }
-	}
-}
-
-# Decline to answer for a protégé that struck first (nuclear_crisis.24.c): it
-# started this, so walking away is no abandonment — no credibility lost, no
-# nd_guarantee_abandoned, no word to our other protectees. The protégé still
-# resents it: relations -10, and +5 liberty desire for a subject under our
-# umbrella. The guarantee itself stands. Guarantor scope; ROOT is the
-# guarantor.
-nd_guarantee_act_decline = {
-	custom_tooltip = nd_tt_guarantee_decline
-	if = {
-		limit = {
-			exists = scope:nd_guarantee_beneficiary
-			scope:nd_guarantee_beneficiary = { nd_under_umbrella_of = { OVERLORD = ROOT } }
-		}
-		scope:nd_guarantee_beneficiary = { add_liberty_desire = 5 }
-	}
-	if = {
-		limit = { exists = scope:nd_guarantee_beneficiary }
-		scope:nd_guarantee_beneficiary = {
-			change_relations = { country = ROOT value = -10 }
-		}
-	}
-	hidden_effect = {
-		scope:nd_guarantee_beneficiary ?= {
-			set_variable = { name = nd_guarantee_answer value = 2 }
-			trigger_event = { id = nuclear_crisis.21 }
-		}
 	}
 }
 

@@ -503,7 +503,18 @@ te_demog_ms_birth_limit_sgui = {
 			custom_tooltip = te_demog_ms_birth_limit_end_tt
 		}
 		hidden_effect = {
-			te_demog_ms_press_birth_limit = yes
+			# Birth Limit's one button: off, two children, one child, off.
+			if = {
+				limit = { NOT = { has_variable = te_dg_ms_birth_limit } }
+				te_demog_ms_start = { M = birth_limit }
+			}
+			else_if = {
+				limit = { NOT = { has_variable = te_dg_ms_birth_limit_one } }
+				te_demog_ms_birth_limit_tighten = yes
+			}
+			else = {
+				te_demog_ms_end = { M = birth_limit }
+			}
 		}
 	}
 	ai_is_valid = { always = no }

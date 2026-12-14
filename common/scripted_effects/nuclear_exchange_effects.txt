@@ -42,28 +42,6 @@ nd_exchange_open = {
 	}
 }
 
-# Every dispatched launch, including a response salvo, restarts the quiet
-# clock and invalidates BOTH earlier decisions. It is called once per salvo
-# by nd_record_nuclear_use, not once per warhead. A war already requested
-# stays requested.
-nd_exchange_note_launch = {
-	if = {
-		limit = { nd_in_peacetime_exchange_with = { ENEMY = $ENEMY$ } }
-		change_variable = { name = nd_exchange_revision add = 1 }
-		change_variable = { name = nd_exchange_salvos add = 1 }
-		set_variable = { name = nd_exchange_last_launch value = game_date }
-		set_variable = { name = nd_exchange_answer value = 0 }
-		if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
-		save_scope_as = nd_exchange_launching
-		$ENEMY$ = {
-			set_variable = { name = nd_exchange_revision value = scope:nd_exchange_launching.var:nd_exchange_revision }
-			set_variable = { name = nd_exchange_last_launch value = game_date }
-			set_variable = { name = nd_exchange_answer value = 0 }
-			if = { limit = { has_variable = nd_exchange_offer_sent } remove_variable = nd_exchange_offer_sent }
-		}
-	}
-}
-
 # Only the initial launcher's weekly pulse sends the two offers. It does not
 # depend on an arsenal remaining: the last warhead can start an exchange.
 # While a requested war has not begun, the side that refused asks for it

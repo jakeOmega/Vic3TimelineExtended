@@ -959,26 +959,6 @@ te_demog_lx_finish = {
 	}
 }
 
-# THIS = a state, in its seed after te_demog_prepare (demographics_model.seed): once ageing is slowed (an owner with a carrier)
-# the seed's adults survive at the blend of the untreated and the treated share E at the steady biological age of the
-# current rate; sets local te_dg_lx_seed_on, E and r, and the age groups' rates for the lookups (the seed's rates have no
-# on-top scales, so both sets are the model's own; the seed re-enters group 0 after this).
-te_demog_lx_seed_begin = {
-	set_local_variable = { name = te_dg_lx_seed_on value = 0 }
-	if = {
-		limit = { te_demog_lx_carrier_on > 0 }
-		te_demog_lx_access = yes
-		set_local_variable = { name = te_dg_lx_e value = local_var:te_dg_lx_target }
-		set_local_variable = { name = te_dg_lx_rr value = te_demog_lx_rate }
-		if = {
-			limit = { local_var:te_dg_lx_e > 0 }
-			set_local_variable = { name = te_dg_lx_seed_on value = 1 }
-			te_demog_lx_group_rates_unscaled = yes
-			te_demog_lx_group_rates_scaled = yes
-		}
-	}
-}
-
 # THIS = a state, in its seed's slot of an adult while te_dg_lx_seed_on (demographics_model.seed): the year's survival at
 # (1 - E) x the age's rates + E x the rates at 25 + r x (age - 25), women's with their deaths in childbirth.
 te_demog_lx_seed_decrement = {
@@ -1136,20 +1116,6 @@ te_demog_lx_rate_slope = {
 	}
 }
 
-# THIS = a country, on its yearly pulse whatever the rule (te_demog_country_yearly): the country's longevity-gap modifier
-# comes off once the rule is no longer Full. Its refresh site (te_demog_lx_country_store) runs only inside the census, which
-# Disabled never reaches, so a game switched from Full to Disabled would otherwise keep the unions' and farmers' approval
-# down for good. The state's modifier needs no such step: its refresh runs on every state pulse whatever the rule.
-te_demog_lx_politics_clear = {
-	if = {
-		limit = {
-			NOT = { te_demog_effects_run = yes }
-			has_modifier = te_demog_lx_gap_politics
-		}
-		remove_modifier = te_demog_lx_gap_politics
-	}
-}
-
 # THIS = ROOT = a state, after the census's other terms (te_demog_state_yearly, fast mode's clock step): the longevity gap's
 # state modifier (late-game §4.4, call 15), the one refresh site of te_demog_lx_gap_labor. Applied only under Full with
 # te_demog_k_lx_politics on (on since 2026-10-16, owner), at the state's gap (Living to 100, treated less untreated).
@@ -1169,48 +1135,6 @@ te_demog_lx_politics_refresh = {
 }
 
 # ---- The country -------------------------------------------------------------------------------------------------
-
-# THIS = a country, on its yearly pulse (te_demog_country_yearly): the market threshold (§4.2) starts with its first
-# ageing carrier and falls a year at a time (demographics_model.lx_market_next), whatever the rule: like the techs it
-# follows, it is a fact about the country, and the census reads it only where it runs.
-te_demog_lx_market_step = {
-	if = {
-		limit = { te_demog_lx_country_carrier > 0 }
-		if = {
-			limit = { has_variable = te_dg_lx_w }
-			set_variable = {
-				name = te_dg_lx_w
-				value = {
-					value = var:te_dg_lx_w
-					subtract = te_demog_lx_market_fall
-					min = te_demog_k_lx_market_floor
-				}
-			}
-		}
-		else = {
-			set_variable = { name = te_dg_lx_w value = te_demog_k_lx_market_start }
-		}
-	}
-}
-
-# THIS = ROOT = a country, in te_demog_country_census (around te_demog_work_country_add): the late figures' people-weighted
-# sums over its census states with a late step behind them.
-te_demog_lx_country_init = {
-	te_demog_lx_country_bio_init = yes
-	# the mean age at childbirth and the births to women of 50 and over, weighted by births, over every census state
-	set_local_variable = { name = te_dg_c_mab_b value = 0 }
-	set_local_variable = { name = te_dg_c_mab_w value = 0 }
-	set_local_variable = { name = te_dg_c_b50_w value = 0 }
-	set_local_variable = { name = te_dg_c_lx_pm value = 0 }
-	set_local_variable = { name = te_dg_c_lx_e value = 0 }
-	set_local_variable = { name = te_dg_c_lx_pub value = 0 }
-	set_local_variable = { name = te_dg_c_lx_l100 value = 0 }
-	set_local_variable = { name = te_dg_c_lx_l100t value = 0 }
-	set_local_variable = { name = te_dg_c_lx_l100u value = 0 }
-	set_local_variable = { name = te_dg_c_lx_oac value = 0 }
-	set_local_variable = { name = te_dg_c_lx_age value = 0 }
-	set_local_variable = { name = te_dg_c_lx_bio value = 0 }
-}
 
 te_demog_lx_country_add = {
 	te_demog_lx_country_bio_add = yes

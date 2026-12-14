@@ -84,18 +84,20 @@ class TestAiCap(unittest.TestCase):
 class TestArsenalWatch(unittest.TestCase):
     def test_the_watch_runs_weekly_before_the_ledger(self):
         je = strip_comments(read(JE))
-        self.assertLess(je.index("nd_log_arsenal_watch = yes"), je.index("nd_ledger_refresh = yes"))
-        self.assertGreater(je.index("nd_log_arsenal_watch = yes"), je.index("nuclear_program_weekly_progress = yes"))
+        self.assertLess(je.index("set_variable = { name = nd_log_next_milestone value = 50 }"), je.index("nd_ledger_refresh = yes"))
+        self.assertGreater(je.index("set_variable = { name = nd_log_next_milestone value = 50 }"), je.index("nuclear_program_weekly_progress = yes"))
 
     def test_the_watch_logs_and_doubles(self):
-        body = block(strip_comments(read(WEAPON_EFFECTS)), "nd_log_arsenal_watch")
+        je = strip_comments(read(JE))
+        at = je.index("set_variable = { name = nd_log_next_milestone value = 50 }")
+        body = block(je[je.rindex("if = {", 0, je.rindex("limit = { has_variable = nuclear_weapon_stockpile }", 0, at)):], "if")
         self.assertIn("type=arsenal_milestone", body)
         self.assertIn("change_variable = { name = nd_log_next_milestone multiply = 2 }", body)
         self.assertIn("custody_total=[THIS.ScriptValue('nd_log_custody_total_value')|0]", body)
 
     def test_every_log_value_exists(self):
         values = strip_comments(read(LOG_VALUES)) + strip_comments(read(EXTRA_VALUES))
-        effects = strip_comments(read(WEAPON_EFFECTS)) + strip_comments(read(CUSTODY))
+        effects = strip_comments(read(WEAPON_EFFECTS)) + strip_comments(read(CUSTODY)) + strip_comments(read(JE))
         names = set(re.findall(r"ScriptValue\('(nd_log_\w+|nuclear_ai_\w+)'\)", effects))
         self.assertIn("nd_log_innovation", names)
         for name in names:

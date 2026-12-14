@@ -5,7 +5,7 @@
 - A state's towns in order (te_demog_town_walk_store), run on the census interpreter of test_demographics_registry.py:
   farm, mine and logging work at a quarter, a hub with no name or no work of its kind left out (the capital always
   counts), ties to the earlier kind, a state with no named hub one town under its own name.
-- The country's ten largest (te_demog_town_country): a k-way merge, so a big state's second town outranks a small
+- The country's ten largest (te_demog_country_lists): a k-way merge, so a big state's second town outranks a small
   state's first; X(1 - X)^(k-1) of the urban people, X the share's target before the state has a share; a state under
   5,000 urban people or with no census left out; a refill.
 - The rows: slot i reads slot i's variables only, on the country shown, six rows a slot, the rest under Show All.
@@ -175,7 +175,7 @@ def _state(urban, mt, towns, census=True):
 class CountryListTest(unittest.TestCase):
     def merge(self, states, fixtures=None):
         eng = _CountryEngine(states=states, fixtures=fixtures or {}, triggers={"te_demog_cohorts_run": True})
-        eng.call("te_demog_town_country")
+        eng.call("te_demog_country_lists")
         slots = []
         for i in range(1, gen.SLOTS + 1):
             listed = eng.lists.get(f"te_dg_tw_l{i}", [])
@@ -214,12 +214,12 @@ class CountryListTest(unittest.TestCase):
         states = [_state(100_000 * (i + 1), 30, [1, 2, 3]) for i in range(5)]
         eng, slots = self.merge(states)
         self.assertEqual(len(slots), 10)
-        eng.call("te_demog_town_country")
+        eng.call("te_demog_country_lists")
         self.assertTrue(all(len(eng.lists[f"te_dg_tw_l{i}"]) == 1 for i in range(1, 11)), "refilled, not appended")
 
     def test_a_country_census_lists_its_towns(self):
         """te_demog_country_lists, which the census and the civil-war repair call, builds the slots."""
-        self.assertIn("te_demog_town_country = yes", _block(_text(EFFECTS), "te_demog_country_lists"))
+        self.assertIn("te_demog_has_census = yes", _block(_text(EFFECTS), "te_demog_country_lists"))
 
 
 class WalkHookTest(unittest.TestCase):

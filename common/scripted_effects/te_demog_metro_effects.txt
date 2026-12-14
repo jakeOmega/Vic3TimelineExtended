@@ -18,31 +18,6 @@
 #   te_dg_mt_crowd_mult  Metropolitan Crowding's multiplier, the 0-1 ramp (Full only; kept for the same reason)
 # ============================================================================
 
-# THIS = ROOT = a state, on its yearly pulse (te_demog_state_yearly_on_action), before te_demog_state_yearly: the share
-# moves on last year's walk and its owner's last census, so the census step that follows reads this year's share in
-# its urban fertility term and the subtab's tooltips match the step until the next count.
-te_demog_mt_state_update = {
-	if = {
-		limit = {
-			te_demog_cohorts_run = yes
-			has_variable = te_dg_urban
-			var:te_dg_urban >= te_demog_k_mt_min_urban
-		}
-		if = {
-			limit = { has_variable = te_dg_mt }
-			change_variable = { name = te_dg_mt add = te_demog_mt_step }
-		}
-		else = {
-			set_variable = { name = te_dg_mt value = te_demog_mt_target }
-		}
-		te_debug_demog_mt_hub_selfcheck = yes
-	}
-	else_if = {
-		limit = { has_variable = te_dg_mt }
-		remove_variable = te_dg_mt
-	}
-}
-
 # THIS = ROOT = a state, on its yearly pulse (te_demog_state_yearly_on_action, after the census), the one refresh site of
 # the three modifiers: ROOT is the state, so the multiplier reads its own variable. Under Full, a share above Leading
 # City's floor takes te_demog_mt_metropolis (its extended strength) and te_demog_mt_crowding (the 0-1 ramp: crowding

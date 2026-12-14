@@ -84,24 +84,6 @@ nd_log_crisis_end = {
 	else_if = { limit = { scope:nd_issuer = { var:nd_crisis_outcome_now = 11 } } debug_log = "TE_NUCLEAR: type=crisis_end; outcome=11; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; issuer=[SCOPE.sCountry('nd_issuer').GetNameNoFormatting]; target=[SCOPE.sCountry('nd_target').GetNameNoFormatting]" }
 }
 
-# Weekly, every armed country (nd_weekly_update). Observer runs only.
-nd_log_risk_sample = {
-	if = {
-		limit = { has_global_variable = nd_observer_logging }
-		nd_log_context = yes
-		debug_log = "TE_NUCLEAR: type=risk; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; readiness=[SCOPE.ScriptValue('nd_readiness_or_routine')|0]; doctrine=[SCOPE.ScriptValue('nd_display_doctrine_code')|0]; authority=[SCOPE.ScriptValue('nd_display_authority_code')|0]; danger=[SCOPE.ScriptValue('nd_display_crisis_danger')|0]; strain=[SCOPE.ScriptValue('nd_display_strain')|1]; reliability=[SCOPE.ScriptValue('nd_display_reliability')|1]; incident_weekly_permille=[SCOPE.ScriptValue('nd_incident_weekly_permille')|2]; halt_percent=[SCOPE.ScriptValue('nd_hold_chance')|1]"
-	}
-}
-
-# Weekly, the crisis owner (nd_crisis_weekly_tick). Observer runs only.
-nd_log_crisis_sample = {
-	if = {
-		limit = { has_global_variable = nd_observer_logging }
-		nd_log_context = yes
-		debug_log = "TE_NUCLEAR: type=crisis_tick; date=[TimeKeeper.GetCurrentDate.GetString]; country=[THIS.GetCountry.GetNameNoFormatting]; crisis=[SCOPE.ScriptValue('nd_log_crisis_id')|0]; exchange=[SCOPE.ScriptValue('nd_log_exchange_id')|0]; opponent=[SCOPE.sCountry('nd_target').GetNameNoFormatting]; danger=[SCOPE.ScriptValue('nd_display_crisis_danger')|0]; pressure=[SCOPE.ScriptValue('nd_display_yield_pressure')|0]; stage=[SCOPE.ScriptValue('nd_log_crisis_stage')|0]; weeks=[SCOPE.ScriptValue('nd_log_crisis_weeks')|0]; dispute=[SCOPE.ScriptValue('nd_log_crisis_dispute')|0]"
-	}
-}
-
 # When the AI's strategic strike (nuke_diplo_action) is open to us: once per
 # enemy per war, the first week an armed country at war passes the action's
 # own gates (a warhead, doctrine, pledges, the war law, assembled forces) and

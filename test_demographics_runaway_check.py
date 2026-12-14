@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "analysis"))
 
 from test_demographics_registry import (  # noqa: E402  (helpers only: no TestCase)
-    CONSOLE_EFFECTS, EFFECTS, FAST_EFFECTS, _block, _ConsoleEngine, _text)
+    CONSOLE_EFFECTS, _block, _ConsoleEngine, _text)
 
 CHECK = "te_debug_demog_runaway_selfcheck"
 
@@ -248,7 +248,8 @@ class TestText(unittest.TestCase):
         self.assertNotRegex(self.BODY, r"\.GetName\]|GetOwner\.GetTag\]|\[ROOT\.")
 
     def test_both_census_sites_call_it_after_the_terms(self):
-        for path, effect in ((EFFECTS, "te_demog_state_yearly"), (FAST_EFFECTS, "te_demog_state_clock_step")):
+        for path, effect in ((ROOT / "common" / "on_actions" / "te_demog_on_actions.txt", "te_demog_state_yearly_on_action"),
+                             (ROOT / "events" / "te_demog_events.txt", "te_demog_events.2")):
             with self.subTest(effect=effect):
                 body = _block(_text(path), effect)
                 self.assertEqual(body.count(f"{CHECK} = yes"), 1)
