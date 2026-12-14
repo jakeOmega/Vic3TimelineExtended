@@ -285,7 +285,184 @@ gm_com_world_on_action = {
 		gm_system_enabled = yes
 	}
 	effect = {
-		gm_com_world_monthly = yes
+		# Country scope, from gm_com_world_on_action. Bookkeeping first, always (so a
+		# moment seen while busy passes, not queued); each tracker offers only while
+		# gm_com_can_offer holds, and the first to offer takes the slot, so the order
+		# is the priority: a new order, a new reign, a great power, a new faith, the
+		# space firsts, the centenary, the technologies. The war and death
+		# on-actions offer at once, ahead of all of these.
+		if = {
+			limit = {
+				NOT = { has_global_variable = gm_com_seeded }
+			}
+			gm_com_seed = yes
+		}
+		if = {
+			limit = {
+				has_variable = gm_com_offered
+				NOT = { has_variable = gm_com_offer_watch }
+			}
+			gm_com_clear = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_variable = gm_com_opp_tracked }
+			}
+			# Country scope. The first time the world pass sees a country (a new game or a
+			# released country): what it already has is seen (great power status, the
+			# technologies, the space firsts won), so it brings no opportunity.
+			set_variable = gm_com_opp_tracked
+			if = {
+				limit = { country_rank >= rank_value:great_power }
+				set_variable = gm_com_seen_great_power
+			}
+			gm_com_see_tech_if_known = { KEY = artistic TECH = romanticism }
+			gm_com_see_tech_if_known = { KEY = scientific TECH = empiricism }
+			gm_com_see_tech_if_known = { KEY = industrial TECH = marketing_research }
+			gm_com_see_tech_if_known = { KEY = athletic TECH = television_broadcasting }
+			gm_com_see_tech_if_known = { KEY = naturalist TECH = environmental_movement }
+			gm_com_see_space_if_won = { M = orbital }
+			gm_com_see_space_if_won = { M = moon_landing }
+			gm_com_see_space_if_won = { M = moon_base }
+			gm_com_see_space_if_won = { M = mars_landing }
+			gm_com_see_space_if_won = { M = interstellar_probe }
+		}
+		# The founding year, for a country that appears after the game starts (a
+		# release; formation sets it in gm_formed_on_action). Countries standing in 1836
+		# carry gm_com_start_country and have a founding year only from
+		# gm_seed_founding_years. Never for a side in a civil war: a revolutionary
+		# country's own value would beat the nation's when it wins.
+		if = {
+			limit = {
+				NOT = { has_variable = gm_founded_year }
+				NOT = { has_variable = gm_com_start_country }
+				NOT = { has_variable = te_cw_role }
+				is_revolutionary = no
+			}
+			set_variable = { name = gm_founded_year value = year }
+		}
+		gm_com_track_regime = yes
+		# The ruler and how many months they have reigned, for a ruler's death (15
+		# years). A ruler already reigning in 1836 counts from the game's start. A
+		# ruler who is not last month's begins A New Reign, unless a regency is in
+		# force: a regent, appointed or replaced, is not a reign (vanilla's regency.1
+		# adds the regency modifier and makes the regent the ruler in one block, so
+		# has_gov_regency is already true when this pass first sees the regent).
+		if = {
+			limit = { exists = ruler }
+			ruler = { save_scope_as = gm_com_tracked_ruler }
+			if = {
+				# exists: the stored ruler can have died, and comparing a dead
+				# character logged "Event target link 'var' returned an invalid
+				# object" (2026-10-06 observer run). The else branch then starts
+				# the new ruler's count, as it should.
+				limit = {
+					has_variable = gm_ruler
+					exists = var:gm_ruler
+					var:gm_ruler = scope:gm_com_tracked_ruler
+					has_variable = gm_ruler_months
+				}
+				change_variable = { name = gm_ruler_months add = 1 }
+			}
+			else = {
+				# A ruler was recorded before, and it is not this one: a new reign.
+				# On a game's first pass nothing was recorded, so nothing is offered.
+				# The regent is recorded all the same, so the monarch who takes over
+				# when the regency ends is seen as the new ruler.
+				if = {
+					limit = {
+						has_variable = gm_ruler
+						NOT = {
+							AND = {
+								exists = var:gm_ruler
+								var:gm_ruler = scope:gm_com_tracked_ruler
+							}
+						}
+						has_gov_regency = no
+					}
+					gm_com_try_reign = yes
+				}
+				set_variable = { name = gm_ruler value = scope:gm_com_tracked_ruler }
+				set_variable = { name = gm_ruler_months value = 0 }
+			}
+		}
+		# Among the Great Powers (spec §1): the first time the country is a great
+		# power. Seen once; first sight sees one that already is.
+		if = {
+			limit = {
+				country_rank >= rank_value:great_power
+				NOT = { has_variable = gm_com_seen_great_power }
+			}
+			set_variable = gm_com_seen_great_power
+			if = {
+				limit = { gm_com_can_offer = yes }
+				gm_com_begin = { SOURCE = great_power DEDICATION = civic NAMESAKE = honours FORM = column }
+				gm_com_ig_for_the_nation = yes
+				gm_com_fix_to_capital = yes
+				gm_com_send_offer = yes
+			}
+		}
+		# A New Faith (spec §1): the state religion is not last month's. First sight
+		# records it; a side in a civil war records nothing, as for the regime.
+		if = {
+			limit = {
+				NOT = { has_variable = te_cw_role }
+				is_revolutionary = no
+			}
+			clear_saved_scope = gm_com_faith_now
+			religion ?= { save_scope_as = gm_com_faith_now }
+			if = {
+				limit = { exists = scope:gm_com_faith_now }
+				if = {
+					limit = {
+						has_variable = gm_com_faith_last
+						NOT = { var:gm_com_faith_last = scope:gm_com_faith_now }
+						gm_com_can_offer = yes
+						gm_country_can_raise_religious = yes
+					}
+					gm_com_begin = { SOURCE = faith DEDICATION = religious NAMESAKE = honours FORM = default }
+					set_variable = { name = gm_com_ig value = flag:devout }
+					gm_com_send_offer = yes
+				}
+				set_variable = { name = gm_com_faith_last value = scope:gm_com_faith_now }
+			}
+		}
+		# A space first (spec §1): the world firsts of the crewed and far-reaching
+		# milestones (the suborbital hop and the first probe lead up to orbit, and
+		# solar colonization has no race for the first). Seen once, offered if free;
+		# first sight sees one already won.
+		gm_com_track_space_one = { M = orbital }
+		gm_com_track_space_one = { M = moon_landing }
+		gm_com_track_space_one = { M = moon_base }
+		gm_com_track_space_one = { M = mars_landing }
+		gm_com_track_space_one = { M = interstellar_probe }
+		# A centenary (spec §1): the 100th or 200th year after the founding, in January.
+		if = {
+			limit = {
+				month = 0
+				has_variable = gm_founded_year
+			}
+			set_variable = {
+				name = gm_com_age
+				value = {
+					value = year
+					subtract = var:gm_founded_year
+				}
+			}
+			gm_com_track_centenary_n = { N = 100 }
+			gm_com_track_centenary_n = { N = 200 }
+			remove_variable = gm_com_age
+		}
+		# The technologies (spec §1): the one that makes each civic-progress building
+		# possible (the Gardens' Romanticism already brings the Opera House, so the
+		# Gardens take the Environmental Movement). Seen once; first sight sees what a
+		# country already knows. The asking group is the dedication's approving one.
+		gm_com_track_tech_one = { KEY = artistic TECH = romanticism IG = intelligentsia }
+		gm_com_track_tech_one = { KEY = scientific TECH = empiricism IG = intelligentsia }
+		gm_com_track_tech_one = { KEY = industrial TECH = marketing_research IG = industrialists }
+		gm_com_track_tech_one = { KEY = athletic TECH = television_broadcasting IG = trade_unions }
+		gm_com_track_tech_one = { KEY = naturalist TECH = environmental_movement IG = rural_folk }
+		gm_com_track_historical = yes
 	}
 }
 

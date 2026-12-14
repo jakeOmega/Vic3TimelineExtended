@@ -140,9 +140,7 @@ class NothingOnMainTest(unittest.TestCase):
                     # te_crim_runs holds (te_pa_ca_may_make among its conditions), and writes its own 860
                     self.assertEqual((path.name, m.group(2)), ("te_crim_effects.txt", "no"))
                     self.assertIn("te_pa_ca_may_make = yes", blocks(read(CRIM_TRIGGERS))["te_crim_runs"])
-                    calls_at = [c.start() for c in re.finditer(r"\bte_crim_make = yes", text)]
-                    self.assertEqual(len(calls_at), 1)
-                    self.assertIn("te_crim_runs = yes", inner(text, text[:calls_at[0]].rfind("limit = {")))
+                    self.assertIn("te_crim_runs = yes", inner(text, text[:m.start()].rfind("limit = {")))
                     continue
                 before = text[:m.start()]
                 limit_at = before.rfind("limit = {")

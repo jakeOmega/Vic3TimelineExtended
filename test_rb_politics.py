@@ -20,8 +20,8 @@ from pathlib import Path
 from test_rb_blocs import EFFECTS, bare, text, top_level
 
 ROOT = Path(__file__).resolve().parent
-STORE = ("te_rb_politics_nat", "te_rb_politics", "te_rb_pol_top", "te_rb_pol_hold", "te_rb_pol_alt",
-         "te_rb_pol_traits", "te_rb_pol_trait")
+STORE = ("te_rb_politics", "te_rb_pol_top", "te_rb_pol_hold", "te_rb_pol_alt",
+         "te_rb_pol_trait")
 LOC = ROOT / "localization/english/te_miscellaneous_l_english.yml"
 
 
@@ -46,13 +46,15 @@ class StoreTest(unittest.TestCase):
                 self.assertNotIn("te_pa_ledger", body)
 
     def test_the_groups_are_read_through_the_strength_share(self):
-        body = "".join(self.blocks[n] for n in STORE)
+        refresh = self.blocks["te_rb_refresh"]
+        nat = refresh[refresh.index("save_scope_as = te_rb_ig"):refresh.index("DO = te_rb_politics }")]
+        body = "".join(self.blocks[n] for n in STORE) + nat
         self.assertEqual(body.count('"ig_state_pol_strength_share(scope:te_rb_ig)"'), 2)
         self.assertIsNone(re.search(r"\b(culture|religion|cu:|rel:)", body))
 
     def test_it_runs_between_the_color_and_the_store(self):
         refresh = self.blocks["te_rb_refresh"]
-        order = [refresh.index(k) for k in ("te_rb_color", "te_rb_politics_nat = yes",
+        order = [refresh.index(k) for k in ("te_rb_color", "save_scope_as = te_rb_ig",
                                             "DO = te_rb_politics }", "DO = te_rb_store")]
         self.assertEqual(order, sorted(order))
 
@@ -122,10 +124,10 @@ class HeritageTest(unittest.TestCase):
     def test_faith_is_read_only_by_heritage_and_the_label(self):
         from test_rb_blocs import RB_FILES
         allowed = {"te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people",
-                   "te_rb_aff_culture", "te_rb_hr_rel_people", "te_rb_self_checks", "te_rb_rel_list",
-                   "te_rb_kin_faith", "te_rb_kr_share",
+                   "te_rb_aff_culture", "te_rb_hr_rel_people", "te_rb_self_checks", "te_rb_refresh",
+                   "te_rb_kr_share",
                    # Regional Diversity's faith term (owner, 2026-12-11): the state religion's share, a generic match
-                   "te_rb_div_culture", "te_rb_dv_rel_share"}
+                   "te_rb_div_store", "te_rb_dv_rel_share"}
         for path in RB_FILES:
             for name, body in top_level(path).items():
                 if name in allowed:

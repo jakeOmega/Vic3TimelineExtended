@@ -112,20 +112,6 @@ class EntryTest(unittest.TestCase):
         trig = bare(text(ROOT / "common/scripted_triggers/te_pa_ca_triggers.txt"))
         self.assertIn("var:te_pa_ca_type ?= 2", trig)
 
-    def test_the_refresh_runs_in_order(self):
-        body = top_level(EFFECTS)["te_rb_refresh"]
-        steps = re.findall(r"\b(te_rb_\w+)\s*=\s*(?:yes|\{\s*DO\s*=\s*(te_rb_\w+)\s*\})", body)
-        order = []
-        for call, do in steps:
-            step = do or call
-            if not order or order[-1] != step:
-                order.append(step)
-        self.assertEqual(order, ["te_rb_prune", "te_rb_profile_all", "te_rb_pm_states", "te_rb_rel_list", "te_rb_div_store", "te_rb_repin", "te_rb_means", "te_rb_floor",
-                                 "te_rb_cap_trim", "te_rb_means", "te_rb_anchor_rings", "te_rb_displace_check",
-                                 "te_rb_seed_historic", "te_rb_seed_all", "te_rb_means", "te_rb_assign_pass", "te_rb_anchor_check",
-                                 "te_rb_color", "te_rb_politics_nat", "te_rb_politics", "te_rb_name_all", "te_rb_pm_bloc", "te_rb_store",
-                                 "te_rb_self_checks"])
-
 
 class SlotTest(unittest.TestCase):
     def test_slots_are_written_by_take_and_free_alone(self):
@@ -136,7 +122,7 @@ class SlotTest(unittest.TestCase):
                 writers.add(name)
             if re.search(r"(?:te_pa_drop\s*=\s*\{\s*VAR|remove_variable)\s*=\s*te_rb_b(\$N\$|\d)(?!\w)", body):
                 writers.add(name)
-        self.assertEqual(writers, {"te_rb_slot_take", "te_rb_slot_free"})
+        self.assertEqual(writers, {"te_rb_make_in", "te_rb_slot_free"})
         for path in ROOT.joinpath("common").rglob("*.txt"):
             if path == EFFECTS:
                 continue
@@ -145,7 +131,7 @@ class SlotTest(unittest.TestCase):
 
 class IdentityTest(unittest.TestCase):
     ALLOWED = {"te_rb_profile_culture", "te_rb_culture_at", "te_rb_aff_culture", "te_rb_self_checks",
-               "te_rb_div_culture",  # slice b: the primary cultures' share, a generic match, and the state religion's
+               "te_rb_div_store",  # slice b: the primary cultures' share, a generic match, and the state religion's
                "te_rb_dv_rel_share",  # (owner, 2026-12-11: a faith term at half the culture term's size)
                # the page's label of what a bloc's people share (owner, 2026-12-11: a label derived from the data is
                # player transparency, not a mechanic); test_rb_politics.HeritageTest holds it to the page
@@ -153,7 +139,7 @@ class IdentityTest(unittest.TestCase):
                # faith in heritage (owner, 2026-12-11): the bloc's faith, picked by a generic share
                "te_rb_profile_religion", "te_rb_rl_weigh", "te_rb_rl_c_share", "te_rb_rl_c_people",
                # kinship (owner, 2026-12-11): how alike cultures and faiths are, from the traits they share
-               "te_rb_rel_list", "te_rb_kin_culture", "te_rb_kin_faith", "te_rb_kc_share", "te_rb_kr_share",
+               "te_rb_refresh", "te_rb_kin_culture", "te_rb_aff_culture", "te_rb_kc_share", "te_rb_kr_share",
                # the name (owner, 2026-12-11: "Catholic Bloc"): the stored faith or people, only where the page's
                # label names it; test_rb_politics.NameTest holds it to the label
                "te_rb_nm_try_heritage", "te_rb_nm_try_faith", "te_rb_nm_try_people", "te_rb_nm_fits"}

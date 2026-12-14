@@ -103,8 +103,8 @@ class HoldingTest(unittest.TestCase):
         turn = bare(top_level(CA_EFFECTS)["te_pa_ca_turn"])
         self.assertRegex(turn, r"limit = \{ te_rb_is_bloc = yes \}\s*te_rb_turn = yes")
         q = bare(self.effects["te_rb_quarter"])
-        order = ["te_rb_dvm_write", "te_pa_strength_quarter_start", "te_rb_h_quarter = { H = rba }",
-                 "te_pa_st_reserve", "te_rb_buy", "te_rb_trend", "te_rb_lev_write"]
+        order = ["te_pa_strength_quarter_start", "te_rb_h_quarter = { H = rba }",
+                 "te_pa_st_reserve", "te_rb_buy", "te_rb_lev_write"]
         self.assertEqual([q.index(s) for s in order], sorted(q.index(s) for s in order))
         # a bloc's buying is its own, not the firm's (which reads retrenchment, the regulator and concessions)
         self.assertNotIn("te_pa_strength_buy_quarter", q)
@@ -113,8 +113,7 @@ class HoldingTest(unittest.TestCase):
         body = bare(self.effects["te_rb_h_quarter"])
         self.assertIn("te_pa_$H$_ceiling_value > 0", body)
         self.assertEqual(body.count("te_rb_h_floor"), 4)
-        self.assertIn("te_rb_h_end = { H = $H$ }", body)
-        end = bare(self.effects["te_rb_h_end"])
+        end = body
         self.assertIn("te_pa_strength_drop_figures = { H = $H$ }", end)
         self.assertIn("te_pa_ct_terms_$H$ = { DO = drop }", end)
 

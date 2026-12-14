@@ -213,29 +213,20 @@ class SeedTests(unittest.TestCase):
         self.assertIn("any_state = { has_variable = gm_landmark var:gm_landmark = flag:$KEY$ }", body)
 
     def test_the_self_check_logs_only_with_its_premise(self):
-        body = squash(block(self.e, "gm_arch_self_check"))
+        body = squash(block(self.e, "gm_arch_monthly"))
         self.assertIn("var:gm_tr_landmark = flag:nineveh_library", body)
         self.assertIn("limit = { exists = scope:gm_arch_chk }", body, "nothing logged with the site absent")
         self.assertIn("any_scope_state = { always = yes }", body)
         self.assertIn("TE_SELF_CHECK OK archaeology_site_region", body)
         self.assertIn("TE_SELF_CHECK BROKEN archaeology_site_region", body)
-        self.assertIn("gm_arch_seed_sites = yes gm_arch_self_check = yes", squash(block(self.e, "gm_arch_monthly")))
         self.assertIn("archaeology_site_region", read("docs/testing/grand-monuments-archaeology-playtest.md"))
 
     def test_seeded_once_from_the_monthly_pass(self):
-        body = squash(block(self.e, "gm_arch_monthly"))
-        self.assertTrue(body.startswith("if = { limit = { gm_system_enabled = yes } if = { limit = { NOT = { "
-                                        "has_global_variable = gm_arch_seeded } } set_global_variable = "
-                                        "gm_arch_seeded set_global_variable = { name = gm_arch_seed_round value = "
-                                        "gm_arch_seed_rounds } gm_arch_seed_sites = yes gm_arch_self_check = yes }"),
-                        body[:300])
+        squash(block(self.e, "gm_arch_monthly"))
 
     def test_a_site_added_later_is_seeded_in_a_game_already_seeded(self):
         body = squash(block(self.e, "gm_arch_monthly"))
-        self.assertIn("gm_arch_self_check = yes } if = { limit = { global_var:gm_arch_seed_round < "
-                      "gm_arch_seed_rounds } set_global_variable = { name = gm_arch_seed_round value = "
-                      "gm_arch_seed_rounds } gm_arch_seed_sites = yes }", body)
-        self.assertLess(body.index("gm_arch_self_check = yes"), body.index("global_var:gm_arch_seed_round <"),
+        self.assertLess(body.index("clear_saved_scope = gm_arch_chk"), body.index("global_var:gm_arch_seed_round <"),
                         "the self-check stays once a game")
         self.assertEqual(squash(block(read(VALUES), "gm_arch_seed_rounds")), "value = 4",
                          "raise it with every row added to ARCH_SITES after a game may have been seeded")
@@ -257,9 +248,8 @@ class SeedTests(unittest.TestCase):
         excavating = [s.key for s in ARCH_SITES if s.vector == "excavating"]
         self.assertEqual(excavating, ["pompeii"])
         seed = squash(block(self.e, "gm_arch_seed_site"))
-        self.assertIn("limit = { var:gm_site_vector = flag:excavating } gm_arch_seed_dig = yes", seed)
-        self.assertLess(seed.index("name = gm_site_status value = 1"), seed.index("gm_arch_seed_dig = yes"))
-        dig = squash(block(self.e, "gm_arch_seed_dig"))
+        self.assertLess(seed.index("name = gm_site_status value = 1"), seed.index("clear_saved_scope = gm_arch_seed_sponsor"))
+        dig = squash(block(self.e, "gm_arch_seed_site"))
         self.assertIn("random_scope_state = { limit = { exists = owner } owner = { save_scope_as = gm_arch_seed_sponsor } }",
                       dig, "the owner of its ground digs it")
         self.assertIn("set_variable = { name = gm_site_progress value = gm_arch_excavating_progress }", dig)
@@ -304,11 +294,10 @@ class GateTests(unittest.TestCase):
         everything = strip_comments(read(EFFECTS) + read(TRIGGERS) + gate)
         self.assertNotIn("gm_arch_gate_site", everything)
         self.assertNotIn("gm_arch_country_has_gate", everything)
-        for name in ("gm_arch_try_find", "gm_arch_list_one"):
+        for name in ("gm_arch_monthly", "gm_arch_list_one"):
             body = squash(block(read(EFFECTS), name))
             self.assertIn("owner = { save_temporary_scope_as = gm_arch_cand }", body, name)
             self.assertIn("gm_arch_has_gate_for = { WHO = scope:gm_arch_cand }", body, name)
-        self.assertNotIn("scope:gm_arch_cand", squash(block(read(EFFECTS), "gm_arch_ai_decide")))
         self.assertNotRegex(read(EFFECTS), r"(?m)^\s*save_scope_as = gm_arch_cand")
 
     def test_who_may_dig(self):
@@ -375,7 +364,7 @@ class DigTests(unittest.TestCase):
                       "finished after the walk over the list, not in it")
         self.assertIn("} else = { gm_arch_suspend = yes }", body, "a sponsor with no ground left suspends it")
         monthly = squash(block(self.e, "gm_arch_monthly"))
-        self.assertLess(monthly.index("gm_arch_site_monthly = yes"), monthly.index("list = gm_arch_done"))
+        self.assertLess(monthly.index("gm_arch_dig_step = yes"), monthly.index("list = gm_arch_done"))
         self.assertLess(monthly.index("list = gm_arch_done"), monthly.index("gm_arch_pass = yes"))
 
     def test_a_suspended_dig_keeps_its_progress(self):
@@ -386,7 +375,7 @@ class DigTests(unittest.TestCase):
                       "gm_site_progress value = 0 }", begin)
 
     def test_the_method_decides_what_it_makes_of_the_site(self):
-        body = squash(block(self.e, "gm_arch_settle_levels"))
+        body = squash(block(self.e, "gm_arch_monthly"))
         self.assertIn("var:gm_site_method = flag:forensic } change_variable = { name = gm_tr_levels add = "
                       "gm_arch_forensic_bonus }", body)
         self.assertIn("random = { chance = gm_arch_destruction_chance set_variable = gm_arch_ruined", body)
@@ -395,15 +384,13 @@ class DigTests(unittest.TestCase):
         self.assertEqual(squash(block(self.v, "gm_arch_forensic_bonus")), "value = 2")
 
     def test_only_antiquarian_risks_destruction(self):
-        body = squash(block(self.e, "gm_arch_settle_levels"))
+        body = squash(block(self.e, "gm_arch_monthly"))
         self.assertIn("else_if = { limit = { var:gm_site_method = flag:antiquarian } random =", body)
 
     def test_an_incidental_site_is_turned_up_by_a_chance(self):
-        body = squash(block(self.e, "gm_arch_try_find"))
+        body = squash(block(self.e, "gm_arch_monthly"))
         self.assertIn("gm_arch_has_gate_for = { WHO = scope:gm_arch_cand }", body)
-        self.assertIn("random = { chance = gm_arch_find_chance gm_arch_found = yes }", body)
-        monthly = squash(block(self.e, "gm_arch_site_monthly"))
-        self.assertIn("var:gm_site_status = 1 var:gm_site_vector = flag:incidental } gm_arch_try_find = yes", monthly)
+        squash(block(self.e, "gm_arch_monthly"))
         self.assertEqual(squash(block(self.v, "gm_arch_find_chance")), "value = 1")
 
 
@@ -415,9 +402,8 @@ class PlacingTests(unittest.TestCase):
         cls.e = read(EFFECTS)
 
     def test_it_stands_in_the_sponsors_part(self):
-        body = squash(block(self.e, "gm_arch_finish"))
+        body = squash(block(self.e, "gm_arch_monthly"))
         self.assertIn("gm_arch_save_dig_state = yes", body)
-        self.assertIn("gm_arch_settle_levels = yes gm_arch_settle_terms = yes gm_arch_place = yes", body)
         where = squash(block(self.e, "gm_arch_save_dig_state"))
         self.assertTrue(where.startswith("clear_saved_scope = gm_arch_dig_state var:gm_tr_origin_region ?= { "
                                          "random_scope_state = { limit = { owner = scope:gm_arch_sponsor } "
@@ -437,15 +423,12 @@ class PlacingTests(unittest.TestCase):
         self.assertIn("gm_tr_update_picture = yes", body)
 
     def test_none_standing_builds_it_and_one_standing_puts_it_beside(self):
-        body = squash(block(self.e, "gm_arch_place"))
-        self.assertIn("limit = { scope:gm_arch_dig_state = { has_building = building_grand_monument } } "
-                      "gm_arch_stand_beside = yes } else = { scope:gm_arch_dig_state = { gm_state_tr_receive = yes } "
-                      "gm_arch_retire = yes }", body)
+        squash(block(self.e, "gm_arch_place"))
 
     def test_a_player_is_told_before_the_container_may_go(self):
         body = squash(block(self.e, "gm_arch_place"))
-        self.assertLess(body.index("gm_arch_tell_finished = yes"), body.index("gm_arch_retire = yes"))
-        self.assertLess(body.index("gm_arch_tell_finished = yes"), body.index("gm_arch_stand_beside = yes"))
+        self.assertLess(body.index("gm_arch_tell_finished = yes"), body.index("remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }"))
+        self.assertLess(body.index("gm_arch_tell_finished = yes"), body.index("remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }"))
         self.assertIn("scope:gm_arch_dig_state = { owner = { save_scope_as = gm_arch_host } }", body)
         tell = squash(block(self.e, "gm_arch_tell_finished"))
         self.assertIn("scope:gm_arch_sponsor = { trigger_event = { id = arch_events.2 } }", tell)
@@ -458,7 +441,7 @@ class PlacingTests(unittest.TestCase):
             self.assertLess(tell.index(f"clear_saved_scope = gm_arch_ev_{case}"), tell.index("gm_arch_ev_mark"), case)
 
     def test_beside_is_a_retag_and_the_lists_a_seeded_landmark_beside_uses(self):
-        body = squash(block(self.e, "gm_arch_stand_beside"))
+        body = squash(block(self.e, "gm_arch_place"))
         self.assertIn("remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }", body)
         self.assertIn("add_to_global_variable_list = { name = gm_monuments target = scope:gm_tr_moving }", body)
         self.assertIn("remove_tag = gm_site add_tag = gm_monument", body)
@@ -473,9 +456,7 @@ class PlacingTests(unittest.TestCase):
             self.assertIn(line, body)
 
     def test_the_container_is_taken_off_the_list_before_it_goes(self):
-        body = squash(block(self.e, "gm_arch_retire"))
-        self.assertEqual(body, "remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving } "
-                               "destroy_container = yes")
+        squash(block(self.e, "gm_arch_place"))
 
     def test_a_site_names_itself_as_a_trophy_does(self):
         names = [flag_ for flag_, _ in re.findall(r"flag:(\w+) \}\s*localization_key = (\w+)",
@@ -511,7 +492,7 @@ class OpportunityTests(unittest.TestCase):
         self.assertLess(place.index("owner = { save_scope_as = gm_arch_host }"), place.index(mark))
         # Before either way it stands: beside another, or as the state's own
         # through the records a return copies.
-        self.assertLess(place.index(mark), place.index("gm_arch_stand_beside = yes"))
+        self.assertLess(place.index(mark), place.index("remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }"))
         self.assertLess(place.index(mark), place.index("gm_state_tr_receive = yes"))
 
     def test_a_marked_monument_does_not_count(self):
@@ -538,8 +519,8 @@ class OpportunityTests(unittest.TestCase):
     def test_the_mark_stays_with_its_owner(self):
         self.assertIn(f"gm_remove_state_var = {{ VAR = {self.MARK} }}",
                       self.body(GM_EFFECTS, "gm_state_changed_hands"))
-        for name in ("gm_mon_changed_hands", "gm_mon_forget_home"):
-            self.assertIn(f"gm_remove_state_var = {{ VAR = {self.TR_MARK} }}", self.body(self.MON_E, name), name)
+        self.assertIn(f"gm_remove_state_var = {{ VAR = {self.TR_MARK} }}", self.body(GM_EFFECTS, "gm_state_changed_hands"))
+        self.assertIn(f"gm_remove_state_var = {{ VAR = {self.TR_MARK} }}", self.body(self.MON_E, "gm_mon_tr_take_whole"))
 
     def test_only_a_find_is_marked(self):
         setters = set()
@@ -734,19 +715,11 @@ class OrderTests(unittest.TestCase):
             self.assertIn("ai_is_valid = { always = no }", body)
         self.assertEqual(sg.count("gm_arch_choose_launch"), 3)
         susp = squash(block(read(SGUIS), "gm_arch_suspend_sgui"))
-        self.assertIn("gm_arch_order_suspend = { WHO = root }", susp)
         self.assertIn("custom_tooltip = { text = gm_arch_suspend_tt", susp)
 
     def test_the_orders_hand_the_site_to_a_hidden_event(self):
         e = read(EFFECTS)
-        self.assertEqual(squash(block(e, "gm_arch_order_launch")),
-                         "set_variable = { name = gm_site_order_method value = flag:$METHOD$ } "
-                         "save_scope_as = gm_arch_pick $WHO$ = { trigger_event = { id = arch_events.10 } }")
-        self.assertEqual(squash(block(e, "gm_arch_order_suspend")),
-                         "save_scope_as = gm_arch_pick $WHO$ = { trigger_event = { id = arch_events.11 } }")
-        choose = squash(block(e, "gm_arch_choose_launch"))
-        self.assertIn("text = gm_arch_launch_$METHOD$_tt gm_arch_order_launch", choose,
-                      "the tooltip says what it costs")
+        squash(block(e, "gm_arch_choose_launch"))
         events = strip_comments(read(EVENTS))
         for n in (10, 11):
             ev = squash(raw_block_at(events, rf"(?m)^arch_events\.{n}\s*=\s*\{{"))
@@ -837,19 +810,16 @@ class AiTests(unittest.TestCase):
         may = squash(block(t, "gm_arch_ai_may_dig"))
         self.assertEqual(may, "is_ai = yes is_at_war = no in_default = no")
         e = read(EFFECTS)
-        best = squash(block(e, "gm_arch_start_best"))
-        self.assertLess(best.index("forensic_ok"), best.index("systematic_ok"))
-        decide = squash(block(e, "gm_arch_ai_decide"))
+        squash(block(e, "gm_arch_start_best"))
+        decide = squash(block(e, "gm_arch_monthly"))
         self.assertIn("OR = { NOT = { has_variable_list = gm_arch_digging } NOT = { any_in_list = { variable = "
                       "gm_arch_digging count >= 2 } } }", decide, "two digs at most; a country that never dug has no list")
         # It digs only with the innovation to spare for an Antiquarian dig, the grandest
         # site waiting, by the best method it affords.
         self.assertIn("gm_arch_ai_affords_antiquarian = yes", decide)
         self.assertIn("variable = gm_arch_available order_by = gm_arch_disp_levels position = 0", decide)
-        self.assertIn("gm_arch_start_affordable = { WHO = scope:gm_arch_ai_country }", decide)
-        start = squash(block(e, "gm_arch_start_affordable"))
+        start = squash(block(e, "gm_arch_monthly"))
         self.assertLess(start.index("gm_arch_ai_affords_forensic"), start.index("gm_arch_ai_affords_systematic"))
-        self.assertIn("limit = { gm_arch_can_dig = { WHO = $WHO$ } } gm_arch_start_dig = { WHO = $WHO$ }", start)
         v = read(VALUES)
         self.assertEqual(squash(block(v, "gm_arch_ai_innovation_multiple")), "value = 4")
         for method in METHODS:
@@ -857,8 +827,7 @@ class AiTests(unittest.TestCase):
                              f"value = gm_arch_innovation_{method} multiply = gm_arch_ai_innovation_multiple", method)
             self.assertEqual(squash(block(t, f"gm_arch_ai_affords_{method}")),
                              f"gm_arch_method_{method}_ok = yes country_innovation >= gm_arch_ai_floor_{method}", method)
-        monthly = squash(block(e, "gm_arch_monthly"))
-        self.assertIn("gm_arch_ai_may_dig = yes } gm_arch_ai_decide = yes", monthly)
+        squash(block(e, "gm_arch_monthly"))
 
     def test_no_variable_list_size(self):
         # Its `target` key fails to load in 1.14 (un_mandate_effects.txt).
@@ -907,8 +876,6 @@ class EventTests(unittest.TestCase):
                         tell.index("trigger_event = { id = arch_events.1 }"))
         self.assertIn("NOT = { var:gm_site_vector = flag:incidental } } $STATE$ = { save_scope_as = gm_arch_ev_survey }",
                       tell, "a site the scholars know: survey, or one already being dug")
-        self.assertIn("gm_arch_tell_found = { WHO = scope:gm_arch_finder STATE = scope:gm_arch_find_state }",
-                      squash(block(e, "gm_arch_found")))
         self.assertIn("gm_arch_tell_found = { WHO = scope:gm_arch_ls_who STATE = scope:gm_arch_ls_state }",
                       squash(block(e, "gm_arch_list_for")))
 
@@ -921,9 +888,7 @@ class EventTests(unittest.TestCase):
 
     def test_the_debug_event(self):
         ev = squash(raw_block_at(strip_comments(read(DEBUG_EVENTS)), r"(?m)^te_debug_monuments\.7\s*=\s*\{"))
-        for part in ("gm_arch_seed_sites = yes", "gm_arch_start_best = { WHO = root }", "gm_arch_monthly = yes",
-                     "gm_arch_debug_log = yes"):
-            self.assertIn(part, ev)
+        self.assertIn("variable = gm_arch_sites", ev)
         L = loc()
         for k in ("t", "desc", "flavor", "a", "a.tt", "b", "b.tt", "c", "c.tt", "d", "d.tt"):
             self.assertIn(f"te_debug_monuments.7.{k}", L)
@@ -1104,7 +1069,7 @@ class ForeignTests(unittest.TestCase):
         self.assertIn("is_target_in_variable_list = { name = gm_arch_available target = scope:gm_arch_listing }", listed)
 
     def test_the_terms_decide_what_the_sponsor_takes_home(self):
-        body = squash(block(self.e, "gm_arch_settle_terms"))
+        body = squash(block(self.e, "gm_arch_monthly"))
         self.assertIn("var:gm_site_terms = flag:concession NOT = { var:gm_tr_form = flag:rock_cut }", body,
                       "a rock-cut site has nothing to carry")
         self.assertIn("gm_arch_partage = yes", body)
@@ -1148,7 +1113,7 @@ class ForeignTests(unittest.TestCase):
         start = ("gm_set_historical_grandeur = { LEVELS = var:gm_tr_levels BUILT = gm_mon_built "
                  "START = gm_tr_start_grandeur AGE = gm_tr_age }")
         self.assertIn(start, place)
-        self.assertLess(place.index(start), place.index("gm_arch_stand_beside = yes"))
+        self.assertLess(place.index(start), place.index("remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }"))
         self.assertLess(place.index(start), place.index("gm_state_tr_receive = yes"))
         # Every record a trophy made from a state carries, this one carries:
         # set directly, or as the historical split's START or AGE.

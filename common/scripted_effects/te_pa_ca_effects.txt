@@ -544,7 +544,16 @@ te_pa_ca_resume = {
 			# a Criminal Network's own waits (te_crim_*, which CA_MONTH_STAMPS can't name)
 			if = {
 				limit = { var:te_pa_ca_type ?= 3 }
-				te_crim_resume = yes
+				# Network scope, te_pa_ca_resume (scope:te_pa_home its country, te_pa_off_gap set): its own waits move on by the months
+				# the rule was off, so a task force keeps its term and an action its wait (steps 3a and 3b): the task force's month,
+				# Prosecute's, Raid's and the Purge's, Intimidate's and Assassinate's.
+				te_pa_month_shift = { VAR = te_crim_tf_m }
+				te_pa_month_shift = { VAR = te_crim_pros_m }
+				te_pa_month_shift = { VAR = te_crim_raid_m }
+				te_pa_month_shift = { VAR = te_crim_purge_m }
+				te_pa_month_shift = { VAR = te_crim_intim_m }
+				te_pa_month_shift = { VAR = te_crim_assn_m }
+				te_pa_month_shift = { VAR = te_crim_stall_m }
 			}
 		}
 	}

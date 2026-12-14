@@ -53,7 +53,38 @@ gm_arch_monthly = {
 			set_global_variable = gm_arch_seeded
 			set_global_variable = { name = gm_arch_seed_round value = gm_arch_seed_rounds }
 			gm_arch_seed_sites = yes
-			gm_arch_self_check = yes
+			# No scope, once a game after the seeding. The one engine fact nobody has seen
+			# hold: that a stored state region is still one a state can be found in. With the
+			# first site absent it logs nothing, so OK cannot be a false pass. The fallback is
+			# in docs/testing/grand-monuments-archaeology-playtest.md.
+			clear_saved_scope = gm_arch_chk
+			if = {
+				limit = { has_global_variable_list = gm_arch_sites }
+				random_in_global_list = {
+					variable = gm_arch_sites
+					limit = {
+						has_variable = gm_tr_landmark
+						var:gm_tr_landmark = flag:nineveh_library
+					}
+					save_scope_as = gm_arch_chk
+				}
+			}
+			if = {
+				limit = { exists = scope:gm_arch_chk }
+				scope:gm_arch_chk = {
+					if = {
+						limit = {
+							var:gm_tr_origin_region ?= {
+								any_scope_state = { always = yes }
+							}
+						}
+						debug_log = "TE_SELF_CHECK OK archaeology_site_region (a site's stored state region finds its states)"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN archaeology_site_region (a site's stored state region finds no state, so no site will be listed, found or dug: take the fallback in docs/testing/grand-monuments-archaeology-playtest.md)"
+					}
+				}
+			}
 		}
 		# A site added since a game was seeded is seeded the next month: the
 		# seeding makes no site twice (gm_arch_seed_site), so running it again
@@ -69,11 +100,151 @@ gm_arch_monthly = {
 			limit = { has_global_variable_list = gm_arch_sites }
 			every_in_global_list = {
 				variable = gm_arch_sites
-				gm_arch_site_monthly = yes
+				# Container scope, from gm_arch_monthly. A dig goes on a month; an incidental
+				# site that nobody has found may be.
+				if = {
+					limit = { gm_arch_site_digging = yes }
+					gm_arch_dig_step = yes
+				}
+				else_if = {
+					limit = {
+						has_variable = gm_site_status
+						var:gm_site_status = 1
+						var:gm_site_vector = flag:incidental
+					}
+					# Container scope. An incidental site whose ground belongs to a country with the
+					# technology that gates it: a monthly chance (gm_arch_find_chance) that the
+					# plough, the railway cutting or a hiker turns it up. The finder is one of the
+					# ground's owners with the technology, and the state its part.
+					save_scope_as = gm_arch_find_site
+					clear_saved_scope = gm_arch_finder
+					clear_saved_scope = gm_arch_find_state
+					var:gm_tr_origin_region ?= {
+						random_scope_state = {
+							limit = {
+								exists = owner
+								owner = { save_temporary_scope_as = gm_arch_cand }
+								scope:gm_arch_find_site = { gm_arch_has_gate_for = { WHO = scope:gm_arch_cand } }
+							}
+							save_scope_as = gm_arch_find_state
+							owner = { save_scope_as = gm_arch_finder }
+						}
+					}
+					if = {
+						limit = {
+							exists = scope:gm_arch_finder
+							exists = scope:gm_arch_find_state
+						}
+						random = {
+							chance = gm_arch_find_chance
+							# Container scope (scope:gm_arch_finder, scope:gm_arch_find_state). It is known
+							# now, and open to whoever may dig its ground with the technology. A player
+							# finder is told at once (arch_events.1); any other player who may dig it is
+							# told when the pass first lists it for them, and the AI finds it in its list.
+							set_variable = { name = gm_site_status value = 2 }
+							debug_log = "TE_MONUMENTS: site turned up (incidental)"
+							gm_arch_tell_found = { WHO = scope:gm_arch_finder STATE = scope:gm_arch_find_state }
+						}
+					}
+				}
 			}
 			every_in_list = {
 				list = gm_arch_done
-				gm_arch_finish = yes
+				# Container scope, from gm_arch_monthly's walk of gm_arch_done. The method
+				# decides what the dig makes of it (gm_arch_settle_levels), the terms what the
+				# sponsor takes home from a dig abroad (gm_arch_settle_terms), then it stands
+				# in the state it was dug in, or the dig is suspended if the sponsor may dig
+				# there no longer.
+				clear_saved_scope = gm_arch_sponsor
+				clear_saved_scope = gm_arch_dig_state
+				var:gm_site_sponsor ?= { save_scope_as = gm_arch_sponsor }
+				if = {
+					limit = { exists = scope:gm_arch_sponsor }
+					gm_arch_save_dig_state = yes
+				}
+				# Its state's building was rebuilt today (another dig finished there this
+				# month, or a return): placing it rebuilds the building again, which must
+				# wait (gm_tr_return_home's note). It stays at 100 and finishes next month,
+				# before its method is settled, so a Forensic bonus is not added twice.
+				if = {
+					limit = {
+						exists = scope:gm_arch_dig_state
+						scope:gm_arch_dig_state = {
+							NOT = { has_variable = gm_rebuilding }
+						}
+					}
+					# Container scope. What the method made of the dig. A Forensic dig adds a few
+					# levels; an Antiquarian one risks Stratigraphic Destruction, which halves what
+					# it finds (at least 3). gm_arch_ruined tells the sponsor which it was.
+					if = {
+						limit = { has_variable = gm_arch_ruined }
+						remove_variable = gm_arch_ruined
+					}
+					if = {
+						limit = { var:gm_site_method = flag:forensic }
+						change_variable = { name = gm_tr_levels add = gm_arch_forensic_bonus }
+					}
+					else_if = {
+						limit = { var:gm_site_method = flag:antiquarian }
+						random = {
+							chance = gm_arch_destruction_chance
+							set_variable = gm_arch_ruined
+							set_variable = {
+								name = gm_tr_levels
+								value = {
+									value = var:gm_tr_levels
+									divide = 2
+									ceiling = yes
+									min = 3
+								}
+							}
+						}
+					}
+					# Container scope (scope:gm_arch_sponsor, scope:gm_arch_dig_state). What a dig
+					# abroad leaves its sponsor (rework spec § 3). Under an Excavation Concession,
+					# the partage: half the levels go to the sponsor's capital as a trophy
+					# (gm_arch_partage), save at a rock-cut site, which has nothing to carry off.
+					# Under a Permit, or at a rock-cut site, the finds stay and the sponsor gains
+					# Foreign Scholarship. gm_arch_partaged and gm_arch_scholar tell the events.
+					if = {
+						limit = { has_variable = gm_arch_partaged }
+						remove_variable = gm_arch_partaged
+					}
+					if = {
+						limit = { has_variable = gm_arch_scholar }
+						remove_variable = gm_arch_scholar
+					}
+					if = {
+						limit = {
+							has_variable = gm_site_terms
+							var:gm_site_terms = flag:concession
+							NOT = { var:gm_tr_form = flag:rock_cut }
+							gm_arch_disp_levels >= 2
+							scope:gm_arch_sponsor = { exists = capital }
+						}
+						gm_arch_partage = yes
+					}
+					else_if = {
+						limit = {
+							has_variable = gm_site_terms
+							OR = {
+								var:gm_site_terms = flag:concession
+								var:gm_site_terms = flag:permit
+							}
+						}
+						set_variable = gm_arch_scholar
+						scope:gm_arch_sponsor = {
+							add_modifier = { name = gm_arch_scholarship days = 3650 }
+						}
+					}
+					gm_arch_place = yes
+				}
+				else_if = {
+					limit = {
+						NOT = { exists = scope:gm_arch_dig_state }
+					}
+					gm_arch_suspend = yes
+				}
 			}
 		}
 		gm_arch_pass = yes
@@ -82,7 +253,64 @@ gm_arch_monthly = {
 				has_variable = gm_arch_listed
 				gm_arch_ai_may_dig = yes
 			}
-			gm_arch_ai_decide = yes
+			# Country scope, monthly, an AI at peace and out of default (gm_arch_ai_may_dig)
+			# that is listed. With a site waiting, fewer than two digs going and the weekly
+			# innovation to spare for at least an Antiquarian dig (gm_arch_ai_affords_<method>:
+			# four times what the method diverts), one month in twelve it opens the grandest
+			# site waiting, by the best method it affords: Forensic, then Systematic, then
+			# Antiquarian (gm_arch_start_affordable). The diverted innovation is the brake,
+			# as for a player.
+			if = {
+				limit = {
+					has_variable = gm_arch_open_count
+					var:gm_arch_open_count > 0
+					# any_in_list's count, not variable_list_size, whose key fails to load in 1.14;
+					# a country that has never dug has no list
+					OR = {
+						NOT = { has_variable_list = gm_arch_digging }
+						NOT = { any_in_list = { variable = gm_arch_digging count >= 2 } }
+					}
+					gm_arch_ai_affords_antiquarian = yes
+				}
+				random = {
+					chance = 8
+					clear_saved_scope = gm_arch_ai_pick
+					save_scope_as = gm_arch_ai_country
+					ordered_in_list = {
+						variable = gm_arch_available
+						order_by = gm_arch_disp_levels
+						position = 0
+						check_range_bounds = no
+						save_scope_as = gm_arch_ai_pick
+					}
+					if = {
+						limit = { exists = scope:gm_arch_ai_pick }
+						scope:gm_arch_ai_pick = {
+							# Container scope. $WHO$, an AI, digs the site by the best method whose
+							# innovation it can spare (gm_arch_ai_affords_<method>), Antiquarian at worst
+							# (gm_arch_ai_decide has checked that one).
+							if = {
+								limit = { scope:gm_arch_ai_country = { gm_arch_ai_affords_forensic = yes } }
+								set_variable = { name = gm_site_order_method value = flag:forensic }
+							}
+							else_if = {
+								limit = { scope:gm_arch_ai_country = { gm_arch_ai_affords_systematic = yes } }
+								set_variable = { name = gm_site_order_method value = flag:systematic }
+							}
+							else = {
+								set_variable = { name = gm_site_order_method value = flag:antiquarian }
+							}
+							if = {
+								limit = { gm_arch_can_dig = { WHO = scope:gm_arch_ai_country } }
+								gm_arch_start_dig = { WHO = scope:gm_arch_ai_country }
+							}
+							else = {
+								remove_variable = gm_site_order_method
+							}
+						}
+					}
+				}
+			}
 		}
 		# A player the pass has listed is refreshed now: the cost and the drain
 		# variables follow the digs this month's pass counted, a finished dig's
@@ -151,41 +379,6 @@ gm_arch_seed_sites = {
 	gm_arch_seed_site = { KEY = mogao_caves STATE = STATE_GANSU TECH = steam_donkey VECTOR = incidental FORM = rock_cut LEVEL = 3 BUILT = 1000 DEDICATION = historic }
 	gm_arch_seed_site = { KEY = khajuraho STATE = STATE_BUNDELKHAND TECH = romanticism VECTOR = survey FORM = pillar LEVEL = 3 BUILT = 1000 DEDICATION = historic }
 	gm_arch_seed_site = { KEY = hampi STATE = STATE_KURNOOL TECH = empiricism VECTOR = survey FORM = pillar LEVEL = 3 BUILT = 1500 DEDICATION = historic }
-}
-
-# No scope, once a game after the seeding. The one engine fact nobody has seen
-# hold: that a stored state region is still one a state can be found in. With the
-# first site absent it logs nothing, so OK cannot be a false pass. The fallback is
-# in docs/testing/grand-monuments-archaeology-playtest.md.
-gm_arch_self_check = {
-	clear_saved_scope = gm_arch_chk
-	if = {
-		limit = { has_global_variable_list = gm_arch_sites }
-		random_in_global_list = {
-			variable = gm_arch_sites
-			limit = {
-				has_variable = gm_tr_landmark
-				var:gm_tr_landmark = flag:nineveh_library
-			}
-			save_scope_as = gm_arch_chk
-		}
-	}
-	if = {
-		limit = { exists = scope:gm_arch_chk }
-		scope:gm_arch_chk = {
-			if = {
-				limit = {
-					var:gm_tr_origin_region ?= {
-						any_scope_state = { always = yes }
-					}
-				}
-				debug_log = "TE_SELF_CHECK OK archaeology_site_region (a site's stored state region finds its states)"
-			}
-			else = {
-				debug_log = "TE_SELF_CHECK BROKEN archaeology_site_region (a site's stored state region finds no state, so no site will be listed, found or dug: take the fallback in docs/testing/grand-monuments-archaeology-playtest.md)"
-			}
-		}
-	}
 }
 
 # Any scope. A site container with the records of the monument it will be.
@@ -273,7 +466,28 @@ gm_arch_seed_site = {
 				# Being dug when the game begins (Pompeii): a dig already under way.
 				if = {
 					limit = { var:gm_site_vector = flag:excavating }
-					gm_arch_seed_dig = yes
+					# Container scope, a site just seeded with VECTOR = excavating: being dug when
+					# the game begins, as Pompeii was from 1748. The owner of its ground digs it by
+					# the Antiquarian method, part done (gm_arch_excavating_progress), and pays for
+					# it from the first month; it may suspend it or, with Empiricism, start it again
+					# by Systematic Stratigraphy, keeping the progress. With no owner, it waits as a
+					# known site with the progress made.
+					clear_saved_scope = gm_arch_seed_sponsor
+					var:gm_tr_origin_region ?= {
+						random_scope_state = {
+							limit = { exists = owner }
+							owner = { save_scope_as = gm_arch_seed_sponsor }
+						}
+					}
+					set_variable = { name = gm_site_progress value = gm_arch_excavating_progress }
+					if = {
+						limit = { exists = scope:gm_arch_seed_sponsor }
+						set_variable = { name = gm_site_method value = flag:antiquarian }
+						gm_arch_begin_dig = { WHO = scope:gm_arch_seed_sponsor }
+					}
+					else = {
+						set_variable = { name = gm_site_status value = 2 }
+					}
 				}
 			}
 		}
@@ -293,89 +507,7 @@ gm_arch_seed_site = {
 	}
 }
 
-# Container scope, a site just seeded with VECTOR = excavating: being dug when
-# the game begins, as Pompeii was from 1748. The owner of its ground digs it by
-# the Antiquarian method, part done (gm_arch_excavating_progress), and pays for
-# it from the first month; it may suspend it or, with Empiricism, start it again
-# by Systematic Stratigraphy, keeping the progress. With no owner, it waits as a
-# known site with the progress made.
-gm_arch_seed_dig = {
-	clear_saved_scope = gm_arch_seed_sponsor
-	var:gm_tr_origin_region ?= {
-		random_scope_state = {
-			limit = { exists = owner }
-			owner = { save_scope_as = gm_arch_seed_sponsor }
-		}
-	}
-	set_variable = { name = gm_site_progress value = gm_arch_excavating_progress }
-	if = {
-		limit = { exists = scope:gm_arch_seed_sponsor }
-		set_variable = { name = gm_site_method value = flag:antiquarian }
-		gm_arch_begin_dig = { WHO = scope:gm_arch_seed_sponsor }
-	}
-	else = {
-		set_variable = { name = gm_site_status value = 2 }
-	}
-}
-
 # ---- A site's month ---------------------------------------------------------------------------------
-# Container scope, from gm_arch_monthly. A dig goes on a month; an incidental
-# site that nobody has found may be.
-gm_arch_site_monthly = {
-	if = {
-		limit = { gm_arch_site_digging = yes }
-		gm_arch_dig_step = yes
-	}
-	else_if = {
-		limit = {
-			has_variable = gm_site_status
-			var:gm_site_status = 1
-			var:gm_site_vector = flag:incidental
-		}
-		gm_arch_try_find = yes
-	}
-}
-
-# Container scope. An incidental site whose ground belongs to a country with the
-# technology that gates it: a monthly chance (gm_arch_find_chance) that the
-# plough, the railway cutting or a hiker turns it up. The finder is one of the
-# ground's owners with the technology, and the state its part.
-gm_arch_try_find = {
-	save_scope_as = gm_arch_find_site
-	clear_saved_scope = gm_arch_finder
-	clear_saved_scope = gm_arch_find_state
-	var:gm_tr_origin_region ?= {
-		random_scope_state = {
-			limit = {
-				exists = owner
-				owner = { save_temporary_scope_as = gm_arch_cand }
-				scope:gm_arch_find_site = { gm_arch_has_gate_for = { WHO = scope:gm_arch_cand } }
-			}
-			save_scope_as = gm_arch_find_state
-			owner = { save_scope_as = gm_arch_finder }
-		}
-	}
-	if = {
-		limit = {
-			exists = scope:gm_arch_finder
-			exists = scope:gm_arch_find_state
-		}
-		random = {
-			chance = gm_arch_find_chance
-			gm_arch_found = yes
-		}
-	}
-}
-
-# Container scope (scope:gm_arch_finder, scope:gm_arch_find_state). It is known
-# now, and open to whoever may dig its ground with the technology. A player
-# finder is told at once (arch_events.1); any other player who may dig it is
-# told when the pass first lists it for them, and the AI finds it in its list.
-gm_arch_found = {
-	set_variable = { name = gm_site_status value = 2 }
-	debug_log = "TE_MONUMENTS: site turned up (incidental)"
-	gm_arch_tell_found = { WHO = scope:gm_arch_finder STATE = scope:gm_arch_find_state }
-}
 
 # Container scope. $WHO$, a player who may dig the site, is told of it once
 # (gm_site_told): arch_events.1, with the site as scope:gm_arch_pick and the
@@ -491,111 +623,6 @@ gm_arch_suspend = {
 }
 
 # ---- Finishing a dig -------------------------------------------------------------------------------
-# Container scope, from gm_arch_monthly's walk of gm_arch_done. The method
-# decides what the dig makes of it (gm_arch_settle_levels), the terms what the
-# sponsor takes home from a dig abroad (gm_arch_settle_terms), then it stands
-# in the state it was dug in, or the dig is suspended if the sponsor may dig
-# there no longer.
-gm_arch_finish = {
-	clear_saved_scope = gm_arch_sponsor
-	clear_saved_scope = gm_arch_dig_state
-	var:gm_site_sponsor ?= { save_scope_as = gm_arch_sponsor }
-	if = {
-		limit = { exists = scope:gm_arch_sponsor }
-		gm_arch_save_dig_state = yes
-	}
-	# Its state's building was rebuilt today (another dig finished there this
-	# month, or a return): placing it rebuilds the building again, which must
-	# wait (gm_tr_return_home's note). It stays at 100 and finishes next month,
-	# before its method is settled, so a Forensic bonus is not added twice.
-	if = {
-		limit = {
-			exists = scope:gm_arch_dig_state
-			scope:gm_arch_dig_state = {
-				NOT = { has_variable = gm_rebuilding }
-			}
-		}
-		gm_arch_settle_levels = yes
-		gm_arch_settle_terms = yes
-		gm_arch_place = yes
-	}
-	else_if = {
-		limit = {
-			NOT = { exists = scope:gm_arch_dig_state }
-		}
-		gm_arch_suspend = yes
-	}
-}
-
-# Container scope. What the method made of the dig. A Forensic dig adds a few
-# levels; an Antiquarian one risks Stratigraphic Destruction, which halves what
-# it finds (at least 3). gm_arch_ruined tells the sponsor which it was.
-gm_arch_settle_levels = {
-	if = {
-		limit = { has_variable = gm_arch_ruined }
-		remove_variable = gm_arch_ruined
-	}
-	if = {
-		limit = { var:gm_site_method = flag:forensic }
-		change_variable = { name = gm_tr_levels add = gm_arch_forensic_bonus }
-	}
-	else_if = {
-		limit = { var:gm_site_method = flag:antiquarian }
-		random = {
-			chance = gm_arch_destruction_chance
-			set_variable = gm_arch_ruined
-			set_variable = {
-				name = gm_tr_levels
-				value = {
-					value = var:gm_tr_levels
-					divide = 2
-					ceiling = yes
-					min = 3
-				}
-			}
-		}
-	}
-}
-
-# Container scope (scope:gm_arch_sponsor, scope:gm_arch_dig_state). What a dig
-# abroad leaves its sponsor (rework spec § 3). Under an Excavation Concession,
-# the partage: half the levels go to the sponsor's capital as a trophy
-# (gm_arch_partage), save at a rock-cut site, which has nothing to carry off.
-# Under a Permit, or at a rock-cut site, the finds stay and the sponsor gains
-# Foreign Scholarship. gm_arch_partaged and gm_arch_scholar tell the events.
-gm_arch_settle_terms = {
-	if = {
-		limit = { has_variable = gm_arch_partaged }
-		remove_variable = gm_arch_partaged
-	}
-	if = {
-		limit = { has_variable = gm_arch_scholar }
-		remove_variable = gm_arch_scholar
-	}
-	if = {
-		limit = {
-			has_variable = gm_site_terms
-			var:gm_site_terms = flag:concession
-			NOT = { var:gm_tr_form = flag:rock_cut }
-			gm_arch_disp_levels >= 2
-			scope:gm_arch_sponsor = { exists = capital }
-		}
-		gm_arch_partage = yes
-	}
-	else_if = {
-		limit = {
-			has_variable = gm_site_terms
-			OR = {
-				var:gm_site_terms = flag:concession
-				var:gm_site_terms = flag:permit
-			}
-		}
-		set_variable = gm_arch_scholar
-		scope:gm_arch_sponsor = {
-			add_modifier = { name = gm_arch_scholarship days = 3650 }
-		}
-	}
-}
 
 # Container scope (scope:gm_arch_sponsor, scope:gm_arch_dig_state). The
 # partage: a trophy made from the dig's own records, as gm_state_tr_make_trophy
@@ -727,11 +754,33 @@ gm_arch_place = {
 	gm_arch_tell_finished = yes
 	if = {
 		limit = { scope:gm_arch_dig_state = { has_building = building_grand_monument } }
-		gm_arch_stand_beside = yes
+		# Container scope (scope:gm_tr_moving is this container, var:gm_tr_origin its
+		# state). A monument already stands there: this container becomes a monument
+		# of its own with its levels in its records (sites spec 2026-10-18 §3.3: the
+		# building is not rebuilt), retagged, in the
+		# state's and the owner's lists, as a landmark seeded beside another is
+		# (gm_seed_landmark_beside, gm_monument_effects.txt).
+		remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }
+		add_to_global_variable_list = { name = gm_monuments target = scope:gm_tr_moving }
+		set_global_variable = gm_mon_lists_written
+		remove_tag = gm_site
+		add_tag = gm_monument
+		var:gm_tr_origin = {
+			add_to_variable_list = { name = gm_monuments_here target = scope:gm_tr_moving }
+			gm_tr_count_add = { VAR = gm_mon_here_count ADD = 1 }
+			owner = {
+				add_to_variable_list = { name = gm_monuments_held target = scope:gm_tr_moving }
+				set_variable = gm_mon_listed
+				trigger_event = { id = monument_events.20 }
+			}
+		}
 	}
 	else = {
 		scope:gm_arch_dig_state = { gm_state_tr_receive = yes }
-		gm_arch_retire = yes
+		# Container scope. The state has the monument now; this container has done its
+		# work. Off the list, then destroyed.
+		remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }
+		destroy_container = yes
 	}
 }
 
@@ -782,36 +831,6 @@ gm_arch_tell_finished = {
 		scope:gm_arch_host = { trigger_event = { id = arch_events.2 } }
 		clear_saved_scope = gm_arch_ev_host_view
 	}
-}
-
-# Container scope (scope:gm_tr_moving is this container, var:gm_tr_origin its
-# state). A monument already stands there: this container becomes a monument
-# of its own with its levels in its records (sites spec 2026-10-18 §3.3: the
-# building is not rebuilt), retagged, in the
-# state's and the owner's lists, as a landmark seeded beside another is
-# (gm_seed_landmark_beside, gm_monument_effects.txt).
-gm_arch_stand_beside = {
-	remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }
-	add_to_global_variable_list = { name = gm_monuments target = scope:gm_tr_moving }
-	set_global_variable = gm_mon_lists_written
-	remove_tag = gm_site
-	add_tag = gm_monument
-	var:gm_tr_origin = {
-		add_to_variable_list = { name = gm_monuments_here target = scope:gm_tr_moving }
-		gm_tr_count_add = { VAR = gm_mon_here_count ADD = 1 }
-		owner = {
-			add_to_variable_list = { name = gm_monuments_held target = scope:gm_tr_moving }
-			set_variable = gm_mon_listed
-			trigger_event = { id = monument_events.20 }
-		}
-	}
-}
-
-# Container scope. The state has the monument now; this container has done its
-# work. Off the list, then destroyed.
-gm_arch_retire = {
-	remove_list_global_variable = { name = gm_arch_sites target = scope:gm_tr_moving }
-	destroy_container = yes
 }
 
 # ---- The events' site (arch_events.1, .2) -------------------------------------------------------------------
@@ -1076,26 +1095,17 @@ gm_arch_ev_mark = {
 }
 
 # ---- Orders (the scripted GUI's and the events' side) ------------------------------------------------------
-# Container scope. $WHO$ is to dig it by $METHOD$ (antiquarian, systematic or
-# forensic): arch_events.10 checks again and does it.
-gm_arch_order_launch = {
-	set_variable = { name = gm_site_order_method value = flag:$METHOD$ }
-	save_scope_as = gm_arch_pick
-	$WHO$ = { trigger_event = { id = arch_events.10 } } # REVIEWED 2026-11-12 (trigger_event_cycle): the way back is arch_events.1's launch option; gm_arch_tell_found sends arch_events.1 once per site and player (gm_site_told, written before it fires) and to a player only (is_ai = no), so each pass waits on a click
-}
-
-# Container scope. $WHO$ is to stop digging it (arch_events.11).
-gm_arch_order_suspend = {
-	save_scope_as = gm_arch_pick
-	$WHO$ = { trigger_event = { id = arch_events.11 } }
-}
 
 # Container scope (scope:gm_arch_pick). The choice, with the tooltip that says
 # what it costs, for an event's option.
 gm_arch_choose_launch = {
 	custom_tooltip = {
 		text = gm_arch_launch_$METHOD$_tt
-		gm_arch_order_launch = { WHO = $WHO$ METHOD = $METHOD$ }
+		# Container scope. $WHO$ is to dig it by $METHOD$ (antiquarian, systematic or
+		# forensic): arch_events.10 checks again and does it.
+		set_variable = { name = gm_site_order_method value = flag:$METHOD$ }
+		save_scope_as = gm_arch_pick
+		$WHO$ = { trigger_event = { id = arch_events.10 } } # REVIEWED 2026-11-12 (trigger_event_cycle): the way back is arch_events.1's launch option; gm_arch_tell_found sends arch_events.1 once per site and player (gm_site_told, written before it fires) and to a player only (is_ai = no), so each pass waits on a click
 	}
 }
 
@@ -1177,15 +1187,6 @@ gm_arch_book_innovation = {
 	}
 	else = {
 		set_variable = { name = gm_arch_innovation_pending value = $ADD$ days = 14 }
-	}
-}
-
-# Container scope, from arch_events.11: the dig stops and its progress stays.
-gm_arch_stop_dig = {
-	gm_arch_suspend = yes
-	if = {
-		limit = { has_variable = gm_site_order_method }
-		remove_variable = gm_site_order_method
 	}
 }
 
@@ -1329,111 +1330,5 @@ gm_arch_country_listed = {
 }
 
 # ---- The AI ---------------------------------------------------------------------------------------------------------
-# Country scope, monthly, an AI at peace and out of default (gm_arch_ai_may_dig)
-# that is listed. With a site waiting, fewer than two digs going and the weekly
-# innovation to spare for at least an Antiquarian dig (gm_arch_ai_affords_<method>:
-# four times what the method diverts), one month in twelve it opens the grandest
-# site waiting, by the best method it affords: Forensic, then Systematic, then
-# Antiquarian (gm_arch_start_affordable). The diverted innovation is the brake,
-# as for a player.
-gm_arch_ai_decide = {
-	if = {
-		limit = {
-			has_variable = gm_arch_open_count
-			var:gm_arch_open_count > 0
-			# any_in_list's count, not variable_list_size, whose key fails to load in 1.14;
-			# a country that has never dug has no list
-			OR = {
-				NOT = { has_variable_list = gm_arch_digging }
-				NOT = { any_in_list = { variable = gm_arch_digging count >= 2 } }
-			}
-			gm_arch_ai_affords_antiquarian = yes
-		}
-		random = {
-			chance = 8
-			clear_saved_scope = gm_arch_ai_pick
-			save_scope_as = gm_arch_ai_country
-			ordered_in_list = {
-				variable = gm_arch_available
-				order_by = gm_arch_disp_levels
-				position = 0
-				check_range_bounds = no
-				save_scope_as = gm_arch_ai_pick
-			}
-			if = {
-				limit = { exists = scope:gm_arch_ai_pick }
-				scope:gm_arch_ai_pick = {
-					gm_arch_start_affordable = { WHO = scope:gm_arch_ai_country }
-				}
-			}
-		}
-	}
-}
-
-# Container scope. $WHO$, an AI, digs the site by the best method whose
-# innovation it can spare (gm_arch_ai_affords_<method>), Antiquarian at worst
-# (gm_arch_ai_decide has checked that one).
-gm_arch_start_affordable = {
-	if = {
-		limit = { $WHO$ = { gm_arch_ai_affords_forensic = yes } }
-		set_variable = { name = gm_site_order_method value = flag:forensic }
-	}
-	else_if = {
-		limit = { $WHO$ = { gm_arch_ai_affords_systematic = yes } }
-		set_variable = { name = gm_site_order_method value = flag:systematic }
-	}
-	else = {
-		set_variable = { name = gm_site_order_method value = flag:antiquarian }
-	}
-	if = {
-		limit = { gm_arch_can_dig = { WHO = $WHO$ } }
-		gm_arch_start_dig = { WHO = $WHO$ }
-	}
-	else = {
-		remove_variable = gm_site_order_method
-	}
-}
-
-# Container scope. $WHO$ digs the site by the best method its technology
-# allows: Forensic, then Systematic, then Antiquarian, if it may dig it at all,
-# whatever the innovation (the debug events, te_debug_monuments_events.txt).
-gm_arch_start_best = {
-	if = {
-		limit = { $WHO$ = { gm_arch_method_forensic_ok = yes } }
-		set_variable = { name = gm_site_order_method value = flag:forensic }
-	}
-	else_if = {
-		limit = { $WHO$ = { gm_arch_method_systematic_ok = yes } }
-		set_variable = { name = gm_site_order_method value = flag:systematic }
-	}
-	else = {
-		set_variable = { name = gm_site_order_method value = flag:antiquarian }
-	}
-	if = {
-		limit = { gm_arch_can_dig = { WHO = $WHO$ } }
-		gm_arch_start_dig = { WHO = $WHO$ }
-	}
-	else = {
-		remove_variable = gm_site_order_method
-	}
-}
 
 # ---- Debug (te_debug_monuments.7) --------------------------------------------------------------------------------------
-# No scope. One TE_MONUMENTS: line a site that has moved from buried, and a summary.
-# Only the working debug_log form ([SCOPE.ScriptValue('...')|N]: no names).
-gm_arch_debug_log = {
-	if = {
-		limit = { has_global_variable_list = gm_arch_sites }
-		every_in_global_list = {
-			variable = gm_arch_sites
-			limit = {
-				has_variable = gm_site_status
-				var:gm_site_status > 1
-			}
-			debug_log = "TE_MONUMENTS: site status [SCOPE.ScriptValue('gm_arch_disp_status')|0], progress [SCOPE.ScriptValue('gm_arch_disp_progress')|0], method [SCOPE.ScriptValue('gm_arch_disp_method')|0], levels [SCOPE.ScriptValue('gm_arch_disp_levels')|0]"
-		}
-	}
-	else = {
-		debug_log = "TE_MONUMENTS: no archaeological sites yet"
-	}
-}

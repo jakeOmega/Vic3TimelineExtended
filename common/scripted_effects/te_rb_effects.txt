@@ -136,7 +136,29 @@ te_rb_country_month = {
 		}
 	}
 	# Multilingual Federalism enacted or repealed since the figure was read: read it again now (te_rb_div_reread)
-	te_rb_div_reread = yes
+	# Country scope, monthly (te_rb_country_month, before the drag refresh): where Multilingual Federalism has been
+	# enacted or repealed since the figure was last read (te_rb_div_ml, set by te_rb_div_store while the law holds), the
+	# figure is read again from the stored profile, so the law's change to the culture term and the drag show within the
+	# month, not at the next yearly reading (owner's rule: make cause and effect obvious).
+	if = {
+		limit = {
+			has_variable = te_rb_div
+			te_rb_div_runs = yes
+			OR = {
+				AND = {
+					has_law = law_type:law_multilingual_federalism
+					NOT = { has_variable = te_rb_div_ml }
+				}
+				AND = {
+					NOT = { has_law = law_type:law_multilingual_federalism }
+					has_variable = te_rb_div_ml
+				}
+			}
+		}
+		save_scope_as = te_rb_home
+		save_scope_as = te_pa_home
+		te_rb_div_store = yes
+	}
 	# Slice b: the drag and the relief, monthly from the stored figure (te_rb_drag_refresh)
 	te_rb_drag_refresh = yes
 	# the name's word for its units and its body follow the state-power law within the month (te_rb_nm_ub)
@@ -155,15 +177,65 @@ te_rb_refresh = {
 	change_variable = { name = te_rb_yr add = 1 }
 	set_local_variable = { name = te_rb_changed value = 0 }
 	set_variable = { name = te_rb_ease value = te_rb_ease_now }
-	te_rb_prune = yes
+	# Country scope: a slot whose container is gone (the engine culled it, or the actor ended without its slot let go)
+	# is let go, and te_rb_count counts the slots held.
+	te_rb_prune_one = { N = 1 }
+	te_rb_prune_one = { N = 2 }
+	te_rb_prune_one = { N = 3 }
+	te_rb_prune_one = { N = 4 }
+	te_rb_prune_one = { N = 5 }
+	set_variable = { name = te_rb_count value = 0 }
+	if = {
+		limit = { has_variable = te_rb_b1 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b2 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b3 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b4 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
+	if = {
+		limit = { has_variable = te_rb_b5 }
+		change_variable = { name = te_rb_count add = 1 }
+	}
 	te_rb_profile_all = yes
 	te_rb_pm_states = yes
-	te_rb_rel_list = yes
+	# Country scope, the refresh (identity bar: allowed to read faith, spec § 2.3): the faiths its people hold, in the
+	# country list te_rb_rels, for the heritage term's kinship (te_rb_aff_culture). No trigger walks a state's faiths, so
+	# the country's pops are walked once a refresh, each faith listed once. Working storage, rebuilt each refresh.
+	if = {
+		limit = { has_variable_list = te_rb_rels }
+		clear_variable_list = te_rb_rels
+	}
+	every_scope_pop = {
+		religion = { save_scope_as = te_rb_rl_any }
+		if = {
+			limit = {
+				scope:te_rb_home = {
+					NOT = { is_target_in_variable_list = { name = te_rb_rels target = scope:te_rb_rl_any } }
+				}
+			}
+			scope:te_rb_home = { add_to_variable_list = { name = te_rb_rels target = scope:te_rb_rl_any } }
+		}
+	}
 	te_rb_div_store = yes
 	te_rb_each = { DO = te_rb_repin }
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_floor }
-	te_rb_cap_trim = yes
+	# Country scope: past the cap (the country lost states, or fell below te_rb_min_states), the weakest bloc dissolves,
+	# until it is within it.
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
+	te_rb_cap_trim_one = yes
 	te_rb_each = { DO = te_rb_means }
 	te_rb_each = { DO = te_rb_anchor_rings }
 	te_rb_displace_check = yes
@@ -171,7 +243,13 @@ te_rb_refresh = {
 		limit = { var:te_rb_yr = 1 }
 		te_rb_seed_historic = yes
 	}
-	te_rb_seed_all = yes
+	# Country scope: seed up to the cap, one bloc at a time, each where te_rb_seed_score is highest among the states that
+	# may seed (te_rb_seed_ok); the anchor rings filled again after each, so the next keeps its distance.
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
+	te_rb_seed_one = yes
 	te_rb_each = { DO = te_rb_means }
 	te_rb_assign_pass = yes
 	if = {
@@ -182,7 +260,25 @@ te_rb_refresh = {
 	}
 	te_rb_each = { DO = te_rb_anchor_check }
 	te_rb_each = { DO = te_rb_color }
-	te_rb_politics_nat = yes
+	# Country scope, the refresh after the color: each interest group's national baseline, te_rb_s0, its share of the
+	# states' political strength weighted by the states' weight (te_rb_w), the same weighting as a bloc's (te_rb_politics),
+	# so a bloc's over-representation compares like with like. The share is the engine's ig_state_pol_strength_share in
+	# its value form (vanilla's ip5_communism_events.txt orders states by it); the self-check rb_ig_share reads it.
+	every_interest_group = {
+		save_scope_as = te_rb_ig
+		set_local_variable = { name = te_rb_g value = 0 }
+		scope:te_rb_home = {
+			every_scope_state = {
+				limit = { has_variable = te_rb_w }
+				change_local_variable = { name = te_rb_g add = { value = "ig_state_pol_strength_share(scope:te_rb_ig)" multiply = var:te_rb_w } }
+			}
+		}
+		set_variable = { name = te_rb_s0 value = 0 }
+		if = {
+			limit = { scope:te_rb_home.var:te_rb_w_tot > 0 }
+			set_variable = { name = te_rb_s0 value = { value = local_var:te_rb_g divide = scope:te_rb_home.var:te_rb_w_tot } }
+		}
+	}
 	te_rb_each = { DO = te_rb_politics }
 	te_rb_name_all = yes
 	te_rb_each = { DO = te_rb_pm_bloc }
@@ -214,36 +310,6 @@ te_rb_each = {
 	}
 }
 
-# Country scope: a slot whose container is gone (the engine culled it, or the actor ended without its slot let go)
-# is let go, and te_rb_count counts the slots held.
-te_rb_prune = {
-	te_rb_prune_one = { N = 1 }
-	te_rb_prune_one = { N = 2 }
-	te_rb_prune_one = { N = 3 }
-	te_rb_prune_one = { N = 4 }
-	te_rb_prune_one = { N = 5 }
-	set_variable = { name = te_rb_count value = 0 }
-	if = {
-		limit = { has_variable = te_rb_b1 }
-		change_variable = { name = te_rb_count add = 1 }
-	}
-	if = {
-		limit = { has_variable = te_rb_b2 }
-		change_variable = { name = te_rb_count add = 1 }
-	}
-	if = {
-		limit = { has_variable = te_rb_b3 }
-		change_variable = { name = te_rb_count add = 1 }
-	}
-	if = {
-		limit = { has_variable = te_rb_b4 }
-		change_variable = { name = te_rb_count add = 1 }
-	}
-	if = {
-		limit = { has_variable = te_rb_b5 }
-		change_variable = { name = te_rb_count add = 1 }
-	}
-}
 te_rb_prune_one = {
 	if = {
 		limit = {
@@ -277,12 +343,6 @@ te_rb_slot_free = {
 		te_pa_drop = { VAR = te_rb_ring_$N$ }
 		te_pa_drop = { VAR = te_rb_ar_$N$ }
 	}
-}
-
-# Country scope: slot N takes scope:te_pa_ca_new. The only writer of te_rb_b<n> but te_rb_slot_free.
-te_rb_slot_take = {
-	set_variable = { name = te_rb_b$N$ value = scope:te_pa_ca_new }
-	change_variable = { name = te_rb_count add = 1 }
 }
 
 # ---------------------------------------------------------------------------
@@ -491,15 +551,6 @@ te_rb_floor = {
 	}
 }
 
-# Country scope: past the cap (the country lost states, or fell below te_rb_min_states), the weakest bloc dissolves,
-# until it is within it.
-te_rb_cap_trim = {
-	te_rb_cap_trim_one = yes
-	te_rb_cap_trim_one = yes
-	te_rb_cap_trim_one = yes
-	te_rb_cap_trim_one = yes
-	te_rb_cap_trim_one = yes
-}
 te_rb_cap_trim_one = {
 	if = {
 		limit = { var:te_rb_count > te_rb_cap_value }
@@ -560,7 +611,9 @@ te_rb_make_in = {
 	te_pa_ca_make = { TYPE = 2 LEDGER = no }
 	if = {
 		limit = { exists = scope:te_pa_ca_new }
-		te_rb_slot_take = { N = $N$ }
+		# Country scope: slot N takes scope:te_pa_ca_new. The only writer of te_rb_b<n> but te_rb_slot_free.
+		set_variable = { name = te_rb_b$N$ value = scope:te_pa_ca_new }
+		change_variable = { name = te_rb_count add = 1 }
 		scope:te_rb_seed = {
 			set_variable = { name = te_rb_slot value = $N$ }
 			set_variable = { name = te_rb_is_anchor value = 1 }
@@ -911,15 +964,6 @@ te_rb_ring_pass = {
 	}
 }
 
-# Country scope: seed up to the cap, one bloc at a time, each where te_rb_seed_score is highest among the states that
-# may seed (te_rb_seed_ok); the anchor rings filled again after each, so the next keeps its distance.
-te_rb_seed_all = {
-	te_rb_seed_one = yes
-	te_rb_seed_one = yes
-	te_rb_seed_one = yes
-	te_rb_seed_one = yes
-	te_rb_seed_one = yes
-}
 te_rb_seed_one = {
 	if = {
 		limit = {
@@ -1199,27 +1243,6 @@ te_rb_score = {
 	}
 }
 
-# Country scope, the refresh (identity bar: allowed to read faith, spec § 2.3): the faiths its people hold, in the
-# country list te_rb_rels, for the heritage term's kinship (te_rb_aff_culture). No trigger walks a state's faiths, so
-# the country's pops are walked once a refresh, each faith listed once. Working storage, rebuilt each refresh.
-te_rb_rel_list = {
-	if = {
-		limit = { has_variable_list = te_rb_rels }
-		clear_variable_list = te_rb_rels
-	}
-	every_scope_pop = {
-		religion = { save_scope_as = te_rb_rl_any }
-		if = {
-			limit = {
-				scope:te_rb_home = {
-					NOT = { is_target_in_variable_list = { name = te_rb_rels target = scope:te_rb_rl_any } }
-				}
-			}
-			scope:te_rb_home = { add_to_variable_list = { name = te_rb_rels target = scope:te_rb_rl_any } }
-		}
-	}
-}
-
 # State scope, te_rb_score (identity bar: allowed to read culture and faith, spec § 2.3). The local te_rb_x_cult, its
 # heritage pull to bloc N: te_rb_cult_major x its kin share of the bloc's culture (te_rb_cu<N>, its anchor's plurality,
 # te_rb_profile_culture) over te_rb_cult_major_share, at most 1; plus te_rb_rel_major x its kin share of the bloc's
@@ -1272,7 +1295,21 @@ te_rb_aff_culture = {
 			every_in_list = {
 				variable = te_rb_rels
 				save_scope_as = te_rb_kr
-				te_rb_kin_faith = yes
+				# Religion scope, te_rb_aff_culture: the local te_rb_ksim, how alike this faith is to scope:te_rb_relg (1 the same;
+				# else a shared heritage trait, else trait group). The model's kin("religions").
+				set_local_variable = { name = te_rb_ksim value = 0 }
+				if = {
+					limit = { this = scope:te_rb_relg }
+					set_local_variable = { name = te_rb_ksim value = 1 }
+				}
+				else_if = {
+					limit = { shares_heritage_trait_with_religion = scope:te_rb_relg }
+					set_local_variable = { name = te_rb_ksim value = te_rb_kin_rel_heritage }
+				}
+				else_if = {
+					limit = { shares_heritage_trait_group_with_religion = scope:te_rb_relg }
+					set_local_variable = { name = te_rb_ksim value = te_rb_kin_rel_heritage_group }
+				}
 				if = {
 					limit = { local_var:te_rb_ksim > 0 }
 					scope:te_rb_ks = {
@@ -1324,24 +1361,6 @@ te_rb_kin_culture = {
 			limit = { local_var:te_rb_ksim > te_rb_kin_max }
 			set_local_variable = { name = te_rb_ksim value = te_rb_kin_max }
 		}
-	}
-}
-
-# Religion scope, te_rb_aff_culture: the local te_rb_ksim, how alike this faith is to scope:te_rb_relg (1 the same;
-# else a shared heritage trait, else trait group). The model's kin("religions").
-te_rb_kin_faith = {
-	set_local_variable = { name = te_rb_ksim value = 0 }
-	if = {
-		limit = { this = scope:te_rb_relg }
-		set_local_variable = { name = te_rb_ksim value = 1 }
-	}
-	else_if = {
-		limit = { shares_heritage_trait_with_religion = scope:te_rb_relg }
-		set_local_variable = { name = te_rb_ksim value = te_rb_kin_rel_heritage }
-	}
-	else_if = {
-		limit = { shares_heritage_trait_group_with_religion = scope:te_rb_relg }
-		set_local_variable = { name = te_rb_ksim value = te_rb_kin_rel_heritage_group }
 	}
 }
 
@@ -1589,32 +1608,6 @@ te_rb_pm_react = {
 # Slice b: Regional Diversity, the unitary drag and the federal relief
 # ---------------------------------------------------------------------------
 
-# Country scope, monthly (te_rb_country_month, before the drag refresh): where Multilingual Federalism has been
-# enacted or repealed since the figure was last read (te_rb_div_ml, set by te_rb_div_store while the law holds), the
-# figure is read again from the stored profile, so the law's change to the culture term and the drag show within the
-# month, not at the next yearly reading (owner's rule: make cause and effect obvious).
-te_rb_div_reread = {
-	if = {
-		limit = {
-			has_variable = te_rb_div
-			te_rb_div_runs = yes
-			OR = {
-				AND = {
-					has_law = law_type:law_multilingual_federalism
-					NOT = { has_variable = te_rb_div_ml }
-				}
-				AND = {
-					NOT = { has_law = law_type:law_multilingual_federalism }
-					has_variable = te_rb_div_ml
-				}
-			}
-		}
-		save_scope_as = te_rb_home
-		save_scope_as = te_pa_home
-		te_rb_div_store = yes
-	}
-}
-
 # Country scope, after the profile (te_rb_profile_all): each incorporated state's divergence te_rb_dv (0 to 1.5) and
 # the country's Regional Diversity te_rb_div (their weighted mean x 100: 0 to 150, te_rb_div_neutral the point where
 # it costs and gives nothing). A state's divergence: its four shares' summed gap from the nation's means over
@@ -1646,7 +1639,35 @@ te_rb_div_store = {
 			}
 			set_variable = { name = te_rb_dv value = te_rb_dv_prof }
 			change_variable = { name = te_rb_dv multiply = te_rb_div_prof_w }
-			te_rb_div_culture = yes
+			# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture and faith, spec
+			# § 2.3). The culture part of its divergence te_rb_dv_cu (te_rb_div_cult_w, less under Multilingual Federalism:
+			# te_rb_div_cult_w_now), where its owner's primary cultures are under half its people,
+			# and the faith part te_rb_dv_re (owner, 2026-12-11: half the culture term), where its people of its owner's state
+			# religion are under half (te_rb_dv_rel_share): generic matches, never a named culture or faith.
+			owner = {
+				save_scope_as = te_rb_dv_own
+				religion = { save_scope_as = te_rb_dv_rel }
+				set_local_variable = { name = te_rb_cw value = te_rb_div_cult_w_now }
+			}
+			set_variable = { name = te_rb_dv_cu value = 0 }
+			set_variable = { name = te_rb_dv_re value = 0 }
+			if = {
+				limit = { te_rb_dv_rel_share < 0.5 }
+				set_variable = { name = te_rb_dv_re value = te_rb_div_rel_w }
+				change_variable = { name = te_rb_dv add = te_rb_div_rel_w }
+			}
+			if = {
+				limit = {
+					NOT = {
+						primary_cultures_percent_state = {
+							target_country = scope:te_rb_dv_own
+							value >= 0.5
+						}
+					}
+				}
+				set_variable = { name = te_rb_dv_cu value = local_var:te_rb_cw }
+				change_variable = { name = te_rb_dv add = local_var:te_rb_cw }
+			}
 			te_rb_dv_axis = yes
 			change_local_variable = { name = te_rb_dw add = var:te_rb_w }
 			change_local_variable = { name = te_rb_dd add = { value = var:te_rb_dv multiply = var:te_rb_w } }
@@ -1730,38 +1751,6 @@ te_rb_div_top = {
 			set_variable = { name = te_rb_dt$K$_cu value = scope:te_rb_dts.var:te_rb_dv_cu }
 			set_variable = { name = te_rb_dt$K$_re value = scope:te_rb_dts.var:te_rb_dv_re }
 		}
-	}
-}
-
-# State scope, te_rb_div_store (identity bar: the one slice-b definition allowed to read culture and faith, spec
-# § 2.3). The culture part of its divergence te_rb_dv_cu (te_rb_div_cult_w, less under Multilingual Federalism:
-# te_rb_div_cult_w_now), where its owner's primary cultures are under half its people,
-# and the faith part te_rb_dv_re (owner, 2026-12-11: half the culture term), where its people of its owner's state
-# religion are under half (te_rb_dv_rel_share): generic matches, never a named culture or faith.
-te_rb_div_culture = {
-	owner = {
-		save_scope_as = te_rb_dv_own
-		religion = { save_scope_as = te_rb_dv_rel }
-		set_local_variable = { name = te_rb_cw value = te_rb_div_cult_w_now }
-	}
-	set_variable = { name = te_rb_dv_cu value = 0 }
-	set_variable = { name = te_rb_dv_re value = 0 }
-	if = {
-		limit = { te_rb_dv_rel_share < 0.5 }
-		set_variable = { name = te_rb_dv_re value = te_rb_div_rel_w }
-		change_variable = { name = te_rb_dv add = te_rb_div_rel_w }
-	}
-	if = {
-		limit = {
-			NOT = {
-				primary_cultures_percent_state = {
-					target_country = scope:te_rb_dv_own
-					value >= 0.5
-				}
-			}
-		}
-		set_variable = { name = te_rb_dv_cu value = local_var:te_rb_cw }
-		change_variable = { name = te_rb_dv add = local_var:te_rb_cw }
 	}
 }
 
@@ -2174,28 +2163,6 @@ te_rb_teardown = {
 # The politics view (slice a2: read-only, writes no effect and no ledger line)
 # ---------------------------------------------------------------------------
 
-# Country scope, the refresh after the color: each interest group's national baseline, te_rb_s0, its share of the
-# states' political strength weighted by the states' weight (te_rb_w), the same weighting as a bloc's (te_rb_politics),
-# so a bloc's over-representation compares like with like. The share is the engine's ig_state_pol_strength_share in
-# its value form (vanilla's ip5_communism_events.txt orders states by it); the self-check rb_ig_share reads it.
-te_rb_politics_nat = {
-	every_interest_group = {
-		save_scope_as = te_rb_ig
-		set_local_variable = { name = te_rb_g value = 0 }
-		scope:te_rb_home = {
-			every_scope_state = {
-				limit = { has_variable = te_rb_w }
-				change_local_variable = { name = te_rb_g add = { value = "ig_state_pol_strength_share(scope:te_rb_ig)" multiply = var:te_rb_w } }
-			}
-		}
-		set_variable = { name = te_rb_s0 value = 0 }
-		if = {
-			limit = { scope:te_rb_home.var:te_rb_w_tot > 0 }
-			set_variable = { name = te_rb_s0 value = { value = local_var:te_rb_g divide = scope:te_rb_home.var:te_rb_w_tot } }
-		}
-	}
-}
-
 # Country scope: bloc N's politics, stored on the bloc for its row and page (te_rb_ca_row_copy):
 #   the groups it backs   each group's share in the bloc (te_rb_sb on the group, this bloc's only while the refresh
 #                         runs), and the three most over-represented against te_rb_s0: te_rb_top1..3 (the group),
@@ -2273,7 +2240,20 @@ te_rb_politics = {
 		}
 	}
 	te_rb_pol_hold = { N = $N$ }
-	te_rb_pol_traits = { N = $N$ }
+	# Country scope, te_rb_politics: bloc N's two defining traits, the profile shares where its mean departs most from
+	# the nation's in spreads (te_rb_trait_min at least). Generic words only (te_pa_ca_rb_trait_<code>).
+	set_local_variable = { name = te_rb_t1v value = 0 }
+	set_local_variable = { name = te_rb_t1c value = 0 }
+	set_local_variable = { name = te_rb_t2v value = 0 }
+	set_local_variable = { name = te_rb_t2c value = 0 }
+	te_rb_pol_trait = { N = $N$ D = agr CODE = 1 }
+	te_rb_pol_trait = { N = $N$ D = ind CODE = 2 }
+	te_rb_pol_trait = { N = $N$ D = urb CODE = 3 }
+	te_rb_pol_trait = { N = $N$ D = slv CODE = 4 }
+	scope:te_rb_pb = {
+		set_variable = { name = te_rb_tr1 value = local_var:te_rb_t1c }
+		set_variable = { name = te_rb_tr2 value = local_var:te_rb_t2c }
+	}
 	te_rb_pol_heritage = { N = $N$ }
 }
 
@@ -2443,22 +2423,6 @@ te_rb_pol_alt = {
 	}
 }
 
-# Country scope, te_rb_politics: bloc N's two defining traits, the profile shares where its mean departs most from
-# the nation's in spreads (te_rb_trait_min at least). Generic words only (te_pa_ca_rb_trait_<code>).
-te_rb_pol_traits = {
-	set_local_variable = { name = te_rb_t1v value = 0 }
-	set_local_variable = { name = te_rb_t1c value = 0 }
-	set_local_variable = { name = te_rb_t2v value = 0 }
-	set_local_variable = { name = te_rb_t2c value = 0 }
-	te_rb_pol_trait = { N = $N$ D = agr CODE = 1 }
-	te_rb_pol_trait = { N = $N$ D = ind CODE = 2 }
-	te_rb_pol_trait = { N = $N$ D = urb CODE = 3 }
-	te_rb_pol_trait = { N = $N$ D = slv CODE = 4 }
-	scope:te_rb_pb = {
-		set_variable = { name = te_rb_tr1 value = local_var:te_rb_t1c }
-		set_variable = { name = te_rb_tr2 value = local_var:te_rb_t2c }
-	}
-}
 te_rb_pol_trait = {
 	if = {
 		limit = {
@@ -2646,30 +2610,6 @@ te_rb_fx_read = {
 	set_variable = { name = te_rb_fx_law value = te_rb_fx_law_value }
 }
 
-# State scope, a member of bloc scope:te_pa_sync_firm, at its row's copy (yearly after the naming, and monthly): its
-# bloc's name's parts, which the Regional Blocs and Bloc Status maps' hover reads (te_rb_st_nm_desc, _unit, _body,
-# te_pa_custom_loc.txt; te_jmap_tt_rb_nm*). Copies, not a reference to the bloc: the hover's custom loc reads plain
-# state variables, and a key custom loc picks can't read THIS (seen 2026-12-13).
-te_rb_st_name_copy = {
-	te_rb_st_name_drop = yes
-	if = {
-		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_b } }
-		set_variable = { name = te_rb_st_nm_b value = scope:te_pa_sync_firm.var:te_rb_nm_b }
-	}
-	if = {
-		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm } }
-		set_variable = { name = te_rb_st_nm value = scope:te_pa_sync_firm.var:te_rb_nm }
-	}
-	if = {
-		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_u } }
-		set_variable = { name = te_rb_st_nm_u value = scope:te_pa_sync_firm.var:te_rb_nm_u }
-	}
-	if = {
-		limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_s } }
-		set_variable = { name = te_rb_st_nm_s value = scope:te_pa_sync_firm.var:te_rb_nm_s }
-	}
-}
-
 # State scope: te_rb_st_name_copy's copies cleared.
 te_rb_st_name_drop = {
 	te_pa_drop = { VAR = te_rb_st_nm }
@@ -2684,7 +2624,27 @@ te_rb_ca_row_copy = {
 		every_in_list = {
 			variable = te_rb_states
 			set_variable = { name = te_rb_turm value = turmoil }
-			te_rb_st_name_copy = yes
+			# State scope, a member of bloc scope:te_pa_sync_firm, at its row's copy (yearly after the naming, and monthly): its
+			# bloc's name's parts, which the Regional Blocs and Bloc Status maps' hover reads (te_rb_st_nm_desc, _unit, _body,
+			# te_pa_custom_loc.txt; te_jmap_tt_rb_nm*). Copies, not a reference to the bloc: the hover's custom loc reads plain
+			# state variables, and a key custom loc picks can't read THIS (seen 2026-12-13).
+			te_rb_st_name_drop = yes
+			if = {
+				limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_b } }
+				set_variable = { name = te_rb_st_nm_b value = scope:te_pa_sync_firm.var:te_rb_nm_b }
+			}
+			if = {
+				limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm } }
+				set_variable = { name = te_rb_st_nm value = scope:te_pa_sync_firm.var:te_rb_nm }
+			}
+			if = {
+				limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_u } }
+				set_variable = { name = te_rb_st_nm_u value = scope:te_pa_sync_firm.var:te_rb_nm_u }
+			}
+			if = {
+				limit = { scope:te_pa_sync_firm = { has_variable = te_rb_nm_s } }
+				set_variable = { name = te_rb_st_nm_s value = scope:te_pa_sync_firm.var:te_rb_nm_s }
+			}
 		}
 	}
 	te_pa_drop = { VAR = te_pa_r_rb_anchor }
@@ -2884,14 +2844,151 @@ te_rb_ca_row_copy = {
 te_rb_turn = {
 	te_rb_aim_pick = yes
 	# slice c3a: a privilege a unitary country's lobby may not hold lapses
-	te_rb_pv_lapse_all = yes
-	te_rb_lb_turn = yes
+	# Container actor scope, a bloc, at its turn: in a unitary country a lobby holds only the Regional Veto, so any other
+	# privilege lapses at no cost (840 to 844, 770 a Special Economic Zone; a Home Rule Charter and a Regional Affairs
+	# Ministry stay), as one granted under a federal law does when the law changes. Its upkeep
+	# goes at the country's monthly refresh (te_pa_pv_month), the turn running inside the pulse.
+	if = {
+		limit = {
+			scope:te_pa_home = { te_rb_unitary_lobby = yes }
+			OR = {
+				has_variable = te_pa_pv_fis
+				has_variable = te_pa_pv_blk
+				has_variable = te_pa_pv_rco
+				has_variable = te_pa_pv_lpc
+				has_variable = te_pa_pv_sez
+			}
+		}
+		te_rb_pv_lapse = { VAR = te_pa_pv_fis VERB = 840 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_blk VERB = 841 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_rco VERB = 842 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_lpc VERB = 844 }
+		te_rb_pv_lapse = { VAR = te_pa_pv_sez VERB = 770 }
+	}
+	# Container actor scope, a bloc, at its turn: Burden's Grievance (§ 5.3), as a firm's turn adds it (te_pa_pv_turn).
+	if = {
+		limit = { te_pa_pv_burden_griev_value > 0 }
+		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
+	}
 	# slice c2: its stamps run out, then whether it begins Non-Compliance
-	te_rb_verb = yes
+	# Container actor scope, a bloc, at its turn after its aim (scope:te_pa_home its country). Its stamps run out (801,
+	# 806); then a defiant bloc, of te_rb_mr_lev Leverage or more, that does not cooperate (te_rb_coop under
+	# te_rb_coop_giveback) and presses an aim, with no compact holding, begins Non-Compliance (800): its states take the
+	# mark te_rb_mr and te_rb_noncompliance for te_rb_mr_months (te_rb_state_pulse).
+	if = {
+		limit = {
+			has_variable = te_pa_rb_mr_m
+			te_rb_mr_on = no
+		}
+		remove_variable = te_pa_rb_mr_m
+		te_pa_ledger_firm = { VERB = 801 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_rb_fc_m
+			te_rb_fc_on = no
+		}
+		remove_variable = te_pa_rb_fc_m
+		te_pa_ledger_firm = { VERB = 806 }
+	}
+	if = {
+		limit = {
+			has_variable = te_pa_rb_audit_m
+			te_rb_audited = no
+		}
+		remove_variable = te_pa_rb_audit_m
+	}
+	if = {
+		limit = {
+			te_rb_mr_on = no
+			te_rb_fc_on = no
+			has_variable = te_rb_lev
+			var:te_rb_lev >= te_rb_mr_lev
+			trigger_if = {
+				limit = { has_variable = te_rb_coop }
+				var:te_rb_coop < te_rb_coop_giveback
+			}
+			te_rb_p_aim_now > 0
+			te_rb_lb_bars_mr = no
+		}
+		set_variable = { name = te_pa_rb_mr_m value = te_history_month_index }
+		te_pa_ledger_firm = { VERB = 800 }
+	}
 	# step 3: a directive's year of Grievance
-	te_rb_dir_turn = yes
+	# Container actor scope, a bloc, at its turn (scope:te_pa_home its country), after the shared turn's Grievance fade
+	# and before its Favor turn (te_pa_ca_turn): what a directive does over a year. Federal Patronage fades its Grievance
+	# again (te_rb_dir_pat_keep, so 10% a year in all) and earns Favor toward its higher level, te_rb_dir_pat_rest over the
+	# resting level, by the privilege drift's share of the gap (te_rb_dir_pat_drift_value); earned, not quiet, so the
+	# fade's grace holds while Patronage stands and the level holds. A Regional Commissioner costs te_rb_dir_com_griev where the bloc has home rule (no unitary lobby); a Federal
+	# Garrison te_rb_dir_gar_griev; a net contributor (its fiscal ratio under 1) resents another bloc of its country under
+	# Development Priority, te_rb_dir_dev_rival.
+	if = {
+		limit = { var:te_rb_dir ?= 1 }
+		if = {
+			limit = { te_pa_v_griev > 0 }
+			change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }
+			te_pa_griev_tidy = yes
+		}
+		if = {
+			limit = { te_rb_dir_pat_drift_value > 0 }
+			te_pa_favor_set = { BY = te_rb_dir_pat_drift_value WHY = earned }
+		}
+	}
+	if = {
+		limit = {
+			var:te_rb_dir ?= 3
+			parent ?= { te_rb_unitary_lobby = no }
+		}
+		te_pa_pv_griev_add = { BY = te_rb_dir_com_griev }
+	}
+	if = {
+		limit = { var:te_rb_dir ?= 4 }
+		te_pa_pv_griev_add = { BY = te_rb_dir_gar_griev }
+	}
+	if = {
+		limit = {
+			NOT = { var:te_rb_dir ?= 2 }
+			has_variable = te_rb_pm_r
+			var:te_rb_pm_r < 1
+			NOT = { var:te_rb_pm_small ?= 1 }
+			te_rb_dir_rival_favored = yes
+		}
+		te_pa_pv_griev_add = { BY = te_rb_dir_dev_rival }
+	}
 	# slice c3c: an Entitled bloc's demand for a permanent fiscal settlement
-	te_rb_ent_check = yes
+	# Container actor scope, a bloc, its turn (scope:te_pa_home its country). A player's country holds one demand at a
+	# time (te_rb_ent_ask); another bloc's waits for its next turn.
+	if = {
+		limit = {
+			te_rb_ent_asks = yes
+			OR = {
+				scope:te_pa_home = { is_ai = yes }
+				scope:te_pa_home = { NOT = { has_variable = te_rb_ent_ask } }
+			}
+		}
+		set_variable = { name = te_pa_rb_ent_m value = te_history_month_index }
+		te_pa_ledger_firm = { VERB = 855 }
+		if = {
+			limit = { scope:te_pa_home = { is_ai = yes } }
+			if = {
+				limit = {
+					has_variable = te_rb_lev
+					var:te_rb_lev >= te_rb_ent_ai_lev
+				}
+				te_rb_ent_concede = yes
+			}
+			else = {
+				te_rb_ent_refuse = yes
+			}
+		}
+		else = {
+			save_scope_as = te_rb_ent_bloc
+			scope:te_pa_home = {
+				set_variable = { name = te_rb_ent_ask value = scope:te_rb_ent_bloc }
+				trigger_event = { id = te_pa.6 }
+			}
+		}
+	}
 }
 
 # Container actor scope, a bloc: its aim, the highest score of the four (te_rb_s_aim<k>: the pressure, and
@@ -2961,25 +3058,8 @@ te_rb_aim_try = {
 te_rb_quarter = {
 	# step 3: its directive as its seat holds it
 	te_rb_dir_sync = yes
-	te_rb_dvm_write = yes
-	te_pa_strength_quarter_start = yes
-	te_rb_h_quarter = { H = rba }
-	te_rb_h_quarter = { H = rbd }
-	te_rb_h_quarter = { H = rbc }
-	te_rb_h_quarter = { H = rbg }
-	set_variable = { name = te_pa_st_reserve value = te_rb_reserve_value }
-	te_rb_buy = { N = te_pa_buy_points_quarter }
-	te_rb_trend = yes
-	# slice c2: an Interstate Compact with a bloc pressing the same law; an AI government's actions toward it
-	te_rb_cmp_check = yes
-	te_rb_lev_write = yes
-	te_rb_ai_quarter = yes
-	set_variable = { name = te_rb_aim_p value = te_rb_p_aim_now }
-}
-
-# Container actor scope, a bloc: its members' mean divergence, by their weight (te_rb_w), over its incorporated
-# members (an unincorporated state reads none, as diversity reads incorporated states only).
-te_rb_dvm_write = {
+	# Container actor scope, a bloc: its members' mean divergence, by their weight (te_rb_w), over its incorporated
+	# members (an unincorporated state reads none, as diversity reads incorporated states only).
 	set_local_variable = { name = te_rb_dw value = 0 }
 	set_local_variable = { name = te_rb_dx value = 0 }
 	every_in_list = {
@@ -2996,6 +3076,83 @@ te_rb_dvm_write = {
 		limit = { local_var:te_rb_dw > 0 }
 		set_variable = { name = te_rb_dvm value = { value = local_var:te_rb_dx divide = local_var:te_rb_dw } }
 	}
+	te_pa_strength_quarter_start = yes
+	te_rb_h_quarter = { H = rba }
+	te_rb_h_quarter = { H = rbd }
+	te_rb_h_quarter = { H = rbc }
+	te_rb_h_quarter = { H = rbg }
+	set_variable = { name = te_pa_st_reserve value = te_rb_reserve_value }
+	te_rb_buy = { N = te_pa_buy_points_quarter }
+	# Container actor scope, a bloc: the strength module's trend of each holding, once its quarter's buying is done.
+	te_pa_strength_trend = { H = rba }
+	te_pa_strength_trend = { H = rbd }
+	te_pa_strength_trend = { H = rbc }
+	te_pa_strength_trend = { H = rbg }
+	# slice c2: an Interstate Compact with a bloc pressing the same law; an AI government's actions toward it
+	# Container actor scope, a bloc, its quarter: an Interstate Compact (te_rb_cmp 1) while another bloc of its country
+	# presses the same law (Policy Alignment, the same te_rb_aim_law); 802 when it joins one.
+	save_scope_as = te_rb_cmp_me
+	set_local_variable = { name = te_rb_cmp_x value = 0 }
+	if = {
+		limit = {
+			var:te_rb_aim ?= 4
+			has_variable = te_rb_aim_law
+		}
+		te_rb_cmp_slot = { N = 1 }
+		te_rb_cmp_slot = { N = 2 }
+		te_rb_cmp_slot = { N = 3 }
+		te_rb_cmp_slot = { N = 4 }
+		te_rb_cmp_slot = { N = 5 }
+	}
+	if = {
+		limit = { local_var:te_rb_cmp_x = 1 }
+		if = {
+			limit = {
+				NOT = { var:te_rb_cmp ?= 1 }
+				scope:te_pa_home = { has_variable = te_pa_q_in }
+			}
+			te_pa_ledger_firm = { VERB = 802 }
+		}
+		set_variable = { name = te_rb_cmp value = 1 }
+	}
+	else = {
+		te_pa_drop = { VAR = te_rb_cmp }
+	}
+	te_rb_lev_write = yes
+	# Container actor scope, a bloc, its quarter: an AI government's actions toward it. It enforces against a
+	# Non-Compliance once its authority allows, and offers a compact to a bloc of te_rb_ai_fc_lev Leverage pressing for a
+	# fiscal share or development.
+	if = {
+		limit = { scope:te_pa_home = { is_ai = yes } }
+		save_scope_as = te_rb_act
+		if = {
+			limit = {
+				te_rb_mr_on = yes
+				scope:te_pa_home = { authority > te_rb_enf_auth }
+			}
+			te_rb_sa_enforce = yes
+		}
+		else_if = {
+			limit = {
+				te_rb_fc_on = no
+				OR = {
+					var:te_rb_aim ?= 1
+					var:te_rb_aim ?= 2
+				}
+				has_variable = te_rb_lev
+				var:te_rb_lev >= te_rb_ai_fc_lev
+			}
+			te_rb_sa_compact = yes
+		}
+		# slice c3a: a privilege that answers its aim, before it defies
+		else_if = {
+			limit = { te_rb_mr_on = no }
+			te_rb_pv_ai = yes
+		}
+		# step 3: a directive issued or withdrawn
+		te_rb_dir_ai = yes
+	}
+	set_variable = { name = te_rb_aim_p value = te_rb_p_aim_now }
 }
 
 # Container actor scope, a bloc: holding H's quarter. Open by default: while its ceiling is above 0 it is held at
@@ -3020,19 +3177,15 @@ te_rb_h_quarter = {
 		te_pa_strength_step = { H = $H$ }
 		if = {
 			limit = { te_pa_v_$H$ <= 0.5 }
-			te_rb_h_end = { H = $H$ }
+			# Container actor scope, a bloc: holding H ends: its strength, the strength module's figures and its ceiling terms.
+			te_pa_drop = { VAR = te_pa_$H$ }
+			te_pa_strength_drop_figures = { H = $H$ }
+			te_pa_drop = { VAR = te_pa_$H$_st }
+			te_pa_drop = { VAR = te_pa_$H$_dy }
+			te_pa_drop = { VAR = te_pa_$H$_q0 }
+			te_pa_ct_terms_$H$ = { DO = drop }
 		}
 	}
-}
-
-# Container actor scope, a bloc: holding H ends: its strength, the strength module's figures and its ceiling terms.
-te_rb_h_end = {
-	te_pa_drop = { VAR = te_pa_$H$ }
-	te_pa_strength_drop_figures = { H = $H$ }
-	te_pa_drop = { VAR = te_pa_$H$_st }
-	te_pa_drop = { VAR = te_pa_$H$_dy }
-	te_pa_drop = { VAR = te_pa_$H$_q0 }
-	te_pa_ct_terms_$H$ = { DO = drop }
 }
 
 # Container actor scope, a bloc, te_rb_quarter (N points a holding at most): the
@@ -3056,14 +3209,6 @@ te_rb_buy = {
 	te_pa_strength_buy = { H = rbc N = $N$ }
 	te_pa_strength_buy = { H = rbd N = $N$ }
 	te_pa_strength_buy = { H = rbg N = $N$ }
-}
-
-# Container actor scope, a bloc: the strength module's trend of each holding, once its quarter's buying is done.
-te_rb_trend = {
-	te_pa_strength_trend = { H = rba }
-	te_pa_strength_trend = { H = rbd }
-	te_pa_strength_trend = { H = rbc }
-	te_pa_strength_trend = { H = rbg }
 }
 
 # Container actor scope, a bloc: Leverage (te_rb_lev, 0-100), its terms first (te_rb_lev_<t>), then their sum held,
@@ -3110,83 +3255,6 @@ te_pa_ct_terms_rbg = {
 # Ledger 800 begins Non-Compliance, 801 its Non-Compliance runs out, 802 joins an Interstate Compact, 803 accepts a
 # fiscal compact, 804 Federal Enforcement ends its Non-Compliance, 805 audited, 806 its fiscal compact lapses.
 
-# Container actor scope, a bloc, at its turn after its aim (scope:te_pa_home its country). Its stamps run out (801,
-# 806); then a defiant bloc, of te_rb_mr_lev Leverage or more, that does not cooperate (te_rb_coop under
-# te_rb_coop_giveback) and presses an aim, with no compact holding, begins Non-Compliance (800): its states take the
-# mark te_rb_mr and te_rb_noncompliance for te_rb_mr_months (te_rb_state_pulse).
-te_rb_verb = {
-	if = {
-		limit = {
-			has_variable = te_pa_rb_mr_m
-			te_rb_mr_on = no
-		}
-		remove_variable = te_pa_rb_mr_m
-		te_pa_ledger_firm = { VERB = 801 }
-	}
-	if = {
-		limit = {
-			has_variable = te_pa_rb_fc_m
-			te_rb_fc_on = no
-		}
-		remove_variable = te_pa_rb_fc_m
-		te_pa_ledger_firm = { VERB = 806 }
-	}
-	if = {
-		limit = {
-			has_variable = te_pa_rb_audit_m
-			te_rb_audited = no
-		}
-		remove_variable = te_pa_rb_audit_m
-	}
-	if = {
-		limit = {
-			te_rb_mr_on = no
-			te_rb_fc_on = no
-			has_variable = te_rb_lev
-			var:te_rb_lev >= te_rb_mr_lev
-			trigger_if = {
-				limit = { has_variable = te_rb_coop }
-				var:te_rb_coop < te_rb_coop_giveback
-			}
-			te_rb_p_aim_now > 0
-			te_rb_lb_bars_mr = no
-		}
-		set_variable = { name = te_pa_rb_mr_m value = te_history_month_index }
-		te_pa_ledger_firm = { VERB = 800 }
-	}
-}
-
-# Container actor scope, a bloc, its quarter: an Interstate Compact (te_rb_cmp 1) while another bloc of its country
-# presses the same law (Policy Alignment, the same te_rb_aim_law); 802 when it joins one.
-te_rb_cmp_check = {
-	save_scope_as = te_rb_cmp_me
-	set_local_variable = { name = te_rb_cmp_x value = 0 }
-	if = {
-		limit = {
-			var:te_rb_aim ?= 4
-			has_variable = te_rb_aim_law
-		}
-		te_rb_cmp_slot = { N = 1 }
-		te_rb_cmp_slot = { N = 2 }
-		te_rb_cmp_slot = { N = 3 }
-		te_rb_cmp_slot = { N = 4 }
-		te_rb_cmp_slot = { N = 5 }
-	}
-	if = {
-		limit = { local_var:te_rb_cmp_x = 1 }
-		if = {
-			limit = {
-				NOT = { var:te_rb_cmp ?= 1 }
-				scope:te_pa_home = { has_variable = te_pa_q_in }
-			}
-			te_pa_ledger_firm = { VERB = 802 }
-		}
-		set_variable = { name = te_rb_cmp value = 1 }
-	}
-	else = {
-		te_pa_drop = { VAR = te_rb_cmp }
-	}
-}
 te_rb_cmp_slot = {
 	if = {
 		limit = {
@@ -3281,42 +3349,6 @@ te_rb_sa_enforce = {
 	te_pa_row_sync = yes
 }
 
-# Container actor scope, a bloc, its quarter: an AI government's actions toward it. It enforces against a
-# Non-Compliance once its authority allows, and offers a compact to a bloc of te_rb_ai_fc_lev Leverage pressing for a
-# fiscal share or development.
-te_rb_ai_quarter = {
-	if = {
-		limit = { scope:te_pa_home = { is_ai = yes } }
-		save_scope_as = te_rb_act
-		if = {
-			limit = {
-				te_rb_mr_on = yes
-				scope:te_pa_home = { authority > te_rb_enf_auth }
-			}
-			te_rb_sa_enforce = yes
-		}
-		else_if = {
-			limit = {
-				te_rb_fc_on = no
-				OR = {
-					var:te_rb_aim ?= 1
-					var:te_rb_aim ?= 2
-				}
-				has_variable = te_rb_lev
-				var:te_rb_lev >= te_rb_ai_fc_lev
-			}
-			te_rb_sa_compact = yes
-		}
-		# slice c3a: a privilege that answers its aim, before it defies
-		else_if = {
-			limit = { te_rb_mr_on = no }
-			te_rb_pv_ai = yes
-		}
-		# step 3: a directive issued or withdrawn
-		te_rb_dir_ai = yes
-	}
-}
-
 # ---------------------------------------------------------------------------
 # Slice c3a: the bloc's privileges (private_actors_config.PV_GRANTS kind "bloc")
 # ---------------------------------------------------------------------------
@@ -3373,29 +3405,6 @@ te_rb_pv_end = {
 	te_pa_row_sync = yes
 }
 
-# Container actor scope, a bloc, at its turn: in a unitary country a lobby holds only the Regional Veto, so any other
-# privilege lapses at no cost (840 to 844, 770 a Special Economic Zone; a Home Rule Charter and a Regional Affairs
-# Ministry stay), as one granted under a federal law does when the law changes. Its upkeep
-# goes at the country's monthly refresh (te_pa_pv_month), the turn running inside the pulse.
-te_rb_pv_lapse_all = {
-	if = {
-		limit = {
-			scope:te_pa_home = { te_rb_unitary_lobby = yes }
-			OR = {
-				has_variable = te_pa_pv_fis
-				has_variable = te_pa_pv_blk
-				has_variable = te_pa_pv_rco
-				has_variable = te_pa_pv_lpc
-				has_variable = te_pa_pv_sez
-			}
-		}
-		te_rb_pv_lapse = { VAR = te_pa_pv_fis VERB = 840 }
-		te_rb_pv_lapse = { VAR = te_pa_pv_blk VERB = 841 }
-		te_rb_pv_lapse = { VAR = te_pa_pv_rco VERB = 842 }
-		te_rb_pv_lapse = { VAR = te_pa_pv_lpc VERB = 844 }
-		te_rb_pv_lapse = { VAR = te_pa_pv_sez VERB = 770 }
-	}
-}
 te_rb_pv_lapse = {
 	if = {
 		limit = { has_variable = $VAR$ }
@@ -3503,7 +3512,31 @@ te_rb_state_clear = {
 
 te_rb_self_checks = {
 	# step 3: whether a directive added from script charges its Authority
-	te_rb_dir_selfcheck = yes
+	# Country scope, the refresh: whether a decree added from script charges its Authority (the decree's cost, which the
+	# engine scales with rank, so OK reads half of it or more). Read once, two months or more after the first directive
+	# issued, with no Authority freed in between ruled out only roughly: the figures are logged. Fallback: a permanent
+	# country_authority_cost_add modifier for each directive held (private_actors.md § Regional Blocs, Directives).
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_rb_sc_dir_done }
+			has_variable = te_rb_sc_dir_m
+			te_rb_sc_dir_age >= 2
+		}
+		set_global_variable = te_rb_sc_dir_done
+		set_variable = { name = te_rb_sc_dir_d value = te_rb_auth_used }
+		change_variable = { name = te_rb_sc_dir_d subtract = var:te_rb_sc_dir_auth }
+		if = {
+			limit = { var:te_rb_sc_dir_d >= te_rb_sc_dir_half }
+			debug_log = "TE_SELF_CHECK OK rb_dir_authority country=[THIS.GetCountry.GetTagName] rise=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_d').GetValue|1] cost=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_cost').GetValue|0] (a directive added from script is charged as a decree) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN rb_dir_authority country=[THIS.GetCountry.GetTagName] rise=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_d').GetValue|1] cost=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_cost').GetValue|0] (Authority in use rose by less than half a directive's cost: add_decree from script may not charge it, or Authority was freed meanwhile; fallback: a country_authority_cost_add modifier for each directive) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		remove_variable = te_rb_sc_dir_auth
+		remove_variable = te_rb_sc_dir_m
+		remove_variable = te_rb_sc_dir_cost
+		remove_variable = te_rb_sc_dir_d
+	}
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_rb_sc_ring_done }
@@ -3715,7 +3748,19 @@ te_rb_lb_cmd_impose = {
 	scope:te_rb_act = {
 		custom_tooltip = {
 			text = te_rb_lb_$ID$_set_tt
-			te_rb_lb_set = { VAR = $VAR$ VERB = $VERB$ }
+			# Container actor scope, a bloc: a liability imposed. Its stamp this month, its line; Federal Receivership ends a
+			# Non-Compliance at once. Its Leverage and its row.
+			set_variable = { name = $VAR$ value = te_history_month_index }
+			te_pa_ledger_firm = { VERB = $VERB$ }
+			if = {
+				limit = { has_variable = te_pa_pv_rcv }
+				te_pa_drop = { VAR = te_pa_rb_mr_m }
+				# slice c3c: and takes back a permanent fiscal settlement
+				te_pa_drop = { VAR = te_rb_fc_perm }
+				te_pa_drop = { VAR = te_pa_rb_fc_m }
+			}
+			te_rb_lev_write = yes
+			te_pa_row_sync = yes
 		}
 		custom_tooltip = {
 			text = te_pa_pv_coerce_griev_tt
@@ -3729,22 +3774,6 @@ te_rb_lb_cmd_impose = {
 	hidden_effect = { te_pa_pv_refresh = yes }
 }
 
-# Container actor scope, a bloc: a liability imposed. Its stamp this month, its line; Federal Receivership ends a
-# Non-Compliance at once. Its Leverage and its row.
-te_rb_lb_set = {
-	set_variable = { name = $VAR$ value = te_history_month_index }
-	te_pa_ledger_firm = { VERB = $VERB$ }
-	if = {
-		limit = { has_variable = te_pa_pv_rcv }
-		te_pa_drop = { VAR = te_pa_rb_mr_m }
-		# slice c3c: and takes back a permanent fiscal settlement
-		te_pa_drop = { VAR = te_rb_fc_perm }
-		te_pa_drop = { VAR = te_pa_rb_fc_m }
-	}
-	te_rb_lev_write = yes
-	te_pa_row_sync = yes
-}
-
 # Country scope (scope:te_pa_row a bloc's row): lift a liability, at no cost (§ 5.5).
 te_rb_lb_cmd_lift = {
 	te_rb_act_save = yes
@@ -3752,14 +3781,6 @@ te_rb_lb_cmd_lift = {
 		te_rb_pv_end = { VAR = $VAR$ VERB = $VERB$ }
 	}
 	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Container actor scope, a bloc, at its turn: Burden's Grievance (§ 5.3), as a firm's turn adds it (te_pa_pv_turn).
-te_rb_lb_turn = {
-	if = {
-		limit = { te_pa_pv_burden_griev_value > 0 }
-		te_pa_pv_griev_add = { BY = te_pa_pv_burden_griev_value }
-	}
 }
 
 # ---------------------------------------------------------------------------
@@ -3771,42 +3792,6 @@ te_rb_lb_turn = {
 # fiscal compact never runs out (te_rb_fc_perm: its states keep part of their taxes, te_rb_fiscal_compact) and its
 # Grievance and Standing settle as a compact's; refused (857), its Grievance rises and our Favor with it falls.
 # Federal Receivership takes a settlement back (te_rb_lb_set).
-
-# Container actor scope, a bloc, its turn (scope:te_pa_home its country). A player's country holds one demand at a
-# time (te_rb_ent_ask); another bloc's waits for its next turn.
-te_rb_ent_check = {
-	if = {
-		limit = {
-			te_rb_ent_asks = yes
-			OR = {
-				scope:te_pa_home = { is_ai = yes }
-				scope:te_pa_home = { NOT = { has_variable = te_rb_ent_ask } }
-			}
-		}
-		set_variable = { name = te_pa_rb_ent_m value = te_history_month_index }
-		te_pa_ledger_firm = { VERB = 855 }
-		if = {
-			limit = { scope:te_pa_home = { is_ai = yes } }
-			if = {
-				limit = {
-					has_variable = te_rb_lev
-					var:te_rb_lev >= te_rb_ent_ai_lev
-				}
-				te_rb_ent_concede = yes
-			}
-			else = {
-				te_rb_ent_refuse = yes
-			}
-		}
-		else = {
-			save_scope_as = te_rb_ent_bloc
-			scope:te_pa_home = {
-				set_variable = { name = te_rb_ent_ask value = scope:te_rb_ent_bloc }
-				trigger_event = { id = te_pa.6 }
-			}
-		}
-	}
-}
 
 # Container actor scope, a bloc: its demand conceded. A fiscal compact from this month that never runs out, its
 # Non-Compliance ended, its Grievance and Standing settled as a compact's (te_rb_sa_compact), its line, its row.
@@ -4405,49 +4390,6 @@ te_rb_dir_withdraw = {
 	te_pa_row_sync = yes
 }
 
-# Container actor scope, a bloc, at its turn (scope:te_pa_home its country), after the shared turn's Grievance fade
-# and before its Favor turn (te_pa_ca_turn): what a directive does over a year. Federal Patronage fades its Grievance
-# again (te_rb_dir_pat_keep, so 10% a year in all) and earns Favor toward its higher level, te_rb_dir_pat_rest over the
-# resting level, by the privilege drift's share of the gap (te_rb_dir_pat_drift_value); earned, not quiet, so the
-# fade's grace holds while Patronage stands and the level holds. A Regional Commissioner costs te_rb_dir_com_griev where the bloc has home rule (no unitary lobby); a Federal
-# Garrison te_rb_dir_gar_griev; a net contributor (its fiscal ratio under 1) resents another bloc of its country under
-# Development Priority, te_rb_dir_dev_rival.
-te_rb_dir_turn = {
-	if = {
-		limit = { var:te_rb_dir ?= 1 }
-		if = {
-			limit = { te_pa_v_griev > 0 }
-			change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }
-			te_pa_griev_tidy = yes
-		}
-		if = {
-			limit = { te_rb_dir_pat_drift_value > 0 }
-			te_pa_favor_set = { BY = te_rb_dir_pat_drift_value WHY = earned }
-		}
-	}
-	if = {
-		limit = {
-			var:te_rb_dir ?= 3
-			parent ?= { te_rb_unitary_lobby = no }
-		}
-		te_pa_pv_griev_add = { BY = te_rb_dir_com_griev }
-	}
-	if = {
-		limit = { var:te_rb_dir ?= 4 }
-		te_pa_pv_griev_add = { BY = te_rb_dir_gar_griev }
-	}
-	if = {
-		limit = {
-			NOT = { var:te_rb_dir ?= 2 }
-			has_variable = te_rb_pm_r
-			var:te_rb_pm_r < 1
-			NOT = { var:te_rb_pm_small ?= 1 }
-			te_rb_dir_rival_favored = yes
-		}
-		te_pa_pv_griev_add = { BY = te_rb_dir_dev_rival }
-	}
-}
-
 # Container actor scope, a bloc, an AI government's quarter (te_rb_ai_quarter, scope:te_rb_act itself): withdraw a
 # directive whose reason is gone (the AI cannot be counted on to drop a decree promptly: the lesson "The AI Never Revokes a Decree"), then issue one where a reason stands and
 # its Authority allows: a Federal Garrison against a Non-Compliance, a Regional Commissioner over a bloc of
@@ -4520,30 +4462,3 @@ te_rb_dir_ai = {
 	}
 }
 
-# Country scope, the refresh: whether a decree added from script charges its Authority (the decree's cost, which the
-# engine scales with rank, so OK reads half of it or more). Read once, two months or more after the first directive
-# issued, with no Authority freed in between ruled out only roughly: the figures are logged. Fallback: a permanent
-# country_authority_cost_add modifier for each directive held (private_actors.md § Regional Blocs, Directives).
-te_rb_dir_selfcheck = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_rb_sc_dir_done }
-			has_variable = te_rb_sc_dir_m
-			te_rb_sc_dir_age >= 2
-		}
-		set_global_variable = te_rb_sc_dir_done
-		set_variable = { name = te_rb_sc_dir_d value = te_rb_auth_used }
-		change_variable = { name = te_rb_sc_dir_d subtract = var:te_rb_sc_dir_auth }
-		if = {
-			limit = { var:te_rb_sc_dir_d >= te_rb_sc_dir_half }
-			debug_log = "TE_SELF_CHECK OK rb_dir_authority country=[THIS.GetCountry.GetTagName] rise=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_d').GetValue|1] cost=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_cost').GetValue|0] (a directive added from script is charged as a decree) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN rb_dir_authority country=[THIS.GetCountry.GetTagName] rise=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_d').GetValue|1] cost=[THIS.GetCountry.MakeScope.Var('te_rb_sc_dir_cost').GetValue|0] (Authority in use rose by less than half a directive's cost: add_decree from script may not charge it, or Authority was freed meanwhile; fallback: a country_authority_cost_add modifier for each directive) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		remove_variable = te_rb_sc_dir_auth
-		remove_variable = te_rb_sc_dir_m
-		remove_variable = te_rb_sc_dir_cost
-		remove_variable = te_rb_sc_dir_d
-	}
-}

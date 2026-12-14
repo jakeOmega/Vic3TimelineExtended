@@ -34,7 +34,36 @@
 # refresh waits, a month at a time, for the census's counts (te_crim_inputs_ready), as the blocs' does.
 te_crim_country_month = {
 	# step 2: the Bought Officials' country modifier, its one refresh site
-	te_crim_mods_refresh = yes
+	# Country scope, te_crim_country_month (monthly while the rule is on): its network's Bought Officials drain the
+	# administration (te_crim_leakage, x their strength over 100).
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
+	te_pa_drop = { VAR = te_crim_lk_m }
+	if = {
+		limit = { var:te_crim_net_actor ?= { te_pa_v_cbo > 0 } }
+		set_variable = { name = te_crim_lk_m value = { value = var:te_crim_net_actor.var:te_pa_cbo divide = 100 } }
+		if = {
+			limit = { var:te_crim_lk_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_leakage multiplier = var:te_crim_lk_m }
+		}
+	}
+	# step 4a: its privileges' country modifiers
+	# Country scope (te_crim_mods_refresh, monthly): its network's privileges on the country, each removed first. A
+	# Political Machine Deal's legitimacy by its Connections (x te_crim_pv_mch_m), Hired Muscle's cut to the unions.
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
+	te_pa_drop = { VAR = te_crim_mch_m }
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mch } }
+		set_variable = { name = te_crim_mch_m value = te_crim_pv_mch_m }
+		if = {
+			limit = { var:te_crim_mch_m > te_crim_mod_min }
+			add_modifier = { name = te_crim_pv_mch multiplier = var:te_crim_mch_m }
+		}
+	}
+	if = {
+		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mus } }
+		add_modifier = { name = te_crim_pv_mus }
+	}
 	if = {
 		limit = {
 			OR = {
@@ -98,18 +127,89 @@ te_crim_refresh = {
 		set_variable = { name = te_crim_yr value = 0 }
 	}
 	change_variable = { name = te_crim_yr add = 1 }
-	te_crim_prune = yes
+	# Country scope: the network the country names is gone (a container culled with a dead parent, or one a revolution
+	# moved away): the name is dropped, so a new one may form.
+	if = {
+		limit = {
+			has_variable = te_crim_net_actor
+			NOT = { var:te_crim_net_actor ?= { has_tag = te_pa_ca } }
+		}
+		remove_variable = te_crim_net_actor
+	}
 	te_crim_inputs = yes
 	te_crim_terms = yes
-	te_crim_counters = yes
-	te_crim_self_checks = yes
+	# Country scope: the runs of refreshes at or past each line.
+	if = {
+		limit = { NOT = { has_variable = te_crim_up_n } }
+		set_variable = { name = te_crim_up_n value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_crim_down_n } }
+		set_variable = { name = te_crim_down_n value = 0 }
+	}
+	if = {
+		limit = { var:te_crim_net >= te_crim_form_at }
+		change_variable = { name = te_crim_up_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_crim_up_n value = 0 }
+	}
+	if = {
+		limit = { var:te_crim_net < te_crim_end_at }
+		change_variable = { name = te_crim_down_n add = 1 }
+	}
+	else = {
+		set_variable = { name = te_crim_down_n value = 0 }
+	}
+	#   crim_ban_read  a country banning opium (vanilla's opium ban: Qing China at the 1836 start) reads at least one
+	#                  banned good (te_crim_banned_n), so the generated count reads the engine's list; skipped in a
+	#                  world where no country bans opium, so OK can't be a false pass
+	#   crim_terms     the first refresh in a country with people read: its terms, totals and net, for the observer run
+	# Country scope, the refresh (scope:te_crim_home), after the terms.
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_crim_sc_ban_done }
+			is_banning_goods = g:opium
+		}
+		set_global_variable = te_crim_sc_ban_done
+		if = {
+			limit = { var:te_crim_banned >= 1 }
+			debug_log = "TE_SELF_CHECK OK crim_ban_read country=[THIS.GetCountry.GetTagName] banned=[THIS.GetCountry.MakeScope.Var('te_crim_banned').GetValue|0] (a country banning opium reads its bans) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN crim_ban_read country=[THIS.GetCountry.GetTagName] banned=0 (is_banning_goods = g:opium holds but the generated count reads none: the network's ban term never counts) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = te_crim_sc_terms_done }
+			has_variable = te_crim_urb
+			var:te_crim_urb > 0
+		}
+		set_global_variable = te_crim_sc_terms_done
+		debug_log = "TE_SELF_CHECK OK crim_terms country=[THIS.GetCountry.GetTagName] opp=[THIS.GetCountry.MakeScope.Var('te_crim_opp').GetValue|1] (trade [THIS.GetCountry.MakeScope.Var('te_crim_o_trade').GetValue|1] ban [THIS.GetCountry.MakeScope.Var('te_crim_o_ban').GetValue|1] un [THIS.GetCountry.MakeScope.Var('te_crim_o_un').GetValue|1] urb [THIS.GetCountry.MakeScope.Var('te_crim_o_urb').GetValue|1] unemp [THIS.GetCountry.MakeScope.Var('te_crim_o_unemp').GetValue|1] coast [THIS.GetCountry.MakeScope.Var('te_crim_o_coast').GetValue|1] mr [THIS.GetCountry.MakeScope.Var('te_crim_o_mr').GetValue|1]) enf=[THIS.GetCountry.MakeScope.Var('te_crim_enf').GetValue|1] (police [THIS.GetCountry.MakeScope.Var('te_crim_e_police').GetValue|1] security [THIS.GetCountry.MakeScope.Var('te_crim_e_security').GetValue|1] courts [THIS.GetCountry.MakeScope.Var('te_crim_e_courts').GetValue|1] institution [THIS.GetCountry.MakeScope.Var('te_crim_e_institution').GetValue|1]) net=[THIS.GetCountry.MakeScope.Var('te_crim_net').GetValue|1] (the terms read: urban share [THIS.GetCountry.MakeScope.Var('te_crim_urb').GetValue|2]) date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	if = {
 		limit = {
 			NOT = { has_variable = te_crim_net_actor }
 			te_crim_runs = yes
 			var:te_crim_up_n >= te_crim_form_checks
 		}
-		te_crim_make = yes
+		# Country scope (scope:te_crim_home): a network forms. The host makes the actor with no ledger line; the network
+		# writes its own 860 once its seat and flavor name it.
+		te_pa_ca_make = { TYPE = 3 LEDGER = no }
+		if = {
+			limit = { exists = scope:te_pa_ca_new }
+			set_variable = { name = te_crim_net_actor value = scope:te_pa_ca_new }
+			set_variable = { name = te_crim_up_n value = 0 }
+			scope:te_pa_ca_new = {
+				set_variable = { name = te_crim_since value = scope:te_crim_home.var:te_crim_yr }
+				set_variable = { name = te_crim_new value = 1 }
+				# step 2: it starts a Loose Ring, cool, with no aim until its first turn
+				set_variable = { name = te_crim_stage value = 1 }
+				set_variable = { name = te_crim_heat value = 0 }
+			}
+		}
 	}
 	else_if = {
 		limit = {
@@ -124,18 +224,6 @@ te_crim_refresh = {
 	if = {
 		limit = { has_variable = te_crim_net_actor }
 		var:te_crim_net_actor = { te_crim_store = yes }
-	}
-}
-
-# Country scope: the network the country names is gone (a container culled with a dead parent, or one a revolution
-# moved away): the name is dropped, so a new one may form.
-te_crim_prune = {
-	if = {
-		limit = {
-			has_variable = te_crim_net_actor
-			NOT = { var:te_crim_net_actor ?= { has_tag = te_pa_ca } }
-		}
-		remove_variable = te_crim_net_actor
 	}
 }
 
@@ -223,53 +311,9 @@ te_crim_terms = {
 	set_variable = { name = te_crim_net value = { value = var:te_crim_opp subtract = var:te_crim_enf } }
 }
 
-# Country scope: the runs of refreshes at or past each line.
-te_crim_counters = {
-	if = {
-		limit = { NOT = { has_variable = te_crim_up_n } }
-		set_variable = { name = te_crim_up_n value = 0 }
-	}
-	if = {
-		limit = { NOT = { has_variable = te_crim_down_n } }
-		set_variable = { name = te_crim_down_n value = 0 }
-	}
-	if = {
-		limit = { var:te_crim_net >= te_crim_form_at }
-		change_variable = { name = te_crim_up_n add = 1 }
-	}
-	else = {
-		set_variable = { name = te_crim_up_n value = 0 }
-	}
-	if = {
-		limit = { var:te_crim_net < te_crim_end_at }
-		change_variable = { name = te_crim_down_n add = 1 }
-	}
-	else = {
-		set_variable = { name = te_crim_down_n value = 0 }
-	}
-}
-
 # ---------------------------------------------------------------------------
 # Forming and ending
 # ---------------------------------------------------------------------------
-
-# Country scope (scope:te_crim_home): a network forms. The host makes the actor with no ledger line; the network
-# writes its own 860 once its seat and flavor name it.
-te_crim_make = {
-	te_pa_ca_make = { TYPE = 3 LEDGER = no }
-	if = {
-		limit = { exists = scope:te_pa_ca_new }
-		set_variable = { name = te_crim_net_actor value = scope:te_pa_ca_new }
-		set_variable = { name = te_crim_up_n value = 0 }
-		scope:te_pa_ca_new = {
-			set_variable = { name = te_crim_since value = scope:te_crim_home.var:te_crim_yr }
-			set_variable = { name = te_crim_new value = 1 }
-			# step 2: it starts a Loose Ring, cool, with no aim until its first turn
-			set_variable = { name = te_crim_stage value = 1 }
-			set_variable = { name = te_crim_heat value = 0 }
-		}
-	}
-}
 
 # Network scope: it dissolves (861, written while it still names itself), its states let go, its country's name of
 # it dropped, then the host ends it.
@@ -323,7 +367,20 @@ te_crim_store = {
 		te_crim_pick_one = yes
 		te_crim_pick_one = yes
 		te_crim_pick_one = yes
-		te_crim_seat_check = yes
+		# Network scope: its seat is the state it works that offers most (scope:te_crim_best); a seat that moves writes 863
+		# (before the move, so the line names it as it was and its target the new seat).
+		if = {
+			limit = {
+				has_variable = te_crim_seat
+				NOT = { var:te_crim_seat ?= scope:te_crim_best }
+				NOT = { has_variable = te_crim_new }
+				scope:te_crim_home = { has_variable = te_pa_q_in }
+			}
+			scope:te_crim_best = { save_scope_as = te_pa_l_target }
+			te_pa_ledger_firm = { VERB = 863 }
+			clear_saved_scope = te_pa_l_target
+		}
+		set_variable = { name = te_crim_seat value = scope:te_crim_best }
 	}
 	te_crim_kind_check = yes
 	set_variable = { name = te_crim_opp_n value = scope:te_crim_home.var:te_crim_opp }
@@ -371,23 +428,6 @@ te_crim_pick_one = {
 			change_variable = { name = te_crim_gdp add = local_var:te_crim_sg }
 		}
 	}
-}
-
-# Network scope: its seat is the state it works that offers most (scope:te_crim_best); a seat that moves writes 863
-# (before the move, so the line names it as it was and its target the new seat).
-te_crim_seat_check = {
-	if = {
-		limit = {
-			has_variable = te_crim_seat
-			NOT = { var:te_crim_seat ?= scope:te_crim_best }
-			NOT = { has_variable = te_crim_new }
-			scope:te_crim_home = { has_variable = te_pa_q_in }
-		}
-		scope:te_crim_best = { save_scope_as = te_pa_l_target }
-		te_pa_ledger_firm = { VERB = 863 }
-		clear_saved_scope = te_pa_l_target
-	}
-	set_variable = { name = te_crim_seat value = scope:te_crim_best }
 }
 
 # Network scope: its flavor, from the leading kind of opportunity in its country: 1 a Smuggling Ring (the tariff wedge
@@ -594,47 +634,9 @@ te_crim_row_term = {
 # A state that changes hands (te_on_state_owner_change)
 # ---------------------------------------------------------------------------
 
-# State scope: it is worked by no network of its old owner; its new owner's next refresh reads it.
-te_crim_state_clear = {
-	te_pa_drop = { VAR = te_crim_in }
-	te_pa_drop = { VAR = te_crim_rk_f }
-	te_pa_drop = { VAR = te_crim_so }
-	te_pa_drop = { VAR = te_crim_pick }
-}
-
 # ---------------------------------------------------------------------------
 # Self-checks (once a game; the play-test list's Self-checks table)
 # ---------------------------------------------------------------------------
-#   crim_ban_read  a country banning opium (vanilla's opium ban: Qing China at the 1836 start) reads at least one
-#                  banned good (te_crim_banned_n), so the generated count reads the engine's list; skipped in a
-#                  world where no country bans opium, so OK can't be a false pass
-#   crim_terms     the first refresh in a country with people read: its terms, totals and net, for the observer run
-# Country scope, the refresh (scope:te_crim_home), after the terms.
-te_crim_self_checks = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_crim_sc_ban_done }
-			is_banning_goods = g:opium
-		}
-		set_global_variable = te_crim_sc_ban_done
-		if = {
-			limit = { var:te_crim_banned >= 1 }
-			debug_log = "TE_SELF_CHECK OK crim_ban_read country=[THIS.GetCountry.GetTagName] banned=[THIS.GetCountry.MakeScope.Var('te_crim_banned').GetValue|0] (a country banning opium reads its bans) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-		else = {
-			debug_log = "TE_SELF_CHECK BROKEN crim_ban_read country=[THIS.GetCountry.GetTagName] banned=0 (is_banning_goods = g:opium holds but the generated count reads none: the network's ban term never counts) date=[TimeKeeper.GetCurrentDate.GetString]"
-		}
-	}
-	if = {
-		limit = {
-			NOT = { has_global_variable = te_crim_sc_terms_done }
-			has_variable = te_crim_urb
-			var:te_crim_urb > 0
-		}
-		set_global_variable = te_crim_sc_terms_done
-		debug_log = "TE_SELF_CHECK OK crim_terms country=[THIS.GetCountry.GetTagName] opp=[THIS.GetCountry.MakeScope.Var('te_crim_opp').GetValue|1] (trade [THIS.GetCountry.MakeScope.Var('te_crim_o_trade').GetValue|1] ban [THIS.GetCountry.MakeScope.Var('te_crim_o_ban').GetValue|1] un [THIS.GetCountry.MakeScope.Var('te_crim_o_un').GetValue|1] urb [THIS.GetCountry.MakeScope.Var('te_crim_o_urb').GetValue|1] unemp [THIS.GetCountry.MakeScope.Var('te_crim_o_unemp').GetValue|1] coast [THIS.GetCountry.MakeScope.Var('te_crim_o_coast').GetValue|1] mr [THIS.GetCountry.MakeScope.Var('te_crim_o_mr').GetValue|1]) enf=[THIS.GetCountry.MakeScope.Var('te_crim_enf').GetValue|1] (police [THIS.GetCountry.MakeScope.Var('te_crim_e_police').GetValue|1] security [THIS.GetCountry.MakeScope.Var('te_crim_e_security').GetValue|1] courts [THIS.GetCountry.MakeScope.Var('te_crim_e_courts').GetValue|1] institution [THIS.GetCountry.MakeScope.Var('te_crim_e_institution').GetValue|1]) net=[THIS.GetCountry.MakeScope.Var('te_crim_net').GetValue|1] (the terms read: urban share [THIS.GetCountry.MakeScope.Var('te_crim_urb').GetValue|2]) date=[TimeKeeper.GetCurrentDate.GetString]"
-	}
-}
 
 # ---------------------------------------------------------------------------
 # Step 2: holdings, Heat, the stage ladder and aims
@@ -666,7 +668,16 @@ te_crim_turn = {
 		}
 		te_crim_pv_end = { ID = mus VAR = te_pa_pv_mus VERB = 909 }
 	}
-	te_crim_heat_write = yes
+	# Network scope: Heat's terms (for the hover) and its next reading.
+	set_variable = { name = te_crim_ht_cen value = te_crim_ht_cen_value }
+	set_variable = { name = te_crim_ht_police value = te_crim_ht_police_value }
+	set_variable = { name = te_crim_ht_justice value = te_crim_ht_justice_value }
+	set_variable = { name = te_crim_ht_turf value = te_crim_ht_turf_value }
+	set_variable = { name = te_crim_ht_armed value = te_crim_ht_armed_value }
+	set_variable = { name = te_crim_ht_low value = te_crim_ht_low_value }
+	set_variable = { name = te_crim_ht_pv value = te_crim_ht_pv_value }
+	set_variable = { name = te_crim_ht_target value = te_crim_heat_target }
+	set_variable = { name = te_crim_heat value = te_crim_heat_next }
 	te_crim_exposure_write = yes
 	te_crim_stage_check = yes
 	te_crim_aim_pick = yes
@@ -704,20 +715,34 @@ te_crim_turn = {
 		}
 	}
 	te_crim_verb = yes
-	te_crim_declared = yes
-}
-
-# Network scope: Heat's terms (for the hover) and its next reading.
-te_crim_heat_write = {
-	set_variable = { name = te_crim_ht_cen value = te_crim_ht_cen_value }
-	set_variable = { name = te_crim_ht_police value = te_crim_ht_police_value }
-	set_variable = { name = te_crim_ht_justice value = te_crim_ht_justice_value }
-	set_variable = { name = te_crim_ht_turf value = te_crim_ht_turf_value }
-	set_variable = { name = te_crim_ht_armed value = te_crim_ht_armed_value }
-	set_variable = { name = te_crim_ht_low value = te_crim_ht_low_value }
-	set_variable = { name = te_crim_ht_pv value = te_crim_ht_pv_value }
-	set_variable = { name = te_crim_ht_target value = te_crim_heat_target }
-	set_variable = { name = te_crim_heat value = te_crim_heat_next }
+	# Network scope, its turn (scope:te_pa_home its country): a declared move, at most one a year. An Armed network
+	# assassinates a judge before it intimidates; nothing before the country's first quarter.
+	if = {
+		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
+		if = {
+			limit = { te_crim_can_assn = yes }
+			# Network scope: Assassinate (883). The judge on its case is killed: the Task Force ends with its cost, a prosecution
+			# must wait again from now, Heat rises; the country answers in A Judge Killed (te_crim.3).
+			te_pa_drop = { VAR = te_crim_tf_m }
+			te_pa_drop = { VAR = te_crim_tf_n }
+			scope:te_pa_home = { remove_modifier = te_crim_task_force }
+			set_variable = { name = te_crim_pros_m value = te_history_month_index }
+			set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_assn_add_heat max = 100 } }
+			set_variable = { name = te_crim_assn_m value = te_history_month_index }
+			te_pa_ledger_firm = { VERB = 883 }
+			te_crim_ev_fire = { N = 3 }
+			te_crim_act_stage = yes
+		}
+		else_if = {
+			limit = { te_crim_can_intim = yes }
+			# Network scope: Intimidate (882). The Task Force loses te_crim_intim_cut months; Heat rises.
+			change_variable = { name = te_crim_tf_n subtract = te_crim_intim_cut }
+			set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_intim_add_heat max = 100 } }
+			set_variable = { name = te_crim_intim_m value = te_history_month_index }
+			te_pa_ledger_firm = { VERB = 882 }
+			te_crim_act_stage = yes
+		}
+	}
 }
 
 # Network scope: capacity and its terms, then the stage (864 to 867 when it moves, written after the move).
@@ -838,13 +863,84 @@ te_crim_quarter = {
 	te_crim_h_quarter = { H = cen FLOOR = te_crim_h_seed }
 	te_crim_h_quarter = { H = cbo FLOOR = te_crim_h_seed }
 	set_variable = { name = te_pa_st_reserve value = te_crim_reserve_value }
-	te_crim_buy = { N = te_pa_buy_points_quarter }
+	# Network scope, te_crim_quarter (N points a holding at most): its aim's holding first (Expand the Market its
+	# Pipeline, Capture Enforcement its Bought Officials, Extort and Infiltrate its Rackets; Lay Low buys no Enforcers),
+	# then Rackets, Bought Officials, the Pipeline and the Enforcers.
+	if = {
+		limit = { var:te_crim_aim ?= 1 }
+		te_pa_strength_buy = { H = cpl N = te_pa_buy_points_quarter }
+	}
+	else_if = {
+		limit = { var:te_crim_aim ?= 2 }
+		te_pa_strength_buy = { H = cbo N = te_pa_buy_points_quarter }
+	}
+	te_pa_strength_buy = { H = crk N = te_pa_buy_points_quarter }
+	te_pa_strength_buy = { H = cbo N = te_pa_buy_points_quarter }
+	te_pa_strength_buy = { H = cpl N = te_pa_buy_points_quarter }
+	if = {
+		limit = { NOT = { var:te_crim_aim ?= 4 } }
+		te_pa_strength_buy = { H = cen N = te_pa_buy_points_quarter }
+	}
 	te_pa_strength_trend = { H = crk }
 	te_pa_strength_trend = { H = cpl }
 	te_pa_strength_trend = { H = cen }
 	te_pa_strength_trend = { H = cbo }
-	te_crim_tf_check = yes
-	te_crim_ai_quarter = yes
+	# Network scope, its quarter: a Task Force whose time is up closes (873).
+	if = {
+		limit = {
+			has_variable = te_crim_tf_m
+			te_crim_tf_left <= 0
+		}
+		te_pa_drop = { VAR = te_crim_tf_m }
+		te_pa_drop = { VAR = te_crim_tf_n }
+		te_pa_ledger_firm = { VERB = 873 }
+	}
+	# Network scope, its quarter (scope:te_pa_home its country): an AI government's actions. A Purge once its Bought
+	# Officials are known; Prosecute while Located; a Raid once its Heat is at te_crim_ai_heat; a Task Force on an
+	# Organized network once its authority allows. One action a quarter.
+	if = {
+		limit = { scope:te_pa_home = { is_ai = yes } }
+		if = {
+			limit = {
+				var:te_crim_cbo_known ?= 1
+				te_crim_purge_left <= 0
+			}
+			te_crim_sa_purge = yes
+		}
+		else_if = {
+			limit = {
+				te_crim_located = yes
+				te_crim_pros_left <= 0
+			}
+			te_crim_sa_pros = yes
+		}
+		# step 4a: a government too weak to fight a hot, organized network buys a truce instead (te_crim_pv_ai_truce_fits)
+		else_if = {
+			limit = { te_crim_pv_ai_truce_fits = yes }
+			te_crim_pv_ai_grant = { ID = trc VAR = te_pa_pv_trc VERB = 884 }
+		}
+		else_if = {
+			limit = {
+				te_crim_v_heat >= te_crim_ai_heat
+				te_crim_raid_left <= 0
+			}
+			te_crim_sa_raid = yes
+		}
+		else_if = {
+			limit = {
+				te_crim_located = no
+				te_crim_v_stage >= 2
+				scope:te_pa_home = { authority > te_crim_ai_auth }
+			}
+			te_crim_sa_tf = yes
+		}
+		# step 4a: informants against its country's armed organizations
+		else_if = {
+			limit = { te_crim_pv_ai_inf_fits = yes }
+			te_crim_pv_ai_grant = { ID = inf VAR = te_pa_pv_inf VERB = 886 }
+			te_crim_pv_inf_made = yes
+		}
+	}
 	# step 4c: a reform that hurts it, stalled through its Bought Officials (here, as a cartel firm's is from its
 	# quarter, since a law can start and end between two turns)
 	if = {
@@ -900,27 +996,6 @@ te_crim_h_quarter = {
 			te_pa_drop = { VAR = te_pa_$H$ }
 			te_pa_strength_drop_figures = { H = $H$ }
 		}
-	}
-}
-
-# Network scope, te_crim_quarter (N points a holding at most): its aim's holding first (Expand the Market its
-# Pipeline, Capture Enforcement its Bought Officials, Extort and Infiltrate its Rackets; Lay Low buys no Enforcers),
-# then Rackets, Bought Officials, the Pipeline and the Enforcers.
-te_crim_buy = {
-	if = {
-		limit = { var:te_crim_aim ?= 1 }
-		te_pa_strength_buy = { H = cpl N = $N$ }
-	}
-	else_if = {
-		limit = { var:te_crim_aim ?= 2 }
-		te_pa_strength_buy = { H = cbo N = $N$ }
-	}
-	te_pa_strength_buy = { H = crk N = $N$ }
-	te_pa_strength_buy = { H = cbo N = $N$ }
-	te_pa_strength_buy = { H = cpl N = $N$ }
-	if = {
-		limit = { NOT = { var:te_crim_aim ?= 4 } }
-		te_pa_strength_buy = { H = cen N = $N$ }
 	}
 }
 
@@ -1025,33 +1100,6 @@ te_crim_state_pulse = {
 	}
 }
 
-# Country scope, te_crim_country_month (monthly while the rule is on): its network's Bought Officials drain the
-# administration (te_crim_leakage, x their strength over 100).
-te_crim_mods_refresh = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
-	te_pa_drop = { VAR = te_crim_lk_m }
-	if = {
-		limit = { var:te_crim_net_actor ?= { te_pa_v_cbo > 0 } }
-		set_variable = { name = te_crim_lk_m value = { value = var:te_crim_net_actor.var:te_pa_cbo divide = 100 } }
-		if = {
-			limit = { var:te_crim_lk_m > te_crim_mod_min }
-			add_modifier = { name = te_crim_leakage multiplier = var:te_crim_lk_m }
-		}
-	}
-	# step 4a: its privileges' country modifiers
-	te_crim_pv_mods_refresh = yes
-}
-
-# Country scope, te_pa_teardown: the country modifier (the states' go at their own pulse with the rule off).
-te_crim_teardown = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
-	te_pa_drop = { VAR = te_crim_lk_m }
-	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
-	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
-	te_pa_drop = { VAR = te_crim_mch_m }
-	te_pa_drop = { VAR = te_crim_ent_ask }
-}
-
 # ---------------------------------------------------------------------------
 # Step 3a: the state against the network (te_crim_act_values.txt; the buttons in te_crim_sguis.txt). Exposure and the
 # search for its Bought Officials at its turn; a Task Force's end at its quarter; the four actions, each with the
@@ -1096,19 +1144,6 @@ te_crim_found_check = {
 		set_variable = { name = te_crim_ex_prog value = 0 }
 		te_pa_ledger_firm = { VERB = 877 }
 		te_crim_ev_fire = { N = 2 }
-	}
-}
-
-# Network scope, its quarter: a Task Force whose time is up closes (873).
-te_crim_tf_check = {
-	if = {
-		limit = {
-			has_variable = te_crim_tf_m
-			te_crim_tf_left <= 0
-		}
-		te_pa_drop = { VAR = te_crim_tf_m }
-		te_pa_drop = { VAR = te_crim_tf_n }
-		te_pa_ledger_firm = { VERB = 873 }
 	}
 }
 
@@ -1266,55 +1301,6 @@ te_crim_sa_purge = {
 	te_pa_row_sync = yes
 }
 
-# Network scope, its quarter (scope:te_pa_home its country): an AI government's actions. A Purge once its Bought
-# Officials are known; Prosecute while Located; a Raid once its Heat is at te_crim_ai_heat; a Task Force on an
-# Organized network once its authority allows. One action a quarter.
-te_crim_ai_quarter = {
-	if = {
-		limit = { scope:te_pa_home = { is_ai = yes } }
-		if = {
-			limit = {
-				var:te_crim_cbo_known ?= 1
-				te_crim_purge_left <= 0
-			}
-			te_crim_sa_purge = yes
-		}
-		else_if = {
-			limit = {
-				te_crim_located = yes
-				te_crim_pros_left <= 0
-			}
-			te_crim_sa_pros = yes
-		}
-		# step 4a: a government too weak to fight a hot, organized network buys a truce instead (te_crim_pv_ai_truce_fits)
-		else_if = {
-			limit = { te_crim_pv_ai_truce_fits = yes }
-			te_crim_pv_ai_grant = { ID = trc VAR = te_pa_pv_trc VERB = 884 }
-		}
-		else_if = {
-			limit = {
-				te_crim_v_heat >= te_crim_ai_heat
-				te_crim_raid_left <= 0
-			}
-			te_crim_sa_raid = yes
-		}
-		else_if = {
-			limit = {
-				te_crim_located = no
-				te_crim_v_stage >= 2
-				scope:te_pa_home = { authority > te_crim_ai_auth }
-			}
-			te_crim_sa_tf = yes
-		}
-		# step 4a: informants against its country's armed organizations
-		else_if = {
-			limit = { te_crim_pv_ai_inf_fits = yes }
-			te_crim_pv_ai_grant = { ID = inf VAR = te_pa_pv_inf VERB = 886 }
-			te_crim_pv_inf_made = yes
-		}
-	}
-}
-
 # Network scope, its quarter and each action, before the row's sync: the waits and the actions' strength as they
 # stand, staged on the network for te_crim_ca_row_copy (a row's text reads its own variables only; staged here, not
 # from the row copy, which a network's making also reaches before it has a country to read).
@@ -1362,7 +1348,38 @@ te_crim_verb = {
 				var:te_crim_aim ?= 3
 				te_pa_v_crk > 0
 			}
-			te_crim_skim = yes
+			# Network scope (scope:te_pa_home its country): Skim Firms (880). Each firm of the country with its headquarters in a
+			# state the network works pays it te_crim_skim_take of its Funds, as an outlay of its own (other); the network takes
+			# the sum as income. No line when no firm paid.
+			save_scope_as = te_crim_skimmer
+			set_variable = { name = te_crim_skim_sum value = 0 }
+			scope:te_pa_home = {
+				every_company = {
+					limit = {
+						has_variable = te_pa_init
+						var:te_pa_hq_state ?= {
+							owner ?= scope:te_pa_home
+							has_variable = te_crim_in
+						}
+					}
+					save_scope_as = te_crim_sk_firm
+					te_pa_spend_funds = { AMOUNT = te_crim_skim_take USE = other }
+					if = {
+						limit = { var:te_pa_spent ?= 1 }
+						scope:te_crim_skimmer = {
+							change_variable = { name = te_crim_skim_sum add = scope:te_crim_sk_firm.var:te_pa_spend_amt }
+						}
+					}
+				}
+			}
+			if = {
+				limit = { te_crim_skim_got > 0 }
+				te_pa_income = { AMOUNT = te_crim_skim_got SRC = other }
+				te_pa_ledger_firm = { VERB = 880 }
+			}
+			te_pa_drop = { VAR = te_crim_skim_sum }
+			clear_saved_scope = te_crim_skimmer
+			clear_saved_scope = te_crim_sk_firm
 		}
 		else_if = {
 			limit = { var:te_crim_aim ?= 4 }
@@ -1381,76 +1398,6 @@ te_crim_verb = {
 te_crim_ledger_secret = {
 	save_scope_as = te_pa_l_actor
 	scope:te_pa_home = { te_pa_ledger_add = { VERB = $VERB$ KNOWN = 0 } }
-}
-
-# Network scope (scope:te_pa_home its country): Skim Firms (880). Each firm of the country with its headquarters in a
-# state the network works pays it te_crim_skim_take of its Funds, as an outlay of its own (other); the network takes
-# the sum as income. No line when no firm paid.
-te_crim_skim = {
-	save_scope_as = te_crim_skimmer
-	set_variable = { name = te_crim_skim_sum value = 0 }
-	scope:te_pa_home = {
-		every_company = {
-			limit = {
-				has_variable = te_pa_init
-				var:te_pa_hq_state ?= {
-					owner ?= scope:te_pa_home
-					has_variable = te_crim_in
-				}
-			}
-			save_scope_as = te_crim_sk_firm
-			te_pa_spend_funds = { AMOUNT = te_crim_skim_take USE = other }
-			if = {
-				limit = { var:te_pa_spent ?= 1 }
-				scope:te_crim_skimmer = {
-					change_variable = { name = te_crim_skim_sum add = scope:te_crim_sk_firm.var:te_pa_spend_amt }
-				}
-			}
-		}
-	}
-	if = {
-		limit = { te_crim_skim_got > 0 }
-		te_pa_income = { AMOUNT = te_crim_skim_got SRC = other }
-		te_pa_ledger_firm = { VERB = 880 }
-	}
-	te_pa_drop = { VAR = te_crim_skim_sum }
-	clear_saved_scope = te_crim_skimmer
-	clear_saved_scope = te_crim_sk_firm
-}
-
-# Network scope, its turn (scope:te_pa_home its country): a declared move, at most one a year. An Armed network
-# assassinates a judge before it intimidates; nothing before the country's first quarter.
-te_crim_declared = {
-	if = {
-		limit = { scope:te_pa_home ?= { has_variable = te_pa_q_in } }
-		if = {
-			limit = { te_crim_can_assn = yes }
-			te_crim_assassinate = yes
-		}
-		else_if = {
-			limit = { te_crim_can_intim = yes }
-			# Network scope: Intimidate (882). The Task Force loses te_crim_intim_cut months; Heat rises.
-			change_variable = { name = te_crim_tf_n subtract = te_crim_intim_cut }
-			set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_intim_add_heat max = 100 } }
-			set_variable = { name = te_crim_intim_m value = te_history_month_index }
-			te_pa_ledger_firm = { VERB = 882 }
-			te_crim_act_stage = yes
-		}
-	}
-}
-
-# Network scope: Assassinate (883). The judge on its case is killed: the Task Force ends with its cost, a prosecution
-# must wait again from now, Heat rises; the country answers in A Judge Killed (te_crim.3).
-te_crim_assassinate = {
-	te_pa_drop = { VAR = te_crim_tf_m }
-	te_pa_drop = { VAR = te_crim_tf_n }
-	scope:te_pa_home = { remove_modifier = te_crim_task_force }
-	set_variable = { name = te_crim_pros_m value = te_history_month_index }
-	set_variable = { name = te_crim_heat value = { value = te_crim_v_heat add = te_crim_assn_add_heat max = 100 } }
-	set_variable = { name = te_crim_assn_m value = te_history_month_index }
-	te_pa_ledger_firm = { VERB = 883 }
-	te_crim_ev_fire = { N = 3 }
-	te_crim_act_stage = yes
 }
 
 # Network scope (scope:te_pa_home its country): rare event te_crim.N, a day on, unless one of its kind fired in the
@@ -1586,44 +1533,11 @@ te_crim_pv_cov_roll = {
 	}
 }
 
-# Country scope (te_crim_mods_refresh, monthly): its network's privileges on the country, each removed first. A
-# Political Machine Deal's legitimacy by its Connections (x te_crim_pv_mch_m), Hired Muscle's cut to the unions.
-te_crim_pv_mods_refresh = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
-	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
-	te_pa_drop = { VAR = te_crim_mch_m }
-	if = {
-		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mch } }
-		set_variable = { name = te_crim_mch_m value = te_crim_pv_mch_m }
-		if = {
-			limit = { var:te_crim_mch_m > te_crim_mod_min }
-			add_modifier = { name = te_crim_pv_mch multiplier = var:te_crim_mch_m }
-		}
-	}
-	if = {
-		limit = { var:te_crim_net_actor ?= { has_variable = te_pa_pv_mus } }
-		add_modifier = { name = te_crim_pv_mus }
-	}
-}
-
 # Network scope, an AI government's quarter (te_crim_ai_quarter; scope:te_pa_home its country): privilege ID granted,
 # and the month noted, so it grants the network nothing more for te_crim_ai_pv_years.
 te_crim_pv_ai_grant = {
 	te_crim_pv_grant_set = { ID = $ID$ VAR = $VAR$ VERB = $VERB$ }
 	set_variable = { name = te_pa_crim_pvai_m value = te_history_month_index }
-}
-
-# Network scope, te_pa_ca_resume (scope:te_pa_home its country, te_pa_off_gap set): its own waits move on by the months
-# the rule was off, so a task force keeps its term and an action its wait (steps 3a and 3b): the task force's month,
-# Prosecute's, Raid's and the Purge's, Intimidate's and Assassinate's.
-te_crim_resume = {
-	te_pa_month_shift = { VAR = te_crim_tf_m }
-	te_pa_month_shift = { VAR = te_crim_pros_m }
-	te_pa_month_shift = { VAR = te_crim_raid_m }
-	te_pa_month_shift = { VAR = te_crim_purge_m }
-	te_pa_month_shift = { VAR = te_crim_intim_m }
-	te_pa_month_shift = { VAR = te_crim_assn_m }
-	te_pa_month_shift = { VAR = te_crim_stall_m }
 }
 
 # ---------------------------------------------------------------------------
@@ -1641,7 +1555,10 @@ te_crim_lb_cmd_impose = {
 	scope:te_crim_act = {
 		custom_tooltip = {
 			text = te_crim_lb_$ID$_set_tt
-			te_crim_lb_set = { VAR = $VAR$ VERB = $VERB$ }
+			# Network scope: a liability imposed. Its stamp this month, its line, its row.
+			set_variable = { name = $VAR$ value = te_history_month_index }
+			te_pa_ledger_firm = { VERB = $VERB$ }
+			te_pa_row_sync = yes
 		}
 		custom_tooltip = {
 			text = te_pa_pv_coerce_griev_tt
@@ -1653,13 +1570,6 @@ te_crim_lb_cmd_impose = {
 		}
 	}
 	hidden_effect = { te_pa_pv_refresh = yes }
-}
-
-# Network scope: a liability imposed. Its stamp this month, its line, its row.
-te_crim_lb_set = {
-	set_variable = { name = $VAR$ value = te_history_month_index }
-	te_pa_ledger_firm = { VERB = $VERB$ }
-	te_pa_row_sync = yes
 }
 
 # Country scope (scope:te_pa_row the network's row): lift liability ID, at no cost (§ 5.5).

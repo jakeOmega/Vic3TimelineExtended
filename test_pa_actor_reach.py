@@ -290,7 +290,7 @@ _CA_ORG_LINE = ("te_pa_ledger_add enters te_pa_org_ledger_fields only behind sco
 CA_ALLOW = {
     # Phase 3 step 3b: a network's Skim Firms walks its country's companies by design (te_crim_skim), each firm
     # filtered on its own record (te_pa_init, te_pa_hq_state), never compared with the network
-    ("walker", "te_crim_skim", "every_company"):
+    ("walker", "te_crim_verb", "every_company"):
         "Skim Firms takes from the firms headquartered in the network's states: the walk is its country's companies, "
         "each read on its own fields; the network is reached only as scope:te_crim_skimmer to credit the sum.",
     # Phase 3's Criminal Networks (te_crim_effects.txt): three of the network's own fields, written by its country's

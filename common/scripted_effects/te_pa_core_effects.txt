@@ -2704,7 +2704,13 @@ te_pa_teardown = {
 	te_pa_ca_teardown = yes
 	# Regional Blocs slice b: the unitary drag and the give-back the grants' sum reads (te_rb_effects.txt).
 	te_rb_teardown = yes
-	te_crim_teardown = yes
+	# Country scope, te_pa_teardown: the country modifier (the states' go at their own pulse with the rule off).
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_leakage }
+	te_pa_drop = { VAR = te_crim_lk_m }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mch }
+	remove_modifier_if_exists_effect = { MODIFIER = te_crim_pv_mus }
+	te_pa_drop = { VAR = te_crim_mch_m }
+	te_pa_drop = { VAR = te_crim_ent_ask }
 	remove_variable = te_pa_q_in
 }
 

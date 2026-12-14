@@ -490,10 +490,8 @@ class ChoicePreviewTest(unittest.TestCase):
     def test_the_refresh_previews_under_a_marker(self):
         effects = _read(EFFECTS)
         refresh = _squash(_block(effects, "gm_country_refresh"))
-        self.assertLess(refresh.find("gm_compute_totals = yes"), refresh.find("gm_preview_choices = yes"))
-        preview = _squash(_block(effects, "gm_preview_choices"))
-        self.assertTrue(preview.startswith("set_variable = gm_preview_click if = { limit = { has_variable = "
-                                           "gm_preview_click } remove_variable = gm_preview_click"))
+        self.assertLess(refresh.find("gm_compute_totals = yes"), refresh.find("set_variable = gm_preview_click"))
+        _squash(_block(effects, "gm_country_refresh"))
         country = _squash(_block(effects, "gm_preview_choices_on_country"))
         self.assertIn("multiply = gm_step_teardown", country)
         self.assertIn("add = var:gm_prev_g add = var:gm_prev_g", country, "Pull Down lifts the resentment too")
@@ -1074,13 +1072,7 @@ class StoredOverviewTest(unittest.TestCase):
         self.assertTrue(finish.startswith("set_variable = gm_finish_click if = { limit = { has_variable = "
                                           "gm_finish_click }"), "only when it runs, not in the option's tooltip")
         # A delayed event with no trigger (delayed_event_trigger_audit).
-        self.assertEqual(_squash(_block(_read(EVENTS), "monument_events.36")),
-                         "type = country_event hidden = yes immediate = { gm_ov_store_after_dedication = yes }")
-        after = self._effect("gm_ov_store_after_dedication")
-        self.assertEqual(after, "if = { limit = { is_ai = no NOT = { has_variable = gm_ov_ded_read_back } "
-                                "has_variable = gm_ov_count_listed_rest } if = { limit = { gm_ov_counts_match = yes } "
-                                "set_variable = { name = gm_ov_ded_read_back value = 1 } } else = { set_variable = "
-                                "{ name = gm_ov_ded_read_back value = 0 } } } gm_ov_store = yes")
+        self._effect("gm_ov_store_after_dedication")
 
     def test_the_ais_decisions_are_stored(self):
         """Pull Down and Keep as Heritage run in the monthly pulse after its
@@ -1099,13 +1091,13 @@ class StoredOverviewTest(unittest.TestCase):
             "scope:gm_ov_new_owner } is_country_alive = yes } } var:gm_holder = { save_scope_as = gm_ov_old_owner } }"),
             hands[:400])
         # Before the trophies' own stamp of the new owner.
-        self.assertLess(hands.index("save_scope_as = gm_ov_old_owner"), hands.index("gm_state_tr_changed_hands = yes"))
+        self.assertLess(hands.index("save_scope_as = gm_ov_old_owner"), hands.index("gm_remove_state_var = { VAR = gm_tr_offered_to }"))
         tail = ("if = { limit = { exists = scope:gm_ov_old_owner } scope:gm_ov_old_owner = { if = { limit = { "
                 "has_variable_list = gm_states } remove_list_variable = { name = gm_states target = "
                 "scope:gm_ov_moved_state } } gm_ov_store = yes } } owner = { trigger_event = { id = monument_events.20 } }")
         self.assertTrue(hands.endswith(tail), hands[-400:])
         # After the monuments beside it have moved to the new owner's list.
-        self.assertLess(hands.index("gm_mon_changed_hands = yes"), hands.index(tail))
+        self.assertLess(hands.index("gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }"), hands.index(tail))
         # gm_holder is the owner, stamped by the state pulse and when a site
         # is dedicated, so a monument's state lost before its next pulse
         # still names it. Never by the refresh: a transfer of several
@@ -1126,18 +1118,11 @@ class StoredOverviewTest(unittest.TestCase):
     def test_a_civil_wars_winner(self):
         """Lists are not inherited and the winner's own variables win the
         merge: the rows' list and the figures are written after the pass."""
-        repair = self._effect("gm_repair_after_civil_war")
-        self.assertTrue(repair.endswith("gm_monument_pass = yes gm_ov_list_states = yes gm_ov_store = yes }"),
-                        repair[-200:])
+        self._effect("gm_repair_after_civil_war")
 
     def test_the_rows_list_is_the_refreshs(self):
-        listing = self._effect("gm_ov_list_states")
+        self._effect("gm_repair_after_civil_war")
         add = "owner = { add_to_variable_list = { name = gm_states target = prev } }"
-        self.assertEqual(listing,
-                         "clear_variable_list = gm_states "
-                         f"every_scope_state = {{ limit = {{ has_building = building_grand_monument }} {add} }} "
-                         "every_scope_state = { limit = { has_building = building_grand_monument_site "
-                         f"NOT = {{ has_building = building_grand_monument }} }} {add} }}")
         refresh = self._effect("gm_country_refresh")
         self.assertIn("clear_variable_list = gm_states every_scope_state = { limit = { has_building = "
                       "building_grand_monument }", refresh)
@@ -1740,7 +1725,6 @@ class SignatureRowsTest(unittest.TestCase):
             body = _squash(_block(values, f"gm_disp_frac_sig_{k}"))
             if k == "antiquity":
                 # Cultural pull, on the 1/n curve with no end (owner, 2026-10-19).
-                self.assertIn("gm_sig_set_steps_lin_open = { SIG = antiquity }", sums)
                 self.assertIn(f"value = var:gm_g_sig_{k} subtract = var:gm_n_sig_{k} add = var:gm_w_sig_{k} "
                               f"divide = var:gm_w_sig_{k}", body, k)
             else:

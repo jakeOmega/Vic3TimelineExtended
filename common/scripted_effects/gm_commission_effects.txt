@@ -85,21 +85,6 @@ gm_com_close = {
 	gm_com_clear = yes
 }
 
-# Country scope. Add $AMOUNT$ grandeur to the ledger of the IG whose type the
-# country's variable $VAR$ names (gm_com_ig). Through the per-IG curve,
-# 15 is about 2 approval.
-gm_country_ledger_ig_by_flag = {
-	gm_init_ledgers = yes
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = armed_forces }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = devout }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = industrialists }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = intelligentsia }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = landowners }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = petty_bourgeoisie }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = rural_folk }
-	gm_country_ledger_ig_by_flag_one = { VAR = $VAR$ AMOUNT = $AMOUNT$ IG = trade_unions }
-}
-
 gm_country_ledger_ig_by_flag_one = {
 	if = {
 		limit = {
@@ -349,47 +334,6 @@ gm_com_ai_queue = {
 	}
 }
 
-# Country scope, from monument_events.27 (Raise It on the panel, or Seize It
-# and Start Building on the offer): the levels still missing
-# (gm_com_levels_to_go), where gm_com_pick_build_state puts them. An event,
-# not the button's effect: the button's tooltip walks its effect without
-# writing, and this sets a variable and reads it back.
-gm_com_raise = {
-	if = {
-		limit = {
-			has_variable = gm_com_open
-			gm_com_levels_to_go > 0
-		}
-		gm_com_pick_build_state = yes
-		if = {
-			limit = { exists = scope:gm_com_build_state }
-			set_variable = { name = gm_com_raise_levels value = gm_com_levels_to_go }
-			gm_com_queue_levels = yes
-			remove_variable = gm_com_raise_levels
-		}
-	}
-}
-
-# Country scope, from gm_country_refresh: where Raise It would build
-# (gm_com_build_where), for the panel's Where line and the button's tooltip.
-# Written, never read back here (the refresh runs inside tooltips).
-gm_com_update_build_where = {
-	if = {
-		limit = { has_variable = gm_com_open }
-		gm_com_pick_build_state = yes
-		if = {
-			limit = { exists = scope:gm_com_build_state }
-			set_variable = { name = gm_com_build_where value = scope:gm_com_build_state }
-		}
-		else = {
-			gm_remove_state_var = { VAR = gm_com_build_where }
-		}
-	}
-	else = {
-		gm_remove_state_var = { VAR = gm_com_build_where }
-	}
-}
-
 # ---- The ceremony's opportunity option (usability §3) -----------------------------------
 # State scope, monument_events.2's "As the opportunity asks": the open
 # opportunity's dedication, through the same wrapper and with the same tooltip
@@ -544,7 +488,12 @@ gm_com_monthly = {
 		}
 		else_if = {
 			limit = { var:gm_com_months_left <= 0 }
-			gm_com_miss = yes
+			# Country scope. Time ran out: the moment passes, at no cost.
+			if = {
+				limit = { is_ai = no }
+				post_notification = gm_com_missed_notice
+			}
+			gm_com_close = yes
 		}
 		# A year left and not yet met: a reminder (usability §5).
 		else_if = {
@@ -712,43 +661,23 @@ gm_com_fulfil = {
 		set_variable = { name = gm_com_seized_landmark value = var:gm_com_landmark }
 	}
 	gm_remove_state_var = { VAR = gm_sig_special }
-	gm_country_ledger_ig_by_flag = { VAR = gm_com_ig AMOUNT = 15 }
-	gm_com_grant_boon = yes
-	set_variable = gm_active
-	if = {
-		limit = { is_ai = no }
-		trigger_event = { id = monument_events.28 popup = yes }
-	}
-	gm_com_close = yes
-	scope:gm_com_named_state ?= { trigger_event = { id = monument_events.26 } } # REVIEWED 2026-11-12 (trigger_event_cycle): gm_com_close on the line above removes gm_com_open (gm_com_clear), which gm_com_check_progress reads, so the gift's refresh finds no opportunity to fulfil again
-}
-
-# Country scope. Time ran out: the moment passes, at no cost.
-gm_com_miss = {
-	if = {
-		limit = { is_ai = no }
-		post_notification = gm_com_missed_notice
-	}
-	gm_com_close = yes
-}
-
-# Country scope. It can no longer be met (its state lost, its dedication no
-# longer raisable): it lapses, at no cost.
-gm_com_lapse = {
-	if = {
-		limit = { is_ai = no }
-		post_notification = gm_com_lapsed_notice
-	}
-	gm_com_close = yes
-}
-
-# ---- The boons (spec §3.2) ----------------------------------------------------------
-# Country scope. The open opportunity's boon: gm_boon_<source> counts its months
-# down (gm_tick_boons); the journal entry declares the modifier of the same
-# name while it runs (je_grand_monuments.txt). A second of the same kind
-# restarts the clock. A save's petition, from before the rework, has none.
-# test_grand_monument_registry.py pins the list to COMMISSION_SOURCES.
-gm_com_grant_boon = {
+	# Country scope. Add $AMOUNT$ grandeur to the ledger of the IG whose type the
+	# country's variable $VAR$ names (gm_com_ig). Through the per-IG curve,
+	# 15 is about 2 approval.
+	gm_init_ledgers = yes
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = armed_forces }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = devout }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = industrialists }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = intelligentsia }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = landowners }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = petty_bourgeoisie }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = rural_folk }
+	gm_country_ledger_ig_by_flag_one = { VAR = gm_com_ig AMOUNT = 15 IG = trade_unions }
+	# Country scope. The open opportunity's boon: gm_boon_<source> counts its months
+	# down (gm_tick_boons); the journal entry declares the modifier of the same
+	# name while it runs (je_grand_monuments.txt). A second of the same kind
+	# restarts the clock. A save's petition, from before the rework, has none.
+	# test_grand_monument_registry.py pins the list to COMMISSION_SOURCES.
 	gm_com_grant_boon_one = { SRC = reign }
 	gm_com_grant_boon_one = { SRC = regime }
 	gm_com_grant_boon_one = { SRC = great_power }
@@ -763,7 +692,26 @@ gm_com_grant_boon = {
 	gm_com_grant_boon_one = { SRC = tech_industrial }
 	gm_com_grant_boon_one = { SRC = tech_athletic }
 	gm_com_grant_boon_one = { SRC = tech_naturalist }
+	set_variable = gm_active
+	if = {
+		limit = { is_ai = no }
+		trigger_event = { id = monument_events.28 popup = yes }
+	}
+	gm_com_close = yes
+	scope:gm_com_named_state ?= { trigger_event = { id = monument_events.26 } } # REVIEWED 2026-11-12 (trigger_event_cycle): gm_com_close on the line above removes gm_com_open (gm_com_clear), which gm_com_check_progress reads, so the gift's refresh finds no opportunity to fulfil again
 }
+
+# Country scope. It can no longer be met (its state lost, its dedication no
+# longer raisable): it lapses, at no cost.
+gm_com_lapse = {
+	if = {
+		limit = { is_ai = no }
+		post_notification = gm_com_lapsed_notice
+	}
+	gm_com_close = yes
+}
+
+# ---- The boons (spec §3.2) ----------------------------------------------------------
 
 gm_com_grant_boon_one = {
 	if = {
@@ -773,24 +721,6 @@ gm_com_grant_boon_one = {
 		}
 		set_variable = { name = gm_boon_$SRC$ value = gm_boon_months }
 	}
-}
-
-# Country scope, from gm_country_monthly: a month off every boon running.
-gm_tick_boons = {
-	gm_tick_boon = { SRC = reign }
-	gm_tick_boon = { SRC = regime }
-	gm_tick_boon = { SRC = great_power }
-	gm_tick_boon = { SRC = victory }
-	gm_tick_boon = { SRC = defeat }
-	gm_tick_boon = { SRC = centenary }
-	gm_tick_boon = { SRC = ruler_death }
-	gm_tick_boon = { SRC = space }
-	gm_tick_boon = { SRC = faith }
-	gm_tick_boon = { SRC = tech_artistic }
-	gm_tick_boon = { SRC = tech_scientific }
-	gm_tick_boon = { SRC = tech_industrial }
-	gm_tick_boon = { SRC = tech_athletic }
-	gm_tick_boon = { SRC = tech_naturalist }
 }
 
 gm_tick_boon = {
@@ -805,43 +735,6 @@ gm_tick_boon = {
 }
 
 # ---- The monument's gift (spec §3.1; ageing spec 2026-10-16 §5) ----------------------
-# State scope, from monument_events.26 (the monument gm_com_fulfil marked with
-# gm_gift). gm_com_gift grandeur added to its age: no rebuild, no cap (owner,
-# 2026-10-16; until then it was rebuilt 5 levels taller). The event stays so a
-# save with a gift pending still gets it.
-gm_state_gift_grandeur = {
-	gm_remove_state_var = { VAR = gm_gift }
-	if = {
-		limit = {
-			has_building = building_grand_monument
-			gm_state_is_dedicated = yes
-		}
-		gm_state_add_age = { AGE = gm_com_gift }
-		owner = { trigger_event = { id = monument_events.20 } } # REVIEWED 2026-11-12 (trigger_event_cycle): the way back is the refresh's gm_com_check_progress -> gm_com_fulfil -> monument_events.26, and gm_com_fulfil closed the opportunity (gm_com_close removes gm_com_open) before it fired .26; gm_gift, .26's trigger, is removed at the top of this effect
-	}
-}
-
-# State scope. Record the active dedication as gm_restore_pm (a flag naming it),
-# or flag:undedicated: a rebuilt building starts on the engine's copy of its
-# siblings' dedication, so an undedicated monument needs its own method put
-# back as much as a dedicated one (gm_state_is_dedicated reads it as
-# undedicated meanwhile).
-gm_state_mark_restore_pm = {
-	gm_state_mark_restore_pm_one = { KEY = undedicated }
-	gm_state_mark_restore_pm_one = { KEY = crown }
-	gm_state_mark_restore_pm_one = { KEY = republic }
-	gm_state_mark_restore_pm_one = { KEY = revolution }
-	gm_state_mark_restore_pm_one = { KEY = leader }
-	gm_state_mark_restore_pm_one = { KEY = religious }
-	gm_state_mark_restore_pm_one = { KEY = civic }
-	gm_state_mark_restore_pm_one = { KEY = war_memorial }
-	gm_state_mark_restore_pm_one = { KEY = artistic }
-	gm_state_mark_restore_pm_one = { KEY = naturalist }
-	gm_state_mark_restore_pm_one = { KEY = scientific }
-	gm_state_mark_restore_pm_one = { KEY = industrial }
-	gm_state_mark_restore_pm_one = { KEY = athletic }
-	gm_state_mark_restore_pm_one = { KEY = historic }
-}
 
 gm_state_mark_restore_pm_one = {
 	if = {
@@ -938,63 +831,6 @@ gm_state_restore_dedication_one = {
 }
 
 # ---- The world pass (spec §1): every country, every month -------------------------------
-# Country scope, from gm_com_world_on_action. Bookkeeping first, always (so a
-# moment seen while busy passes, not queued); each tracker offers only while
-# gm_com_can_offer holds, and the first to offer takes the slot, so the order
-# is the priority: a new order, a new reign, a great power, a new faith, the
-# space firsts, the centenary, the technologies. The war and death
-# on-actions offer at once, ahead of all of these.
-gm_com_world_monthly = {
-	if = {
-		limit = {
-			NOT = { has_global_variable = gm_com_seeded }
-		}
-		gm_com_seed = yes
-	}
-	if = {
-		limit = {
-			has_variable = gm_com_offered
-			NOT = { has_variable = gm_com_offer_watch }
-		}
-		gm_com_clear = yes
-	}
-	if = {
-		limit = {
-			NOT = { has_variable = gm_com_opp_tracked }
-		}
-		gm_com_first_sight = yes
-	}
-	gm_com_init_founded = yes
-	gm_com_track_regime = yes
-	gm_com_track_ruler = yes
-	gm_com_track_great_power = yes
-	gm_com_track_faith = yes
-	gm_com_track_space = yes
-	gm_com_track_centenary = yes
-	gm_com_track_tech = yes
-	gm_com_track_historical = yes
-}
-
-# Country scope. The first time the world pass sees a country (a new game or a
-# released country): what it already has is seen (great power status, the
-# technologies, the space firsts won), so it brings no opportunity.
-gm_com_first_sight = {
-	set_variable = gm_com_opp_tracked
-	if = {
-		limit = { country_rank >= rank_value:great_power }
-		set_variable = gm_com_seen_great_power
-	}
-	gm_com_see_tech_if_known = { KEY = artistic TECH = romanticism }
-	gm_com_see_tech_if_known = { KEY = scientific TECH = empiricism }
-	gm_com_see_tech_if_known = { KEY = industrial TECH = marketing_research }
-	gm_com_see_tech_if_known = { KEY = athletic TECH = television_broadcasting }
-	gm_com_see_tech_if_known = { KEY = naturalist TECH = environmental_movement }
-	gm_com_see_space_if_won = { M = orbital }
-	gm_com_see_space_if_won = { M = moon_landing }
-	gm_com_see_space_if_won = { M = moon_base }
-	gm_com_see_space_if_won = { M = mars_landing }
-	gm_com_see_space_if_won = { M = interstellar_probe }
-}
 
 gm_com_see_tech_if_known = {
 	if = {
@@ -1007,53 +843,6 @@ gm_com_see_space_if_won = {
 	if = {
 		limit = { has_variable = sr_was_first_$M$ }
 		set_variable = gm_com_seen_space_$M$
-	}
-}
-
-# The ruler and how many months they have reigned, for a ruler's death (15
-# years). A ruler already reigning in 1836 counts from the game's start. A
-# ruler who is not last month's begins A New Reign, unless a regency is in
-# force: a regent, appointed or replaced, is not a reign (vanilla's regency.1
-# adds the regency modifier and makes the regent the ruler in one block, so
-# has_gov_regency is already true when this pass first sees the regent).
-gm_com_track_ruler = {
-	if = {
-		limit = { exists = ruler }
-		ruler = { save_scope_as = gm_com_tracked_ruler }
-		if = {
-			# exists: the stored ruler can have died, and comparing a dead
-			# character logged "Event target link 'var' returned an invalid
-			# object" (2026-10-06 observer run). The else branch then starts
-			# the new ruler's count, as it should.
-			limit = {
-				has_variable = gm_ruler
-				exists = var:gm_ruler
-				var:gm_ruler = scope:gm_com_tracked_ruler
-				has_variable = gm_ruler_months
-			}
-			change_variable = { name = gm_ruler_months add = 1 }
-		}
-		else = {
-			# A ruler was recorded before, and it is not this one: a new reign.
-			# On a game's first pass nothing was recorded, so nothing is offered.
-			# The regent is recorded all the same, so the monarch who takes over
-			# when the regency ends is seen as the new ruler.
-			if = {
-				limit = {
-					has_variable = gm_ruler
-					NOT = {
-						AND = {
-							exists = var:gm_ruler
-							var:gm_ruler = scope:gm_com_tracked_ruler
-						}
-					}
-					has_gov_regency = no
-				}
-				gm_com_try_reign = yes
-			}
-			set_variable = { name = gm_ruler value = scope:gm_com_tracked_ruler }
-			set_variable = { name = gm_ruler_months value = 0 }
-		}
 	}
 }
 
@@ -1089,23 +878,6 @@ gm_com_try_reign = {
 			gm_com_ig_by_clout = { IN = yes }
 		}
 		gm_com_send_offer = yes
-	}
-}
-
-# The founding year, for a country that appears after the game starts (a
-# release; formation sets it in gm_formed_on_action). Countries standing in 1836
-# carry gm_com_start_country and have a founding year only from
-# gm_seed_founding_years. Never for a side in a civil war: a revolutionary
-# country's own value would beat the nation's when it wins.
-gm_com_init_founded = {
-	if = {
-		limit = {
-			NOT = { has_variable = gm_founded_year }
-			NOT = { has_variable = gm_com_start_country }
-			NOT = { has_variable = te_cw_role }
-			is_revolutionary = no
-		}
-		set_variable = { name = gm_founded_year value = year }
 	}
 }
 
@@ -1167,65 +939,6 @@ gm_com_try_regime = {
 	}
 }
 
-# Among the Great Powers (spec §1): the first time the country is a great
-# power. Seen once; first sight sees one that already is.
-gm_com_track_great_power = {
-	if = {
-		limit = {
-			country_rank >= rank_value:great_power
-			NOT = { has_variable = gm_com_seen_great_power }
-		}
-		set_variable = gm_com_seen_great_power
-		if = {
-			limit = { gm_com_can_offer = yes }
-			gm_com_begin = { SOURCE = great_power DEDICATION = civic NAMESAKE = honours FORM = column }
-			gm_com_ig_for_the_nation = yes
-			gm_com_fix_to_capital = yes
-			gm_com_send_offer = yes
-		}
-	}
-}
-
-# A New Faith (spec §1): the state religion is not last month's. First sight
-# records it; a side in a civil war records nothing, as for the regime.
-gm_com_track_faith = {
-	if = {
-		limit = {
-			NOT = { has_variable = te_cw_role }
-			is_revolutionary = no
-		}
-		clear_saved_scope = gm_com_faith_now
-		religion ?= { save_scope_as = gm_com_faith_now }
-		if = {
-			limit = { exists = scope:gm_com_faith_now }
-			if = {
-				limit = {
-					has_variable = gm_com_faith_last
-					NOT = { var:gm_com_faith_last = scope:gm_com_faith_now }
-					gm_com_can_offer = yes
-					gm_country_can_raise_religious = yes
-				}
-				gm_com_begin = { SOURCE = faith DEDICATION = religious NAMESAKE = honours FORM = default }
-				set_variable = { name = gm_com_ig value = flag:devout }
-				gm_com_send_offer = yes
-			}
-			set_variable = { name = gm_com_faith_last value = scope:gm_com_faith_now }
-		}
-	}
-}
-
-# A space first (spec §1): the world firsts of the crewed and far-reaching
-# milestones (the suborbital hop and the first probe lead up to orbit, and
-# solar colonization has no race for the first). Seen once, offered if free;
-# first sight sees one already won.
-gm_com_track_space = {
-	gm_com_track_space_one = { M = orbital }
-	gm_com_track_space_one = { M = moon_landing }
-	gm_com_track_space_one = { M = moon_base }
-	gm_com_track_space_one = { M = mars_landing }
-	gm_com_track_space_one = { M = interstellar_probe }
-}
-
 gm_com_track_space_one = {
 	if = {
 		limit = {
@@ -1241,26 +954,6 @@ gm_com_track_space_one = {
 			gm_com_fix_to_capital = yes
 			gm_com_send_offer = yes
 		}
-	}
-}
-
-# A centenary (spec §1): the 100th or 200th year after the founding, in January.
-gm_com_track_centenary = {
-	if = {
-		limit = {
-			month = 0
-			has_variable = gm_founded_year
-		}
-		set_variable = {
-			name = gm_com_age
-			value = {
-				value = year
-				subtract = var:gm_founded_year
-			}
-		}
-		gm_com_track_centenary_n = { N = 100 }
-		gm_com_track_centenary_n = { N = 200 }
-		remove_variable = gm_com_age
 	}
 }
 
@@ -1280,18 +973,6 @@ gm_com_track_centenary_n = {
 			gm_com_send_offer = yes
 		}
 	}
-}
-
-# The technologies (spec §1): the one that makes each civic-progress building
-# possible (the Gardens' Romanticism already brings the Opera House, so the
-# Gardens take the Environmental Movement). Seen once; first sight sees what a
-# country already knows. The asking group is the dedication's approving one.
-gm_com_track_tech = {
-	gm_com_track_tech_one = { KEY = artistic TECH = romanticism IG = intelligentsia }
-	gm_com_track_tech_one = { KEY = scientific TECH = empiricism IG = intelligentsia }
-	gm_com_track_tech_one = { KEY = industrial TECH = marketing_research IG = industrialists }
-	gm_com_track_tech_one = { KEY = athletic TECH = television_broadcasting IG = trade_unions }
-	gm_com_track_tech_one = { KEY = naturalist TECH = environmental_movement IG = rural_folk }
 }
 
 gm_com_track_tech_one = {
@@ -1397,12 +1078,8 @@ gm_com_seed = {
 			set_variable = gm_com_seen_space_moon_landing
 		}
 	}
-	gm_seed_founding_years = yes
-}
-
-# Well-known foundings before 1836 (v2 §2.2), each country's own independence
-# year: its centenary and bicentenary are the moments the country itself marks.
-gm_seed_founding_years = {
+	# Well-known foundings before 1836 (v2 §2.2), each country's own independence
+	# year: its centenary and bicentenary are the moments the country itself marks.
 	gm_seed_founding_year = { TAG = USA YEAR = 1776 }
 	gm_seed_founding_year = { TAG = HAI YEAR = 1804 }
 	gm_seed_founding_year = { TAG = CLM YEAR = 1810 }

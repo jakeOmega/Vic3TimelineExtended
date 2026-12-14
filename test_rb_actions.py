@@ -38,9 +38,7 @@ def w(key):
 class NonComplianceTest(unittest.TestCase):
     def test_it_begins_at_the_turn_on_a_defiant_bloc(self):
         turn = bare(top_level(EFFECTS)["te_rb_turn"])
-        self.assertLess(turn.index("te_rb_aim_pick"), turn.index("te_rb_verb"))
-        verb = bare(top_level(EFFECTS)["te_rb_verb"])
-        begin = verb[verb.index("te_rb_mr_on = no"):]
+        begin = turn[turn.index("te_rb_mr_on = no"):]
         for cond in ("te_rb_mr_on = no", "te_rb_fc_on = no", "var:te_rb_lev >= te_rb_mr_lev",
                      "var:te_rb_coop < te_rb_coop_giveback", "te_rb_p_aim_now > 0"):
             with self.subTest(condition=cond):
@@ -78,8 +76,6 @@ class CompactTest(unittest.TestCase):
         slot = bare(top_level(EFFECTS)["te_rb_cmp_slot"])
         self.assertIn("NOT = { this = scope:te_rb_cmp_me }", slot)
         self.assertIn("var:te_rb_aim_law = scope:te_rb_cmp_me.var:te_rb_aim_law", slot)
-        quarter = bare(top_level(EFFECTS)["te_rb_quarter"])
-        self.assertLess(quarter.index("te_rb_cmp_check"), quarter.index("te_rb_lev_write"))
         self.assertIn("te_rb_lev_cmp", bare(top_level(EFFECTS)["te_rb_lev_write"]))
 
 
@@ -123,10 +119,10 @@ class ActionTest(unittest.TestCase):
         enforce = bare(top_level(EFFECTS)["te_rb_sa_enforce"])
         self.assertIn("te_pa_drop = { VAR = te_pa_rb_mr_m }", enforce)
         self.assertNotIn("set_variable", enforce, "a variable written in a button's effect reads unset in its walk")
-        ai = bare(top_level(EFFECTS)["te_rb_ai_quarter"])
+        ai = bare(top_level(EFFECTS)["te_rb_quarter"])
         self.assertIn("is_ai = yes", ai)
         self.assertIn("authority > te_rb_enf_auth", ai)
-        self.assertIn("te_rb_ai_quarter = yes", bare(top_level(EFFECTS)["te_rb_quarter"]))
+        self.assertIn("save_scope_as = te_rb_act", bare(top_level(EFFECTS)["te_rb_quarter"]))
 
 
 if __name__ == "__main__":

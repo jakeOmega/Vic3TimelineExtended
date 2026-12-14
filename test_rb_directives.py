@@ -107,7 +107,7 @@ class EffectsTest(unittest.TestCase):
         self.assertIn("te_rb_dir_favor_factor", self.sv.split("te_rb_pm_favor_value = ", 1)[1].split("\n", 1)[0])
         self.assertIn("te_rb_dir_aim2_factor", self.sv.split("te_rb_p_aim2 = ", 1)[1].split("\n", 1)[0])
         # Federal Patronage, at the bloc's own turn: Grievance's second fade and Favor's drift to its higher level
-        turn = block(self.fx, "te_rb_dir_turn")
+        turn = block(self.fx, "te_rb_turn")
         self.assertIn("change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }", turn)
         self.assertIn("te_pa_favor_set = { BY = te_rb_dir_pat_drift_value WHY = earned }", turn)
         self.assertIn("te_rb_dir_pat_fade", block(self.sv, "te_rb_dir_pat_keep"))
@@ -119,9 +119,9 @@ class EffectsTest(unittest.TestCase):
         self.assertLess(move.index("te_rb_dir_sync = yes"), move.index("te_rb_dir_strip = yes"))
         self.assertTrue(move.rstrip().endswith("te_rb_dir_put = yes"))
         self.assertIn("te_rb_dir_strip = yes", block(self.fx, "te_rb_end"))
-        self.assertIn("te_rb_dir_turn = yes", block(self.fx, "te_rb_turn"))
-        self.assertIn("te_rb_dir_ai = yes", block(self.fx, "te_rb_ai_quarter"))
-        self.assertIn("te_rb_dir_selfcheck = yes", block(self.fx, "te_rb_self_checks"))
+        self.assertIn("change_variable = { name = te_pa_griev multiply = te_rb_dir_pat_keep }", block(self.fx, "te_rb_turn"))
+        self.assertIn("te_rb_dir_ai = yes", block(self.fx, "te_rb_quarter"))
+        self.assertIn("NOT = { has_global_variable = te_rb_sc_dir_done }", block(self.fx, "te_rb_self_checks"))
         strip = block(self.fx, "te_rb_dir_strip")
         for _, _, name in DIRS:
             self.assertIn(f"remove_decree = decree_te_rb_{name}", strip)
